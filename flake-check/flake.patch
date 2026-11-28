@@ -1,0 +1,66 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+Changes to github.com/yzhou216/flake under test, as a diff against
+1dd2043, under the terms of that repository:
+
+  a2db291 darwin: drop the archived homebrew-bundle tap
+
+diff --git a/flake.lock b/flake.lock
+index a15496d..d7a725a 100644
+--- a/flake.lock
++++ b/flake.lock
+@@ -195,22 +195,6 @@
+         "type": "indirect"
+       }
+     },
+-    "homebrew-bundle": {
+-      "flake": false,
+-      "locked": {
+-        "lastModified": 1745335228,
+-        "narHash": "sha256-TIKR2UgtyUmHLNZp255/vLs+1I10hXe+sciMEbAGFwE=",
+-        "owner": "homebrew",
+-        "repo": "homebrew-bundle",
+-        "rev": "a3265c84b232e13048ecbf6fc18a2eedfadbeb08",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "homebrew",
+-        "repo": "homebrew-bundle",
+-        "type": "github"
+-      }
+-    },
+     "homebrew-cask": {
+       "flake": false,
+       "locked": {
+@@ -451,7 +435,6 @@
+         "disko": "disko",
+         "emacs-overlay": "emacs-overlay",
+         "emacs-src": "emacs-src",
+-        "homebrew-bundle": "homebrew-bundle",
+         "homebrew-cask": "homebrew-cask",
+         "homebrew-core": "homebrew-core",
+         "mac-app-util": "mac-app-util",
+diff --git a/flake.nix b/flake.nix
+index 4099695..dd7d16a 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -58,11 +58,6 @@
+       flake = false;
+     };
+ 
+-    homebrew-bundle = {
+-      url = "github:homebrew/homebrew-bundle";
+-      flake = false;
+-    };
+-
+     mac-app-util.url = "github:hraban/mac-app-util";
+   };
+ 
+@@ -132,7 +127,6 @@
+                   taps = {
+                     "homebrew/homebrew-core" = inputs.homebrew-core;
+                     "homebrew/homebrew-cask" = inputs.homebrew-cask;
+-                    "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
+                   };
+ 
+                   # Enable fully-declarative tap management
