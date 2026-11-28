@@ -1,0 +1,38 @@
+From 088aea4025c343eba5f67899dc9abd68417f109c Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 13:30:43 -0800
+Subject: [PATCH 50/57] scripts: run the locked darwin-rebuild in
+ darwin_setup.sh
+
+`nix run nix-darwin` looks nix-darwin up in the global flake registry,
+which points at the master branch of github:nix-darwin/nix-darwin, so
+the first activation on a new Mac runs whatever darwin-rebuild master
+has that day instead of the one from the darwin input that flake.lock
+pins.  darwin-rebuild has broken compatibility before, as when it began
+to require root, so once the lock falls behind master the bootstrap can
+fail on, or act differently from, the configuration it applies.
+
+Take darwin-rebuild from the darwin input with --inputs-from, which
+resolves the input to its locked revision.  The experimental features
+stay first, since nix locks the flake while it parses --inputs-from,
+so flakes must be enabled by then on a stock install of Nix.
+---
+ scripts/darwin_setup.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index 1cbc48f..1db77f4 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -26,7 +26,7 @@ printf '%s\n' "$password" | sudo -S nvram boot-args=-arm64e_preview_abi
+ build_flake () {
+   printf '%s\n' "$password" | sudo -S -v
+   sudo nix run --extra-experimental-features "nix-command flakes" \
+-	  nix-darwin -- switch --flake .#iris
++	  --inputs-from . darwin#darwin-rebuild -- switch --flake .#iris
+ }
+ 
+ # Run twice to ensure
+-- 
+2.56.1
+
