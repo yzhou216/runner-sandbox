@@ -1,0 +1,33 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+Changes to github.com/yzhou216/flake under test, as a diff against
+1dd2043, under the terms of that repository:
+
+  9e9a950 emacs: drop the unused emacs-unstable override
+
+diff --git a/systems/nixos/emacs.nix b/systems/nixos/emacs.nix
+index 90dea23..5a7edf7 100644
+--- a/systems/nixos/emacs.nix
++++ b/systems/nixos/emacs.nix
+@@ -3,7 +3,7 @@
+   nixpkgs.overlays = [
+     inputs.emacs-overlay.overlays.default
+ 
+-    (final: prev: {
++    (_: prev: {
+       emacs-git = prev.emacs-git.overrideAttrs (
+         _: prevAttrs: {
+           src = inputs.emacs-src;
+@@ -12,12 +12,6 @@
+           patches = (prevAttrs.patches or [ ]) ++ [ ./emacs-refill-newline.patch ];
+         }
+       );
+-
+-      emacs-unstable = prev.emacs-unstable.overrideAttrs (
+-        _: _: {
+-          src = final.emacs-git.src;
+-        }
+-      );
+     })
+   ];
+ }
