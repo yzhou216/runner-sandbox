@@ -1,7 +1,7 @@
 From 8d230dcffa5ac8937944baa54e7a89460965cb3d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 13:30:32 -0800
-Subject: [PATCH 54/57] systems: share the common packages of nixos and darwin
+Subject: [PATCH 09/12] systems: share the common packages of nixos and darwin
 
 The NixOS commons.nix and the Darwin default.nix each listed the same
 twelve packages: readline, tree, zstd, skim, ffmpeg, wget, sshfs,

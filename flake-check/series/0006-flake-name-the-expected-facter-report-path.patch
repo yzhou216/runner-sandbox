@@ -1,7 +1,7 @@
 From 70baafa41a84f28773791aedbe7a4803fe4cbbcc Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 13:30:12 -0800
-Subject: [PATCH 51/57] flake: name the expected facter report path
+Subject: [PATCH 06/12] flake: name the expected facter report path
 
 mkNixos reads the hardware report of a machine from
 machines/nixos/facter/<name>.json, but when the report is missing, the

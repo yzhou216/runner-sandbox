@@ -1,7 +1,7 @@
 From 87a6f24819ce5c2aef6db7d50481a3841971f352 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 13:30:36 -0800
-Subject: [PATCH 48/57] graphic: stop the polkit agent with the graphical
+Subject: [PATCH 03/12] graphic: stop the polkit agent with the graphical
  session
 
 The polkit agent wanted graphical-session.target instead of being part

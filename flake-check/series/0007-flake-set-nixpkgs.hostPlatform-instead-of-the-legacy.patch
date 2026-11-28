@@ -1,7 +1,7 @@
 From 8eb8c7a1c06b5c027a8602b8e0fa5944b81c72f0 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 13:32:10 -0800
-Subject: [PATCH 52/57] flake: set nixpkgs.hostPlatform instead of the legacy
+Subject: [PATCH 07/12] flake: set nixpkgs.hostPlatform instead of the legacy
  system argument
 
 nixosSystem and darwinSystem turn their system argument into

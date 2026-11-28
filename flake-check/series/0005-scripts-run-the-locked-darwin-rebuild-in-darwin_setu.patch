@@ -1,7 +1,7 @@
 From 088aea4025c343eba5f67899dc9abd68417f109c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 13:30:43 -0800
-Subject: [PATCH 50/57] scripts: run the locked darwin-rebuild in
+Subject: [PATCH 05/12] scripts: run the locked darwin-rebuild in
  darwin_setup.sh
 
 `nix run nix-darwin` looks nix-darwin up in the global flake registry,

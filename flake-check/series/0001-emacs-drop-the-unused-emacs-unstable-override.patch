@@ -1,7 +1,7 @@
 From 811ac192f4d90d8149f874df57e760efaaa6bd8c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 13:29:59 -0800
-Subject: [PATCH 46/57] emacs: drop the unused emacs-unstable override
+Subject: [PATCH 01/12] emacs: drop the unused emacs-unstable override
 
 Nothing evaluates emacs-unstable.  galago runs emacs-git, router keeps
 the default pkgs.emacs of services.emacs, and the Macs run

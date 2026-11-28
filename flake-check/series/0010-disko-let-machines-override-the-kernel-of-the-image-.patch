@@ -1,7 +1,7 @@
 From 53e107c6361e75adc9f7a488f384227d1297c09d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 13:34:30 -0800
-Subject: [PATCH 55/57] disko: let machines override the kernel of the image
+Subject: [PATCH 10/12] disko: let machines override the kernel of the image
  builder
 
 The layout sets disko.imageBuilder.kernelPackages at normal priority.

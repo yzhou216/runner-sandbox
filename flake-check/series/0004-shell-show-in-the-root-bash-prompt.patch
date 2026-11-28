@@ -1,7 +1,7 @@
 From 7c0cd1831eb67d4c81b1127398e383ddf5399d8a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 13:29:48 -0800
-Subject: [PATCH 49/57] shell: show # in the root bash prompt
+Subject: [PATCH 04/12] shell: show # in the root bash prompt
 
 The prompt outside Emacs ends in \\$, which it took from the NixOS
 default prompt.  That prompt is in double quotes, where bash turns \\
