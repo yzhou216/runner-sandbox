@@ -1,0 +1,112 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+Changes to github.com/yzhou216/flake under test, as a diff against
+1dd2043, under the terms of that repository:
+
+  4ffad6c systems: share the common packages of nixos and darwin
+
+diff --git a/systems/darwin/default.nix b/systems/darwin/default.nix
+index 08ff754..0d75ef4 100644
+--- a/systems/darwin/default.nix
++++ b/systems/darwin/default.nix
+@@ -14,24 +14,7 @@
+       alacritty-graphics
+       jankyborders
+ 
+-      readline
+-      tree
+-      zstd
+-      skim
+-      ffmpeg
+-
+-      # network
+-      wget
+-      sshfs
+-      dumbpipe
+-      miniserve
+-
+-      # spell checker
+-      aspell
+-      aspellDicts.en
+-
+       # NixOS
+-      nixos-anywhere
+       #nixos-facter
+ 
+       # TeX
+diff --git a/systems/nixos/commons.nix b/systems/nixos/commons.nix
+index 1db0b01..636c7f7 100644
+--- a/systems/nixos/commons.nix
++++ b/systems/nixos/commons.nix
+@@ -149,27 +149,10 @@
+   documentation.dev.enable = true;
+ 
+   environment.systemPackages = with pkgs; [
+-    readline
+-    tree
+-    zstd
+-    skim
+-    ffmpeg
+-
+-    # network
+-    wget
+-    sshfs
+-    dumbpipe
+-    miniserve
+-
+-    # spell checker
+-    aspell
+-    aspellDicts.en
+-
+     # manuals
+     linux-manual
+ 
+     # NixOS
+-    nixos-anywhere
+     nixos-facter
+ 
+     # typesetting
+diff --git a/systems/shared.nix b/systems/shared.nix
+index 689997b..a2e27b3 100644
+--- a/systems/shared.nix
++++ b/systems/shared.nix
+@@ -4,6 +4,7 @@
+     ./nix.nix
+     ./nixpkgs.nix
+     ./shell.nix
++    ./tools.nix
+     ./dev.nix
+     ./vc.nix
+     ./editors.nix
+diff --git a/systems/tools.nix b/systems/tools.nix
+new file mode 100644
+index 0000000..de622b0
+--- /dev/null
++++ b/systems/tools.nix
+@@ -0,0 +1,26 @@
++{
++  pkgs,
++  ...
++}:
++{
++  environment.systemPackages = with pkgs; [
++    readline
++    tree
++    zstd
++    skim
++    ffmpeg
++
++    # network
++    wget
++    sshfs
++    dumbpipe
++    miniserve
++
++    # spell checker
++    aspell
++    aspellDicts.en
++
++    # NixOS
++    nixos-anywhere
++  ];
++}
