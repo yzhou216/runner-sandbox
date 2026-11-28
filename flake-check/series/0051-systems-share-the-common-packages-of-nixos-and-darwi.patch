@@ -1,0 +1,142 @@
+From f2c17977051b40415efe7e7e66033dcc57a84b7d Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 13:30:32 -0800
+Subject: [PATCH 51/54] systems: share the common packages of nixos and darwin
+
+The NixOS commons.nix and the Darwin default.nix each listed the same
+twelve packages: readline, tree, zstd, skim, ffmpeg, wget, sshfs,
+dumbpipe, miniserve, aspell with its English dictionary, and
+nixos-anywhere.  Both import shared.nix, and the modules that it imports,
+such as dev.nix and vc.nix, already hold the packages of both platforms.
+The two copies have drifted before, when Darwin repeated nix-init from
+dev.nix.  Move the twelve into a new tools.nix that shared.nix imports,
+so that one list serves every machine.
+
+Tectonic and texlab appear in both lists too, but stay per platform for
+now, since tectonic may yet leave the NixOS list.
+
+Every machine installs the same packages as before.  Only their order in
+environment.systemPackages changes, since the definitions of tools.nix,
+which sits deeper in the imports, come first: on NixOS, nixos-anywhere
+now comes before linux-manual, and on Darwin, the twelve come before
+coreutils, emacs-macport, alacritty-graphics, jankyborders, and the
+nix-darwin tools.  buildEnv uses that order only to choose between files
+at the same path, and the moved packages share no path with those they
+now precede, so system-path, and system-applications on Darwin, change
+derivation but not content.
+---
+ systems/darwin/default.nix | 17 -----------------
+ systems/nixos/commons.nix  | 17 -----------------
+ systems/shared.nix         |  1 +
+ systems/tools.nix          | 26 ++++++++++++++++++++++++++
+ 4 files changed, 27 insertions(+), 34 deletions(-)
+ create mode 100644 systems/tools.nix
+
+diff --git a/systems/darwin/default.nix b/systems/darwin/default.nix
+index 08ff754..0d75ef4 100644
+--- a/systems/darwin/default.nix
++++ b/systems/darwin/default.nix
+@@ -14,24 +14,7 @@
+       alacritty-graphics
+       jankyborders
+ 
+-      readline
+-      tree
+-      zstd
+-      skim
+-      ffmpeg
+-
+-      # network
+-      wget
+-      sshfs
+-      dumbpipe
+-      miniserve
+-
+-      # spell checker
+-      aspell
+-      aspellDicts.en
+-
+       # NixOS
+-      nixos-anywhere
+       #nixos-facter
+ 
+       # TeX
+diff --git a/systems/nixos/commons.nix b/systems/nixos/commons.nix
+index 1db0b01..636c7f7 100644
+--- a/systems/nixos/commons.nix
++++ b/systems/nixos/commons.nix
+@@ -149,27 +149,10 @@
+   documentation.dev.enable = true;
+ 
+   environment.systemPackages = with pkgs; [
+-    readline
+-    tree
+-    zstd
+-    skim
+-    ffmpeg
+-
+-    # network
+-    wget
+-    sshfs
+-    dumbpipe
+-    miniserve
+-
+-    # spell checker
+-    aspell
+-    aspellDicts.en
+-
+     # manuals
+     linux-manual
+ 
+     # NixOS
+-    nixos-anywhere
+     nixos-facter
+ 
+     # typesetting
+diff --git a/systems/shared.nix b/systems/shared.nix
+index 689997b..a2e27b3 100644
+--- a/systems/shared.nix
++++ b/systems/shared.nix
+@@ -4,6 +4,7 @@
+     ./nix.nix
+     ./nixpkgs.nix
+     ./shell.nix
++    ./tools.nix
+     ./dev.nix
+     ./vc.nix
+     ./editors.nix
+diff --git a/systems/tools.nix b/systems/tools.nix
+new file mode 100644
+index 0000000..de622b0
+--- /dev/null
++++ b/systems/tools.nix
+@@ -0,0 +1,26 @@
++{
++  pkgs,
++  ...
++}:
++{
++  environment.systemPackages = with pkgs; [
++    readline
++    tree
++    zstd
++    skim
++    ffmpeg
++
++    # network
++    wget
++    sshfs
++    dumbpipe
++    miniserve
++
++    # spell checker
++    aspell
++    aspellDicts.en
++
++    # NixOS
++    nixos-anywhere
++  ];
++}
+-- 
+2.56.1
+

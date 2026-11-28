@@ -1,0 +1,38 @@
+From 1770b9f042bb6fd6b8efeaec8f70316c2c1073f1 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 13:30:12 -0800
+Subject: [PATCH 48/54] flake: name the expected facter report path
+
+mkNixos reads the hardware report of a machine from
+machines/nixos/facter/<name>.json, but when the report is missing, the
+throw still tells the user to write ./facter.json, a message copied from
+nixos-anywhere-examples, where the report lives at the root.  Following
+it writes a file that the flake never reads, and the same error comes
+back.
+
+A flake sees only the files that git tracks, so the throw also fires for
+a report that exists but has not been added yet, which is the usual case
+right after generating one for a new machine.  Name the path that the
+flake reads, in the command to generate it as well, and say to git add
+it.  Only the message changes; both reports are tracked, so no
+derivation changes.
+---
+ flake.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/flake.nix b/flake.nix
+index 70affb8..0c98dab 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -91,7 +91,7 @@
+                 if builtins.pathExists report then
+                   report
+                 else
+-                  throw "Have you forgotten to run nixos-anywhere with `--generate-hardware-config nixos-facter ./facter.json`?";
++                  throw "machines/nixos/facter/${name}.json is missing from the flake source; run nixos-anywhere with `--generate-hardware-config nixos-facter machines/nixos/facter/${name}.json` and `git add` the report";
+             }
+             disko.nixosModules.disko
+             ./machines/nixos/${name}.nix
+-- 
+2.56.1
+
