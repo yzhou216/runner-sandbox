@@ -15,15 +15,21 @@ msg=$2
 repo=${RUNNER_SANDBOX_REPO:-yzhou216/runner-sandbox}
 here=$(cd "$(dirname "$0")" && pwd)
 base=$(grep -v '^#' "$here/base" | tr -d '[:space:]')
+# flake-check/patch-from names the commit of the clone that base.patch ends
+# at, so that flake.patch holds only the commits after it
+from=$base
+if [ -f "$here/patch-from" ]; then
+  from=$(grep -v '^#' "$here/patch-from" | tr -d '[:space:]')
+fi
 {
   echo "SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>"
   echo
   echo "Changes to github.com/yzhou216/flake under test, as a diff against"
   echo "${base:0:7}, under the terms of that repository:"
   echo
-  git -C "$clone" log --reverse --format='  %h %s' "$base..HEAD"
+  git -C "$clone" log --reverse --format='  %h %s' "$from..HEAD"
   echo
-  git -C "$clone" diff "$base" HEAD
+  git -C "$clone" diff "$from" HEAD
 } >"$here/flake.patch"
 git -C "$here/.." add flake-check
 git -C "$here/.." commit --quiet -m "$msg"
