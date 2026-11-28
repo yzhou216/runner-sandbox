@@ -4,61 +4,31 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# flake-check: derivations of the flake before and after a change
+# flake-check: nixpkgs.hostPlatform instead of the legacy system argument
 
-A harness for refactoring [yzhou216/flake](https://github.com/yzhou216/flake)
-without building it.  `.github/workflows/flake-check.yml` clones the flake
-from <https://gitlab.com/yiyuz/flake.git> at the commit in
-`flake-check/base`, applies `flake-check/flake.patch` to a second copy, and
-evaluates every attribute in `flake-check/targets` in both, at the same time
-so that the impure fetches of the flake resolve alike.  The results list, for
-each target, whether its derivation is the same, changed, or fails to
-evaluate, then the evaluation warnings and errors that only one side prints,
-the nixfmt, deadnix, and statix findings, and `nix-diff` of each changed
-derivation.
+This branch tests one commit of [yzhou216/flake](https://github.com/yzhou216/flake)
+on top of the integrated refactor series, which `flake-check/base.patch`
+applies to master at 1dd2043 in both trees and which ends at
+972d3236c9822c0762872e54625dc0a4cf03b36e (`flake-check/patch-from`).
 
-- The Darwin configurations are evaluated on `macos-latest`, the rest on
-  `ubuntu-latest`.
-- A commit message with `[no-darwin]` skips the macOS job, one with `[pure]`
-  evaluates the candidate without `--impure`, and one with `[build]` builds
-  what `flake-check/build` lists, after `nothing-but-nix` frees disk space.
-- `flake-check/base.patch`, if present, goes into both trees before the
-  comparison, for testing on top of changes that are not in the
-  repository yet.
-- If the patch adds flake inputs, the job runs `nix flake lock` on the
-  candidate and saves the new `flake.lock` as `flake.lock.new` in its
-  artifact.
-
-## Use
-
-Branch off this branch, commit changes in a clone of the flake on top of the
-base commit, and from a clone of this repository run:
-
-```sh
-flake-check/submit.sh <flake clone> "flake-check: <what the run tests>"
-flake-check/wait.sh <run id>    # again until it prints the results
+```
+74a147a flake: set nixpkgs.hostPlatform instead of the legacy system argument
 ```
 
-To check every commit of a series on its own, run
-`flake-check/submit-series.sh <flake clone> "<message>"` instead: it writes
-one patch per commit to `flake-check/series`, and
-`.github/workflows/flake-series.yml` evaluates each commit against the
-commits before it, one job per commit, on macOS too for commits that touch
-what the Darwin configurations read; `wait.sh` then prints a table of what
-each commit changes.
+The commit stops passing `system` to `nixosSystem` and `darwinSystem`,
+which turn it into `nixpkgs.system` at `mkDefault` priority, a legacy input
+in Nixpkgs and a backwards compatibility shim in nix-darwin.  `mkNixos`
+drops it, since the facter module already sets `nixpkgs.hostPlatform` from
+the hardware report of galago and router, and NixOS ignores
+`nixpkgs.system` once `nixpkgs.hostPlatform` is set.  `mkDarwin` and
+bcachefs-iso set `nixpkgs.hostPlatform` to the same platforms instead.
 
-`submit.sh` writes the diff of the clone against the base to
-`flake-check/flake.patch`, commits and pushes it, and prints the run ID;
-`wait.sh` waits up to eight minutes per call, then prints `results.md` of
-each job and extracts the artifacts.
+`flake-check/targets` gains the `vmWithDisko` image VMs of galago and
+router, whose disko image builder sets `nixpkgs.hostPlatform` in a nested
+configuration, to show that it still evaluates alike.
 
-## Baseline
-
-The flake's master at 1dd2043, with no patch:
+## Results
 
 | Run | Outcome |
 | --- | --- |
-| 46133564425 | All GNU/Linux targets evaluate, in 4 minutes, except `packages.x86_64-linux.openwrt`, which stops at a hash mismatch in the package index of the OpenWrt image builder; on macOS, in 3 minutes, `darwinConfigurations.lexi` evaluates and `darwinConfigurations.iris` fails.  nixfmt finds `flake.nix` unformatted; deadnix prints 14 lines and statix 36 |
-| 46134021458 | Same, after the macOS job became optional |
-| 46134384028 | `[pure]` check of the base itself |
-| 46164547092 | Series mode on three commits pinning Emacs and emacs-overlay: every commit leaves every derivation the same on GNU/Linux and macOS |
+| 46192107071 | Every derivation is the same on GNU/Linux (galago and router toplevel, diskoScript, and vmWithDisko; bcachefs-iso toplevel and `packages.x86_64-linux.bcachefs-iso`) and on macOS (iris and lexi).  `packages.x86_64-linux.openwrt` fails in both trees at the known hash mismatch of the OpenWrt package index.  No evaluation message appears on only one side; nixfmt and deadnix find nothing, and statix prints 21 lines in both |
