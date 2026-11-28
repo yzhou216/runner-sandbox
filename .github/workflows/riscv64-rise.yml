@@ -4,11 +4,14 @@
 
 # The rest of the GHC 6.2.2 chain natively on a RISE riscv64 board, from the
 # binary cache that riscv64-qemu.yml built under QEMU.  Stage 2's three
-# chunks take about 50 minutes each on amd64 but about 8 hours each under
-# QEMU, longer than a hosted runner's job.  They run one module at a time, so
+# chunks take about 50 minutes each on amd64 but about 7 hours each on the
+# board, longer than a hosted runner's job.  They run one module at a time, so
 # the board's load stays low, unlike the stdenv builds that lost runners
-# (riscv64-nix.yml).  After each milestone every store path is copied into
-# the binary cache and saved, and the superseded entry is deleted.  The
+# (riscv64-nix.yml).  The binary cache comes from the artifact `nix-cache` of
+# run FROM.  After each milestone every store path is copied into it, and it
+# replaces this run's own `nix-cache` artifact, for a later run or a codespace
+# (codespace/build.sh) to resume from.  Artifacts, unlike cache entries, are
+# not evicted when other branches fill the repository's cache.  The
 # concurrency group is riscv64-qemu.yml's, so that the two never run at once.
 name: riscv64-rise
 on:
@@ -22,7 +25,7 @@ defaults:
 
 permissions:
   contents: read
-  actions: write # Delete superseded cache entries
+  actions: read # Download another run's artifact
 
 concurrency:
   group: riscv64-qemu
@@ -30,12 +33,12 @@ concurrency:
 
 env:
   G: haskell.compiler.ghc622Bootstrap
-  REV: 4ce9145b0825c6f09f82c464c6409a227fc5cd34
+  REV: bc7a8d377f97f94a6b594f48b1ea94fa863e77d4
   ATTRS: >-
     haskell.compiler.ghc622Bootstrap
     haskell.compiler.ghc622Bootstrap.tests.fixpoint
     haskell.compiler.ghc622Bootstrap.tests.hello
-  KEY: riscv64-nix-${{ github.run_id }}-${{ github.run_attempt }}
+  FROM: 45547286231 # riscv64-export.yml, base and stage 2's part 1 at 4ce9145b
   # Memory, disk and load every ten minutes, in the background of each build
   RESLOG: >-
     while sleep 600; do
@@ -44,18 +47,11 @@ env:
     disk $(df -h / | awk 'NR == 2 { print $3 " used, " $4 " free" }'),
     load $(cut -d ' ' -f 1-3 /proc/loadavg)";
     done
-  # Deletes the cache entry $PREV once the entry $1 exists, and makes $1 the
-  # next one to delete.  RISE runners have neither gh nor jq.
-  ROTATE: |
-    api=$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/caches
-    auth=(-H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json")
-    if ! curl -fsS "${auth[@]}" "$api?key=$1&ref=$GITHUB_REF" | grep -q "\"key\": *\"$1\""; then
-      echo "::warning::$1 is missing, so $PREV stays"
-      exit 0
-    fi
-    curl -fsS -X DELETE "${auth[@]}" "$api?key=$PREV&ref=$GITHUB_REF" > /dev/null &&
-      echo "deleted $PREV"
-    echo "PREV=$1" >> "$GITHUB_ENV"
+  # Copies every store path into the binary cache and packs it for upload
+  PACK: >-
+    nix copy --all --to "file://$RUNNER_TEMP/nix-cache?compression=zstd" &&
+    echo "$(find "$RUNNER_TEMP/nix-cache" -name '*.narinfo' | wc -l) paths, $(du -sh "$RUNNER_TEMP/nix-cache" | cut -f1)" &&
+    tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/nix-cache.tar" nix-cache
 
 jobs:
   chain:
@@ -74,21 +70,19 @@ jobs:
           echo "stack limit: $(ulimit -s) soft, $(ulimit -Hs) hard"
           (ulimit -s unlimited && grep -m 3 -v '^0' /proc/self/maps) || true
 
-      - name: restore the binary cache
-        id: restore
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: download the binary cache
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          path: ${{ runner.temp }}/nix-cache
-          key: ${{ env.KEY }}
-          restore-keys: riscv64-nix-
-          fail-on-cache-miss: true
+          name: nix-cache
+          path: ${{ runner.temp }}/download
+          run-id: ${{ env.FROM }}
+          github-token: ${{ github.token }}
 
-      - name: prepare the binary cache
-        env:
-          MATCHED: ${{ steps.restore.outputs.cache-matched-key }}
+      - name: unpack the binary cache
         run: |
-          echo "PREV=$MATCHED" >> "$GITHUB_ENV"
-          echo "$(find "$RUNNER_TEMP/nix-cache" -name '*.narinfo' | wc -l) paths, $(du -sh "$RUNNER_TEMP/nix-cache" | cut -f1), from $MATCHED"
+          tar -C "$RUNNER_TEMP" -xf "$RUNNER_TEMP/download/nix-cache.tar"
+          rm -r "$RUNNER_TEMP/download"
+          echo "$(find "$RUNNER_TEMP/nix-cache" -name '*.narinfo' | wc -l) paths, $(du -sh "$RUNNER_TEMP/nix-cache" | cut -f1), from run $FROM"
 
       - name: install nix
         uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
@@ -122,18 +116,6 @@ jobs:
           bash -c "$RESLOG" & reslog=$!
           trap 'kill "$reslog"' EXIT
           nice -n 19 nix build --keep-going --no-link -f . "$G.base" "$G.stage2.haskell98"
-          nix copy --all --to "file://$RUNNER_TEMP/nix-cache?compression=zstd"
-
-      - name: save the binary cache (base)
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/nix-cache
-          key: ${{ env.KEY }}-base
-
-      - name: delete the superseded cache entry (base)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash -c "$ROTATE" rotate "$KEY-base"
 
       - name: build stage 2, part 1
         working-directory: nixpkgs
@@ -141,18 +123,16 @@ jobs:
           bash -c "$RESLOG" & reslog=$!
           trap 'kill "$reslog"' EXIT
           nice -n 19 nix build --keep-going --no-link -f . "$G.stage2.hc1"
-          nix copy --all --to "file://$RUNNER_TEMP/nix-cache?compression=zstd"
+          bash -c "$PACK"
 
-      - name: save the binary cache (hc1)
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: upload the binary cache (part 1)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: ${{ runner.temp }}/nix-cache
-          key: ${{ env.KEY }}-hc1
-
-      - name: delete the superseded cache entry (hc1)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash -c "$ROTATE" rotate "$KEY-hc1"
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
 
       - name: build stage 2, part 2
         working-directory: nixpkgs
@@ -160,18 +140,16 @@ jobs:
           bash -c "$RESLOG" & reslog=$!
           trap 'kill "$reslog"' EXIT
           nice -n 19 nix build --keep-going --no-link -f . "$G.stage2.hc2"
-          nix copy --all --to "file://$RUNNER_TEMP/nix-cache?compression=zstd"
+          bash -c "$PACK"
 
-      - name: save the binary cache (hc2)
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: upload the binary cache (part 2)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: ${{ runner.temp }}/nix-cache
-          key: ${{ env.KEY }}-hc2
-
-      - name: delete the superseded cache entry (hc2)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash -c "$ROTATE" rotate "$KEY-hc2"
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
 
       - name: build stage 2, part 3, and link it
         working-directory: nixpkgs
@@ -179,18 +157,16 @@ jobs:
           bash -c "$RESLOG" & reslog=$!
           trap 'kill "$reslog"' EXIT
           nice -n 19 nix build --keep-going --no-link -f . "$G.stage2"
-          nix copy --all --to "file://$RUNNER_TEMP/nix-cache?compression=zstd"
+          bash -c "$PACK"
 
-      - name: save the binary cache (stage 2)
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: upload the binary cache (stage 2)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: ${{ runner.temp }}/nix-cache
-          key: ${{ env.KEY }}-stage2
-
-      - name: delete the superseded cache entry (stage 2)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash -c "$ROTATE" rotate "$KEY-stage2"
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
 
       - name: build stages 3 to 5 and the fixpoint check
         working-directory: nixpkgs
@@ -198,18 +174,16 @@ jobs:
           bash -c "$RESLOG" & reslog=$!
           trap 'kill "$reslog"' EXIT
           nice -n 19 nix build --keep-going --no-link -f . "$G.tests.fixpoint"
-          nix copy --all --to "file://$RUNNER_TEMP/nix-cache?compression=zstd"
+          bash -c "$PACK"
 
-      - name: save the binary cache (stages 3 to 5)
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: upload the binary cache (stages 3 to 5)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: ${{ runner.temp }}/nix-cache
-          key: ${{ env.KEY }}-stage3to5
-
-      - name: delete the superseded cache entry (stages 3 to 5)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash -c "$ROTATE" rotate "$KEY-stage3to5"
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
 
       - name: build the installed compiler and its test
         working-directory: nixpkgs
@@ -238,20 +212,14 @@ jobs:
 
       - name: fill the binary cache
         if: always()
-        run: |
-          nix copy --all --to "file://$RUNNER_TEMP/nix-cache?compression=zstd"
-          echo "$(find "$RUNNER_TEMP/nix-cache" -name '*.narinfo' | wc -l) paths, $(du -sh "$RUNNER_TEMP/nix-cache" | cut -f1)"
+        run: bash -c "$PACK"
 
-      - name: save the binary cache
-        id: save
+      - name: upload the binary cache
         if: always()
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: ${{ runner.temp }}/nix-cache
-          key: ${{ env.KEY }}-end
-
-      - name: delete the superseded cache entry
-        if: ${{ always() && steps.save.outcome == 'success' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash -c "$ROTATE" rotate "$KEY-end"
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
