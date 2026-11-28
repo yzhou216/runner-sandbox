@@ -1,7 +1,7 @@
-From f11808934491bcf8d4cfa4de2fea21b9398ea8cb Mon Sep 17 00:00:00 2001
+From b8a0d436dfd188257783d11d43d5990a7fbb0d08 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:36:38 -0800
-Subject: [PATCH 05/47] flake: build iris and lexi with a shared mkDarwin
+Subject: [PATCH 05/45] flake: build iris and lexi with a shared mkDarwin
  helper
 
 The two configurations repeated the whole nix-homebrew block apart
@@ -13,7 +13,7 @@ the name is written once and the helper needs only the machine name.
  1 file changed, 37 insertions(+), 49 deletions(-)
 
 diff --git a/flake.nix b/flake.nix
-index 6c90c5a..7680b37 100644
+index 8838de6..370161a 100644
 --- a/flake.nix
 +++ b/flake.nix
 @@ -97,6 +97,41 @@
@@ -22,9 +22,9 @@ index 6c90c5a..7680b37 100644
          };
 +
 +      /*
-+        Darwin system of the machine in machines/darwin/<name>.nix, with
-+        Homebrew and its taps managed by nix-homebrew for the primary
-+        user that the machine sets.
++        Build the Darwin system of the machine in
++        machines/darwin/<name>.nix, with Homebrew and its taps managed
++        by nix-homebrew for the primary user that the machine sets.
 +      */
 +      mkDarwin =
 +        name:

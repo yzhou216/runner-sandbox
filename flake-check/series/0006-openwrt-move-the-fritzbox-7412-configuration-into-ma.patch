@@ -1,7 +1,7 @@
-From 2903ebd0da13c3205b89229b4fd199fde3727944 Mon Sep 17 00:00:00 2001
+From 2e3c9834888365f79e985636ce5e5acc90c52eef Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:37:19 -0800
-Subject: [PATCH 06/47] openwrt: move the fritzbox 7412 configuration into
+Subject: [PATCH 06/45] openwrt: move the fritzbox 7412 configuration into
  machines/openwrt
 
 Keep the image configuration beside the other machines rather than
@@ -15,7 +15,7 @@ configuration is unchanged apart from its indentation.
  create mode 100644 machines/openwrt/fritzbox-7412.nix
 
 diff --git a/flake.nix b/flake.nix
-index 7680b37..f439af7 100644
+index 370161a..b9af5be 100644
 --- a/flake.nix
 +++ b/flake.nix
 @@ -171,29 +171,10 @@

@@ -1,7 +1,7 @@
-From 060745e9fe29bb84d74de6dec2107a4cbdc8c709 Mon Sep 17 00:00:00 2001
+From 40828b7028e0678f027b6e996e6ebf79f250c8ad Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:37:24 -0800
-Subject: [PATCH 03/47] treewide: remove unused bindings
+Subject: [PATCH 03/45] treewide: remove unused bindings
 
 deadnix finds four bindings that nothing reads:
 

@@ -1,7 +1,7 @@
-From 028a3a648300bbcd88f2e9bc5b388f6522d5b2e0 Mon Sep 17 00:00:00 2001
+From 3f665de0f7c43dbe34eff5f4830bf8176bbc5eb2 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:36:54 -0800
-Subject: [PATCH 08/47] shell: use stdenv.hostPlatform.isDarwin instead of
+Subject: [PATCH 08/45] shell: use stdenv.hostPlatform.isDarwin instead of
  stdenv.isDarwin
 
 Nixpkgs deprecated stdenv.isDarwin, and evaluating a Darwin

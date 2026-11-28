@@ -1,7 +1,7 @@
 From 2330fc2123836849ee4a73529922439d655e2ae2 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:40:25 -0800
-Subject: [PATCH 01/47] flake: move the nixpkgs patching into patched.nix
+Subject: [PATCH 01/45] flake: move the nixpkgs patching into patched.nix
 
 The patched nixpkgs and nixosSystem-patched are temporary plumbing that
 grows with every open pull request, and the hotfix branch adds a

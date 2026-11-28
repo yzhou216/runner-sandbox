@@ -1,7 +1,7 @@
-From 9690b0b557c55106fcb203120704c65f5577c472 Mon Sep 17 00:00:00 2001
+From ad1abdaed0794491aadd54ea297fab59dcf45d74 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:41:21 -0800
-Subject: [PATCH 02/47] patched: list the commits of each pull request as data
+Subject: [PATCH 02/45] patched: list the commits of each pull request as data
 
 fetchPrCommit has taken the number of the pull request without using it
 since a218e78 ("flake: fetch nixpkgs patches from commit URLs"), and
@@ -22,13 +22,13 @@ stays the same.
  1 file changed, 92 insertions(+), 51 deletions(-)
 
 diff --git a/patched.nix b/patched.nix
-index 0a9d2fa..9277533 100644
+index 0a9d2fa..d12cf65 100644
 --- a/patched.nix
 +++ b/patched.nix
 @@ -1,59 +1,100 @@
 +/*
-+  Flake inputs with commits from open pull requests applied on top.
-+  Each commit is pinned so that pushes to a pull request do not
++  This file applies commits from open pull requests on top of flake
++  inputs.  Each commit is pinned so that pushes to a pull request do not
 +  invalidate the hashes.
 +
 +  TODO: remove each pull request once it is merged, and this file once
@@ -75,8 +75,8 @@ index 0a9d2fa..9277533 100644
 -    not invalidate the hashes.  Evaluating a system from the
 -    patched tree imports from a derivation, so the patched source
 -    is built before evaluation.
-+    Nixpkgs master with the commits below applied.  Evaluating a
-+    system from the patched tree imports from a derivation, so the
++    This is Nixpkgs master with the commits below applied.  Evaluating
++    a system from the patched tree imports from a derivation, so the
 +    patched source is built before evaluation.
  
 -    TODO: remove the patches of each pull request once it is

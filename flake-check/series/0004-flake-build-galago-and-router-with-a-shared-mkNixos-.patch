@@ -1,7 +1,7 @@
-From 5fd123df288b60443beccfa3060a86f76d806adf Mon Sep 17 00:00:00 2001
+From 16a9335ccc2767dcce4a78049f55a23fa7f42eb7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:35:59 -0800
-Subject: [PATCH 04/47] flake: build galago and router with a shared mkNixos
+Subject: [PATCH 04/45] flake: build galago and router with a shared mkNixos
  helper
 
 The two configurations repeated the same modules and the same check
@@ -13,7 +13,7 @@ such as swapping the disko module, is made once.
  1 file changed, 20 insertions(+), 24 deletions(-)
 
 diff --git a/flake.nix b/flake.nix
-index 8481cd5..6c90c5a 100644
+index 8481cd5..8838de6 100644
 --- a/flake.nix
 +++ b/flake.nix
 @@ -69,10 +69,15 @@
@@ -26,9 +26,9 @@ index 8481cd5..6c90c5a 100644
 -        galago = nixosSystem-patched {
 +
 +      /*
-+        NixOS system of the machine in machines/nixos/<name>.nix, with
-+        the hardware report that nixos-facter wrote for it in
-+        machines/nixos/facter/<name>.json.
++        Build the NixOS system of the machine in
++        machines/nixos/<name>.nix, with the hardware report that
++        nixos-facter wrote for it in machines/nixos/facter/<name>.json.
 +      */
 +      mkNixos =
 +        name:

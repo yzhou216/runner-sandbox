@@ -1,7 +1,7 @@
-From 6b5c776f7d183947847c677644c2e3465a18eff8 Mon Sep 17 00:00:00 2001
+From 575a7388f902d7ae21020672a8e2d1290344e74d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:42:27 -0800
-Subject: [PATCH 07/47] iris: accept the module arguments of nix-darwin
+Subject: [PATCH 07/45] iris: accept the module arguments of nix-darwin
 
 The module of iris is a function of an empty attribute set without an
 ellipsis, but the module system calls every module with config, lib,
