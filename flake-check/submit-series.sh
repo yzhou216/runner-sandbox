@@ -15,8 +15,14 @@ msg=$2
 repo=${RUNNER_SANDBOX_REPO:-yzhou216/runner-sandbox}
 here=$(cd "$(dirname "$0")" && pwd)
 base=$(grep -v '^#' "$here/base" | tr -d '[:space:]')
+# flake-check/patch-from, if present, is the commit of the clone that
+# base.patch ends at; the series starts after it
+from=$base
+if [ -f "$here/patch-from" ]; then
+  from=$(grep -v '^#' "$here/patch-from" | tr -d '[:space:]')
+fi
 rm -rf "$here/series"
-git -C "$clone" format-patch --quiet -o "$here/series" "$base..HEAD"
+git -C "$clone" format-patch --quiet -o "$here/series" "$from..HEAD"
 cat >"$here/series/README" <<END
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
