@@ -1,0 +1,256 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Tests scripts/darwin_setup.sh of gitlab.com/yiyuz/flake end to end on an
+# aarch64 macOS runner, for each Mac of the flake: e018cd6 with
+# darwin-setup/flake.patch applied is the flake in ~/.config/flake, and
+# the script of that tree runs as the primary user, three times:
+#
+# 1. as typed in Terminal, before Full Disk Access is granted, so that it
+#    installs Nix, writes the relaunch line to ~/.zprofile, and stops;
+# 2. as the relaunch line runs it from a login zsh, after the grant;
+# 3. once more from the new login shell, after the setup.
+#
+# Steps that work around what only the runner has, and the test-only
+# override for iris, are marked as such.
+name: darwin setup
+on: push
+defaults:
+  run:
+    shell: bash
+env:
+  FLAKE_URL: https://gitlab.com/yiyuz/flake.git
+  FLAKE_BASE: e018cd643b1a2b5b2ef34c7715f723e8c407a2be
+  # Test-only password, with blanks, a backslash, and a glob character
+  TEST_PASSWORD: ' a  b\c *'
+  SHARED: /Users/Shared/darwin-setup
+jobs:
+  setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: lexi
+            expect: success
+          - system: iris
+            expect: success
+            gid-override: true
+          - system: iris
+            expect: gid-mismatch
+    name: ${{ matrix.system }}${{ matrix.gid-override && ' (test-only nixbld GID override)' || '' }}${{ matrix.expect == 'gid-mismatch' && ' (as is, expected to stop at the nixbld GID)' || '' }}
+    runs-on: macos-latest
+    timeout-minutes: 300
+    env:
+      SYSTEM: ${{ matrix.system }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show the runner
+        run: |
+          uname -m
+          test "$(uname -m)" = arm64
+          sw_vers
+          csrutil status
+          id
+          df -h / /System/Volumes/Data
+          cat /etc/paths
+          ls /etc/paths.d
+          ls -ld /opt/homebrew /usr/local/Homebrew /usr/local/bin/brew /nix 2>&1 || true
+          shasum -a 256 /etc/bashrc /etc/zshrc /etc/zprofile /etc/zshenv \
+            /etc/shells /etc/nix/nix.conf 2>&1 || true
+          ls -l "/Library/Application Support/com.apple.TCC/TCC.db"
+          sudo grep -v -e '^#' -e '^$' /etc/sudoers
+          ls /etc/sudoers.d
+          # Whether the sqlite3 of macOS takes "..." as a string literal
+          sqlite3 :memory: 'select "a double-quoted string"' || true
+          ls -la ~
+
+      - name: Create the primary user
+        run: |
+          sudo sysadminctl -addUser "$SYSTEM" -fullName "$SYSTEM" \
+            -password "$TEST_PASSWORD" -admin
+          sudo createhomedir -c -u "$SYSTEM"
+          # The runner's sudo needs no password, so neither does the user's
+          printf '%s ALL=(ALL) NOPASSWD: ALL\n' "$SYSTEM" |
+            sudo tee "/etc/sudoers.d/test-$SYSTEM"
+          sudo chmod 440 "/etc/sudoers.d/test-$SYSTEM"
+          dscl . -read "/Users/$SYSTEM" UniqueID PrimaryGroupID UserShell \
+            NFSHomeDirectory
+          sudo ls -la "/Users/$SYSTEM"
+
+      - name: Move the runner's Homebrew away (runner only)
+        run: |
+          # nix-homebrew refuses to take over an existing /opt/homebrew,
+          # which a fresh Mac does not have
+          sudo mv /opt/homebrew /opt/homebrew.runner
+
+      - name: Place the candidate flake in ~/.config/flake
+        run: |
+          git clone -q "$FLAKE_URL" candidate
+          git -C candidate checkout -q "$FLAKE_BASE"
+          git -C candidate apply --index "$PWD/darwin-setup/flake.patch"
+          git -C candidate -c user.name=test -c user.email=test@example.invalid \
+            commit -q -m "candidate: ${FLAKE_BASE:0:7} with darwin-setup/flake.patch"
+          if [ "${{ matrix.gid-override }}" = true ]; then
+            # TEST-ONLY OVERRIDE, not part of the candidate: the Nix
+            # installer creates the nixbld group with GID 350, while
+            # nix-darwin expects 30000 at state version 4, so iris stops
+            # there as the job "iris (as is ...)" shows.  Set the GID as
+            # lexi does to test the rest of the script for iris.
+            perl -0pi -e 's/(\n  system\.primaryUser = "iris";)/\n  # TEST-ONLY OVERRIDE\n  ids.gids.nixbld = 350;\n$1/' \
+              candidate/machines/darwin/iris.nix
+            git -C candidate -c user.name=test -c user.email=test@example.invalid \
+              commit -q -a -m "test-only: set the nixbld GID of iris to 350"
+          fi
+          git -C candidate log --oneline -3
+          cat "candidate/machines/darwin/$SYSTEM.nix"
+          sudo mkdir -p "/Users/$SYSTEM/.config"
+          sudo cp -R candidate "/Users/$SYSTEM/.config/flake"
+          sudo chown -R "$SYSTEM:staff" "/Users/$SYSTEM/.config"
+          sudo mkdir -p "$SHARED"
+          sudo chmod 1777 "$SHARED"
+          cp candidate/scripts/darwin_setup.sh "$SHARED/"
+          printf '%s' "$TEST_PASSWORD" >"$SHARED/password"
+          chmod 644 "$SHARED/darwin_setup.sh" "$SHARED/password"
+
+      - name: Install the test stand-ins for sudo, shutdown, and reboot
+        run: |
+          sudo install -m 755 darwin-setup/sudo /usr/local/bin/sudo
+          for command in shutdown halt reboot; do
+            sudo install -m 755 darwin-setup/refuse "/usr/local/bin/$command"
+          done
+          touch "$SHARED/sudo.log"
+          chmod 666 "$SHARED/sudo.log"
+          darwin-setup/as-user /bin/zsh -l -c 'command -v sudo reboot'
+
+      - name: Run 1, as typed in Terminal before Full Disk Access
+        run: |
+          set +e
+          { printf '%s\n' "$TEST_PASSWORD"; printf '\n\n\n\n\n\n'; } |
+            darwin-setup/as-user /bin/zsh -l -c \
+              "cd && bash <(curl -fL file://$SHARED/darwin_setup.sh) $SYSTEM" 2>&1 |
+            tee "$SHARED/run1.log"
+          status=${PIPESTATUS[1]}
+          set -e
+          echo "exit status: $status"
+          echo '--- sudo.log'
+          cat "$SHARED/sudo.log"
+          echo '--- ~/.zprofile'
+          /usr/bin/sudo cat "/Users/$SYSTEM/.zprofile"
+          test "$status" -ne 0
+          test "$(/usr/bin/sudo cat "/Users/$SYSTEM/.zprofile")" = \
+            "bash <(curl -fL https://www.iloveiris.com/darwin_setup) $SYSTEM"
+          test -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+          if grep -q nvram "$SHARED/sudo.log"; then exit 1; fi
+          if grep -q MISMATCH "$SHARED/sudo.log"; then exit 1; fi
+
+      - name: Grant Full Disk Access to Terminal
+        run: |
+          /usr/bin/sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" "
+            INSERT OR REPLACE INTO access (service, client, client_type,
+              auth_value, auth_reason, auth_version, flags)
+            VALUES ('kTCCServiceSystemPolicyAllFiles', 'com.apple.Terminal', 0,
+              2, 4, 1, 0);"
+          darwin-setup/as-user sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" \
+            "select client, auth_value from access where service = 'kTCCServiceSystemPolicyAllFiles'"
+
+      - name: Run 2, as the relaunch line runs it from a login zsh
+        run: |
+          # The relaunch line fetches the script from www.iloveiris.com;
+          # point it at the script under test instead
+          /usr/bin/sudo -u "$SYSTEM" sed -i '' \
+            "s|https://www.iloveiris.com/darwin_setup|file://$SHARED/darwin_setup.sh|" \
+            "/Users/$SYSTEM/.zprofile"
+          /usr/bin/sudo cat "/Users/$SYSTEM/.zprofile"
+          { printf '%s\n' "$TEST_PASSWORD"; printf '\n\n\n\n\n\n'; } |
+            darwin-setup/as-user /bin/zsh -l -c true 2>&1 |
+            tee "$SHARED/run2.log"
+          echo '--- sudo.log'
+          cat "$SHARED/sudo.log"
+          if grep -q MISMATCH "$SHARED/sudo.log"; then exit 1; fi
+          if [ "${{ matrix.expect }}" = gid-mismatch ]; then
+            grep 'error: Build user group has mismatching GID' "$SHARED/run2.log"
+            if grep -q '^refused: .*reboot' "$SHARED/sudo.log"; then exit 1; fi
+            test ! -e /run/current-system
+          else
+            # The script got to its end
+            grep '^refused: .*reboot' "$SHARED/sudo.log"
+          fi
+
+      - name: Verify the setup
+        if: matrix.expect == 'success'
+        run: |
+          set -x
+          current=$(readlink /run/current-system)
+          expected=$(darwin-setup/as-user /run/current-system/sw/bin/nix eval --raw \
+            "/Users/$SYSTEM/.config/flake#darwinConfigurations.$SYSTEM.system")
+          test "$current" = "$expected"
+          test "$(readlink -f /nix/var/nix/profiles/system)" = "$current"
+          /run/current-system/sw/bin/darwin-version --json
+          lock_rev=$(/usr/bin/plutil -extract nodes.darwin.locked.rev raw \
+            -o - "/Users/$SYSTEM/.config/flake/flake.lock")
+          echo "darwin input in flake.lock: $lock_rev"
+          revision=$(/run/current-system/sw/bin/darwin-version --darwin-revision || true)
+          if [ -n "$revision" ]; then
+            test "$revision" = "$lock_rev"
+          fi
+          # The darwin-rebuild that switched is the one of the configuration
+          used=$(sed -n 's|^sudo \(/nix/store/[^ ]*/bin/darwin-rebuild\) switch.*|\1|p' \
+            "$SHARED/sudo.log" | head -n 1)
+          test "$(readlink -f "$used")" = \
+            "$(readlink -f /run/current-system/sw/bin/darwin-rebuild)"
+          scutil --get LocalHostName
+          /run/current-system/sw/bin/nix --version
+          ls -l /etc/static /etc/nix/nix.conf /etc/bashrc /etc/zshrc /etc/shells
+          ls -ld /etc/*.before-nix-darwin /etc/nix/*.before-nix-darwin 2>&1 || true
+          dscl . -read "/Users/$SYSTEM" UserShell
+          test "$(dscl . -read "/Users/$SYSTEM" UserShell)" = \
+            "UserShell: /run/current-system/sw/bin/bash"
+          test ! -e "/Users/$SYSTEM/.zprofile"
+          /usr/bin/sudo -u "$SYSTEM" git -C "/Users/$SYSTEM/dotfiles" remote get-url origin
+          test "$(/usr/bin/sudo -u "$SYSTEM" git -C "/Users/$SYSTEM/dotfiles" branch --show-current)" = darwin
+          /usr/bin/sudo ls -la "/Users/$SYSTEM" "/Users/$SYSTEM/.config"
+          /usr/bin/sudo test -L "/Users/$SYSTEM/.bashrc"
+          /usr/bin/sudo test -f "/Users/$SYSTEM/.config/vim/autoload/plug.vim"
+          /usr/bin/sudo test -d "/Users/$SYSTEM/.config/tmux/plugins/tpm"
+          nvram boot-args
+          ls -ld /opt/homebrew /opt/homebrew/bin/brew
+          ls /Applications
+          grep -c '^refused: .*reboot' "$SHARED/sudo.log"
+
+      - name: Run 3, again from the new login shell
+        if: matrix.expect == 'success'
+        run: |
+          before=$(readlink /run/current-system)
+          shell=$(dscl . -read "/Users/$SYSTEM" UserShell | awk '{ print $2 }')
+          set +e
+          { printf '%s\n' "$TEST_PASSWORD"; printf '\n\n\n\n\n\n'; } |
+            darwin-setup/as-user "$shell" -l -c \
+              "cd && bash <(curl -fL file://$SHARED/darwin_setup.sh) $SYSTEM" 2>&1 |
+            tee "$SHARED/run3.log"
+          status=${PIPESTATUS[1]}
+          set -e
+          echo "exit status: $status"
+          echo '--- sudo.log'
+          cat "$SHARED/sudo.log"
+          test "$status" -eq 0
+          if grep -q MISMATCH "$SHARED/sudo.log"; then exit 1; fi
+          test "$(grep -c '^refused: .*reboot' "$SHARED/sudo.log")" -eq 2
+          test "$(readlink /run/current-system)" = "$before"
+          test ! -e "/Users/$SYSTEM/.zprofile"
+          if grep -q 'Cloning into' "$SHARED/run3.log"; then exit 1; fi
+
+      - name: Collect the logs
+        if: always()
+        run: |
+          mkdir -p logs
+          cp "$SHARED"/*.log logs/ 2>/dev/null || true
+          df -h / /System/Volumes/Data /nix 2>&1 | tee logs/df.txt || true
+          tar -cf logs.tar logs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ matrix.system }}-${{ matrix.expect }}
+          path: logs.tar
