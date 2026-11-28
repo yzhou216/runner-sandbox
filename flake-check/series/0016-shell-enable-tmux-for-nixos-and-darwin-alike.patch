@@ -1,4 +1,4 @@
-From 5e0dc192760249a0991b087b447fd46291dcf8f3 Mon Sep 17 00:00:00 2001
+From aa7af801e20daa2a7634543b2289704913dd5cf1 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:38:31 -0800
 Subject: [PATCH 16/54] shell: enable tmux for nixos and darwin alike
@@ -25,7 +25,7 @@ index b37ca6c..b30153a 100644
      shells = with pkgs; [ bash ];
      systemPackages = with pkgs; [
 diff --git a/systems/nixos/commons.nix b/systems/nixos/commons.nix
-index c35e81c..2b7f902 100644
+index a969226..ebb82b9 100644
 --- a/systems/nixos/commons.nix
 +++ b/systems/nixos/commons.nix
 @@ -281,7 +281,6 @@

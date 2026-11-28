@@ -1,4 +1,4 @@
-From ea97c2583b2bd0c70fc1bb74c9a5475cdb73772f Mon Sep 17 00:00:00 2001
+From bb5f4952b61872630d356d840216fbcad91fc44c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:37:52 -0800
 Subject: [PATCH 15/54] systems: import the shared modules through one module
@@ -36,7 +36,7 @@ index ce65330..b37ca6c 100644
    programs.tmux.enable = true;
  
 diff --git a/systems/nixos/commons.nix b/systems/nixos/commons.nix
-index 2e3a398..c35e81c 100644
+index 101cc8e..a969226 100644
 --- a/systems/nixos/commons.nix
 +++ b/systems/nixos/commons.nix
 @@ -5,13 +5,7 @@

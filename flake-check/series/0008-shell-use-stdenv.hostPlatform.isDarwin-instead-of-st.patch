@@ -1,4 +1,4 @@
-From 3f665de0f7c43dbe34eff5f4830bf8176bbc5eb2 Mon Sep 17 00:00:00 2001
+From 22313a011ff27feb44b8e7c9f576f1fd4851cbf5 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:36:54 -0800
 Subject: [PATCH 08/54] shell: use stdenv.hostPlatform.isDarwin instead of

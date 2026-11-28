@@ -1,4 +1,4 @@
-From 545cc561c9c31148ba3963d7b186df8b57351c6a Mon Sep 17 00:00:00 2001
+From 32a384253f868f599b38ecb2d7b1169bd6b88938 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:39:56 -0800
 Subject: [PATCH 18/54] commons: merge the definitions of the t3code
@@ -12,7 +12,7 @@ reports as repeated keys.  Define it once.
  1 file changed, 6 insertions(+), 7 deletions(-)
 
 diff --git a/systems/nixos/commons.nix b/systems/nixos/commons.nix
-index 12a0b46..a4516e2 100644
+index 68b92c7..dc9d11f 100644
 --- a/systems/nixos/commons.nix
 +++ b/systems/nixos/commons.nix
 @@ -177,14 +177,13 @@
@@ -21,12 +21,12 @@ index 12a0b46..a4516e2 100644
  
 -  # Passphrase-less SSH key for t3code, which fetches at boot before login and
 -  # so must not prompt through gpg-agent while the GNOME keyring is locked
--  systemd.services.t3code.environment.GIT_SSH_COMMAND =
+-  systemd.user.services.t3code.environment.GIT_SSH_COMMAND =
 -    "ssh -i /home/yiyu/.ssh/id_ed25519_t3code -o IdentitiesOnly=yes -o IdentityAgent=none";
 -
 -  # Unattended retry mode of Claude Code, in which t3code sessions wait out a
 -  # usage limit until it resets instead of failing the turn
-   systemd.services.t3code.environment = {
+   systemd.user.services.t3code.environment = {
 +    # Passphrase-less SSH key for t3code, which fetches at boot before login
 +    # and so must not prompt through gpg-agent while the GNOME keyring is locked
 +    GIT_SSH_COMMAND = "ssh -i /home/yiyu/.ssh/id_ed25519_t3code -o IdentitiesOnly=yes -o IdentityAgent=none";

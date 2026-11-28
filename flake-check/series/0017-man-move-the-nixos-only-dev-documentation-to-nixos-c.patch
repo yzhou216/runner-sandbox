@@ -1,4 +1,4 @@
-From 4ee677a0a17daeedf2a20bc0b0858d8e8c1e1ab0 Mon Sep 17 00:00:00 2001
+From 12ee62f30aad83720bb0101a1ec84285b7bc9a5b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:39:06 -0800
 Subject: [PATCH 17/54] man: move the nixos-only dev documentation to nixos
@@ -37,7 +37,7 @@ index ba8120b..5bdb86e 100644
 +  };
  }
 diff --git a/systems/nixos/commons.nix b/systems/nixos/commons.nix
-index 2b7f902..12a0b46 100644
+index ebb82b9..68b92c7 100644
 --- a/systems/nixos/commons.nix
 +++ b/systems/nixos/commons.nix
 @@ -237,6 +237,9 @@

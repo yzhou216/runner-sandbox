@@ -1,0 +1,158 @@
+From de7c968dc404d98919945b79eb4159187552af44 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 02:41:21 -0800
+Subject: [PATCH 02/54] patched: follow each pull request at its current head
+
+Fetch the diff of each pull request whenever the flake is evaluated,
+instead of pinned commits with the hashes of their patches, so that a
+rebuild picks up new pushes to a pull request the way it already picks
+up Emacs and emacs-overlay from master.  Like those, this needs
+--impure.
+
+Since the pins, NixOS/nixpkgs#550395 has moved the readiness signal of
+the uwsm session into the river and kwm modules and made kwm start kwim
+by its store path, and NixOS/nixpkgs#566470 has made the t3code server
+a systemd user service.  Set the environment of t3code and the
+installation of its themes on that user service, which runs as yiyu.
+---
+ patched.nix                     | 88 ++++++++++++++-------------------
+ systems/nixos/commons.nix       |  4 +-
+ systems/nixos/t3code-themes.nix |  2 +-
+ 3 files changed, 41 insertions(+), 53 deletions(-)
+
+diff --git a/patched.nix b/patched.nix
+index 0a9d2fa..2047743 100644
+--- a/patched.nix
++++ b/patched.nix
+@@ -1,59 +1,47 @@
++/*
++  This file applies open pull requests on top of flake inputs.  Each
++  pull request is fetched at its current head whenever the flake is
++  evaluated, which needs --impure, so that the systems follow new pushes
++  to it on the next rebuild.
++
++  TODO: remove each pull request once it is merged, and this file once
++  none are left.
++*/
+ { nixpkgs, ... }:
++let
++  pkgs = nixpkgs.legacyPackages.x86_64-linux;
++
++  # Apply the current diff of each pull request in `pullRequests` to `src`
++  applyPullRequests =
++    {
++      name,
++      src,
++      pullRequests,
++    }:
++    pkgs.applyPatches {
++      inherit name src;
++      patches = map (url: builtins.fetchurl "${url}.diff") pullRequests;
++    };
++in
+ rec {
+   /*
+-    Nixpkgs master with commits from open pull requests applied on
+-    top.  Each commit is pinned so that pushes to a pull request do
+-    not invalidate the hashes.  Evaluating a system from the
+-    patched tree imports from a derivation, so the patched source
+-    is built before evaluation.
++    This is Nixpkgs master with the pull requests below applied.
++    Evaluating a system from the patched tree imports from a derivation,
++    so the patched source is built before evaluation.
+ 
+-    TODO: remove the patches of each pull request once it is
+-    merged, and go back to `nixpkgs.lib.nixosSystem` once none are
++    TODO: go back to `nixpkgs.lib.nixosSystem` once no pull requests are
+     left.
+   */
+-  nixpkgs-patched =
+-    let
+-      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+-      fetchPrCommit =
+-        pr: rev: hash:
+-        pkgs.fetchpatch {
+-          url = "https://github.com/NixOS/nixpkgs/commit/${rev}.patch";
+-          inherit hash;
+-        };
+-    in
+-    pkgs.applyPatches {
+-      name = "nixpkgs-patched";
+-      src = nixpkgs;
+-      patches = [
+-        # https://github.com/NixOS/nixpkgs/pull/550395
+-        # nixos/river: init
+-        (fetchPrCommit 550395 "e0158f7c4876e3a5785a8f6f9582220c72a2d3ca"
+-          "sha256-u51R02kTwqGfBAn30xt//qpSlkAxIJ06/1etKsNNpv4="
+-        )
+-        # kwm: init at 0.3.0
+-        (fetchPrCommit 550395 "c08b9ab09a451370fecb4c9fb066524f5c302b34"
+-          "sha256-jGFJ/ukFauntI2RRosyA3JVFQvhj5ARErDlYtIBEk9U="
+-        )
+-        # nixos/kwm: init
+-        (fetchPrCommit 550395 "95213484d31f167321bcf01af375f77c57fa538b"
+-          "sha256-WC4SVSAivKi8SX4L6dFsq0n5BAgnJjuPnAQrLwsrB6g="
+-        )
+-        # kwim: init at 0.2.0
+-        (fetchPrCommit 550395 "a6846d48060dd112964e2ee55935692f8838bf5e"
+-          "sha256-sfZC7jThRQhnaBwBw/dw2EQXUzP3YwKDS6tzV2YVC44="
+-        )
+-
+-        # https://github.com/NixOS/nixpkgs/pull/566470
+-        # maintainers: add jakob1379
+-        (fetchPrCommit 566470 "094265f353ac97584592b65fdcade927cd628c4e"
+-          "sha256-Y+QRgmLs6ooXo0N0YGWhRVaHP5pqK6zf5bNMbi7k9Xg="
+-        )
+-        # nixos/t3code: init
+-        (fetchPrCommit 566470 "c73e1fccfdf1e52182d9693b645587e3f4c27310"
+-          "sha256-C8WLiZVYUaPYhH7bKRYriy0+FpT9MWYiCeAmDUKeSz0="
+-        )
+-      ];
+-    };
++  nixpkgs-patched = applyPullRequests {
++    name = "nixpkgs-patched";
++    src = nixpkgs;
++    pullRequests = [
++      # nixos/river, kwim, kwm, nixos/kwm: init
++      "https://github.com/NixOS/nixpkgs/pull/550395"
++      # nixos/t3code: init
++      "https://github.com/NixOS/nixpkgs/pull/566470"
++    ];
++  };
+ 
+   # Same as `nixpkgs.lib.nixosSystem`, but from the patched tree
+   nixosSystem-patched =
+diff --git a/systems/nixos/commons.nix b/systems/nixos/commons.nix
+index 0c3dfa3..2f7f2e3 100644
+--- a/systems/nixos/commons.nix
++++ b/systems/nixos/commons.nix
+@@ -185,12 +185,12 @@
+ 
+   # Passphrase-less SSH key for t3code, which fetches at boot before login and
+   # so must not prompt through gpg-agent while the GNOME keyring is locked
+-  systemd.services.t3code.environment.GIT_SSH_COMMAND =
++  systemd.user.services.t3code.environment.GIT_SSH_COMMAND =
+     "ssh -i /home/yiyu/.ssh/id_ed25519_t3code -o IdentitiesOnly=yes -o IdentityAgent=none";
+ 
+   # Unattended retry mode of Claude Code, in which t3code sessions wait out a
+   # usage limit until it resets instead of failing the turn
+-  systemd.services.t3code.environment = {
++  systemd.user.services.t3code.environment = {
+     CLAUDE_CODE_RETRY_WATCHDOG = "1";
+     # Cover the 5-hour window, but keep a weekly limit from stalling for days
+     CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS = toString (6 * 60 * 60 * 1000);
+diff --git a/systems/nixos/t3code-themes.nix b/systems/nixos/t3code-themes.nix
+index 7fbdaf0..42b73ae 100644
+--- a/systems/nixos/t3code-themes.nix
++++ b/systems/nixos/t3code-themes.nix
+@@ -32,6 +32,6 @@ let
+ in
+ {
+   config = lib.mkIf cfg.enable {
+-    systemd.services.t3code.serviceConfig.ExecStartPre = [ "${installThemes}" ];
++    systemd.user.services.t3code.serviceConfig.ExecStartPre = [ "${installThemes}" ];
+   };
+ }
+-- 
+2.56.1
+

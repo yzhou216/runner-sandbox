@@ -1,4 +1,4 @@
-From 80597cbbef92781fdd876afda7c1a6b30f6613be Mon Sep 17 00:00:00 2001
+From 35a8e9a8ae72a30fffcf7dcf8648c6b5653991e6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 02:40:28 -0800
 Subject: [PATCH 19/54] commons: move the t3code service into t3code.nix
@@ -15,7 +15,7 @@ import t3code.nix from commons.nix in its place.
  create mode 100644 systems/nixos/t3code.nix
 
 diff --git a/systems/nixos/commons.nix b/systems/nixos/commons.nix
-index a4516e2..e898848 100644
+index dc9d11f..e898848 100644
 --- a/systems/nixos/commons.nix
 +++ b/systems/nixos/commons.nix
 @@ -6,7 +6,7 @@
@@ -46,7 +46,7 @@ index a4516e2..e898848 100644
      mode = "0755";
    };
  
--  systemd.services.t3code.environment = {
+-  systemd.user.services.t3code.environment = {
 -    # Passphrase-less SSH key for t3code, which fetches at boot before login
 -    # and so must not prompt through gpg-agent while the GNOME keyring is locked
 -    GIT_SSH_COMMAND = "ssh -i /home/yiyu/.ssh/id_ed25519_t3code -o IdentitiesOnly=yes -o IdentityAgent=none";
@@ -63,7 +63,7 @@ index a4516e2..e898848 100644
        enable = true;
 diff --git a/systems/nixos/t3code.nix b/systems/nixos/t3code.nix
 new file mode 100644
-index 0000000..e0b4fad
+index 0000000..ce76fc2
 --- /dev/null
 +++ b/systems/nixos/t3code.nix
 @@ -0,0 +1,23 @@
@@ -78,7 +78,7 @@ index 0000000..e0b4fad
 +    openFirewall = true;
 +  };
 +
-+  systemd.services.t3code.environment = {
++  systemd.user.services.t3code.environment = {
 +    # Passphrase-less SSH key for t3code, which fetches at boot before login
 +    # and so must not prompt through gpg-agent while the GNOME keyring is locked
 +    GIT_SSH_COMMAND = "ssh -i /home/yiyu/.ssh/id_ed25519_t3code -o IdentitiesOnly=yes -o IdentityAgent=none";
