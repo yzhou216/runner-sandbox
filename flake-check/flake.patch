@@ -4,55 +4,53 @@ Changes to github.com/yzhou216/flake under test, as a diff against
 1dd2043, under the terms of that repository:
 
   2330fc2 flake: move the nixpkgs patching into patched.nix
-  9690b0b patched: list the commits of each pull request as data
-  060745e treewide: remove unused bindings
-  5fd123d flake: build galago and router with a shared mkNixos helper
-  f118089 flake: build iris and lexi with a shared mkDarwin helper
-  2903ebd openwrt: move the fritzbox 7412 configuration into machines/openwrt
-  6b5c776 iris: accept the module arguments of nix-darwin
-  028a3a6 shell: use stdenv.hostPlatform.isDarwin instead of stdenv.isDarwin
-  860ca92 darwin: take no module arguments in the state version
-  2fec04d flake: fetch nix-darwin and nix-homebrew from their current owners
-  b70d9ac lexi: explain why the nixbld group id is set
-  5896b3d scripts: switch to the iris configuration in darwin_setup.sh
-  9452c8e scripts: match only the sip status line in darwin_setup.sh
-  8d4e664 scripts: pass the password to sudo verbatim in darwin_setup.sh
-  8bf8e5a scripts: run darwin-rebuild as root in darwin_setup.sh
-  977569b systems: import the shared modules through one module
-  c431751 shell: enable tmux for nixos and darwin alike
-  128435b man: move the nixos-only dev documentation to nixos commons
-  510d529 commons: merge the definitions of the t3code environment
-  b73c04a commons: move the t3code service into t3code.nix
-  55d147b commons: move the emacs overlays into emacs.nix
-  e8a59bb commons: drop commented-out settings of the configuration.nix template
-  e4f5165 commons: drop settings that nixos sets by default
-  cefb8bc commons: drop the networkmanager settings, which nothing enables
-  5c980ce commons: move networking, openssh, and tailscale into network.nix
-  0a6f517 emacs: pin emacs-overlay as a flake input
-  fb344c1 emacs: pin emacs master as a flake input
-  4226058 flake: drop --impure from the build commands
-  417af64 tty: remove the unused profile
-  127bb08 router: correct the notes on testing in a VM
-  e5ef46b openwrt: explain the hash mismatches of the package feeds
-  78762bb flake: update openwrt-imagebuilder for fresh feed hashes
-  1b1b92f flake: add nixfmt-tree as the formatter
-  02cc254 flake: check the formatting of the nix files
-  0292a50 flake: check the darwin configurations
-  0f9dc26 workflows: run nix flake check on each push
-  35bbecf workflows: update the openwrt image builder before the check
-  8d5a091 workflows: build galago as locked on push, and with updated inputs daily
-  368b4c9 workflows: cancel a superseded galago build
-  8d6c156 workflows: time out the galago build before the job limit
-  e692da4 workflows: substitute from the caches of flake.nix in the galago build
-  75c7443 workflows: install upstream nix in the galago build
-  408c59b workflows: pin the actions of the galago build to commits
-  b111222 darwin: drop nix-init, which dev.nix installs
-  662568c darwin: drop the no_quarantine cask argument
-  7545189 disko: move the bcachefs image builder workaround into the layout
-  aaa6e9b t3code: export the themes with the modus themes of emacs 31
+  ad1abda patched: list the commits of each pull request as data
+  40828b7 treewide: remove unused bindings
+  16a9335 flake: build galago and router with a shared mkNixos helper
+  b8a0d43 flake: build iris and lexi with a shared mkDarwin helper
+  2e3c983 openwrt: move the fritzbox 7412 configuration into machines/openwrt
+  575a738 iris: accept the module arguments of nix-darwin
+  3f665de shell: use stdenv.hostPlatform.isDarwin instead of stdenv.isDarwin
+  d78c84d flake: fetch nix-darwin and nix-homebrew from their current owners
+  5833fb0 lexi: explain why the nixbld group id is set
+  0838720 scripts: switch to the iris configuration in darwin_setup.sh
+  2fa0127 scripts: match only the sip status line in darwin_setup.sh
+  c697c90 scripts: pass the password to sudo verbatim in darwin_setup.sh
+  e605756 scripts: run darwin-rebuild as root in darwin_setup.sh
+  ea97c25 systems: import the shared modules through one module
+  5e0dc19 shell: enable tmux for nixos and darwin alike
+  4ee677a man: move the nixos-only dev documentation to nixos commons
+  545cc56 commons: merge the definitions of the t3code environment
+  80597cb commons: move the t3code service into t3code.nix
+  55c4ac7 commons: move the emacs overlays into emacs.nix
+  1301478 commons: drop commented-out settings of the configuration.nix template
+  48463aa commons: drop settings that nixos sets by default
+  821dd62 commons: drop the networkmanager settings, which nothing enables
+  c111eac commons: move networking, openssh, and tailscale into network.nix
+  09b260f emacs: pin emacs-overlay as a flake input
+  a46ae5d emacs: pin emacs master as a flake input
+  0ddfb4b flake: drop --impure from the build commands
+  905b3b7 tty: remove the unused profile
+  ebdca63 router: correct the notes on testing in a VM
+  a53635a openwrt: explain the hash mismatches of the package feeds
+  7851801 flake: add nixfmt-tree as the formatter
+  7e41428 flake: check the formatting of the nix files
+  2062209 flake: check the darwin configurations
+  0e1cd31 workflows: run nix flake check on each push
+  18c5780 workflows: update the openwrt image builder before the check
+  eb35804 workflows: build galago as locked on push, and with updated inputs daily
+  c64473c workflows: cancel a superseded galago build
+  ca86634 workflows: time out the galago build before the job limit
+  0f939bd workflows: substitute from the caches of flake.nix in the galago build
+  3f23489 workflows: install upstream nix in the galago build
+  7f34ba8 workflows: pin the actions of the galago build to commits
+  4c2ece9 darwin: drop nix-init, which dev.nix installs
+  89ff804 darwin: drop the no_quarantine cask argument
+  5390aac disko: move the bcachefs image builder workaround into the layout
+  972d323 t3code: export the themes with the modus themes of emacs 31
 
 diff --git a/.github/workflows/build-galago.yml b/.github/workflows/build-galago.yml
-index 7930cc5..5610ef2 100644
+index 7930cc5..745b6f5 100644
 --- a/.github/workflows/build-galago.yml
 +++ b/.github/workflows/build-galago.yml
 @@ -1,34 +1,84 @@
@@ -133,7 +131,7 @@ index 7930cc5..5610ef2 100644
 -      # Same target as `nixos-rebuild switch --flake . --impure`;
 -      # `--impure` is needed because the Emacs overlay uses a bare
 -      # `builtins.fetchTarball`.
-+      # Same target as `nixos-rebuild switch --flake .`;
++      # Same target as `nixos-rebuild switch --flake .`.
        # `--keep-going` builds the rest if one package fails, and
        # cachix's daemon pushes each successful path as it builds.
 +      # The step times out before the job does, which leaves cachix
@@ -248,7 +246,7 @@ index 97549d2..5b1f3c9 100644
      disk.disk1 = {
        device = lib.mkDefault "/dev/nvme0n1";
 diff --git a/flake.lock b/flake.lock
-index b3f4d32..3f58fe2 100644
+index b3f4d32..a15496d 100644
 --- a/flake.lock
 +++ b/flake.lock
 @@ -47,13 +47,13 @@
@@ -267,7 +265,7 @@ index b3f4d32..3f58fe2 100644
          "repo": "nix-darwin",
          "type": "github"
        }
-@@ -79,6 +79,44 @@
+@@ -79,6 +79,46 @@
          "type": "github"
        }
      },
@@ -276,7 +274,9 @@ index b3f4d32..3f58fe2 100644
 +        "nixpkgs": [
 +          "nixpkgs"
 +        ],
-+        "nixpkgs-stable": "nixpkgs-stable"
++        "nixpkgs-stable": [
++          "nixpkgs"
++        ]
 +      },
 +      "locked": {
 +        "lastModified": 1795850262,
@@ -312,7 +312,7 @@ index b3f4d32..3f58fe2 100644
      "flake-compat": {
        "flake": false,
        "locked": {
-@@ -248,13 +286,13 @@
+@@ -248,13 +288,13 @@
        "locked": {
          "lastModified": 1795755327,
          "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
@@ -328,45 +328,7 @@ index b3f4d32..3f58fe2 100644
          "repo": "nix-homebrew",
          "type": "github"
        }
-@@ -305,6 +343,22 @@
-         "type": "github"
-       }
-     },
-+    "nixpkgs-stable": {
-+      "locked": {
-+        "lastModified": 1795502373,
-+        "narHash": "sha256-CiSQ3/bsP5gXG2SQzOgwhqwl9MkBRhQQqJd3YmpaYL4=",
-+        "owner": "NixOS",
-+        "repo": "nixpkgs",
-+        "rev": "5b31ff946309736077f0c4ee23bb85d0a0a1c181",
-+        "type": "github"
-+      },
-+      "original": {
-+        "owner": "NixOS",
-+        "ref": "nixos-26.05",
-+        "repo": "nixpkgs",
-+        "type": "github"
-+      }
-+    },
-     "nixpkgs_2": {
-       "locked": {
-         "lastModified": 1761236834,
-@@ -392,11 +446,11 @@
-         "systems": "systems_3"
-       },
-       "locked": {
--        "lastModified": 1795717388,
--        "narHash": "sha256-34lUY49gZBkt12Z0rHXojjtCVOT4qU7lUCBXY8gLeUk=",
-+        "lastModified": 1795802588,
-+        "narHash": "sha256-uH0RyyISSH6sfmB5+z3slSUgr0drEjjyFBX1H0seOT8=",
-         "owner": "astro",
-         "repo": "nix-openwrt-imagebuilder",
--        "rev": "38bd2b4115b107d44efb34e57333e803a446514b",
-+        "rev": "8cae777c4a3bfd9333c524b2c12223b931635f3b",
-         "type": "github"
-       },
-       "original": {
-@@ -409,6 +463,8 @@
+@@ -409,6 +449,8 @@
        "inputs": {
          "darwin": "darwin",
          "disko": "disko",
@@ -376,37 +338,37 @@ index b3f4d32..3f58fe2 100644
          "homebrew-cask": "homebrew-cask",
          "homebrew-core": "homebrew-core",
 diff --git a/flake.nix b/flake.nix
-index e74cecb..e315dba 100644
+index e74cecb..4099695 100644
 --- a/flake.nix
 +++ b/flake.nix
-@@ -29,12 +29,23 @@
+@@ -29,12 +29,24 @@
  
      openwrt-imagebuilder.url = "github:astro/nix-openwrt-imagebuilder";
  
--    darwin = {
--      url = "github:lnl7/nix-darwin";
 +    emacs-overlay = {
 +      url = "github:nix-community/emacs-overlay";
-       inputs.nixpkgs.follows = "nixpkgs";
-     };
- 
--    nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
++      inputs.nixpkgs.follows = "nixpkgs";
++      inputs.nixpkgs-stable.follows = "nixpkgs";
++    };
++
 +    # Emacs master, built as emacs-git by systems/nixos/emacs.nix
 +    emacs-src = {
 +      url = "github:emacsmirror/emacs?ref=master";
 +      flake = false;
 +    };
 +
-+    darwin = {
+     darwin = {
+-      url = "github:lnl7/nix-darwin";
 +      url = "github:nix-darwin/nix-darwin";
-+      inputs.nixpkgs.follows = "nixpkgs";
-+    };
-+
+       inputs.nixpkgs.follows = "nixpkgs";
+     };
+ 
+-    nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
 +    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
  
      homebrew-core = {
        url = "github:homebrew/homebrew-core";
-@@ -64,120 +75,90 @@
+@@ -64,120 +76,90 @@
        openwrt-imagebuilder,
        darwin,
        nix-homebrew,
@@ -429,9 +391,9 @@ index e74cecb..e315dba 100644
 -        TODO: remove the patches of each pull request once it is
 -        merged, and go back to `nixpkgs.lib.nixosSystem` once none are
 -        left.
-+        NixOS system of the machine in machines/nixos/<name>.nix, with
-+        the hardware report that nixos-facter wrote for it in
-+        machines/nixos/facter/<name>.json.
++        Build the NixOS system of the machine in
++        machines/nixos/<name>.nix, with the hardware report that
++        nixos-facter wrote for it in machines/nixos/facter/<name>.json.
        */
 -      nixpkgs-patched =
 -        let
@@ -499,9 +461,9 @@ index e74cecb..e315dba 100644
 -          }
 -        );
 +      /*
-+        Darwin system of the machine in machines/darwin/<name>.nix, with
-+        Homebrew and its taps managed by nix-homebrew for the primary
-+        user that the machine sets.
++        Build the Darwin system of the machine in
++        machines/darwin/<name>.nix, with Homebrew and its taps managed
++        by nix-homebrew for the primary user that the machine sets.
 +      */
 +      mkDarwin =
 +        name:
@@ -595,7 +557,7 @@ index e74cecb..e315dba 100644
  
          # nix build .#nixosConfigurations.bcachefs-iso.config.system.build.isoImage
          bcachefs-iso = nixpkgs.lib.nixosSystem {
-@@ -197,81 +178,55 @@
+@@ -197,81 +179,55 @@
        packages.x86_64-linux.openwrt =
          let
            pkgs = nixpkgs.legacyPackages.x86_64-linux;
@@ -746,17 +708,6 @@ index 872bbaf..f70c18c 100644
  
    imports = [
      ./state-version.nix
-diff --git a/machines/darwin/state-version.nix b/machines/darwin/state-version.nix
-index 46339ec..44b37a7 100644
---- a/machines/darwin/state-version.nix
-+++ b/machines/darwin/state-version.nix
-@@ -1,5 +1,4 @@
--{ ... }:
--{
-+_: {
-   /*
-      This value determines the nix-darwin release from which the
-      default settings for stateful data, like file locations and
 diff --git a/machines/nixos/router.nix b/machines/nixos/router.nix
 index 2d03f38..6f13f94 100644
 --- a/machines/nixos/router.nix
@@ -832,13 +783,13 @@ index 0000000..9b02460
 +}
 diff --git a/patched.nix b/patched.nix
 new file mode 100644
-index 0000000..9277533
+index 0000000..d12cf65
 --- /dev/null
 +++ b/patched.nix
 @@ -0,0 +1,114 @@
 +/*
-+  Flake inputs with commits from open pull requests applied on top.
-+  Each commit is pinned so that pushes to a pull request do not
++  This file applies commits from open pull requests on top of flake
++  inputs.  Each commit is pinned so that pushes to a pull request do not
 +  invalidate the hashes.
 +
 +  TODO: remove each pull request once it is merged, and this file once
@@ -880,8 +831,8 @@ index 0000000..9277533
 +in
 +rec {
 +  /*
-+    Nixpkgs master with the commits below applied.  Evaluating a
-+    system from the patched tree imports from a derivation, so the
++    This is Nixpkgs master with the commits below applied.  Evaluating
++    a system from the patched tree imports from a derivation, so the
 +    patched source is built before evaluation.
 +
 +    TODO: go back to `nixpkgs.lib.nixosSystem` once no pull requests
@@ -951,7 +902,7 @@ index 0000000..9277533
 +    );
 +}
 diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
-index 4647980..a24c33d 100755
+index 4647980..1cbc48f 100755
 --- a/scripts/darwin_setup.sh
 +++ b/scripts/darwin_setup.sh
 @@ -5,27 +5,28 @@ echo "STOP! Did you grant Full Disk Access for Terminal in System Settings?
@@ -959,7 +910,7 @@ index 4647980..a24c33d 100755
  
  echo -n Password: 
 -read -s password
-+read -rs password
++IFS= read -rs password
  echo
  
  # Change login shell to bash for iris
@@ -971,8 +922,9 @@ index 4647980..a24c33d 100755
    echo 'Disable SIP before executing! Aborting...'
    printf "\nBoot in to recovery and run\
  	  \n$ csrutil enable --without fs --without debug --without nvram\n\n"
-   read -p "Press return to poweroff"
+-  read -p "Press return to poweroff"
 -  echo $password | sudo -S shutdown -h now
++  read -rp "Press return to poweroff"
 +  printf '%s\n' "$password" | sudo -S shutdown -h now
  fi
  
