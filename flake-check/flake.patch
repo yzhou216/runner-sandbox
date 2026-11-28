@@ -1,0 +1,20 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+Changes to github.com/yzhou216/flake under test, as a diff against
+1dd2043, under the terms of that repository:
+
+  18a5198 graphic: stop the polkit agent with the graphical session
+
+diff --git a/systems/nixos/graphic.nix b/systems/nixos/graphic.nix
+index 06ca303..44531c1 100644
+--- a/systems/nixos/graphic.nix
++++ b/systems/nixos/graphic.nix
+@@ -85,7 +85,7 @@
+   systemd.user.services.polkit-gnome-authentication-agent-1 = {
+     description = "polkit-gnome-authentication-agent-1";
+     wantedBy = [ "graphical-session.target" ];
+-    wants = [ "graphical-session.target" ];
++    partOf = [ "graphical-session.target" ];
+     after = [ "graphical-session.target" ];
+     serviceConfig = {
+       Type = "simple";
