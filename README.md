@@ -4,61 +4,22 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# flake-check: derivations of the flake before and after a change
+# flake-check: pop the output directory argument of the t3code theme export
 
-A harness for refactoring [yzhou216/flake](https://github.com/yzhou216/flake)
-without building it.  `.github/workflows/flake-check.yml` clones the flake
-from <https://gitlab.com/yiyuz/flake.git> at the commit in
-`flake-check/base`, applies `flake-check/flake.patch` to a second copy, and
-evaluates every attribute in `flake-check/targets` in both, at the same time
-so that the impure fetches of the flake resolve alike.  The results list, for
-each target, whether its derivation is the same, changed, or fails to
-evaluate, then the evaluation warnings and errors that only one side prints,
-the nixfmt, deadnix, and statix findings, and `nix-diff` of each changed
-derivation.
+This branch tests one fix on top of the integrated refactor series
+(`refactor/integration`, ending at 972d323), which `flake-check/base.patch`
+applies to both trees.  `flake-check/flake.patch` holds only the fix:
 
-- The Darwin configurations are evaluated on `macos-latest`, the rest on
-  `ubuntu-latest`.
-- A commit message with `[no-darwin]` skips the macOS job, one with `[pure]`
-  evaluates the candidate without `--impure`, and one with `[build]` builds
-  what `flake-check/build` lists, after `nothing-but-nix` frees disk space.
-- `flake-check/base.patch`, if present, goes into both trees before the
-  comparison, for testing on top of changes that are not in the
-  repository yet.
-- If the patch adds flake inputs, the job runs `nix flake lock` on the
-  candidate and saves the new `flake.lock` as `flake.lock.new` in its
-  artifact.
+- 0901cfa `t3code: consume the output directory argument of the theme export`
 
-## Use
+`systems/nixos/t3code-themes.el` read the output directory with
+`(car command-line-args-left)` and left it on the command line, so after
+the script had loaded, Emacs visited `$out` as a file and opened a dired
+buffer on it during the build of `t3code-modus-themes`.  The fix uses
+`(pop command-line-args-left)`.
 
-Branch off this branch, commit changes in a clone of the flake on top of the
-base commit, and from a clone of this repository run:
-
-```sh
-flake-check/submit.sh <flake clone> "flake-check: <what the run tests>"
-flake-check/wait.sh <run id>    # again until it prints the results
-```
-
-To check every commit of a series on its own, run
-`flake-check/submit-series.sh <flake clone> "<message>"` instead: it writes
-one patch per commit to `flake-check/series`, and
-`.github/workflows/flake-series.yml` evaluates each commit against the
-commits before it, one job per commit, on macOS too for commits that touch
-what the Darwin configurations read; `wait.sh` then prints a table of what
-each commit changes.
-
-`submit.sh` writes the diff of the clone against the base to
-`flake-check/flake.patch`, commits and pushes it, and prints the run ID;
-`wait.sh` waits up to eight minutes per call, then prints `results.md` of
-each job and extracts the artifacts.
-
-## Baseline
-
-The flake's master at 1dd2043, with no patch:
+## Runs
 
 | Run | Outcome |
 | --- | --- |
-| 46133564425 | All GNU/Linux targets evaluate, in 4 minutes, except `packages.x86_64-linux.openwrt`, which stops at a hash mismatch in the package index of the OpenWrt image builder; on macOS, in 3 minutes, `darwinConfigurations.lexi` evaluates and `darwinConfigurations.iris` fails.  nixfmt finds `flake.nix` unformatted; deadnix prints 14 lines and statix 36 |
-| 46134021458 | Same, after the macOS job became optional |
-| 46134384028 | `[pure]` check of the base itself |
-| 46164547092 | Series mode on three commits pinning Emacs and emacs-overlay: every commit leaves every derivation the same on GNU/Linux and macOS |
+| 46191877948 | `[no-darwin]`, since the module is NixOS only.  `nixosConfigurations.galago` and `nixosConfigurations.router` toplevel change; every other target stays the same, and `packages.x86_64-linux.openwrt` fails in both trees, as on the base.  nix-diff shows, for both systems, only the input source `t3code-themes.el` of `t3code-modus-themes` differing in `(car` versus `(pop`, propagated through `t3code-install-themes`, `unit-t3code.service`, `system-units`, `etc`, and `activate`.  nixfmt and deadnix report nothing; statix prints 21 lines in both trees |
