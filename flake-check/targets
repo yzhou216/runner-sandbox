@@ -13,3 +13,9 @@ packages.x86_64-linux.bcachefs-iso
 packages.x86_64-linux.openwrt
 darwinConfigurations.iris.system
 darwinConfigurations.lexi.system
+nixosConfigurations.router.config.disko.imageBuilder.kernelPackages.kernel.modules
+nixosConfigurations.galago.config.disko.imageBuilder.kernelPackages.kernel.modules
+nixosConfigurations.router.config.system.build.diskoImages
+nixosConfigurations.galago.config.system.build.diskoImages
+nixosConfigurations.router.config.system.build.vmWithDisko
+nixosConfigurations.galago.config.system.build.vmWithDisko
