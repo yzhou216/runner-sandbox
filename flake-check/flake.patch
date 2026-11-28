@@ -4,13 +4,14 @@ Changes to github.com/yzhou216/flake under test, as a diff against
 1dd2043, under the terms of that repository:
 
   e935ec3 disko: let machines override the kernel of the image builder
-  64b2212 disko: explain why the image builder boots the default kernel
+  483ff37 disko: explain why the image builder boots the default kernel
+  7f0ac22 disko: merge the bcachefs module with aggregateModules
 
 diff --git a/disko/bcachefs-image-builder.nix b/disko/bcachefs-image-builder.nix
-index 42fdad1..2ce1605 100644
+index 42fdad1..cdbdcc0 100644
 --- a/disko/bcachefs-image-builder.nix
 +++ b/disko/bcachefs-image-builder.nix
-@@ -6,25 +6,33 @@
+@@ -6,25 +6,24 @@
      (pkgs.linuxPackages.bcachefs).  Merge it into the kernel module
      tree and regenerate modules.dep so the builder's initrd can find
      it.
@@ -29,29 +30,20 @@ index 42fdad1..2ce1605 100644
 -          paths = with pkgs.linuxPackages; [
 -            kernel.modules
 -            bcachefs
--          ];
 +    kernelPackages = lib.mkDefault (
 +      pkgs.linuxPackages
 +      // {
 +        kernel = pkgs.linuxPackages.kernel // {
-+          modules = pkgs.buildEnv {
-+            name = "kernel-modules-with-bcachefs";
-+            paths = with pkgs.linuxPackages; [
-+              kernel.modules
-+              bcachefs
-+            ];
- 
++          modules = pkgs.aggregateModules [
++            pkgs.linuxPackages.kernel.modules
++            pkgs.linuxPackages.bcachefs
+           ];
+-
 -          postBuild = ''
 -            version=$(cd $out/lib/modules && ls -d *)
 -            ${lib.getExe' pkgs.kmod "depmod"} \
 -              --basedir "$out" --all "$version"
 -          '';
-+            postBuild = ''
-+              version=$(cd $out/lib/modules && ls -d *)
-+              ${lib.getExe' pkgs.kmod "depmod"} \
-+                --basedir "$out" --all "$version"
-+            '';
-+          };
          };
 -      };
 -    };
