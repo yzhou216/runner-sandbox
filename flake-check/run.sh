@@ -26,6 +26,13 @@ git config --global advice.detachedHead false
 git clone --quiet "$url" "$work/base"
 git -C "$work/base" checkout --quiet -b flake-check "$base"
 
+# flake-check/base.patch, if present, goes into both trees first, for
+# changes that are not in the repository yet
+if [ -s "$here/base.patch" ] && grep -q '^diff --git ' "$here/base.patch"; then
+  git -C "$work/base" apply --index --whitespace=nowarn "$here/base.patch"
+  git -C "$work/base" commit --quiet -m "flake-check: base.patch"
+fi
+
 # SERIES_INDEX=k compares commit k of flake-check/series with the commits
 # before it, which both trees get
 patch_file=$here/flake.patch
@@ -84,7 +91,8 @@ evaluate() { # tree
   mkdir -p "$out/$tree"
   for t in "${targets[@]}"; do
     f="$out/$tree/$t"
-    if nix eval "${impure[@]}" --raw "$work/$tree#$t.drvPath" >"$f.drv" 2>"$f.err"; then
+    # Guarded, since the Bash 3.2 of macOS rejects an empty array under set -u
+    if nix eval ${impure[@]+"${impure[@]}"} --raw "$work/$tree#$t.drvPath" >"$f.drv" 2>"$f.err"; then
       :
     else
       echo ERROR >"$f.drv"

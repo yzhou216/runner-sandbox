@@ -22,6 +22,9 @@ derivation.
 - A commit message with `[no-darwin]` skips the macOS job, one with `[pure]`
   evaluates the candidate without `--impure`, and one with `[build]` builds
   what `flake-check/build` lists, after `nothing-but-nix` frees disk space.
+- `flake-check/base.patch`, if present, goes into both trees before the
+  comparison, for testing on top of changes that are not in the
+  repository yet.
 - If the patch adds flake inputs, the job runs `nix flake lock` on the
   candidate and saves the new `flake.lock` as `flake.lock.new` in its
   artifact.

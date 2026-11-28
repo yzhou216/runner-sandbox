@@ -18,6 +18,10 @@ git config --global user.name flake-check
 git config --global user.email flake-check@localhost
 git clone --quiet "$url" "$work/cand"
 git -C "$work/cand" checkout --quiet "$base"
+if [ -s "$here/base.patch" ] && grep -q '^diff --git ' "$here/base.patch"; then
+  git -C "$work/cand" apply --index --whitespace=nowarn "$here/base.patch"
+  git -C "$work/cand" commit --quiet -m "flake-check: base.patch"
+fi
 if [ -s "$here/flake.patch" ] && grep -q '^diff --git ' "$here/flake.patch"; then
   git -C "$work/cand" apply --index --whitespace=nowarn "$here/flake.patch"
   git -C "$work/cand" commit --quiet -m candidate
