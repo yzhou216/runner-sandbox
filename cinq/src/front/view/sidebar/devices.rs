@@ -28,7 +28,7 @@ pub(super) fn missing(app: &App) -> bool {
 }
 
 pub(super) fn view(app: &App) -> Element<'_, Message> {
-    let options = choices(&app.audio_devices, "System default");
+    let options = choices(app.devices.listed(), "System default");
     let chosen = app.config.sound.device.as_deref();
     let selected = options
         .iter()

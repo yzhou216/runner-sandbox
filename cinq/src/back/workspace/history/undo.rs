@@ -12,13 +12,21 @@ impl Workspace {
     /// Returns the change that undo takes back next.  Show mode, which
     /// locks the cues, leaves only moves of standby to undo.
     pub fn undoable(&self) -> Option<&Change> {
-        self.history.undo.last().filter(|last| self.allows(last))
+        self.history
+            .undo
+            .last()
+            .map(|entry| &entry.change)
+            .filter(|last| self.allows(last))
     }
 
     /// Returns the change that redo makes again next, which show mode
     /// limits as it does undo
     pub fn redoable(&self) -> Option<&Change> {
-        self.history.redo.last().filter(|last| self.allows(last))
+        self.history
+            .redo
+            .last()
+            .map(|entry| &entry.change)
+            .filter(|last| self.allows(last))
     }
 
     /// Returns the way the latest change to the show went, with the change
