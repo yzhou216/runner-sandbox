@@ -629,12 +629,11 @@ diff --git a/systems/darwin/default.nix b/modules/darwin/defaults.nix
 similarity index 63%
 rename from systems/darwin/default.nix
 rename to modules/darwin/defaults.nix
-index ce65330..de5c1b9 100644
+index ce65330..f3bd3a5 100644
 --- a/systems/darwin/default.nix
 +++ b/modules/darwin/defaults.nix
-@@ -1,81 +1,5 @@
+@@ -1,81 +1,4 @@
 -# Darwin preferences and config items
-+{ ... }:
  {
 -  pkgs,
 -  ...
@@ -715,7 +714,7 @@ index ce65330..de5c1b9 100644
    system = {
      startup.chime = false;
  
-@@ -158,22 +82,4 @@
+@@ -158,22 +81,4 @@
        CustomUserPreferences.NSGlobalDomain."com.apple.mouse.linear" = true;
      };
    };
@@ -788,11 +787,10 @@ index 0000000..4c2d0f6
 +}
 diff --git a/modules/darwin/homebrew.nix b/modules/darwin/homebrew.nix
 new file mode 100644
-index 0000000..ce3bdac
+index 0000000..ec3fa5d
 --- /dev/null
 +++ b/modules/darwin/homebrew.nix
-@@ -0,0 +1,21 @@
-+{ ... }:
+@@ -0,0 +1,20 @@
 +{
 +  environment.systemPath = [ "/opt/homebrew/bin" ];
 +
@@ -815,11 +813,10 @@ index 0000000..ce3bdac
 +}
 diff --git a/modules/darwin/network.nix b/modules/darwin/network.nix
 new file mode 100644
-index 0000000..2cd96b3
+index 0000000..d886410
 --- /dev/null
 +++ b/modules/darwin/network.nix
-@@ -0,0 +1,4 @@
-+{ ... }:
+@@ -0,0 +1,3 @@
 +{
 +  services.tailscale.enable = true;
 +}
@@ -1113,11 +1110,10 @@ index 0000000..633b027
 +}
 diff --git a/modules/nixos/tty/editors.nix b/modules/nixos/tty/editors.nix
 new file mode 100644
-index 0000000..7c1c6f2
+index 0000000..e88795e
 --- /dev/null
 +++ b/modules/nixos/tty/editors.nix
-@@ -0,0 +1,26 @@
-+{ ... }:
+@@ -0,0 +1,25 @@
 +{
 +  programs.neovim.enable = true;
 +
@@ -1149,11 +1145,10 @@ rename from systems/nixos/emacs-refill-newline.patch
 rename to modules/nixos/tty/emacs-refill-newline.patch
 diff --git a/modules/nixos/tty/gnupg.nix b/modules/nixos/tty/gnupg.nix
 new file mode 100644
-index 0000000..f35676f
+index 0000000..4ab1f2d
 --- /dev/null
 +++ b/modules/nixos/tty/gnupg.nix
-@@ -0,0 +1,8 @@
-+{ ... }:
+@@ -0,0 +1,7 @@
 +{
 +  # GNU Privacy Guard
 +  programs.gnupg.agent = {
@@ -1163,11 +1158,10 @@ index 0000000..f35676f
 +}
 diff --git a/modules/nixos/tty/guix.nix b/modules/nixos/tty/guix.nix
 new file mode 100644
-index 0000000..903b756
+index 0000000..5b8a372
 --- /dev/null
 +++ b/modules/nixos/tty/guix.nix
-@@ -0,0 +1,7 @@
-+{ ... }:
+@@ -0,0 +1,6 @@
 +{
 +  services.guix = {
 +    enable = true;
@@ -1202,11 +1196,10 @@ index 0000000..f8ebe32
 +}
 diff --git a/modules/nixos/tty/network.nix b/modules/nixos/tty/network.nix
 new file mode 100644
-index 0000000..56f61f1
+index 0000000..2cce018
 --- /dev/null
 +++ b/modules/nixos/tty/network.nix
-@@ -0,0 +1,32 @@
-+{ ... }:
+@@ -0,0 +1,31 @@
 +{
 +  networking = {
 +    # Wi-Fi through iwd on its own, with dhcpcd for the addresses
@@ -1240,11 +1233,10 @@ index 0000000..56f61f1
 +}
 diff --git a/modules/nixos/tty/nix.nix b/modules/nixos/tty/nix.nix
 new file mode 100644
-index 0000000..7dc1395
+index 0000000..4b283d8
 --- /dev/null
 +++ b/modules/nixos/tty/nix.nix
-@@ -0,0 +1,15 @@
-+{ ... }:
+@@ -0,0 +1,14 @@
 +{
 +  programs = {
 +    nh = {
@@ -1261,11 +1253,10 @@ index 0000000..7dc1395
 +}
 diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
 new file mode 100644
-index 0000000..5b5a523
+index 0000000..986a6ed
 --- /dev/null
 +++ b/modules/nixos/tty/peripherals.nix
-@@ -0,0 +1,33 @@
-+{ ... }:
+@@ -0,0 +1,32 @@
 +{
 +  services = {
 +    pipewire.alsa = {
@@ -1300,11 +1291,10 @@ index 0000000..5b5a523
 +}
 diff --git a/modules/nixos/tty/podman.nix b/modules/nixos/tty/podman.nix
 new file mode 100644
-index 0000000..860b180
+index 0000000..27a3415
 --- /dev/null
 +++ b/modules/nixos/tty/podman.nix
-@@ -0,0 +1,7 @@
-+{ ... }:
+@@ -0,0 +1,6 @@
 +{
 +  virtualisation.podman = {
 +    enable = true;
@@ -1313,11 +1303,10 @@ index 0000000..860b180
 +}
 diff --git a/modules/nixos/tty/rqbit.nix b/modules/nixos/tty/rqbit.nix
 new file mode 100644
-index 0000000..f1e3b61
+index 0000000..22ef868
 --- /dev/null
 +++ b/modules/nixos/tty/rqbit.nix
-@@ -0,0 +1,17 @@
-+{ ... }:
+@@ -0,0 +1,16 @@
 +{
 +  # BitTorrent daemon with an HTTP API and web UI on localhost:3030
 +  services.rqbit = {
@@ -1336,11 +1325,10 @@ index 0000000..f1e3b61
 +}
 diff --git a/modules/nixos/tty/snapshots.nix b/modules/nixos/tty/snapshots.nix
 new file mode 100644
-index 0000000..115047e
+index 0000000..85b71af
 --- /dev/null
 +++ b/modules/nixos/tty/snapshots.nix
-@@ -0,0 +1,16 @@
-+{ ... }:
+@@ -0,0 +1,15 @@
 +{
 +  services.snapper.configs.home = {
 +    SUBVOLUME = "/home/yiyu";
@@ -1358,11 +1346,10 @@ index 0000000..115047e
 +}
 diff --git a/modules/nixos/tty/t3code/default.nix b/modules/nixos/tty/t3code/default.nix
 new file mode 100644
-index 0000000..765aa40
+index 0000000..0eb9c88
 --- /dev/null
 +++ b/modules/nixos/tty/t3code/default.nix
-@@ -0,0 +1,24 @@
-+{ ... }:
+@@ -0,0 +1,23 @@
 +{
 +  imports = [ ./themes.nix ];
 +
@@ -1460,11 +1447,10 @@ index 0000000..898c5ec
 +}
 diff --git a/modules/nixos/tty/users.nix b/modules/nixos/tty/users.nix
 new file mode 100644
-index 0000000..aa8ac54
+index 0000000..4b999b4
 --- /dev/null
 +++ b/modules/nixos/tty/users.nix
-@@ -0,0 +1,37 @@
-+{ ... }:
+@@ -0,0 +1,36 @@
 +{
 +  # User account
 +  users.users.yiyu = {
@@ -1503,11 +1489,10 @@ index 0000000..aa8ac54
 +}
 diff --git a/modules/nixos/tty/version-control.nix b/modules/nixos/tty/version-control.nix
 new file mode 100644
-index 0000000..a887b85
+index 0000000..d8ac829
 --- /dev/null
 +++ b/modules/nixos/tty/version-control.nix
-@@ -0,0 +1,7 @@
-+{ ... }:
+@@ -0,0 +1,6 @@
 +{
 +  programs.git = {
 +    enable = true;
@@ -1538,11 +1523,10 @@ index 0000000..682b93d
 +}
 diff --git a/modules/workstation/documentation.nix b/modules/workstation/documentation.nix
 new file mode 100644
-index 0000000..8d44549
+index 0000000..5bdb86e
 --- /dev/null
 +++ b/modules/workstation/documentation.nix
-@@ -0,0 +1,9 @@
-+{ ... }:
+@@ -0,0 +1,8 @@
 +{
 +  documentation = {
 +    enable = true;
@@ -1577,11 +1561,10 @@ index 297c450..042a467 100644
          PS1="\[\033]2;\h:\u:\w\007\]$PS1"
 diff --git a/modules/workstation/tmux.nix b/modules/workstation/tmux.nix
 new file mode 100644
-index 0000000..1f60615
+index 0000000..962d000
 --- /dev/null
 +++ b/modules/workstation/tmux.nix
-@@ -0,0 +1,4 @@
-+{ ... }:
+@@ -0,0 +1,3 @@
 +{
 +  programs.tmux.enable = true;
 +}
