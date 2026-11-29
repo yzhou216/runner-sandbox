@@ -10,6 +10,11 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
+- A show of thousands of cues no longer slows down as it grows.  The cue list,
+  the warnings, and the search found the target and the group of each cue by
+  looking through every cue, so that their time grew with the square of the
+  number of cues, and they now find them at once.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
