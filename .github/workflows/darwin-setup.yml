@@ -119,6 +119,7 @@ jobs:
           git -C candidate apply --index "$PWD/darwin-setup/flake.patch"
           git -C candidate -c user.name=test -c user.email=test@example.invalid \
             commit -q -m "candidate: ${FLAKE_BASE:0:7} with darwin-setup/flake.patch"
+          candidate=$(git -C candidate rev-parse HEAD)
           if [ "${{ matrix.gid-override }}" = true ]; then
             # TEST-ONLY OVERRIDE, not part of the candidate: the Nix
             # installer creates the nixbld group with GID 350, while
@@ -130,7 +131,20 @@ jobs:
             git -C candidate -c user.name=test -c user.email=test@example.invalid \
               commit -q -a -m "test-only: set the nixbld GID of iris to 350"
           fi
-          git -C candidate log --oneline -3
+          if [ "${{ matrix.expect }}" = success ]; then
+            # TEST-ONLY OVERRIDE, not part of the candidate: the Homebrew
+            # that nix-homebrew pins rejects the --no_quarantine that
+            # homebrew.caskArgs.no_quarantine passes to every cask, so
+            # brew bundle fails and stops the activation, as run
+            # 46211513137 shows.  Drop the setting to test the rest.
+            perl -ni -e 'print unless /^\s*caskArgs\.no_quarantine = true;$/' \
+              candidate/systems/darwin/default.nix
+            git -C candidate -c user.name=test -c user.email=test@example.invalid \
+              commit -q -a -m "test-only: drop homebrew.caskArgs.no_quarantine"
+          fi
+          git -C candidate log --oneline -4
+          # The test-only overrides
+          git -C candidate log -p --format='--- %h %s' "$candidate..HEAD"
           cat "candidate/machines/darwin/$SYSTEM.nix"
           sudo mkdir -p "/Users/$SYSTEM/.config"
           sudo cp -R candidate "/Users/$SYSTEM/.config/flake"
