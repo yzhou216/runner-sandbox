@@ -35,8 +35,8 @@ fn holding_file(keymap: Keymap, file: &str, keyboard: Keyboard) -> App {
         .build();
     App {
         keyboard,
-        selected: Some(CueId(1)),
         workspace: fresh(vec![cue]),
         ..opened_with(keymap, false, false)
     }
+    .navigating(|navigation| navigation.with_selected(Some(CueId(1))))
 }

@@ -84,7 +84,9 @@ impl App {
     /// Returns the rows of a half page once `count` is typed before the keys
     /// of `page`, the count of a whole page being no such setting
     fn scrolling(&self, page: Page, count: Option<usize>) -> Option<usize> {
-        count.filter(|_| page.is_half()).or(self.scroll)
+        count
+            .filter(|_| page.is_half())
+            .or(self.navigation.scroll())
     }
 }
 

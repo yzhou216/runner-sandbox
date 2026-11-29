@@ -13,7 +13,7 @@ use crate::front::{App, keymap::Action};
 /// Returns whether the cue list is in view with no field, search, page, or
 /// menu holding the keys
 fn in_cues(app: &App) -> bool {
-    !app.outputs_shown
+    !app.navigation.outputs_shown()
         && !app.keyboard.held.any
         && !app.help
         && !menu_open(app)

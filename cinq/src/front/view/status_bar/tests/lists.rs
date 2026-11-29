@@ -26,10 +26,8 @@ fn a_list_hints_undo_but_not_the_rename_of_the_cue_just_added() {
 
 #[test]
 fn a_list_hints_the_key_to_add_an_output_but_not_to_rename_one_nor_paste() {
-    let outputs = App {
-        outputs_shown: true,
-        ..held(Keymap::default(), false)
-    };
+    let outputs =
+        held(Keymap::default(), false).navigating(|navigation| navigation.with_outputs_shown(true));
     assert!(texts(&outputs).contains(&"o: add output".to_owned()));
     assert!(texts(&outputs).iter().all(|hint| !hint.contains("rename")));
     // Undo acts in a list, where paste does not

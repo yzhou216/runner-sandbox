@@ -47,7 +47,10 @@ impl App {
             // the keys that change rows act on outputs by their own code, or
             // on nothing, so that none of them reaches the cue list out of
             // sight
-            _ if self.outputs_shown && message.acts_on_rows() && !message.moves_through_rows() => {
+            _ if self.navigation.outputs_shown()
+                && message.acts_on_rows()
+                && !message.moves_through_rows() =>
+            {
                 self.in_outputs(message)
             }
             Family::Keys => self.keyed_by(message),

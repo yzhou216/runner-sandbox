@@ -132,7 +132,7 @@ fn list<'a>(app: &'a App, room: f32) -> Element<'a, Message> {
     let rows = if app.current().cues.is_empty() {
         empty(app)
     } else {
-        let selected = app.selected.and_then(|id| layout.row_of(id));
+        let selected = app.navigation.selected().and_then(|id| layout.row_of(id));
         let rows = table(false, layout.rows()).padding_y(0);
         marked_row(rows, fitting.len(), selected, SELECTED)
     };

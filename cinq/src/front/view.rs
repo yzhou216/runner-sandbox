@@ -95,7 +95,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
             responsive(move |size| {
                 let sidebar = sidebar::width(size.width);
                 row![
-                    container(if app.outputs_shown {
+                    container(if app.navigation.outputs_shown() {
                         outputs::view(app)
                     } else {
                         cue_table::view(app)

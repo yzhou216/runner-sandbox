@@ -75,7 +75,7 @@ impl App {
         let stopping = Stopping::of(&command, &self.workspace);
         let workspace = self.workspace.apply(command);
         let app = Self {
-            list: self.list.min(workspace.lists().len().saturating_sub(1)),
+            navigation: self.navigation.clamped(workspace.lists().len()),
             notices: Notices {
                 stopped: stopping.stopped(&self.notices.stopped, &workspace),
                 turns,
@@ -144,7 +144,7 @@ impl App {
                 .notices
                 .clipped
                 .clone()
-                .filter(|_| app.outputs_shown == shown.1);
+                .filter(|_| app.navigation.outputs_shown() == shown.1);
             let notices = app.notices.with_clipped(clipped);
             (Self { notices, ..app }, task.chain(reveal_current_list()))
         };

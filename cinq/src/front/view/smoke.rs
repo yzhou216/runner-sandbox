@@ -25,7 +25,7 @@ use crate::{
         Command, Cue, CueId, Fault, InstrumentId, Kind, OutputId, PatchEdit, Workspace, fresh,
         loaded, silent, sound,
     },
-    front::{App, Problems, Tab, update::Hints},
+    front::{App, Problems, Tab, app::Navigation, update::Hints},
 };
 
 /// Window sizes from the smallest that cinq meets to a 4K display
@@ -122,16 +122,13 @@ fn every_kind() -> App {
     .fold(fresh(cues), Workspace::apply);
     App {
         workspace,
-        selected: Some(CueId(1)),
+        navigation: Navigation::default().with_selected(Some(CueId(1))),
         ..App::default()
     }
 }
 
 fn selecting(app: App, id: u32) -> App {
-    App {
-        selected: Some(CueId(id)),
-        ..app
-    }
+    app.navigating(|navigation| navigation.with_selected(Some(CueId(id))))
 }
 
 fn applying(app: App, commands: impl IntoIterator<Item = Command>) -> App {
@@ -194,7 +191,7 @@ fn warned() -> App {
     .fold(fresh(cues), Workspace::apply);
     App {
         workspace,
-        selected: Some(CueId(1)),
+        navigation: Navigation::default().with_selected(Some(CueId(1))),
         problems: Problems {
             audio: vec![(OutputId(1), Fault::Missing("unplugged".to_owned()))],
             file: Some("could not read the show".to_owned()),
@@ -213,18 +210,18 @@ fn named(name: &str) -> App {
         .collect();
     App {
         workspace: fresh(cues),
-        selected: Some(CueId(1)),
+        navigation: Navigation::default().with_selected(Some(CueId(1))),
         ..App::default()
     }
 }
 
 /// Returns the states that every size is tried on
 fn states() -> Vec<App> {
-    let outputs = App {
-        outputs_shown: true,
-        output: Some(OutputId(1)),
-        ..every_kind()
-    };
+    let outputs = every_kind().navigating(|navigation| {
+        navigation
+            .with_outputs_shown(true)
+            .with_output(Some(OutputId(1)))
+    });
     vec![
         App::default(),
         every_kind(),
@@ -262,10 +259,7 @@ fn the_main_window_draws_every_state_at_every_size() {
 fn each_kind_of_cue_draws_selected_on_each_tab() {
     Kind::VARIANTS.iter().zip(1..).for_each(|(kind, id)| {
         Tab::VARIANTS.iter().for_each(|&tab| {
-            let app = App {
-                tab,
-                ..selecting(every_kind(), id)
-            };
+            let app = selecting(every_kind(), id).navigating(|navigation| navigation.with_tab(tab));
             let texts = main_window(&app, USUAL);
             assert!(
                 tab != Tab::Basics || holds(&texts, &format!("{kind} cue")),
@@ -279,10 +273,7 @@ fn each_kind_of_cue_draws_selected_on_each_tab() {
 fn each_warning_draws_selected_on_each_tab() {
     (1..=6).for_each(|id| {
         Tab::VARIANTS.iter().for_each(|&tab| {
-            let app = App {
-                tab,
-                ..selecting(warned(), id)
-            };
+            let app = selecting(warned(), id).navigating(|navigation| navigation.with_tab(tab));
             main_window(&app, USUAL);
         });
     });
@@ -294,10 +285,7 @@ fn show_mode_draws_each_kind_selected_on_each_tab() {
     (1..=Kind::VARIANTS.len() as u32).for_each(|id| {
         Tab::VARIANTS.iter().for_each(|&tab| {
             main_window(
-                &App {
-                    tab,
-                    ..selecting(locked(), id)
-                },
+                &selecting(locked(), id).navigating(|navigation| navigation.with_tab(tab)),
                 USUAL,
             );
         });
@@ -317,11 +305,11 @@ fn a_search_shows_its_text_with_and_without_matches() {
 #[test]
 fn the_outputs_draw_each_selected_at_every_size() {
     [OutputId(1), OutputId(2)].iter().for_each(|&output| {
-        let app = App {
-            outputs_shown: true,
-            output: Some(output),
-            ..every_kind()
-        };
+        let app = every_kind().navigating(|navigation| {
+            navigation
+                .with_outputs_shown(true)
+                .with_output(Some(output))
+        });
         SIZES.iter().for_each(|&(width, height)| {
             main_window(&app, Size::new(width, height));
         });

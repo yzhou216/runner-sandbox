@@ -37,10 +37,10 @@ pub enum Rows {
 
 impl App {
     pub(super) fn rows(&self) -> Rows {
-        if self.outputs_shown {
+        if self.navigation.outputs_shown() {
             Rows::Outputs
         } else {
-            Rows::Cues(self.list)
+            Rows::Cues(self.navigation.list())
         }
     }
 

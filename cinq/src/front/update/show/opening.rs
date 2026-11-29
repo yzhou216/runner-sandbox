@@ -136,14 +136,13 @@ impl App {
             notices: self.notices.with_told(told),
             // Cue and output identities restart from one in each show
             history: History::default(),
-            scroll: None,
-            output: None,
+            navigation: self.navigation.with_scroll(None).with_output(None),
             ..self
         }
         .switched_to(0)
         .without_search();
         // Outputs that stay in view select the first of the new show
-        if opened.outputs_shown {
+        if opened.navigation.outputs_shown() {
             opened.showing_outputs()
         } else {
             opened

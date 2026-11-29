@@ -51,9 +51,9 @@ impl App {
         self,
         change: impl FnOnce(Self) -> Self,
     ) -> (Self, Task<Message>) {
-        let selected = self.selected;
+        let selected = self.navigation.selected();
         let app = change(self);
-        if app.selected == selected {
+        if app.navigation.selected() == selected {
             (app, Task::none())
         } else {
             app.revealed()

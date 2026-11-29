@@ -18,7 +18,7 @@ pub(super) fn teaching(keys: Keys) -> Vec<Hint> {
     // A keymap that binds no key to edit may bind one to change the name,
     // which enters the same field, and the hint gives way before add output
     // as that of renaming a cue does, so that the key to add still shows
-    (app.outputs_shown && app.editable())
+    (app.navigation.outputs_shown() && app.editable())
         .then(|| {
             [
                 keys.here(Action::AddBelow, "add output"),
