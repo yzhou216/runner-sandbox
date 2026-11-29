@@ -1,0 +1,334 @@
+From d41ca2e1bee25e1c293b8b5240704e8b2d4430dd Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:27:03 -0800
+Subject: [PATCH 15/31] workstation: gather the modules that nixos and darwin
+ share
+
+The NixOS commons.nix and the Darwin default.nix each imported the same
+five modules from the top of the modules directory, shell.nix, dev.nix,
+vc.nix, editors.nix, and man.nix, and each repeated some settings and
+packages of the other besides.  Together they make up what every
+workstation has, whichever its platform, but nothing grouped them, and
+each shared setting had to be kept in two places.
+
+Move the five modules into modules/workstation, whose default.nix
+imports them, and import that directory from both platforms instead.
+Rename the three whose abbreviated names do not say what they hold:
+dev.nix, which holds the toolchains, language servers, and other
+programming tools, becomes programming.nix, vc.nix version-control.nix,
+and man.nix, whose settings cover info and other documentation as well
+as manual pages, documentation.nix.  nix.nix and nixpkgs.nix stay at the
+top of the modules directory, since they configure Nix and Nixpkgs
+rather than the workstation, and the installer image imports nix.nix
+without the rest.
+
+Move what both platforms repeated into the workstation directory as
+well: tmux, which both enabled with programs.tmux.enable, into tmux.nix;
+the twelve packages that both listed, readline, tree, zstd, skim,
+ffmpeg, wget, sshfs, dumbpipe, miniserve, aspell with its English
+dictionary, and nixos-anywhere, into tools.nix; and tectonic and texlab,
+the TeX engine and the language server of LaTeX, into typesetting.nix.
+Darwin keeps nixos-facter, which runs on Linux only, commented out under
+its NixOS heading, and lilypond commented out under a typesetting
+heading.
+
+documentation.nix enabled documentation.dev on Linux only, through a
+test of stdenv.hostPlatform, since nix-darwin has no such option.
+Enable it in commons.nix instead, next to the manual of the Linux
+kernel, and drop the test.  man-pages and man-pages-posix, the manual
+pages of Linux and of POSIX, move the other way, from programming.nix
+into documentation.nix, since they document the system rather than a
+language.
+
+Every machine installs the same packages and sets the same options as
+before.  Only the order of environment.systemPackages changes, since the
+module system lists the definitions of a deeper module before those of
+the modules that import it.  buildEnv uses that order only to choose
+between files at the same path.  The moved packages share no path with
+those they now precede, and man-pages, at priority 30, gives way to
+every other package anyway, so system-path, and system-applications on
+Darwin, change derivation but not content.
+---
+ modules/darwin/default.nix                    | 29 ++-----------------
+ modules/man.nix                               | 17 -----------
+ modules/nixos/commons.nix                     | 28 ++----------------
+ modules/workstation/default.nix               | 12 ++++++++
+ modules/workstation/documentation.nix         | 15 ++++++++++
+ modules/{ => workstation}/editors.nix         |  0
+ .../{dev.nix => workstation/programming.nix}  |  4 ---
+ modules/{ => workstation}/shell.nix           |  0
+ modules/workstation/tmux.nix                  |  3 ++
+ modules/workstation/tools.nix                 | 23 +++++++++++++++
+ modules/workstation/typesetting.nix           |  7 +++++
+ .../version-control.nix}                      |  0
+ 12 files changed, 65 insertions(+), 73 deletions(-)
+ delete mode 100644 modules/man.nix
+ create mode 100644 modules/workstation/default.nix
+ create mode 100644 modules/workstation/documentation.nix
+ rename modules/{ => workstation}/editors.nix (100%)
+ rename modules/{dev.nix => workstation/programming.nix} (95%)
+ rename modules/{ => workstation}/shell.nix (100%)
+ create mode 100644 modules/workstation/tmux.nix
+ create mode 100644 modules/workstation/tools.nix
+ create mode 100644 modules/workstation/typesetting.nix
+ rename modules/{vc.nix => workstation/version-control.nix} (100%)
+
+diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
+index c6f2def..a2b7fa5 100644
+--- a/modules/darwin/default.nix
++++ b/modules/darwin/default.nix
+@@ -12,15 +12,9 @@ in
+   imports = [
+     ../nix.nix
+     ../nixpkgs.nix
+-    ../shell.nix
+-    ../dev.nix
+-    ../vc.nix
+-    ../editors.nix
+-    ../man.nix
++    ../workstation
+   ];
+ 
+-  programs.tmux.enable = true;
+-
+   environment = {
+     shells = with pkgs; [ bash ];
+     systemPackages = with pkgs; [
+@@ -29,29 +23,10 @@ in
+       alacritty-graphics
+       jankyborders
+ 
+-      readline
+-      tree
+-      zstd
+-      skim
+-      ffmpeg
+-
+-      # network
+-      wget
+-      sshfs
+-      dumbpipe
+-      miniserve
+-
+-      # spell checker
+-      aspell
+-      aspellDicts.en
+-
+       # NixOS
+-      nixos-anywhere
+       #nixos-facter
+ 
+-      # TeX
+-      tectonic
+-      texlab
++      # typesetting
+       #lilypond-unstable-with-fonts
+ 
+       # graphics
+diff --git a/modules/man.nix b/modules/man.nix
+deleted file mode 100644
+index ba8120b..0000000
+--- a/modules/man.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{
+-  pkgs,
+-  ...
+-}:
+-
+-let
+-  inherit (pkgs) stdenv;
+-in
+-{
+-  documentation = {
+-    enable = true;
+-    man.enable = true;
+-    info.enable = true;
+-    doc.enable = true;
+-  }
+-  // (if stdenv.hostPlatform.isLinux then { dev.enable = true; } else { });
+-}
+diff --git a/modules/nixos/commons.nix b/modules/nixos/commons.nix
+index cde3a2b..d55f77f 100644
+--- a/modules/nixos/commons.nix
++++ b/modules/nixos/commons.nix
+@@ -7,11 +7,7 @@
+   imports = [
+     ../nix.nix
+     ../nixpkgs.nix
+-    ../shell.nix
+-    ../dev.nix
+-    ../vc.nix
+-    ../editors.nix
+-    ../man.nix
++    ../workstation
+     ./t3code-themes.nix
+   ];
+ 
+@@ -219,33 +215,16 @@
+     hashedPassword = "$6$yM8t/1VCAl66Y7XD$dmvt7Xq6iGLU3uJ9lcpUvr/7PZxt7IzYsoZbm4s42pejndU4IAMW4YbP4JcQK5KxI5DzSwLjPFCYY/OETznnO1";
+   };
+ 
++  documentation.dev.enable = true;
++
+   environment.systemPackages = with pkgs; [
+-    readline
+-    tree
+-    zstd
+-    skim
+-    ffmpeg
+-
+-    # network
+-    wget
+-    sshfs
+-    dumbpipe
+-    miniserve
+-
+-    # spell checker
+-    aspell
+-    aspellDicts.en
+-
+     # manuals
+     linux-manual
+ 
+     # NixOS
+-    nixos-anywhere
+     nixos-facter
+ 
+     # typesetting
+-    tectonic
+-    texlab
+     lilypond-unstable-with-fonts
+     pandoc
+   ];
+@@ -263,7 +242,6 @@
+     };
+ 
+     neovim.enable = true;
+-    tmux.enable = true;
+ 
+     htop = {
+       enable = true;
+diff --git a/modules/workstation/default.nix b/modules/workstation/default.nix
+new file mode 100644
+index 0000000..682b93d
+--- /dev/null
++++ b/modules/workstation/default.nix
+@@ -0,0 +1,12 @@
++{
++  imports = [
++    ./shell.nix
++    ./tmux.nix
++    ./tools.nix
++    ./programming.nix
++    ./version-control.nix
++    ./editors.nix
++    ./documentation.nix
++    ./typesetting.nix
++  ];
++}
+diff --git a/modules/workstation/documentation.nix b/modules/workstation/documentation.nix
+new file mode 100644
+index 0000000..748e541
+--- /dev/null
++++ b/modules/workstation/documentation.nix
+@@ -0,0 +1,15 @@
++{ pkgs, ... }:
++{
++  documentation = {
++    enable = true;
++    man.enable = true;
++    info.enable = true;
++    doc.enable = true;
++  };
++
++  environment.systemPackages = with pkgs; [
++    # manuals
++    man-pages
++    man-pages-posix
++  ];
++}
+diff --git a/modules/editors.nix b/modules/workstation/editors.nix
+similarity index 100%
+rename from modules/editors.nix
+rename to modules/workstation/editors.nix
+diff --git a/modules/dev.nix b/modules/workstation/programming.nix
+similarity index 95%
+rename from modules/dev.nix
+rename to modules/workstation/programming.nix
+index d6040d6..21eaf5c 100644
+--- a/modules/dev.nix
++++ b/modules/workstation/programming.nix
+@@ -18,10 +18,6 @@
+     cmake
+     libtool
+ 
+-    # manuals
+-    man-pages
+-    man-pages-posix
+-
+     # C
+     libclang
+     bear
+diff --git a/modules/shell.nix b/modules/workstation/shell.nix
+similarity index 100%
+rename from modules/shell.nix
+rename to modules/workstation/shell.nix
+diff --git a/modules/workstation/tmux.nix b/modules/workstation/tmux.nix
+new file mode 100644
+index 0000000..962d000
+--- /dev/null
++++ b/modules/workstation/tmux.nix
+@@ -0,0 +1,3 @@
++{
++  programs.tmux.enable = true;
++}
+diff --git a/modules/workstation/tools.nix b/modules/workstation/tools.nix
+new file mode 100644
+index 0000000..2a60555
+--- /dev/null
++++ b/modules/workstation/tools.nix
+@@ -0,0 +1,23 @@
++{ pkgs, ... }:
++{
++  environment.systemPackages = with pkgs; [
++    readline
++    tree
++    zstd
++    skim
++    ffmpeg
++
++    # network
++    wget
++    sshfs
++    dumbpipe
++    miniserve
++
++    # spell checker
++    aspell
++    aspellDicts.en
++
++    # NixOS
++    nixos-anywhere
++  ];
++}
+diff --git a/modules/workstation/typesetting.nix b/modules/workstation/typesetting.nix
+new file mode 100644
+index 0000000..9045677
+--- /dev/null
++++ b/modules/workstation/typesetting.nix
+@@ -0,0 +1,7 @@
++{ pkgs, ... }:
++{
++  environment.systemPackages = with pkgs; [
++    tectonic
++    texlab
++  ];
++}
+diff --git a/modules/vc.nix b/modules/workstation/version-control.nix
+similarity index 100%
+rename from modules/vc.nix
+rename to modules/workstation/version-control.nix
+-- 
+2.56.1
+
