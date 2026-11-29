@@ -4,7 +4,7 @@
 
 //! Tests of the keys that act as the keyboard moves from field to field
 
-use iced::widget::Row;
+use iced::{Element, widget::Row};
 
 use super::*;
 
@@ -43,7 +43,10 @@ fn text_then_list() -> (Probe, Probe) {
 fn keys_follow_the_field_that_has_the_keyboard_from_text_to_list_and_off_the_fields() {
     let keymap = Keymap::default();
     let (text, list) = text_then_list();
-    let mut rig = Rig::new(keep_keys(Row::with_children([text, list]), &keymap));
+    let mut rig = Rig::new(keep_keys(
+        Row::with_children([Element::from(text), Element::from(list)]),
+        &keymap,
+    ));
     let undo = press(letter("u"), Modifiers::empty());
     let escape = press(named(Named::Escape), Modifiers::empty());
     let space = press(named(Named::Space), Modifiers::empty());
@@ -62,7 +65,10 @@ fn keys_that_delete_reach_the_text_field_only_while_it_has_the_keyboard() {
     let keymap = Keymap::default();
     let (text, list) = text_then_list();
     let (in_text, in_list) = (text.seen(), list.seen());
-    let mut rig = Rig::new(keep_keys(Row::with_children([text, list]), &keymap));
+    let mut rig = Rig::new(keep_keys(
+        Row::with_children([Element::from(text), Element::from(list)]),
+        &keymap,
+    ));
     let delete = press(letter("w"), Modifiers::CTRL);
     rig.send(&delete);
     // Both fields of the row see the three events that the key is rewritten
@@ -78,7 +84,10 @@ fn keys_that_delete_reach_the_text_field_only_while_it_has_the_keyboard() {
 fn enter_leaves_whichever_field_has_the_keyboard_once_it_has_it() {
     let keymap = Keymap::default();
     let (text, list) = text_then_list();
-    let mut rig = Rig::new(keep_keys(Row::with_children([text, list]), &keymap));
+    let mut rig = Rig::new(keep_keys(
+        Row::with_children([Element::from(text), Element::from(list)]),
+        &keymap,
+    ));
     let enter = press(named(Named::Enter), Modifiers::empty());
     let leaves = (true, vec![Sent::Cues]);
     [(1, leaves), (2, passes()), (0, (true, vec![Sent::Cues]))]
