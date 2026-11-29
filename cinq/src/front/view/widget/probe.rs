@@ -39,15 +39,22 @@ pub(super) struct Run {
 }
 
 /// Widget in the tree of a test, whose state and events the test reads
-pub(super) struct Rig<'a> {
+pub(in crate::front::view) struct Rig<'a> {
     element: Element<'a, Message>,
     tree: Tree,
     node: layout::Node,
     renderer: Renderer,
+    size: Size,
 }
 
 impl<'a> Rig<'a> {
-    pub(super) fn new(mut element: Element<'a, Message>) -> Self {
+    pub(in crate::front::view) fn new(element: Element<'a, Message>) -> Self {
+        Self::sized(element, Size::new(400.0, 100.0))
+    }
+
+    /// Lays the widget out in a window of `size`, as for the smoke tests of
+    /// the views
+    pub(in crate::front::view) fn sized(mut element: Element<'a, Message>, size: Size) -> Self {
         let renderer = futures::executor::block_on(<Renderer as Headless>::new(
             FONT,
             Pixels(16.0),
@@ -58,13 +65,14 @@ impl<'a> Rig<'a> {
         let node = element.as_widget_mut().layout(
             &mut tree,
             &renderer,
-            &layout::Limits::new(Size::ZERO, Size::new(400.0, 100.0)),
+            &layout::Limits::new(Size::ZERO, size),
         );
         Self {
             element,
             tree,
             node,
             renderer,
+            size,
         }
     }
 
@@ -80,7 +88,7 @@ impl<'a> Rig<'a> {
             &self.renderer,
             &mut clipboard::Null,
             &mut shell,
-            &Rectangle::with_size(Size::new(400.0, 100.0)),
+            &Rectangle::with_size(self.size),
         );
         let captured = shell.is_event_captured();
         Run { captured, messages }
@@ -92,7 +100,7 @@ impl<'a> Rig<'a> {
     }
 
     /// Runs an operation over the widget, as the tasks of the update do
-    pub(super) fn operate(&mut self, operation: &mut dyn Operation) {
+    pub(in crate::front::view) fn operate(&mut self, operation: &mut dyn Operation) {
         self.element.as_widget_mut().operate(
             &mut self.tree,
             Layout::new(&self.node),
@@ -102,7 +110,7 @@ impl<'a> Rig<'a> {
     }
 
     /// Draws the widget, so that what it draws for a focused state runs
-    pub(super) fn draw(&mut self) {
+    pub(in crate::front::view) fn draw(&mut self) {
         self.element.as_widget().draw(
             &self.tree,
             &mut self.renderer,
@@ -110,17 +118,17 @@ impl<'a> Rig<'a> {
             &renderer::Style::default(),
             Layout::new(&self.node),
             mouse::Cursor::Unavailable,
-            &Rectangle::with_size(Size::new(400.0, 100.0)),
+            &Rectangle::with_size(self.size),
         );
     }
 
     /// Returns what the pointer at `cursor` shows over the widget
-    pub(super) fn interaction(&self, cursor: mouse::Cursor) -> mouse::Interaction {
+    pub(in crate::front::view) fn interaction(&self, cursor: mouse::Cursor) -> mouse::Interaction {
         self.element.as_widget().mouse_interaction(
             &self.tree,
             Layout::new(&self.node),
             cursor,
-            &Rectangle::with_size(Size::new(400.0, 100.0)),
+            &Rectangle::with_size(self.size),
             &self.renderer,
         )
     }

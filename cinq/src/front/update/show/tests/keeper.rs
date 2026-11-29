@@ -182,20 +182,24 @@ fn kept_file_holds_the_newest_of_ten_rapid_edits_while_the_disk_is_held() {
 #[test]
 fn kept_file_goes_by_the_directory_of_the_show_at_the_time_it_is_kept() {
     let (mut keeper, directory) = keeper();
+    // Windows takes a drive for the root of an absolute path
+    let root = Path::new(if cfg!(windows) { r"C:\" } else { "/" });
+    let shows = root.join("shows");
+    let elsewhere = root.join("elsewhere").join("storm.cinq.toml");
     let sound = Cue::new(CueId(1), "1", Kind::Audio, "Sound")
         .file("sound.ogg")
         .build();
-    let text = fresh(vec![sound]).show(Some(Path::new("/shows")));
-    let storm = App::default().opened(found(Some(STORM), Some(&text), None));
+    let text = fresh(vec![sound]).show(Some(&shows));
+    let storm = App::default().opened(Read {
+        directory: shows,
+        ..found(Some(STORM), Some(&text), None)
+    });
     let changed = renamed(storm, "Cue");
-    let save = saving(&changed, "/elsewhere/storm.cinq.toml");
+    let save = saving(&changed, &elsewhere.to_string_lossy());
     let saved = renamed(changed, "Later").saved(save);
     assert_eq!(kept_by(&mut keeper, &saved), None);
     keeper.settled();
-    let kept = kept_file(
-        directory.path(),
-        Some(Path::new("/elsewhere/storm.cinq.toml")),
-    );
+    let kept = kept_file(directory.path(), Some(&elsewhere));
     let held = fs::read_to_string(&kept).expect("the change made since saving is kept");
     assert_eq!(held, text_of(&saved));
     assert!(held.contains("../shows/sound.ogg"), "{held}");
