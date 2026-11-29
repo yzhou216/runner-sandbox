@@ -13,10 +13,10 @@
 # (codespace/build.sh) to resume from.  Artifacts, unlike cache entries, are
 # not evicted when other branches fill the repository's cache.
 #
-# RISE loses its runners every day at about 03:10 UTC (four jobs between
-# 03:10 and 03:15 so far), so builds must end by 02:00 UTC, leaving time for
-# the upload.  A milestone that would not fit stops the run, and the next run,
-# started after 03:15 UTC with FROM set to this one, carries on.  The
+# RISE loses its runners every day between about 03:10 and 03:30 UTC (five
+# jobs so far), so builds must end by 02:00 UTC, leaving time for the upload.
+# A milestone that would not fit stops the run, and the next run, started
+# after 04:00 UTC with FROM set to this one, carries on.  The
 # concurrency group is riscv64-qemu.yml's, so that the two never run at once.
 name: riscv64-rise
 on:
