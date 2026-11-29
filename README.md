@@ -10,7 +10,29 @@ This session rebuilds group 4 of a commit series of the flake around
 treefmt-nix, replays the rest of the series on top, and checks that every
 commit evaluates to the same derivations as before and passes the treefmt
 check.  The harness below is the one of `flake/2026-11-28-v6-graphic`, with
-the treefmt check and `nix fmt` added to `flake-check/run.sh`.
+the treefmt check, `nix fmt` run twice, and `nix flake check` (at the
+indexes in `flake-check/flake-check-at`) added to `flake-check/run.sh`, and
+a comparison of the t3code themes of two trees in `flake-check/build.nix`.
+
+All runs used `ubuntu-latest` and, for the Darwin configurations,
+`macos-latest`.
+
+- 46310059248: treefmt-nix locked on top of 269a993; the formatter did not
+  evaluate, since `programs.shfmt.useEditorConfig` of treefmt-nix recurses
+  into its own option.
+- 46310669436: with shfmt left without options, `nix fmt` changes only
+  t3code-themes.el at 269a993, and a second run changes nothing.
+- 46311410104: the new series of 76 commits, each against its parent.  The
+  treefmt check passes from commit 3 on, `nix fmt` changes nothing from
+  commit 2 on, and `nix flake check --impure --all-systems --keep-going`
+  passes at commits 5 and 76.
+- 46311435334: the old series of 78 commits, 269a993..5dfd131, as the
+  baseline.  Each of the 68 replayed commits changes the same machines as
+  its old counterpart.
+- 46314467506: the new tip against the old tip.  iris and lexi are the
+  same, and galago and router differ only through the store path of
+  t3code-themes.el in t3code-modus-themes.  The themes that both tips
+  export, for galago and for router, are the same files.
 
 ## flake-check: derivations of the flake before and after a change
 
