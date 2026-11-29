@@ -23,7 +23,7 @@ pub(super) mod paging;
 pub(super) mod scroll;
 pub(super) mod viewing;
 
-use crate::front::{App, Spot, stepping::step, view};
+use crate::front::{App, Spot, layout, stepping::step, view};
 
 pub(in crate::front) use history::History;
 pub(in crate::front) use paging::kept::{Measured, Measures};
@@ -61,8 +61,8 @@ impl App {
 
     fn scrollable(&self) -> &'static str {
         match self.rows() {
-            Rows::Cues(_) => view::CUES,
-            Rows::Outputs => view::OUTPUTS,
+            Rows::Cues(_) => layout::CUES,
+            Rows::Outputs => layout::OUTPUTS,
         }
     }
 
