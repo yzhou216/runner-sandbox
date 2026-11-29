@@ -119,10 +119,7 @@ fn keys_of_a_page_scroll_the_help_page_and_move_no_selection() {
 #[test]
 fn named_keys_of_a_page_act_in_the_cue_list_and_on_the_help_page() {
     let page = |help: bool, named: Named| {
-        let app = App {
-            help,
-            ..show(Some(CueId(2)))
-        };
+        let app = show(Some(CueId(2))).typing_changed(|typing| typing.with_help(help));
         let (_, task) = app.typed(press(Key::Named(named)), false);
         task.units()
     };

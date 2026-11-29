@@ -25,10 +25,7 @@ fn help_page_closes_on_its_keys_and_on_go_and_panic() {
 #[test]
 fn keys_that_move_the_selection_scroll_the_open_help_page() {
     let typed = |keys, help| {
-        let app = App {
-            help,
-            ..show(Some(CueId(2)))
-        };
+        let app = show(Some(CueId(2))).typing_changed(|typing| typing.with_help(help));
         let (after, task) = typing_task(app, keys);
         (after.navigation.selected(), task.units() > 0)
     };
@@ -44,7 +41,11 @@ fn keys_that_move_the_selection_scroll_the_open_help_page() {
 
 #[test]
 fn keys_that_act_in_fields_do_nothing_over_the_help_page_but_go_still_fires() {
-    let typed = |help: bool, press| App { help, ..show(None) }.typed(press, false);
+    let typed = |help: bool, press| {
+        show(None)
+            .typing_changed(|typing| typing.with_help(help))
+            .typed(press, false)
+    };
     field_keys().into_iter().for_each(|key| {
         let (over, ignored) = typed(true, key);
         assert_eq!((over.typing.help(), ignored.units()), (true, 0), "{key:?}");
@@ -92,7 +93,7 @@ fn help_page_comes_and_goes_without_touching_the_main_window() {
 #[test]
 fn the_key_of_standby_opens_the_tutorial_once_from_the_help_page_and_leaves_it_open() {
     let enter = press(Key::Named(Named::Enter));
-    let page = |help| App { help, ..show(None) };
+    let page = |help| show(None).typing_changed(|typing| typing.with_help(help));
     let (open, task) = page(true).typed(enter, false);
     assert_eq!((open.typing.help(), task.units() > 0), (true, true));
     // With the page shut the key moves standby and opens nothing

@@ -24,7 +24,7 @@ fn go_and_panic_act_in_show_mode_and_close_the_help_page() {
     let gone = remote(app, Remote::Go);
     assert_eq!(running(&gone), [1]);
     assert!(!gone.typing.help());
-    let app = App { help: true, ..gone };
+    let app = helping(gone);
     let panicked = remote(app, Remote::Panic);
     assert!(!panicked.typing.help());
     let by_key = after(
