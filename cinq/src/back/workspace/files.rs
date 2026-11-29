@@ -24,6 +24,11 @@ impl Workspace {
         }
     }
 
+    /// Returns the directory that relative file names start from
+    pub(in crate::back) fn start(&self) -> &Path {
+        &self.directory
+    }
+
     /// Returns the path of the file of `cue`, its parts joined by the
     /// separator of the platform, since a relative name joins them with a
     /// slash, which Windows would leave among its backslashes

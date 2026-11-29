@@ -13,7 +13,7 @@ use super::{
     config::Config,
     keymap::Press,
     message::{Setting, Tab},
-    update::{Clipboard, Hints, History, Measures, Reader, Search, Searched, Show, Stage},
+    update::{Clipboard, Hints, History, Measures, Reader, Search, Searched, Show, Stage, Watched},
 };
 use crate::back::{CueId, CueList, Kind, OutputId, Workspace};
 
@@ -87,6 +87,8 @@ pub(super) struct App {
     pub(super) loading: bool,
     /// Whether the files that could not be played are being read again
     pub(super) rechecking: bool,
+    /// Files that the watch looks at, as of the last subscription
+    pub(super) watched: Watched,
 }
 
 impl App {

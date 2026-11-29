@@ -10,6 +10,9 @@
 mod pace;
 #[cfg(test)]
 mod tests;
+mod watched;
+
+pub(in crate::front) use watched::Watched;
 
 use std::time::Duration;
 
@@ -18,7 +21,7 @@ use itertools::chain;
 
 use super::keys;
 use crate::{
-    back::{Heard, TICK, Watch, osc_listen, watch},
+    back::{Heard, TICK, osc_listen, watch},
     front::{App, Message, config},
 };
 
@@ -87,10 +90,10 @@ impl App {
     fn rechecks(&self) -> Option<Subscription<Message>> {
         // The files that cues have read identify the watch, so that a file
         // read anew starts the next one
-        Some(Watch::all(&self.workspace, self.workspace.to_recheck()))
+        Some(self.watched.of(&self.workspace))
             .filter(|files| !files.is_empty())
             .map(|files| {
-                Subscription::run_with(files, |files| watch(files.clone(), RECHECK))
+                Subscription::run_with(files, |files| watch(files.to_vec(), RECHECK))
                     .map(|()| Message::Recheck)
             })
     }

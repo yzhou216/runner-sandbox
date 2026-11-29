@@ -11,7 +11,12 @@
 //! interface nothing between changes, which a timer that fired every
 //! interval would not, since each message rebuilds the view.
 
-use std::{path::PathBuf, thread, time::Duration};
+use std::{
+    hash::{DefaultHasher, Hash, Hasher},
+    path::PathBuf,
+    thread,
+    time::Duration,
+};
 
 use iced::futures::{Stream, channel::mpsc};
 use itertools::Itertools;
@@ -39,6 +44,17 @@ impl Watch {
             })
             .unique()
             .collect()
+    }
+
+    /// Returns a number that differs where [`Watch::all`] of the same cues
+    /// would differ, from the names and stamps of the files and the
+    /// directory that they start from, without joining a path for any
+    pub fn fingerprint<'a>(workspace: &Workspace, cues: impl IntoIterator<Item = &'a Cue>) -> u64 {
+        let mut hasher = DefaultHasher::new();
+        workspace.start().hash(&mut hasher);
+        cues.into_iter()
+            .for_each(|cue| (cue.file_name(), cue.seen).hash(&mut hasher));
+        hasher.finish()
     }
 
     /// Returns whether the file is not as the cue saw it.  A cue that has

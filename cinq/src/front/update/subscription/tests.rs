@@ -92,3 +92,41 @@ fn subscription_asks_for_a_look_while_an_audio_device_has_failed() {
         "a timer, while the device is tried again"
     );
 }
+
+/// Returns the workspace of one audio cue whose file, which holds `text`,
+/// has been read
+fn read_of(directory: &std::path::Path, text: &str) -> crate::back::Workspace {
+    use crate::back::{Command, Cue, CueId, Kind, Media, Stamp, fresh};
+    let file = directory.join("sound.wav");
+    std::fs::write(&file, text).expect("the file can be written");
+    let cue = Cue::new(CueId(1), "1".to_owned(), Kind::Audio, "Cue")
+        .file("sound.wav")
+        .build();
+    fresh(vec![cue])
+        .directory(directory)
+        .apply(Command::Loaded {
+            cue: CueId(1),
+            file: "sound.wav".to_owned(),
+            media: Media::Loaded {
+                duration: 1.0,
+                sound: Some(1.0),
+                ahead: 0.0,
+            },
+            seen: Stamp::of(&file),
+        })
+}
+
+#[test]
+fn the_files_to_watch_are_built_again_only_when_a_file_can_have_changed() {
+    let directory = tempfile::TempDir::new().expect("a temporary directory can be made");
+    let app = crate::front::fixtures::app_of(read_of(directory.path(), "one"));
+    let first = app.watched.of(&app.workspace);
+    assert!(!first.is_empty());
+    // A tick or any other message leaves the workspace as it is
+    let again = app.watched.of(&app.workspace);
+    assert!(first.same_list(&again), "kept while nothing changed");
+    // The file is read anew, with another stamp
+    let changed = read_of(directory.path(), "another length");
+    let after = app.watched.of(&changed);
+    assert!(!first.same_list(&after), "built again for a new stamp");
+}
