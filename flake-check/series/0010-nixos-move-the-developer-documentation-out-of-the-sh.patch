@@ -1,4 +1,4 @@
-From c0be39cbdfea229510a341013a0993b4a7c9305e Mon Sep 17 00:00:00 2001
+From 3b3b6a26dfeaaf1754dc335d6afd8fb19e1ebf0b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:28:13 -0800
 Subject: [PATCH 10/39] nixos: move the developer documentation out of the
@@ -16,8 +16,8 @@ Both platforms set the same options to the same values as before, so no
 derivation changes.
 ---
  modules/nixos/commons.nix             |  2 ++
- modules/workstation/documentation.nix | 12 ++----------
- 2 files changed, 4 insertions(+), 10 deletions(-)
+ modules/workstation/documentation.nix | 11 +----------
+ 2 files changed, 3 insertions(+), 10 deletions(-)
 
 diff --git a/modules/nixos/commons.nix b/modules/nixos/commons.nix
 index bea6939..d55f77f 100644
@@ -33,10 +33,10 @@ index bea6939..d55f77f 100644
      # manuals
      linux-manual
 diff --git a/modules/workstation/documentation.nix b/modules/workstation/documentation.nix
-index ba8120b..8d44549 100644
+index ba8120b..5bdb86e 100644
 --- a/modules/workstation/documentation.nix
 +++ b/modules/workstation/documentation.nix
-@@ -1,17 +1,9 @@
+@@ -1,17 +1,8 @@
 -{
 -  pkgs,
 -  ...
@@ -45,7 +45,6 @@ index ba8120b..8d44549 100644
 -let
 -  inherit (pkgs) stdenv;
 -in
-+{ ... }:
  {
    documentation = {
      enable = true;

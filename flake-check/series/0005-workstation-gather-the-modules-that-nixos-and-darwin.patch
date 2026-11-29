@@ -1,4 +1,4 @@
-From 0d7e55ab726ad468c303ce4b532838b210004a16 Mon Sep 17 00:00:00 2001
+From 1b223bd96249d4bcdc7f87a531e4670197bb4bb9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:27:03 -0800
 Subject: [PATCH 05/39] workstation: gather the modules that nixos and darwin
@@ -13,11 +13,13 @@ modules/workstation, whose default.nix imports them, and import that
 directory from both platforms instead.
 
 nix.nix and nixpkgs.nix stay at the top of the modules directory, and
-both platforms keep importing them on their own: they configure Nix and
-Nixpkgs, which every machine needs, the installer image among them, and
-not only a workstation.
+both platforms keep importing them on their own, since they configure
+Nix and Nixpkgs rather than the workstation, and the installer image
+imports nix.nix without the rest.
 
-No derivation changes.
+The five modules sit one level deeper in the imports, but keep their
+order among themselves and before the modules that import them, so no
+derivation changes.
 ---
  modules/darwin/default.nix            | 6 +-----
  modules/nixos/commons.nix             | 6 +-----

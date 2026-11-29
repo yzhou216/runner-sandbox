@@ -1,4 +1,4 @@
-From c3355f843847e58dcab44ae2f7714d3f587d42f1 Mon Sep 17 00:00:00 2001
+From f7d1cf4614c68ec59adf487ef91bb9e3722ec52d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:34:15 -0800
 Subject: [PATCH 30/39] graphic: move the graphical session into session.nix
@@ -7,6 +7,14 @@ The kwm compositor with the programs it runs, the screencast setting of
 its portal, wlock, the authentication agent of polkit, and the themes of
 GTK and Qt make up the graphical session of galago.  Move them from the
 default.nix of the graphic directory into a session.nix that it imports.
+
+galago installs the same packages as before.  Only their order in
+environment.systemPackages changes, for the same reason as with
+programs.nix: the theming packages now come right after the graphical
+programs, before lilypond, pandoc, linux-manual, and nixos-facter.
+buildEnv uses that order only to choose between files at the same path,
+and the theming packages share no path with the packages they now
+precede, so system-path changes derivation but not content.
 ---
  modules/nixos/graphic/default.nix | 51 ++-----------------------------
  modules/nixos/graphic/session.nix | 49 +++++++++++++++++++++++++++++

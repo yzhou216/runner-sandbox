@@ -1,4 +1,4 @@
-From 83f42f64361801bd8ffa2b4a93b65be99802b200 Mon Sep 17 00:00:00 2001
+From 02b5e976b329d807f6551d9464d7f6b76b8d42f3 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:30:50 -0800
 Subject: [PATCH 16/39] tty: move the peripherals into peripherals.nix
@@ -7,12 +7,14 @@ The sound through PipeWire with its realtime scheduling, printing, the
 touchpad, the remapped keys of keyd, Bluetooth, and the backlight make
 up the devices attached to a machine.  Move them from the default.nix of
 the tty directory into a peripherals.nix that it imports.  They stay in
-tty for now, so router keeps them; moving them into graphic, and out of
-router, would change the system of router.
+tty for now, so that router keeps them and its system stays the same; a
+later change can move them into graphic.
+
+No derivation changes.
 ---
- modules/nixos/tty/default.nix     | 30 +---------------------------
- modules/nixos/tty/peripherals.nix | 33 +++++++++++++++++++++++++++++++
- 2 files changed, 34 insertions(+), 29 deletions(-)
+ modules/nixos/tty/default.nix     | 30 +----------------------------
+ modules/nixos/tty/peripherals.nix | 32 +++++++++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+), 29 deletions(-)
  create mode 100644 modules/nixos/tty/peripherals.nix
 
 diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
@@ -79,11 +81,10 @@ index b403594..4c908a8 100644
    environment.systemPackages = with pkgs; [
 diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
 new file mode 100644
-index 0000000..5b5a523
+index 0000000..986a6ed
 --- /dev/null
 +++ b/modules/nixos/tty/peripherals.nix
-@@ -0,0 +1,33 @@
-+{ ... }:
+@@ -0,0 +1,32 @@
 +{
 +  services = {
 +    pipewire.alsa = {

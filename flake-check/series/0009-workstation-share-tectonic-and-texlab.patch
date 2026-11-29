@@ -1,4 +1,4 @@
-From 103a9376cb634fdd553c0e9d84f9a83443c6b273 Mon Sep 17 00:00:00 2001
+From c20010daf326bdf7d2d0035db435667de210a917 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:27:59 -0800
 Subject: [PATCH 09/39] workstation: share tectonic and texlab
@@ -9,10 +9,18 @@ typesetting and a TeX heading.  Move them into a new typesetting.nix
 that the workstation directory imports, so that one list serves both
 platforms.  NixOS keeps lilypond and pandoc under its typesetting
 heading.  Darwin keeps lilypond commented out, under a typesetting
-heading in place of the TeX one, since it is not TeX and no TeX package
-is left there.
+heading in place of the TeX one, since lilypond is not TeX and no TeX
+package is left there.
 
-Every machine installs the same packages as before.
+Every machine installs the same packages as before.  Only their order in
+environment.systemPackages changes: typesetting.nix, the last module
+that the workstation directory imports, comes first in the list, so
+tectonic and texlab move from after nixos-facter on NixOS, and from
+after JankyBorders on Darwin, to the start, before neovim.  buildEnv
+uses that order only to choose between files at the same path, and
+tectonic and texlab share no path with the packages they now precede,
+so system-path, and system-applications on Darwin, change derivation
+but not content.
 ---
  modules/darwin/default.nix          |  4 +---
  modules/nixos/commons.nix           |  2 --

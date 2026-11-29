@@ -1,4 +1,4 @@
-From e7ad290ad7b068e423561372a3cdd33c745d69f0 Mon Sep 17 00:00:00 2001
+From 9d6e80d8525f9aed506f0981adfdfdbe260b4ab4 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:27:46 -0800
 Subject: [PATCH 08/39] workstation: share the common packages of nixos and
@@ -12,12 +12,18 @@ such as programming.nix and version-control.nix, already hold the
 packages of both platforms.  The two copies have drifted before, when
 Darwin repeated nix-init from programming.nix.  Move the twelve into a
 new tools.nix that the workstation directory imports, so that one list
-serves every machine.
+serves every machine.  Darwin keeps nixos-facter, which runs on Linux
+only, commented out under its NixOS heading.
 
-Darwin keeps nixos-facter, which runs on Linux only, commented out
-under its NixOS heading.
-
-Every machine installs the same packages as before.
+Every machine installs the same packages as before.  Only their order in
+environment.systemPackages changes, since the module system lists the
+definitions of the deeper tools.nix before those of the modules that
+import it: on NixOS, nixos-anywhere now comes before linux-manual, and
+on Darwin, the twelve come before the nix-darwin tools, coreutils,
+emacs-macport, alacritty-graphics, and JankyBorders.  buildEnv uses that
+order only to choose between files at the same path, and the moved
+packages share no path with those they now precede, so system-path, and
+system-applications on Darwin, change derivation but not content.
 ---
  modules/darwin/default.nix      | 17 -----------------
  modules/nixos/commons.nix       | 17 -----------------

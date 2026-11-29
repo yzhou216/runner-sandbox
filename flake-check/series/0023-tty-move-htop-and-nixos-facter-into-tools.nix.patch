@@ -1,14 +1,22 @@
-From 2b0eaa212212b025b2728346b2e680b4d5e95cde Mon Sep 17 00:00:00 2001
+From 80dce7d6e3b4bc570e51682f76e1e2ee251db033 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:33:05 -0800
 Subject: [PATCH 23/39] tty: move htop and nixos-facter into tools.nix
 
-htop and nixos-facter are the tools that only NixOS installs, next to
-those of the workstation that both platforms share: nixos-facter writes
-the hardware reports of the machines, and runs on Linux only.  Move them
-from the default.nix of the tty directory into a tools.nix that it
-imports, the NixOS part of the concern of the tools.nix of the
-workstation, whose name it shares.
+htop and nixos-facter are the tools that only the NixOS machines
+install, next to those of the workstation that both platforms share:
+nixos-facter writes the hardware reports of the machines, and runs on
+Linux only.  Move them from the default.nix of the tty directory into a
+tools.nix that it imports, named after the tools.nix of the workstation.
+
+Every machine installs the same packages as before.  Only their order in
+environment.systemPackages changes, since the module system lists the
+definitions of the deeper tools.nix before those of the default.nix of
+the tty directory: nixos-facter now comes before linux-manual on
+router, and before the packages of graphic and linux-manual on galago.
+buildEnv uses that order only to choose between files at the same path,
+and nixos-facter shares no path with the packages it now precedes, so
+system-path changes derivation but not content.
 ---
  modules/nixos/tty/default.nix |  9 +--------
  modules/nixos/tty/tools.nix   | 12 ++++++++++++

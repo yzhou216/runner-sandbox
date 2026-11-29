@@ -1,11 +1,14 @@
-From f90dd7b5bb607d83e2b4192bf8b6633ce1d5bdfe Mon Sep 17 00:00:00 2001
+From d083c5b1410a54cbbb3a73c49df1e4597f749d3b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:29:20 -0800
 Subject: [PATCH 12/39] tty: move the boot settings into boot.nix
 
 The kernel, the boot loader, and the swap in compressed memory make up
-how a machine boots and runs, for router as for galago.  Move them from
-the default.nix of the tty directory into a boot.nix that it imports.
+how a machine boots, for router as for galago.  Move them from the
+default.nix of the tty directory into a boot.nix that it imports, the
+first of the files that split the directory by concern.
+
+No derivation changes.
 ---
  modules/nixos/tty/boot.nix    | 13 +++++++++++++
  modules/nixos/tty/default.nix | 12 +-----------

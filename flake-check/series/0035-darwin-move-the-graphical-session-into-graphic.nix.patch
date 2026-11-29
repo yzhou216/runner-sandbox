@@ -1,15 +1,25 @@
-From 81d5e72e3ba0d89884624294db8bf0e73dec4617 Mon Sep 17 00:00:00 2001
+From 0b85cf1f4cfce8e693feee1b0ada07d9d825213a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:36:00 -0800
-Subject: [PATCH 35/39] darwin: move the graphical programs and the window
- manager into graphic.nix
+Subject: [PATCH 35/39] darwin: move the graphical session into graphic.nix
 
-The graphical programs, the font of the terminal and the bar, yabai with
-its scripting addition, skhd, sketchybar, JankyBorders, the Alacritty
-terminal, and the link of /Applications that makes the programs visible
-to macOS make up what the Macs show on the screen.  Move them from the
-default.nix of the darwin directory into a graphic.nix that it imports,
-named after the graphic directory of NixOS that holds the same concern.
+The graphical programs, the font of the terminal and the bar, yabai
+with its scripting addition, skhd, sketchybar, JankyBorders, the
+Alacritty terminal, and the link of /Applications that makes the
+programs visible to macOS make up what the Macs show on the screen.
+Move them from the default.nix of the darwin directory into a
+graphic.nix that it imports, named after the graphic directory of NixOS
+that holds the same concern.
+
+Both Macs install the same packages as before.  Only their order in
+environment.systemPackages changes, for the same reason as with
+tools.nix: alacritty-graphics, JankyBorders, and the graphical programs
+now come before darwin-rebuild and the other tools of nix-darwin, which
+now follow swift-quit.
+buildEnv refuses two different files at the same path in the
+system-path and system-applications of nix-darwin, which do not ignore
+collisions, so the order changes their derivations but not their
+content.
 ---
  modules/darwin/default.nix | 26 ++------------------------
  modules/darwin/graphic.nix | 30 ++++++++++++++++++++++++++++++

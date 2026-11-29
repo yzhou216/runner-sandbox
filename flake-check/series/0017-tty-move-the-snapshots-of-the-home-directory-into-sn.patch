@@ -1,4 +1,4 @@
-From 6cf437eb76c942881f5be7cc247a10547fd205a0 Mon Sep 17 00:00:00 2001
+From 539eab22a5fb2d65f2b802aeb00c3de8eb764b79 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:32:53 -0800
 Subject: [PATCH 17/39] tty: move the snapshots of the home directory into
@@ -8,10 +8,12 @@ snapper takes and cleans up the timeline of snapshots of /home/yiyu, on
 the subvolume that the bcachefs layout creates for it.  Move its
 configuration from the default.nix of the tty directory into a
 snapshots.nix that it imports.
+
+No derivation changes.
 ---
  modules/nixos/tty/default.nix   | 15 +--------------
- modules/nixos/tty/snapshots.nix | 16 ++++++++++++++++
- 2 files changed, 17 insertions(+), 14 deletions(-)
+ modules/nixos/tty/snapshots.nix | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+), 14 deletions(-)
  create mode 100644 modules/nixos/tty/snapshots.nix
 
 diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
@@ -49,11 +51,10 @@ index 4c908a8..da25b20 100644
        gc.enable = true;
 diff --git a/modules/nixos/tty/snapshots.nix b/modules/nixos/tty/snapshots.nix
 new file mode 100644
-index 0000000..115047e
+index 0000000..85b71af
 --- /dev/null
 +++ b/modules/nixos/tty/snapshots.nix
-@@ -0,0 +1,16 @@
-+{ ... }:
+@@ -0,0 +1,15 @@
 +{
 +  services.snapper.configs.home = {
 +    SUBVOLUME = "/home/yiyu";

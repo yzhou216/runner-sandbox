@@ -1,4 +1,4 @@
-From 93975cbf296bb56b84feeab3fa8227258236044f Mon Sep 17 00:00:00 2001
+From ab6da95291ce7b4087845ffd592007459d65b4f3 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:36:00 -0800
 Subject: [PATCH 33/39] darwin: move coreutils into tools.nix
@@ -7,9 +7,19 @@ GNU coreutils is the tool that only the Macs install, in place of the
 BSD utilities of macOS, next to the tools.nix of the workstation that
 both platforms share.  Move it from the default.nix of the darwin
 directory into a tools.nix that it imports.  nixos-facter and lilypond,
-which the Macs keep commented out under their headings, move with it:
-nixos-facter runs on Linux only, and the Macs have no module of their
-own for typesetting, whose shared part lives in the workstation.
+which the Macs keep commented out under their headings, move with it,
+since nixos-facter runs on Linux only, and the Macs have no module of
+their own for typesetting, whose shared part lives in the workstation.
+
+Both Macs install the same packages as before.  Only their order in
+environment.systemPackages changes, since the module system lists the
+definitions of the deeper tools.nix before those of the nix-darwin
+module that installs darwin-rebuild and the other tools of nix-darwin:
+coreutils now comes before those tools instead of after them.
+buildEnv refuses two different files at the same path in the
+system-path and system-applications of nix-darwin, which do not ignore
+collisions, so the order changes their derivations but not their
+content.
 ---
  modules/darwin/default.nix |  8 +-------
  modules/darwin/tools.nix   | 12 ++++++++++++

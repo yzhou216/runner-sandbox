@@ -1,13 +1,24 @@
-From df78a82687bb58ca06a728c7ca492bd6789a3c67 Mon Sep 17 00:00:00 2001
+From c014871e00194381dd272637e0da4ead9c404011 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:33:06 -0800
 Subject: [PATCH 27/39] tty: move lilypond and pandoc into typesetting.nix
 
-LilyPond and pandoc are the typesetting tools that only NixOS installs,
-next to the typesetting.nix of the workstation that both platforms
-share.  Move them from the default.nix of the tty directory into a
-typesetting.nix that it imports, and drop the pkgs argument of
-default.nix, which nothing there uses any longer.
+LilyPond and pandoc are the typesetting tools that only the NixOS
+machines install, next to the typesetting.nix of the workstation that
+both platforms share.  Move them from the default.nix of the tty
+directory into a typesetting.nix that it imports, and drop the function
+arguments of default.nix, which nothing there uses any longer.
+
+Every machine installs the same packages as before.  Only their order in
+environment.systemPackages changes, since the module system lists the
+definitions of typesetting.nix, which sits deeper than the default.nix
+files of tty and graphic and comes after documentation.nix and tools.nix
+in the imports, before theirs: lilypond and pandoc now come before
+linux-manual and nixos-facter on router, and before those and the
+packages of graphic on galago.  buildEnv uses that order only to choose
+between files at the same path, and lilypond and pandoc share no path
+with the packages they now precede, so system-path changes derivation
+but not content.
 ---
  modules/nixos/tty/default.nix     | 11 +----------
  modules/nixos/tty/typesetting.nix |  8 ++++++++

@@ -1,4 +1,4 @@
-From 23c66923a2e763eeddc8d4d312290f0c7daae660 Mon Sep 17 00:00:00 2001
+From 33b8027e5928112ff3228394eef0eed2c5dad5e8 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:36:00 -0800
 Subject: [PATCH 37/39] darwin: move homebrew into homebrew.nix
@@ -8,10 +8,13 @@ together with /opt/homebrew/bin on the system path, where Homebrew puts
 the commands of what it installs, belong together.  Move them from the
 default.nix of the darwin directory into a homebrew.nix that it imports,
 with the commented-out taps and brews and the note on them.
+
+/opt/homebrew/bin keeps its place in the system path, so no derivation
+changes.
 ---
  modules/darwin/default.nix  | 20 +-------------------
- modules/darwin/homebrew.nix | 21 +++++++++++++++++++++
- 2 files changed, 22 insertions(+), 19 deletions(-)
+ modules/darwin/homebrew.nix | 20 ++++++++++++++++++++
+ 2 files changed, 21 insertions(+), 19 deletions(-)
  create mode 100644 modules/darwin/homebrew.nix
 
 diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
@@ -54,11 +57,10 @@ index 1f576c3..f822eaf 100644
  }
 diff --git a/modules/darwin/homebrew.nix b/modules/darwin/homebrew.nix
 new file mode 100644
-index 0000000..ce3bdac
+index 0000000..ec3fa5d
 --- /dev/null
 +++ b/modules/darwin/homebrew.nix
-@@ -0,0 +1,21 @@
-+{ ... }:
+@@ -0,0 +1,20 @@
 +{
 +  environment.systemPath = [ "/opt/homebrew/bin" ];
 +

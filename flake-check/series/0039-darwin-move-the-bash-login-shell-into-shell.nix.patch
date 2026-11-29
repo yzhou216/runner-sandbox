@@ -1,4 +1,4 @@
-From 2e97968c596ae0a2d8e89073cf2f6bda32c2bd70 Mon Sep 17 00:00:00 2001
+From dc14315bcca6dd2e74e85a8bf528662def345eff Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:36:00 -0800
 Subject: [PATCH 39/39] darwin: move the bash login shell into shell.nix
@@ -8,8 +8,10 @@ environment.shells, so that it can serve as a login shell, the part of
 the shell that only the Macs need, next to the shell.nix of the
 workstation that both platforms share.  Move it from the default.nix of
 the darwin directory into a shell.nix that it imports.  The default.nix
-of the darwin directory now holds only imports, so drop its pkgs
-argument.
+of the darwin directory now holds only imports, so drop its function
+arguments.
+
+No derivation changes.
 ---
  modules/darwin/default.nix | 9 +--------
  modules/darwin/shell.nix   | 4 ++++

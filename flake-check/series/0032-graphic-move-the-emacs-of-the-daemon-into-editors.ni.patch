@@ -1,4 +1,4 @@
-From 869cf58189f5eec657cf274ed5f5aa1c9e391325 Mon Sep 17 00:00:00 2001
+From 7a907e654f7a91e29b9c57aded7a238b11e0ab24 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:34:15 -0800
 Subject: [PATCH 32/39] graphic: move the emacs of the daemon into editors.nix
@@ -9,6 +9,8 @@ Move the setting from the default.nix of the graphic directory into an
 editors.nix that it imports, named after the modules of tty and of the
 workstation that hold the rest of the editors.  The default.nix of the
 graphic directory now holds only imports.
+
+No derivation changes.
 ---
  modules/nixos/graphic/default.nix | 4 +---
  modules/nixos/graphic/editors.nix | 4 ++++

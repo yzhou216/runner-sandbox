@@ -1,4 +1,4 @@
-From 9e4fd21e9acc895cc3bce9f6196c2b48e733a6eb Mon Sep 17 00:00:00 2001
+From d739f160b220a322721bc3445e4242aa20bca9e9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:32:54 -0800
 Subject: [PATCH 21/39] tty: move the gnupg agent into gnupg.nix
@@ -6,10 +6,12 @@ Subject: [PATCH 21/39] tty: move the gnupg agent into gnupg.nix
 The agent of GnuPG, which also serves as the SSH agent, holds the keys
 of the user.  Move it from the default.nix of the tty directory into a
 gnupg.nix that it imports.
+
+No derivation changes.
 ---
  modules/nixos/tty/default.nix | 7 +------
- modules/nixos/tty/gnupg.nix   | 8 ++++++++
- 2 files changed, 9 insertions(+), 6 deletions(-)
+ modules/nixos/tty/gnupg.nix   | 7 +++++++
+ 2 files changed, 8 insertions(+), 6 deletions(-)
  create mode 100644 modules/nixos/tty/gnupg.nix
 
 diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
@@ -39,11 +41,10 @@ index 3d4185d..82204ff 100644
        lfs.enable = true;
 diff --git a/modules/nixos/tty/gnupg.nix b/modules/nixos/tty/gnupg.nix
 new file mode 100644
-index 0000000..f35676f
+index 0000000..4ab1f2d
 --- /dev/null
 +++ b/modules/nixos/tty/gnupg.nix
-@@ -0,0 +1,8 @@
-+{ ... }:
+@@ -0,0 +1,7 @@
 +{
 +  # GNU Privacy Guard
 +  programs.gnupg.agent = {

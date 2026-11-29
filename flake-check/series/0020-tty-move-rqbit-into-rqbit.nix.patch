@@ -1,4 +1,4 @@
-From ecc1284774da2cc7433c687bed9df53c8327848f Mon Sep 17 00:00:00 2001
+From 71779db08c1226aa2f3c71a1e99593710dcebe37 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:32:54 -0800
 Subject: [PATCH 20/39] tty: move rqbit into rqbit.nix
@@ -7,10 +7,12 @@ The BitTorrent daemon rqbit and the rule of systemd-tmpfiles that
 creates its download directory before it starts belong together.  Move
 both from the default.nix of the tty directory into a rqbit.nix that it
 imports.
+
+No derivation changes.
 ---
  modules/nixos/tty/default.nix | 16 +---------------
- modules/nixos/tty/rqbit.nix   | 17 +++++++++++++++++
- 2 files changed, 18 insertions(+), 15 deletions(-)
+ modules/nixos/tty/rqbit.nix   | 16 ++++++++++++++++
+ 2 files changed, 17 insertions(+), 15 deletions(-)
  create mode 100644 modules/nixos/tty/rqbit.nix
 
 diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
@@ -49,11 +51,10 @@ index fc4aabd..3d4185d 100644
    systemd.user.services.t3code.environment = {
 diff --git a/modules/nixos/tty/rqbit.nix b/modules/nixos/tty/rqbit.nix
 new file mode 100644
-index 0000000..f1e3b61
+index 0000000..22ef868
 --- /dev/null
 +++ b/modules/nixos/tty/rqbit.nix
-@@ -0,0 +1,17 @@
-+{ ... }:
+@@ -0,0 +1,16 @@
 +{
 +  # BitTorrent daemon with an HTTP API and web UI on localhost:3030
 +  services.rqbit = {

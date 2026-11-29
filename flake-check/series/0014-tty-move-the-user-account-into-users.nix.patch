@@ -1,4 +1,4 @@
-From 06c55002be6c49bf162148c9506ecdb746ce39d0 Mon Sep 17 00:00:00 2001
+From e3b9ef67e3b74ed7848fc11eaf8ac2d2d4cdde8a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:29:51 -0800
 Subject: [PATCH 14/39] tty: move the user account into users.nix
@@ -7,10 +7,12 @@ The account of yiyu, with the groups it belongs to, and sudo-rs and
 doas, which let it act as root, are the users of a machine and what they
 may do.  Move them from the default.nix of the tty directory into a
 users.nix that it imports.
+
+No derivation changes.
 ---
  modules/nixos/tty/default.nix | 38 ++---------------------------------
- modules/nixos/tty/users.nix   | 37 ++++++++++++++++++++++++++++++++++
- 2 files changed, 39 insertions(+), 36 deletions(-)
+ modules/nixos/tty/users.nix   | 36 +++++++++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+), 36 deletions(-)
  create mode 100644 modules/nixos/tty/users.nix
 
 diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
@@ -71,11 +73,10 @@ index 39cd188..f2d9fd7 100644
  
 diff --git a/modules/nixos/tty/users.nix b/modules/nixos/tty/users.nix
 new file mode 100644
-index 0000000..aa8ac54
+index 0000000..4b999b4
 --- /dev/null
 +++ b/modules/nixos/tty/users.nix
-@@ -0,0 +1,37 @@
-+{ ... }:
+@@ -0,0 +1,36 @@
 +{
 +  # User account
 +  users.users.yiyu = {

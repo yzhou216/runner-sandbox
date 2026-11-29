@@ -1,4 +1,4 @@
-From 426edcb3b6cf464398ca5a90341c8b77e9eede66 Mon Sep 17 00:00:00 2001
+From ea69878a7ee4b00126affb98592a7395a6cefbfd Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:27:29 -0800
 Subject: [PATCH 07/39] workstation: enable tmux once for both platforms
@@ -14,8 +14,8 @@ changes.
  modules/darwin/default.nix      | 2 --
  modules/nixos/commons.nix       | 1 -
  modules/workstation/default.nix | 1 +
- modules/workstation/tmux.nix    | 4 ++++
- 4 files changed, 5 insertions(+), 3 deletions(-)
+ modules/workstation/tmux.nix    | 3 +++
+ 4 files changed, 4 insertions(+), 3 deletions(-)
  create mode 100644 modules/workstation/tmux.nix
 
 diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
@@ -57,11 +57,10 @@ index d6e7eb9..7ee7f3c 100644
      ./editors.nix
 diff --git a/modules/workstation/tmux.nix b/modules/workstation/tmux.nix
 new file mode 100644
-index 0000000..1f60615
+index 0000000..962d000
 --- /dev/null
 +++ b/modules/workstation/tmux.nix
-@@ -0,0 +1,4 @@
-+{ ... }:
+@@ -0,0 +1,3 @@
 +{
 +  programs.tmux.enable = true;
 +}

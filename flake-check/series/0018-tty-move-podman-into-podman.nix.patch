@@ -1,4 +1,4 @@
-From 7ba2db0156637f1ae3ad11b4558a4d706d5f7be3 Mon Sep 17 00:00:00 2001
+From 3bc214ba1afe033dc3a79080c9960dec871b3c3b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:32:53 -0800
 Subject: [PATCH 18/39] tty: move podman into podman.nix
@@ -7,10 +7,12 @@ Podman, with the socket that stands in for that of Docker, runs the
 containers of a machine.  Move it from the default.nix of the tty
 directory into a podman.nix that it imports.  The account of yiyu keeps
 its membership of the podman group in users.nix, with its other groups.
+
+No derivation changes.
 ---
  modules/nixos/tty/default.nix | 6 +-----
- modules/nixos/tty/podman.nix  | 7 +++++++
- 2 files changed, 8 insertions(+), 5 deletions(-)
+ modules/nixos/tty/podman.nix  | 6 ++++++
+ 2 files changed, 7 insertions(+), 5 deletions(-)
  create mode 100644 modules/nixos/tty/podman.nix
 
 diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
@@ -39,11 +41,10 @@ index da25b20..d661fde 100644
        enable = true;
 diff --git a/modules/nixos/tty/podman.nix b/modules/nixos/tty/podman.nix
 new file mode 100644
-index 0000000..860b180
+index 0000000..27a3415
 --- /dev/null
 +++ b/modules/nixos/tty/podman.nix
-@@ -0,0 +1,7 @@
-+{ ... }:
+@@ -0,0 +1,6 @@
 +{
 +  virtualisation.podman = {
 +    enable = true;

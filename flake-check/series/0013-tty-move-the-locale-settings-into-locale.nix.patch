@@ -1,4 +1,4 @@
-From 8a95e3aa3f580fbd03ec7ea5728890efed217254 Mon Sep 17 00:00:00 2001
+From 3fd1f8082c7b6671b0d677ee1ada8032c63b6458 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:29:33 -0800
 Subject: [PATCH 13/39] tty: move the locale settings into locale.nix
@@ -8,6 +8,8 @@ automatic-timezoned sets from the location, make up the locale of a
 machine.  Move them from the default.nix of the tty directory into a
 locale.nix that it imports, and drop the lib argument of default.nix,
 which only the locale settings used.
+
+No derivation changes.
 ---
  modules/nixos/tty/default.nix | 20 +-------------------
  modules/nixos/tty/locale.nix  | 20 ++++++++++++++++++++

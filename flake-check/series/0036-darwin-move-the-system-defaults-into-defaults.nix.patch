@@ -1,4 +1,4 @@
-From e69975c125cb9af3cef6940fc79149997e0abbaf Mon Sep 17 00:00:00 2001
+From bae829ecdaaec13ee1c307e7964f78cdccb2fd0e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:36:00 -0800
 Subject: [PATCH 36/39] darwin: move the system defaults into defaults.nix
@@ -8,10 +8,12 @@ remapping of Caps Lock to Control, and the silenced startup chime make
 up how macOS itself behaves.  Move them from the default.nix of the
 darwin directory into a defaults.nix that it imports, named after
 system.defaults, which holds most of them.
+
+No derivation changes.
 ---
- modules/darwin/default.nix  | 84 +-----------------------------------
- modules/darwin/defaults.nix | 85 +++++++++++++++++++++++++++++++++++++
- 2 files changed, 86 insertions(+), 83 deletions(-)
+ modules/darwin/default.nix  | 84 +------------------------------------
+ modules/darwin/defaults.nix | 84 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 85 insertions(+), 83 deletions(-)
  create mode 100644 modules/darwin/defaults.nix
 
 diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
@@ -118,11 +120,10 @@ index 2e0195a..1f576c3 100644
      global.brewfile = true;
 diff --git a/modules/darwin/defaults.nix b/modules/darwin/defaults.nix
 new file mode 100644
-index 0000000..de5c1b9
+index 0000000..f3bd3a5
 --- /dev/null
 +++ b/modules/darwin/defaults.nix
-@@ -0,0 +1,85 @@
-+{ ... }:
+@@ -0,0 +1,84 @@
 +{
 +  system = {
 +    startup.chime = false;

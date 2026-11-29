@@ -1,4 +1,4 @@
-From ac6bb80b995bf3d316a6efc540907c525c3aadec Mon Sep 17 00:00:00 2001
+From 365b19e2595731a202a2eaa06da332c93e2d2645 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:28:36 -0800
 Subject: [PATCH 11/39] nixos: split the configuration into tty and graphic
@@ -19,10 +19,20 @@ concern.
 Remove tty.nix, which nothing imports.  It imported commons.nix and set
 emacs-git-nox, an Emacs without the graphical interface, as the package
 of the Emacs daemon.  That setting comes back in a later commit, as a
-default of the tty directory that graphic overrides.
+default of the tty directory.
 
 Update the notes on the router in flake.nix and the comment of the check
 workflow, which name the module that fetches emacs-overlay and Emacs.
+
+router imports tty at the depth at which it imported commons.nix, so
+its system stays the same.  galago installs the same packages as
+before, and only their order in environment.systemPackages changes:
+the module system lists the definitions of graphic, which galago now
+imports after tty, before those of tty, so linux-manual, nixos-facter,
+lilypond, and pandoc move from before the graphical programs to after
+the theming packages.  buildEnv uses that order only to choose between
+files at the same path, and the four share no path with the packages
+they now follow, so system-path changes derivation but not content.
 ---
  .github/workflows/check.yml                        | 3 ++-
  flake.nix                                          | 2 +-

@@ -1,28 +1,30 @@
-From 9dfa92b1503395cedeffc262651666ecdb9fe444 Mon Sep 17 00:00:00 2001
+From 3cfe1ffd7b81f729d2f6ef65f3b8d435b8f37078 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:33:12 -0800
 Subject: [PATCH 28/39] tty: move t3code into a directory of its own
 
 The service of t3code, its environment, and the module that exports the
 Modus Vivendi themes of Emacs for it, with the Emacs Lisp that does the
-export, make up one concern that spans three files.  Gather them in a
+export, make up one concern that spanned three files.  Gather them in a
 t3code directory of tty: default.nix holds the service and its
-environment, and imports themes.nix, from t3code-themes.nix, which the
-directory makes the prefix of redundant.  tty/default.nix now holds only
-imports.
+environment and imports themes.nix, the former t3code-themes.nix, whose
+prefix the directory now gives.  The default.nix of the tty directory
+now holds only imports.
 
 The Emacs Lisp keeps its name, t3code-themes.el.  Emacs Lisp names a
 library after its file: the first and the last line of the file, and its
 usage note, name t3code-themes.el, and its symbols carry the
 t3code-themes- prefix.  Renaming it would mean editing those lines, and
-the store path of the file, whose name and content the derivation of the
-exported themes depends on, would change.
+would change the store path of the file, on whose name and content the
+derivation of the exported themes depends.
+
+No derivation changes.
 ---
  modules/nixos/tty/default.nix                 | 24 +------------------
- modules/nixos/tty/t3code/default.nix          | 24 +++++++++++++++++++
+ modules/nixos/tty/t3code/default.nix          | 23 ++++++++++++++++++
  .../nixos/tty/{ => t3code}/t3code-themes.el   |  0
  .../{t3code-themes.nix => t3code/themes.nix}  |  0
- 4 files changed, 25 insertions(+), 23 deletions(-)
+ 4 files changed, 24 insertions(+), 23 deletions(-)
  create mode 100644 modules/nixos/tty/t3code/default.nix
  rename modules/nixos/tty/{ => t3code}/t3code-themes.el (100%)
  rename modules/nixos/tty/{t3code-themes.nix => t3code/themes.nix} (100%)
@@ -63,11 +65,10 @@ index 75fa133..22e54b4 100644
  }
 diff --git a/modules/nixos/tty/t3code/default.nix b/modules/nixos/tty/t3code/default.nix
 new file mode 100644
-index 0000000..765aa40
+index 0000000..0eb9c88
 --- /dev/null
 +++ b/modules/nixos/tty/t3code/default.nix
-@@ -0,0 +1,24 @@
-+{ ... }:
+@@ -0,0 +1,23 @@
 +{
 +  imports = [ ./themes.nix ];
 +

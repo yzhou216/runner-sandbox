@@ -1,4 +1,4 @@
-From 8ca209e5defd7595325925483b8b2ee68d81500a Mon Sep 17 00:00:00 2001
+From afb97aca74843a93467e9da2a0e87c666cd67850 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:33:06 -0800
 Subject: [PATCH 25/39] tty: move git with lfs into version-control.nix
@@ -9,10 +9,12 @@ version control tools on both platforms.  Move the NixOS part from the
 default.nix of the tty directory into a version-control.nix that it
 imports, named after the module of the workstation that holds the rest
 of the concern.
+
+No derivation changes.
 ---
  modules/nixos/tty/default.nix         | 8 +-------
- modules/nixos/tty/version-control.nix | 7 +++++++
- 2 files changed, 8 insertions(+), 7 deletions(-)
+ modules/nixos/tty/version-control.nix | 6 ++++++
+ 2 files changed, 7 insertions(+), 7 deletions(-)
  create mode 100644 modules/nixos/tty/version-control.nix
 
 diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
@@ -41,11 +43,10 @@ index 15c93f5..b8291ba 100644
  }
 diff --git a/modules/nixos/tty/version-control.nix b/modules/nixos/tty/version-control.nix
 new file mode 100644
-index 0000000..a887b85
+index 0000000..d8ac829
 --- /dev/null
 +++ b/modules/nixos/tty/version-control.nix
-@@ -0,0 +1,7 @@
-+{ ... }:
+@@ -0,0 +1,6 @@
 +{
 +  programs.git = {
 +    enable = true;

@@ -1,4 +1,4 @@
-From 081f937372e2d089d1003475142aa5a0df529755 Mon Sep 17 00:00:00 2001
+From d492c04549f3e1bc728454a01f21717f7f03ea8c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:34:15 -0800
 Subject: [PATCH 31/39] graphic: move the mtp udev rule into peripherals.nix
@@ -8,6 +8,8 @@ cameras that speak MTP, devices that a machine with a screen has
 attached.  Move them from the default.nix of the graphic directory into
 a peripherals.nix that it imports, named after the module of tty that
 holds the rest of the peripherals.
+
+No derivation changes.
 ---
  modules/nixos/graphic/default.nix     | 8 ++------
  modules/nixos/graphic/peripherals.nix | 5 +++++

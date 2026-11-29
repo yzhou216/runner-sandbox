@@ -1,14 +1,24 @@
-From d1edcf4cb455eaa574b3e6148e934d9e9df64b41 Mon Sep 17 00:00:00 2001
+From 39b3e9b9a5dfa2ed67788bfb2b8db4c67f64ece7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:33:06 -0800
 Subject: [PATCH 26/39] tty: move the developer documentation into
  documentation.nix
 
 The documentation for developers and the manual of the Linux kernel are
-the part of the documentation that only NixOS has, next to the
-documentation.nix of the workstation that both platforms share.  Move
-them from the default.nix of the tty directory into a documentation.nix
-that it imports.
+the part of the documentation that only the NixOS machines have, next to
+the documentation.nix of the workstation that both platforms share.
+Move them from the default.nix of the tty directory into a
+documentation.nix that it imports.
+
+Every machine installs the same packages as before.  Only their order in
+environment.systemPackages changes, since the module system lists the
+definitions of the deeper documentation.nix before those of the
+default.nix of the tty directory: linux-manual now comes before
+nixos-facter on router, and before nixos-facter and the packages of
+graphic on galago.  buildEnv uses that order only to choose between
+files at the same path, and linux-manual shares no path with the
+packages it now precedes, so system-path changes derivation but not
+content.
 ---
  modules/nixos/tty/default.nix       | 6 +-----
  modules/nixos/tty/documentation.nix | 9 +++++++++

@@ -1,4 +1,4 @@
-From c3e22652cd9aa49a10188e02c1cbe0b84090d408 Mon Sep 17 00:00:00 2001
+From 6d432bccd2eadef3961465fc9bf86fd4c340b5ab Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:34:14 -0800
 Subject: [PATCH 29/39] graphic: move the graphical programs into programs.nix
@@ -9,6 +9,16 @@ along with the Android tools that mirror a phone onto the screen, are
 the programs that a machine with a screen adds.  Move them from the
 default.nix of the graphic directory into a programs.nix that it
 imports.
+
+galago installs the same packages as before.  Only their order in
+environment.systemPackages changes, since the module system lists the
+definitions of programs.nix, at the depth of the files of tty, after
+those of tty, which galago imports first: the graphical programs, from
+tdf to scrcpy, now come before lilypond, pandoc, linux-manual, and
+nixos-facter, which stay before the theming packages.  buildEnv uses
+that order only to choose between files at the same path, and the
+graphical programs share no path with the packages they now precede, so
+system-path changes derivation but not content.
 ---
  modules/nixos/graphic/default.nix  | 41 ++------------------------
  modules/nixos/graphic/programs.nix | 46 ++++++++++++++++++++++++++++++
