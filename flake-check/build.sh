@@ -4,8 +4,10 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Builds the flake attributes listed in flake-check/build, from the base
-# commit with flake-check/flake.patch applied, and lists the files of
-# each output.
+# commit with flake-check/flake.patch applied, and lists the files and the
+# runtime closure of each output.  A line @<name> builds attribute <name>
+# of flake-check/build.nix instead, for a derivation that no flake
+# attribute names.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -35,15 +37,22 @@ echo >>"$r"
 status=0
 while read -r t; do
   t=${t%%#*}
-  t=$(echo "$t" | xargs)
+  # Trimmed without xargs, which would drop the quotes of an attribute
+  # name such as "t3code.service"
+  t=$(echo "$t" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')
   [ -z "$t" ] && continue
-  if nix build --impure --keep-going --no-link --print-out-paths -L "$work/cand#$t" >"$out/$t.paths" 2>"$out/$t.log"; then
+  case $t in
+    @*) installable=(--expr "(import $here/build.nix { flakePath = \"$work/cand\"; }).${t#@}") ;;
+    *) installable=("$work/cand#$t") ;;
+  esac
+  if nix build --impure --keep-going --no-link --print-out-paths -L "${installable[@]}" >"$out/$t.paths" 2>"$out/$t.log"; then
     echo "- \`$t\`: built" >>"$r"
     # Each output, with its file listing in the JSON of `nix store ls`,
     # for checks of what buildEnv links from it
     while read -r p; do
       echo "  - \`$p\`" >>"$r"
       nix store ls --recursive --json "$p" >"$out/$(basename "$p").ls.json"
+      nix path-info -r "$p" >"$out/$(basename "$p").closure"
     done <"$out/$t.paths"
   else
     status=1
