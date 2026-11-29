@@ -13,7 +13,7 @@
 
 use std::{path::PathBuf, thread, time::Duration};
 
-use iced::futures::{Stream, channel::mpsc};
+use futures::{Stream, channel::mpsc};
 use itertools::Itertools;
 
 use crate::{

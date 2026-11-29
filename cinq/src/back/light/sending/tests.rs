@@ -14,7 +14,7 @@ use std::{
 };
 
 use ::sacn::packet::{AcnRootLayerProtocol, E131RootLayerData};
-use iced::futures::channel::mpsc::{self as reporting, UnboundedReceiver};
+use futures::channel::mpsc::{self as reporting, UnboundedReceiver};
 
 use super::run;
 use crate::back::light::{Interface, Universe, Universes, binding};

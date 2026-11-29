@@ -12,7 +12,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use iced::futures::channel::mpsc::{self, TryRecvError, UnboundedReceiver};
+use futures::channel::mpsc::{self, TryRecvError, UnboundedReceiver};
 use tempfile::TempDir;
 
 use super::{findings, playing};

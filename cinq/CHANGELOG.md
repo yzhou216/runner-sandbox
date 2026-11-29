@@ -38,6 +38,11 @@ Major changes and improvements in each release of cinq, newest first.
   loading.  Now a slow file holds back only the cues that name it, and
   opening another show starts loading its files at once.
 
+- The cue list, the warnings, and the search of a show of thousands of cues
+  are much faster.  They found the target and the group of each cue by looking
+  through every cue, so that their time grew with the square of the number of
+  cues.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration

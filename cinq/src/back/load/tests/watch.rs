@@ -7,7 +7,7 @@
 
 use std::{fs, time::Duration};
 
-use iced::futures::{FutureExt, StreamExt};
+use futures::{FutureExt, StreamExt};
 
 use super::recheck::{directory, looked_at, read};
 use crate::{

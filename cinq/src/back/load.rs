@@ -17,8 +17,8 @@ use std::iter;
 use std::{collections::HashMap, num::NonZero, panic, path::PathBuf, thread};
 
 #[cfg(test)]
-use iced::futures::channel::mpsc;
-use iced::futures::channel::mpsc::UnboundedSender;
+use futures::channel::mpsc;
+use futures::channel::mpsc::UnboundedSender;
 use itertools::Itertools;
 use rayon::{
     ThreadPool, ThreadPoolBuilder,
