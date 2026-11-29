@@ -1,0 +1,129 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs the new recipes of the skill as they are written: the Wayland and sound
+# blocks of platforms/linux.md, the FreeBSD blocks of platforms/freebsd.md, the
+# steps of warm-cache.yml with a restore by prefix, and the concurrency block.
+name: Skill recipes
+on: push
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  wayland:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          nix build --out-link tools nixpkgs#sway nixpkgs#wtype nixpkgs#grim nixpkgs#wf-recorder
+          for link in tools*; do echo "$(readlink -f "$link")/bin" >> "$GITHUB_PATH"; done
+      - run: tests/wayland.sh
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: wayland
+          path: |
+            screenshot.png
+            video.mp4
+            sway.log
+          if-no-files-found: ignore
+
+  sound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q pulseaudio pulseaudio-utils libasound2-plugins alsa-utils ffmpeg
+      - run: tests/sound.sh
+
+  freebsd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NAME: hello
+    steps:
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.1'
+          arch: x86_64
+          envs: 'NAME'
+          prepare: pkg install -y bash
+          run: |
+            echo "$NAME from $(uname -sr)" > test.log
+            jail -c name=nonet path=/ vnet persist
+            jexec nonet ifconfig lo0 inet 127.0.0.1/8 up
+            jexec nonet ping -c 1 -t 2 127.0.0.1 && echo "loopback up" >> test.log
+            jexec nonet ifconfig lo0 inet 127.0.0.1 -alias
+            jexec nonet ping -c 1 -t 2 127.0.0.1 || echo "loopback gone" >> test.log
+            jail -r nonet
+      - run: |
+          cat test.log
+          grep -q '^hello from FreeBSD' test.log
+          grep -q '^loopback up' test.log
+          grep -q '^loopback gone' test.log
+
+  freebsd-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: |
+          mkdir input && date > input/stamp
+          tar -cf input.tar input
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          arch: x86_64
+          sync: no
+          prepare: pkg install -y rsync
+      - run: |
+          for _ in 1 2 3; do
+            rsync -a -e ssh input.tar freebsd:/tmp/ && break
+          done
+      - shell: freebsd {0}
+        run: |
+          tar -xf /tmp/input.tar -C /tmp
+          cat /tmp/input/stamp
+
+  warm:
+    runs-on: ubuntu-latest
+    env:
+      # As warm-cache.yml receives them from gh workflow run
+      RUN: mkdir -p deps more && date > deps/stamp && uname -m > more/arch
+      PATHS: "deps\nmore"
+    steps:
+      - uses: actions/checkout@v7
+      - run: eval "$RUN"
+      - uses: actions/cache/save@v6
+        with:
+          path: ${{ env.PATHS }}
+          key: recipes-ubuntu-latest-${{ github.run_id }}-${{ github.run_attempt }}
+
+  restore:
+    needs: warm
+    runs-on: ubuntu-latest
+    steps:
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            deps
+            more
+          key: recipes-ubuntu-latest-${{ github.sha }}
+          restore-keys: recipes-ubuntu-latest-
+      - env:
+          MATCHED: ${{ steps.cache.outputs.cache-matched-key }}
+        run: |
+          echo "restored $MATCHED"
+          cat deps/stamp more/arch
+          [[ $MATCHED == recipes-ubuntu-latest-${{ github.run_id }}-* ]]

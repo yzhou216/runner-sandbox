@@ -3,15 +3,17 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 name: runner-sandbox
-description: Run tests on GitHub-hosted runners (GNU/Linux, Windows, and Darwin, on amd64 and aarch64) and RISE RISC-V runners through a public sandbox repository, one branch per session.  Use when work needs an operating system or architecture the local machine lacks, such as testing a Darwin program from GNU/Linux.
+description: Run tests on GitHub-hosted runners (GNU/Linux, Windows, and Darwin, on amd64 and aarch64), RISE RISC-V runners, and FreeBSD virtual machines through a public sandbox repository, one branch per session.  Use when work needs an operating system or architecture the local machine lacks, such as testing a Darwin program from GNU/Linux.
 ---
 
 # runner-sandbox
 
 This repository is a throwaway sandbox for testing on GitHub-hosted runners.
-Its default branch holds only these instructions and a workflow that reviews
-pull requests.  Every session works on a branch of its own, which stays behind
-as the record of what was tested and as a worked example for later sessions.
+Its default branch holds these instructions, notes for each platform in
+`platforms/`, two scripts in `scripts/`, a workflow that warms caches, and a
+workflow that reviews pull requests.  Every session works on a branch of its
+own, which stays behind as the record of what was tested and as a worked
+example for later sessions.
 
 ## Rules
 
@@ -30,7 +32,8 @@ as the record of what was tested and as a worked example for later sessions.
 Run every `gh` command with `-R "$repo"`, where `repo` is the sandbox as
 `owner/name`.  In a clone of a fork, `gh` otherwise targets the parent
 repository.  Use the sandbox your user names, or else `RUNNER_SANDBOX_REPO`,
-or else the repository named `runner-sandbox` in your user's account:
+or else the repository named `runner-sandbox` in your user's account; the
+scripts choose it the same way:
 
 ```sh
 repo=${RUNNER_SANDBOX_REPO:-$(gh api user -q .login)/runner-sandbox}
@@ -49,32 +52,54 @@ than creating or changing one.
    cd "$dir" && git switch -c "myproject/$(date -u +%F)-darwin-build"
    ```
 
-2. Add what to test, such as prebuilt binaries, a source snapshot, or
-   scripts, and one workflow in `.github/workflows/` that runs `on: push`;
-   `workflow_dispatch` and `schedule` only trigger workflows on the default
-   branch.  Check the workflow with `actionlint` (`nix run nixpkgs#actionlint`
-   on Nix) before pushing.  A run that fails at once with a workflow file
-   issue has a syntax error, such as an unquoted colon and space in a one-line
-   `run`.
+2. Look for an earlier session that did something alike, and start from its
+   workflow and scripts.  `scripts/sessions.sh` lists the session branches,
+   newest first, with the first heading of each `README.md`; given words, it
+   keeps the branches whose name or `README.md` holds all of them.  Copy files
+   from a branch with:
 
-3. Commit, push, and follow the run of that commit:
+   ```sh
+   scripts/sessions.sh freebsd test
+   git fetch --depth 1 origin <branch>
+   git checkout FETCH_HEAD -- .github/workflows/<file> <other paths>
+   ```
+
+3. Add what to test (see [Getting the project in](#getting-the-project-in))
+   and one workflow in `.github/workflows/` that runs `on: push`;
+   `workflow_dispatch` and `schedule` only trigger workflows on the default
+   branch.  Follow [Workflows](#workflows), and check the workflow with
+   `actionlint` (`nix run nixpkgs#actionlint` on Nix) before pushing.  A run
+   that fails at once with a workflow file issue has a syntax error, such as an
+   unquoted colon and space in a one-line `run`.
+
+4. Commit, push, and follow the runs of that commit:
 
    ```sh
    git push -u origin HEAD
-   sha=$(git rev-parse HEAD)
-   until run=$(gh run list -R "$repo" -c "$sha" \
-     --json databaseId -q '.[0].databaseId') && [ -n "$run" ]; do
-     sleep 5
-   done
-   gh run watch "$run" -R "$repo" --exit-status
-   gh run view "$run" -R "$repo" --log-failed
+   scripts/follow.sh
    ```
 
-4. Fix and push again on the same branch until the results are clear.
+   `scripts/follow.sh [commit]` asks every `EVERY` seconds (60 by default) for
+   at most `WAIT` seconds (540 by default, within a command limit of ten
+   minutes), then exits 0 when every run succeeded, 1 after printing the end
+   of each failed run's log, or 3 while runs are still going; run it again to
+   keep waiting.  `gh run download <run> -R "$repo" -D <dir>` fetches the
+   artifacts.  Wait in the foreground: a watcher left in the background can
+   outlive the agent's turn, which then ends with nothing reported.  Avoid
+   `gh run watch` without `-i 30` or more: it asks every 3 seconds, and all
+   sessions of one account share 5000 API requests an hour, which a few such
+   watchers use up.  `gh api rate_limit` shows what is left and costs nothing.
 
-5. Finish with a `README.md` that records what was tested, on which runners,
-   and the outcome, with run IDs.  Commit it with `[skip ci]` in the message,
-   so that pushing starts no runs, then push and leave the branch.
+5. Fix and push again on the same branch until the results are clear.
+   Runners fail now and then for reasons of their own, such as an installer
+   that cannot start its service or a damaged copy into a virtual machine, so
+   rerun a failed job once with `gh run rerun <run> -R "$repo" --failed`
+   before blaming the project.
+
+6. Finish with a `README.md` whose first heading says in one line what was
+   tested, which is what `scripts/sessions.sh` shows, and which records the
+   runners and the outcome, with run IDs.  Commit it with `[skip ci]` in the
+   message, so that pushing starts no runs, then push and leave the branch.
 
 If commits land on the default branch by mistake, push them to the session
 branch and restore the default branch to its last commit before them:
@@ -84,15 +109,112 @@ git push origin HEAD:refs/heads/<session-branch>
 git push --force-with-lease origin <last-clean-commit>:<default-branch>
 ```
 
+## Getting the project in
+
+- A commit pushed to a public repository needs no copy: clone the project at
+  its full SHA in the job, or build a flake with
+  `nix build github:<owner>/<repo>/<sha>#<package>`.
+- Commits pushed nowhere go in as a snapshot of their tree in a directory of
+  the session branch.  The project's own workflows stay idle there, since only
+  the root's `.github/workflows` runs, and a flake there builds with
+  `nix build ./<name>`:
+
+  ```sh
+  git rm -rq --ignore-unmatch <name> && mkdir <name>
+  git -C <project> archive HEAD | tar -x -C <name>
+  git add -A <name>
+  git commit -m "<name>: $(git -C <project> log -1 --format='%h %s')"
+  ```
+
+- What an earlier run built need not be built again:
+  `actions/download-artifact` with `run-id: <run>` and
+  `github-token: ${{ secrets.GITHUB_TOKEN }}` fetches its artifacts, given
+  `permissions: actions: read`.
+
+## Workflows
+
+- Set `defaults.run.shell: bash` so every step runs Bash with `pipefail`, Git
+  Bash on Windows included.  Otherwise Windows steps run PowerShell, and other
+  steps run `bash -e` without `pipefail`, so `cmd | tail` reports the status
+  of `tail`.
+- Use `strategy.fail-fast: false` in matrices, so that a failing job does not
+  cancel the rest of the matrix.
+- Let a push cancel the runs of the branch that it makes stale, which frees
+  runners for every session of the account:
+
+  ```yaml
+  concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+  ```
+
+- Make each check fail its step when it finds a problem, and keep the
+  evidence: write logs to files, run long scripts with `bash -x`, and upload
+  them in a step with `if: always()`.  A step that ends in `|| true` is green
+  whatever happened, and its run proves nothing until someone reads the
+  artifacts.
+- To learn what a change broke, test the versions before and after it in one
+  run, such as in a matrix over the commit.  Runner images change from week
+  to week, so a result that differs from an earlier session's but is the same
+  for both versions comes from the runner.
+- Tar directories before uploading them with `actions/upload-artifact`, which
+  drops file modes.  Artifacts uploaded with `archive: false` cannot be
+  fetched with `gh run download`; use
+  `gh api "repos/$repo/actions/artifacts/<id>/zip" > <file>`.
+- Nix installs with `cachix/install-nix-action` on GNU/Linux and Darwin
+  runners.  If a build needs more disk space than a GitHub-hosted GNU/Linux
+  runner has free, run `wimpysworld/nothing-but-nix` before it; otherwise skip
+  it to save time.
+
+## Caches
+
+A run restores only caches saved on its own branch or on the default branch,
+so the first run of every session branch starts cold.  For one Rust project,
+a first run took 12 to 16 minutes and later runs on the same branch about 2.
+The workflow `warm-cache.yml` runs on the default branch, so a cache it saves
+warms the first run of every later branch.  It checks out a session branch,
+runs commands from it, and saves the paths it is given:
+
+```sh
+gh workflow run warm-cache.yml -R "$repo" -f ref=<session-branch> \
+  -f runner=ubuntu-latest -f key=myproject-ubuntu-latest-$(date -u +%F) \
+  -f path=$'~/.cargo/registry\n~/.cargo/git\nmyproject/target' \
+  -f run='cd myproject && cargo test --no-run'
+```
+
+Session workflows then restore the newest cache of that prefix, and save
+their own for their branch's later runs:
+
+```yaml
+- uses: actions/cache@v6
+  with:
+    path: |
+      ~/.cargo/registry
+      ~/.cargo/git
+      myproject/target
+    key: myproject-ubuntu-latest-${{ github.sha }}
+    restore-keys: myproject-ubuntu-latest-
+```
+
+- A cache restores only with the same `path` lines in the same order, so copy
+  them from the warming command.
+- A key cannot be saved twice, so give each warming its own key, such as the
+  date, and restore by the prefix.  Put the runner label in the key: a
+  cache's version comes from its paths, not from the runner's architecture,
+  so a restore by prefix can take a cache of either.
+- The sandbox holds 10 GB of caches in all, and drops those unused for a week
+  and the oldest beyond that size, so cache what is slow to make, such as
+  compiled dependencies, rather than whole build trees.
+
 ## Improving this skill
 
 If a session finds a trick that later sessions would need, such as a runner
 quirk and its workaround, propose it for this skill.  With your user's
 approval, open a pull request against
 [yzhou216/runner-sandbox](https://github.com/yzhou216/runner-sandbox) that
-changes only `SKILL.md` and cites the session branch and run IDs that show the
-trick.  After finishing the session, branch from that repository's default
-branch:
+changes only the skill's files (`SKILL.md`, `platforms/`, and `scripts/`)
+and cites the session branch and run IDs that show the trick.  After
+finishing the session, branch from that repository's default branch:
 
 ```sh
 upstream=yzhou216/runner-sandbox
@@ -100,8 +222,8 @@ git fetch --depth 1 "https://github.com/$upstream" master
 git switch -c "runner-sandbox/$(date -u +%F)-<topic>" FETCH_HEAD
 ```
 
-Edit and commit `SKILL.md`, then push the branch to the sandbox and open the
-pull request:
+Edit and commit, then push the branch to the sandbox and open the pull
+request:
 
 ```sh
 git push -u origin HEAD
@@ -118,6 +240,12 @@ its copy of the list as unknown.  What a label runs, such as the release
 behind a `-latest` label, is in the
 [runner-images](https://github.com/actions/runner-images) repository.
 
+All sessions of one account share its limit on jobs that run at once, so a
+session that queues hundreds of runs delays the others for hours.  Cancel
+your own superseded runs with `gh run cancel`, never another session's.
+Darwin jobs have waited about half an hour for a runner, so allow for that in
+any timeout that waits on one.
+
 For riscv64, the [RISE RISC-V runners](https://riscv-runners.riseproject.dev/)
 are free once their GitHub App is installed on the sandbox.  Choose a label
 marked generally available in their
@@ -132,120 +260,27 @@ self-hosted-runner:
   labels: [<label>]
 ```
 
-## Notes
+For FreeBSD, run a virtual machine on a GNU/Linux runner, as
+[platforms/freebsd.md](platforms/freebsd.md) shows.
 
-- Set `defaults.run.shell: bash` so every step runs Bash with `pipefail`, Git
-  Bash on Windows included.  Otherwise Windows steps run PowerShell, and other
-  steps run `bash -e` without `pipefail`, so `cmd | tail` reports the status
-  of `tail`.
-- Use `strategy.fail-fast: false` in matrices, so that a failing job does not
-  cancel the rest of the matrix.
-- Tar directories before uploading them with `actions/upload-artifact`, which
-  drops file modes.  Artifacts uploaded with `archive: false` cannot be
-  fetched with `gh run download`; use
-  `gh api "repos/$repo/actions/artifacts/<id>/zip" > <file>`.
-- Nix installs with `cachix/install-nix-action` on GNU/Linux and Darwin
-  runners.  If a build needs more disk space than a GitHub-hosted GNU/Linux
-  runner has free, run `wimpysworld/nothing-but-nix` before it; otherwise skip
-  it to save time.
-
-### Screenshots and videos
+## Screenshots and videos
 
 Upload captures with `actions/upload-artifact` and view them after
 `gh run download`; `ffmpeg -i video.mp4 -vf fps=1 frame-%02d.png` splits a
-video into one image per second.  The last two commands of each block below
-take a screenshot and five seconds of video.
+video into one image per second.  On Windows and Darwin, a window that
+another covers shows black or stale in captures, so place windows side by
+side.  Each platform's notes show how to capture its desktop.
 
-- GNU/Linux runners have no display, but have `Xvfb`.  Start it in the
-  background, where it outlives the step, and capture it with `ffmpeg`, which
-  apt installs in under a minute:
+## Platforms
 
-  ```sh
-  Xvfb :99 -screen 0 1280x800x24 &
-  echo DISPLAY=:99 >> "$GITHUB_ENV"
-  sudo apt-get update && sudo apt-get install -y ffmpeg
-  ffmpeg -f x11grab -video_size 1280x800 -i :99 -frames:v 1 screenshot.png
-  ffmpeg -f x11grab -video_size 1280x800 -framerate 15 -t 5 -i :99 \
-    -pix_fmt yuv420p video.mp4
-  ```
+Read the notes of each platform that a session uses:
 
-- On Darwin, `screencapture` records the GUI session without a grant of its
-  own, since the system TCC database grants Screen Recording to the runner:
-
-  ```sh
-  screencapture -x screenshot.png
-  screencapture -x -V 5 video.mov
-  ```
-
-- Windows runners show a 1024x768 desktop, which `ffmpeg` captures after
-  `choco install ffmpeg -y`:
-
-  ```sh
-  ffmpeg -f gdigrab -i desktop -frames:v 1 screenshot.png
-  ffmpeg -f gdigrab -framerate 15 -t 5 -i desktop -pix_fmt yuv420p video.mp4
-  ```
-
-### Darwin
-
-- System Integrity Protection is off, and the `runner` user has a logged-in
-  GUI session, so launchd agents and event taps work.  Check SIP with
-  `csrutil status`, and load an agent with
-  `launchctl bootstrap gui/$(id -u) <plist>`.
-- Grant a privacy permission, here Accessibility, by writing the system TCC
-  database:
-
-  ```sh
-  sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" "
-    INSERT OR REPLACE INTO access (service, client, client_type,
-      auth_value, auth_reason, auth_version, flags)
-    VALUES ('kTCCServiceAccessibility', '/usr/local/bin/program', 1,
-      2, 4, 1, 0);"
-  ```
-
-  TCC checks the responsible process, which for anything started from the
-  job's shell is the runner, so start the program as a launchd agent for TCC
-  to check the program itself.  Restart it after the grant: a running process
-  keeps its earlier answer.
-- `swiftc` is available for small helpers, such as posting or watching input
-  events with CoreGraphics.
-- Linkers sign aarch64 binaries ad hoc, but not amd64 ones, for which
-  `codesign -dv` fails.
-
-### Windows
-
-- Jobs run as `runneradmin`, elevated, in the console session, so windows
-  that a step opens show on the desktop.
-- Git's system configuration sets `core.autocrlf true` and
-  `core.symlinks true`, and Developer Mode is on, so `actions/checkout` writes
-  text files with CRLF line endings and symbolic links as links.  To keep the
-  committed line endings, run `git config --global core.autocrlf false` before
-  checkout, or commit a `.gitattributes` with `* -text`.  Check with
-  `git ls-files --eol`, since `grep $'\r$'` in Git Bash matches every line.
-- Git Bash rewrites arguments that look like POSIX paths for native
-  programs: `cmd /c echo /usr/bin` starts an interactive `cmd`, and
-  `cmd //c echo /usr/bin` prints `C:/Program Files/Git/usr/bin`.  Set
-  `MSYS_NO_PATHCONV=1` to pass arguments unchanged.  Git Bash's `ln -s`
-  copies the file unless `MSYS=winsymlinks:nativestrict` is set.
-- Python writes to a pipe in cp1252 and raises `UnicodeEncodeError` on
-  characters outside it; set `PYTHONUTF8=1`.
-- `TEMP` is the 8.3 short path `C:\Users\RUNNER~1\AppData\Local\Temp`, which
-  Git Bash shows as `/tmp`, so resolve paths before comparing them.
-- The workspace is on `D:`, which has more free space than `C:`; aarch64 has
-  only `C:`.
-- On aarch64, Git Bash runs as amd64 under emulation, while PowerShell,
-  Python, and Go run natively, and Defender real-time protection is on.  A
-  privacy settings prompt has covered the desktop there;
-  `Stop-Process -Name WWAHost` closes it but opens the Start menu, which
-  Escape closes.  A prompt to update WSL has also appeared over other windows.
-
-### RISC-V
-
-- RISE runners are Docker containers with a Docker daemon available inside;
-  jobs run as `runner` with `sudo`.  On the `scaleway-em-rv1` board, they have
-  4 `rv64imafdcsu` CPUs, without the vector extension, 15 GiB of memory, and
-  76 GB of free disk.
-- RISE's documentation lists `clang` and `node`, but neither is on `PATH`;
-  JavaScript actions such as `actions/checkout` run regardless.
-- `cachix/install-nix-action` installs Nix, but cache.nixos.org has few
-  riscv64-linux builds: `nix build nixpkgs#hello --dry-run` lists 133
-  derivations to build.
+- [GNU/Linux](platforms/linux.md): X11 and Wayland displays, sound, and
+  containers
+- [Darwin](platforms/darwin.md): SIP, privacy permissions and prompts,
+  driving the GUI, and recording it
+- [Windows](platforms/windows.md): line endings, Git Bash, prompts over the
+  desktop, drawing without a GPU, and recording
+- [FreeBSD](platforms/freebsd.md): virtual machines, damaged copies, and
+  jails without a network
+- [RISC-V](platforms/riscv.md): what RISE runners have and lack
