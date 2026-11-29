@@ -4,6 +4,8 @@
 
 //! Tests of the events that the subscription turns into messages
 
+use std::time::Duration;
+
 use iced::{Event, event::Status, mouse, window};
 
 use super::{clicked, in_window, side_pressed};
