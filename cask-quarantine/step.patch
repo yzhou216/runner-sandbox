@@ -1,4 +1,4 @@
-From 76c12a1dd17b5f959a69dfd608ebd845769eeca9 Mon Sep 17 00:00:00 2001
+From 70a99289a32292a7adcfba18ec4da5a97e144311 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 13:26:44 -0800
 Subject: [PATCH] darwin: remove the quarantine of the casks after activation
@@ -16,11 +16,11 @@ The trade-off is that these apps skip the notarization check that
 Gatekeeper makes on their first launch, although XProtect still scans
 them.
 ---
- modules/darwin/homebrew.nix | 38 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ modules/darwin/homebrew.nix | 39 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
 diff --git a/modules/darwin/homebrew.nix b/modules/darwin/homebrew.nix
-index ec3fa5d..e0b8eae 100644
+index ec3fa5d..bd56b32 100644
 --- a/modules/darwin/homebrew.nix
 +++ b/modules/darwin/homebrew.nix
 @@ -1,3 +1,12 @@
@@ -36,7 +36,7 @@ index ec3fa5d..e0b8eae 100644
  {
    environment.systemPath = [ "/opt/homebrew/bin" ];
  
-@@ -17,4 +26,33 @@
+@@ -17,4 +26,34 @@
      # taps = ["fujiapple852/trippy"];
      # brews = ["trippy"];
    };
@@ -49,8 +49,9 @@ index ec3fa5d..e0b8eae 100644
 +    run as the Homebrew user, gives the path of each app as installed,
 +    which follows a target that renames the app and the appdir of the
 +    install.  Only an app whose bundle still has the attribute is
-+    cleared, so that later activations leave the apps alone, and a
-+    failure is reported without stopping the activation.
++    cleared, so that later activations leave the apps alone.  xattr acts
++    on symbolic links themselves, since one that dangles would make it
++    fail, and a failure is reported without stopping the activation.
 +  */
 +  system.activationScripts.postActivation.text = lib.mkIf (cfg.casks != [ ]) ''
 +    echo >&2 "removing the quarantine of the Homebrew casks..."
@@ -62,7 +63,7 @@ index ec3fa5d..e0b8eae 100644
 +          '.casks[].artifacts[] | select(has("app")) | .target // empty' |
 +        while IFS= read -r app; do
 +          if xattr -p com.apple.quarantine "$app" >/dev/null 2>&1; then
-+            xattr -dr com.apple.quarantine "$app" ||
++            xattr -drs com.apple.quarantine "$app" ||
 +              echo >&2 "warning: failed to remove the quarantine of $app"
 +          fi
 +        done ||

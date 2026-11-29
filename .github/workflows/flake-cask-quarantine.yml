@@ -92,6 +92,11 @@ jobs:
           xattr -p com.apple.quarantine "$d/missing.app"; echo "status $?"
           xattr -dr com.apple.quarantine "$d/A.app"; echo "status $?"
           xattr -r -p com.apple.quarantine "$d/A.app"; echo "status $?"
+          # With -s, which acts on symbolic links themselves
+          xattr -w com.apple.quarantine "$q" "$d/A.app"
+          xattr -w com.apple.quarantine "$q" "$d/A.app/Contents/MacOS/a"
+          xattr -drs com.apple.quarantine "$d/A.app"; echo "status $?"
+          xattr -r -p com.apple.quarantine "$d/A.app"; echo "status $?"
 
       - name: Create the primary user
         run: |
@@ -285,6 +290,14 @@ jobs:
           unset HOMEBREW_CASK_OPTS
           darwin-setup/as-user /opt/homebrew/bin/brew install --cask "$UNMANAGED_CASK"
           cask-quarantine/check quarantined "$UNMANAGED_APP"
+
+      - name: Put a dangling symbolic link in a managed app (test-only)
+        if: matrix.flow == 'upgrade'
+        run: |
+          # xattr -dr follows symbolic links and fails on one that dangles
+          # (see the probe), which the step must handle
+          sudo ln -s missing /Applications/Steam.app/Contents/dangling
+          ls -l /Applications/Steam.app/Contents
 
       - name: Run 3, after switching the flake to the commit
         if: matrix.flow == 'upgrade'
