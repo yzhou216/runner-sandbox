@@ -153,6 +153,8 @@ pub enum Message {
     /// Answers [`Self::ChooseFile`] with the file for the cue of the show
     /// with that serial number, which a show opened since does not take
     FileChosen(u64, CueId, PathBuf),
+    /// Tells that the chooser of [`Self::ChooseFile`] closed, with a file or not
+    ChooserClosed,
     /// Undoes a number of changes, stopping at the oldest
     Undo(usize),
     /// Redoes a number of changes, stopping at the newest
