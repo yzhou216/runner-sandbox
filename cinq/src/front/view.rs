@@ -184,11 +184,24 @@ fn widest<S: AsRef<str>>(texts: impl IntoIterator<Item = S>) -> usize {
 }
 
 pub(super) fn warnings(app: &App) -> usize {
-    app.workspace.problems().count()
-        + app.workspace.stranded().count()
-        + app.workspace.unlit_cues().count()
+    cue_warnings(app)
         + faults::warnings(app).len()
         + app.problems.listed()
         + usize::from(app.stage.missing(&app.workspace))
         + app.config.problems.len()
+}
+
+/// Counts the warnings of the cues in one pass over them, since each of the
+/// three checks would otherwise scan every cue, and a cue with two of these
+/// warnings counts twice
+fn cue_warnings(app: &App) -> usize {
+    let workspace = &app.workspace;
+    workspace
+        .cues()
+        .map(|cue| {
+            usize::from(workspace.problem(cue).is_some())
+                + usize::from(workspace.sends_nowhere(cue))
+                + usize::from(workspace.unlit(cue).is_some())
+        })
+        .sum()
 }
