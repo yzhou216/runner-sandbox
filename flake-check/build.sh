@@ -25,6 +25,8 @@ if [ -s "$here/base.patch" ] && grep -q '^diff --git ' "$here/base.patch"; then
   git -C "$work/cand" apply --index --whitespace=nowarn "$here/base.patch"
   git -C "$work/cand" commit --quiet -m "flake-check: base.patch"
 fi
+# The tree before flake.patch, for attributes of build.nix that compare
+git clone --quiet "$work/cand" "$work/base"
 if [ -s "$here/flake.patch" ] && grep -q '^diff --git ' "$here/flake.patch"; then
   git -C "$work/cand" apply --index --whitespace=nowarn "$here/flake.patch"
   git -C "$work/cand" commit --quiet -m candidate
@@ -42,7 +44,7 @@ while read -r t; do
   t=$(echo "$t" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')
   [ -z "$t" ] && continue
   case $t in
-    @*) installable=(--expr "(import $here/build.nix { flakePath = \"$work/cand\"; }).${t#@}") ;;
+    @*) installable=(--expr "(import $here/build.nix { flakePath = \"$work/cand\"; basePath = \"$work/base\"; }).${t#@}") ;;
     *) installable=("$work/cand#$t") ;;
   esac
   if nix build --impure --keep-going --no-link --print-out-paths -L "${installable[@]}" >"$out/$t.paths" 2>"$out/$t.log"; then
@@ -51,6 +53,16 @@ while read -r t; do
     # for checks of what buildEnv links from it
     while read -r p; do
       echo "  - \`$p\`" >>"$r"
+      # A report that the derivation writes goes into the results
+      if [ -f "$p/report.txt" ]; then
+        {
+          echo
+          echo '```'
+          cat "$p/report.txt"
+          echo '```'
+          echo
+        } >>"$r"
+      fi
       nix store ls --recursive --json "$p" >"$out/$(basename "$p").ls.json"
       nix path-info -r "$p" >"$out/$(basename "$p").closure"
     done <"$out/$t.paths"

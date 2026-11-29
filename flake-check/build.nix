@@ -3,29 +3,61 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Derivations of the candidate that no flake attribute names, for lines
-# @<name> of flake-check/build.
-{ flakePath }:
+# @<name> of flake-check/build.  basePath is the tree before
+# flake.patch, for comparisons.
+{
+  flakePath,
+  basePath ? null,
+}:
 let
   flake = builtins.getFlake flakePath;
-  galago = flake.nixosConfigurations.galago;
-  inherit (galago.pkgs) lib;
+  base = builtins.getFlake basePath;
+  inherit (flake.nixosConfigurations.galago) pkgs;
 
-  # The one package of galago's environment.systemPackages at the
-  # priority of lib.lowPrio whose name starts with prefix
-  lowPrio =
-    prefix:
+  # The themes that the t3code service of a machine installs before it
+  # starts, which come from t3code-modus-themes, built with the Emacs of
+  # that machine
+  themesOf =
+    tree: name:
     let
-      found = builtins.filter (
-        p: (p.meta.priority or 5) == 10 && lib.hasPrefix prefix (p.name or "")
-      ) galago.config.environment.systemPackages;
+      host = tree.nixosConfigurations.${name};
+      script = builtins.head host.config.systemd.user.services.t3code.serviceConfig.ExecStartPre;
     in
-    assert builtins.length found == 1;
-    builtins.head found;
+    pkgs.runCommand "t3code-themes-of-${name}" { nativeBuildInputs = [ pkgs.jq ]; } ''
+      themes=$(grep -o '/nix/store/[a-z0-9]*-t3code-modus-themes' ${script} | head -n 1)
+      mkdir $out
+      cp $themes/*.json $out/
+      cd $out
+      echo "$themes" >source
+      # Each theme has a name and its colors
+      for f in *.json; do
+        jq -e '(.name | length > 0) and (.colors | length > 50)' $f >/dev/null
+      done
+      sha256sum *.json >SHA256SUMS
+    '';
 in
 {
-  # The neovim without wl-clipboard that tty installs
-  neovimHeadless = lowPrio "neovim-";
-
-  # The Thunderbird of galago, which no binary cache lists
-  thunderbird = galago.config.programs.thunderbird.package;
+  # The themes of galago and router before and after flake.patch, which
+  # must be the same files
+  themesCompare = pkgs.runCommand "t3code-themes-compare" { } ''
+    mkdir $out
+    {
+      for name in galago router; do
+        case $name in
+          galago) before=${themesOf base "galago"} after=${themesOf flake "galago"} ;;
+          router) before=${themesOf base "router"} after=${themesOf flake "router"} ;;
+        esac
+        echo "$name before: $(cat $before/source)"
+        echo "$name after:  $(cat $after/source)"
+        cat $after/SHA256SUMS
+        if diff $before/SHA256SUMS $after/SHA256SUMS; then
+          echo "$name: the theme files are the same"
+        else
+          echo "$name: the theme files differ"
+          exit 1
+        fi
+        echo
+      done
+    } | tee $out/report.txt
+  '';
 }

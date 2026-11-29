@@ -1,15 +1,144 @@
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
-Changes to github.com/yzhou216/flake under test, as a diff against
-269a993, under the terms of that repository:
+The new series of github.com/yzhou216/flake, with group 4 rebuilt
+around treefmt, at c337ef4, as a diff against the old tip 5dfd131, under
+the terms of that repository.
 
-  2476dc2 flake: format the repository with treefmt (draft)
-
+diff --git a/.github/workflows/build-galago.yml b/.github/workflows/build-galago.yml
+index dbd32aa..d1451f7 100644
+--- a/.github/workflows/build-galago.yml
++++ b/.github/workflows/build-galago.yml
+@@ -1,87 +1,37 @@
+-# Builds galago and pushes each path it builds to the yzhou216 Cachix
+-# cache.
+-#
+-# On a push to master, it builds the inputs that flake.lock pins, which
+-# is what `nixos-rebuild switch --flake .` deploys, so a failure there
+-# means that the committed configuration does not build.
+-#
+-# Once a day, and when dispatched with `update`, it runs
+-# `nix flake update` first, to find out whether galago builds with the
+-# latest inputs and to fill the cache before the next update.  A
+-# failure there is breakage upstream that updating would bring in.  The
+-# job summary lists the inputs that changed, and the run keeps the
+-# updated flake.lock as an artifact; to commit the inputs that the run
+-# built, fetch it with
+-# `gh run download <run> -R yzhou216/flake -n flake.lock`.
+-name: build galago
+ on:
+-  push:
+-    branches: [master]
+   schedule:
+-    - cron: "17 3 * * *"
++    - cron: "0 */1 * * *"
+   workflow_dispatch:
+-    inputs:
+-      update:
+-        description: Update the flake inputs before building
+-        type: boolean
+-        default: true
+-# Newer run of the same kind cancels the one in progress
+-concurrency:
+-  group: ${{ github.workflow }}-${{ (github.event_name == 'schedule' || inputs.update) && 'update' || 'locked' }}
+-  cancel-in-progress: true
+-permissions:
+-  contents: read
+-# Explicit shell adds -o pipefail, which `nix flake update | tee` needs
+-defaults:
+-  run:
+-    shell: bash
+-env:
+-  UPDATE: ${{ github.event_name == 'schedule' || inputs.update }}
++
+ jobs:
+   build:
+     runs-on: ubuntu-latest
+-    timeout-minutes: 360
+     steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      - uses: wimpysworld/nothing-but-nix@b2574ec1cf1462bee0a34de0fb6ff11ad3c43cb2 # v12
+-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
++      - uses: actions/checkout@main
++      - uses: wimpysworld/nothing-but-nix@main
++      - uses: cachix/install-nix-action@master
+         with:
+           extra_nix_config: |
+             # Substitute from the caches that the nixConfig of flake.nix names
+             accept-flake-config = true
+             build-dir = /nix/build
+-      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
++      - uses: cachix/cachix-action@master
+         with:
+           name: yzhou216
+           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+       - name: Update flake.lock
+-        if: env.UPDATE == 'true'
+-        run: |
+-          nix flake update 2>&1 | tee update.log
+-          {
+-            echo '```'
+-            cat update.log
+-            echo '```'
+-          } >>"$GITHUB_STEP_SUMMARY"
++        run: nix flake update
+ 
+       # Same target as `nixos-rebuild switch --flake . --impure`;
+-      # `--impure` is needed because the Emacs overlay uses a bare
+-      # `builtins.fetchTarball`.
++      # `--impure` lets patched.nix fetch the current diffs of its pull
++      # requests, and modules/nixos/tty/editors.nix fetch emacs-overlay
++      # and Emacs from master.
+       # `--keep-going` builds the rest if one package fails, and
+       # cachix's daemon pushes each successful path as it builds.
+-      # The step times out before the job does, which leaves cachix
+-      # time to push the paths still queued.
+       - name: Build galago
+-        timeout-minutes: 330
+         run: |
+           nix build \
+             --impure \
+             --keep-going \
+             --no-link \
+             ".#nixosConfigurations.galago.config.system.build.toplevel"
+-
+-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+-        if: always() && env.UPDATE == 'true'
+-        with:
+-          name: flake.lock
+-          path: flake.lock
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index b2a93c0..bdd6bd3 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -1,9 +1,9 @@
+ # Runs `nix flake check` with the inputs that flake.lock pins, Emacs and
+ # emacs-overlay from master, the pull requests of patched.nix at their
+ # heads, and the OpenWrt package indexes as they are now, on each push
+-# and pull request.  It
+-# evaluates every NixOS and nix-darwin configuration and package, and
+-# checks the formatting, in a few minutes, without building any system.
++# and pull request.  It evaluates every NixOS and nix-darwin
++# configuration and package, and checks the formatting, in a few
++# minutes, without building any system.
+ name: check
+ on:
+   push:
+@@ -16,8 +16,8 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 60
+     steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
++      - uses: actions/checkout@main
++      - uses: cachix/install-nix-action@master
+         with:
+           extra_nix_config: |
+             # Substitute from the caches that the nixConfig of flake.nix names
 diff --git a/flake.lock b/flake.lock
-index f09c879..41c398b 100644
+index ec8257e..6be3177 100644
 --- a/flake.lock
 +++ b/flake.lock
-@@ -417,7 +417,8 @@
+@@ -400,7 +400,8 @@
          "nix-homebrew": "nix-homebrew",
          "nixos-facter-modules": "nixos-facter-modules",
          "nixpkgs": "nixpkgs_5",
@@ -19,7 +148,7 @@ index f09c879..41c398b 100644
        }
      },
      "systems": {
-@@ -500,6 +501,26 @@
+@@ -483,6 +484,26 @@
          "repo": "treefmt-nix",
          "type": "github"
        }
@@ -47,10 +176,10 @@ index f09c879..41c398b 100644
    },
    "root": "root",
 diff --git a/flake.nix b/flake.nix
-index fa9d340..8f36821 100644
+index 483afe5..040928b 100644
 --- a/flake.nix
 +++ b/flake.nix
-@@ -52,6 +52,11 @@
+@@ -47,6 +47,11 @@
      };
  
      mac-app-util.url = "github:hraban/mac-app-util";
@@ -62,7 +191,7 @@ index fa9d340..8f36821 100644
    };
  
    outputs =
-@@ -65,6 +70,7 @@
+@@ -60,6 +65,7 @@
        darwin,
        nix-homebrew,
        mac-app-util,
@@ -70,8 +199,8 @@ index fa9d340..8f36821 100644
        ...
      }@inputs:
      let
-@@ -132,6 +138,12 @@
-             ./machines/darwin/${name}.nix
+@@ -126,6 +132,12 @@
+             ./machines/${name}
            ];
          };
 +
@@ -83,15 +212,110 @@ index fa9d340..8f36821 100644
      in
      {
        nixosConfigurations = {
-@@ -201,5 +213,8 @@
-         iris = mkDarwin "iris";
-         lexi = mkDarwin "lexi";
+@@ -197,10 +209,7 @@
        };
-+
-+      # nix fmt
+ 
+       # nix fmt
+-      formatter = nixpkgs.lib.genAttrs [
+-        "x86_64-linux"
+-        "aarch64-darwin"
+-      ] (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
 +      formatter = builtins.mapAttrs (_: eval: eval.config.build.wrapper) treefmt;
-     };
- }
+ 
+       /*
+         `nix flake check` builds these checks, in addition to evaluating
+@@ -208,16 +217,8 @@
+         own.
+       */
+       checks = {
+-        # Fails on each Nix file that `nix fmt` would change
+-        x86_64-linux.nixfmt =
+-          let
+-            pkgs = nixpkgs.legacyPackages.x86_64-linux;
+-          in
+-          pkgs.runCommand "nixfmt-check" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
+-            cd ${self}
+-            find . -name '*.nix' -exec nixfmt --check {} +
+-            touch $out
+-          '';
++        # Fails on each file that `nix fmt` would change
++        x86_64-linux.treefmt = treefmt.x86_64-linux.config.build.check self;
+ 
+         /*
+           Each nix-darwin configuration is a check too, since
+diff --git a/modules/nixos/tty/t3code/t3code-themes.el b/modules/nixos/tty/t3code/t3code-themes.el
+index 7c18221..88096c5 100644
+--- a/modules/nixos/tty/t3code/t3code-themes.el
++++ b/modules/nixos/tty/t3code/t3code-themes.el
+@@ -2,9 +2,10 @@
+ 
+ ;;; Commentary:
+ 
+-;; Write one t3code theme file per Modus Vivendi variant into OUTPUT-DIR,
+-;; mapping each t3code color role to an entry of the Modus palette.  Run it
+-;; as `emacs -Q --batch -l t3code-themes.el OUTPUT-DIR'.
++;; Write one t3code theme file per Modus Vivendi variant into
++;; OUTPUT-DIR, mapping each t3code color role to an entry of the Modus
++;; palette.  Run it as `emacs -Q --batch -l t3code-themes.el
++;; OUTPUT-DIR'.
+ 
+ ;;; Code:
+ 
+@@ -19,7 +20,7 @@
+   "Modus themes to export, paired with their t3code display names.")
+ 
+ (defconst t3code-themes-roles
+-  '(;; Window frame and toolbar
++  '( ;; Window frame and toolbar
+     (canvas . bg-main)
+     (chrome . bg-main)
+     (toolbar . bg-main)
+@@ -93,7 +94,8 @@
+ 
+ (defun t3code-themes-palette (theme)
+   "Return the default palette of THEME without user overrides."
+-  (symbol-value (plist-get (get theme 'theme-properties) :modus-core-palette)))
++  (symbol-value
++   (plist-get (get theme 'theme-properties) :modus-core-palette)))
+ 
+ ;; Modus themes 5.3 export the function that looks up a color.  Modus
+ ;; themes 5.2, which Emacs 31 bundles, keep it private, so fall back to
+@@ -108,20 +110,26 @@
+   "Return the t3code theme file for Modus THEME, displayed as NAME."
+   (let ((palette (t3code-themes-palette theme)))
+     `((version . 1)
+-      (name . ,name)
+-      (appearance . "dark")
+-      (colors . ,(mapcar
+-                  (lambda (role)
+-                    (cons (car role)
+-                          (t3code-themes-palette-value (cdr role) palette)))
+-                  t3code-themes-roles)))))
++      (name . ,name) (appearance . "dark")
++      (colors
++       .
++       ,(mapcar
++         (lambda (role)
++           (cons
++            (car role)
++            (t3code-themes-palette-value (cdr role) palette)))
++         t3code-themes-roles)))))
+ 
+ (let ((dir (file-name-as-directory (pop command-line-args-left))))
+   (make-directory dir t)
+   (dolist (variant t3code-themes-variants)
+     (load-theme (car variant) t t)
+-    (with-temp-file (expand-file-name (format "%s.json" (car variant)) dir)
++    (with-temp-file (expand-file-name (format "%s.json" (car variant))
++                                      dir)
+       (let ((json-encoding-pretty-print t))
+-        (insert (json-encode (t3code-themes-file (car variant) (cdr variant))) "\n")))))
++        (insert
++         (json-encode
++          (t3code-themes-file (car variant) (cdr variant)))
++         "\n")))))
+ 
+ ;;; t3code-themes.el ends here
 diff --git a/treefmt-elisp.el b/treefmt-elisp.el
 new file mode 100644
 index 0000000..2941025
