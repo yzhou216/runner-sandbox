@@ -7,7 +7,7 @@
 use super::{opened_with, texts};
 use crate::front::{
     App,
-    keymap::{Keymap, desk},
+    keymap::{Keymap, declared, desk},
     update::Hints,
 };
 
@@ -48,4 +48,18 @@ fn backspace_takes_a_letter_back_once_one_is_typed() {
     };
     assert_eq!(typed(desk("")), ["s", "Backspace: back"]);
     assert_eq!(typed(Keymap::default()), ["s", "Control+c: cancel"]);
+}
+
+#[test]
+fn a_bare_letter_bound_to_cancel_is_no_key_that_leaves() {
+    // The mode reads the letter as part of a label, so Backspace leaves
+    assert_eq!(
+        labelling(declared("from = \"vi\"\ncancel = [\"q\"]"))[..2],
+        ["Type a label", "Backspace: leave"]
+    );
+    // A key that types no letter still leaves, whichever comes first
+    assert_eq!(
+        labelling(declared("from = \"vi\"\ncancel = [\"q\", \"F9\"]"))[..2],
+        ["Type a label", "F9: cancel"]
+    );
 }
