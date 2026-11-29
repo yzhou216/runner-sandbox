@@ -209,7 +209,8 @@ fn rewatch(
         .iter()
         .flat_map(|directory| directory.ancestors().skip(1).take(2))
         .filter(|_| RecommendedWatcher::kind() == WatcherKind::Fsevent)
-        .filter(|above| watcher.watch(above, RecursiveMode::NonRecursive).is_ok());
+        .filter(|above| watcher.watch(above, RecursiveMode::NonRecursive).is_ok())
+        .collect::<Vec<_>>();
     let target = link_directory(file)
         .filter(|target| watcher.watch(target, RecursiveMode::NonRecursive).is_ok());
     Ok(directory
