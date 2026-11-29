@@ -132,15 +132,17 @@ jobs:
               commit -q -a -m "test-only: set the nixbld GID of iris to 350"
           fi
           if [ "${{ matrix.expect }}" = success ]; then
-            # TEST-ONLY OVERRIDE, not part of the candidate: the Homebrew
-            # that nix-homebrew pins rejects the --no_quarantine that
-            # homebrew.caskArgs.no_quarantine passes to every cask, so
-            # brew bundle fails and stops the activation, as run
-            # 46211513137 shows.  Drop the setting to test the rest.
-            perl -ni -e 'print unless /^\s*caskArgs\.no_quarantine = true;$/' \
+            # TEST-ONLY OVERRIDES, not part of the candidate, for what
+            # makes brew bundle fail, which stops the activation:
+            # - the Homebrew that nix-homebrew pins rejects the
+            #   --no_quarantine that homebrew.caskArgs.no_quarantine
+            #   passes to every cask (run 46211513137);
+            # - the cask discretescroll is disabled since 2026-09-01, as it
+            #   fails the Gatekeeper check (run 46212940063).
+            perl -ni -e 'print unless /^\s*(caskArgs\.no_quarantine = true;|"discretescroll")$/' \
               candidate/systems/darwin/default.nix
             git -C candidate -c user.name=test -c user.email=test@example.invalid \
-              commit -q -a -m "test-only: drop homebrew.caskArgs.no_quarantine"
+              commit -q -a -m "test-only: let brew bundle pass"
           fi
           git -C candidate log --oneline -4
           # The test-only overrides
