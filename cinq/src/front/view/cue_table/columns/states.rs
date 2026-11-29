@@ -14,6 +14,7 @@ use itertools::Itertools;
 
 pub(in crate::front::view::cue_table) use look::Look;
 
+#[cfg(test)]
 use super::Column;
 use crate::{
     back::{Cue, Groups, Kind, Problem, Unlit, Workspace},
