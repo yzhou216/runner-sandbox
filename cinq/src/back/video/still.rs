@@ -58,15 +58,22 @@ fn decoded(path: &Path) -> Result<Picture, String> {
     let orientation = decoder.orientation().map_err(reason)?;
     let mut image = DynamicImage::from_decoder(decoder).map_err(reason)?;
     image.apply_orientation(orientation);
+    Ok(laid(image))
+}
+
+/// Returns the RGBA picture of `image`, laid on black where it is not wholly
+/// opaque.  Each step consumes its buffer, so that at most the decoded image
+/// and one RGBA buffer are held, rather than a copy for each step.
+pub(super) fn laid(image: DynamicImage) -> Picture {
     let opaque = !image.color().has_alpha();
     let rgba = image.into_rgba8();
     let (width, height) = rgba.dimensions();
     let pixels = rgba.into_raw();
-    Ok(Picture {
+    Picture {
         width,
         height,
         pixels: if opaque { pixels } else { on_black(&pixels) },
-    })
+    }
 }
 
 /// Reads the header of the picture file at `path`, and returns its decoder
