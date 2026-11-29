@@ -86,7 +86,7 @@ jobs:
           LLVM_PROFDATA=$(command -v llvm-profdata)
           export LLVM_COV LLVM_PROFDATA
           llvm-cov --version
-          cargo llvm-cov --no-report --no-fail-fast --ignore-run-fail
+          cargo llvm-cov --no-report --no-fail-fast
           cargo llvm-cov report --lcov --output-path ../out/lcov.info
           cargo llvm-cov report --json --summary-only --output-path ../out/summary.json
           cargo llvm-cov report > ../out/summary.txt
@@ -151,6 +151,8 @@ jobs:
           mkdir -p out
           npx --yes jscpd@4 --min-tokens 70 --format rust --max-size 5mb \
             --reporters json,console --output out cinq/src 2>&1 | tee out/jscpd.log || echo "jscpd exited $?"
+          npx --yes jscpd@4 --min-tokens 30 --min-lines 3 --format rust --max-size 5mb \
+            --reporters json,console --output out/loose cinq/src 2>&1 | tee out/jscpd-loose.log || echo "jscpd loose exited $?"
           test -s out/jscpd-report.json || echo "NO JSON: duplication numbers not produced"
       - if: always()
         uses: actions/upload-artifact@v4
