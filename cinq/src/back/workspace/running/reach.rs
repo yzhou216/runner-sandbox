@@ -119,17 +119,26 @@ impl<'a> Reach<'a> {
     /// its soonest delay, or none once they reach nothing new or sooner than
     /// the cues that `best` tells the delay of
     fn round(&self, best: &HashMap<CueId, f32>, news: &[(&'a Cue, f32)]) -> Option<Fired<'a>> {
-        let found: Fired<'a> = news
+        let targets: Vec<(&Cue, f32)> = news
             .iter()
             .filter(|(cue, _)| cue.kind == Kind::Start)
             .filter_map(|&(cue, delay)| {
                 Some((self.cue(cue.target?)?, delay + cue.pre_wait.value()))
             })
             .filter(|(target, _)| !self.paused.contains(&target.id))
-            .flat_map(|(target, acts)| {
-                self.chain_of(target.id)
-                    .into_iter()
-                    .map(move |(cue, delay)| (cue, acts + delay))
+            .collect();
+        // Start cues of one round often share a target, whose chain is the same
+        let chains: HashMap<CueId, Fired<'a>> = targets
+            .iter()
+            .unique_by(|(target, _)| target.id)
+            .map(|(target, _)| (target.id, self.chain_of(target.id)))
+            .collect();
+        let found: Fired<'a> = targets
+            .iter()
+            .flat_map(|&(target, acts)| {
+                chains[&target.id]
+                    .iter()
+                    .map(move |&(cue, delay)| (cue, acts + delay))
             })
             .filter(|(cue, delay)| best.get(&cue.id).is_none_or(|sooner| delay < sooner))
             .collect();
