@@ -87,6 +87,9 @@ pub(super) struct App {
     pub(super) loading: bool,
     /// Whether the files that could not be played are being read again
     pub(super) rechecking: bool,
+    /// Whether a file chooser for a cue is open, so that the key repeats of a
+    /// held Enter ask for no second one
+    pub(super) choosing: bool,
 }
 
 impl App {
