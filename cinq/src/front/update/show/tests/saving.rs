@@ -225,10 +225,11 @@ fn panic_while_saving_tells_a_failure_to_save() {
     let changed = renamed(storm(), "Cue");
     let result = survivingly(|| panic!("no such cue"));
     assert_eq!(result, Err("no such cue".to_owned()));
-    let app = changed.saved(Saved {
+    let failed = Saved {
         result,
         ..saving(&changed, STORM)
-    });
+    };
+    let app = changed.saved(failed);
     assert!(app.show.unsaved());
     assert_eq!(
         app.problems.file.as_deref(),
