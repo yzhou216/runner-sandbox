@@ -1,0 +1,37 @@
+From 3af0981cf7dfc70735afaeaf35a4dcc295c88ef2 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 13:30:36 -0800
+Subject: [PATCH 25/32] graphic: stop the polkit agent with the graphical
+ session
+
+The polkit agent wanted graphical-session.target instead of being part
+of it, as systemd.special(7) asks of services that only apply to a
+graphical session.  UWSM ends a session by stopping that target and
+its own slices, and the agent is in neither, so it kept running after
+logout.  GTK then exits when the Wayland connection goes away,
+Restart=on-failure starts the agent again, and its Wants= pulls
+graphical-session.target back up without a compositor until the start
+limit gives up.
+
+Replace wants with partOf, the shape of the nm-applet module in
+nixpkgs, so that stopping the session stops the agent.
+---
+ systems/nixos/graphic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/systems/nixos/graphic.nix b/systems/nixos/graphic.nix
+index 06ca303..44531c1 100644
+--- a/systems/nixos/graphic.nix
++++ b/systems/nixos/graphic.nix
+@@ -85,7 +85,7 @@
+   systemd.user.services.polkit-gnome-authentication-agent-1 = {
+     description = "polkit-gnome-authentication-agent-1";
+     wantedBy = [ "graphical-session.target" ];
+-    wants = [ "graphical-session.target" ];
++    partOf = [ "graphical-session.target" ];
+     after = [ "graphical-session.target" ];
+     serviceConfig = {
+       Type = "simple";
+-- 
+2.56.1
+
