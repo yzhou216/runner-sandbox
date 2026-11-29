@@ -46,13 +46,12 @@ fn measure(label: &str, cues: Vec<Cue>) -> String {
 }
 
 #[test]
-
 fn ahead_cost() {
     let report = [
         measure("diamond 10x50 in 3000", lattice(10, 50, 2_500)),
         measure("diamond 250x2 in 3000", lattice(250, 2, 2_500)),
         measure("plain 5000", (1..=5_000).map(audio).collect()),
-        measure(
+    ]
     .concat();
     panic!("\n{report}");
 }
