@@ -1,120 +1,45 @@
-SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
-
-The old series of github.com/yzhou216/flake, 269a993..5dfd131, as a
-diff against 269a993, under the terms of that repository.
-
 diff --git a/.github/workflows/build-galago.yml b/.github/workflows/build-galago.yml
-index 7930cc5..dbd32aa 100644
+index 7930cc5d0fbe6ee76f632fee122018e90cfcca99..d1451f7a6514f3fb0d58106de833ea6701b480c0 100644
 --- a/.github/workflows/build-galago.yml
 +++ b/.github/workflows/build-galago.yml
-@@ -1,34 +1,87 @@
-+# Builds galago and pushes each path it builds to the yzhou216 Cachix
-+# cache.
-+#
-+# On a push to master, it builds the inputs that flake.lock pins, which
-+# is what `nixos-rebuild switch --flake .` deploys, so a failure there
-+# means that the committed configuration does not build.
-+#
-+# Once a day, and when dispatched with `update`, it runs
-+# `nix flake update` first, to find out whether galago builds with the
-+# latest inputs and to fill the cache before the next update.  A
-+# failure there is breakage upstream that updating would bring in.  The
-+# job summary lists the inputs that changed, and the run keeps the
-+# updated flake.lock as an artifact; to commit the inputs that the run
-+# built, fetch it with
-+# `gh run download <run> -R yzhou216/flake -n flake.lock`.
-+name: build galago
- on:
-+  push:
-+    branches: [master]
-   schedule:
--    - cron: "0 */1 * * *"
-+    - cron: "17 3 * * *"
-   workflow_dispatch:
--
-+    inputs:
-+      update:
-+        description: Update the flake inputs before building
-+        type: boolean
-+        default: true
-+# Newer run of the same kind cancels the one in progress
-+concurrency:
-+  group: ${{ github.workflow }}-${{ (github.event_name == 'schedule' || inputs.update) && 'update' || 'locked' }}
-+  cancel-in-progress: true
-+permissions:
-+  contents: read
-+# Explicit shell adds -o pipefail, which `nix flake update | tee` needs
-+defaults:
-+  run:
-+    shell: bash
-+env:
-+  UPDATE: ${{ github.event_name == 'schedule' || inputs.update }}
- jobs:
-   build:
-     runs-on: ubuntu-latest
-+    timeout-minutes: 360
+@@ -9,9 +9,11 @@ jobs:
      steps:
--      - uses: actions/checkout@main
--      - uses: wimpysworld/nothing-but-nix@main
+       - uses: actions/checkout@main
+       - uses: wimpysworld/nothing-but-nix@main
 -      - uses: DeterminateSystems/nix-installer-action@main
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+      - uses: wimpysworld/nothing-but-nix@b2574ec1cf1462bee0a34de0fb6ff11ad3c43cb2 # v12
-+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
++      - uses: cachix/install-nix-action@master
          with:
 -          extra-conf: |
 +          extra_nix_config: |
 +            # Substitute from the caches that the nixConfig of flake.nix names
 +            accept-flake-config = true
              build-dir = /nix/build
--      - uses: cachix/cachix-action@master
-+      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+       - uses: cachix/cachix-action@master
          with:
-           name: yzhou216
-           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-       - name: Update flake.lock
--        run: nix flake update
-+        if: env.UPDATE == 'true'
-+        run: |
-+          nix flake update 2>&1 | tee update.log
-+          {
-+            echo '```'
-+            cat update.log
-+            echo '```'
-+          } >>"$GITHUB_STEP_SUMMARY"
+@@ -21,8 +23,9 @@ jobs:
+         run: nix flake update
  
        # Same target as `nixos-rebuild switch --flake . --impure`;
-       # `--impure` is needed because the Emacs overlay uses a bare
-       # `builtins.fetchTarball`.
+-      # `--impure` is needed because the Emacs overlay uses a bare
+-      # `builtins.fetchTarball`.
++      # `--impure` lets patched.nix fetch the current diffs of its pull
++      # requests, and modules/nixos/tty/editors.nix fetch emacs-overlay
++      # and Emacs from master.
        # `--keep-going` builds the rest if one package fails, and
        # cachix's daemon pushes each successful path as it builds.
-+      # The step times out before the job does, which leaves cachix
-+      # time to push the paths still queued.
        - name: Build galago
-+        timeout-minutes: 330
-         run: |
-           nix build \
-             --impure \
-             --keep-going \
-             --no-link \
-             ".#nixosConfigurations.galago.config.system.build.toplevel"
-+
-+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        if: always() && env.UPDATE == 'true'
-+        with:
-+          name: flake.lock
-+          path: flake.lock
 diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
 new file mode 100644
-index 0000000..b2a93c0
+index 0000000000000000000000000000000000000000..bdd6bd31271ed56d39753fc585650c52bfe25bb0
 --- /dev/null
 +++ b/.github/workflows/check.yml
 @@ -0,0 +1,33 @@
 +# Runs `nix flake check` with the inputs that flake.lock pins, Emacs and
 +# emacs-overlay from master, the pull requests of patched.nix at their
 +# heads, and the OpenWrt package indexes as they are now, on each push
-+# and pull request.  It
-+# evaluates every NixOS and nix-darwin configuration and package, and
-+# checks the formatting, in a few minutes, without building any system.
++# and pull request.  It evaluates every NixOS and nix-darwin
++# configuration and package, and checks the formatting, in a few
++# minutes, without building any system.
 +name: check
 +on:
 +  push:
@@ -127,8 +52,8 @@ index 0000000..b2a93c0
 +    runs-on: ubuntu-latest
 +    timeout-minutes: 60
 +    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
++      - uses: actions/checkout@main
++      - uses: cachix/install-nix-action@master
 +        with:
 +          extra_nix_config: |
 +            # Substitute from the caches that the nixConfig of flake.nix names
@@ -143,7 +68,7 @@ index 0000000..b2a93c0
 +      - name: Check the flake
 +        run: nix flake check --impure --all-systems --keep-going
 diff --git a/flake.lock b/flake.lock
-index f09c879..ec8257e 100644
+index f09c8797a2187c0c3e745cda33dc26b50c945e9b..6be317740074608fde1286a74386ae444d82aade 100644
 --- a/flake.lock
 +++ b/flake.lock
 @@ -155,22 +155,6 @@
@@ -177,11 +102,48 @@ index f09c879..ec8257e 100644
          "homebrew-cask": "homebrew-cask",
          "homebrew-core": "homebrew-core",
          "mac-app-util": "mac-app-util",
+@@ -417,7 +400,8 @@
+         "nix-homebrew": "nix-homebrew",
+         "nixos-facter-modules": "nixos-facter-modules",
+         "nixpkgs": "nixpkgs_5",
+-        "openwrt-imagebuilder": "openwrt-imagebuilder"
++        "openwrt-imagebuilder": "openwrt-imagebuilder",
++        "treefmt-nix": "treefmt-nix_3"
+       }
+     },
+     "systems": {
+@@ -500,6 +484,26 @@
+         "repo": "treefmt-nix",
+         "type": "github"
+       }
++    },
++    "treefmt-nix_3": {
++      "inputs": {
++        "nixpkgs": [
++          "nixpkgs"
++        ]
++      },
++      "locked": {
++        "lastModified": 1795894162,
++        "narHash": "sha256-gd/ELBtxxNGVD6f4pGBsQw3E/Yd6u0qfbZHT2E7NGvQ=",
++        "owner": "numtide",
++        "repo": "treefmt-nix",
++        "rev": "36bb2486e0426bb2b4bee60f62378aa45f8a74e2",
++        "type": "github"
++      },
++      "original": {
++        "owner": "numtide",
++        "repo": "treefmt-nix",
++        "type": "github"
++      }
+     }
+   },
+   "root": "root",
 diff --git a/flake.nix b/flake.nix
-index fa9d340..483afe5 100644
+index fa9d34013c61cb8b4d7d6aaea73c8f5131b84d59..040928b98c1c0c4fddefea41ac7f912ad2501fdd 100644
 --- a/flake.nix
 +++ b/flake.nix
-@@ -46,11 +46,6 @@
+@@ -46,12 +46,12 @@
        flake = false;
      };
  
@@ -191,9 +153,22 @@ index fa9d340..483afe5 100644
 -    };
 -
      mac-app-util.url = "github:hraban/mac-app-util";
++
++    treefmt-nix = {
++      url = "github:numtide/treefmt-nix";
++      inputs.nixpkgs.follows = "nixpkgs";
++    };
    };
  
-@@ -71,14 +66,14 @@
+   outputs =
+@@ -65,20 +65,21 @@
+       darwin,
+       nix-homebrew,
+       mac-app-util,
++      treefmt-nix,
+       ...
+     }@inputs:
+     let
        inherit (import ./patched.nix inputs) nixosSystem-patched;
  
        /*
@@ -212,7 +187,7 @@ index fa9d340..483afe5 100644
            specialArgs = { inherit inputs; };
            modules = [
              nix-flatpak.nixosModules.nix-flatpak
-@@ -86,28 +81,28 @@
+@@ -86,28 +87,28 @@
              {
                config.facter.reportPath =
                  let
@@ -248,7 +223,7 @@ index fa9d340..483afe5 100644
              mac-app-util.darwinModules.default
              nix-homebrew.darwinModules.nix-homebrew
              (
-@@ -120,7 +115,6 @@
+@@ -120,7 +121,6 @@
                    taps = {
                      "homebrew/homebrew-core" = inputs.homebrew-core;
                      "homebrew/homebrew-cask" = inputs.homebrew-cask;
@@ -256,7 +231,7 @@ index fa9d340..483afe5 100644
                    };
  
                    # Enable fully-declarative tap management
-@@ -129,7 +123,7 @@
+@@ -129,9 +129,15 @@
                  };
                }
              )
@@ -264,8 +239,16 @@ index fa9d340..483afe5 100644
 +            ./machines/${name}
            ];
          };
++
++      # Formatters of treefmt.nix, for each platform of the machines
++      treefmt = nixpkgs.lib.genAttrs [
++        "x86_64-linux"
++        "aarch64-darwin"
++      ] (system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix);
      in
-@@ -143,7 +137,7 @@
+     {
+       nixosConfigurations = {
+@@ -143,7 +149,7 @@
            `system.build.vm`, which boots a blank root disk image and
            ignores the disko layout entirely (no bcachefs partitions,
            no swap, and no mounted subvolumes).  It also fails pure
@@ -274,7 +257,7 @@ index fa9d340..483afe5 100644
            emacs-overlay and Emacs from master without pinned hashes.
            Instead, build a VM backed by a real disko image, which boots
            the actual bcachefs and swap layout:
-@@ -153,10 +147,10 @@
+@@ -153,10 +159,10 @@
  
          # nix build .#nixosConfigurations.bcachefs-iso.config.system.build.isoImage
          bcachefs-iso = nixpkgs.lib.nixosSystem {
@@ -287,7 +270,7 @@ index fa9d340..483afe5 100644
            ];
          };
        };
-@@ -194,12 +188,44 @@
+@@ -194,12 +200,33 @@
                pkgs.fetchurl args;
          in
          openwrt-imagebuilder.lib.build (
@@ -301,10 +284,7 @@ index fa9d340..483afe5 100644
        };
 +
 +      # nix fmt
-+      formatter = nixpkgs.lib.genAttrs [
-+        "x86_64-linux"
-+        "aarch64-darwin"
-+      ] (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
++      formatter = builtins.mapAttrs (_: eval: eval.config.build.wrapper) treefmt;
 +
 +      /*
 +        `nix flake check` builds these checks, in addition to evaluating
@@ -312,16 +292,8 @@ index fa9d340..483afe5 100644
 +        own.
 +      */
 +      checks = {
-+        # Fails on each Nix file that `nix fmt` would change
-+        x86_64-linux.nixfmt =
-+          let
-+            pkgs = nixpkgs.legacyPackages.x86_64-linux;
-+          in
-+          pkgs.runCommand "nixfmt-check" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
-+            cd ${self}
-+            find . -name '*.nix' -exec nixfmt --check {} +
-+            touch $out
-+          '';
++        # Fails on each file that `nix fmt` would change
++        x86_64-linux.treefmt = treefmt.x86_64-linux.config.build.check self;
 +
 +        /*
 +          Each nix-darwin configuration is a check too, since
@@ -337,7 +309,7 @@ diff --git a/machines/nixos/bcachefs-iso.nix b/machines/bcachefs-iso/default.nix
 similarity index 95%
 rename from machines/nixos/bcachefs-iso.nix
 rename to machines/bcachefs-iso/default.nix
-index 8350ac4..fdc1404 100644
+index 8350ac479456019227aadc93dbce82aa9f53d548..fdc1404f991ba5bdae9392f043ce7afbcd7063e9 100644
 --- a/machines/nixos/bcachefs-iso.nix
 +++ b/machines/bcachefs-iso/default.nix
 @@ -3,7 +3,7 @@
@@ -351,7 +323,7 @@ index 8350ac4..fdc1404 100644
    isoImage.squashfsCompression = "zstd";
 diff --git a/machines/darwin/iris.nix b/machines/darwin/iris.nix
 deleted file mode 100644
-index df64c2c..0000000
+index df64c2c8f170a376ac5b4a8255ff73c038e6ecb2..0000000000000000000000000000000000000000
 --- a/machines/darwin/iris.nix
 +++ /dev/null
 @@ -1,10 +0,0 @@
@@ -367,7 +339,7 @@ index df64c2c..0000000
 -}
 diff --git a/machines/darwin/lexi.nix b/machines/darwin/lexi.nix
 deleted file mode 100644
-index 629f580..0000000
+index 629f58070be82cc1d67de5cc5466ba2f1ee479e2..0000000000000000000000000000000000000000
 --- a/machines/darwin/lexi.nix
 +++ /dev/null
 @@ -1,10 +0,0 @@
@@ -383,7 +355,7 @@ index 629f580..0000000
 -}
 diff --git a/machines/darwin/state-version.nix b/machines/darwin/state-version.nix
 deleted file mode 100644
-index 56568d2..0000000
+index 56568d2ebc0581cdd07d16be4fa90a665e4adde0..0000000000000000000000000000000000000000
 --- a/machines/darwin/state-version.nix
 +++ /dev/null
 @@ -1,14 +0,0 @@
@@ -407,7 +379,7 @@ rename from machines/openwrt/fritzbox-7412.nix
 rename to machines/fritzbox-7412/default.nix
 diff --git a/machines/galago/default.nix b/machines/galago/default.nix
 new file mode 100644
-index 0000000..2c2de1a
+index 0000000000000000000000000000000000000000..2c2de1a8c8333f249a104fbf3755d45af173842b
 --- /dev/null
 +++ b/machines/galago/default.nix
 @@ -0,0 +1,14 @@
@@ -431,7 +403,7 @@ rename from machines/nixos/facter/galago.json
 rename to machines/galago/facter.json
 diff --git a/machines/iris/default.nix b/machines/iris/default.nix
 new file mode 100644
-index 0000000..b911359
+index 0000000000000000000000000000000000000000..b9113599a065cda132c9a491ceffa044a7380ce0
 --- /dev/null
 +++ b/machines/iris/default.nix
 @@ -0,0 +1,10 @@
@@ -447,7 +419,7 @@ index 0000000..b911359
 +}
 diff --git a/machines/lexi/default.nix b/machines/lexi/default.nix
 new file mode 100644
-index 0000000..7469328
+index 0000000000000000000000000000000000000000..7469328d6bccd9564ff652117fa6f6e2bdc46d08
 --- /dev/null
 +++ b/machines/lexi/default.nix
 @@ -0,0 +1,10 @@
@@ -463,7 +435,7 @@ index 0000000..7469328
 +}
 diff --git a/machines/nixos/galago.nix b/machines/nixos/galago.nix
 deleted file mode 100644
-index 0d1f536..0000000
+index 0d1f5361397752f12948f8b066c34785d4145cd2..0000000000000000000000000000000000000000
 --- a/machines/nixos/galago.nix
 +++ /dev/null
 @@ -1,11 +0,0 @@
@@ -480,7 +452,7 @@ index 0d1f536..0000000
 -}
 diff --git a/machines/nixos/router.nix b/machines/nixos/router.nix
 deleted file mode 100644
-index 2d03f38..0000000
+index 2d03f38045ae5d06fd959a54d460a35b1ecd89a1..0000000000000000000000000000000000000000
 --- a/machines/nixos/router.nix
 +++ /dev/null
 @@ -1,39 +0,0 @@
@@ -525,7 +497,7 @@ index 2d03f38..0000000
 -}
 diff --git a/machines/nixos/state-version.nix b/machines/nixos/state-version.nix
 deleted file mode 100644
-index 65f2ca7..0000000
+index 65f2ca7c26d2bf64c5a7ef99376a1995ffb104a0..0000000000000000000000000000000000000000
 --- a/machines/nixos/state-version.nix
 +++ /dev/null
 @@ -1,13 +0,0 @@
@@ -544,7 +516,7 @@ index 65f2ca7..0000000
 -}
 diff --git a/machines/router/default.nix b/machines/router/default.nix
 new file mode 100644
-index 0000000..9433979
+index 0000000000000000000000000000000000000000..9433979aef2f8acbe5a27d435f40b31098cfe319
 --- /dev/null
 +++ b/machines/router/default.nix
 @@ -0,0 +1,13 @@
@@ -567,7 +539,7 @@ rename from machines/nixos/facter/router.json
 rename to machines/router/facter.json
 diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
 new file mode 100644
-index 0000000..bac41a7
+index 0000000000000000000000000000000000000000..bac41a7e0552efde3d56bf5d1f8668328ffbb679
 --- /dev/null
 +++ b/modules/darwin/default.nix
 @@ -0,0 +1,16 @@
@@ -591,7 +563,7 @@ diff --git a/systems/darwin/default.nix b/modules/darwin/defaults.nix
 similarity index 63%
 rename from systems/darwin/default.nix
 rename to modules/darwin/defaults.nix
-index ce65330..f3bd3a5 100644
+index ce65330ed3aecda17e9d50e81c811dacfef89b4e..f3bd3a5c85716bf82d96b181e2ac6e44a3288ca6 100644
 --- a/systems/darwin/default.nix
 +++ b/modules/darwin/defaults.nix
 @@ -1,81 +1,4 @@
@@ -701,7 +673,7 @@ index ce65330..f3bd3a5 100644
  }
 diff --git a/modules/darwin/editors.nix b/modules/darwin/editors.nix
 new file mode 100644
-index 0000000..d1bba19
+index 0000000000000000000000000000000000000000..d1bba19327336f7526f86dcf607612c57a6cb4bd
 --- /dev/null
 +++ b/modules/darwin/editors.nix
 @@ -0,0 +1,9 @@
@@ -716,7 +688,7 @@ index 0000000..d1bba19
 +}
 diff --git a/modules/darwin/graphic.nix b/modules/darwin/graphic.nix
 new file mode 100644
-index 0000000..4c2d0f6
+index 0000000000000000000000000000000000000000..4c2d0f6186c3a110fd4693a3ccc42a1af99bf94a
 --- /dev/null
 +++ b/modules/darwin/graphic.nix
 @@ -0,0 +1,30 @@
@@ -752,7 +724,7 @@ index 0000000..4c2d0f6
 +}
 diff --git a/modules/darwin/homebrew.nix b/modules/darwin/homebrew.nix
 new file mode 100644
-index 0000000..ec3fa5d
+index 0000000000000000000000000000000000000000..ec3fa5df2bb53d9026a1cd5af3db4ba40fea5c97
 --- /dev/null
 +++ b/modules/darwin/homebrew.nix
 @@ -0,0 +1,20 @@
@@ -778,7 +750,7 @@ index 0000000..ec3fa5d
 +}
 diff --git a/modules/darwin/network.nix b/modules/darwin/network.nix
 new file mode 100644
-index 0000000..d886410
+index 0000000000000000000000000000000000000000..d8864102984d5a642a9d6ace510c70f127b48172
 --- /dev/null
 +++ b/modules/darwin/network.nix
 @@ -0,0 +1,3 @@
@@ -787,7 +759,7 @@ index 0000000..d886410
 +}
 diff --git a/modules/darwin/programming.nix b/modules/darwin/programming.nix
 new file mode 100644
-index 0000000..e16d5cb
+index 0000000000000000000000000000000000000000..e16d5cb06ae81fc82dfb6605323a6031fe87f890
 --- /dev/null
 +++ b/modules/darwin/programming.nix
 @@ -0,0 +1,10 @@
@@ -803,7 +775,7 @@ index 0000000..e16d5cb
 +}
 diff --git a/modules/darwin/shell.nix b/modules/darwin/shell.nix
 new file mode 100644
-index 0000000..8946295
+index 0000000000000000000000000000000000000000..8946295231aff88dc51cb2ff06ab5736dc97cf50
 --- /dev/null
 +++ b/modules/darwin/shell.nix
 @@ -0,0 +1,4 @@
@@ -813,7 +785,7 @@ index 0000000..8946295
 +}
 diff --git a/modules/darwin/tools.nix b/modules/darwin/tools.nix
 new file mode 100644
-index 0000000..93e15bc
+index 0000000000000000000000000000000000000000..93e15bcd2527aab842fff195c7051625e0181018
 --- /dev/null
 +++ b/modules/darwin/tools.nix
 @@ -0,0 +1,13 @@
@@ -838,7 +810,7 @@ diff --git a/disko/bcachefs.nix b/modules/nixos/disko/bcachefs.nix
 similarity index 98%
 rename from disko/bcachefs.nix
 rename to modules/nixos/disko/bcachefs.nix
-index 97549d2..a8c9766 100644
+index 97549d2be39ddc5c7506e4087efeaa9907757210..a8c97669ab5986a4252529069ad884f4a0679332 100644
 --- a/disko/bcachefs.nix
 +++ b/modules/nixos/disko/bcachefs.nix
 @@ -1,5 +1,7 @@
@@ -851,7 +823,7 @@ index 97549d2..a8c9766 100644
        device = lib.mkDefault "/dev/nvme0n1";
 diff --git a/modules/nixos/disko/image-builder.nix b/modules/nixos/disko/image-builder.nix
 new file mode 100644
-index 0000000..cdbdcc0
+index 0000000000000000000000000000000000000000..cdbdcc00dbf0a2154bcf1fff217ab172472bd0f7
 --- /dev/null
 +++ b/modules/nixos/disko/image-builder.nix
 @@ -0,0 +1,29 @@
@@ -886,7 +858,7 @@ index 0000000..cdbdcc0
 +}
 diff --git a/modules/nixos/graphic/default.nix b/modules/nixos/graphic/default.nix
 new file mode 100644
-index 0000000..0255123
+index 0000000000000000000000000000000000000000..0255123432095c74558b02f2c463ade08c0eacba
 --- /dev/null
 +++ b/modules/nixos/graphic/default.nix
 @@ -0,0 +1,11 @@
@@ -903,7 +875,7 @@ index 0000000..0255123
 +}
 diff --git a/modules/nixos/graphic/editors.nix b/modules/nixos/graphic/editors.nix
 new file mode 100644
-index 0000000..26f4c38
+index 0000000000000000000000000000000000000000..26f4c38f2a0e3413d4942c95e3fe2517a33c19f1
 --- /dev/null
 +++ b/modules/nixos/graphic/editors.nix
 @@ -0,0 +1,7 @@
@@ -916,7 +888,7 @@ index 0000000..26f4c38
 +}
 diff --git a/modules/nixos/graphic/locale.nix b/modules/nixos/graphic/locale.nix
 new file mode 100644
-index 0000000..067e222
+index 0000000000000000000000000000000000000000..067e2223fca4026b52145693001c138053e01543
 --- /dev/null
 +++ b/modules/nixos/graphic/locale.nix
 @@ -0,0 +1,4 @@
@@ -926,7 +898,7 @@ index 0000000..067e222
 +}
 diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
 new file mode 100644
-index 0000000..c40a836
+index 0000000000000000000000000000000000000000..c40a83680a1d83b5596974a35859063864286ecc
 --- /dev/null
 +++ b/modules/nixos/graphic/peripherals.nix
 @@ -0,0 +1,39 @@
@@ -971,7 +943,7 @@ index 0000000..c40a836
 +}
 diff --git a/modules/nixos/graphic/programming.nix b/modules/nixos/graphic/programming.nix
 new file mode 100644
-index 0000000..e16d5cb
+index 0000000000000000000000000000000000000000..e16d5cb06ae81fc82dfb6605323a6031fe87f890
 --- /dev/null
 +++ b/modules/nixos/graphic/programming.nix
 @@ -0,0 +1,10 @@
@@ -987,7 +959,7 @@ index 0000000..e16d5cb
 +}
 diff --git a/modules/nixos/graphic/programs.nix b/modules/nixos/graphic/programs.nix
 new file mode 100644
-index 0000000..ac3ef78
+index 0000000000000000000000000000000000000000..ac3ef78d3c481d1be95b3cf289e3f19fa3cdbe6f
 --- /dev/null
 +++ b/modules/nixos/graphic/programs.nix
 @@ -0,0 +1,46 @@
@@ -1039,7 +1011,7 @@ index 0000000..ac3ef78
 +}
 diff --git a/modules/nixos/graphic/session.nix b/modules/nixos/graphic/session.nix
 new file mode 100644
-index 0000000..3a7511c
+index 0000000000000000000000000000000000000000..3a7511cea8fcf71d6a9358121d7bd4799674daa5
 --- /dev/null
 +++ b/modules/nixos/graphic/session.nix
 @@ -0,0 +1,52 @@
@@ -1097,7 +1069,7 @@ index 0000000..3a7511c
 +}
 diff --git a/modules/nixos/graphic/tools.nix b/modules/nixos/graphic/tools.nix
 new file mode 100644
-index 0000000..1ade654
+index 0000000000000000000000000000000000000000..1ade6544233c82514851c54a184a96485c66ed60
 --- /dev/null
 +++ b/modules/nixos/graphic/tools.nix
 @@ -0,0 +1,4 @@
@@ -1107,7 +1079,7 @@ index 0000000..1ade654
 +}
 diff --git a/modules/nixos/tty/boot.nix b/modules/nixos/tty/boot.nix
 new file mode 100644
-index 0000000..759748d
+index 0000000000000000000000000000000000000000..759748d57176e954046a4a978beb8e56ef226183
 --- /dev/null
 +++ b/modules/nixos/tty/boot.nix
 @@ -0,0 +1,13 @@
@@ -1126,7 +1098,7 @@ index 0000000..759748d
 +}
 diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
 new file mode 100644
-index 0000000..a53eff3
+index 0000000000000000000000000000000000000000..a53eff3dbc03af6089537e14346bc742b7e6c4b6
 --- /dev/null
 +++ b/modules/nixos/tty/default.nix
 @@ -0,0 +1,25 @@
@@ -1157,7 +1129,7 @@ index 0000000..a53eff3
 +}
 diff --git a/modules/nixos/tty/documentation.nix b/modules/nixos/tty/documentation.nix
 new file mode 100644
-index 0000000..633b027
+index 0000000000000000000000000000000000000000..633b027d97a8e9e712d3dd58cc750fb0c1d06e66
 --- /dev/null
 +++ b/modules/nixos/tty/documentation.nix
 @@ -0,0 +1,9 @@
@@ -1172,7 +1144,7 @@ index 0000000..633b027
 +}
 diff --git a/modules/nixos/tty/editors.nix b/modules/nixos/tty/editors.nix
 new file mode 100644
-index 0000000..9d3b874
+index 0000000000000000000000000000000000000000..9d3b874457a6da8256b5a4db222239644d0c2f7c
 --- /dev/null
 +++ b/modules/nixos/tty/editors.nix
 @@ -0,0 +1,50 @@
@@ -1232,7 +1204,7 @@ rename from systems/nixos/emacs-refill-newline.patch
 rename to modules/nixos/tty/emacs-refill-newline.patch
 diff --git a/modules/nixos/tty/gnupg.nix b/modules/nixos/tty/gnupg.nix
 new file mode 100644
-index 0000000..4ab1f2d
+index 0000000000000000000000000000000000000000..4ab1f2da3e0a6c30adf95b7ae309c8e20147aa81
 --- /dev/null
 +++ b/modules/nixos/tty/gnupg.nix
 @@ -0,0 +1,7 @@
@@ -1245,7 +1217,7 @@ index 0000000..4ab1f2d
 +}
 diff --git a/modules/nixos/tty/guix.nix b/modules/nixos/tty/guix.nix
 new file mode 100644
-index 0000000..5b8a372
+index 0000000000000000000000000000000000000000..5b8a372553437c8eee8b41cec1bc28102655b7b5
 --- /dev/null
 +++ b/modules/nixos/tty/guix.nix
 @@ -0,0 +1,6 @@
@@ -1257,7 +1229,7 @@ index 0000000..5b8a372
 +}
 diff --git a/modules/nixos/tty/headless.nix b/modules/nixos/tty/headless.nix
 new file mode 100644
-index 0000000..af446cb
+index 0000000000000000000000000000000000000000..af446cb16b6f1f96a40031631a2e4928fc1ef775
 --- /dev/null
 +++ b/modules/nixos/tty/headless.nix
 @@ -0,0 +1,12 @@
@@ -1275,7 +1247,7 @@ index 0000000..af446cb
 +}
 diff --git a/modules/nixos/tty/locale.nix b/modules/nixos/tty/locale.nix
 new file mode 100644
-index 0000000..6cdfd4a
+index 0000000000000000000000000000000000000000..6cdfd4ae594de70e7d361e7799be2135087a64dd
 --- /dev/null
 +++ b/modules/nixos/tty/locale.nix
 @@ -0,0 +1,18 @@
@@ -1299,7 +1271,7 @@ index 0000000..6cdfd4a
 +}
 diff --git a/modules/nixos/tty/network.nix b/modules/nixos/tty/network.nix
 new file mode 100644
-index 0000000..2cce018
+index 0000000000000000000000000000000000000000..2cce01846cae79aaaa764b4dccd18b6a145970f5
 --- /dev/null
 +++ b/modules/nixos/tty/network.nix
 @@ -0,0 +1,31 @@
@@ -1336,7 +1308,7 @@ index 0000000..2cce018
 +}
 diff --git a/modules/nixos/tty/nix.nix b/modules/nixos/tty/nix.nix
 new file mode 100644
-index 0000000..4b283d8
+index 0000000000000000000000000000000000000000..4b283d8bc13686877e27cb8b395698701fe9b05e
 --- /dev/null
 +++ b/modules/nixos/tty/nix.nix
 @@ -0,0 +1,14 @@
@@ -1356,7 +1328,7 @@ index 0000000..4b283d8
 +}
 diff --git a/modules/nixos/tty/podman.nix b/modules/nixos/tty/podman.nix
 new file mode 100644
-index 0000000..27a3415
+index 0000000000000000000000000000000000000000..27a34153c7167df4c8be7914c47c0a5aeae5eb0d
 --- /dev/null
 +++ b/modules/nixos/tty/podman.nix
 @@ -0,0 +1,6 @@
@@ -1368,7 +1340,7 @@ index 0000000..27a3415
 +}
 diff --git a/modules/nixos/tty/programming.nix b/modules/nixos/tty/programming.nix
 new file mode 100644
-index 0000000..9dc5240
+index 0000000000000000000000000000000000000000..9dc5240dcca699189a0eb115b73e25c27e57cb91
 --- /dev/null
 +++ b/modules/nixos/tty/programming.nix
 @@ -0,0 +1,10 @@
@@ -1384,7 +1356,7 @@ index 0000000..9dc5240
 +}
 diff --git a/modules/nixos/tty/rqbit.nix b/modules/nixos/tty/rqbit.nix
 new file mode 100644
-index 0000000..22ef868
+index 0000000000000000000000000000000000000000..22ef86875bca95f89580f6e9dc44d9f485c5de86
 --- /dev/null
 +++ b/modules/nixos/tty/rqbit.nix
 @@ -0,0 +1,16 @@
@@ -1406,7 +1378,7 @@ index 0000000..22ef868
 +}
 diff --git a/modules/nixos/tty/snapshots.nix b/modules/nixos/tty/snapshots.nix
 new file mode 100644
-index 0000000..85b71af
+index 0000000000000000000000000000000000000000..85b71af30e28b83271822b9855fe0bcf657c4b01
 --- /dev/null
 +++ b/modules/nixos/tty/snapshots.nix
 @@ -0,0 +1,15 @@
@@ -1427,7 +1399,7 @@ index 0000000..85b71af
 +}
 diff --git a/modules/nixos/tty/t3code/default.nix b/modules/nixos/tty/t3code/default.nix
 new file mode 100644
-index 0000000..0eb9c88
+index 0000000000000000000000000000000000000000..0eb9c88d44adf1cc3900a56165a53c212bedcb16
 --- /dev/null
 +++ b/modules/nixos/tty/t3code/default.nix
 @@ -0,0 +1,23 @@
@@ -1455,16 +1427,43 @@ index 0000000..0eb9c88
 +  };
 +}
 diff --git a/systems/nixos/t3code-themes.el b/modules/nixos/tty/t3code/t3code-themes.el
-similarity index 87%
+similarity index 73%
 rename from systems/nixos/t3code-themes.el
 rename to modules/nixos/tty/t3code/t3code-themes.el
-index 88a647a..7c18221 100644
+index 88a647a781841d4aee1911ca8f7d62072b3acace..88096c568e3bdd52c401862691a69835561f7658 100644
 --- a/systems/nixos/t3code-themes.el
 +++ b/modules/nixos/tty/t3code/t3code-themes.el
-@@ -95,6 +95,15 @@
-   "Return the default palette of THEME without user overrides."
-   (symbol-value (plist-get (get theme 'theme-properties) :modus-core-palette)))
+@@ -2,9 +2,10 @@
  
+ ;;; Commentary:
+ 
+-;; Write one t3code theme file per Modus Vivendi variant into OUTPUT-DIR,
+-;; mapping each t3code color role to an entry of the Modus palette.  Run it
+-;; as `emacs -Q --batch -l t3code-themes.el OUTPUT-DIR'.
++;; Write one t3code theme file per Modus Vivendi variant into
++;; OUTPUT-DIR, mapping each t3code color role to an entry of the Modus
++;; palette.  Run it as `emacs -Q --batch -l t3code-themes.el
++;; OUTPUT-DIR'.
+ 
+ ;;; Code:
+ 
+@@ -19,7 +20,7 @@
+   "Modus themes to export, paired with their t3code display names.")
+ 
+ (defconst t3code-themes-roles
+-  '(;; Window frame and toolbar
++  '( ;; Window frame and toolbar
+     (canvas . bg-main)
+     (chrome . bg-main)
+     (toolbar . bg-main)
+@@ -93,26 +94,42 @@
+ 
+ (defun t3code-themes-palette (theme)
+   "Return the default palette of THEME without user overrides."
+-  (symbol-value (plist-get (get theme 'theme-properties) :modus-core-palette)))
++  (symbol-value
++   (plist-get (get theme 'theme-properties) :modus-core-palette)))
++
 +;; Modus themes 5.3 export the function that looks up a color.  Modus
 +;; themes 5.2, which Emacs 31 bundles, keep it private, so fall back to
 +;; the private name.
@@ -1473,30 +1472,51 @@ index 88a647a..7c18221 100644
 +  (if (fboundp 'modus-themes-retrieve-palette-value)
 +      (modus-themes-retrieve-palette-value color palette)
 +    (modus-themes--retrieve-palette-value color palette)))
-+
+ 
  (defun t3code-themes-file (theme name)
    "Return the t3code theme file for Modus THEME, displayed as NAME."
    (let ((palette (t3code-themes-palette theme)))
-@@ -104,10 +113,10 @@
-       (colors . ,(mapcar
-                   (lambda (role)
-                     (cons (car role)
+     `((version . 1)
+-      (name . ,name)
+-      (appearance . "dark")
+-      (colors . ,(mapcar
+-                  (lambda (role)
+-                    (cons (car role)
 -                          (modus-themes-retrieve-palette-value (cdr role) palette)))
-+                          (t3code-themes-palette-value (cdr role) palette)))
-                   t3code-themes-roles)))))
+-                  t3code-themes-roles)))))
++      (name . ,name) (appearance . "dark")
++      (colors
++       .
++       ,(mapcar
++         (lambda (role)
++           (cons
++            (car role)
++            (t3code-themes-palette-value (cdr role) palette)))
++         t3code-themes-roles)))))
  
 -(let ((dir (file-name-as-directory (car command-line-args-left))))
 +(let ((dir (file-name-as-directory (pop command-line-args-left))))
    (make-directory dir t)
    (dolist (variant t3code-themes-variants)
      (load-theme (car variant) t t)
+-    (with-temp-file (expand-file-name (format "%s.json" (car variant)) dir)
++    (with-temp-file (expand-file-name (format "%s.json" (car variant))
++                                      dir)
+       (let ((json-encoding-pretty-print t))
+-        (insert (json-encode (t3code-themes-file (car variant) (cdr variant))) "\n")))))
++        (insert
++         (json-encode
++          (t3code-themes-file (car variant) (cdr variant)))
++         "\n")))))
+ 
+ ;;; t3code-themes.el ends here
 diff --git a/systems/nixos/t3code-themes.nix b/modules/nixos/tty/t3code/themes.nix
 similarity index 100%
 rename from systems/nixos/t3code-themes.nix
 rename to modules/nixos/tty/t3code/themes.nix
 diff --git a/modules/nixos/tty/tools.nix b/modules/nixos/tty/tools.nix
 new file mode 100644
-index 0000000..7271411
+index 0000000000000000000000000000000000000000..7271411256b1313cc87be0f3c354cb8cc0aae384
 --- /dev/null
 +++ b/modules/nixos/tty/tools.nix
 @@ -0,0 +1,15 @@
@@ -1517,7 +1537,7 @@ index 0000000..7271411
 +}
 diff --git a/modules/nixos/tty/typesetting.nix b/modules/nixos/tty/typesetting.nix
 new file mode 100644
-index 0000000..898c5ec
+index 0000000000000000000000000000000000000000..898c5ec256e9b2c7b2053f9e029f508628249c5e
 --- /dev/null
 +++ b/modules/nixos/tty/typesetting.nix
 @@ -0,0 +1,8 @@
@@ -1531,7 +1551,7 @@ index 0000000..898c5ec
 +}
 diff --git a/modules/nixos/tty/users.nix b/modules/nixos/tty/users.nix
 new file mode 100644
-index 0000000..5d76741
+index 0000000000000000000000000000000000000000..5d767414328cb0d5b2ab3bbab6bdbb2c5e309170
 --- /dev/null
 +++ b/modules/nixos/tty/users.nix
 @@ -0,0 +1,35 @@
@@ -1572,7 +1592,7 @@ index 0000000..5d76741
 +}
 diff --git a/modules/nixos/tty/version-control.nix b/modules/nixos/tty/version-control.nix
 new file mode 100644
-index 0000000..d8ac829
+index 0000000000000000000000000000000000000000..d8ac82956dac76038b4bb813628a7eed70510c53
 --- /dev/null
 +++ b/modules/nixos/tty/version-control.nix
 @@ -0,0 +1,6 @@
@@ -1588,7 +1608,7 @@ rename from systems/nixpkgs.nix
 rename to modules/nixpkgs.nix
 diff --git a/modules/workstation/default.nix b/modules/workstation/default.nix
 new file mode 100644
-index 0000000..682b93d
+index 0000000000000000000000000000000000000000..682b93d63814ba8b639ff0e3d87550e6272bf1a0
 --- /dev/null
 +++ b/modules/workstation/default.nix
 @@ -0,0 +1,12 @@
@@ -1606,7 +1626,7 @@ index 0000000..682b93d
 +}
 diff --git a/modules/workstation/documentation.nix b/modules/workstation/documentation.nix
 new file mode 100644
-index 0000000..748e541
+index 0000000000000000000000000000000000000000..748e541b310993c941c35951c9dfc29cd42a8a58
 --- /dev/null
 +++ b/modules/workstation/documentation.nix
 @@ -0,0 +1,15 @@
@@ -1629,7 +1649,7 @@ diff --git a/systems/editors.nix b/modules/workstation/editors.nix
 similarity index 54%
 rename from systems/editors.nix
 rename to modules/workstation/editors.nix
-index 9b28daf..2bebf48 100644
+index 9b28dafa36854a3a2af90f206de3ce1e1217d199..2bebf488e186ae05f842d8cecfc0353b4b797ad0 100644
 --- a/systems/editors.nix
 +++ b/modules/workstation/editors.nix
 @@ -5,8 +5,5 @@
@@ -1646,7 +1666,7 @@ diff --git a/systems/dev.nix b/modules/workstation/programming.nix
 similarity index 89%
 rename from systems/dev.nix
 rename to modules/workstation/programming.nix
-index d6040d6..4013cca 100644
+index d6040d6f1e87696eaa7fb950c7597ddea715306f..4013ccae60d3d1ce656249c176a57eac1ab0c726 100644
 --- a/systems/dev.nix
 +++ b/modules/workstation/programming.nix
 @@ -18,10 +18,6 @@
@@ -1682,7 +1702,7 @@ diff --git a/systems/shell.nix b/modules/workstation/shell.nix
 similarity index 95%
 rename from systems/shell.nix
 rename to modules/workstation/shell.nix
-index 297c450..042a467 100644
+index 297c4504a3a4d3e79f02221509454c6e1e0ee96c..042a467c9b0d8628374fa18b906586939b18b2b3 100644
 --- a/systems/shell.nix
 +++ b/modules/workstation/shell.nix
 @@ -14,7 +14,7 @@ let
@@ -1696,7 +1716,7 @@ index 297c450..042a467 100644
          PS1="\[\033]2;\h:\u:\w\007\]$PS1"
 diff --git a/modules/workstation/tmux.nix b/modules/workstation/tmux.nix
 new file mode 100644
-index 0000000..962d000
+index 0000000000000000000000000000000000000000..962d000cd2e547816a575b2ac3029a1f2d5f2d88
 --- /dev/null
 +++ b/modules/workstation/tmux.nix
 @@ -0,0 +1,3 @@
@@ -1705,7 +1725,7 @@ index 0000000..962d000
 +}
 diff --git a/modules/workstation/tools.nix b/modules/workstation/tools.nix
 new file mode 100644
-index 0000000..f1cb0a5
+index 0000000000000000000000000000000000000000..f1cb0a572ab2f5d780aab35be2bd1e9a948b4cdd
 --- /dev/null
 +++ b/modules/workstation/tools.nix
 @@ -0,0 +1,22 @@
@@ -1733,7 +1753,7 @@ index 0000000..f1cb0a5
 +}
 diff --git a/modules/workstation/typesetting.nix b/modules/workstation/typesetting.nix
 new file mode 100644
-index 0000000..9045677
+index 0000000000000000000000000000000000000000..904567782f789dfa74537ad06e06a8120d82d98f
 --- /dev/null
 +++ b/modules/workstation/typesetting.nix
 @@ -0,0 +1,7 @@
@@ -1750,7 +1770,7 @@ rename from systems/vc.nix
 rename to modules/workstation/version-control.nix
 diff --git a/systems/man.nix b/systems/man.nix
 deleted file mode 100644
-index ba8120b..0000000
+index ba8120bfbfcef931b36fd209e3f48827f89794e2..0000000000000000000000000000000000000000
 --- a/systems/man.nix
 +++ /dev/null
 @@ -1,17 +0,0 @@
@@ -1773,7 +1793,7 @@ index ba8120b..0000000
 -}
 diff --git a/systems/nixos/commons.nix b/systems/nixos/commons.nix
 deleted file mode 100644
-index 1fbe0fc..0000000
+index 1fbe0fc7c5b594033505f8334fae76ebb8f837e2..0000000000000000000000000000000000000000
 --- a/systems/nixos/commons.nix
 +++ /dev/null
 @@ -1,290 +0,0 @@
@@ -2069,7 +2089,7 @@ index 1fbe0fc..0000000
 -}
 diff --git a/systems/nixos/graphic.nix b/systems/nixos/graphic.nix
 deleted file mode 100644
-index 06ca303..0000000
+index 06ca303cd4fd5f3020fd690b8e43ec65cff73954..0000000000000000000000000000000000000000
 --- a/systems/nixos/graphic.nix
 +++ /dev/null
 @@ -1,98 +0,0 @@
@@ -2173,7 +2193,7 @@ index 06ca303..0000000
 -}
 diff --git a/systems/nixos/tty.nix b/systems/nixos/tty.nix
 deleted file mode 100644
-index 8359da7..0000000
+index 8359da744115f6fc7030a1c05e89d7422b65d95a..0000000000000000000000000000000000000000
 --- a/systems/nixos/tty.nix
 +++ /dev/null
 @@ -1,5 +0,0 @@
@@ -2182,3 +2202,200 @@ index 8359da7..0000000
 -  imports = [ ./commons.nix ];
 -  services.emacs.package = pkgs.emacs-git-nox;
 -}
+diff --git a/treefmt-elisp.el b/treefmt-elisp.el
+new file mode 100644
+index 0000000000000000000000000000000000000000..29410257fbe900bc0ede054d29d7057d309bf492
+--- /dev/null
++++ b/treefmt-elisp.el
+@@ -0,0 +1,121 @@
++;;; treefmt-elisp.el --- Format Emacs Lisp files for treefmt -*- lexical-binding: t -*-
++
++;;; Commentary:
++
++;; Format each Emacs Lisp file named on the command line in place, at a
++;; width of 72 columns, as the elisp formatter of treefmt.nix.
++;; elisp-autofmt lays out the code, Emacs indents it, and Emacs fills
++;; the comments and the documentation strings.  Filling leaves code
++;; alone, since it can split an expression or a string.  It also leaves
++;; the first line of a file, the headings of three semicolons, and the
++;; first line of each documentation string as they are.  Run it as
++;; `emacs -Q --batch -l treefmt-elisp.el FILE...', with elisp-autofmt on
++;; the load path and elisp-autofmt-python-bin naming Python 3.
++
++;;; Code:
++
++(require 'elisp-autofmt)
++
++(defconst treefmt-elisp-width 72
++  "Column that code, comments, and documentation strings fill to.")
++
++(defun treefmt-elisp--comment-indentation ()
++  "Return the indentation of the line at point if it is a plain comment.
++A plain comment line holds two semicolons and a space, then text that
++does not start with a space.  Three semicolons start a heading, and
++further spaces start preformatted text, so neither is plain."
++  (and (not (nth 8 (syntax-ppss)))
++       (looking-at "\\([ \t]*\\);; [^ \t\n]")
++       (match-string 1)))
++
++(defun treefmt-elisp--fill-comments ()
++  "Fill each paragraph of plain comment lines after the first line.
++A paragraph is a run of plain comment lines with the same indentation."
++  (goto-char (point-min))
++  (forward-line 1)
++  (while (not (eobp))
++    (let ((indentation (treefmt-elisp--comment-indentation)))
++      (if (not indentation)
++          (forward-line 1)
++        (let ((start (point)))
++          (while (and (not (eobp))
++                      (equal
++                       (treefmt-elisp--comment-indentation)
++                       indentation))
++            (forward-line 1))
++          (let ((end (point-marker)))
++            (save-restriction
++              (narrow-to-region start end)
++              (goto-char (point-min))
++              (fill-comment-paragraph))
++            (goto-char end)
++            (set-marker end nil)))))))
++
++(defun treefmt-elisp--docstring-end ()
++  "Return the end of the documentation string at point, or nil."
++  (let ((ppss (syntax-ppss)))
++    (and (nth 1 ppss)
++         (not (nth 8 ppss))
++         (looking-at-p "\"")
++         (lisp-string-in-doc-position-p (nth 1 ppss) (point))
++         (save-excursion
++           (forward-sexp)
++           (point)))))
++
++(defun treefmt-elisp--fill-docstrings ()
++  "Fill each documentation string, except for its first line.
++A paragraph with a line that starts with a space is preformatted, and
++stays as it is."
++  (goto-char (point-min))
++  (while (re-search-forward "\"" nil t)
++    (backward-char)
++    (let ((end (treefmt-elisp--docstring-end)))
++      (if (not end)
++          (forward-char)
++        (setq end (copy-marker end))
++        (forward-line 1)
++        (while (< (point) end)
++          (if (looking-at-p "[ \t]*$")
++              (forward-line 1)
++            (let ((start (point))
++                  (preformatted nil))
++              (while (and (< (point) end)
++                          (not (looking-at-p "[ \t]*$")))
++                (when (looking-at-p "[ \t]")
++                  (setq preformatted t))
++                (forward-line 1))
++              (let ((next (point-marker)))
++                (unless preformatted
++                  (goto-char start)
++                  (lisp-fill-paragraph))
++                (goto-char next)
++                (set-marker next nil)))))
++        (goto-char end)
++        (set-marker end nil)))))
++
++(defun treefmt-elisp-file (file)
++  "Format the Emacs Lisp file FILE, and write it back if it changed."
++  (with-temp-buffer
++    (let ((coding-system-for-read 'utf-8-unix))
++      (insert-file-contents file))
++    (let ((original (buffer-string)))
++      (emacs-lisp-mode)
++      (setq-local
++       fill-column treefmt-elisp-width
++       emacs-lisp-docstring-fill-column treefmt-elisp-width
++       indent-tabs-mode nil)
++      (unless (elisp-autofmt-buffer)
++        (error "elisp-autofmt failed on %s" file))
++      ;; Without the progress messages of indent-region
++      (let ((inhibit-message t))
++        (indent-region (point-min) (point-max)))
++      (treefmt-elisp--fill-comments)
++      (treefmt-elisp--fill-docstrings)
++      (unless (equal (buffer-string) original)
++        (let ((coding-system-for-write 'utf-8-unix))
++          (write-region nil nil file nil 'silent))))))
++
++(while command-line-args-left
++  (treefmt-elisp-file (pop command-line-args-left)))
++
++;;; treefmt-elisp.el ends here
+diff --git a/treefmt.nix b/treefmt.nix
+new file mode 100644
+index 0000000000000000000000000000000000000000..b6ca8b924ec7d699e3ef36a9f00932d8468c68a9
+--- /dev/null
++++ b/treefmt.nix
+@@ -0,0 +1,64 @@
++/*
++  Formatters and linters that `nix fmt` runs through treefmt, each on
++  the files of the repository that it includes.
++*/
++{ lib, pkgs, ... }:
++let
++  # Emacs with elisp-autofmt, for treefmt-elisp.el
++  emacs = pkgs.emacs-nox.pkgs.withPackages (epkgs: [ epkgs.elisp-autofmt ]);
++in
++{
++  projectRootFile = "flake.nix";
++
++  programs = {
++    # Nix
++    nixfmt.enable = true;
++    deadnix.enable = true;
++    statix = {
++      enable = true;
++      # Modules that take no arguments keep `{ ... }:` instead of `_:`
++      disabled-lints = [ "empty_pattern" ];
++    };
++
++    # Shell, in the style that .editorconfig sets, which shfmt reads when
++    # given no options
++    shfmt.enable = true;
++    shellcheck.enable = true;
++
++    # GitHub workflows
++    yamlfmt = {
++      enable = true;
++      # Blank lines between steps stay
++      settings.formatter.retain_line_breaks = true;
++    };
++    actionlint.enable = true;
++  };
++
++  settings = {
++    # Emacs Lisp, at a width of 72 columns
++    formatter.elisp = {
++      command = pkgs.writeShellApplication {
++        name = "treefmt-elisp";
++        text = ''
++          # Emacs and elisp-autofmt write their caches to a home of their own
++          HOME=$(mktemp -d)
++          export HOME
++          trap 'rm -rf "$HOME"' EXIT
++          ${lib.getExe' emacs "emacs"} -Q --batch \
++            --eval '(setq elisp-autofmt-python-bin "${lib.getExe pkgs.python3}")' \
++            -l ${./treefmt-elisp.el} "$@"
++        '';
++      };
++      includes = [ "*.el" ];
++    };
++
++    # Besides flake.lock, *.patch, and .gitignore, which treefmt-nix
++    # excludes by default
++    excludes = [
++      ".editorconfig"
++      # Hardware reports that nixos-facter writes
++      "machines/nixos/facter/*.json"
++      "machines/*/facter.json"
++    ];
++  };
++}
