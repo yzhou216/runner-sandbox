@@ -6,7 +6,8 @@
 # Builds nixosConfigurations.router of the flake at graphic-audit/rev,
 # mostly by substituting from the binary caches, and records the exact
 # runtime closure of the system with the reasons that it holds each
-# graphical library, from nix why-depends.
+# graphical library, from nix why-depends.  realise.nix works around
+# two build failures of the system.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -17,11 +18,11 @@ mkdir -p "$out/why"
 
 git clone --quiet https://gitlab.com/yiyuz/flake.git "$work/flake"
 git -C "$work/flake" -c advice.detachedHead=false checkout --quiet "$rev"
-attr="$work/flake#nixosConfigurations.router.config.system.build.toplevel"
+flake=$work/flake
 
 status=0
-timeout "${BUILD_MINUTES:-150}m" nix build --impure --keep-going --out-link "$work/result" "$attr" \
-  >"$out/build.log" 2>&1 || status=$?
+timeout "${BUILD_MINUTES:-150}m" nix build --impure --keep-going --out-link "$work/result" \
+  --expr "import $here/realise.nix { flakePath = \"$flake\"; }" >"$out/build.log" 2>&1 || status=$?
 echo "nix build exited with $status"
 tail -n 40 "$out/build.log"
 [ -e "$work/result" ] || exit 0

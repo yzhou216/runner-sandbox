@@ -46,7 +46,8 @@ grep -E 'will be (built|fetched)' "$out/dry-run.txt" || true
 # that no binary cache has
 jq -r '.. | objects | .drvPath? // empty' "$out/eval-main.json" "$out/eval-variants.json" \
   | sort -u >"$out/drvpaths.txt" || true
-xargs -a "$out/drvpaths.txt" nix derivation show -r >"$work/drvs.json" 2>"$out/drvs.err" || true
+mapfile -t drvpaths <"$out/drvpaths.txt"
+nix derivation show -r "${drvpaths[@]}" >"$work/drvs.json" 2>"$out/drvs.err" || true
 ls -l "$work/drvs.json"
 
 python3 -I "$here/closures.py" "$out" "$work/drvs.json"

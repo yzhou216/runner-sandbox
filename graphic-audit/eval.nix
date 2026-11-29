@@ -58,7 +58,8 @@ let
         name = try (p.name or null);
         pname = try (p.pname or null);
         version = try (p.version or null);
-        outPath = try p.outPath;
+        # Not outPath, which would make toJSON print the set as that path
+        out = try p.outPath;
         drvPath = try p.drvPath;
         outputs = tryDeep (lib.genAttrs (p.outputs or [ "out" ]) (o: p.${o}.outPath));
         outputsToInstall = tryDeep (p.meta.outputsToInstall or null);
@@ -222,7 +223,7 @@ let
     systemPackagesFinal = map (p: try p.outPath) config.environment.systemPackages;
     toplevel = {
       drvPath = config.system.build.toplevel.drvPath;
-      outPath = config.system.build.toplevel.outPath;
+      out = config.system.build.toplevel.outPath;
     };
     userPackages = lib.mapAttrs (_: u: map info u.packages) (
       lib.filterAttrs (_: u: u.packages != [ ]) config.users.users
@@ -276,16 +277,32 @@ let
         ) sub
       );
 
+  /*
+    Enable options that are true, among those with definitions.  Options
+    left at their defaults are skipped, since some defaults fail with
+    errors that tryEval cannot catch, such as those of hardware.nvidia,
+    which is skipped as a whole.
+  */
+  skippedPrefixes = [
+    [
+      "hardware"
+      "nvidia"
+    ]
+  ];
+
   enabledOptions =
     let
       go =
         path: o:
         let
           isOpt = try (lib.isOption o);
+          files = if isOpt == true then try (map toString o.files) else null;
         in
-        if isOpt == true then
+        if builtins.any (prefix: lib.take (builtins.length prefix) path == prefix) skippedPrefixes then
+          [ ]
+        else if isOpt == true then
           (
-            if path != [ ] && lib.last path == "enable" then
+            if path != [ ] && lib.last path == "enable" && files != null && files != [ ] then
               let
                 v = builtins.tryEval (o.value or null);
               in
@@ -293,7 +310,7 @@ let
                 [
                   {
                     loc = lib.showOption path;
-                    files = try (map toString o.files);
+                    inherit files;
                     packageOptions = packageOptionsUnder (lib.init path);
                   }
                 ]

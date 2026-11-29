@@ -285,7 +285,7 @@ def collect_items(main, variants, enabled):
         if "package" in res:
             pkgs = [res["package"]]
         elif "list" in res:
-            pkgs = [x for x in res["list"] if isinstance(x, dict) and x.get("outPath")]
+            pkgs = [x for x in res["list"] if isinstance(x, dict) and x.get("out")]
         for p in pkgs:
             items.append({"kind": "option", "option": o["option"], "file": o.get("files"), **p})
     for e in enabled or []:
@@ -296,13 +296,13 @@ def collect_items(main, variants, enabled):
                 )
     for group in ("byName", "byExpr"):
         for attr, p in (variants.get(group) or {}).items():
-            if p.get("outPath"):
+            if p.get("out"):
                 items.append({"kind": "variant", "attr": attr, **p})
     return items
 
 
 def item_roots(item):
-    paths = item.get("installPaths") or [item.get("outPath")]
+    paths = item.get("installPaths") or [item.get("out")]
     return [p for p in paths if p]
 
 
@@ -356,7 +356,7 @@ def main():
     graph = Graph(drvs, out2drv)
 
     items = collect_items(main_eval, variants, enabled)
-    toplevel = (main_eval.get("toplevel") or {}).get("outPath")
+    toplevel = (main_eval.get("toplevel") or {}).get("out")
     all_roots = [r for it in items for r in item_roots(it)] + ([toplevel] if toplevel else [])
     t0 = time.time()
     graph.expand(all_roots)
@@ -390,11 +390,11 @@ def main():
             continue
         a = it["analysis"]
         for label in ("libX11", "gtk+3", "Qt", "mesa", "wayland", "SDL", "libxcb", "libglvnd"):
-            if label in a["markers"] and it["outPath"] and graph.src.get(it["outPath"]) == CACHES[0]:
+            if label in a["markers"] and it["out"] and graph.src.get(it["out"]) == CACHES[0]:
                 target = a["markers"][label][0]["fullPath"]
-                key = (it["outPath"], target)
+                key = (it["out"], target)
                 if key not in whys and len(whys) < 40:
-                    whys[key] = why_depends(it["outPath"], target)
+                    whys[key] = why_depends(it["out"], target)
                 it.setdefault("whyDepends", {})[label] = whys.get(key)
                 break
 
