@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 The change proposed to github.com/nix-community/disko, on top of its
 master at 44761d4, under the license of that repository.
 
-From e3d15a59209e6e6f2d820cdc44329e91d5db549d Mon Sep 17 00:00:00 2001
+From 8441aff72b2bb7b522d0e5813964d29c30a46e35 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 27 Nov 2026 23:37:13 -0800
 Subject: [PATCH] lib/types/bcachefs: format devices without a label
@@ -17,25 +17,27 @@ rejects:
   error creating disk path: Invalid argument (os error 22)
 
 so a device left without a label cannot be formatted.  Pass `--label`
-only when a label is set, and drop the label of vde1 from the bcachefs
-example, so that the test covers a device without one.
+only when a label is set, and set the label of vde1 in the bcachefs
+example to the empty string, so that the test covers a device without
+one.
 
 Assisted-by: LLM
 ---
- example/bcachefs.nix   | 1 -
+ example/bcachefs.nix   | 2 +-
  lib/types/bcachefs.nix | 5 +++--
  tests/bcachefs.nix     | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+ 3 files changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/example/bcachefs.nix b/example/bcachefs.nix
-index 023822b..6005cfc 100644
+index 023822b..a26b1ce 100644
 --- a/example/bcachefs.nix
 +++ b/example/bcachefs.nix
-@@ -87,7 +87,6 @@
+@@ -87,7 +87,7 @@
                content = {
                  type = "bcachefs";
                  filesystem = "relies_on_external_subvolume";
 -                label = "group_a.vde1";
++                label = "";
                };
              };
            };
