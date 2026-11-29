@@ -38,6 +38,18 @@ impl Workspace {
         )
     }
 
+    /// Returns why `cue` cannot play, as `problem` tells, where `groups` are
+    /// those of the list that holds `cue` and `find` looks up the cue that
+    /// an identity names, so that a search that asks for many cues pays for
+    /// neither a scan of the cues nor a walk of the list for each
+    pub(in crate::back::workspace) fn problem_among<'a, 't>(
+        groups: &Groups,
+        cue: &'a Cue,
+        find: impl Fn(CueId) -> Option<&'t Cue>,
+    ) -> Option<Problem<'a>> {
+        Self::problem_with(cue, find, |target| groups.holds(target.id, cue.id))
+    }
+
     /// Returns why `cue` cannot play, finding the cue that it targets with
     /// `find` and telling with `within` whether it lies in the group `target`,
     /// so that a pass over all cues can look both up once for all of them.  A

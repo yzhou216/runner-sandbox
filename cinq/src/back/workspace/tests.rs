@@ -35,6 +35,8 @@ mod outputs;
 mod pasting;
 mod picture;
 mod playback;
+mod reached_cost;
+mod reached_equivalence;
 mod releases;
 mod remote;
 mod revision;
