@@ -31,6 +31,13 @@ Major changes and improvements in each release of cinq, newest first.
   the files of cues.  The item fails as an error does, with the reason in its
   problem where it has one, and cinq writes the panic on standard error.
 
+- Each cue becomes playable as soon as its own file is read.  Before, every
+  cue of a show read "loading" until the slowest file was done, so that one
+  file on a drive that was slow or had gone held back every cue, and a read
+  that never ended kept the files of every show opened afterwards from
+  loading.  Now a slow file holds back only the cues that name it, and
+  opening another show starts loading its files at once.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
