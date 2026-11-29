@@ -7,13 +7,14 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 # runner-sandbox
 
 Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows,
-on amd64 and aarch64, and on riscv64, from any machine, through free hosted
-runners
+on amd64 and aarch64, on riscv64, and on FreeBSD in virtual machines, from any
+machine, through free hosted runners
 
 Each session pushes a branch to a public sandbox repository, follows its
 workflow runs, and leaves a `README.md` that records the outcome.
-[SKILL.md](SKILL.md) holds the instructions, and branches other than `master`
-record earlier sessions.
+[SKILL.md](SKILL.md) holds the instructions, `platforms/` the notes for each
+platform, and `scripts/` helpers that find earlier sessions and follow runs.
+Branches other than `master` record earlier sessions.
 
 ## Setup
 
@@ -39,7 +40,7 @@ gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
 ## Contributing
 
 With the user's approval, sessions propose new findings as pull requests that
-change `SKILL.md` and cite the runs that support them.
+change the skill's files and cite the runs that support them.
 
 ## License
 
