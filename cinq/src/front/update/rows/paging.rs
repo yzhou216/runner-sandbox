@@ -46,7 +46,11 @@ impl App {
     ) -> (Self, Task<Message>) {
         let scroll = self.scrolling(page, count);
         let (rows, current, from) = (self.row_count(), self.row(), self.spot());
-        Self { scroll, ..self }.landing(
+        Self {
+            navigation: self.navigation.with_scroll(scroll),
+            ..self
+        }
+        .landing(
             move |row| Message::Landed { from, row },
             move |shape| landing(page, count, scroll, shape, rows, current),
         )
@@ -78,7 +82,13 @@ impl App {
         // The answer keeps the height in view
         let measure = operate(Viewport::of(layout::HELP))
             .map(|shape| Message::Measured(Measured::Help(shape.view)));
-        (Self { scroll, ..self }, task.chain(measure))
+        (
+            Self {
+                navigation: self.navigation.with_scroll(scroll),
+                ..self
+            },
+            task.chain(measure),
+        )
     }
 
     /// Returns the rows of a half page once `count` is typed before the keys

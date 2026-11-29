@@ -75,13 +75,19 @@ impl App {
                 let selected = row
                     .and_then(|row| list.groups().shown().get(row).copied())
                     .map(|index| list.cues[index].id);
-                Self { selected, ..self }
+                Self {
+                    navigation: self.navigation.with_selected(selected),
+                    ..self
+                }
             }
             Rows::Outputs => {
                 let output = row
                     .and_then(|row| self.workspace.outputs().get(row))
                     .map(|output| output.id);
-                Self { output, ..self }
+                Self {
+                    navigation: self.navigation.with_output(output),
+                    ..self
+                }
             }
         }
     }
@@ -132,7 +138,10 @@ impl App {
                 let selected = position
                     .and_then(|index| self.current().cues.get(index))
                     .map(|cue| cue.id);
-                Self { selected, ..self }
+                Self {
+                    navigation: self.navigation.with_selected(selected),
+                    ..self
+                }
             }
             Rows::Outputs => self.selecting(position),
         }
