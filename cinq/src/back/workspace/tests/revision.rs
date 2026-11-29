@@ -71,16 +71,15 @@ fn collapsing_and_expanding_a_group_makes_and_leaves_a_revision() {
     let start = workspace(vec![group(1), within(1, audio(2)), group(3), audio(4)]);
     let first = start.revision();
     let collapsed = start.apply(collapse(&[1], true));
-    assert_ne!(collapsed.revision(), first);
+    let one = collapsed.revision();
+    assert_ne!(one, first);
+    // A group that is collapsed already, and a cue that is no group
+    let again = collapsed.clone().apply(collapse(&[1, 4], true));
+    assert_eq!(again.revision(), one);
     let both = collapsed.apply(collapse(&[3], true));
-    assert_ne!(both.revision(), collapsed.revision());
+    assert_ne!(both.revision(), one);
     let expanded = both.apply(collapse(&[1, 3], false));
     assert_eq!(expanded.revision(), first);
-    // A group that is collapsed already, and a cue that is no group
-    assert_eq!(
-        collapsed.apply(collapse(&[1, 4], true)).revision(),
-        collapsed.revision()
-    );
 }
 
 #[test]
