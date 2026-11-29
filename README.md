@@ -43,8 +43,8 @@ but Chrome's second launch (see below).
 - Events that CoreGraphics creates carry no HID event, so the embedded HID
   delta is only tested with one that `IOHIDEventCreateScrollEvent` creates.
 
-Received with the mouse reversed (DOM deltas in pixels; the page scrolled by
-the same amounts):
+Received with the mouse reversed (DOM deltas in pixels; Chrome scrolled by
+about these amounts, and WKWebView too after its first event):
 
 | Step                           | AppKit deltaY, no lines | 3 lines | WebKit and Chrome, no lines | 3 lines |
 | ------------------------------ | ----------------------- | ------- | --------------------------- | ------- |
