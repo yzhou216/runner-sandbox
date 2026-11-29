@@ -1,9 +1,9 @@
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
 The layout series v6 of github.com/yzhou216/flake with the review nits
-applied and the manuals moved, ece9214, as a diff against e018cd6,
+applied, up to 940be92, the rebuilt b78a532, as a diff against e018cd6,
 which the old and the new master both contain, under the terms of that
-repository.
+repository.  The series in flake-check/series starts after 940be92.
 
 diff --git a/.editorconfig b/.editorconfig
 new file mode 100644
@@ -1586,11 +1586,10 @@ index 0000000..682b93d
 +}
 diff --git a/modules/workstation/documentation.nix b/modules/workstation/documentation.nix
 new file mode 100644
-index 0000000..748e541
+index 0000000..5bdb86e
 --- /dev/null
 +++ b/modules/workstation/documentation.nix
-@@ -0,0 +1,15 @@
-+{ pkgs, ... }:
+@@ -0,0 +1,8 @@
 +{
 +  documentation = {
 +    enable = true;
@@ -1598,35 +1597,15 @@ index 0000000..748e541
 +    info.enable = true;
 +    doc.enable = true;
 +  };
-+
-+  environment.systemPackages = with pkgs; [
-+    # manuals
-+    man-pages
-+    man-pages-posix
-+  ];
 +}
 diff --git a/systems/editors.nix b/modules/workstation/editors.nix
 similarity index 100%
 rename from systems/editors.nix
 rename to modules/workstation/editors.nix
 diff --git a/systems/dev.nix b/modules/workstation/programming.nix
-similarity index 95%
+similarity index 100%
 rename from systems/dev.nix
 rename to modules/workstation/programming.nix
-index d6040d6..21eaf5c 100644
---- a/systems/dev.nix
-+++ b/modules/workstation/programming.nix
-@@ -18,10 +18,6 @@
-     cmake
-     libtool
- 
--    # manuals
--    man-pages
--    man-pages-posix
--
-     # C
-     libclang
-     bear
 diff --git a/systems/shell.nix b/modules/workstation/shell.nix
 similarity index 91%
 rename from systems/shell.nix
