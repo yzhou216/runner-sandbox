@@ -46,6 +46,12 @@ jobs:
         env:
           FONTCONFIG_FILE: /dev/null
         run: nix develop -c cargo test 2>&1 | tee ../tests.log
+      - name: timing
+        if: always()
+        continue-on-error: true
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: nix develop -c cargo test -- --ignored --nocapture --test-threads=1 speed 2>&1 | tee ../timing.log
       - name: pedantic
         if: always()
         run: nix develop -c cargo clippy --all-targets -- -W clippy::pedantic 2> ../pedantic.txt || true
@@ -55,5 +61,6 @@ jobs:
           name: reports
           path: |
             tests.log
+            timing.log
             pedantic.txt
           if-no-files-found: ignore
