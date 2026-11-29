@@ -1,0 +1,113 @@
+From f4789ca088dd9c6e7125519f89343fb109f5c5a6 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:36:00 -0800
+Subject: [PATCH 57/76] darwin: move the graphical session into graphic.nix
+
+The graphical programs, the font of the terminal and the bar, yabai
+with its scripting addition, skhd, sketchybar, JankyBorders, the
+Alacritty terminal, and the link of /Applications that makes the
+programs visible to macOS make up what the Macs show on the screen.
+Move them from the default.nix of the darwin directory into a
+graphic.nix that it imports, named after the graphic directory of NixOS
+that holds the same concern.
+
+Both Macs install the same packages as before.  Only their order in
+environment.systemPackages changes, for the same reason as with
+tools.nix: alacritty-graphics, JankyBorders, and the graphical programs
+now come before darwin-rebuild and the other tools of nix-darwin, which
+now follow swift-quit.  buildEnv uses that order only to choose between
+files at the same path, and the moved packages share no path with the
+tools of nix-darwin, so system-path and system-applications change
+derivation but not content.
+---
+ modules/darwin/default.nix | 26 ++------------------------
+ modules/darwin/graphic.nix | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+), 24 deletions(-)
+ create mode 100644 modules/darwin/graphic.nix
+
+diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
+index 709c64b..2e0195a 100644
+--- a/modules/darwin/default.nix
++++ b/modules/darwin/default.nix
+@@ -8,40 +8,18 @@
+     ../nix.nix
+     ../nixpkgs.nix
+     ../workstation
++    ./graphic.nix
+     ./editors.nix
+     ./tools.nix
+   ];
+ 
+   environment = {
+     shells = with pkgs; [ bash ];
+-    systemPackages = with pkgs; [
+-      alacritty-graphics
+-      jankyborders
+-
+-      # graphics
+-      firefox
+-      thunderbird
+-      mpv
+-      gurk-rs
+-      tdf
+-      digital
+-      musescore
+-      swift-quit
+-    ];
+ 
+     systemPath = [ "/opt/homebrew/bin" ];
+-    pathsToLink = [ "/Applications" ];
+   };
+ 
+-  fonts.packages = with pkgs; [ nerd-fonts.hack ];
+-
+-  services = {
+-    tailscale.enable = true;
+-    yabai.enable = true;
+-    yabai.enableScriptingAddition = true;
+-    skhd.enable = true;
+-    sketchybar.enable = true;
+-  };
++  services.tailscale.enable = true;
+ 
+   system = {
+     startup.chime = false;
+diff --git a/modules/darwin/graphic.nix b/modules/darwin/graphic.nix
+new file mode 100644
+index 0000000..4c2d0f6
+--- /dev/null
++++ b/modules/darwin/graphic.nix
+@@ -0,0 +1,30 @@
++{ pkgs, ... }:
++{
++  environment = {
++    systemPackages = with pkgs; [
++      alacritty-graphics
++      jankyborders
++
++      # graphics
++      firefox
++      thunderbird
++      mpv
++      gurk-rs
++      tdf
++      digital
++      musescore
++      swift-quit
++    ];
++
++    pathsToLink = [ "/Applications" ];
++  };
++
++  fonts.packages = with pkgs; [ nerd-fonts.hack ];
++
++  services = {
++    yabai.enable = true;
++    yabai.enableScriptingAddition = true;
++    skhd.enable = true;
++    sketchybar.enable = true;
++  };
++}
+-- 
+2.56.1
+

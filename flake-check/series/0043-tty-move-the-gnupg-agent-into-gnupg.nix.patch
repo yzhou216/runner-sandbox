@@ -1,0 +1,57 @@
+From 6b385fac738c4447d96e0ef4c6edf4969b354de3 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:32:54 -0800
+Subject: [PATCH 43/76] tty: move the gnupg agent into gnupg.nix
+
+The agent of GnuPG, which also serves as the SSH agent, holds the keys
+of the user.  Move it from the default.nix of the tty directory into a
+gnupg.nix that it imports.
+
+No derivation changes.
+---
+ modules/nixos/tty/default.nix | 7 +------
+ modules/nixos/tty/gnupg.nix   | 7 +++++++
+ 2 files changed, 8 insertions(+), 6 deletions(-)
+ create mode 100644 modules/nixos/tty/gnupg.nix
+
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index 3d4185d..82204ff 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -16,6 +16,7 @@
+     ./podman.nix
+     ./guix.nix
+     ./rqbit.nix
++    ./gnupg.nix
+     ./t3code-themes.nix
+   ];
+ 
+@@ -78,12 +79,6 @@
+   ];
+ 
+   programs = {
+-    # GNU Privacy Guard
+-    gnupg.agent = {
+-      enable = true;
+-      enableSSHSupport = true;
+-    };
+-
+     git = {
+       enable = true;
+       lfs.enable = true;
+diff --git a/modules/nixos/tty/gnupg.nix b/modules/nixos/tty/gnupg.nix
+new file mode 100644
+index 0000000..4ab1f2d
+--- /dev/null
++++ b/modules/nixos/tty/gnupg.nix
+@@ -0,0 +1,7 @@
++{
++  # GNU Privacy Guard
++  programs.gnupg.agent = {
++    enable = true;
++    enableSSHSupport = true;
++  };
++}
+-- 
+2.56.1
+

@@ -1,0 +1,38 @@
+From 05867cbe5b154e6aa63368e57dc3c1a2dfe5e70a Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 13:05:18 -0800
+Subject: [PATCH 03/76] flake: check the formatting with treefmt
+
+Add the check of treefmt-nix, which runs the formatters of `nix fmt` on
+a copy of the flake and fails with their diff if they change any file,
+so that `nix flake check` fails on a file that `nix fmt` would change.
+It is defined for x86_64-linux only: evaluating the NixOS
+configurations imports nixpkgs-patched, an x86_64-linux derivation, so
+`nix flake check` needs that platform anyway.
+---
+ flake.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/flake.nix b/flake.nix
+index 8f36821..19427dd 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -216,5 +216,15 @@
+ 
+       # nix fmt
+       formatter = builtins.mapAttrs (_: eval: eval.config.build.wrapper) treefmt;
++
++      /*
++        `nix flake check` builds these checks, in addition to evaluating
++        the NixOS configurations and the packages, which it does on its
++        own.
++      */
++      checks = {
++        # Fails on each file that `nix fmt` would change
++        x86_64-linux.treefmt = treefmt.x86_64-linux.config.build.check self;
++      };
+     };
+ }
+-- 
+2.56.1
+

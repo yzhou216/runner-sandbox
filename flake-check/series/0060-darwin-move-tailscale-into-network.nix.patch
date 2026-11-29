@@ -1,0 +1,47 @@
+From 754cbc9e79297df701eacbd0516796d29404d257 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:36:00 -0800
+Subject: [PATCH 60/76] darwin: move tailscale into network.nix
+
+Tailscale is how the Macs reach the other machines.  Move it from the
+default.nix of the darwin directory into a network.nix that it imports,
+named after the network.nix of tty, which holds the same concern on
+NixOS.
+
+No derivation changes.
+---
+ modules/darwin/default.nix | 3 +--
+ modules/darwin/network.nix | 3 +++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+ create mode 100644 modules/darwin/network.nix
+
+diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
+index f822eaf..4c4a1d9 100644
+--- a/modules/darwin/default.nix
++++ b/modules/darwin/default.nix
+@@ -12,12 +12,11 @@
+     ./defaults.nix
+     ./homebrew.nix
+     ./editors.nix
++    ./network.nix
+     ./tools.nix
+   ];
+ 
+   environment = {
+     shells = with pkgs; [ bash ];
+   };
+-
+-  services.tailscale.enable = true;
+ }
+diff --git a/modules/darwin/network.nix b/modules/darwin/network.nix
+new file mode 100644
+index 0000000..d886410
+--- /dev/null
++++ b/modules/darwin/network.nix
+@@ -0,0 +1,3 @@
++{
++  services.tailscale.enable = true;
++}
+-- 
+2.56.1
+

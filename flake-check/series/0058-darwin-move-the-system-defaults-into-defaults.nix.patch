@@ -1,0 +1,213 @@
+From 8d062bcb6b7f69681a44f6a13a450203bbd64a92 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:36:00 -0800
+Subject: [PATCH 58/76] darwin: move the system defaults into defaults.nix
+
+The preferences that nix-darwin writes with system.defaults, the
+remapping of Caps Lock to Control, and the silenced startup chime make
+up how macOS itself behaves.  Move them from the default.nix of the
+darwin directory into a defaults.nix that it imports, named after
+system.defaults, which holds most of them.
+
+No derivation changes.
+---
+ modules/darwin/default.nix  | 84 +------------------------------------
+ modules/darwin/defaults.nix | 84 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 85 insertions(+), 83 deletions(-)
+ create mode 100644 modules/darwin/defaults.nix
+
+diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
+index 2e0195a..1f576c3 100644
+--- a/modules/darwin/default.nix
++++ b/modules/darwin/default.nix
+@@ -9,6 +9,7 @@
+     ../nixpkgs.nix
+     ../workstation
+     ./graphic.nix
++    ./defaults.nix
+     ./editors.nix
+     ./tools.nix
+   ];
+@@ -21,89 +22,6 @@
+ 
+   services.tailscale.enable = true;
+ 
+-  system = {
+-    startup.chime = false;
+-
+-    keyboard.enableKeyMapping = true;
+-    keyboard.remapCapsLockToControl = true;
+-
+-    defaults = {
+-      universalaccess = {
+-        reduceMotion = true;
+-        reduceTransparency = true;
+-      };
+-
+-      NSGlobalDomain = {
+-        AppleShowAllExtensions = true;
+-        AppleInterfaceStyle = "Dark"; # dark mode
+-        AppleInterfaceStyleSwitchesAutomatically = false;
+-        AppleEnableSwipeNavigateWithScrolls = false;
+-        _HIHideMenuBar = true;
+-        InitialKeyRepeat = 14;
+-        KeyRepeat = 1;
+-        "com.apple.swipescrolldirection" = false; # Disable natural scrolling
+-        "com.apple.trackpad.forceClick" = false;
+-        NSAutomaticCapitalizationEnabled = false;
+-        NSAutomaticDashSubstitutionEnabled = false;
+-        NSAutomaticPeriodSubstitutionEnabled = false;
+-        NSAutomaticQuoteSubstitutionEnabled = false;
+-        NSAutomaticSpellingCorrectionEnabled = false;
+-        NSAutomaticWindowAnimationsEnabled = false;
+-        NSDisableAutomaticTermination = true;
+-        NSDocumentSaveNewDocumentsToCloud = false;
+-        NSNavPanelExpandedStateForSaveMode = true;
+-        NSNavPanelExpandedStateForSaveMode2 = true;
+-        PMPrintingExpandedStateForPrint = true;
+-        PMPrintingExpandedStateForPrint2 = true;
+-        NSUseAnimatedFocusRing = false;
+-        NSWindowResizeTime = 0.001; # Make dialogs instantly appear
+-      };
+-
+-      loginwindow.SHOWFULLNAME = true; # Remove name on login screen
+-
+-      LaunchServices.LSQuarantine = false;
+-
+-      finder = {
+-        _FXShowPosixPathInTitle = true;
+-        AppleShowAllExtensions = true;
+-        ShowStatusBar = true;
+-        ShowPathbar = false;
+-        CreateDesktop = false;
+-        FXDefaultSearchScope = "SCcf"; # Current directory
+-        QuitMenuItem = true;
+-      };
+-
+-      dock = {
+-        autohide = true;
+-        autohide-time-modifier = 0.0; # Disable Dock autohide animation
+-        autohide-delay = 1.7976931348623157e308; # Disable Dock (kind of)
+-        show-recents = false;
+-        static-only = true; # Show running programs only
+-        show-process-indicators = false;
+-        launchanim = false;
+-        mineffect = "scale";
+-        mru-spaces = false; # Disable automatic space rearrangement
+-        orientation = "right";
+-        tilesize = 16;
+-        wvous-bl-corner = 1;
+-        wvous-br-corner = 1;
+-        wvous-tl-corner = 1;
+-        wvous-tr-corner = 1;
+-      };
+-
+-      screencapture = {
+-        disable-shadow = true;
+-        location = "~/Pictures";
+-      };
+-
+-      # 5 "ticks" in GUI
+-      ".GlobalPreferences"."com.apple.mouse.scaling" = 1.0;
+-
+-      # Disable pointer acceleration
+-      CustomUserPreferences.NSGlobalDomain."com.apple.mouse.linear" = true;
+-    };
+-  };
+-
+   homebrew = {
+     enable = true;
+     global.brewfile = true;
+diff --git a/modules/darwin/defaults.nix b/modules/darwin/defaults.nix
+new file mode 100644
+index 0000000..f3bd3a5
+--- /dev/null
++++ b/modules/darwin/defaults.nix
+@@ -0,0 +1,84 @@
++{
++  system = {
++    startup.chime = false;
++
++    keyboard.enableKeyMapping = true;
++    keyboard.remapCapsLockToControl = true;
++
++    defaults = {
++      universalaccess = {
++        reduceMotion = true;
++        reduceTransparency = true;
++      };
++
++      NSGlobalDomain = {
++        AppleShowAllExtensions = true;
++        AppleInterfaceStyle = "Dark"; # dark mode
++        AppleInterfaceStyleSwitchesAutomatically = false;
++        AppleEnableSwipeNavigateWithScrolls = false;
++        _HIHideMenuBar = true;
++        InitialKeyRepeat = 14;
++        KeyRepeat = 1;
++        "com.apple.swipescrolldirection" = false; # Disable natural scrolling
++        "com.apple.trackpad.forceClick" = false;
++        NSAutomaticCapitalizationEnabled = false;
++        NSAutomaticDashSubstitutionEnabled = false;
++        NSAutomaticPeriodSubstitutionEnabled = false;
++        NSAutomaticQuoteSubstitutionEnabled = false;
++        NSAutomaticSpellingCorrectionEnabled = false;
++        NSAutomaticWindowAnimationsEnabled = false;
++        NSDisableAutomaticTermination = true;
++        NSDocumentSaveNewDocumentsToCloud = false;
++        NSNavPanelExpandedStateForSaveMode = true;
++        NSNavPanelExpandedStateForSaveMode2 = true;
++        PMPrintingExpandedStateForPrint = true;
++        PMPrintingExpandedStateForPrint2 = true;
++        NSUseAnimatedFocusRing = false;
++        NSWindowResizeTime = 0.001; # Make dialogs instantly appear
++      };
++
++      loginwindow.SHOWFULLNAME = true; # Remove name on login screen
++
++      LaunchServices.LSQuarantine = false;
++
++      finder = {
++        _FXShowPosixPathInTitle = true;
++        AppleShowAllExtensions = true;
++        ShowStatusBar = true;
++        ShowPathbar = false;
++        CreateDesktop = false;
++        FXDefaultSearchScope = "SCcf"; # Current directory
++        QuitMenuItem = true;
++      };
++
++      dock = {
++        autohide = true;
++        autohide-time-modifier = 0.0; # Disable Dock autohide animation
++        autohide-delay = 1.7976931348623157e308; # Disable Dock (kind of)
++        show-recents = false;
++        static-only = true; # Show running programs only
++        show-process-indicators = false;
++        launchanim = false;
++        mineffect = "scale";
++        mru-spaces = false; # Disable automatic space rearrangement
++        orientation = "right";
++        tilesize = 16;
++        wvous-bl-corner = 1;
++        wvous-br-corner = 1;
++        wvous-tl-corner = 1;
++        wvous-tr-corner = 1;
++      };
++
++      screencapture = {
++        disable-shadow = true;
++        location = "~/Pictures";
++      };
++
++      # 5 "ticks" in GUI
++      ".GlobalPreferences"."com.apple.mouse.scaling" = 1.0;
++
++      # Disable pointer acceleration
++      CustomUserPreferences.NSGlobalDomain."com.apple.mouse.linear" = true;
++    };
++  };
++}
+-- 
+2.56.1
+

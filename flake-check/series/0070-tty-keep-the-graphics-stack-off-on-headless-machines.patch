@@ -1,0 +1,75 @@
+From 6fa0bd18b79cf9878a146ebe668b407c0276121d Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:36 -0800
+Subject: [PATCH 70/76] tty: keep the graphics stack off on headless machines
+
+nixos-facter-modules sets facter.detected.graphics.enable from the
+hardware report, true when the report lists a monitor, and the option
+enables hardware.graphics, which installs Mesa with libx11, libxcb, and
+wayland, and puts the kernel modules of the graphics card into the
+initrd.  The report of router lists the display of QEMU as a monitor,
+with the bochs DRM driver, so router got a graphics stack that nothing
+on it uses.
+
+Add a headless.nix to the tty directory that turns the option off with
+mkDefault, which takes precedence over its default from the report, and
+turn it on in the session.nix of the graphic directory, whose plain
+definition takes precedence over that mkDefault.
+
+router loses the Mesa drivers, which tmpfiles linked to
+/run/opengl-driver, and the bochs module in the initrd.  The report of
+galago lists its panel, so the option was already true there, and its
+system stays the same.
+---
+ modules/nixos/graphic/session.nix |  3 +++
+ modules/nixos/tty/default.nix     |  1 +
+ modules/nixos/tty/headless.nix    | 12 ++++++++++++
+ 3 files changed, 16 insertions(+)
+ create mode 100644 modules/nixos/tty/headless.nix
+
+diff --git a/modules/nixos/graphic/session.nix b/modules/nixos/graphic/session.nix
+index 745e1a1..3a7511c 100644
+--- a/modules/nixos/graphic/session.nix
++++ b/modules/nixos/graphic/session.nix
+@@ -1,5 +1,8 @@
+ { pkgs, ... }:
+ {
++  # Graphics stack of nixos-facter-modules, which tty turns off
++  facter.detected.graphics.enable = true;
++
+   environment.systemPackages = with pkgs; [
+     # Theming
+     adwaita-icon-theme
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index bd626f6..9a4cfe2 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -3,6 +3,7 @@
+     ../../nix.nix
+     ../../nixpkgs.nix
+     ../../workstation
++    ./headless.nix
+     ./boot.nix
+     ./locale.nix
+     ./users.nix
+diff --git a/modules/nixos/tty/headless.nix b/modules/nixos/tty/headless.nix
+new file mode 100644
+index 0000000..af446cb
+--- /dev/null
++++ b/modules/nixos/tty/headless.nix
+@@ -0,0 +1,12 @@
++{ lib, ... }:
++{
++  /*
++    nixos-facter-modules turns on the graphics stack, hardware.graphics
++    with Mesa and the DRM modules of the graphics card in the initrd,
++    whenever the hardware report lists a monitor.  The report of a
++    virtual machine lists the display of QEMU as one, so a machine
++    without a screen would get a graphics stack that nothing uses.  Keep
++    it off by default; the graphic directory turns it back on.
++  */
++  facter.detected.graphics.enable = lib.mkDefault false;
++}
+-- 
+2.56.1
+

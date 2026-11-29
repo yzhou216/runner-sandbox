@@ -1,0 +1,35 @@
+From 6912b76fe91784ce03b0456a536846642952a18b Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 13:29:46 -0800
+Subject: [PATCH 14/76] t3code: consume the output directory argument of the
+ theme export
+
+The theme export reads the output directory with
+(car command-line-args-left) and leaves it on the command line.  Once
+the script has loaded, Emacs takes the leftover argument for a file to
+visit, and since it is a directory, it opens a dired buffer on $out and
+runs ls during the build of t3code-modus-themes.
+
+Pop the argument instead, so that Emacs has nothing left to visit after
+the script.  The theme files stay the same; only the derivation of
+t3code-modus-themes, and the systems that install it, change.
+---
+ systems/nixos/t3code-themes.el | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/systems/nixos/t3code-themes.el b/systems/nixos/t3code-themes.el
+index 574e41a..88096c5 100644
+--- a/systems/nixos/t3code-themes.el
++++ b/systems/nixos/t3code-themes.el
+@@ -120,7 +120,7 @@
+             (t3code-themes-palette-value (cdr role) palette)))
+          t3code-themes-roles)))))
+ 
+-(let ((dir (file-name-as-directory (car command-line-args-left))))
++(let ((dir (file-name-as-directory (pop command-line-args-left))))
+   (make-directory dir t)
+   (dolist (variant t3code-themes-variants)
+     (load-theme (car variant) t t)
+-- 
+2.56.1
+

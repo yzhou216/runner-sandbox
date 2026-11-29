@@ -1,0 +1,70 @@
+From a68002cfb8e6535f1cfb493455c2de72fa8ba3c7 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:33:06 -0800
+Subject: [PATCH 48/76] tty: move the developer documentation into
+ documentation.nix
+
+The documentation for developers and the manual of the Linux kernel are
+the part of the documentation that only the NixOS machines have, next to
+the documentation.nix of the workstation that both platforms share.
+Move them from the default.nix of the tty directory into a
+documentation.nix that it imports.
+
+Every machine installs the same packages as before.  Only their order in
+environment.systemPackages changes, since the module system lists the
+definitions of the deeper documentation.nix before those of the
+default.nix of the tty directory: linux-manual now comes before
+nixos-facter on router, and before nixos-facter and the packages of
+graphic on galago.  buildEnv uses that order only to choose between
+files at the same path, and linux-manual shares no path with the
+packages it now precedes, so system-path changes derivation but not
+content.
+---
+ modules/nixos/tty/default.nix       | 6 +-----
+ modules/nixos/tty/documentation.nix | 9 +++++++++
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+ create mode 100644 modules/nixos/tty/documentation.nix
+
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index b8291ba..d346724 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -21,6 +21,7 @@
+     ./tools.nix
+     ./editors.nix
+     ./version-control.nix
++    ./documentation.nix
+     ./t3code-themes.nix
+   ];
+ 
+@@ -46,12 +47,7 @@
+     CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS = toString (6 * 60 * 60 * 1000);
+   };
+ 
+-  documentation.dev.enable = true;
+-
+   environment.systemPackages = with pkgs; [
+-    # manuals
+-    linux-manual
+-
+     # typesetting
+     lilypond-unstable-with-fonts
+     pandoc
+diff --git a/modules/nixos/tty/documentation.nix b/modules/nixos/tty/documentation.nix
+new file mode 100644
+index 0000000..633b027
+--- /dev/null
++++ b/modules/nixos/tty/documentation.nix
+@@ -0,0 +1,9 @@
++{ pkgs, ... }:
++{
++  documentation.dev.enable = true;
++
++  environment.systemPackages = with pkgs; [
++    # manuals
++    linux-manual
++  ];
++}
+-- 
+2.56.1
+

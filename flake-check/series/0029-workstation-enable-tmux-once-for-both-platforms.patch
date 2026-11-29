@@ -1,0 +1,69 @@
+From fb816b8fccf2aefaa8d941ff61ee74145c337df6 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:27:29 -0800
+Subject: [PATCH 29/76] workstation: enable tmux once for both platforms
+
+The NixOS commons.nix and the Darwin default.nix each enabled tmux with
+programs.tmux.enable, an option that NixOS and nix-darwin both have.
+Enable it once, in a tmux.nix that the workstation directory imports,
+so that both platforms keep it from one place.
+
+The option is a boolean, set to true as before, so no derivation
+changes.
+---
+ modules/darwin/default.nix      | 2 --
+ modules/nixos/commons.nix       | 1 -
+ modules/workstation/default.nix | 1 +
+ modules/workstation/tmux.nix    | 3 +++
+ 4 files changed, 4 insertions(+), 3 deletions(-)
+ create mode 100644 modules/workstation/tmux.nix
+
+diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
+index 7779acf..8556276 100644
+--- a/modules/darwin/default.nix
++++ b/modules/darwin/default.nix
+@@ -10,8 +10,6 @@
+     ../workstation
+   ];
+ 
+-  programs.tmux.enable = true;
+-
+   environment = {
+     shells = with pkgs; [ bash ];
+     systemPackages = with pkgs; [
+diff --git a/modules/nixos/commons.nix b/modules/nixos/commons.nix
+index 487f760..8cbac17 100644
+--- a/modules/nixos/commons.nix
++++ b/modules/nixos/commons.nix
+@@ -259,7 +259,6 @@
+     };
+ 
+     neovim.enable = true;
+-    tmux.enable = true;
+ 
+     htop = {
+       enable = true;
+diff --git a/modules/workstation/default.nix b/modules/workstation/default.nix
+index d6e7eb9..7ee7f3c 100644
+--- a/modules/workstation/default.nix
++++ b/modules/workstation/default.nix
+@@ -1,6 +1,7 @@
+ {
+   imports = [
+     ./shell.nix
++    ./tmux.nix
+     ./programming.nix
+     ./version-control.nix
+     ./editors.nix
+diff --git a/modules/workstation/tmux.nix b/modules/workstation/tmux.nix
+new file mode 100644
+index 0000000..962d000
+--- /dev/null
++++ b/modules/workstation/tmux.nix
+@@ -0,0 +1,3 @@
++{
++  programs.tmux.enable = true;
++}
+-- 
+2.56.1
+

@@ -1,0 +1,98 @@
+From 58800c6a3b7870c11c20428a253f93d89bb32ffd Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 13:15:54 -0800
+Subject: [PATCH 02/76] t3code: format the theme export with treefmt
+
+Run `nix fmt` on the repository, so that the treefmt check that the
+next commit adds passes.  nixfmt, deadnix, statix, shfmt, shellcheck,
+yamlfmt, and actionlint leave every file as it is, and only the Emacs
+Lisp formatter changes t3code-themes.el.
+
+elisp-autofmt breaks the three lines of code that ran past 72 columns,
+lays the alist of the theme file out anew, with the two dotted pairs
+of strings on one line and the dot of the colors on its own, and puts
+a space between the parenthesis of the role list and the comment that
+opens it.  Emacs refills the paragraph of the commentary at 72
+columns.
+
+The formatted script reads the same code, so the exported themes stay
+the same, but its store path is an input of t3code-modus-themes, so the
+systems of galago and router change derivation.
+---
+ systems/nixos/t3code-themes.el | 36 +++++++++++++++++++++-------------
+ 1 file changed, 22 insertions(+), 14 deletions(-)
+
+diff --git a/systems/nixos/t3code-themes.el b/systems/nixos/t3code-themes.el
+index 88a647a..dbf952a 100644
+--- a/systems/nixos/t3code-themes.el
++++ b/systems/nixos/t3code-themes.el
+@@ -2,9 +2,10 @@
+ 
+ ;;; Commentary:
+ 
+-;; Write one t3code theme file per Modus Vivendi variant into OUTPUT-DIR,
+-;; mapping each t3code color role to an entry of the Modus palette.  Run it
+-;; as `emacs -Q --batch -l t3code-themes.el OUTPUT-DIR'.
++;; Write one t3code theme file per Modus Vivendi variant into
++;; OUTPUT-DIR, mapping each t3code color role to an entry of the Modus
++;; palette.  Run it as `emacs -Q --batch -l t3code-themes.el
++;; OUTPUT-DIR'.
+ 
+ ;;; Code:
+ 
+@@ -19,7 +20,7 @@
+   "Modus themes to export, paired with their t3code display names.")
+ 
+ (defconst t3code-themes-roles
+-  '(;; Window frame and toolbar
++  '( ;; Window frame and toolbar
+     (canvas . bg-main)
+     (chrome . bg-main)
+     (toolbar . bg-main)
+@@ -93,26 +94,33 @@
+ 
+ (defun t3code-themes-palette (theme)
+   "Return the default palette of THEME without user overrides."
+-  (symbol-value (plist-get (get theme 'theme-properties) :modus-core-palette)))
++  (symbol-value
++   (plist-get (get theme 'theme-properties) :modus-core-palette)))
+ 
+ (defun t3code-themes-file (theme name)
+   "Return the t3code theme file for Modus THEME, displayed as NAME."
+   (let ((palette (t3code-themes-palette theme)))
+     `((version . 1)
+-      (name . ,name)
+-      (appearance . "dark")
+-      (colors . ,(mapcar
+-                  (lambda (role)
+-                    (cons (car role)
+-                          (modus-themes-retrieve-palette-value (cdr role) palette)))
+-                  t3code-themes-roles)))))
++      (name . ,name) (appearance . "dark")
++      (colors
++       .
++       ,(mapcar
++         (lambda (role)
++           (cons
++            (car role)
++            (modus-themes-retrieve-palette-value (cdr role) palette)))
++         t3code-themes-roles)))))
+ 
+ (let ((dir (file-name-as-directory (car command-line-args-left))))
+   (make-directory dir t)
+   (dolist (variant t3code-themes-variants)
+     (load-theme (car variant) t t)
+-    (with-temp-file (expand-file-name (format "%s.json" (car variant)) dir)
++    (with-temp-file (expand-file-name (format "%s.json" (car variant))
++                                      dir)
+       (let ((json-encoding-pretty-print t))
+-        (insert (json-encode (t3code-themes-file (car variant) (cdr variant))) "\n")))))
++        (insert
++         (json-encode
++          (t3code-themes-file (car variant) (cdr variant)))
++         "\n")))))
+ 
+ ;;; t3code-themes.el ends here
+-- 
+2.56.1
+

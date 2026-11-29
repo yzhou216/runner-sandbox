@@ -1,0 +1,58 @@
+From cc4ea412c7ddf875b931a1560660e6d6c86a5ef9 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:36:00 -0800
+Subject: [PATCH 61/76] darwin: move the bash login shell into shell.nix
+
+nix-darwin adds the bash of nixpkgs to /etc/shells through
+environment.shells, so that it can serve as a login shell, the part of
+the shell that only the Macs need, next to the shell.nix of the
+workstation that both platforms share.  Move it from the default.nix of
+the darwin directory into a shell.nix that it imports.  The default.nix
+of the darwin directory now holds only imports, so drop its function
+arguments.
+
+No derivation changes.
+---
+ modules/darwin/default.nix | 9 +--------
+ modules/darwin/shell.nix   | 4 ++++
+ 2 files changed, 5 insertions(+), 8 deletions(-)
+ create mode 100644 modules/darwin/shell.nix
+
+diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
+index 4c4a1d9..1bcafaa 100644
+--- a/modules/darwin/default.nix
++++ b/modules/darwin/default.nix
+@@ -1,8 +1,4 @@
+ # Darwin preferences and config items
+-{
+-  pkgs,
+-  ...
+-}:
+ {
+   imports = [
+     ../nix.nix
+@@ -13,10 +9,7 @@
+     ./homebrew.nix
+     ./editors.nix
+     ./network.nix
++    ./shell.nix
+     ./tools.nix
+   ];
+-
+-  environment = {
+-    shells = with pkgs; [ bash ];
+-  };
+ }
+diff --git a/modules/darwin/shell.nix b/modules/darwin/shell.nix
+new file mode 100644
+index 0000000..8946295
+--- /dev/null
++++ b/modules/darwin/shell.nix
+@@ -0,0 +1,4 @@
++{ pkgs, ... }:
++{
++  environment.shells = with pkgs; [ bash ];
++}
+-- 
+2.56.1
+
