@@ -5,10 +5,7 @@
 //! Cues that start cues reach, which the audio and video outputs make ready
 //! ahead on every message of the interface, ticks included
 
-use std::{
-    collections::{HashMap, HashSet},
-    iter,
-};
+use std::collections::{HashMap, HashSet};
 
 use itertools::Itertools;
 
