@@ -10,6 +10,24 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
+- A video cue whose file declares a `moov` box larger than 256 MiB, as a
+  damaged or crafted file can, now fails as a damaged file does, rather than
+  reading the whole box into memory.
+- Holding Enter in the empty File field of a cue opens one file chooser, where
+  each key repeat asked for another.
+- cinq writes `config.toml` through a temporary file that then takes its place,
+  when it keeps the audio device or formats the file, so that a power cut or a
+  full disk leaves the file as it was, and the two changes no longer write over
+  each other.
+- A `config.toml` in a directory that cinq cannot write to stays as it is
+  when cinq keeps the audio device or formats the file, since the temporary
+  file needs that directory.
+- cinq ends within a few seconds when a terminal paused with Control+s shows the
+  problems of `config.toml`, on closing the window or on Control+c.  Before,
+  it waited until the terminal was resumed.
+- A cue whose file lies on a drive that stops answering no longer stalls the
+  interface when the cue fails to play.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration

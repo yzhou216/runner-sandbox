@@ -60,7 +60,7 @@ impl App {
 
     pub(super) fn choose_cue_file(&self, id: CueId) -> Task<Message> {
         let Some(cue) = self.workspace.cue(id) else {
-            return Task::none();
+            return Task::done(Message::ChooserClosed);
         };
         let (title, filter, files) = match cue.kind {
             Kind::Video => ("Choose video file", "Video files", VIDEO_FILES.as_slice()),
@@ -82,8 +82,9 @@ impl App {
             .add_filter("All files", &["*"])
             .set_directory(self.workspace.file_directory(cue));
         let show = self.show.id();
-        Task::future(chooser.pick_file()).and_then(move |chosen| {
-            Task::done(Message::FileChosen(show, id, chosen.path().to_owned()))
+        Task::future(chooser.pick_file()).then(move |chosen| {
+            let file = chosen.map(|chosen| Message::FileChosen(show, id, chosen.path().to_owned()));
+            Task::batch(file.map(Task::done)).chain(Task::done(Message::ChooserClosed))
         })
     }
 
