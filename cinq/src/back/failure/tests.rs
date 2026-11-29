@@ -43,8 +43,5 @@ fn quick_stat_keeps_its_stamp() {
     std::fs::write(&path, b"x").expect("the file can be written");
     let stamp = Stamp::of(&path);
     assert!(stamp.is_some());
-    assert_eq!(
-        stamped(path, Duration::from_secs(5), |path| Stamp::of(path)),
-        stamp
-    );
+    assert_eq!(stamped(path, Duration::from_secs(5), Stamp::of), stamp);
 }
