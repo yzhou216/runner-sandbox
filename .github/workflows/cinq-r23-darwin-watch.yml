@@ -25,31 +25,27 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: build tests
         run: nix develop -c cargo test --no-run 2>&1 | tail -5
-      - name: original test, default temporary directory, five times
+      - name: sweep
         if: always()
+        shell: bash --noprofile --norc {0}
         run: |
-          echo "TMPDIR=$TMPDIR"; uname -a; sw_vers
-          for i in 1 2 3 4 5; do
-            echo "== run $i"
-            nix develop -c cargo test keys_follow_a_directory_that_goes -- --nocapture 2>&1 | tail -15
-          done
-      - name: diagnostic, default, five times
-        if: always()
-        run: |
-          for i in 1 2 3 4 5; do
-            echo "== run $i"
-            nix develop -c cargo test diag_directory -- --nocapture 2>&1 | grep -E 'DIAG|test result'
-          done
-      - name: diagnostic, other directories, 30 s waits
-        if: always()
-        run: |
-          for d in "$HOME/difftmp" /private/tmp /tmp /var/folders; do
-            mkdir -p "$d"
-            for w in 10 30; do
-              echo "== dir $d wait $w"
-              DIAG_DIR=$d DIAG_WAIT=$w nix develop -c cargo test diag_directory -- --nocapture 2>&1 | grep -E 'DIAG|test result'
+          nix develop -c cargo test --no-run 2>&1 | tail -1
+          for pause in 0 300 1000 3000; do
+            for wait in 10 30; do
+              for i in 1 2 3; do
+                echo "== pause $pause wait $wait run $i"
+                DIAG_PAUSE=$pause DIAG_WAIT=$wait nix develop -c cargo test diag_directory -- --nocapture 2>&1 | grep -E 'DIAG (defaults|RESULT)'
+              done
             done
           done
-      - name: original test again after the sweep, with the whole module
-        if: always()
-        run: nix develop -c cargo test front::config::watch 2>&1 | tail -30
+          for d in "$HOME/difftmp" /private/tmp /var/folders; do
+            mkdir -p "$d"
+            echo "== dir $d pause 1000 wait 30"
+            DIAG_DIR=$d DIAG_PAUSE=1000 DIAG_WAIT=30 nix develop -c cargo test diag_directory -- --nocapture 2>&1 | grep -E 'DIAG (base|defaults|RESULT)'
+          done
+          for i in 1 2 3; do
+            echo "== original, run $i"
+            nix develop -c cargo test keys_follow_a_directory_that_goes -- --nocapture 2>&1 | grep -E 'test result'
+          done
+          echo "== whole watch module, twice"
+          for i in 1 2; do nix develop -c cargo test front::config::watch 2>&1 | grep -E 'FAILED|test result'; done

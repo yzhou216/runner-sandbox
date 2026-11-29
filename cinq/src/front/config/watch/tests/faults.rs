@@ -225,6 +225,9 @@ fn diag_directory_goes_and_comes_back() -> io::Result<()> {
         }
     };
     let a = stage("booth", &from_file("booth"));
+    if let Some(p) = std::env::var("DIAG_PAUSE").ok().and_then(|s| s.parse::<u64>().ok()) {
+        std::thread::sleep(Duration::from_millis(p));
+    }
     fs::remove_dir_all(base.path().join("config"))?;
     eprintln!("DIAG removed t={:?}", t.elapsed());
     let b = stage("defaults", &defaults);
