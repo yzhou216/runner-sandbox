@@ -6,7 +6,8 @@
 //! reads the kept files of their shows
 
 use std::{
-    iter,
+    io, iter,
+    panic::{self, AssertUnwindSafe},
     path::{Path, PathBuf},
     sync::mpsc,
     thread,
@@ -20,6 +21,7 @@ use super::{
     file::{kept_file, remove, write},
     named, read,
 };
+use crate::back::{Draft, Workspace};
 
 /// Longest that closing the window waits for the thread of the keeper
 const CLOSING: Duration = Duration::from_secs(5);
@@ -62,11 +64,13 @@ impl Keeper {
     /// Keeps the unsaved changes of `show` in its kept file, and removes the
     /// kept files that no longer apply: that of a show without changes, that
     /// of the file the show had before it moved, and that of a file the show
-    /// is saved over.  The kept file of another show stays, for that show to
-    /// bring back.  Returns why keeping failed, if it did.  A change that
-    /// fails on the thread is told at a later call, once the thread has
-    /// tried it.
-    pub fn keep(&mut self, show: &Show) -> Option<String> {
+    /// is saved over.  The text of the kept file is that of `workspace`, which
+    /// the thread writes out from a copy, so that only the newest of the
+    /// changes that wait costs the time of writing it out.  The kept file of
+    /// another show stays, for that show to bring back.  Returns why keeping
+    /// failed, if it did.  A change that fails on the thread is told at a
+    /// later call, once the thread has tried it.
+    pub fn keep(&mut self, show: &Show, workspace: &Workspace) -> Option<String> {
         let failed = self.failures.try_iter().last();
         if self.seen == Some((show.id, show.version)) {
             return failed;
@@ -96,7 +100,11 @@ impl Keeper {
             .unique()
             .for_each(|gone| self.send(Change::Remove(gone)));
         if let Some(wanted) = &wanted {
-            self.send(Change::Write(wanted.clone(), show.text.clone()));
+            self.send(Change::Write(
+                wanted.clone(),
+                Box::new(workspace.draft()),
+                show.directory().map(Path::to_owned),
+            ));
         }
         self.kept = wanted.map(|wanted| (show.id, wanted));
         failed.or_else(|| {
@@ -204,14 +212,16 @@ enum Job {
 }
 
 enum Change {
-    Write(PathBuf, String),
+    /// Writes out the show of a copy of the workspace as a file in the given
+    /// directory would hold it, or with absolute paths without one
+    Write(PathBuf, Box<Draft>, Option<PathBuf>),
     Remove(PathBuf),
 }
 
 impl Change {
     fn file(&self) -> &Path {
         match self {
-            Change::Write(file, _) | Change::Remove(file) => file,
+            Change::Write(file, ..) | Change::Remove(file) => file,
         }
     }
 
@@ -220,7 +230,13 @@ impl Change {
     /// file only has to outlast a crash of the program.
     fn made(&self) -> Result<(), String> {
         match self {
-            Change::Write(file, text) => write(file, text, false),
+            // A panic while writing out the show must not end the thread,
+            // which keeps the changes of every show
+            Change::Write(file, draft, directory) => {
+                panic::catch_unwind(AssertUnwindSafe(|| draft.show(directory.as_deref())))
+                    .map_err(|_| io::Error::other("cannot write out the show"))
+                    .and_then(|text| write(file, &text, false))
+            }
             Change::Remove(file) => remove(file),
         }
         .map_err(|error| {

@@ -10,6 +10,12 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
+- Editing a show of thousands of cues no longer pauses cinq at each key typed
+  into a field or each undo.  cinq used to write out the whole show on the
+  interface thread after every edit, and now does it on the thread of the kept
+  changes, so that GO and the clock wait for nothing.  What the kept file and
+  the saved file hold are as before.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
