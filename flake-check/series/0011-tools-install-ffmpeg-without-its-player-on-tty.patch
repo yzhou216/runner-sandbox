@@ -1,7 +1,7 @@
-From de34c641e29c49ea0b5d1698b55d33811023ec8f Mon Sep 17 00:00:00 2001
+From 07f8f6303cfd62d4c7271615df55c0da001a3113 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:55:38 -0800
-Subject: [PATCH 12/15] tools: install ffmpeg without its player on tty
+Subject: [PATCH 11/14] tools: install ffmpeg without its player on tty
 
 ffmpeg includes ffplay, its player, which needs SDL 3, and with it GTK,
 libglvnd, and wayland.  Remove ffmpeg from the tools.nix of the

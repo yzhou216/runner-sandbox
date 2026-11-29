@@ -1,7 +1,7 @@
-From 18e2c6083742b4c816fcb46cd839a685f4c3deac Mon Sep 17 00:00:00 2001
+From 71fa71b9055206596c2dc27cbfc95a4a6852a059 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:01 -0800
-Subject: [PATCH 03/15] graphic: move printing into peripherals.nix
+Subject: [PATCH 03/14] graphic: move printing into peripherals.nix
 
 The printing module brings CUPS with cups-browsed, colord, xdg-utils,
 and, where polkit runs, cups-pk-helper.  Its filters bring graphical

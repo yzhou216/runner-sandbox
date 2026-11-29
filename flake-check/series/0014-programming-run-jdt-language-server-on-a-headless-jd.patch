@@ -1,7 +1,7 @@
-From 1bf7e9af8f1d90ed5dc3da455fa27d760cc40be7 Mon Sep 17 00:00:00 2001
+From c8739a95dee43f978c153e98f114161244c6d8cc Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:58:06 -0800
-Subject: [PATCH 15/15] programming: run jdt-language-server on a headless jdk
+Subject: [PATCH 14/14] programming: run jdt-language-server on a headless jdk
 
 jdt-language-server runs on jdk25, the full OpenJDK 25, which
 references GTK 3 and libx11 for AWT, although a language server opens
@@ -17,7 +17,7 @@ jdk25, so the Macs stay the same.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/modules/workstation/programming.nix b/modules/workstation/programming.nix
-index 4b269ba..1534a75 100644
+index 4b269ba..4013cca 100644
 --- a/modules/workstation/programming.nix
 +++ b/modules/workstation/programming.nix
 @@ -56,7 +56,7 @@
@@ -25,7 +25,7 @@ index 4b269ba..1534a75 100644
  
      # Java
 -    jdt-language-server
-+    (jdt-language-server.override { jdk25 = jdk25_headless; }) # without AWT
++    (jdt-language-server.override { jdk25 = jdk25_headless; }) # On a JDK without AWT
  
      # WWW
      vscode-langservers-extracted

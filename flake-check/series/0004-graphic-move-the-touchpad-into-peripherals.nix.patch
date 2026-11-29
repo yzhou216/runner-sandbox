@@ -1,7 +1,7 @@
-From 503697f67fd3182a6b79264b8a8f7fafbc5a436f Mon Sep 17 00:00:00 2001
+From 044798b182319d73e4adbcf023739f4a89420879 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:01 -0800
-Subject: [PATCH 04/15] graphic: move the touchpad into peripherals.nix
+Subject: [PATCH 04/14] graphic: move the touchpad into peripherals.nix
 
 services.libinput configures local input devices, such as touchpads,
 for a display server, which a machine without a screen does not run.

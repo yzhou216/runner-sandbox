@@ -1,7 +1,7 @@
-From c8bdd05b040d950eaee00114cb5d210607f363b7 Mon Sep 17 00:00:00 2001
+From d8b21510ce42703342e0bc0c544f9eaab258075a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:19 -0800
-Subject: [PATCH 07/15] graphic: move the backlight into peripherals.nix
+Subject: [PATCH 07/14] graphic: move the backlight into peripherals.nix
 
 acpilight provides xbacklight with udev rules that let the video group
 set the brightness of the backlight, and the video group also opens

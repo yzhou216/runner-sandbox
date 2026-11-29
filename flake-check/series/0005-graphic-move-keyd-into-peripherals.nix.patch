@@ -1,7 +1,7 @@
-From 5aebb3d1c677286b681b11d13e82987927828eec Mon Sep 17 00:00:00 2001
+From e02f84e789d33a9d0b29804843fc43754a5baebf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:11 -0800
-Subject: [PATCH 05/15] graphic: move keyd into peripherals.nix
+Subject: [PATCH 05/14] graphic: move keyd into peripherals.nix
 
 keyd maps Caps Lock to Control and Control-[ to Escape on every
 keyboard.  Its package also holds keyd-application-mapper, which

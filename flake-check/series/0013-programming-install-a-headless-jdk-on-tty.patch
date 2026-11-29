@@ -1,7 +1,7 @@
-From 575b7158bbf30b1a286f0b711c2f96959498cedd Mon Sep 17 00:00:00 2001
+From ef7aa9b764d1c62f2003625e8899a6eb6ffe6201 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:56:02 -0800
-Subject: [PATCH 14/15] programming: install a headless jdk on tty
+Subject: [PATCH 13/14] programming: install a headless jdk on tty
 
 temurin-bin, the build of OpenJDK by Adoptium, references GTK 3 and
 libx11 for AWT, and nixpkgs has no headless build of it.  Remove it
@@ -58,13 +58,13 @@ index 82464c6..e16d5cb 100644
    ];
  }
 diff --git a/modules/nixos/tty/programming.nix b/modules/nixos/tty/programming.nix
-index a9e9871..d2fe1a3 100644
+index fe35467..9dc5240 100644
 --- a/modules/nixos/tty/programming.nix
 +++ b/modules/nixos/tty/programming.nix
 @@ -3,5 +3,8 @@
    environment.systemPackages = with pkgs; [
      # Lisp
-     (lib.lowPrio racket-minimal) # without DrRacket
+     (lib.lowPrio racket-minimal) # Racket without DrRacket
 +
 +    # Java
 +    (lib.lowPrio jdk21_headless) # OpenJDK 21 without AWT

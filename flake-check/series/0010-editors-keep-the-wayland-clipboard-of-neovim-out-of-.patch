@@ -1,7 +1,7 @@
-From 2d9f6dc81c45f8fe1b957f2f737d4aae8ed419fc Mon Sep 17 00:00:00 2001
+From 3847ddc76c2341ce152fea8c7f73e051893338fe Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:55:25 -0800
-Subject: [PATCH 11/15] editors: keep the wayland clipboard of neovim out of
+Subject: [PATCH 10/14] editors: keep the wayland clipboard of neovim out of
  tty
 
 The wrapper of neovim puts wl-clipboard, the clipboard tool of Wayland,
@@ -67,7 +67,7 @@ index 12cc5ca..26f4c38 100644
    services.emacs.package = pkgs.emacs-git;
  }
 diff --git a/modules/nixos/tty/editors.nix b/modules/nixos/tty/editors.nix
-index 9bb43d0..efa85be 100644
+index a8179ac..9d3b874 100644
 --- a/modules/nixos/tty/editors.nix
 +++ b/modules/nixos/tty/editors.nix
 @@ -1,6 +1,9 @@

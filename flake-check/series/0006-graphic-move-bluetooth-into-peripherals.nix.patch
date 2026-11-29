@@ -1,7 +1,7 @@
-From 9134feebfb3eed5ade42ad40aa3f1abf15f7168b Mon Sep 17 00:00:00 2001
+From 288e5cb781c833db48c1838823133f2d84f9b814 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:11 -0800
-Subject: [PATCH 06/15] graphic: move bluetooth into peripherals.nix
+Subject: [PATCH 06/14] graphic: move bluetooth into peripherals.nix
 
 Bluetooth serves the headsets, mice, and keyboards of a machine with a
 screen, and the hardware report of router lists no Bluetooth

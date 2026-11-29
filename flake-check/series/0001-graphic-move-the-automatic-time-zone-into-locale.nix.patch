@@ -1,7 +1,7 @@
-From 6e4704070ee21bb450ec05f69b8ed6aaf5fcfef6 Mon Sep 17 00:00:00 2001
+From 5cf7fa6414e2490942cce8e74f5268963aef69de Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:26 -0800
-Subject: [PATCH 08/15] graphic: move the automatic time zone into locale.nix
+Subject: [PATCH 01/14] graphic: move the automatic time zone into locale.nix
 
 automatic-timezoned sets the time zone from the location of the
 machine, which it reads from geoclue2, and its module enables geoclue2
@@ -13,8 +13,9 @@ after the module in tty that keeps the language and the formats.
 A tty machine then leaves time.timeZone unset, as NixOS does by
 default, which is UTC unless the zone is set with timedatectl.  router
 loses automatic-timezoned and geoclue with their units, users, and
-groups, and the configuration of geoclue.  galago sets its time zone
-from its location as before, and its system stays the same.
+groups, the configuration of geoclue, and the rule of polkit that lets
+automatic-timezoned set the zone.  galago sets its time zone from its
+location as before, and its system stays the same.
 ---
  modules/nixos/graphic/default.nix | 1 +
  modules/nixos/graphic/locale.nix  | 4 ++++
