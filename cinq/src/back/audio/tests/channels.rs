@@ -26,7 +26,10 @@ fn vorbis(channels: u8) -> Vec<u8> {
     [
         b"OggS".as_slice(),
         &[0; 22],
-        &[1, packet.len() as u8],
+        &[
+            1,
+            u8::try_from(packet.len()).expect("the packet fits a segment"),
+        ],
         &packet,
     ]
     .concat()

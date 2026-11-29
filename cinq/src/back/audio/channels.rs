@@ -83,7 +83,7 @@ fn flac_channels(head: &[u8]) -> Option<u16> {
     // The type of a block is the low seven bits of its first byte, and the
     // channels less one are three bits after the 10 bytes of sizes and the
     // 20 bits of the rate
-    (block.first()? & 0x7f == 0).then_some(())?;
+    block.first().filter(|kind| *kind % 128 == 0)?;
     Some(u16::from((block.get(4 + 12)? >> 1) & 7) + 1)
 }
 
