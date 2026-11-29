@@ -34,6 +34,7 @@ pub(super) fn passive(message: &Message) -> bool {
             | Message::AudioDevicesListed(..)
             | Message::AudioDeviceKept(_)
             | Message::Saved(_)
+            | Message::ChooserClosed
             | Message::SearchSettled
             | Message::Resized(..)
             | Message::WindowFocused(_)
@@ -63,22 +64,18 @@ impl App {
         (self, task)
     }
 
-    /// Hands a command to the back end, and brings the show as its file
-    /// would hold it up to date after a command that can change the cues.
+    /// Hands a command to the back end, and takes in the revision of the show
+    /// after a command that can change the cues.
     /// The list on screen stays within the lists, whose number undo and
     /// bringing back unsaved changes can change.
     pub(super) fn send(self, command: Command) -> Self {
-        let changes = command.edits()
-            || matches!(
-                command,
-                Command::Undo | Command::Redo | Command::Collapse { .. }
-            );
+        let changes = command.changes_text();
         let turns =
             self.notices.turns + usize::from(matches!(command, Command::Undo | Command::Redo));
         let stopping = Stopping::of(&command, &self.workspace);
         let workspace = self.workspace.apply(command);
         let app = Self {
-            list: self.list.min(workspace.lists().len().saturating_sub(1)),
+            navigation: self.navigation.clamped(workspace.lists().len()),
             notices: Notices {
                 stopped: stopping.stopped(&self.notices.stopped, &workspace),
                 turns,
@@ -87,7 +84,7 @@ impl App {
             workspace,
             ..self
         };
-        if changes { app.with_text() } else { app }
+        if changes { app.with_revision() } else { app }
     }
 
     pub(super) fn send_all(self, commands: impl IntoIterator<Item = Command>) -> Self {
@@ -114,7 +111,7 @@ impl App {
         // stay in insert mode does in Vim
         let ends = matches!(message, Message::Focus(_) | Message::Clicked)
             || (matches!(message, Message::Held(Held { any: false, .. }))
-                && self.keyboard.held.any);
+                && self.typing.keyboard().held.any);
         let this = if ends {
             self.send(Command::EndRun)
         } else {
@@ -132,9 +129,8 @@ impl App {
         // another window, as one that another program took and gave back
         let waiting = typing && !matches!(message, Message::WindowFocused(_));
         let app = Self {
-            keys: if waiting { app.keys } else { Vec::new() },
+            typing: app.typing.lingering(waiting, kept),
             notices: app.notices.while_typing(typing),
-            typed: app.typed.filter(|_| kept),
             ..app
         };
         let shown = app.shown_list();
@@ -147,12 +143,12 @@ impl App {
                 .notices
                 .clipped
                 .clone()
-                .filter(|_| app.outputs_shown == shown.1);
+                .filter(|_| app.navigation.outputs_shown() == shown.1);
             let notices = app.notices.with_clipped(clipped);
             (Self { notices, ..app }, task.chain(reveal_current_list()))
         };
         let app = Self {
-            problems: app.problems.with_link_while(app.help),
+            problems: app.problems.with_link_while(app.typing.help()),
             notices: app.notices.preferring_unapplied(unapplied),
             ..app
         };

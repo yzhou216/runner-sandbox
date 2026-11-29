@@ -11,6 +11,7 @@ mod manual;
 mod naming;
 mod notation;
 mod operators;
+mod sharing;
 mod typing;
 mod viewing;
 
