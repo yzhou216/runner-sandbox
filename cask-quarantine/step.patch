@@ -1,4 +1,4 @@
-From 19fb8c40e0f15674c92b33e394a8377a04cd0f5b Mon Sep 17 00:00:00 2001
+From 76c12a1dd17b5f959a69dfd608ebd845769eeca9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 13:26:44 -0800
 Subject: [PATCH] darwin: remove the quarantine of the casks after activation
@@ -20,7 +20,7 @@ them.
  1 file changed, 38 insertions(+)
 
 diff --git a/modules/darwin/homebrew.nix b/modules/darwin/homebrew.nix
-index ec3fa5d..19fd44b 100644
+index ec3fa5d..e0b8eae 100644
 --- a/modules/darwin/homebrew.nix
 +++ b/modules/darwin/homebrew.nix
 @@ -1,3 +1,12 @@
@@ -42,15 +42,15 @@ index ec3fa5d..19fd44b 100644
    };
 +
 +  /*
-+    Homebrew no longer installs casks without the quarantine attribute,
-+    so Gatekeeper would ask before the first launch of each app.  After
-+    the homebrew activation has run brew bundle, remove the attribute
-+    from the apps of the casks above.  brew info, run as the Homebrew
-+    user, gives the path of each app as installed, which follows a
-+    target that renames the app and the appdir of the install.  Only an
-+    app whose bundle still has the attribute is cleared, so that later
-+    activations leave the apps alone, and a failure is reported without
-+    stopping the activation.
++    Homebrew removed --no-quarantine, so the apps of the casks keep the
++    com.apple.quarantine attribute, and Gatekeeper asks before the first
++    launch of each.  After the homebrew activation has run brew bundle,
++    remove the attribute from the apps of the casks above.  brew info,
++    run as the Homebrew user, gives the path of each app as installed,
++    which follows a target that renames the app and the appdir of the
++    install.  Only an app whose bundle still has the attribute is
++    cleared, so that later activations leave the apps alone, and a
++    failure is reported without stopping the activation.
 +  */
 +  system.activationScripts.postActivation.text = lib.mkIf (cfg.casks != [ ]) ''
 +    echo >&2 "removing the quarantine of the Homebrew casks..."
