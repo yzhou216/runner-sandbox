@@ -13,7 +13,10 @@ mod toggling;
 use iced::{Point, Rectangle, Size};
 
 use super::*;
-use crate::front::view::{Act, Site, hint};
+use crate::front::{
+    message::{Act, Site},
+    view::hint,
+};
 
 fn place(act: Act, x: f32) -> Site {
     let bounds = Rectangle::new(Point::new(x, 10.0), Size::new(20.0, 20.0));
