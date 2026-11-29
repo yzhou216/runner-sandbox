@@ -6,6 +6,10 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # flake-check: derivations of the flake before and after a change
 
+This branch also holds `graphic-audit`, an audit of the graphical libraries
+that router installs; see `graphic-audit/README.md`.
+
+
 A harness for refactoring [yzhou216/flake](https://github.com/yzhou216/flake)
 without building it.  `.github/workflows/flake-check.yml` clones the flake
 from <https://gitlab.com/yiyuz/flake.git> at the commit in
