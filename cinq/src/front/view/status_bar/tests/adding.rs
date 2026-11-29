@@ -67,9 +67,9 @@ fn the_show_mode_that_locks_the_name_hints_no_rename() {
 fn the_outputs_hint_the_rename_of_an_output_and_not_that_of_the_cue_just_added() {
     let app = App {
         workspace: added(),
-        outputs_shown: true,
         ..opened(false, false)
-    };
+    }
+    .navigating(|navigation| navigation.with_outputs_shown(true));
     let hints = texts(&app);
     assert!(hints.contains(&"i: rename".to_owned()), "{hints:?}");
     assert!(!hints.contains(&"cc: rename".to_owned()), "{hints:?}");

@@ -120,10 +120,7 @@ pub(super) fn covered(make: impl Fn() -> App) -> [App; 4] {
             ..make()
         },
         keyed(make(), |keyboard| keyboard.with_menu(true)),
-        App {
-            outputs_shown: true,
-            ..make()
-        },
+        make().navigating(|navigation| navigation.with_outputs_shown(true)),
     ]
 }
 

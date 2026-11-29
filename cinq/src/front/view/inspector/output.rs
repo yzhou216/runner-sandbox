@@ -112,7 +112,11 @@ pub(super) fn help<'a>(hint: impl Into<String>, rejection: Option<String>) -> El
 }
 
 pub(super) fn view(app: &App) -> Element<'_, Message> {
-    let Some(output) = app.output.and_then(|id| app.workspace.output(id)) else {
+    let Some(output) = app
+        .navigation
+        .output()
+        .and_then(|id| app.workspace.output(id))
+    else {
         return text("Select an output to inspect it").into();
     };
     // Scrolls, so that no field is cut to a sliver in a low or narrow window

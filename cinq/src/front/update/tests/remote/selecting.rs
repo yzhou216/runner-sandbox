@@ -10,8 +10,8 @@ use super::*;
 fn playhead_moves_standby_and_selects_the_cue_in_its_list() {
     let app = remote(playable(Some(CueId(2))), Remote::Playhead("21".into()));
     assert_eq!(app.workspace.lists()[1].standby, Some(CueId(21)));
-    assert_eq!(app.selected, Some(CueId(21)));
-    assert_eq!(app.list, 1);
+    assert_eq!(app.navigation.selected(), Some(CueId(21)));
+    assert_eq!(app.navigation.list(), 1);
     assert!(app.workspace.active().is_empty());
     let gone = after(app, [Message::Go]);
     assert_eq!(running(&gone), [21]);
@@ -29,7 +29,7 @@ fn cue_number_that_no_cue_has_does_nothing() {
     ] {
         let app = remote(playable(Some(CueId(2))), command);
         assert!(app.workspace.active().is_empty());
-        assert_eq!(app.selected, before.selected);
+        assert_eq!(app.navigation.selected(), before.navigation.selected());
         assert_eq!(app.workspace.lists()[0].standby, Some(CueId(1)));
     }
 }
@@ -59,13 +59,13 @@ fn playhead_selects_as_a_click_does_closing_search_and_leaving_the_outputs() {
     assert!(searching.search.is_some());
     let moved = remote(searching, Remote::Playhead("4".into()));
     assert!(moved.search.is_none());
-    assert_eq!(moved.selected, Some(CueId(4)));
+    assert_eq!(moved.navigation.selected(), Some(CueId(4)));
     let outputs = after(playable(Some(CueId(2))), [Message::ShowOutputs]);
-    assert!(outputs.outputs_shown);
+    assert!(outputs.navigation.outputs_shown());
     let moved = remote(outputs, Remote::Playhead("5".into()));
-    assert!(!moved.outputs_shown);
-    assert_eq!(moved.selected, Some(CueId(5)));
-    assert!(after(moved, [Message::Back(1)]).outputs_shown);
+    assert!(!moved.navigation.outputs_shown());
+    assert_eq!(moved.navigation.selected(), Some(CueId(5)));
+    assert!(after(moved, [Message::Back(1)]).navigation.outputs_shown());
 }
 
 #[test]
@@ -90,10 +90,38 @@ fn cue_number_that_no_cue_has_leaves_typed_keys_be_and_hint_mode_only_for_a_new_
 fn command_that_moves_the_selection_closes_the_search_line_it_unfocuses() {
     let searching = |id| super::search::opening(playable(Some(CueId(id))), false);
     let moved = remote(searching(1), Remote::Go);
-    assert_eq!(moved.selected, Some(CueId(2)));
+    assert_eq!(moved.navigation.selected(), Some(CueId(2)));
     assert!(moved.search.is_none());
     // Selection that stays leaves the line open
     let kept = remote(searching(5), Remote::Go);
-    assert_eq!(kept.selected, Some(CueId(5)));
+    assert_eq!(kept.navigation.selected(), Some(CueId(5)));
     assert!(kept.search.is_some());
+}
+
+#[test]
+fn command_that_moves_the_selection_forgets_the_menu_that_left_with_its_cue() {
+    let open = || after(playable(Some(CueId(2))), [Message::MenuOpen(true)]);
+    let moved = remote(open(), Remote::Playhead("5".into()));
+    assert_eq!(moved.navigation.selected(), Some(CueId(5)));
+    assert!(!moved.keyboard.menu);
+    // Selection that stays leaves the menu, which is still there
+    assert!(remote(open(), Remote::Playhead("2".into())).keyboard.menu);
+}
+
+#[test]
+fn go_and_panic_act_at_once_while_a_menu_is_thought_open() {
+    let stale = || after(playable(Some(CueId(2))), [Message::MenuOpen(true)]);
+    let (gone, go) = stale().typed(press(Key::Named(Named::Space)), false);
+    assert_eq!(running(&gone), [1]);
+    let (_, clean) = playable(Some(CueId(2))).typed(press(Key::Named(Named::Space)), false);
+    assert_eq!(go.units(), clean.units());
+    let panic = |app: App| {
+        let (app, task) = app.typed(press(Key::Named(Named::Escape)), false);
+        (running(&app), task.units())
+    };
+    let started = |app: App| after(app, [Message::Go]);
+    assert_eq!(
+        panic(started(stale())),
+        panic(started(playable(Some(CueId(2)))))
+    );
 }
