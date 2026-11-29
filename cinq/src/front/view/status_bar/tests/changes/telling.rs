@@ -9,10 +9,12 @@ use super::*;
 #[test]
 fn a_change_to_a_cue_is_not_told_while_the_outputs_show_so_that_their_keys_stay() {
     let edited = rain().apply(Command::Edit(CueId(1), Edit::File("storm.ogg".to_owned())));
-    let app = |workspace: Workspace, outputs_shown| App {
-        workspace,
-        outputs_shown,
-        ..opened(false, false)
+    let app = |workspace: Workspace, outputs_shown| {
+        App {
+            workspace,
+            ..opened(false, false)
+        }
+        .navigating(|navigation| navigation.with_outputs_shown(outputs_shown))
     };
     assert!(notice(&app(edited.clone(), false)).is_some());
     assert_eq!(notice(&app(edited, true)), None);

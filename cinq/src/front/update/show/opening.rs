@@ -12,7 +12,7 @@ use iced::Task;
 use super::{Read, Show, chooser, named, open};
 use crate::{
     back::{Command, Workspace},
-    front::{App, History, Message, Notices, Problems, keymap::Action, view::answered},
+    front::{App, History, Message, Notices, Problems, keymap::Action, texts::answered},
 };
 
 impl App {
@@ -62,7 +62,8 @@ impl App {
         let saved = workspace.show(read.file.as_deref().and_then(Path::parent));
         let again = read.file == self.show.file;
         let kept = if self.show.unsaved() && again {
-            Workspace::from_show(&self.show.text, &read.directory).map(Some)
+            Workspace::from_show(&self.workspace.show(self.show.directory()), &read.directory)
+                .map(Some)
         } else {
             read.kept.and_then(|kept| {
                 kept.map(|text| Workspace::from_show(&text, &read.directory))
@@ -72,23 +73,28 @@ impl App {
         // Show that goes keeps its unsaved changes, which opening it again
         // brings back, as starting cinq without a show does for a new show
         let told = (self.show.unsaved() && !again).then(|| self.kept_note());
+        let revision = workspace.revision();
         let opened = Self {
             workspace,
             show: Show {
                 id: self.show.id + 1,
                 file: read.file,
-                saved: saved.clone(),
-                text: saved,
+                saved: revision,
+                revision,
                 version: self.show.version + 1,
             },
             problems: self.problems.without_files(),
             // Labels stand for the places of the show that goes
-            hints: None,
+            typing: self.typing.with_hints(None),
+            // Reading for the show that goes may never end, and holds back
+            // the files of this one while it is out
+            loading: false,
+            rechecking: false,
             ..self
         };
         // Selection and message once the kept changes are back, since
         // bringing them back replaces the cues and clears what was told
-        opened.with_kept(kept, &name).starting(told)
+        opened.with_kept(kept, &name, &saved).starting(told)
     }
 
     fn kept_note(&self) -> String {
@@ -99,11 +105,11 @@ impl App {
         }
     }
 
-    /// Brings back the kept changes only when they differ from the show as
-    /// saved, or notes why they cannot be read
-    fn with_kept(self, kept: Result<Option<Workspace>, String>, name: &str) -> Self {
+    /// Brings back the kept changes only when they differ from the `saved`
+    /// text of the show, or notes why they cannot be read
+    fn with_kept(self, kept: Result<Option<Workspace>, String>, name: &str, saved: &str) -> Self {
         match kept {
-            Ok(Some(kept)) if kept.show(self.show.directory()) != self.show.saved => {
+            Ok(Some(kept)) if kept.show(self.show.directory()) != saved => {
                 self.send(Command::Restore(
                     kept.lists().to_vec(),
                     kept.outputs().to_vec(),
@@ -130,14 +136,13 @@ impl App {
             notices: self.notices.with_told(told),
             // Cue and output identities restart from one in each show
             history: History::default(),
-            scroll: None,
-            output: None,
+            navigation: self.navigation.with_scroll(None).with_output(None),
             ..self
         }
         .switched_to(0)
         .without_search();
         // Outputs that stay in view select the first of the new show
-        if opened.outputs_shown {
+        if opened.navigation.outputs_shown() {
             opened.showing_outputs()
         } else {
             opened
