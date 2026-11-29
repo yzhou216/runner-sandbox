@@ -351,3 +351,19 @@ fn the_stage_window_draws_with_and_without_pictures_at_every_size() {
         });
     });
 }
+
+#[test]
+fn zz_timing() {
+    let start = std::time::Instant::now();
+    an_empty_show_draws_at_every_size();
+    each_kind_of_cue_draws_selected_on_each_tab();
+    each_warning_draws_selected_on_each_tab();
+    show_mode_draws_each_kind_selected_on_each_tab();
+    a_search_shows_its_text_with_and_without_matches();
+    the_outputs_draw_each_selected_at_every_size();
+    the_labels_of_hint_mode_draw_at_every_size();
+    the_stage_window_draws_with_and_without_pictures_at_every_size();
+    let first = start.elapsed();
+    the_main_window_draws_every_state_at_every_size();
+    panic!("TIMING {first:?} {:?}", start.elapsed());
+}
