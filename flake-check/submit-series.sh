@@ -6,8 +6,10 @@
 # Writes the commits of a clone of the flake since the base commit to
 # flake-check/series as one patch each, commits and pushes them on the
 # current branch, and prints the ID of the series run that the push starts.
+# SERIES_FROM names another commit of the clone to start the series after,
+# for a series on top of base.patch, whose commits both trees already get.
 #
-# Usage: flake-check/submit-series.sh <flake clone> <message>
+# Usage: [SERIES_FROM=<commit>] flake-check/submit-series.sh <flake clone> <message>
 set -euo pipefail
 
 clone=$1
@@ -15,13 +17,14 @@ msg=$2
 repo=${RUNNER_SANDBOX_REPO:-yzhou216/runner-sandbox}
 here=$(cd "$(dirname "$0")" && pwd)
 base=$(grep -v '^#' "$here/base" | tr -d '[:space:]')
+from=$(git -C "$clone" rev-parse "${SERIES_FROM:-$base}")
 rm -rf "$here/series"
-git -C "$clone" format-patch --quiet -o "$here/series" "$base..HEAD"
+git -C "$clone" format-patch --quiet -o "$here/series" "$from..HEAD"
 cat >"$here/series/README" <<END
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
 Commits to github.com/yzhou216/flake under test, one patch each on top of
-${base:0:7}, under the terms of that repository.
+${from:0:7}, under the terms of that repository.
 END
 git -C "$here/.." add -A flake-check/series
 git -C "$here/.." commit --quiet -m "$msg"

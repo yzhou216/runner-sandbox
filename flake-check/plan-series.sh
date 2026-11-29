@@ -5,7 +5,9 @@
 
 # Prints the GitHub Actions outputs of the matrix for flake-check/series:
 # every commit index for GNU/Linux, and for macOS the indexes of commits
-# that touch files the Darwin configurations can read.
+# that touch files the Darwin configurations can read, under the layout
+# before and after modules/ and machines/<name>.  git apply --numstat
+# names a renamed file by its new path only.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -17,7 +19,7 @@ for i in "${!series[@]}"; do
   k=$((i + 1))
   linux+=("$k")
   if git apply --numstat "${series[$i]}" | cut -f 3 |
-    grep -qE '^(flake\.nix|flake\.lock|systems/[^/]+\.nix|systems/darwin/|machines/darwin/|patched\.nix|lib/)'; then
+    grep -qE '^(flake\.nix|flake\.lock|systems/[^/]+\.nix|systems/darwin/|machines/darwin/|modules/[^/]+\.nix|modules/workstation/|modules/darwin/|machines/(iris|lexi)/|patched\.nix|lib/)'; then
     darwin+=("$k")
   fi
 done
