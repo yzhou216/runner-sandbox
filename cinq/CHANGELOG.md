@@ -10,6 +10,12 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
+- A panic while a worker thread handles one item no longer ends the thread for
+  the rest of the session.  It affected the sound preloader, a network cue, a
+  round of light output, the keeper of unsaved changes, and the watch over
+  the files of cues.  The item fails as an error does, with the reason in its
+  problem where it has one, and cinq writes the panic on standard error.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
