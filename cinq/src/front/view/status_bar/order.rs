@@ -117,7 +117,7 @@ const YIELDING_IN_OUTPUTS: [Action; 15] = [
 pub(super) fn yielding(app: &App) -> &'static [Action] {
     if hints::in_field(app) {
         &YIELDING_IN_FIELD
-    } else if app.outputs_shown {
+    } else if app.navigation.outputs_shown() {
         &YIELDING_IN_OUTPUTS
     } else if hints::list_ended(app) {
         &YIELDING_AT_END

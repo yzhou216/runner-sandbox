@@ -22,7 +22,7 @@ use crate::{
     front::{
         App, Caret, Focus, Message, Tab,
         keymap::{Action, KeyPress, Press},
-        view,
+        layout,
     },
 };
 
@@ -145,17 +145,19 @@ impl App {
                 (self, Task::none())
             }
             Focus::Name(caret)
-                if self.outputs_shown && self.editable() && self.output.is_some() =>
+                if self.navigation.outputs_shown()
+                    && self.editable()
+                    && self.navigation.output().is_some() =>
             {
-                (self, in_field(view::OUTPUT_NAME, caret))
+                (self, in_field(layout::OUTPUT_NAME, caret))
             }
-            Focus::Name(_) if self.outputs_shown => (self, Task::none()),
-            Focus::Name(caret) if self.editable() && self.selected.is_some() => (
+            Focus::Name(_) if self.navigation.outputs_shown() => (self, Task::none()),
+            Focus::Name(caret) if self.editable() && self.navigation.selected().is_some() => (
                 Self {
-                    tab: Tab::Basics,
+                    navigation: self.navigation.with_tab(Tab::Basics),
                     ..self
                 },
-                in_field(view::NAME, caret),
+                in_field(layout::NAME, caret),
             ),
             Focus::Name(_) => (self, Task::none()),
             Focus::Next => (self.without_search(), reached(move_focus(false))),

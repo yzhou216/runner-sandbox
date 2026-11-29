@@ -29,7 +29,9 @@ use crate::{
     front::{
         Message,
         keymap::Press,
-        view::{self, Act, Site, hint},
+        message::{Act, Site},
+        view::hint,
+        warnings::warnings,
     },
 };
 use labels::labels;
@@ -145,7 +147,7 @@ impl App {
                 .iter()
                 .map(|active| active.id)
                 .collect(),
-            warnings: view::warnings(self),
+            warnings: warnings(self),
         }
     }
 

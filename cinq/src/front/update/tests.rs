@@ -59,9 +59,9 @@ use crate::{
     back::{Cue, CueId, CueList, Place, Workspace, audio, fresh, loaded, sound},
     front::{
         App, Message, Setting, Tab,
-        app::Held,
+        app::{Held, Navigation},
+        format,
         keymap::{Press, sequence},
-        view::format,
     },
 };
 
@@ -75,7 +75,7 @@ fn show(selected: Option<CueId>) -> App {
             CueList::new("Main", cues(1..=12)),
             CueList::new("Preshow", cues(20..=21)),
         ]),
-        selected,
+        navigation: Navigation::default().with_selected(selected),
         ..App::default()
     }
 }
@@ -139,9 +139,10 @@ fn locked(app: App) -> App {
 
 /// Returns the state of [`show`] with the Levels tab on screen
 fn on_levels(selected: Option<CueId>) -> App {
+    let app = show(selected);
     App {
-        tab: Tab::Levels,
-        ..show(selected)
+        navigation: app.navigation.with_tab(Tab::Levels),
+        ..app
     }
 }
 
@@ -149,7 +150,7 @@ fn on_levels(selected: Option<CueId>) -> App {
 fn one_list(cues: Vec<Cue>, selected: Option<CueId>) -> App {
     App {
         workspace: fresh(cues),
-        selected,
+        navigation: Navigation::default().with_selected(selected),
         ..App::default()
     }
 }

@@ -53,10 +53,7 @@ fn a_prefix_lists_each_key_that_completes_a_binding() {
 
 #[test]
 fn the_box_names_outputs_while_they_show_and_cues_while_a_cue_list_does() {
-    let outputs = App {
-        outputs_shown: true,
-        ..after(&["d"])
-    };
+    let outputs = after(&["d"]).navigating(|navigation| navigation.with_outputs_shown(true));
     let lines = listed(&outputs);
     let has = |description: &str| lines.iter().any(|(_, shown)| shown == description);
     assert!(has("Cut the selected output and the next"));

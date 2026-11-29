@@ -19,7 +19,7 @@ use super::{
 };
 use crate::{
     back::Cue,
-    front::{App, Message, view::faults},
+    front::{App, Message, faults},
 };
 
 /// Returns `content` as text that breaks a word too wide for its column
@@ -68,7 +68,13 @@ fn cell<'a>(
             )
         }
         Column::Number => (
-            radio(cue.number.clone(), cue.id, app.selected, Message::Select).into(),
+            radio(
+                cue.number.clone(),
+                cue.id,
+                app.navigation.selected(),
+                Message::Select,
+            )
+            .into(),
             true,
         ),
         Column::State => {
@@ -77,7 +83,7 @@ fn cell<'a>(
                 .with_next(layout.is_next(cue))
                 .with_failing(&failing)
                 .with_unreached(&app.problems.network_failed)
-                .with_selected(app.selected == Some(cue.id));
+                .with_selected(app.navigation.selected() == Some(cue.id));
             let lines = shown_lines(&app.workspace, groups, cue, look)
                 .into_iter()
                 .map(|(line, style)| broken(line).style(style).into());

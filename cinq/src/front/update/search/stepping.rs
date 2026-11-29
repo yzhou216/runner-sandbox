@@ -11,7 +11,7 @@ use super::{
     Searched, continued,
     matching::{found, matching, within_a_lap, wrapped},
 };
-use crate::front::{App, Message, view::no_match};
+use crate::front::{App, Message, texts::no_match};
 
 impl App {
     /// Selects the row `offset` matches of the last search further on in the
@@ -34,7 +34,7 @@ impl App {
             // expression
             Some("No previous search")
         } else if found_rows == 0 {
-            Some(no_match(self.outputs_shown))
+            Some(no_match(self.navigation.outputs_shown()))
         } else {
             went_round.then(|| continued(backward))
         };
