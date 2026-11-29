@@ -1,0 +1,252 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+Changes to github.com/yzhou216/flake under test, as a diff against
+269a993, under the terms of that repository:
+
+  fb3dceb flake: format the repository with treefmt (draft)
+
+diff --git a/flake.nix b/flake.nix
+index fa9d340..8f36821 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -52,6 +52,11 @@
+     };
+ 
+     mac-app-util.url = "github:hraban/mac-app-util";
++
++    treefmt-nix = {
++      url = "github:numtide/treefmt-nix";
++      inputs.nixpkgs.follows = "nixpkgs";
++    };
+   };
+ 
+   outputs =
+@@ -65,6 +70,7 @@
+       darwin,
+       nix-homebrew,
+       mac-app-util,
++      treefmt-nix,
+       ...
+     }@inputs:
+     let
+@@ -132,6 +138,12 @@
+             ./machines/darwin/${name}.nix
+           ];
+         };
++
++      # Formatters of treefmt.nix, for each platform of the machines
++      treefmt = nixpkgs.lib.genAttrs [
++        "x86_64-linux"
++        "aarch64-darwin"
++      ] (system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix);
+     in
+     {
+       nixosConfigurations = {
+@@ -201,5 +213,8 @@
+         iris = mkDarwin "iris";
+         lexi = mkDarwin "lexi";
+       };
++
++      # nix fmt
++      formatter = builtins.mapAttrs (_: eval: eval.config.build.wrapper) treefmt;
+     };
+ }
+diff --git a/treefmt-elisp.el b/treefmt-elisp.el
+new file mode 100644
+index 0000000..2941025
+--- /dev/null
++++ b/treefmt-elisp.el
+@@ -0,0 +1,121 @@
++;;; treefmt-elisp.el --- Format Emacs Lisp files for treefmt -*- lexical-binding: t -*-
++
++;;; Commentary:
++
++;; Format each Emacs Lisp file named on the command line in place, at a
++;; width of 72 columns, as the elisp formatter of treefmt.nix.
++;; elisp-autofmt lays out the code, Emacs indents it, and Emacs fills
++;; the comments and the documentation strings.  Filling leaves code
++;; alone, since it can split an expression or a string.  It also leaves
++;; the first line of a file, the headings of three semicolons, and the
++;; first line of each documentation string as they are.  Run it as
++;; `emacs -Q --batch -l treefmt-elisp.el FILE...', with elisp-autofmt on
++;; the load path and elisp-autofmt-python-bin naming Python 3.
++
++;;; Code:
++
++(require 'elisp-autofmt)
++
++(defconst treefmt-elisp-width 72
++  "Column that code, comments, and documentation strings fill to.")
++
++(defun treefmt-elisp--comment-indentation ()
++  "Return the indentation of the line at point if it is a plain comment.
++A plain comment line holds two semicolons and a space, then text that
++does not start with a space.  Three semicolons start a heading, and
++further spaces start preformatted text, so neither is plain."
++  (and (not (nth 8 (syntax-ppss)))
++       (looking-at "\\([ \t]*\\);; [^ \t\n]")
++       (match-string 1)))
++
++(defun treefmt-elisp--fill-comments ()
++  "Fill each paragraph of plain comment lines after the first line.
++A paragraph is a run of plain comment lines with the same indentation."
++  (goto-char (point-min))
++  (forward-line 1)
++  (while (not (eobp))
++    (let ((indentation (treefmt-elisp--comment-indentation)))
++      (if (not indentation)
++          (forward-line 1)
++        (let ((start (point)))
++          (while (and (not (eobp))
++                      (equal
++                       (treefmt-elisp--comment-indentation)
++                       indentation))
++            (forward-line 1))
++          (let ((end (point-marker)))
++            (save-restriction
++              (narrow-to-region start end)
++              (goto-char (point-min))
++              (fill-comment-paragraph))
++            (goto-char end)
++            (set-marker end nil)))))))
++
++(defun treefmt-elisp--docstring-end ()
++  "Return the end of the documentation string at point, or nil."
++  (let ((ppss (syntax-ppss)))
++    (and (nth 1 ppss)
++         (not (nth 8 ppss))
++         (looking-at-p "\"")
++         (lisp-string-in-doc-position-p (nth 1 ppss) (point))
++         (save-excursion
++           (forward-sexp)
++           (point)))))
++
++(defun treefmt-elisp--fill-docstrings ()
++  "Fill each documentation string, except for its first line.
++A paragraph with a line that starts with a space is preformatted, and
++stays as it is."
++  (goto-char (point-min))
++  (while (re-search-forward "\"" nil t)
++    (backward-char)
++    (let ((end (treefmt-elisp--docstring-end)))
++      (if (not end)
++          (forward-char)
++        (setq end (copy-marker end))
++        (forward-line 1)
++        (while (< (point) end)
++          (if (looking-at-p "[ \t]*$")
++              (forward-line 1)
++            (let ((start (point))
++                  (preformatted nil))
++              (while (and (< (point) end)
++                          (not (looking-at-p "[ \t]*$")))
++                (when (looking-at-p "[ \t]")
++                  (setq preformatted t))
++                (forward-line 1))
++              (let ((next (point-marker)))
++                (unless preformatted
++                  (goto-char start)
++                  (lisp-fill-paragraph))
++                (goto-char next)
++                (set-marker next nil)))))
++        (goto-char end)
++        (set-marker end nil)))))
++
++(defun treefmt-elisp-file (file)
++  "Format the Emacs Lisp file FILE, and write it back if it changed."
++  (with-temp-buffer
++    (let ((coding-system-for-read 'utf-8-unix))
++      (insert-file-contents file))
++    (let ((original (buffer-string)))
++      (emacs-lisp-mode)
++      (setq-local
++       fill-column treefmt-elisp-width
++       emacs-lisp-docstring-fill-column treefmt-elisp-width
++       indent-tabs-mode nil)
++      (unless (elisp-autofmt-buffer)
++        (error "elisp-autofmt failed on %s" file))
++      ;; Without the progress messages of indent-region
++      (let ((inhibit-message t))
++        (indent-region (point-min) (point-max)))
++      (treefmt-elisp--fill-comments)
++      (treefmt-elisp--fill-docstrings)
++      (unless (equal (buffer-string) original)
++        (let ((coding-system-for-write 'utf-8-unix))
++          (write-region nil nil file nil 'silent))))))
++
++(while command-line-args-left
++  (treefmt-elisp-file (pop command-line-args-left)))
++
++;;; treefmt-elisp.el ends here
+diff --git a/treefmt.nix b/treefmt.nix
+new file mode 100644
+index 0000000..1eedc5d
+--- /dev/null
++++ b/treefmt.nix
+@@ -0,0 +1,66 @@
++/*
++  Formatters and linters that `nix fmt` runs through treefmt, each on
++  the files of the repository that it includes.
++*/
++{ lib, pkgs, ... }:
++let
++  # Emacs with elisp-autofmt, for treefmt-elisp.el
++  emacs = pkgs.emacs-nox.pkgs.withPackages (epkgs: [ epkgs.elisp-autofmt ]);
++in
++{
++  projectRootFile = "flake.nix";
++
++  programs = {
++    # Nix
++    nixfmt.enable = true;
++    deadnix.enable = true;
++    statix = {
++      enable = true;
++      # Modules that take no arguments keep `{ ... }:` instead of `_:`
++      disabled-lints = [ "empty_pattern" ];
++    };
++
++    # Shell, in the style of .editorconfig
++    shfmt = {
++      enable = true;
++      useEditorConfig = true;
++    };
++    shellcheck.enable = true;
++
++    # GitHub workflows
++    yamlfmt = {
++      enable = true;
++      # Blank lines between steps stay
++      settings.formatter.retain_line_breaks = true;
++    };
++    actionlint.enable = true;
++  };
++
++  settings = {
++    # Emacs Lisp, at a width of 72 columns
++    formatter.elisp = {
++      command = pkgs.writeShellApplication {
++        name = "treefmt-elisp";
++        text = ''
++          # Emacs and elisp-autofmt write their caches to a home of their own
++          HOME=$(mktemp -d)
++          export HOME
++          trap 'rm -rf "$HOME"' EXIT
++          ${lib.getExe' emacs "emacs"} -Q --batch \
++            --eval '(setq elisp-autofmt-python-bin "${lib.getExe pkgs.python3}")' \
++            -l ${./treefmt-elisp.el} "$@"
++        '';
++      };
++      includes = [ "*.el" ];
++    };
++
++    # Besides flake.lock, *.patch, and .gitignore, which treefmt-nix
++    # excludes by default
++    excludes = [
++      ".editorconfig"
++      # Hardware reports that nixos-facter writes
++      "machines/nixos/facter/*.json"
++      "machines/*/facter.json"
++    ];
++  };
++}
