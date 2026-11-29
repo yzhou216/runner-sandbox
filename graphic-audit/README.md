@@ -36,3 +36,4 @@ on `ubuntu-latest` through `.github/workflows/graphic-audit.yml`.
 | 46245615650 | Audit results, and the exact closure of the system with both failures worked around: 2473 paths |
 | 46246572019 | Collisions: at equal priority the first package in the list keeps the file; with `lib.lowPrio` on the headless variant the full one wins.  The headless neovim, jdt-language-server and ghc have no graphical libraries; geoclue without its demo agent still has GTK 3; the t3code unit builds with emacs-git-nox |
 | 46247106062 | The proposed definitions merge as intended; all macOS variants are cached except racket-minimal and opencode |
+| 46287078652 | The graphic series, 445dfc1, on e018cd6: the exact closure of router is 2334 paths, down from 2473; Mesa, SDL 3, and sdl2-compat are gone, and every graphical library left traces to t3code, opencode, lilypond, ihaskell, the D-Bus library, or the xauth of the PAM services |
