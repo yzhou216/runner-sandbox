@@ -21,9 +21,9 @@ e018cd6, under the terms of that repository:
   007b148 scripts: clone the master branch of the flake
   d54b3bb scripts: take the name of the system as the first argument
   c293e0c scripts: switch as root with the darwin-rebuild of flake.lock
-  447d18a scripts: switch once
-  f85b017 scripts: accept the nix settings of the flake
-  45b70f4 scripts: remove the relaunch line once the setup is done
+  6274b10 scripts: switch once
+  23a4f96 scripts: accept the nix settings of the flake
+  62d4412 scripts: remove the relaunch line once the setup is done
 
 diff --git a/flake.lock b/flake.lock
 index b3f4d32..f09c879 100644
