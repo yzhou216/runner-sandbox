@@ -1,0 +1,72 @@
+From a92e5a856ccfb080c39ccd0b8ce01b251a444a4f Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:01 -0800
+Subject: [PATCH 66/78] graphic: move sound into peripherals.nix
+
+The ALSA support of PipeWire, with its 32-bit libraries, and rtkit,
+which grants PipeWire the realtime priority that it asks for, serve the
+sound of a graphical session.  router does not enable PipeWire, so the
+ALSA settings did nothing there.  rtkit, whose closure holds the D-Bus
+library built with libX11, was the only module that enabled polkit on
+router.  Move both from the peripherals.nix of the tty directory into
+that of the graphic directory.
+
+polkit goes off on tty machines, since nothing else enables it there.
+router loses rtkit and polkit with their units, users, and groups, the
+rules and configuration of polkit, the PAM services of polkit and of
+run0, which authorizes through polkit, and cups-pk-helper, which the
+printing module installs only along with polkit.  automatic-timezoned,
+which sets the time zone through a rule of polkit, left tty in the
+previous commit.  galago sets the ALSA settings and rtkit as before,
+and its system stays the same.
+---
+ modules/nixos/graphic/peripherals.nix | 13 +++++++++++--
+ modules/nixos/tty/peripherals.nix     |  7 -------
+ 2 files changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index 8c43259..ad7469f 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -1,5 +1,14 @@
+ { pkgs, ... }:
+ {
+-  # Grant uaccess to MTP devices, which systemd only does for adb
+-  services.udev.packages = [ pkgs.libmtp ];
++  services = {
++    pipewire.alsa = {
++      enable = true;
++      support32Bit = true;
++    };
++
++    # Grant uaccess to MTP devices, which systemd only does for adb
++    udev.packages = [ pkgs.libmtp ];
++  };
++
++  security.rtkit.enable = true;
+ }
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index 986a6ed..0863cf0 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -1,10 +1,5 @@
+ {
+   services = {
+-    pipewire.alsa = {
+-      enable = true;
+-      support32Bit = true;
+-    };
+-
+     # Common UNIX Printing System
+     printing.enable = true;
+ 
+@@ -27,6 +22,4 @@
+     bluetooth.enable = true;
+     acpilight.enable = true;
+   };
+-
+-  security.rtkit.enable = true;
+ }
+-- 
+2.56.1
+

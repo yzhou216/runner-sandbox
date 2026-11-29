@@ -1,0 +1,99 @@
+From e2e1c4856c2da0ecd93d11fd50496d502ec94dce Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:55:38 -0800
+Subject: [PATCH 75/78] tools: install ffmpeg without its player on tty
+
+ffmpeg includes ffplay, its player, which needs SDL 3, and with it GTK,
+libglvnd, and wayland.  Remove ffmpeg from the tools.nix of the
+workstation directory.  The tty directory installs ffmpeg-headless,
+which leaves out ffplay, in its place, with lib.lowPrio, and a new
+tools.nix of the graphic directory and the tools.nix of Darwin install
+ffmpeg.
+
+router installs ffmpeg-headless in place of ffmpeg.  On galago,
+system-path keeps ffmpeg, which moves with its module, and gains
+ffmpeg-headless at priority 10.  All 55 of its files under pathsToLink
+are files of ffmpeg too, at priority 5, so buildEnv, which builds
+system-path with ignoreCollisions, keeps those of ffmpeg whatever the
+order.  The packages that change places with ffmpeg share no path with
+it.  The Macs install the same packages, and only the order of
+system-path changes, again without a shared path between packages of
+equal priority that change places.
+---
+ modules/darwin/tools.nix          | 1 +
+ modules/nixos/graphic/default.nix | 1 +
+ modules/nixos/graphic/tools.nix   | 4 ++++
+ modules/nixos/tty/tools.nix       | 5 ++++-
+ modules/workstation/tools.nix     | 1 -
+ 5 files changed, 10 insertions(+), 2 deletions(-)
+ create mode 100644 modules/nixos/graphic/tools.nix
+
+diff --git a/modules/darwin/tools.nix b/modules/darwin/tools.nix
+index 7e20939..93e15bc 100644
+--- a/modules/darwin/tools.nix
++++ b/modules/darwin/tools.nix
+@@ -2,6 +2,7 @@
+ {
+   environment.systemPackages = with pkgs; [
+     coreutils
++    ffmpeg
+ 
+     # NixOS
+     #nixos-facter
+diff --git a/modules/nixos/graphic/default.nix b/modules/nixos/graphic/default.nix
+index 2465cf6..2085700 100644
+--- a/modules/nixos/graphic/default.nix
++++ b/modules/nixos/graphic/default.nix
+@@ -4,6 +4,7 @@
+     ./programs.nix
+     ./peripherals.nix
+     ./locale.nix
++    ./tools.nix
+     ./editors.nix
+   ];
+ }
+diff --git a/modules/nixos/graphic/tools.nix b/modules/nixos/graphic/tools.nix
+new file mode 100644
+index 0000000..1ade654
+--- /dev/null
++++ b/modules/nixos/graphic/tools.nix
+@@ -0,0 +1,4 @@
++{ pkgs, ... }:
++{
++  environment.systemPackages = with pkgs; [ ffmpeg ];
++}
+diff --git a/modules/nixos/tty/tools.nix b/modules/nixos/tty/tools.nix
+index a8fe7d3..7271411 100644
+--- a/modules/nixos/tty/tools.nix
++++ b/modules/nixos/tty/tools.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, ... }:
++{ lib, pkgs, ... }:
+ {
+   programs.htop = {
+     enable = true;
+@@ -6,6 +6,9 @@
+   };
+ 
+   environment.systemPackages = with pkgs; [
++    # FFmpeg without ffplay, which needs SDL
++    (lib.lowPrio ffmpeg-headless)
++
+     # NixOS
+     nixos-facter
+   ];
+diff --git a/modules/workstation/tools.nix b/modules/workstation/tools.nix
+index 2a60555..f1cb0a5 100644
+--- a/modules/workstation/tools.nix
++++ b/modules/workstation/tools.nix
+@@ -5,7 +5,6 @@
+     tree
+     zstd
+     skim
+-    ffmpeg
+ 
+     # network
+     wget
+-- 
+2.56.1
+

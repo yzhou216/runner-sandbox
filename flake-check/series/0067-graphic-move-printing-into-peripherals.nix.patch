@@ -1,0 +1,53 @@
+From 62d9ea6ba1da99b878403f5c34d1e752d90ac7a0 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:01 -0800
+Subject: [PATCH 67/78] graphic: move printing into peripherals.nix
+
+The printing module brings CUPS with cups-browsed, colord, xdg-utils,
+and, where polkit runs, cups-pk-helper.  Its filters bring graphical
+libraries too: libcupsfilters carries mupdf, which links libglvnd, and
+the ghostscript of CUPS is the build with X11.  Move services.printing,
+with its label, from the peripherals.nix of the tty directory into that
+of the graphic directory, so that tty machines go without them.
+
+router loses CUPS, cups-browsed, and colord with their units, users,
+and groups, the PAM service of CUPS, the CUPS_DATADIR variable, the
+blacklist of the usblp module, the udev rules and hwdb entries of
+colord, and xdg-utils.  cups-pk-helper already left router with polkit
+in the previous commit.  galago enables printing as before, and its
+system stays the same.
+---
+ modules/nixos/graphic/peripherals.nix | 3 +++
+ modules/nixos/tty/peripherals.nix     | 3 ---
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index ad7469f..ae0d33c 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -6,6 +6,9 @@
+       support32Bit = true;
+     };
+ 
++    # Common UNIX Printing System
++    printing.enable = true;
++
+     # Grant uaccess to MTP devices, which systemd only does for adb
+     udev.packages = [ pkgs.libmtp ];
+   };
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index 0863cf0..3e54955 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -1,8 +1,5 @@
+ {
+   services = {
+-    # Common UNIX Printing System
+-    printing.enable = true;
+-
+     # Touchpad support (enabled default in most desktopManager)
+     libinput.enable = true;
+ 
+-- 
+2.56.1
+

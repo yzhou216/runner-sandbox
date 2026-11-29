@@ -1,0 +1,75 @@
+From 1a4cba70ddc08820278a13836311d03723273be1 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:32:53 -0800
+Subject: [PATCH 41/78] tty: move the snapshots of the home directory into
+ snapshots.nix
+
+snapper takes and cleans up the timeline of snapshots of /home/yiyu, on
+the subvolume that the bcachefs layout creates for it.  Move its
+configuration from the default.nix of the tty directory into a
+snapshots.nix that it imports.
+
+No derivation changes.
+---
+ modules/nixos/tty/default.nix   | 15 +--------------
+ modules/nixos/tty/snapshots.nix | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+), 14 deletions(-)
+ create mode 100644 modules/nixos/tty/snapshots.nix
+
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index 4c908a8..da25b20 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -12,6 +12,7 @@
+     ./users.nix
+     ./network.nix
+     ./peripherals.nix
++    ./snapshots.nix
+     ./t3code-themes.nix
+   ];
+ 
+@@ -43,20 +44,6 @@
+   };
+ 
+   services = {
+-    snapper.configs.home = {
+-      SUBVOLUME = "/home/yiyu";
+-      FSTYPE = "bcachefs";
+-      ALLOW_USERS = [ "yiyu" ];
+-      TIMELINE_CREATE = true;
+-      TIMELINE_CLEANUP = true;
+-
+-      # Keep one day of hourly and three days of daily snapshots
+-      TIMELINE_LIMIT_HOURLY = 24;
+-      TIMELINE_LIMIT_DAILY = 3;
+-      TIMELINE_LIMIT_MONTHLY = 0;
+-      TIMELINE_LIMIT_YEARLY = 0;
+-    };
+-
+     guix = {
+       enable = true;
+       gc.enable = true;
+diff --git a/modules/nixos/tty/snapshots.nix b/modules/nixos/tty/snapshots.nix
+new file mode 100644
+index 0000000..85b71af
+--- /dev/null
++++ b/modules/nixos/tty/snapshots.nix
+@@ -0,0 +1,15 @@
++{
++  services.snapper.configs.home = {
++    SUBVOLUME = "/home/yiyu";
++    FSTYPE = "bcachefs";
++    ALLOW_USERS = [ "yiyu" ];
++    TIMELINE_CREATE = true;
++    TIMELINE_CLEANUP = true;
++
++    # Keep one day of hourly and three days of daily snapshots
++    TIMELINE_LIMIT_HOURLY = 24;
++    TIMELINE_LIMIT_DAILY = 3;
++    TIMELINE_LIMIT_MONTHLY = 0;
++    TIMELINE_LIMIT_YEARLY = 0;
++  };
++}
+-- 
+2.56.1
+

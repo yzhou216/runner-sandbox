@@ -1,0 +1,63 @@
+From 4f7d4b837a315b6055ffe4187dcf30c6c3b631aa Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:53:37 -0800
+Subject: [PATCH 64/78] workstation: move the manuals into documentation.nix
+
+man-pages and man-pages-posix, the manual pages of Linux and of POSIX,
+sat under a manuals heading in programming.nix, between the toolchain
+and the C packages.  They document the system rather than a language,
+and documentation.nix already enables the manuals on both platforms.
+Move them into documentation.nix, under the same heading.
+
+Every machine installs the same packages as before.  Only the order of
+system-path changes: the module system lists the definitions of
+documentation.nix right after those of typesetting.nix, so the two move
+from after libtool to after tectonic and texlab, on NixOS and on
+Darwin.  buildEnv uses that order only to choose between files at the
+same path and priority.  man-pages has priority 30 and gives way to
+every other package anyway, and man-pages-posix shares no path with
+the packages that it now precedes, so system-path, and
+system-applications on Darwin, change derivation but not content.
+---
+ modules/workstation/documentation.nix | 7 +++++++
+ modules/workstation/programming.nix   | 4 ----
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/modules/workstation/documentation.nix b/modules/workstation/documentation.nix
+index 5bdb86e..748e541 100644
+--- a/modules/workstation/documentation.nix
++++ b/modules/workstation/documentation.nix
+@@ -1,3 +1,4 @@
++{ pkgs, ... }:
+ {
+   documentation = {
+     enable = true;
+@@ -5,4 +6,10 @@
+     info.enable = true;
+     doc.enable = true;
+   };
++
++  environment.systemPackages = with pkgs; [
++    # manuals
++    man-pages
++    man-pages-posix
++  ];
+ }
+diff --git a/modules/workstation/programming.nix b/modules/workstation/programming.nix
+index d6040d6..21eaf5c 100644
+--- a/modules/workstation/programming.nix
++++ b/modules/workstation/programming.nix
+@@ -18,10 +18,6 @@
+     cmake
+     libtool
+ 
+-    # manuals
+-    man-pages
+-    man-pages-posix
+-
+     # C
+     libclang
+     bear
+-- 
+2.56.1
+

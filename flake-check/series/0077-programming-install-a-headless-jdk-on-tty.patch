@@ -1,0 +1,87 @@
+From 55b7d27e8cf97d03baa7b1043882d67034f50c3c Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:56:02 -0800
+Subject: [PATCH 77/78] programming: install a headless jdk on tty
+
+temurin-bin, the build of OpenJDK by Adoptium, references GTK 3 and
+libx11 for AWT, and nixpkgs has no headless build of it.  Remove it
+from the programming.nix of the workstation directory.  The
+programming.nix of the tty directory installs jdk21_headless, OpenJDK
+21 without AWT, in its place, with lib.lowPrio, and those of the
+graphic directory and of Darwin install temurin-bin, each under the
+Java heading.  tty machines thus get OpenJDK 21 rather than Temurin 21.
+
+router installs openjdk-headless 21 in place of temurin-bin.  On
+galago, system-path keeps temurin-bin, which moves with its module,
+and gains openjdk-headless at priority 10.  The 30 files under
+pathsToLink that both provide, such as bin/java and bin/javac, go to
+temurin-bin at priority 5, since buildEnv builds system-path with
+ignoreCollisions and gives a shared file to the lower priority whatever
+the order.  The other 472, the JDK tree under lib/openjdk and 28 manual
+pages of the JDK tools, which temurin-bin does not ship, belong to no
+other package, so no file of temurin-bin gives way.  The packages that
+change places with temurin-bin share no path with it.  The Macs install
+the same packages, and only the order of system-path changes, again
+without a shared path between packages of equal priority that change
+places.
+---
+ modules/darwin/programming.nix        | 3 +++
+ modules/nixos/graphic/programming.nix | 3 +++
+ modules/nixos/tty/programming.nix     | 3 +++
+ modules/workstation/programming.nix   | 1 -
+ 4 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/modules/darwin/programming.nix b/modules/darwin/programming.nix
+index 82464c6..e16d5cb 100644
+--- a/modules/darwin/programming.nix
++++ b/modules/darwin/programming.nix
+@@ -3,5 +3,8 @@
+   environment.systemPackages = with pkgs; [
+     # Lisp
+     racket
++
++    # Java
++    temurin-bin # OpenJDK
+   ];
+ }
+diff --git a/modules/nixos/graphic/programming.nix b/modules/nixos/graphic/programming.nix
+index 82464c6..e16d5cb 100644
+--- a/modules/nixos/graphic/programming.nix
++++ b/modules/nixos/graphic/programming.nix
+@@ -3,5 +3,8 @@
+   environment.systemPackages = with pkgs; [
+     # Lisp
+     racket
++
++    # Java
++    temurin-bin # OpenJDK
+   ];
+ }
+diff --git a/modules/nixos/tty/programming.nix b/modules/nixos/tty/programming.nix
+index fe35467..9dc5240 100644
+--- a/modules/nixos/tty/programming.nix
++++ b/modules/nixos/tty/programming.nix
+@@ -3,5 +3,8 @@
+   environment.systemPackages = with pkgs; [
+     # Lisp
+     (lib.lowPrio racket-minimal) # Racket without DrRacket
++
++    # Java
++    (lib.lowPrio jdk21_headless) # OpenJDK 21 without AWT
+   ];
+ }
+diff --git a/modules/workstation/programming.nix b/modules/workstation/programming.nix
+index 9b5e881..4b269ba 100644
+--- a/modules/workstation/programming.nix
++++ b/modules/workstation/programming.nix
+@@ -56,7 +56,6 @@
+     haskellPackages.haskell-language-server
+ 
+     # Java
+-    temurin-bin # OpenJDK
+     jdt-language-server
+ 
+     # WWW
+-- 
+2.56.1
+

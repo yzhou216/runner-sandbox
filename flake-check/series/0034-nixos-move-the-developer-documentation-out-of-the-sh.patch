@@ -1,0 +1,60 @@
+From b36b48f61090fee6186a0ab2edee6c28bf6e1059 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:28:13 -0800
+Subject: [PATCH 34/78] nixos: move the developer documentation out of the
+ shared module
+
+The documentation.nix of the workstation enabled documentation.dev on
+Linux only, through a test of stdenv.hostPlatform, since nix-darwin has
+no such option.  The workstation directory should hold what NixOS and
+nix-darwin share, and the NixOS module already holds what only NixOS
+has, such as the manual of the Linux kernel next to it.  Enable the
+developer documentation in commons.nix instead, and drop the test,
+together with the pkgs argument that only the test used.
+
+Both platforms set the same options to the same values as before, so no
+derivation changes.
+---
+ modules/nixos/commons.nix             |  2 ++
+ modules/workstation/documentation.nix | 11 +----------
+ 2 files changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/modules/nixos/commons.nix b/modules/nixos/commons.nix
+index bea6939..d55f77f 100644
+--- a/modules/nixos/commons.nix
++++ b/modules/nixos/commons.nix
+@@ -215,6 +215,8 @@
+     hashedPassword = "$6$yM8t/1VCAl66Y7XD$dmvt7Xq6iGLU3uJ9lcpUvr/7PZxt7IzYsoZbm4s42pejndU4IAMW4YbP4JcQK5KxI5DzSwLjPFCYY/OETznnO1";
+   };
+ 
++  documentation.dev.enable = true;
++
+   environment.systemPackages = with pkgs; [
+     # manuals
+     linux-manual
+diff --git a/modules/workstation/documentation.nix b/modules/workstation/documentation.nix
+index ba8120b..5bdb86e 100644
+--- a/modules/workstation/documentation.nix
++++ b/modules/workstation/documentation.nix
+@@ -1,17 +1,8 @@
+-{
+-  pkgs,
+-  ...
+-}:
+-
+-let
+-  inherit (pkgs) stdenv;
+-in
+ {
+   documentation = {
+     enable = true;
+     man.enable = true;
+     info.enable = true;
+     doc.enable = true;
+-  }
+-  // (if stdenv.hostPlatform.isLinux then { dev.enable = true; } else { });
++  };
+ }
+-- 
+2.56.1
+

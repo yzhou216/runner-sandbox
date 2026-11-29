@@ -1,0 +1,76 @@
+From 9345cd7ad1f0590d2c07c9927393a8cd85e04463 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:32:54 -0800
+Subject: [PATCH 44/78] tty: move rqbit into rqbit.nix
+
+The BitTorrent daemon rqbit and the rule of systemd-tmpfiles that
+creates its download directory before it starts belong together.  Move
+both from the default.nix of the tty directory into a rqbit.nix that it
+imports.
+
+No derivation changes.
+---
+ modules/nixos/tty/default.nix | 16 +---------------
+ modules/nixos/tty/rqbit.nix   | 16 ++++++++++++++++
+ 2 files changed, 17 insertions(+), 15 deletions(-)
+ create mode 100644 modules/nixos/tty/rqbit.nix
+
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index fc4aabd..3d4185d 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -15,6 +15,7 @@
+     ./snapshots.nix
+     ./podman.nix
+     ./guix.nix
++    ./rqbit.nix
+     ./t3code-themes.nix
+   ];
+ 
+@@ -48,21 +49,6 @@
+       host = "0.0.0.0";
+       openFirewall = true;
+     };
+-
+-    # BitTorrent daemon with an HTTP API and web UI on localhost:3030
+-    rqbit = {
+-      enable = true;
+-      user = "yiyu";
+-      group = "users";
+-      downloadDir = "/home/yiyu/Downloads";
+-    };
+-  };
+-
+-  # Download directory of rqbit, which must exist before it starts
+-  systemd.tmpfiles.settings."10-rqbit"."/home/yiyu/Downloads".d = {
+-    user = "yiyu";
+-    group = "users";
+-    mode = "0755";
+   };
+ 
+   systemd.user.services.t3code.environment = {
+diff --git a/modules/nixos/tty/rqbit.nix b/modules/nixos/tty/rqbit.nix
+new file mode 100644
+index 0000000..22ef868
+--- /dev/null
++++ b/modules/nixos/tty/rqbit.nix
+@@ -0,0 +1,16 @@
++{
++  # BitTorrent daemon with an HTTP API and web UI on localhost:3030
++  services.rqbit = {
++    enable = true;
++    user = "yiyu";
++    group = "users";
++    downloadDir = "/home/yiyu/Downloads";
++  };
++
++  # Download directory of rqbit, which must exist before it starts
++  systemd.tmpfiles.settings."10-rqbit"."/home/yiyu/Downloads".d = {
++    user = "yiyu";
++    group = "users";
++    mode = "0755";
++  };
++}
+-- 
+2.56.1
+

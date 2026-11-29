@@ -1,0 +1,79 @@
+From f2c34ee2165c102e60e48765919763f0dcc8d179 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:33:05 -0800
+Subject: [PATCH 47/78] tty: move htop and nixos-facter into tools.nix
+
+htop and nixos-facter are the tools that only the NixOS machines
+install, next to those of the workstation that both platforms share:
+nixos-facter writes the hardware reports of the machines, and runs on
+Linux only.  Move them from the default.nix of the tty directory into a
+tools.nix that it imports, named after the tools.nix of the workstation.
+
+Every machine installs the same packages as before.  Only their order in
+environment.systemPackages changes, since the module system lists the
+definitions of the deeper tools.nix before those of the default.nix of
+the tty directory: nixos-facter now comes before linux-manual on
+router, and before the packages of graphic and linux-manual on galago.
+buildEnv uses that order only to choose between files at the same path,
+and nixos-facter shares no path with the packages it now precedes, so
+system-path changes derivation but not content.
+---
+ modules/nixos/tty/default.nix |  9 +--------
+ modules/nixos/tty/tools.nix   | 12 ++++++++++++
+ 2 files changed, 13 insertions(+), 8 deletions(-)
+ create mode 100644 modules/nixos/tty/tools.nix
+
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index a223f35..666ab34 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -18,6 +18,7 @@
+     ./rqbit.nix
+     ./gnupg.nix
+     ./nix.nix
++    ./tools.nix
+     ./t3code-themes.nix
+   ];
+ 
+@@ -71,9 +72,6 @@
+     # manuals
+     linux-manual
+ 
+-    # NixOS
+-    nixos-facter
+-
+     # typesetting
+     lilypond-unstable-with-fonts
+     pandoc
+@@ -86,10 +84,5 @@
+     };
+ 
+     neovim.enable = true;
+-
+-    htop = {
+-      enable = true;
+-      settings.show_program_path = false;
+-    };
+   };
+ }
+diff --git a/modules/nixos/tty/tools.nix b/modules/nixos/tty/tools.nix
+new file mode 100644
+index 0000000..a8fe7d3
+--- /dev/null
++++ b/modules/nixos/tty/tools.nix
+@@ -0,0 +1,12 @@
++{ pkgs, ... }:
++{
++  programs.htop = {
++    enable = true;
++    settings.show_program_path = false;
++  };
++
++  environment.systemPackages = with pkgs; [
++    # NixOS
++    nixos-facter
++  ];
++}
+-- 
+2.56.1
+

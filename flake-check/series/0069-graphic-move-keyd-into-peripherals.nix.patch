@@ -1,0 +1,66 @@
+From b796e0324152e4e1be27df9a3dc88292cfb90fcd Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:11 -0800
+Subject: [PATCH 69/78] graphic: move keyd into peripherals.nix
+
+keyd maps Caps Lock to Control and Control-[ to Escape on every
+keyboard.  Its package also holds keyd-application-mapper, which
+follows the focused window and pulls in pygobject, cairo, and libxcb,
+and nixpkgs has no variant of keyd without it.  Move the keyd settings
+from the peripherals.nix of the tty directory into that of the graphic
+directory, so that tty machines go without those libraries.
+
+router loses the keyd unit with its configuration, the uinput group,
+the udev rule that hands the uinput device to that group, and the
+uinput module that it loaded at boot, so its console no longer maps
+those keys.  galago runs keyd as before, and its system stays the same.
+---
+ modules/nixos/graphic/peripherals.nix | 11 +++++++++++
+ modules/nixos/tty/peripherals.nix     | 11 -----------
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index 98fea58..5509ab9 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -12,6 +12,17 @@
+     # Touchpad support (enabled default in most desktopManager)
+     libinput.enable = true;
+ 
++    keyd = {
++      enable = true;
++      keyboards.default = {
++        ids = [ "*" ];
++        settings = {
++          main.capslock = "leftcontrol";
++          "control"."[" = "esc";
++        };
++      };
++    };
++
+     # Grant uaccess to MTP devices, which systemd only does for adb
+     udev.packages = [ pkgs.libmtp ];
+   };
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index af210c1..4eacd2b 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -1,15 +1,4 @@
+ {
+-  services.keyd = {
+-    enable = true;
+-    keyboards.default = {
+-      ids = [ "*" ];
+-      settings = {
+-        main.capslock = "leftcontrol";
+-        "control"."[" = "esc";
+-      };
+-    };
+-  };
+-
+   hardware = {
+     bluetooth.enable = true;
+     acpilight.enable = true;
+-- 
+2.56.1
+
