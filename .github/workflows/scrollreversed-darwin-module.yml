@@ -1,0 +1,146 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: scrollreversed darwin module
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@main
+      - if: runner.os == 'Linux'
+        uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Lock the inputs of the checks
+        run: |
+          mkdir -p out
+          lock=scrollreversed/nix/dev/flake.lock
+          if [[ ! -e $lock ]]; then
+            nix flake lock ./scrollreversed/nix/dev
+            # The flake reads only the files that Git knows
+            git add "$lock"
+          fi
+          cp "$lock" out/
+      - name: Flake checks
+        run: nix flake check -L --keep-going ./scrollreversed 2>&1 | tee out/check.log
+      - name: Formatting
+        if: always()
+        working-directory: scrollreversed
+        run: |
+          nix fmt 2>&1 | tee ../out/fmt.log
+          git diff . | tee ../out/fmt.diff
+          git diff --quiet .
+      - name: Check of the module, evaluated with other Nixpkgs
+        if: always() && runner.os == 'Linux'
+        run: |
+          for ref in nixpkgs-unstable master; do
+            echo "=== $ref" | tee -a out/evals.log
+            nix eval --raw ./scrollreversed#checks.aarch64-darwin.darwin-module.drvPath \
+              --override-input nixpkgs "github:NixOS/nixpkgs/$ref" 2>&1 | tee -a out/evals.log
+            echo | tee -a out/evals.log
+          done
+      - name: Manual pages
+        if: always() && runner.os == 'macOS'
+        run: |
+          nix build ./scrollreversed
+          for page in result/share/man/man1/scrollreversed.1* result/share/man/man5/scrollreversed.5*; do
+            gzip -cdf "$page" | mandoc -T utf8 | col -b | tee "out/$(basename "$page").txt"
+          done
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: check-${{ matrix.os }}
+          path: out
+
+  switch:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@main
+      - name: Environment
+        run: |
+          mkdir -p out build/observe
+          {
+            sw_vers
+            uname -m
+            csrutil status
+            id
+            echo "launchctl managername: $(launchctl managername)"
+            echo "natural scrolling: $(defaults read -g com.apple.swipescrolldirection 2>&1)"
+          } | tee out/environment.txt
+          cp probe/steps.swift build/observe/ && cp probe/observe.swift build/observe/main.swift
+          swiftc -O build/observe/*.swift -o build/observe/observe
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Throwaway flake that imports the module of the snapshot
+        run: |
+          flake=$RUNNER_TEMP/darwin
+          cp -R darwin "$flake"
+          sed -i '' "s|@scrollreversed@|$PWD/scrollreversed|" "$flake/flake.nix"
+          echo "FLAKE=$flake" >>"$GITHUB_ENV"
+          nix flake lock "$flake"
+          nix flake metadata "$flake" | tee out/flake-metadata.txt
+          cp "$flake/flake.lock" out/darwin-flake.lock
+      - name: Configurations that must fail to evaluate
+        if: always()
+        run: |
+          bash -x darwin/test.sh refuse natural \
+            'services.scrollreversed reverses scrolling relative to the' \
+            'NSGlobalDomain."com.apple.swipescrolldirection" is' \
+            'true.  Leave that option' \
+            'services.scrollreversed.settings.device'
+          bash -x darwin/test.sh refuse misspelled 'settings.devices' 'does not exist'
+          bash -x darwin/test.sh refuse too-many-lines 'settings.lines' '8 bit unsigned integer'
+      - name: Evaluation with Nixpkgs master
+        if: always()
+        run: |
+          nix eval --raw "$FLAKE#darwinConfigurations.lines.system.drvPath" \
+            --override-input nixpkgs github:NixOS/nixpkgs/master 2>&1 | tee out/master.log
+      - name: Switch with lines = 3
+        run: |
+          bash -x darwin/test.sh switch lines
+          bash -x darwin/test.sh agent lines 'lines = 3'
+      - name: Accessibility access granted
+        run: bash -x darwin/test.sh grant lines 'mouse scrolling on both axes, and scrolling 3 lines per wheel step'
+      - name: Mouse reversed, 3 lines per wheel step
+        run: bash -x darwin/test.sh observe lines probe/expected/lines.txt
+      - name: Switch with the trackpad reversed
+        run: |
+          bash -x darwin/test.sh switch trackpad
+          bash -x darwin/test.sh agent trackpad 'device = "trackpad"' 'lines = 3'
+          bash -x darwin/test.sh tap 'trackpad scrolling on both axes, and scrolling 3 lines per wheel step'
+          bash -x darwin/test.sh observe trackpad probe/expected/trackpad.txt
+      - name: Switch with the module disabled
+        run: |
+          bash -x darwin/test.sh switch disabled
+          bash -x darwin/test.sh gone
+          bash -x darwin/test.sh observe disabled probe/expected/none.txt
+          defaults read -g com.apple.swipescrolldirection | tee out/disabled-natural.txt
+      - name: Daemon log
+        if: always()
+        run: |
+          cp /tmp/scrollreversed.log out/daemon.log || true
+          cat out/daemon.log || true
+          ls -l ~/Library/LaunchAgents | tee out/launch-agents.txt
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: switch
+          path: out
