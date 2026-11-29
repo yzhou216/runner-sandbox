@@ -162,6 +162,7 @@ fn names(file: &Path, watched: &[PathBuf]) -> Vec<PathBuf> {
 /// it does, changes nothing.  A watch that failed may have missed a change,
 /// so it counts as touching the file.
 fn touches(result: &DebounceEventResult, names: &[PathBuf]) -> bool {
+    eprintln!("DIAG touches {result:?} names {names:?}");
     match result {
         Ok(events) => events
             .iter()
@@ -213,6 +214,7 @@ fn rewatch(
         .collect::<Vec<_>>();
     let target = link_directory(file)
         .filter(|target| watcher.watch(target, RecursiveMode::NonRecursive).is_ok());
+    eprintln!("DIAG dir {directory:?} above {above:?}");
     Ok(directory
         .iter()
         .map(PathBuf::as_path)
