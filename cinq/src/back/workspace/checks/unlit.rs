@@ -47,7 +47,7 @@ impl Workspace {
     pub fn unlit(&self, cue: &Cue) -> Option<Unlit> {
         match cue.kind {
             Kind::Light if cue.lights.is_empty() => Some(Unlit::Empty),
-            Kind::Light => unpatched(cue, &self.patched()),
+            Kind::Light => unpatched(cue, &self.patched_ids()),
             _ => None,
         }
     }
@@ -56,7 +56,7 @@ impl Workspace {
     /// patch lacks, each with what is wrong
     pub fn unlit_cues(&self) -> impl Iterator<Item = (&Cue, Unlit)> {
         // One set for the whole show, so that each cue costs its own levels only
-        let patched = self.patched();
+        let patched = self.patched_ids();
         self.cues().filter_map(move |cue| match cue.kind {
             Kind::Light if cue.lights.is_empty() => Some((cue, Unlit::Empty)),
             Kind::Light => unpatched(cue, &patched).map(|unlit| (cue, unlit)),
@@ -64,7 +64,7 @@ impl Workspace {
         })
     }
 
-    fn patched(&self) -> HashSet<InstrumentId> {
+    fn patched_ids(&self) -> HashSet<InstrumentId> {
         self.patch.iter().map(|instrument| instrument.id).collect()
     }
 }

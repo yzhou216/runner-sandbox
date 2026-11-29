@@ -5,7 +5,7 @@
 //! Tests of the patch, its undo, and the addresses and levels of its fields
 
 use super::*;
-use crate::back::{PatchEdit, parse_address, parse_percent};
+use crate::back::{PatchEdit, Unlit, parse_address, parse_percent};
 
 fn names(workspace: &Workspace) -> Vec<&str> {
     workspace
@@ -148,7 +148,7 @@ fn the_unlit_check_of_one_cue_agrees_with_that_of_the_whole_show_on_a_large_patc
     let instrument = |id: u32| Instrument {
         id: InstrumentId(id),
         name: id.to_string(),
-        universe: 1 + id / 512,
+        universe: 1 + (id / 512) as u16,
         address: 1 + (id % 512) as u16,
     };
     let cues: Vec<Cue> = (1..=60)
