@@ -41,10 +41,10 @@ index 59229a9..daf854f 100644
        - name: Check the flake
          run: nix flake check --impure --all-systems --keep-going
 diff --git a/flake.nix b/flake.nix
-index 956aed9..b04163b 100644
+index 956aed9..a7375d2 100644
 --- a/flake.nix
 +++ b/flake.nix
-@@ -163,18 +163,23 @@
+@@ -163,18 +163,32 @@
        packages.x86_64-linux.openwrt =
          let
            pkgs = nixpkgs.legacyPackages.x86_64-linux;
@@ -63,11 +63,20 @@ index 956aed9..b04163b 100644
 +            pinned hash of an index as `hash`, and that of a package or
 +            of the Image Builder archive as `sha256`.  The packages take
 +            their hashes from the indexes as fetched, and the archive of
-+            a release does not change, so both keep theirs.
++            a release does not change, so both keep theirs.  The library
++            reads the name of what fetchurl returns, so an index comes
++            with its name.
            */
 -          profiles = openwrt-imagebuilder.lib.profiles { inherit pkgs; };
 +          fetchurl =
-+            args: if args ? hash then builtins.fetchurl { inherit (args) url name; } else pkgs.fetchurl args;
++            args:
++            if args ? hash then
++              {
++                inherit (args) name;
++                outPath = builtins.fetchurl { inherit (args) url name; };
++              }
++            else
++              pkgs.fetchurl args;
          in
          openwrt-imagebuilder.lib.build (
 -          import ./machines/openwrt/fritzbox-7412.nix { inherit pkgs profiles; }
