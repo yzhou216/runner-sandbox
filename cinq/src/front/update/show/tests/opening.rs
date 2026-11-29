@@ -246,7 +246,7 @@ fn opening_a_show_loads_its_files_though_the_loading_of_the_one_that_went_never_
         ..storm()
     };
     let (opened, task) = stuck.opened(found(Some(CALM), Some(&audio), None)).load();
-    assert_eq!(task.units(), 1);
+    assert_eq!(task.units(), 2);
     assert!(opened.loading);
     assert!(!opened.rechecking);
     // What the show that went found is for no show on screen

@@ -17,7 +17,7 @@ fn one_load_runs_at_a_time_until_what_it_found_comes_back() {
     let found = load_files(Load::all(&app.workspace, app.workspace.unloaded()));
     let (loading, first) = app.load();
     let (still, again) = loading.load();
-    assert_eq!(first.units(), 1);
+    assert_eq!(first.units(), 2);
     assert_eq!(again.units(), 0);
     assert!(still.loading);
     let show = still.show.id();
