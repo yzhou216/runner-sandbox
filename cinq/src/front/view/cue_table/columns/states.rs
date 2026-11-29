@@ -12,7 +12,6 @@ use itertools::Itertools;
 
 pub(in crate::front::view::cue_table) use look::Look;
 
-use super::Column;
 use crate::{
     back::{Cue, Groups, Kind, Problem, Unlit, Workspace},
     front::view::{format, theme},
@@ -40,7 +39,11 @@ pub(in crate::front::view::cue_table) fn lines(
         || workspace.problem(cue),
         |groups| workspace.problem_in(groups, cue),
     );
-    let state = state_of(workspace, cue, own, look.hidden, look.selected);
+    let unlit = look.patched.map_or_else(
+        || workspace.unlit(cue),
+        |patched| workspace.unlit_with(cue, patched),
+    );
+    let state = state_of(workspace, cue, own, look.hidden, look.selected, unlit);
     let sendable = own.is_none();
     let warning = |told: &str| (told.to_owned(), text::warning as fn(&Theme) -> _);
     let failed = (sendable && workspace.sends_to_failing(cue, look.failing))
@@ -66,13 +69,15 @@ pub(in crate::front::view::cue_table) fn lines(
 /// selected row.  A collapsed group reads the `hidden` problem of a cue that
 /// it hides as that cue would, so that GO does not fire a broken cue out of
 /// sight, but gives way to the state of the group while it runs.  The problem
-/// of the cue itself is `own`, which the row has worked out.
+/// of the cue itself is `own`, which the row has worked out, and the check of
+/// its light levels is `unlit`.
 pub(in crate::front::view::cue_table) fn state_of(
     workspace: &Workspace,
     cue: &Cue,
     own: Option<Problem>,
     hidden: Option<Problem>,
     selected: bool,
+    unlit: Option<Unlit>,
 ) -> Line {
     let problem = |problem: Problem| -> Line {
         let words = match problem {
@@ -102,7 +107,7 @@ pub(in crate::front::view::cue_table) fn state_of(
         (None, None) => match hidden {
             Some(hidden) => problem(hidden),
             None if workspace.sends_nowhere(cue) => ("NO OUTPUT".to_owned(), text::warning),
-            None => match workspace.unlit(cue) {
+            None => match unlit {
                 Some(Unlit::Empty) => ("NO LEVELS".to_owned(), text::warning),
                 Some(Unlit::Unpatched(_)) => ("UNPATCHED".to_owned(), text::warning),
                 None => (String::new(), text::default),
@@ -120,7 +125,14 @@ pub(in crate::front::view::cue_table) fn state(
     hidden: Option<Problem>,
     selected: bool,
 ) -> Line {
-    state_of(workspace, cue, workspace.problem(cue), hidden, selected)
+    state_of(
+        workspace,
+        cue,
+        workspace.problem(cue),
+        hidden,
+        selected,
+        workspace.unlit(cue),
+    )
 }
 
 /// Returns the lines that the cue list shows for `cue`: [`lines`] and, below
@@ -154,10 +166,13 @@ fn hidden_warnings(workspace: &Workspace, groups: &Groups, cue: &Cue, look: Look
         "NO LEVELS",
         "UNPATCHED",
     ];
-    let member_look = Look::default()
-        .with_failing(look.failing)
-        .with_unreached(look.unreached)
-        .with_groups(groups);
+    let member_look = Look {
+        patched: look.patched,
+        ..Look::default()
+    }
+    .with_failing(look.failing)
+    .with_unreached(look.unreached)
+    .with_groups(groups);
     hidden(groups, cue)
         .iter()
         .filter(|member| {
@@ -226,5 +241,5 @@ pub(in crate::front::view::cue_table) fn counted(
     cue: &Cue,
 ) -> Option<String> {
     (cue.kind == Kind::Group && cue.collapsed)
-        .then(|| format!(" ({})", Column::Target.text(workspace, groups, cue)))
+        .then(|| format!(" ({})", format::target(workspace, groups, cue)))
 }

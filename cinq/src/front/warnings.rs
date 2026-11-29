@@ -15,17 +15,17 @@ pub(super) fn warnings(app: &App) -> usize {
         + app.config.problems.len()
 }
 
-/// Counts the warnings of the cues in one pass over them, since each of the
-/// three checks would otherwise scan every cue, and a cue with two of these
-/// warnings counts twice
+/// Counts the warnings of the cues, where a cue with two of them counts
+/// twice.  The problems come from lookups made once and the light cues meet
+/// one set of the patch, since asking about each cue alone would look
+/// through every cue or the whole patch for it.
 fn cue_warnings(app: &App) -> usize {
     let workspace = &app.workspace;
-    workspace
-        .cues()
-        .map(|cue| {
-            usize::from(workspace.problem(cue).is_some())
-                + usize::from(workspace.sends_nowhere(cue))
-                + usize::from(workspace.unlit(cue).is_some())
-        })
-        .sum()
+    let patched = workspace.patched_ids();
+    workspace.problems().count()
+        + workspace.stranded().count()
+        + workspace
+            .cues()
+            .filter(|cue| workspace.unlit_with(cue, &patched).is_some())
+            .count()
 }

@@ -92,8 +92,13 @@ fn shown(app: &App, layout: &Layout) -> Vec<Fitted> {
     });
     Column::VARIANTS
         .iter()
-        .filter(|column| column.shown(&app.workspace, groups))
-        .map(|&column| (column, column.width(&app.workspace, groups)))
+        .filter(|column| column.shown(&app.workspace, groups, layout.patched()))
+        .map(|&column| {
+            (
+                column,
+                column.width(&app.workspace, groups, layout.patched()),
+            )
+        })
         .map(|(column, width)| match column {
             Column::State if failed => (
                 column,
@@ -148,7 +153,7 @@ fn remaining(all: &[Fitted], gone: &[Step]) -> Vec<Fitted> {
 /// widest of its texts or [`TARGET_GROWN`] columns of the font
 fn grown(app: &App, layout: &Layout, columns: Vec<Fitted>, spare: f32) -> Vec<Fitted> {
     let most = Column::Target
-        .widest(&app.workspace, &layout.groups)
+        .widest(&app.workspace, &layout.groups, layout.patched())
         .min(TARGET_GROWN) as f32
         * char_width();
     columns

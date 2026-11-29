@@ -154,11 +154,12 @@ impl App {
         match self.rows() {
             Rows::Cues(_) => {
                 let groups = self.current().groups();
+                let patched = self.workspace.patched_ids();
                 groups
                     .list()
                     .cues
                     .iter()
-                    .map(|cue| view::cue_texts(&self.workspace, &groups, cue))
+                    .map(|cue| view::cue_texts(&self.workspace, &groups, &patched, cue))
                     .collect()
             }
             Rows::Outputs => self
