@@ -120,6 +120,25 @@ fn keymap_that_starts_from_itself_lies_where_the_loop_closes() {
 }
 
 #[test]
+fn thousands_of_chained_keymaps_with_problems_read_without_copying_them_again() {
+    let count = 20_000;
+    let keymaps: String = (0..count)
+        .map(|index| {
+            let from = if index + 1 < count {
+                format!("k{}", index + 1)
+            } else {
+                "vi".to_owned()
+            };
+            format!("[keymaps.k{index}]\nfrom = \"{from}\"\nnonesuch = [\"F5\"]\n")
+        })
+        .collect();
+    let start = std::time::Instant::now();
+    let config = read(&format!("keymap = \"k0\"\n{keymaps}"));
+    assert_eq!(config.problems.len(), count);
+    assert!(start.elapsed() < std::time::Duration::from_secs(5));
+}
+
+#[test]
 fn sidebar_lists_each_problem_after_the_line_it_lies_on() {
     let warnings = |text: &str| read(text).warnings().collect::<Vec<_>>();
     assert_eq!(
