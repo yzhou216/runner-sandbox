@@ -5,7 +5,7 @@
 //! State that the interface keeps of its own, apart from the show, and what
 //! it reads of the selection and the cue list
 
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
 use iced::window;
 
@@ -17,10 +17,12 @@ use super::{
 };
 use crate::back::{CueId, CueList, Kind, OutputId, Workspace};
 
+mod devices;
 mod keyboard;
 mod notices;
 mod problems;
 
+pub(super) use devices::Devices;
 pub(super) use keyboard::{Held, Keyboard};
 pub(super) use notices::Notices;
 pub(super) use problems::Problems;
@@ -41,14 +43,8 @@ pub(super) struct App {
     /// Way to read the unsaved changes kept for shows, if the platform has
     /// a directory to keep them in
     pub(super) reader: Option<Reader>,
-    /// Interval at which to look for news of the network output, and of the
-    /// audio devices, while either has any
-    pub(super) network_checks: Option<Duration>,
-    /// ID and name of each audio device, as they were listed last
-    pub(super) audio_devices: Vec<(String, String)>,
-    /// Number of the latest asking for the audio devices, whose answer alone
-    /// applies, since the answers come in any order
-    pub(super) device_serial: u64,
+    /// Audio devices, and the interval of the checks for news of them
+    pub(super) devices: Devices,
     /// Rows that a half page moves in the cue list, once a count has set them
     pub(super) scroll: Option<usize>,
     /// What the latest measures of the cue list and the help page found
@@ -87,6 +83,9 @@ pub(super) struct App {
     pub(super) loading: bool,
     /// Whether the files that could not be played are being read again
     pub(super) rechecking: bool,
+    /// Whether a file chooser for a cue is open, so that the key repeats of a
+    /// held Enter ask for no second one
+    pub(super) choosing: bool,
 }
 
 impl App {
