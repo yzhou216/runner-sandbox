@@ -145,15 +145,23 @@ jobs:
             #   with a checksum other than the one that the cask and
             #   documentfoundation.org give, in two runs of three (runs
             #   46212940063 and 46214431246, iris).
+            # The casks are in modules/darwin/homebrew.nix, or in
+            # systems/darwin/default.nix before the layout of modules/
+            casks=candidate/modules/darwin/homebrew.nix
+            [ -f "$casks" ] || casks=candidate/systems/darwin/default.nix
             perl -ni -e 'print unless /^\s*(caskArgs\.no_quarantine = true;|"discretescroll"|"libreoffice")$/' \
-              candidate/systems/darwin/default.nix
+              "$casks"
             git -C candidate -c user.name=test -c user.email=test@example.invalid \
               commit -q -a -m "test-only: let brew bundle pass"
           fi
           git -C candidate log --oneline -4
           # The test-only overrides
           git -C candidate log -p --format='--- %h %s' "$candidate..HEAD"
-          cat "candidate/machines/darwin/$SYSTEM.nix"
+          # The machine is in machines/<name>, or in machines/darwin before
+          # the layout of machines/<name>
+          machine=candidate/machines/$SYSTEM/default.nix
+          [ -f "$machine" ] || machine=candidate/machines/darwin/$SYSTEM.nix
+          cat "$machine"
           sudo mkdir -p "/Users/$SYSTEM/.config"
           sudo cp -R candidate "/Users/$SYSTEM/.config/flake"
           sudo chown -R "$SYSTEM:staff" "/Users/$SYSTEM/.config"
