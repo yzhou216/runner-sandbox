@@ -38,7 +38,7 @@ let count = 0;
 addEventListener('wheel', event => {
   const n = ++count, x = scrollX, y = scrollY;
   webkit.messageHandlers.log.postMessage(`wheel ${n} deltaY=${event.deltaY} deltaX=${event.deltaX} deltaMode=${event.deltaMode}`);
-  setTimeout(() => webkit.messageHandlers.log.postMessage(`scrolled ${n} by y=${scrollY - y} x=${scrollX - x}`), 400);
+  [400, 1500].forEach(delay => setTimeout(() => webkit.messageHandlers.log.postMessage(`scrolled ${n} after ${delay} ms by y=${scrollY - y} x=${scrollX - x}`), delay));
 }, {passive: true});
 </script>
 </body>
@@ -79,6 +79,7 @@ func screenshot() {
 
 // Posts from another thread, so that the main thread keeps delivering events
 DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+    window.makeFirstResponder(web)
     let targets = [("AppKit", center(of: logger)), ("WebKit", center(of: web))]
     DispatchQueue.global().async {
         for (label, location) in targets {

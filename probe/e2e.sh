@@ -57,24 +57,27 @@ apps)
 chrome)
   chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
   [[ -x $chrome ]] || { echo "FAIL: no Google Chrome"; exit 1; }
-  python3 -m http.server 8765 --bind 127.0.0.1 --directory probe 2>"out/$name-server.log" &
-  server=$!
+  # A page from a local server raised the Local Network prompt for Python,
+  # so the page is a file and reports through the console
   "$chrome" --user-data-dir="$(mktemp -d)" --no-first-run --no-default-browser-check \
-    --use-mock-keychain --password-store=basic --window-position=0,0 --window-size=800,600 \
-    --app=http://127.0.0.1:8765/page.html >"out/$name-chrome-stderr.log" 2>&1 &
+    --use-mock-keychain --password-store=basic --enable-logging=stderr --v=1 \
+    --window-position=0,0 --window-size=800,600 \
+    --app="file://$PWD/probe/page.html" >"out/$name-chrome-stderr.log" 2>&1 &
   browser=$!
   for _ in $(seq 30); do
-    grep -q 'GET /log?loaded' "out/$name-server.log" && break
+    grep -q 'probe: loaded' "out/$name-chrome-stderr.log" && break
     sleep 1
   done
   sleep 2
   build/observe/observe post 400 350
-  sleep 2
+  sleep 3
   screencapture -x "out/$name-chrome.png"
-  kill "$browser" "$server"
-  sed -n 's|.*"GET /log?\([^ ]*\) HTTP.*|\1|p' "out/$name-server.log" |
-    python3 -c 'import sys, urllib.parse; [print(urllib.parse.unquote(line.strip())) for line in sys.stdin]' |
-    tee "out/$name-chrome.txt"
+  # Window title, which the page also writes to, as evidence besides the console
+  osascript -e 'tell application "System Events" to get name of every window of process "Google Chrome"' \
+    >"out/$name-chrome-title.txt" 2>&1 || true
+  kill "$browser"
+  wait "$browser" || true
+  sed -n 's|.*"probe: \(.*\)", source:.*|\1|p' "out/$name-chrome-stderr.log" | tee "out/$name-chrome.txt"
   grep -q '^wheel' "out/$name-chrome.txt"
   ;;
 esac

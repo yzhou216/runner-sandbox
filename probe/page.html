@@ -7,12 +7,18 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 <title>wheel</title>
 <body style="margin: 0; width: 100000px; height: 100000px; background: linear-gradient(white, gray)">
 <script>
+// Chrome logs the console to standard error, and the title keeps it too
 let count = 0;
-const log = text => fetch('/log?' + encodeURIComponent(text));
+const lines = [];
+const log = text => {
+  console.log(`probe: ${text}`);
+  lines.push(text);
+  document.title = lines.join(' | ');
+};
 addEventListener('wheel', event => {
   const n = ++count, x = scrollX, y = scrollY;
   log(`wheel ${n} deltaY=${event.deltaY} deltaX=${event.deltaX} deltaMode=${event.deltaMode}`);
-  setTimeout(() => log(`scrolled ${n} by y=${scrollY - y} x=${scrollX - x}`), 400);
+  [400, 1500].forEach(delay => setTimeout(() => log(`scrolled ${n} after ${delay} ms by y=${scrollY - y} x=${scrollX - x}`), delay));
 }, {passive: true});
 log('loaded');
 </script>

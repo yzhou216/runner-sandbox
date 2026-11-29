@@ -22,6 +22,8 @@ let steps = [
     Step(tag: 3, name: "fast spin", units: .line, wheels: (5, -2), fixed: (4.6, -1.3), point: (46, -13), phase: 0),
     Step(tag: 4, name: "trackpad", units: .pixel, wheels: (7, -25), fixed: nil, point: nil, phase: 1),
     Step(tag: 5, name: "tilt", units: .line, wheels: (0, 2), fixed: nil, point: nil, phase: 0),
+    // Continuous but without a phase, as a mouse that scrolls in pixels
+    Step(tag: 6, name: "pixels", units: .pixel, wheels: (30, 0), fixed: nil, point: nil, phase: 0),
 ]
 
 let source = CGEventSource(stateID: .hidSystemState)
