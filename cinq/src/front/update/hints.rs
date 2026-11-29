@@ -29,7 +29,8 @@ use crate::{
     front::{
         Message,
         keymap::Press,
-        view::{self, Act, Site, hint},
+        message::{Act, Site},
+        view::{self, hint},
     },
 };
 use labels::labels;
