@@ -12,7 +12,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use iced::futures::channel::mpsc::{self, UnboundedReceiver};
+use iced::futures::channel::mpsc::{self, TryRecvError, UnboundedReceiver};
 use tempfile::TempDir;
 
 use super::{findings, playing};
@@ -28,9 +28,11 @@ use crate::back::{
 fn next(receiver: &mut UnboundedReceiver<Vec<Command>>) -> Option<Vec<Command>> {
     let deadline = Instant::now() + Duration::from_secs(60);
     loop {
-        match receiver.try_next() {
-            Ok(found) => return found,
-            Err(_) if Instant::now() < deadline => thread::sleep(Duration::from_millis(10)),
+        match receiver.try_recv() {
+            Ok(found) => return Some(found),
+            Err(TryRecvError::Empty) if Instant::now() < deadline => {
+                thread::sleep(Duration::from_millis(10));
+            }
             Err(_) => return None,
         }
     }
@@ -42,7 +44,10 @@ fn file_that_never_reads_holds_back_only_its_own_cue() {
     let hung = directory.path().join("hung.wav");
     // Opening a pipe that nothing writes to waits for good
     let made = Process::new("mkfifo").arg(&hung).status();
-    assert!(made.is_ok_and(|status| status.success()), "{made:?}");
+    assert!(
+        made.as_ref().is_ok_and(|status| status.success()),
+        "{made:?}"
+    );
     fs::write(directory.path().join("good.wav"), silence(1.0)).expect("the file can be written");
     let workspace = fresh(vec![
         playing(1, Kind::Audio, "hung.wav"),
@@ -59,5 +64,5 @@ fn file_that_never_reads_holds_back_only_its_own_cue() {
         "{found:?}"
     );
     // The file that hangs has told nothing, and the load is not over
-    assert!(receiver.try_next().is_err());
+    assert!(matches!(receiver.try_recv(), Err(TryRecvError::Empty)));
 }

@@ -100,7 +100,7 @@ pub fn load_each(loads: Vec<Load>, sender: UnboundedSender<Vec<Command>>) {
 pub fn load_files(loads: Vec<Load>) -> Vec<Command> {
     let (sender, mut receiver) = mpsc::unbounded();
     load_each(loads, sender);
-    iter::from_fn(|| receiver.try_next().ok().flatten())
+    iter::from_fn(|| receiver.try_recv().ok())
         .flatten()
         .sorted_by_key(|command| match command {
             Command::Loaded { cue, .. } => cue.0,
