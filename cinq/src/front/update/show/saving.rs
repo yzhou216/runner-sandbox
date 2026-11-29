@@ -11,8 +11,9 @@ use std::{
 
 use iced::Task;
 
-use super::{EXTENSION, Saved, Show, chooser, file::write, named, with_extension};
+use super::{EXTENSION, Saved, Show, chooser, named, with_extension};
 use crate::{
+    atomic::write,
     front::{App, Message, Problems, update::on_own_thread},
     warn,
 };
@@ -49,12 +50,16 @@ impl App {
     /// `file`
     pub(in crate::front::update) fn save_to(&self, file: PathBuf) -> Task<Message> {
         let show = self.show.id;
-        let text = self.workspace.show(file.parent());
+        let draft = self.workspace.draft();
+        let revision = self.workspace.revision();
+        // Writing out the text of a large show takes time, which the thread
+        // takes rather than the interface
         on_own_thread(move || Saved {
-            result: write(&file, &text, true).map_err(|error| refused(&file, &error)),
+            result: write(&file, &draft.show(file.parent()), true)
+                .map_err(|error| refused(&file, &error)),
             show,
             file,
-            text,
+            revision,
         })
         .map(Message::Saved)
     }
@@ -69,9 +74,8 @@ impl App {
             Ok(()) if saved.show != self.show.id => self,
             Ok(()) => {
                 let show = Show {
-                    text: self.workspace.show(saved.file.parent()),
                     file: Some(saved.file),
-                    saved: saved.text,
+                    saved: saved.revision,
                     version: self.show.version + 1,
                     ..self.show
                 };
