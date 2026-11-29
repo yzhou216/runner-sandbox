@@ -12,7 +12,7 @@ use iced::{Element, Subscription, Task, window};
 
 use super::{Keeper, device, dispatch::passive, focus::held, hints::Above, show};
 use crate::{
-    back::{Audio, Lights, Network, Video},
+    back::{Audio, LightReports, Lights, Network, Video},
     front::{App, Cinq, MAIN_SIZE, Message, Problems, config, view, window_settings},
 };
 
@@ -93,17 +93,18 @@ impl Cinq {
         self.lights.sync(&workspace);
         let (workspace, messages) = workspace.drained();
         self.network.send(messages);
-        let kept = self.keeper.keep(&app.show);
+        let kept = self.keeper.keep(&app.show, &workspace);
         App {
             stage: app.stage.with_pictures(&workspace, pictures).with_due(due),
             // Checks first: once they stop, the problems read after them are
             // final
-            network_checks: self
-                .network
-                .checks()
-                .into_iter()
-                .chain(self.audio.checks())
-                .min(),
+            devices: app.devices.with_checks(
+                self.network
+                    .checks()
+                    .into_iter()
+                    .chain(self.audio.checks())
+                    .min(),
+            ),
             problems: Problems {
                 audio: self.audio.problems(),
                 light: self.lights.problem().map(str::to_owned),
@@ -139,7 +140,9 @@ impl Cinq {
     pub(in crate::front) fn subscription(&self) -> Subscription<Message> {
         Subscription::batch([
             self.app.subscription(),
-            self.light_reports.subscription().map(Message::LightTold),
+            // Stays the same for as long as the output lasts, by the hash of the reports
+            Subscription::run_with(self.light_reports.clone(), LightReports::stream)
+                .map(Message::LightTold),
         ])
     }
 }

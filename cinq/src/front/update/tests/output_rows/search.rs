@@ -53,7 +53,7 @@ fn accepting_a_search_in_the_outputs_is_a_jump_and_next_and_previous_match_repea
     cue_list_kept(&previous);
     // Accepted search and the steps are jumps for going back
     let back = after(previous, [Message::Back(1)]);
-    assert!(back.outputs_shown);
+    assert!(back.navigation.outputs_shown());
     assert_eq!(at(&back), 4);
 }
 
@@ -97,5 +97,5 @@ fn showing_the_cue_list_again_closes_the_search_line_of_the_outputs() {
         searching("sub").into_iter().chain([Message::SwitchList(0)]),
     );
     assert!(app.search.is_none());
-    assert!(!app.outputs_shown);
+    assert!(!app.navigation.outputs_shown());
 }

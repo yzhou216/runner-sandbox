@@ -4,6 +4,8 @@
 
 //! Tests of the State column for a cue that plays, waits, or fails to load
 
+use std::collections::HashSet;
+
 use iced::widget::text;
 
 use super::{
@@ -11,8 +13,8 @@ use super::{
     show, told, yellow,
 };
 use crate::{
-    back::{Command, Cue, CueId, InstrumentId, Kind, OutputId, Sends, Workspace, fresh},
-    front::view::theme,
+    back::{Command, Cue, CueId, InstrumentId, Kind, OutputId, PatchEdit, Sends, Workspace, fresh},
+    front::view::{cue_table::layout::Layout, theme},
 };
 
 fn shown(workspace: &Workspace) -> (String, bool) {
@@ -88,4 +90,61 @@ fn a_standby_cue_that_runs_keeps_next_above_its_state() {
     let lines = standby_lines(&running);
     assert_eq!((lines.len(), lines[0].as_str()), (2, "NEXT"));
     assert!(lines[1].ends_with("left"), "{lines:?}");
+}
+
+#[test]
+fn a_view_checks_its_light_cues_against_the_patch_as_the_show_does() {
+    let light = |id: u32, levels: &[(u32, f32)]| {
+        let lights = levels
+            .iter()
+            .map(|&(instrument, level)| (InstrumentId(instrument), level))
+            .collect();
+        Cue::new(CueId(id), id.to_string(), Kind::Light, "Light")
+            .lights(lights)
+            .build()
+    };
+    let cues = vec![
+        light(1, &[(1, 50.0)]),
+        light(2, &[]),
+        light(3, &[(3, 50.0), (4, 50.0)]),
+        light(4, &[(2, 10.0), (7, 20.0)]),
+        light(5, &[(5, 1.0)]),
+    ];
+    // Removing instruments leaves gaps in the ids of the patch, as a show does
+    let added = (0..7).fold(fresh(cues), |workspace, _| {
+        workspace.apply(Command::Patch(PatchEdit::Add))
+    });
+    let workspace = [2, 4, 5, 6].into_iter().fold(added, |workspace, id| {
+        workspace.apply(Command::Patch(PatchEdit::Remove(InstrumentId(id))))
+    });
+    let list = &workspace.lists()[0];
+    let layout = Layout::of(&workspace, list);
+    assert_eq!(
+        layout.patched(),
+        &HashSet::from([InstrumentId(1), InstrumentId(3), InstrumentId(7)])
+    );
+    let in_view: Vec<String> = list
+        .cues
+        .iter()
+        .map(|cue| {
+            let look = Look::default().with_patched(layout.patched());
+            told(lines(&workspace, cue, look)).join(" ")
+        })
+        .collect();
+    let in_show: Vec<String> = list
+        .cues
+        .iter()
+        .map(|cue| told(lines(&workspace, cue, Look::default())).join(" "))
+        .collect();
+    assert_eq!(in_view, in_show);
+    assert_eq!(
+        in_view,
+        ["", "NO LEVELS", "UNPATCHED", "UNPATCHED", "UNPATCHED"]
+    );
+    list.cues.iter().for_each(|cue| {
+        assert_eq!(
+            workspace.unlit(cue),
+            workspace.unlit_with(cue, layout.patched())
+        );
+    });
 }

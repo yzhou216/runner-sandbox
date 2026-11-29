@@ -171,7 +171,7 @@ impl App {
         let told = self.paste_notice(&cues, &lost, elsewhere);
         let first = self.workspace.next_cue_id();
         let paste = Command::Paste {
-            list: self.list,
+            list: self.navigation.list(),
             cues,
             at: self.selected_here().map_or(Place::End, place),
         };
