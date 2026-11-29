@@ -10,8 +10,9 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
-- The help page now says that the hint key also labels the tabs of the inspector,
-  the lists of the sidebar, and the marks of groups, as cinq(5) lists.
+- The help page now says that the hint key also labels the tabs of the
+  inspector, the lists of the sidebar, and the marks of groups, as cinq(5)
+  lists.
 
 ## v0.1.8
 
