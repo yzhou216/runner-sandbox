@@ -17,8 +17,8 @@ use itertools::{Either, Itertools};
 
 use super::{
     Show,
-    file::{kept_file, remove, write},
-    named, read,
+    file::{kept_file, read_kept, remove, write},
+    named,
 };
 
 /// Longest that closing the window waits for the thread of the keeper
@@ -189,7 +189,7 @@ impl Reader {
         let kept = kept_file(&self.unsaved_directory, file);
         let (reply, answer) = mpsc::channel();
         let _ = self.jobs.send(Job::After(Box::new(move || {
-            let _ = reply.send(read(&kept));
+            let _ = reply.send(read_kept(&kept));
         })));
         answer
     }

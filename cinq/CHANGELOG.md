@@ -10,6 +10,12 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
+- A kept file of unsaved changes that cannot be read, as one that a damaged
+  disk leaves is, is renamed to `.unreadable` after its name, or to
+  `.unreadable.2`, `.unreadable.3`, and so on, and the sidebar says where it
+  went.  Before, the next change kept replaced the file and the changes in it
+  were lost.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
