@@ -48,8 +48,8 @@ use super::{
 };
 pub(super) use widget::{Act, Site, hint};
 use widget::{
-    button, check, check_and_leave, dropdown, dropdown_width, hide, hinted, keep_keys, line_keys,
-    marked_row, radio, reached,
+    button, check, check_and_leave, dropdown, dropdown_width, hide, hinted, keep_keys,
+    lazy_dropdown, line_keys, marked_row, radio, reached,
 };
 
 pub const NO_MATCH: &str = "No cue matches";

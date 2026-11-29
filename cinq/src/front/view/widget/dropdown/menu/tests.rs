@@ -6,6 +6,7 @@
 //! its highlight, and of what keys and clicks leave to the widgets under it
 
 mod announcing;
+mod lazy;
 mod mouse;
 mod narrow;
 mod pages;
@@ -21,7 +22,10 @@ use crate::front::{
     Message,
     keymap::{Keymap, Press, desk},
     stepping::step,
-    view::widget::{dropdown::dropdown, wrap::Intercept},
+    view::widget::{
+        dropdown::{dropdown, lazy_dropdown},
+        wrap::Intercept,
+    },
 };
 
 /// Options of the menus in the tests, each picked as the step it makes

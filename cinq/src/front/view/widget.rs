@@ -27,7 +27,7 @@ use crate::front::keymap::KeyPress;
 pub use button::{Button, button};
 pub use check::{check, check_and_leave};
 pub(super) use dropdown::{ELLIPSIS, shortened, shortened_start};
-pub use dropdown::{dropdown, width as dropdown_width};
+pub use dropdown::{dropdown, lazy_dropdown, width as dropdown_width};
 pub use hide::hide;
 pub use hint::{Act, Site, Target, hinted, reached, window};
 pub use keep_keys::keep_keys;

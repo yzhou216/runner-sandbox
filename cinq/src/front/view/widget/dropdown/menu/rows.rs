@@ -29,7 +29,7 @@ use crate::front::{
 pub(super) fn rows(choice: Choice<'_>, columns: usize) -> Element<'_, Message> {
     let highlight = choice.highlighted();
     let rows = choice.dropdown.names.iter().enumerate().map(|(row, name)| {
-        container(text(shortened(name, columns)).wrapping(text::Wrapping::None))
+        container(text(shortened(&name, columns)).wrapping(text::Wrapping::None))
             .style(move |theme| {
                 let style = container::Style::default();
                 if highlight == Some(row) {

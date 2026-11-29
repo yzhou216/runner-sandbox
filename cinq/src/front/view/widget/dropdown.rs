@@ -35,11 +35,16 @@
 //! [`Action::CloseMenu`]: crate::front::keymap::Action::CloseMenu
 
 mod menu;
+mod names;
 mod shorten;
 mod state;
 mod widget;
 
+use std::rc::Rc;
+
 use iced::{Color, Element, Padding, widget::button};
+
+use names::Names;
 
 use crate::front::{
     Message,
@@ -53,7 +58,7 @@ pub(in crate::front::view) use shorten::{ELLIPSIS, shortened, shortened_start};
 const PADDING: Padding = button::DEFAULT_PADDING;
 
 pub struct Dropdown<'a> {
-    names: Vec<String>,
+    names: Names<'a>,
     /// Index of the selected option
     chosen: Option<usize>,
     /// Makes the message of the option at an index, if there is one
@@ -82,11 +87,41 @@ pub fn dropdown<'a, T: ToString + PartialEq + Clone + 'a>(
 ) -> Dropdown<'a> {
     let options = options.into();
     Dropdown {
-        names: options.iter().map(T::to_string).collect(),
+        names: Names::Listed(options.iter().map(T::to_string).collect()),
         chosen: options
             .iter()
             .position(|option| Some(option) == selected.as_ref()),
         pick: Box::new(move |row| options.get(row).cloned().map(&on_select)),
+        on_open: None,
+        on_highlight: None,
+        lit: false,
+        placeholder: None,
+        placeholder_color: None,
+        keymap,
+    }
+}
+
+/// Returns a list as [`dropdown`] does, whose names `name` makes only when
+/// the chosen one is drawn or the menu opens, with `widest` the columns of
+/// the widest name, which the caller tells without making them
+pub fn lazy_dropdown<'a, T: PartialEq + 'a>(
+    options: impl Into<Vec<T>>,
+    selected: Option<&T>,
+    on_select: impl Fn(&T) -> Message + 'a,
+    name: impl Fn(&T) -> String + 'a,
+    widest: usize,
+    keymap: &'a Keymap,
+) -> Dropdown<'a> {
+    let options = Rc::new(options.into());
+    let shown = Rc::clone(&options);
+    Dropdown {
+        names: Names::Made {
+            len: options.len(),
+            widest,
+            make: Box::new(move |row| name(&shown[row])),
+        },
+        chosen: options.iter().position(|option| Some(option) == selected),
+        pick: Box::new(move |row| options.get(row).map(&on_select)),
         on_open: None,
         on_highlight: None,
         lit: false,
@@ -135,12 +170,8 @@ impl<'a> Dropdown<'a> {
     /// Returns the width of the longest name, the placeholder among them,
     /// by the columns of the font, which is monospace
     fn widest(&self) -> f32 {
-        let texts = self
-            .names
-            .iter()
-            .map(String::as_str)
-            .chain(self.placeholder.as_deref());
-        widest(texts) as f32 * char_width()
+        let placeholder = widest(self.placeholder.as_deref());
+        self.names.widest().max(placeholder) as f32 * char_width()
     }
 }
 

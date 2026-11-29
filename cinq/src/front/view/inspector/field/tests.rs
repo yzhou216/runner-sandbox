@@ -6,6 +6,8 @@
 //! cue ignores, and which time it says reads as no time
 
 use super::{Field, unread};
+use unicode_width::UnicodeWidthStr;
+
 use crate::back::{Advance, Cue, CueId, Kind};
 
 fn cue(kind: Kind) -> Cue {
@@ -184,4 +186,27 @@ fn the_then_box_of_a_cue_in_a_group_gives_only_the_reason() {
         super::then_text(&following(), false),
         Advance::Follow.to_string()
     );
+}
+
+#[test]
+fn the_columns_of_a_target_name_count_what_its_text_takes_without_making_it() {
+    let named = |number: &str, name: &str| Cue::new(CueId(1), number, Kind::Memo, name).build();
+    [
+        ("1", "Front light"),
+        ("", "Front light"),
+        ("  ", "Front"),
+        ("2.5", "  Back \t\n wash  "),
+        ("3", ""),
+        ("4", "\u{4e2d}\u{6587} cue"),
+        ("", ""),
+    ]
+    .into_iter()
+    .for_each(|(number, name)| {
+        let cue = named(number, name);
+        assert_eq!(
+            super::target::columns(&cue),
+            cue.to_string().width(),
+            "{number:?} {name:?}"
+        );
+    });
 }

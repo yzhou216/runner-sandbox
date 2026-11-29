@@ -107,8 +107,9 @@ impl Dropdown<'_> {
     /// Chosen name, or the placeholder, shortened to its room, with where
     /// it starts and its color
     fn name(&self, look: &pick_list::Style, bounds: Rectangle) -> (Text<String>, Point, Color) {
-        let (name, color) = match self.chosen {
-            Some(row) => (self.names[row].as_str(), look.text_color),
+        let chosen = self.chosen.and_then(|row| self.names.get(row));
+        let (name, color) = match &chosen {
+            Some(name) => (name.as_ref(), look.text_color),
             None => (
                 self.placeholder.as_deref().unwrap_or_default(),
                 self.placeholder_color.unwrap_or(look.placeholder_color),
