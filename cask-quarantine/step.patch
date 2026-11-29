@@ -1,0 +1,75 @@
+From 19fb8c40e0f15674c92b33e394a8377a04cd0f5b Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 13:26:44 -0800
+Subject: [PATCH] darwin: remove the quarantine of the casks after activation
+
+Homebrew removed --no-quarantine, which homebrew.caskArgs.no_quarantine
+passed to every cask, so the apps of the casks keep the
+com.apple.quarantine attribute and Gatekeeper asks before the first
+launch of each.  After the homebrew activation has run brew bundle,
+remove the attribute from the apps of the casks in homebrew.casks, at
+the paths that brew info gives for them, so that they launch without
+that prompt again.  Apps that Homebrew installs outside homebrew.casks
+keep the attribute.
+
+The trade-off is that these apps skip the notarization check that
+Gatekeeper makes on their first launch, although XProtect still scans
+them.
+---
+ modules/darwin/homebrew.nix | 38 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+
+diff --git a/modules/darwin/homebrew.nix b/modules/darwin/homebrew.nix
+index ec3fa5d..19fd44b 100644
+--- a/modules/darwin/homebrew.nix
++++ b/modules/darwin/homebrew.nix
+@@ -1,3 +1,12 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.homebrew;
++in
+ {
+   environment.systemPath = [ "/opt/homebrew/bin" ];
+ 
+@@ -17,4 +26,33 @@
+     # taps = ["fujiapple852/trippy"];
+     # brews = ["trippy"];
+   };
++
++  /*
++    Homebrew no longer installs casks without the quarantine attribute,
++    so Gatekeeper would ask before the first launch of each app.  After
++    the homebrew activation has run brew bundle, remove the attribute
++    from the apps of the casks above.  brew info, run as the Homebrew
++    user, gives the path of each app as installed, which follows a
++    target that renames the app and the appdir of the install.  Only an
++    app whose bundle still has the attribute is cleared, so that later
++    activations leave the apps alone, and a failure is reported without
++    stopping the activation.
++  */
++  system.activationScripts.postActivation.text = lib.mkIf (cfg.casks != [ ]) ''
++    echo >&2 "removing the quarantine of the Homebrew casks..."
++    if [ -f "${cfg.prefix}/bin/brew" ]; then
++      sudo --user=${lib.escapeShellArg cfg.user} --set-home \
++        "${cfg.prefix}/bin/brew" info --cask --json=v2 \
++        ${lib.escapeShellArgs (map (cask: cask.name) cfg.casks)} |
++        ${lib.getExe pkgs.jq} --raw-output \
++          '.casks[].artifacts[] | select(has("app")) | .target // empty' |
++        while IFS= read -r app; do
++          if xattr -p com.apple.quarantine "$app" >/dev/null 2>&1; then
++            xattr -dr com.apple.quarantine "$app" ||
++              echo >&2 "warning: failed to remove the quarantine of $app"
++          fi
++        done ||
++        echo >&2 "warning: failed to list the apps of the Homebrew casks"
++    fi
++  '';
+ }
+-- 
+2.56.1
+

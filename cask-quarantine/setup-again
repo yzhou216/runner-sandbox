@@ -1,0 +1,37 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs the setup script once more after the setup, as the primary user
+# $SYSTEM runs it from the login shell that the setup gave them, and
+# logs its output to $SHARED/<name>.log:
+#
+#   setup-again <name>
+#
+# It fails unless the script succeeds, every password reached sudo
+# unchanged, and the activation printed the line of the quarantine
+# step without a warning of that step.
+set -uo pipefail
+name=$1
+here=$(cd "$(dirname "$0")" && pwd)
+log=$SHARED/$name.log
+shell=$(dscl . -read "/Users/$SYSTEM" UserShell | awk '{ print $2 }')
+{
+  printf '%s\n' "$TEST_PASSWORD"
+  printf '\n\n\n\n\n\n'
+} |
+  "$here/../darwin-setup/as-user" "$shell" -l -c \
+    "cd && bash <(curl -fL file://$SHARED/darwin_setup.sh) $SYSTEM" 2>&1 |
+  tee "$log"
+status=${PIPESTATUS[1]}
+echo "--- exit status of the setup: $status"
+[ "$status" -eq 0 ] || exit 1
+if grep -q MISMATCH "$SHARED/sudo.log"; then
+  exit 1
+fi
+echo '--- the quarantine step in the activation output'
+grep -F -A 3 'removing the quarantine of the Homebrew casks...' "$log" || exit 1
+if grep -F 'warning: failed to' "$log"; then
+  exit 1
+fi

@@ -1,0 +1,12 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs a command as the primary user $SYSTEM, in an environment as bare
+# as that of a new login on a fresh Mac, from a directory it can read
+cd / || exit
+exec /usr/bin/sudo -u "$SYSTEM" -H /usr/bin/env -i \
+  HOME="/Users/$SYSTEM" USER="$SYSTEM" LOGNAME="$SYSTEM" \
+  TERM=xterm-256color LANG=en_US.UTF-8 TMPDIR=/tmp \
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin "$@"

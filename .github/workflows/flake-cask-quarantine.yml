@@ -1,0 +1,344 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Tests cask-quarantine/step.patch, a commit of gitlab.com/yiyuz/flake on
+# top of its branch refactor/integration (5dfd131, the tree in flake/),
+# which removes the com.apple.quarantine attribute from the apps of the
+# casks in homebrew.casks after the homebrew activation of nix-darwin.
+#
+# The flake is set up on an aarch64 macOS runner with its own
+# scripts/darwin_setup.sh, as the branch flake/2026-11-28-darwin-setup
+# does, whose helpers are in darwin-setup/.  The user's flake is a Git
+# repository with two branches: control, which is 5dfd131, and
+# candidate, which adds the commit; both drop the casks that cannot
+# install on the runner.
+#
+# - lexi: the setup activates control, whose apps must keep the
+#   attribute; the flake then switches to candidate, and the setup runs
+#   again, after which no managed app may have the attribute; and once
+#   more, which must change nothing.
+# - iris: the setup activates candidate, after which no managed app may
+#   have the attribute; then once more, which must change nothing.
+#
+# Both install a cask outside homebrew.casks before the last runs, whose
+# app must keep the attribute.  Steps that work around what only the
+# runner has, and the test-only overrides of the flake, are marked as
+# such.
+name: flake cask quarantine
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  # Test-only password, with blanks, a backslash, and a glob character
+  TEST_PASSWORD: ' a  b\c *'
+  SHARED: /Users/Shared/darwin-setup
+  # Casks that the test keeps in homebrew.casks, and their apps
+  CASKS: scroll-reverser signal steam
+  MANAGED: /Applications/Scroll Reverser.app:/Applications/Signal.app:/Applications/Steam.app
+  # Cask outside homebrew.casks, and its app
+  UNMANAGED_CASK: rectangle
+  UNMANAGED_APP: /Applications/Rectangle.app
+jobs:
+  quarantine:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: lexi
+            flow: upgrade
+          - system: iris
+            flow: fresh
+    name: ${{ matrix.system }} (${{ matrix.flow }})
+    runs-on: macos-latest
+    timeout-minutes: 300
+    env:
+      SYSTEM: ${{ matrix.system }}
+      FLOW: ${{ matrix.flow }}
+    steps:
+      - uses: actions/checkout@main
+
+      - name: Show the runner
+        run: |
+          uname -m
+          test "$(uname -m)" = arm64
+          sw_vers
+          csrutil status
+          # The image may set HOMEBREW_CASK_OPTS, which every brew command
+          # of the test leaves out
+          env | grep '^HOMEBREW_' || echo 'no HOMEBREW_ variables'
+          ls /Applications
+
+      - name: Probe how xattr removes the attribute
+        run: |
+          # Records the exit status of xattr for an attribute that is
+          # absent, a missing path, and a bundle with symbolic links in
+          # which only some files have the attribute
+          set +e -x
+          d=$(mktemp -d)/probe
+          mkdir -p "$d/A.app/Contents/MacOS" "$d/none"
+          touch "$d/A.app/Contents/MacOS/a" "$d/A.app/Contents/b" "$d/none/c"
+          ln -s MacOS/a "$d/A.app/Contents/link"
+          ln -s missing "$d/A.app/Contents/dangling"
+          q='0081;00000000;test;'
+          xattr -w com.apple.quarantine "$q" "$d/A.app"
+          xattr -w com.apple.quarantine "$q" "$d/A.app/Contents/MacOS/a"
+          xattr -d com.apple.quarantine "$d/none/c"; echo "status $?"
+          xattr -dr com.apple.quarantine "$d/none"; echo "status $?"
+          xattr -p com.apple.quarantine "$d/missing.app"; echo "status $?"
+          xattr -dr com.apple.quarantine "$d/A.app"; echo "status $?"
+          xattr -r -p com.apple.quarantine "$d/A.app"; echo "status $?"
+
+      - name: Create the primary user
+        run: |
+          sudo sysadminctl -addUser "$SYSTEM" -fullName "$SYSTEM" \
+            -password "$TEST_PASSWORD" -admin
+          sudo createhomedir -c -u "$SYSTEM"
+          # The runner's sudo needs no password, so neither does the user's
+          printf '%s ALL=(ALL) NOPASSWD: ALL\n' "$SYSTEM" |
+            sudo tee "/etc/sudoers.d/test-$SYSTEM"
+          sudo chmod 440 "/etc/sudoers.d/test-$SYSTEM"
+
+      - name: Move the runner's Homebrew away (runner only)
+        run: |
+          # nix-homebrew refuses to take over an existing /opt/homebrew,
+          # which a fresh Mac does not have
+          sudo mv /opt/homebrew /opt/homebrew.runner
+
+      - name: Restore the /etc/shells of macOS (runner only)
+        run: |
+          # nix-darwin refuses to replace an /etc/shells whose content it
+          # does not know, and the runner's image adds shells to it
+          printf '%s\n' '# List of acceptable shells for chpass(1).' \
+            '# Ftpd will not allow users to connect who are not using' \
+            '# one of these shells.' '' /bin/bash /bin/csh /bin/dash /bin/ksh \
+            /bin/sh /bin/tcsh /bin/zsh | sudo tee /etc/shells >/dev/null
+          test "$(shasum -a 256 /etc/shells | cut -d ' ' -f 1)" = \
+            9d5aa72f807091b481820d12e693093293ba33c73854909ad7b0fb192c2db193
+
+      - name: Revoke the Full Disk Access of Terminal (runner only)
+        run: |
+          # So that run 1 installs Nix and stops, as on a fresh Mac, before
+          # the launch agents are put in place
+          sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" \
+            "delete from access
+              where service = 'kTCCServiceSystemPolicyAllFiles'
+                and client = 'com.apple.Terminal'"
+
+      - name: Place the flake in ~/.config/flake
+        run: |
+          git () {
+            command git -C flake-repo -c user.name=test \
+              -c user.email=test@example.invalid "$@"
+          }
+          command git init -q -b control flake-repo
+          cp -R flake/. flake-repo/
+          git add -A
+          git commit -q -m 'refactor/integration: 5dfd131'
+          git switch -q -c candidate
+          git am -q "$PWD/cask-quarantine/step.patch"
+          # TEST-ONLY OVERRIDE on both branches, not part of the commit:
+          # brew bundle fails on the cask discretescroll, disabled since
+          # 2026-09-01, and mirrors served the disk image of the cask
+          # libreoffice with a wrong checksum (runs 46212940063 and
+          # 46214431246 on flake/2026-11-28-darwin-setup)
+          for branch in control candidate; do
+            git switch -q "$branch"
+            perl -ni -e 'print unless /^\s*("discretescroll"|"libreoffice")$/' \
+              flake-repo/modules/darwin/homebrew.nix
+            git commit -q -a -m 'test-only: drop the casks that cannot install on the runner'
+          done
+          echo '--- the commit under test'
+          git log -p -1 --format='%h %s%n%n%b' candidate~1
+          echo '--- the test-only override'
+          git log -p -1 --format='%h %s' candidate
+          echo '--- control..candidate'
+          git diff --stat control candidate
+          if [ "$FLOW" = upgrade ]; then
+            git switch -q control
+          fi
+          git log --oneline -3
+          cat flake-repo/modules/darwin/homebrew.nix
+          sudo mkdir -p "/Users/$SYSTEM/.config"
+          sudo cp -R flake-repo "/Users/$SYSTEM/.config/flake"
+          sudo chown -R "$SYSTEM:staff" "/Users/$SYSTEM/.config"
+          sudo mkdir -p "$SHARED"
+          sudo chmod 1777 "$SHARED"
+          cp flake-repo/scripts/darwin_setup.sh "$SHARED/"
+          printf '%s' "$TEST_PASSWORD" >"$SHARED/password"
+          chmod 644 "$SHARED/darwin_setup.sh" "$SHARED/password"
+
+      - name: Install the test stand-ins for sudo, shutdown, and reboot
+        run: |
+          sudo install -m 755 darwin-setup/sudo /usr/local/bin/sudo
+          for command in shutdown halt reboot; do
+            sudo install -m 755 darwin-setup/refuse "/usr/local/bin/$command"
+          done
+          touch "$SHARED/sudo.log"
+          chmod 666 "$SHARED/sudo.log"
+          # The environment of the setup, without HOMEBREW_ variables
+          darwin-setup/as-user /usr/bin/env | sort
+
+      - name: Run 1, which installs Nix
+        timeout-minutes: 30
+        run: |
+          unset HOMEBREW_CASK_OPTS
+          set +e
+          { printf '%s\n' "$TEST_PASSWORD"; printf '\n\n\n\n\n\n'; } |
+            darwin-setup/as-user /bin/zsh -l -c \
+              "cd && bash <(curl -fL file://$SHARED/darwin_setup.sh) $SYSTEM" 2>&1 |
+            tee "$SHARED/run1.log"
+          status=${PIPESTATUS[1]}
+          set -e
+          echo "exit status: $status"
+          grep -F 'Grant Full Disk Access for Terminal in System Settings before continuing! Aborting...' \
+            "$SHARED/run1.log"
+          test "$status" -eq 1
+          test -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+
+      - name: Grant Full Disk Access to Terminal
+        run: |
+          /usr/bin/sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" "
+            INSERT OR REPLACE INTO access (service, client, client_type,
+              auth_value, auth_reason, auth_version, flags)
+            VALUES ('kTCCServiceSystemPolicyAllFiles', 'com.apple.Terminal', 0,
+              2, 4, 1, 0);"
+
+      - name: Put the launch agents of the user in place (runner only)
+        run: |
+          # nix-darwin loads the launch agents of the primary user with
+          # launchctl asuser, which aborts for a user without a GUI
+          # session and stops the activation (run 46204610420 on
+          # flake/2026-11-28-darwin-setup).  It loads an agent only when
+          # the copy in ~/Library/LaunchAgents differs, so put copies there
+          # first; the agents are the same in both branches.
+          # shellcheck disable=SC2016
+          darwin-setup/as-user /bin/bash -c '
+            set -euo pipefail
+            . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+            flake=$HOME/.config/flake#darwinConfigurations.$1.config
+            flags=(--extra-experimental-features "nix-command flakes")
+            lix=$(nix "${flags[@]}" build --no-link --print-out-paths "$flake.nix.package.out")
+            launchd=$("$lix/bin/nix" "${flags[@]}" build --no-link --print-out-paths \
+              "$flake.system.build.launchd")
+            mkdir -p ~/Library/LaunchAgents
+            cp -f "$launchd"/user/Library/LaunchAgents/* ~/Library/LaunchAgents/
+            ls -l ~/Library/LaunchAgents
+          ' bash "$SYSTEM"
+
+      - name: Run 2, the setup, as the relaunch line runs it from a login zsh
+        timeout-minutes: 200
+        run: |
+          unset HOMEBREW_CASK_OPTS
+          # Test stand-in for csrutil that reports the custom configuration
+          # of SIP that the script asks for
+          /usr/bin/sudo install -m 755 darwin-setup/csrutil-custom /usr/local/bin/csrutil
+          /usr/bin/sudo -u "$SYSTEM" sed -i '' \
+            "s|https://www.iloveiris.com/darwin_setup|file://$SHARED/darwin_setup.sh|" \
+            "/Users/$SYSTEM/.zprofile"
+          { printf '%s\n' "$TEST_PASSWORD"; printf '\n\n\n\n\n\n'; } |
+            darwin-setup/as-user /bin/zsh -l -c true 2>&1 |
+            tee "$SHARED/run2.log"
+          /usr/bin/sudo rm /usr/local/bin/csrutil
+          if grep -q MISMATCH "$SHARED/sudo.log"; then exit 1; fi
+          # The script got to its end
+          grep '^refused: .*reboot' "$SHARED/sudo.log"
+          test "$(readlink /run/current-system)" = "$(darwin-setup/as-user \
+            /run/current-system/sw/bin/nix eval --raw \
+            "/Users/$SYSTEM/.config/flake#darwinConfigurations.$SYSTEM.system")"
+          ls /Applications
+          darwin-setup/as-user /opt/homebrew/bin/brew list --cask
+
+      - name: Show the apps that brew info gives for the casks
+        run: |
+          # shellcheck disable=SC2086
+          darwin-setup/as-user /opt/homebrew/bin/brew info --cask --json=v2 $CASKS |
+            python3 -c '
+          import json, sys
+          for cask in json.load(sys.stdin)["casks"]:
+              for artifact in cask["artifacts"]:
+                  if "app" in artifact:
+                      print(cask["token"], artifact)'
+
+      - name: Check the control, without the step
+        if: matrix.flow == 'upgrade'
+        run: |
+          IFS=: read -ra managed <<<"$MANAGED"
+          if grep -F 'removing the quarantine' /run/current-system/activate; then exit 1; fi
+          if grep -F 'removing the quarantine' "$SHARED/run2.log"; then exit 1; fi
+          cask-quarantine/check quarantined "${managed[@]}"
+
+      - name: Check the first activation with the step
+        if: matrix.flow == 'fresh'
+        run: |
+          IFS=: read -ra managed <<<"$MANAGED"
+          grep -F -A 3 'removing the quarantine of the Homebrew casks...' "$SHARED/run2.log"
+          if grep -F 'warning: failed to' "$SHARED/run2.log"; then exit 1; fi
+          cask-quarantine/check clear "${managed[@]}"
+
+      - name: Install a cask outside homebrew.casks
+        run: |
+          unset HOMEBREW_CASK_OPTS
+          darwin-setup/as-user /opt/homebrew/bin/brew install --cask "$UNMANAGED_CASK"
+          cask-quarantine/check quarantined "$UNMANAGED_APP"
+
+      - name: Run 3, after switching the flake to the commit
+        if: matrix.flow == 'upgrade'
+        timeout-minutes: 60
+        run: |
+          unset HOMEBREW_CASK_OPTS
+          IFS=: read -ra managed <<<"$MANAGED"
+          before=$(readlink /run/current-system)
+          /usr/bin/sudo -u "$SYSTEM" git -C "/Users/$SYSTEM/.config/flake" switch -q candidate
+          /usr/bin/sudo -u "$SYSTEM" git -C "/Users/$SYSTEM/.config/flake" log --oneline -3
+          cask-quarantine/setup-again run3
+          after=$(readlink /run/current-system)
+          echo "system before: $before"
+          echo "system after:  $after"
+          test "$after" != "$before"
+          test "$after" = "$(darwin-setup/as-user \
+            /run/current-system/sw/bin/nix eval --raw \
+            "/Users/$SYSTEM/.config/flake#darwinConfigurations.$SYSTEM.system")"
+          cask-quarantine/check clear "${managed[@]}"
+          cask-quarantine/check quarantined "$UNMANAGED_APP"
+
+      - name: Show the step in the activation script
+        run: |
+          sed -n '/removing the quarantine of the Homebrew casks/,/^fi$/p' \
+            /run/current-system/activate
+
+      - name: Run the setup again, which must change nothing
+        timeout-minutes: 60
+        run: |
+          unset HOMEBREW_CASK_OPTS
+          IFS=: read -ra managed <<<"$MANAGED"
+          before=$(readlink /run/current-system)
+          marker=$(mktemp)
+          sleep 2
+          cask-quarantine/setup-again again
+          test "$(readlink /run/current-system)" = "$before"
+          # No file of a managed app changed, its attributes included
+          changed=$(find "${managed[@]}" -cnewer "$marker" | wc -l | tr -d ' ')
+          echo "files of the managed apps changed during the run: $changed"
+          find "${managed[@]}" -cnewer "$marker" | head -n 20
+          test "$changed" -eq 0
+          cask-quarantine/check clear "${managed[@]}"
+          cask-quarantine/check quarantined "$UNMANAGED_APP"
+
+      - name: Collect the logs
+        if: always()
+        run: |
+          mkdir -p logs
+          cp "$SHARED"/*.log logs/ 2>/dev/null || true
+          cp /run/current-system/activate logs/ 2>/dev/null || true
+          tar -cf logs.tar logs
+
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: logs-${{ matrix.system }}-${{ matrix.flow }}
+          path: logs.tar

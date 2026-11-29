@@ -1,0 +1,66 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Test-only stand-in for sudo, installed as /usr/local/bin/sudo, which
+# comes before /usr/bin/sudo in every PATH that path_helper or nix-darwin
+# builds.  It logs each call to $dir/sudo.log, checks the password that
+# the setup script passes with -S against the test password and logs the
+# executable that passed it, refuses to shut down, halt, or reboot the
+# runner, and runs everything else with the real sudo, which needs no
+# password on the runner.
+
+dir=/Users/Shared/darwin-setup
+log=$dir/sudo.log
+
+password=
+command=
+skip=
+for arg in "$@"; do
+  if [ -n "$skip" ]; then
+    skip=
+    continue
+  fi
+  case $arg in
+    -S) password=1 ;;
+    -[CDghpRrTtUu]) skip=1 ;;
+    -*) ;;
+    *=*) ;;
+    *)
+      command=$arg
+      break
+      ;;
+  esac
+done
+
+note=
+if [ -n "$password" ]; then
+  IFS= read -r line
+  if [ "$line" = "$(cat "$dir/password")" ]; then
+    note=' [password ok]'
+  else
+    note=' [password MISMATCH]'
+  fi
+  # Executable of the bash that called sudo: /bin/bash of macOS, or a
+  # bash from Nix
+  parent=$(/usr/sbin/lsof -a -p "$PPID" -d txt -Fn 2>/dev/null | sed -n 's/^n//p' | grep -m 1 '/bash$')
+  note="$note [from ${parent:-?}]"
+fi
+
+case ${command##*/} in
+  shutdown | halt | reboot)
+    printf 'refused: sudo %s%s\n' "$*" "$note" >>"$log"
+    printf 'test: refused sudo %s\n' "$*" >&2
+    exit 0
+    ;;
+esac
+
+printf 'sudo %s%s\n' "$*" "$note" >>"$log"
+args=()
+for arg in "$@"; do
+  if [ "$arg" != -S ]; then
+    args+=("$arg")
+  fi
+done
+exec /usr/bin/sudo "${args[@]}"

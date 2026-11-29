@@ -1,0 +1,9 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Test-only stand-in for shutdown, halt, and reboot, installed in
+# /usr/local/bin in case anything reaches them without the sudo stand-in.
+printf 'refused: %s %s\n' "${0##*/}" "$*" >>/Users/Shared/darwin-setup/sudo.log
+printf 'test: refused %s %s\n' "${0##*/}" "$*" >&2

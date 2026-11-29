@@ -1,0 +1,44 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Checks the Gatekeeper quarantine of app bundles:
+#
+#   check quarantined|clear <app>...
+#
+# For each app, it prints the com.apple.quarantine attribute of the
+# bundle as `xattr -p` shows it, and how many files of the bundle have
+# the attribute.  With `quarantined`, the bundle must have it; with
+# `clear`, no file of the bundle may have it.  It fails if an app is
+# missing or does not meet the expectation, after checking every app.
+set -uo pipefail
+expect=$1
+shift
+status=0
+for app in "$@"; do
+  if [ ! -d "$app" ]; then
+    printf 'missing: %s\n' "$app"
+    status=1
+    continue
+  fi
+  value=$(xattr -p com.apple.quarantine "$app" 2>&1)
+  has=$?
+  files=$(xattr -r -p com.apple.quarantine "$app" 2>/dev/null | wc -l | tr -d ' ')
+  printf '$ xattr -p com.apple.quarantine "%s"\n%s\n' "$app" "$value"
+  printf '(exit status %s; %s files of the bundle have the attribute)\n' \
+    "$has" "$files"
+  case $expect in
+    quarantined) ok=$([ "$has" -eq 0 ] && echo yes) ;;
+    clear) ok=$([ "$has" -ne 0 ] && [ "$files" -eq 0 ] && echo yes) ;;
+    *)
+      echo "usage: check quarantined|clear <app>..." >&2
+      exit 2
+      ;;
+  esac
+  if [ -z "$ok" ]; then
+    printf 'FAIL: %s is not %s\n' "$app" "$expect"
+    status=1
+  fi
+done
+exit "$status"

@@ -1,0 +1,29 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Test-only stand-in for csrutil, installed as /usr/local/bin/csrutil,
+# which comes before /usr/bin/csrutil on PATH.  It reports SIP in the
+# custom configuration that the setup script asks for, after
+# `csrutil enable --without fs --without debug --without nvram` in
+# recovery, in the form that csrutil of an Apple Silicon Mac prints,
+# while the runner has SIP disabled altogether.
+printf 'csrutil %s (stand-in: custom configuration)\n' "$*" >>/Users/Shared/darwin-setup/sudo.log
+cat <<'STATUS'
+System Integrity Protection status: unknown (Custom Configuration).
+
+Configuration:
+	Apple Internal: disabled
+	Kext Signing: enabled
+	Filesystem Protections: disabled
+	Debugging Restrictions: disabled
+	DTrace Restrictions: enabled
+	NVRAM Protections: disabled
+	BaseSystem Verification: enabled
+	Boot-arg Restrictions: enabled
+	Kernel Integrity Protections: enabled
+	Authenticated Root Requirement: enabled
+
+This is an unsupported configuration, likely to break in the future and leave your machine in an unknown state.
+STATUS
