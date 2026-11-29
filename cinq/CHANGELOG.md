@@ -49,6 +49,11 @@ Major changes and improvements in each release of cinq, newest first.
   changes, so that GO and the clock wait for nothing.  What the kept file and
   the saved file hold are as before.
 
+- A FLAC or Ogg Vorbis file of more than two channels reads `holds more than
+  two channels` as its cue loads, and the cue reads BROKEN, as a WAV file does.
+  Before, it passed and went silent at GO while a thread of the decoder spun a
+  processor core for good.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration

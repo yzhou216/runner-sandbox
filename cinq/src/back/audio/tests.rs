@@ -6,12 +6,12 @@
 //! needs an audio device
 
 mod ahead;
+mod channels;
 mod cutting;
 mod devamping;
 mod device;
 mod fakes;
 mod leaving;
-mod multichannel;
 mod opener;
 mod opening;
 mod patch;
