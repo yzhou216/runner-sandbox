@@ -129,3 +129,57 @@ fn malformed_packets_are_refused() {
     assert_eq!(packet(&long), None);
     assert_eq!(packet(&negative), None);
 }
+
+/// Returns valid packets of every shape that the reader tells apart
+fn packets() -> Vec<Vec<u8>> {
+    let message = |text: &str| osc::packet(text).unwrap();
+    let go = message("/go");
+    let cue = message(r#"/cue/1/start 7 2.5 "Act 1""#);
+    let flags = [
+        &b"/x\0\0,TFNIhdtb\0\0\0"[..],
+        &[0; 8],
+        &[0; 8],
+        &[0; 8],
+        &3_i32.to_be_bytes(),
+        b"abc\0",
+    ]
+    .concat();
+    vec![
+        go.clone(),
+        cue.clone(),
+        flags,
+        bundle(&[&go, &bundle(&[&cue])]),
+    ]
+}
+
+#[test]
+fn every_truncation_of_a_packet_reads_or_is_refused() {
+    packets().iter().for_each(|bytes| {
+        (0..=bytes.len()).for_each(|length| {
+            packet(&bytes[..length]).iter().flatten().for_each(|read| {
+                read.reading();
+            });
+        });
+    });
+}
+
+#[test]
+fn every_single_byte_change_of_a_packet_reads_or_is_refused() {
+    packets().iter().for_each(|bytes| {
+        (0..bytes.len()).for_each(|offset| {
+            [0x00, 0xFF, 0x2F, 0x80].into_iter().for_each(|byte| {
+                let changed = [&bytes[..offset], &[byte], &bytes[offset + 1..]].concat();
+                packet(&changed).iter().flatten().for_each(|read| {
+                    read.reading();
+                });
+            });
+        });
+    });
+}
+
+#[test]
+fn datagrams_of_the_largest_size_or_of_none_are_refused() {
+    assert_eq!(packet(&vec![0xFF; 65_507]), None);
+    assert_eq!(packet(&vec![0; 65_507]), None);
+    assert_eq!(packet(&[]), None);
+}

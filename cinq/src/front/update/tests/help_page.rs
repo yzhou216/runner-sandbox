@@ -30,7 +30,7 @@ fn keys_that_move_the_selection_scroll_the_open_help_page() {
             ..show(Some(CueId(2)))
         };
         let (after, task) = typing_task(app, keys);
-        (after.selected, task.units() > 0)
+        (after.navigation.selected(), task.units() > 0)
     };
     // Scrolling moves no selection, which the keys move with the page shut
     ["j", "k", "G"]
@@ -67,17 +67,21 @@ fn help_page_comes_and_goes_without_touching_the_main_window() {
     // What iced keeps in widgets, the field with the keyboard and the
     // scroll of the cue list, stays in the widgets that the view hides
     // under the page, so that no task has anything to save or to restore
+    let show = show(Some(CueId(20)));
     let app = App {
-        list: 1,
-        tab: Tab::Levels,
-        ..show(Some(CueId(20)))
+        navigation: show.navigation.with_list(1).with_tab(Tab::Levels),
+        ..show
     };
     let (open, opening) = app.next(Message::ToggleHelp);
     assert_eq!((open.help, opening.units()), (true, 0));
     let (closed, closing) = open.next(Message::CloseHelp);
     assert_eq!((closed.help, closing.units()), (false, 0));
     assert_eq!(
-        (closed.list, closed.tab, closed.selected),
+        (
+            closed.navigation.list(),
+            closed.navigation.tab(),
+            closed.navigation.selected()
+        ),
         (1, Tab::Levels, Some(CueId(20)))
     );
 }

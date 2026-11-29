@@ -36,7 +36,7 @@ pub(in crate::front::view::status_bar) fn in_field(app: &App) -> bool {
 /// Returns whether standby lies past the end of the cue list on show while a
 /// later list exists, where GO fires nothing
 pub(in crate::front::view::status_bar) fn list_ended(app: &App) -> bool {
-    app.current().standby.is_none() && app.list + 1 < app.workspace.lists().len()
+    app.current().standby.is_none() && app.navigation.list() + 1 < app.workspace.lists().len()
 }
 
 /// Fewest columns of a place that stay, as the name of a cue list may be
@@ -56,7 +56,7 @@ pub(in crate::front::view::status_bar) fn place(app: &App, spot: Spot) -> String
         Spot::Outputs | Spot::Output(_) => "the outputs".to_owned(),
         Spot::List(index) => list(index),
         Spot::Cue(id) => match app.workspace.list_of(id) {
-            Some(index) if index == app.list && !app.outputs_shown => {
+            Some(index) if index == app.navigation.list() && !app.navigation.outputs_shown() => {
                 app.workspace.cue(id).map_or_else(String::new, |cue| {
                     format!("cue {}", shortened(&format::number(cue), PLACE))
                 })
@@ -78,7 +78,8 @@ pub(in crate::front::view::status_bar) fn choosing(app: &App) -> bool {
     in_field(app)
         && app.keyboard.held.file
         && app
-            .selected
+            .navigation
+            .selected()
             .and_then(|id| app.workspace.cue(id))
             .is_some_and(|cue| cue.file.is_empty())
 }
@@ -111,7 +112,7 @@ pub(in crate::front::view::status_bar) fn acts_here(app: &App, action: Action) -
 /// the keys
 pub(super) fn renaming(app: &App) -> bool {
     app.editable()
-        && !app.outputs_shown
+        && !app.navigation.outputs_shown()
         && !menu_open(app)
         && matches!(
             app.workspace.latest_change(),

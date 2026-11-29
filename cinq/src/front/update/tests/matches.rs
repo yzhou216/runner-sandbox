@@ -25,7 +25,7 @@ fn stepping(app: App, offsets: impl IntoIterator<Item = isize>) -> Vec<u32> {
         .into_iter()
         .scan(Some(app), |state, offset| {
             let next = stepped(state.take()?, offset);
-            let selected = next.selected?.0;
+            let selected = next.navigation.selected()?.0;
             *state = Some(next);
             Some(selected)
         })
@@ -35,7 +35,7 @@ fn stepping(app: App, offsets: impl IntoIterator<Item = isize>) -> Vec<u32> {
 #[test]
 fn next_and_previous_match_wrap_around_the_list() {
     let accepted = searched(opened(3), "storm");
-    assert_eq!(accepted.selected, Some(CueId(4)));
+    assert_eq!(accepted.navigation.selected(), Some(CueId(4)));
     // The last step has a count, which repeats it
     assert_eq!(stepping(accepted, [1, 1, -1, -1, 3]), [1, 4, 1, 4, 1]);
     assert_eq!(stepping(searched(opened(2), "o"), [-1, -2]), [2, 4]);
@@ -46,7 +46,7 @@ fn the_next_match_follows_the_direction_of_the_search_and_the_previous_goes_agai
     // Cues 1, 2, and 4 hold an o, so that going up from 5 reads 4, 2, 1, and
     // the wrap to 4, while going down from 4 reaches 1 by the wrap
     let accepted = searched(opened_backward(5), "o");
-    assert_eq!(accepted.selected, Some(CueId(4)));
+    assert_eq!(accepted.navigation.selected(), Some(CueId(4)));
     assert_eq!(stepping(accepted, [1, 1, 1, -1, -1, 2]), [2, 1, 4, 1, 2, 4]);
 }
 
@@ -54,10 +54,10 @@ fn the_next_match_follows_the_direction_of_the_search_and_the_previous_goes_agai
 fn the_keys_of_next_and_previous_match_name_the_direction_in_a_search_up_the_list() {
     // Cues 1, 2, and 4 hold an o
     let up = || searched(opened_backward(4), "o");
-    assert_eq!(up().selected, Some(CueId(2)));
-    assert_eq!(typing(up(), "n").selected, Some(CueId(1)));
-    assert_eq!(typing(up(), "N").selected, Some(CueId(4)));
-    assert_eq!(typing(up(), "2 n").selected, Some(CueId(4)));
+    assert_eq!(up().navigation.selected(), Some(CueId(2)));
+    assert_eq!(typing(up(), "n").navigation.selected(), Some(CueId(1)));
+    assert_eq!(typing(up(), "N").navigation.selected(), Some(CueId(4)));
+    assert_eq!(typing(up(), "2 n").navigation.selected(), Some(CueId(4)));
     // The slash opens a line for a search down the list, and the question
     // mark shows the help page, which leaves the direction alone
     assert!(
@@ -73,20 +73,39 @@ fn the_keys_of_next_and_previous_match_name_the_direction_in_a_search_up_the_lis
 fn next_and_previous_match_do_nothing_before_a_search() {
     let stepped = |offset| stepped(show(Some(CueId(3))), offset);
     assert_eq!(
-        (stepped(1).selected, stepped(-1).selected),
+        (
+            stepped(1).navigation.selected(),
+            stepped(-1).navigation.selected()
+        ),
         (Some(CueId(3)), Some(CueId(3)))
     );
-    assert_eq!(show(None).handled(Message::SearchStep(1)).0.selected, None);
+    assert_eq!(
+        show(None)
+            .handled(Message::SearchStep(1))
+            .0
+            .navigation
+            .selected(),
+        None
+    );
 }
 
 #[test]
 fn next_and_previous_match_keys_step_with_the_count() {
     // Matches are cues 1, 2, and 4, which hold an o
     let accepted = || searched(opened(1), "o");
-    assert_eq!(accepted().selected, Some(CueId(2)));
-    assert_eq!(typing(accepted(), "n").selected, Some(CueId(4)));
-    assert_eq!(typing(accepted(), "2 n").selected, Some(CueId(1)));
-    assert_eq!(typing(accepted(), "N").selected, Some(CueId(1)));
+    assert_eq!(accepted().navigation.selected(), Some(CueId(2)));
+    assert_eq!(
+        typing(accepted(), "n").navigation.selected(),
+        Some(CueId(4))
+    );
+    assert_eq!(
+        typing(accepted(), "2 n").navigation.selected(),
+        Some(CueId(1))
+    );
+    assert_eq!(
+        typing(accepted(), "N").navigation.selected(),
+        Some(CueId(1))
+    );
     assert!(typing(accepted(), "/").search.is_some_and(|s| !s.backward));
 }
 
@@ -95,16 +114,20 @@ fn empty_line_accepted_repeats_the_last_search_in_the_direction_of_the_line() {
     let accepted = searched(opened(1), "storm");
     let (again, _) = opening(accepted, false).handled(Message::SearchAccepted);
     assert!(again.search.is_none());
-    assert_eq!(again.selected, Some(CueId(1)));
+    assert_eq!(again.navigation.selected(), Some(CueId(1)));
     let (up, _) = opening(searched(opened(1), "storm"), true).handled(Message::SearchAccepted);
-    assert_eq!(up.selected, Some(CueId(1)));
+    assert_eq!(up.navigation.selected(), Some(CueId(1)));
     assert!(up.searched.backward);
 }
 
 #[test]
 fn a_huge_count_steps_at_most_one_lap() {
     // Two cues hold storm, so an even count comes back and an odd one moves
-    let stepped = |offset| stepped(searched(opened(3), "storm"), offset).selected;
+    let stepped = |offset| {
+        stepped(searched(opened(3), "storm"), offset)
+            .navigation
+            .selected()
+    };
     assert_eq!(stepped(99_999_999), Some(CueId(1)));
     assert_eq!(stepped(100_000_000), Some(CueId(4)));
     assert_eq!(stepped(isize::MAX), Some(CueId(1)));
@@ -115,7 +138,7 @@ fn a_huge_count_steps_at_most_one_lap() {
     assert_eq!(stepped(3), Some(CueId(1)));
     // The key takes the count typed digit by digit
     let typed = typing(searched(opened(3), "storm"), "9 9 9 9 9 9 9 9 n");
-    assert_eq!(typed.selected, Some(CueId(1)));
+    assert_eq!(typed.navigation.selected(), Some(CueId(1)));
 }
 
 /// Returns the state with an accepted search for `text` that no cue holds
@@ -132,7 +155,10 @@ fn lost(app: App, text: &str) -> App {
 #[test]
 fn stepping_with_no_matching_cue_does_nothing_at_any_count() {
     let missing = lost(show(Some(CueId(3))), "zz");
-    assert_eq!(stepped(missing, isize::MAX).selected, Some(CueId(3)));
+    assert_eq!(
+        stepped(missing, isize::MAX).navigation.selected(),
+        Some(CueId(3))
+    );
 }
 
 const TOP: Option<&str> = Some("Search continued at the top");
@@ -154,10 +180,13 @@ fn the_keys_of_the_next_and_previous_match_tell_where_they_continued_too() {
     let accepted = searched(opened(1), "storm");
     assert_eq!(accepted.notices.remark, None);
     let next = stepped(accepted, 1);
-    assert_eq!((next.selected, next.notices.remark), (Some(CueId(1)), TOP));
+    assert_eq!(
+        (next.navigation.selected(), next.notices.remark),
+        (Some(CueId(1)), TOP)
+    );
     let previous = stepped(next, -1);
     assert_eq!(
-        (previous.selected, previous.notices.remark),
+        (previous.navigation.selected(), previous.notices.remark),
         (Some(CueId(4)), BOTTOM)
     );
     // Step that stays within the list tells nothing, and takes the remark away
