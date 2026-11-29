@@ -92,3 +92,19 @@ The flake's master at 1dd2043, with no patch:
 | 46134021458 | Same, after the macOS job became optional |
 | 46134384028 | `[pure]` check of the base itself |
 | 46164547092 | Series mode on three commits pinning Emacs and emacs-overlay: every commit leaves every derivation the same on GNU/Linux and macOS |
+
+## Squashed groups 4 to 6
+
+The refactor squashed to 31 commits on 269a993: groups 4 to 6 in 17
+commits, then the 14 commits of the graphic phase.  It differs from the
+v7 tip 6d7baec in the quarantine step and the casks of
+modules/darwin/homebrew.nix, and the comment of
+modules/nixos/disko/image-builder.nix.
+
+| Run | Outcome |
+| --- | --- |
+| 46318772019 | The squashed tip against the v7 tip: every NixOS target the same; iris and lexi change in their Brewfile and activation only; treefmt check passed |
+| 46318784342 | Failed before evaluating: the base.patch of the tip comparison went into the series too |
+| 46319585836 | Every commit evaluates, passes the treefmt check, and is left unchanged by `nix fmt`; `nix flake check` passed at commits 4, 12, 17, and 31.  Changes of galago that only `nixpkgs-patched` shows come from the abbreviated hashes of the pull request diffs that patched.nix fetches |
+
+Commit 17, 3141a24, is the master of the flake.
