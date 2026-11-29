@@ -67,17 +67,36 @@ jobs:
           sqlite3 :memory: 'select "a double-quoted string"' || true
           ls -la ~
 
-      - name: Create the primary user
+      - name: Create the primary user, with the UID of the runner (runner only)
         run: |
-          sudo sysadminctl -addUser "$SYSTEM" -fullName "$SYSTEM" \
-            -password "$TEST_PASSWORD" -admin
+          # nix-darwin loads the launch agents of the primary user with
+          # launchctl asuser, and launchctl aborts with status 134 for a
+          # user who has no GUI session, even with an SSH session open
+          # (see the probe workflow).  On a Mac, the user runs the script
+          # from Terminal in a GUI session of their own; here, the user
+          # shares the UID of runner, which has one.
+          uid=$(id -u runner)
+          sudo dscl . -create "/Users/$SYSTEM"
+          sudo dscl . -create "/Users/$SYSTEM" UniqueID "$uid"
+          sudo dscl . -create "/Users/$SYSTEM" PrimaryGroupID 20
+          sudo dscl . -create "/Users/$SYSTEM" RealName "$SYSTEM"
+          sudo dscl . -create "/Users/$SYSTEM" UserShell /bin/zsh
+          sudo dscl . -create "/Users/$SYSTEM" NFSHomeDirectory "/Users/$SYSTEM"
+          sudo dscl . -passwd "/Users/$SYSTEM" "$TEST_PASSWORD"
+          sudo dseditgroup -o edit -a "$SYSTEM" -t user admin
           sudo createhomedir -c -u "$SYSTEM"
+          if [ ! -d "/Users/$SYSTEM" ]; then
+            sudo ditto "/System/Library/User Template/Non_localized" "/Users/$SYSTEM"
+            sudo chown -R "$uid:staff" "/Users/$SYSTEM"
+          fi
           # The runner's sudo needs no password, so neither does the user's
           printf '%s ALL=(ALL) NOPASSWD: ALL\n' "$SYSTEM" |
             sudo tee "/etc/sudoers.d/test-$SYSTEM"
           sudo chmod 440 "/etc/sudoers.d/test-$SYSTEM"
           dscl . -read "/Users/$SYSTEM" UniqueID PrimaryGroupID UserShell \
             NFSHomeDirectory
+          id "$SYSTEM"
+          id runner
           sudo ls -la "/Users/$SYSTEM"
 
       - name: Move the runner's Homebrew away (runner only)
@@ -183,6 +202,15 @@ jobs:
               2, 4, 1, 0);"
           darwin-setup/as-user sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" \
             "select client, auth_value from access where service = 'kTCCServiceSystemPolicyAllFiles'"
+
+      - name: Show what a login zsh has on PATH before ~/.zprofile
+        run: |
+          # A login zsh reads ~/.zprofile after /etc/zprofile and before
+          # /etc/zshrc, where the Nix installer puts nix on PATH.  An empty
+          # ZDOTDIR leaves out ~/.zprofile, which would run the script.
+          # shellcheck disable=SC2016
+          darwin-setup/as-user /usr/bin/env ZDOTDIR=/var/empty /bin/zsh -l -c \
+            'echo "PATH=$PATH"; command -v nix || echo "nix is not on PATH"'
 
       - name: Run 2, as the relaunch line runs it from a login zsh
         timeout-minutes: 200
