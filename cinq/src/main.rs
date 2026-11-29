@@ -24,6 +24,7 @@
 //! [`cli`] names the show to open, and can name the directory that
 //! config.toml comes from, or asks for the list of audio devices instead.
 
+mod atomic;
 mod back;
 mod cli;
 mod front;
@@ -38,6 +39,9 @@ mod bundle;
 mod logo;
 #[cfg(test)]
 mod man;
+// Polling of the tests for what another thread does
+#[cfg(test)]
+mod waiting;
 
 use std::{
     io::{self, Write},

@@ -4,17 +4,13 @@
 
 //! Tests of the events that the subscription turns into messages
 
-use std::{
-    thread,
-    time::{Duration, Instant},
-};
-
 use iced::{Event, event::Status, mouse, window};
 
 use super::{clicked, in_window, side_pressed};
 use crate::{
     back::{Audio, Fault, Lights, Network, Video},
     front::{App, Cinq, Message, update::Keeper},
+    waiting,
 };
 
 #[test]
@@ -77,18 +73,37 @@ fn subscription_asks_for_a_look_while_an_audio_device_has_failed() {
         keeper: Keeper::new(None),
     };
     let idle = cinq.subscription().units();
-    let deadline = Instant::now() + Duration::from_secs(4);
-    while !matches!(
-        cinq.app.problems.audio.first(),
-        Some((_, Fault::Missing(_)))
-    ) {
-        assert!(Instant::now() < deadline, "the device has not answered");
-        let _ = cinq.update(Message::NetworkChecked);
-        thread::sleep(Duration::from_millis(10));
-    }
+    waiting::until("the device answering", || {
+        if matches!(
+            cinq.app.problems.audio.first(),
+            Some((_, Fault::Missing(_)))
+        ) {
+            Some(())
+        } else {
+            let _ = cinq.update(Message::NetworkChecked);
+            None
+        }
+    });
     assert_eq!(
         cinq.subscription().units(),
         idle + 1,
         "a timer, while the device is tried again"
     );
+}
+
+#[test]
+fn picture_due_at_an_odd_time_waits_the_soonest() {
+    use super::{SOONEST, until};
+
+    [
+        -1.0,
+        f64::NEG_INFINITY,
+        f64::NAN,
+        f64::INFINITY,
+        f64::MAX,
+        0.0,
+    ]
+    .into_iter()
+    .for_each(|due| assert_eq!(until(due), SOONEST, "due in {due}"));
+    assert_eq!(until(0.5), Duration::from_millis(500));
 }
