@@ -10,11 +10,6 @@ mod devices;
 mod faults;
 pub(super) mod format;
 mod help;
-mod ids;
-pub use ids::{
-    ADDRESS, BUTTON, CHECK, CUES, CURRENT_LIST, FILE, FORMS, HELP, INSPECTOR, NAME, OUTPUT_NAME,
-    OUTPUTS, SEARCH, SELECTED, SENDS, SIDEBAR_SCROLL,
-};
 mod inspector;
 pub(super) use cue_table::searchable as cue_texts;
 mod next_keys;
@@ -31,7 +26,7 @@ mod widget;
 use std::sync::LazyLock;
 
 use iced::{
-    Element, Font, Pixels, Size,
+    Element, Size,
     advanced::text::{self as core_text, Paragraph as _},
     alignment,
     widget::{
@@ -45,8 +40,13 @@ use unicode_width::UnicodeWidthStr;
 use super::{
     App, Message,
     keymap::{Action, Keymap},
+    layout::{
+        ADDRESS, BUTTON, CHECK, CUES, CURRENT_LIST, FILE, FONT, FORMS, HELP, INSPECTOR, NAME,
+        OUTPUT_NAME, OUTPUTS, SEARCH, SELECTED, SENDS, SIDEBAR_SCROLL, SPACING, TEXT_SIZE,
+        height_of, line_height,
+    },
 };
-pub(super) use widget::{Act, Site, hint};
+pub(super) use widget::hint;
 use widget::{
     button, check, check_and_leave, dropdown, dropdown_width, hide, hinted, keep_keys, line_keys,
     marked_row, radio, reached,
@@ -61,21 +61,6 @@ const NO_OUTPUT_MATCH: &str = "No output matches";
 pub fn no_match(outputs: bool) -> &'static str {
     if outputs { NO_OUTPUT_MATCH } else { NO_MATCH }
 }
-
-/// Monospace, so that columns of text line up
-pub const FONT: Font = Font::MONOSPACE;
-
-pub const TEXT_SIZE: Pixels = Pixels(16.0);
-
-fn height_of(size: Pixels) -> f32 {
-    f32::from(LineHeight::default().to_absolute(size))
-}
-
-pub fn line_height() -> f32 {
-    height_of(TEXT_SIZE)
-}
-
-pub const SPACING: f32 = 10.0;
 
 const SIDEBAR: f32 = 560.0;
 
@@ -184,11 +169,24 @@ fn widest<S: AsRef<str>>(texts: impl IntoIterator<Item = S>) -> usize {
 }
 
 pub(super) fn warnings(app: &App) -> usize {
-    app.workspace.problems().count()
-        + app.workspace.stranded().count()
-        + app.workspace.unlit_cues().count()
+    cue_warnings(app)
         + faults::warnings(app).len()
         + app.problems.listed()
         + usize::from(app.stage.missing(&app.workspace))
         + app.config.problems.len()
+}
+
+/// Counts the warnings of the cues in one pass over them, since each of the
+/// three checks would otherwise scan every cue, and a cue with two of these
+/// warnings counts twice
+fn cue_warnings(app: &App) -> usize {
+    let workspace = &app.workspace;
+    workspace
+        .cues()
+        .map(|cue| {
+            usize::from(workspace.problem(cue).is_some())
+                + usize::from(workspace.sends_nowhere(cue))
+                + usize::from(workspace.unlit(cue).is_some())
+        })
+        .sum()
 }
