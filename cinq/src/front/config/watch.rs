@@ -47,7 +47,7 @@ use notify_debouncer_full::{
     notify::{self, RecommendedWatcher, RecursiveMode, Watcher as _, WatcherKind},
 };
 
-use super::{Config, Problem, load};
+use super::{Config, Problem, Source, load};
 use errors::warner;
 pub use errors::{Errors, guard, restore};
 
@@ -129,7 +129,9 @@ async fn follow(file: &Path, output: &mut mpsc::Sender<Config>) -> notify::Resul
         watcher = back;
         let names;
         (watched, names) = ready?;
+        eprintln!("TRACE rewatched {:?} names {:?}", watched, names);
         if let Some(config) = loaded(file, changed).await {
+            eprintln!("TRACE loaded source_is_file={}", matches!(config.source, Source::File(_)));
             let _ = output.send(config).await;
         }
         let touched = (&mut events)
@@ -162,6 +164,7 @@ fn names(file: &Path, watched: &[PathBuf]) -> Vec<PathBuf> {
 /// it does, changes nothing.  A watch that failed may have missed a change,
 /// so it counts as touching the file.
 fn touches(result: &DebounceEventResult, names: &[PathBuf]) -> bool {
+    eprintln!("TRACE events {:?} names {:?}", result.as_ref().map(|e| e.iter().map(|e| (e.kind, e.paths.clone())).collect::<Vec<_>>()), names);
     match result {
         Ok(events) => events
             .iter()
