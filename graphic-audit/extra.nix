@@ -42,15 +42,21 @@ let
 
   ext = modules: router.extendModules { inherit modules; };
 
-  option = sys: path: {
-    value = try (
-      let
-        v = lib.attrByPath path null sys.config;
-      in
-      if lib.isDerivation v then v.name else v
-    );
-    files = try (lib.attrByPath path null sys.options).files;
-  };
+  # Options inside attrsOf submodules have no entry in `options`
+  option =
+    sys: path:
+    let
+      o = lib.attrByPath path null sys.options;
+    in
+    {
+      value = try (
+        let
+          v = lib.attrByPath path null sys.config;
+        in
+        if lib.isDerivation v then v.name else v
+      );
+      files = if lib.isOption o then try o.files else null;
+    };
 
   ttyGraphics = {
     facter.detected.graphics.enable = lib.mkDefault false;
