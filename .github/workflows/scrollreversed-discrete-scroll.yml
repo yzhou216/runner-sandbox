@@ -11,27 +11,29 @@ defaults:
   run:
     shell: bash
 jobs:
-  probe:
+  test:
     runs-on: macos-latest
     timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: scrollreversed
     steps:
       - uses: actions/checkout@main
       - name: Environment
         run: |
-          mkdir -p out
-          { sw_vers; uname -m; xcrun --show-sdk-path; } | tee out/environment.txt
-      - name: Header comments on scroll fields
+          mkdir -p ../out
+          { sw_vers; uname -m; rustc --version; cargo --version; } | tee ../out/environment.txt
+      - name: Tests
+        run: cargo test --workspace 2>&1 | tee ../out/test.log
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings 2>&1 | tee ../out/clippy.log
+      - name: Format
         run: |
-          header="$(xcrun --show-sdk-path)/System/Library/Frameworks/CoreGraphics.framework/Headers/CGEventTypes.h"
-          grep -n -B6 -A1 -E 'kCGScrollWheelEvent[A-Za-z0-9]+ *=' "$header" | tee out/header.txt
-          grep -n -B3 -A12 -E 'CGEventSourceGetPixelsPerLine|CGEventCreateScrollWheelEvent2' \
-            "$(dirname "$header")/CGEventSource.h" "$(dirname "$header")/CGEvent.h" | tee -a out/header.txt
-      - name: Field probe
-        run: |
-          clang -fobjc-arc -framework AppKit -framework CoreGraphics probe/fields.m -o out/fields
-          out/fields | tee out/fields.txt
+          cargo fmt --check 2>&1 | tee ../out/fmt-stable.log
+          rustup toolchain install nightly --profile minimal --component rustfmt
+          cargo +nightly fmt --check 2>&1 | tee ../out/fmt-nightly.log
       - if: always()
         uses: actions/upload-artifact@main
         with:
-          name: probe
+          name: test
           path: out
