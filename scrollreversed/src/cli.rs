@@ -17,6 +17,13 @@ use crate::{
 /// trackpad, so that each can scroll its own way despite the single natural
 /// scrolling setting in System Settings.
 ///
+/// It can also turn off scroll acceleration for mouse wheels, so that every
+/// step of a wheel scrolls the same number of lines however fast the wheel
+/// turns.  This applies to every scroll event in whole lines, which wheels
+/// send, whatever the device.  Trackpads and the Magic Mouse scroll
+/// continuously and keep their acceleration.  Reversal applies to the fixed
+/// steps as to any other scrolling.
+///
 /// Settings come from the configuration file described in
 /// scrollreversed(5).  Options given on the command line override them.
 ///
@@ -47,6 +54,12 @@ pub struct Args {
     #[arg(short, long, value_enum)]
     axis: Option<Axes>,
 
+    /// Lines that each step of a mouse wheel scrolls in place of its
+    /// accelerated distance, from 0 to 255, where 0 keeps the acceleration,
+    /// overriding the lines key of the configuration file [default: 0]
+    #[arg(short, long)]
+    lines: Option<u8>,
+
     /// Log every scroll event and how it was classified to standard error
     #[arg(short, long)]
     verbose: bool,
@@ -66,7 +79,7 @@ impl Args {
         Settings {
             device: self.device,
             axis: self.axis,
-            lines: None,
+            lines: self.lines,
             verbose: self.verbose.then_some(true),
         }
     }
@@ -112,16 +125,32 @@ mod tests {
         let expected = Settings {
             device: Some(Devices::Trackpad),
             axis: Some(Axes::Vertical),
-            lines: None,
+            lines: Some(3),
             verbose: Some(true),
         };
         assert_eq!(
-            settings(&["--device", "trackpad", "--axis", "vertical", "--verbose"]),
+            settings(&[
+                "--device",
+                "trackpad",
+                "--axis",
+                "vertical",
+                "--lines",
+                "3",
+                "--verbose"
+            ]),
             Ok(expected)
         );
         assert_eq!(
-            settings(&["--device=trackpad", "-a", "vertical", "-v"]),
+            settings(&["--device=trackpad", "-a", "vertical", "-l3", "-v"]),
             Ok(expected)
+        );
+    }
+
+    #[test]
+    fn zero_lines_are_kept_to_override_the_file() {
+        assert_eq!(
+            settings(&["--lines=0"]).map(|settings| settings.lines),
+            Ok(Some(0))
         );
     }
 
@@ -149,6 +178,9 @@ mod tests {
         [
             (&["--device"][..], ErrorKind::InvalidValue),
             (&["--axis", "diagonal"], ErrorKind::InvalidValue),
+            (&["--lines", "256"], ErrorKind::ValueValidation),
+            (&["--lines=-1"], ErrorKind::ValueValidation),
+            (&["--lines", "two"], ErrorKind::ValueValidation),
             (&["mouse"], ErrorKind::UnknownArgument),
         ]
         .into_iter()

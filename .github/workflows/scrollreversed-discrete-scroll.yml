@@ -14,26 +14,121 @@ jobs:
   test:
     runs-on: macos-latest
     timeout-minutes: 60
-    defaults:
-      run:
-        working-directory: scrollreversed
     steps:
       - uses: actions/checkout@main
       - name: Environment
         run: |
-          mkdir -p ../out
-          { sw_vers; uname -m; rustc --version; cargo --version; } | tee ../out/environment.txt
-      - name: Tests
-        run: cargo test --workspace 2>&1 | tee ../out/test.log
-      - name: Clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings 2>&1 | tee ../out/clippy.log
-      - name: Format
-        run: |
-          cargo fmt --check 2>&1 | tee ../out/fmt-stable.log
+          mkdir -p out
+          { sw_vers; uname -m; rustc --version; cargo --version; } | tee out/environment.txt
           rustup toolchain install nightly --profile minimal --component rustfmt
-          cargo +nightly fmt --check 2>&1 | tee ../out/fmt-nightly.log
+      - name: Tests, Clippy, and formatting of every commit
+        run: |
+          git clone -q scrollreversed.bundle history
+          cd history
+          for commit in $(git rev-list --reverse origin/master..origin/discrete-scroll); do
+            echo "=== $(git log -1 --format='%h %s' "$commit")" | tee -a ../out/commits.log
+            git checkout -q "$commit"
+            cargo test --workspace 2>&1 | tee -a ../out/commits.log
+            cargo clippy --workspace --all-targets -- -D warnings 2>&1 | tee -a ../out/commits.log
+            cargo fmt --check 2>&1 | tee -a ../out/commits.log
+            cargo +nightly fmt --check 2>&1 | tee -a ../out/commits.log
+          done
+      - name: Snapshot matches the last commit
+        run: |
+          mkdir out/archived
+          git -C history archive origin/discrete-scroll | tar -x -C out/archived
+          diff -r out/archived scrollreversed
+          rm -r out/archived
+      - name: Manual pages
+        working-directory: scrollreversed
+        run: |
+          cargo xtask man
+          cp target/man/scrollreversed.1 target/man/scrollreversed.5 ../out/
+          for page in scrollreversed.1 scrollreversed.5; do
+            MANPAGER=cat man "$PWD/target/man/$page" | col -b | tee "../out/$page.txt"
+          done
       - if: always()
         uses: actions/upload-artifact@main
         with:
           name: test
+          path: out
+
+  e2e:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@main
+      - name: Build
+        run: |
+          mkdir -p out build/observe build/app
+          { sw_vers; uname -m; csrutil status; ls /Applications; } | tee out/environment.txt
+          (cd scrollreversed && cargo build --release)
+          sudo install -d /usr/local/bin
+          sudo install -m 755 scrollreversed/target/release/scrollreversed /usr/local/bin/scrollreversed
+          cp probe/steps.swift build/observe/ && cp probe/observe.swift build/observe/main.swift
+          swiftc -O build/observe/*.swift -o build/observe/observe
+          cp probe/steps.swift build/app/ && cp probe/app.swift build/app/main.swift
+          swiftc -O build/app/*.swift -o build/app/app
+      - name: Grant Accessibility access
+        run: |
+          sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" "INSERT OR REPLACE INTO access (service, client, client_type, auth_value, auth_reason, auth_version, flags) VALUES ('kTCCServiceAccessibility', '/usr/local/bin/scrollreversed', 1, 2, 4, 1, 0);"
+          # tccd rereads its database when it restarts
+          sudo killall tccd
+          cp scrollreversed/launchd/io.yiyuzhou.scrollreversed.plist ~/Library/LaunchAgents/
+      - name: Without lines, distances stay and the mouse is reversed
+        run: |
+          bash -x probe/e2e.sh configure baseline 'mouse scrolling on both axes' 'verbose = true\n'
+          bash -x probe/e2e.sh observe baseline probe/expected/baseline.txt
+          bash -x probe/e2e.sh apps baseline
+      - name: Without lines, in Chrome
+        continue-on-error: true
+        run: bash -x probe/e2e.sh chrome baseline
+      - name: Three lines per step, reversed
+        run: |
+          bash -x probe/e2e.sh configure lines 'mouse scrolling on both axes, and scrolling 3 lines per wheel step' 'lines = 3\nverbose = true\n'
+          bash -x probe/e2e.sh observe lines probe/expected/lines.txt
+          bash -x probe/e2e.sh apps lines
+      - name: Three lines per step, in Chrome
+        continue-on-error: true
+        run: bash -x probe/e2e.sh chrome lines
+      - name: Three lines per step with the trackpad reversed
+        run: |
+          bash -x probe/e2e.sh configure trackpad 'trackpad scrolling on both axes, and scrolling 3 lines per wheel step' 'device = "trackpad"\nlines = 3\nverbose = true\n'
+          bash -x probe/e2e.sh observe trackpad probe/expected/trackpad.txt
+      - name: Option turns the steps off over the file
+        run: |
+          bash -x probe/e2e.sh configure override 'mouse scrolling on both axes' 'lines = 3\nverbose = true\n' --lines=0
+          bash -x probe/e2e.sh observe override probe/expected/baseline.txt
+      - name: Daemon log
+        if: always()
+        run: |
+          cat /tmp/scrollreversed.log >>out/daemon.log
+          cat out/daemon.log
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: e2e
+          path: out
+
+  nix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@main
+      - uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Cross build
+        run: |
+          mkdir -p out
+          nix build ./scrollreversed -L 2>&1 | tee out/build.log
+          ls -lR result/ | tee out/result.txt
+          file -L result/bin/scrollreversed | tee -a out/result.txt
+      - name: Flake checks
+        run: nix flake check ./scrollreversed -L 2>&1 | tee out/check.log
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: nix
           path: out

@@ -50,6 +50,20 @@ pub fn render(config_path: &str, date: &str) -> Vec<u8> {
         .choice_key::<Devices>("device", "Device whose scrolling is reversed.")
         .choice_key::<Axes>("axis", "Axis along which scrolling is reversed.")
         .control("TP", [])
+        .text([bold("lines"), roman(" = "), italic("integer")])
+        .text([roman(
+            "Lines that each step of a mouse wheel scrolls in place of its \
+             accelerated distance, from 0 to 255.  0 keeps the acceleration.  \
+             Defaults to 0.",
+        )])
+        .control("IP", [])
+        .text([roman(
+            "The steps apply to every scroll event in whole lines, which \
+             wheels send, whatever the device key says.  Trackpads and the \
+             Magic Mouse scroll continuously and keep their acceleration.  \
+             Reversal applies to the fixed steps.",
+        )])
+        .control("TP", [])
         .text([bold("verbose"), roman(" = "), italic("boolean")])
         .text([roman(
             "Log every scroll event and how it was classified to standard \
@@ -61,6 +75,12 @@ pub fn render(config_path: &str, date: &str) -> Vec<u8> {
              turned off in System Settings:",
         )])
         .example(&["device = \"trackpad\"", "axis = \"vertical\""])
+        .control("PP", [])
+        .text([roman(
+            "Keep reversing the mouse, and scroll three lines per wheel step \
+             without acceleration:",
+        )])
+        .example(&["lines = 3"])
         .control("PP", [])
         .text([roman("Restart the launchd agent to apply the change:")])
         .example(&["launchctl kickstart -k gui/$(id -u)/io.yiyuzhou.scrollreversed"])

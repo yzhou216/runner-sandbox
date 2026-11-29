@@ -10,7 +10,9 @@ Darwin daemon reversing mouse or trackpad scrolling
 
 System Settings applies natural scrolling to the mouse and the trackpad alike.
 `scrollreversed` reverses one of the two, so they scroll in opposite
-directions.
+directions.  It can also turn off scroll acceleration for mouse wheels, as
+[DiscreteScroll](https://github.com/emreyolcu/discrete-scroll) does, so that
+every wheel step scrolls the same number of lines.
 
 It runs as a launchd agent with a Quartz event tap.  The tap looks up the
 device behind each scroll event in the I/O Registry and classifies it as
@@ -18,6 +20,11 @@ System Settings does, so a Magic Mouse counts as a mouse.  Events from unknown
 senders are classified by gesture phase.  For the selected device, every delta
 in the event is negated, including the one in the embedded HID event that
 WebKit reads.
+
+With the `lines` key or the `--lines` option set, every scroll event in whole
+lines, which wheels send, gets that many lines in its line, fixed-point, and
+point deltas before any reversal.  Trackpads and the Magic Mouse scroll
+continuously and keep their acceleration.
 
 ## Building
 

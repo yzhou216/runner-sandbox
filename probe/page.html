@@ -1,0 +1,19 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+SPDX-License-Identifier: 0BSD OR CC0-1.0
+-->
+<title>wheel</title>
+<body style="margin: 0; width: 100000px; height: 100000px; background: linear-gradient(white, gray)">
+<script>
+let count = 0;
+const log = text => fetch('/log?' + encodeURIComponent(text));
+addEventListener('wheel', event => {
+  const n = ++count, x = scrollX, y = scrollY;
+  log(`wheel ${n} deltaY=${event.deltaY} deltaX=${event.deltaX} deltaMode=${event.deltaMode}`);
+  setTimeout(() => log(`scrolled ${n} by y=${scrollY - y} x=${scrollX - x}`), 400);
+}, {passive: true});
+log('loaded');
+</script>
+</body>
