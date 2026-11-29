@@ -29,20 +29,21 @@ impl App {
     /// which would otherwise search the list out of sight
     pub(super) fn showing_outputs(self) -> Self {
         let output = self
-            .output
+            .navigation
+            .output()
             .filter(|id| self.workspace.output(*id).is_some())
             .or_else(|| self.workspace.outputs().first().map(|output| output.id));
+        let app = self.without_search();
         Self {
-            outputs_shown: true,
-            output,
-            ..self.without_search()
+            navigation: app.navigation.with_outputs_shown(true).with_output(output),
+            ..app
         }
     }
 
     /// Shows the cue list again in place of the outputs
     pub(super) fn showing_cues(self) -> Self {
         Self {
-            outputs_shown: false,
+            navigation: self.navigation.with_outputs_shown(false),
             ..self
         }
     }
@@ -72,7 +73,8 @@ impl App {
     /// Returns the place of the output that the inspector shows
     pub(in crate::front) fn output_row(&self) -> Option<usize> {
         let outputs = self.workspace.outputs();
-        self.output
+        self.navigation
+            .output()
             .and_then(|id| outputs.iter().position(|output| output.id == id))
     }
 
