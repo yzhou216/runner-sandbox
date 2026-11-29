@@ -177,10 +177,10 @@ fn touches(result: &DebounceEventResult, names: &[PathBuf]) -> bool {
 /// editor may write in place, and returns the directories now watched, the
 /// nearest first, or why no directory can be watched.  A file that is a
 /// symbolic link has the directory of its target watched too, where its
-/// edits show up, and on Darwin the parent of the nearest directory, which
-/// tells of its removal.  The watch goes in anew even when the directory is
-/// the same, since a directory that was deleted and made again takes its old
-/// watch with it.
+/// edits show up, and on Darwin the two directories above the nearest one,
+/// which tell of its removal.  The watch goes in anew even when the directory
+/// is the same, since a directory that was deleted and made again takes its
+/// old watch with it.
 fn rewatch(
     watcher: &mut Watcher,
     watched: &[PathBuf],
@@ -202,19 +202,20 @@ fn rewatch(
         let _ = watcher.watch(file, RecursiveMode::NonRecursive);
     }
     // FSEvents tells of the entries in a directory, and not of the directory
-    // itself going, so the removal of the watched directory shows up only
-    // through its parent.  A failure is moot, as the watch is then as before.
-    let parent = directory
-        .as_deref()
-        .and_then(Path::parent)
+    // itself going, so the removal of the watched directory, or of the one
+    // that holds it, shows up only through the two directories above.  A
+    // failure is moot, as the watch is then as before.
+    let above = directory
+        .iter()
+        .flat_map(|directory| directory.ancestors().skip(1).take(2))
         .filter(|_| RecommendedWatcher::kind() == WatcherKind::Fsevent)
-        .filter(|parent| watcher.watch(parent, RecursiveMode::NonRecursive).is_ok());
+        .filter(|above| watcher.watch(above, RecursiveMode::NonRecursive).is_ok());
     let target = link_directory(file)
         .filter(|target| watcher.watch(target, RecursiveMode::NonRecursive).is_ok());
     Ok(directory
         .iter()
         .map(PathBuf::as_path)
-        .chain(parent)
+        .chain(above)
         .map(Path::to_owned)
         .chain(target)
         .collect())
