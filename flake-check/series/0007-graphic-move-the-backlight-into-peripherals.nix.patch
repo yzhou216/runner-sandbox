@@ -1,0 +1,69 @@
+From 9b1427d73899dd8f3a0d9afaceb2895424edb857 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:19 -0800
+Subject: [PATCH 07/15] graphic: move the backlight into peripherals.nix
+
+DRAFT
+---
+ modules/nixos/graphic/peripherals.nix | 8 +++++++-
+ modules/nixos/tty/default.nix         | 1 -
+ modules/nixos/tty/peripherals.nix     | 3 ---
+ modules/nixos/tty/users.nix           | 1 -
+ 4 files changed, 7 insertions(+), 6 deletions(-)
+ delete mode 100644 modules/nixos/tty/peripherals.nix
+
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index 873b577..c40a836 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -27,7 +27,13 @@
+     udev.packages = [ pkgs.libmtp ];
+   };
+ 
+-  hardware.bluetooth.enable = true;
++  hardware = {
++    bluetooth.enable = true;
++    acpilight.enable = true;
++  };
+ 
+   security.rtkit.enable = true;
++
++  # Access to the backlight and the GPU devices
++  users.users.yiyu.extraGroups = [ "video" ];
+ }
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index 22e54b4..bd626f6 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -7,7 +7,6 @@
+     ./locale.nix
+     ./users.nix
+     ./network.nix
+-    ./peripherals.nix
+     ./snapshots.nix
+     ./podman.nix
+     ./guix.nix
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+deleted file mode 100644
+index 267ddf5..0000000
+--- a/modules/nixos/tty/peripherals.nix
++++ /dev/null
+@@ -1,3 +0,0 @@
+-{
+-  hardware.acpilight.enable = true;
+-}
+diff --git a/modules/nixos/tty/users.nix b/modules/nixos/tty/users.nix
+index 4b999b4..5d76741 100644
+--- a/modules/nixos/tty/users.nix
++++ b/modules/nixos/tty/users.nix
+@@ -5,7 +5,6 @@
+     description = "Yiyu Zhou";
+     extraGroups = [
+       "wheel"
+-      "video"
+       "podman"
+     ];
+ 
+-- 
+2.56.1
+

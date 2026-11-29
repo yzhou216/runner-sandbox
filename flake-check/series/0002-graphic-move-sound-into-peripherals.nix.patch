@@ -1,0 +1,57 @@
+From 45b731e83431e9c8f482b894e5dbcc3a526ea528 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:01 -0800
+Subject: [PATCH 02/15] graphic: move sound into peripherals.nix
+
+DRAFT
+---
+ modules/nixos/graphic/peripherals.nix | 13 +++++++++++--
+ modules/nixos/tty/peripherals.nix     |  7 -------
+ 2 files changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index 8c43259..ad7469f 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -1,5 +1,14 @@
+ { pkgs, ... }:
+ {
+-  # Grant uaccess to MTP devices, which systemd only does for adb
+-  services.udev.packages = [ pkgs.libmtp ];
++  services = {
++    pipewire.alsa = {
++      enable = true;
++      support32Bit = true;
++    };
++
++    # Grant uaccess to MTP devices, which systemd only does for adb
++    udev.packages = [ pkgs.libmtp ];
++  };
++
++  security.rtkit.enable = true;
+ }
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index 986a6ed..0863cf0 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -1,10 +1,5 @@
+ {
+   services = {
+-    pipewire.alsa = {
+-      enable = true;
+-      support32Bit = true;
+-    };
+-
+     # Common UNIX Printing System
+     printing.enable = true;
+ 
+@@ -27,6 +22,4 @@
+     bluetooth.enable = true;
+     acpilight.enable = true;
+   };
+-
+-  security.rtkit.enable = true;
+ }
+-- 
+2.56.1
+

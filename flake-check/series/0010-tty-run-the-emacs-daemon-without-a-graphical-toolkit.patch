@@ -1,0 +1,61 @@
+From eaa066d40c98d755910610dca05cb771c62f25fa Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:55:09 -0800
+Subject: [PATCH 10/15] tty: run the emacs daemon without a graphical toolkit
+
+DRAFT
+---
+ modules/nixos/tty/editors.nix | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/modules/nixos/tty/editors.nix b/modules/nixos/tty/editors.nix
+index e88795e..9bb43d0 100644
+--- a/modules/nixos/tty/editors.nix
++++ b/modules/nixos/tty/editors.nix
+@@ -1,6 +1,10 @@
++{ lib, pkgs, ... }:
+ {
+   programs.neovim.enable = true;
+ 
++  # Emacs daemon from master without a graphical toolkit
++  services.emacs.package = lib.mkDefault pkgs.emacs-git-nox;
++
+   nixpkgs.overlays = [
+     (import (
+       builtins.fetchTarball {
+@@ -8,7 +12,7 @@
+       }
+     ))
+ 
+-    (_: prev: {
++    (final: prev: {
+       emacs-git = prev.emacs-git.overrideAttrs (
+         _: prevAttrs: {
+           src = builtins.fetchGit {
+@@ -20,6 +24,23 @@
+           patches = (prevAttrs.patches or [ ]) ++ [ ./emacs-refill-newline.patch ];
+         }
+       );
++
++      /*
++        The emacs-git-nox of emacs-overlay derives from its own emacs-git
++        rather than from the one above, so it would miss the source and
++        the patch set there.  Apply the overrides that it uses, which
++        drop the graphical toolkit, to the emacs-git above instead.
++      */
++      emacs-git-nox =
++        (final.emacs-git.override {
++          withNS = false;
++          withX = false;
++          withGTK3 = false;
++          withWebP = false;
++        }).overrideAttrs
++          (prevAttrs: {
++            name = "${prevAttrs.name}-nox";
++          });
+     })
+   ];
+ }
+-- 
+2.56.1
+

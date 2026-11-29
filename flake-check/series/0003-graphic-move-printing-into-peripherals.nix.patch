@@ -1,0 +1,41 @@
+From b3b2385da6df65c0e38c5ee2a671746449dc8a24 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:01 -0800
+Subject: [PATCH 03/15] graphic: move printing into peripherals.nix
+
+DRAFT
+---
+ modules/nixos/graphic/peripherals.nix | 3 +++
+ modules/nixos/tty/peripherals.nix     | 3 ---
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index ad7469f..ae0d33c 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -6,6 +6,9 @@
+       support32Bit = true;
+     };
+ 
++    # Common UNIX Printing System
++    printing.enable = true;
++
+     # Grant uaccess to MTP devices, which systemd only does for adb
+     udev.packages = [ pkgs.libmtp ];
+   };
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index 0863cf0..3e54955 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -1,8 +1,5 @@
+ {
+   services = {
+-    # Common UNIX Printing System
+-    printing.enable = true;
+-
+     # Touchpad support (enabled default in most desktopManager)
+     libinput.enable = true;
+ 
+-- 
+2.56.1
+

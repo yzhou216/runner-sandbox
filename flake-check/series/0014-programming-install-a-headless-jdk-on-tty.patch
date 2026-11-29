@@ -1,0 +1,67 @@
+From c44a6a371ecb96247ecae8de6943978990f5d733 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:56:02 -0800
+Subject: [PATCH 14/15] programming: install a headless jdk on tty
+
+DRAFT
+---
+ modules/darwin/programming.nix        | 3 +++
+ modules/nixos/graphic/programming.nix | 3 +++
+ modules/nixos/tty/programming.nix     | 3 +++
+ modules/workstation/programming.nix   | 1 -
+ 4 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/modules/darwin/programming.nix b/modules/darwin/programming.nix
+index 82464c6..e16d5cb 100644
+--- a/modules/darwin/programming.nix
++++ b/modules/darwin/programming.nix
+@@ -3,5 +3,8 @@
+   environment.systemPackages = with pkgs; [
+     # Lisp
+     racket
++
++    # Java
++    temurin-bin # OpenJDK
+   ];
+ }
+diff --git a/modules/nixos/graphic/programming.nix b/modules/nixos/graphic/programming.nix
+index 82464c6..e16d5cb 100644
+--- a/modules/nixos/graphic/programming.nix
++++ b/modules/nixos/graphic/programming.nix
+@@ -3,5 +3,8 @@
+   environment.systemPackages = with pkgs; [
+     # Lisp
+     racket
++
++    # Java
++    temurin-bin # OpenJDK
+   ];
+ }
+diff --git a/modules/nixos/tty/programming.nix b/modules/nixos/tty/programming.nix
+index a9e9871..d2fe1a3 100644
+--- a/modules/nixos/tty/programming.nix
++++ b/modules/nixos/tty/programming.nix
+@@ -3,5 +3,8 @@
+   environment.systemPackages = with pkgs; [
+     # Lisp
+     (lib.lowPrio racket-minimal) # without DrRacket
++
++    # Java
++    (lib.lowPrio jdk21_headless) # OpenJDK 21 without AWT
+   ];
+ }
+diff --git a/modules/workstation/programming.nix b/modules/workstation/programming.nix
+index 9b5e881..4b269ba 100644
+--- a/modules/workstation/programming.nix
++++ b/modules/workstation/programming.nix
+@@ -56,7 +56,6 @@
+     haskellPackages.haskell-language-server
+ 
+     # Java
+-    temurin-bin # OpenJDK
+     jdt-language-server
+ 
+     # WWW
+-- 
+2.56.1
+

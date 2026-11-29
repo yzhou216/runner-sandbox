@@ -1,0 +1,56 @@
+From 8ebcfc15c13a89505df0b6dcd3c4435bfc1df61b Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:01 -0800
+Subject: [PATCH 04/15] graphic: move the touchpad into peripherals.nix
+
+DRAFT
+---
+ modules/nixos/graphic/peripherals.nix |  3 +++
+ modules/nixos/tty/peripherals.nix     | 19 +++++++------------
+ 2 files changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index ae0d33c..98fea58 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -9,6 +9,9 @@
+     # Common UNIX Printing System
+     printing.enable = true;
+ 
++    # Touchpad support (enabled default in most desktopManager)
++    libinput.enable = true;
++
+     # Grant uaccess to MTP devices, which systemd only does for adb
+     udev.packages = [ pkgs.libmtp ];
+   };
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index 3e54955..af210c1 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -1,16 +1,11 @@
+ {
+-  services = {
+-    # Touchpad support (enabled default in most desktopManager)
+-    libinput.enable = true;
+-
+-    keyd = {
+-      enable = true;
+-      keyboards.default = {
+-        ids = [ "*" ];
+-        settings = {
+-          main.capslock = "leftcontrol";
+-          "control"."[" = "esc";
+-        };
++  services.keyd = {
++    enable = true;
++    keyboards.default = {
++      ids = [ "*" ];
++      settings = {
++        main.capslock = "leftcontrol";
++        "control"."[" = "esc";
+       };
+     };
+   };
+-- 
+2.56.1
+

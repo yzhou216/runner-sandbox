@@ -1,0 +1,49 @@
+From dfdbe4d8006e88c33f94b76764811969aa8b2339 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:26 -0800
+Subject: [PATCH 08/15] graphic: move the automatic time zone into locale.nix
+
+DRAFT
+---
+ modules/nixos/graphic/default.nix | 1 +
+ modules/nixos/graphic/locale.nix  | 4 ++++
+ modules/nixos/tty/locale.nix      | 2 --
+ 3 files changed, 5 insertions(+), 2 deletions(-)
+ create mode 100644 modules/nixos/graphic/locale.nix
+
+diff --git a/modules/nixos/graphic/default.nix b/modules/nixos/graphic/default.nix
+index 30734cc..2465cf6 100644
+--- a/modules/nixos/graphic/default.nix
++++ b/modules/nixos/graphic/default.nix
+@@ -3,6 +3,7 @@
+     ./session.nix
+     ./programs.nix
+     ./peripherals.nix
++    ./locale.nix
+     ./editors.nix
+   ];
+ }
+diff --git a/modules/nixos/graphic/locale.nix b/modules/nixos/graphic/locale.nix
+new file mode 100644
+index 0000000..067e222
+--- /dev/null
++++ b/modules/nixos/graphic/locale.nix
+@@ -0,0 +1,4 @@
++{
++  # Time zone from the location of the machine, through geoclue
++  services.automatic-timezoned.enable = true;
++}
+diff --git a/modules/nixos/tty/locale.nix b/modules/nixos/tty/locale.nix
+index 14c97d4..6cdfd4a 100644
+--- a/modules/nixos/tty/locale.nix
++++ b/modules/nixos/tty/locale.nix
+@@ -15,6 +15,4 @@
+       "LC_TIME"
+     ] (_: "en_US.UTF-8");
+   };
+-
+-  services.automatic-timezoned.enable = true;
+ }
+-- 
+2.56.1
+

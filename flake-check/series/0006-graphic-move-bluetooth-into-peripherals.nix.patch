@@ -1,0 +1,38 @@
+From b8a47670fb054a160887f4fc9708b899c4f5e9ee Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:11 -0800
+Subject: [PATCH 06/15] graphic: move bluetooth into peripherals.nix
+
+DRAFT
+---
+ modules/nixos/graphic/peripherals.nix | 2 ++
+ modules/nixos/tty/peripherals.nix     | 5 +----
+ 2 files changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index 5509ab9..873b577 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -27,5 +27,7 @@
+     udev.packages = [ pkgs.libmtp ];
+   };
+ 
++  hardware.bluetooth.enable = true;
++
+   security.rtkit.enable = true;
+ }
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index 4eacd2b..267ddf5 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -1,6 +1,3 @@
+ {
+-  hardware = {
+-    bluetooth.enable = true;
+-    acpilight.enable = true;
+-  };
++  hardware.acpilight.enable = true;
+ }
+-- 
+2.56.1
+

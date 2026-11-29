@@ -1,0 +1,73 @@
+From 52492b790cc024e7381b76d22a4526f4849a0db6 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:55:25 -0800
+Subject: [PATCH 11/15] editors: keep the wayland clipboard of neovim out of
+ tty
+
+DRAFT
+---
+ modules/darwin/editors.nix        | 5 ++++-
+ modules/nixos/graphic/editors.nix | 2 ++
+ modules/nixos/tty/editors.nix     | 5 ++++-
+ modules/workstation/editors.nix   | 5 +----
+ 4 files changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/modules/darwin/editors.nix b/modules/darwin/editors.nix
+index 8cb781d..d1bba19 100644
+--- a/modules/darwin/editors.nix
++++ b/modules/darwin/editors.nix
+@@ -1,6 +1,9 @@
+ { pkgs, ... }:
+ {
+-  environment.systemPackages = [ pkgs.emacs-macport ];
++  environment.systemPackages = with pkgs; [
++    emacs-macport
++    neovim
++  ];
+ 
+   services.emacs.package = pkgs.emacs-macport;
+ }
+diff --git a/modules/nixos/graphic/editors.nix b/modules/nixos/graphic/editors.nix
+index 12cc5ca..26f4c38 100644
+--- a/modules/nixos/graphic/editors.nix
++++ b/modules/nixos/graphic/editors.nix
+@@ -1,5 +1,7 @@
+ { pkgs, ... }:
+ {
++  programs.neovim.enable = true;
++
+   # Emacs from master, which the overlays of the tty directory provide
+   services.emacs.package = pkgs.emacs-git;
+ }
+diff --git a/modules/nixos/tty/editors.nix b/modules/nixos/tty/editors.nix
+index 9bb43d0..efa85be 100644
+--- a/modules/nixos/tty/editors.nix
++++ b/modules/nixos/tty/editors.nix
+@@ -1,6 +1,9 @@
+ { lib, pkgs, ... }:
+ {
+-  programs.neovim.enable = true;
++  environment.systemPackages = with pkgs; [
++    # Neovim without wl-clipboard, the clipboard tool of Wayland
++    (lib.lowPrio (neovim.overrideAttrs { waylandSupport = false; }))
++  ];
+ 
+   # Emacs daemon from master without a graphical toolkit
+   services.emacs.package = lib.mkDefault pkgs.emacs-git-nox;
+diff --git a/modules/workstation/editors.nix b/modules/workstation/editors.nix
+index 9b28daf..2bebf48 100644
+--- a/modules/workstation/editors.nix
++++ b/modules/workstation/editors.nix
+@@ -5,8 +5,5 @@
+ {
+   services.emacs.enable = true;
+   programs.vim.enable = true;
+-  environment.systemPackages = with pkgs; [
+-    neovim
+-    steelix
+-  ];
++  environment.systemPackages = with pkgs; [ steelix ];
+ }
+-- 
+2.56.1
+

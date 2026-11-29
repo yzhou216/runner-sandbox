@@ -1,0 +1,56 @@
+From 8cd13ae0c5e8c143ffc0a64f5eea7550ee6c6a16 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:11 -0800
+Subject: [PATCH 05/15] graphic: move keyd into peripherals.nix
+
+DRAFT
+---
+ modules/nixos/graphic/peripherals.nix | 11 +++++++++++
+ modules/nixos/tty/peripherals.nix     | 11 -----------
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index 98fea58..5509ab9 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -12,6 +12,17 @@
+     # Touchpad support (enabled default in most desktopManager)
+     libinput.enable = true;
+ 
++    keyd = {
++      enable = true;
++      keyboards.default = {
++        ids = [ "*" ];
++        settings = {
++          main.capslock = "leftcontrol";
++          "control"."[" = "esc";
++        };
++      };
++    };
++
+     # Grant uaccess to MTP devices, which systemd only does for adb
+     udev.packages = [ pkgs.libmtp ];
+   };
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index af210c1..4eacd2b 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -1,15 +1,4 @@
+ {
+-  services.keyd = {
+-    enable = true;
+-    keyboards.default = {
+-      ids = [ "*" ];
+-      settings = {
+-        main.capslock = "leftcontrol";
+-        "control"."[" = "esc";
+-      };
+-    };
+-  };
+-
+   hardware = {
+     bluetooth.enable = true;
+     acpilight.enable = true;
+-- 
+2.56.1
+
