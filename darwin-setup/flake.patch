@@ -1,8 +1,22 @@
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
-The changes to github.com/yzhou216/flake under test, as a diff against
-b4cbfea, under the terms of that repository:
+The changes to github.com/yzhou216/flake under test, the graphic series
+on the layout series v6, 445dfc1, as a diff against e018cd6, under the
+terms of that repository:
 
+diff --git a/.editorconfig b/.editorconfig
+new file mode 100644
+index 0000000..24ecbdb
+--- /dev/null
++++ b/.editorconfig
+@@ -0,0 +1,7 @@
++# EditorConfig, which shfmt reads for the format of shell scripts
++root = true
++
++[*.sh]
++indent_style = space
++indent_size = 2
++switch_case_indent = true
 diff --git a/.github/workflows/build-galago.yml b/.github/workflows/build-galago.yml
 index 7930cc5..dbd32aa 100644
 --- a/.github/workflows/build-galago.yml
@@ -143,9 +157,25 @@ index 0000000..b2a93c0
 +      - name: Check the flake
 +        run: nix flake check --impure --all-systems --keep-going
 diff --git a/flake.lock b/flake.lock
-index f09c879..ec8257e 100644
+index b3f4d32..ec8257e 100644
 --- a/flake.lock
 +++ b/flake.lock
+@@ -47,13 +47,13 @@
+       "locked": {
+         "lastModified": 1795747999,
+         "narHash": "sha256-VTPsIOYem/zQCO1QF3cpa4pLg2EoexjX5R1u3fs3L4k=",
+-        "owner": "lnl7",
++        "owner": "nix-darwin",
+         "repo": "nix-darwin",
+         "rev": "594c680c429be020d7130cc2b17d43c4760d17c7",
+         "type": "github"
+       },
+       "original": {
+-        "owner": "lnl7",
++        "owner": "nix-darwin",
+         "repo": "nix-darwin",
+         "type": "github"
+       }
 @@ -155,22 +155,6 @@
          "type": "indirect"
        }
@@ -169,6 +199,22 @@ index f09c879..ec8257e 100644
      "homebrew-cask": {
        "flake": false,
        "locked": {
+@@ -248,13 +232,13 @@
+       "locked": {
+         "lastModified": 1795755327,
+         "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
+-        "owner": "zhaofengli-wip",
++        "owner": "zhaofengli",
+         "repo": "nix-homebrew",
+         "rev": "b279e781fbfede43b2b20e7278cf3c5312ca3301",
+         "type": "github"
+       },
+       "original": {
+-        "owner": "zhaofengli-wip",
++        "owner": "zhaofengli",
+         "repo": "nix-homebrew",
+         "type": "github"
+       }
 @@ -409,7 +393,6 @@
        "inputs": {
          "darwin": "darwin",
@@ -178,9 +224,23 @@ index f09c879..ec8257e 100644
          "homebrew-core": "homebrew-core",
          "mac-app-util": "mac-app-util",
 diff --git a/flake.nix b/flake.nix
-index 1b17352..483afe5 100644
+index b9af5be..483afe5 100644
 --- a/flake.nix
 +++ b/flake.nix
+@@ -30,11 +30,11 @@
+     openwrt-imagebuilder.url = "github:astro/nix-openwrt-imagebuilder";
+ 
+     darwin = {
+-      url = "github:lnl7/nix-darwin";
++      url = "github:nix-darwin/nix-darwin";
+       inputs.nixpkgs.follows = "nixpkgs";
+     };
+ 
+-    nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
++    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+ 
+     homebrew-core = {
+       url = "github:homebrew/homebrew-core";
 @@ -46,11 +46,6 @@
        flake = false;
      };
@@ -389,11 +449,11 @@ index 8350ac4..fdc1404 100644
    isoImage.squashfsCompression = "zstd";
 diff --git a/machines/darwin/iris.nix b/machines/darwin/iris.nix
 deleted file mode 100644
-index df64c2c..0000000
+index 6452831..0000000
 --- a/machines/darwin/iris.nix
 +++ /dev/null
 @@ -1,10 +0,0 @@
--{ ... }:
+-{ }:
 -{
 -  imports = [
 -    ./state-version.nix
@@ -471,13 +531,13 @@ rename from machines/nixos/facter/galago.json
 rename to machines/galago/facter.json
 diff --git a/machines/iris/default.nix b/machines/iris/default.nix
 new file mode 100644
-index 0000000..eee4838
+index 0000000..b911359
 --- /dev/null
 +++ b/machines/iris/default.nix
 @@ -0,0 +1,10 @@
 +{ ... }:
 +{
-+  imports = [ ../../modules/darwin/default.nix ];
++  imports = [ ../../modules/darwin ];
 +
 +  system.primaryUser = "iris";
 +  networking.hostName = "m1";
@@ -487,13 +547,13 @@ index 0000000..eee4838
 +}
 diff --git a/machines/lexi/default.nix b/machines/lexi/default.nix
 new file mode 100644
-index 0000000..8554b4c
+index 0000000..7469328
 --- /dev/null
 +++ b/machines/lexi/default.nix
 @@ -0,0 +1,10 @@
 +{ ... }:
 +{
-+  imports = [ ../../modules/darwin/default.nix ];
++  imports = [ ../../modules/darwin ];
 +
 +  system.primaryUser = "lexi";
 +  networking.hostName = "air";
@@ -607,10 +667,10 @@ rename from machines/nixos/facter/router.json
 rename to machines/router/facter.json
 diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
 new file mode 100644
-index 0000000..1bcafaa
+index 0000000..bac41a7
 --- /dev/null
 +++ b/modules/darwin/default.nix
-@@ -0,0 +1,15 @@
+@@ -0,0 +1,16 @@
 +# Darwin preferences and config items
 +{
 +  imports = [
@@ -624,6 +684,7 @@ index 0000000..1bcafaa
 +    ./network.nix
 +    ./shell.nix
 +    ./tools.nix
++    ./programming.nix
 +  ];
 +}
 diff --git a/systems/darwin/default.nix b/modules/darwin/defaults.nix
@@ -740,13 +801,16 @@ index ce65330..f3bd3a5 100644
  }
 diff --git a/modules/darwin/editors.nix b/modules/darwin/editors.nix
 new file mode 100644
-index 0000000..8cb781d
+index 0000000..d1bba19
 --- /dev/null
 +++ b/modules/darwin/editors.nix
-@@ -0,0 +1,6 @@
+@@ -0,0 +1,9 @@
 +{ pkgs, ... }:
 +{
-+  environment.systemPackages = [ pkgs.emacs-macport ];
++  environment.systemPackages = with pkgs; [
++    emacs-macport
++    neovim
++  ];
 +
 +  services.emacs.package = pkgs.emacs-macport;
 +}
@@ -821,6 +885,22 @@ index 0000000..d886410
 +{
 +  services.tailscale.enable = true;
 +}
+diff --git a/modules/darwin/programming.nix b/modules/darwin/programming.nix
+new file mode 100644
+index 0000000..e16d5cb
+--- /dev/null
++++ b/modules/darwin/programming.nix
+@@ -0,0 +1,10 @@
++{ pkgs, ... }:
++{
++  environment.systemPackages = with pkgs; [
++    # Lisp
++    racket
++
++    # Java
++    temurin-bin # OpenJDK
++  ];
++}
 diff --git a/modules/darwin/shell.nix b/modules/darwin/shell.nix
 new file mode 100644
 index 0000000..8946295
@@ -833,14 +913,15 @@ index 0000000..8946295
 +}
 diff --git a/modules/darwin/tools.nix b/modules/darwin/tools.nix
 new file mode 100644
-index 0000000..7e20939
+index 0000000..93e15bc
 --- /dev/null
 +++ b/modules/darwin/tools.nix
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,13 @@
 +{ pkgs, ... }:
 +{
 +  environment.systemPackages = with pkgs; [
 +    coreutils
++    ffmpeg
 +
 +    # NixOS
 +    #nixos-facter
@@ -905,39 +986,104 @@ index 0000000..cdbdcc0
 +}
 diff --git a/modules/nixos/graphic/default.nix b/modules/nixos/graphic/default.nix
 new file mode 100644
-index 0000000..30734cc
+index 0000000..0255123
 --- /dev/null
 +++ b/modules/nixos/graphic/default.nix
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,11 @@
 +{
 +  imports = [
 +    ./session.nix
 +    ./programs.nix
 +    ./peripherals.nix
++    ./locale.nix
++    ./tools.nix
++    ./programming.nix
 +    ./editors.nix
 +  ];
 +}
 diff --git a/modules/nixos/graphic/editors.nix b/modules/nixos/graphic/editors.nix
 new file mode 100644
-index 0000000..12cc5ca
+index 0000000..26f4c38
 --- /dev/null
 +++ b/modules/nixos/graphic/editors.nix
-@@ -0,0 +1,5 @@
+@@ -0,0 +1,7 @@
 +{ pkgs, ... }:
 +{
++  programs.neovim.enable = true;
++
 +  # Emacs from master, which the overlays of the tty directory provide
 +  services.emacs.package = pkgs.emacs-git;
 +}
+diff --git a/modules/nixos/graphic/locale.nix b/modules/nixos/graphic/locale.nix
+new file mode 100644
+index 0000000..067e222
+--- /dev/null
++++ b/modules/nixos/graphic/locale.nix
+@@ -0,0 +1,4 @@
++{
++  # Time zone from the location of the machine, through geoclue
++  services.automatic-timezoned.enable = true;
++}
 diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
 new file mode 100644
-index 0000000..8c43259
+index 0000000..c40a836
 --- /dev/null
 +++ b/modules/nixos/graphic/peripherals.nix
-@@ -0,0 +1,5 @@
+@@ -0,0 +1,39 @@
 +{ pkgs, ... }:
 +{
-+  # Grant uaccess to MTP devices, which systemd only does for adb
-+  services.udev.packages = [ pkgs.libmtp ];
++  services = {
++    pipewire.alsa = {
++      enable = true;
++      support32Bit = true;
++    };
++
++    # Common UNIX Printing System
++    printing.enable = true;
++
++    # Touchpad support (enabled default in most desktopManager)
++    libinput.enable = true;
++
++    keyd = {
++      enable = true;
++      keyboards.default = {
++        ids = [ "*" ];
++        settings = {
++          main.capslock = "leftcontrol";
++          "control"."[" = "esc";
++        };
++      };
++    };
++
++    # Grant uaccess to MTP devices, which systemd only does for adb
++    udev.packages = [ pkgs.libmtp ];
++  };
++
++  hardware = {
++    bluetooth.enable = true;
++    acpilight.enable = true;
++  };
++
++  security.rtkit.enable = true;
++
++  # Access to the backlight and the GPU devices
++  users.users.yiyu.extraGroups = [ "video" ];
++}
+diff --git a/modules/nixos/graphic/programming.nix b/modules/nixos/graphic/programming.nix
+new file mode 100644
+index 0000000..e16d5cb
+--- /dev/null
++++ b/modules/nixos/graphic/programming.nix
+@@ -0,0 +1,10 @@
++{ pkgs, ... }:
++{
++  environment.systemPackages = with pkgs; [
++    # Lisp
++    racket
++
++    # Java
++    temurin-bin # OpenJDK
++  ];
 +}
 diff --git a/modules/nixos/graphic/programs.nix b/modules/nixos/graphic/programs.nix
 new file mode 100644
@@ -993,12 +1139,15 @@ index 0000000..ac3ef78
 +}
 diff --git a/modules/nixos/graphic/session.nix b/modules/nixos/graphic/session.nix
 new file mode 100644
-index 0000000..745e1a1
+index 0000000..3a7511c
 --- /dev/null
 +++ b/modules/nixos/graphic/session.nix
-@@ -0,0 +1,49 @@
+@@ -0,0 +1,52 @@
 +{ pkgs, ... }:
 +{
++  # Graphics stack of nixos-facter-modules, which tty turns off
++  facter.detected.graphics.enable = true;
++
 +  environment.systemPackages = with pkgs; [
 +    # Theming
 +    adwaita-icon-theme
@@ -1046,6 +1195,16 @@ index 0000000..745e1a1
 +    };
 +  };
 +}
+diff --git a/modules/nixos/graphic/tools.nix b/modules/nixos/graphic/tools.nix
+new file mode 100644
+index 0000000..1ade654
+--- /dev/null
++++ b/modules/nixos/graphic/tools.nix
+@@ -0,0 +1,4 @@
++{ pkgs, ... }:
++{
++  environment.systemPackages = with pkgs; [ ffmpeg ];
++}
 diff --git a/modules/nixos/tty/boot.nix b/modules/nixos/tty/boot.nix
 new file mode 100644
 index 0000000..759748d
@@ -1067,20 +1226,20 @@ index 0000000..759748d
 +}
 diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
 new file mode 100644
-index 0000000..22e54b4
+index 0000000..a53eff3
 --- /dev/null
 +++ b/modules/nixos/tty/default.nix
-@@ -0,0 +1,24 @@
+@@ -0,0 +1,25 @@
 +{
 +  imports = [
 +    ../../nix.nix
 +    ../../nixpkgs.nix
 +    ../../workstation
++    ./headless.nix
 +    ./boot.nix
 +    ./locale.nix
 +    ./users.nix
 +    ./network.nix
-+    ./peripherals.nix
 +    ./snapshots.nix
 +    ./podman.nix
 +    ./guix.nix
@@ -1088,6 +1247,7 @@ index 0000000..22e54b4
 +    ./gnupg.nix
 +    ./nix.nix
 +    ./tools.nix
++    ./programming.nix
 +    ./editors.nix
 +    ./version-control.nix
 +    ./documentation.nix
@@ -1112,12 +1272,19 @@ index 0000000..633b027
 +}
 diff --git a/modules/nixos/tty/editors.nix b/modules/nixos/tty/editors.nix
 new file mode 100644
-index 0000000..e88795e
+index 0000000..efa85be
 --- /dev/null
 +++ b/modules/nixos/tty/editors.nix
-@@ -0,0 +1,25 @@
+@@ -0,0 +1,49 @@
++{ lib, pkgs, ... }:
 +{
-+  programs.neovim.enable = true;
++  environment.systemPackages = with pkgs; [
++    # Neovim without wl-clipboard, the clipboard tool of Wayland
++    (lib.lowPrio (neovim.overrideAttrs { waylandSupport = false; }))
++  ];
++
++  # Emacs daemon from master without a graphical toolkit
++  services.emacs.package = lib.mkDefault pkgs.emacs-git-nox;
 +
 +  nixpkgs.overlays = [
 +    (import (
@@ -1126,7 +1293,7 @@ index 0000000..e88795e
 +      }
 +    ))
 +
-+    (_: prev: {
++    (final: prev: {
 +      emacs-git = prev.emacs-git.overrideAttrs (
 +        _: prevAttrs: {
 +          src = builtins.fetchGit {
@@ -1138,6 +1305,23 @@ index 0000000..e88795e
 +          patches = (prevAttrs.patches or [ ]) ++ [ ./emacs-refill-newline.patch ];
 +        }
 +      );
++
++      /*
++        The emacs-git-nox of emacs-overlay derives from its own emacs-git
++        rather than from the one above, so it would miss the source and
++        the patch set there.  Apply the overrides that it uses, which
++        drop the graphical toolkit, to the emacs-git above instead.
++      */
++      emacs-git-nox =
++        (final.emacs-git.override {
++          withNS = false;
++          withX = false;
++          withGTK3 = false;
++          withWebP = false;
++        }).overrideAttrs
++          (prevAttrs: {
++            name = "${prevAttrs.name}-nox";
++          });
 +    })
 +  ];
 +}
@@ -1170,15 +1354,33 @@ index 0000000..5b8a372
 +    gc.enable = true;
 +  };
 +}
-diff --git a/modules/nixos/tty/locale.nix b/modules/nixos/tty/locale.nix
+diff --git a/modules/nixos/tty/headless.nix b/modules/nixos/tty/headless.nix
 new file mode 100644
-index 0000000..f8ebe32
+index 0000000..af446cb
 --- /dev/null
-+++ b/modules/nixos/tty/locale.nix
-@@ -0,0 +1,20 @@
++++ b/modules/nixos/tty/headless.nix
+@@ -0,0 +1,12 @@
 +{ lib, ... }:
 +{
-+  # Internationalisation properties.
++  /*
++    nixos-facter-modules turns on the graphics stack, hardware.graphics
++    with Mesa and the DRM modules of the graphics card in the initrd,
++    whenever the hardware report lists a monitor.  The report of a
++    virtual machine lists the display of QEMU as one, so a machine
++    without a screen would get a graphics stack that nothing uses.  Keep
++    it off by default; the graphic directory turns it back on.
++  */
++  facter.detected.graphics.enable = lib.mkDefault false;
++}
+diff --git a/modules/nixos/tty/locale.nix b/modules/nixos/tty/locale.nix
+new file mode 100644
+index 0000000..6cdfd4a
+--- /dev/null
++++ b/modules/nixos/tty/locale.nix
+@@ -0,0 +1,18 @@
++{ lib, ... }:
++{
++  # Internationalisation properties
 +  i18n = {
 +    defaultLocale = "en_US.UTF-8";
 +    extraLocaleSettings = lib.genAttrs [
@@ -1193,8 +1395,6 @@ index 0000000..f8ebe32
 +      "LC_TIME"
 +    ] (_: "en_US.UTF-8");
 +  };
-+
-+  services.automatic-timezoned.enable = true;
 +}
 diff --git a/modules/nixos/tty/network.nix b/modules/nixos/tty/network.nix
 new file mode 100644
@@ -1253,44 +1453,6 @@ index 0000000..4b283d8
 +    nix-index.enable = true;
 +  };
 +}
-diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
-new file mode 100644
-index 0000000..986a6ed
---- /dev/null
-+++ b/modules/nixos/tty/peripherals.nix
-@@ -0,0 +1,32 @@
-+{
-+  services = {
-+    pipewire.alsa = {
-+      enable = true;
-+      support32Bit = true;
-+    };
-+
-+    # Common UNIX Printing System
-+    printing.enable = true;
-+
-+    # Touchpad support (enabled default in most desktopManager)
-+    libinput.enable = true;
-+
-+    keyd = {
-+      enable = true;
-+      keyboards.default = {
-+        ids = [ "*" ];
-+        settings = {
-+          main.capslock = "leftcontrol";
-+          "control"."[" = "esc";
-+        };
-+      };
-+    };
-+  };
-+
-+  hardware = {
-+    bluetooth.enable = true;
-+    acpilight.enable = true;
-+  };
-+
-+  security.rtkit.enable = true;
-+}
 diff --git a/modules/nixos/tty/podman.nix b/modules/nixos/tty/podman.nix
 new file mode 100644
 index 0000000..27a3415
@@ -1302,6 +1464,22 @@ index 0000000..27a3415
 +    enable = true;
 +    dockerSocket.enable = true;
 +  };
++}
+diff --git a/modules/nixos/tty/programming.nix b/modules/nixos/tty/programming.nix
+new file mode 100644
+index 0000000..d2fe1a3
+--- /dev/null
++++ b/modules/nixos/tty/programming.nix
+@@ -0,0 +1,10 @@
++{ lib, pkgs, ... }:
++{
++  environment.systemPackages = with pkgs; [
++    # Lisp
++    (lib.lowPrio racket-minimal) # without DrRacket
++
++    # Java
++    (lib.lowPrio jdk21_headless) # OpenJDK 21 without AWT
++  ];
 +}
 diff --git a/modules/nixos/tty/rqbit.nix b/modules/nixos/tty/rqbit.nix
 new file mode 100644
@@ -1417,11 +1595,11 @@ rename from systems/nixos/t3code-themes.nix
 rename to modules/nixos/tty/t3code/themes.nix
 diff --git a/modules/nixos/tty/tools.nix b/modules/nixos/tty/tools.nix
 new file mode 100644
-index 0000000..a8fe7d3
+index 0000000..7271411
 --- /dev/null
 +++ b/modules/nixos/tty/tools.nix
-@@ -0,0 +1,12 @@
-+{ pkgs, ... }:
+@@ -0,0 +1,15 @@
++{ lib, pkgs, ... }:
 +{
 +  programs.htop = {
 +    enable = true;
@@ -1429,6 +1607,9 @@ index 0000000..a8fe7d3
 +  };
 +
 +  environment.systemPackages = with pkgs; [
++    # FFmpeg without ffplay, which needs SDL
++    (lib.lowPrio ffmpeg-headless)
++
 +    # NixOS
 +    nixos-facter
 +  ];
@@ -1449,10 +1630,10 @@ index 0000000..898c5ec
 +}
 diff --git a/modules/nixos/tty/users.nix b/modules/nixos/tty/users.nix
 new file mode 100644
-index 0000000..4b999b4
+index 0000000..5d76741
 --- /dev/null
 +++ b/modules/nixos/tty/users.nix
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,35 @@
 +{
 +  # User account
 +  users.users.yiyu = {
@@ -1460,7 +1641,6 @@ index 0000000..4b999b4
 +    description = "Yiyu Zhou";
 +    extraGroups = [
 +      "wheel"
-+      "video"
 +      "podman"
 +    ];
 +
@@ -1525,10 +1705,11 @@ index 0000000..682b93d
 +}
 diff --git a/modules/workstation/documentation.nix b/modules/workstation/documentation.nix
 new file mode 100644
-index 0000000..5bdb86e
+index 0000000..748e541
 --- /dev/null
 +++ b/modules/workstation/documentation.nix
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,15 @@
++{ pkgs, ... }:
 +{
 +  documentation = {
 +    enable = true;
@@ -1536,20 +1717,71 @@ index 0000000..5bdb86e
 +    info.enable = true;
 +    doc.enable = true;
 +  };
++
++  environment.systemPackages = with pkgs; [
++    # manuals
++    man-pages
++    man-pages-posix
++  ];
 +}
 diff --git a/systems/editors.nix b/modules/workstation/editors.nix
-similarity index 100%
+similarity index 54%
 rename from systems/editors.nix
 rename to modules/workstation/editors.nix
+index 9b28daf..2bebf48 100644
+--- a/systems/editors.nix
++++ b/modules/workstation/editors.nix
+@@ -5,8 +5,5 @@
+ {
+   services.emacs.enable = true;
+   programs.vim.enable = true;
+-  environment.systemPackages = with pkgs; [
+-    neovim
+-    steelix
+-  ];
++  environment.systemPackages = with pkgs; [ steelix ];
+ }
 diff --git a/systems/dev.nix b/modules/workstation/programming.nix
-similarity index 100%
+similarity index 89%
 rename from systems/dev.nix
 rename to modules/workstation/programming.nix
+index d6040d6..1534a75 100644
+--- a/systems/dev.nix
++++ b/modules/workstation/programming.nix
+@@ -18,10 +18,6 @@
+     cmake
+     libtool
+ 
+-    # manuals
+-    man-pages
+-    man-pages-posix
+-
+     # C
+     libclang
+     bear
+@@ -45,7 +41,6 @@
+     # Lisp
+     guile
+     # akkuPackages.scheme-langserver # broken
+-    racket
+     sbcl
+     steel
+ 
+@@ -61,8 +56,7 @@
+     haskellPackages.haskell-language-server
+ 
+     # Java
+-    temurin-bin # OpenJDK
+-    jdt-language-server
++    (jdt-language-server.override { jdk25 = jdk25_headless; }) # without AWT
+ 
+     # WWW
+     vscode-langservers-extracted
 diff --git a/systems/shell.nix b/modules/workstation/shell.nix
-similarity index 95%
+similarity index 91%
 rename from systems/shell.nix
 rename to modules/workstation/shell.nix
-index 297c450..042a467 100644
+index 1c4fdc8..042a467 100644
 --- a/systems/shell.nix
 +++ b/modules/workstation/shell.nix
 @@ -14,7 +14,7 @@ let
@@ -1561,6 +1793,15 @@ index 297c450..042a467 100644
        fi
        if test "$TERM" = "xterm"; then
          PS1="\[\033]2;\h:\u:\w\007\]$PS1"
+@@ -32,7 +32,7 @@ in
+     // (
+       if stdenv.hostPlatform.isLinux then
+         { promptInit = bashPrompt; }
+-      else if stdenv.isDarwin then
++      else if stdenv.hostPlatform.isDarwin then
+         { interactiveShellInit = bashPrompt; }
+       else
+         { }
 diff --git a/modules/workstation/tmux.nix b/modules/workstation/tmux.nix
 new file mode 100644
 index 0000000..962d000
@@ -1572,21 +1813,17 @@ index 0000000..962d000
 +}
 diff --git a/modules/workstation/tools.nix b/modules/workstation/tools.nix
 new file mode 100644
-index 0000000..de622b0
+index 0000000..f1cb0a5
 --- /dev/null
 +++ b/modules/workstation/tools.nix
-@@ -0,0 +1,26 @@
-+{
-+  pkgs,
-+  ...
-+}:
+@@ -0,0 +1,22 @@
++{ pkgs, ... }:
 +{
 +  environment.systemPackages = with pkgs; [
 +    readline
 +    tree
 +    zstd
 +    skim
-+    ffmpeg
 +
 +    # network
 +    wget
@@ -1604,14 +1841,11 @@ index 0000000..de622b0
 +}
 diff --git a/modules/workstation/typesetting.nix b/modules/workstation/typesetting.nix
 new file mode 100644
-index 0000000..2fbbd91
+index 0000000..9045677
 --- /dev/null
 +++ b/modules/workstation/typesetting.nix
-@@ -0,0 +1,10 @@
-+{
-+  pkgs,
-+  ...
-+}:
+@@ -0,0 +1,7 @@
++{ pkgs, ... }:
 +{
 +  environment.systemPackages = with pkgs; [
 +    tectonic
@@ -1622,6 +1856,140 @@ diff --git a/systems/vc.nix b/modules/workstation/version-control.nix
 similarity index 100%
 rename from systems/vc.nix
 rename to modules/workstation/version-control.nix
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index 4647980..ef03acd 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -1,35 +1,108 @@
+ #!/usr/bin/env bash
+ 
+-open /System/Library/PreferencePanes/Security.prefPane
+-echo "STOP! Did you grant Full Disk Access for Terminal in System Settings?
+-^C to terminate if you have not, type your password to continue."
++set -e
+ 
+-echo -n Password: 
+-read -s password
++usage() {
++  echo 'usage: darwin_setup.sh <system>' >&2
++  echo 'where <system> names one of the darwinConfigurations of the flake,' \
++    'such as iris or lexi' >&2
++  exit 2
++}
++
++[ $# -eq 1 ] || usage
++# Name of the configuration and its user, also written to ~/.zprofile
++system=$1
++case $system in
++  '' | *[![:alnum:]_-]*) usage ;;
++esac
++
++echo -n Password:
++IFS= read -rs password
+ echo
+ 
+-# Change login shell to bash for iris
+-echo $password | sudo -S chsh -s /bin/bash iris
++# Run the setup again on the next login, until it is done
++setup=https://www.iloveiris.com/darwin_setup
++echo "bash <(curl -fL $setup) $system" >~/.zprofile
+ 
+-if csrutil status | grep 'enabled'; then
++# Install Nix
++if ! command -v nix >/dev/null; then
++  nix_profile=/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
++  if [ ! -e "$nix_profile" ]; then
++    curl -fL https://nixos.org/nix/install | sh -s -- --yes
++  fi
++  # shellcheck source=/dev/null
++  . "$nix_profile"
++fi
++
++# Clients granted Full Disk Access
++tcc=/Library/Application\ Support/com.apple.TCC/TCC.db
++full_disk_access="select client from access
++  where auth_value and service = 'kTCCServiceSystemPolicyAllFiles'"
++if ! sqlite3 "$tcc" "$full_disk_access" | grep 'com.apple.Terminal'; then
++  pane=x-apple.systempreferences:com.apple.preference.security
++  open "$pane?Privacy_AllFiles" || true
++  echo 'Grant Full Disk Access for Terminal in System Settings' \
++    'before continuing! Aborting...'
++  exit 1
++fi
++
++if csrutil status | grep 'status: enabled'; then
+   echo 'Disable SIP before executing! Aborting...'
+-  printf "\nBoot in to recovery and run\
+-	  \n$ csrutil enable --without fs --without debug --without nvram\n\n"
+-  read -p "Press return to poweroff"
+-  echo $password | sudo -S shutdown -h now
++  printf '\nBoot in to recovery and run\n%s\n\n' \
++    "\$ csrutil enable --without fs --without debug --without nvram"
++  read -rp "Press return to poweroff"
++  printf '%s\n' "$password" | sudo -S shutdown -h now
++  exit 1
+ fi
+ 
+ # yabai: enable non-Apple-signed arm64e binaries for Apple Silicon
+-echo $password | sudo -S nvram boot-args=-arm64e_preview_abi
++printf '%s\n' "$password" | sudo -S nvram boot-args=-arm64e_preview_abi
+ 
+-# nix-darwin
+-build_flake () {
+-  nix run --extra-experimental-features "nix-command flakes" \
+-	  nix-darwin -- switch --flake .#m1
++# dotfiles
++if [ ! -d ~/dotfiles ]; then
++  nix-shell -p git --run \
++    "git clone -b darwin https://gitlab.com/yiyuz/dotfiles.git ~/dotfiles"
++fi
++cd ~/dotfiles/
++nix-shell -p gnumake stow git --run "make && make install"
++
++# flake
++if [ ! -d ~/.config/flake ]; then
++  nix-shell -p git --run \
++    "git clone -b master https://gitlab.com/yiyuz/flake.git ~/.config/flake"
++fi
++cd ~/.config/flake/
++
++# nix with flakes, which a fresh install of Nix does not enable, and
++# with the settings of the flake, which the configurations accept
++nix_flakes() {
++  nix --extra-experimental-features 'nix-command flakes' \
++    --accept-flake-config "$@"
+ }
+ 
+-# Run twice to ensure
+-build_flake
+-build_flake
++systems=$(nix_flakes eval --raw .#darwinConfigurations \
++  --apply 'configurations: toString (builtins.attrNames configurations)')
++case " $systems " in
++  *" $system "*) ;;
++  *)
++    echo "The flake has no darwinConfigurations.$system, only: $systems" >&2
++    exit 1
++    ;;
++esac
+ 
+-printf "done!\n\n"
++# nix-darwin, with the darwin-rebuild of the darwin input that flake.lock pins
++darwin_rebuild=$(nix_flakes build --no-link --print-out-paths \
++  ".#darwinConfigurations.$system.config.system.build.darwin-rebuild")
++printf '%s\n' "$password" | sudo -S -v
++sudo "$darwin_rebuild/bin/darwin-rebuild" switch --flake ".#$system" \
++  --option accept-flake-config true
++
++# Change login shell to bash for the user of the system
++printf '%s\n' "$password" |
++  sudo -S chsh -s /run/current-system/sw/bin/bash "$system"
++
++# Nothing is left for the next login to run
++rm -f ~/.zprofile
++
++read -rp "Press return to reboot"
++printf '%s\n' "$password" | sudo -S reboot
 diff --git a/systems/man.nix b/systems/man.nix
 deleted file mode 100644
 index ba8120b..0000000
