@@ -11,6 +11,7 @@ mod line;
 pub(super) mod reasons;
 mod rows;
 mod scrolling;
+mod site;
 mod spot;
 mod tab;
 
@@ -23,12 +24,12 @@ use super::{
     config::Config,
     keymap::{Action, Press},
     update::{Measured, Read, Saved},
-    view::Site,
 };
 use crate::back::{Command, CueId, Device, Edit, Kind, OutputId, PatchEdit, Place, Remote};
 pub use field::{Caret, Focus, Setting};
 pub use line::LineKey;
 pub use scrolling::{Fold, Height, Page};
+pub use site::{Act, Site};
 pub use spot::Spot;
 pub use tab::Tab;
 
