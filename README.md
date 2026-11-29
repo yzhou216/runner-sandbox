@@ -4,44 +4,61 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# scrollreversed: fixed lines per wheel step, from unit tests to Chrome on macOS
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Tested an unpushed series that adds DiscreteScroll's fixed lines per wheel
+step to [scrollreversed](https://github.com/yzhou216/scrollreversed).
+`scrollreversed/` holds the tree of its last commit, and
+`scrollreversed.bundle` its history from master.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+- `probe/fields.m` (run 46312912776, macos-latest, macOS 26.7.2 arm64) prints
+  how CoreGraphics fills and couples the line, fixed-point, and point deltas
+  of scroll events, and what AppKit reads from them.
+- `test` (macos-latest) runs `cargo test`, Clippy with warnings denied, and
+  `cargo fmt --check` on stable and nightly for every commit of the series,
+  checks that the snapshot matches the last commit, and renders the manual
+  pages.
+- `e2e` (macos-latest) installs the release binary as a launchd agent with
+  Accessibility granted through `TCC.db`.  `probe/observe.swift` posts
+  wheel-like and trackpad-like events at the HID level and reads them after
+  every session tap, compared with `probe/expected/`, for four
+  configurations.  `probe/app.swift` and `probe/page.html` record what
+  AppKit, a WKWebView, and Google Chrome receive.
+- `nix` (ubuntu-latest) runs `nix build` (the cross build, with the tests
+  that run on GNU/Linux) and `nix flake check`.
 
-## Setup
+Outcome: everything passed in run 46315290544.  Run 46313946068 passed the
+tests of the feature commit alone, and run 46314539514 passed everything
+but Chrome's second launch (see below).
 
-Fork this repository, then clone it into the agent's skills directory:
+## Findings
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+- CoreGraphics creates an event of N lines with a line delta of N, a
+  fixed-point delta of N, and a point delta of 10 N, the 10 pixels per line
+  of `CGEventSourceGetPixelsPerLine`.  Writing the line delta alone, as
+  DiscreteScroll does, recomputes the fixed-point delta to N but the point
+  delta to 8 N.  Writing the other two deltas changes nothing else.
+- `NSEvent.deltaY`, and `scrollingDeltaY` without precise deltas, is the
+  fixed-point delta; WebKit and Chrome scroll 40 pixels per unit of it.
+- Events that CoreGraphics creates carry no HID event, so the embedded HID
+  delta is only tested with one that `IOHIDEventCreateScrollEvent` creates.
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+Received with the mouse reversed (DOM deltas in pixels; the page scrolled by
+the same amounts):
 
-## Contributing
+| Step                           | AppKit deltaY, no lines | 3 lines | WebKit and Chrome, no lines | 3 lines |
+| ------------------------------ | ----------------------- | ------- | --------------------------- | ------- |
+| 1 line                         | -1                      | -3      | 40                          | 120     |
+| 1 line, fixed 0.1 (slow notch) | -0.1                    | -3      | 4                           | 120     |
+| 5 lines, fixed 4.6 (fast spin) | -4.6                    | -3      | 184                         | 120     |
+| 30 pixels, continuous          | -3 (30 px)              | same    | 30                          | 30      |
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
+WKWebView in `app.swift` ignored the first wheel event for scrolling and
+applied the others late, so its scroll offsets are read 1.5 s later.
 
-## License
+## Runner quirks
 
-Licensed under `0BSD OR CC0-1.0`
+- A page served by `python3 -m http.server` on 127.0.0.1 raised the Local
+  Network prompt for Python on Chrome's second launch, and the page never
+  loaded.  A `file://` page that logs through `console.log`, with Chrome's
+  `--enable-logging=stderr --v=1`, needs no network.
