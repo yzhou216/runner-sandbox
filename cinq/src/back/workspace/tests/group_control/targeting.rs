@@ -62,6 +62,22 @@ fn the_cues_that_cannot_play_are_those_that_each_cue_reports_of_itself() {
         .cues()
         .filter_map(|cue| workspace.problem(cue).map(|problem| (cue.id, problem)))
         .collect();
+    let among: Vec<_> = workspace
+        .lists()
+        .iter()
+        .flat_map(|list| {
+            let groups = list.groups();
+            list.cues
+                .iter()
+                .filter_map(|cue| {
+                    workspace
+                        .problem_in(&groups, cue)
+                        .map(|problem| (cue.id, problem))
+                })
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    assert_eq!(among, each);
     let all: Vec<_> = workspace
         .problems()
         .map(|(cue, problem)| (cue.id, problem))

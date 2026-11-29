@@ -16,6 +16,8 @@ mod insertion;
 
 use std::mem;
 
+use itertools::Either;
+
 use self::change::OutputChange;
 use super::Workspace;
 use crate::back::{Cue, Output, OutputEdit, OutputId, Sends, items::replaced_where};
@@ -27,6 +29,20 @@ impl Workspace {
 
     pub fn output(&self, id: OutputId) -> Option<&Output> {
         self.outputs.iter().find(|output| output.id == id)
+    }
+
+    /// Returns the outputs that `cue` sends to, which are those of `sends`
+    /// that the show has, or the first output for a cue that names none
+    pub(super) fn sent_to(&self, cue: &Cue) -> impl Iterator<Item = OutputId> {
+        match &cue.sends {
+            Some(sends) => Either::Left(
+                sends
+                    .keys()
+                    .copied()
+                    .filter(|&output| self.output(output).is_some()),
+            ),
+            None => Either::Right(self.outputs.iter().take(1).map(|output| output.id)),
+        }
     }
 
     /// Returns the levels at which `cue` sends to the outputs that the

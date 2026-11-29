@@ -13,13 +13,13 @@ use iced::{
 
 use super::{
     ROW_PADDING,
-    columns::{Column, Look, counted, shown_lines},
+    columns::{Column, Look, shown_lines},
     layout::Layout,
     name,
 };
 use crate::{
-    back::Cue,
-    front::{App, Message, view::faults},
+    back::{Cue, OutputId},
+    front::{App, Message},
 };
 
 /// Returns `content` as text that breaks a word too wide for its column
@@ -35,14 +35,17 @@ pub(super) fn table_column<'a>(
     titled: bool,
     counting: bool,
     layout: Rc<Layout<'a>>,
+    failing: Rc<[OutputId]>,
 ) -> table::Column<'a, 'a, &'a Cue, Message> {
     let header: Element<'a, Message> = if titled {
         text(column.title()).into()
     } else {
         space().into()
     };
-    table::column(header, move |cue| cell(app, column, cue, counting, &layout))
-        .width(width.map_or(Fill, Length::Fixed))
+    table::column(header, move |cue| {
+        cell(app, column, cue, counting, &layout, &failing)
+    })
+    .width(width.map_or(Fill, Length::Fixed))
 }
 
 /// Returns the cell of `cue` in `column`, padded inside rather than by the
@@ -55,13 +58,19 @@ fn cell<'a>(
     cue: &'a Cue,
     counting: bool,
     layout: &Layout,
+    failing: &[OutputId],
 ) -> Element<'a, Message> {
     let groups = &layout.groups;
+    let texts = layout.texts(&app.workspace);
+    let row = groups.position(cue.id);
+    let text = || row.map_or("", |row| texts.get(row, column)).to_owned();
     let vertical = padding::vertical(ROW_PADDING);
     let (content, padded): (Element<'a, Message>, _) = match column {
         Column::Name => {
-            let count = counted(&app.workspace, groups, cue).filter(|_| counting);
-            let name = column.text(&app.workspace, groups, cue) + &count.unwrap_or_default();
+            let count = row
+                .and_then(|row| texts.counted(row, cue))
+                .filter(|_| counting);
+            let name = text() + &count.unwrap_or_default();
             (
                 name::cell(cue, name, layout.depth(cue), layout.gutter()),
                 false,
@@ -72,10 +81,9 @@ fn cell<'a>(
             true,
         ),
         Column::State => {
-            let failing = faults::failing(app);
             let look = Look::default()
                 .with_next(layout.is_next(cue))
-                .with_failing(&failing)
+                .with_failing(failing)
                 .with_unreached(&app.problems.network_failed)
                 .with_selected(app.selected == Some(cue.id));
             let lines = shown_lines(&app.workspace, groups, cue, look)
@@ -83,10 +91,7 @@ fn cell<'a>(
                 .map(|(line, style)| broken(line).style(style).into());
             (iced::widget::column(lines).into(), true)
         }
-        _ => (
-            broken(column.text(&app.workspace, groups, cue)).into(),
-            true,
-        ),
+        _ => (broken(text()).into(), true),
     };
     let cell =
         container(content)

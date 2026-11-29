@@ -21,6 +21,7 @@ mod layout;
 mod name;
 #[cfg(test)]
 mod tests;
+mod texts;
 
 use std::rc::Rc;
 
@@ -31,7 +32,7 @@ use iced::{
 
 use super::{CUES, SELECTED, faults, marked_row};
 use crate::{
-    back::{Cue, Groups, Workspace},
+    back::{Cue, Groups, OutputId, Workspace},
     front::{App, Message, keymap::Action},
 };
 use cells::table_column;
@@ -117,12 +118,14 @@ pub(super) fn view(app: &App) -> Element<'_, Message> {
 fn list<'a>(app: &'a App, room: f32) -> Element<'a, Message> {
     let layout = Rc::new(Layout::of(app.current()));
     let fitting = fitting(app, &layout, room);
+    let failing: Rc<[OutputId]> = faults::failing(app).into();
     // Where the Target column is gone, a collapsed group tells its count after its name
     let counting = fitting.iter().all(|&(column, _)| column != Column::Target);
     let table = |titled: bool, cues: Vec<&'a Cue>| {
-        let layout = Rc::clone(&layout);
+        let (layout, failing) = (Rc::clone(&layout), Rc::clone(&failing));
         let columns = fitting.iter().map(move |&(column, width)| {
-            table_column(app, column, width, titled, counting, Rc::clone(&layout))
+            let (layout, failing) = (Rc::clone(&layout), Rc::clone(&failing));
+            table_column(app, column, width, titled, counting, layout, failing)
         });
         table::table(columns, cues)
             .padding_x(CELL_PADDING)

@@ -7,6 +7,7 @@
 mod collapsed;
 mod fitting;
 mod groups;
+mod once;
 mod output_failed;
 mod send_failed;
 mod speed;

@@ -24,12 +24,14 @@ impl Workspace {
     /// on the first output, and a video cue whose file holds no sound has
     /// none to lose, since its picture still shows.
     pub fn sends_to_failing(&self, cue: &Cue, failing: &[OutputId]) -> bool {
-        let sent = self.sends(cue);
         let silent = matches!(cue.media, Media::Loaded { sound: None, .. });
         cue.kind.plays_file()
             && !silent
-            && !sent.is_empty()
-            && sent.keys().all(|id| failing.contains(id))
+            && self
+                .sent_to(cue)
+                .map(|id| failing.contains(&id))
+                .reduce(|all, one| all && one)
+                == Some(true)
     }
 
     /// Returns the cues that send to no output that the show has

@@ -7,7 +7,7 @@
 
 use std::{cell::LazyCell, collections::HashMap};
 
-use crate::back::{Cue, CueId, Destination, Kind, Media, Problem, Workspace, osc};
+use crate::back::{Cue, CueId, Destination, Groups, Kind, Media, Problem, Workspace, osc};
 
 impl Workspace {
     pub fn problem<'a>(&self, cue: &'a Cue) -> Option<Problem<'a>> {
@@ -18,6 +18,23 @@ impl Workspace {
                 self.list_holding(cue.id)
                     .is_some_and(|list| list.groups().holds(target.id, cue.id))
             },
+        )
+    }
+
+    /// Returns why `cue` cannot play, as `problem` tells, where `groups` are
+    /// those of the list that holds `cue`.  They find a target of that list,
+    /// and the group that holds `cue`, without a scan of every cue, which a
+    /// view of a long list needs for each of its cues.
+    pub fn problem_in<'a>(&self, groups: &Groups, cue: &'a Cue) -> Option<Problem<'a>> {
+        Self::problem_with(
+            cue,
+            |id| {
+                groups
+                    .position(id)
+                    .and_then(|row| groups.list().cues.get(row))
+                    .or_else(|| self.cue(id))
+            },
+            |target| groups.holds(target.id, cue.id),
         )
     }
 

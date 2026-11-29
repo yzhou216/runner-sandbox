@@ -8,14 +8,23 @@ pub(super) mod states;
 
 use itertools::Itertools;
 use strum::{IntoStaticStr, VariantArray};
-use unicode_width::UnicodeWidthStr;
 
-use super::{RADIO, STATE_ROOM, TARGET_MOST};
+#[cfg(test)]
+use super::texts::Texts;
 use crate::{
     back::{Cue, Groups, Workspace, one_line},
-    front::view::{char_width, format, widest},
+    front::view::format,
 };
-pub(super) use states::{Look, counted, shown_lines};
+#[cfg(test)]
+pub(super) use states::counted;
+pub(super) use states::{Look, counted_with, shown_lines};
+
+#[cfg(test)]
+thread_local! {
+    /// Texts that this thread has worked out, which a test counts to see that
+    /// a view works out each once
+    pub(super) static TEXTS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
 
 #[derive(Clone, Copy, PartialEq, Eq, VariantArray, IntoStaticStr)]
 pub(super) enum Column {
@@ -50,6 +59,8 @@ impl Column {
     }
 
     pub(super) fn text(self, workspace: &Workspace, groups: &Groups, cue: &Cue) -> String {
+        #[cfg(test)]
+        TEXTS.with(|texts| texts.set(texts.get() + 1));
         match self {
             Column::Number => cue.number.clone(),
             Column::Type => cue.kind.to_string(),
@@ -72,39 +83,17 @@ impl Column {
         }
     }
 
-    /// Returns whether the list shows the column at all, which a yielding
-    /// column that holds no text in any row does not, as it tells nothing.
-    /// A list with no cue keeps them all, so that its header names them.
+    /// Returns whether the list shows the column at all, as [`Texts::shown`]
+    /// tells, which the tests ask of a column and a list
+    #[cfg(test)]
     pub(super) fn shown(self, workspace: &Workspace, groups: &Groups) -> bool {
-        let cues = &groups.list().cues;
-        !Self::YIELDING.contains(&self)
-            || cues.is_empty()
-            || cues
-                .iter()
-                .any(|cue| !self.text(workspace, groups, cue).is_empty())
+        Texts::of(workspace, groups).shown(self)
     }
 
-    /// Returns the columns of the font that the longest text of the column
-    /// takes, its title included
-    pub(super) fn widest(self, workspace: &Workspace, groups: &Groups) -> usize {
-        groups
-            .list()
-            .cues
-            .iter()
-            .map(|cue| widest(self.text(workspace, groups, cue).lines()))
-            .fold(self.title().width(), usize::max)
-    }
-
-    /// Returns none for the name, which takes the room left
+    /// Returns the width of the column, as [`Texts::width`] tells, which the
+    /// tests ask of a column and a list
+    #[cfg(test)]
     pub(super) fn width(self, workspace: &Workspace, groups: &Groups) -> Option<f32> {
-        let widest = || self.widest(workspace, groups);
-        let width = |columns: usize| columns as f32 * char_width();
-        match self {
-            Column::Name => None,
-            Column::Number => Some(width(widest()) + RADIO),
-            Column::Target => Some(width(widest().min(TARGET_MOST))),
-            Column::State => Some(width(widest().max(STATE_ROOM))),
-            _ => Some(width(widest())),
-        }
+        Texts::of(workspace, groups).width(self)
     }
 }

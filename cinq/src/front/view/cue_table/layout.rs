@@ -5,8 +5,10 @@
 //! How the cues of a list lie in groups and which rows show, worked out once
 //! for a view
 
-use super::INDENT;
-use crate::back::{Cue, CueId, CueList, Groups, Kind};
+use std::cell::OnceCell;
+
+use super::{INDENT, texts::Texts};
+use crate::back::{Cue, CueId, CueList, Groups, Kind, Workspace};
 
 pub(super) struct Layout<'a> {
     pub(super) groups: Groups<'a>,
@@ -14,6 +16,7 @@ pub(super) struct Layout<'a> {
     standing: Vec<usize>,
     next: Option<CueId>,
     gutter: usize,
+    texts: OnceCell<Texts>,
 }
 
 impl<'a> Layout<'a> {
@@ -38,6 +41,7 @@ impl<'a> Layout<'a> {
             standing,
             next,
             gutter,
+            texts: OnceCell::new(),
         }
     }
 
@@ -63,6 +67,14 @@ impl<'a> Layout<'a> {
     /// the mark of a group, which are none in a list that holds no group
     pub(super) fn gutter(&self) -> usize {
         self.gutter
+    }
+
+    /// Returns the texts of the cells, which the first call works out from
+    /// `workspace` and every later call of the view returns, so that the
+    /// widths and the cells read the same ones
+    pub(super) fn texts(&self, workspace: &Workspace) -> &Texts {
+        self.texts
+            .get_or_init(|| Texts::of(workspace, &self.groups))
     }
 
     pub(super) fn depth(&self, cue: &Cue) -> u8 {

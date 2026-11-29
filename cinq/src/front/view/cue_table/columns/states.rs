@@ -7,6 +7,8 @@
 
 mod look;
 
+use std::fmt::Display;
+
 use iced::{Theme, widget::text};
 use itertools::Itertools;
 
@@ -36,12 +38,15 @@ pub(in crate::front::view::cue_table) fn lines(
     let mark = look
         .next
         .then(|| ("NEXT".to_owned(), text::primary as fn(&Theme) -> _));
-    let state = state(workspace, cue, look.hidden, look.selected);
-    let sendable = workspace.problem(cue).is_none();
+    let own = look.groups.map_or_else(
+        || workspace.problem(cue),
+        |groups| workspace.problem_in(groups, cue),
+    );
+    let state = state_of(workspace, cue, own, look.hidden, look.selected);
     let warning = |told: &str| (told.to_owned(), text::warning as fn(&Theme) -> _);
-    let failed = (sendable && workspace.sends_to_failing(cue, look.failing))
+    let failed = (workspace.sends_to_failing(cue, look.failing) && own.is_none())
         .then(|| warning("OUTPUT FAILED"));
-    let unsent = (sendable && workspace.sends_to_failed(cue, look.unreached))
+    let unsent = (workspace.sends_to_failed(cue, look.unreached) && own.is_none())
         .then(|| warning("SEND FAILED"));
     mark.into_iter()
         .chain((!state.0.is_empty()).then_some(state))
@@ -61,10 +66,12 @@ pub(in crate::front::view::cue_table) fn lines(
 /// lighter where the cue is `selected`, so that it stays legible on the
 /// selected row.  A collapsed group reads the `hidden` problem of a cue that
 /// it hides as that cue would, so that GO does not fire a broken cue out of
-/// sight, but gives way to the state of the group while it runs.
-pub(in crate::front::view::cue_table) fn state(
+/// sight, but gives way to the state of the group while it runs.  The problem
+/// of the cue itself is `own`, which the row has worked out.
+pub(in crate::front::view::cue_table) fn state_of(
     workspace: &Workspace,
     cue: &Cue,
+    own: Option<Problem>,
     hidden: Option<Problem>,
     selected: bool,
 ) -> Line {
@@ -87,7 +94,7 @@ pub(in crate::front::view::cue_table) fn state(
         };
         (words.to_owned(), theme::danger(selected))
     };
-    match (workspace.problem(cue), workspace.active_of(cue.id)) {
+    match (own, workspace.active_of(cue.id)) {
         (Some(own), _) => problem(own),
         (None, Some(active)) if active.paused => ("paused".to_owned(), text::warning),
         // Fade leaves no room for the time left, which the fade cue tells
@@ -105,6 +112,18 @@ pub(in crate::front::view::cue_table) fn state(
     }
 }
 
+/// Describes a cue in the State column as [`state_of`] does, finding its own
+/// problem with a scan of every cue
+#[cfg(test)]
+pub(in crate::front::view::cue_table) fn state(
+    workspace: &Workspace,
+    cue: &Cue,
+    hidden: Option<Problem>,
+    selected: bool,
+) -> Line {
+    state_of(workspace, cue, workspace.problem(cue), hidden, selected)
+}
+
 /// Returns the lines that the cue list shows for `cue`: [`lines`] and, below
 /// them, the runs and warnings that a collapsed group hides.  The `look`
 /// needs no hidden problem, which the function finds.
@@ -114,7 +133,9 @@ pub(in crate::front::view::cue_table) fn shown_lines(
     cue: &Cue,
     look: Look,
 ) -> Vec<Line> {
-    let look = look.with_hidden(hidden_problem(workspace, groups, cue));
+    let look = look
+        .with_hidden(hidden_problem(workspace, groups, cue))
+        .with_groups(groups);
     lines(workspace, cue, look)
         .into_iter()
         .chain(hidden_runs(workspace, groups, cue))
@@ -136,10 +157,13 @@ fn hidden_warnings(workspace: &Workspace, groups: &Groups, cue: &Cue, look: Look
     ];
     let member_look = Look::default()
         .with_failing(look.failing)
-        .with_unreached(look.unreached);
+        .with_unreached(look.unreached)
+        .with_groups(groups);
     hidden(groups, cue)
         .iter()
-        .filter(|member| member.kind != Kind::Group && workspace.problem(member).is_none())
+        .filter(|member| {
+            member.kind != Kind::Group && workspace.problem_in(groups, member).is_none()
+        })
         .flat_map(|member| lines(workspace, member, member_look))
         .filter(|(told, _)| WARNINGS.contains(&told.as_str()))
         .unique_by(|(told, _)| told.clone())
@@ -182,7 +206,7 @@ pub(in crate::front::view::cue_table) fn hidden_problem<'a>(
 ) -> Option<Problem<'a>> {
     hidden(groups, cue)
         .iter()
-        .find_map(|member| workspace.problem(member))
+        .find_map(|member| workspace.problem_in(groups, member))
 }
 
 /// Returns the cues that the collapsed group `cue` hides
@@ -196,12 +220,22 @@ fn hidden<'a>(groups: &Groups<'a>, cue: &Cue) -> &'a [Cue] {
 
 /// Returns how many cues the collapsed group `cue` hides, as ` (10 cues)`
 /// for the end of its name, which a list with no room for the Target column,
-/// where the count belongs, shows
+/// where the count belongs, shows.  The count is the text of the Target
+/// column, which `target` gives where the cue is such a group.
+pub(in crate::front::view::cue_table) fn counted_with<T: Display>(
+    cue: &Cue,
+    target: impl FnOnce() -> T,
+) -> Option<String> {
+    (cue.kind == Kind::Group && cue.collapsed).then(|| format!(" ({})", target()))
+}
+
+/// Returns how many cues the collapsed group `cue` hides, as
+/// [`counted_with`] tells, from the text that the Target column works out
+#[cfg(test)]
 pub(in crate::front::view::cue_table) fn counted(
     workspace: &Workspace,
     groups: &Groups,
     cue: &Cue,
 ) -> Option<String> {
-    (cue.kind == Kind::Group && cue.collapsed)
-        .then(|| format!(" ({})", Column::Target.text(workspace, groups, cue)))
+    counted_with(cue, || Column::Target.text(workspace, groups, cue))
 }
