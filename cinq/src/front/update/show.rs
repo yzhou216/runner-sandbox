@@ -49,8 +49,6 @@ pub struct Show {
     /// Revision of the show as it stands, which tells whether the show has
     /// unsaved changes without writing out its text
     revision: Revision,
-    /// Show as its file would hold it now, as of `revision`
-    text: String,
     /// Count of the changes to the show or to its file
     version: u64,
 }
@@ -159,16 +157,16 @@ pub(super) fn open(file: Option<PathBuf>, reader: Option<Reader>) -> Task<Messag
 }
 
 impl App {
-    /// Brings the text of the show up to date when its revision has changed,
-    /// which a move of standby or an edit that changes nothing leaves alone
-    pub(super) fn with_text(self) -> Self {
+    /// Takes in the revision of the show when it has changed, which a move of
+    /// standby or an edit that changes nothing leaves alone, and counts the
+    /// change for the keeper
+    pub(super) fn with_revision(self) -> Self {
         let revision = self.workspace.revision();
         if revision == self.show.revision {
             return self;
         }
         Self {
             show: Show {
-                text: self.workspace.show(self.show.directory()),
                 revision,
                 version: self.show.version + 1,
                 ..self.show

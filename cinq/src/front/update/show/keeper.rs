@@ -22,7 +22,10 @@ use super::{
     file::{kept_file, remove},
     named, read,
 };
-use crate::atomic::write;
+use crate::{
+    atomic::write,
+    back::{Draft, Workspace},
+};
 
 /// Longest that closing the window waits for the thread of the keeper
 const CLOSING: Duration = Duration::from_secs(5);
@@ -65,11 +68,13 @@ impl Keeper {
     /// Keeps the unsaved changes of `show` in its kept file, and removes the
     /// kept files that no longer apply: that of a show without changes, that
     /// of the file the show had before it moved, and that of a file the show
-    /// is saved over.  The kept file of another show stays, for that show to
-    /// bring back.  Returns why keeping failed, if it did.  A change that
-    /// fails on the thread is told at a later call, once the thread has
-    /// tried it.
-    pub fn keep(&mut self, show: &Show) -> Option<String> {
+    /// is saved over.  The text of the kept file is that of `workspace`, which
+    /// the thread writes out from a copy, so that only the newest of the
+    /// changes that wait costs the time of writing it out.  The kept file of
+    /// another show stays, for that show to bring back.  Returns why keeping
+    /// failed, if it did.  A change that fails on the thread is told at a
+    /// later call, once the thread has tried it.
+    pub fn keep(&mut self, show: &Show, workspace: &Workspace) -> Option<String> {
         let failed = self.failures.try_iter().last();
         if self.seen == Some((show.id, show.version)) {
             return failed;
@@ -99,7 +104,11 @@ impl Keeper {
             .unique()
             .for_each(|gone| self.send(Change::Remove(gone)));
         if let Some(wanted) = &wanted {
-            self.send(Change::Write(wanted.clone(), show.text.clone()));
+            self.send(Change::Write(
+                wanted.clone(),
+                Box::new(workspace.draft()),
+                show.directory().map(Path::to_owned),
+            ));
         }
         self.kept = wanted.map(|wanted| (show.id, wanted));
         failed.or_else(|| {
@@ -207,14 +216,16 @@ enum Job {
 }
 
 enum Change {
-    Write(PathBuf, String),
+    /// Writes out the show of a copy of the workspace as a file in the given
+    /// directory would hold it, or with absolute paths without one
+    Write(PathBuf, Box<Draft>, Option<PathBuf>),
     Remove(PathBuf),
 }
 
 impl Change {
     fn file(&self) -> &Path {
         match self {
-            Change::Write(file, _) | Change::Remove(file) => file,
+            Change::Write(file, ..) | Change::Remove(file) => file,
         }
     }
 
@@ -224,8 +235,9 @@ impl Change {
     /// change like an error, since the thread must go on to the next.
     fn made(&self) -> Result<(), String> {
         survive::survived("keeper of unsaved changes", || match self {
-            Change::Write(file, text) => {
-                write(file, text, false).map_err(|error| error.to_string())
+            Change::Write(file, draft, directory) => {
+                write(file, &draft.show(directory.as_deref()), false)
+                    .map_err(|error| error.to_string())
             }
             Change::Remove(file) => remove(file).map_err(|error| error.to_string()),
         })
