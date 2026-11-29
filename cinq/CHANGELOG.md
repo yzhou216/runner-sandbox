@@ -10,6 +10,14 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
+- cinq writes `config.toml` through a temporary file that then takes its place,
+  when it keeps the audio device or formats the file, so that a power cut or a
+  full disk leaves the file as it was, and the two changes no longer write over
+  each other.
+- cinq ends within a few seconds when a terminal paused with Control+s shows the
+  problems of `config.toml`, on closing the window or on Control+c.  Before,
+  it waited until the terminal was resumed.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
