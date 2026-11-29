@@ -92,3 +92,20 @@ fn subscription_asks_for_a_look_while_an_audio_device_has_failed() {
         "a timer, while the device is tried again"
     );
 }
+
+#[test]
+fn picture_due_at_an_odd_time_waits_the_soonest() {
+    use super::{SOONEST, until};
+
+    [
+        -1.0,
+        f64::NEG_INFINITY,
+        f64::NAN,
+        f64::INFINITY,
+        f64::MAX,
+        0.0,
+    ]
+    .into_iter()
+    .for_each(|due| assert_eq!(until(due), SOONEST, "due in {due}"));
+    assert_eq!(until(0.5), Duration::from_millis(500));
+}
