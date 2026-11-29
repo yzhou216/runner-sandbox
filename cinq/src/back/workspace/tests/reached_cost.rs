@@ -2,7 +2,8 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Timing of the cues that may fire ahead, on shows of thousands of cues
+//! Timing of the cues that may fire ahead on shows of thousands of cues,
+//! run with `cargo test -- --ignored ahead_cost --nocapture`
 
 use std::time::Instant;
 
@@ -46,6 +47,7 @@ fn measure(label: &str, cues: Vec<Cue>) -> String {
 }
 
 #[test]
+
 fn ahead_cost() {
     let report = [
         measure("diamond 10x50 in 3000", lattice(10, 50, 2_500)),
