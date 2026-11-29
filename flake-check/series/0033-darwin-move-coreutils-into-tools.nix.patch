@@ -1,4 +1,4 @@
-From ab6da95291ce7b4087845ffd592007459d65b4f3 Mon Sep 17 00:00:00 2001
+From 0206cdb86c9c5fe62769cd3f73aa538d1117f3b9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:36:00 -0800
 Subject: [PATCH 33/39] darwin: move coreutils into tools.nix
@@ -12,14 +12,14 @@ since nixos-facter runs on Linux only, and the Macs have no module of
 their own for typesetting, whose shared part lives in the workstation.
 
 Both Macs install the same packages as before.  Only their order in
-environment.systemPackages changes, since the module system lists the
-definitions of the deeper tools.nix before those of the nix-darwin
-module that installs darwin-rebuild and the other tools of nix-darwin:
-coreutils now comes before those tools instead of after them.
-buildEnv refuses two different files at the same path in the
-system-path and system-applications of nix-darwin, which do not ignore
-collisions, so the order changes their derivations but not their
-content.
+environment.systemPackages changes: tools.nix now sits as deep in the
+imports as the module of nix-darwin that installs darwin-rebuild and its
+other tools, and the module system lists the definitions of the
+configuration before those of nix-darwin at the same depth, so coreutils
+now comes before those tools instead of after them.  buildEnv uses that
+order only to choose between files at the same path, and coreutils
+shares no path with the tools of nix-darwin, so system-path and
+system-applications change derivation but not content.
 ---
  modules/darwin/default.nix |  8 +-------
  modules/darwin/tools.nix   | 12 ++++++++++++

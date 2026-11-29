@@ -1,4 +1,4 @@
-From cceba48bcd07975a3e4382112e0b4e0e33fb3157 Mon Sep 17 00:00:00 2001
+From 06eeed7b9e6d6016d43505939609880931b5dd68 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:36:00 -0800
 Subject: [PATCH 34/39] darwin: move emacs-macport into editors.nix
@@ -12,11 +12,10 @@ editors.nix that it imports.
 Both Macs install the same packages as before.  Only their order in
 environment.systemPackages changes, for the same reason as with
 tools.nix: emacs-macport now comes before darwin-rebuild and the other
-tools of nix-darwin, right after coreutils as before.
-buildEnv refuses two different files at the same path in the
-system-path and system-applications of nix-darwin, which do not ignore
-collisions, so the order changes their derivations but not their
-content.
+tools of nix-darwin, right after coreutils as before.  buildEnv uses
+that order only to choose between files at the same path, and
+emacs-macport shares no path with the tools of nix-darwin, so
+system-path and system-applications change derivation but not content.
 ---
  modules/darwin/default.nix | 3 +--
  modules/darwin/editors.nix | 6 ++++++
