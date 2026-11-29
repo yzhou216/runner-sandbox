@@ -16,8 +16,8 @@ fn a_key_that_is_no_letter_leaves_the_mode_and_does_nothing_else() {
         .for_each(|keys| {
             let after = typing(labelled(), keys);
             assert!(after.hints.is_none(), "{keys}");
-            assert_eq!(after.selected, Some(CueId(2)), "{keys}");
-            assert!(!after.outputs_shown, "{keys}");
+            assert_eq!(after.navigation.selected(), Some(CueId(2)), "{keys}");
+            assert!(!after.navigation.outputs_shown(), "{keys}");
         });
 }
 
@@ -33,7 +33,7 @@ fn go_and_panic_act_as_everywhere_and_leave_the_mode() {
 fn a_held_letter_does_not_choose_the_labels_that_it_begins() {
     let (held, task) = labelled().typed(press(Key::Character("a".into())), true);
     assert!(held.hints.is_some());
-    assert!(!held.outputs_shown);
+    assert!(!held.navigation.outputs_shown());
     assert_eq!(task.units(), 0);
 }
 

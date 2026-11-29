@@ -14,9 +14,10 @@ fn the_keys_that_enter_the_name_focus_the_field_of_the_output() {
         assert!(started(on(2), caret) > 0, "{caret:?}");
         assert_eq!(started(locked(on(2)), caret), 0, "{caret:?}");
     }
+    let shown = on(2);
     let hidden = App {
-        output: None,
-        ..on(2)
+        navigation: shown.navigation.with_output(None),
+        ..shown
     };
     assert_eq!(started(hidden, Caret::End), 0);
 }

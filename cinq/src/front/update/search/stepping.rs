@@ -34,7 +34,7 @@ impl App {
             // expression
             Some("No previous search")
         } else if found_rows == 0 {
-            Some(no_match(self.outputs_shown))
+            Some(no_match(self.navigation.outputs_shown()))
         } else {
             went_round.then(|| continued(backward))
         };
