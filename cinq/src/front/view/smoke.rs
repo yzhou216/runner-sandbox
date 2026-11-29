@@ -367,3 +367,10 @@ fn zz_timing() {
     the_main_window_draws_every_state_at_every_size();
     panic!("TIMING {first:?} {:?}", start.elapsed());
 }
+
+#[test]
+fn an_empty_show_draws_at_every_size() {
+    SIZES.iter().for_each(|&(width, height)| {
+        main_window(&App::default(), Size::new(width, height));
+    });
+}
