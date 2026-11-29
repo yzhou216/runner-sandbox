@@ -18,6 +18,7 @@ mod files;
 #[cfg(test)]
 mod fixtures;
 mod keymap;
+mod layout;
 mod message;
 mod stepping;
 mod update;
@@ -56,8 +57,8 @@ pub fn run(config_dir: Option<PathBuf>, show: Option<PathBuf>) -> iced::Result {
     .title(Cinq::title)
     .theme(view::theme::modus_vivendi())
     .settings(iced::Settings {
-        default_font: view::FONT,
-        default_text_size: view::TEXT_SIZE,
+        default_font: layout::FONT,
+        default_text_size: layout::TEXT_SIZE,
         ..iced::Settings::default()
     })
     .subscription(Cinq::subscription)

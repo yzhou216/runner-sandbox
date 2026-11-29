@@ -15,12 +15,12 @@ use crate::{
     back::{CueId, Place},
     front::{
         App, MAIN_SIZE, Message,
+        layout::line_height,
         message::Page,
         update::{
             Measured,
             rows::paging::{help_offset, viewport::Shape},
         },
-        view::line_height,
     },
 };
 
