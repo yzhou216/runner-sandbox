@@ -20,7 +20,10 @@ use std::{
 };
 
 use super::{Network, Patience, address::unfound, connection, deliver, ipv4_address, udp_socket};
-use crate::back::osc::{Destination, Outgoing, framed};
+use crate::{
+    back::osc::{Destination, Outgoing, framed},
+    waiting,
+};
 
 /// Longest that a test waits, which only a broken test reaches
 const PATIENCE: Duration = Duration::from_secs(10);
@@ -53,14 +56,8 @@ fn message(destination: Destination, byte: u8) -> Vec<Outgoing> {
 
 fn accepted(listener: &TcpListener) -> TcpStream {
     listener.set_nonblocking(true).unwrap();
-    let start = Instant::now();
-    let (stream, _) = iter::repeat_with(|| listener.accept())
-        .find_map(|accepted| {
-            assert!(start.elapsed() < PATIENCE, "no connection arrived");
-            thread::sleep(Duration::from_millis(10));
-            accepted.ok()
-        })
-        .unwrap();
+    let (stream, _) = waiting::within(PATIENCE, || listener.accept().ok())
+        .expect("a connection arrives before the patience runs out");
     // Taken from a listener that does not block, which some systems pass on
     stream.set_nonblocking(false).unwrap();
     stream.set_read_timeout(Some(PATIENCE)).unwrap();

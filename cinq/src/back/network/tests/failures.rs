@@ -7,10 +7,7 @@
 use super::*;
 
 fn settled(network: &Network) {
-    let start = Instant::now();
-    while network.shared.pending.load(Ordering::Relaxed) > 0 && start.elapsed() < PATIENCE {
-        thread::sleep(Duration::from_millis(10));
-    }
+    pending_gone(&network.shared);
 }
 
 #[test]
@@ -142,11 +139,12 @@ fn panicking_resolver(address: &str) -> std::io::Result<std::net::SocketAddr> {
     ipv4_address(address)
 }
 
+/// Waits until nothing is pending, or until the patience has run out, whichever
+/// comes first.  It does not fail the test when the patience runs out.
 fn pending_gone(shared: &crate::back::network::Shared) {
-    let start = Instant::now();
-    while shared.pending.load(Ordering::Relaxed) > 0 && start.elapsed() < PATIENCE {
-        thread::sleep(Duration::from_millis(10));
-    }
+    waiting::within(PATIENCE, || {
+        (shared.pending.load(Ordering::Relaxed) == 0).then_some(())
+    });
 }
 
 #[test]

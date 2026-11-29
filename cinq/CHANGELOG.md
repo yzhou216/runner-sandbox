@@ -58,6 +58,11 @@ Major changes and improvements in each release of cinq, newest first.
   one's own leaves the mode.  The mode reads that letter as part of a label,
   so the hint now names the next key that leaves, or Backspace.
 
+- A FLAC or Ogg Vorbis file of more than two channels reads `holds more than
+  two channels` as its cue loads, and the cue reads BROKEN, as a WAV file does.
+  Before, it passed and went silent at GO while a thread of the decoder spun a
+  processor core for good.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration

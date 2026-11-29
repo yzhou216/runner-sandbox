@@ -2,13 +2,12 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Events, a renderer without a window, and a shell for the tests of the
-//! widget and of the overlay of a drop-down list
+//! Events and a shell for the tests of the widget and of the overlay of a
+//! drop-down list
 
-use futures::executor::block_on;
 use iced::{
-    Event, Font, Pixels, Point, Renderer,
-    advanced::{Shell, renderer::Headless},
+    Event, Point,
+    advanced::Shell,
     keyboard::{
         self, Key, Location, Modifiers,
         key::{NativeCode, Physical},
@@ -20,16 +19,6 @@ use crate::front::Message;
 
 /// Options of the lists in these tests, each picked as the step it makes
 pub(super) const OPTIONS: [isize; 3] = [1, 2, 3];
-
-/// Returns the software renderer, which needs neither a window nor a device
-pub(super) fn renderer() -> Renderer {
-    block_on(<Renderer as Headless>::new(
-        Font::DEFAULT,
-        Pixels(16.0),
-        Some("tiny-skia"),
-    ))
-    .expect("the software renderer starts without a window")
-}
 
 pub(super) fn key_with(key: Key, modifiers: Modifiers) -> Event {
     Event::Keyboard(keyboard::Event::KeyPressed {

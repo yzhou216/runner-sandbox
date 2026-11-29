@@ -11,21 +11,23 @@ use std::{
 };
 
 use iced::{
-    Element, Event, Font, Pixels, Rectangle, Size, Theme,
+    Element, Event, Rectangle, Size, Theme,
     advanced::{
         Shell,
         clipboard::Null,
         layout::{self, Layout},
-        renderer::{self, Headless},
+        renderer,
         widget::{Id, Operation, Tree},
     },
-    futures::executor::block_on,
     mouse,
     widget::space,
 };
 
 use super::{Intercept, wrap};
-use crate::front::{Message, view::widget::hint::Hidden};
+use crate::front::{
+    Message,
+    view::widget::{hint::Hidden, probe::renderer},
+};
 
 /// Calls that the intercept and the operations it meets have logged
 type Log = Arc<Mutex<Vec<String>>>;
@@ -100,17 +102,6 @@ impl Operation for Markers {
                 .push(format!("hidden {hidden}"));
         }
     }
-}
-
-/// Returns a headless renderer that draws in software, which needs no
-/// display or graphics card
-fn renderer() -> iced::Renderer {
-    block_on(<iced::Renderer as Headless>::new(
-        Font::default(),
-        Pixels(16.0),
-        Some("tiny-skia"),
-    ))
-    .expect("the software renderer starts without a display")
 }
 
 /// Returns the calls that the wrapped space logs as the operation of

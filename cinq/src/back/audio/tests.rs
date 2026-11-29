@@ -6,6 +6,7 @@
 //! needs an audio device
 
 mod ahead;
+mod channels;
 mod cutting;
 mod devamping;
 mod device;

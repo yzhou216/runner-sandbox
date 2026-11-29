@@ -38,6 +38,17 @@ pub(super) struct Run {
     pub(super) messages: Vec<Message>,
 }
 
+/// Returns the software renderer that the tests draw with, which needs
+/// neither a window nor a graphics card
+pub(in crate::front::view) fn renderer() -> Renderer {
+    futures::executor::block_on(<Renderer as Headless>::new(
+        FONT,
+        Pixels(16.0),
+        Some("tiny-skia"),
+    ))
+    .expect("a renderer that needs no window")
+}
+
 /// Widget in the tree of a test, whose state and events the test reads
 pub(in crate::front::view) struct Rig<'a> {
     element: Element<'a, Message>,
@@ -55,12 +66,7 @@ impl<'a> Rig<'a> {
     /// Lays the widget out in a window of `size`, as for the smoke tests of
     /// the views
     pub(in crate::front::view) fn sized(mut element: Element<'a, Message>, size: Size) -> Self {
-        let renderer = futures::executor::block_on(<Renderer as Headless>::new(
-            FONT,
-            Pixels(16.0),
-            Some("tiny-skia"),
-        ))
-        .expect("a renderer that needs no window");
+        let renderer = renderer();
         let mut tree = Tree::new(&element);
         let node = element.as_widget_mut().layout(
             &mut tree,

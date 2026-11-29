@@ -19,9 +19,12 @@ use iced::{
 use super::*;
 use crate::front::{
     keymap::{Keymap, desk},
-    view::widget::dropdown::{
-        dropdown,
-        testing::{OPTIONS, Sent, click, key_with, redrawn, renderer, sent, tap},
+    view::widget::{
+        dropdown::{
+            dropdown,
+            testing::{OPTIONS, Sent, click, key_with, redrawn, sent, tap},
+        },
+        probe::renderer,
     },
 };
 
