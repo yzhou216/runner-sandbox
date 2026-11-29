@@ -80,7 +80,7 @@ pub(super) enum Sent {
 }
 
 /// Why decoding stops before the end of the pass
-enum Stop {
+pub(super) enum Stop {
     /// Player of the run has gone, along with the way to it
     Gone,
     Failed(String),
