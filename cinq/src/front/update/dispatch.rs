@@ -34,6 +34,7 @@ pub(super) fn passive(message: &Message) -> bool {
             | Message::AudioDevicesListed(..)
             | Message::AudioDeviceKept(_)
             | Message::Saved(_)
+            | Message::ChooserClosed
             | Message::SearchSettled
             | Message::Resized(..)
             | Message::WindowFocused(_)
