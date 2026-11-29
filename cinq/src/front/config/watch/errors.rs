@@ -17,6 +17,7 @@
 //! the problems clear, or before those left at the end.  The problems
 //! screen itself draws on the terminal that [`held`] keeps apart.
 
+mod bounded;
 mod look;
 #[cfg(test)]
 mod tests;
@@ -162,8 +163,13 @@ fn redrawn(shown: &mut Option<Config>, config: Config) {
     if problems {
         held::hold();
     }
-    let _ = held::terminal()
-        .and_then(|mut terminal| terminal.write_all(switched(shown.is_some(), &config).as_bytes()));
+    // The lock stays while the bytes go out, so that a restore cannot come
+    // between them, and the wait is bounded, so that it cannot hold it long
+    bounded::write(
+        held::terminal,
+        switched(shown.is_some(), &config),
+        held::PATIENCE,
+    );
     *shown = problems.then_some(config);
     if !problems {
         held::release();
@@ -196,7 +202,7 @@ fn written(config: &Config) -> String {
 /// last the problems, so that they stay in sight
 fn restored(shown: &mut Option<Config>) {
     if let Some(config) = shown.take() {
-        let _ = held::terminal().and_then(|mut terminal| terminal.write_all(LEAVE.as_bytes()));
+        bounded::write(held::terminal, LEAVE.to_owned(), held::PATIENCE);
         held::release();
         held::write(written(&config).as_bytes());
     }

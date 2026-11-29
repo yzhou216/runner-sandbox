@@ -10,6 +10,37 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
+- A video cue whose file declares a `moov` box larger than 256 MiB, as a
+  damaged or crafted file can, now fails as a damaged file does, rather than
+  reading the whole box into memory.
+- Holding Enter in the empty File field of a cue opens one file chooser, where
+  each key repeat asked for another.
+- cinq writes `config.toml` through a temporary file that then takes its place,
+  when it keeps the audio device or formats the file, so that a power cut or a
+  full disk leaves the file as it was, and the two changes no longer write over
+  each other.
+- A `config.toml` in a directory that cinq cannot write to stays as it is
+  when cinq keeps the audio device or formats the file, since the temporary
+  file needs that directory.
+- cinq ends within a few seconds when a terminal paused with Control+s shows the
+  problems of `config.toml`, on closing the window or on Control+c.  Before,
+  it waited until the terminal was resumed.
+- A cue whose file lies on a drive that stops answering no longer stalls the
+  interface when the cue fails to play.
+- Watching `config.toml` no longer stalls the interface while its directory
+  lies on a drive that stops answering.
+- A panic while a worker thread handles one item no longer ends the thread for
+  the rest of the session.  It affected the sound preloader, a network cue, a
+  round of light output, the keeper of unsaved changes, and the watch over
+  the files of cues.  The item fails as an error does, with the reason in its
+  problem where it has one, and cinq writes the panic on standard error.
+- Each cue becomes playable as soon as its own file is read.  Before, every
+  cue of a show read "loading" until the slowest file was done, so that one
+  file on a drive that was slow or had gone held back every cue, and a read
+  that never ended kept the files of every show opened afterwards from
+  loading.  Now a slow file holds back only the cues that name it, and
+  opening another show starts loading its files at once.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration

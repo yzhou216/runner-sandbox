@@ -13,6 +13,7 @@ mod cues;
 mod devamp_cues;
 mod devamping;
 mod editing;
+mod effects;
 mod files;
 mod fixtures;
 mod going;
@@ -41,6 +42,7 @@ mod show;
 mod show_keys;
 mod starting;
 mod stopping;
+mod sweeps;
 mod video;
 
 use std::path::Path;
