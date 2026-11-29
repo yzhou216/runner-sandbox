@@ -8,7 +8,8 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 An audit of `nixosConfigurations.router` of
 <https://gitlab.com/yiyuz/flake.git> at the commit in `graphic-audit/rev`,
-for graphical libraries that a headless machine would get.  Everything runs
+with `graphic-audit/flake.patch` applied when it holds a diff, for
+graphical libraries that a headless machine would get.  Everything runs
 on `ubuntu-latest` through `.github/workflows/graphic-audit.yml`.
 
 - The audit job evaluates router with `eval.nix` (the definitions of

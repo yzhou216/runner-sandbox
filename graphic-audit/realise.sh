@@ -18,6 +18,13 @@ mkdir -p "$out/why"
 
 git clone --quiet https://gitlab.com/yiyuz/flake.git "$work/flake"
 git -C "$work/flake" -c advice.detachedHead=false checkout --quiet "$rev"
+# graphic-audit/flake.patch, if it holds a diff, goes on top of rev, for
+# commits that are not in the repository
+if grep -q '^diff --git ' "$here/flake.patch" 2>/dev/null; then
+  git -C "$work/flake" apply --index --whitespace=nowarn "$here/flake.patch"
+  git -C "$work/flake" -c user.name=graphic-audit -c user.email=graphic-audit@localhost \
+    commit --quiet -m "graphic-audit: flake.patch"
+fi
 flake=$work/flake
 
 status=0
