@@ -37,24 +37,24 @@ fn undo_of_a_change_to_a_cue_leaves_the_outputs_for_the_cue_list_as_a_jump() {
         show(cue(2)),
         [Message::Add(Place::After, 1), Message::ShowOutputs],
     );
-    assert!(shown.outputs_shown);
+    assert!(shown.navigation.outputs_shown());
     let undone = typed(shown, "u");
-    assert!(!undone.outputs_shown);
+    assert!(!undone.navigation.outputs_shown());
     assert_eq!(undone.workspace.cues().count(), 14);
     assert_eq!(place(&undone).0, 0);
     // Control+o returns to the outputs
     let back = after(undone, [Message::Back(1)]);
-    assert!(back.outputs_shown);
+    assert!(back.navigation.outputs_shown());
     // Redo does the same for a change that only cues made
     let redone = after(back, [Message::Redo(1)]);
-    assert!(!redone.outputs_shown);
+    assert!(!redone.navigation.outputs_shown());
     assert_eq!(redone.workspace.cues().count(), 15);
 }
 
 #[test]
 fn undo_and_redo_in_show_mode_leave_the_outputs_as_they_are() {
     let app = after(locked(on(3)), [Message::Undo(1), Message::Redo(1)]);
-    assert!(app.outputs_shown);
+    assert!(app.navigation.outputs_shown());
     assert_eq!(names(&app), ALL);
 }
 
@@ -89,17 +89,17 @@ fn undo_and_redo_show_the_place_that_a_patch_or_output_change_touched() {
         [Message::Patch(PatchEdit::Add), Message::Tab(Tab::Basics)],
     );
     let undone = after(patched, [Message::Undo(1)]);
-    assert_eq!(undone.tab, Tab::Patch);
+    assert_eq!(undone.navigation.tab(), Tab::Patch);
     let redone = after(
         after(undone, [Message::Tab(Tab::Levels)]),
         [Message::Redo(1)],
     );
-    assert_eq!(redone.tab, Tab::Patch);
+    assert_eq!(redone.navigation.tab(), Tab::Patch);
     // Output edit made with the outputs in sight shows them again from the cue list
     let moved = after(on(3), [Message::Move(2)]).showing_cues();
-    assert!(!moved.outputs_shown);
+    assert!(!moved.navigation.outputs_shown());
     let undone = after(moved, [Message::Undo(1)]);
-    assert!(undone.outputs_shown);
+    assert!(undone.navigation.outputs_shown());
     assert_eq!((names(&undone), at(&undone)), (ALL.to_vec(), 3));
 }
 
@@ -112,16 +112,19 @@ fn a_count_that_reaches_a_change_to_the_outputs_shows_them_as_one_change_does() 
     .showing_cues();
     let made = after(made, [Message::Add(Place::After, 1)]);
     let undone = after(made, [Message::Undo(2)]);
-    assert!(undone.outputs_shown);
+    assert!(undone.navigation.outputs_shown());
     assert_eq!(undone.workspace.cues().count(), 14);
     assert_eq!(undone.workspace.outputs().len(), 1);
-    assert_eq!(undone.output, Some(undone.workspace.outputs()[0].id));
+    assert_eq!(
+        undone.navigation.output(),
+        Some(undone.workspace.outputs()[0].id)
+    );
     // Control+o leaves them for the cue list, where the count began
     let back = after(undone, [Message::Back(1)]);
-    assert!(!back.outputs_shown);
+    assert!(!back.navigation.outputs_shown());
     // Redo does the same on its way, and ends where the last change lies
     let redone = after(back, [Message::Redo(2)]);
-    assert!(!redone.outputs_shown);
+    assert!(!redone.navigation.outputs_shown());
     assert_eq!(redone.workspace.cues().count(), 15);
     assert_eq!(redone.workspace.outputs().len(), 2);
     assert_eq!(redone.notices.turns, 2);

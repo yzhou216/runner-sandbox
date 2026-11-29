@@ -16,10 +16,11 @@
 //! tells.
 //!
 //! The watch waits for changes on iced's executor, whose workers keep the
-//! clock ticking, and leaves reading and writing to threads: each reading
-//! of the file runs on a thread of its own, and a thread of the watch's own
-//! writes out the problems, since a write to standard error can wait
-//! without end, as it does while a terminal is paused with Control+s.
+//! clock ticking, and leaves the file system and writing to threads: each
+//! putting of the watch in place and each reading of the file runs on a
+//! thread of its own, and a thread of the watch's own writes out the
+//! problems, since a write to standard error can wait without end, as it
+//! does while a terminal is paused with Control+s.
 
 mod errors;
 mod format;
@@ -91,6 +92,27 @@ async fn loaded(file: &Path, changed: bool) -> Option<Config> {
     receiver.await.ok()
 }
 
+/// Puts the watch in place on a thread of its own, since each step asks the
+/// file system, which can wait on a mount that stalls, and hands the
+/// watcher back with the directories now watched and the names that changes
+/// to `file` come by.  Nothing comes back once the watch has gone.
+async fn prepared(
+    mut watcher: Watcher,
+    watched: Vec<PathBuf>,
+    file: PathBuf,
+) -> Option<(Watcher, notify::Result<(Vec<PathBuf>, Vec<PathBuf>)>)> {
+    let (sender, receiver) = oneshot::channel();
+    thread::spawn(move || {
+        let ready = rewatch(&mut watcher, &watched, &file).map(|watched| {
+            let names = names(&file, &watched);
+            (watched, names)
+        });
+        // Receiver has gone only when the watch has
+        let _ = sender.send((watcher, ready));
+    });
+    receiver.await.ok()
+}
+
 async fn follow(file: &Path, output: &mut mpsc::Sender<Config>) -> notify::Result<()> {
     let (sender, mut events) = mpsc::unbounded();
     let mut watcher = new_debouncer(SETTLE, None, move |result| {
@@ -101,8 +123,12 @@ async fn follow(file: &Path, output: &mut mpsc::Sender<Config>) -> notify::Resul
     // First reading follows the start, which leaves the file as it was
     let mut changed = false;
     loop {
-        watched = rewatch(&mut watcher, &watched, file)?;
-        let names = names(file, &watched);
+        let Some((back, ready)) = prepared(watcher, watched, file.to_owned()).await else {
+            return Ok(());
+        };
+        watcher = back;
+        let names;
+        (watched, names) = ready?;
         if let Some(config) = loaded(file, changed).await {
             let _ = output.send(config).await;
         }
@@ -151,8 +177,9 @@ fn touches(result: &DebounceEventResult, names: &[PathBuf]) -> bool {
 /// editor may write in place, and returns the directories now watched, the
 /// nearest first, or why no directory can be watched.  A file that is a
 /// symbolic link has the directory of its target watched too, where its
-/// edits show up.  The watch goes in anew even when the directory is the
-/// same, since a directory that was deleted and made again takes its old
+/// edits show up, and on Darwin the parent of the nearest directory, which
+/// tells of its removal.  The watch goes in anew even when the directory is
+/// the same, since a directory that was deleted and made again takes its old
 /// watch with it.
 fn rewatch(
     watcher: &mut Watcher,
@@ -174,9 +201,23 @@ fn rewatch(
         let _ = watcher.unwatch(file);
         let _ = watcher.watch(file, RecursiveMode::NonRecursive);
     }
+    // FSEvents tells of the entries in a directory, and not of the directory
+    // itself going, so the removal of the watched directory shows up only
+    // through its parent.  A failure is moot, as the watch is then as before.
+    let parent = directory
+        .as_deref()
+        .and_then(Path::parent)
+        .filter(|_| RecommendedWatcher::kind() == WatcherKind::Fsevent)
+        .filter(|parent| watcher.watch(parent, RecursiveMode::NonRecursive).is_ok());
     let target = link_directory(file)
         .filter(|target| watcher.watch(target, RecursiveMode::NonRecursive).is_ok());
-    Ok(directory.into_iter().chain(target).collect())
+    Ok(directory
+        .iter()
+        .map(PathBuf::as_path)
+        .chain(parent)
+        .map(Path::to_owned)
+        .chain(target)
+        .collect())
 }
 
 /// Returns the directory of the file that `file` links to, or none when
