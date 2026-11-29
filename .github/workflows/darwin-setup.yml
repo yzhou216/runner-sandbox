@@ -41,9 +41,6 @@ jobs:
             expect: success
           - system: iris
             expect: success
-            gid-override: true
-          - system: iris
-            expect: gid-mismatch
     name: ${{ matrix.system }}${{ matrix.gid-override && ' (test-only nixbld GID override)' || '' }}${{ matrix.expect == 'gid-mismatch' && ' (as is, expected to stop at the nixbld GID)' || '' }}
     runs-on: macos-latest
     timeout-minutes: 300
