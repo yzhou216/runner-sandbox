@@ -51,3 +51,17 @@ nix derivation show -r "${drvpaths[@]}" >"$work/drvs.json" 2>"$out/drvs.err" || 
 ls -l "$work/drvs.json"
 
 python3 -I "$here/closures.py" "$out" "$work/drvs.json"
+
+# Proposed definitions, variants for macOS, and galago today
+nix eval --impure --json --expr "import $here/extra.nix { flakePath = \"$flake\"; }" \
+  >"$out/extra.json" 2>"$out/extra.err" || tail -n 30 "$out/extra.err"
+jq -r '.darwin.packages | to_entries[] |
+  "\(.key) \((.value | if type == "object" then .out else null end) // "-")"' "$out/extra.json" |
+  while read -r attr path; do
+    h=$(basename "$path" | cut -c1-32)
+    where=none
+    for c in https://cache.nixos.org https://nix-community.cachix.org https://yzhou216.cachix.org; do
+      if curl -sfo /dev/null "$c/$h.narinfo"; then where=$c; break; fi
+    done
+    echo "$attr $path $where"
+  done | tee "$out/darwin-cache.txt"

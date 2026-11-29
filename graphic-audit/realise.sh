@@ -41,3 +41,29 @@ while read -r m; do
   nix-store -q --referrers "$m" | grep -Fxf "$out/closure.txt" \
     >"$out/why/$(basename "$m").referrers" || true
 done <"$out/markers.txt"
+
+# Builds from experiments.nix
+exp() { # attribute
+  nix build --impure --keep-going --print-out-paths --no-link \
+    --expr "(import $here/experiments.nix { flakePath = \"$flake\"; }).$1" 2>"$out/exp/$1.err"
+}
+mkdir -p "$out/exp"
+for e in ffmpegSamePrio ffmpegLowPrio racketSamePrio racketLowPrio javaLowPrio neovimLowPrio; do
+  if p=$(exp "$e"); then
+    for b in ffmpeg ffplay racket drracket java nvim; do
+      if [ -e "$p/bin/$b" ]; then echo "$e bin/$b -> $(readlink "$p/bin/$b")"; fi
+    done
+    echo "$e colliding subpaths: $(nix log "$p" 2>/dev/null | grep -c 'colliding subpath' || true)"
+  else
+    echo "$e failed"; tail -n 5 "$out/exp/$e.err"
+  fi
+done | tee "$out/exp/collisions.txt"
+for e in neovimNoWayland jdtlsHeadless ghc geoclueNoAgent t3codeUnitNox; do
+  if p=$(exp "$e"); then
+    echo "$e $p"
+    nix path-info -r $p >"$out/exp/$e.closure"
+    grep -iE "$markers" "$out/exp/$e.closure" || echo "  no graphical markers in $(wc -l <"$out/exp/$e.closure") paths"
+  else
+    echo "$e failed"; tail -n 20 "$out/exp/$e.err"
+  fi
+done | tee "$out/exp/variants.txt"
