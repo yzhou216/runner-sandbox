@@ -203,7 +203,7 @@ jobs:
             . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
             flake=$HOME/.config/flake#darwinConfigurations.$1.config
             flags=(--extra-experimental-features "nix-command flakes")
-            lix=$(nix "${flags[@]}" build --no-link --print-out-paths "$flake.nix.package")
+            lix=$(nix "${flags[@]}" build --no-link --print-out-paths "$flake.nix.package.out")
             launchd=$("$lix/bin/nix" "${flags[@]}" build --no-link --print-out-paths \
               "$flake.system.build.launchd")
             mkdir -p ~/Library/LaunchAgents
