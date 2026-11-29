@@ -79,13 +79,13 @@ impl Workspace {
     /// once, and only when a cue needs them, rather than once for each cue.
     pub fn problems(&self) -> impl Iterator<Item = (&Cue, Problem<'_>)> {
         // Where several cues share an identity, the first is the one found
-        let by_id: LazyCell<HashMap<CueId, &Cue>> = LazyCell::new(|| {
+        let by_id = LazyCell::new(|| {
             self.lists
                 .iter()
                 .rev()
                 .flat_map(|list| list.cues.iter().rev())
                 .map(|cue| (cue.id, cue))
-                .collect()
+                .collect::<HashMap<CueId, &Cue>>()
         });
         self.lists
             .iter()
