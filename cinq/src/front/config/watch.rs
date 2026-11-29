@@ -117,6 +117,7 @@ async fn follow(file: &Path, output: &mut mpsc::Sender<Config>) -> notify::Resul
     let (sender, mut events) = mpsc::unbounded();
     let mut watcher = new_debouncer(SETTLE, None, move |result| {
         // Channel closes only once the stream has gone
+        eprintln!("DIAG cb {result:?}");
         let _ = sender.unbounded_send(result);
     })?;
     let mut watched = Vec::new();
@@ -208,7 +209,7 @@ fn rewatch(
     // failure is moot, as the watch is then as before.
     let above = directory
         .iter()
-        .flat_map(|directory| directory.ancestors().skip(1).take(2))
+        .flat_map(|directory| directory.ancestors().skip(1).take(2).enumerate().filter(|(i, _)| match std::env::var("V").as_deref() { Ok("p") => *i == 0, Ok("g") => *i == 1, _ => true }).map(|(_, p)| p))
         .filter(|_| RecommendedWatcher::kind() == WatcherKind::Fsevent)
         .filter(|above| watcher.watch(above, RecursiveMode::NonRecursive).is_ok())
         .collect::<Vec<_>>();

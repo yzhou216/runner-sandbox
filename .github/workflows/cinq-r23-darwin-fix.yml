@@ -28,6 +28,6 @@ jobs:
       - name: diag
         shell: bash --noprofile --norc {0}
         run: |
-          for i in 1 2; do
-            nix develop -c cargo test keys_follow_a_directory_that_goes_and_comes_back_with_the_file -- --nocapture 2>&1 | grep -E 'DIAG|test result|panicked' | cut -c1-900
+          for V in p g all; do export V; echo VARIANT $V
+            V=${V:-all} nix develop -c cargo test keys_follow_a_directory_that_goes_and_comes_back_with_the_file -- --nocapture 2>&1 | grep -E "VARIANT|DIAG|test result" | cut -c1-900
           done
