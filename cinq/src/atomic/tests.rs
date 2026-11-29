@@ -100,8 +100,9 @@ fn older_write_that_finishes_last_leaves_the_newer_text() -> io::Result<()> {
     let (held, release) = mpsc::channel();
     let (reached, reach) = mpsc::channel();
     thread::scope(|scope| {
-        let older = scope.spawn(|| {
-            write_ordered_after(&file, "one", false, 1, || {
+        let file_ref = &file;
+        let older = scope.spawn(move || {
+            write_ordered_after(file_ref, "one", false, 1, || {
                 reached.send(()).expect("the test waits");
                 release.recv().expect("the test releases");
             })
