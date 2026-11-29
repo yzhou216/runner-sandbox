@@ -128,13 +128,15 @@ The label of a bcachefs device in disko defaults to `""`, but disko passes
 `--label=` to `bcachefs format` even then, which bcachefs-tools 1.39.7
 rejects with `error creating disk path: Invalid argument (os error 22)`.
 `disko-bcachefs-label/disko.patch` passes `--label` only when a label is
-set, and drops the label of `vde1` from the bcachefs example of disko.
+set, and sets the label of `vde1` in the bcachefs example of disko to the
+empty string; the first run below dropped that label instead.
 `.github/workflows/disko-bcachefs-label.yml` runs the bcachefs test of disko
 on its master with the patch, and without its fix.
 
 | Run | Commit | Outcome |
 | --- | --- | --- |
 | 46122091391 | 6c3f195 | Passed with the fix, where sysfs reports the label of `vde1` as `none`; failed without it, when formatting `vde1` |
+| 46313064852 | 015638d | Same, with the empty label of `vde1` set explicitly |
 
 The change is proposed as
 [nix-community/disko#1317](https://github.com/nix-community/disko/pull/1317).
