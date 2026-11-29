@@ -1,4 +1,4 @@
-From a5e443e4c0fb9dd8745a6391d02fa867e3d10054 Mon Sep 17 00:00:00 2001
+From dbb42db0e4811af7a6f5b33d9bccfe44221f3cd7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:01 -0800
 Subject: [PATCH 02/15] graphic: move sound into peripherals.nix
@@ -15,8 +15,11 @@ polkit goes off on tty machines, since nothing else enables it there.
 router loses rtkit and polkit with their units, users, and groups, the
 rules and configuration of polkit, the PAM services of polkit and of
 run0, which authorizes through polkit, and cups-pk-helper, which the
-printing module installs only along with polkit.  galago sets both as
-before, and its system stays the same.
+printing module installs only along with polkit.  automatic-timezoned
+stays on router until a later commit moves it, but it can no longer set
+the time zone there, since timedated grants that to its user only
+through a rule of polkit.  galago sets both as before, and its system
+stays the same.
 ---
  modules/nixos/graphic/peripherals.nix | 13 +++++++++++--
  modules/nixos/tty/peripherals.nix     |  7 -------
