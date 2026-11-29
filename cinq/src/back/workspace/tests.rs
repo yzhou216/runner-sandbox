@@ -13,6 +13,7 @@ mod cues;
 mod devamp_cues;
 mod devamping;
 mod editing;
+mod effects;
 mod files;
 mod fixtures;
 mod going;
