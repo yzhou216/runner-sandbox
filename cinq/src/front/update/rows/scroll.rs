@@ -19,7 +19,7 @@ use iced::{
     widget::operation::{self, AbsoluteOffset, RelativeOffset},
 };
 
-use crate::front::{App, Message, stepping::reveal, view};
+use crate::front::{App, Message, layout, stepping::reveal};
 
 /// Rows that the cue list keeps in view above and below the selected cue,
 /// as far as the list has room, so that the cues next to it stay in sight,
@@ -98,7 +98,7 @@ impl Operation for Measure {
     }
 
     fn container(&mut self, id: Option<&Id>, bounds: Rectangle) {
-        if id == Some(&Id::new(view::SELECTED)) {
+        if id == Some(&Id::new(layout::SELECTED)) {
             self.row = Some(bounds);
         }
     }
