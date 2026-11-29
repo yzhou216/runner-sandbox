@@ -99,6 +99,16 @@ impl Keymap {
         self.key(action).map(|keys| format!("{keys}: {label}"))
     }
 
+    /// Writes the hint of the first key of an action that is no bare
+    /// character, for the modes that read a bare character as a letter of
+    /// their own and so never act on a key like that
+    pub fn hint_not_letter(&self, action: Action, label: &str) -> Option<String> {
+        self.keys(action)
+            .iter()
+            .find(|keys| !matches!(keys.as_slice(), [only] if only.letter().is_some()))
+            .map(|keys| format!("{}: {label}", shown(keys)))
+    }
+
     pub fn listed(&self, action: Action) -> String {
         match self.keys(action) {
             [] => "none".to_owned(),

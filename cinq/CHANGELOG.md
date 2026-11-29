@@ -49,6 +49,15 @@ Major changes and improvements in each release of cinq, newest first.
   changes, so that GO and the clock wait for nothing.  What the kept file and
   the saved file hold are as before.
 
+- The status bar no longer hides the hints of the cue list after an OSC
+  command moves the selection while a list of the inspector, such as Target,
+  has its menu open.  The menu goes with the cue and used to leave the hints
+  as if it were still open.
+
+- Hint mode no longer says that a bare letter bound to cancel in a keymap of
+  one's own leaves the mode.  The mode reads that letter as part of a label,
+  so the hint now names the next key that leaves, or Backspace.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
