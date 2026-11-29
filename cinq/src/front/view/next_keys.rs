@@ -55,7 +55,7 @@ pub(super) fn view(app: &App) -> Option<Element<'_, Message>> {
 /// the key typed again, such as `g` after `g`, comes first, since it is the
 /// one that the doubled binding most often means.
 fn listed(app: &App) -> Vec<(String, String)> {
-    let rows = if app.outputs_shown {
+    let rows = if app.navigation.outputs_shown() {
         Rows::Outputs
     } else {
         Rows::Cues

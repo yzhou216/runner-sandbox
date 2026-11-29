@@ -5,6 +5,8 @@
 //! Tests of loading the files of audio and video cues, which read each file
 //! as the kind of its cue plays it
 
+#[cfg(unix)]
+mod hung;
 mod recheck;
 mod watch;
 
