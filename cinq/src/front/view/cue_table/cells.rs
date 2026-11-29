@@ -19,7 +19,7 @@ use super::{
 };
 use crate::{
     back::Cue,
-    front::{App, Message, view::faults},
+    front::{App, Message, faults},
 };
 
 /// Returns `content` as text that breaks a word too wide for its column
@@ -61,14 +61,21 @@ fn cell<'a>(
     let (content, padded): (Element<'a, Message>, _) = match column {
         Column::Name => {
             let count = counted(&app.workspace, groups, cue).filter(|_| counting);
-            let name = column.text(&app.workspace, groups, cue) + &count.unwrap_or_default();
+            let name = column.text(&app.workspace, groups, layout.patched(), cue)
+                + &count.unwrap_or_default();
             (
                 name::cell(cue, name, layout.depth(cue), layout.gutter()),
                 false,
             )
         }
         Column::Number => (
-            radio(cue.number.clone(), cue.id, app.selected, Message::Select).into(),
+            radio(
+                cue.number.clone(),
+                cue.id,
+                app.navigation.selected(),
+                Message::Select,
+            )
+            .into(),
             true,
         ),
         Column::State => {
@@ -77,14 +84,15 @@ fn cell<'a>(
                 .with_next(layout.is_next(cue))
                 .with_failing(&failing)
                 .with_unreached(&app.problems.network_failed)
-                .with_selected(app.selected == Some(cue.id));
+                .with_selected(app.navigation.selected() == Some(cue.id))
+                .with_patched(layout.patched());
             let lines = shown_lines(&app.workspace, groups, cue, look)
                 .into_iter()
                 .map(|(line, style)| broken(line).style(style).into());
             (iced::widget::column(lines).into(), true)
         }
         _ => (
-            broken(column.text(&app.workspace, groups, cue)).into(),
+            broken(column.text(&app.workspace, groups, layout.patched(), cue)).into(),
             true,
         ),
     };
