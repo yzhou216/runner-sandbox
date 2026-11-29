@@ -18,8 +18,8 @@ use crate::front::update::show::{file::kept_file, read};
 /// after every change sent before the asking.
 #[derive(Clone)]
 pub struct Reader {
-    unsaved_directory: PathBuf,
-    jobs: mpsc::Sender<Job>,
+    pub(super) unsaved_directory: PathBuf,
+    pub(super) jobs: mpsc::Sender<Job>,
 }
 
 impl Reader {
