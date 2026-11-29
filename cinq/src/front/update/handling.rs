@@ -116,6 +116,7 @@ fn family(message: &Message) -> Family {
         | Message::SaveAs
         | Message::SaveTo(..)
         | Message::ChooseFile(..)
+        | Message::ChooserClosed
         | Message::ChooseAudioDevice(..)
         | Message::ListAudioDevices
         | Message::EditConfig(..)
