@@ -19,9 +19,10 @@ use crate::{
 
 #[test]
 fn no_field_takes_the_keyboard_while_the_stage_window_has_it() {
+    let open = opened();
     let selected = App {
-        selected: Some(CueId(1)),
-        ..opened()
+        navigation: open.navigation.with_selected(Some(CueId(1))),
+        ..open
     };
     let staged = focusing(selected, true);
     let (staged, naming) = staged.focused(Focus::Name(Caret::End));

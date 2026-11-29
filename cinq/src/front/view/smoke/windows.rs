@@ -42,11 +42,11 @@ fn a_search_shows_its_text_with_and_without_matches() {
 #[test]
 fn the_outputs_draw_each_selected_at_every_size() {
     [OutputId(1), OutputId(2)].iter().for_each(|&output| {
-        let app = App {
-            outputs_shown: true,
-            output: Some(output),
-            ..every_kind()
-        };
+        let app = every_kind().navigating(|navigation| {
+            navigation
+                .with_outputs_shown(true)
+                .with_output(Some(output))
+        });
         SIZES.iter().for_each(|&(width, height)| {
             main_window(&app, Size::new(width, height));
         });

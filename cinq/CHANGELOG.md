@@ -63,6 +63,9 @@ Major changes and improvements in each release of cinq, newest first.
   Before, it passed and went silent at GO while a thread of the decoder spun a
   processor core for good.
 
+- A picture with transparency takes half the memory while it loads, which
+  leaves more room for large pictures fired close together.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration

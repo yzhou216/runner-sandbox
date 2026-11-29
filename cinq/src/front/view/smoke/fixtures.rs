@@ -14,7 +14,7 @@ use crate::{
         Command, Cue, CueId, Fault, InstrumentId, Kind, OutputId, PatchEdit, Workspace, fresh,
         loaded, silent, sound,
     },
-    front::{App, Problems, update::Hints},
+    front::{App, Problems, app::Navigation, update::Hints},
 };
 
 /// Returns a cue of `kind` with every setting that its kind uses, so that the
@@ -61,16 +61,13 @@ pub(super) fn every_kind() -> App {
     .fold(fresh(cues), Workspace::apply);
     App {
         workspace,
-        selected: Some(CueId(1)),
+        navigation: Navigation::default().with_selected(Some(CueId(1))),
         ..App::default()
     }
 }
 
 pub(super) fn selecting(app: App, id: u32) -> App {
-    App {
-        selected: Some(CueId(id)),
-        ..app
-    }
+    app.navigating(|navigation| navigation.with_selected(Some(CueId(id))))
 }
 
 pub(super) fn applying(app: App, commands: impl IntoIterator<Item = Command>) -> App {
@@ -133,7 +130,7 @@ pub(super) fn warned() -> App {
     .fold(fresh(cues), Workspace::apply);
     App {
         workspace,
-        selected: Some(CueId(1)),
+        navigation: Navigation::default().with_selected(Some(CueId(1))),
         problems: Problems {
             audio: vec![(OutputId(1), Fault::Missing("unplugged".to_owned()))],
             file: Some("could not read the show".to_owned()),
@@ -152,18 +149,18 @@ pub(super) fn named(name: &str) -> App {
         .collect();
     App {
         workspace: fresh(cues),
-        selected: Some(CueId(1)),
+        navigation: Navigation::default().with_selected(Some(CueId(1))),
         ..App::default()
     }
 }
 
 /// Returns the states that every size is tried on
 pub(super) fn states() -> Vec<App> {
-    let outputs = App {
-        outputs_shown: true,
-        output: Some(OutputId(1)),
-        ..every_kind()
-    };
+    let outputs = every_kind().navigating(|navigation| {
+        navigation
+            .with_outputs_shown(true)
+            .with_output(Some(OutputId(1)))
+    });
     vec![
         App::default(),
         every_kind(),

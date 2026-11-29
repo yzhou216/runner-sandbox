@@ -50,7 +50,8 @@ impl App {
             .is_some_and(|search| search.warned)
             .then(|| time::every(NO_MATCH).map(|_| Message::SearchSettled));
         let network = self
-            .network_checks
+            .devices
+            .checks()
             .map(|every| time::every(every).map(|_| Message::NetworkChecked));
         Subscription::batch(chain!(
             Self::always(self.main),
@@ -161,9 +162,10 @@ impl App {
         // changes size, and the measures with them, which the task measures
         // anew so that the first page key finds one kept.  The labels of hint
         // mode would no longer lie on their places.
+        let app = app.without_hints();
         Self {
-            scroll: None,
-            ..app.without_hints()
+            navigation: app.navigation.with_scroll(None),
+            ..app
         }
         .with_window_height(size.height)
         .revealed()

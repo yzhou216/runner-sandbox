@@ -6,7 +6,7 @@
 //! and of reading them from their files
 
 use super::*;
-use crate::front::Message;
+use crate::front::{Message, app::Navigation};
 
 #[test]
 fn opening_brings_back_kept_changes_as_one_change_that_undo_takes_back() {
@@ -36,7 +36,7 @@ fn new_show_brings_back_the_kept_changes_of_the_untitled_show() {
     let name = app.workspace.cue(CueId(1)).map(|cue| cue.name.as_str());
     assert_eq!(name, Some("Changed"));
     // Selection is the standby of the cues that came back
-    assert_eq!(app.selected, Some(CueId(1)));
+    assert_eq!(app.navigation.selected(), Some(CueId(1)));
 }
 
 #[test]
@@ -153,11 +153,11 @@ fn opening_another_show_clears_the_places_to_go_back_to() {
 #[test]
 fn opening_another_show_resets_the_rows_of_a_half_page_that_a_count_set() {
     let app = App {
-        scroll: Some(5),
+        navigation: Navigation::default().with_scroll(Some(5)),
         ..App::default()
     };
     let app = app.opened(found(Some(CALM), Some(SHOW), None));
-    assert_eq!(app.scroll, None);
+    assert_eq!(app.navigation.scroll(), None);
 }
 
 /// Show file of an audio cue and a fade cue that targets it
@@ -215,7 +215,7 @@ fn opening_a_show_over_the_outputs_selects_one_of_its_outputs() {
     let app = storm().handled(Message::ShowOutputs).0;
     let added = (0..2).fold(app, |app, _| app.handled(Message::Add(Place::After, 1)).0);
     let opened = added.opened(found(Some(CALM), Some(SHOW), None));
-    assert!(opened.outputs_shown);
+    assert!(opened.navigation.outputs_shown());
     assert!(opened.output_row().is_some());
 }
 

@@ -24,7 +24,7 @@ impl App {
     /// Returns what the sidebar shows as current, which is a list or the
     /// outputs
     pub(in crate::front::update) fn shown_list(&self) -> (usize, bool) {
-        (self.list, self.outputs_shown)
+        (self.navigation.list(), self.navigation.outputs_shown())
     }
 }
 
