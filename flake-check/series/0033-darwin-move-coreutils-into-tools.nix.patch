@@ -1,0 +1,67 @@
+From 93975cbf296bb56b84feeab3fa8227258236044f Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:36:00 -0800
+Subject: [PATCH 33/39] darwin: move coreutils into tools.nix
+
+GNU coreutils is the tool that only the Macs install, in place of the
+BSD utilities of macOS, next to the tools.nix of the workstation that
+both platforms share.  Move it from the default.nix of the darwin
+directory into a tools.nix that it imports.  nixos-facter and lilypond,
+which the Macs keep commented out under their headings, move with it:
+nixos-facter runs on Linux only, and the Macs have no module of their
+own for typesetting, whose shared part lives in the workstation.
+---
+ modules/darwin/default.nix |  8 +-------
+ modules/darwin/tools.nix   | 12 ++++++++++++
+ 2 files changed, 13 insertions(+), 7 deletions(-)
+ create mode 100644 modules/darwin/tools.nix
+
+diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
+index 9d72ab1..ef229df 100644
+--- a/modules/darwin/default.nix
++++ b/modules/darwin/default.nix
+@@ -8,22 +8,16 @@
+     ../nix.nix
+     ../nixpkgs.nix
+     ../workstation
++    ./tools.nix
+   ];
+ 
+   environment = {
+     shells = with pkgs; [ bash ];
+     systemPackages = with pkgs; [
+-      coreutils
+       emacs-macport
+       alacritty-graphics
+       jankyborders
+ 
+-      # NixOS
+-      #nixos-facter
+-
+-      # typesetting
+-      #lilypond-unstable-with-fonts
+-
+       # graphics
+       firefox
+       thunderbird
+diff --git a/modules/darwin/tools.nix b/modules/darwin/tools.nix
+new file mode 100644
+index 0000000..7e20939
+--- /dev/null
++++ b/modules/darwin/tools.nix
+@@ -0,0 +1,12 @@
++{ pkgs, ... }:
++{
++  environment.systemPackages = with pkgs; [
++    coreutils
++
++    # NixOS
++    #nixos-facter
++
++    # typesetting
++    #lilypond-unstable-with-fonts
++  ];
++}
+-- 
+2.56.1
+

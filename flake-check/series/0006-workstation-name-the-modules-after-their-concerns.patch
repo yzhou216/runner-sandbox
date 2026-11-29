@@ -1,0 +1,56 @@
+From 731c918dd9d2bd5f86e2fed2177bc350e62eca8d Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:27:16 -0800
+Subject: [PATCH 06/39] workstation: name the modules after their concerns
+
+Three of the shared modules had abbreviated names that do not say what
+they hold: dev.nix holds the toolchains, language servers, and other
+programming tools, vc.nix the version control systems and the clients of
+the forges, and man.nix the settings of the documentation, which covers
+info and other documentation as well as manual pages.  Rename them to
+programming.nix, version-control.nix, and documentation.nix, and import
+them under the new names.
+
+The order of the imports stays the same, so no derivation changes.
+---
+ modules/workstation/default.nix                     | 6 +++---
+ modules/workstation/{man.nix => documentation.nix}  | 0
+ modules/workstation/{dev.nix => programming.nix}    | 0
+ modules/workstation/{vc.nix => version-control.nix} | 0
+ 4 files changed, 3 insertions(+), 3 deletions(-)
+ rename modules/workstation/{man.nix => documentation.nix} (100%)
+ rename modules/workstation/{dev.nix => programming.nix} (100%)
+ rename modules/workstation/{vc.nix => version-control.nix} (100%)
+
+diff --git a/modules/workstation/default.nix b/modules/workstation/default.nix
+index b3e3662..d6e7eb9 100644
+--- a/modules/workstation/default.nix
++++ b/modules/workstation/default.nix
+@@ -1,9 +1,9 @@
+ {
+   imports = [
+     ./shell.nix
+-    ./dev.nix
+-    ./vc.nix
++    ./programming.nix
++    ./version-control.nix
+     ./editors.nix
+-    ./man.nix
++    ./documentation.nix
+   ];
+ }
+diff --git a/modules/workstation/man.nix b/modules/workstation/documentation.nix
+similarity index 100%
+rename from modules/workstation/man.nix
+rename to modules/workstation/documentation.nix
+diff --git a/modules/workstation/dev.nix b/modules/workstation/programming.nix
+similarity index 100%
+rename from modules/workstation/dev.nix
+rename to modules/workstation/programming.nix
+diff --git a/modules/workstation/vc.nix b/modules/workstation/version-control.nix
+similarity index 100%
+rename from modules/workstation/vc.nix
+rename to modules/workstation/version-control.nix
+-- 
+2.56.1
+

@@ -1,0 +1,46 @@
+From 869cf58189f5eec657cf274ed5f5aa1c9e391325 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:34:15 -0800
+Subject: [PATCH 32/39] graphic: move the emacs of the daemon into editors.nix
+
+The Emacs daemon of galago runs emacs-git, the build of master with the
+graphical interface, which the overlays in tty/editors.nix provide.
+Move the setting from the default.nix of the graphic directory into an
+editors.nix that it imports, named after the modules of tty and of the
+workstation that hold the rest of the editors.  The default.nix of the
+graphic directory now holds only imports.
+---
+ modules/nixos/graphic/default.nix | 4 +---
+ modules/nixos/graphic/editors.nix | 4 ++++
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+ create mode 100644 modules/nixos/graphic/editors.nix
+
+diff --git a/modules/nixos/graphic/default.nix b/modules/nixos/graphic/default.nix
+index dc44803..30734cc 100644
+--- a/modules/nixos/graphic/default.nix
++++ b/modules/nixos/graphic/default.nix
+@@ -1,10 +1,8 @@
+-{ pkgs, ... }:
+ {
+   imports = [
+     ./session.nix
+     ./programs.nix
+     ./peripherals.nix
++    ./editors.nix
+   ];
+-
+-  services.emacs.package = pkgs.emacs-git;
+ }
+diff --git a/modules/nixos/graphic/editors.nix b/modules/nixos/graphic/editors.nix
+new file mode 100644
+index 0000000..583fe0c
+--- /dev/null
++++ b/modules/nixos/graphic/editors.nix
+@@ -0,0 +1,4 @@
++{ pkgs, ... }:
++{
++  services.emacs.package = pkgs.emacs-git;
++}
+-- 
+2.56.1
+

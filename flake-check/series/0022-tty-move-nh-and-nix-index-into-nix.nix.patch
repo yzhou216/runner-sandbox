@@ -1,0 +1,70 @@
+From 132576dd2011b52809c3959fb94229a5774af809 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:32:54 -0800
+Subject: [PATCH 22/39] tty: move nh and nix-index into nix.nix
+
+nh, which rebuilds the system from the flake and cleans up old
+generations, and nix-index, which finds the package of a missing
+command, are the tools around Nix that only NixOS sets up.  Move them
+from the default.nix of the tty directory into a nix.nix that it
+imports, the NixOS part of the concern of modules/nix.nix, whose name it
+shares.
+---
+ modules/nixos/tty/default.nix | 12 +-----------
+ modules/nixos/tty/nix.nix     | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+), 11 deletions(-)
+ create mode 100644 modules/nixos/tty/nix.nix
+
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index 82204ff..a223f35 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -17,6 +17,7 @@
+     ./guix.nix
+     ./rqbit.nix
+     ./gnupg.nix
++    ./nix.nix
+     ./t3code-themes.nix
+   ];
+ 
+@@ -90,16 +91,5 @@
+       enable = true;
+       settings.show_program_path = false;
+     };
+-
+-    nh = {
+-      enable = true;
+-      flake = "/home/yiyu/.config/flake";
+-      clean = {
+-        enable = true;
+-        extraArgs = "--keep-since 4d --keep 3";
+-      };
+-    };
+-
+-    nix-index.enable = true;
+   };
+ }
+diff --git a/modules/nixos/tty/nix.nix b/modules/nixos/tty/nix.nix
+new file mode 100644
+index 0000000..7dc1395
+--- /dev/null
++++ b/modules/nixos/tty/nix.nix
+@@ -0,0 +1,15 @@
++{ ... }:
++{
++  programs = {
++    nh = {
++      enable = true;
++      flake = "/home/yiyu/.config/flake";
++      clean = {
++        enable = true;
++        extraArgs = "--keep-since 4d --keep 3";
++      };
++    };
++
++    nix-index.enable = true;
++  };
++}
+-- 
+2.56.1
+

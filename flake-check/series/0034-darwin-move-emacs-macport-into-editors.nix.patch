@@ -1,0 +1,58 @@
+From 41ce47d0e067b8861a92b5b9692ac9088cbf81a1 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:36:00 -0800
+Subject: [PATCH 34/39] darwin: move emacs-macport into editors.nix
+
+The Macs install emacs-macport, the Emacs of the Mac port, and run it
+as the Emacs daemon, the part of the editors that only they have, next
+to the editors.nix of the workstation that both platforms share.  Move
+both settings from the default.nix of the darwin directory into an
+editors.nix that it imports.
+---
+ modules/darwin/default.nix | 3 +--
+ modules/darwin/editors.nix | 6 ++++++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+ create mode 100644 modules/darwin/editors.nix
+
+diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
+index ef229df..709c64b 100644
+--- a/modules/darwin/default.nix
++++ b/modules/darwin/default.nix
+@@ -8,13 +8,13 @@
+     ../nix.nix
+     ../nixpkgs.nix
+     ../workstation
++    ./editors.nix
+     ./tools.nix
+   ];
+ 
+   environment = {
+     shells = with pkgs; [ bash ];
+     systemPackages = with pkgs; [
+-      emacs-macport
+       alacritty-graphics
+       jankyborders
+ 
+@@ -36,7 +36,6 @@
+   fonts.packages = with pkgs; [ nerd-fonts.hack ];
+ 
+   services = {
+-    emacs.package = pkgs.emacs-macport;
+     tailscale.enable = true;
+     yabai.enable = true;
+     yabai.enableScriptingAddition = true;
+diff --git a/modules/darwin/editors.nix b/modules/darwin/editors.nix
+new file mode 100644
+index 0000000..8cb781d
+--- /dev/null
++++ b/modules/darwin/editors.nix
+@@ -0,0 +1,6 @@
++{ pkgs, ... }:
++{
++  environment.systemPackages = [ pkgs.emacs-macport ];
++
++  services.emacs.package = pkgs.emacs-macport;
++}
+-- 
+2.56.1
+

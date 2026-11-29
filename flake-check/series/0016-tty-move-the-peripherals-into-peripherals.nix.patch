@@ -1,0 +1,121 @@
+From 83f42f64361801bd8ffa2b4a93b65be99802b200 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 01:30:50 -0800
+Subject: [PATCH 16/39] tty: move the peripherals into peripherals.nix
+
+The sound through PipeWire with its realtime scheduling, printing, the
+touchpad, the remapped keys of keyd, Bluetooth, and the backlight make
+up the devices attached to a machine.  Move them from the default.nix of
+the tty directory into a peripherals.nix that it imports.  They stay in
+tty for now, so router keeps them; moving them into graphic, and out of
+router, would change the system of router.
+---
+ modules/nixos/tty/default.nix     | 30 +---------------------------
+ modules/nixos/tty/peripherals.nix | 33 +++++++++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+), 29 deletions(-)
+ create mode 100644 modules/nixos/tty/peripherals.nix
+
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index b403594..4c908a8 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -11,6 +11,7 @@
+     ./locale.nix
+     ./users.nix
+     ./network.nix
++    ./peripherals.nix
+     ./t3code-themes.nix
+   ];
+ 
+@@ -56,17 +57,6 @@
+       TIMELINE_LIMIT_YEARLY = 0;
+     };
+ 
+-    pipewire.alsa = {
+-      enable = true;
+-      support32Bit = true;
+-    };
+-
+-    # Common UNIX Printing System
+-    printing.enable = true;
+-
+-    # Touchpad support (enabled default in most desktopManager)
+-    libinput.enable = true;
+-
+     guix = {
+       enable = true;
+       gc.enable = true;
+@@ -87,17 +77,6 @@
+       group = "users";
+       downloadDir = "/home/yiyu/Downloads";
+     };
+-
+-    keyd = {
+-      enable = true;
+-      keyboards.default = {
+-        ids = [ "*" ];
+-        settings = {
+-          main.capslock = "leftcontrol";
+-          "control"."[" = "esc";
+-        };
+-      };
+-    };
+   };
+ 
+   # Download directory of rqbit, which must exist before it starts
+@@ -119,13 +98,6 @@
+     CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS = toString (6 * 60 * 60 * 1000);
+   };
+ 
+-  hardware = {
+-    bluetooth.enable = true;
+-    acpilight.enable = true;
+-  };
+-
+-  security.rtkit.enable = true;
+-
+   documentation.dev.enable = true;
+ 
+   environment.systemPackages = with pkgs; [
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+new file mode 100644
+index 0000000..5b5a523
+--- /dev/null
++++ b/modules/nixos/tty/peripherals.nix
+@@ -0,0 +1,33 @@
++{ ... }:
++{
++  services = {
++    pipewire.alsa = {
++      enable = true;
++      support32Bit = true;
++    };
++
++    # Common UNIX Printing System
++    printing.enable = true;
++
++    # Touchpad support (enabled default in most desktopManager)
++    libinput.enable = true;
++
++    keyd = {
++      enable = true;
++      keyboards.default = {
++        ids = [ "*" ];
++        settings = {
++          main.capslock = "leftcontrol";
++          "control"."[" = "esc";
++        };
++      };
++    };
++  };
++
++  hardware = {
++    bluetooth.enable = true;
++    acpilight.enable = true;
++  };
++
++  security.rtkit.enable = true;
++}
+-- 
+2.56.1
+
