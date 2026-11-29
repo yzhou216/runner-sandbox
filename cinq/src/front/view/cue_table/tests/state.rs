@@ -13,7 +13,9 @@ use super::{
     show, told, yellow,
 };
 use crate::{
-    back::{Command, Cue, CueId, InstrumentId, Kind, OutputId, PatchEdit, Sends, Workspace, fresh},
+    back::{
+        Command, Cue, CueId, Edit, InstrumentId, Kind, OutputId, PatchEdit, Sends, Workspace, fresh,
+    },
     front::view::{cue_table::layout::Layout, theme},
 };
 
@@ -94,29 +96,24 @@ fn a_standby_cue_that_runs_keeps_next_above_its_state() {
 
 #[test]
 fn a_view_checks_its_light_cues_against_the_patch_as_the_show_does() {
-    let light = |id: u32, levels: &[(u32, f32)]| {
-        let lights = levels
-            .iter()
-            .map(|&(instrument, level)| (InstrumentId(instrument), level))
-            .collect();
-        Cue::new(CueId(id), id.to_string(), Kind::Light, "Light")
-            .lights(lights)
-            .build()
-    };
-    let cues = vec![
-        light(1, &[(1, 50.0)]),
-        light(2, &[]),
-        light(3, &[(3, 50.0), (4, 50.0)]),
-        light(4, &[(2, 10.0), (7, 20.0)]),
-        light(5, &[(5, 1.0)]),
-    ];
-    // Removing instruments leaves gaps in the ids of the patch, as a show does
+    let cues = (1..=5)
+        .map(|id| Cue::new(CueId(id), id.to_string(), Kind::Light, "Light").build())
+        .collect();
+    // Seven instruments are added to an empty patch, and 2, 4, 5, and 6 removed
     let added = (0..7).fold(fresh(cues), |workspace, _| {
         workspace.apply(Command::Patch(PatchEdit::Add))
     });
-    let workspace = [2, 4, 5, 6].into_iter().fold(added, |workspace, id| {
+    let patched = [2, 4, 5, 6].into_iter().fold(added, |workspace, id| {
         workspace.apply(Command::Patch(PatchEdit::Remove(InstrumentId(id))))
     });
+    // Cue 2 sets no level, and the others name instruments both inside and outside the gaps
+    let levels = [(1, 1), (3, 3), (3, 4), (4, 2), (4, 7), (5, 5)];
+    let workspace = levels
+        .into_iter()
+        .fold(patched, |workspace, (cue, instrument)| {
+            let edit = Edit::Light(InstrumentId(instrument), Some(50.0));
+            workspace.apply(Command::Edit(CueId(cue), edit))
+        });
     let list = &workspace.lists()[0];
     let layout = Layout::of(&workspace, list);
     assert_eq!(
