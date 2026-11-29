@@ -35,7 +35,6 @@ fn soonest(fired: &[(&Cue, f32)]) -> HashMap<CueId, f32> {
 /// paused, so that the search takes no scan of the cues for each cue that it
 /// reaches
 struct Reach<'a> {
-    workspace: &'a Workspace,
     groups: Vec<Groups<'a>>,
     /// List of each cue, with the cue, where the first cue of an identity is
     /// the one found, as for [`Workspace::cue`]
@@ -46,7 +45,6 @@ struct Reach<'a> {
 impl<'a> Reach<'a> {
     fn of(workspace: &'a Workspace) -> Self {
         Self {
-            workspace,
             groups: workspace.lists.iter().map(CueList::groups).collect(),
             found: workspace
                 .lists

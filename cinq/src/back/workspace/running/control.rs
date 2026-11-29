@@ -9,7 +9,7 @@
 use std::iter;
 
 use super::active::Effect;
-use crate::back::{Active, Cue, CueId, Kind, Media, Workspace};
+use crate::back::{Active, Cue, CueId, Media, Workspace};
 
 /// Fewest seconds before the end of a pass through its loop that a devamp
 /// cue has to act for its target to leave the loop there, rather than at
