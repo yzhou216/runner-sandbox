@@ -72,7 +72,7 @@ pub(super) fn laid(image: DynamicImage) -> Picture {
     Picture {
         width,
         height,
-        pixels: if opaque { pixels } else { on_black(&pixels) },
+        pixels: if opaque { pixels } else { on_black(pixels) },
     }
 }
 
@@ -96,15 +96,16 @@ fn opened(path: &Path) -> Result<ImageReader<BufReader<File>>, String> {
         .map_err(unreadable)
 }
 
-fn on_black(pixels: &[u8]) -> Vec<u8> {
-    let (pixels, _) = pixels.as_chunks::<4>();
+fn on_black(mut pixels: Vec<u8>) -> Vec<u8> {
     pixels
-        .iter()
-        .flat_map(|&[red, green, blue, alpha]| {
-            let laid = |value: u8| (u16::from(value) * u16::from(alpha) / 255) as u8;
-            [laid(red), laid(green), laid(blue), u8::MAX]
-        })
-        .collect()
+        .as_chunks_mut::<4>()
+        .0
+        .iter_mut()
+        .for_each(|[red, green, blue, alpha]| {
+            let laid = |value: u8| (u16::from(value) * u16::from(*alpha) / 255) as u8;
+            (*red, *green, *blue, *alpha) = (laid(*red), laid(*green), laid(*blue), u8::MAX);
+        });
+    pixels
 }
 
 fn reason(error: ImageError) -> String {
