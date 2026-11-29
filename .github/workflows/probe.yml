@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Probes how launchd user agents load for a user without a GUI session,
+# which nix-darwin's activation does for the primary user.  Runs only for
+# a commit message with [probe].
+name: probe
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  probe:
+    if: contains(github.event.head_commit.message, '[probe]')
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Probe launchctl asuser for a user without a session
+        run: |
+          set -x
+          u=lexi
+          sudo sysadminctl -addUser "$u" -fullName "$u" -password test -admin 2>&1 | tail -2
+          uid=$(id -u "$u")
+          sudo -u "$u" mkdir -p "/Users/$u/Library/LaunchAgents"
+          plist="/Users/$u/Library/LaunchAgents/org.test.probe.plist"
+          sudo -u "$u" tee "$plist" >/dev/null <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>Label</key><string>org.test.probe</string>
+          <key>ProgramArguments</key><array><string>/bin/sleep</string><string>1000</string></array>
+          <key>RunAtLoad</key><true/>
+          </dict></plist>
+          PLIST
+          probe () {
+            sudo launchctl asuser "$uid" /usr/bin/true; echo "asuser true: $?"
+            sudo launchctl asuser "$uid" sudo --user="$u" -- launchctl load -w "$plist"; echo "asuser load: $?"
+            sudo launchctl asuser "$uid" sudo --user="$u" -- launchctl unload "$plist"; echo "asuser unload: $?"
+            sudo launchctl print "user/$uid" 2>&1 | head -5
+            sudo launchctl print "gui/$uid" 2>&1 | head -5
+          }
+          echo '=== no session'
+          probe
+          echo '=== bootstrap of user domain'
+          sudo launchctl bootstrap "user/$uid" "$plist"; echo "bootstrap user: $?"
+          sudo launchctl bootout "user/$uid" "$plist"; echo "bootout user: $?"
+          echo '=== with an ssh session'
+          sudo launchctl print system/com.openssh.sshd 2>&1 | head -3
+          sudo systemsetup -getremotelogin 2>&1 || true
+          ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/probe
+          sudo -u "$u" mkdir -p "/Users/$u/.ssh"
+          sudo cp ~/.ssh/probe.pub "/Users/$u/.ssh/authorized_keys"
+          sudo chown -R "$u:staff" "/Users/$u/.ssh"
+          sudo chmod 700 "/Users/$u/.ssh"
+          sudo chmod 600 "/Users/$u/.ssh/authorized_keys"
+          ssh -i ~/.ssh/probe -o BatchMode=yes -o StrictHostKeyChecking=no "$u@localhost" 'id; sleep 600' &
+          sleep 5
+          probe
+          echo '=== launchctl managername inside asuser'
+          sudo launchctl asuser "$uid" launchctl managername; echo "managername: $?"
+          launchctl managername
