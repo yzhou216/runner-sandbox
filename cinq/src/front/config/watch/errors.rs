@@ -163,17 +163,24 @@ fn redrawn(shown: &mut Option<Config>, config: Config) {
     if problems {
         held::hold();
     }
-    // The lock stays while the bytes go out, so that a restore cannot come
-    // between them, and the wait is bounded, so that it cannot hold it long
-    bounded::write(
-        held::terminal,
-        switched(shown.is_some(), &config),
-        held::PATIENCE,
-    );
-    *shown = problems.then_some(config);
+    drawn_on(held::terminal, shown, config);
     if !problems {
         held::release();
     }
+}
+
+/// Writes the switch from the screen that `shown` holds to the problems of
+/// `config` to the terminal that `open` returns, and keeps `config` as shown
+/// while any of its problems are left
+fn drawn_on<W: Write>(
+    open: impl FnOnce() -> io::Result<W> + Send + 'static,
+    shown: &mut Option<Config>,
+    config: Config,
+) {
+    // The lock stays while the bytes go out, so that a restore cannot come
+    // between them, and the wait is bounded, so that it cannot hold it long
+    bounded::write(open, switched(shown.is_some(), &config), held::PATIENCE);
+    *shown = (!config.problems.is_empty()).then_some(config);
 }
 
 /// Returns what takes a terminal from the problems screen, when it is
@@ -201,11 +208,21 @@ fn written(config: &Config) -> String {
 /// `config`, then writes what was held meanwhile on the main screen, and
 /// last the problems, so that they stay in sight
 fn restored(shown: &mut Option<Config>) {
-    if let Some(config) = shown.take() {
-        bounded::write(held::terminal, LEAVE.to_owned(), held::PATIENCE);
+    if let Some(config) = restored_on(held::terminal, shown) {
         held::release();
         held::write(written(&config).as_bytes());
     }
+}
+
+/// Switches the terminal that `open` returns back from the problems screen,
+/// if `shown` holds any problems, and returns those problems
+fn restored_on<W: Write>(
+    open: impl FnOnce() -> io::Result<W> + Send + 'static,
+    shown: &mut Option<Config>,
+) -> Option<Config> {
+    shown
+        .take()
+        .inspect(|_| bounded::write(open, LEAVE.to_owned(), held::PATIENCE))
 }
 
 /// Returns whether standard error is a terminal that can switch screens,
