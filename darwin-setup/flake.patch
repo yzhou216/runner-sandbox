@@ -11,18 +11,19 @@ e018cd6, under the terms of that repository:
   8332540 scripts: read and pass the password verbatim
   4c87286 scripts: match only the status line of csrutil
   286e62b scripts: stop when a check aborts
-  c8748b0 scripts: look for nix with command -v
-  2dcaea7 scripts: make curl fail on http errors
-  92b8592 scripts: put nix on path after installing it
-  e8fbebf scripts: stop at the first failing command
-  c3eef02 scripts: clone the dotfiles and the flake only when missing
-  60e7d2b scripts: clone from the yiyuz namespace on gitlab
-  3f3634f scripts: clone the master branch of the flake
-  e4116f1 scripts: take the name of the system as the first argument
-  7aa5afe scripts: switch as root with the darwin-rebuild of flake.lock
-  2b1d6b2 scripts: switch once
-  fabab8f scripts: accept the nix settings of the flake
-  999b9ed scripts: remove the relaunch line once the setup is done
+  cefd59b scripts: quote the service of the tcc query as a string
+  21ff36e scripts: look for nix with command -v
+  7047a89 scripts: make curl fail on http errors
+  8f1a651 scripts: put nix on path after installing it
+  a605eed scripts: stop at the first failing command
+  54fba55 scripts: clone the dotfiles and the flake only when missing
+  a69bc52 scripts: clone from the yiyuz namespace on gitlab
+  007b148 scripts: clone the master branch of the flake
+  d54b3bb scripts: take the name of the system as the first argument
+  c293e0c scripts: switch as root with the darwin-rebuild of flake.lock
+  447d18a scripts: switch once
+  f85b017 scripts: accept the nix settings of the flake
+  45b70f4 scripts: remove the relaunch line once the setup is done
 
 diff --git a/flake.lock b/flake.lock
 index b3f4d32..f09c879 100644
@@ -107,7 +108,7 @@ index 872bbaf..c397697 100644
    imports = [
      ./state-version.nix
 diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
-index 4647980..28ea575 100755
+index 4647980..dcb6784 100755
 --- a/scripts/darwin_setup.sh
 +++ b/scripts/darwin_setup.sh
 @@ -1,35 +1,93 @@
@@ -149,7 +150,7 @@ index 4647980..28ea575 100755
 +  . "$nix_profile"
 +fi
 +
-+if ! sqlite3 /Library/Application\ Support/com.apple.TCC/TCC.db 'select client from access where auth_value and service = "kTCCServiceSystemPolicyAllFiles"' | grep 'com.apple.Terminal'; then
++if ! sqlite3 /Library/Application\ Support/com.apple.TCC/TCC.db "select client from access where auth_value and service = 'kTCCServiceSystemPolicyAllFiles'" | grep 'com.apple.Terminal'; then
 +  open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
 +  echo "Grant Full Disk Access for Terminal in System Settings before continuing! Aborting..."
 +  exit 1

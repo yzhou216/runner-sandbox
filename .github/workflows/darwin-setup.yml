@@ -138,8 +138,12 @@ jobs:
             #   --no_quarantine that homebrew.caskArgs.no_quarantine
             #   passes to every cask (run 46211513137);
             # - the cask discretescroll is disabled since 2026-09-01, as it
-            #   fails the Gatekeeper check (run 46212940063).
-            perl -ni -e 'print unless /^\s*(caskArgs\.no_quarantine = true;|"discretescroll")$/' \
+            #   fails the Gatekeeper check (run 46212940063);
+            # - mirrors served the 300 MB disk image of the cask libreoffice
+            #   with a checksum other than the one that the cask and
+            #   documentfoundation.org give, in two runs of three (runs
+            #   46212940063 and 46214431246, iris).
+            perl -ni -e 'print unless /^\s*(caskArgs\.no_quarantine = true;|"discretescroll"|"libreoffice")$/' \
               candidate/systems/darwin/default.nix
             git -C candidate -c user.name=test -c user.email=test@example.invalid \
               commit -q -a -m "test-only: let brew bundle pass"
