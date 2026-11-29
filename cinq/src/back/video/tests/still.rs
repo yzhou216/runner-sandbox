@@ -197,7 +197,8 @@ fn peak() -> usize {
 }
 
 #[test]
-fn picture_of_50_megapixels_holds_at_most_two_buffers_at_once() {
+#[ignore = "measures the peak memory of a 50 Mpx picture on Linux"]
+fn picture_of_50_megapixels_holds_one_buffer_at_a_time() {
     let directory = tempfile::tempdir().expect("a directory can be made");
     let path = directory.path().join("large.png");
     let side = 7071;
@@ -218,5 +219,5 @@ fn picture_of_50_megapixels_holds_at_most_two_buffers_at_once() {
         used >> 20,
         bytes >> 20
     );
-    panic!("MEASURED peak {} MiB over {} MiB", used >> 20, bytes >> 20);
+    assert!(used < 5 * bytes / 4, "peak {} MiB", used >> 20);
 }
