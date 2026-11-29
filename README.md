@@ -15,3 +15,6 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 - GitHub showed that run under the name `cinq checks`, which another branch's
   `.github/workflows/check.yml` declares: a workflow's displayed name follows
   its path, so give each session's workflow file a distinct name.
+- `templates/session.yml` from the skill, copied as
+  `.github/workflows/runner-sandbox-template.yml`, passed on `ubuntu-latest`,
+  `macos-latest`, and `windows-latest` under its own name (run 46253024725).
