@@ -207,7 +207,7 @@ fn an_event_that_the_intercept_keeps_from_its_content_is_not_followed_by_after()
 
 #[test]
 fn hidden_content_sees_no_event_and_the_intercept_is_not_asked() {
-    assert!(updated(false, true).is_empty());
+    assert_eq!(updated(false, true), Vec::<&str>::new());
 }
 
 #[test]
@@ -217,5 +217,5 @@ fn shown_content_draws_over_the_intercept_underneath() {
 
 #[test]
 fn hidden_content_draws_nothing_and_the_intercept_is_not_asked() {
-    assert!(drawn(false).is_empty());
+    assert_eq!(drawn(false), Vec::<&str>::new());
 }
