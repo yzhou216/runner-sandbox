@@ -36,6 +36,7 @@ mod picture;
 mod playback;
 mod releases;
 mod remote;
+mod revision;
 mod roundtrip;
 mod show;
 mod show_keys;
