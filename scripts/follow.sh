@@ -18,7 +18,7 @@ case ${1:-} in
   [0-9a-f]*) [ ${#1} -eq 40 ] && sha=$1 ;;
 esac
 [ -n "${sha:-}" ] || sha=$(git rev-parse --verify "${1:-HEAD}^{commit}") || exit 2
-every=${EVERY:-60} tail=${TAIL:-80}
+every=${EVERY:-60} tail=${TAIL:-80} tab=$'\t' bom=$'\xef\xbb\xbf'
 deadline=$(($(date +%s) + ${WAIT:-540}))
 
 while :; do
@@ -40,9 +40,11 @@ while read -r id _ conclusion name; do
   echo "$conclusion: $name, https://github.com/$repo/actions/runs/$id"
   if [ "$conclusion" != success ]; then
     status=1
-    # Lines start with the job and the step; their timestamps only add width
+    # Lines start with the job and the step, then a timestamp, which only
+    # adds width, after a byte order mark on the first line of each step
     gh run view "$id" -R "$repo" --log-failed \
-      | sed -E 's/\t[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z /\t/' | tail -n "$tail"
+      | sed -E "s/$tab($bom)?[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z /$tab/" \
+      | tail -n "$tail"
   fi
 done <<< "$runs"
 exit "$status"

@@ -113,8 +113,18 @@ jobs:
     needs: warm
     runs-on: ubuntu-latest
     steps:
-      - id: cache
-        uses: actions/cache@v6
+      # As SKILL.md writes it
+      - uses: actions/cache@v6
+        with:
+          path: |
+            deps
+            more
+          key: recipes-ubuntu-latest-${{ github.sha }}
+          restore-keys: recipes-ubuntu-latest-
+      - run: cat deps/stamp more/arch
+      # The restore action alone reports which key matched
+      - id: restore
+        uses: actions/cache/restore@v6
         with:
           path: |
             deps
@@ -122,8 +132,7 @@ jobs:
           key: recipes-ubuntu-latest-${{ github.sha }}
           restore-keys: recipes-ubuntu-latest-
       - env:
-          MATCHED: ${{ steps.cache.outputs.cache-matched-key }}
+          MATCHED: ${{ steps.restore.outputs.cache-matched-key }}
         run: |
           echo "restored $MATCHED"
-          cat deps/stamp more/arch
           [[ $MATCHED == recipes-ubuntu-latest-${{ github.run_id }}-* ]]

@@ -4,8 +4,9 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 set -euxo pipefail
 # The Wayland block of platforms/linux.md, verbatim
-export XDG_RUNTIME_DIR=$(mktemp -d) WLR_BACKENDS=headless \
-  WLR_RENDERER=pixman WLR_LIBINPUT_NO_DEVICES=1
+XDG_RUNTIME_DIR=$(mktemp -d)
+export XDG_RUNTIME_DIR WLR_BACKENDS=headless WLR_RENDERER=pixman \
+  WLR_LIBINPUT_NO_DEVICES=1
 chmod 700 "$XDG_RUNTIME_DIR"
 unset WAYLAND_DISPLAY DISPLAY SWAYSOCK
 printf 'output HEADLESS-1 resolution 1280x800\n' > sway.config
@@ -18,7 +19,7 @@ SWAYSOCK=$(find "$XDG_RUNTIME_DIR" -maxdepth 1 -name 'sway-ipc.*.sock')
 export WAYLAND_DISPLAY SWAYSOCK
 until swaymsg -t get_version > /dev/null 2>&1; do sleep 0.5; done
 grim screenshot.png
-timeout -s INT 5 wf-recorder -D -f video.mp4
+timeout -s INT 5 wf-recorder -D -f video.mp4 || [ $? -eq 124 ]
 # Checks
 wtype -s 300 hello
 test -s screenshot.png

@@ -28,8 +28,9 @@ renderer, in a runtime directory of its own.  Nixpkgs has `sway`, `wtype`,
 `grim`, and `wf-recorder`:
 
 ```sh
-export XDG_RUNTIME_DIR=$(mktemp -d) WLR_BACKENDS=headless \
-  WLR_RENDERER=pixman WLR_LIBINPUT_NO_DEVICES=1
+XDG_RUNTIME_DIR=$(mktemp -d)
+export XDG_RUNTIME_DIR WLR_BACKENDS=headless WLR_RENDERER=pixman \
+  WLR_LIBINPUT_NO_DEVICES=1
 chmod 700 "$XDG_RUNTIME_DIR"
 unset WAYLAND_DISPLAY DISPLAY SWAYSOCK
 printf 'output HEADLESS-1 resolution 1280x800\n' > sway.config
@@ -42,9 +43,11 @@ SWAYSOCK=$(find "$XDG_RUNTIME_DIR" -maxdepth 1 -name 'sway-ipc.*.sock')
 export WAYLAND_DISPLAY SWAYSOCK
 until swaymsg -t get_version > /dev/null 2>&1; do sleep 0.5; done
 grim screenshot.png
-timeout -s INT 5 wf-recorder -D -f video.mp4
+timeout -s INT 5 wf-recorder -D -f video.mp4 || [ $? -eq 124 ]
 ```
 
+- `timeout` exits with 124 when it stops the recorder, which the last line
+  takes as success.
 - Right after sway starts, `swaymsg` can take longer than its own limit of
   3 seconds to answer, hence the last loop.
 - `wtype` drops keys sent right after it uploads its keymap, so give it
