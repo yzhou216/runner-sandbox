@@ -1,8 +1,9 @@
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
-The layout series v6 of github.com/yzhou216/flake, b78a532, as a diff
-against e018cd6, which the old and the new master both contain, under
-the terms of that repository.
+The layout series v6 of github.com/yzhou216/flake with the review nits
+applied, up to 940be92, the rebuilt b78a532, as a diff against e018cd6,
+which the old and the new master both contain, under the terms of that
+repository.  The series in flake-check/series starts after 940be92.
 
 diff --git a/.editorconfig b/.editorconfig
 new file mode 100644
@@ -531,13 +532,13 @@ rename from machines/nixos/facter/galago.json
 rename to machines/galago/facter.json
 diff --git a/machines/iris/default.nix b/machines/iris/default.nix
 new file mode 100644
-index 0000000..eee4838
+index 0000000..b911359
 --- /dev/null
 +++ b/machines/iris/default.nix
 @@ -0,0 +1,10 @@
 +{ ... }:
 +{
-+  imports = [ ../../modules/darwin/default.nix ];
++  imports = [ ../../modules/darwin ];
 +
 +  system.primaryUser = "iris";
 +  networking.hostName = "m1";
@@ -547,13 +548,13 @@ index 0000000..eee4838
 +}
 diff --git a/machines/lexi/default.nix b/machines/lexi/default.nix
 new file mode 100644
-index 0000000..8554b4c
+index 0000000..7469328
 --- /dev/null
 +++ b/machines/lexi/default.nix
 @@ -0,0 +1,10 @@
 +{ ... }:
 +{
-+  imports = [ ../../modules/darwin/default.nix ];
++  imports = [ ../../modules/darwin ];
 +
 +  system.primaryUser = "lexi";
 +  networking.hostName = "air";
@@ -1232,13 +1233,13 @@ index 0000000..5b8a372
 +}
 diff --git a/modules/nixos/tty/locale.nix b/modules/nixos/tty/locale.nix
 new file mode 100644
-index 0000000..f8ebe32
+index 0000000..14c97d4
 --- /dev/null
 +++ b/modules/nixos/tty/locale.nix
 @@ -0,0 +1,20 @@
 +{ lib, ... }:
 +{
-+  # Internationalisation properties.
++  # Internationalisation properties
 +  i18n = {
 +    defaultLocale = "en_US.UTF-8";
 +    extraLocaleSettings = lib.genAttrs [
@@ -1641,14 +1642,11 @@ index 0000000..962d000
 +}
 diff --git a/modules/workstation/tools.nix b/modules/workstation/tools.nix
 new file mode 100644
-index 0000000..de622b0
+index 0000000..2a60555
 --- /dev/null
 +++ b/modules/workstation/tools.nix
-@@ -0,0 +1,26 @@
-+{
-+  pkgs,
-+  ...
-+}:
+@@ -0,0 +1,23 @@
++{ pkgs, ... }:
 +{
 +  environment.systemPackages = with pkgs; [
 +    readline
@@ -1673,14 +1671,11 @@ index 0000000..de622b0
 +}
 diff --git a/modules/workstation/typesetting.nix b/modules/workstation/typesetting.nix
 new file mode 100644
-index 0000000..2fbbd91
+index 0000000..9045677
 --- /dev/null
 +++ b/modules/workstation/typesetting.nix
-@@ -0,0 +1,10 @@
-+{
-+  pkgs,
-+  ...
-+}:
+@@ -0,0 +1,7 @@
++{ pkgs, ... }:
 +{
 +  environment.systemPackages = with pkgs; [
 +    tectonic
