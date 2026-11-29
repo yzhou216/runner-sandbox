@@ -46,7 +46,10 @@ impl App {
         if (app.selected, app.list) == here {
             (app, task)
         } else {
-            (app.without_search(), Task::batch([task, unfocus()]))
+            // A menu of the inspector leaves with its cue and never tells that it closed
+            let app = app.without_search();
+            let keyboard = app.keyboard.with_menu(false);
+            (Self { keyboard, ..app }, Task::batch([task, unfocus()]))
         }
     }
 
