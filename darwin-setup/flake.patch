@@ -15,15 +15,16 @@ e018cd6, under the terms of that repository:
   21ff36e scripts: look for nix with command -v
   7047a89 scripts: make curl fail on http errors
   8f1a651 scripts: put nix on path after installing it
-  a605eed scripts: stop at the first failing command
-  54fba55 scripts: clone the dotfiles and the flake only when missing
-  a69bc52 scripts: clone from the yiyuz namespace on gitlab
-  007b148 scripts: clone the master branch of the flake
-  d54b3bb scripts: take the name of the system as the first argument
-  c293e0c scripts: switch as root with the darwin-rebuild of flake.lock
-  6274b10 scripts: switch once
-  23a4f96 scripts: accept the nix settings of the flake
-  62d4412 scripts: remove the relaunch line once the setup is done
+  7baf034 scripts: stop at the first failing command
+  16dd64f scripts: clone the dotfiles and the flake only when missing
+  64d0991 scripts: clone from the yiyuz namespace on gitlab
+  2422f9e scripts: clone the master branch of the flake
+  c6e5a58 scripts: take the name of the system as the first argument
+  5c51658 scripts: switch as root with the darwin-rebuild of flake.lock
+  571892c scripts: switch once
+  c1a5060 scripts: accept the nix settings of the flake
+  29be2f0 scripts: remove the relaunch line once the setup is done
+  f4b97d4 scripts: write the relaunch line on every run
 
 diff --git a/flake.lock b/flake.lock
 index b3f4d32..f09c879 100644
@@ -108,10 +109,10 @@ index 872bbaf..c397697 100644
    imports = [
      ./state-version.nix
 diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
-index 4647980..dcb6784 100755
+index 4647980..2eafa6a 100755
 --- a/scripts/darwin_setup.sh
 +++ b/scripts/darwin_setup.sh
-@@ -1,35 +1,93 @@
+@@ -1,35 +1,96 @@
  #!/usr/bin/env bash
  
 -open /System/Library/PreferencePanes/Security.prefPane
@@ -119,12 +120,18 @@ index 4647980..dcb6784 100755
 -^C to terminate if you have not, type your password to continue."
 +set -e
 +
-+if [ $# -ne 1 ]; then
++usage () {
 +  echo 'usage: darwin_setup.sh <system>' >&2
 +  echo 'where <system> names one of the darwinConfigurations of the flake, such as iris or lexi' >&2
 +  exit 2
-+fi
++}
++
++[ $# -eq 1 ] || usage
++# Name of the configuration and its user, also written to ~/.zprofile
 +system=$1
++case $system in
++  '' | *[![:alnum:]_-]*) usage ;;
++esac
  
  echo -n Password: 
 -read -s password
@@ -133,11 +140,8 @@ index 4647980..dcb6784 100755
  
 -# Change login shell to bash for iris
 -echo $password | sudo -S chsh -s /bin/bash iris
-+if [ ! -f ~/.zprofile ]; then
-+  echo "bash <(curl -fL https://www.iloveiris.com/darwin_setup) $system" > ~/.zprofile
-+else
-+  rm -rf ~/.zprofile
-+fi
++# Run the setup again on the next login, until it is done
++echo "bash <(curl -fL https://www.iloveiris.com/darwin_setup) $system" > ~/.zprofile
  
 -if csrutil status | grep 'enabled'; then
 +# Install Nix
@@ -151,7 +155,7 @@ index 4647980..dcb6784 100755
 +fi
 +
 +if ! sqlite3 /Library/Application\ Support/com.apple.TCC/TCC.db "select client from access where auth_value and service = 'kTCCServiceSystemPolicyAllFiles'" | grep 'com.apple.Terminal'; then
-+  open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
++  open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles" || true
 +  echo "Grant Full Disk Access for Terminal in System Settings before continuing! Aborting..."
 +  exit 1
 +fi

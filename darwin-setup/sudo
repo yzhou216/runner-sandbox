@@ -6,9 +6,10 @@
 # Test-only stand-in for sudo, installed as /usr/local/bin/sudo, which
 # comes before /usr/bin/sudo in every PATH that path_helper or nix-darwin
 # builds.  It logs each call to $dir/sudo.log, checks the password that
-# the setup script passes with -S against the test password, refuses to
-# shut down, halt, or reboot the runner, and runs everything else with
-# the real sudo, which needs no password on the runner.
+# the setup script passes with -S against the test password and logs the
+# executable that passed it, refuses to shut down, halt, or reboot the
+# runner, and runs everything else with the real sudo, which needs no
+# password on the runner.
 
 dir=/Users/Shared/darwin-setup
 log=$dir/sudo.log
@@ -41,6 +42,10 @@ if [ -n "$password" ]; then
   else
     note=' [password MISMATCH]'
   fi
+  # Executable of the bash that called sudo: /bin/bash of macOS, or a
+  # bash from Nix
+  parent=$(/usr/sbin/lsof -a -p "$PPID" -d txt -Fn 2>/dev/null | sed -n 's/^n//p' | grep -m 1 '/bash$')
+  note="$note [from ${parent:-?}]"
 fi
 
 case ${command##*/} in

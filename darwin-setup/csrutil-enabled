@@ -1,0 +1,10 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Test-only stand-in for csrutil, installed as /usr/local/bin/csrutil,
+# which comes before /usr/bin/csrutil on PATH.  It reports SIP enabled,
+# as on a fresh Mac, while the runner has SIP disabled.
+printf 'csrutil %s (stand-in: enabled)\n' "$*" >>/Users/Shared/darwin-setup/sudo.log
+echo 'System Integrity Protection status: enabled.'

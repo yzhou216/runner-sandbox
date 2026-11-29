@@ -5,15 +5,20 @@
 # Tests scripts/darwin_setup.sh of gitlab.com/yiyuz/flake end to end on an
 # aarch64 macOS runner, for each Mac of the flake: e018cd6 with
 # darwin-setup/flake.patch applied is the flake in ~/.config/flake, and
-# the script of that tree runs as the primary user, three times:
+# the script of that tree runs as the primary user, after a check of its
+# usage errors, four times:
 #
 # 1. as typed in Terminal, before Full Disk Access is granted, so that it
 #    installs Nix, writes the relaunch line to ~/.zprofile, and stops;
-# 2. as the relaunch line runs it from a login zsh, after the grant;
+# 2a. as the relaunch line runs it from a login zsh after the grant, with
+#    a stand-in for csrutil that reports SIP enabled, as on a fresh Mac,
+#    so that it stops at the check for SIP and keeps the relaunch line;
+# 2. as the relaunch line runs it again, with a stand-in for csrutil that
+#    reports the custom configuration that the script asks for;
 # 3. once more from the new login shell, after the setup.
 #
 # Steps that work around what only the runner has, and the test-only
-# override for iris, are marked as such.
+# overrides of the flake, are marked as such.
 name: darwin setup
 on: push
 defaults:
@@ -169,7 +174,37 @@ jobs:
           done
           touch "$SHARED/sudo.log"
           chmod 666 "$SHARED/sudo.log"
-          darwin-setup/as-user /bin/zsh -l -c 'command -v sudo reboot'
+          # The bash that runs the script in run 1
+          darwin-setup/as-user /bin/zsh -l -c \
+            'command -v sudo reboot csrutil bash; bash --version | head -n 1'
+
+      - name: Check the usage errors
+        run: |
+          # Without exactly one name of letters, digits, underscores, and
+          # hyphens, the script prints the usage and stops with status 2,
+          # before it asks for the password or writes ~/.zprofile
+          usage () {
+            set +e
+            out=$(printf '%s\n' "$TEST_PASSWORD" |
+              darwin-setup/as-user /bin/bash "$SHARED/darwin_setup.sh" "$@" 2>&1)
+            status=$?
+            set -e
+            printf '%s\n--- exit status: %s\n' "$out" "$status"
+            test "$status" -eq 2
+            case $out in
+              'usage: darwin_setup.sh <system>'*) ;;
+              *) return 1 ;;
+            esac
+          }
+          usage
+          usage lexi iris
+          usage 'iris lexi'
+          usage ''
+          # shellcheck disable=SC2016
+          usage 'lexi$(touch /tmp/darwin-setup-injected)'
+          usage 'lexi;id'
+          /usr/bin/sudo test ! -e "/Users/$SYSTEM/.zprofile"
+          test ! -e /tmp/darwin-setup-injected
 
       - name: Run 1, as typed in Terminal before Full Disk Access
         timeout-minutes: 30
@@ -186,8 +221,9 @@ jobs:
           cat "$SHARED/sudo.log"
           echo '--- ~/.zprofile'
           /usr/bin/sudo cat "/Users/$SYSTEM/.zprofile"
-          grep "Full Disk Access" "$SHARED/run1.log" || echo "no message about Full Disk Access"
-          test "$status" -ne 0
+          grep -F 'Grant Full Disk Access for Terminal in System Settings before continuing! Aborting...' \
+            "$SHARED/run1.log"
+          test "$status" -eq 1
           test "$(/usr/bin/sudo cat "/Users/$SYSTEM/.zprofile")" = \
             "bash <(curl -fL https://www.iloveiris.com/darwin_setup) $SYSTEM"
           test -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
@@ -203,6 +239,39 @@ jobs:
               2, 4, 1, 0);"
           darwin-setup/as-user sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" \
             "select client, auth_value from access where service = 'kTCCServiceSystemPolicyAllFiles'"
+
+      - name: Run 2a, the relaunch after the grant, with SIP enabled (test stand-in)
+        timeout-minutes: 15
+        run: |
+          # A fresh Mac has SIP enabled, the runner has not.  A stand-in for
+          # csrutil reports it enabled, so that the relaunch after the grant
+          # stops at the check for SIP, as on a fresh Mac, where the user
+          # then boots into recovery.  The relaunch line must stay for the
+          # login after that.
+          /usr/bin/sudo install -m 755 darwin-setup/csrutil-enabled /usr/local/bin/csrutil
+          # The relaunch line fetches the script from www.iloveiris.com;
+          # point it at the script under test instead
+          /usr/bin/sudo -u "$SYSTEM" sed -i '' \
+            "s|https://www.iloveiris.com/darwin_setup|file://$SHARED/darwin_setup.sh|" \
+            "/Users/$SYSTEM/.zprofile"
+          /usr/bin/sudo cat "/Users/$SYSTEM/.zprofile"
+          { printf '%s\n' "$TEST_PASSWORD"; printf '\n\n\n\n\n\n'; } |
+            darwin-setup/as-user /bin/zsh -l -c true 2>&1 |
+            tee "$SHARED/run2a.log"
+          echo '--- sudo.log'
+          cat "$SHARED/sudo.log"
+          echo '--- ~/.zprofile'
+          /usr/bin/sudo cat "/Users/$SYSTEM/.zprofile"
+          grep -F 'csrutil status (stand-in: enabled)' "$SHARED/sudo.log"
+          grep -F 'System Integrity Protection status: enabled.' "$SHARED/run2a.log"
+          grep -F 'Disable SIP before executing! Aborting...' "$SHARED/run2a.log"
+          grep -F 'refused: sudo -S shutdown -h now [password ok]' "$SHARED/sudo.log"
+          if grep -q nvram "$SHARED/sudo.log"; then exit 1; fi
+          if grep -q MISMATCH "$SHARED/sudo.log"; then exit 1; fi
+          # The run wrote the relaunch line again, with its own URL
+          test "$(/usr/bin/sudo cat "/Users/$SYSTEM/.zprofile")" = \
+            "bash <(curl -fL https://www.iloveiris.com/darwin_setup) $SYSTEM"
+          /usr/bin/sudo rm /usr/local/bin/csrutil
 
       - name: Put the launch agents of the user in place (runner only)
         if: matrix.expect == 'success'
@@ -236,13 +305,20 @@ jobs:
           # A login zsh reads ~/.zprofile after /etc/zprofile and before
           # /etc/zshrc, where the Nix installer puts nix on PATH.  An empty
           # ZDOTDIR leaves out ~/.zprofile, which would run the script.
+          # The bash there is the one that runs the script in run 2.
           # shellcheck disable=SC2016
           darwin-setup/as-user /usr/bin/env ZDOTDIR=/var/empty /bin/zsh -l -c \
-            'echo "PATH=$PATH"; command -v nix || echo "nix is not on PATH"'
+            'echo "PATH=$PATH"; command -v nix || echo "nix is not on PATH"
+             command -v bash; bash --version | head -n 1'
 
       - name: Run 2, as the relaunch line runs it from a login zsh
         timeout-minutes: 200
         run: |
+          # Test stand-in for csrutil that reports the custom configuration
+          # of SIP that the script asks for, in which csrutil also lists
+          # lines such as "Kext Signing: enabled", while the runner has SIP
+          # disabled altogether
+          /usr/bin/sudo install -m 755 darwin-setup/csrutil-custom /usr/local/bin/csrutil
           # The relaunch line fetches the script from www.iloveiris.com;
           # point it at the script under test instead
           /usr/bin/sudo -u "$SYSTEM" sed -i '' \
@@ -252,13 +328,23 @@ jobs:
           { printf '%s\n' "$TEST_PASSWORD"; printf '\n\n\n\n\n\n'; } |
             darwin-setup/as-user /bin/zsh -l -c true 2>&1 |
             tee "$SHARED/run2.log"
+          /usr/bin/sudo rm /usr/local/bin/csrutil
           echo '--- sudo.log'
           cat "$SHARED/sudo.log"
           if grep -q MISMATCH "$SHARED/sudo.log"; then exit 1; fi
+          grep -F 'csrutil status (stand-in: custom configuration)' "$SHARED/sudo.log"
+          # Every password so far went from the /bin/bash of macOS
+          grep -F '[password ok]' "$SHARED/sudo.log"
+          if grep -F '[password ok]' "$SHARED/sudo.log" | grep -v -F '[from /bin/bash]'; then
+            exit 1
+          fi
           if [ "${{ matrix.expect }}" = gid-mismatch ]; then
             grep 'error: Build user group has mismatching GID' "$SHARED/run2.log"
             if grep -q '^refused: .*reboot' "$SHARED/sudo.log"; then exit 1; fi
             test ! -e /run/current-system
+            # The relaunch line stays, so that the next login tries again
+            test "$(/usr/bin/sudo cat "/Users/$SYSTEM/.zprofile")" = \
+              "bash <(curl -fL https://www.iloveiris.com/darwin_setup) $SYSTEM"
           else
             # The script got to its end
             grep '^refused: .*reboot' "$SHARED/sudo.log"
@@ -327,6 +413,8 @@ jobs:
           test "$(readlink /run/current-system)" = "$before"
           test ! -e "/Users/$SYSTEM/.zprofile"
           if grep -q 'Cloning into' "$SHARED/run3.log"; then exit 1; fi
+          # Which bash passed the passwords, in runs 2a and 2, then in run 3
+          grep -o '\[from [^]]*\]' "$SHARED/sudo.log" | uniq -c
 
       - name: Collect the logs
         if: always()
