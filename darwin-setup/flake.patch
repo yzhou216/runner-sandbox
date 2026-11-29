@@ -18,11 +18,11 @@ e018cd6, under the terms of that repository:
   c3eef02 scripts: clone the dotfiles and the flake only when missing
   60e7d2b scripts: clone from the yiyuz namespace on gitlab
   3f3634f scripts: clone the master branch of the flake
-  210c21b scripts: take the name of the system as the first argument
-  959056c scripts: switch as root with the darwin-rebuild of flake.lock
-  bd7475f scripts: switch once
-  c7ff8e9 scripts: accept the nix settings of the flake
-  4a64e1f scripts: remove the relaunch line once the setup is done
+  e4116f1 scripts: take the name of the system as the first argument
+  7aa5afe scripts: switch as root with the darwin-rebuild of flake.lock
+  2b1d6b2 scripts: switch once
+  fabab8f scripts: accept the nix settings of the flake
+  999b9ed scripts: remove the relaunch line once the setup is done
 
 diff --git a/flake.lock b/flake.lock
 index b3f4d32..f09c879 100644
