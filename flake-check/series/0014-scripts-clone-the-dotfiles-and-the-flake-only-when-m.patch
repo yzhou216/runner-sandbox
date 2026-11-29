@@ -1,0 +1,43 @@
+From ce2ab19544237254c6cb649eb59b5c714e316455 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 16:08:41 -0800
+Subject: [PATCH 14/63] scripts: clone the dotfiles and the flake only when
+ missing
+
+git clone refuses a destination that exists and is not empty, so every
+run after one that got as far as the clones fails at the first of
+them: a run started again after a failed switch, or the relaunch from
+~/.zprofile after such a run.  With set -e, that stops the script.
+Clone the dotfiles and the flake only when their directories are
+missing, and use what is there otherwise, as make, stow, and the
+switch can run again.
+---
+ scripts/darwin_setup.sh | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index 4b1ed4f..4567aca 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -41,12 +41,16 @@ fi
+ printf '%s\n' "$password" | sudo -S nvram boot-args=-arm64e_preview_abi
+ 
+ # dotfiles
+-nix-shell -p git --run "git clone -b darwin https://gitlab.com/yiyuzhou/dotfiles ~/dotfiles"
++if [ ! -d ~/dotfiles ]; then
++  nix-shell -p git --run "git clone -b darwin https://gitlab.com/yiyuzhou/dotfiles ~/dotfiles"
++fi
+ cd ~/dotfiles/
+ nix-shell -p gnumake stow git --run "make && make install"
+ 
+ # flake
+-nix-shell -p git --run "git clone -b darwin https://gitlab.com/yiyuzhou/flake ~/.config/flake"
++if [ ! -d ~/.config/flake ]; then
++  nix-shell -p git --run "git clone -b darwin https://gitlab.com/yiyuzhou/flake ~/.config/flake"
++fi
+ cd ~/.config/flake/
+ 
+ # nix-darwin
+-- 
+2.56.1
+

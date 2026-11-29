@@ -1,0 +1,45 @@
+From 1eb37bb358b7dde4bde7fef4e80fd6c8c7b3edc1 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 16:08:24 -0800
+Subject: [PATCH 13/63] scripts: stop at the first failing command
+
+Nothing stops the script when a step fails.  When the dotfiles clone
+fails, the cd into ~/dotfiles fails as well, and make runs in the
+directory that the script started in, where it finds no Makefile.  When
+the flake clone fails, the switch runs in whatever directory the script
+is in, such as ~/dotfiles, and looks for the flake there.  When the
+first switch fails, the script still sets the login shell to
+/run/current-system/sw/bin/bash, which does not exist then, and
+reboots into it.  Set -e, so that the script stops at the first command
+that fails.  The checks keep working, since set -e leaves the commands
+of an if condition alone.  Only the open of System Settings in the
+check for Full Disk Access may fail and go on, so that the message that
+tells the user what to do still prints.
+---
+ scripts/darwin_setup.sh | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index e03e398..4b1ed4f 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -1,5 +1,7 @@
+ #!/usr/bin/env bash
+ 
++set -e
++
+ echo -n Password: 
+ IFS= read -rs password
+ echo
+@@ -21,7 +23,7 @@ if ! command -v nix >/dev/null; then
+ fi
+ 
+ if ! sqlite3 /Library/Application\ Support/com.apple.TCC/TCC.db "select client from access where auth_value and service = 'kTCCServiceSystemPolicyAllFiles'" | grep 'com.apple.Terminal'; then
+-  open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
++  open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles" || true
+   echo "Grant Full Disk Access for Terminal in System Settings before continuing! Aborting..."
+   exit 1
+ fi
+-- 
+2.56.1
+

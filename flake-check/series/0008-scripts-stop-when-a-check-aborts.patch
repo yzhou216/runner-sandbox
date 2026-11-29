@@ -1,0 +1,38 @@
+From 1edcd6c5e268b8dfaf13ce2f3949ca869d7c9ae9 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 16:07:32 -0800
+Subject: [PATCH 08/63] scripts: stop when a check aborts
+
+The checks for Full Disk Access and for SIP print "Aborting..." but do
+not stop.  Without Full Disk Access, the script opens System Settings
+and goes on with the setup as if Terminal had it.  With SIP enabled, it
+asks for return to power off, but shutdown returns at once, so the
+script sets the boot argument, clones, and switches while the Mac shuts
+down under it.  Exit after each message, with a failure.
+---
+ scripts/darwin_setup.sh | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index 435944f..e371610 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -18,6 +18,7 @@ fi
+ if ! sqlite3 /Library/Application\ Support/com.apple.TCC/TCC.db 'select client from access where auth_value and service = "kTCCServiceSystemPolicyAllFiles"' | grep 'com.apple.Terminal'; then
+   open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
+   echo "Grant Full Disk Access for Terminal in System Settings before continuing! Aborting..."
++  exit 1
+ fi
+ 
+ if csrutil status | grep 'status: enabled'; then
+@@ -26,6 +27,7 @@ if csrutil status | grep 'status: enabled'; then
+ 	  \n$ csrutil enable --without fs --without debug --without nvram\n\n"
+   read -rp "Press return to poweroff"
+   printf '%s\n' "$password" | sudo -S shutdown -h now
++  exit 1
+ fi
+ 
+ # yabai: enable non-Apple-signed arm64e binaries for Apple Silicon
+-- 
+2.56.1
+

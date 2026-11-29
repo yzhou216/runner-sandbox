@@ -1,0 +1,80 @@
+From 54c0f84e097edbd0917113412041a4fef0d8f62d Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 15:36:33 -0800
+Subject: [PATCH 05/63] scripts: replace the outdated cut of darwin_setup.sh
+
+scripts/darwin_setup.sh was an outdated cut of the script that set up
+the Macs.  It lacked the relaunch on the next login, the installation of
+Nix, the clones of the dotfiles and of the flake, the change of the
+login shell after the switch, and the reboot, and it asked for Full Disk
+Access instead of checking for it.  Replace it with the script that set
+up the Macs, verbatim, as https://www.iloveiris.com/darwin_setup still
+serves it.
+---
+ scripts/darwin_setup.sh | 36 +++++++++++++++++++++++++++++-------
+ 1 file changed, 29 insertions(+), 7 deletions(-)
+
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index 4647980..2ad7c9b 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -1,15 +1,24 @@
+ #!/usr/bin/env bash
+ 
+-open /System/Library/PreferencePanes/Security.prefPane
+-echo "STOP! Did you grant Full Disk Access for Terminal in System Settings?
+-^C to terminate if you have not, type your password to continue."
+-
+ echo -n Password: 
+ read -s password
+ echo
+ 
+-# Change login shell to bash for iris
+-echo $password | sudo -S chsh -s /bin/bash iris
++if [ ! -f ~/.zprofile ]; then
++  echo 'bash <(curl https://www.iloveiris.com/darwin_setup)' > ~/.zprofile
++else
++  rm -rf ~/.zprofile
++fi
++
++# Install Nix
++if ! which nix; then
++  curl -L https://nixos.org/nix/install | sh -s -- --yes
++fi
++
++if ! sqlite3 /Library/Application\ Support/com.apple.TCC/TCC.db 'select client from access where auth_value and service = "kTCCServiceSystemPolicyAllFiles"' | grep 'com.apple.Terminal'; then
++  open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
++  echo "Grant Full Disk Access for Terminal in System Settings before continuing! Aborting..."
++fi
+ 
+ if csrutil status | grep 'enabled'; then
+   echo 'Disable SIP before executing! Aborting...'
+@@ -22,6 +31,15 @@ fi
+ # yabai: enable non-Apple-signed arm64e binaries for Apple Silicon
+ echo $password | sudo -S nvram boot-args=-arm64e_preview_abi
+ 
++# dotfiles
++nix-shell -p git --run "git clone -b darwin https://gitlab.com/yiyuzhou/dotfiles ~/dotfiles"
++cd ~/dotfiles/
++nix-shell -p gnumake stow git --run "make && make install"
++
++# flake
++nix-shell -p git --run "git clone -b darwin https://gitlab.com/yiyuzhou/flake ~/.config/flake"
++cd ~/.config/flake/
++
+ # nix-darwin
+ build_flake () {
+   nix run --extra-experimental-features "nix-command flakes" \
+@@ -32,4 +50,8 @@ build_flake () {
+ build_flake
+ build_flake
+ 
+-printf "done!\n\n"
++# Change login shell to bash for iris
++echo $password | sudo -S chsh -s /run/current-system/sw/bin/bash iris
++
++read -p "Press return to reboot"
++echo $password | sudo -S reboot
+-- 
+2.56.1
+

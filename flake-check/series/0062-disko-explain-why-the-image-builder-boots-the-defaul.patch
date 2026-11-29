@@ -1,0 +1,39 @@
+From 525e5b56d40f4b05a9503fbe93f8a8ef229dbf57 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 13:34:51 -0800
+Subject: [PATCH 62/63] disko: explain why the image builder boots the default
+ kernel
+
+The comment on the image builder said why it adds the bcachefs module,
+but not why it boots pkgs.linuxPackages, the 6.18 kernel at the pinned
+nixpkgs, rather than boot.kernelPackages, which disko boots by default
+and systems/nixos/commons.nix sets to linuxPackages_testing, the 7.4
+release candidate.  nixpkgs marks the out-of-tree bcachefs module
+broken on kernels outside the range it supports, which at the pinned
+revision ends before 7.4, so it is broken on the release candidate, and
+the systems build it only because systems/nixpkgs.nix allows broken
+packages.  The builder needs no particular kernel, since it only
+formats the disk and copies the system into it.  Say so in the comment.
+---
+ disko/bcachefs-image-builder.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/disko/bcachefs-image-builder.nix b/disko/bcachefs-image-builder.nix
+index f79dd0e..2ce1605 100644
+--- a/disko/bcachefs-image-builder.nix
++++ b/disko/bcachefs-image-builder.nix
+@@ -6,6 +6,11 @@
+     (pkgs.linuxPackages.bcachefs).  Merge it into the kernel module
+     tree and regenerate modules.dep so the builder's initrd can find
+     it.
++
++    The builder only formats the disk and copies the system into it,
++    so it boots the default kernel of nixpkgs rather than the release
++    candidate in `boot.kernelPackages`, which disko boots by default
++    and on which nixpkgs often marks the bcachefs module broken.
+   */
+   disko.imageBuilder = {
+     extraRootModules = [ "bcachefs" ];
+-- 
+2.56.1
+

@@ -1,0 +1,48 @@
+From eaba9137af4e2d55714fb0ab2ff511dd71cd4fa4 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 16:10:42 -0800
+Subject: [PATCH 18/63] scripts: switch as root with the darwin-rebuild of
+ flake.lock
+
+nix-darwin now activates only as root: darwin-rebuild switch run as
+another user stops with "system activation must now be run as root".
+And `nix run nix-darwin` looks nix-darwin up in the global flake
+registry, which points at the master branch of
+github:nix-darwin/nix-darwin, so the first switch ran whatever
+darwin-rebuild that branch had that day, rather than the one of the
+darwin input that flake.lock pins, which the configuration installs.
+
+Build that darwin-rebuild, config.system.build.darwin-rebuild of the
+configuration, as the user, and run its switch through sudo.  sudo
+takes the password first, with -v, so that darwin-rebuild keeps the
+terminal as its input, instead of a pipe that would hand it the
+password whenever sudo still has the credentials cached.  On a fresh
+Mac, this needs no more than the Nix that the script installs:
+darwin-rebuild brings the Lix that the configuration sets as
+nix.package, with which it evaluates the flake as root.
+---
+ scripts/darwin_setup.sh | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index a2c4f31..aaa9778 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -81,9 +81,12 @@ case " $systems " in
+     ;;
+ esac
+ 
+-# nix-darwin
++# nix-darwin, with the darwin-rebuild of the darwin input that flake.lock pins
+ build_flake () {
+-  nix_flakes run nix-darwin -- switch --flake ".#$system"
++  darwin_rebuild=$(nix_flakes build --no-link --print-out-paths \
++    ".#darwinConfigurations.$system.config.system.build.darwin-rebuild")
++  printf '%s\n' "$password" | sudo -S -v
++  sudo "$darwin_rebuild/bin/darwin-rebuild" switch --flake ".#$system"
+ }
+ 
+ # Run twice to ensure
+-- 
+2.56.1
+

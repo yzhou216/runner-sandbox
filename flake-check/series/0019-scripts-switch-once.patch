@@ -1,0 +1,45 @@
+From 5375b28d9199fbe226a1a4c1e9e9a6ce44c5f17a Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 16:11:00 -0800
+Subject: [PATCH 19/63] scripts: switch once
+
+The script switched twice "to ensure".  A second switch to the same
+configuration builds nothing and activates the same generation again,
+so it adds nothing once the first succeeds, and with set -e the script
+stops before it if the first fails.  Nor does a first switch on a fresh
+Mac need a second one, now that nix-darwin sets up /run itself during
+activation, through /etc/synthetic.conf and apfs.util -t: on a fresh
+aarch64 macOS runner, one switch activated lexi and iris, and a later
+run of the script switched to the same system again.  Switch once.
+---
+ scripts/darwin_setup.sh | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index aaa9778..65e7374 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -82,16 +82,10 @@ case " $systems " in
+ esac
+ 
+ # nix-darwin, with the darwin-rebuild of the darwin input that flake.lock pins
+-build_flake () {
+-  darwin_rebuild=$(nix_flakes build --no-link --print-out-paths \
+-    ".#darwinConfigurations.$system.config.system.build.darwin-rebuild")
+-  printf '%s\n' "$password" | sudo -S -v
+-  sudo "$darwin_rebuild/bin/darwin-rebuild" switch --flake ".#$system"
+-}
+-
+-# Run twice to ensure
+-build_flake
+-build_flake
++darwin_rebuild=$(nix_flakes build --no-link --print-out-paths \
++  ".#darwinConfigurations.$system.config.system.build.darwin-rebuild")
++printf '%s\n' "$password" | sudo -S -v
++sudo "$darwin_rebuild/bin/darwin-rebuild" switch --flake ".#$system"
+ 
+ # Change login shell to bash for the user of the system
+ printf '%s\n' "$password" | sudo -S chsh -s /run/current-system/sw/bin/bash "$system"
+-- 
+2.56.1
+

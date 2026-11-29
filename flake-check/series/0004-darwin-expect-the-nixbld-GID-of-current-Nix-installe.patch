@@ -1,0 +1,48 @@
+From 4f1b55772df58aa4946f2c44435a594e8a141421 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 02:43:15 -0800
+Subject: [PATCH 04/63] darwin: expect the nixbld GID of current Nix installers
+
+Current Nix installers create the nixbld group with GID 350, while
+nix-darwin expects 30000 at state version 4, which both Macs use, and
+refuses to activate when the two differ.  lexi set 350 with a comment
+that called it temporary, and iris stopped at its first activation on
+a fresh install of Nix 2.36 with "Build user group has mismatching
+GID".  Expect 350 on both, next to the state version that decides the
+default.
+---
+ machines/darwin/lexi.nix          | 2 --
+ machines/darwin/state-version.nix | 7 +++++++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/machines/darwin/lexi.nix b/machines/darwin/lexi.nix
+index 872bbaf..629f580 100644
+--- a/machines/darwin/lexi.nix
++++ b/machines/darwin/lexi.nix
+@@ -1,7 +1,5 @@
+ { ... }:
+ {
+-  ids.gids.nixbld = 350; # temp
+-
+   imports = [
+     ./state-version.nix
+     ../../systems/darwin/default.nix
+diff --git a/machines/darwin/state-version.nix b/machines/darwin/state-version.nix
+index 46339ec..dddac62 100644
+--- a/machines/darwin/state-version.nix
++++ b/machines/darwin/state-version.nix
+@@ -11,4 +11,11 @@
+      https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.stateVersion).
+   */
+   system.stateVersion = 4; # Did you read the comment?
++
++  /*
++    Current Nix installers create the nixbld group with GID 350, while
++    nix-darwin expects 30000 at state version 4 and refuses to activate
++    when they differ.
++  */
++  ids.gids.nixbld = 350;
+ }
+-- 
+2.56.1
+

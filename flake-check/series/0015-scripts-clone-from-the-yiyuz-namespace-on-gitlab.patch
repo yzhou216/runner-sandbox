@@ -1,0 +1,38 @@
+From c664249c96cb1745be5201faad7acbfbbcea9a80 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 16:08:48 -0800
+Subject: [PATCH 15/63] scripts: clone from the yiyuz namespace on gitlab
+
+The GitLab namespace yiyuzhou is now yiyuz, and the clones only reached
+the repositories through the redirect that GitLab keeps for the old
+name, which lasts until someone else takes that name.  Use the current
+URLs, with the .git suffix, without which GitLab redirects again and
+git warns about it.
+---
+ scripts/darwin_setup.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index 4567aca..34ccfb9 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -42,14 +42,14 @@ printf '%s\n' "$password" | sudo -S nvram boot-args=-arm64e_preview_abi
+ 
+ # dotfiles
+ if [ ! -d ~/dotfiles ]; then
+-  nix-shell -p git --run "git clone -b darwin https://gitlab.com/yiyuzhou/dotfiles ~/dotfiles"
++  nix-shell -p git --run "git clone -b darwin https://gitlab.com/yiyuz/dotfiles.git ~/dotfiles"
+ fi
+ cd ~/dotfiles/
+ nix-shell -p gnumake stow git --run "make && make install"
+ 
+ # flake
+ if [ ! -d ~/.config/flake ]; then
+-  nix-shell -p git --run "git clone -b darwin https://gitlab.com/yiyuzhou/flake ~/.config/flake"
++  nix-shell -p git --run "git clone -b darwin https://gitlab.com/yiyuz/flake.git ~/.config/flake"
+ fi
+ cd ~/.config/flake/
+ 
+-- 
+2.56.1
+

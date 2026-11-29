@@ -1,0 +1,34 @@
+From 34ae7b2e809e1744bb446d1067234170d535bb2d Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 16:06:54 -0800
+Subject: [PATCH 07/63] scripts: match only the status line of csrutil
+
+After `csrutil enable --without fs --without debug --without nvram`,
+which the script itself asks for, `csrutil status` reports
+"System Integrity Protection status: unknown (Custom Configuration)."
+and then lists the protections that stay on, such as "Kext Signing:
+enabled".  grep 'enabled' matches those lines, so the script tells the
+user to disable SIP and powers off a Mac that is set up as yabai needs,
+and with the configuration that it recommends, the setup never gets
+past this check.  Match "status: enabled", which only the status line
+of a fully enabled SIP has.
+---
+ scripts/darwin_setup.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index 475acbe..435944f 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -20,7 +20,7 @@ if ! sqlite3 /Library/Application\ Support/com.apple.TCC/TCC.db 'select client f
+   echo "Grant Full Disk Access for Terminal in System Settings before continuing! Aborting..."
+ fi
+ 
+-if csrutil status | grep 'enabled'; then
++if csrutil status | grep 'status: enabled'; then
+   echo 'Disable SIP before executing! Aborting...'
+   printf "\nBoot in to recovery and run\
+ 	  \n$ csrutil enable --without fs --without debug --without nvram\n\n"
+-- 
+2.56.1
+
