@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Proves the flake change of round 23, ci: the Nix source of cinq holds the
+# demo shows, so the build opens them, a broken show fails the build, and the
+# tests also pass from the packaged crate.
+name: cinq r23 ci flake
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: build with the demo shows
+        run: |
+          nix build ./cinq#cinq -L 2>&1 | tee build.log
+          command grep -E 'every_show_of_the_demo_opens .* ok' build.log
+      - name: build with a broken show must fail
+        run: |
+          printf 'bogus = 1\n' >> cinq/doc/demo/lists.cinq.toml
+          if nix build ./cinq#cinq -L > broken.log 2>&1; then
+            echo "the build passed with a broken show"; exit 1
+          fi
+          command grep -E 'every_show_of_the_demo_opens .* FAILED' broken.log
+          git checkout -- cinq/doc/demo/lists.cinq.toml
+      - name: flake check
+        run: nix flake check ./cinq -L 2>&1 | tail -n 40
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          path: |
+            build.log
+            broken.log
+          if-no-files-found: ignore
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: cinq
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r23-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r23-ubuntu-latest-
+      - name: package list
+        run: |
+          nix develop -c cargo package --list --allow-dirty --no-verify | tee ../list.txt
+          command grep -c 'doc/demo/.*\.cinq\.toml' ../list.txt
+          ! command grep -q 'doc/demo/build.sh' ../list.txt
+      - name: tests from the package
+        run: |
+          nix develop -c cargo package --allow-dirty --no-verify
+          mkdir ../unpacked
+          tar -xzf target/package/cinq-*.crate -C ../unpacked
+          cd ../unpacked/cinq-*
+          CARGO_TARGET_DIR=$GITHUB_WORKSPACE/cinq/target nix develop ../../cinq -c cargo test every_show_of_the_demo_opens 2>&1 | tee ../../tarball-test.log
+          command grep -E 'test result: ok. 1 passed' ../../tarball-test.log
