@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Tests scripts/darwin_setup.sh of gitlab.com/yiyuz/flake end to end on an
-# aarch64 macOS runner, for each Mac of the flake: e018cd6 with
+# aarch64 macOS runner, for each Mac of the flake: b4cbfea with
 # darwin-setup/flake.patch applied is the flake in ~/.config/flake, and
 # the script of that tree runs as the primary user, after a check of its
 # usage errors, four times:
@@ -26,7 +26,7 @@ defaults:
     shell: bash
 env:
   FLAKE_URL: https://gitlab.com/yiyuz/flake.git
-  FLAKE_BASE: e018cd643b1a2b5b2ef34c7715f723e8c407a2be
+  FLAKE_BASE: b4cbfea8ec71e37760fdaed61828c9987b0c55f5
   # Test-only password, with blanks, a backslash, and a glob character
   TEST_PASSWORD: ' a  b\c *'
   SHARED: /Users/Shared/darwin-setup
@@ -41,7 +41,7 @@ jobs:
             expect: success
           - system: iris
             expect: success
-    name: ${{ matrix.system }}${{ matrix.gid-override && ' (test-only nixbld GID override)' || '' }}${{ matrix.expect == 'gid-mismatch' && ' (as is, expected to stop at the nixbld GID)' || '' }}
+    name: ${{ matrix.system }}
     runs-on: macos-latest
     timeout-minutes: 300
     env:
