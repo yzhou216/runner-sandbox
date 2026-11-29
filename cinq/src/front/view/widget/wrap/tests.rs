@@ -5,7 +5,10 @@
 //! Tests of what the intercept of a wrap sees, and of what reaches its
 //! content when the content is hidden
 
-use std::{any::Any, cell::RefCell, rc::Rc};
+use std::{
+    any::Any,
+    sync::{Arc, Mutex},
+};
 
 use iced::{
     Element, Event, Font, Pixels, Rectangle, Size, Theme,
@@ -25,7 +28,7 @@ use super::{Intercept, wrap};
 use crate::front::{Message, view::widget::hint::Hidden};
 
 /// Calls that the intercept and the operations it meets have logged
-type Log = Rc<RefCell<Vec<String>>>;
+type Log = Arc<Mutex<Vec<String>>>;
 
 /// Intercept that logs the calls it takes, and that shows its content and
 /// lets events through as it is told
@@ -37,7 +40,10 @@ struct Probe {
 
 impl Probe {
     fn note(&self, call: &str) {
-        self.log.borrow_mut().push(call.to_owned());
+        self.log
+            .lock()
+            .expect("the calls can be locked")
+            .push(call.to_owned());
     }
 }
 
@@ -88,7 +94,10 @@ impl Operation for Markers {
 
     fn custom(&mut self, _id: Option<&Id>, _bounds: Rectangle, state: &mut dyn Any) {
         if let Some(Hidden(hidden)) = state.downcast_ref() {
-            self.0.borrow_mut().push(format!("hidden {hidden}"));
+            self.0
+                .lock()
+                .expect("the calls can be locked")
+                .push(format!("hidden {hidden}"));
         }
     }
 }
@@ -111,7 +120,7 @@ fn operated(shown: bool) -> Vec<String> {
     let probe = Probe {
         shown,
         before: true,
-        log: Rc::clone(&log),
+        log: Arc::clone(&log),
     };
     let mut element = wrap(space(), probe);
     let mut tree = Tree::new(element.as_widget());
@@ -120,9 +129,9 @@ fn operated(shown: bool) -> Vec<String> {
         &mut tree,
         Layout::new(&node),
         &renderer(),
-        &mut Markers(Rc::clone(&log)),
+        &mut Markers(Arc::clone(&log)),
     );
-    log.borrow().clone()
+    log.lock().expect("the calls can be locked").clone()
 }
 
 /// Returns the calls that the wrapped space logs as a cursor leaves it, where
@@ -132,7 +141,7 @@ fn updated(shown: bool, before: bool) -> Vec<String> {
     let probe = Probe {
         shown,
         before,
-        log: Rc::clone(&log),
+        log: Arc::clone(&log),
     };
     let mut element = wrap(space(), probe);
     let mut tree = Tree::new(element.as_widget());
@@ -148,7 +157,7 @@ fn updated(shown: bool, before: bool) -> Vec<String> {
         &mut Shell::new(&mut messages),
         &Rectangle::default(),
     );
-    log.borrow().clone()
+    log.lock().expect("the calls can be locked").clone()
 }
 
 /// Returns the calls that the wrapped space logs as it is drawn
@@ -157,7 +166,7 @@ fn drawn(shown: bool) -> Vec<String> {
     let probe = Probe {
         shown,
         before: true,
-        log: Rc::clone(&log),
+        log: Arc::clone(&log),
     };
     let element = wrap(space(), probe);
     let tree = Tree::new(element.as_widget());
@@ -173,7 +182,7 @@ fn drawn(shown: bool) -> Vec<String> {
         mouse::Cursor::Unavailable,
         &Rectangle::default(),
     );
-    log.borrow().clone()
+    log.lock().expect("the calls can be locked").clone()
 }
 
 #[test]
