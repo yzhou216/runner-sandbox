@@ -10,6 +10,10 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
+- A video cue whose file declares a `moov` box larger than 256 MiB, as a
+  damaged or crafted file can, now reads as a file without an index, the way
+  it did for a file with none.  Before, cinq read the whole box into memory.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
