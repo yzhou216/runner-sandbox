@@ -17,6 +17,7 @@ include = [
   "/src",
   "/man",
   "/share",
+  "/doc/demo/*.cinq.toml", # Shows that a test opens
   "/LICENSES",
   "/REUSE.toml",
   "/README.md",
@@ -36,6 +37,7 @@ ctrlc = { version = "3.5", features = [ # Problems screen left on Control+c
   "termination",
 ] }
 dirs = "7.0"
+futures = { version = "0.3", default-features = false, features = ["std"] } # Streams and channels of the back end
 iced = { version = "0.14", default-features = false, features = [ # Wayland alone, and cinq's own theme
   "advanced",
   "crisp",
