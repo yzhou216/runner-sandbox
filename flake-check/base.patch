@@ -1,7 +1,8 @@
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
-The content series v6 of github.com/yzhou216/flake, d073eb2, as a diff
-against b4cbfea, under the terms of that repository.
+The content series v6 of github.com/yzhou216/flake, 19c20b6, as a diff
+against b4cbfea, under the terms of that repository.  The series sits on
+de66b2b, a squashed master with the same tree as b4cbfea.
 
 diff --git a/.github/workflows/build-galago.yml b/.github/workflows/build-galago.yml
 index 7930cc5..dbd32aa 100644
@@ -105,14 +106,14 @@ index 7930cc5..dbd32aa 100644
 +          path: flake.lock
 diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
 new file mode 100644
-index 0000000..59229a9
+index 0000000..daf854f
 --- /dev/null
 +++ b/.github/workflows/check.yml
-@@ -0,0 +1,44 @@
-+# Runs `nix flake check` on each push and pull request, with the inputs
-+# that flake.lock pins, except openwrt-imagebuilder, which it updates
-+# first, Emacs and emacs-overlay, which come from master, and the pull
-+# requests of patched.nix, which it applies at their heads.  It
+@@ -0,0 +1,32 @@
++# Runs `nix flake check` with the inputs that flake.lock pins, Emacs and
++# emacs-overlay from master, the pull requests of patched.nix at their
++# heads, and the OpenWrt package indexes as they are now, on each push
++# and pull request.  It
 +# evaluates every NixOS and nix-darwin configuration and package, and
 +# checks the formatting, in a few minutes, without building any system.
 +name: check
@@ -134,23 +135,11 @@ index 0000000..59229a9
 +            # Substitute from the caches that the nixConfig of flake.nix names
 +            accept-flake-config = true
 +
-+      # The OpenWrt Image Builder pins the hashes of the package indexes
-+      # of OpenWrt, which change whenever OpenWrt rebuilds packages, and
-+      # updates them once a day, so packages.x86_64-linux.openwrt soon
-+      # fails to evaluate with an older lock.  The update takes the newest
-+      # Image Builder code and its own inputs as well, not only the
-+      # hashes, so the check does not test that input as committed, and
-+      # two runs of one commit can differ.  Building the image needs this
-+      # update anyway; the run does not commit it.  The check can still
-+      # fail on the OpenWrt package between a rebuild of OpenWrt and the
-+      # next update of the Image Builder.
-+      - name: Update the OpenWrt Image Builder
-+        run: nix flake update openwrt-imagebuilder
-+
 +      # --all-systems evaluates the checks of aarch64-darwin, which are
 +      # the nix-darwin configurations.  --impure lets patched.nix fetch
-+      # the current diffs of its pull requests, and lets
-+      # systems/nixos/commons.nix fetch emacs-overlay and Emacs from master.
++      # the current diffs of its pull requests, lets
++      # systems/nixos/commons.nix fetch emacs-overlay and Emacs from master,
++      # and lets flake.nix fetch the current OpenWrt package indexes.
 +      - name: Check the flake
 +        run: nix flake check --impure --all-systems --keep-going
 diff --git a/disko/bcachefs-image-builder.nix b/disko/bcachefs-image-builder.nix
@@ -236,7 +225,7 @@ index f09c879..ec8257e 100644
          "homebrew-core": "homebrew-core",
          "mac-app-util": "mac-app-util",
 diff --git a/flake.nix b/flake.nix
-index 1b17352..956aed9 100644
+index 1b17352..a7375d2 100644
 --- a/flake.nix
 +++ b/flake.nix
 @@ -46,11 +46,6 @@
@@ -324,22 +313,39 @@ index 1b17352..956aed9 100644
              "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal-new-kernel-no-zfs.nix"
              ./machines/nixos/bcachefs-iso.nix
            ];
-@@ -170,6 +163,14 @@
-       packages.x86_64-linux.openwrt =
+@@ -171,14 +164,68 @@
          let
            pkgs = nixpkgs.legacyPackages.x86_64-linux;
+           profiles = openwrt-imagebuilder.lib.profiles { inherit pkgs; };
 +
 +          /*
-+            The openwrt-imagebuilder input pins the hashes of the
-+            OpenWrt package feeds, which change every day or two while
-+            a release is maintained.  Upstream refreshes the hashes
-+            daily, so when evaluation stops at a hash mismatch, update
-+            the input with `nix flake update openwrt-imagebuilder`.
++            The openwrt-imagebuilder input pins the hashes of the OpenWrt
++            package indexes, which change every day or two while a
++            release is maintained.  Fetch the indexes as they are now
++            instead, which needs --impure.  The library passes the
++            pinned hash of an index as `hash`, and that of a package or
++            of the Image Builder archive as `sha256`.  The packages take
++            their hashes from the indexes as fetched, and the archive of
++            a release does not change, so both keep theirs.  The library
++            reads the name of what fetchurl returns, so an index comes
++            with its name.
 +          */
-           profiles = openwrt-imagebuilder.lib.profiles { inherit pkgs; };
++          fetchurl =
++            args:
++            if args ? hash then
++              {
++                inherit (args) name;
++                outPath = builtins.fetchurl { inherit (args) url name; };
++              }
++            else
++              pkgs.fetchurl args;
          in
          openwrt-imagebuilder.lib.build (
-@@ -180,5 +181,37 @@
+-          import ./machines/openwrt/fritzbox-7412.nix { inherit pkgs profiles; }
++          import ./machines/openwrt/fritzbox-7412.nix { inherit pkgs profiles; } // { inherit fetchurl; }
+         );
+ 
+       darwinConfigurations = {
          iris = mkDarwin "iris";
          lexi = mkDarwin "lexi";
        };
