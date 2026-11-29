@@ -130,7 +130,7 @@ impl App {
     /// them, which the next drawing of the main window measures
     pub(in crate::front::update) fn unmeasured(&self) -> bool {
         let fits = |kept: Kept| self.fits(kept);
-        self.main.is_some() && !self.help && !self.measures.rows.is_some_and(fits)
+        self.main.is_some() && !self.typing.help() && !self.measures.rows.is_some_and(fits)
     }
 
     /// Measures the rows, whose answer keeps the measure unless another
