@@ -97,3 +97,31 @@ fn command_that_moves_the_selection_closes_the_search_line_it_unfocuses() {
     assert_eq!(kept.selected, Some(CueId(5)));
     assert!(kept.search.is_some());
 }
+
+#[test]
+fn command_that_moves_the_selection_forgets_the_menu_that_left_with_its_cue() {
+    let open = || after(playable(Some(CueId(2))), [Message::MenuOpen(true)]);
+    let moved = remote(open(), Remote::Playhead("5".into()));
+    assert_eq!(moved.selected, Some(CueId(5)));
+    assert!(!moved.keyboard.menu);
+    // Selection that stays leaves the menu, which is still there
+    assert!(remote(open(), Remote::Playhead("2".into())).keyboard.menu);
+}
+
+#[test]
+fn go_and_panic_act_at_once_while_a_menu_is_thought_open() {
+    let stale = || after(playable(Some(CueId(2))), [Message::MenuOpen(true)]);
+    let (gone, go) = stale().typed(press(Key::Named(Named::Space)), false);
+    assert_eq!(running(&gone), [1]);
+    let (_, clean) = playable(Some(CueId(2))).typed(press(Key::Named(Named::Space)), false);
+    assert_eq!(go.units(), clean.units());
+    let panic = |app: App| {
+        let (app, task) = app.typed(press(Key::Named(Named::Escape)), false);
+        (running(&app), task.units())
+    };
+    let started = |app: App| after(app, [Message::Go]);
+    assert_eq!(
+        panic(started(stale())),
+        panic(started(playable(Some(CueId(2)))))
+    );
+}

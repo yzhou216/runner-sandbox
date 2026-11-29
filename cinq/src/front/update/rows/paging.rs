@@ -23,9 +23,9 @@ use iced::{
 
 use crate::front::{
     App, MAIN_SIZE, Message,
+    layout::{self, line_height},
     message::Page,
     stepping::step,
-    view::{self, line_height},
 };
 use kept::Measured;
 use viewport::{Shape, Viewport};
@@ -64,19 +64,19 @@ impl App {
     ) -> (Self, Task<Message>) {
         let scroll = self.scrolling(page, count);
         let by = move |view: f32| {
-            operation::scroll_by(view::HELP, help_offset(page, count, scroll, view))
+            operation::scroll_by(layout::HELP, help_offset(page, count, scroll, view))
         };
         let (shown, window) = self.help_heights();
         let task = if let Some(view) = shown {
             by(view)
         } else {
             let window = window.unwrap_or(MAIN_SIZE.height);
-            operate(Viewport::of(view::HELP))
+            operate(Viewport::of(layout::HELP))
                 .collect()
                 .then(move |shapes| by(shapes.first().map_or(window, |shape| shape.view)))
         };
         // The answer keeps the height in view
-        let measure = operate(Viewport::of(view::HELP))
+        let measure = operate(Viewport::of(layout::HELP))
             .map(|shape| Message::Measured(Measured::Help(shape.view)));
         (Self { scroll, ..self }, task.chain(measure))
     }
