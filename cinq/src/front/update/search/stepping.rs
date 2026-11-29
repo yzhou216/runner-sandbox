@@ -20,7 +20,7 @@ impl App {
     /// counts the keys of the next and previous match among its jumps, so
     /// this one is a jump.
     pub(in crate::front::update) fn search_stepped(self, offset: isize) -> (Self, Task<Message>) {
-        let Searched { text, backward, .. } = &self.searched;
+        let Searched { text, backward, .. } = self.typing.searched();
         let backward = *backward != (offset < 0);
         let texts = self.row_texts();
         let found_rows = matching(&texts, text);
@@ -34,7 +34,7 @@ impl App {
             // expression
             Some("No previous search")
         } else if found_rows == 0 {
-            Some(no_match(self.outputs_shown))
+            Some(no_match(self.navigation.outputs_shown()))
         } else {
             went_round.then(|| continued(backward))
         };
