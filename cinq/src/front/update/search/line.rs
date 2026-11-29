@@ -13,7 +13,7 @@
 use iced::{Task, widget::operation};
 
 use super::{Search, Searched};
-use crate::front::{App, Message, message::LineKey, view};
+use crate::front::{App, Message, layout, message::LineKey};
 
 /// Most searches that the history keeps
 const HISTORY: usize = 50;
@@ -68,7 +68,7 @@ impl App {
         let search = app.search.map(|search| Search { recall, ..search });
         (
             Self { search, ..app },
-            task.chain(operation::move_cursor_to_end(view::SEARCH)),
+            task.chain(operation::move_cursor_to_end(layout::SEARCH)),
         )
     }
 
