@@ -131,6 +131,16 @@ if [ "$mode" = linux ]; then
     done
     fmt_note="$fmt_note \`nix fmt\` changes $(grep -c '^diff --git' "$out/fmt1.diff" || true) files on its first run and $(grep -c '^diff --git' "$out/fmt2.diff" || true) on its second."
   fi
+  # `nix flake check` of the candidate, for the series indexes that
+  # flake-check/flake-check-at lists, and for a line `patch` there in a
+  # run of flake.patch
+  if [ -f "$here/flake-check-at" ] && grep -qx "${SERIES_INDEX:-patch}" "$here/flake-check-at"; then
+    if (cd "$work/cand" && nix flake check --impure --all-systems --keep-going) >"$out/flake-check.log" 2>&1; then
+      fmt_note="$fmt_note \`nix flake check --impure --all-systems --keep-going\` passed."
+    else
+      fmt_note="$fmt_note \`nix flake check --impure --all-systems --keep-going\` **failed**; see flake-check.log."
+    fi
+  fi
 fi
 
 r=$out/results.md
