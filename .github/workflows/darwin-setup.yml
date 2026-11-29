@@ -85,6 +85,32 @@ jobs:
           # which a fresh Mac does not have
           sudo mv /opt/homebrew /opt/homebrew.runner
 
+      - name: Restore the /etc/shells of macOS (runner only)
+        run: |
+          # The runner's image adds shells to /etc/shells, and nix-darwin
+          # refuses to replace an /etc/shells whose content it does not
+          # know.  Put back the file that macOS ships, which it knows.
+          sudo cp /etc/shells /etc/shells.runner
+          printf '%s\n' '# List of acceptable shells for chpass(1).' \
+            '# Ftpd will not allow users to connect who are not using' \
+            '# one of these shells.' '' /bin/bash /bin/csh /bin/dash /bin/ksh \
+            /bin/sh /bin/tcsh /bin/zsh | sudo tee /etc/shells >/dev/null
+          test "$(shasum -a 256 /etc/shells | cut -d ' ' -f 1)" = \
+            9d5aa72f807091b481820d12e693093293ba33c73854909ad7b0fb192c2db193
+          diff /etc/shells.runner /etc/shells || true
+
+      - name: Revoke the Full Disk Access of Terminal (runner only)
+        run: |
+          # The runner's image grants Full Disk Access to Terminal, which a
+          # fresh Mac does not, so that run 1 meets the check as a fresh
+          # Mac would
+          tcc="/Library/Application Support/com.apple.TCC/TCC.db"
+          sudo sqlite3 "$tcc" "select service, client, auth_value from access
+            where client = 'com.apple.Terminal'"
+          sudo sqlite3 "$tcc" "delete from access
+            where service = 'kTCCServiceSystemPolicyAllFiles'
+              and client = 'com.apple.Terminal'"
+
       - name: Place the candidate flake in ~/.config/flake
         run: |
           git clone -q "$FLAKE_URL" candidate
@@ -125,6 +151,7 @@ jobs:
           darwin-setup/as-user /bin/zsh -l -c 'command -v sudo reboot'
 
       - name: Run 1, as typed in Terminal before Full Disk Access
+        timeout-minutes: 30
         run: |
           set +e
           { printf '%s\n' "$TEST_PASSWORD"; printf '\n\n\n\n\n\n'; } |
@@ -138,6 +165,7 @@ jobs:
           cat "$SHARED/sudo.log"
           echo '--- ~/.zprofile'
           /usr/bin/sudo cat "/Users/$SYSTEM/.zprofile"
+          grep "Full Disk Access" "$SHARED/run1.log" || echo "no message about Full Disk Access"
           test "$status" -ne 0
           test "$(/usr/bin/sudo cat "/Users/$SYSTEM/.zprofile")" = \
             "bash <(curl -fL https://www.iloveiris.com/darwin_setup) $SYSTEM"
@@ -156,6 +184,7 @@ jobs:
             "select client, auth_value from access where service = 'kTCCServiceSystemPolicyAllFiles'"
 
       - name: Run 2, as the relaunch line runs it from a login zsh
+        timeout-minutes: 200
         run: |
           # The relaunch line fetches the script from www.iloveiris.com;
           # point it at the script under test instead
@@ -220,6 +249,7 @@ jobs:
           grep -c '^refused: .*reboot' "$SHARED/sudo.log"
 
       - name: Run 3, again from the new login shell
+        timeout-minutes: 60
         if: matrix.expect == 'success'
         run: |
           before=$(readlink /run/current-system)
