@@ -45,10 +45,12 @@ impl App {
             Message::SidePressed(
                 window,
                 button @ (mouse::Button::Back | mouse::Button::Forward),
-            ) if self.main == Some(window) && !self.help => self.walking(|app| match button {
-                mouse::Button::Back => app.went_back(1),
-                _ => app.went_forward(1),
-            }),
+            ) if self.main == Some(window) && !self.typing.help() => {
+                self.walking(|app| match button {
+                    mouse::Button::Back => app.went_back(1),
+                    _ => app.went_forward(1),
+                })
+            }
             message => (self.settled_by(message), Task::none()),
         }
     }
