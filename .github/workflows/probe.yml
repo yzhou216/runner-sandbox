@@ -18,7 +18,7 @@ jobs:
     steps:
       - name: Probe launchctl asuser for a user without a session
         run: |
-          set -x
+          set -x +e
           u=lexi
           sudo sysadminctl -addUser "$u" -fullName "$u" -password test -admin 2>&1 | tail -2
           uid=$(id -u "$u")
