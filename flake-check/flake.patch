@@ -1,23 +1,25 @@
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
-The layout series v6 of github.com/yzhou216/flake, dc14315, as a diff against
-the content series v6, d073eb2, under the terms of that repository.
+The layout series v6 of github.com/yzhou216/flake, b78a532, as a diff against
+the content series v6, 19c20b6, under the terms of that repository.
 
 diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index 59229a9..e35f0b6 100644
+index daf854f..b2a93c0 100644
 --- a/.github/workflows/check.yml
 +++ b/.github/workflows/check.yml
-@@ -39,6 +39,7 @@ jobs:
+@@ -26,7 +26,8 @@ jobs:
        # --all-systems evaluates the checks of aarch64-darwin, which are
        # the nix-darwin configurations.  --impure lets patched.nix fetch
-       # the current diffs of its pull requests, and lets
--      # systems/nixos/commons.nix fetch emacs-overlay and Emacs from master.
+       # the current diffs of its pull requests, lets
+-      # systems/nixos/commons.nix fetch emacs-overlay and Emacs from master,
+-      # and lets flake.nix fetch the current OpenWrt package indexes.
 +      # modules/nixos/tty/editors.nix fetch emacs-overlay and Emacs from
-+      # master.
++      # master, and lets flake.nix fetch the current OpenWrt package
++      # indexes.
        - name: Check the flake
          run: nix flake check --impure --all-systems --keep-going
 diff --git a/flake.nix b/flake.nix
-index 956aed9..9e369f8 100644
+index a7375d2..483afe5 100644
 --- a/flake.nix
 +++ b/flake.nix
 @@ -66,10 +66,10 @@
@@ -91,17 +93,15 @@ index 956aed9..9e369f8 100644
            ];
          };
        };
-@@ -173,9 +173,7 @@
-           */
-           profiles = openwrt-imagebuilder.lib.profiles { inherit pkgs; };
+@@ -188,7 +188,7 @@
+               pkgs.fetchurl args;
          in
--        openwrt-imagebuilder.lib.build (
--          import ./machines/openwrt/fritzbox-7412.nix { inherit pkgs profiles; }
--        );
-+        openwrt-imagebuilder.lib.build (import ./machines/fritzbox-7412 { inherit pkgs profiles; });
+         openwrt-imagebuilder.lib.build (
+-          import ./machines/openwrt/fritzbox-7412.nix { inherit pkgs profiles; } // { inherit fetchurl; }
++          import ./machines/fritzbox-7412 { inherit pkgs profiles; } // { inherit fetchurl; }
+         );
  
        darwinConfigurations = {
-         iris = mkDarwin "iris";
 diff --git a/machines/nixos/bcachefs-iso.nix b/machines/bcachefs-iso/default.nix
 similarity index 95%
 rename from machines/nixos/bcachefs-iso.nix
@@ -587,12 +587,13 @@ index 0000000..30734cc
 +}
 diff --git a/modules/nixos/graphic/editors.nix b/modules/nixos/graphic/editors.nix
 new file mode 100644
-index 0000000..583fe0c
+index 0000000..12cc5ca
 --- /dev/null
 +++ b/modules/nixos/graphic/editors.nix
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,5 @@
 +{ pkgs, ... }:
 +{
++  # Emacs from master, which the overlays of the tty directory provide
 +  services.emacs.package = pkgs.emacs-git;
 +}
 diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
