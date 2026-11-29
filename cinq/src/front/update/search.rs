@@ -32,7 +32,7 @@ mod stepping;
 use iced::{Task, widget::operation};
 
 use super::{focus::unfocus, keys::MAIN_WINDOW};
-use crate::front::{App, Message, view};
+use crate::front::{App, Message, layout};
 use matching::{found, wrapped};
 pub(in crate::front) use state::{Search, Searched};
 
@@ -67,7 +67,7 @@ impl App {
                 search: Some(search),
                 ..self
             },
-            operation::focus(view::SEARCH),
+            operation::focus(layout::SEARCH),
         )
     }
 
