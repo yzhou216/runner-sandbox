@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Runs cinq's config watch test on Darwin outside the Nix build sandbox
-name: cinq r23 darwin watch
+name: cinq r23 darwin fix
 on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -25,10 +25,13 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: build tests
         run: nix develop -c cargo test --no-run 2>&1 | tail -5
-      - name: raw
-        if: always()
-        shell: bash --noprofile --norc {0}
+      - name: solo
         run: |
-          for i in 1 2; do
-            nix develop -c cargo test raw_events -- --nocapture 2>&1 | grep -E 'RAW|DEB|error|test result' | cut -c1-500
+          for i in 1 2 3 4 5 6; do
+            nix develop -c cargo test keys_follow_a_directory_that_goes_and_comes_back_with_the_file 2>&1 | grep -E 'test result|FAILED|panicked'
+          done
+      - name: module
+        run: |
+          for i in 1 2 3; do
+            nix develop -c cargo test front::config::watch 2>&1 | grep -E 'test result|FAILED|panicked'
           done

@@ -47,7 +47,7 @@ use notify_debouncer_full::{
     notify::{self, RecommendedWatcher, RecursiveMode, Watcher as _, WatcherKind},
 };
 
-use super::{Config, Problem, Source, load};
+use super::{Config, Problem, load};
 use errors::warner;
 pub use errors::{Errors, guard, restore};
 
@@ -129,9 +129,7 @@ async fn follow(file: &Path, output: &mut mpsc::Sender<Config>) -> notify::Resul
         watcher = back;
         let names;
         (watched, names) = ready?;
-        eprintln!("TRACE rewatched {:?} names {:?}", watched, names);
         if let Some(config) = loaded(file, changed).await {
-            eprintln!("TRACE loaded source_is_file={}", matches!(config.source, Source::File(_)));
             let _ = output.send(config).await;
         }
         let touched = (&mut events)
@@ -164,7 +162,6 @@ fn names(file: &Path, watched: &[PathBuf]) -> Vec<PathBuf> {
 /// it does, changes nothing.  A watch that failed may have missed a change,
 /// so it counts as touching the file.
 fn touches(result: &DebounceEventResult, names: &[PathBuf]) -> bool {
-    eprintln!("TRACE events {:?} names {:?}", result.as_ref().map(|e| e.iter().map(|e| (e.kind, e.paths.clone())).collect::<Vec<_>>()), names);
     match result {
         Ok(events) => events
             .iter()
@@ -180,8 +177,9 @@ fn touches(result: &DebounceEventResult, names: &[PathBuf]) -> bool {
 /// editor may write in place, and returns the directories now watched, the
 /// nearest first, or why no directory can be watched.  A file that is a
 /// symbolic link has the directory of its target watched too, where its
-/// edits show up.  The watch goes in anew even when the directory is the
-/// same, since a directory that was deleted and made again takes its old
+/// edits show up, and on Darwin the parent of the nearest directory, which
+/// tells of its removal.  The watch goes in anew even when the directory is
+/// the same, since a directory that was deleted and made again takes its old
 /// watch with it.
 fn rewatch(
     watcher: &mut Watcher,
@@ -203,9 +201,23 @@ fn rewatch(
         let _ = watcher.unwatch(file);
         let _ = watcher.watch(file, RecursiveMode::NonRecursive);
     }
+    // FSEvents tells of the entries in a directory, and not of the directory
+    // itself going, so the removal of the watched directory shows up only
+    // through its parent.  A failure is moot, as the watch is then as before.
+    let parent = directory
+        .as_deref()
+        .and_then(Path::parent)
+        .filter(|_| RecommendedWatcher::kind() == WatcherKind::Fsevent)
+        .filter(|parent| watcher.watch(parent, RecursiveMode::NonRecursive).is_ok());
     let target = link_directory(file)
         .filter(|target| watcher.watch(target, RecursiveMode::NonRecursive).is_ok());
-    Ok(directory.into_iter().chain(target).collect())
+    Ok(directory
+        .iter()
+        .map(PathBuf::as_path)
+        .chain(parent)
+        .map(Path::to_owned)
+        .chain(target)
+        .collect())
 }
 
 /// Returns the directory of the file that `file` links to, or none when

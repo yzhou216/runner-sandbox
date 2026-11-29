@@ -163,8 +163,6 @@ fn a_file_that_cannot_be_read_tells_so_until_it_can() -> io::Result<()> {
     Ok(())
 }
 
-// Darwin's FSEvents did not tell of the directory coming back in the build
-// sandbox of CI, which is not yet understood, so this runs elsewhere
 #[test]
 fn keys_follow_a_directory_that_goes_and_comes_back_with_the_file() -> io::Result<()> {
     let home = TempDir::new()?;
@@ -193,80 +191,5 @@ fn problems_still_reach_the_sidebar_while_standard_error_is_gone() -> io::Result
     until(&configs, |config| {
         from_file("booth")(config) && config.problems.is_empty()
     });
-    Ok(())
-}
-
-// Diagnostic copy that reports each stage and its timing
-#[test]
-fn diag_directory_goes_and_comes_back() -> io::Result<()> {
-    use std::time::{Duration, Instant};
-    let base = std::env::var("DIAG_DIR").map_or_else(|_| TempDir::new(), |d| TempDir::new_in(d))?;
-    let wait = Duration::from_secs(
-        std::env::var("DIAG_WAIT").ok().and_then(|s| s.parse().ok()).unwrap_or(10),
-    );
-    eprintln!("DIAG base={:?} canonical={:?}", base.path(), base.path().canonicalize());
-    let directory = base.path().join("config").join("cinq");
-    fs::create_dir_all(&directory)?;
-    let file = directory.join("config.toml");
-    fs::write(&file, BOOTH)?;
-    let configs = watched(file.clone(), Errors::Log(Box::new(io::sink())));
-    let t = Instant::now();
-    let stage = |name: &str, ok: &dyn Fn(&Config) -> bool| {
-        let end = Instant::now() + wait;
-        loop {
-            let left = end.saturating_duration_since(Instant::now());
-            match configs.recv_timeout(left) {
-                Ok(c) => {
-                    eprintln!("DIAG {name} t={:?} got source={:?} keymap={}", t.elapsed(), matches!(c.source, Source::File(_)), c.keymap.name());
-                    if ok(&c) { return true; }
-                }
-                Err(_) => { eprintln!("DIAG {name} TIMEOUT t={:?}", t.elapsed()); return false; }
-            }
-        }
-    };
-    let a = stage("booth", &from_file("booth"));
-    if let Some(p) = std::env::var("DIAG_PAUSE").ok().and_then(|s| s.parse::<u64>().ok()) {
-        std::thread::sleep(Duration::from_millis(p));
-    }
-    fs::remove_dir_all(base.path().join("config"))?;
-    eprintln!("DIAG removed t={:?}", t.elapsed());
-    let b = stage("defaults", &defaults);
-    fs::create_dir_all(&directory)?;
-    fs::write(&file, "keymap = \"vi\"\n")?;
-    eprintln!("DIAG recreated t={:?}", t.elapsed());
-    let c = stage("vi", &from_file("vi"));
-    eprintln!("DIAG RESULT booth={a} defaults={b} vi={c}");
-    assert!(a && b && c);
-    Ok(())
-}
-
-#[test]
-fn raw_events_of_a_removed_directory() -> io::Result<()> {
-    use notify_debouncer_full::notify::{self, RecursiveMode, Watcher};
-    use std::time::Duration;
-    for (label, watch_what) in [("nearest", 0), ("parent", 1), ("grandparent", 2)] {
-        let base = TempDir::new()?;
-        let directory = base.path().join("config").join("cinq");
-        fs::create_dir_all(&directory)?;
-        let file = directory.join("config.toml");
-        fs::write(&file, BOOTH)?;
-        let (tx, rx) = std::sync::mpsc::channel();
-        let mut raw = notify::recommended_watcher(move |e| { let _ = tx.send(e); }).map_err(io::Error::other)?;
-        let target = directory.ancestors().nth(watch_what).unwrap().to_owned();
-        raw.watch(&target, RecursiveMode::NonRecursive).map_err(io::Error::other)?;
-        let (dtx, drx) = std::sync::mpsc::channel();
-        let mut deb = notify_debouncer_full::new_debouncer(Duration::from_millis(200), None, move |e| { let _ = dtx.send(e); }).map_err(io::Error::other)?;
-        deb.watch(&target, RecursiveMode::NonRecursive).map_err(io::Error::other)?;
-        std::thread::sleep(Duration::from_millis(1500));
-        while rx.try_recv().is_ok() {}
-        while drx.try_recv().is_ok() {}
-        fs::remove_dir_all(base.path().join("config"))?;
-        let end = std::time::Instant::now() + Duration::from_secs(5);
-        while let Some(left) = end.checked_duration_since(std::time::Instant::now()) {
-            if let Ok(e) = rx.recv_timeout(left.min(Duration::from_millis(500))) { eprintln!("RAW {label} {e:?}"); }
-            if let Ok(e) = drx.try_recv() { eprintln!("DEB {label} {:?}", e.map(|v| v.iter().map(|e| (e.kind, e.paths.clone())).collect::<Vec<_>>())); }
-        }
-        eprintln!("RAW {label} done");
-    }
     Ok(())
 }

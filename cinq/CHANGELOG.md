@@ -67,6 +67,10 @@ Major changes and improvements in each release of cinq, newest first.
 - A picture with transparency takes half the memory while it loads, which
   leaves more room for large pictures fired close together.
 
+- On Darwin, removing the directory that holds `config.toml`, as in
+  `rm -r ~/.config/cinq`, now returns the settings to their defaults at once,
+  where cinq kept the old settings until a file came back.
+
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
