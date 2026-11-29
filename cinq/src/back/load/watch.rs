@@ -12,7 +12,7 @@
 //! interval would not, since each message rebuilds the view.
 
 use std::{
-    collections::HashSet,
+    collections::BTreeSet,
     path::{Path, PathBuf},
     sync::{Mutex, MutexGuard, PoisonError, mpsc as reply},
     thread,
@@ -33,7 +33,7 @@ const LOOK_WAIT: Duration = Duration::from_millis(250);
 
 /// Paths that a helper thread is looking at, so that a file that does not
 /// answer costs one blocked thread, however often the watch starts anew
-static LOOKING: Mutex<HashSet<PathBuf>> = Mutex::new(HashSet::new());
+static LOOKING: Mutex<BTreeSet<PathBuf>> = Mutex::new(BTreeSet::new());
 
 /// File that a cue has read, as the cue saw it
 ///
@@ -106,10 +106,10 @@ pub(super) fn following(
 
 /// Right to look at one path, held by the helper thread that does, and
 /// given back when that thread ends, whether it panics or not
-struct Claim(&'static Mutex<HashSet<PathBuf>>, PathBuf);
+struct Claim(&'static Mutex<BTreeSet<PathBuf>>, PathBuf);
 
 impl Claim {
-    fn of(busy: &'static Mutex<HashSet<PathBuf>>, path: &Path) -> Option<Self> {
+    fn of(busy: &'static Mutex<BTreeSet<PathBuf>>, path: &Path) -> Option<Self> {
         held(busy)
             .insert(path.to_owned())
             .then(|| Self(busy, path.to_owned()))
@@ -122,7 +122,7 @@ impl Drop for Claim {
     }
 }
 
-fn held(busy: &Mutex<HashSet<PathBuf>>) -> MutexGuard<'_, HashSet<PathBuf>> {
+fn held(busy: &Mutex<BTreeSet<PathBuf>>) -> MutexGuard<'_, BTreeSet<PathBuf>> {
     busy.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
@@ -132,7 +132,7 @@ fn held(busy: &Mutex<HashSet<PathBuf>>) -> MutexGuard<'_, HashSet<PathBuf>> {
 /// look has not answered is skipped with no wait.  The thread ends when the
 /// look does.
 pub(super) fn looked(
-    busy: &'static Mutex<HashSet<PathBuf>>,
+    busy: &'static Mutex<BTreeSet<PathBuf>>,
     file: &Watch,
     wait: Duration,
     look: impl FnOnce(&Watch) -> bool + Send + 'static,

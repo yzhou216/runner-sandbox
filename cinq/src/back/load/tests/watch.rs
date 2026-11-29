@@ -6,7 +6,7 @@
 //! interface only for a file that is not as its cue saw it
 
 use std::{
-    collections::HashSet,
+    collections::BTreeSet,
     fs,
     path::PathBuf,
     sync::{Mutex, mpsc},
@@ -142,7 +142,7 @@ fn pipe_among_the_files_does_not_hold_back_the_others() {
 
 #[test]
 fn file_that_never_answers_is_skipped_while_the_others_are_looked_at() {
-    static BUSY: Mutex<HashSet<PathBuf>> = Mutex::new(HashSet::new());
+    static BUSY: Mutex<BTreeSet<PathBuf>> = Mutex::new(BTreeSet::new());
     let directory = directory();
     let files = watched(&read(&directory, &["good.wav", "fake.wav"]));
     let (_held, blocked) = mpsc::channel::<()>();
