@@ -1,0 +1,115 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Checks that each release of cinq named in the matrix packages, builds, and
+# installs as crates.io would serve it, before it is published: the dry run
+# of `cargo publish` in cinq's dev shell, the files of the package against
+# those of the published 0.1.5, the minimum supported Rust version, and a
+# `cargo install` of the packaged crate from outside the repository, with and
+# without the lock file, on GNU/Linux, Darwin, and Windows.
+name: cinq release checks
+on: push
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [v0.1.6, v0.1.7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: yzhou216/cinq
+          ref: ${{ matrix.ref }}
+          path: cinq
+          fetch-depth: 0
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: version
+        working-directory: cinq
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          echo "version=$version" >> "$GITHUB_ENV"
+          echo "${{ matrix.ref }} is cinq $version at $(git rev-parse HEAD)"
+          test "v$version" = "${{ matrix.ref }}"
+      - name: dry run
+        working-directory: cinq
+        run: nix develop -c cargo publish --dry-run --locked
+      - name: files against 0.1.5
+        working-directory: cinq
+        run: |
+          nix develop -c cargo package --list --locked | sort > ../files-new.txt
+          curl -sSfL -A cinq-release-check https://static.crates.io/crates/cinq/cinq-0.1.5.crate \
+            | tar -tz | sed 's|^cinq-0.1.5/||' | sort > ../files-015.txt
+          echo "files in 0.1.5 and not in $version:"
+          comm -23 ../files-015.txt ../files-new.txt | tee ../files-lost.txt
+          echo "files new in $version: $(comm -13 ../files-015.txt ../files-new.txt | wc -l)"
+          echo "tracked files left out of the package:"
+          git ls-files | sort | comm -23 - ../files-new.txt | tee ../files-left-out.txt | wc -l
+      - name: rust 1.91
+        working-directory: cinq
+        run: |
+          tc=$(nix build --no-link --print-out-paths --impure --expr \
+            'let flake = builtins.getFlake "git+file://'"$PWD"'"; pkgs = import flake.inputs.nixpkgs { system = "x86_64-linux"; overlays = [ flake.inputs.rust-overlay.overlays.default ]; }; in pkgs.rust-bin.stable."1.91.0".minimal')
+          nix develop -c bash -c "PATH=$tc/bin:\$PATH; rustc --version; cargo check --all-targets --locked"
+      - name: install outside the repository
+        run: |
+          mkdir -p "$RUNNER_TEMP/pkg"
+          tar -xzf "cinq/target/package/cinq-$version.crate" -C "$RUNNER_TEMP/pkg"
+          ls "$RUNNER_TEMP/pkg/cinq-$version"
+          nix develop ./cinq -c bash -c '
+            set -e
+            cd "$RUNNER_TEMP/pkg/cinq-'"$version"'"
+            cargo install --path . --locked --root "$RUNNER_TEMP/locked"
+            cargo install --path . --root "$RUNNER_TEMP/latest"
+            "$RUNNER_TEMP/locked/bin/cinq" --version
+            "$RUNNER_TEMP/latest/bin/cinq" --version
+            "$RUNNER_TEMP/locked/bin/cinq" --help
+          ' 2>&1 | tee install.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.ref }}
+          path: |
+            files-*.txt
+            install.log
+          if-no-files-found: ignore
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [v0.1.6, v0.1.7]
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: yzhou216/cinq
+          ref: ${{ matrix.ref }}
+          path: cinq
+      - name: package
+        working-directory: cinq
+        run: |
+          rustc --version
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          echo "version=$version" >> "$GITHUB_ENV"
+          cargo package --no-verify --locked
+      - name: install outside the repository
+        run: |
+          # Windows tar reads D: as a host, so the paths go in POSIX form
+          tmp=$(cygpath -u "$RUNNER_TEMP" 2> /dev/null || echo "$RUNNER_TEMP")
+          mkdir -p "$tmp/pkg"
+          tar -xzf "cinq/target/package/cinq-$version.crate" -C "$tmp/pkg"
+          cd "$tmp/pkg/cinq-$version"
+          cargo install --path . --root "$tmp/latest"
+          "$tmp/latest/bin/cinq" --version
+          "$tmp/latest/bin/cinq" --help | head -20
