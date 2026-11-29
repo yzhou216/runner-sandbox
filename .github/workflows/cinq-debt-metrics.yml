@@ -50,6 +50,15 @@ jobs:
           wc -l ../out/clippy.json
           tail -n 5 ../out/clippy.err
           grep -c '"compiler-message"' ../out/clippy.json || echo "NO MESSAGES: lint numbers not produced"
+      - name: clippy with floor thresholds
+        working-directory: cinq
+        run: |
+          printf 'too-many-lines-threshold = 30\ncognitive-complexity-threshold = 1\n' > clippy.toml
+          find src -name '*.rs' -exec touch {} +
+          nix develop -c cargo clippy --all-targets --message-format=json -- \
+            -A clippy::all -W clippy::too_many_lines -W clippy::cognitive_complexity \
+            > ../out/clippy-floor.json 2> ../out/clippy-floor.err || echo "clippy exited $?"
+          grep -c '"compiler-message"' ../out/clippy-floor.json || echo "NO MESSAGES: floor numbers not produced"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -212,6 +221,7 @@ jobs:
           if-no-files-found: warn
 
   windows:
+    if: contains(github.event.head_commit.message, '[windows]')
     runs-on: windows-latest
     timeout-minutes: 120
     env:
