@@ -90,24 +90,38 @@ impl<'a> Reach<'a> {
 
     /// Returns the cues of `fired`, each with the seconds until it fires,
     /// together with those that the start cues among them fire, and those
-    /// that the start cues among these fire in turn
+    /// that the start cues among these fire in turn.  A cue that a round
+    /// reaches sooner takes the delay in its place, so that a round costs
+    /// only as much as the cues that it reaches.
     fn reached(&self, fired: Fired<'a>) -> Fired<'a> {
-        iter::successors(Some((fired.clone(), fired)), |(fired, news)| {
-            self.reached_once(fired, news)
-        })
-        .last()
-        .map(|(fired, _)| fired)
-        .unwrap_or_default()
+        let mut best = soonest(&fired);
+        let mut places = HashMap::<CueId, Vec<usize>>::new();
+        fired
+            .iter()
+            .enumerate()
+            .for_each(|(row, (cue, _))| places.entry(cue.id).or_default().push(row));
+        let mut all = fired.clone();
+        let mut news = fired;
+        while let Some(started) = self.round(&best, &news) {
+            started.iter().for_each(|&(cue, delay)| {
+                match places.get(&cue.id) {
+                    Some(rows) => rows.iter().for_each(|&row| all[row].1 = delay),
+                    None => {
+                        places.insert(cue.id, vec![all.len()]);
+                        all.push((cue, delay));
+                    }
+                }
+                best.insert(cue.id, delay);
+            });
+            news = started;
+        }
+        all
     }
 
-    /// Returns `fired` with the cues that the start cues among `news` reach,
-    /// and those cues alone, or none once they reach nothing new or sooner
-    fn reached_once(
-        &self,
-        fired: &[(&'a Cue, f32)],
-        news: &[(&'a Cue, f32)],
-    ) -> Option<(Fired<'a>, Fired<'a>)> {
-        let before = soonest(fired);
+    /// Returns the cues that the start cues among `news` reach, each with
+    /// its soonest delay, or none once they reach nothing new or sooner than
+    /// the cues that `best` tells the delay of
+    fn round(&self, best: &HashMap<CueId, f32>, news: &[(&'a Cue, f32)]) -> Option<Fired<'a>> {
         let found: Fired<'a> = news
             .iter()
             .filter(|(cue, _)| cue.kind == Kind::Start)
@@ -120,7 +134,7 @@ impl<'a> Reach<'a> {
                     .into_iter()
                     .map(move |(cue, delay)| (cue, acts + delay))
             })
-            .filter(|(cue, delay)| before.get(&cue.id).is_none_or(|sooner| delay < sooner))
+            .filter(|(cue, delay)| best.get(&cue.id).is_none_or(|sooner| delay < sooner))
             .collect();
         // A cue that several start cues reach fires at the soonest of them
         let sooner = soonest(&found);
@@ -129,17 +143,7 @@ impl<'a> Reach<'a> {
             .unique_by(|(cue, _)| cue.id)
             .map(|&(cue, _)| (cue, sooner[&cue.id]))
             .collect();
-        if started.is_empty() {
-            return None;
-        }
-        let kept = fired
-            .iter()
-            .map(|&(cue, delay)| (cue, sooner.get(&cue.id).copied().unwrap_or(delay)));
-        let added = started
-            .iter()
-            .filter(|(cue, _)| !before.contains_key(&cue.id))
-            .copied();
-        Some((kept.chain(added).collect(), started))
+        (!started.is_empty()).then_some(started)
     }
 }
 
