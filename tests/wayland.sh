@@ -24,5 +24,5 @@ timeout -s INT 5 wf-recorder -D -f video.mp4 || [ $? -eq 124 ]
 wtype -s 300 hello
 test -s screenshot.png
 test -s video.mp4
-ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4
+! command -v ffprobe || ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4
 swaymsg exit || true
