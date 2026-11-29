@@ -25,12 +25,10 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: build tests
         run: nix develop -c cargo test --no-run 2>&1 | tail -5
-      - name: trace
+      - name: raw
         if: always()
         shell: bash --noprofile --norc {0}
         run: |
-          nix develop -c cargo test --no-run 2>&1 | tail -3
-          for pause in 0 1000 3000; do
-            echo "== pause $pause"
-            DIAG_PAUSE=$pause DIAG_WAIT=8 nix develop -c cargo test diag_directory -- --nocapture 2>&1 | grep -E 'DIAG|TRACE|error' | cut -c1-600
+          for i in 1 2; do
+            nix develop -c cargo test raw_events -- --nocapture 2>&1 | grep -E 'RAW|DEB|error|test result' | cut -c1-500
           done
