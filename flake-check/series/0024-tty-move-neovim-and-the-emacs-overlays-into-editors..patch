@@ -1,4 +1,4 @@
-From be3cc07d3c44a01958ca33877e2a480a57956791 Mon Sep 17 00:00:00 2001
+From 2d2d7f38746e740905115f47e6386a200f434f07 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:33:06 -0800
 Subject: [PATCH 24/39] tty: move neovim and the emacs overlays into
@@ -25,20 +25,20 @@ order stays the same, and no derivation changes.
  create mode 100644 modules/nixos/tty/editors.nix
 
 diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index e34a996..e35f0b6 100644
+index a730892..b2a93c0 100644
 --- a/.github/workflows/check.yml
 +++ b/.github/workflows/check.yml
-@@ -39,7 +39,7 @@ jobs:
+@@ -26,7 +26,7 @@ jobs:
        # --all-systems evaluates the checks of aarch64-darwin, which are
        # the nix-darwin configurations.  --impure lets patched.nix fetch
-       # the current diffs of its pull requests, and lets
+       # the current diffs of its pull requests, lets
 -      # modules/nixos/tty/default.nix fetch emacs-overlay and Emacs from
 +      # modules/nixos/tty/editors.nix fetch emacs-overlay and Emacs from
-       # master.
+       # master, and lets flake.nix fetch the current OpenWrt package
+       # indexes.
        - name: Check the flake
-         run: nix flake check --impure --all-systems --keep-going
 diff --git a/flake.nix b/flake.nix
-index bb20f6c..9e369f8 100644
+index 68f9e59..483afe5 100644
 --- a/flake.nix
 +++ b/flake.nix
 @@ -137,7 +137,7 @@

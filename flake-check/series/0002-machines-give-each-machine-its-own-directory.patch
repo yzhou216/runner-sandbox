@@ -1,4 +1,4 @@
-From ad5c49f0d20199e4302fac88b333d5e28351eb54 Mon Sep 17 00:00:00 2001
+From 9fe4a7ef9ee77da48e54eeb15ba3dcb3e46d01d6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 01:25:54 -0800
 Subject: [PATCH 02/39] machines: give each machine its own directory
@@ -19,7 +19,7 @@ at and the error that names it when it is missing.  nixos-facter reads
 the report with builtins.readFile and does not copy it into the store,
 so its new name changes no derivation.
 ---
- flake.nix                                     | 28 +++++++++----------
+ flake.nix                                     | 26 +++++++++----------
  .../default.nix}                              |  0
  .../default.nix}                              |  0
  .../{nixos/galago.nix => galago/default.nix}  |  0
@@ -28,7 +28,7 @@ so its new name changes no derivation.
  .../{darwin/lexi.nix => lexi/default.nix}     |  0
  .../{nixos/router.nix => router/default.nix}  |  0
  .../facter/router.json => router/facter.json} |  0
- 9 files changed, 13 insertions(+), 15 deletions(-)
+ 9 files changed, 13 insertions(+), 13 deletions(-)
  rename machines/{nixos/bcachefs-iso.nix => bcachefs-iso/default.nix} (100%)
  rename machines/{openwrt/fritzbox-7412.nix => fritzbox-7412/default.nix} (100%)
  rename machines/{nixos/galago.nix => galago/default.nix} (100%)
@@ -39,7 +39,7 @@ so its new name changes no derivation.
  rename machines/{nixos/facter/router.json => router/facter.json} (100%)
 
 diff --git a/flake.nix b/flake.nix
-index 956aed9..eb8dbf2 100644
+index a7375d2..8b8a943 100644
 --- a/flake.nix
 +++ b/flake.nix
 @@ -66,10 +66,10 @@
@@ -104,17 +104,15 @@ index 956aed9..eb8dbf2 100644
            ];
          };
        };
-@@ -173,9 +173,7 @@
-           */
-           profiles = openwrt-imagebuilder.lib.profiles { inherit pkgs; };
+@@ -188,7 +188,7 @@
+               pkgs.fetchurl args;
          in
--        openwrt-imagebuilder.lib.build (
--          import ./machines/openwrt/fritzbox-7412.nix { inherit pkgs profiles; }
--        );
-+        openwrt-imagebuilder.lib.build (import ./machines/fritzbox-7412 { inherit pkgs profiles; });
+         openwrt-imagebuilder.lib.build (
+-          import ./machines/openwrt/fritzbox-7412.nix { inherit pkgs profiles; } // { inherit fetchurl; }
++          import ./machines/fritzbox-7412 { inherit pkgs profiles; } // { inherit fetchurl; }
+         );
  
        darwinConfigurations = {
-         iris = mkDarwin "iris";
 diff --git a/machines/nixos/bcachefs-iso.nix b/machines/bcachefs-iso/default.nix
 similarity index 100%
 rename from machines/nixos/bcachefs-iso.nix
