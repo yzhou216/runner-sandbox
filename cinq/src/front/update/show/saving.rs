@@ -5,15 +5,17 @@
 //! Saving the show in its file, or in another that the operator chooses
 
 use std::{
-    io,
+    convert, io,
     path::{Path, PathBuf},
 };
 
 use iced::Task;
 
-use super::{EXTENSION, Saved, Show, chooser, file::write, named, with_extension};
+use super::{EXTENSION, Saved, Show, chooser, named, with_extension};
 use crate::{
+    atomic::write,
     front::{App, Message, Problems, update::on_own_thread},
+    survive::survived,
     warn,
 };
 
@@ -24,6 +26,13 @@ use crate::{
 pub(super) fn refused(file: &Path, error: &io::Error) -> String {
     warn::once(&format!("cannot save {}: {error}", file.display()));
     warn::words(&io::Error::from(error.kind()))
+}
+
+/// Returns what `work` returns, or the reason where it panics, so that a
+/// panic ends in the failure to save that the screen tells and not in
+/// silence
+pub(super) fn survivingly(work: impl FnOnce() -> Result<(), String>) -> Result<(), String> {
+    survived("save thread", work).and_then(convert::identity)
 }
 
 impl App {
@@ -49,12 +58,18 @@ impl App {
     /// `file`
     pub(in crate::front::update) fn save_to(&self, file: PathBuf) -> Task<Message> {
         let show = self.show.id;
-        let text = self.workspace.show(file.parent());
+        let draft = self.workspace.draft();
+        let revision = self.workspace.revision();
+        // Writing out the text of a large show takes time, which the thread
+        // takes rather than the interface
         on_own_thread(move || Saved {
-            result: write(&file, &text, true).map_err(|error| refused(&file, &error)),
+            result: survivingly(|| {
+                write(&file, &draft.show(file.parent()), true)
+                    .map_err(|error| refused(&file, &error))
+            }),
             show,
             file,
-            text,
+            revision,
         })
         .map(Message::Saved)
     }
@@ -69,9 +84,8 @@ impl App {
             Ok(()) if saved.show != self.show.id => self,
             Ok(()) => {
                 let show = Show {
-                    text: self.workspace.show(saved.file.parent()),
                     file: Some(saved.file),
-                    saved: saved.text,
+                    saved: saved.revision,
                     version: self.show.version + 1,
                     ..self.show
                 };

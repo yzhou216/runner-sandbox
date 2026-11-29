@@ -17,6 +17,7 @@ include = [
   "/src",
   "/man",
   "/share",
+  "/doc/demo/*.cinq.toml", # Shows that a test opens
   "/LICENSES",
   "/REUSE.toml",
   "/README.md",
@@ -36,6 +37,7 @@ ctrlc = { version = "3.5", features = [ # Problems screen left on Control+c
   "termination",
 ] }
 dirs = "7.0"
+futures = { version = "0.3", default-features = false, features = ["std"] } # Streams and channels of the back end
 iced = { version = "0.14", default-features = false, features = [ # Wayland alone, and cinq's own theme
   "advanced",
   "crisp",
@@ -75,7 +77,7 @@ rayon = "1.12"
 rfd = "0.17"
 rtrb = "0.4" # Commands to the threads that mix sound, which kira brings
 rust_h264 = "0.6" # Decoder of H.264 that needs no C++ compiler
-sacn = "0.11" # Packets of sACN
+sacn = "0.12" # Packets of sACN
 serde = { version = "1.0", features = ["derive"] }
 socket2 = "0.6" # Network that multicast goes out on
 strum = { version = "0.28", features = ["derive"] }
