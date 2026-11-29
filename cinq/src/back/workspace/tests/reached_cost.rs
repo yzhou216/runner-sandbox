@@ -37,7 +37,7 @@ fn measure(label: &str, cues: Vec<Cue>) -> String {
     let begun = Instant::now();
     let reached = (0..rounds)
         .map(|_| workspace.ahead().len())
-        .last()
+        .next_back()
         .unwrap_or_default();
     format!(
         "{label}: {:?} per call, {reached} cues\n",
