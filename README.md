@@ -4,43 +4,34 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# runner-sandbox: the recipes of the 2026-11-29 skill update, run as written
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows,
-on amd64 and aarch64, and on riscv64, from any machine, through free hosted
-runners
+This branch carries a draft of the skill (platform notes in `platforms/`,
+`scripts/follow.sh`, `scripts/sessions.sh`, and `warm-cache.yml`) and runs its
+new recipes in `.github/workflows/recipes.yml`.  The test scripts in `tests/`
+hold the blocks of `platforms/linux.md` verbatim.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` that records the outcome.
-[SKILL.md](SKILL.md) holds the instructions, and branches other than `master`
-record earlier sessions.
+| Job | Runner | Outcome |
+| --- | --- | --- |
+| Wayland block: headless sway, `swaymsg`, `grim`, `wf-recorder -D`, `wtype -s 300` | ubuntu-latest (Ubuntu 26.04) | pass |
+| Sound block: private PulseAudio, null sink, ALSA `type pulse`, `parecord` | ubuntu-latest | pass, a 440 Hz tone recorded at -22 dB mean |
+| FreeBSD `vmactions/freebsd-vm@v1` with `envs`, and the VNET jail | ubuntu-latest, FreeBSD 15.1 amd64 | pass: loopback up, then unreachable |
+| FreeBSD `sync: no`, rsync to `freebsd:/tmp/`, `shell: freebsd {0}` | ubuntu-latest, FreeBSD 15.1 amd64 | pass |
+| `warm-cache.yml` steps, then `actions/cache@v6` restore by prefix | ubuntu-latest | pass |
+| `concurrency` with `cancel-in-progress` | | a push cancelled the stale run |
 
-## Setup
+Runs:
 
-Fork this repository, then clone it into the agent's skills directory:
+- 46234923439: failed, which found three faults that the draft then fixed:
+  `timeout` ends `wf-recorder` with status 124, `scripts/follow.sh` left
+  timestamps behind a byte order mark, and the restore check read
+  `cache-matched-key` from `actions/cache`, which has only `cache-hit`.
+- 46235126581: cancelled by the next push, as the concurrency block asks.
+- 46235138075: every job passed.
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+`scripts/follow.sh` waited for these runs and printed the failed logs;
+`scripts/sessions.sh` listed the branches in about 4 seconds.
 
-- Keep the fork public, which keeps the standard runners free.  Everything
-  that sessions push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account.
-  To use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab reports that workflows are disabled, enable them
-  there.
-- Agents without skill support can read `AGENTS.md` instead.  Run `git pull`
-  in the clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose new findings as pull requests that
-change `SKILL.md` and cite the runs that support them.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`.
+What was not run here: the warm cache restored from the default branch on a
+fresh branch, which needs `warm-cache.yml` on the default branch first, and
+the Darwin and Windows notes, which come from earlier sessions.
