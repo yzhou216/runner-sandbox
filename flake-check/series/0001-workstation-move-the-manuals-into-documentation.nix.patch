@@ -1,4 +1,4 @@
-From bf5ee4f86b18f0a5dab6bd3e47d6895d4678c8f9 Mon Sep 17 00:00:00 2001
+From ece9214c4682e22d8e4b3c708e403517c9595ce7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:53:37 -0800
 Subject: [PATCH 01/15] workstation: move the manuals into documentation.nix
@@ -10,7 +10,14 @@ and documentation.nix already enables the manuals on both platforms.
 Move them into documentation.nix, under the same heading.
 
 Every machine installs the same packages as before.  Only the order of
-system-path changes.
+system-path changes: the module system lists the definitions of
+documentation.nix right after those of typesetting.nix, so the two move
+from after libtool to after tectonic and texlab, on NixOS and on
+Darwin.  buildEnv uses that order only to choose between files at the
+same path and priority.  man-pages has priority 30 and gives way to
+every other package anyway, and man-pages-posix shares no path with
+the packages that it now precedes, so system-path, and
+system-applications on Darwin, change derivation but not content.
 ---
  modules/workstation/documentation.nix | 7 +++++++
  modules/workstation/programming.nix   | 4 ----

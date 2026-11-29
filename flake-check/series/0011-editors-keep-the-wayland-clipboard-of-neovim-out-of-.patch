@@ -1,10 +1,37 @@
-From 52492b790cc024e7381b76d22a4526f4849a0db6 Mon Sep 17 00:00:00 2001
+From d025d84bdeb513f9925588d46b437142e204b0b5 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:55:25 -0800
 Subject: [PATCH 11/15] editors: keep the wayland clipboard of neovim out of
  tty
 
-DRAFT
+The wrapper of neovim puts wl-clipboard, the clipboard tool of Wayland,
+on the PATH of nvim when waylandSupport is set, as it is by default on
+Linux, and the package of programs.neovim always has it.  The
+workstation directory installed neovim on both platforms and the tty
+directory enabled programs.neovim, so every NixOS machine got
+wl-clipboard.
+
+Remove neovim from the editors.nix of the workstation directory.  The
+tty directory installs neovim with waylandSupport turned off in its
+place, with lib.lowPrio, and the graphic directory enables
+programs.neovim instead of tty.  Darwin, where the wrapper never adds
+wl-clipboard, installs neovim in its own editors.nix.
+
+NixOS and nix-darwin build system-path with ignoreCollisions, and
+buildEnv gives a file that two packages provide to the one with the
+lower meta.priority, whatever their order.  lib.lowPrio sets priority
+10, and every neovim wrapper has priority 4.
+
+router installs only the neovim without wl-clipboard, and drops
+/share/nvim from pathsToLink along with programs.neovim.  On galago,
+the package of programs.neovim is the same derivation as the neovim of
+the workstation directory, so system-path keeps it, once instead of
+twice, and gains the neovim of tty, all 2109 of whose files under
+pathsToLink the package of programs.neovim provides at priority 4, so
+none of them reaches galago.  The copy that stays comes later in the
+list than the one that goes, after Thunderbird, the one package of the
+same priority that it passes, which shares no path with it.  The Macs
+install the same packages, and only the order of system-path changes.
 ---
  modules/darwin/editors.nix        | 5 ++++-
  modules/nixos/graphic/editors.nix | 2 ++

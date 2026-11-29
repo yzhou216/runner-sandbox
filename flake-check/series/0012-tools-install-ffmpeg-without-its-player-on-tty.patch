@@ -1,9 +1,24 @@
-From b7a1f001335bdf55feca20d8a35d13727d8b071e Mon Sep 17 00:00:00 2001
+From f90d9dd911a08170320c8ce5f63ec905b9ff10e4 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:55:38 -0800
 Subject: [PATCH 12/15] tools: install ffmpeg without its player on tty
 
-DRAFT
+ffmpeg includes ffplay, its player, which needs SDL 3, and with it GTK,
+libglvnd, and wayland.  Remove ffmpeg from the tools.nix of the
+workstation directory.  The tty directory installs ffmpeg-headless,
+which leaves out ffplay, in its place, with lib.lowPrio, and a new
+tools.nix of the graphic directory and the tools.nix of Darwin install
+ffmpeg.
+
+router installs ffmpeg-headless in place of ffmpeg.  On galago,
+system-path keeps ffmpeg, which moves with its module, and gains
+ffmpeg-headless at priority 10.  All 55 of its files under pathsToLink
+are files of ffmpeg too, at priority 5, so buildEnv, which builds
+system-path with ignoreCollisions, keeps those of ffmpeg whatever the
+order.  The packages that change places with ffmpeg share no path with
+it.  The Macs install the same packages, and only the order of
+system-path changes, again without a shared path between packages of
+equal priority that change places.
 ---
  modules/darwin/tools.nix          | 1 +
  modules/nixos/graphic/default.nix | 1 +

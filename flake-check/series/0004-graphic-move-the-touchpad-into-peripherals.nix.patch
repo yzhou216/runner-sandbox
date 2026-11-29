@@ -1,9 +1,15 @@
-From 8ebcfc15c13a89505df0b6dcd3c4435bfc1df61b Mon Sep 17 00:00:00 2001
+From e35b1f45351ed644f3858b52a4278ae9f5ec8fd2 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:01 -0800
 Subject: [PATCH 04/15] graphic: move the touchpad into peripherals.nix
 
-DRAFT
+services.libinput configures local input devices, such as touchpads,
+for a display server, which a machine without a screen does not run.
+Move it, with its label, from the peripherals.nix of the tty directory
+into that of the graphic directory.
+
+router loses the udev rules and hwdb entries of libinput.  galago
+enables it as before, and its system stays the same.
 ---
  modules/nixos/graphic/peripherals.nix |  3 +++
  modules/nixos/tty/peripherals.nix     | 19 +++++++------------

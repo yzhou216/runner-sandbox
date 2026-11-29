@@ -1,9 +1,21 @@
-From 9b1427d73899dd8f3a0d9afaceb2895424edb857 Mon Sep 17 00:00:00 2001
+From 0dd43c84ebf3045d57aeedcdaf108ad4f4fb1360 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:19 -0800
 Subject: [PATCH 07/15] graphic: move the backlight into peripherals.nix
 
-DRAFT
+acpilight provides xbacklight with udev rules that let the video group
+set the brightness of the backlight, and the video group also opens
+the GPU devices.  Both serve a machine with a screen.  Move
+hardware.acpilight from the peripherals.nix of the tty directory, and
+the video group from the user account in users.nix, into the
+peripherals.nix of the graphic directory, which adds the group to the
+account.  The peripherals.nix of the tty directory is then empty, so
+remove it and its import.
+
+router loses acpilight with its udev rules and hwdb entries, and the
+user is no longer a member of the video group there.  On galago the
+module system merges the group into the same account, and the system
+stays the same.
 ---
  modules/nixos/graphic/peripherals.nix | 8 +++++++-
  modules/nixos/tty/default.nix         | 1 -

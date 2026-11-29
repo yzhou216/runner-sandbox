@@ -1,9 +1,28 @@
-From eaa066d40c98d755910610dca05cb771c62f25fa Mon Sep 17 00:00:00 2001
+From b099fd6c9aa2b9485484b9b1ff8a0efbdbacbdf2 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:55:09 -0800
 Subject: [PATCH 10/15] tty: run the emacs daemon without a graphical toolkit
 
-DRAFT
+The Emacs daemon of router ran the default Emacs of nixpkgs, a build
+with the Lucid toolkit of X11, and the export of the Modus themes of
+t3code in tty/t3code/themes.nix, which runs the Emacs of the daemon,
+fails to build with that Emacs.  The tty.nix that the split into the
+tty and graphic directories removed had set emacs-git-nox, an Emacs
+without a graphical toolkit, for the daemon, though nothing imported
+it.
+
+The emacs-git-nox of emacs-overlay derives from the emacs-git of
+emacs-overlay, not from the one that the overlay in tty/editors.nix
+builds from master with the patch of refill mode.  Define emacs-git-nox
+in that overlay instead, from that emacs-git, with the overrides that
+emacs-overlay uses for its own: no NS, X, GTK 3, or WebP, and a name
+that ends in -nox.  Set it for the daemon with mkDefault, which the
+emacs-git of graphic/editors.nix takes precedence over on galago.
+This restores what the removed tty.nix intended.
+
+router's daemon, its emacseditor wrapper, and the theme export of
+t3code now use emacs-git-nox in place of Emacs 31.1.  galago keeps
+emacs-git, and its system stays the same.
 ---
  modules/nixos/tty/editors.nix | 23 ++++++++++++++++++++++-
  1 file changed, 22 insertions(+), 1 deletion(-)

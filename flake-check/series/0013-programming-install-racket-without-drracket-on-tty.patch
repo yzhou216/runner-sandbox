@@ -1,9 +1,28 @@
-From fd0ce9f23ea15f02b32543b08d727eb6eb8367b8 Mon Sep 17 00:00:00 2001
+From f50339d17429aae334a4142f9a6f4468ad973f59 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:55:53 -0800
 Subject: [PATCH 13/15] programming: install racket without drracket on tty
 
-DRAFT
+The full racket includes DrRacket and the graphical toolkit of Racket,
+and with them GTK 3, cairo, pango, and libglvnd.  Remove racket from
+the programming.nix of the workstation directory.  A new
+programming.nix of the tty directory installs racket-minimal, the core
+of Racket without them, with lib.lowPrio, and a new programming.nix of
+the graphic directory and one of Darwin install racket, each under the
+Lisp heading.
+
+router installs racket-minimal in place of racket.  On galago,
+system-path keeps racket, which moves with its module, and gains
+racket-minimal at priority 10.  The 14 files under pathsToLink that
+both provide, such as bin/racket and bin/raco, go to racket at priority
+5, since buildEnv builds system-path with ignoreCollisions and gives a
+shared file to the lower priority whatever the order.  The other 1354
+files of racket-minimal, compiled files under a directory of
+lib/racket/compiled named after its own store path, belong to no other
+package, so no file of racket gives way.  The packages that change
+places with racket share no path with it.  The Macs install the same
+packages, and only the order of system-path changes, again without a
+shared path between packages of equal priority that change places.
 ---
  modules/darwin/default.nix            | 1 +
  modules/darwin/programming.nix        | 7 +++++++

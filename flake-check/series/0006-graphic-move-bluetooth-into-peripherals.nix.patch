@@ -1,9 +1,17 @@
-From b8a47670fb054a160887f4fc9708b899c4f5e9ee Mon Sep 17 00:00:00 2001
+From bb3605a1822eaad5065b1aa4740c3d56b2bdb202 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:11 -0800
 Subject: [PATCH 06/15] graphic: move bluetooth into peripherals.nix
 
-DRAFT
+Bluetooth serves the headsets, mice, and keyboards of a machine with a
+screen, and the hardware report of router lists no Bluetooth
+controller.  Move hardware.bluetooth from the peripherals.nix of the
+tty directory into that of the graphic directory.
+
+router loses BlueZ with its bluetooth and obex units, its D-Bus
+services, its configuration in /etc/bluetooth, and its udev rules and
+hwdb entries.  galago enables Bluetooth as before, and its system stays
+the same.
 ---
  modules/nixos/graphic/peripherals.nix | 2 ++
  modules/nixos/tty/peripherals.nix     | 5 +----
