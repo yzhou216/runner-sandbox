@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Restores, on a branch that never saved a cache, the cache that
+# warm-cache.yml saved on the default branch
+name: Cache check
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: warm
+          key: cachecheck-ubuntu-latest-${{ github.sha }}
+          restore-keys: cachecheck-ubuntu-latest-
+      - env:
+          MATCHED: ${{ steps.cache.outputs.cache-matched-key }}
+        run: |
+          echo "matched: ${MATCHED:-none}"
+          test -n "$MATCHED"
+          cat warm/stamp
