@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs cinq's config watch test on Darwin outside the Nix build sandbox
+name: cinq r23 darwin watch
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  watch:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: build tests
+        run: nix develop -c cargo test --no-run 2>&1 | tail -5
+      - name: original test, default temporary directory, five times
+        if: always()
+        run: |
+          echo "TMPDIR=$TMPDIR"; uname -a; sw_vers
+          for i in 1 2 3 4 5; do
+            echo "== run $i"
+            nix develop -c cargo test keys_follow_a_directory_that_goes -- --nocapture 2>&1 | tail -15
+          done
+      - name: diagnostic, default, five times
+        if: always()
+        run: |
+          for i in 1 2 3 4 5; do
+            echo "== run $i"
+            nix develop -c cargo test diag_directory -- --nocapture 2>&1 | grep -E 'DIAG|test result'
+          done
+      - name: diagnostic, other directories, 30 s waits
+        if: always()
+        run: |
+          for d in "$HOME/difftmp" /private/tmp /tmp /var/folders; do
+            mkdir -p "$d"
+            for w in 10 30; do
+              echo "== dir $d wait $w"
+              DIAG_DIR=$d DIAG_WAIT=$w nix develop -c cargo test diag_directory -- --nocapture 2>&1 | grep -E 'DIAG|test result'
+            done
+          done
+      - name: original test again after the sweep, with the whole module
+        if: always()
+        run: nix develop -c cargo test front::config::watch 2>&1 | tail -30

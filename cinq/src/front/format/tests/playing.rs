@@ -7,7 +7,7 @@
 use super::*;
 use crate::{
     back::{SILENCE, parse_level},
-    front::view::format::decibels,
+    front::format::decibels,
 };
 
 #[test]
