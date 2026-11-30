@@ -32,7 +32,7 @@ use super::{
 };
 use crate::{
     back::{Command, Workspace, memo},
-    front::{App, app::Notices, keymap::Action, view::NO_MATCH},
+    front::{App, app::Notices, keymap::Action, texts::NO_MATCH},
 };
 use fixtures::{
     GO, add, added, before, clipping, covered, deleted, has_hint, held, hints, hints_fitted,
@@ -101,28 +101,28 @@ fn a_cut_names_the_keys_that_paste_and_undo_while_a_copy_names_only_the_paste_ke
 
 #[test]
 fn what_a_key_remarked_or_why_a_field_was_not_applied_shows_in_the_bar_before_anything_else() {
-    let told = |app: App| {
-        hinted(&app)
-            .into_iter()
-            .find_map(|(action, hint)| action.is_none().then_some(hint))
-    };
-    let remarked = App {
-        notices: Notices {
-            remark: Some("The clipboard is empty"),
-            ..Notices::default()
-        },
-        ..App::default()
-    };
-    assert_eq!(told(remarked).as_deref(), Some("The clipboard is empty"));
-    let unapplied = App {
-        notices: Notices {
-            unapplied: Some("Not applied: the name is empty".to_owned()),
-            ..Notices::default()
-        },
-        ..App::default()
+    let told = |notices| {
+        hinted(&App {
+            notices,
+            ..App::default()
+        })
+        .into_iter()
+        .find_map(|(action, hint)| action.is_none().then_some(hint))
     };
     assert_eq!(
-        told(unapplied).as_deref(),
+        told(Notices {
+            remark: Some("The clipboard is empty"),
+            ..Notices::default()
+        })
+        .as_deref(),
+        Some("The clipboard is empty")
+    );
+    assert_eq!(
+        told(Notices {
+            unapplied: Some("Not applied: the name is empty".to_owned()),
+            ..Notices::default()
+        })
+        .as_deref(),
         Some("Not applied: the name is empty")
     );
 }
