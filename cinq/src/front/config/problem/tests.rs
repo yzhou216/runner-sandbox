@@ -23,7 +23,6 @@ fn read(text: &str) -> Config {
     }
 }
 
-/// Returns what each problem says, along with the text that it lies in
 fn lying(config: &Config) -> Vec<(&str, Option<&str>)> {
     let text = config.text.as_deref().unwrap_or_default();
     config
