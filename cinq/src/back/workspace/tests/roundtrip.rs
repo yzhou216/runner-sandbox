@@ -6,7 +6,7 @@
 //! kind uses, reads back from its file as it was
 
 use super::*;
-use crate::back::{Channels, Device, Instrument, InstrumentId, Output, OutputId, Sends};
+use crate::back::{Channels, Device, Instrument, InstrumentId, Output, OutputId};
 
 fn instrument(id: u32, universe: u16, address: u16) -> Instrument {
     Instrument {
@@ -54,7 +54,7 @@ fn everything() -> Workspace {
             .file("movie.mp4")
             .start(1.5)
             .looping(true)
-            .sends(Sends::default())
+            .sends(Default::default())
             .build(),
         Cue::new(CueId(3), "3", Kind::Picture, "Slide")
             .file("slide.png")

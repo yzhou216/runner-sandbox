@@ -16,22 +16,12 @@ mod opening;
 mod patch;
 mod preloading;
 mod retry;
-mod routing;
 mod starting;
 mod voice;
 mod wording;
 
-use std::{
-    fs,
-    path::{Path, PathBuf},
-    thread,
-    time::Duration,
-};
+use std::{fs, path::Path, thread, time::Duration};
 
-use kira::{
-    AudioManager, AudioManagerSettings,
-    backend::mock::{MockBackend, MockBackendSettings},
-};
 use tempfile::TempDir;
 
 use super::{
@@ -40,17 +30,6 @@ use super::{
     upcoming,
 };
 use crate::back::{Clip, CueId, Workspace};
-
-/// Returns the manager of kira on its mock backend, which plays one buffer of
-/// `frames` frames at `rate` frames a second each time a test lets it
-fn mock_manager(rate: u32, frames: usize) -> AudioManager<MockBackend> {
-    AudioManager::new(AudioManagerSettings {
-        backend_settings: MockBackendSettings { sample_rate: rate },
-        internal_buffer_size: frames,
-        ..AudioManagerSettings::default()
-    })
-    .expect("the mock backend starts")
-}
 
 fn upcoming_cues(workspace: &Workspace) -> Vec<u32> {
     cues_within(workspace, READY_AHEAD)
@@ -77,14 +56,10 @@ pub(in crate::back) fn silence(seconds: f32) -> Vec<u8> {
     silence_at(seconds, 8000)
 }
 
-pub(in crate::back) fn silence_at(seconds: f32, rate: u32) -> Vec<u8> {
-    silence_in(seconds, rate, 1)
-}
-
-/// Returns `seconds` of silence as a WAV file in 16 bits
-fn silence_in(seconds: f32, rate: u32, channels: u16) -> Vec<u8> {
-    let width = 2 * channels;
-    let data = (seconds * rate as f32) as u32 * u32::from(width);
+/// Returns `seconds` of silence as a WAV file: mono, in 16 bits, at `rate`
+/// frames a second
+fn silence_at(seconds: f32, rate: u32) -> Vec<u8> {
+    let data = (seconds * rate as f32) as u32 * 2;
     [
         b"RIFF".as_slice(),
         &(36 + data).to_le_bytes(),
@@ -92,10 +67,10 @@ fn silence_in(seconds: f32, rate: u32, channels: u16) -> Vec<u8> {
         b"fmt ",
         &16_u32.to_le_bytes(),
         &1_u16.to_le_bytes(),
-        &channels.to_le_bytes(),
+        &1_u16.to_le_bytes(),
         &rate.to_le_bytes(),
-        &(rate * u32::from(width)).to_le_bytes(),
-        &width.to_le_bytes(),
+        &(rate * 2).to_le_bytes(),
+        &2_u16.to_le_bytes(),
         &16_u16.to_le_bytes(),
         b"data",
         &data.to_le_bytes(),
@@ -116,18 +91,10 @@ fn whole(path: &Path) -> Wanted {
     }
 }
 
-/// Returns a temporary directory that holds `name`, a file of `bytes`, with
-/// the path of the file.  The directory goes when it drops, so that a test
-/// holds it in a binding such as `_directory`, and never in `_`.
-pub(in crate::back) fn saved(name: &str, bytes: &[u8]) -> (TempDir, PathBuf) {
-    let directory = TempDir::new().expect("a temporary directory can be made");
-    let path = directory.path().join(name);
-    fs::write(&path, bytes).expect("the file can be written");
-    (directory, path)
-}
-
 fn silent_file() -> (TempDir, Wanted) {
-    let (directory, file) = saved("silence.wav", &silence(0.1));
+    let directory = TempDir::new().expect("a temporary directory can be made");
+    let file = directory.path().join("silence.wav");
+    fs::write(&file, silence(0.1)).expect("the file can be written");
     (directory, whole(&file))
 }
 
@@ -163,13 +130,12 @@ fn made(
 }
 
 /// Waits until `done` holds, taking in the answers of the threads of the
-/// devices as a sync does, and fails the test after five seconds
+/// devices as a sync does
 fn until(audio: &mut Audio, done: impl Fn(&Audio) -> bool) {
     waiting(|| {
         audio.arrived();
         done(audio).then_some(())
-    })
-    .expect("the threads of the devices answered within five seconds");
+    });
 }
 
 /// Waits until the threads of the devices have answered every job

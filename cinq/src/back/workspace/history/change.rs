@@ -95,7 +95,7 @@ pub struct Placed {
     pub cue: Cue,
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 pub struct Standby {
     pub list: usize,
     pub before: Option<CueId>,
@@ -106,14 +106,6 @@ impl Standby {
     pub(super) fn reversed(self) -> Self {
         Self {
             before: self.after,
-            after: self.before,
-            ..self
-        }
-    }
-
-    /// Returns the move that leaves standby where it was
-    fn unmoved(self) -> Self {
-        Self {
             after: self.before,
             ..self
         }
@@ -178,12 +170,18 @@ impl Change {
             Self::Added { cues, at, standby } if standby.list == list => Self::Added {
                 cues,
                 at,
-                standby: standby.unmoved(),
+                standby: Standby {
+                    after: standby.before,
+                    ..standby
+                },
             },
             Self::Pasted { cues, at, standby } if standby.list == list => Self::Pasted {
                 cues,
                 at,
-                standby: standby.unmoved(),
+                standby: Standby {
+                    after: standby.before,
+                    ..standby
+                },
             },
             change => change,
         }
