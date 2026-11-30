@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of where the problems with the configuration file point in its
-//! text
-
 use std::path::PathBuf;
 
 use miette::{GraphicalReportHandler, GraphicalTheme};
@@ -23,7 +20,6 @@ fn read(text: &str) -> Config {
     }
 }
 
-/// Returns what each problem says, along with the text that it lies in
 fn lying(config: &Config) -> Vec<(&str, Option<&str>)> {
     let text = config.text.as_deref().unwrap_or_default();
     config

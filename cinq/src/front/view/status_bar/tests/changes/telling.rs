@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of what the notice of a change tells and of when it shows
-
 use super::*;
 
 #[test]
