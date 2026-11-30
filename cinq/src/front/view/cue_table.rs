@@ -121,8 +121,25 @@ const STATE_LEAST: usize = 11;
 /// shorter one costing too little to build whole to be worth its limits
 const VIRTUAL_FROM: usize = 200;
 
+#[cfg(test)]
+thread_local! {
+    /// Fewest rows from which a test has the list build near the window only
+    static LIMIT: std::cell::Cell<usize> = const { std::cell::Cell::new(VIRTUAL_FROM) };
+}
+
+fn virtual_from() -> usize {
+    #[cfg(test)]
+    {
+        LIMIT.get()
+    }
+    #[cfg(not(test))]
+    {
+        VIRTUAL_FROM
+    }
+}
+
 pub(super) fn view(app: &App) -> Element<'_, Message> {
-    responsive(move |size| list(app, size.width - SCROLL_BAR, VIRTUAL_FROM)).into()
+    responsive(move |size| list(app, size.width - SCROLL_BAR, virtual_from())).into()
 }
 
 fn list<'a>(app: &'a App, room: f32, virtual_from: usize) -> Element<'a, Message> {
