@@ -18,10 +18,12 @@ fn flac(channels: u8) -> Vec<u8> {
 
 fn vorbis(channels: u8) -> Vec<u8> {
     let packet = [b"\x01vorbis".as_slice(), &[0; 4], &[channels], &[0; 18]].concat();
-    // Capture pattern, 22 bytes of page header, and one segment of the packet
+    // Capture pattern, 22 bytes of page header of which the type marks the
+    // first page of a stream, and one segment of the packet
     [
         b"OggS".as_slice(),
-        &[0; 22],
+        &[0, 2],
+        &[0; 20],
         &[
             1,
             u8::try_from(packet.len()).expect("the packet fits a segment"),
@@ -32,7 +34,7 @@ fn vorbis(channels: u8) -> Vec<u8> {
 }
 
 /// Returns the channels that the header of the file that holds `bytes` names
-fn named(bytes: &[u8]) -> Option<u16> {
+pub(super) fn named(bytes: &[u8]) -> Option<u16> {
     let (_directory, path) = saved("sound", bytes);
     channels::of(&path).expect("the file reads")
 }
