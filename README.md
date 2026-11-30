@@ -38,7 +38,21 @@ element being smaller than its stack.  The variants:
 
 ## Result
 
-Run [46388066825](https://github.com/yzhou216/runner-sandbox/actions/runs/46388066825),
+The dotfiles took the simplest form, now in `after.cfg`: no permissions
+file, and the whole host rather than port 3773.  `defaultsUrl` is the
+`data:` URL `data:,host%09persist-data-on-shutdown%091%09localhost%0A`,
+whose `host` entry LibreWolf expands to `http://localhost` and
+`https://localhost`, private windows included; the clearing on exit
+matches it by host, so every port is kept.  Run
+[46389939519](https://github.com/yzhou216/runner-sandbox/actions/runs/46389939519)
+checked it against a second service on port 3774: `before` cleared all
+three origins, and `after` kept the cookie and localStorage of
+`localhost:3773` and `localhost:3774`, exempted both from resistance
+except letterboxing, and cleared `127.0.0.1`.
+
+The earlier form, a permissions file next to the overrides for
+`origin persist-data-on-shutdown 1 http://localhost:3773` (`permissions`),
+passed with the other ways in run [46388066825](https://github.com/yzhou216/runner-sandbox/actions/runs/46388066825),
 every job passing:
 
 | Variant | localhost dark scheme | localhost time zone | localhost letterboxed | localhost sign-in after restart |
