@@ -15,6 +15,7 @@ mod watch;
 use std::{collections::HashMap, num::NonZero, panic, path::PathBuf, thread};
 
 use futures::channel::mpsc::UnboundedSender;
+use itertools::Itertools;
 use rayon::{
     ThreadPool, ThreadPoolBuilder,
     iter::{IndexedParallelIterator, IntoParallelIterator, ParallelIterator},
