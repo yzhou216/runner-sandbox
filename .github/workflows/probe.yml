@@ -2,85 +2,26 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Probes how cinq and kira treat sound files of four and six channels in
-# FLAC, Ogg Vorbis, MP4 with AAC, and WAV, with stereo files as controls.
-name: cinq r24 multichannel probe 2
+name: cinq r24 mov dump
 on: push
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 permissions:
   contents: read
-defaults:
-  run:
-    shell: bash
-    working-directory: cinq
 jobs:
-  probe:
+  dump:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v5
       - uses: cachix/install-nix-action@v31
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/cache/restore@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            cinq/target
-          key: cinq-r24-ubuntu-latest-${{ github.sha }}
-          restore-keys: cinq-r24-ubuntu-latest-
-      - name: files
+      - name: dump
+        shell: bash
         run: |
-          mkdir -p ../files
-          make() { # name layout channels codec options
-            local pan="pan=$2"
-            for ((i = 0; i < $3; i++)); do pan+="|c$i=c0"; done
-            nix shell nixpkgs#ffmpeg-full -c ffmpeg -loglevel error -y \
-              -f lavfi -i "sine=frequency=440:duration=0.3" -af "$pan" \
-              -c:a "$4" ${5:-} "../files/$1" || echo "FFMPEG FAILED $1"
-          }
-          make stereo.flac stereo 2 flac
-          make stereo.ogg stereo 2 libvorbis
-          make stereo.m4a stereo 2 aac
-          make four.flac 4.0 4 flac
-          make four.ogg 4.0 4 libvorbis
-          make four.m4a 4.0 4 aac
-          make six.flac 5.1 6 flac
-          make six.ogg 5.1 6 libvorbis
-          make six.m4a 5.1 6 aac
-          make six.wav 5.1 6 pcm_s16le
-          make six.mp4 5.1 6 aac
-          for n in 2 4 6; do
-            case $n in 2) l=stereo;; 4) l=4.0;; 6) l=5.1;; esac
-            make "oggflac$n.oga" $l $n flac "-f ogg"
-            make "oggflac$n.ogg" $l $n flac "-f ogg"
-            make "opus$n.opus" $l $n libopus "-f ogg"
-            make "pcm$n.mp4" $l $n pcm_s16le "-strict experimental -f mp4"
-            make "pcm$n.mov" $l $n pcm_s16le "-f mov"
-            make "pcm$n.m4a" $l $n pcm_s16le "-strict experimental -f mp4"
-            make "alac$n.m4a" $l $n alac "-f ipod"
+          for n in 4 6; do
+            case $n in 4) l=4.0;; 6) l=5.1;; esac
             pan="pan=$l"; for ((i = 0; i < n; i++)); do pan+="|c$i=c0"; done
-            nix shell nixpkgs#ffmpeg-full -c ffmpeg -loglevel error -y \
-              -f lavfi -i "color=c=black:s=64x64:d=0.3:r=10" \
-              -f lavfi -i "sine=frequency=440:duration=0.3" -af "$pan" \
-              -c:v libtheora -c:a libvorbis -map 0:v -map 1:a "../files/theora$n.ogv" || echo "FFMPEG FAILED theora$n.ogv"
-            cp "../files/theora$n.ogv" "../files/theora$n.ogg"
+            nix shell nixpkgs#ffmpeg-full -c ffmpeg -loglevel error -y -f lavfi -i "sine=frequency=440:duration=0.3" -af "$pan" -c:a pcm_s16le -f mov pcm$n.mov
+            ls -l pcm$n.mov
+            xxd -l 48 pcm$n.mov
+            echo "stsd at:"; grep -abo stsd pcm$n.mov
+            off=$(grep -abo stsd pcm$n.mov | head -1 | cut -d: -f1)
+            xxd -s $((off - 8)) -l 112 pcm$n.mov
+            echo "box sizes of top:"; xxd -s 0 -l 4 pcm$n.mov
           done
-          ls -l ../files
-          nix shell nixpkgs#ffmpeg-full -c bash -c 'for f in ../files/*; do echo "$f: $(ffprobe -v error -show_entries stream=codec_name,channels -of csv=p=0 "$f")"; done'
-      - name: build
-        run: nix develop -c cargo test --no-run
-      - name: probe
-        env:
-          FONTCONFIG_FILE: /dev/null
-        run: |
-          CINQ_MULTICHANNEL=$PWD/../files nix develop -c cargo test probe_files_of_many_channels -- --ignored --nocapture --test-threads=1 2>&1 | tee ../probe.log
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: probe
-          path: probe.log
-          if-no-files-found: ignore
