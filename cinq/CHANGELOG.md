@@ -103,6 +103,9 @@ Major changes and improvements in each release of cinq, newest first.
 - A `config.toml` that holds a problem more than 16000 bytes along a line, as a
   file of one very long line can, no longer makes drawing the problems panic.
   The problem now shows without a mark under the line.
+- A sound file whose header names a sample rate of zero, as a damaged WAV file
+  can, now reads `not a sound file that cinq can play`, where the decoder
+  panicked and the cue read `cannot be read`.
 
 ## v0.1.8
 

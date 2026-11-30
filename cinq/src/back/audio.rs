@@ -28,6 +28,7 @@ pub(super) mod tests;
 
 use std::{
     collections::HashMap,
+    convert,
     path::Path,
     time::{Duration, Instant},
 };
@@ -36,6 +37,7 @@ use itertools::Itertools;
 use kira::sound::{FromFileError, streaming::StreamingSoundData};
 
 use super::{CueId, OutputId, Workspace, failure::unreadable};
+use crate::survive;
 pub use devices::{device::devices, fault::Fault};
 use devices::{fault::RETRY, probes::Probes};
 use patch::Patch;
@@ -218,6 +220,14 @@ pub(super) fn probe(file: &Path) -> Result<Probed, String> {
     if channels.is_some_and(|count| count > 2) {
         return Err("holds more than two channels".to_owned());
     }
+    // The decoders divide by a rate that a header names, and overflow on sizes
+    // that it names, so that a damaged file panics them
+    survive::survived("sound reader", || streamed(file))
+        .map_err(|_| NOT_SOUND.to_owned())
+        .and_then(convert::identity)
+}
+
+fn streamed(file: &Path) -> Result<Probed, String> {
     let data = StreamingSoundData::from_file(file).map_err(reason)?;
     let duration = data.duration().as_secs_f64();
     Ok(Probed {
