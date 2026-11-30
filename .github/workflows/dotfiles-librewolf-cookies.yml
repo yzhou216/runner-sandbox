@@ -54,12 +54,13 @@ jobs:
           fi
           echo "HOME=$home" >> "$GITHUB_ENV"
           find "$home" -type f | tee out/files.txt
+      # geckodriver takes the program itself, not the wrapper script of nixpkgs
       - name: Sign in, restart and check
         env:
           VARIANT: ${{ matrix.variant }}
         run: |
           "$RUNNER_TEMP/python/bin/python3" -I librewolf-cookies/test.py \
-            "$VARIANT" "$RUNNER_TEMP/librewolf/bin/librewolf" \
+            "$VARIANT" "$RUNNER_TEMP/librewolf/lib/librewolf/librewolf" \
             "$RUNNER_TEMP/geckodriver/bin/geckodriver" \
             "$HOME/.config/librewolf/librewolf/test.profile" out \
             2>&1 | tee out/test.log
