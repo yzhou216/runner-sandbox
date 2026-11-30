@@ -202,25 +202,33 @@ fn rows_of_the_list_take_more_than_one_line_in_the_test() {
     assert!(tall > 20, "only {tall} rows are taller than two lines");
 }
 
+
 #[test]
 fn zz_diagnose() {
-    use crate::front::view::{char_width, line_height};
-    eprintln!("DIAG char_width {} line_height {}", char_width(), line_height());
-    for &room in &ROOMS {
+    for count in [220_u32, 400] {
         for groups in [true, false] {
-            let app = App {
-                workspace: fresh(cues(220, groups)),
-                ..App::default()
-            };
-            let layout = Rc::new(Layout::of(&app.workspace, app.current()));
-            let columns = fitting(&app, &layout, room);
-            let counting = columns.iter().all(|&(column, _)| column != Column::Target);
-            let h = heights(&app, &layout, &columns, room, counting);
-            eprintln!(
-                "DIAG room {} groups {} columns {:?} heights {:?} total {:?}", room, groups, columns.iter().map(|&(_, w)| w).collect::<Vec<_>>(),
-                h.as_ref().map(|h| h.count()),
-                h.as_ref().map(|h| h.total())
-            );
+            for &room in &ROOMS {
+                if let Some((worked, laid, [total, height])) = compared(cues(count, groups), room) {
+                    let (mut abs, mut rel, mut at) = (0.0_f32, 0.0_f32, 0.0_f32);
+                    for (a, b) in worked.iter().zip(&laid) {
+                        for k in 0..2 {
+                            let d = (a[k] - b[k]).abs();
+                            abs = abs.max(d);
+                            let r = d / a[0].abs().max(b[0].abs()).max(1.0);
+                            if r > rel {
+                                rel = r;
+                                at = a[0];
+                            }
+                        }
+                    }
+                    eprintln!(
+                        "DIAG count {} groups {} room {} rows {} maxabs {} maxrel {} at {} total {} {}",
+                        count, groups, room, worked.len(), abs, rel, at, total, height
+                    );
+                } else {
+                    eprintln!("DIAG count {} groups {} room {} none", count, groups, room);
+                }
+            }
         }
     }
     panic!("diagnosed");
