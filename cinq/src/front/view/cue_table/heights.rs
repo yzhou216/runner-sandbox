@@ -49,6 +49,9 @@ use crate::{
 /// Entries that the memory of measured texts keeps before it starts over
 const KEPT: usize = 8192;
 
+/// How the cells of the list wrap a text that has a word too wide for them
+const BROKEN: Wrapping = Wrapping::WordOrGlyph;
+
 /// Where the rows of the cue list lie from the top of the table
 pub(super) struct Heights {
     /// Height of each row
@@ -154,15 +157,16 @@ pub(super) fn heights(
     // Room that the table leaves the name, as it divides what the others leave
     let name =
         (room - fixed) - CELL_SPACE * columns.len().saturating_sub(1) as f32 - 2.0 * CELL_PADDING;
-    // Columns of fixed width that hold plain text, with the room that each leaves its text, which
-    // the Number column shares with the radio beside the number
-    let texted: Vec<(Column, f32)> = columns
+    // Columns of fixed width that hold plain text, with the room that each leaves its text and how
+    // it wraps there: the Number column shares its room with the radio beside the number, which
+    // wraps by word only
+    let texted: Vec<(Column, f32, Wrapping)> = columns
         .iter()
         .filter(|&&(column, _)| column != Column::State)
         .filter_map(|&(column, width)| {
             width.map(|width| match column {
-                Column::Number => (column, width - RADIO),
-                _ => (column, width),
+                Column::Number => (column, width - RADIO, Wrapping::Word),
+                _ => (column, width, BROKEN),
             })
         })
         .collect();
@@ -184,15 +188,15 @@ pub(super) fn heights(
             // A name that leaves a column of the font or less could not be told from a wrap gone wrong
             (room >= char_width()).then(|| {
                 let bold = cue.kind == Kind::Group;
-                let named = lines(&name_text(app, layout, cue, counting), room, bold);
-                let plain = texted.iter().map(|&(column, width)| {
+                let named = lines(&name_text(app, layout, cue, counting), room, bold, BROKEN);
+                let plain = texted.iter().map(|&(column, width, wrapping)| {
                     let text = column.text(&app.workspace, &layout.groups, layout.patched(), cue);
-                    height(lines(&text, width, false))
+                    height(lines(&text, width, false, wrapping))
                 });
                 let stated = state.map(|width| {
                     let shown = state_lines(app, layout, cue, &failing);
                     shown.iter().fold(0.0, |total, (text, _)| {
-                        total + stacked(lines(text, width, false))
+                        total + stacked(lines(text, width, false, BROKEN))
                     }) + 2.0 * ROW_PADDING
                 });
                 [height(1), height(named)]
@@ -220,11 +224,11 @@ fn named(layout: &Layout, cue: &Cue) -> f32 {
 
 /// Width of the mark of a group, as a text draws it
 static MARK: LazyLock<f32> =
-    LazyLock::new(|| paragraph("- ", f32::INFINITY, Weight::Normal).min_width());
+    LazyLock::new(|| paragraph("- ", f32::INFINITY, Weight::Normal, BROKEN).min_width());
 
 /// Returns the lines that `text` takes in `width` pixels, where each line
 /// that the text breaks at begins another
-fn lines(text: &str, width: f32, bold: bool) -> usize {
+fn lines(text: &str, width: f32, bold: bool, wrapping: Wrapping) -> usize {
     let weight = if bold { Weight::Bold } else { Weight::Normal };
     text.split('\n')
         .map(|part| {
@@ -235,7 +239,7 @@ fn lines(text: &str, width: f32, bold: bool) -> usize {
             if fits {
                 1
             } else {
-                measured(part, width, weight)
+                measured(part, width, weight, wrapping)
             }
         })
         .sum()
@@ -243,24 +247,29 @@ fn lines(text: &str, width: f32, bold: bool) -> usize {
 
 /// Returns the lines that the text engine breaks `text` into in `width`
 /// pixels, as a text of the list is drawn, which it remembers
-fn measured(text: &str, width: f32, weight: Weight) -> usize {
+fn measured(text: &str, width: f32, weight: Weight, wrapping: Wrapping) -> usize {
     thread_local! {
-        static KNOWN: RefCell<HashMap<(String, u32, bool), usize>> = RefCell::default();
+        static KNOWN: RefCell<HashMap<(String, u32, bool, Wrapping), usize>> = RefCell::default();
     }
-    let key = (text.to_owned(), width.to_bits(), weight == Weight::Bold);
+    let key = (
+        text.to_owned(),
+        width.to_bits(),
+        weight == Weight::Bold,
+        wrapping,
+    );
     KNOWN.with_borrow_mut(|known| {
         if known.len() >= KEPT {
             known.clear();
         }
         *known.entry(key).or_insert_with(|| {
-            let height = paragraph(text, width, weight).min_bounds().height;
+            let height = paragraph(text, width, weight, wrapping).min_bounds().height;
             ((height / line_height()).round() as usize).max(1)
         })
     })
 }
 
 /// Returns `text` as a cell of the list sets it in `width` pixels
-fn paragraph(text: &str, width: f32, weight: Weight) -> Paragraph {
+fn paragraph(text: &str, width: f32, weight: Weight, wrapping: Wrapping) -> Paragraph {
     Paragraph::with_text(core_text::Text {
         content: text,
         bounds: Size::new(width, f32::INFINITY),
@@ -270,7 +279,7 @@ fn paragraph(text: &str, width: f32, weight: Weight) -> Paragraph {
         align_x: core_text::Alignment::Default,
         align_y: alignment::Vertical::Top,
         shaping: Shaping::Auto,
-        wrapping: Wrapping::WordOrGlyph,
+        wrapping,
     })
 }
 
