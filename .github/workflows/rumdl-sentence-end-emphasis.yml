@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Check a rumdl patch that ends sentences inside emphasis: its formatting,
+# lints, and test suite, then its output on samples and on cinq's Markdown.
+name: rumdl sentence end emphasis
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  RUMDL_SHA: b435e8c60914a7bc16c8d58a919e543af5de42ba
+  CARGO_TERM_COLOR: never
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: yzhou216/rumdl
+          ref: ${{ env.RUMDL_SHA }}
+          path: rumdl
+          persist-credentials: false
+      - name: Install the pinned toolchain
+        working-directory: rumdl
+        run: rustup toolchain install
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rumdl
+      - name: Format
+        working-directory: rumdl
+        run: cargo fmt --check
+      - name: Lint
+        working-directory: rumdl
+        run: cargo clippy --workspace --lib --bins --tests -- -D warnings -D clippy::uninlined_format_args 2>&1 | tee ../clippy.log
+      - name: Test
+        working-directory: rumdl
+        run: cargo nextest run --profile ci --no-fail-fast 2>&1 | tee ../nextest.log
+      - name: Samples and cinq
+        if: always()
+        run: bash -x samples/run.sh rumdl/target/debug/rumdl out 2>&1 | tee samples.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs
+          path: |
+            *.log
+            out
