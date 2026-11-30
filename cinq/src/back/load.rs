@@ -9,7 +9,7 @@
 //! interface runs it off its own thread.
 
 #[cfg(test)]
-mod tests;
+pub(super) mod tests;
 mod watch;
 
 use std::{collections::HashMap, panic, path::PathBuf};

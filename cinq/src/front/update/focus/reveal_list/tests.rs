@@ -4,6 +4,8 @@
 
 //! Tests of scrolling the sidebar back to its current list
 
+use iced::advanced::widget::{Id, Operation};
+
 use super::{
     super::scrolled::{at, scrolled_to, visit},
     *,
