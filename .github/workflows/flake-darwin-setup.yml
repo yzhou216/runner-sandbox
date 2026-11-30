@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Probes what scripts/darwin_setup.sh of the flake relies on under
+# `set -euo pipefail` on a Darwin runner; see darwin-setup/probe.sh.
+name: flake darwin setup
+on:
+  push:
+    paths:
+      - darwin-setup/**
+      - .github/workflows/flake-darwin-setup.yml
+defaults:
+  run:
+    shell: bash
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Probe
+        run: darwin-setup/probe.sh 2>&1 | tee probe.log
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: probe-${{ matrix.runner }}
+          path: probe.log
