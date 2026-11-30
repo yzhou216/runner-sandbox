@@ -38,7 +38,6 @@ fn keys_that_move_the_selection_scroll_the_open_help_page() {
         .for_each(|key| assert_eq!(typed(key, true), (Some(CueId(2)), true), "{key}"));
     assert_eq!(typed("g g", true), (Some(CueId(2)), true));
     assert_eq!(typed("j", false).0, Some(CueId(3)));
-    // Other keys that act on the cues do nothing over the page
     assert_eq!(typed("o", true), (Some(CueId(2)), false));
 }
 
@@ -91,7 +90,6 @@ fn the_key_of_standby_opens_the_tutorial_once_from_the_help_page_and_leaves_it_o
     // With the page shut the key moves standby and opens nothing
     let (_, task) = page(false).typed(enter, false);
     assert_eq!(task.units(), 0);
-    // Held key opens it once
     let (_, repeat) = page(true).typed(enter, true);
     assert_eq!(repeat.units(), 0);
 }
