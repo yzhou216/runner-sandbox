@@ -132,7 +132,7 @@ for h in galago router; do
   tree=$(head -n 1 "$out/$h-modules-tree.paths" 2>/dev/null || true)
   initrd=$(head -n 1 "$out/$h-initrd.paths" 2>/dev/null || true)
   if [ -n "$mod" ]; then
-    ko=$(find "$mod" -name 'bcachefs.ko*' | head -n 1)
+    ko=$(find "$mod" \( -name bcachefs.ko -o -name 'bcachefs.ko.[gx]z' -o -name bcachefs.ko.zst \) | head -n 1)
     if [ -n "$ko" ]; then
       vm=$(nix shell --quiet nixpkgs#kmod -c modinfo -F vermagic "$ko" 2>&1 || true)
       echo "- $h: \`${ko#"$mod"/}\`, vermagic \`$vm\`" >>"$r"
@@ -165,7 +165,9 @@ for h in galago router; do
   if [ -n "$initrd" ]; then
     f=$initrd/initrd
     [ -f "$f" ] || f=$initrd
-    if nix shell --quiet nixpkgs#libarchive -c bsdtar -tf "$f" >"$out/$h-initrd.list" 2>"$out/$h-initrd.list.err"; then
+    # The main archive, after any uncompressed early ones
+    python3 -I "$here/initrd-main.py" "$f" "$work/$h-initrd-main" 2>"$out/$h-initrd.list.err" || true
+    if nix shell --quiet nixpkgs#libarchive -c bsdtar -tf "$work/$h-initrd-main" >"$out/$h-initrd.list" 2>>"$out/$h-initrd.list.err"; then
       if grep -q 'bcachefs\.ko' "$out/$h-initrd.list"; then
         echo "- $h: initrd holds \`$(grep 'bcachefs\.ko' "$out/$h-initrd.list" | head -n 1)\`" >>"$r"
       else

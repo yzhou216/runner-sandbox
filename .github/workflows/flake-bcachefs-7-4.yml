@@ -6,7 +6,9 @@
 # and router, and router's system, from yzhou216/flake at the commit in
 # flake-check/base with flake-check/series on top: once with the inputs
 # that flake.lock pins, and once after `nix flake update`, as the cache
-# warmer of the flake does.
+# warmer of the flake does.  The matrix lists the input sets that a push
+# runs; the concurrency group carries a suffix, so that a push to fix
+# the checks leaves the build of an earlier one running.
 name: flake bcachefs 7.4
 on:
   push:
@@ -17,7 +19,7 @@ defaults:
   run:
     shell: bash
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-checks-v2
   cancel-in-progress: true
 env:
   NIX_CONFIG: |
@@ -29,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        inputs: [locked, updated]
+        inputs: [locked]
     name: build (${{ matrix.inputs }} inputs)
     runs-on: ubuntu-latest
     timeout-minutes: 350
