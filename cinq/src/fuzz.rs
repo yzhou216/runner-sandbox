@@ -296,7 +296,8 @@ fn step(rng: &mut Rng, data: &mut Vec<u8>, seeds: &[Vec<u8>], text: bool) {
                     data.drain(from..to);
                 } else {
                     let line = data[from..to].to_vec();
-                    let times = 1 + rng.below(if rng.chance(4) { 200 } else { 3 });
+                    let most = if rng.chance(4) { 200 } else { 3 };
+                    let times = 1 + rng.below(most);
                     data.splice(from..from, line.repeat(times));
                 }
             }
