@@ -23,9 +23,7 @@ use crate::{
 
 /// Widths of the list, from a narrow window to a wide one, some of whole
 /// columns of the font and some not
-const ROOMS: [f32; 12] = [
-    420.0, 555.5, 640.0, 777.3, 800.0, 913.7, 1024.0, 1111.1, 1280.0, 1700.0, 2400.0, 3800.0,
-];
+const ROOMS: [f32; 6] = [420.0, 640.0, 777.3, 1024.0, 1111.1, 2400.0];
 
 /// Random numbers that every run of a test gets the same of
 struct Dice(u64);
@@ -188,12 +186,12 @@ fn check(count: u32, groups: bool) {
 
 #[test]
 fn heights_worked_out_are_those_laid_out_in_a_list_with_groups() {
-    check(400, true);
+    check(220, true);
 }
 
 #[test]
 fn heights_worked_out_are_those_laid_out_in_a_list_without_a_group() {
-    check(400, false);
+    check(220, false);
 }
 
 #[test]

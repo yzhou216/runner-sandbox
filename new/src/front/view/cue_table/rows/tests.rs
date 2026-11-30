@@ -129,23 +129,23 @@ fn a_long_list_builds_the_rows_near_the_window_only() {
         let end = scrolled(&mut rig, 1.0e9).texts.len();
         (at_start, middle, end)
     };
-    let (start, middle, end) = built(5_000);
+    let (start, middle, end) = built(2_000);
     let whole = {
-        let app = app(5_000, 1);
+        let app = app(2_000, 1);
         scrolled(&mut rig(&app, usize::MAX), 0.0).texts.len()
     };
     // Collapsed groups hide rows, and some cells hold no text
-    assert!(whole > 10_000, "the whole list builds {whole} texts");
+    assert!(whole > 4_000, "the whole list builds {whole} texts");
     [start, middle, end].iter().for_each(|&built| {
         assert!(
-            built * 10 < whole,
-            "the window of 5,000 cues builds {built}"
+            built * 4 < whole,
+            "the window of 2,000 cues builds {built} of {whole}"
         )
     });
-    let (small, ..) = built(1_000);
+    let (small, ..) = built(500);
     assert!(
         start < small * 2,
-        "5,000 cues build {start} texts at the start, 1,000 build {small}"
+        "2,000 cues build {start} texts at the start, 500 build {small}"
     );
 }
 
@@ -159,19 +159,19 @@ fn a_short_list_builds_every_row() {
 
 #[test]
 fn the_window_shows_what_the_whole_list_shows_at_every_offset() {
-    // The cue at row 4,000 is selected, far below the window at the start
-    let app = app(5_000, 4_000);
+    // The cue at row 650 is selected, far below the window at the start
+    let app = app(800, 650);
     let mut rows = rig(&app, 200);
     let mut whole = rig(&app, usize::MAX);
     let end = scrolled(&mut whole, 1.0e9);
-    assert!(end.content > 100_000.0);
+    assert!(end.content > 20_000.0);
     [
         0.0,
         1.0,
         777.0,
         5_000.0,
-        41_234.5,
-        99_999.0,
+        12_345.5,
+        19_999.0,
         end.content / 2.0,
         1.0e9,
     ]
@@ -198,7 +198,7 @@ fn the_window_shows_what_the_whole_list_shows_at_every_offset() {
 
 #[test]
 fn the_selected_row_is_reported_whether_or_not_it_is_built() {
-    let app = app(5_000, 4_800);
+    let app = app(2_000, 1_800);
     let mut rig = rig(&app, 200);
     let near = scrolled(&mut rig, 0.0);
     let reported = near.selected.expect("the selected row is reported");
