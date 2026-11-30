@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the groups that the preview of a search expands, which close
-//! again when the match moves elsewhere or the search is cancelled
-
 use super::{
     collapsed::{closed, collapsed, folded, selected},
     search::{opening, searched, typed},
@@ -12,8 +9,6 @@ use super::{
 };
 use crate::front::message::Fold;
 
-/// Returns the show of `collapsed` with both groups closed, and the search
-/// line open from the cue `from`
 fn closing(from: u32, backward: bool) -> App {
     opening(folded(collapsed(from), Fold::CloseAll), backward)
 }
