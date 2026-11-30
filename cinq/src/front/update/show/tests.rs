@@ -8,6 +8,7 @@
 mod collapsing;
 mod keeper;
 mod opening;
+mod restoring;
 mod saving;
 
 use std::{fs, sync::mpsc};
