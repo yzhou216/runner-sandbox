@@ -82,8 +82,7 @@ pub(in crate::front::view::cue_table) fn state(
             Problem::LoadFailed(_)
             | Problem::EmptyClip
             | Problem::PastFile
-            | Problem::EmptyLoop
-            | Problem::ShortLoop => "BROKEN",
+            | Problem::EmptyLoop => "BROKEN",
         };
         (words.to_owned(), theme::danger(selected))
     };
