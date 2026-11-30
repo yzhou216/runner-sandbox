@@ -42,8 +42,15 @@ fn run(db: &str, text: &str, width: Option<f32>, wrap: Wrap) {
     let faces = fs.db().faces().count();
     println!("db={db} faces={faces} text={text:?} width={width:?} wrap={wrap:?} glyphs={}", glyphs.len());
     glyphs.iter().for_each(|(lw, x, w, id)| {
+        let upem = fs.get_font(*id, fontdb::Weight::NORMAL).map(|f| f.as_swash().metrics(&[]).units_per_em);
         let name = fs.db().face(*id).map(|f| f.post_script_name.clone()).unwrap_or_default();
-        println!("  line_w={lw} x={x} w={w} font={name}");
+        println!("  line_w={lw} x={x} w={w} font={name} units_per_em={upem:?}");
+    });
+    buffer.layout_runs().for_each(|r| {
+        r.glyphs.iter().for_each(|g| {
+            let p = g.physical((0.0, 0.0), 1.0);
+            println!("  physical x={} y={} (debug_assertions={})", p.x, p.y, cfg!(debug_assertions));
+        })
     });
     buffer.draw(&mut fs, &mut swash, Color::rgb(0, 0, 0), |_, _, _, _, _| {});
     println!("  draw ok");
