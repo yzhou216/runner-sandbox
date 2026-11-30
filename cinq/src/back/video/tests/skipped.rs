@@ -127,11 +127,7 @@ fn video_in_a_profile_that_does_not_play_is_refused_with_the_ones_that_do() {
     // Profile_idc of the avcC box, which follows its tag and version
     let bytes = bytes();
     let at = position_of(&bytes, b"avcC") + 5;
-    let high_10 = bytes
-        .into_iter()
-        .enumerate()
-        .map(|(index, byte)| if index == at { 110 } else { byte })
-        .collect();
+    let high_10 = [&bytes[..at], &[110], &bytes[at + 1..]].concat();
     assert_eq!(
         probed(high_10),
         Err("holds H.264 video of a profile other than Baseline, Main, or High".to_owned())
