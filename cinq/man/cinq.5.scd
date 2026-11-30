@@ -296,8 +296,9 @@ _tutorial.pdf_
 	start at the instant of GO always are, even at 0.
 	As time passes the sounds of a long chain follow, so that a chain of any
 	length keeps ahead of its sounds.
-	A sound that is not ready when it starts opens as it starts, and a slow
-	disk can make it late.
+	A sound that is not ready when GO fires it opens on a thread of its own,
+	and starts as soon as it is open, a tick after GO on a quick disk and
+	later on a slow one, while GO and the keys wait for nothing.
 	Each sound made ready holds its file open and a decoder thread that wakes
 	about every millisecond, so a small system may do better with fewer
 	seconds.
@@ -1620,6 +1621,13 @@ terminal that cannot switch screens, such as one whose *TERM* is _dumb_.
 
 The help page shows the keys as they ended up, and leaves out the actions that
 the keymap in use binds to no key.
+
+When a part of *cinq* meets an internal error on one item of its work, as the
+light output does on one round of sending, it goes on with the next item and
+writes the error to standard error.
+The sidebar then lists a warning of the form *Light output: internal error*,
+and the status bar counts it, until that part next finishes an item without an
+error.
 
 # EXAMPLES
 

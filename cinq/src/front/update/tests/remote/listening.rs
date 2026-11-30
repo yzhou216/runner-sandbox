@@ -6,14 +6,12 @@
 
 use super::*;
 
-/// Returns the configuration that listens for OSC at `address`
 fn listening(address: &str) -> Config {
     let mut config = Config::default();
     config.osc_listen = Some(address.parse().unwrap());
     config
 }
 
-/// Returns the state that listens for OSC at `address`
 fn listening_at(address: &str) -> App {
     App {
         config: listening(address),
@@ -21,7 +19,6 @@ fn listening_at(address: &str) -> App {
     }
 }
 
-/// Returns the message that tells that the configuration listens at `address`
 fn reconfigured(address: &str) -> Message {
     Message::Reconfigured(Box::new(listening(address)))
 }
