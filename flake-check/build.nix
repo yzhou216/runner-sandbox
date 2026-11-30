@@ -559,11 +559,15 @@ in
 
           virtualisation = {
             memorySize = 2048;
-            # A GPU that wlroots can use, as the sway test of nixpkgs does
-            qemu.options = [
-              "-vga none"
-              "-device virtio-gpu-pci"
-            ];
+            qemu = {
+              # The PS/2 keyboard, as galago's own, gets every key
+              virtioKeyboard = false;
+              # A GPU that wlroots can use, as the sway test of nixpkgs does
+              options = [
+                "-vga none"
+                "-device virtio-gpu-pci"
+              ];
+            };
           };
 
           programs.kwm = {
