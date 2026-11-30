@@ -96,8 +96,6 @@ pub fn guard() {
     // Only a handler set before makes this fail, and none is
     let _ = ctrlc::set_handler(|| {
         restore();
-        // Process::exit runs no destructors, and the problems left are queued
-        held::drain();
         process::exit(130);
     });
 }
@@ -198,7 +196,7 @@ fn restored(shown: &mut Option<Config>) {
     if let Some(config) = shown.take() {
         let _ = held::terminal().and_then(|mut terminal| terminal.write_all(LEAVE.as_bytes()));
         held::release();
-        held::write(written(&config).as_bytes());
+        let _ = io::stderr().write_all(written(&config).as_bytes());
     }
 }
 
