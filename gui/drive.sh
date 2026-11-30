@@ -30,7 +30,7 @@ mkdir -m 700 "$XDG_RUNTIME_DIR"
 } > "$FONTCONFIG_FILE"
 cat > "$work/sway.config" <<'CONF'
 output HEADLESS-1 resolution 1280x800
-for_window [app_id="cinq"] floating enable, resize set 1000 700, move position center
+for_window [app_id="cinq"] floating enable, resize set 1200 780, move position center
 CONF
 printf 'pcm.!default { type null }\nctl.!default { type null }\n' > "$HOME/.asoundrc"
 cp "$show" "$work/show.cinq.toml"
@@ -136,7 +136,7 @@ key name-enter -k Return
 size narrower 520 700
 key j-narrow j
 key pagedown-narrow -k Next
-size wider 1200 760
+size wider 1270 790
 key k-wide k
 key pagedown-wide -k Next
 wheel wheel-up-wide -10
