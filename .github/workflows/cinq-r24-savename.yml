@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-name: cinq r23 save panel
+name: cinq r24 save name
 on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-26, macos-15]
-        build: [old, new]
+        build: [new]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     steps:

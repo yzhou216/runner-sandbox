@@ -90,6 +90,10 @@ Major changes and improvements in each release of cinq, newest first.
   it did.
 - On Darwin, removing the directory of `config.toml` now brings back the
   defaults.  Before, cinq never saw the removal and kept the keys of the file.
+- Save As saves `NAME.cinq.toml` whether the typed name is `NAME`,
+  `NAME.toml`, or `NAME.cinq.toml`.  Before, the save panel of Darwin added
+  another `.toml` to a typed `.toml` or `.cinq.toml`, and cinq saved
+  `NAME.cinq.toml.toml`.
 
 ## v0.1.8
 
