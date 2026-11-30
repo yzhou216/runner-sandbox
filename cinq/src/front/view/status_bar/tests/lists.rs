@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hints while a drop-down list or a checkbox has the keyboard
-
 use super::{added, clipped, clipping, deleted, held, keyed, opened_with, texts};
 use crate::{
     back::Command,

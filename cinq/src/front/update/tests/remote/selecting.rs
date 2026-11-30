@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the playhead command and of a cue number that no cue has
-
 use super::*;
 
 #[test]
