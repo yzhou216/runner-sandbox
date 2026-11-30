@@ -26,7 +26,7 @@ use iced::{
     keyboard::{self, Key, Location, Modifiers, key::Physical},
 };
 
-use crate::front::{Message, fixtures::Field, layout::FONT};
+use crate::front::{Message, fixtures::Field, view::FONT};
 
 /// Events that a [`Probe`] has seen, shared with the test
 pub(super) type Seen = Rc<RefCell<Vec<Event>>>;
