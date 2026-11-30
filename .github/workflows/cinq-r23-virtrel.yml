@@ -30,7 +30,7 @@ jobs:
       - name: release tests
         env:
           FONTCONFIG_FILE: /dev/null
-        run: nix develop -c cargo test --release -- --nocapture heights_worked_out a_long_list_builds 2>&1 | tee ../release.log
+        run: nix develop -c cargo test --release -- --nocapture heights_worked_out a_long_list_builds zz_diagnose 2>&1 | tee ../release.log
       - if: always()
         uses: actions/upload-artifact@v4
         with:

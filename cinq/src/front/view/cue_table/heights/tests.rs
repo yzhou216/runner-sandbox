@@ -201,3 +201,27 @@ fn rows_of_the_list_take_more_than_one_line_in_the_test() {
     let tall = worked.iter().filter(|[_, height]| *height > 40.0).count();
     assert!(tall > 20, "only {tall} rows are taller than two lines");
 }
+
+#[test]
+fn zz_diagnose() {
+    use crate::front::view::{char_width, line_height};
+    eprintln!("DIAG char_width {} line_height {}", char_width(), line_height());
+    for &room in &ROOMS {
+        for groups in [true, false] {
+            let app = App {
+                workspace: fresh(cues(220, groups)),
+                ..App::default()
+            };
+            let layout = Rc::new(Layout::of(&app.workspace, app.current()));
+            let columns = fitting(&app, &layout, room);
+            let counting = columns.iter().all(|&(column, _)| column != Column::Target);
+            let h = heights(&app, &layout, &columns, room, counting);
+            eprintln!(
+                "DIAG room {room} groups {groups} columns {columns:?} heights {:?} total {:?}",
+                h.as_ref().map(|h| h.count()),
+                h.as_ref().map(|h| h.total())
+            );
+        }
+    }
+    panic!("diagnosed");
+}

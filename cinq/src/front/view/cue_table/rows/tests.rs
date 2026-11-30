@@ -135,6 +135,7 @@ fn a_long_list_builds_the_rows_near_the_window_only() {
         scrolled(&mut rig(&app, usize::MAX), 0.0).texts.len()
     };
     // Collapsed groups hide rows, and some cells hold no text
+    eprintln!("DIAG whole {whole}");
     assert!(whole > 4_000, "the whole list builds {whole} texts");
     [start, middle, end].iter().for_each(|&built| {
         assert!(
