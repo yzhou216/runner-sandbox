@@ -14,9 +14,10 @@
 //! table.  The table draws the lines between rows from another sum, which
 //! it cannot continue from the same bit as the tops, so that a table under a
 //! spacer draws none, spacing its rows by padding in their place, and the
-//! widget draws the lines from the sums that the [`Heights`] keep.  Where
-//! a row lies is a matter of the scroll offset, which a widget
-//! sees only as the part of itself that is in view when it handles an event,
+//! widget draws the lines from the sums that the [`Heights`] keep, and lays the
+//! table out as tall as the whole one.  Where a row lies is a matter of the
+//! scroll offset, which a widget sees only as the part of itself that is in
+//! view when it handles an event,
 //! so the widget keeps the rows that it built in its state, and asks for
 //! the layout again as soon as a row in view lies outside them, which iced
 //! does before it draws the next frame.  It draws the mark of the selected
@@ -154,6 +155,9 @@ impl Widget<Message, Theme, Renderer> for Rows<'_> {
             .as_widget_mut()
             .layout(&mut tree.children[0], renderer, limits);
         let size = Size::new(table.size().width, self.heights.total());
+        // The table is as tall as the whole one, so that the lines between its columns end where
+        // those of the whole table do, and not at the padding below its last row
+        let table = layout::Node::with_children(size, table.children().to_vec());
         layout::Node::with_children(size, vec![table])
     }
 

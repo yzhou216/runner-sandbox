@@ -225,6 +225,8 @@ fn check(count: u32, groups: bool) {
     );
 }
 
+mod starts;
+
 #[test]
 fn heights_worked_out_are_those_laid_out_in_a_list_with_groups() {
     check(220, true);
