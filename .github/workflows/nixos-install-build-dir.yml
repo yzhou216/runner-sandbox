@@ -23,7 +23,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        impl: [lix, nix]
+        # A commit message with [disko-only] runs only the disko part
+        # on Lix
+        impl: ${{ fromJSON(contains(github.event.head_commit.message, '[disko-only]') && '["lix"]' || '["lix", "nix"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -51,11 +53,13 @@ jobs:
       - name: Format and mount the target, record the live system
         run: nixos-install-build-dir/test.sh prepare
       - name: Probe the build directory of a build into /mnt
+        if: ${{ !contains(github.event.head_commit.message, '[disko-only]') }}
         run: nixos-install-build-dir/test.sh probe
       - name: Run nixos-install as it is
+        if: ${{ !contains(github.event.head_commit.message, '[disko-only]') }}
         run: nixos-install-build-dir/test.sh install stock 4096
       - name: Run nixos-install with fix.patch
-        if: always()
+        if: ${{ always() && !contains(github.event.head_commit.message, '[disko-only]') }}
         run: nixos-install-build-dir/test.sh install fixed 4096
       - name: Reproduce the disko-install failure
         if: always()

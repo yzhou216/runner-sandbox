@@ -179,7 +179,17 @@ EOF
 
   disko)
     vm 'cat >/root/flake-metadata.sh' <"$here/flake-metadata.sh"
-    vm bash -s <"$here/disko-guest.sh" 2>&1 | tee "$out/disko.txt"
+    # disko-install of the live system with fix.patch of
+    # disko-install-fix, behind a copy of its wrapper
+    vm 'cat "$(dirname "$(readlink -f "$(command -v disko-install)")")/.disko-install-wrapped"' \
+      >"$work/disko-install-unwrapped"
+    patch "$work/disko-install-unwrapped" "$here/../disko-install-fix/fix.patch"
+    vm 'install -m 755 /dev/stdin /tmp/disko-install-unwrapped-fixed' <"$work/disko-install-unwrapped"
+    vm 'sed -E "s|/nix/store/[^\"]*/bin/\.disko-install-wrapped|/tmp/disko-install-unwrapped-fixed|" \
+      "$(readlink -f "$(command -v disko-install)")" | install -m 755 /dev/stdin /tmp/disko-install-fixed
+      grep -n "exec" /tmp/disko-install-fixed'
+    # As the nixos user would run it, with sudo
+    vmu 'sudo bash -s' <"$here/disko-guest.sh" 2>&1 | tee "$out/disko.txt"
     ;;
 
   collect)
