@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the stage window as GO fires a picture or video cue through a
-//! start cue
-
 use std::net::{IpAddr, Ipv4Addr};
 
 use iced::window;
@@ -82,7 +79,6 @@ fn paused(closed: bool) -> App {
     if closed { closing(paused) } else { paused }
 }
 
-/// Returns the state once OSC starts the video cue
 fn osc_started(app: App) -> App {
     let from = IpAddr::V4(Ipv4Addr::LOCALHOST);
     app.handled(Message::Remote(from, Remote::Start("3".to_owned())))
