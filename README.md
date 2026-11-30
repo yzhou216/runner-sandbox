@@ -4,35 +4,40 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# flake-check: treefmt for yzhou216/flake, and its commit series replayed on it
+# flake-check: group 7 v2 of yzhou216/flake, three commits on 3141a24
 
-This session rebuilds group 4 of a commit series of the flake around
-treefmt-nix, replays the rest of the series on top, and checks that every
-commit evaluates to the same derivations as before and passes the treefmt
-check.  The harness below is the one of `flake/2026-11-28-v6-graphic`, with
-the treefmt check, `nix fmt` run twice, and `nix flake check` (at the
-indexes in `flake-check/flake-check-at`) added to `flake-check/run.sh`, and
-a comparison of the t3code themes of two trees in `flake-check/build.nix`.
+This session checks a smaller rebuild of group 7 of the flake's refactor
+on its master, 3141a24.  The first commit moves sound, printing, the
+touchpad, Bluetooth, the backlight, and the video group from tty into
+graphic and enables polkit next to automatic-timezoned; the second keeps
+the graphics stack of nixos-facter-modules off on tty machines; the
+third leaves a TODO above keyd.  The harness is that of
+`flake/2026-11-29-squash-groups-4-6`, with no `base.patch`, and with
+`flake-check/build.nix` rewritten for this series:
+
+- `@evalCompare` evaluates settings and derivations of galago and router
+  in both trees in one evaluation, so that the impure fetches of the
+  flake resolve alike for both.
+- `@themesRouter` builds the t3code-modus-themes of router in both
+  trees, with the Emacs of its daemon, and compares the files.
+- `@routerClosure` builds router in both trees and lists its closure.
+  The out-of-tree bcachefs module fails to build against Linux 7.4-rc4
+  on the base as well, so both systems leave it out through
+  `boot.bcachefs.modulePackage` and `boot.initrd.allowMissingModules`.
+- `@routerWhy` runs `flake-check/closure-why.py` on those closures: the
+  size of each, and what refers to the packages that the series moves.
 
 All runs used `ubuntu-latest` and, for the Darwin configurations,
 `macos-latest`.
 
-- 46310059248: treefmt-nix locked on top of 269a993; the formatter did not
-  evaluate, since `programs.shfmt.useEditorConfig` of treefmt-nix recurses
-  into its own option.
-- 46310669436: with shfmt left without options, `nix fmt` changes only
-  t3code-themes.el at 269a993, and a second run changes nothing.
-- 46311410104: the new series of 76 commits, each against its parent.  The
-  treefmt check passes from commit 3 on, `nix fmt` changes nothing from
-  commit 2 on, and `nix flake check --impure --all-systems --keep-going`
-  passes at commits 5 and 76.
-- 46311435334: the old series of 78 commits, 269a993..5dfd131, as the
-  baseline.  Each of the 68 replayed commits changes the same machines as
-  its old counterpart.
-- 46314467506: the new tip against the old tip.  iris and lexi are the
-  same, and galago and router differ only through the store path of
-  t3code-themes.el in t3code-modus-themes.  The themes that both tips
-  export, for galago and for router, are the same files.
+| Run | Outcome |
+| --- | --- |
+| 46339216377 | Series with the first messages, same trees: every commit evaluates, passes the treefmt check, and is left unchanged by `nix fmt`; `nix flake check --impure --all-systems --keep-going` passed at commit 3.  galago and every other target stay the same at every commit; router changes at commits 1 and 2 only |
+| 46339216335 | Tip against master: iris and lexi the same on macOS, galago the same; router's themes build with emacs-31.1 and match master; `@routerClosure` failed on the bcachefs module of Linux 7.4-rc4, in both trees |
+| 46341358702 | Series with the second messages: same as 46339216377 |
+| 46341358688 | Tip against master again: router's closure goes from 2474 paths and 28366567208 bytes to 2404 paths and 27830225784 bytes, without the bcachefs module |
+| 46342301920 | `@routerWhy`: rtkit, colord, libinput, acpilight, and mesa leave the closure; cups and cups-lib stay through ghostscript, GTK, Electron, Racket, and the JDKs, bluez through PipeWire of SDL 3 of ffmpeg, and mesa-libgbm through SDL 3 and Electron; polkit, automatic-timezoned, and keyd stay |
+| 46343119717 | Series at the final hashes 5a67515, 6af249c, and e867846: same as 46339216377, with the same router derivations at each commit |
 
 ## flake-check: derivations of the flake before and after a change
 
@@ -92,19 +97,3 @@ The flake's master at 1dd2043, with no patch:
 | 46134021458 | Same, after the macOS job became optional |
 | 46134384028 | `[pure]` check of the base itself |
 | 46164547092 | Series mode on three commits pinning Emacs and emacs-overlay: every commit leaves every derivation the same on GNU/Linux and macOS |
-
-## Squashed groups 4 to 6
-
-The refactor squashed to 31 commits on 269a993: groups 4 to 6 in 17
-commits, then the 14 commits of the graphic phase.  It differs from the
-v7 tip 6d7baec in the quarantine step and the casks of
-modules/darwin/homebrew.nix, and the comment of
-modules/nixos/disko/image-builder.nix.
-
-| Run | Outcome |
-| --- | --- |
-| 46318772019 | The squashed tip against the v7 tip: every NixOS target the same; iris and lexi change in their Brewfile and activation only; treefmt check passed |
-| 46318784342 | Failed before evaluating: the base.patch of the tip comparison went into the series too |
-| 46319585836 | Every commit evaluates, passes the treefmt check, and is left unchanged by `nix fmt`; `nix flake check` passed at commits 4, 12, 17, and 31.  Changes of galago that only `nixpkgs-patched` shows come from the abbreviated hashes of the pull request diffs that patched.nix fetches |
-
-Commit 17, 3141a24, is the master of the flake.
