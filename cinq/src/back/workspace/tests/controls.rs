@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Builders of the cues that act on other cues: start, pause, `GoTo`, stop,
-//! devamp, and fade cues
-
 use super::*;
 
 pub(super) fn control(id: u32, kind: Kind, target: u32) -> Cue {

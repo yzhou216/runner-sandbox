@@ -2,12 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! MP4 file that holds the samples of a test video, whose boxes mp4-atom
-//! writes
-//!
-//! The media data comes first and the tables after it, as an encoder that
-//! cannot know them before it has written every sample leaves them.
-
 use itertools::Itertools;
 use mp4_atom::{
     Avc1, Avcc, Codec, Dinf, Dref, DrefEntry, Encode, FourCC, Ftyp, Hdlr, Mdat, Mdhd, Mdia, Minf,
