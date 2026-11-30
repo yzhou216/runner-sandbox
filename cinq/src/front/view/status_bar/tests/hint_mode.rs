@@ -50,34 +50,22 @@ fn backspace_takes_a_letter_back_once_one_is_typed() {
 }
 
 #[test]
-fn a_bare_letter_bound_to_cancel_is_no_key_that_leaves() {
-    // The mode reads the letter as part of a label, so Backspace leaves
-    assert_eq!(
-        labelling(declared("from = \"vi\"\nclose_help = []\ncancel = [\"q\"]"))[..2],
-        ["Type a label", "Backspace: leave"]
-    );
-    // A key that types no letter still leaves, whichever comes first
-    assert_eq!(
-        labelling(declared(
-            "from = \"vi\"\nclose_help = []\ncancel = [\"q\", \"F9\"]"
-        ))[..2],
-        ["Type a label", "F9: cancel"]
-    );
-}
-
-#[test]
-fn a_chord_bound_to_cancel_is_no_key_that_leaves() {
-    // The mode reads one press at a time, so a chord never cancels
-    assert_eq!(
-        labelling(declared(
-            "from = \"vi\"\nclose_help = []\ncancel = [\"g q\"]"
-        ))[..2],
-        ["Type a label", "Backspace: leave"]
-    );
-    assert_eq!(
-        labelling(declared(
-            "from = \"vi\"\nclose_help = []\ncancel = [\"g q\", \"F9\"]"
-        ))[..2],
-        ["Type a label", "F9: cancel"]
-    );
+fn a_bare_letter_or_a_chord_bound_to_cancel_is_no_key_that_leaves() {
+    // The mode reads a letter as part of a label and one press at a time, so
+    // Backspace leaves, unless a key that types no letter cancels
+    [
+        ("cancel = [\"q\"]", "Backspace: leave"),
+        ("cancel = [\"q\", \"F9\"]", "F9: cancel"),
+        ("cancel = [\"g q\"]", "Backspace: leave"),
+        ("cancel = [\"g q\", \"F9\"]", "F9: cancel"),
+    ]
+    .into_iter()
+    .for_each(|(cancel, leaving)| {
+        let keymap = declared(&format!("from = \"vi\"\nclose_help = []\n{cancel}"));
+        assert_eq!(
+            labelling(keymap)[..2],
+            ["Type a label", leaving],
+            "binding {cancel}"
+        );
+    });
 }

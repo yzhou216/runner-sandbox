@@ -76,7 +76,6 @@ fn concurrent_writes_end_with_one_whole_file() -> io::Result<()> {
 }
 
 #[cfg(unix)]
-#[cfg(unix)]
 #[test]
 fn failed_write_leaves_the_old_file() -> io::Result<()> {
     use std::os::unix::fs::PermissionsExt;

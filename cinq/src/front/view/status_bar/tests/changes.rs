@@ -14,11 +14,11 @@ use unicode_width::UnicodeWidthStr;
 use super::{
     super::{hints::notices::notice, hints_in, name},
     cancel::COLUMNS,
-    opened,
+    clipping, opened,
 };
 use crate::{
     back::{Command, Cue, CueId, Edit, Kind, OutputEdit, OutputId, Sends, Workspace, fresh},
-    front::{App, app::Notices, format, update::Clipped},
+    front::{App, app::Notices, format},
 };
 
 /// Returns a show of one cue that plays a file, with a second output
@@ -31,6 +31,14 @@ fn rain() -> Workspace {
 
 fn rename(id: u32, name: &str) -> Command {
     Command::EditOutput(OutputId(id), OutputEdit::Name(name.to_owned()))
+}
+
+/// Returns the notice of the change that `edit` makes to cue 1 of `rain`
+fn edited(edit: Edit) -> Option<String> {
+    notice(&App {
+        workspace: rain().apply(Command::Edit(CueId(1), edit)),
+        ..App::default()
+    })
 }
 
 /// Returns the hints beside the status of the app that shows `workspace`,

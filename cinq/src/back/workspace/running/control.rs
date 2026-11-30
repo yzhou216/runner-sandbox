@@ -38,7 +38,6 @@ impl Workspace {
         }
     }
 
-    /// Resumes the run of `target`, with the runs that it would start
     pub(in crate::back::workspace) fn resumed(self, target: CueId) -> Self {
         self.with_pause_of(target, false)
     }

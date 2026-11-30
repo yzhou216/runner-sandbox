@@ -60,17 +60,11 @@ fn the_notice_of_a_cut_keeps_what_it_did_to_the_cues_whole_and_gives_up_the_key_
     let taken = before.outputs()[..1].to_vec();
     let workspace = before.clone().apply(Command::CutOutputs(vec![OutputId(1)]));
     let facts = format::consequences(&workspace, before.outputs(), workspace.outputs());
-    let app = App {
-        notices: Notices {
-            clipped: Some(Clipped {
-                told: format::clipped_outputs("cut", &taken, facts),
-                cut: true,
-            }),
-            ..Notices::default()
-        },
+    let app = clipping(
+        &format::clipped_outputs("cut", &taken, facts),
+        true,
         workspace,
-        ..App::default()
-    };
+    );
     // The bar of 1024 pixels, with the mark of unsaved changes and a warning
     // in the status
     let shown = |room| name::shown(&app, room).1;
