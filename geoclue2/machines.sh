@@ -19,6 +19,8 @@ git -C flake -c advice.detachedHead=false checkout -q "$FLAKE_REV"
 expr="import $here/machines.nix { flakePath = \"git+file://$PWD/flake?rev=$FLAKE_REV\"; }"
 
 nix eval --impure --json --expr "($expr).galagoSettings" | jq . | tee "$out/galago-settings.json"
+nix eval --impure --json --expr "($expr).routerSettings" | jq . | tee "$out/router-settings.json"
+nix eval --impure --json --expr "($expr).galagoPolkit" | tee "$out/galago-polkit.json"
 nix eval --impure --json --expr "($expr).drvs" | jq . | tee "$out/drvs.json"
 drv() { jq -r ".$1" "$out/drvs.json"; }
 names() { sed -E 's|^/nix/store/[0-9a-z]{32}-||; s|\.drv$||' | sort; }

@@ -102,5 +102,15 @@ in
     gnome = galago.config.services.desktopManager.gnome.enable;
   };
 
+  # What router sets that automatic-timezoned relies on
+  routerSettings = {
+    inherit (router.config.services.geoclue2) enable enableDemoAgent whitelistedAgents;
+    automaticTimezoned = router.config.services.automatic-timezoned.enable;
+    polkit = router.config.security.polkit.enable;
+    timeZone = router.config.time.timeZone;
+    t3code = router.config.services.t3code.enable;
+  };
+  galagoPolkit = galago.config.security.polkit.enable;
+
   geoclue = builtins.mapAttrs (_: geoclueOf) routers;
 }

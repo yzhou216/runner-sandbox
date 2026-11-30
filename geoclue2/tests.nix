@@ -20,6 +20,9 @@ let
 
   common = {
     services.automatic-timezoned.enable = true;
+    # timedated asks polkit, which NixOS leaves off by default, and
+    # automatic-timezoned only adds a rule for it
+    security.polkit.enable = true;
     location = {
       latitude = 35.6764;
       longitude = 139.65;
@@ -45,7 +48,8 @@ let
       whitelistedAgents = [ "geoclue-demo-agent" ];
     };
 
-    # No whitelisted agent at all, so that geoclue requires none
+    # No whitelisted agent at all, which still leaves geoclue waiting in
+    # GetClient for an agent of the user
     noAgents.services.geoclue2 = {
       enableDemoAgent = false;
       whitelistedAgents = [ ];
@@ -90,7 +94,7 @@ let
           "agentOn": True,
           "agentOff": False,
           "agentOffWhitelisted": True,
-          "noAgents": True,
+          "noAgents": False,
       }
       by_name = {
           "agentOn": agentOn,
@@ -140,6 +144,7 @@ let
               "timezone": tz(m),
               "reachedTokyo": reached[name],
               "expected": expected[name],
+              "waitingForAgent": has(m, "waiting for agent for user ID"),
               "noAgentDenial": has(m, "no agent for UID"),
               "agentRejected": has(m, "not allowed to act as agent"),
               "newAgent": has(m, "New agent for user ID"),
@@ -155,7 +160,8 @@ let
 
       for name, r in report.items():
           assert r["reachedTokyo"] == r["expected"], f"{name}: {r}"
-      assert report["agentOff"]["noAgentDenial"], report["agentOff"]
+      for name in ["agentOff", "noAgents"]:
+          assert report[name]["waitingForAgent"], f"{name}: {report[name]}"
     '';
   };
 in
