@@ -100,6 +100,9 @@ Major changes and improvements in each release of cinq, newest first.
   QuickTime PCM file passed and went silent at GO while a thread of the
   decoder spun a processor core for good, and an AAC file read `not a sound
   file that cinq can play`.
+- A `config.toml` that holds a problem more than 16000 bytes along a line, as a
+  file of one very long line can, no longer makes drawing the problems panic.
+  The problem now shows without a mark under the line.
 
 ## v0.1.8
 

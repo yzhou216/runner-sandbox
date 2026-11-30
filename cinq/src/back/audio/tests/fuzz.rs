@@ -149,3 +149,15 @@ fn fuzz_channels() {
         let _ = channels::of(&path);
     });
 }
+
+#[test]
+#[ignore]
+fn fuzz_probe() {
+    let mut seeds = seeds();
+    seeds.push(riff(&[fmt(1, 2, &[]), chunk(b"data", &[0x10; 4096])]));
+    seeds.push(riff(&[fmt(1, 1, &[]), chunk(b"data", &[0x80; 1024])]));
+    fuzz::run("probe", seeds, false, |bytes| {
+        let path = fuzz::saved(bytes, "wav");
+        let _ = crate::back::audio::probe(&path);
+    });
+}
