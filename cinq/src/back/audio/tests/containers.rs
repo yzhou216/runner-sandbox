@@ -53,7 +53,7 @@ fn sound(version: u16, channels: u16) -> Vec<u8> {
         2 => [
             vec![0; 8],
             2_u16.to_be_bytes().to_vec(),
-            vec![0; 26],
+            vec![0; 30],
             u32::from(channels).to_be_bytes().to_vec(),
             vec![0; 8],
         ],

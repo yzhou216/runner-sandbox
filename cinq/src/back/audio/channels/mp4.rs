@@ -116,9 +116,9 @@ fn audio_channels(track: &[u8]) -> Option<u16> {
     let (_, entry, _) = split(table.get(8..)?)?;
     // After 8 bytes of reserved and the index of the data come the version of
     // the description, which QuickTime sets to 2 where it counts the channels
-    // in 4 bytes of their own after 28 bytes of other fields
+    // in 4 bytes of their own after 32 bytes of other fields
     match u16::from_be_bytes(entry.get(8..10)?.try_into().ok()?) {
-        2 => u16::try_from(u32::from_be_bytes(entry.get(36..40)?.try_into().ok()?)).ok(),
+        2 => u16::try_from(u32::from_be_bytes(entry.get(40..44)?.try_into().ok()?)).ok(),
         _ => Some(u16::from_be_bytes(entry.get(16..18)?.try_into().ok()?)),
     }
 }
