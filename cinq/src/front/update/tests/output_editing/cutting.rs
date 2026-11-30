@@ -84,7 +84,6 @@ fn a_cut_that_would_take_every_output_does_nothing_and_says_so() {
         Some("A show keeps at least one output")
     );
     assert!(refused.notices.clipped.is_none());
-    // Last output of a show that has one
     let one = after(on(1), [Message::Across(Action::Delete, Action::Last, None)]);
     assert_eq!(names(&one), ALL, "the cut reaches all of them");
     let single = typed(on(2), "dG");

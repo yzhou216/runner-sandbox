@@ -36,17 +36,14 @@ fn show(kind: Kind) -> App {
     }
 }
 
-/// Returns the state with a show of video cues and its stage window open
 fn opened() -> App {
     show(Kind::Video).staged().0
 }
 
-/// Returns the stage window of `app`
 fn stage_of(app: &App) -> window::Id {
     app.stage.window().expect("the stage window opens")
 }
 
-/// Returns the state after the operator closes the stage window
 fn closing(app: App) -> App {
     let stage = stage_of(&app);
     app.closed(stage).0

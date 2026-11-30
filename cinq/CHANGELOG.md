@@ -10,8 +10,6 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
-## v0.1.8
-
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
   file can still declare a keymap of its own under `keymaps`, starting from
   another keymap or from no keys, as cinq(5) shows.  A file that names `cua`
@@ -323,105 +321,6 @@ Major changes and improvements in each release of cinq, newest first.
 - Opening an audio device list while the sound server is slow no longer lets an
   older listing that ends last replace a newer one, which dropped a device just
   plugged in from the list.
-- A button of a remote that sends its release as a 64-bit integer or a double
-  zero, as `oscsend` does with the types `h` and `d`, no longer acts a second
-  time as it is released, as one that sends an integer or a float zero does
-  not.  Before, the release of such a button fired GO again.
-- A network cue whose destination is an IPv4 address written with a zero before
-  an octet, as `010.101.100.020:3037`, in hexadecimal, as `0x7f.0.0.1:9000`, or
-  with fewer than four octets, as `127.1:9000`, reads `NO DESTINATION`.
-  Before, the system took a zero for octal and `0x` for hexadecimal, so that
-  the message of `010.0.0.1` went to 8.0.0.1.
-- A burst of network cues to a UDP destination given by a host name, as
-  `console.local:8000`, looks the name up once and sends every message, even
-  when the name is slow to resolve.  Before, each message looked it up again,
-  one after another, so that the later messages of a GO went out more than a
-  second late and were dropped.
-- `/cue/{number}/start` over OSC on a video cue that is paused resumes it and
-  leaves the stage window as it is, as a start cue that resumes it does.
-  Before, it made the stage window fullscreen and brought it before the other
-  windows, or opened it again where the operator had closed it.
-- A network cue fired just before the window closes is sent, where cinq
-  exited before its message went out when the connection or the lookup of the
-  host name took a moment.  Closing now waits for such messages, for a second
-  at most.
-- An `osc_listen` with a space around an address that is fine otherwise, as
-  `" 127.0.0.1:53000"`, now says that the space is the problem.  Before, it
-  said that the setting was a host name.
-- A destination whose host holds a null byte, as a hand-edited show file can
-  give it, reads as no destination.  Before, the interface showed it as a
-  valid one, and the message failed with `data provided contains a nul byte`.
-- A message to a TCP destination that cannot be written within its second
-  shows the problem `message not sent: timed out` on GNU/Linux, the BSDs, and
-  Darwin, as it does on Windows.  Before, those systems said `operation would
-  block`.
-- A TCP destination that sends data back without pause no longer holds its
-  messages.  Before, cinq read what the destination had sent for as long as
-  more arrived, so that a message to it waited behind that reading for good.
-- The thread that sends messages to the network and the thread that sends light
-  no longer wake every second while the show idles, and the light thread reads
-  no list of network interfaces then, so that a large show idles nearer to zero.
-- A host that sends OSC datagrams that are no command at a high rate, as a
-  program that streams feedback to the wrong port does, no longer makes the
-  window run an update for each one, which could delay GO and Panic.  The
-  sidebar now takes the line of such a datagram at most once a second.
-- A light output that cannot open its socket when cinq starts, as when no
-  descriptor is free for a moment, now tries again every two seconds and sends
-  once it succeeds.  Before, it gave up for the rest of the session and showed
-  `Light output: not sent` in the sidebar.
-- The notice of an end, loop start, or loop end that reads as no time, as
-  `1:0:0:5` does, says `to empty`, as the header of the inspector does.
-  Before, it said `to zero`, though such a time plays to the end of the file or
-  the bound of the clip.
-- The line on standard error for a missing tutorial starts with a lower case
-  letter, as every other line of cinq does: `cinq: cannot find tutorial.pdf in
-  ...`.  Before, it began with `Cannot find`.
-- The problems of an `osc_listen` that is no address say `should be IP:port`,
-  as the problems of every other setting say `should be`.  Before, they said
-  `must be`.
-- A video whose sound track no decoder reads, as one in AC-3 or Opus, reads
-  `its sound is in a format that cinq cannot play`.  Before, it read `its
-  sound cannot play: not a sound file that cinq can play`, which denied that
-  the file was a sound file, though cinq had opened the video.
-- The notice of output that cinq dropped while the problems of `config.toml`
-  showed reads `cinq: 1 byte of output written while ...` for one byte, and
-  `N bytes of output written while ...` for more.  Before, it read `1 bytes`
-  and `output from while`.
-- The help of an output whose device is not there says `Connect the device, or
-  choose another`, as the sidebar says that the user chooses a device.  Before,
-  it said `pick another`.
-- A network cue whose message waited more than a second says `message not
-  sent: more than a second late`.  Before, it said `message not sent: dropped
-  rather than sent more than a second late`.
-- A window that cannot open reads `cinq: cannot create the window: no Wayland
-  session, since neither WAYLAND_DISPLAY nor WAYLAND_SOCKET is set`, and the
-  other failures to start read `cannot start the executor` and `cannot create
-  the graphics context`.  Before, they began with `the application window could
-  not be created`, and the first named cinq twice.
-- The notice of a save says `Saved`, since the name of the show stands at the
-  left of the status bar.  Before, it said `Saved NAME`.
-- The help page describes Panic as `fade everything out, and stop it at once
-  if pressed again`.  Before, it said `or stop it at once`, which read as a
-  choice.
-- The Device list of an output whose device is not there reads `Not found:
-  NAME`, as the Default device list in the sidebar does.  Before, it read
-  `NAME, not found`.
-- The first steps of the help page leave out a sentence whose key the keymap
-  in use leaves unbound.  Before, they named that key `(no key)`.
-- The help page says `Close the help page` and `Open or close the help page`,
-  as its Close button does.  Before, it said `Hide` and `Show or hide`.
-- A warning on standard error writes the control characters of a file name or
-  a network destination from a show file, such as an escape, as `\u{1b}`.
-  Before, it sent them to the terminal, which carried them out.
-- A standard error that is paused, as a terminal is by Control+s, or full, as a
-  pipe is whose reader stopped, no longer freezes the window or the threads
-  behind it when cinq warns of a sound that stopped early or an OSC command
-  that names no cue.  A thread of its own writes standard error, and cinq
-  waits at most two seconds for it as the program ends.
-- The deb, rpm, and Arch packages that Nix builds for riscv64, armv6l, armv7l,
-  and powerpc64le start cinq.  Before, they named the loader of the program
-  with a `*` in it, which no system has, and the packages for powerpc64le
-  looked for the loader in `/lib` rather than `/lib64`.
 
 ## v0.1.7
 

@@ -15,7 +15,6 @@ fn key_that_ends_no_command_drops_the_keys_typed_so_far_and_itself() {
     ]
     .into_iter()
     .for_each(|text| assert_eq!(typed(text), Outcome::default(), "{text}"));
-    // Next key starts afresh
     assert_actions(&[
         ("g w j", Action::Next, None),
         ("2 g j", Action::Next, Some(2)),
