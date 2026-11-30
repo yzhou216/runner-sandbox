@@ -1,0 +1,640 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+Changes to github.com/yzhou216/flake under test, as a diff against
+e2503c4, under the terms of that repository:
+
+  1d0e44e flake: take the facter module from nixpkgs
+  a0d5205 flake: give the patched systems the version of their nixpkgs
+  bd6eb28 flake: stop passing the inputs to the NixOS modules
+  378baca treefmt: drop the exclude of the old report directory
+  aa38932 treewide: name the package overrides among the reasons for --impure
+  7fd814a flake: let openwrt-imagebuilder follow nixpkgs
+  c5d7a7a flake: drop mac-app-util
+  3a7d202 flake: stop setting up the Intel prefix of Homebrew
+  d37b9d3 workflows: build galago at minute 17 of every hour
+  c2be1d8 scripts: stop darwin_setup.sh on unset variables and failed pipelines
+
+diff --git a/.github/workflows/build-galago.yml b/.github/workflows/build-galago.yml
+index d1451f7..a3a6c5b 100644
+--- a/.github/workflows/build-galago.yml
++++ b/.github/workflows/build-galago.yml
+@@ -1,6 +1,8 @@
+ on:
+   schedule:
+-    - cron: "0 */1 * * *"
++    # Every hour at minute 17, away from the start of the hour, when
++    # GitHub delays scheduled runs the most and drops some of them
++    - cron: "17 * * * *"
+   workflow_dispatch:
+ 
+ jobs:
+@@ -23,9 +25,9 @@ jobs:
+         run: nix flake update
+ 
+       # Same target as `nixos-rebuild switch --flake . --impure`;
+-      # `--impure` lets patched.nix fetch the current diffs of its pull
+-      # requests, and modules/nixos/tty/editors.nix fetch emacs-overlay
+-      # and Emacs from master.
++      # `--impure` lets patched.nix and the package overrides of the
++      # modules fetch the current diffs of their pull requests, and the
++      # modules fetch emacs-overlay and Emacs from master.
+       # `--keep-going` builds the rest if one package fails, and
+       # cachix's daemon pushes each successful path as it builds.
+       - name: Build galago
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index bdd6bd3..257b3a3 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -1,9 +1,9 @@
+ # Runs `nix flake check` with the inputs that flake.lock pins, Emacs and
+-# emacs-overlay from master, the pull requests of patched.nix at their
+-# heads, and the OpenWrt package indexes as they are now, on each push
+-# and pull request.  It evaluates every NixOS and nix-darwin
+-# configuration and package, and checks the formatting, in a few
+-# minutes, without building any system.
++# emacs-overlay from master, the pull requests of patched.nix and of the
++# package overrides of the modules at their heads, and the OpenWrt
++# package indexes as they are now, on each push and pull request.  It
++# evaluates every NixOS and nix-darwin configuration and package, and
++# checks the formatting, in a few minutes, without building any system.
+ name: check
+ on:
+   push:
+@@ -24,10 +24,10 @@ jobs:
+             accept-flake-config = true
+ 
+       # --all-systems evaluates the checks of aarch64-darwin, which are
+-      # the nix-darwin configurations.  --impure lets patched.nix fetch
+-      # the current diffs of its pull requests, lets
+-      # modules/nixos/tty/editors.nix fetch emacs-overlay and Emacs from
+-      # master, and lets flake.nix fetch the current OpenWrt package
+-      # indexes.
++      # the nix-darwin configurations.  --impure lets patched.nix and
++      # the package overrides of the modules fetch the current diffs of
++      # their pull requests, lets the modules fetch emacs-overlay and
++      # Emacs from master, and lets flake.nix fetch the current OpenWrt
++      # package indexes.
+       - name: Check the flake
+         run: nix flake check --impure --all-systems --keep-going
+diff --git a/flake.lock b/flake.lock
+index 08bc4f9..bc61647 100644
+--- a/flake.lock
++++ b/flake.lock
+@@ -17,27 +17,6 @@
+         "type": "github"
+       }
+     },
+-    "cl-nix-lite": {
+-      "inputs": {
+-        "flake-parts": "flake-parts",
+-        "nixpkgs": "nixpkgs",
+-        "systems": "systems",
+-        "treefmt-nix": "treefmt-nix"
+-      },
+-      "locked": {
+-        "lastModified": 1782994178,
+-        "narHash": "sha256-VGc3/2fe6hnOmNSLlOygEAbeS69v7A7rjKDKRzAgE2Q=",
+-        "owner": "hraban",
+-        "repo": "cl-nix-lite",
+-        "rev": "eb584721e5e799bafe0c6210a8a1a398f90e8ac0",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "hraban",
+-        "repo": "cl-nix-lite",
+-        "type": "github"
+-      }
+-    },
+     "darwin": {
+       "inputs": {
+         "nixpkgs": [
+@@ -78,42 +57,7 @@
+         "type": "github"
+       }
+     },
+-    "flake-compat": {
+-      "flake": false,
+-      "locked": {
+-        "lastModified": 1766808011,
+-        "narHash": "sha256-s83BS0abtIj7vzUf8JE0209KphfHA6qRw/92D9k/F+0=",
+-        "owner": "hraban",
+-        "repo": "flake-compat",
+-        "rev": "6e0aafdc4c4c2043c66f756d5045374b42184fc5",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "hraban",
+-        "ref": "fixed-output",
+-        "repo": "flake-compat",
+-        "type": "github"
+-      }
+-    },
+     "flake-parts": {
+-      "inputs": {
+-        "nixpkgs-lib": "nixpkgs-lib"
+-      },
+-      "locked": {
+-        "lastModified": 1765835352,
+-        "narHash": "sha256-XswHlK/Qtjasvhd1nOa1e8MgZ8GS//jBoTqWtrS1Giw=",
+-        "owner": "hercules-ci",
+-        "repo": "flake-parts",
+-        "rev": "a34fae9c08a15ad73f295041fec82323541400a9",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "hercules-ci",
+-        "repo": "flake-parts",
+-        "type": "github"
+-      }
+-    },
+-    "flake-parts_2": {
+       "inputs": {
+         "nixpkgs-lib": [
+           "openwrt-imagebuilder",
+@@ -134,26 +78,6 @@
+         "type": "github"
+       }
+     },
+-    "flake-utils": {
+-      "inputs": {
+-        "systems": [
+-          "mac-app-util",
+-          "systems"
+-        ]
+-      },
+-      "locked": {
+-        "lastModified": 1731533236,
+-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+-        "owner": "numtide",
+-        "repo": "flake-utils",
+-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+-        "type": "github"
+-      },
+-      "original": {
+-        "id": "flake-utils",
+-        "type": "indirect"
+-      }
+-    },
+     "homebrew-cask": {
+       "flake": false,
+       "locked": {
+@@ -186,29 +110,6 @@
+         "type": "github"
+       }
+     },
+-    "mac-app-util": {
+-      "inputs": {
+-        "cl-nix-lite": "cl-nix-lite",
+-        "flake-compat": "flake-compat",
+-        "flake-utils": "flake-utils",
+-        "nixpkgs": "nixpkgs_3",
+-        "systems": "systems_2",
+-        "treefmt-nix": "treefmt-nix_2"
+-      },
+-      "locked": {
+-        "lastModified": 1783182903,
+-        "narHash": "sha256-7IteXipJZfFepi5zakxe0jQ5i3vRBQguk0+Gtte1Fu4=",
+-        "owner": "hraban",
+-        "repo": "mac-app-util",
+-        "rev": "039f33deef21782d4db97087f426504951239887",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "hraban",
+-        "repo": "mac-app-util",
+-        "type": "github"
+-      }
+-    },
+     "nix-flatpak": {
+       "locked": {
+         "lastModified": 1791644268,
+@@ -242,101 +143,7 @@
+         "type": "github"
+       }
+     },
+-    "nixos-facter-modules": {
+-      "locked": {
+-        "lastModified": 1773858690,
+-        "narHash": "sha256-oW0/lC0oRG5H5LaK6Rmh9L1wmkn9TbenM4bXwnIEDKA=",
+-        "owner": "numtide",
+-        "repo": "nixos-facter-modules",
+-        "rev": "139dcef4dfc97009629c445806f197883351ab4a",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "numtide",
+-        "repo": "nixos-facter-modules",
+-        "type": "github"
+-      }
+-    },
+     "nixpkgs": {
+-      "locked": {
+-        "lastModified": 1779796641,
+-        "narHash": "sha256-ZsIrKmhp4vbBXoXXmR/tBXA/UCsAQiJL9vsgZEduhVY=",
+-        "owner": "nixos",
+-        "repo": "nixpkgs",
+-        "rev": "25f538306313eae3927264466c70d7001dcea1df",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "nixos",
+-        "ref": "nixos-25.11",
+-        "repo": "nixpkgs",
+-        "type": "github"
+-      }
+-    },
+-    "nixpkgs-lib": {
+-      "locked": {
+-        "lastModified": 1765674936,
+-        "narHash": "sha256-k00uTP4JNfmejrCLJOwdObYC9jHRrr/5M/a/8L2EIdo=",
+-        "owner": "nix-community",
+-        "repo": "nixpkgs.lib",
+-        "rev": "2075416fcb47225d9b68ac469a5c4801a9c4dd85",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "nix-community",
+-        "repo": "nixpkgs.lib",
+-        "type": "github"
+-      }
+-    },
+-    "nixpkgs_2": {
+-      "locked": {
+-        "lastModified": 1761236834,
+-        "narHash": "sha256-+pthv6hrL5VLW2UqPdISGuLiUZ6SnAXdd2DdUE+fV2Q=",
+-        "owner": "nixos",
+-        "repo": "nixpkgs",
+-        "rev": "d5faa84122bc0a1fd5d378492efce4e289f8eac1",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "nixos",
+-        "ref": "nixpkgs-unstable",
+-        "repo": "nixpkgs",
+-        "type": "github"
+-      }
+-    },
+-    "nixpkgs_3": {
+-      "locked": {
+-        "lastModified": 1782999065,
+-        "narHash": "sha256-5Dgj5+pIQYZKrXUGaLCk7CKfN3MmpwIhO94++WVxvng=",
+-        "owner": "NixOS",
+-        "repo": "nixpkgs",
+-        "rev": "80d591ed473cfc46329932c2aadac9b435342c7c",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "NixOS",
+-        "ref": "nixos-26.05",
+-        "repo": "nixpkgs",
+-        "type": "github"
+-      }
+-    },
+-    "nixpkgs_4": {
+-      "locked": {
+-        "lastModified": 1770107345,
+-        "narHash": "sha256-tbS0Ebx2PiA1FRW8mt8oejR0qMXmziJmPaU1d4kYY9g=",
+-        "owner": "nixos",
+-        "repo": "nixpkgs",
+-        "rev": "4533d9293756b63904b7238acb84ac8fe4c8c2c4",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "nixos",
+-        "ref": "nixpkgs-unstable",
+-        "repo": "nixpkgs",
+-        "type": "github"
+-      }
+-    },
+-    "nixpkgs_5": {
+       "locked": {
+         "lastModified": 1795772528,
+         "narHash": "sha256-d0N1WvnGFNxDKfdB1J1iqm/Y41qDWqw6DkIH7rwdyNM=",
+@@ -352,27 +159,13 @@
+         "type": "github"
+       }
+     },
+-    "nixpkgs_6": {
+-      "locked": {
+-        "lastModified": 1772624091,
+-        "narHash": "sha256-QKyJ0QGWBn6r0invrMAK8dmJoBYWoOWy7lN+UHzW1jc=",
+-        "owner": "NixOS",
+-        "repo": "nixpkgs",
+-        "rev": "80bdc1e5ce51f56b19791b52b2901187931f5353",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "NixOS",
+-        "ref": "nixos-unstable",
+-        "repo": "nixpkgs",
+-        "type": "github"
+-      }
+-    },
+     "openwrt-imagebuilder": {
+       "inputs": {
+-        "flake-parts": "flake-parts_2",
+-        "nixpkgs": "nixpkgs_6",
+-        "systems": "systems_3"
++        "flake-parts": "flake-parts",
++        "nixpkgs": [
++          "nixpkgs"
++        ],
++        "systems": "systems"
+       },
+       "locked": {
+         "lastModified": 1795717388,
+@@ -394,46 +187,14 @@
+         "disko": "disko",
+         "homebrew-cask": "homebrew-cask",
+         "homebrew-core": "homebrew-core",
+-        "mac-app-util": "mac-app-util",
+         "nix-flatpak": "nix-flatpak",
+         "nix-homebrew": "nix-homebrew",
+-        "nixos-facter-modules": "nixos-facter-modules",
+-        "nixpkgs": "nixpkgs_5",
++        "nixpkgs": "nixpkgs",
+         "openwrt-imagebuilder": "openwrt-imagebuilder",
+-        "treefmt-nix": "treefmt-nix_3"
++        "treefmt-nix": "treefmt-nix"
+       }
+     },
+     "systems": {
+-      "locked": {
+-        "lastModified": 1681028828,
+-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+-        "owner": "nix-systems",
+-        "repo": "default",
+-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "nix-systems",
+-        "repo": "default",
+-        "type": "github"
+-      }
+-    },
+-    "systems_2": {
+-      "locked": {
+-        "lastModified": 1689347925,
+-        "narHash": "sha256-ozenz5bFe1UUqOn7f60HRmgc01BgTGIKZ4Xl+HbocGQ=",
+-        "owner": "nix-systems",
+-        "repo": "default-darwin",
+-        "rev": "2235d7e6cc29ae99878133c95e9fe5e157661ffb",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "nix-systems",
+-        "repo": "default-darwin",
+-        "type": "github"
+-      }
+-    },
+-    "systems_3": {
+       "locked": {
+         "lastModified": 1680978846,
+         "narHash": "sha256-Gtqg8b/v49BFDpDetjclCYXm8mAnTrUzR0JnE2nv5aw=",
+@@ -449,42 +210,6 @@
+       }
+     },
+     "treefmt-nix": {
+-      "inputs": {
+-        "nixpkgs": "nixpkgs_2"
+-      },
+-      "locked": {
+-        "lastModified": 1766000401,
+-        "narHash": "sha256-+cqN4PJz9y0JQXfAK5J1drd0U05D5fcAGhzhfVrDlsI=",
+-        "owner": "numtide",
+-        "repo": "treefmt-nix",
+-        "rev": "42d96e75aa56a3f70cab7e7dc4a32868db28e8fd",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "numtide",
+-        "repo": "treefmt-nix",
+-        "type": "github"
+-      }
+-    },
+-    "treefmt-nix_2": {
+-      "inputs": {
+-        "nixpkgs": "nixpkgs_4"
+-      },
+-      "locked": {
+-        "lastModified": 1780220602,
+-        "narHash": "sha256-eynAfOmbmxJnkp7YewvCEbShNnnYJ9gLLqkzsYtBPeM=",
+-        "owner": "numtide",
+-        "repo": "treefmt-nix",
+-        "rev": "db947814a175b7ca6ded66e21383d938df01c227",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "numtide",
+-        "repo": "treefmt-nix",
+-        "type": "github"
+-      }
+-    },
+-    "treefmt-nix_3": {
+       "inputs": {
+         "nixpkgs": [
+           "nixpkgs"
+diff --git a/flake.nix b/flake.nix
+index 738a0c0..4893742 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -19,13 +19,15 @@
+     nixpkgs.url = "github:nixos/nixpkgs?ref=master";
+     nix-flatpak.url = "github:gmodena/nix-flatpak";
+ 
+-    nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
+     disko = {
+       url = "github:nix-community/disko";
+       inputs.nixpkgs.follows = "nixpkgs";
+     };
+ 
+-    openwrt-imagebuilder.url = "github:astro/nix-openwrt-imagebuilder";
++    openwrt-imagebuilder = {
++      url = "github:astro/nix-openwrt-imagebuilder";
++      inputs.nixpkgs.follows = "nixpkgs";
++    };
+ 
+     darwin = {
+       url = "github:nix-darwin/nix-darwin";
+@@ -44,8 +46,6 @@
+       flake = false;
+     };
+ 
+-    mac-app-util.url = "github:hraban/mac-app-util";
+-
+     treefmt-nix = {
+       url = "github:numtide/treefmt-nix";
+       inputs.nixpkgs.follows = "nixpkgs";
+@@ -57,11 +57,9 @@
+       self,
+       nixpkgs,
+       nix-flatpak,
+-      nixos-facter-modules,
+       openwrt-imagebuilder,
+       darwin,
+       nix-homebrew,
+-      mac-app-util,
+       treefmt-nix,
+       ...
+     }@inputs:
+@@ -71,18 +69,16 @@
+       /*
+         Build the NixOS system of the machine in machines/<name>, with
+         the hardware report that nixos-facter wrote for it in
+-        machines/<name>/facter.json.  The facter module sets
++        machines/<name>/facter.json.  The facter module of nixpkgs sets
+         nixpkgs.hostPlatform from the report.
+       */
+       mkNixos =
+         name:
+         nixosSystem-patched {
+-          specialArgs = { inherit inputs; };
+           modules = [
+             nix-flatpak.nixosModules.nix-flatpak
+-            nixos-facter-modules.nixosModules.facter
+             {
+-              config.facter.reportPath =
++              config.hardware.facter.reportPath =
+                 let
+                   report = ./machines/${name}/facter.json;
+                 in
+@@ -106,14 +102,12 @@
+         darwin.lib.darwinSystem {
+           modules = [
+             { nixpkgs.hostPlatform = "aarch64-darwin"; }
+-            mac-app-util.darwinModules.default
+             nix-homebrew.darwinModules.nix-homebrew
+             (
+               { config, ... }:
+               {
+                 nix-homebrew = {
+                   enable = true;
+-                  enableRosetta = true;
+                   user = config.system.primaryUser;
+                   taps = {
+                     "homebrew/homebrew-core" = inputs.homebrew-core;
+@@ -146,10 +140,10 @@
+           `system.build.vm`, which boots a blank root disk image and
+           ignores the disko layout entirely (no bcachefs partitions,
+           no swap, and no mounted subvolumes).  It also fails pure
+-          evaluation, because modules/nixos/tty/editors.nix fetches
+-          emacs-overlay and Emacs from master without pinned hashes.
+-          Instead, build a VM backed by a real disko image, which boots
+-          the actual bcachefs and swap layout:
++          evaluation, because patched.nix and the package overrides of
++          the modules fetch pull requests at their heads, without
++          pinned hashes.  Instead, build a VM backed by a real disko
++          image, which boots the actual bcachefs and swap layout:
+           `$ nix build .#nixosConfigurations.router.config.system.build.vmWithDisko --impure`
+         */
+         router = mkNixos "router";
+diff --git a/modules/nixos/graphic/session.nix b/modules/nixos/graphic/session.nix
+index 3a7511c..ff647d2 100644
+--- a/modules/nixos/graphic/session.nix
++++ b/modules/nixos/graphic/session.nix
+@@ -1,7 +1,7 @@
+ { pkgs, ... }:
+ {
+-  # Graphics stack of nixos-facter-modules, which tty turns off
+-  facter.detected.graphics.enable = true;
++  # Graphics stack of the facter module of nixpkgs, which tty turns off
++  hardware.facter.detected.graphics.enable = true;
+ 
+   environment.systemPackages = with pkgs; [
+     # Theming
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index 96f138f..ba8359b 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -1,14 +1,15 @@
+ { lib, pkgs, ... }:
+ {
+   /*
+-    nixos-facter-modules turns on the graphics stack, hardware.graphics
+-    with Mesa and the DRM modules of the graphics card in the initrd,
+-    whenever the hardware report lists a monitor.  The report of a
+-    virtual machine lists the display of QEMU as one, so a machine
+-    without a screen would get a graphics stack that nothing uses.  Keep
+-    it off by default; the graphic directory turns it back on.
++    The facter module of nixpkgs turns on the graphics stack,
++    hardware.graphics with Mesa and the DRM modules of the graphics card
++    in the initrd, whenever the hardware report lists a monitor.  The
++    report of a virtual machine lists the display of QEMU as one, so a
++    machine without a screen would get a graphics stack that nothing
++    uses.  Keep it off by default; the graphic directory turns it back
++    on.
+   */
+-  facter.detected.graphics.enable = lib.mkDefault false;
++  hardware.facter.detected.graphics.enable = lib.mkDefault false;
+ 
+   /*
+     Caps Lock acts as Control, and Control with [ sends Escape, on every
+diff --git a/patched.nix b/patched.nix
+index 92d9208..656d5ac 100644
+--- a/patched.nix
++++ b/patched.nix
+@@ -45,12 +45,22 @@ rec {
+     ];
+   };
+ 
+-  # Same as `nixpkgs.lib.nixosSystem`, but from the patched tree
++  /*
++    Like `nixpkgs.lib.nixosSystem`, but with the modules and lib of the
++    patched tree, which also becomes nixpkgs.flake.source.  The lib gets
++    the overlay of lib/flake-version-info.nix that the flake of nixpkgs
++    applies to its own, from the unpatched input, so that the version
++    and revision of the system name the nixpkgs revision that the tree
++    was patched from.  It lacks the nixos and nixosSystem attributes
++    that the flake of nixpkgs adds.
++  */
+   nixosSystem-patched =
+     args:
+     import "${nixpkgs-patched}/nixos/lib/eval-config.nix" (
+       {
+-        lib = import "${nixpkgs-patched}/lib";
++        lib = (import "${nixpkgs-patched}/lib").extend (
++          import "${nixpkgs-patched}/lib/flake-version-info.nix" nixpkgs
++        );
+         system = null;
+         # Errors in inline modules name the file of the caller, not this one
+         modulesLocation = (builtins.unsafeGetAttrPos "modules" args).file or null;
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index 66049c5..3af9628 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env bash
+ 
+-set -e
++set -euo pipefail
+ 
+ usage() {
+   echo 'usage: darwin_setup.sh <system>' >&2
+diff --git a/scripts/nixos_install.sh b/scripts/nixos_install.sh
+index c19ca10..2be2947 100755
+--- a/scripts/nixos_install.sh
++++ b/scripts/nixos_install.sh
+@@ -36,7 +36,8 @@ disko --mode destroy,format,mount --flake "$flake#$system"
+ 
+ # Lix creates build directories in /nix/var/nix/b of the live system
+ # rather than in TMPDIR, so move them to the target disk as well.
+-# patched.nix fetches pull requests at their current head, which needs
+-# --impure.
++# patched.nix and the package overrides of the modules fetch pull
++# requests at their current heads, and Emacs comes from master, which
++# needs --impure.
+ nixos-install --flake "$flake#$system" --impure \
+   --option build-dir /mnt/nix/var/nix/b
+diff --git a/treefmt.nix b/treefmt.nix
+index b6ca8b9..f48e90c 100644
+--- a/treefmt.nix
++++ b/treefmt.nix
+@@ -57,7 +57,6 @@ in
+     excludes = [
+       ".editorconfig"
+       # Hardware reports that nixos-facter writes
+-      "machines/nixos/facter/*.json"
+       "machines/*/facter.json"
+     ];
+   };

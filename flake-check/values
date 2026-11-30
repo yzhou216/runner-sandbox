@@ -51,4 +51,3 @@ nixosConfigurations.router.config.networking.interfaces | i: builtins.mapAttrs (
 darwinConfigurations.iris.config.nix-homebrew.prefixes | p: builtins.mapAttrs (_: v: v.enable) p
 darwinConfigurations.lexi.config.nix-homebrew.prefixes | p: builtins.mapAttrs (_: v: v.enable) p
 darwinConfigurations.iris.config.system.activationScripts.postActivation.text | t: builtins.length (builtins.split "sync-trampolines" t) > 1
-darwinConfigurations.iris.config.system.activationScripts.setup-homebrew.text | t: builtins.length (builtins.split "/usr/local" t) > 1
