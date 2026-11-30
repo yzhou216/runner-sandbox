@@ -44,6 +44,7 @@ fn until(due: f64) -> Duration {
 impl App {
     pub(super) fn subscription(&self) -> Subscription<Message> {
         let drawing = self.unmeasured().then(|| event::listen_with(drawn));
+        let wheel = self.watching_wheel().then(|| in_main(self.main, wheeled));
         let settling = self
             .typing
             .search()
@@ -56,6 +57,7 @@ impl App {
         Subscription::batch(chain!(
             Self::always(self.main),
             drawing,
+            wheel,
             self.ticks(),
             self.rechecks(),
             settling,
@@ -70,9 +72,7 @@ impl App {
     fn always(main: Option<window::Id>) -> [Subscription<Message>; 6] {
         [
             keyboard::listen().filter_map(keys::key_press),
-            event::listen_with(clicked)
-                .with(main)
-                .filter_map(|(main, (window, message))| in_window(main, window, message)),
+            in_main(main, clicked),
             event::listen_with(side_pressed),
             event::listen_with(focused),
             window::resize_events().map(|(window, size)| Message::Resized(window, size)),
@@ -183,21 +183,36 @@ impl App {
 }
 
 /// Reports a press of any mouse button, captured by a widget or not, so
-/// that a click drops a command typed halfway, and the end of a press or a
-/// turn of the wheel, after which the cue list may have scrolled and the labels
-/// of hint mode no longer lie on their places
+/// that a click drops a command typed halfway, and tells that the list may
+/// scroll with the bar that it presses
 fn clicked(
     event: Event,
     _status: event::Status,
     window: window::Id,
 ) -> Option<(window::Id, Message)> {
-    match event {
-        Event::Mouse(mouse::Event::ButtonPressed(_)) => Some((window, Message::Clicked)),
-        Event::Mouse(mouse::Event::ButtonReleased(_) | mouse::Event::WheelScrolled { .. }) => {
-            Some((window, Message::Remeasure))
-        }
-        _ => None,
-    }
+    matches!(event, Event::Mouse(mouse::Event::ButtonPressed(_)))
+        .then_some((window, Message::Clicked))
+}
+
+/// Reports a turn of the wheel, after which the cue list may have scrolled and
+/// the labels of hint mode no longer lie on their places
+fn wheeled(
+    event: Event,
+    _status: event::Status,
+    window: window::Id,
+) -> Option<(window::Id, Message)> {
+    matches!(event, Event::Mouse(mouse::Event::WheelScrolled { .. }))
+        .then_some((window, Message::Wheeled))
+}
+
+/// Returns what `listen` reports for the main window only
+fn in_main(
+    main: Option<window::Id>,
+    listen: fn(Event, event::Status, window::Id) -> Option<(window::Id, Message)>,
+) -> Subscription<Message> {
+    event::listen_with(listen)
+        .with(main)
+        .filter_map(|(main, (window, message))| in_window(main, window, message))
 }
 
 /// Keeps `message` only for an event in the main window, since a click or a

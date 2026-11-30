@@ -125,7 +125,9 @@ fn directory_in_place_of_a_kept_file_is_told_by_why_and_the_saved_show_opens() {
     });
     assert_eq!(
         app.problems.file.as_deref(),
-        Some(format!("{BRING_BACK}is a directory").as_str())
+        Some(
+            format!("{BRING_BACK}is a directory, set aside as storm.cinq.toml.unreadable").as_str()
+        )
     );
     assert_saved_show_on_screen(&app);
 }
@@ -136,4 +138,91 @@ fn kept_file_that_is_a_show_comes_back_as_one_change_through_the_keeper() {
     let app = opened_from_disk(|file| kept_in(file, kept.as_bytes()));
     assert_eq!(app.problems.file, None);
     assert!(app.show.unsaved());
+}
+
+/// Returns a show file in a new temporary directory, the kept file of the
+/// show, and a keeper that keeps in that directory
+fn on_disk() -> (TempDir, PathBuf, PathBuf, Keeper) {
+    let directory = temporary();
+    let file = directory.path().join("storm.cinq.toml");
+    let unsaved_directory = directory.path().join("unsaved");
+    write(&file, SHOW, true).expect("the show can be written");
+    let kept = kept_file(&unsaved_directory, Some(&file));
+    (directory, file, kept, Keeper::new(Some(unsaved_directory)))
+}
+
+#[test]
+fn kept_file_that_cannot_be_read_is_set_aside_so_that_the_next_change_keeps_it() {
+    let (_directory, file, kept, mut keeper) = on_disk();
+    kept_in(&kept, b"\xFFfirst");
+    let app = App::default().opened(Read::new(Some(file), keeper.reader().as_ref()));
+    assert!(
+        note(&app).ends_with("UTF-8, set aside as storm.cinq.toml.unreadable"),
+        "{}",
+        note(&app)
+    );
+    assert!(!kept.exists());
+    let changed = renamed(app, "Cue");
+    assert_eq!(kept_by(&mut keeper, &changed), None);
+    keeper.settled();
+    let aside = kept.with_file_name("storm.cinq.toml.unreadable");
+    assert_eq!(fs::read(aside).ok(), Some(b"\xFFfirst".to_vec()));
+    assert_eq!(fs::read_to_string(&kept).ok(), Some(text_of(&changed)));
+}
+
+#[test]
+fn files_set_aside_one_after_another_are_all_kept() {
+    let (directory, file, kept, keeper) = on_disk();
+    let reader = keeper.reader().expect("the keeper has a directory");
+    kept_in(&kept, b"\xFFfirst");
+    assert!(reader.read(Some(&file), directory.path()).is_err());
+    kept_in(&kept, b"\xFFsecond");
+    let reason = reader
+        .read(Some(&file), directory.path())
+        .expect_err("the file is damaged");
+    assert!(reason.ends_with("set aside as storm.cinq.toml.unreadable.2"));
+    let aside = |name: &str| fs::read(kept.with_file_name(name)).ok();
+    assert_eq!(
+        aside("storm.cinq.toml.unreadable"),
+        Some(b"\xFFfirst".to_vec())
+    );
+    assert_eq!(
+        aside("storm.cinq.toml.unreadable.2"),
+        Some(b"\xFFsecond".to_vec())
+    );
+    assert_eq!(reader.read(Some(&file), directory.path()), Ok(None));
+}
+
+#[test]
+fn kept_file_that_reads_but_is_not_a_show_is_set_aside_so_that_the_next_change_keeps_it() {
+    let (_directory, file, kept, mut keeper) = on_disk();
+    // A crash or a full disk can cut a kept file short
+    let cut = "[[list]]\nname = \"Ma";
+    kept_in(&kept, cut.as_bytes());
+    let app = App::default().opened(Read::new(Some(file), keeper.reader().as_ref()));
+    assert!(note(&app).starts_with(BRING_BACK), "{}", note(&app));
+    assert!(
+        note(&app).ends_with(", set aside as storm.cinq.toml.unreadable"),
+        "{}",
+        note(&app)
+    );
+    assert!(!kept.exists());
+    let changed = renamed(app, "Cue");
+    assert_eq!(kept_by(&mut keeper, &changed), None);
+    keeper.settled();
+    let aside = kept.with_file_name("storm.cinq.toml.unreadable");
+    assert_eq!(fs::read_to_string(aside).ok().as_deref(), Some(cut));
+    assert_eq!(fs::read_to_string(&kept).ok(), Some(text_of(&changed)));
+}
+
+#[test]
+fn kept_file_that_is_a_show_stays_in_place_as_it_comes_back() {
+    let (directory, file, kept, keeper) = on_disk();
+    kept_in(&kept, SHOW.as_bytes());
+    let reader = keeper.reader().expect("the keeper has a directory");
+    assert!(matches!(
+        reader.read(Some(&file), directory.path()),
+        Ok(Some(_))
+    ));
+    assert!(kept.exists());
 }

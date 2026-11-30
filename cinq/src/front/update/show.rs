@@ -119,7 +119,7 @@ impl Read {
             .and_then(Path::parent)
             .map_or_else(|| env::current_dir().unwrap_or_default(), Path::to_owned);
         let text = file.as_deref().map_or(Ok(None), read);
-        let kept = reader.map_or(Ok(None), |reader| reader.read(file.as_deref()));
+        let kept = reader.map_or(Ok(None), |reader| reader.read(file.as_deref(), &directory));
         Self {
             file,
             directory,

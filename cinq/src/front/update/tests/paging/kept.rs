@@ -79,7 +79,7 @@ fn a_move_that_scrolls_or_a_change_in_the_list_drops_the_measure_kept() {
     // Without a measure the key waits for one, and moves nothing yet
     let (stepped, _) = kept().handled(Message::Step(1));
     assert!(!moved(stepped));
-    let (wheeled, _) = kept().handled(Message::Remeasure);
+    let (wheeled, _) = kept().handled(Message::Wheeled);
     assert!(!moved(wheeled));
     let (added, _) = kept().handled(Message::Add(Place::After, 1));
     assert!(!moved(added));

@@ -78,6 +78,11 @@ Major changes and improvements in each release of cinq, newest first.
   light output does, the sidebar lists a warning that names the part, such as
   `Light output: internal error`, and the status bar counts it, until that part
   next finishes an item without an error.  Before, only standard error told.
+- A kept file of unsaved changes that cannot be read, as after damage to the
+  disk, or that is not a show, as one cut short by a crash, is renamed to
+  `.unreadable` after its name (or `.unreadable.2`, `.unreadable.3`, and so
+  on), and the sidebar says where it went.  Before, the next kept change
+  replaced the file, and the changes in it were lost.
 
 ## v0.1.8
 
