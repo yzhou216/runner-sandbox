@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Helpers that take the boxes of a test video apart and put them together
-//! again, for the tests of files that [`movie`](super::movie) does not
-//! write
-
 use mp4_atom::{Decode, Encode, Mdia, Minf, Moov, Stbl, Trak};
 
 /// Box of an MP4 file, as its type and the bytes that follow its header

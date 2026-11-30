@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Shows and devices that the tests of opening share: devices that fail to
-//! open, and audio with mixers that need no sound card
-
 use std::{
     sync::{
         Arc, Condvar, Mutex, PoisonError,
@@ -74,14 +71,12 @@ impl Gate {
         Self(Arc::new((Mutex::new(false), Condvar::new())))
     }
 
-    /// Lets the threads that wait at the gate through, now and later
     pub(super) fn release(&self) {
         let (open, waiting) = &*self.0;
         *open.lock().unwrap_or_else(PoisonError::into_inner) = true;
         waiting.notify_all();
     }
 
-    /// Waits until the gate is open
     pub(super) fn pass(&self) {
         let (open, waiting) = &*self.0;
         let _ = waiting.wait_timeout_while(

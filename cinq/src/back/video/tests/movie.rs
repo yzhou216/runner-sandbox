@@ -2,13 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Video files that the tests make as they run, with the H.264 that
-//! [`stream`] writes and the MP4 boxes of [`atoms`], so that the repository
-//! holds none
-//!
-//! Each picture of a test video is gray, and lighter than the one before
-//! it, so that a picture tells which one it is by its shade.
-
 mod atoms;
 mod stream;
 

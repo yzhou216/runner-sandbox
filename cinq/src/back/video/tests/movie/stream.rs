@@ -2,20 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! H.264 of the test videos, written out bit by bit: gray pictures in the
-//! Constrained Baseline profile, whose sync pictures are IDR pictures that
-//! hold their pixels as they are, in I_PCM macroblocks, and whose other
-//! pictures are P pictures that make the picture before them a step
-//! lighter
-//!
-//! A P picture predicts each macroblock from the same place in the picture
-//! before it, and adds one coefficient of 3 to each block of four by four
-//! pixels, which at QP 24 makes every pixel 8 lighter, with deblocking off
-//! so that every pixel of a picture keeps the same shade.  Decoding a P
-//! picture thus needs the pictures before it back to the last sync
-//! picture, as with any encoder.  Pictures show in the order they decode,
-//! which the parameter sets derive from the numbers of the frames.
-
 /// Width and height of a picture, in macroblocks of 16 by 16 pixels
 pub(super) const MACROBLOCKS: (usize, usize) = (4, 3);
 

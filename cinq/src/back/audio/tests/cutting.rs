@@ -2,12 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of telling a sound that stops before the end of its file, as one
-//! does whose file is cut short, on the mock backend of kira, which plays
-//! ten milliseconds of sound each time a test lets it.  The decoder of a
-//! file whose data lies short of its header fails at once, so that its sound
-//! stops as it starts.
-
 use std::thread;
 
 use super::voice::{DECODING, audio, fired_promising, sounding, target, video};

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the reason that the status bar tells when the keyboard leaves a
-//! field that holds a value that was not applied
-
 use super::{after, show, typed_setting};
 use crate::{
     back::{OutputId, Place},

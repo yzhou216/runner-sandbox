@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of where the problems with the configuration file point in its
-//! text
-
 use std::path::PathBuf;
 
 use miette::{GraphicalReportHandler, GraphicalTheme};
@@ -23,7 +20,6 @@ fn read(text: &str) -> Config {
     }
 }
 
-/// Returns what each problem says, along with the text that it lies in
 fn lying(config: &Config) -> Vec<(&str, Option<&str>)> {
     let text = config.text.as_deref().unwrap_or_default();
     config
@@ -117,6 +113,25 @@ fn keymap_that_starts_from_itself_lies_where_the_loop_closes() {
     // Last `"a"`, which the keymap b starts from, rather than the first
     let closing = text.rfind("\"a\"").map(|start| start..start + 3);
     assert_eq!(config.problems[0].span, closing);
+}
+
+#[test]
+fn thousands_of_chained_keymaps_with_problems_read_without_copying_them_again() {
+    let count = 20_000;
+    let keymaps: String = (0..count)
+        .map(|index| {
+            let from = if index + 1 < count {
+                format!("k{}", index + 1)
+            } else {
+                "vi".to_owned()
+            };
+            format!("[keymaps.k{index}]\nfrom = \"{from}\"\nnonesuch = [\"F5\"]\n")
+        })
+        .collect();
+    let start = std::time::Instant::now();
+    let config = read(&format!("keymap = \"k0\"\n{keymaps}"));
+    assert_eq!(config.problems.len(), count);
+    assert!(start.elapsed() < std::time::Duration::from_secs(5));
 }
 
 #[test]
