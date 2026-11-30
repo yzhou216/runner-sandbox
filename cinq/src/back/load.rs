@@ -9,6 +9,8 @@
 //! interface runs it off its own thread.
 
 #[cfg(test)]
+mod fuzz;
+#[cfg(test)]
 pub(super) mod tests;
 mod watch;
 

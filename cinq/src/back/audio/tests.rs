@@ -87,7 +87,7 @@ pub(in crate::back) fn silence_at(seconds: f32, rate: u32) -> Vec<u8> {
 }
 
 /// Returns `seconds` of silence as a WAV file in 16 bits
-fn silence_in(seconds: f32, rate: u32, channels: u16) -> Vec<u8> {
+pub(in crate::back) fn silence_in(seconds: f32, rate: u32, channels: u16) -> Vec<u8> {
     let width = 2 * channels;
     let data = (seconds * rate as f32) as u32 * u32::from(width);
     [

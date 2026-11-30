@@ -62,33 +62,3 @@ fn wav_file_of_one_or_two_channels_is_probed() {
         assert!(probe(&path).is_ok());
     });
 }
-
-/// Returns the bytes that the digits of `text` name, two to a byte
-fn bytes(text: &str) -> Vec<u8> {
-    (0..text.len())
-        .step_by(2)
-        .map(|at| u8::from_str_radix(&text[at..at + 2], 16).expect("two hexadecimal digits"))
-        .collect()
-}
-
-#[test]
-fn wav_file_whose_header_makes_a_decoder_panic_is_not_a_sound_file_that_cinq_can_play() {
-    // Sample rate of zero, which kira divides the frames by, found by
-    // mutating a valid file
-    let silent = bytes(concat!(
-        "524946462404000057415645666d7420",
-        "10000000010001000000000000000000",
-        "000010006461746100000000",
-    ));
-    assert_eq!(failing(&silent), "not a sound file that cinq can play");
-    // Format chunk after a chunk of an odd size, which overflows in the
-    // decoder of a build that checks, and may read in one that does not
-    let odd = bytes(concat!(
-        "524946463c000000574156454c495354",
-        "07000000000000000000000000666d74",
-        "2010000000010000ff00000000000000",
-        "0000001000",
-    ));
-    let (_directory, path) = saved("sound.wav", &odd);
-    let _ = probe(&path);
-}

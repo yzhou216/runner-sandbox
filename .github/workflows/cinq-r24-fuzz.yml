@@ -29,7 +29,8 @@ jobs:
           - { test: fuzz_osc, limit: 5000, heap: 1024 }
           - { test: fuzz_channels, limit: 5000, heap: 1024 }
           - { test: fuzz_track, limit: 5000, heap: 1024 }
-          - { test: fuzz_probe, limit: 5000, heap: 1024 }
+          - { test: fuzz_sound, limit: 5000, heap: 1024 }
+          - { test: fuzz_video, limit: 5000, heap: 1024 }
           - { test: fuzz_still, limit: 30000, heap: 3072 }
         profile: [debug, release]
     env:
