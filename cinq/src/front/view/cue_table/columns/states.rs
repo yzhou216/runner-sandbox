@@ -13,7 +13,7 @@ use itertools::Itertools;
 pub(in crate::front::view::cue_table) use look::Look;
 
 use crate::{
-    back::{Cue, Groups, Kind, Problem, Unlit, Workspace},
+    back::{Active, Cue, Groups, Kind, Problem, Unlit, Workspace},
     front::view::{format, theme},
 };
 
@@ -193,7 +193,7 @@ fn hidden_runs(workspace: &Workspace, groups: &Groups, cue: &Cue) -> Vec<Line> {
     } else {
         &[]
     };
-    let (paused, running): (Vec<_>, Vec<_>) = members
+    let (paused, running): (Vec<&Active>, Vec<&Active>) = members
         .iter()
         .filter(|member| member.kind != Kind::Group)
         .filter_map(|member| workspace.active_of(member.id))
