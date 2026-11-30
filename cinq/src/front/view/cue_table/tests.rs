@@ -9,6 +9,7 @@ mod fitting;
 mod groups;
 mod output_failed;
 mod send_failed;
+mod speed;
 mod state;
 
 use iced::{Theme, widget::text};
@@ -32,11 +33,12 @@ fn show(sends: Option<Sends>) -> Workspace {
 
 fn texts(workspace: &Workspace, column: Column) -> Vec<String> {
     let groups = workspace.lists()[0].groups();
+    let patched = workspace.patched_ids();
     groups
         .list()
         .cues
         .iter()
-        .map(|cue| column.text(workspace, &groups, cue))
+        .map(|cue| column.text(workspace, &groups, &patched, cue))
         .collect()
 }
 
@@ -44,7 +46,6 @@ fn told<Style>(lines: Vec<(String, Style)>) -> Vec<String> {
     lines.into_iter().map(|(line, _)| line).collect()
 }
 
-/// Returns whether `style` is the color of a warning
 fn yellow(style: impl Fn(&Theme) -> text::Style) -> bool {
     let theme = theme::modus_vivendi();
     style(&theme).color == text::warning(&theme).color
