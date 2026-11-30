@@ -2,19 +2,18 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
 The changes under test to github.com/yzhou216/flake, as a diff against
 3141a24, under the terms of that repository: refactor/integration-9,
-which is group 7, the move of the disko input to disko master, and
-group 8, which applies nix-community/disko#1316 and
+which is group 7 without e867846, the move of the disko input to
+disko master, and group 8, which applies nix-community/disko#1316 and
 nix-community/disko#1317 through patched.nix and drops the label of the
 bcachefs device; and galago/bcachefs-encryption on top, which switches
 galago to modules/nixos/disko/bcachefs-encrypted.nix:
 
   5a67515 graphic: move the services of a graphical session out of tty
   6af249c tty: keep the graphics stack off on headless machines
-  e867846 tty: leave a todo to replace keyd with makima
-  453b190 flake: follow the master branch of disko
-  d4f868b flake: apply the bcachefs pull requests of disko in patched.nix
-  6b959e5 disko: drop the label of the bcachefs device
-  7ed00c1 galago: encrypt the disk with bcachefs and swap with a random key
+  4ad734d flake: follow the master branch of disko
+  a330562 flake: apply the bcachefs pull requests of disko in patched.nix
+  04194a9 disko: drop the label of the bcachefs device
+  845b7d1 galago: encrypt the disk with bcachefs and swap with a random key
 
 diff --git a/flake.lock b/flake.lock
 index 6be3177..08bc4f9 100644
@@ -216,10 +215,10 @@ index 14c97d4..79cd332 100644
 +  security.polkit.enable = true;
  }
 diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
-index 986a6ed..4d409c6 100644
+index 986a6ed..f5071ed 100644
 --- a/modules/nixos/tty/peripherals.nix
 +++ b/modules/nixos/tty/peripherals.nix
-@@ -1,32 +1,25 @@
+@@ -1,32 +1,23 @@
 +{ lib, ... }:
  {
 -  services = {
@@ -251,8 +250,6 @@ index 986a6ed..4d409c6 100644
 -          main.capslock = "leftcontrol";
 -          "control"."[" = "esc";
 -        };
-+  # TODO: migrate to makima (https://github.com/cyber-sushi/makima), since
-+  # keyd is unmaintained
 +  services.keyd = {
 +    enable = true;
 +    keyboards.default = {
