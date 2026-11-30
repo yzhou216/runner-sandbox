@@ -204,8 +204,8 @@ fn a_worker_that_survived_a_panic_is_listed_and_counted_until_it_recovers() {
     assert_eq!(told(&calm), Vec::<String>::new());
     assert_eq!(told(&crashed), ["Light output: internal error"]);
     assert_eq!(
-        crate::front::warnings::warnings(&crashed),
-        crate::front::warnings::warnings(&calm) + 1
+        crate::front::view::warnings(&crashed),
+        crate::front::view::warnings(&calm) + 1
     );
     let recovered = App {
         problems: Problems {
