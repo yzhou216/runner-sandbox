@@ -52,7 +52,9 @@ jobs:
             cp librewolf-cookies/after.cfg "$dir/librewolf.overrides.cfg"
             cp "librewolf-cookies/permissions-$VARIANT" "$dir/permissions"
           fi
-          echo "HOME=$home" >> "$GITHUB_ENV"
+          # LibreWolf looks in XDG_CONFIG_HOME first, which runners set
+          printf '%s\n' "HOME=$home" "XDG_CONFIG_HOME=$home/.config" \
+            >> "$GITHUB_ENV"
           find "$home" -type f | tee out/files.txt
       # geckodriver takes the program itself, not the wrapper script of nixpkgs
       - name: Sign in, restart and check
