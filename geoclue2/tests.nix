@@ -63,7 +63,10 @@ let
         {
           nixpkgs.hostPlatform = "x86_64-linux";
           boot.loader.grub.enable = false;
-          fileSystems."/".device = "/dev/vda";
+          fileSystems."/" = {
+            device = "/dev/vda";
+            fsType = "ext4";
+          };
           system.stateVersion = lib.trivial.release;
         }
       ];
@@ -132,7 +135,7 @@ let
               "systemctl show -p ExecStart automatic-timezoned-geoclue-agent"
               " > /tmp/report/agent-execstart"
           )
-          m.copy_from_vm("/tmp/report", name)
+          m.copy_from_machine("/tmp/report", name)
           report[name] = {
               "timezone": tz(m),
               "reachedTokyo": reached[name],
