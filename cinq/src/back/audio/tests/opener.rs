@@ -100,7 +100,6 @@ fn on_a(channels: Channels) -> Workspace {
         .apply(Command::EditOutput(MAIN, OutputEdit::Channels(channels)))
 }
 
-/// Waits until a device has noted `event`
 fn noted(events: &Mutex<Vec<String>>, event: &str) {
     waiting(|| {
         logged(events)
