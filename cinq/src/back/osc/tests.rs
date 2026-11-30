@@ -6,7 +6,6 @@
 
 use super::{Destination, framed, packet};
 
-/// Returns a bundle of `elements`, each with its size, after a time tag
 pub(super) fn bundle(elements: &[&[u8]]) -> Vec<u8> {
     let sized = elements
         .iter()
