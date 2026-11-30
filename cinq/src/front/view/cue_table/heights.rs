@@ -6,11 +6,12 @@
 //!
 //! A row is as tall as its tallest cell, and a cell is as tall as the lines
 //! of text that it holds, since each text lines up with the others in one
-//! monospace font.  Only three columns hold text that can take more than one
-//! line: the Name and Target columns, whose text wraps in the room of the
-//! column, and the State column, which holds one text per line.  Every other
-//! column is as wide as its widest text and takes one line.  A text that
-//! fits its room by the advances of the font takes one line, and any other
+//! monospace font.  The Name column takes the room that is left, and every
+//! other column is as wide as its widest text by the columns of the font.
+//! That holds for a plain text only, since a system may set another text,
+//! such as a Chinese one, in another font, so that it wraps in the room of
+//! its column.  The text of every column is therefore counted.  A text that
+//! fits its room by the columns of the font takes one line, and any other
 //! goes to the text engine of iced, so that the line breaks are those of the
 //! drawn cell by construction, whatever the break rules of the engine are.
 //!
@@ -28,11 +29,10 @@ use iced::{
     font::Weight,
     widget::text::{LineHeight, Shaping, Wrapping},
 };
-
-mod advance;
+use unicode_width::UnicodeWidthStr;
 
 use super::{
-    CELL_PADDING, CELL_SPACE, HALF_SEPARATOR, INDENT, ROW_PADDING, ROW_SEPARATOR,
+    CELL_PADDING, CELL_SPACE, HALF_SEPARATOR, INDENT, RADIO, ROW_PADDING, ROW_SEPARATOR,
     cells::{name_text, state_lines},
     columns::Column,
     fitting::Fitted,
@@ -154,13 +154,22 @@ pub(super) fn heights(
     // Room that the table leaves the name, as it divides what the others leave
     let name =
         (room - fixed) - CELL_SPACE * columns.len().saturating_sub(1) as f32 - 2.0 * CELL_PADDING;
-    let width_of = |column: Column| {
-        columns
-            .iter()
-            .find(|&&(shown, _)| shown == column)
-            .and_then(|&(_, width)| width)
-    };
-    let (target, state) = (width_of(Column::Target), width_of(Column::State));
+    // Columns of fixed width that hold plain text, with the room that each leaves its text, which
+    // the Number column shares with the radio beside the number
+    let texted: Vec<(Column, f32)> = columns
+        .iter()
+        .filter(|&&(column, _)| column != Column::State)
+        .filter_map(|&(column, width)| {
+            width.map(|width| match column {
+                Column::Number => (column, width - RADIO),
+                _ => (column, width),
+            })
+        })
+        .collect();
+    let state = columns
+        .iter()
+        .find(|&&(column, _)| column == Column::State)
+        .and_then(|&(_, width)| width);
     let failing = faults::failing(app);
     let line = line_height();
     // The text engine adds the line height once for each line, which rounds
@@ -176,9 +185,8 @@ pub(super) fn heights(
             (room >= char_width()).then(|| {
                 let bold = cue.kind == Kind::Group;
                 let named = lines(&name_text(app, layout, cue, counting), room, bold);
-                let targeted = target.map(|width| {
-                    let text =
-                        Column::Target.text(&app.workspace, &layout.groups, layout.patched(), cue);
+                let plain = texted.iter().map(|&(column, width)| {
+                    let text = column.text(&app.workspace, &layout.groups, layout.patched(), cue);
                     height(lines(&text, width, false))
                 });
                 let stated = state.map(|width| {
@@ -187,10 +195,10 @@ pub(super) fn heights(
                         total + stacked(lines(text, width, false))
                     }) + 2.0 * ROW_PADDING
                 });
-                // The Number cell takes one line, and the other columns never take more
-                [Some(height(1)), Some(height(named)), targeted, stated]
+                [height(1), height(named)]
                     .into_iter()
-                    .flatten()
+                    .chain(plain)
+                    .chain(stated)
                     .fold(0.0, f32::max)
             })
         })
@@ -220,9 +228,11 @@ fn lines(text: &str, width: f32, bold: bool) -> usize {
     let weight = if bold { Weight::Bold } else { Weight::Normal };
     text.split('\n')
         .map(|part| {
-            // A fit by room to spare needs no engine, whatever its rounding.  The
-            // advances of a text that is not ASCII, or is bold, are not measured
-            if !bold && part.is_ascii() && advance::fits(part, width) {
+            // A fit of a pixel to spare needs no engine, whatever its rounding.  The
+            // columns of a text that is not ASCII, or is bold, are not those of the font
+            let fits =
+                !bold && part.is_ascii() && part.width() as f32 * char_width() <= width - 1.0;
+            if fits {
                 1
             } else {
                 measured(part, width, weight)
