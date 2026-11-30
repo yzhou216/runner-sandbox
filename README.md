@@ -4,44 +4,15 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# cinq's cue table before and after the virtual rows and the page-key measure, driven in a headless sway window
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Three versions of cinq (snapshots in `old/`, `mid/`, `new/`: v0.1.8 bcbc2b2ff, ceadceefe, and 273a44408 with
+its tests off) each driven twice over a show of 2,000 cues (`gui/`), 42 steps, one screenshot and one video
+for each pass, compared pixel by pixel.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
-
-## Setup
-
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- Runner: ubuntu-latest, 4 cores, x86_64, headless sway, wtype, a virtual pointer (`gui/vptrd.c`), grim, wf-recorder
+- Run 46349635615 (success): the passes and the comparison
+- Runs 46345271420 and 46347565462: the `new` build failed its own tests in the Nix build (the snapshot of the
+  first run was 5c8c9ac15, of the second 273a44408), so `new/flake/cinq.nix` has `doCheck = false`
+- Result: the same rows, wraps, selection, and frames in all steps; 28 of 42 steps differ by a few pixels of
+  antialiasing, and in four steps the text of a row sits 1 px lower in `new`
