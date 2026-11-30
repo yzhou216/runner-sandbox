@@ -14,14 +14,14 @@ mod diag {
         let layout = Rc::new(Layout::of(&app.workspace, app.current()));
         let columns = fitting(&app, &layout, room);
         let counting = columns.iter().all(|&(column, _)| column != Column::Target);
-        println!("DIAG columns {columns:?} counting {counting}");
+        println!("DIAG columns {:?} counting {counting}", columns.iter().map(|c| c.1).collect::<Vec<_>>());
         let worked = heights(&app, &layout, &columns, room, counting).expect("prediction");
         let table = table_of(&app, &layout, &columns, counting, Header::Blank, layout.rows())
             .padding_y(0);
         let rig = Rig::sized(table.into(), Size::new(room, f32::INFINITY));
         let root = rig.layout();
         let cells: Vec<_> = root.children().skip(columns.len()).collect();
-        let failing = crate::front::view::cue_table::faults::failing(&app);
+        let failing = crate::front::faults::failing(&app);
         let rows = layout.rows();
         let mut shown = 0;
         for (row, chunk) in cells.chunks(columns.len()).enumerate() {
@@ -37,7 +37,7 @@ mod diag {
                     "DIAG target {:?}",
                     Column::Target.text(&app.workspace, &layout.groups, layout.patched(), cue)
                 );
-                println!("DIAG state {:?}", state_lines(&app, &layout, cue, &failing));
+                println!("DIAG state {:?}", state_lines(&app, &layout, cue, &failing).iter().map(|s| s.0.clone()).collect::<Vec<_>>());
                 chunk.iter().for_each(|c| println!("DIAG cell {:?}", c.bounds()));
             }
         }
