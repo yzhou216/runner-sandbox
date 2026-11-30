@@ -41,13 +41,7 @@ and creates it where it is not there, and keeps the link.
 A file can leave out any setting but the *name* of a list, the *name* and the
 *channels* of an output, the *id* and the *address* of an instrument, and the
 *id* and the *kind* of a cue.
-A key or table that this version of *cinq* does not know, such as *levl* for
-*level* or *[[lists]]* for *[[list]]*, makes the file fail to open, and the
-warning names its line and the key, so that a typo never goes unnoticed and
-is never dropped by the next save.
-Every key that an earlier version wrote is still known, so that the shows of
-those versions open, but a show that uses a setting of a newer version does
-not.
+*cinq* passes over settings that it does not know.
 
 # OUTPUTS
 
@@ -75,8 +69,6 @@ Each output is a table in the array *output*, in order:
 *channels*
 	Channels of the device that the output plays on, counted from 1 to 256: _3_
 	for one channel, and _1-2_ or _1,3_ for two, the left first.
-	A dash joins two neighboring channels in rising order, and a comma any
-	two different ones.
 	Every output has them, and a file whose output lacks them cannot be opened:
 	the warning names the output by its place among the *output* tables, as
 	*output 2*, and gives the line of its table.
@@ -98,9 +90,6 @@ So does an output on channels past those of its device, while the other outputs
 of the device play.
 *cinq* tries such a device again every two seconds, so that a device plugged in,
 or a Dante Virtual Soundcard started, plays with nothing for the operator to do.
-A device that takes no samples that *cinq* can play, as an ALSA card that takes
-packed 24-bit samples alone does, is not tried again, and its warning says
-why.
 A device that has fewer channels than an output names is looked at again as
 well, so that a Dante Virtual Soundcard whose channels are raised plays them,
 ever more seldom while it offers no more, up to every thirty seconds.
@@ -109,14 +98,6 @@ for a dialog does not, is shown as not answering after five seconds, and it
 holds up no other device.
 Changing an output opens again only the devices that the change touches, so
 that the sound on the others plays on.
-A cue that sends to outputs on two devices goes on playing on one of them while
-the other changes: its output moves to another device, the device stops or
-opens again, an output needs more of its channels, or the cue stops sending to
-it or begins to.
-Only the sound on the device that changed stops or starts, from where the cue
-is.
-Moving an output to another place in the list changes no device and leaves the
-sound playing.
 A device that stops while cues play on it, as one unplugged or a Dante Virtual
 Soundcard that restarts, holds their clocks until it tells that it stopped, or
 until it has asked for no sound for three seconds, after which they go on by
@@ -177,8 +158,8 @@ Each cue is a table in the array *cue* of its list:
 	describes, and a network cue sends a message over the network, as
 	*NETWORK* describes.
 	A start cue starts another cue, a pause cue pauses it, a devamp cue lets
-	it leave its loop, and a GoTo cue moves the standby cue of the list that
-	holds its target to the target, as *CONTROL CUES* describes.
+	it leave its loop, and a GoTo cue moves the standby cue of its list to
+	it, as *CONTROL CUES* describes.
 	A group cue fires the cues below it that it holds all at once, as
 	*GROUPS* describes.
 	The clock of an audio or video cue follows its sound as the audio device
@@ -201,20 +182,18 @@ Each cue is a table in the array *cue* of its list:
 	A file that no decoder of sound reads, as one of another format or
 	one cut off within its first bytes, reads _not a sound file that cinq
 	can play_.
-	A WAV file of more than two channels reads _holds more than two channels_,
-	since the decoder of *cinq* plays one or two.
-	Every two seconds, *cinq* looks at the size and the modification time of
-	each file of a cue that does not run, and reads again a file that has
-	changed or gone, so that a file that goes warns before its cue fires, and
-	replacing or restoring the file clears the warning.
+	*cinq* looks at the size and the modification time of every file of the
+	show every two seconds, and reads again a file that has changed or gone,
+	so that a file that goes warns before its cue fires, and replacing or
+	restoring the file clears the warning.
 	A failure that only playing finds, such as a picture cut short, stays
 	until the file changes.
 	A sound that stops while more than a second of its file remains, or a
 	sound that loops and stops at all, while its audio device plays on,
-	is such a failure, as a file cut short or one of more than two channels in
-	a format other than WAV, which *cinq* cannot decode, makes it: its cue
-	reads *BROKEN* with the reason _its sound stopped early_, and *cinq* says
-	so once on standard error.
+	is such a failure, as a file cut short or one of more than two channels,
+	which *cinq* cannot decode, makes it: its cue reads *BROKEN* with the
+	reason _its sound stopped early_, and *cinq* says so once on standard
+	error.
 	A device that stalls, a fade, a stop, a panic, or a devamp never
 	counts.
 
@@ -400,7 +379,7 @@ black where it is not wholly opaque.
 A picture of more than 134 million pixels, as a damaged file can declare, reads
 _holds a picture too large to show_.
 It shows until something stops it, such as a fade cue that stops it, a stop
-cue, or a panic, so that the *follow* advance never fires the cue after it.
+cue, or a panic, so that a cue that follows it waits for GO.
 
 The pictures of picture and video cues show in a stage window of their own,
 which opens beside the main window once the show holds a picture or video
@@ -506,8 +485,6 @@ send of a round fails, the sidebar lists a warning, such as _Light output: no
 network interface_ or _Light output: not sent: network unreachable_, and
 counts it, and standard error says it once.
 The warning goes once a round of sending gets a packet out.
-A socket that cannot be opened is tried again every two seconds, and the warning
-goes once it opens.
 
 # NETWORK
 
@@ -516,22 +493,16 @@ over, as the network cues of QLab do, so that a GO in *cinq* can fire a cue
 of a lighting console or of another program.
 It takes no time, and does nothing else.
 
-The *destination* of a network cue is _host:port_, or _tcp://host:port_, for
-TCP, where *cinq* frames each packet with SLIP, as OSC 1.1 asks of streams, or
-_udp://host:port_ for UDP, with one packet in each datagram.
+The *destination* of a network cue is _host:port_ for TCP, where *cinq* frames
+each packet with SLIP, as OSC 1.1 asks of streams, or _udp://host:port_ for
+UDP, with one packet in each datagram.
 The host is an IPv4 address, or a name that *cinq* reaches at its first IPv4
 address.
 It holds no colon, bracket, or slash, so that an IPv6 address and a URL read as
 no destination.
-A host whose last part is a number or begins with _0x_ must be an IPv4 address
-of four decimal numbers without a leading zero, so that _010.0.0.1_,
-_0x7f.0.0.1_, and _127.1_ read as no destination, where the system would take
-them for other addresses.
 A port that is not a number from 1 to 65535 reads *BAD PORT*.
 An address avoids waiting for a name to resolve, which holds up the messages
 behind it for as long as the name server takes.
-A UDP destination that holds a name is resolved once for each run of messages
-that follow each other within a second, as a TCP connection is kept.
 *cinq* keeps a TCP connection to a destination open while messages to it
 follow each other within a second, and makes a new one for the first message
 after that, so that a message never waits in a connection whose cable is
@@ -552,13 +523,10 @@ since a cue that fires late can do more harm than one that does not fire.
 This happens when the destination refuses the connection, or does not take it
 in time, as a console that has lost its power or its cable does.
 It happens as well when the message waits behind others.
-A UDP message fails only where the host cannot be found in time or the system
-cannot send it, since nothing answers it.
-Where *cinq* ends with messages on their way, it waits for them, for a second at
-most, so that a cue fired just before the window closes still sends.
-The sidebar warns of a lost message for the first cue that names the
-destination, as _3 Send: message not sent: connection refused_, and pressing
-the warning selects the cue, whose inspector shows the destination.
+A UDP message reports no failure, since nothing answers it.
+The sidebar warns of it for the first cue that names the destination, as
+_3 Send: message not sent: connection refused_, and pressing the warning
+selects the cue, whose inspector shows the destination.
 The *State* of every network cue that names the destination reads *SEND
 FAILED* in yellow, as that of a cue that sends to a failed output reads
 *OUTPUT FAILED*, also while the cue is only next, so that the cue that was
@@ -620,10 +588,7 @@ Where the loop ends with the cue, the run ends at the end of that pass.
 The pass that it leaves at is the first to end more than half a second after
 the devamp cue acts, since the sound needs that long to leave its loop at the
 end of a pass, neither a pass early nor a pass late.
-For a sound of a sample rate below 46.8 kHz that time is longer: the 16384
-frames that its decoder reads ahead of it, which are 0.37 seconds at 44.1 kHz,
-and 0.15 seconds more.
-A loop shorter than that time can still go round once more.
+A loop shorter than about half a second can still go round once more than that.
 A target that does not run is left alone, and a run that a devamp cue has let
 go on already keeps the pass that it leaves at.
 A target that is paused leaves at a pass end chosen from where it is paused,
@@ -661,8 +626,8 @@ GO with a cue inside a group on standby fires that cue alone, together with
 the cues that it holds where it is a group, and standby moves to the next cue
 below it, whether that is in the group or not.
 
-The *advance* and *post_wait* of a cue inside a group have no effect, since the
-group fires the cues beside it, and the inspector shows both settings disabled.
+The *advance* of a cue inside a group has no effect, since the group fires the
+cues beside it, and the inspector shows the setting disabled.
 The group goes on by its own *advance*, to the cue below everything that it
 holds:
 
@@ -769,14 +734,12 @@ absolute path of the file, and those to a show that has no file yet go in
 _untitled.cinq.toml_.
 ; if windows
 The drive of the file leads its path, as _C_ for _C:\\_, and a network share
-does as _server\\share_, so that files of the same path on another drive
+does as _UNC\\server\\share_, so that files of the same path on another drive
 or share keep their changes apart.
 ; end
 
 Closing the window, opening another show, or a crash leaves the kept changes
 in place.
-Closing the window first waits for the changes to be written, for five seconds at
-most, so that a disk that hangs cannot keep *cinq* running.
 The next time that the show opens, they come back as one change, which undo
 takes back to the show as saved.
 Saving the show, or taking back each of its changes, removes them.

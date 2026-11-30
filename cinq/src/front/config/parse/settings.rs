@@ -22,34 +22,24 @@ pub(super) fn osc_listen(table: &DeTable) -> (Option<SocketAddr>, Option<Problem
         return (None, None);
     };
     let address = match value {
-        DeValue::String(text) => socket_address(text),
+        DeValue::String(text) => text
+            .parse::<SocketAddr>()
+            .ok()
+            .filter(|address| address.port() > 0),
         _ => None,
     };
-    if address.is_some() {
-        return (address, None);
-    }
-    (None, Some(Problem::at(span, osc_listen_fault(value))))
-}
-
-/// Returns what to say of the value of `osc_listen` that is no address to
-/// listen on
-fn osc_listen_fault(value: &DeValue) -> &'static str {
-    match value {
-        // Settings are read as written, so the space is the problem
-        DeValue::String(text) if socket_address(text.trim()).is_some() => {
-            "osc_listen should be IP:port, with no space around it"
+    match address {
+        Some(address) => (Some(address), None),
+        None => {
+            let bad = match value {
+                DeValue::String(text) if is_host_name(text) => {
+                    "osc_listen must be IP:port, not a host name"
+                }
+                _ => "osc_listen must be IP:port, as 127.0.0.1:53000",
+            };
+            (None, Some(Problem::at(span, bad)))
         }
-        DeValue::String(text) if is_host_name(text.trim()) => {
-            "osc_listen should be IP:port, not a host name"
-        }
-        _ => "osc_listen should be IP:port, as 127.0.0.1:53000",
     }
-}
-
-fn socket_address(text: &str) -> Option<SocketAddr> {
-    text.parse::<SocketAddr>()
-        .ok()
-        .filter(|address| address.port() > 0)
 }
 
 /// Returns whether `text` is a host name and a port, which `osc_listen` does
@@ -89,9 +79,11 @@ pub(super) fn ready_ahead(table: &DeTable) -> (f64, Option<Problem>) {
         DeValue::Float(fraction) => fraction.as_str().parse().ok(),
         _ => None,
     };
-    if let Some(seconds) = seconds.filter(|seconds| (0.0..=f64::MAX).contains(seconds)) {
-        return (seconds, None);
+    match seconds.filter(|seconds| (0.0..=f64::MAX).contains(seconds)) {
+        Some(seconds) => (seconds, None),
+        None => {
+            let bad = "ready_ahead should be a number of seconds, 0 or more";
+            (READY_AHEAD, Some(Problem::at(span, bad)))
+        }
     }
-    let bad = "ready_ahead should be a number of seconds, 0 or more";
-    (READY_AHEAD, Some(Problem::at(span, bad)))
 }
