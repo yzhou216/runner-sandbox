@@ -29,7 +29,10 @@ use std::{
 use iced::Task;
 
 use super::on_own_thread;
-use crate::front::{App, Message, files::read};
+use crate::{
+    back::Revision,
+    front::{App, Message, files::read},
+};
 pub use keeper::{Keeper, Reader};
 
 const EXTENSION: &str = "cinq.toml";
@@ -41,12 +44,16 @@ pub struct Show {
     id: u64,
     /// File that holds the show, or none for a show not saved yet
     file: Option<PathBuf>,
-    /// Show as its file holds it
-    saved: String,
-    /// Show as its file would hold it now
-    text: String,
+    /// Revision of the show as its file holds it
+    saved: Revision,
+    /// Revision of the show as it stands, which tells whether the show has
+    /// unsaved changes without writing out its text
+    revision: Revision,
     /// Count of the changes to the show or to its file
     version: u64,
+    /// Serial of the newest save whose result has come in, so that the result
+    /// of an older one that ends late changes nothing
+    written: u64,
 }
 
 impl Show {
@@ -63,7 +70,7 @@ impl Show {
     }
 
     pub fn unsaved(&self) -> bool {
-        self.text != self.saved
+        self.revision != self.saved
     }
 
     pub fn mark(&self) -> &'static str {
@@ -112,7 +119,7 @@ impl Read {
             .and_then(Path::parent)
             .map_or_else(|| env::current_dir().unwrap_or_default(), Path::to_owned);
         let text = file.as_deref().map_or(Ok(None), read);
-        let kept = reader.map_or(Ok(None), |reader| reader.read(file.as_deref()));
+        let kept = reader.map_or(Ok(None), |reader| reader.read(file.as_deref(), &directory));
         Self {
             file,
             directory,
@@ -130,8 +137,11 @@ pub struct Saved {
     show: u64,
     /// File that the show went to
     file: PathBuf,
-    /// Show as the file holds it now
-    text: String,
+    /// Order in which the save began, among the saves of the run
+    serial: u64,
+    /// Revision of the show that was written, so that a change made while
+    /// the file was being written stays unsaved
+    revision: Revision,
     /// Why saving failed, in words that the bar and the sidebar can show,
     /// where standard error holds the whole error with its paths
     result: Result<(), String>,
@@ -152,14 +162,17 @@ pub(super) fn open(file: Option<PathBuf>, reader: Option<Reader>) -> Task<Messag
 }
 
 impl App {
-    pub(super) fn with_text(self) -> Self {
-        let text = self.workspace.show(self.show.directory());
-        if text == self.show.text {
+    /// Takes in the revision of the show when it has changed, which a move of
+    /// standby or an edit that changes nothing leaves alone, and counts the
+    /// change for the keeper
+    pub(super) fn with_revision(self) -> Self {
+        let revision = self.workspace.revision();
+        if revision == self.show.revision {
             return self;
         }
         Self {
             show: Show {
-                text,
+                revision,
                 version: self.show.version + 1,
                 ..self.show
             },
@@ -184,13 +197,25 @@ fn named(file: &Path) -> Cow<'_, str> {
         .map_or_else(|| file.to_string_lossy(), |name| name.to_string_lossy())
 }
 
+/// Returns `file` with the ending of a show in place of any `.toml` or
+/// `.cinq.toml` that it has, so that a typed name saves the same file with
+/// or without the ending.  The save panel of Darwin may add a `.toml` to the
+/// ending that the operator typed, which this takes away.
 fn with_extension(file: &Path) -> PathBuf {
-    if file
-        .extension()
-        .is_some_and(|extension| extension == "toml")
-    {
-        file.to_owned()
-    } else {
-        file.with_added_extension(EXTENSION)
+    match file.file_name().and_then(|name| name.to_str()) {
+        Some(name) => file.with_file_name(format!("{}.{EXTENSION}", without_ending(name))),
+        None => file.with_added_extension(EXTENSION),
     }
+}
+
+/// Returns `name` without its `.toml` endings and the `.cinq` before them, or
+/// `name` whole where that leaves nothing
+fn without_ending(name: &str) -> &str {
+    let untoml = name.trim_end_matches(".toml");
+    let bare = if untoml.len() == name.len() {
+        name
+    } else {
+        untoml.strip_suffix(".cinq").unwrap_or(untoml)
+    };
+    if bare.is_empty() { name } else { bare }
 }
