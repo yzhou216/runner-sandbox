@@ -4,44 +4,76 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# flake: makima in place of keyd through patched.nix, with a NixOS test against keyd
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+This session checks two commits of [yzhou216/flake](https://github.com/yzhou216/flake)
+on top of `refactor/integration-9` (3141a24 with group 7 and group 8):
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+1. `flake: apply the makima pull request of nixpkgs in patched.nix`, which
+   adds NixOS/nixpkgs#595374 (`nixos/makima: init`) to the nixpkgs pull
+   requests of patched.nix, applied at its current head without a pinned
+   commit or hash.  Tested as ec377db, since reworded as b872897 with the
+   same tree 9f7fed9.
+2. `graphic: remap the internal keyboard with makima instead of keyd`, which
+   removes keyd from `modules/nixos/tty/peripherals.nix` and enables
+   `services.makima` for user `yiyu` in `modules/nixos/graphic/peripherals.nix`,
+   with this configuration for "AT Translated Set 2 keyboard":
 
-## Setup
+   ```toml
+   [remap]
+   KEY_CAPSLOCK = ["KEY_LEFTCTRL"]
+   KEY_LEFTCTRL-KEY_LEFTBRACE = ["KEY_ESC"]
+   KEY_RIGHTCTRL-KEY_LEFTBRACE = ["KEY_ESC"]
+   ```
 
-Fork this repository, then clone it into the agent's skills directory:
+   Tested as 0ed5742, since reworded as 41e414d with the same tree 16b269d.
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+The harness is that of `flake/2026-11-30-integration-9` (`flake-check/`,
+`.github/workflows/flake-check.yml` and `flake-series.yml`), with these
+changes:
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+- There is no `base.patch`; the series holds all 7 commits on 3141a24, and
+  `flake-check/flake-check-at` runs `nix flake check` at commits 6 and 7.
+- The build job of `flake-check.yml` can use KVM, as in
+  `nixpkgs/2026-11-30-geoclue2-nogui`.
+- `flake-check/build.nix` has `nixpkgsPatched`, which builds the patched
+  nixpkgs tree of the candidate and reports what differs from the nixpkgs
+  input and the makima configuration of galago; `makimaTest`, the NixOS test
+  of the pull request; and `makimaKeyd`, a NixOS test with two machines, one
+  running keyd with galago's configuration before the change and one running
+  makima with galago's configuration after it.  Key presses and releases go
+  through QMP `input-send-event` to the PS/2 keyboard of QEMU, which the
+  kernel names "AT Translated Set 2 keyboard" as on galago, and evtest
+  records what each daemon's virtual keyboard emits.
 
-## Contributing
+All runs used `ubuntu-latest`, and `macos-latest` for the Darwin
+configurations.
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
+## Results
 
-## License
+| Run | Outcome |
+| --- | --- |
+| 46356174033 | Series of the 7 commits, each against the ones before it.  Commits 1 and 2 change only router's toplevel and what is built from it, commits 3 and 5 the disko scripts of galago and router, and commit 4 only the treefmt check.  Commit 6 changes the toplevel of galago and router through the patched tree alone (`etc-nix-registry.json`, `options.json`, the manual and the configuration manual page, and so the system path), and their vmWithDisko, diskoImages, and diskoImagesScript; their diskoScript, bcachefs-iso, openwrt, iris, and lexi stay the same.  Commit 7 changes the toplevel of galago by dropping `unit-keyd.service` and `etc-keyd-default.conf` and adding `unit-makima.service`, and the toplevel of router by dropping keyd and the uinput module, udev rule, and group that keyd enabled.  Every commit passes the treefmt check, `nix fmt` changes nothing twice, and `nix flake check --impure --all-systems --keep-going` passed at commits 6 and 7 |
+| 46356174041 | `[build]` of 3141a24 against the tip: `nixpkgsPatched` built, with #550395, #566470, and #595374 applied and no rejects; `makimaTest` passed; `makimaKeyd` passed, with keyd and makima the same in every case that galago's configuration describes, and different in three others (below).  Its evaluation of the tip against 3141a24 matches the series combined |
 
-Licensed under `0BSD OR CC0-1.0`
+What the virtual keyboard of each daemon emitted (`v` press, `^` release):
+
+| Keys | keyd | makima |
+| --- | --- | --- |
+| Caps Lock tapped | `LEFTCTRLv LEFTCTRL^` | same |
+| Caps Lock held with a | `LEFTCTRLv Av A^ LEFTCTRL^` | same |
+| Caps Lock with [ | `LEFTCTRLv LEFTCTRL^ ESCv ESC^ LEFTCTRLv LEFTCTRL^` | `LEFTCTRLv LEFTCTRL^ ESCv ESC^` |
+| left Control with [ | as Caps Lock with [ | as Caps Lock with [ |
+| right Control with [ | as Caps Lock with [ | `RIGHTCTRLv RIGHTCTRL^ ESCv ESC^` |
+| Caps Lock with [, then a | Escape, then Control+a | Escape, then a without Control |
+| Caps Lock with Shift and [ | Shift+Escape | Control+Shift+[ |
+
+## Notes
+
+- QEMU's PS/2 keyboard sends no typematic repeats, so makima, which forwards
+  the repeats of the physical keyboard, emitted none while Caps Lock was
+  held, and keyd, whose virtual keyboard repeats on its own, emitted 24 in a
+  second.  This says nothing about real hardware.
+- makima exits at startup until the user manager has `XDG_SESSION_TYPE` or
+  `WAYLAND_DISPLAY`; the test checks that it does, then sets what UWSM
+  exports on galago.
