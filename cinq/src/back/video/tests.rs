@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the video output and its decoder, on videos that [`movie`]
-//! makes and [`boxes`] changes, and on pictures that [`still`] makes
-
 mod boxes;
 mod damaged;
 mod decoding;
@@ -40,8 +37,6 @@ use movie::{RATE, picture_number};
 /// Longest that a test waits for a thread to decode a picture
 const PATIENCE: Duration = Duration::from_secs(10);
 
-/// Returns a workspace of one cue of `kind` that plays the file at `path`
-/// and has loaded it
 fn showing(path: &Path, kind: Kind) -> Workspace {
     let file = path.file_name().and_then(|name| name.to_str());
     let cue = Cue::new(CueId(1), "1", kind, "Cue").file(file.expect("the file has a name"));

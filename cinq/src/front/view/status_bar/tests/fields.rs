@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hints of the keys that act where a field, a checkbox, or a
-//! drop-down list has the keyboard
-
 mod hinting;
 mod notices;
 

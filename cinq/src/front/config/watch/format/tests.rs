@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of formatting the file after it changes
-
 use std::{fs, io};
 
 use tempfile::TempDir;

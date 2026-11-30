@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of UDP messages, to host names and to broadcast addresses
-
 use super::*;
 
 #[test]
