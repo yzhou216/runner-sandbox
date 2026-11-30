@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of pausing, starting, and restarting a group with the cues that act on it
-
 use super::*;
 
 #[test]
@@ -73,6 +71,6 @@ fn fade_and_devamp_cues_cannot_target_a_group() {
     ]);
     assert_eq!(
         problems(&workspace),
-        [(3, Problem::WrongTarget), (4, Problem::NotAudioOrVideo)]
+        [(3, Problem::WrongTarget), (4, Problem::WrongTarget)]
     );
 }

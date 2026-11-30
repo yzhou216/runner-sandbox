@@ -10,7 +10,6 @@ use iced::Task;
 use crate::front::{App, Message, keymap::Action};
 
 impl App {
-    /// Applies the `operator` that a key completed over `motion`
     pub(super) fn operated(
         self,
         operator: Action,
@@ -20,28 +19,16 @@ impl App {
         // Help page has no cues to operate on, and the stage window leaves
         // the cues to the main window
         let remark = self.refusal(operator);
-        let withheld = !self.help
-            && !self.stage.has_keyboard()
-            && remark.is_none()
-            && self.reached(operator, motion, count).is_none();
-        let app = Self {
-            notices: if withheld {
-                self.notices
-            } else {
-                self.notices.after_key(Some(operator))
-            },
-            ..self
-        };
-        if app.help || app.stage.has_keyboard() {
+        if self.help || self.stage.has_keyboard() {
             (
                 Self {
-                    notices: app.notices.with_remark(remark),
-                    ..app
+                    notices: self.notices.with_remark(remark),
+                    ..self
                 },
                 Task::none(),
             )
         } else {
-            let (app, task) = app.handled(Message::Across(operator, motion, count));
+            let (app, task) = self.handled(Message::Across(operator, motion, count));
             (
                 Self {
                     notices: app.notices.preferring_remark(remark),

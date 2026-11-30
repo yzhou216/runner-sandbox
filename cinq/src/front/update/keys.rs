@@ -26,6 +26,14 @@ use crate::{
     },
 };
 
+/// What the status bar tells when show mode drops a key that changes the show
+const LOCKED: &str = "Leave show mode to edit";
+
+/// What the status bar tells when the stage window has the keyboard, which
+/// leaves the keys that change the show to the main window, and how to give
+/// it the keyboard
+const STAGE: &str = "Click the main window to edit";
+
 /// What the status bar tells when the stage window has the keyboard and a key
 /// of search, help, or hint mode reaches it, which belong to the main window,
 /// and how to give it the keyboard
@@ -44,12 +52,12 @@ impl App {
             && !matches!(action, Action::Copy | Action::Undo | Action::Redo);
         match (self.help, self.stage.has_keyboard()) {
             (_, true) if action.stays_in_main_window() => Some(if action.changes_the_show() {
-                "Click the main window to edit"
+                STAGE
             } else {
                 MAIN_WINDOW
             }),
             (true, _) => None,
-            (false, _) => (!self.editable() && locked).then_some("Leave show mode to edit"),
+            (false, _) => (!self.editable() && locked).then_some(LOCKED),
         }
     }
 
@@ -63,8 +71,7 @@ impl App {
         let outcome = self.config.keymap.parse(&self.keys, press);
         let across = outcome.across();
         let action = outcome.action;
-        // An operator over a motion drops the notices once it finds rows to act on
-        let app = self.parsed(outcome.pending, action.filter(|_| across.is_none()));
+        let app = self.parsed(outcome.pending, action);
         match across {
             Some((operator, motion, count)) => app.operated(operator, motion, count),
             None => app.acted(action, repeat),

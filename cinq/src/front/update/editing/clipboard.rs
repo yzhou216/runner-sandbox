@@ -116,25 +116,26 @@ impl App {
     /// Show mode locks it as it does editing, so that it copies nothing
     /// either.
     pub(in crate::front::update) fn cut(self, count: usize) -> Self {
-        if !self.editable() {
-            return self;
-        }
-        let app = self
-            .clipped(count, "Cut", true)
-            .taking_away(count, Command::Cut);
-        Self {
-            notices: Notices {
-                clipped: app.notices.clipped.map(|clipped| Clipped {
-                    told: format::stopping(
-                        clipped.told,
-                        app.clipboard.cues.len(),
-                        app.notices.stopped.len(),
-                    ),
-                    ..clipped
-                }),
-                ..app.notices
-            },
-            ..app
+        if self.editable() {
+            let app = self
+                .clipped(count, "Cut", true)
+                .taking_away(count, Command::Cut);
+            Self {
+                notices: Notices {
+                    clipped: app.notices.clipped.map(|clipped| Clipped {
+                        told: format::stopping(
+                            clipped.told,
+                            app.clipboard.cues.len(),
+                            app.notices.stopped.len(),
+                        ),
+                        ..clipped
+                    }),
+                    ..app.notices
+                },
+                ..app
+            }
+        } else {
+            self
         }
     }
 
@@ -156,11 +157,11 @@ impl App {
     ) -> Self {
         let copies = &self.clipboard.cues;
         let elsewhere = self.clipboard.show != self.show.id();
-        let copied_ids: HashSet<CueId> = copies.iter().map(|cue| cue.id).collect();
+        let copied: HashSet<CueId> = copies.iter().map(|cue| cue.id).collect();
         let (cues, lost): (Vec<Cue>, Vec<(usize, usize)>) = (0..count.min(PASTE_LIMIT))
             .flat_map(|_| copies.iter().cloned())
             .take(PASTE_LIMIT)
-            .map(|cue| self.adapted(cue, elsewhere, &copied_ids))
+            .map(|cue| self.adapted(cue, elsewhere, &copied))
             .unzip();
         if cues.is_empty() {
             return Self {
@@ -168,7 +169,18 @@ impl App {
                 ..self
             };
         }
-        let told = self.paste_notice(&cues, &lost, elsewhere);
+        let unpatched = cues
+            .iter()
+            .filter(|cue| {
+                elsewhere && matches!(self.workspace.unlit(cue), Some(Unlit::Unpatched(_)))
+            })
+            .count();
+        let told = format::pasted_losses(
+            cues.len(),
+            lost.iter().map(|lost| lost.0).sum(),
+            lost.iter().map(|lost| lost.1).sum(),
+            unpatched,
+        );
         let first = self.workspace.next_cue_id();
         let paste = Command::Paste {
             list: self.list,
@@ -209,26 +221,6 @@ impl App {
                 ..cue
             },
             lost,
-        )
-    }
-
-    /// Returns what the status bar tells of a paste of `cues`, whose
-    /// `lost` holds the sends and targets that each of them lost
-    fn paste_notice(
-        &self,
-        cues: &[Cue],
-        lost: &[(usize, usize)],
-        elsewhere: bool,
-    ) -> Option<String> {
-        format::pasted_losses(
-            cues.len(),
-            lost.iter().map(|lost| lost.0).sum(),
-            lost.iter().map(|lost| lost.1).sum(),
-            cues.iter()
-                .filter(|cue| {
-                    elsewhere && matches!(self.workspace.unlit(cue), Some(Unlit::Unpatched(_)))
-                })
-                .count(),
         )
     }
 

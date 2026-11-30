@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the selection after deleting, undo, and standby move
-
 use super::show;
 use crate::{
     back::{CueId, Place},

@@ -6,7 +6,7 @@
 //! operator does something else
 
 use crate::{
-    back::{CueId, one_line},
+    back::CueId,
     front::{keymap::Action, update::Clipped},
 };
 
@@ -35,12 +35,9 @@ pub(in crate::front) struct Notices {
 
 impl Notices {
     /// Returns the notices with `told` as what the latest opening or saving
-    /// told, on one line, since the name of a file in it can hold a line break
+    /// told
     pub(in crate::front) fn with_told(self, told: Option<String>) -> Self {
-        Self {
-            told: told.as_deref().map(one_line),
-            ..self
-        }
+        Self { told, ..self }
     }
 
     pub(in crate::front) fn with_clipped(self, clipped: Option<Clipped>) -> Self {

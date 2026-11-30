@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys typed in hint mode: the letters that choose a place,
-//! those that take a letter back or leave the mode, and the keys and clicks
-//! that act as everywhere
-
 mod choosing;
 mod leaving;
 mod toggling;
@@ -30,8 +26,8 @@ fn place(act: Act, x: f32) -> Site {
 fn labelled() -> App {
     let places = vec![
         place(Act::Send(Message::SwitchList(1)), 0.0),
-        place(Act::Send(Message::ShowOutputs), 60.0),
-        place(Act::Reach, 120.0),
+        place(Act::Send(Message::ShowOutputs), 30.0),
+        place(Act::Reach, 60.0),
     ];
     let (app, _) = show(Some(CueId(2))).hinting();
     app.hinted(places)

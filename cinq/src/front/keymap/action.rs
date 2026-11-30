@@ -84,24 +84,6 @@ pub enum Action {
 }
 
 impl Action {
-    /// Returns every action in the order of the help page and of the table
-    /// of cinq(5), which is that of [`Action::VARIANTS`] except that the
-    /// menu actions follow `Cancel`, where the keys that act in a menu sit
-    /// together.  The variants keep them late, since the earlier of two
-    /// actions that clash keeps the key, and a menu key must not take it
-    /// from a move.
-    pub fn listed() -> impl Iterator<Item = Action> {
-        const MENU: [Action; 2] = [Action::Pick, Action::CloseMenu];
-        Self::VARIANTS
-            .iter()
-            .copied()
-            .filter(|action| !MENU.contains(action))
-            .flat_map(|action| {
-                let after: &[Action] = if action == Action::Cancel { &MENU } else { &[] };
-                std::iter::once(action).chain(after.iter().copied())
-            })
-    }
-
     pub fn name(self) -> &'static str {
         self.into()
     }
@@ -159,21 +141,11 @@ impl Action {
 
     /// Returns whether a key of the action that is held down acts only
     /// once: those of [`Action::AT_ONCE`], so that holding the key of Panic
-    /// does not cut a panic short, those of fullscreen, hint mode, and
-    /// help, which would otherwise toggle the stage window, the labels, or
-    /// the page back and forth, and those of open, save, and save as, which
-    /// would otherwise open a file dialog on every repeat
+    /// does not cut a panic short, and those of fullscreen and hint mode,
+    /// which would otherwise toggle the stage window or the labels back and
+    /// forth
     pub fn acts_once_a_press(self) -> bool {
-        self.acts_at_once()
-            || matches!(
-                self,
-                Action::Fullscreen
-                    | Action::Hint
-                    | Action::Help
-                    | Action::Open
-                    | Action::Save
-                    | Action::SaveAs
-            )
+        self.acts_at_once() || matches!(self, Action::Fullscreen | Action::Hint)
     }
 
     /// Returns whether a key of the action only moves the selection or the

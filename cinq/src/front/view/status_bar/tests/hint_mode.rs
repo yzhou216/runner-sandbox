@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hints while hint mode is on
-
 use super::{opened_with, texts};
 use crate::front::{
     App,

@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how a notice of a change fits in the room that the hints leave
-
 use super::*;
 
 #[test]

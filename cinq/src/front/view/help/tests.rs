@@ -6,8 +6,8 @@
 
 use super::{bound, counts, first_steps, names_fit};
 use crate::front::{
-    fixtures::{in_one_run, wide},
     keymap::{Action, Keymap, declared, desk},
+    view::char_width,
 };
 
 #[test]
@@ -49,15 +49,6 @@ fn first_steps_name_the_keys_of_the_keymap_in_use_in_at_most_five_lines() {
 }
 
 #[test]
-fn first_steps_leave_out_the_sentences_of_unbound_keys() {
-    let steps = first_steps(&desk("go = []\nundo = []"));
-    assert!(steps.starts_with("First steps: Escape is Panic, which stops everything.  j and k"));
-    assert!(steps.contains("o adds a cue below, and cc names it.  Tab moves"));
-    assert!(!steps.contains("GO") && !steps.contains("undoes") && !steps.contains("no key"));
-    assert!(steps.ends_with("Control+s saves the show.  The table lists every key."));
-}
-
-#[test]
 fn only_a_keymap_with_sequences_says_how_to_type_them() {
     assert!(Keymap::default().has_sequences());
     assert!(!declared("next = \"ArrowDown\"").has_sequences());
@@ -71,19 +62,15 @@ fn the_count_paragraph_names_the_outputs_that_a_count_acts_on() {
 
 #[test]
 fn the_names_in_the_configuration_file_give_way_in_a_window_too_narrow_for_them() {
+    let wide = |columns: f32| columns * char_width();
     [Keymap::default(), desk("")].iter().for_each(|keymap| {
         assert!(names_fit(keymap, wide(160.0)), "{}", keymap.name());
         assert!(!names_fit(keymap, wide(60.0)), "{}", keymap.name());
         // Every width from the narrowest that keeps the names keeps them
-        in_one_run(60..160, |room| names_fit(keymap, wide(room)));
+        let kept: Vec<f32> = (60..160)
+            .map(|room| room as f32)
+            .filter(|&room| names_fit(keymap, wide(room)))
+            .collect();
+        assert!(kept.windows(2).all(|pair| pair[1] == pair[0] + 1.0));
     });
-}
-
-#[test]
-fn the_keys_of_a_menu_follow_cancel_and_precede_the_moves_that_act_there_too() {
-    let vi = bound(&Keymap::default());
-    let at = |action| vi.iter().position(|&listed| listed == action).unwrap();
-    assert_eq!(at(Action::Pick), at(Action::Cancel) + 1);
-    assert_eq!(at(Action::CloseMenu), at(Action::Pick) + 1);
-    assert_eq!(at(Action::Next), at(Action::CloseMenu) + 1);
 }
