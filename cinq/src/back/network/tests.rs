@@ -9,9 +9,8 @@ mod tcp;
 mod udp;
 
 use std::{
-    cell::Cell,
     collections::BTreeMap,
-    io::{ErrorKind, Read, Write},
+    io::{ErrorKind, Read},
     iter,
     net::{TcpListener, TcpStream, UdpSocket},
     sync::atomic::Ordering,
@@ -19,7 +18,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use super::{Network, address::unfound, connection, deliver, ipv4_address, udp_socket};
+use super::{Network, ipv4_address, udp_socket};
 use crate::back::osc::{Destination, Outgoing, framed};
 
 /// Longest that a test waits, which only a broken test reaches

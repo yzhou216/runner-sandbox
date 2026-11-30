@@ -82,12 +82,10 @@ impl fmt::Display for Fault {
             }
             Fault::Stopped(reason) => write!(formatter, "stopped: {reason}"),
             Fault::Unanswered => formatter.write_str("the device does not answer"),
-            Fault::Channels(count) => {
-                write!(
-                    formatter,
-                    "its channels lie past the {count} that the device has"
-                )
-            }
+            Fault::Channels(count) => write!(
+                formatter,
+                "its channels lie past the {count} that the device has"
+            ),
         }
     }
 }
