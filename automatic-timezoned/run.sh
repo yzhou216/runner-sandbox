@@ -58,7 +58,8 @@ run_driver() { # name, expression of the driver
 }
 
 # Evaluation of the configurations
-if nix eval --impure --json --expr "import $here/eval.nix { nixpkgs = \"$PWD/nixpkgs\"; }" \
+if nix eval --impure --json \
+  --expr "removeAttrs (import $here/eval.nix { nixpkgs = \"$PWD/nixpkgs\"; }) [ \"polkitOffPlain\" ]" \
   >"$out/eval.json" 2>"$out/eval.log"; then
   jq . "$out/eval.json"
   echo "eval passed" | tee -a "$out/summary.txt"
@@ -67,6 +68,11 @@ else
   tail -n 40 "$out/eval.log"
   status=1
 fi
+
+# The error of a plain `security.polkit.enable = false`, if any
+nix eval --impure --expr "(import $here/eval.nix { nixpkgs = \"$PWD/nixpkgs\"; }).polkitOffPlain" \
+  >"$out/polkit-off.log" 2>&1 || true
+cat "$out/polkit-off.log"
 
 # NixOS test of automatic-timezoned, outside the build sandbox, so that
 # what it copies from the machines stays when it fails

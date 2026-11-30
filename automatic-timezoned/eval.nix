@@ -26,6 +26,7 @@ let
   timezoned.services.automatic-timezoned.enable = true;
   gnome.services.desktopManager.gnome.enable = true;
   pantheon.services.desktopManager.pantheon.enable = true;
+  noDocs.documentation.nixos.enable = false;
 
   eval =
     modules:
@@ -81,7 +82,29 @@ in
       pantheon
       timezoned
     ];
+    # Without the manual, whose options documentation builds from the
+    # sources of nixos/ and so changes with any module
+    geoclueOnlyNoDocs = [
+      { services.geoclue2.enable = true; }
+      noDocs
+    ];
+    gnomeNoDocs = [
+      gnome
+      noDocs
+    ];
+    timezonedNoDocs = [
+      timezoned
+      noDocs
+    ];
   };
+
+  # What a plain `security.polkit.enable = false` gives, for run.sh to show
+  # the error when it does not evaluate
+  polkitOffPlain =
+    (eval [
+      timezoned
+      { security.polkit.enable = false; }
+    ]).security.polkit.enable;
 
   polkitOff = {
     plain = tryPolkit [
