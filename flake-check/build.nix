@@ -135,6 +135,20 @@ in
     } | tee $out/report.txt
   '';
 
+  # Why packages that the series moves out of router remain in its
+  # closure: the paths that refer to them, and a chain from the system
+  routerWhy =
+    let
+      top = side: buildableOf sides.${side} "router";
+      info = side: closureOf sides.${side} "router";
+    in
+    pkgs.runCommand "router-closure-why" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+      mkdir $out
+      python3 ${./closure-why.py} ${info "base"} ${top "base"} ${info "candidate"} ${top "candidate"} \
+        '^cups-' '^bluez' '^mesa' '^libglvnd' '^libinput' '^colord' '^rtkit' '^acpilight' \
+        '^polkit-' '^automatic-timezoned' '^keyd' | tee $out/report.txt
+    '';
+
   # The runtime closure of router before and after flake.patch, without
   # the module of bcachefs: its size, and the packages and udev rules
   # that the series moves out of it
