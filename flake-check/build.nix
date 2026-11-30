@@ -519,15 +519,17 @@ in
   };
 
   /*
-    galago's graphical login with and without a default session type in
-    the user manager.  Both nodes take kwm, UWSM, and makima from galago
+    galago's graphical login with and without a session type for makima
+    before it.  The three nodes take kwm, UWSM, and makima from galago
     after flake.patch, and log in on tty1 to a bash profile that runs
-    `uwsm check may-start` and then the UWSM entry of kwm, as the
-    profile of yiyu does with river.  plain keeps the user.conf of
-    galago; ttydefault takes the one of router, with
-    DefaultEnvironment=XDG_SESSION_TYPE=tty.  The test records makima
-    and the user services before the login, in the session, and after
-    the logout, and what a Wayland client gets from the keys.
+    `uwsm check may-start` and then the UWSM entry of kwm, as the profile
+    of yiyu does with river.  plain keeps the user.conf of galago;
+    ttydefault takes the one of router, with
+    DefaultEnvironment=XDG_SESSION_TYPE=tty; svcenv keeps the user.conf
+    of galago and gives makima.service alone XDG_SESSION_TYPE=tty.  The
+    test records makima and the user services before the login, in the
+    session, and after the logout, and what a Wayland client gets from
+    the keys.
   */
   galagoSession =
     let
@@ -615,6 +617,12 @@ in
       nodes = {
         plain.systemd.user.settings.Manager = galago.systemd.user.settings.Manager;
         ttydefault.systemd.user.settings.Manager = router.systemd.user.settings.Manager;
+        # makima alone gets the session type, which it keeps over the one of
+        # the user manager, since it copies only the variables that it lacks
+        svcenv = {
+          systemd.user.settings.Manager = galago.systemd.user.settings.Manager;
+          systemd.services.makima.environment.XDG_SESSION_TYPE = "tty";
+        };
       };
 
       skipTypeCheck = true;
@@ -624,12 +632,15 @@ in
 
         SYMS = {"Control_L", "Control_R", "Shift_L", "Shift_R", "Alt_L", "Alt_R", "Super_L", "Super_R"}
 
-        nodes = [plain, ttydefault]
+        nodes = [plain, ttydefault, svcenv]
+        NAMES = [machine.name for machine in nodes]
+        EARLY = [ttydefault, svcenv]
 
 
         def user_units(machine):
+            """Active user units, with the PID of an instance name dropped"""
             out = machine.succeed(AS_YIYU + "systemctl --user list-units --no-legend --plain --state=active,failed,activating --type=service,socket,target")
-            return sorted(line.split()[0] + " " + line.split()[2] for line in out.strip().splitlines() if line.strip())
+            return sorted(re.sub(r"@[0-9]+\.", "@PID.", line.split()[0]) + " " + line.split()[2] for line in out.strip().splitlines() if line.strip())
 
 
         def failed_units(machine):
@@ -672,7 +683,8 @@ in
                 # gpg-agent and PipeWire start on demand, as on galago
                 machine.succeed(AS_YIYU + "gpg-connect-agent /bye")
                 machine.succeed(AS_YIYU + "systemctl --user start pipewire.service wireplumber.service")
-            ttydefault.wait_until_succeeds(f"grep -q '{VIRTUAL}' /proc/bus/input/devices", timeout=120)
+            for machine in EARLY:
+                machine.wait_until_succeeds(f"grep -q '{VIRTUAL}' /proc/bus/input/devices", timeout=120)
             plain.wait_until_succeeds("journalctl -u makima.service | grep 'Exiting Makima'")
             time.sleep(30)
             for machine in nodes:
@@ -690,11 +702,14 @@ in
             say()
             assert env_var(user_env(ttydefault), "XDG_SESSION_TYPE") == "tty"
             assert env_var(user_env(plain), "XDG_SESSION_TYPE") is None
-            assert results["ttydefault"]["before"]["active"] == "active" and results["ttydefault"]["before"]["virtual"] == 1
+            assert env_var(user_env(svcenv), "XDG_SESSION_TYPE") is None
+            for machine in EARLY:
+                assert results[machine.name]["before"]["active"] == "active" and results[machine.name]["before"]["virtual"] == 1
             assert results["plain"]["before"]["virtual"] == 0
             for machine in nodes:
                 assert not failed_units(machine), failed_units(machine)
-            note_grabs(ttydefault, "before the login")
+            for machine in EARLY:
+                note_grabs(machine, "before the login")
 
         with subtest("the graphical login"):
             for machine in nodes:
@@ -729,9 +744,10 @@ in
                 machine.screenshot(f"{machine.name}-session")
                 results[machine.name]["session_env"] = {k: env_var(env, k) for k in ["XDG_SESSION_TYPE", "WAYLAND_DISPLAY"]}
                 results[machine.name]["session_failed"] = failed_units(machine)
-            only_plain = sorted(set(results["plain"]["units"]) - set(results["ttydefault"]["units"]))
-            only_tty = sorted(set(results["ttydefault"]["units"]) - set(results["plain"]["units"]))
-            say(f"user units active only on plain: {only_plain}; only on ttydefault: {only_tty}")
+            for name in NAMES[1:]:
+                only_plain = sorted(set(results["plain"]["units"]) - set(results[name]["units"]))
+                only_this = sorted(set(results[name]["units"]) - set(results["plain"]["units"]))
+                say(f"user units active only on plain: {only_plain}; only on {name}: {only_this}")
             say()
 
         CASES = [c for c in cases(PS2, "") if c[0] in {
@@ -759,10 +775,10 @@ in
             say("== Keys in the session: evtest on the virtual keyboards, and wev")
             for case, _ in CASES:
                 say(f"{case}:")
-                for name in ["plain", "ttydefault"]:
+                for name in NAMES:
                     r = results[name]
                     say(f"  {name:10} {' '.join(r['virtual'][case]['presses']) or '(no key)':24} wev: {' '.join(r['wev'].get(case, ['(missing)'])) or '(no key)'}")
-                same = all(results["plain"][k][case] == results["ttydefault"][k].get(case) for k in ["virtual", "wev"])
+                same = all(results["plain"][k][case] == results[name][k].get(case) for k in ["virtual", "wev"] for name in NAMES[1:])
                 say(f"  {'same' if same else 'DIFFERENT'}")
             say()
 
@@ -787,11 +803,12 @@ in
         with open(os.path.join(os.environ["out"], "results.json"), "w") as f:
             json.dump(results, f, indent=2)
 
-        with subtest("both remap alike in the session, as the configuration says"):
+        with subtest("all remap alike in the session, as the configuration says"):
             for case, _ in CASES:
                 for k in ["virtual", "wev"]:
-                    assert results["plain"][k][case] == results["ttydefault"][k].get(case), f"{k}, {case}: {results['plain'][k][case]} against {results['ttydefault'][k].get(case)}"
-            for name in ["plain", "ttydefault"]:
+                    for name in NAMES[1:]:
+                        assert results["plain"][k][case] == results[name][k].get(case), f"{k}, {case}: {results['plain'][k][case]} against {name} {results[name][k].get(case)}"
+            for name in NAMES:
                 check_expected(name, results[name]["virtual"])
                 wev = results[name]["wev"]
                 assert wev["Caps Lock held with a"] == ["Control+a"], wev
@@ -801,17 +818,19 @@ in
                 assert wev["a"] == ["a"], wev
 
         with subtest("the session and the user services come up alike"):
-            for name in ["plain", "ttydefault"]:
+            for name in NAMES:
                 assert results[name]["session_env"]["XDG_SESSION_TYPE"] == "wayland", results[name]
                 assert results[name]["session_env"]["WAYLAND_DISPLAY"], results[name]
                 assert not results[name]["session_failed"], results[name]
+                assert results[name]["units"] == results["plain"]["units"], (name, results[name]["units"])
                 # makima keeps running across the logout, with the process of the session
                 assert results[name]["after"]["pid"] == results[name]["session"]["pid"], results[name]
-            assert results["plain"]["units"] == results["ttydefault"]["units"]
-            # makima of ttydefault keeps the process that it started at boot
-            assert results["ttydefault"]["session"]["pid"] == results["ttydefault"]["before"]["pid"]
+            # makima of ttydefault and svcenv keeps the process that it started at boot
+            for machine in EARLY:
+                assert results[machine.name]["session"]["pid"] == results[machine.name]["before"]["pid"], results[machine.name]
             assert results["ttydefault"]["after_env"] == "tty"
             assert results["plain"]["after_env"] is None
+            assert results["svcenv"]["after_env"] is None
       '';
     };
 }
