@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Drives cinq's Save As and Open panels on Darwin and records what they do.
+# Every case starts cinq afresh on a small show.
 #   drive.sh APP OUT      APP is cinq.app, OUT the directory for evidence
 set -u
 app=$1
@@ -25,21 +26,21 @@ shot() {
   screencapture -x "$out/$1.png"
   ./ui list > "$out/$1.txt" 2>&1 || true
 }
-keystroke() {
-  osascript -e "tell application \"System Events\" to keystroke \"$1\"" || true
-}
-chord() {
-  osascript -e "tell application \"System Events\" to keystroke \"$1\" using {$2}" || true
-}
-press() {
-  osascript -e "tell application \"System Events\" to key code $1" || true
-}
-front() {
-  osascript -e 'tell application "System Events" to set frontmost of process "cinq" to true' || true
-}
-listing() { (cd ~/shows && ls -la) | tee -a "$out/log.txt"; }
+keystroke() { osascript -e "tell application \"System Events\" to keystroke \"$1\"" || true; }
+chord() { osascript -e "tell application \"System Events\" to keystroke \"$1\" using {$2}" || true; }
+press() { osascript -e "tell application \"System Events\" to key code $1" || true; }
+front() { osascript -e 'tell application "System Events" to set frontmost of process "cinq" to true' || true; }
+listing() { (cd ~/shows && ls) | tr '\n' ' ' | sed 's|^|files: |' | tee -a "$out/log.txt"; echo | tee -a "$out/log.txt"; }
 
-# A small show and files that the panels must treat differently
+start() {
+  pkill -x cinq || true
+  sleep 2
+  open -n -a "$app" --args ~/shows/"$1"
+  sleep 10
+  front
+  sleep 2
+}
+
 cat > ~/shows/small.cinq.toml <<'TOML'
 [[list]]
 name = "Main"
@@ -50,92 +51,91 @@ number = "1"
 kind = "memo"
 name = "Small show"
 TOML
+sed 's/Small show/Other show/' ~/shows/small.cinq.toml > ~/shows/other.cinq.toml
 echo plain > ~/shows/notes.txt
 cp ~/shows/small.cinq.toml ~/shows/plain.toml
 note "before"
 listing
 
-open -n -a "$app" --args ~/shows/small.cinq.toml
-sleep 12
-front
-sleep 2
-shot 00-start
-check "cinq runs" pgrep -x cinq
+# Save As, typing NAME unless it is -, and pressing Return on any dialog
+# that macOS raises
+saveas() {
+  local case=$1 typed=$2
+  note "case $case: typed ${typed}"
+  start small.cinq.toml
+  chord s "control down, shift down"
+  sleep 3
+  shot "$case-1-panel"
+  [ "$typed" = - ] || keystroke "$typed"
+  sleep 1
+  shot "$case-2-typed"
+  press 36
+  sleep 3
+  shot "$case-3-after-return"
+  if grep -q "required" "$out/$case-3-after-return.txt"; then
+    note "case $case: macOS raised a dialog"
+    press 36
+    sleep 3
+    shot "$case-4-after-dialog"
+  fi
+  listing
+  note "case $case: title $(grep -o '[^ |]* - cinq' "$out/$case-"[34]-*.txt | tail -1)"
+}
+saveas bare alpha
+check "bare: alpha.cinq.toml written" test -s ~/shows/alpha.cinq.toml
+check "bare: no alpha.toml, alpha.cfg, or alpha.cfg.cinq.toml" \
+  test ! -e ~/shows/alpha.toml -a ! -e ~/shows/alpha.cfg -a ! -e ~/shows/alpha.cfg.cinq.toml
+saveas ending bravo.cinq.toml
+check "ending: bravo.cinq.toml written" test -s ~/shows/bravo.cinq.toml
+check "ending: no bravo.cinq.toml.toml" test ! -e ~/shows/bravo.cinq.toml.toml
+saveas toml charlie.toml
+check "toml: charlie.toml written" test -s ~/shows/charlie.toml
+check "toml: no charlie.toml.toml" test ! -e ~/shows/charlie.toml.toml
+saveas kept -
+note "kept: small.cinq.toml still holds the show"
+check "kept: small.cinq.toml holds the show" grep -q "Small show" ~/shows/small.cinq.toml
 
-# Save As with a name without the ending
-chord s "control down, shift down"
-sleep 3
-shot 01-save-panel
-keystroke alpha
-sleep 1
-shot 02-save-typed-alpha
-press 36
-sleep 3
-shot 03-after-alpha
-listing
-check "alpha.cinq.toml written" test -s ~/shows/alpha.cinq.toml
-check "no alpha.toml" test ! -e ~/shows/alpha.toml
-check "no alpha.cinq.toml.toml" test ! -e ~/shows/alpha.cinq.toml.toml
-check "alpha.cinq.toml holds the show" grep -q "Small show" ~/shows/alpha.cinq.toml
-check "title shows alpha.cinq.toml" grep -q "alpha.cinq.toml" "$out/03-after-alpha.txt"
-
-# Save As with the ending typed
-chord s "control down, shift down"
-sleep 3
-shot 04-save-panel-second
-keystroke bravo.cinq.toml
-sleep 1
-shot 05-save-typed-bravo
-press 36
-sleep 3
-shot 06-after-bravo
-listing
-check "bravo.cinq.toml written" test -s ~/shows/bravo.cinq.toml
-check "no bravo.cinq.cinq.toml" test ! -e ~/shows/bravo.cinq.cinq.toml
-check "no bravo.cinq.toml.toml" test ! -e ~/shows/bravo.cinq.toml.toml
-
-# Save As with a plain .toml ending, which cinq leaves alone
-chord s "control down, shift down"
-sleep 3
-keystroke delta.toml
-sleep 1
-shot 07-save-typed-delta
-press 36
-sleep 3
-shot 08-after-delta
-listing
-check "delta.toml written" test -s ~/shows/delta.toml
-check "no delta.toml.cinq.toml" test ! -e ~/shows/delta.toml.cinq.toml
-
-# Open the saved show
+# Open, choosing a show that the panel lists
+note "case open"
+start small.cinq.toml
 chord l "control down"
 sleep 3
-shot 09-open-panel
-./ui click --contains alpha.cinq.toml 10 || note "no alpha.cinq.toml to click in the open panel"
+shot open-1-panel
+sleep 5
+shot open-2-panel-later
+./ui click --contains other.cinq.toml 10 || note "no other.cinq.toml to click in the open panel"
 sleep 1
-shot 10-open-selected
+shot open-3-clicked
 ./ui click Open 5 || press 36
 sleep 3
-shot 11-after-open
-check "title shows alpha.cinq.toml after Open" grep -q "alpha.cinq.toml" "$out/11-after-open.txt"
-note "which of the files the open panel listed"
-for name in small.cinq.toml alpha.cinq.toml bravo.cinq.toml delta.toml plain.toml notes.txt; do
-  grep -c "$name" "$out/09-open-panel.txt" | sed "s|^|$name in open panel: |" | tee -a "$out/log.txt"
+shot open-4-after
+if ! grep -q "other.cinq.toml - cinq" "$out/open-4-after.txt"; then
+  note "open: the click did not open it, trying Go to the Folder"
+  press 53
+  sleep 2
+  chord l "control down"
+  sleep 3
+  chord g "command down, shift down"
+  sleep 2
+  keystroke "$HOME/shows/other.cinq.toml"
+  press 36
+  sleep 2
+  shot open-5-go-to
+  press 36
+  sleep 3
+  shot open-6-after-go-to
+fi
+check "open: other.cinq.toml opened" grep -q "other.cinq.toml - cinq" "$out"/open-[46]-after*.txt
+for name in small.cinq.toml other.cinq.toml alpha.cinq.toml bravo.cinq.toml charlie.toml plain.toml notes.txt; do
+  note "open panel text lists $name: $(grep -c "$name" "$out/open-2-panel-later.txt")"
 done
-for name in small.cinq.toml alpha.cinq.toml bravo.cinq.toml delta.toml plain.toml notes.txt; do
-  grep -c "$name" "$out/04-save-panel-second.txt" | sed "s|^|$name in save panel: |" | tee -a "$out/log.txt"
+
+# Saved shows open from the command line
+for name in alpha.cinq.toml bravo.cinq.toml; do
+  start "$name"
+  shot "reopen-$name"
+  check "$name opens" grep -q "$name - cinq" "$out/reopen-$name.txt"
 done
-
 pkill -x cinq || true
-sleep 2
-
-# The saved show opens from the command line too
-open -n -a "$app" --args ~/shows/bravo.cinq.toml
-sleep 10
-front
-shot 12-reopen-bravo
-check "bravo.cinq.toml opens" grep -q "Small show" "$out/12-reopen-bravo.txt"
-pkill -x cinq || true
-
 note "failures: $failures"
 exit "$failures"

@@ -12,16 +12,13 @@ defaults:
     shell: bash
 jobs:
   panel:
-    name: Save As and Open panels of ${{ matrix.build }} (${{ matrix.rfd }})
+    name: Save As and Open panels of ${{ matrix.build }} on ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - build: old
-            rfd: rfd 0.17
-          - build: new
-            rfd: rfd 0.18
-    runs-on: macos-latest
+        os: [macos-26, macos-15]
+        build: [old, new]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
@@ -55,5 +52,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: out-${{ matrix.build }}
+          name: out-${{ matrix.build }}-${{ matrix.os }}
           path: out
