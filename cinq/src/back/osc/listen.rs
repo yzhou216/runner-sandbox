@@ -28,7 +28,7 @@ use super::{
     incoming::{self, Message},
     remote::{Reading, Remote},
 };
-use crate::warn;
+use crate::{survive, warn};
 use notes::Notes;
 
 /// Longest that the thread waits for a datagram before it looks whether
@@ -155,7 +155,7 @@ fn receive(socket: &UdpSocket, sender: &mpsc::UnboundedSender<Heard>) {
     let notes = Notes::default();
     while !sender.is_closed() {
         match socket.recv_from(&mut buffer) {
-            Ok((length, from)) => commands(&buffer[..length], from.ip())
+            Ok((length, from)) => heard(|| commands(&buffer[..length], from.ip()))
                 .into_iter()
                 .filter(|heard| notes.allow(heard, Instant::now()))
                 .for_each(|heard| tell(sender, heard)),
@@ -224,4 +224,11 @@ fn pauses(error: &io::Error) -> bool {
         error.kind(),
         io::ErrorKind::TimedOut | io::ErrorKind::WouldBlock | io::ErrorKind::ConnectionRefused
     )
+}
+
+/// Returns what `work` hears of one datagram, or nothing where it panics, so
+/// that the datagram costs itself and the listener goes on, since anyone on
+/// the network can send one
+fn heard(work: impl FnOnce() -> Vec<Heard>) -> Vec<Heard> {
+    survive::survived("OSC listener", work).unwrap_or_default()
 }
