@@ -151,6 +151,8 @@ case $mode in
     ;;
   *) fail "unknown mode $mode" ;;
 esac
+# The next read shows the environment that makima copied from this one
+sleep 6
 [ "$(seen_var XDG_CURRENT_DESKTOP)" = sway:wlroots ] || fail "XDG_CURRENT_DESKTOP=$(seen_var XDG_CURRENT_DESKTOP)"
 
 note "7. the user manager goes away"
