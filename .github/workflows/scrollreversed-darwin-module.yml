@@ -103,8 +103,8 @@ jobs:
         run: |
           bash -x darwin/test.sh refuse natural \
             'services.scrollreversed reverses scrolling relative to the' \
-            'NSGlobalDomain."com.apple.swipescrolldirection" is' \
-            'true.  Leave that option' \
+            'system.defaults.NSGlobalDomain."com.apple.swipescrolldirection"' \
+            'is true.  Leave that option unset or' \
             'services.scrollreversed.settings.device'
           bash -x darwin/test.sh refuse misspelled 'settings.devices' 'does not exist'
           bash -x darwin/test.sh refuse too-many-lines 'settings.lines' '8 bit unsigned integer'
@@ -127,12 +127,33 @@ jobs:
           bash -x darwin/test.sh agent trackpad 'device = "trackpad"' 'lines = 3'
           bash -x darwin/test.sh tap 'trackpad scrolling on both axes, and scrolling 3 lines per wheel step'
           bash -x darwin/test.sh observe trackpad probe/expected/trackpad.txt
-      - name: Switch with the module disabled
+      - name: Switch with the module disabled and another user agent
         run: |
           bash -x darwin/test.sh switch disabled
           bash -x darwin/test.sh gone
           bash -x darwin/test.sh observe disabled probe/expected/none.txt
           defaults read -g com.apple.swipescrolldirection | tee out/disabled-natural.txt
+      - name: Switch back to the trackpad
+        run: |
+          bash -x darwin/test.sh switch trackpad
+          bash -x darwin/test.sh agent trackpad 'device = "trackpad"' 'lines = 3'
+          bash -x darwin/test.sh tap 'trackpad scrolling on both axes, and scrolling 3 lines per wheel step'
+      - name: Switch without any user agent, which nix-darwin leaves running
+        run: |
+          bash -x darwin/test.sh switch bare
+          bash -x darwin/test.sh leftover
+      - name: Same with the proposed fix of nix-darwin
+        run: |
+          rev=$(jq -r '.nodes."nix-darwin".locked.rev' "$FLAKE/flake.lock")
+          git clone -q https://github.com/nix-darwin/nix-darwin "$RUNNER_TEMP/nix-darwin-git"
+          mkdir "$RUNNER_TEMP/nix-darwin"
+          git -C "$RUNNER_TEMP/nix-darwin-git" archive "$rev" | tar -x -C "$RUNNER_TEMP/nix-darwin"
+          patch -d "$RUNNER_TEMP/nix-darwin" -p1 <darwin/nix-darwin-user-agents.patch
+          # The agent still runs, so the property list stays as it is
+          bash -x darwin/test.sh switch trackpad
+          bash -x darwin/test.sh leftover
+          bash -x darwin/test.sh switch bare --override-input nix-darwin "path:$RUNNER_TEMP/nix-darwin"
+          bash -x darwin/test.sh gone
       - name: Daemon log
         if: always()
         run: |

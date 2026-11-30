@@ -1,0 +1,22 @@
+Proposed fix for nix-darwin: run the activation of user launchd agents, and
+with it the removal of the agents that left the configuration, whenever the
+configuration has a primary user, rather than only while some user agent or
+variable is left.
+
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+SPDX-License-Identifier: MIT
+
+diff --git i/modules/system/launchd.nix w/modules/system/launchd.nix
+index 65c9ba7..a6f5a9d 100644
+--- i/modules/system/launchd.nix
++++ w/modules/system/launchd.nix
+@@ -136,7 +136,7 @@ in
+ 
+     system.activationScripts.userLaunchd.text = let
+       user = lib.escapeShellArg config.system.primaryUser;
+-    in mkIf (config.launchd.user.envVariables != { } || userLaunchAgents != [ ]) ''
++    in mkIf (config.system.primaryUser != null) ''
+       # Set up user launchd services in ~/Library/LaunchAgents
+       echo "setting up user launchd services..."
+ 

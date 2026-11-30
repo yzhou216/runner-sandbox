@@ -61,7 +61,19 @@
             };
           };
         };
-        disabled = system { };
+        # Another user agent, which keeps nix-darwin's activation of user
+        # agents, and with it the removal of the module's agent
+        disabled = system {
+          launchd.user.agents.keep.serviceConfig = {
+            ProgramArguments = [
+              "/bin/sleep"
+              "86400"
+            ];
+            RunAtLoad = true;
+          };
+        };
+        # No user agent at all
+        bare = system { };
 
         # Each must fail to evaluate
         natural = system {

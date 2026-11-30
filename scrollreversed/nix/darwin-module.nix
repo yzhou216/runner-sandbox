@@ -149,12 +149,12 @@ in
         message = ''
           services.scrollreversed reverses scrolling relative to the
           traditional direction, so it needs natural scrolling off, but
-          system.defaults.NSGlobalDomain."com.apple.swipescrolldirection" is
-          ${lib.generators.toPretty { } naturalScrolling}.  Leave that option
-          unset or set it to false, and choose the devices that scroll
-          naturally with services.scrollreversed.settings.device: "trackpad"
-          for a natural trackpad and a traditional mouse, "mouse" for the
-          reverse, or "all" for both.
+          system.defaults.NSGlobalDomain."com.apple.swipescrolldirection"
+          is ${builtins.toJSON naturalScrolling}.  Leave that option unset or
+          set it to false, and choose the devices that scroll naturally with
+          services.scrollreversed.settings.device: "trackpad" for a natural
+          trackpad and a traditional mouse, "mouse" for the reverse, or "all"
+          for both.
         '';
       }
     ];

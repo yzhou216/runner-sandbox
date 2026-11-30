@@ -5,7 +5,8 @@
 
 # Drives the configurations of flake.nix through the copy that FLAKE names:
 #
-#   test.sh switch NAME             builds NAME and switches to it
+#   test.sh switch NAME [ARG]...    builds NAME and switches to it, passing
+#                                   every ARG to Nix and darwin-rebuild
 #   test.sh agent NAME [CONFIG_LINE]...
 #                                   checks the agent that NAME loaded, its
 #                                   arguments, and its configuration file
@@ -14,6 +15,7 @@
 #                                   waits for the tap
 #   test.sh observe NAME EXPECTED   compares rewritten events with EXPECTED
 #   test.sh gone                    checks that no agent is left
+#   test.sh leftover                checks that the agent is left running
 #   test.sh refuse NAME PATTERN...  checks that NAME fails to evaluate with
 #                                   every PATTERN in its error
 #
@@ -60,12 +62,15 @@ logged() {
 case $command in
 switch)
   name=$1
+  shift
+  count=$(($(cat "$state/switches" 2>/dev/null || echo 0) + 1))
+  echo "$count" >"$state/switches"
   pid >"$state/pid-before" || true
   { [[ -f $log ]] && wc -l <"$log" || echo 0; } | tr -d ' ' >"$state/log-offset"
-  nix build -L "$flake#darwinConfigurations.$name.system" -o "$state/system-$name" 2>&1 |
-    tee "out/build-$name.log" | tail -n 20
-  sudo "$state/system-$name/sw/bin/darwin-rebuild" switch --flake "$flake#$name" 2>&1 |
-    tee "out/switch-$name.log"
+  nix build -L "$flake#darwinConfigurations.$name.system" -o "$state/system-$name" "$@" 2>&1 |
+    tee "out/build-$count-$name.log" | tail -n 20
+  sudo "$state/system-$name/sw/bin/darwin-rebuild" switch --flake "$flake#$name" "$@" 2>&1 |
+    tee "out/switch-$count-$name.log"
   test "$(readlink -f /run/current-system)" = "$(readlink -f "$state/system-$name")"
   ;;
 agent)
@@ -142,6 +147,12 @@ gone)
   fi
   test ! -e /run/current-system/sw/bin/scrollreversed
   echo "no agent, process, or package is left"
+  ;;
+leftover)
+  test -e "$plist" || fail "the property list is gone"
+  launchctl print "$domain/$label" | grep 'state = running' || fail "the agent is not running"
+  pgrep -lx scrollreversed
+  echo "the agent is left running from $plist"
   ;;
 refuse)
   name=$1
