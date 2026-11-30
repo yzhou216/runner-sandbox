@@ -1,0 +1,187 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: scrollreversed trackpad default
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@main
+      - name: Environment
+        run: |
+          mkdir -p out
+          { sw_vers; uname -m; rustc --version; cargo --version; } | tee out/environment.txt
+      - name: Snapshot matches the last commit
+        run: |
+          git clone -q scrollreversed.bundle history
+          git -C history log --oneline origin/master..origin/darwin-module | tee out/commits.txt
+          mkdir "$RUNNER_TEMP/archived"
+          git -C history archive origin/darwin-module | tar -x -C "$RUNNER_TEMP/archived"
+          diff -r "$RUNNER_TEMP/archived" scrollreversed
+      - name: Tests
+        working-directory: scrollreversed
+        run: cargo test --workspace 2>&1 | tee ../out/test.log
+      - name: Clippy
+        if: always()
+        working-directory: scrollreversed
+        run: cargo clippy --workspace --all-targets -- -D warnings 2>&1 | tee ../out/clippy.log
+      - name: Formatting
+        if: always()
+        working-directory: scrollreversed
+        run: cargo fmt --all --check 2>&1 | tee ../out/fmt.log
+      - name: Help names the trackpad as the default
+        if: always()
+        working-directory: scrollreversed
+        run: |
+          cargo run --quiet -- --help | tee ../out/help.txt
+          grep -F '[default: trackpad]' ../out/help.txt
+          if grep -F '[default: mouse]' ../out/help.txt; then
+            exit 1
+          fi
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: test
+          path: out
+
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@main
+      - if: runner.os == 'Linux'
+        uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Flake checks
+        run: |
+          mkdir -p out
+          nix flake check -L --keep-going ./scrollreversed 2>&1 | tee out/check.log
+      - name: The module's check ran
+        if: runner.os == 'macOS'
+        run: grep -F 'darwin-module>' out/check.log
+      - name: Formatting
+        if: always()
+        working-directory: scrollreversed
+        run: |
+          nix fmt 2>&1 | tee ../out/fmt.log
+          git diff . | tee ../out/fmt.diff
+          git diff --quiet .
+      - name: Manual pages
+        if: always() && runner.os == 'macOS'
+        run: |
+          nix build ./scrollreversed
+          for page in result/share/man/man1/scrollreversed.1* result/share/man/man5/scrollreversed.5*; do
+            gzip -cdf "$page" | mandoc -T utf8 | col -b | tee "out/$(basename "$page" .gz).txt"
+          done
+          # The default, the relation to natural scrolling, and the examples,
+          # in the text joined into one line
+          for page in 1 5; do
+            tr -s ' \n' ' ' <"out/scrollreversed.$page.txt" >"out/scrollreversed.$page.flat"
+          done
+          grep -F '[default: trackpad]' out/scrollreversed.1.flat
+          grep -F 'Defaults to "trackpad".' out/scrollreversed.5.flat
+          grep -F 'so the default gives a natural trackpad and a traditional mouse.' out/scrollreversed.5.flat
+          grep -F 'Reverse only vertical mouse scrolling, in place of trackpad scrolling:' out/scrollreversed.5.flat
+          grep -F 'Keep reversing the trackpad, and scroll three lines per wheel step' out/scrollreversed.5.flat
+          if grep -iE 'default: mouse|Defaults to "mouse"|reversing the mouse' out/scrollreversed.1.flat out/scrollreversed.5.flat; then
+            exit 1
+          fi
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: check-${{ matrix.os }}
+          path: out
+
+  switch:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@main
+      - name: Environment
+        run: |
+          mkdir -p out build/observe
+          {
+            sw_vers
+            uname -m
+            csrutil status
+            id
+            echo "launchctl managername: $(launchctl managername)"
+            echo "natural scrolling: $(defaults read -g com.apple.swipescrolldirection 2>&1)"
+          } | tee out/environment.txt
+          cp probe/steps.swift build/observe/ && cp probe/observe.swift build/observe/main.swift
+          swiftc -O build/observe/*.swift -o build/observe/observe
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Throwaway flake that imports the module of the snapshot
+        run: |
+          flake=$RUNNER_TEMP/darwin
+          cp -R darwin "$flake"
+          sed -i '' "s|@scrollreversed@|$PWD/scrollreversed|" "$flake/flake.nix"
+          echo "FLAKE=$flake" >>"$GITHUB_ENV"
+          nix flake lock "$flake"
+          nix flake metadata "$flake" | tee out/flake-metadata.txt
+          cp "$flake/flake.lock" out/darwin-flake.lock
+      - name: Configurations that must fail to evaluate
+        if: always()
+        run: |
+          bash -x darwin/test.sh refuse natural \
+            'services.scrollreversed reverses scrolling relative to the' \
+            'system.defaults.NSGlobalDomain."com.apple.swipescrolldirection"' \
+            'is true.  Leave that option unset or' \
+            'services.scrollreversed.settings.device'
+          bash -x darwin/test.sh refuse misspelled 'settings.devices' 'does not exist'
+          bash -x darwin/test.sh refuse too-many-lines 'settings.lines' '8 bit unsigned integer'
+      - name: Switch with the module alone, an empty configuration file
+        run: |
+          bash -x darwin/test.sh switch plain
+          bash -x darwin/test.sh agent plain
+      - name: Accessibility access granted
+        run: bash -x darwin/test.sh grant plain 'trackpad scrolling on both axes'
+      - name: Trackpad reversed by default, mouse not
+        run: bash -x darwin/test.sh observe plain probe/expected/default.txt
+      - name: Switch with lines = 3 and no device
+        run: |
+          bash -x darwin/test.sh switch lines
+          bash -x darwin/test.sh agent lines 'lines = 3'
+          bash -x darwin/test.sh tap 'trackpad scrolling on both axes, and scrolling 3 lines per wheel step'
+          bash -x darwin/test.sh observe lines probe/expected/trackpad.txt
+      - name: Switch with the mouse reversed
+        run: |
+          bash -x darwin/test.sh switch mouse
+          bash -x darwin/test.sh agent mouse 'device = "mouse"' 'lines = 3'
+          bash -x darwin/test.sh tap 'mouse scrolling on both axes, and scrolling 3 lines per wheel step'
+          bash -x darwin/test.sh observe mouse probe/expected/mouse.txt
+      - name: Switch with the module disabled and another user agent
+        run: |
+          bash -x darwin/test.sh switch disabled
+          bash -x darwin/test.sh gone
+          bash -x darwin/test.sh observe disabled probe/expected/none.txt
+      - name: Daemon log
+        if: always()
+        run: |
+          cp /tmp/scrollreversed.log out/daemon.log || true
+          cat out/daemon.log || true
+          ls -l ~/Library/LaunchAgents | tee out/launch-agents.txt
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: switch
+          path: out
