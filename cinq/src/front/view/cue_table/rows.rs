@@ -89,9 +89,12 @@ impl<'a> Rows<'a> {
     /// Returns the area of the selected row in the widget at `bounds`
     fn marked(&self, bounds: Rectangle) -> Option<Rectangle> {
         let (top, height) = self.heights.span(self.selected?)?;
+        let y = bounds.y + top;
+        // The table marks the union of the cells, whose height is a difference of two
+        // offsets, so that the area is the same to the last bit
         Some(Rectangle {
-            y: bounds.y + top,
-            height,
+            y,
+            height: (y + height) - y,
             ..bounds
         })
     }
