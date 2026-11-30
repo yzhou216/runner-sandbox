@@ -28,7 +28,7 @@ enum Step {
 }
 
 /// Column with its width in pixels, or none for the name, which takes the rest
-type Fitted = (Column, Option<f32>);
+pub(super) type Fitted = (Column, Option<f32>);
 
 /// Returns `columns` with the State column narrowed by `deficit`, but not
 /// below [`STATE_LEAST`] columns of the font, and unchanged where the deficit

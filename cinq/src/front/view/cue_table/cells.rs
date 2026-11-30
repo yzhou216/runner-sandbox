@@ -13,14 +13,40 @@ use iced::{
 
 use super::{
     ROW_PADDING,
-    columns::{Column, Look, counted, shown_lines},
+    columns::{Column, Line, Look, counted, shown_lines},
     layout::Layout,
     name,
 };
 use crate::{
-    back::Cue,
+    back::{Cue, OutputId},
     front::{App, Message, faults},
 };
+
+/// Returns the text of the name of `cue`, which ends with the count of the
+/// cues that a collapsed group holds where the list has no room for the Target
+/// column
+pub(super) fn name_text(app: &App, layout: &Layout, cue: &Cue, counting: bool) -> String {
+    let count = counted(&app.workspace, &layout.groups, cue).filter(|_| counting);
+    Column::Name.text(&app.workspace, &layout.groups, layout.patched(), cue)
+        + &count.unwrap_or_default()
+}
+
+/// Returns the lines of the State column of `cue`, where `failing` are the
+/// outputs that fail
+pub(super) fn state_lines(
+    app: &App,
+    layout: &Layout,
+    cue: &Cue,
+    failing: &[OutputId],
+) -> Vec<Line> {
+    let look = Look::default()
+        .with_next(layout.is_next(cue))
+        .with_failing(failing)
+        .with_unreached(&app.problems.network_failed)
+        .with_selected(app.navigation.selected() == Some(cue.id))
+        .with_patched(layout.patched());
+    shown_lines(&app.workspace, &layout.groups, cue, look)
+}
 
 /// Returns `content` as text that breaks a word too wide for its column
 /// rather than draws it over the next column
@@ -59,15 +85,15 @@ fn cell<'a>(
     let groups = &layout.groups;
     let vertical = padding::vertical(ROW_PADDING);
     let (content, padded): (Element<'a, Message>, _) = match column {
-        Column::Name => {
-            let count = counted(&app.workspace, groups, cue).filter(|_| counting);
-            let name = column.text(&app.workspace, groups, layout.patched(), cue)
-                + &count.unwrap_or_default();
-            (
-                name::cell(cue, name, layout.depth(cue), layout.gutter()),
-                false,
-            )
-        }
+        Column::Name => (
+            name::cell(
+                cue,
+                name_text(app, layout, cue, counting),
+                layout.depth(cue),
+                layout.gutter(),
+            ),
+            false,
+        ),
         Column::Number => (
             radio(
                 cue.number.clone(),
@@ -79,14 +105,7 @@ fn cell<'a>(
             true,
         ),
         Column::State => {
-            let failing = faults::failing(app);
-            let look = Look::default()
-                .with_next(layout.is_next(cue))
-                .with_failing(&failing)
-                .with_unreached(&app.problems.network_failed)
-                .with_selected(app.navigation.selected() == Some(cue.id))
-                .with_patched(layout.patched());
-            let lines = shown_lines(&app.workspace, groups, cue, look)
+            let lines = state_lines(app, layout, cue, &faults::failing(app))
                 .into_iter()
                 .map(|(line, style)| broken(line).style(style).into());
             (iced::widget::column(lines).into(), true)

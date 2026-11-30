@@ -83,6 +83,11 @@ Major changes and improvements in each release of cinq, newest first.
   `.unreadable` after its name (or `.unreadable.2`, `.unreadable.3`, and so
   on), and the sidebar says where it went.  Before, the next kept change
   replaced the file, and the changes in it were lost.
+- The cue list of a show of 200 cues or more builds only the rows near the
+  window, with room kept for the rest, so that keys and the clock of a running
+  cue no longer wait on a rebuild of every row.  Before, each of them took
+  about 125 ms at 1,000 cues and 600 ms at 5,000.  The list looks and scrolls as
+  it did.
 
 ## v0.1.8
 
