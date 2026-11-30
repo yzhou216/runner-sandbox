@@ -10,6 +10,7 @@
 //! stage window shows it, since each picture there hides those under it.
 
 use std::{
+    convert,
     fs::File,
     io::BufReader,
     path::{Path, PathBuf},
@@ -20,7 +21,7 @@ use std::{
 use image::{DynamicImage, ImageDecoder, ImageError, ImageReader};
 
 use super::decoder::{Frame, Picture, Sent};
-use crate::back::failure::unreadable;
+use crate::{back::failure::unreadable, survive};
 
 pub(super) const NO_PICTURE: &str = "holds no PNG or JPEG picture";
 
@@ -30,7 +31,9 @@ pub(super) const TOO_LARGE: &str = "holds a picture too large to show";
 /// as the image crate lets a decoder hold by default.  Reading a decoder
 /// out of a file skips that limit, so that a file whose header names 65535
 /// pixels each way would make the thread ask for 16 GB, and the allocator
-/// would end cinq when it fails.
+/// would end cinq when it fails.  The limit counts pixels, not bytes, so
+/// a 16-bit RGBA picture just under it decodes to about 1 GiB, besides its
+/// RGBA copy.
 const LARGEST: u64 = 128 << 20;
 
 /// Reads the header of the picture file at `path`, without decoding its
@@ -42,8 +45,11 @@ pub(in crate::back) fn probe(path: &Path) -> Result<(), String> {
 pub(super) fn start(path: PathBuf) -> Receiver<Sent> {
     let (sender, picture) = mpsc::channel();
     thread::spawn(move || {
-        // Player that would take them may have gone since
-        let _ = match decoded(&path) {
+        // Survives a panic of zune-jpeg in its AVX2 inverse DCT in debug
+        // builds.  Player that would take them may have gone since
+        let _ = match survive::survived("picture decoder", || decoded(&path))
+            .and_then(convert::identity)
+        {
             Ok(picture) => sender
                 .send(Sent::Picture(Frame { at: 0.0, picture }))
                 .and_then(|()| sender.send(Sent::Ended)),
@@ -58,15 +64,22 @@ fn decoded(path: &Path) -> Result<Picture, String> {
     let orientation = decoder.orientation().map_err(reason)?;
     let mut image = DynamicImage::from_decoder(decoder).map_err(reason)?;
     image.apply_orientation(orientation);
+    Ok(laid(image))
+}
+
+/// Returns the RGBA picture of `image`, laid on black where it is not wholly
+/// opaque.  Each step consumes its buffer, so that at most the decoded image
+/// and one RGBA buffer are held, rather than a copy for each step.
+pub(super) fn laid(image: DynamicImage) -> Picture {
     let opaque = !image.color().has_alpha();
     let rgba = image.into_rgba8();
     let (width, height) = rgba.dimensions();
     let pixels = rgba.into_raw();
-    Ok(Picture {
+    Picture {
         width,
         height,
-        pixels: if opaque { pixels } else { on_black(&pixels) },
-    })
+        pixels: if opaque { pixels } else { on_black(pixels) },
+    }
 }
 
 /// Reads the header of the picture file at `path`, and returns its decoder
@@ -89,15 +102,16 @@ fn opened(path: &Path) -> Result<ImageReader<BufReader<File>>, String> {
         .map_err(unreadable)
 }
 
-fn on_black(pixels: &[u8]) -> Vec<u8> {
-    let (pixels, _) = pixels.as_chunks::<4>();
+fn on_black(mut pixels: Vec<u8>) -> Vec<u8> {
     pixels
-        .iter()
-        .flat_map(|&[red, green, blue, alpha]| {
-            let laid = |value: u8| (u16::from(value) * u16::from(alpha) / 255) as u8;
-            [laid(red), laid(green), laid(blue), u8::MAX]
-        })
-        .collect()
+        .as_chunks_mut::<4>()
+        .0
+        .iter_mut()
+        .for_each(|[red, green, blue, alpha]| {
+            let laid = |value: u8| (u16::from(value) * u16::from(*alpha) / 255) as u8;
+            (*red, *green, *blue, *alpha) = (laid(*red), laid(*green), laid(*blue), u8::MAX);
+        });
+    pixels
 }
 
 fn reason(error: ImageError) -> String {
