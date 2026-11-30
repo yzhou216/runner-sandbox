@@ -9,7 +9,7 @@
 //! open a [`menu`] of their own, in which the keys of [`Action::Next`] and
 //! [`Action::Previous`] move the highlight, and Enter or the key of
 //! [`Action::Pick`] picks the highlighted option, while the key of
-//! [`Action::CloseMenu`] closes the menu without a pick.  `PageDown`, `PageUp`,
+//! [`Action::CloseMenu`] closes the menu without a pick.  PageDown, PageUp,
 //! Home, and End move the highlight a page or to either end, as in Vim's popup
 //! menu.  GO and Panic act as everywhere and close the menu, so that the show
 //! is in view, and the menu keeps every other key until it closes.  The
@@ -40,12 +40,9 @@ mod state;
 mod widget;
 
 use iced::{Color, Element, Padding, widget::button};
+use unicode_width::UnicodeWidthStr;
 
-use crate::front::{
-    Message,
-    keymap::Keymap,
-    view::{char_width, widest},
-};
+use crate::front::{Message, keymap::Keymap, view::char_width};
 pub(in crate::front::view) use shorten::{ELLIPSIS, shortened, shortened_start};
 
 /// Padding of the list and of each option of its menu, as iced's pick list
@@ -135,12 +132,15 @@ impl<'a> Dropdown<'a> {
     /// Returns the width of the longest name, the placeholder among them,
     /// by the columns of the font, which is monospace
     fn widest(&self) -> f32 {
-        let texts = self
+        let columns = self
             .names
             .iter()
             .map(String::as_str)
-            .chain(self.placeholder.as_deref());
-        widest(texts) as f32 * char_width()
+            .chain(self.placeholder.as_deref())
+            .map(UnicodeWidthStr::width)
+            .max()
+            .unwrap_or(0);
+        columns as f32 * char_width()
     }
 }
 

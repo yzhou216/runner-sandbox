@@ -35,7 +35,7 @@ use cue::{Clip, Pass, Shown};
 pub use audio::{Audio, Fault, READY_AHEAD, SOUND_FILES, devices as audio_devices};
 pub use cue::{
     Advance, Cue, CueId, CueList, Edit, Groups, Kind, LEVELS, LOUDEST, Media, PERCENT, Problem,
-    SILENCE, Stamp, one_line, parse_level, parse_percent, parse_send,
+    SILENCE, Stamp, parse_level, parse_percent, parse_send,
 };
 pub use light::{Lights, Reports as LightReports};
 pub use load::{Load, Watch, load_files, watch};
@@ -48,12 +48,10 @@ pub use patch::{Instrument, InstrumentId, PatchEdit, parse_address};
 pub use video::{PICTURE_FILES, Picture, VIDEO_FILES, Video};
 pub use workspace::{Active, Change, Command, Phase, Place, Turn, Unlit, Workspace};
 
-/// Cues and workspaces that the tests of the front end build, and the
-/// readings that they take of them, as those of the back end do
+/// Cues and workspaces that the tests of the front end build as those of
+/// the back end do
 #[cfg(test)]
-pub(crate) use workspace::tests::{
-    audio, fresh, group, ids, loaded, memo, silent, sound, targets, video,
-};
+pub(crate) use workspace::tests::{audio, loaded, silent, sound};
 
 /// Interval of the playback clock while any cue is running, which the front
 /// end keeps and the sound output glides by

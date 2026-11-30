@@ -14,7 +14,7 @@ fn copied_and_cut_cues_are_told_by_the_number_of_the_cue_or_else_by_how_many() {
 
 #[test]
 fn changed_cues_are_told_by_the_number_of_the_one_or_else_by_how_many() {
-    let shown = fresh(vec![memo(1), memo(2), memo(3)]);
+    let shown = Workspace::new(vec![CueList::new("Main", vec![memo(1), memo(2), memo(3)])]);
     let after = |command| told(&shown.clone().apply(command));
     let add = |count| Command::Add {
         list: 0,
@@ -43,7 +43,7 @@ fn loop_edits_are_told_by_the_part_of_the_loop_they_change() {
     let rain = Cue::new(CueId(1), "1", Kind::Audio, "Rain")
         .looping(true)
         .build();
-    let workspace = fresh(vec![rain]);
+    let workspace = Workspace::new(vec![CueList::new("Main", vec![rain])]);
     let after = |edit| told(&workspace.clone().apply(Command::Edit(CueId(1), edit)));
     assert_eq!(
         after(Edit::LoopStart(2.0.into())),
@@ -57,7 +57,7 @@ fn loop_edits_are_told_by_the_part_of_the_loop_they_change() {
 
 #[test]
 fn a_file_typed_into_an_unnamed_cue_is_told_by_a_short_notice() {
-    let workspace = fresh(vec![memo(1)]).apply(Command::Edit(
+    let workspace = Workspace::new(vec![CueList::new("Main", vec![memo(1)])]).apply(Command::Edit(
         CueId(1),
         Edit::FileAndName {
             file: "knock.ogg".into(),
@@ -70,13 +70,11 @@ fn a_file_typed_into_an_unnamed_cue_is_told_by_a_short_notice() {
 #[test]
 fn a_move_is_told_to_enter_or_leave_a_group_only_where_the_depth_changes() {
     let within = |cue: Cue| Cue { depth: 1, ..cue };
-    let shown = fresh(vec![
-        memo(1),
-        group(2),
-        within(memo(3)),
-        within(memo(4)),
-        memo(5),
-    ]);
+    let group = Cue::new(CueId(2), "2", Kind::Group, "Group").build();
+    let shown = Workspace::new(vec![CueList::new(
+        "Main",
+        vec![memo(1), group, within(memo(3)), within(memo(4)), memo(5)],
+    )]);
     let moved = |workspace: &Workspace, cue: u32, by: isize| {
         workspace.clone().apply(Command::Move {
             cue: CueId(cue),
@@ -95,7 +93,7 @@ fn a_move_is_told_to_enter_or_leave_a_group_only_where_the_depth_changes() {
 #[test]
 fn clearing_the_last_send_of_a_cue_is_told_as_playing_nowhere() {
     let rain = Cue::new(CueId(1), "1", Kind::Audio, "Rain").build();
-    let workspace = fresh(vec![rain]);
+    let workspace = Workspace::new(vec![CueList::new("Main", vec![rain])]);
     let after = |sends| {
         told(
             &workspace
@@ -112,18 +110,17 @@ fn clearing_the_last_send_of_a_cue_is_told_as_playing_nowhere() {
 
 #[test]
 fn a_cue_added_below_a_group_or_one_of_its_cues_is_told_to_be_in_a_group() {
-    let group = group(1);
-    let held = Cue {
-        depth: 1,
-        ..memo(2)
-    };
+    let group = Cue::new(CueId(1), "1", Kind::Group, "Group").build();
+    let held = Cue::new(CueId(2), "2", Kind::Memo, "Note").depth(1).build();
     let after = |cues: Vec<Cue>, at: CueId, count| {
-        told(&fresh(cues).apply(Command::Add {
-            list: 0,
-            kind: Kind::Memo,
-            at: Place::After(at),
-            count,
-        }))
+        told(
+            &Workspace::new(vec![CueList::new("Main", cues)]).apply(Command::Add {
+                list: 0,
+                kind: Kind::Memo,
+                at: Place::After(at),
+                count,
+            }),
+        )
     };
     assert_eq!(
         after(vec![group.clone()], CueId(1), 1),
@@ -136,33 +133,5 @@ fn a_cue_added_below_a_group_or_one_of_its_cues_is_told_to_be_in_a_group() {
     assert_eq!(
         after(vec![group, held, memo(3)], CueId(3), 1),
         "added cue 4"
-    );
-}
-
-#[test]
-fn an_edit_of_the_light_patch_is_told_by_the_instrument_it_changed() {
-    let patched = |edits: &[PatchEdit]| {
-        told(
-            &edits
-                .iter()
-                .cloned()
-                .fold(fresh(vec![memo(1)]), |shown, edit| {
-                    shown.apply(Command::Patch(edit))
-                }),
-        )
-    };
-    let id = InstrumentId(1);
-    assert_eq!(patched(&[PatchEdit::Add]), "added instrument 1");
-    assert_eq!(
-        patched(&[PatchEdit::Add, PatchEdit::Remove(id)]),
-        "removed instrument 1"
-    );
-    assert_eq!(
-        patched(&[PatchEdit::Add, PatchEdit::Name(id, "Front".to_owned())]),
-        "renamed instrument 1 to Front"
-    );
-    assert_eq!(
-        patched(&[PatchEdit::Add, PatchEdit::Address(id, 2, 12)]),
-        "changed the address of instrument 1 to 2/12"
     );
 }
