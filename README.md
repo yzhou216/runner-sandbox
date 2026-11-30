@@ -96,3 +96,17 @@ Earlier runs fixed the harness: 46382762809 (wrapper script), 46383022658
 from `XDG_CONFIG_HOME`), 46384058359 (session restore), and 46386879944
 (letterboxing measured from the page).  Run 46387484106 showed that a
 `cookie` exception added as older Settings did is not enough either.
+
+## kwm media keys without playerctl
+
+The dotfiles' kwm bindings called playerctl, which no machine installs.
+`kwm-mpris/mpris`, a copy of the dotfiles' `.config/kwm/mpris`, calls a
+method of `org.mpris.MediaPlayer2.Player` on the first player of the
+session bus with `busctl`.  `.github/workflows/dotfiles-kwm-mpris.yml`
+runs `kwm-mpris/test.sh` in `dbus-run-session` against mpv with
+`mpvScripts.mpris`, playing two `lavfi` sine tracks with `--ao=null`.
+Run [46396496530](https://github.com/yzhou216/runner-sandbox/actions/runs/46396496530)
+passed: without a player the script exits 0; PlayPause took the status
+from Playing to Paused and back; Next went to the second track and
+Previous back to the first.  Run 46396196577 failed only because the
+test compared two copies of the title, which mpv's metadata holds.
