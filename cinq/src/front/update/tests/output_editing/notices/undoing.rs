@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of undo and redo for outputs: what they select and where they leave
-//! the view
-
 use super::*;
 
 #[test]

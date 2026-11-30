@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that enter the name of an output, and of typed text that
-//! a cut and a paste keep
-
 use super::*;
 
 #[test]

@@ -21,14 +21,10 @@ pub(super) fn osc_listen(table: &DeTable) -> (Option<SocketAddr>, Option<Problem
     let Some((value, span)) = table.get("osc_listen").map(spanned) else {
         return (None, None);
     };
-    let address = match value {
-        DeValue::String(text) => socket_address(text),
-        _ => None,
-    };
-    if address.is_some() {
-        return (address, None);
+    match value.as_str().and_then(socket_address) {
+        Some(address) => (Some(address), None),
+        None => (None, Some(Problem::at(span, osc_listen_fault(value)))),
     }
-    (None, Some(Problem::at(span, osc_listen_fault(value))))
 }
 
 /// Returns what to say of the value of `osc_listen` that is no address to
@@ -37,12 +33,12 @@ fn osc_listen_fault(value: &DeValue) -> &'static str {
     match value {
         // Settings are read as written, so the space is the problem
         DeValue::String(text) if socket_address(text.trim()).is_some() => {
-            "osc_listen should be IP:port, with no space around it"
+            "osc_listen must be IP:port, with no space around it"
         }
         DeValue::String(text) if is_host_name(text.trim()) => {
-            "osc_listen should be IP:port, not a host name"
+            "osc_listen must be IP:port, not a host name"
         }
-        _ => "osc_listen should be IP:port, as 127.0.0.1:53000",
+        _ => "osc_listen must be IP:port, as 127.0.0.1:53000",
     }
 }
 

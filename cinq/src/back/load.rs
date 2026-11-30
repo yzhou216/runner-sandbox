@@ -100,7 +100,8 @@ pub fn load_files(loads: Vec<Load>) -> Vec<Command> {
 /// long its sound plays, or why it cannot be played.  A reader that panics
 /// counts as one that cannot read the file, since the panic would end the
 /// load of every file of the show, and the interface would wait for it for
-/// good.
+/// good.  kira and symphonia panic on a WAV whose sample rate is 0, which
+/// this turns into a file that cannot be read.
 fn probe(file: &(PathBuf, Kind)) -> Media {
     panic::catch_unwind(|| read(file))
         .unwrap_or_else(|_| Media::Failed("cannot be read".to_owned()))
@@ -115,7 +116,7 @@ fn read((path, kind): &(PathBuf, Kind)) -> Media {
             let sound = sound
                 .then(|| audio::probe(path))
                 .transpose()
-                .map_err(|reason| video_sound_reason(&reason))?;
+                .map_err(|reason| format!("its sound cannot play: {reason}"))?;
             Ok((duration, sound))
         }),
         Kind::Picture => video::probe_still(path).map(|()| (0.0, None)),
@@ -128,15 +129,5 @@ fn read((path, kind): &(PathBuf, Kind)) -> Media {
             ahead: sound.map_or(0.0, |probed| probed.ahead),
         },
         Err(reason) => Media::Failed(reason),
-    }
-}
-
-/// Tells why the sound track of a video file cannot play.  A video that
-/// opened is no file of the wrong kind, so the reason of a file that no
-/// decoder of sound reads gets words that blame the track.
-fn video_sound_reason(reason: &str) -> String {
-    match reason {
-        audio::NOT_SOUND => "its sound is in a format that cinq cannot play".to_owned(),
-        _ => format!("its sound cannot play: {reason}"),
     }
 }
