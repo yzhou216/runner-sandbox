@@ -59,7 +59,7 @@ in
       find ${nixpkgs-patched} \( -name '*.orig' -o -name '*.rej' \) -printf '%P\n'
       echo
       echo "galago: makima ${lib.boolToString galago.services.makima.enable} as ${galago.services.makima.user}, keyd ${lib.boolToString galago.services.keyd.enable}"
-      echo "galago: devices of makima: ${builtins.toJSON (builtins.attrNames galago.services.makima.devices)}"
+      echo ${lib.escapeShellArg "galago: devices of makima: ${builtins.toJSON (builtins.attrNames galago.services.makima.devices)}"}
       echo "galago: makima package ${path makima}"
       echo "galago: MAKIMA_CONFIG=${makimaConfig}, which holds:"
       ls -l ${makimaConfig} | sed 1d
@@ -263,11 +263,13 @@ in
 
 
       def grabs(machine):
-          """Whether some process grabs each input device, as evtest reports"""
+          """Whether some process grabs each input device, as evtest reports.
+          The driver runs commands with pipefail, so the status of timeout
+          stays out of the pipeline"""
           devices = input_devices(machine)
           out = machine.succeed(
               "for n in " + " ".join(node for _, node, _ in devices) + "; do "
-              + "(if timeout 2 stdbuf -oL evtest /dev/input/$n 2>&1 | grep -q 'grabbed by another process'; "
+              + "(if (timeout 2 evtest /dev/input/$n 2>&1 || true) | grep -q 'grabbed by another process'; "
               + "then echo $n grabbed; else echo $n free; fi) & done; wait"
           )
           state = dict(line.split() for line in out.strip().splitlines())
