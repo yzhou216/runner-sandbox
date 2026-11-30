@@ -1,4 +1,4 @@
-From 0fe9babf8d5a91b32aa2408f4662836c4bf70e31 Mon Sep 17 00:00:00 2001
+From 1d0e44e2e366311d157116163ad6dab43caab9c8 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:50:09 -0800
 Subject: [PATCH 01/10] flake: take the facter module from nixpkgs
@@ -7,10 +7,11 @@ nixos-facter-modules is archived, and its README, at the commit that
 flake.lock pins, says that its modules moved to nixpkgs.  The nixpkgs
 that flake.lock pins imports them into every NixOS system as
 hardware.facter, with an option hardware.facter.enable that defaults to
-true once hardware.facter.reportPath names a report.  Drop the input,
-its node in flake.lock, and its module in mkNixos, and set
-hardware.facter.reportPath in place of facter.reportPath, which enables
-the module of nixpkgs.  Rename facter.detected.graphics.enable to
+true when the report that hardware.facter.reportPath names is not
+empty.  Drop the input, its node in flake.lock, and its module in
+mkNixos, and set hardware.facter.reportPath in place of
+facter.reportPath, which enables the module of nixpkgs.  Rename
+facter.detected.graphics.enable to
 hardware.facter.detected.graphics.enable in the peripherals.nix of the
 tty directory and the session.nix of the graphic directory.
 
@@ -22,7 +23,13 @@ AMD processor on bare metal, while both machines have Intel processors;
 warning on IPU6 webcams under Linux 6.16 or later, which neither report
 lists either; and other names for the scripts of hardware.facter.debug.
 
-EFFECT
+hardware.facter.enable turns true on galago and router, and the
+settings that the module makes keep their values there, from
+hardware.graphics, the kernel modules of the initrd and of the system,
+microcode, and firmware to Bluetooth, fprintd, IPU6, the EFI support of
+GRUB, and DHCP.  Their toplevel, diskoScript, and vmWithDisko stay the
+same, and so do bcachefs-iso, openwrt, iris, and lexi.  nix flake lock
+leaves the edited flake.lock as it is.
 ---
  flake.lock                        | 16 ----------------
  flake.nix                         |  7 ++-----

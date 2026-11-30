@@ -1,4 +1,4 @@
-From 1516972494b1b6e0ab80cb4a4c74b2989ad6a038 Mon Sep 17 00:00:00 2001
+From a0d52052786a738e92592e5efaa5008a53d899e9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:52:25 -0800
 Subject: [PATCH 02/10] flake: give the patched systems the version of their
@@ -17,7 +17,18 @@ nixpkgs input, so that each system reports the nixpkgs revision that
 patched.nix applies its pull requests to.  The comment on
 nixosSystem-patched now says how it differs from nixosSystem.
 
-EFFECT
+galago and router now report the version 27.05.20261127.7387b85 and the
+revision 7387b85bd88ea125935fc231d98dbeec84ca33da of the nixpkgs that
+flake.lock pins, as bcachefs-iso, which nixpkgs.lib.nixosSystem builds,
+already does.  Their toplevels, now named
+nixos-system-galago-27.05.20261127.7387b85 and
+nixos-system-router-27.05.20261127.7387b85, change through these
+strings alone: in the nixos-version command, which gains the revision
+and nixpkgsRevision, in BUILD_ID of /etc/os-release, in the greeting of
+/etc/issue, and in the label of the boot entry in boot.json, with the
+units and the system path that depend on these.  Their vmWithDisko
+changes with the toplevel, and their diskoScript stays the same, as do
+bcachefs-iso, openwrt, iris, and lexi.
 ---
  patched.nix | 14 ++++++++++++--
  1 file changed, 12 insertions(+), 2 deletions(-)

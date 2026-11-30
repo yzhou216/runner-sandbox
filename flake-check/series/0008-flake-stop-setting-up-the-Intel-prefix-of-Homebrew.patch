@@ -1,4 +1,4 @@
-From bdb2fe5545dd2304596366e0ff453a6ee39e9bc9 Mon Sep 17 00:00:00 2001
+From 3a7d2020af4b08538ce5f5dde16d7876eef5388c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:56:30 -0800
 Subject: [PATCH 08/10] flake: stop setting up the Intel prefix of Homebrew
@@ -18,7 +18,10 @@ Drop the option.  nix-homebrew sets up only the prefixes that are
 enabled and removes none, so a Mac set up already keeps
 /usr/local/Homebrew until it is deleted by hand.
 
-EFFECT
+On iris and lexi, the brew launcher loses its branch for x86_64, the
+script that sets up the prefixes no longer sets up /usr/local, and the
+system path and system-applications change with the launcher.  The
+NixOS systems and the packages stay the same.
 ---
  flake.nix | 1 -
  1 file changed, 1 deletion(-)

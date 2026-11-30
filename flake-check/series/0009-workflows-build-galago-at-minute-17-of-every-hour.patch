@@ -1,4 +1,4 @@
-From 33de68264b757e29555a9fd6d0cc5e1c695676b9 Mon Sep 17 00:00:00 2001
+From d37b9d3d0f1bb9153dad9d7403ef22b7be93c6d3 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:57:10 -0800
 Subject: [PATCH 09/10] workflows: build galago at minute 17 of every hour
@@ -12,7 +12,8 @@ scheduled runs are delayed and some are dropped, and advises another
 minute of the hour.  Run the workflow at minute 17, and write the hour
 as `*`, which is what `*/1` means.
 
-EFFECT
+No output of the flake changes; only the treefmt check changes, with
+the source.
 ---
  .github/workflows/build-galago.yml | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)

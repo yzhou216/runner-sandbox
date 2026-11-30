@@ -1,4 +1,4 @@
-From d6098ffccfebb55e27085fba4711a2fc2e0ad4e8 Mon Sep 17 00:00:00 2001
+From aa38932b424f442c54e6b1485120a1f129fd030b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:54:55 -0800
 Subject: [PATCH 05/10] treewide: name the package overrides among the reasons
@@ -16,7 +16,8 @@ and describe the fetches of Emacs without the path of the module that
 holds them.  The comment on testing router in a VM names the pull
 requests alone, which suffice to fail pure evaluation.
 
-EFFECT
+Only comments change.  Every system and package stays the same, and
+only the treefmt check changes, with the source.
 ---
  .github/workflows/build-galago.yml |  6 +++---
  .github/workflows/check.yml        | 20 ++++++++++----------

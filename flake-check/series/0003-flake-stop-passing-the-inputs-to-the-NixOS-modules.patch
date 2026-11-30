@@ -1,4 +1,4 @@
-From 563a02616839f74d4042e57f89c75cfa842ef4e5 Mon Sep 17 00:00:00 2001
+From bd6eb289d29f2e54f03918c71294273d370607dc Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:52:48 -0800
 Subject: [PATCH 03/10] flake: stop passing the inputs to the NixOS modules
@@ -9,7 +9,8 @@ flake nor those that mkNixos imports from nix-flatpak and from the
 disko tree of patched.nix take an `inputs` argument, and NixOS itself
 does not read one.  Drop the argument.
 
-EFFECT
+Every system and package stays the same, and only the treefmt check
+changes, with the source that it checks.
 ---
  flake.nix | 1 -
  1 file changed, 1 deletion(-)

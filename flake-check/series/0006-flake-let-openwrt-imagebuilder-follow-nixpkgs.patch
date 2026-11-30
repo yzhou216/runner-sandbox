@@ -1,4 +1,4 @@
-From e683885928e107147164c7b3da353da94d5bb219 Mon Sep 17 00:00:00 2001
+From 7fd814a308864804f0c724f24abac30447c7a80e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:55:22 -0800
 Subject: [PATCH 06/10] flake: let openwrt-imagebuilder follow nixpkgs
@@ -15,7 +15,9 @@ The packages, overlays, and checks of openwrt-imagebuilder import it
 themselves, but the flake uses none of them.  Make the input follow the
 nixpkgs of the flake, which drops nixpkgs_6 from flake.lock.
 
-EFFECT
+packages.x86_64-linux.openwrt stays the same, as do every system and
+the other packages; only the treefmt check changes, with the source.
+nix flake lock leaves the edited flake.lock as it is.
 ---
  flake.lock | 20 +++-----------------
  flake.nix  |  5 ++++-

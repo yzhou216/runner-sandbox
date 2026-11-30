@@ -1,31 +1,35 @@
-From 743fc87d45f0af7d47bd948ddf6933c0efde3f33 Mon Sep 17 00:00:00 2001
+From c5d7a7ab57e96c0565c0e884238a809f6594c6af Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:55:47 -0800
 Subject: [PATCH 07/10] flake: drop mac-app-util
 
-mac-app-util makes trampoline apps for the apps that nix-darwin links
-into /Applications, so that Spotlight and the Dock find them, but it no
-longer makes any.  Its darwin module runs `mac-app-util sync-trampolines
-"/Applications/Nix Apps" "/Applications/Nix Trampolines"` after every
-activation.  At the commit that flake.lock pins, sync-trampolines first
-deletes the directory of trampolines, then makes trampolines and
-updates the Dock only when the directory of apps is a symbolic link,
-and says why: since nix-darwin/nix-darwin#1396, nix-darwin copies the
-app bundles instead.  The applications.nix of the nix-darwin that
-flake.lock pins removes "/Applications/Nix Apps" when it is still the
-symbolic link of older versions, creates it as a directory, and copies
-the apps of system-applications into it with rsync.  The module
-therefore only deletes "/Applications/Nix Trampolines", on every
-activation.
+mac-app-util makes trampoline apps for the apps of nix-darwin, so that
+Spotlight launches them and the Dock keeps them pinned across updates,
+but it no longer makes any.  Its darwin module runs `mac-app-util
+sync-trampolines "/Applications/Nix Apps" "/Applications/Nix
+Trampolines"` after every activation.  At the commit that flake.lock
+pins, sync-trampolines first deletes the directory of trampolines, then
+makes trampolines and updates the Dock only when the directory of apps
+is a symbolic link, and says why: since nix-darwin/nix-darwin#1396,
+nix-darwin copies the app bundles instead.  The applications.nix of the
+nix-darwin that flake.lock pins removes "/Applications/Nix Apps" when it
+is still the symbolic link of older versions, creates it as a
+directory, and copies the apps of system-applications into it with
+rsync.  The module therefore only deletes "/Applications/Nix
+Trampolines", on every activation.
 
 Drop the input, its module in mkDarwin, and its node in flake.lock,
 with the 13 nodes of its own inputs, among them a nixpkgs, cl-nix-lite,
-and treefmt-nix.  Nix names the remaining nodes anew, so the nixpkgs,
-flake-parts, systems, and treefmt-nix that are left lose their
-suffixes.  The Macs keep no "/Applications/Nix Trampolines" to clean
-up, since the module deleted it on each activation.
+and treefmt-nix.  nix flake lock names the remaining nodes anew, so the
+nixpkgs, flake-parts, systems, and treefmt-nix that are left lose their
+suffixes, and it leaves the edited flake.lock as it is.  The Macs keep
+no "/Applications/Nix Trampolines" to clean up, since the module
+deleted it on each activation.
 
-EFFECT
+The activation script of iris and lexi loses the line that runs
+sync-trampolines, and their system loses mac-app-util with it; nothing
+else of theirs changes.  The NixOS systems and the packages stay the
+same.
 ---
  flake.lock | 253 +----------------------------------------------------
  flake.nix  |   4 -
