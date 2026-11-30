@@ -1,0 +1,61 @@
+From 09e8eb2f7a4d2639954f0253d486eafabcb68dbf Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 02:48:59 -0800
+Subject: [PATCH 04/31] workflows: build galago with upstream nix and the
+ caches of flake.nix
+
+By default, DeterminateSystems/nix-installer-action installs Determinate
+Nix, logs in to FlakeHub, and sends diagnostics to Determinate Systems,
+and it does so in a job that holds CACHIX_AUTH_TOKEN.  Install upstream
+Nix with cachix/install-nix-action instead, as check.yml does.  The
+machines run Lix, so neither installer matches them, and derivations do
+not depend on the installer.  Builds still run under /nix/build, the
+volume that nothing-but-nix makes, as they did with Determinate Nix.
+
+Nix ignored the substituters and trusted keys of the nixConfig of
+flake.nix, with a warning, since the build did not accept the flake's
+configuration, so nix-community.cachix.org was never asked for a path.
+Accept it, as nix.nix does on the machines themselves.
+
+The comment above the build step said that --impure is needed because
+the Emacs overlay uses a bare builtins.fetchTarball.  patched.nix needs
+it as well, since it fetches the current diffs of its pull requests, and
+systems/nixos/commons.nix fetches Emacs from master besides
+emacs-overlay.  Name both, as the comment of check.yml does.
+---
+ .github/workflows/build-galago.yml | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/.github/workflows/build-galago.yml b/.github/workflows/build-galago.yml
+index 7930cc5..4eb4edb 100644
+--- a/.github/workflows/build-galago.yml
++++ b/.github/workflows/build-galago.yml
+@@ -9,9 +9,11 @@ jobs:
+     steps:
+       - uses: actions/checkout@main
+       - uses: wimpysworld/nothing-but-nix@main
+-      - uses: DeterminateSystems/nix-installer-action@main
++      - uses: cachix/install-nix-action@master
+         with:
+-          extra-conf: |
++          extra_nix_config: |
++            # Substitute from the caches that the nixConfig of flake.nix names
++            accept-flake-config = true
+             build-dir = /nix/build
+       - uses: cachix/cachix-action@master
+         with:
+@@ -21,8 +23,9 @@ jobs:
+         run: nix flake update
+ 
+       # Same target as `nixos-rebuild switch --flake . --impure`;
+-      # `--impure` is needed because the Emacs overlay uses a bare
+-      # `builtins.fetchTarball`.
++      # `--impure` lets patched.nix fetch the current diffs of its pull
++      # requests, and systems/nixos/commons.nix fetch emacs-overlay and
++      # Emacs from master.
+       # `--keep-going` builds the rest if one package fails, and
+       # cachix's daemon pushes each successful path as it builds.
+       - name: Build galago
+-- 
+2.56.1
+

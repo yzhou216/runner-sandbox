@@ -1,0 +1,151 @@
+From f7cdc0f19c8f6d95fd9e7af7d6109566f1220a6a Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 02:49:01 -0800
+Subject: [PATCH 06/31] disko: give every machine on the bcachefs layout a
+ working image builder
+
+Only router added the out-of-tree bcachefs module to the kernel of the
+disko image builder, although galago uses the same layout, so building
+vmWithDisko or diskoImages for galago would fail to mount the bcachefs
+filesystem that it formats.  disko merges the out-of-tree ZFS module
+into the module tree of its image builder, but not bcachefs
+(https://github.com/nix-community/disko/issues/1151).  Move the
+workaround from router.nix into a module that disko/bcachefs.nix
+imports, so that every machine on the layout, and any layout built on
+top of it, gets it.  Its comment now names the issue, and
+https://github.com/nix-community/disko/pull/1159, after which disko
+merges bcachefs as well, and only the kernel needs setting.
+
+Set the kernel with mkDefault, like the device of the disk in
+disko/bcachefs.nix.  The option has type attrs, which merges several
+definitions with `//`, so a machine on the layout that set a kernel of
+its own would otherwise get the attributes of both definitions merged in
+an order it does not control.  mkDefault still takes precedence over the
+default of the option, config.boot.kernelPackages.
+
+The builder boots pkgs.linuxPackages, the 6.18 kernel at the pinned
+nixpkgs, rather than boot.kernelPackages, which disko boots by default
+and systems/nixos/commons.nix sets to linuxPackages_testing, the 7.4
+release candidate.  nixpkgs marks the out-of-tree bcachefs module broken
+on kernels outside the range it supports, which at the pinned revision
+ends before 7.4, and the builder needs no particular kernel, since it
+only formats the disk and copies the system into it.  Say so in the
+comment.
+
+Merge the module into the kernel module tree with pkgs.aggregateModules,
+instead of the buildEnv of its own that ran depmod.  NixOS builds the
+module tree of every system with it, those of router and galago from the
+kernel modules and bcachefs alike.  It also checks that the tree holds a
+single kernel version, removes the stale modules.* indexes before it
+runs depmod with the configuration in etc/depmod.d, and merges the
+certificates of external modules into modules.cer.
+
+The systems and disko scripts of router and galago stay the same.  The
+image builder of galago now boots the kernel of pkgs.linuxPackages with
+the bcachefs module, like that of router, instead of the 7.4 release
+candidate of the system without it.  The module trees of both image
+builders, and the images built with them, change.
+---
+ disko/bcachefs-image-builder.nix | 33 ++++++++++++++++++++++++++++++++
+ disko/bcachefs.nix               |  2 ++
+ machines/nixos/router.nix        | 30 +----------------------------
+ 3 files changed, 36 insertions(+), 29 deletions(-)
+ create mode 100644 disko/bcachefs-image-builder.nix
+
+diff --git a/disko/bcachefs-image-builder.nix b/disko/bcachefs-image-builder.nix
+new file mode 100644
+index 0000000..5866321
+--- /dev/null
++++ b/disko/bcachefs-image-builder.nix
+@@ -0,0 +1,33 @@
++{ pkgs, lib, ... }:
++{
++  /*
++    The image builder VM of disko boots with a kernel module tree that
++    holds the in-tree modules, and the out-of-tree ZFS module when the
++    configuration uses ZFS, but not bcachefs, which nixpkgs ships out of
++    tree as pkgs.linuxPackages.bcachefs
++    (https://github.com/nix-community/disko/issues/1151).  Merge it
++    into the module tree, which also regenerates modules.dep, so that
++    the builder can load it.  Once
++    https://github.com/nix-community/disko/pull/1159 is merged, disko
++    does this itself, and only the kernel needs setting here.
++
++    The builder only formats the disk and copies the system into it,
++    so it boots the default kernel of nixpkgs rather than the release
++    candidate in `boot.kernelPackages`, which disko boots by default
++    and on which nixpkgs often marks the bcachefs module broken.
++  */
++  disko.imageBuilder = {
++    extraRootModules = [ "bcachefs" ];
++    kernelPackages = lib.mkDefault (
++      pkgs.linuxPackages
++      // {
++        kernel = pkgs.linuxPackages.kernel // {
++          modules = pkgs.aggregateModules [
++            pkgs.linuxPackages.kernel.modules
++            pkgs.linuxPackages.bcachefs
++          ];
++        };
++      }
++    );
++  };
++}
+diff --git a/disko/bcachefs.nix b/disko/bcachefs.nix
+index 97549d2..5b1f3c9 100644
+--- a/disko/bcachefs.nix
++++ b/disko/bcachefs.nix
+@@ -1,5 +1,7 @@
+ { lib, ... }:
+ {
++  imports = [ ./bcachefs-image-builder.nix ];
++
+   disko.devices = {
+     disk.disk1 = {
+       device = lib.mkDefault "/dev/nvme0n1";
+diff --git a/machines/nixos/router.nix b/machines/nixos/router.nix
+index 2d03f38..6f13f94 100644
+--- a/machines/nixos/router.nix
++++ b/machines/nixos/router.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, lib, ... }:
++{ ... }:
+ {
+   imports = [
+     ./state-version.nix
+@@ -8,32 +8,4 @@
+ 
+   services.dnsmasq.enable = true;
+   networking.hostName = "router";
+-
+-  /*
+-    The disko image-builder VM builds its initrd from in-tree kernel
+-    modules only, but nixpkgs ships bcachefs as an out-of-tree module
+-    (pkgs.linuxPackages.bcachefs).  Merge it into the kernel module
+-    tree and regenerate modules.dep so the builder's initrd can find
+-    it.
+-  */
+-  disko.imageBuilder = {
+-    extraRootModules = [ "bcachefs" ];
+-    kernelPackages = pkgs.linuxPackages // {
+-      kernel = pkgs.linuxPackages.kernel // {
+-        modules = pkgs.buildEnv {
+-          name = "kernel-modules-with-bcachefs";
+-          paths = with pkgs.linuxPackages; [
+-            kernel.modules
+-            bcachefs
+-          ];
+-
+-          postBuild = ''
+-            version=$(cd $out/lib/modules && ls -d *)
+-            ${lib.getExe' pkgs.kmod "depmod"} \
+-              --basedir "$out" --all "$version"
+-          '';
+-        };
+-      };
+-    };
+-  };
+ }
+-- 
+2.56.1
+
