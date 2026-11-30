@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests that a show file with a key or table that cinq does not know fails
-//! to open, naming its line and the key, and that the demo shows still open
-
 use super::*;
 use std::path::Path;
 

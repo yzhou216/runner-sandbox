@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the letters typed in hint mode: those that choose a place, narrow the labels, or take a letter back
-
 use super::*;
 
 #[test]
