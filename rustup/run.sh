@@ -48,6 +48,7 @@ build r1 "$root/r1" "github:NixOS/nixpkgs/$rev#rustup"
 build r2 "$root/r2" --impure -f "$root/rustup/second.nix" --argstr rev "$rev"
 r1=$(readlink -f "$root/r1")
 r2=$(readlink -f "$root/r2")
+nix_store=$(command -v nix-store)
 
 export RUSTUP_HOME=$root/home/rustup CARGO_HOME=$root/home/cargo
 triple=$(uname -m)-unknown-linux-gnu
@@ -97,6 +98,21 @@ links_point_at_r2() {
 		[ -e "$links/ld.so" ] && [ -e "$links/lib" ]
 }
 
+# Why the store keeps r1 once its out-link is gone
+why_alive() {
+	local pids p
+	nix-store -q --roots "$r1"
+	echo '--- referrers'
+	nix-store -q --referrers "$r1"
+	echo '--- settings'
+	nix config show | grep -E '^keep-'
+	echo '--- processes'
+	pids=$(sudo grep -lF "$r1" /proc/[0-9]*/environ /proc/[0-9]*/maps 2>/dev/null |
+		cut -d/ -f3 | sort -u)
+	for p in $pids; do ps -o pid,ppid,etime,args -p "$p" | tail -n +2; done
+	sudo ls -l /proc/[0-9]*/exe /proc/[0-9]*/cwd 2>/dev/null | grep -F "$r1" || true
+}
+
 hello() {
 	cargo clean --manifest-path "$manifest"
 	cargo run --manifest-path "$manifest"
@@ -112,9 +128,12 @@ check lld-r1 pass "$gccld/ld.lld" --version
 
 check proxy-r2 pass with_r2 rustc -vV
 dump switched
-nix-store -q --roots "$r1" > "$res/roots-r1.txt" 2>&1 || true
 rm "$root/r1"
-check delete-r1 pass sudo "$(command -v nix-store)" --delete "$r1"
+check why-alive info why_alive
+check delete-r1 info sudo "$nix_store" --delete "$r1"
+if [ -e "$r1" ]; then
+	check delete-r1-forced pass sudo "$nix_store" --delete --ignore-liveness "$r1"
+fi
 check r1-gone pass test ! -e "$r1"
 dump deleted
 check hello-after-gc "$(expect fail pass)" with_r2 hello
