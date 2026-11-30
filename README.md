@@ -47,7 +47,7 @@ commit message; the trees are the same, and GitHub's
 
 | Run | Outcome |
 | --- | --- |
-| 46391304894 | cargo with ac92e53's first version: rustfmt on stable and nightly wanted the `println!` of the new function on three lines, and step 6b read the environment before makima copied it |
+| 46391304894 | cargo with 835a163, the first version: rustfmt on stable and nightly wanted the `println!` of the new function on three lines, and step 6b read the environment before makima copied it |
 | 46391932690 | cargo with ac92e53: all jobs passed.  apply: every order applies without fuzz with patch and git apply, gives one tree per set of diffs, and merges cleanly.  base, pr, 67, 67-pr, 68, 68-pr, 67-68, 67-68-pr: build, test, rustfmt stable and nightly, desktop, and smoke passed; 68 clippy warnings each, none new and none gone against the variant without the change |
 | 46391932539 | VMs with ac92e53: both passed.  `withoutPr` (67.diff, 68.diff): XDG_CURRENT_DESKTOP=sway:wlroots, "unsupported compositor: sway:wlroots", foot got KEY_A for a.  `withPr` (67.diff, 68.diff, pr.diff): "Running on sway, per application bindings enabled.", foot got KEY_B for a twice and wev KEY_A; the bindings of `*` before the login and after the logout in both, one makima process from boot, no failed units |
 | 46391304877, 46391437268 | VMs: evaluation error in vm.nix, then cancelled by the next push |
