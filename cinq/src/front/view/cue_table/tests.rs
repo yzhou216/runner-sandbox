@@ -9,6 +9,7 @@ mod fitting;
 mod groups;
 mod output_failed;
 mod send_failed;
+mod speed;
 mod state;
 
 use iced::{Theme, widget::text};
@@ -44,7 +45,6 @@ fn told<Style>(lines: Vec<(String, Style)>) -> Vec<String> {
     lines.into_iter().map(|(line, _)| line).collect()
 }
 
-/// Returns whether `style` is the color of a warning
 fn yellow(style: impl Fn(&Theme) -> text::Style) -> bool {
     let theme = theme::modus_vivendi();
     style(&theme).color == text::warning(&theme).color
