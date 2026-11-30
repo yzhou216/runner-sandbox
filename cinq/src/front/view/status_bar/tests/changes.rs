@@ -14,7 +14,7 @@ use unicode_width::UnicodeWidthStr;
 use super::{
     super::{hints::notices::notice, hints_in, name},
     cancel::COLUMNS,
-    opened,
+    clipping, opened,
 };
 use crate::{
     back::{Command, Cue, CueId, Edit, Kind, OutputEdit, OutputId, Sends, Workspace, fresh},
@@ -31,6 +31,13 @@ fn rain() -> Workspace {
 
 fn rename(id: u32, name: &str) -> Command {
     Command::EditOutput(OutputId(id), OutputEdit::Name(name.to_owned()))
+}
+
+fn edited(edit: Edit) -> Option<String> {
+    notice(&App {
+        workspace: rain().apply(Command::Edit(CueId(1), edit)),
+        ..App::default()
+    })
 }
 
 /// Returns the hints beside the status of the app that shows `workspace`,

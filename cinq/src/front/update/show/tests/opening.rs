@@ -24,7 +24,6 @@ fn opening_again_the_show_on_screen_brings_back_its_changes_on_screen() {
     let app = renamed(storm(), "Newer").opened(found(Some(STORM), Some(SHOW), Some(&older)));
     let name = app.workspace.cue(CueId(1)).map(|cue| cue.name.as_str());
     assert_eq!(name, Some("Newer"));
-    // Nothing to tell of changes that stay on screen
     assert_eq!(app.notices.told, None);
     assert!(!app.send(Command::Undo).show.unsaved());
 }
