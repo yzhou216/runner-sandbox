@@ -4,7 +4,12 @@
 
 //! Tests of reaching and leaving the outputs and of the keys and messages there
 
-use super::super::{after, output_editing::names, show};
+use super::super::{
+    after,
+    history::{cue, place},
+    output_editing::names,
+    show,
+};
 use crate::{
     back::{CueId, OutputId, Place},
     front::{
@@ -99,7 +104,7 @@ fn no_message_for_rows_reaches_the_cue_list_while_the_outputs_show() {
         Message::SearchAccepted,
         Message::SearchStep(1),
     ];
-    let shown = || after(show(Some(CueId(3))), [Message::ShowOutputs]);
+    let shown = || after(show(cue(3)), [Message::ShowOutputs]);
     let before = cue_list(&shown());
     rows.into_iter().for_each(|message| {
         assert!(message.acts_on_rows(), "{message:?}");
@@ -112,7 +117,7 @@ fn no_message_for_rows_reaches_the_cue_list_while_the_outputs_show() {
 /// Returns the interface with the outputs shown after list 2, cue 21 selected
 fn outputs_after_list_two() -> App {
     after(
-        show(Some(CueId(3))),
+        show(cue(3)),
         [Message::Select(CueId(21)), Message::ShowOutputs],
     )
 }

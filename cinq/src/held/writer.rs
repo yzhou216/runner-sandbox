@@ -29,7 +29,6 @@ pub(super) struct Writer {
 }
 
 impl Writer {
-    /// Starts the thread that writes to `sink` what [`Writer::write`] queues
     pub(super) fn start(mut sink: impl Write + Send + 'static) -> io::Result<Self> {
         let (jobs, queue) = mpsc::channel();
         thread::Builder::new()

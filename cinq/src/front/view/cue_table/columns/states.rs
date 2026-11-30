@@ -14,7 +14,7 @@ pub(in crate::front::view::cue_table) use look::Look;
 
 use super::Column;
 use crate::{
-    back::{Cue, Groups, Kind, Problem, Unlit, Workspace},
+    back::{Active, Cue, Groups, Kind, Problem, Unlit, Workspace},
     front::view::{format, theme},
 };
 
@@ -156,16 +156,14 @@ fn hidden_runs(workspace: &Workspace, groups: &Groups, cue: &Cue) -> Vec<Line> {
     } else {
         &[]
     };
-    let runs = members
+    let (paused, running): (Vec<&Active>, Vec<&Active>) = members
         .iter()
         .filter(|member| member.kind != Kind::Group)
         .filter_map(|member| workspace.active_of(member.id))
-        .map(|active| active.paused)
-        .collect::<Vec<_>>();
-    let paused = runs.iter().filter(|&&paused| paused).count();
+        .partition(|active| active.paused);
     [
-        (paused, "paused", text::warning as fn(&Theme) -> _),
-        (runs.len() - paused, "running", text::success),
+        (paused.len(), "paused", text::warning as fn(&Theme) -> _),
+        (running.len(), "running", text::success),
     ]
     .into_iter()
     .filter(|&(count, ..)| count > 0)
