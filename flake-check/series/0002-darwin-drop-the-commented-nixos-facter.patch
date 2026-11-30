@@ -1,0 +1,33 @@
+From 555dcec7e9c2a57d731775472e70d58eea15c13f Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:48:06 -0800
+Subject: [PATCH 2/9] darwin: drop the commented nixos-facter
+
+The tools.nix of darwin keeps nixos-facter commented out under a NixOS
+heading.  nixos-facter reads the hardware of the machine that it runs
+on, for the NixOS machines, and its package in nixpkgs supports Linux
+only, so the Macs have no use for it.  Drop the comment with its
+heading.
+
+Every machine stays the same.
+---
+ modules/darwin/tools.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/modules/darwin/tools.nix b/modules/darwin/tools.nix
+index 7e20939..f492569 100644
+--- a/modules/darwin/tools.nix
++++ b/modules/darwin/tools.nix
+@@ -3,9 +3,6 @@
+   environment.systemPackages = with pkgs; [
+     coreutils
+ 
+-    # NixOS
+-    #nixos-facter
+-
+     # typesetting
+     #lilypond-unstable-with-fonts
+   ];
+-- 
+2.56.1
+

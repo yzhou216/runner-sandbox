@@ -1,0 +1,39 @@
+From 6f3c240bc940a283457ea763000610b9f8791071 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:48:00 -0800
+Subject: [PATCH 1/9] nix: trust the admin group on darwin
+
+nix.nix, which NixOS and nix-darwin share, makes root and the wheel
+group trusted users of the Nix daemon.  On macOS the wheel group holds
+only root, and the users who administer the Mac are in the admin group,
+which the example of nix.settings.trusted-users in nix-darwin names.
+The users of iris and lexi were therefore not trusted, so the daemon
+ignored the substituters and public keys that the nixConfig of the
+flake adds for their own nix commands.
+
+Trust @admin on darwin and keep @wheel on NixOS, through a test of
+stdenv.hostPlatform, as the shell.nix of the workstation does.
+
+The nix.conf of iris and lexi changes, and with it their system.
+galago, router, and bcachefs-iso stay the same.
+---
+ modules/nix.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/modules/nix.nix b/modules/nix.nix
+index d294a1c..0e59508 100644
+--- a/modules/nix.nix
++++ b/modules/nix.nix
+@@ -14,7 +14,8 @@
+       auto-optimise-store = true;
+       trusted-users = [
+         "root"
+-        "@wheel"
++        # Administrators, in the admin group on macOS, whose wheel holds only root
++        (if pkgs.stdenv.hostPlatform.isDarwin then "@admin" else "@wheel")
+       ];
+     };
+   };
+-- 
+2.56.1
+

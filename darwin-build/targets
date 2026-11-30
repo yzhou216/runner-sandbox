@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Darwin systems of the flake that build.sh builds on macOS, from
+# flake-check/base with every commit of flake-check/series applied, one
+# per line.  Change this file to start a build.
+#
+# Series: 9 commits on e2503c4, tip 12687e6.
+darwinConfigurations.iris.system
