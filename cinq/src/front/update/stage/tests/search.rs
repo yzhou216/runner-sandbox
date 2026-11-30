@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the search line while the stage window has the keyboard
-
 use super::{focusing, opened};
 
 #[test]

@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of what the notice of a change tells while the outputs show, and how
-//! it shortens
 mod fitting;
 mod silence;
 mod telling;
@@ -17,7 +15,7 @@ use super::{
     opened,
 };
 use crate::{
-    back::{Command, Cue, CueId, Edit, Kind, OutputEdit, OutputId, Sends, Workspace, fresh},
+    back::{Command, Cue, CueId, CueList, Edit, Kind, OutputEdit, OutputId, Sends, Workspace},
     front::{App, app::Notices, update::Clipped, view::format},
 };
 
@@ -26,7 +24,7 @@ fn rain() -> Workspace {
     let cue = Cue::new(CueId(1), "1", Kind::Audio, "Rain")
         .file("rain.ogg")
         .build();
-    fresh(vec![cue]).apply(Command::add_output(1, 1))
+    Workspace::new(vec![CueList::new("Main", vec![cue])]).apply(Command::add_output(1, 1))
 }
 
 fn rename(id: u32, name: &str) -> Command {
