@@ -183,8 +183,11 @@ case $1 in
     status=0
     case $method in
       disko-install)
-        timeout 150m "${vmu[@]}" 'sudo disko-install --flake ~/flake#galago \
-          --disk disk1 /dev/nvme0n1' 2>&1 | tee "$log" || status=$?
+        # The flake metadata that disko-install reads names a store
+        # path that Lix 2.95 does not create, so put the source there
+        timeout 150m "${vmu[@]}" 'sudo nix flake prefetch ~/flake &&
+          sudo disko-install --flake ~/flake#galago \
+            --disk disk1 /dev/nvme0n1' 2>&1 | tee "$log" || status=$?
         ;;
       nixos-anywhere)
         # The key of the runner, which root of the live system takes
@@ -199,7 +202,7 @@ case $1 in
         ;;
       script)
         # Answers the prompt of disko before it wipes the disk
-        timeout 240m "${vmu[@]}" 'echo y | sudo ~/flake/scripts/nixos_install.sh galago' \
+        timeout 240m "${vmu[@]}" 'echo yes | sudo ~/flake/scripts/nixos_install.sh galago' \
           2>&1 | tee "$log" || status=$?
         ;;
       *)
@@ -237,7 +240,7 @@ case $1 in
       fi
       # Leaving out the trace of the commands of state_report
       cat "$log" "$out/after-$method.txt" | grep -v '^+ ' |
-        grep -iE 'no space left|out of memory|cannot allocate|oom' |
+        grep -iE 'no space left|out of memory|cannot allocate|oom-kill|oom_reaper' |
         sort | uniq -c | sort -rn | head -n 20 | tee "$out/evidence-$method.txt"
       test -s "$out/evidence-$method.txt"
     fi
