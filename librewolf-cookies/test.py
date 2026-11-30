@@ -2,16 +2,27 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-"""Check whether LibreWolf keeps the site data of t3code across a restart.
+"""Check how LibreWolf treats t3code at http://localhost:3773.
 
 A local server on port 3773 plays t3code: its /login page sets a cookie and
-a localStorage item.  LibreWolf signs in at http://localhost:3773 and at
-http://127.0.0.1:3773, leaves for about:blank so that session restore
-reloads neither page, quits normally, which runs its clearing on shutdown,
-and starts again on the same profile.  The script prints what each origin
-still has and exits 1 when the result differs from what the variant expects:
-"before" expects both origins cleared, every other variant expects
-localhost kept and 127.0.0.1 cleared.
+a localStorage item, and every page reports what fingerprinting resistance
+shows it: the window's inner size, which letterboxing rounds; the colour
+scheme, which resistance forces to light; and the time zone, which it
+forces to UTC.  The system asks for a dark scheme and the job runs in
+America/Los_Angeles, so an exempt page sees both.
+
+LibreWolf signs in at http://localhost:3773 and at http://127.0.0.1:3773
+(the control), leaves for about:blank so that session restore reloads
+neither page, quits normally, which runs its clearing on shutdown, and
+starts again on the same profile.  The script exits 1 when a result differs
+from what the variant expects:
+
+- before: master's overrides; both origins resisted and cleared.
+- after: the candidate overrides; localhost exempt from resistance, both
+  cleared.
+- exception: master's overrides plus a cookie exception for localhost added
+  as Settings adds one; localhost kept.
+- policy: master's overrides plus the Cookies.Allow policy; localhost kept.
 
 Usage: test.py <variant> <librewolf> <geckodriver> <profile> <out-dir>
 """
@@ -38,6 +49,10 @@ if (location.pathname == "/login") localStorage.setItem("t3", "kept");
 document.title = JSON.stringify({
   cookie: document.cookie,
   storage: localStorage.getItem("t3"),
+  inner: [innerWidth, innerHeight],
+  outer: [outerWidth, outerHeight],
+  dark: matchMedia("(prefers-color-scheme: dark)").matches,
+  timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
 });
 </script>"""
 
@@ -68,37 +83,30 @@ server = Server(("::", 3773), Handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 
 CHROME_STATE = """
-const origins = ["http://localhost:3773", "http://localhost",
-                 "http://127.0.0.1:3773"];
+const origins = ["http://localhost:3773", "http://127.0.0.1:3773"];
 const test = origin => Services.perms.testPermissionFromPrincipal(
   Services.scriptSecurityManager.createContentPrincipalFromOrigin(origin),
   "cookie");
 return {
-  defaultsUrl: Services.prefs.getStringPref(
-    "permissions.manager.defaultsUrl", "<unset>"),
+  exemptedDomains: Services.prefs.getStringPref(
+    "privacy.resistFingerprinting.exemptedDomains", "<unset>"),
+  resistFingerprinting: Services.prefs.getBoolPref(
+    "privacy.resistFingerprinting", false),
+  letterboxing: Services.prefs.getBoolPref(
+    "privacy.resistFingerprinting.letterboxing", false),
   verticalTabs: Services.prefs.getBoolPref("sidebar.verticalTabs", false),
-  sanitizeOnShutdown: Services.prefs.getBoolPref(
-    "privacy.sanitize.sanitizeOnShutdown", false),
-  cookiesAndStorage: Services.prefs.getBoolPref(
-    "privacy.clearOnShutdown_v2.cookiesAndStorage", false),
   cookiePermission: Object.fromEntries(origins.map(o => [o, test(o)])),
-  cookiePermissions: Services.perms.all
-    .filter(p => p.type == "cookie")
-    .map(p => [p.principal.origin, p.capability]),
-  // What the sanitizer lists, which may leave out default permissions
-  cookiePermissionsByType: Services.perms.getAllByTypes(["cookie"])
+  cookiePermissions: Services.perms.getAllByTypes(["cookie"])
     .map(p => [p.principal.origin, p.capability, p.expireType]),
-  // Where LibreWolf looks for the overrides file, and why
-  globalConfigUrl: Services.prefs.getStringPref(
-    "autoadmin.global_config_url", "<unset>"),
-  supportsXdg: Services.prefs.getBoolPref("widget.support-xdg-config", null),
-  profD: Services.dirsvc.get("ProfD", Ci.nsIFile).path,
-  home: Services.env.get("HOME"),
-  console: Services.console.getMessageArray()
-    .map(m => m.message || String(m))
-    .filter(m => /autoconfig|autoadmin|overrides|[.]cfg|prefcalls|permission/i
-      .test(m)),
 };
+"""
+
+# What Settings > Cookies and Site Data > Manage Exceptions > Allow does
+ADD_EXCEPTION = """
+Services.perms.addFromPrincipal(
+  Services.scriptSecurityManager.createContentPrincipalFromOrigin(
+    "http://localhost:3773"),
+  "cookie", Services.perms.ALLOW_ACTION);
 """
 
 
@@ -107,16 +115,26 @@ def launch(name):
     options.binary_location = librewolf
     for arg in ("-headless", "-profile", profile):
         options.add_argument(arg)
+    # System colour scheme the page should see when exempt
+    options.set_preference("ui.systemUsesDarkTheme", 1)
     # Chrome context, for reading prefs and permissions
     service = Service(executable_path=geckodriver,
                       service_args=["--allow-system-access"],
                       log_output=os.path.join(out, f"geckodriver-{name}.log"))
-    return webdriver.Firefox(options=options, service=service)
+    driver = webdriver.Firefox(options=options, service=service)
+    # A size that letterboxing has to round
+    driver.set_window_rect(width=1290, height=917)
+    return driver
 
 
 def visit(driver, url):
     driver.get(url)
     return json.loads(driver.title)
+
+
+def chrome(driver, script):
+    with driver.context(driver.CONTEXT_CHROME):
+        return driver.execute_script(script)
 
 
 def cookie_rows():
@@ -136,12 +154,13 @@ def cookie_rows():
 result = {"variant": variant}
 
 driver = launch("first")
+if variant == "exception":
+    chrome(driver, ADD_EXCEPTION)
 result["first"] = {
     "localhost": visit(driver, "http://localhost:3773/login"),
     "127.0.0.1": visit(driver, "http://127.0.0.1:3773/login"),
+    "chrome": chrome(driver, CHROME_STATE),
 }
-with driver.context(driver.CONTEXT_CHROME):
-    result["first"]["chrome"] = driver.execute_script(CHROME_STATE)
 driver.get("about:blank")
 driver.quit()
 result["cookiesAfterQuit"] = cookie_rows()
@@ -150,9 +169,8 @@ driver = launch("second")
 result["second"] = {
     "localhost": visit(driver, "http://localhost:3773/"),
     "127.0.0.1": visit(driver, "http://127.0.0.1:3773/"),
+    "chrome": chrome(driver, CHROME_STATE),
 }
-with driver.context(driver.CONTEXT_CHROME):
-    result["second"]["chrome"] = driver.execute_script(CHROME_STATE)
 driver.quit()
 server.shutdown()
 
@@ -160,20 +178,41 @@ print(json.dumps(result, indent=2))
 with open(os.path.join(out, "result.json"), "w") as f:
     json.dump(result, f, indent=2)
 
-kept = {
-    origin: {
-        "cookie": "t3session=abc" in state["cookie"],
-        "storage": state["storage"] == "kept",
+
+def resisted(state):
+    return {
+        "letterboxed": state["inner"][0] < state["outer"][0] - 20,
+        "light": not state["dark"],
+        "utc": state["timeZone"] in ("UTC", "Etc/UTC", "Atlantic/Reykjavik"),
     }
-    for origin, state in result["second"].items()
-    if origin != "chrome"
+
+
+first, second = result["first"], result["second"]
+seen = {
+    origin: {
+        "resisted": resisted(first[origin]),
+        "kept": {
+            "cookie": "t3session=abc" in second[origin]["cookie"],
+            "storage": second[origin]["storage"] == "kept",
+        },
+    }
+    for origin in ("localhost", "127.0.0.1")
 }
-signed_in = result["first"]["localhost"]["cookie"] == "t3session=abc"
-expect_kept = variant != "before"
-ok = (signed_in
-      and kept["localhost"]["cookie"] == expect_kept
-      and not kept["127.0.0.1"]["cookie"])
-print(f"signed in: {signed_in}; kept after restart: {json.dumps(kept)}; "
-      f"expected localhost cookie kept: {expect_kept}; "
-      f"{'PASS' if ok else 'FAIL'}")
-sys.exit(0 if ok else 1)
+expect_exempt = variant == "after"
+expect_kept = variant in ("exception", "policy")
+localhost = seen["localhost"]
+checks = {
+    "signed in": first["localhost"]["cookie"] == "t3session=abc",
+    "127.0.0.1 resisted": all(seen["127.0.0.1"]["resisted"].values()),
+    "127.0.0.1 cleared": not any(seen["127.0.0.1"]["kept"].values()),
+    "localhost exempt as expected": (
+        not any(localhost["resisted"].values()) if expect_exempt
+        else all(localhost["resisted"].values())),
+    "localhost kept as expected": (
+        all(localhost["kept"].values()) if expect_kept
+        else not any(localhost["kept"].values())),
+}
+print("seen:", json.dumps(seen))
+for name, ok in checks.items():
+    print(f"{'PASS' if ok else 'FAIL'}: {name}")
+sys.exit(0 if all(checks.values()) else 1)
