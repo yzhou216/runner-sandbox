@@ -6,7 +6,8 @@
 
 A local server on port 3773 plays t3code: its /login page sets a cookie and
 a localStorage item.  LibreWolf signs in at http://localhost:3773 and at
-http://127.0.0.1:3773, quits normally, which runs its clearing on shutdown,
+http://127.0.0.1:3773, leaves for about:blank so that session restore
+reloads neither page, quits normally, which runs its clearing on shutdown,
 and starts again on the same profile.  The script prints what each origin
 still has and exits 1 when the result differs from what the variant expects:
 "before" expects both origins cleared, every other variant expects
@@ -15,12 +16,15 @@ localhost kept and 127.0.0.1 cleared.
 Usage: test.py <variant> <librewolf> <geckodriver> <profile> <out-dir>
 """
 
+import glob
 import http.server
 import json
 import os
+import shutil
 import socket
 import sqlite3
 import sys
+import tempfile
 import threading
 
 from selenium import webdriver
@@ -81,6 +85,9 @@ return {
   cookiePermissions: Services.perms.all
     .filter(p => p.type == "cookie")
     .map(p => [p.principal.origin, p.capability]),
+  // What the sanitizer lists, which may leave out default permissions
+  cookiePermissionsByType: Services.perms.getAllByTypes(["cookie"])
+    .map(p => [p.principal.origin, p.capability, p.expireType]),
   // Where LibreWolf looks for the overrides file, and why
   globalConfigUrl: Services.prefs.getStringPref(
     "autoadmin.global_config_url", "<unset>"),
@@ -113,11 +120,17 @@ def visit(driver, url):
 
 
 def cookie_rows():
-    path = os.path.join(profile, "cookies.sqlite")
-    if not os.path.exists(path):
+    # Copy the database with its write-ahead log, which a read-only open
+    # might not replay
+    files = glob.glob(os.path.join(profile, "cookies.sqlite*"))
+    if not files:
         return []
-    with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as db:
-        return db.execute("SELECT host, name, value FROM moz_cookies").fetchall()
+    with tempfile.TemporaryDirectory() as tmp:
+        for f in files:
+            shutil.copy(f, tmp)
+        with sqlite3.connect(os.path.join(tmp, "cookies.sqlite")) as db:
+            return db.execute(
+                "SELECT host, name, value FROM moz_cookies").fetchall()
 
 
 result = {"variant": variant}
@@ -129,6 +142,7 @@ result["first"] = {
 }
 with driver.context(driver.CONTEXT_CHROME):
     result["first"]["chrome"] = driver.execute_script(CHROME_STATE)
+driver.get("about:blank")
 driver.quit()
 result["cookiesAfterQuit"] = cookie_rows()
 

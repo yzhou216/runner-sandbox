@@ -4,8 +4,10 @@
 
 # Checks whether the dotfiles' LibreWolf overrides keep the t3code sign-in
 # (cookies and localStorage of http://localhost:3773) across a restart.
-# "before" is the overrides file of dotfiles master; the other variants add
-# the default permissions file in one of its forms.
+# "before" is the overrides file of dotfiles master; "origin" and "host" add
+# the default permissions file in one of its forms; "policy" keeps master's
+# overrides and adds the Cookies.Allow policy to the package, as the flake
+# commit b5d6424 did through programs.firefox.policies.
 name: dotfiles librewolf cookies
 on: push
 concurrency:
@@ -22,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [before, origin, host, both]
+        variant: [before, origin, host, policy]
     name: librewolf, ${{ matrix.variant }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -32,8 +34,19 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Fetch LibreWolf, geckodriver and Selenium
+        env:
+          VARIANT: ${{ matrix.variant }}
         run: |
-          nix build --out-link "$RUNNER_TEMP/librewolf" "$NIXPKGS#librewolf"
+          if [ "$VARIANT" = policy ]; then
+            nix build --impure --out-link "$RUNNER_TEMP/librewolf" --expr "
+              (builtins.getFlake \"$NIXPKGS\").legacyPackages.x86_64-linux
+                .librewolf.override {
+                  extraPolicies.Cookies.Allow = [ \"http://localhost:3773\" ];
+                }"
+            cat "$RUNNER_TEMP/librewolf/lib/librewolf/distribution/policies.json"
+          else
+            nix build --out-link "$RUNNER_TEMP/librewolf" "$NIXPKGS#librewolf"
+          fi
           nix build --out-link "$RUNNER_TEMP/geckodriver" "$NIXPKGS#geckodriver"
           nix build --impure --out-link "$RUNNER_TEMP/python" --expr "
             (builtins.getFlake \"$NIXPKGS\").legacyPackages.x86_64-linux
@@ -46,7 +59,7 @@ jobs:
           home=$RUNNER_TEMP/home
           dir=$home/.config/librewolf/librewolf
           mkdir -p "$dir/test.profile" out
-          if [ "$VARIANT" = before ]; then
+          if [ "$VARIANT" = before ] || [ "$VARIANT" = policy ]; then
             cp librewolf-cookies/before.cfg "$dir/librewolf.overrides.cfg"
           else
             cp librewolf-cookies/after.cfg "$dir/librewolf.overrides.cfg"
