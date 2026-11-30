@@ -4,48 +4,64 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# dotfiles: keeping t3code's LibreWolf sign-in with only librewolf.overrides.cfg
+# dotfiles: LibreWolf keeps the t3code sign-in and exempts localhost from fingerprinting resistance, from librewolf.overrides.cfg alone
 
 LibreWolf clears cookies and site data on exit, which signs t3code
-(`http://localhost:3773`) out at every restart.  The flake commit b5d6424
-fixed this with the enterprise policy `Cookies.Allow`, then was dropped so
-the dotfiles could do it in `librewolf.overrides.cfg` instead.  An overrides
-file can only set prefs, so this session tried the one pref that adds
-permissions: `permissions.manager.defaultsUrl`, pointing at a default
-permissions file next to the overrides.
+(`http://localhost:3773`) out at every restart, and its fingerprinting
+resistance forces a light colour scheme, UTC, and letterboxing on every
+site.  The flake commit b5d6424 kept the sign-in with the enterprise policy
+`Cookies.Allow`, then was dropped so that the dotfiles could do it in
+`librewolf.overrides.cfg`, which can only set prefs.
 
 ## Test
 
 `.github/workflows/dotfiles-librewolf-cookies.yml` runs LibreWolf 161.0-1
 from the nixpkgs of the user's flake (7387b85) headless under geckodriver,
-on `ubuntu-latest`.  `librewolf-cookies/test.py` serves a page on port 3773
-whose `/login` sets a cookie and a localStorage item.  LibreWolf signs in at
-`http://localhost:3773` and at `http://127.0.0.1:3773` (the control origin),
-leaves for `about:blank`, quits normally, starts again on the same profile,
-and reports what each origin still has.  The variants:
+on `ubuntu-latest`, with `TZ=America/Los_Angeles` and a dark system theme.
+`librewolf-cookies/test.py` serves a page on port 3773 whose `/login` sets a
+cookie and a localStorage item, and which reports its colour scheme, time
+zone and window size.  LibreWolf signs in at `http://localhost:3773` and at
+`http://127.0.0.1:3773` (the control origin), leaves for `about:blank`,
+quits normally, starts again on the same profile, and reports what each
+origin still has.  Letterboxing is measured in chrome, as the browser
+element being smaller than its stack.  The variants:
 
 - `before`: the overrides file of dotfiles master (`before.cfg`).
-- `origin`: `after.cfg`, which sets `permissions.manager.defaultsUrl`, and
-  `permissions-origin` (`origin cookie 1 http://localhost:3773`).
-- `host`: the same with `permissions-host` (`host cookie 1 localhost`).
+- `after`: the dotfiles change (`after.cfg` and `permissions`): it sets
+  `privacy.resistFingerprinting.exemptedDomains` to `localhost`, and
+  `permissions.manager.defaultsUrl` to the permissions file, which gives
+  `http://localhost:3773` the `persist-data-on-shutdown` permission.
+- `exception`: `before.cfg`, with `persist-data-on-shutdown` added through
+  `Services.perms.addFromPrincipal`, as Manage Exceptions in Settings does.
 - `policy`: `before.cfg`, with the package built as
   `librewolf.override { extraPolicies.Cookies.Allow = [ "http://localhost:3773" ]; }`.
 
 ## Result
 
-Run [46384504619](https://github.com/yzhou216/runner-sandbox/actions/runs/46384504619):
+Run [46388066825](https://github.com/yzhou216/runner-sandbox/actions/runs/46388066825),
+every job passing:
 
-| Variant | `cookie` permission of localhost | localhost after restart | 127.0.0.1 after restart |
-|---|---|---|---|
-| before | none | cleared | cleared |
-| origin | 1 for `http://localhost:3773` | cleared | cleared |
-| host | 1 for `http://localhost` and `https://localhost` | cleared | cleared |
-| policy | 1 for `http://localhost:3773` and `http://localhost.:3773`, expire type 3 (policy) | cookie and localStorage kept | cleared |
+| Variant | localhost dark scheme | localhost time zone | localhost letterboxed | localhost sign-in after restart |
+|---|---|---|---|---|
+| before | no | UTC | yes | cleared |
+| after | yes | America/Los_Angeles | yes | cookie and localStorage kept |
+| exception | no | UTC | yes | kept |
+| policy | no | UTC | yes | kept |
 
-The default permissions file loads, and `testPermissionFromPrincipal` and
-`getAllByTypes` both return its entries, but the clearing on shutdown
-ignores them.  Only the policy keeps the sign-in, so the overrides file
-cannot replace b5d6424.
+`127.0.0.1` stayed resisted and was cleared in every variant.
+
+- Since Firefox 161, the clearing on shutdown keeps a site's data only for
+  the `persist-data-on-shutdown` permission (`Sanitizer.sys.mjs`,
+  `maybeSanitizeSessionPrincipals`), not for `cookie`.  Default permissions
+  count, so a permissions file loaded through `defaultsUrl` is enough.
+- `exemptedDomains` lifts the colour scheme and time zone, but not
+  letterboxing: `RFPHelper.sys.mjs` (`_noLetterBoxingFor`) exempts only
+  privileged pages, pdf.js, `about:` pages, view-source and extensions.
+
+Run [46384504619](https://github.com/yzhou216/runner-sandbox/actions/runs/46384504619)
+tried the same permissions file with the `cookie` type (`permissions-origin`
+and `permissions-host`, overrides in `defaults-url.cfg`); the permission
+loaded but both origins were cleared, which is how the type was found.
 
 ## Notes
 
@@ -58,9 +74,11 @@ cannot replace b5d6424.
   test home must set both.
 - With `browser.startup.page = 3`, session restore reloads the last page at
   the next start; a test whose last page sets data then seems to keep it.
+- Under resistance, `outerWidth` equals `innerWidth`, so letterboxing does
+  not show from the page.
 
-Earlier runs on this branch fixed the harness: 46382762809 (wrapper
-script), 46383022658 (system access flag), 46383213331 and 46383672673
-(overrides not loaded, from `XDG_CONFIG_HOME`), and 46384058359 (session
-restore).  The runs fail as a whole because the `origin` and `host` jobs
-fail their expectation; `before` and `policy` pass.
+Earlier runs fixed the harness: 46382762809 (wrapper script), 46383022658
+(system access flag), 46383213331 and 46383672673 (overrides not loaded,
+from `XDG_CONFIG_HOME`), 46384058359 (session restore), and 46386879944
+(letterboxing measured from the page).  Run 46387484106 showed that a
+`cookie` exception added as older Settings did is not enough either.
