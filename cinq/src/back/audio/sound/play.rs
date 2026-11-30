@@ -55,18 +55,21 @@ impl Audio {
             .into_iter()
             .map(|(id, (cue, active, clip))| {
                 let wanted = gains.remove(&id).unwrap_or_default();
-                let voice = if let Some(voice) = kept.remove(&id) {
-                    reconciled(mixers, voice, wanted, workspace.path(cue), active, clip)
-                } else {
-                    let again = begun.get(&id) == Some(&active.run);
-                    started(
-                        mixers,
-                        &wanted,
-                        (!again).then_some(&mut *preloader),
-                        workspace.path(cue),
-                        active,
-                        clip,
-                    )
+                let voice = match kept.remove(&id) {
+                    Some(voice) => {
+                        reconciled(mixers, voice, wanted, workspace.path(cue), active, clip)
+                    }
+                    None => {
+                        let again = begun.get(&id) == Some(&active.run);
+                        started(
+                            mixers,
+                            wanted,
+                            (!again).then_some(&mut *preloader),
+                            workspace.path(cue),
+                            active,
+                            clip,
+                        )
+                    }
                 };
                 voice
                     .map(|voice| (id, voice.followed(active)))
@@ -140,7 +143,7 @@ fn reconciled(
         return Err(Problem::NoFile.to_string());
     };
     voice
-        .joined(targets(mixers, &missing), &path, active, clip)
+        .joined(targets(mixers, missing), &path, active, clip)
         .map_err(|(reason, voice)| {
             voice.stop(mixers);
             reason
@@ -184,7 +187,7 @@ fn ended_early(workspace: &Workspace, cue: &Cue) -> Command {
 /// ready waits at the start of its clip and is for the next GO of its cue.
 fn started(
     mixers: &mut Mixers,
-    gains: &[(Key, Gains)],
+    gains: Vec<(Key, Gains)>,
     preloader: Option<&mut Preloader>,
     path: Option<PathBuf>,
     active: &Active,
@@ -208,7 +211,7 @@ fn started(
 
 /// Returns the mixer of each device that `gains` name, in their order,
 /// leaving out those that could not open
-fn targets<'a>(mixers: &'a mut Mixers, gains: &[(Key, Gains)]) -> Vec<Target<'a>> {
+fn targets(mixers: &mut Mixers, gains: Vec<(Key, Gains)>) -> Vec<Target<'_>> {
     mixers
         .iter_mut()
         .filter_map(|(key, mixer)| {
