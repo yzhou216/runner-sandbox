@@ -6,7 +6,6 @@
 
 #[derive(Default)]
 pub(in crate::front) struct Keyboard {
-    /// Whether the menu of a drop-down list is open
     pub(in crate::front) menu: bool,
     pub(in crate::front) held: Held,
     /// Whether the highlight of the open menu of the Device list of an

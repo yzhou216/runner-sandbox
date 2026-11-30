@@ -71,15 +71,23 @@ pub enum Heard {
 /// than the memory of a flood.  What was no command goes on at most once a
 /// second, since the sidebar keeps one line of it.
 pub fn listen(address: SocketAddr) -> impl Stream<Item = Heard> {
-    let (sender, receiver) = mpsc::unbounded();
-    thread::spawn(move || serve(address, &sender));
-    receiver
+    listen_paced(address, RELEASE, RETRY)
 }
 
-fn serve(address: SocketAddr, sender: &mpsc::UnboundedSender<Heard>) {
-    if let Some(socket) = bound(address, sender) {
-        receive(&socket, sender);
-    }
+/// Listens as [`listen`] does, with the waits of a failed bind given, which
+/// lets a test wait for less than a real one
+fn listen_paced(
+    address: SocketAddr,
+    release: Duration,
+    retry: Duration,
+) -> impl Stream<Item = Heard> {
+    let (sender, receiver) = mpsc::unbounded();
+    thread::spawn(move || {
+        if let Some(socket) = bound(address, &sender, release, retry) {
+            receive(&socket, &sender);
+        }
+    });
+    receiver
 }
 
 /// Returns the socket on `address`, trying again every [`RETRY`] while the
@@ -89,65 +97,54 @@ fn serve(address: SocketAddr, sender: &mpsc::UnboundedSender<Heard>) {
 /// hold the port, as it does when the setting moves between two addresses of
 /// one port.  A later failure is told once, and so is the success that
 /// follows it.
-fn bound(address: SocketAddr, sender: &mpsc::UnboundedSender<Heard>) -> Option<UdpSocket> {
+fn bound(
+    address: SocketAddr,
+    sender: &mpsc::UnboundedSender<Heard>,
+    release: Duration,
+    retry: Duration,
+) -> Option<UdpSocket> {
     let bind = || {
         UdpSocket::bind(address).and_then(|socket| {
             socket.set_read_timeout(Some(LOOK))?;
             Ok(socket)
         })
     };
+    // Receiver has gone only when the subscription has
+    let tell = |heard| {
+        let _ = sender.unbounded_send(heard);
+    };
     let mut failures = 0_u32;
     while !sender.is_closed() {
         match bind() {
             Ok(socket) => {
                 if failures > 1 {
-                    tell(sender, Heard::Listening);
+                    tell(Heard::Listening);
                 }
                 return Some(socket);
             }
             Err(error) => {
                 failures += 1;
-                complain(address, &error, failures, sender);
+                if failures > 1 {
+                    warn::once(&format!(
+                        "osc_listen: cannot listen on {address}: {error}; trying again every {} seconds",
+                        RETRY.as_secs()
+                    ));
+                }
+                if failures == 2 {
+                    // The sidebar is narrow and its warnings lie below the
+                    // lists, so that the line leaves out the address, which
+                    // the file holds, and words the reason by the kind of
+                    // the error, without the system's text
+                    tell(Heard::Failed(format!(
+                        "osc_listen: cannot listen, {}; retrying",
+                        reason(&error)
+                    )));
+                }
                 thread::sleep(if failures == 1 { RELEASE } else { RETRY });
             }
         }
     }
     None
-}
-
-/// Tells of the failure to bind on `address` that is the `failures`th in a
-/// row: standard error hears of every one after the first, and the sidebar
-/// of the second
-fn complain(
-    address: SocketAddr,
-    error: &io::Error,
-    failures: u32,
-    sender: &mpsc::UnboundedSender<Heard>,
-) {
-    if failures > 1 {
-        warn::once(&format!(
-            "osc_listen: cannot listen on {address}: {error}; trying again every {} seconds",
-            RETRY.as_secs()
-        ));
-    }
-    if failures == 2 {
-        // The sidebar is narrow and its warnings lie below the lists, so
-        // that the line leaves out the address, which the file holds, and
-        // words the reason by the kind of the error, without the system's
-        // text
-        tell(
-            sender,
-            Heard::Failed(format!(
-                "osc_listen: cannot listen, {}; retrying",
-                reason(error)
-            )),
-        );
-    }
-}
-
-fn tell(sender: &mpsc::UnboundedSender<Heard>, heard: Heard) {
-    // Receiver has gone only when the subscription has
-    let _ = sender.unbounded_send(heard);
 }
 
 fn receive(socket: &UdpSocket, sender: &mpsc::UnboundedSender<Heard>) {
@@ -158,7 +155,9 @@ fn receive(socket: &UdpSocket, sender: &mpsc::UnboundedSender<Heard>) {
             Ok((length, from)) => commands(&buffer[..length], from.ip())
                 .into_iter()
                 .filter(|heard| notes.allow(heard, Instant::now()))
-                .for_each(|heard| tell(sender, heard)),
+                .for_each(|heard| {
+                    let _ = sender.unbounded_send(heard);
+                }),
             // Error that returns at once would spin the loop
             Err(error) if pauses(&error) => thread::sleep(LOOK),
             // Read timeout, which ends each wait of the socket so that the

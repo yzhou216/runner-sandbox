@@ -19,7 +19,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use super::{Network, address::unfound, connection, deliver, ipv4_address, udp_socket};
+use super::{Network, connection, deliver, ipv4_address, udp_socket};
 use crate::back::osc::{Destination, Outgoing, framed};
 
 /// Longest that a test waits, which only a broken test reaches
@@ -31,6 +31,18 @@ fn tcp_to(listener: &TcpListener) -> Destination {
 
 fn udp_to(socket: &UdpSocket) -> Destination {
     Destination::Udp(socket.local_addr().unwrap().to_string())
+}
+
+fn receiving() -> UdpSocket {
+    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+    socket.set_read_timeout(Some(PATIENCE)).unwrap();
+    socket
+}
+
+fn datagram(socket: &UdpSocket) -> Vec<u8> {
+    let mut bytes = [0; 16];
+    let length = socket.recv(&mut bytes).unwrap();
+    bytes[..length].to_vec()
 }
 
 fn message(destination: Destination, byte: u8) -> Vec<Outgoing> {

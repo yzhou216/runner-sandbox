@@ -35,8 +35,7 @@ pub fn parse_level(text: &str) -> Option<f32> {
 /// outer `None` for text that reads as no level
 pub fn parse_send(text: &str) -> Option<Option<f32>> {
     match text.trim() {
-        "" => Some(None),
-        off if off.eq_ignore_ascii_case("off") => Some(None),
+        off if off.is_empty() || off.eq_ignore_ascii_case("off") => Some(None),
         typed => parse_level(typed).map(Some),
     }
 }

@@ -8,7 +8,7 @@
 //! A front end reads a [`Workspace`] and changes it only by applying a
 //! [`Command`], so every rule about what may change lives here.  Every
 //! change consumes the workspace and returns a new one.  [`Audio`],
-//! [`Video`], [`Lights`], [`Network`], [`osc_listen`], and [`load_files`]
+//! [`Video`], [`Lights`], [`Network`], [`osc_listen`], and [`load_each`]
 //! are the parts with side effects: they make the sound and pictures,
 //! send the light levels and the messages of network cues, receive OSC
 //! commands, and read the files that cues name.
@@ -48,12 +48,10 @@ pub use patch::{Instrument, InstrumentId, PatchEdit, parse_address};
 pub use video::{PICTURE_FILES, Picture, VIDEO_FILES, Video};
 pub use workspace::{Active, Change, Command, Phase, Place, Turn, Unlit, Workspace};
 
-/// Cues and workspaces that the tests of the front end build, and the
-/// readings that they take of them, as those of the back end do
+/// Cues and workspaces that the tests of the front end build as those of
+/// the back end do
 #[cfg(test)]
-pub(crate) use workspace::tests::{
-    audio, fresh, group, ids, loaded, memo, silent, sound, targets, video,
-};
+pub(crate) use workspace::tests::{audio, fresh, group, loaded, memo, silent, sound, video};
 
 /// Interval of the playback clock while any cue is running, which the front
 /// end keeps and the sound output glides by
