@@ -21,10 +21,10 @@ use unicode_width::UnicodeWidthStr;
 use super::{
     char_width,
     cue_table::{CELL_SPACE, RADIO, SCROLL_BAR},
-    giving_way, widest,
+    giving_way,
 };
 use crate::{
-    back::{Device, Fault, Output, one_line},
+    back::{Device, Fault, Output},
     front::{
         App, Message,
         view::{faults, format},
@@ -95,7 +95,7 @@ impl Column {
     fn text(self, app: &App, row: usize, output: &Output) -> String {
         match self {
             Column::Number => (row + 1).to_string(),
-            Column::Name => one_line(&output.name),
+            Column::Name => output.name.clone(),
             Column::Device => device(&output.device).to_owned(),
             Column::Channels => output.channels.to_string(),
             Column::NewCues => output.new_cues.map_or_else(
@@ -108,13 +108,13 @@ impl Column {
 
     /// Returns the width of the widest text of the column, its title included
     fn widest(self, app: &App) -> f32 {
-        let texts = app
-            .workspace
+        app.workspace
             .outputs()
             .iter()
             .enumerate()
-            .map(|(row, output)| self.text(app, row, output));
-        widest(texts).max(<&str>::from(self).width()) as f32 * char_width()
+            .map(|(row, output)| self.text(app, row, output).width())
+            .fold(<&str>::from(self).width(), usize::max) as f32
+            * char_width()
     }
 
     /// Returns the width of the column: Device takes what the others leave,
@@ -172,30 +172,20 @@ fn fitting(app: &App, room: f32) -> Vec<(Column, Length)> {
                 .map(|&column| (column, column.width(app, gone)))
                 .collect::<Vec<_>>()
         },
-        |columns| device_room(columns, room) >= device_needed(app, columns),
+        |columns| {
+            let shows = |shown: Column| columns.iter().any(|(column, _)| *column == shown);
+            let wanted = match (shows(Column::NewCues), shows(Column::State)) {
+                (true, _) => device_wanted(app),
+                (false, true) => DEVICE_ROOM * char_width(),
+                (false, false) => DEVICE_LEAST * char_width(),
+            };
+            device_room(columns, room) >= wanted
+        },
     );
     let spare = device_room(&columns, room) - device_wanted(app);
-    regrown(app, columns, spare.max(0.0))
-}
-
-/// Returns the width that the Device column needs beside the other `columns`,
-/// which is less once the New cues column has gone, and less again once the
-/// State column has gone too
-fn device_needed(app: &App, columns: &[(Column, Length)]) -> f32 {
-    let shows = |shown: Column| columns.iter().any(|(column, _)| *column == shown);
-    match (shows(Column::NewCues), shows(Column::State)) {
-        (true, _) => device_wanted(app),
-        (false, true) => DEVICE_ROOM * char_width(),
-        (false, false) => DEVICE_LEAST * char_width(),
-    }
-}
-
-/// Returns `columns` with the Name and State columns grown back toward the
-/// width of their text, in turn, by as many pixels of `spare` as they take
-fn regrown(app: &App, columns: Vec<(Column, Length)>, spare: f32) -> Vec<(Column, Length)> {
     columns
         .into_iter()
-        .scan(spare, |spare, (column, width)| {
+        .scan(spare.max(0.0), |spare, (column, width)| {
             let grown = match (column, width, column.width(app, &[])) {
                 (Column::Name | Column::State, Length::Fixed(now), Length::Fixed(whole)) => {
                     let grown = whole.min(now + *spare).max(now);

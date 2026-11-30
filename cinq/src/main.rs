@@ -28,7 +28,6 @@ mod back;
 mod cli;
 mod front;
 mod held;
-mod lock;
 mod warn;
 // App bundle, logo, and manual pages, which only the build script lays out,
 // draws, and renders, compiled here for their tests
@@ -47,9 +46,6 @@ use std::{
 use clap::Parser;
 
 fn main() -> ExitCode {
-    // Standard error is written by a thread, which must finish before the
-    // program ends, whether main returns or panics
-    let _drain = held::Drain;
     let cli = cli::Cli::parse();
     if cli.audio_devices {
         return audio_devices();
@@ -57,32 +53,16 @@ fn main() -> ExitCode {
     match front::run(cli.config_dir, cli.show) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            // What failed in words of cinq's own, since iced's message names
-            // "the application", and the reason that iced leaves out of it
-            let (failure, reason) = match error {
-                iced::Error::ExecutorCreationFailed(reason) => {
-                    ("cannot start the executor", reason.to_string())
-                }
-                iced::Error::WindowCreationFailed(reason) => {
-                    ("cannot create the window", reason.to_string())
-                }
-                iced::Error::GraphicsCreationFailed(reason) => {
-                    ("cannot create the graphics context", reason.to_string())
-                }
+            // Reason for the failure, which iced leaves out of its own message
+            let reason = match &error {
+                iced::Error::ExecutorCreationFailed(reason) => reason.to_string(),
+                iced::Error::WindowCreationFailed(reason) => reason.to_string(),
+                iced::Error::GraphicsCreationFailed(reason) => reason.to_string(),
             };
-            failed(&format!("{failure}: {reason}"))
+            eprintln!("cinq: {error}: {reason}");
+            ExitCode::FAILURE
         }
     }
-}
-
-/// Queues `message` for standard error, which [`main`] drains as it ends,
-/// and returns the status of a failure.  A write that fails, as to a closed
-/// pipe or a full disk, leaves the status as it is, where `eprintln!` would
-/// panic and end with another, and one that never returns delays the end by
-/// no more than the patience of [`held::drain`].
-fn failed(message: &str) -> ExitCode {
-    held::write(format!("cinq: {message}\n").as_bytes());
-    ExitCode::FAILURE
 }
 
 /// Lists the ID and the name of each audio device on standard output, one
@@ -92,15 +72,13 @@ fn audio_devices() -> ExitCode {
         devices
             .iter()
             .try_for_each(|(id, name)| writeln!(io::stdout(), "{id}\t{name}"))
-            // Reader that stops early, as head does, is no failure
-            .or_else(|error| match error.kind() {
-                io::ErrorKind::BrokenPipe => Ok(()),
-                _ => Err(error),
-            })
             .map_err(|error| error.to_string())
     });
     match listed {
         Ok(()) => ExitCode::SUCCESS,
-        Err(error) => failed(&format!("cannot list the audio devices: {error}")),
+        Err(error) => {
+            eprintln!("cinq: cannot list the audio devices: {error}");
+            ExitCode::FAILURE
+        }
     }
 }

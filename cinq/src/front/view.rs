@@ -40,7 +40,6 @@ use iced::{
     },
 };
 use itertools::Itertools;
-use unicode_width::UnicodeWidthStr;
 
 use super::{
     App, Message,
@@ -155,7 +154,7 @@ type Paragraph = <iced::Renderer as core_text::Renderer>::Paragraph;
 /// that a line of text is as wide as the columns that it takes, two for a
 /// wide character.  It is measured once, as the font stays the same while
 /// the program runs.
-pub(super) fn char_width() -> f32 {
+fn char_width() -> f32 {
     static WIDTH: LazyLock<f32> = LazyLock::new(|| {
         Paragraph::with_text(core_text::Text {
             content: "0",
@@ -173,16 +172,7 @@ pub(super) fn char_width() -> f32 {
     *WIDTH
 }
 
-/// Returns the columns of the font that the widest of `texts` takes, two for
-/// a wide character such as a Chinese one
-fn widest<S: AsRef<str>>(texts: impl IntoIterator<Item = S>) -> usize {
-    texts
-        .into_iter()
-        .map(|text| text.as_ref().width())
-        .max()
-        .unwrap_or(0)
-}
-
+/// Counts the warnings that the sidebar lists
 pub(super) fn warnings(app: &App) -> usize {
     app.workspace.problems().count()
         + app.workspace.stranded().count()

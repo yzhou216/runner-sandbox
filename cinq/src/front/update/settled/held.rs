@@ -24,24 +24,15 @@ impl App {
             // Click on blank space would leave the search line open with no
             // way to close it but Panic, and any click leaves hint mode
             Message::Clicked => self.without_search().without_hints(),
-            // Stage window holds no cue list to keep in view, nor places that
-            // hint mode could label out of its sight
-            Message::WindowFocused(window) => {
-                let app = if self.stage.is_window(window) {
-                    self.without_hints()
-                } else {
-                    self
-                };
-                Self {
-                    stage: app.stage.with_keyboard_in(window),
-                    ..app
-                }
-            }
+            // Stage window holds no cue list to keep in view
+            Message::WindowFocused(window) => Self {
+                stage: self.stage.with_keyboard_in(window),
+                ..self
+            },
             message => self.sent_by(message),
         }
     }
 
-    /// Returns the state with the keyboard as `update` leaves it
     fn with_keyboard(self, update: impl FnOnce(Keyboard) -> Keyboard) -> Self {
         Self {
             keyboard: update(self.keyboard),

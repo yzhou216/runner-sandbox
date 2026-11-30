@@ -81,10 +81,8 @@ impl App {
             .add_filter(filter, &endings)
             .add_filter("All files", &["*"])
             .set_directory(self.workspace.file_directory(cue));
-        let show = self.show.id();
-        Task::future(chooser.pick_file()).and_then(move |chosen| {
-            Task::done(Message::FileChosen(show, id, chosen.path().to_owned()))
-        })
+        Task::future(chooser.pick_file())
+            .and_then(move |chosen| Task::done(Message::FileChosen(id, chosen.path().to_owned())))
     }
 
     pub(super) fn with_selected_moved(self, by: isize) -> Self {
@@ -161,7 +159,7 @@ impl App {
         };
         self.turned(
             count,
-            &Command::Undo,
+            Command::Undo,
             Workspace::undoable,
             lands,
             Self::undone_outputs,
@@ -173,7 +171,7 @@ impl App {
         let lands = |change: &Change| change.cue().or_else(|| change.standing(true));
         self.turned(
             count,
-            &Command::Redo,
+            Command::Redo,
             Workspace::redoable,
             lands,
             Self::redone_outputs,
@@ -190,7 +188,7 @@ impl App {
     fn turned(
         self,
         count: usize,
-        command: &Command,
+        command: Command,
         next: fn(&Workspace) -> Option<&Change>,
         lands: fn(&Change) -> Option<CueId>,
         in_outputs: fn(Self, usize) -> Self,
