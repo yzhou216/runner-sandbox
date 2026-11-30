@@ -16,6 +16,7 @@
 #
 # Usage: cargo.sh <variant> <result directory>
 set -euo pipefail
+export CARGO_TERM_COLOR=never
 
 here=$(cd "$(dirname "$0")" && pwd)
 variant=$1
@@ -78,7 +79,8 @@ check fmt-nightly cargo +nightly fmt --check || fmt_status=1
 if [ "$variant" != base ]; then
   status=$((status | fmt_status))
 fi
-if [ "$variant" = base ]; then
+# Without the change of this session, makima exits without a session type
+if [ "$variant" = base ] || [ "$variant" = 67 ]; then
   check smoke "$here/smoke.sh" target/debug/makima "$out/smoke" base || status=1
 else
   check smoke "$here/smoke.sh" target/debug/makima "$out/smoke" || status=1
