@@ -1,0 +1,59 @@
+// SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+//
+// SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+use cosmic_text::{fontdb, Attrs, Buffer, Color, FontSystem, Metrics, Shaping, SwashCache};
+use std::panic::{catch_unwind, AssertUnwindSafe};
+
+fn font_system(db: &str) -> FontSystem {
+    match db {
+        "system" => FontSystem::new(),
+        "empty" => FontSystem::new_with_locale_and_db("en-US".into(), fontdb::Database::new()),
+        path => {
+            let mut d = fontdb::Database::new();
+            d.load_font_file(path).expect("load font");
+            FontSystem::new_with_locale_and_db("en-US".into(), d)
+        }
+    }
+}
+
+fn run(db: &str, text: &str, width: Option<f32>) {
+    let mut fs = font_system(db);
+    let mut swash = SwashCache::new();
+    let mut buffer = Buffer::new(&mut fs, Metrics::new(14.0, 20.0));
+    #[cfg(not(v019))]
+    {
+        buffer.set_size(&mut fs, width, Some(100.0));
+        buffer.set_text(&mut fs, text, &Attrs::new(), Shaping::Advanced, None);
+        buffer.shape_until_scroll(&mut fs, false);
+    }
+    #[cfg(v019)]
+    {
+        buffer.set_size(width, Some(100.0));
+        buffer.set_text(text, &Attrs::new(), Shaping::Advanced, None);
+        buffer.shape_until_scroll(&mut fs, false);
+    }
+    let glyphs = buffer
+        .layout_runs()
+        .flat_map(|r| r.glyphs.iter().map(|g| (r.line_w, g.x, g.w, g.font_id)).collect::<Vec<_>>())
+        .collect::<Vec<_>>();
+    let faces = fs.db().faces().count();
+    println!("db={db} faces={faces} text={text:?} width={width:?} glyphs={}", glyphs.len());
+    glyphs.iter().for_each(|(lw, x, w, id)| {
+        let name = fs.db().face(*id).map(|f| f.post_script_name.clone()).unwrap_or_default();
+        println!("  line_w={lw} x={x} w={w} font={name}");
+    });
+    buffer.draw(&mut fs, &mut swash, Color::rgb(0, 0, 0), |_, _, _, _, _| {});
+    println!("  draw ok");
+}
+
+fn main() {
+    let db = std::env::args().nth(1).unwrap_or_else(|| "system".into());
+    for text in ["abc", "\u{4e2d}\u{6587}", "1 \u{4e2d}\u{6587}"] {
+        for width in [None, Some(100.0)] {
+            if let Err(e) = catch_unwind(AssertUnwindSafe(|| run(&db, text, width))) {
+                println!("  PANIC: {:?}", e.downcast_ref::<String>());
+            }
+        }
+    }
+}

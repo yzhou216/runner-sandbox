@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: cosmic-text infinite width
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  repro:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        version: ["0.15.0", "0.19.0"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run each font database in a debug build
+        run: |
+          mkdir -p out
+          sw_vers 2>/dev/null | tee out/system.log || uname -a | tee out/system.log
+          fc-list 2>/dev/null | grep -ci 'cjk\|noto sans sc\|wenquanyi' | tee -a out/system.log || true
+          cd repro
+          sed -i.bak 's/"=0.15.0"/"=${{ matrix.version }}"/' Cargo.toml
+          if [ "${{ matrix.version }}" = 0.19.0 ]; then export RUSTFLAGS="--cfg v019 --check-cfg=cfg(v019)"; fi
+          cargo build 2>&1 | tail -30 | tee ../out/build.log
+          if [ "$RUNNER_OS" = macOS ]; then latin=/System/Library/Fonts/Supplemental/Arial.ttf
+          else latin=$(fc-list | grep -i 'DejaVuSans.ttf' | head -1 | cut -d: -f1); fi
+          echo "latin font: $latin" | tee ../out/latin.log
+          for db in system empty "$latin"; do
+            name=$(basename "$db")
+            RUST_BACKTRACE=1 cargo run -q -- "$db" > "../out/run-$name.log" 2>&1 || true
+          done
+      - if: always()
+        run: cat out/*.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.os }}-${{ matrix.version }}
+          path: out

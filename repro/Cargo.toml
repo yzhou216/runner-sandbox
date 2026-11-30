@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+[package]
+name = "repro"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+cosmic-text = "=0.15.0"
