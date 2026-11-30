@@ -88,13 +88,11 @@ pub(super) fn press(key: Key) -> Press {
     chord(key, Modifiers::empty())
 }
 
-/// Returns how the latest change of the show reads in its notice
 fn told(app: &App) -> String {
     let (_, change) = app.workspace.latest_change().expect("a change");
     format::change(&app.workspace, change)
 }
 
-/// Returns the notice of the latest change led by what it means for the cues
 fn noticed(app: &App) -> String {
     let (_, change) = app.workspace.latest_change().expect("a change");
     let facts = format::consequences_of(&app.workspace, change);
@@ -110,17 +108,14 @@ fn on_clipboard(app: &App) -> Option<(&str, bool)> {
         .map(|clipped| (clipped.told.as_str(), clipped.cut))
 }
 
-/// Returns the identities of the cues on the clipboard in order
 fn held(app: &App) -> Vec<u32> {
     app.clipboard.cues.iter().map(|cue| cue.id.0).collect()
 }
 
-/// Returns the state with the help page open
 fn helping(app: App) -> App {
     App { help: true, ..app }
 }
 
-/// Returns the state with a main window, and the window
 fn windowed(app: App) -> (App, window::Id) {
     let main = window::Id::unique();
     (
@@ -132,12 +127,10 @@ fn windowed(app: App) -> (App, window::Id) {
     )
 }
 
-/// Returns the state in show mode
 fn locked(app: App) -> App {
     after(app, [Message::ShowMode(true)])
 }
 
-/// Returns the state of [`show`] with the Levels tab on screen
 fn on_levels(selected: Option<CueId>) -> App {
     App {
         tab: Tab::Levels,
@@ -145,7 +138,6 @@ fn on_levels(selected: Option<CueId>) -> App {
     }
 }
 
-/// Returns the state of a show of one list of `cues` with `selected` selected
 fn one_list(cues: Vec<Cue>, selected: Option<CueId>) -> App {
     App {
         workspace: fresh(cues),
@@ -154,8 +146,6 @@ fn one_list(cues: Vec<Cue>, selected: Option<CueId>) -> App {
     }
 }
 
-/// Returns the state of a show of one list of `count` audio cues, the first
-/// selected
 fn crowded(count: u32) -> App {
     one_list((1..=count).map(audio).collect(), Some(CueId(1)))
 }
@@ -168,7 +158,6 @@ fn with_sound(app: App) -> App {
     }
 }
 
-/// Returns the state of [`show`] with cue 1 selected and playing
 fn playing() -> App {
     after(with_sound(show(Some(CueId(1)))), [Message::Go])
 }
@@ -212,12 +201,10 @@ fn typed_into(app: App, text: &str, message: impl Fn(String) -> Message) -> App 
     })
 }
 
-/// Returns the state after `text` is typed into the field of `setting`
 fn typed_setting(app: App, setting: Setting, text: &str) -> App {
     after(app, [Message::SettingTyped(setting, text.to_owned())])
 }
 
-/// Returns the state after the keys of [`typing_task`]
 pub(super) fn typing(app: App, keys: &str) -> App {
     typing_task(app, keys).0
 }
