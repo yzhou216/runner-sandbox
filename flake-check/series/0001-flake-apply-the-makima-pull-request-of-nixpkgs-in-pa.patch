@@ -1,0 +1,44 @@
+From 520497d1807d2cc26d8c66757b88e03791986990 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 20:49:04 -0800
+Subject: [PATCH 1/2] flake: apply the makima pull request of nixpkgs in
+ patched.nix
+
+NixOS/nixpkgs#595374 adds services.makima, a module for the makima
+remapping daemon, which the next commit uses in place of keyd.  Apply
+it in patched.nix with the other pull requests of nixpkgs: at its
+current head, without a pinned commit or hash, so that the machines
+follow new pushes to it.
+
+It applies without fuzz after #550395 and #566470 on the nixpkgs that
+flake.lock pins.  Its release note goes into the notes of 27.05, and
+theirs into those of 26.11, so the three do not conflict.
+
+Nothing enables the module yet.  The toplevel of galago and router
+changes with the patched tree alone: /etc/nix/registry.json points
+nixpkgs at the new tree, and the options of services.makima join the
+option documentation, which changes the manual, the configuration.nix
+manual page, and with them the system path.  Their vmWithDisko,
+diskoImages, and diskoImagesScript change with the toplevel, and their
+diskoScript stays the same.  bcachefs-iso, openwrt, iris, and lexi
+stay the same.
+---
+ patched.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/patched.nix b/patched.nix
+index 0c2dc38..92d9208 100644
+--- a/patched.nix
++++ b/patched.nix
+@@ -40,6 +40,8 @@ rec {
+       "https://github.com/NixOS/nixpkgs/pull/550395"
+       # nixos/t3code: init
+       "https://github.com/NixOS/nixpkgs/pull/566470"
++      # nixos/makima: init
++      "https://github.com/NixOS/nixpkgs/pull/595374"
+     ];
+   };
+ 
+-- 
+2.56.1
+

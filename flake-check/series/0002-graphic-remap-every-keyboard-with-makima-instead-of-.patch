@@ -1,0 +1,147 @@
+From c56c3e5f5ca273b9b140da4027be980948505391 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 22:02:06 -0800
+Subject: [PATCH 2/2] graphic: remap every keyboard with makima instead of keyd
+
+keyd ran on galago and router from the tty directory, with Caps Lock as
+Control on every keyboard and Control with [ as Escape.  Do the same on
+galago with services.makima, which the previous commit applies, from
+the graphic directory.
+
+makima reads only the devices that its configuration names, by the
+exact name that evtest reports.  cyber-sushi/makima#67 lets a
+configuration file named `*.toml` apply to every keyboard that has no
+file of its own: every device with all the keys from KEY_ESC through
+KEY_S, the test of udev for ID_INPUT_KEYBOARD, except those made
+through uinput, so that mice and the virtual devices of makima and of
+other remappers stay untouched.  Override the package of makima with
+the pull request at its current head, without a pinned commit or hash,
+and name the device `*`, which the module writes to `*.toml`.  The pull
+request sits on v0.10.3, the version that nixpkgs packages, and leaves
+Cargo.lock alone, so cargoHash stays valid.
+
+KEY_CAPSLOCK maps to KEY_LEFTCTRL, which makima tracks as a held
+modifier, so KEY_LEFTCTRL-KEY_LEFTBRACE maps [ to Escape under both the
+remapped Caps Lock and the real left Control, and
+KEY_RIGHTCTRL-KEY_LEFTBRACE does the same for the right one.  These
+cases differ from keyd:
+
+- When Control stays held after Escape, keyd presses Control again for
+  the next key, and makima does not.
+- Caps Lock with Shift and [ gives Shift and Escape under keyd, and
+  Control, Shift, and [ under makima.
+- The right Control stays the right Control under makima, where keyd
+  sends the left one.
+- At startup, makima copies the environment of the user manager of its
+  user, and exits unless that has XDG_SESSION_TYPE or WAYLAND_DISPLAY,
+  so the service restarts every few seconds until then.  UWSM exports
+  both when the session of kwm starts, so makima starts with the first
+  graphical login after boot, and the console has no remapping before
+  it.
+
+router has no graphical session for makima, so it keeps keyd with the
+same configuration, which moves from the tty directory to the machine.
+
+galago loses keyd.service and /etc/keyd/default.conf, and gains
+makima.service, with the patched makima and `*.toml`; it keeps uinput,
+which the makima module enables as well.  Its vmWithDisko, diskoImages,
+and diskoImagesScript change with the toplevel, and its diskoScript
+stays the same.  router, bcachefs-iso, openwrt, iris, and lexi stay the
+same.
+---
+ machines/router/default.nix           | 16 ++++++++++++++++
+ modules/nixos/graphic/peripherals.nix | 27 +++++++++++++++++++++++++++
+ modules/nixos/tty/peripherals.nix     | 14 --------------
+ 3 files changed, 43 insertions(+), 14 deletions(-)
+
+diff --git a/machines/router/default.nix b/machines/router/default.nix
+index 9433979..9105afa 100644
+--- a/machines/router/default.nix
++++ b/machines/router/default.nix
+@@ -8,6 +8,22 @@
+   services.dnsmasq.enable = true;
+   networking.hostName = "router";
+ 
++  /*
++    Caps Lock acts as Control, and Control with [ sends Escape, on every
++    keyboard.  galago does the same with makima, which needs a graphical
++    session that router does not have.
++  */
++  services.keyd = {
++    enable = true;
++    keyboards.default = {
++      ids = [ "*" ];
++      settings = {
++        main.capslock = "leftcontrol";
++        "control"."[" = "esc";
++      };
++    };
++  };
++
+   # Release of the first install, for the defaults of stateful data
+   system.stateVersion = "23.11";
+ }
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index c54bafb..2e695de 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -12,6 +12,33 @@
+     # Touchpad support (enabled default in most desktopManager)
+     libinput.enable = true;
+ 
++    /*
++      Caps Lock acts as Control, and Control with [ sends Escape, on every
++      physical keyboard.  makima starts once the graphical session has
++      exported its variables to the user manager of yiyu, so the console
++      has no remapping before the first graphical login after boot.
++    */
++    makima = {
++      enable = true;
++      user = "yiyu";
++
++      # Wildcard for every keyboard without a configuration of its own
++      devices."*".remap = {
++        KEY_CAPSLOCK = [ "KEY_LEFTCTRL" ];
++        "KEY_LEFTCTRL-KEY_LEFTBRACE" = [ "KEY_ESC" ];
++        "KEY_RIGHTCTRL-KEY_LEFTBRACE" = [ "KEY_ESC" ];
++      };
++
++      # TODO: drop the override once nixpkgs packages a release of makima
++      # with the pull request
++      package = pkgs.makima.overrideAttrs (prevAttrs: {
++        patches = (prevAttrs.patches or [ ]) ++ [
++          # udev_monitor: match every keyboard with a wildcard config file
++          (builtins.fetchurl "https://github.com/cyber-sushi/makima/pull/67.diff")
++        ];
++      });
++    };
++
+     # Grant uaccess to MTP devices, which systemd only does for adb
+     udev.packages = [ pkgs.libmtp ];
+   };
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index 5afd819..af446cb 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -9,18 +9,4 @@
+     it off by default; the graphic directory turns it back on.
+   */
+   facter.detected.graphics.enable = lib.mkDefault false;
+-
+-  # TODO: migrate to makima (https://github.com/cyber-sushi/makima) once it
+-  # can remap every keyboard (https://github.com/cyber-sushi/makima/pull/67);
+-  # the port is on the graphic/makima branch
+-  services.keyd = {
+-    enable = true;
+-    keyboards.default = {
+-      ids = [ "*" ];
+-      settings = {
+-        main.capslock = "leftcontrol";
+-        "control"."[" = "esc";
+-      };
+-    };
+-  };
+ }
+-- 
+2.56.1
+

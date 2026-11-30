@@ -1,0 +1,109 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+Changes to gitlab.com/yiyuz/flake under test, as a diff against
+a356297, under the terms of that repository:
+
+  520497d flake: apply the makima pull request of nixpkgs in patched.nix
+  c56c3e5 graphic: remap every keyboard with makima instead of keyd
+
+diff --git a/machines/router/default.nix b/machines/router/default.nix
+index 9433979..9105afa 100644
+--- a/machines/router/default.nix
++++ b/machines/router/default.nix
+@@ -8,6 +8,22 @@
+   services.dnsmasq.enable = true;
+   networking.hostName = "router";
+ 
++  /*
++    Caps Lock acts as Control, and Control with [ sends Escape, on every
++    keyboard.  galago does the same with makima, which needs a graphical
++    session that router does not have.
++  */
++  services.keyd = {
++    enable = true;
++    keyboards.default = {
++      ids = [ "*" ];
++      settings = {
++        main.capslock = "leftcontrol";
++        "control"."[" = "esc";
++      };
++    };
++  };
++
+   # Release of the first install, for the defaults of stateful data
+   system.stateVersion = "23.11";
+ }
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index c54bafb..2e695de 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -12,6 +12,33 @@
+     # Touchpad support (enabled default in most desktopManager)
+     libinput.enable = true;
+ 
++    /*
++      Caps Lock acts as Control, and Control with [ sends Escape, on every
++      physical keyboard.  makima starts once the graphical session has
++      exported its variables to the user manager of yiyu, so the console
++      has no remapping before the first graphical login after boot.
++    */
++    makima = {
++      enable = true;
++      user = "yiyu";
++
++      # Wildcard for every keyboard without a configuration of its own
++      devices."*".remap = {
++        KEY_CAPSLOCK = [ "KEY_LEFTCTRL" ];
++        "KEY_LEFTCTRL-KEY_LEFTBRACE" = [ "KEY_ESC" ];
++        "KEY_RIGHTCTRL-KEY_LEFTBRACE" = [ "KEY_ESC" ];
++      };
++
++      # TODO: drop the override once nixpkgs packages a release of makima
++      # with the pull request
++      package = pkgs.makima.overrideAttrs (prevAttrs: {
++        patches = (prevAttrs.patches or [ ]) ++ [
++          # udev_monitor: match every keyboard with a wildcard config file
++          (builtins.fetchurl "https://github.com/cyber-sushi/makima/pull/67.diff")
++        ];
++      });
++    };
++
+     # Grant uaccess to MTP devices, which systemd only does for adb
+     udev.packages = [ pkgs.libmtp ];
+   };
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index 5afd819..af446cb 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -9,18 +9,4 @@
+     it off by default; the graphic directory turns it back on.
+   */
+   facter.detected.graphics.enable = lib.mkDefault false;
+-
+-  # TODO: migrate to makima (https://github.com/cyber-sushi/makima) once it
+-  # can remap every keyboard (https://github.com/cyber-sushi/makima/pull/67);
+-  # the port is on the graphic/makima branch
+-  services.keyd = {
+-    enable = true;
+-    keyboards.default = {
+-      ids = [ "*" ];
+-      settings = {
+-        main.capslock = "leftcontrol";
+-        "control"."[" = "esc";
+-      };
+-    };
+-  };
+ }
+diff --git a/patched.nix b/patched.nix
+index 0c2dc38..92d9208 100644
+--- a/patched.nix
++++ b/patched.nix
+@@ -40,6 +40,8 @@ rec {
+       "https://github.com/NixOS/nixpkgs/pull/550395"
+       # nixos/t3code: init
+       "https://github.com/NixOS/nixpkgs/pull/566470"
++      # nixos/makima: init
++      "https://github.com/NixOS/nixpkgs/pull/595374"
+     ];
+   };
+ 
