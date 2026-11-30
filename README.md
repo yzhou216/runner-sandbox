@@ -4,36 +4,35 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# flake group 8: disko pull requests through patched.nix, and galago's encrypted install
+# flake groups 7 and 8 on disko master: the series, the tip against master, and galago's encrypted install
 
-This session checks group 8 of [yzhou216/flake](https://github.com/yzhou216/flake),
-rebased onto master 3141a24, and the encrypted layout of galago on top of it:
+This session checks refactor/integration-9 of
+[yzhou216/flake](https://github.com/yzhou216/flake), on master 3141a24,
+and galago/bcachefs-encryption on top of it:
 
-1. `aaccc27 flake: apply the bcachefs pull requests of disko in patched.nix`,
-   which applies nix-community/disko#1316 and nix-community/disko#1317 at
-   their current heads through `applyPullRequests` of patched.nix, without
-   pinned commits or hashes, and takes the disko module of the NixOS
-   machines from the patched tree.
-2. `8bc967c disko: drop the label of the bcachefs device`.
-3. `galago: encrypt the disk with bcachefs and swap with a random key`, on
-   the branch galago/bcachefs-encryption, tested as 4f1f781 and since
-   reworded to cite the run below as fd61ca8, with the same tree 9a673ff.
+1. `5a67515 graphic: move the services of a graphical session out of tty`
+2. `6af249c tty: keep the graphics stack off on headless machines`
+3. `4ad734d flake: follow the master branch of disko`, which moves the
+   disko input from 6747342, the head of nix-community/disko#1277, to
+   disko master, 44761d4, and locks disko only.
+4. `a330562 flake: apply the bcachefs pull requests of disko in patched.nix`
+5. `04194a9 disko: drop the label of the bcachefs device`
+6. `galago: encrypt the disk with bcachefs and swap with a random key`,
+   tested as 845b7d1 and since reworded to cite run 46354854502 below,
+   with the same tree.
 
-The harnesses are those of `flake/2026-11-29-squash-groups-4-6`
-(`flake-check/`, `.github/workflows/flake-check.yml` and
-`flake-series.yml`) and `flake/2026-11-27-galago-disko` (`galago-disko/`,
-`.github/workflows/galago-disko.yml`), with these changes:
+Group 7 first had a third commit, e867846, which left a TODO above keyd;
+it was dropped, and the runs before that are kept below as superseded.
 
-- `flake-check/base` is 3141a24, `flake-check/flake-check-at` runs
-  `nix flake check` at commits 2 and 3, and there is no `base.patch`.
-- `flake-check/build.nix` has `diskoPatched`, which builds `disko-patched`
-  of the candidate's patched.nix, greps it for the lines of both pull
-  requests, and reports `diff -ru` against the disko input.
-- `galago-disko/` installs 3141a24 with the three commits, checks the
-  subvolumes that the layout gained since and that the bcachefs device has
-  no label, and expects background compression to be unset, as the flake
-  has left it since 7a7afc4.  galago.nix no longer clears the kernel
-  patches, which the flake no longer has.
+The harnesses are those of `flake/2026-11-30-group8-disko`, with these
+changes:
+
+- `flake-check/targets` adds the `diskoImages` and `diskoImagesScript`
+  of galago and router, the image builder of disko that
+  modules/nixos/disko/image-builder.nix sets up.
+- `flake-check/flake-check-at` runs `nix flake check` at commits 3, 5,
+  and 6, and there is no `base.patch`.
+- `galago-disko/flake.patch` holds the six commits.
 
 All runs used `ubuntu-latest`, and `macos-latest` for the Darwin
 configurations.
@@ -42,16 +41,22 @@ configurations.
 
 | Run | Outcome |
 | --- | --- |
-| 46340213773 | Series of the three commits.  Commit 1 leaves every derivation of galago, router, bcachefs-iso, openwrt, iris, and lexi the same, toplevel, diskoScript, and vmWithDisko included; only the treefmt check changes, with the source.  Commit 2 changes the diskoScript and vmWithDisko of galago and router, only in the label of the bcachefs device, and leaves their toplevel the same.  Commit 3 changes the toplevel, diskoScript, and vmWithDisko of galago only; its diskoScript now holds the `findmnt` fallback of #1316.  Every commit passes the treefmt check, `nix fmt` changes nothing twice, and `nix flake check --impure --all-systems --keep-going` passed at commits 2 and 3.  No nixpkgs-patched noise showed in this run |
-| 46340262362 | `[build]` of `diskoPatched` at refactor/group8: the patched tree builds, and differs from the disko input exactly by both pull request diffs, example and test included, plus `bcachefs_filesystem.nix.orig` and `tests/bcachefs.nix.orig`, the backups that GNU patch leaves where it applies a hunk with fuzz or offset.  Its evaluation of 3141a24 against refactor/group8 matches commits 1 and 2 of the series combined |
-| 46340238697 | VM install of galago/bcachefs-encryption: nixos-anywhere installed it, `bcachefs format` ran without `--label`, and galago booted with one passphrase prompt; 28 of 29 checks passed, the other expecting the background compression of the old layout |
-| 46345599922 | Same, with that check corrected: all 29 checks passed, with one prompt for `/`, the device label reported as `none`, and swap on dm-crypt with a random key.  The stock unlock units of NixOS asked for the passphrase 3 times |
+| 46351602620 | The disko move alone on 3141a24, `[no-darwin]`: `nix flake lock` changed only the disko node, to 44761d4, and its flake.lock.new went into commit 3.  Same derivations as commit 3 of 46354823278 |
+| 46354791190 | Tip 04194a9 against master, `[build]`: iris and lexi the same on macOS; galago's toplevel the same, router's changed by group 7; the diskoScript, vmWithDisko, diskoImages, and diskoImagesScript of both changed.  `@diskoPatched` built: #1316 applied without fuzz or offset, and #1317 without fuzz, its test hunk at an offset of 7 lines after #1316; the patched tree differs from disko master by both diffs and `tests/bcachefs.nix.orig` only |
+| 46354823278 | Series of the six commits.  Every commit evaluates, passes the treefmt check, and is left unchanged by `nix fmt` twice; `nix flake check --impure --all-systems --keep-going` passed at commits 3, 5, and 6.  Commits 1 and 2 change router only.  Commit 3 leaves every toplevel, the ISO, openwrt, iris, and lexi the same, and changes the diskoScript, vmWithDisko, diskoImages, and diskoImagesScript of galago and router.  Commit 4 changes nothing but the treefmt check.  Commit 5 changes the disko outputs of both, not their toplevel.  Commit 6 changes galago only.  No nixpkgs-patched noise showed |
+| 46354854502 | VM install of galago at 845b7d1: nixos-anywhere ran `bcachefs format --uuid=... --compression=zstd --encrypted <device>`, options before the device and no `--label`; galago booted with one passphrase prompt, and all 29 checks passed.  The stock unlock units of NixOS asked 4 times |
+| 46352592895 | Superseded, with e867846: tip against master, same derivations as 46354791190 |
+| 46352614288 | Superseded, with e867846: series of seven commits, same derivations at each disko and galago commit as 46354823278, and the TODO commit changed nothing |
+| 46352648604 | Superseded, with e867846: VM install, cancelled |
 
 ## Notes
 
-- The diffs of both pull requests apply to the disko that the flake pins,
-  6747342, the head of nix-community/disko#1277: the three lib hunks of
-  #1316 with fuzz 1, since disko master has renamed `rootMountPoint` to
-  `globals.rootMountPoint` in their context, and the test hunk of #1317
-  with an offset after #1316.  nixpkgs's `patchPhase` runs plain
-  `patch -p1`, which accepts that fuzz.
+- Commit 3 against its parent: the diskoImages of both machines differ
+  only in `disko-destroy-format-mount`, so the kernel, the module tree
+  with bcachefs, and the system that the image builder installs are the
+  same with #1301 as with #1277.  The diskoScript passes the devices to
+  `bcachefs format` after the options (disko#1270) and gains blank lines
+  in the gpt mount part (disko#1281).  The fstab of the vmWithDisko
+  system lists the swap partition once instead of twice (disko#1300).
+- The new image builder targets also change at commits 1, 2, 5, and 6,
+  with router's system, the format script, and galago's layout.
