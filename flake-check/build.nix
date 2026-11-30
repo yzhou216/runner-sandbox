@@ -13,10 +13,56 @@ let
   flake = builtins.getFlake flakePath;
   base = builtins.getFlake basePath;
   inherit (flake.nixosConfigurations.galago) pkgs;
+  inherit (pkgs) lib;
 
-  # The themes that the t3code service of a machine installs before it
-  # starts, which come from t3code-modus-themes, built with the Emacs of
-  # that machine
+  sides = {
+    inherit base;
+    candidate = flake;
+  };
+
+  # Settings of a machine that the series moves or turns off, with the
+  # derivations of its system, read in one evaluation of both trees so
+  # that the impure fetches of the flake resolve alike for both
+  factsOf =
+    tree: name:
+    let
+      c = tree.nixosConfigurations.${name}.config;
+      drv = d: builtins.unsafeDiscardStringContext d.drvPath;
+    in
+    {
+      toplevel = drv c.system.build.toplevel;
+      diskoScript = drv c.system.build.diskoScript;
+      userGroups = c.users.users.yiyu.extraGroups;
+      polkit = c.security.polkit.enable;
+      polkitRules = c.security.polkit.extraConfig;
+      rtkit = c.security.rtkit.enable;
+      alsa = c.services.pipewire.alsa.enable;
+      printing = c.services.printing.enable;
+      colord = c.services.colord.enable;
+      libinput = c.services.libinput.enable;
+      bluetooth = c.hardware.bluetooth.enable;
+      acpilight = c.hardware.acpilight.enable;
+      facterGraphics = c.facter.detected.graphics.enable;
+      graphics = c.hardware.graphics.enable;
+      initrdModules = c.boot.initrd.kernelModules;
+      keyd = c.services.keyd.enable;
+      automaticTimezoned = c.services.automatic-timezoned.enable;
+      geoclue = c.services.geoclue2.enable;
+    };
+
+  line =
+    name: key:
+    let
+      b = (factsOf base name).${key};
+      c = (factsOf flake name).${key};
+    in
+    if b == c then
+      "${name}.${key}: same, ${builtins.toJSON c}\n"
+    else
+      "${name}.${key}: DIFFERS\n  base:      ${builtins.toJSON b}\n  candidate: ${builtins.toJSON c}\n";
+
+  # The t3code-modus-themes that the t3code service of a machine
+  # installs before it starts, built with the Emacs of its daemon
   themesOf =
     tree: name:
     let
@@ -35,29 +81,74 @@ let
       done
       sha256sum *.json >SHA256SUMS
     '';
+
+  # The runtime closure of the system of a machine
+  closureOf =
+    tree: name:
+    pkgs.closureInfo { rootPaths = [ tree.nixosConfigurations.${name}.config.system.build.toplevel ]; };
 in
 {
-  # The themes of galago and router before and after flake.patch, which
-  # must be the same files
-  themesCompare = pkgs.runCommand "t3code-themes-compare" { } ''
+  # The settings and derivations of galago and router before and after
+  # flake.patch
+  evalCompare = pkgs.writeTextDir "report.txt" (
+    lib.concatMapStrings (name: lib.concatMapStrings (line name) (lib.attrNames (factsOf flake name))) [
+      "galago"
+      "router"
+    ]
+  );
+
+  # The themes of router before and after flake.patch, built with the
+  # Emacs of its daemon, which must be the same files
+  themesRouter = pkgs.runCommand "t3code-themes-router" { } ''
     mkdir $out
     {
-      for name in galago router; do
-        case $name in
-          galago) before=${themesOf base "galago"} after=${themesOf flake "galago"} ;;
-          router) before=${themesOf base "router"} after=${themesOf flake "router"} ;;
-        esac
-        echo "$name before: $(cat $before/source)"
-        echo "$name after:  $(cat $after/source)"
-        cat $after/SHA256SUMS
-        if diff $before/SHA256SUMS $after/SHA256SUMS; then
-          echo "$name: the theme files are the same"
-        else
-          echo "$name: the theme files differ"
-          exit 1
-        fi
-        echo
-      done
+      before=${themesOf base "router"} after=${themesOf flake "router"}
+      echo "router before: $(cat $before/source)"
+      echo "router after:  $(cat $after/source)"
+      echo "emacs of the daemon: ${flake.nixosConfigurations.router.config.services.emacs.package}"
+      ls $after
+      cat $after/SHA256SUMS
+      if diff $before/SHA256SUMS $after/SHA256SUMS; then
+        echo "router: the theme files are the same"
+      else
+        echo "router: the theme files differ"
+        exit 1
+      fi
+    } | tee $out/report.txt
+  '';
+
+  # The runtime closure of router before and after flake.patch: its size,
+  # and the packages and udev rules that the series moves out of it
+  routerClosure = pkgs.runCommand "router-closure-compare" { } ''
+    mkdir $out
+    {
+      ${lib.concatMapStrings
+        (side: ''
+          info=${closureOf sides.${side} "router"}
+          top=${sides.${side}.nixosConfigurations.router.config.system.build.toplevel}
+          echo "${side}: $top"
+          echo "  store paths: $(wc -l <$info/store-paths)"
+          echo "  NAR size: $(cat $info/total-nar-size) bytes"
+          for name in rtkit cups colord bluez libinput acpilight mesa libgbm libglvnd polkit automatic-timezoned geoclue keyd; do
+            hits=$(grep -E -- "^/nix/store/[a-z0-9]{32}-$name" $info/store-paths | sed -E 's|^/nix/store/[a-z0-9]{32}-||' | sort | tr '\n' ' ' || true)
+            echo "  $name: ''${hits:-none}"
+          done
+          echo "  udev rules: $(ls $top/etc/udev/rules.d | grep -i -E 'libinput|colord|bluez|bluetooth|backlight|keyd|uinput' | tr '\n' ' ' || true)"
+          echo "  opengl driver: $(grep -r -l opengl-driver $top/etc/tmpfiles.d 2>/dev/null | tr '\n' ' ')"
+          sed -E 's|^/nix/store/[a-z0-9]{32}-||' $info/store-paths | sort >$out/${side}.names
+          cp $info/store-paths $out/${side}.store-paths
+          echo
+        '')
+        [
+          "base"
+          "candidate"
+        ]
+      }
+      echo "Store paths only in base, by name:"
+      comm -23 $out/base.names $out/candidate.names
+      echo
+      echo "Store paths only in the candidate, by name:"
+      comm -13 $out/base.names $out/candidate.names
     } | tee $out/report.txt
   '';
 }
