@@ -2,12 +2,14 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Checks whether the dotfiles' LibreWolf overrides keep the t3code sign-in
-# (cookies and localStorage of http://localhost:3773) across a restart.
-# "before" is the overrides file of dotfiles master; "origin" and "host" add
-# the default permissions file in one of its forms; "policy" keeps master's
-# overrides and adds the Cookies.Allow policy to the package, as the flake
-# commit b5d6424 did through programs.firefox.policies.
+# Checks how LibreWolf treats t3code at http://localhost:3773: whether
+# fingerprinting resistance (letterboxing, light colour scheme, UTC) applies
+# to it, and whether its sign-in (cookie and localStorage) survives a
+# restart.  "before" is the overrides file of dotfiles master; "after" is the
+# candidate, which exempts localhost from resistance; "exception" adds a
+# cookie exception as Settings does; "policy" adds the Cookies.Allow policy
+# to the package, as the flake commit b5d6424 did through
+# programs.firefox.policies.  See test.py for what each one expects.
 name: dotfiles librewolf cookies
 on: push
 concurrency:
@@ -17,6 +19,8 @@ defaults:
   run:
     shell: bash
 env:
+  # Time zone that an exempt page sees instead of UTC
+  TZ: America/Los_Angeles
   # nixpkgs of the flake that builds the user's systems
   NIXPKGS: github:NixOS/nixpkgs/7387b85bd88ea125935fc231d98dbeec84ca33da
 jobs:
@@ -24,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [before, origin, host, policy]
+        variant: [before, after, exception, policy]
     name: librewolf, ${{ matrix.variant }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -59,11 +63,10 @@ jobs:
           home=$RUNNER_TEMP/home
           dir=$home/.config/librewolf/librewolf
           mkdir -p "$dir/test.profile" out
-          if [ "$VARIANT" = before ] || [ "$VARIANT" = policy ]; then
-            cp librewolf-cookies/before.cfg "$dir/librewolf.overrides.cfg"
-          else
+          if [ "$VARIANT" = after ]; then
             cp librewolf-cookies/after.cfg "$dir/librewolf.overrides.cfg"
-            cp "librewolf-cookies/permissions-$VARIANT" "$dir/permissions"
+          else
+            cp librewolf-cookies/before.cfg "$dir/librewolf.overrides.cfg"
           fi
           # LibreWolf looks in XDG_CONFIG_HOME first, which runners set
           printf '%s\n' "HOME=$home" "XDG_CONFIG_HOME=$home/.config" \

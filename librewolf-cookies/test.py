@@ -37,6 +37,7 @@ import sqlite3
 import sys
 import tempfile
 import threading
+import time
 
 from selenium import webdriver
 from selenium.webdriver.firefox.options import Options
@@ -127,14 +128,28 @@ def launch(name):
     return driver
 
 
-def visit(driver, url):
-    driver.get(url)
-    return json.loads(driver.title)
-
-
 def chrome(driver, script):
     with driver.context(driver.CONTEXT_CHROME):
         return driver.execute_script(script)
+
+
+# Letterboxing shrinks the browser element inside its stack
+BROWSER_SIZE = """
+const browser = gBrowser.selectedBrowser;
+const stack = browser.parentNode;
+return {browser: [browser.clientWidth, browser.clientHeight],
+        stack: [stack.clientWidth, stack.clientHeight]};
+"""
+
+
+def visit(driver, url):
+    driver.get(url)
+    state = json.loads(driver.title)
+    # Give letterboxing time to resize the tab
+    time.sleep(2)
+    state["inner"] = driver.execute_script("return [innerWidth, innerHeight]")
+    state["chromeSize"] = chrome(driver, BROWSER_SIZE)
+    return state
 
 
 def cookie_rows():
@@ -180,8 +195,10 @@ with open(os.path.join(out, "result.json"), "w") as f:
 
 
 def resisted(state):
+    size = state["chromeSize"]
     return {
-        "letterboxed": state["inner"][0] < state["outer"][0] - 20,
+        "letterboxed": any(b < s - 2 for b, s in zip(size["browser"],
+                                                    size["stack"])),
         "light": not state["dark"],
         "utc": state["timeZone"] in ("UTC", "Etc/UTC", "Atlantic/Reykjavik"),
     }
@@ -205,9 +222,11 @@ checks = {
     "signed in": first["localhost"]["cookie"] == "t3session=abc",
     "127.0.0.1 resisted": all(seen["127.0.0.1"]["resisted"].values()),
     "127.0.0.1 cleared": not any(seen["127.0.0.1"]["kept"].values()),
+    # Letterboxing is only reported: RFPHelper.sys.mjs exempts no site
     "localhost exempt as expected": (
-        not any(localhost["resisted"].values()) if expect_exempt
-        else all(localhost["resisted"].values())),
+        not (localhost["resisted"]["light"] or localhost["resisted"]["utc"])
+        if expect_exempt
+        else localhost["resisted"]["light"] and localhost["resisted"]["utc"]),
     "localhost kept as expected": (
         all(localhost["kept"].values()) if expect_kept
         else not any(localhost["kept"].values())),
