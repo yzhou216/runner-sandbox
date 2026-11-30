@@ -69,23 +69,10 @@ impl Hints {
     /// those typed, with the point of the window that its box begins at, which
     /// leaves its place in view
     pub fn labels(&self) -> impl Iterator<Item = (&str, Point)> {
-        let shown: Vec<_> = self
-            .places
-            .iter()
-            .filter_map(|(label, place)| {
-                Some((label.strip_prefix(self.typed.as_str())?, place.shown))
-            })
-            .collect();
-        let corners = hint::corners(
-            &shown
-                .iter()
-                .map(|(letters, place)| (*place, letters.chars().count()))
-                .collect::<Vec<_>>(),
-        );
-        shown
-            .into_iter()
-            .zip(corners)
-            .map(|((letters, _), at)| (letters, at))
+        self.places.iter().filter_map(|(label, place)| {
+            let letters = label.strip_prefix(self.typed.as_str())?;
+            Some((letters, hint::corner(place.shown, letters.chars().count())))
+        })
     }
 
     fn begun(&self, typed: &str) -> bool {
@@ -126,6 +113,7 @@ impl App {
         }
     }
 
+    /// Turns hint mode off, which takes the labels away
     pub(super) fn without_hints(self) -> Self {
         Self {
             hints: None,
@@ -137,7 +125,7 @@ impl App {
     /// the cues of the Active list, in its order, and the number of warnings,
     /// which move those places when a run starts or ends or a warning comes
     /// or goes
-    pub(super) fn above_places(&self) -> Above {
+    pub(in crate::front) fn above_places(&self) -> Above {
         Above {
             active: self
                 .workspace
@@ -153,7 +141,7 @@ impl App {
     /// `before`, which is nothing to compare when the mode was off, since the
     /// places below an entry that came or went lie elsewhere than the labels
     /// do
-    pub(super) fn hints_after(self, before: Option<&Above>) -> Self {
+    pub(in crate::front) fn hints_after(self, before: Option<&Above>) -> Self {
         match before {
             Some(before) if self.hints.is_some() && self.above_places() != *before => {
                 self.without_hints()
@@ -165,15 +153,22 @@ impl App {
     /// Reads a key that arrives while hint mode is on
     pub(super) fn hint_typed(self, press: Press, repeat: bool) -> (Self, Task<Message>) {
         let backspace = Press::from_key(&Key::Named(Named::Backspace), Modifiers::empty());
-        let typed = self.hints.as_ref().map_or("", Hints::typed).to_owned();
+        let typed = self
+            .hints
+            .as_ref()
+            .map_or_else(String::new, |hints| hints.typed.clone());
         match self.config.keymap.alone(press) {
             Some(action) if action.acts_at_once() => self.without_hints().typed(press, repeat),
-            // Held letter would pick the labels that it begins in a row
+            // A held letter would pick the labels that it begins in a row
             _ if repeat => (self, Task::none()),
-            _ if Some(press) == backspace => match typed.char_indices().next_back() {
-                Some((last, _)) => self.hint_typed_as(typed[..last].to_owned()),
-                None => (self.without_hints(), Task::none()),
-            },
+            _ if Some(press) == backspace && typed.is_empty() => {
+                (self.without_hints(), Task::none())
+            }
+            _ if Some(press) == backspace => {
+                let kept = typed.chars().count().saturating_sub(1);
+                let shorter = typed.chars().take(kept).collect();
+                self.hint_typed_as(shorter)
+            }
             _ => match press.letter() {
                 // Labels are lowercase, whatever Caps Lock makes of the key
                 Some(letter) => self.hint_typed_as(format!("{typed}{}", letter.to_lowercase())),

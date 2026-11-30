@@ -27,7 +27,7 @@ use crate::front::keymap::{KeyPress, Press};
 /// What a key that deletes before the caret removes
 #[derive(Clone, Copy)]
 enum Delete {
-    /// Word before the caret
+    /// The word before the caret
     Word,
     /// Everything before the caret
     All,

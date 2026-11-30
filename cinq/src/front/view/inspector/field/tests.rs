@@ -12,14 +12,6 @@ fn cue(kind: Kind) -> Cue {
     Cue::new(CueId(1), "1", kind, "Cue").build()
 }
 
-/// Returns an audio cue that goes on to the next cue by itself
-fn following() -> Cue {
-    Cue {
-        advance: Advance::Follow,
-        ..cue(Kind::Audio)
-    }
-}
-
 #[test]
 fn a_kind_with_no_file_and_no_target_has_no_target_row() {
     [Kind::Light, Kind::Group, Kind::Wait, Kind::Memo]
@@ -45,7 +37,10 @@ fn a_network_cue_puts_its_message_in_the_wide_form_and_its_notes_in_the_narrow_o
 
 #[test]
 fn a_cue_tells_why_it_ignores_a_field() {
-    let following = following();
+    let following = Cue {
+        advance: Advance::Follow,
+        ..cue(Kind::Audio)
+    };
     assert_eq!(
         Field::PostWait.ignored(&following, false),
         Some("with auto-follow")
@@ -132,7 +127,7 @@ fn an_end_or_a_loop_time_that_reads_as_no_time_is_told_as_empty() {
 }
 
 #[test]
-fn minutes_and_seconds_an_empty_field_and_a_duration_the_cue_does_not_hold_are_no_time_to_tell() {
+fn minutes_and_seconds_and_an_empty_field_read_as_times() {
     let columns: [&[Field]; 2] = [&[Field::PreWait], &[Field::PostWait]];
     let typed = Cue {
         pre_wait: "1:30".to_owned().into(),
@@ -140,20 +135,28 @@ fn minutes_and_seconds_an_empty_field_and_a_duration_the_cue_does_not_hold_are_n
         ..cue(Kind::Audio)
     };
     assert_eq!(unread(&typed, false, &columns), None);
+}
+
+#[test]
+fn a_duration_that_the_cue_does_not_hold_is_not_a_time_to_tell() {
     let columns: [&[Field]; 2] = [&[Field::Duration], &[]];
-    let memo = Cue {
+    let typed = Cue {
         duration: "abc".to_owned().into(),
         ..cue(Kind::Memo)
     };
-    assert_eq!(unread(&memo, false, &columns), None);
+    assert_eq!(unread(&typed, false, &columns), None);
 }
 
 #[test]
 fn a_reason_fits_the_box_beside_the_longest_value_at_1024_pixels() {
     // The box of the Then setting at 1024x768 shows about 30 characters
     // of the longest value, "wait for GO", with its reason in parentheses
+    let following = Cue {
+        advance: Advance::Follow,
+        ..cue(Kind::Audio)
+    };
     [
-        Field::PostWait.ignored(&following(), false),
+        Field::PostWait.ignored(&following, false),
         Field::Then.ignored(&cue(Kind::Audio), true),
         Field::LoopEnd.ignored(&cue(Kind::Audio), false),
     ]
@@ -173,15 +176,6 @@ fn the_empty_destination_of_a_network_cue_names_both_forms() {
 
 #[test]
 fn the_target_menu_does_not_invite_a_choice_where_there_is_none() {
-    assert_eq!(super::target::target_placeholder(false), "choose a cue");
-    assert_eq!(super::target::target_placeholder(true), "no cue to choose");
-}
-
-#[test]
-fn the_then_box_of_a_cue_in_a_group_gives_only_the_reason() {
-    assert_eq!(super::then_text(&following(), true), "");
-    assert_eq!(
-        super::then_text(&following(), false),
-        Advance::Follow.to_string()
-    );
+    assert_eq!(super::target_placeholder(false), "choose a cue");
+    assert_eq!(super::target_placeholder(true), "no cue to choose");
 }

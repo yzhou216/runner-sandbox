@@ -5,8 +5,7 @@
 //! Keymaps of a configuration file's own for the tests, which need one that
 //! binds no key to cancel, since the vi keymap that cinq ships binds two
 
-use super::Keymap;
-use crate::front::config;
+use super::{Keymap, config};
 
 /// Returns the keymap that a file declares as `desk` with `body` as its
 /// entries, which must raise no problem

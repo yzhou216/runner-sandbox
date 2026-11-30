@@ -9,6 +9,7 @@ use std::io;
 
 use crate::warn;
 
+/// What a round of sending told
 #[derive(Debug, PartialEq)]
 pub(super) enum Round {
     /// Nothing was due or possible to send, which tells nothing
@@ -43,12 +44,12 @@ impl Round {
 
     /// Returns the problem to tell after this round, given the one told
     /// before, or nothing where the round changes none
-    pub(super) fn told(&self, before: Option<&str>) -> Option<Option<String>> {
+    pub(super) fn told(&self, before: &Option<String>) -> Option<Option<String>> {
         let now = match self {
             Self::Idle => return None,
             Self::Out => None,
             Self::Stuck(words) => Some(words.clone()),
         };
-        (now.as_deref() != before).then_some(now)
+        (now != *before).then_some(now)
     }
 }

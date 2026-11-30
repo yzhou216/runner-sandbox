@@ -8,6 +8,22 @@
 use super::*;
 use crate::back::Change;
 
+fn depths(workspace: &Workspace) -> Vec<u8> {
+    workspace.lists()[0].depths()
+}
+
+/// Returns a list with a group that holds a sound and a group of its own
+fn nested() -> Workspace {
+    workspace(vec![
+        audio(1),
+        group(2),
+        within(1, audio(3)),
+        within(1, group(4)),
+        within(2, audio(5)),
+        audio(6),
+    ])
+}
+
 #[test]
 fn deleting_a_group_takes_every_cue_that_it_holds() {
     let deleted = nested().apply(delete(&[2]));
@@ -76,8 +92,9 @@ fn deleting_a_group_stops_the_cues_that_it_holds() {
 fn members_of_cues_come_once_each_in_the_order_of_the_list() {
     let list = nested();
     let with = |ids: &[u32]| -> Vec<u32> {
+        let ids: Vec<CueId> = ids.iter().map(|&id| CueId(id)).collect();
         list.lists()[0]
-            .with_members(&cue_ids(ids))
+            .with_members(&ids)
             .iter()
             .map(|id| id.0)
             .collect()

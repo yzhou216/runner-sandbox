@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Pages of the inspector
+//! The pages of the inspector
 
 use strum::{Display, VariantArray};
 

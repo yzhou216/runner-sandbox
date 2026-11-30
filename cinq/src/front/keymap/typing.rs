@@ -13,6 +13,7 @@ use super::{Action, Binding, Keymap, Press, written};
 /// What a key press amounts to, after the keys typed before it
 #[derive(Debug, Default, PartialEq)]
 pub struct Outcome {
+    /// Keys of a command typed halfway, which wait for more
     pub pending: Vec<Press>,
     /// Action that the keys complete, with the count typed before them.  An
     /// operator that completes with a motion is the action, with the count
@@ -128,6 +129,7 @@ impl Keymap {
             .filter(|(action, _)| Action::MOTIONS.contains(action))
     }
 
+    /// Returns whether any binding is a sequence of more than one key
     pub fn has_sequences(&self) -> bool {
         self.bound().any(|(_, keys)| keys.len() > 1)
     }
@@ -183,25 +185,14 @@ impl Keymap {
                     .map(|rest| (rest, action, None))
             })
             .collect();
-        // Binding of the very keys wins over the operator, unless a count
-        // after the operator comes between them
-        let taken = |keys: &[Press]| {
-            typed
-                .get(1..)
-                .is_some_and(|after| split_count(after).0.is_empty())
-                && self.find(&[&typed[..1], keys].concat()).is_some()
-        };
         let motions: Vec<_> = operator
             .into_iter()
             .flat_map(|operator| {
-                let taken = &taken;
-                self.motions()
-                    .filter(move |&(_, keys)| !taken(keys))
-                    .filter_map(move |(action, keys)| {
-                        keys.strip_prefix(motion)
-                            .filter(|rest| !rest.is_empty())
-                            .map(|rest| (rest, action, Some(operator)))
-                    })
+                self.motions().filter_map(move |(action, keys)| {
+                    keys.strip_prefix(motion)
+                        .filter(|rest| !rest.is_empty())
+                        .map(|rest| (rest, action, Some(operator)))
+                })
             })
             .collect();
         plain.into_iter().chain(motions)

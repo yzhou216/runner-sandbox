@@ -5,19 +5,23 @@
 //! Tests of the clock of a run following its sound, on the mock backend of
 //! kira, which plays ten milliseconds of sound each time a test lets it
 
-use std::{thread, time::Duration};
+use std::{fs, thread, time::Duration};
 
-use kira::{AudioManager, backend::mock::MockBackend, sound::streaming::StreamingSoundData};
+use kira::{
+    AudioManager, AudioManagerSettings,
+    backend::mock::{MockBackend, MockBackendSettings},
+    sound::streaming::StreamingSoundData,
+};
 use tempfile::TempDir;
 
-use super::{mock_manager, saved, silence};
+use super::silence;
 use crate::back::{
-    Command, Cue, CueId, Kind, Media, Workspace,
-    audio::sound::{
+    Command, Cue, CueId, CueList, Kind, Media, Workspace,
+    audio::{
         mixer::Mixer,
         voice::{Target, Voice, clipped},
     },
-    workspace::tests::{GO, fresh, loaded},
+    workspace::tests::{GO, loaded},
 };
 
 /// Longest that a test lets the thread of a sound decode it, which takes
@@ -48,16 +52,20 @@ fn fired(cue: Cue, seconds: f32) -> (TempDir, Workspace) {
 /// Returns what [`fired`] does, for a file whose header promises `promised`
 /// seconds of sound where it holds `seconds`, as a file cut short does
 pub(super) fn fired_promising(cue: Cue, seconds: f32, promised: f32) -> (TempDir, Workspace) {
-    // Header and 16 bits of sound a frame, as silence makes them
+    let directory = TempDir::new().expect("a temporary directory can be made");
+    // A header and 16 bits of sound a frame, as silence makes them
     let kept = 44 + (seconds * 8000.0) as usize * 2;
     let whole = silence(promised);
-    let (directory, _) = saved("silence.wav", &whole[..kept.min(whole.len())]);
+    fs::write(
+        directory.path().join("silence.wav"),
+        &whole[..kept.min(whole.len())],
+    )
+    .expect("the file can be written");
     let media = Media::Loaded {
         duration: 10.0,
         sound: Some(promised),
-        ahead: 0.0,
     };
-    let workspace = fresh(vec![cue])
+    let workspace = Workspace::new(vec![CueList::new("Main", vec![cue])])
         .directory(directory.path())
         .apply(loaded(1, "silence.wav", media))
         .apply(GO);
@@ -71,7 +79,12 @@ pub(super) fn sounding(
     directory: &TempDir,
     workspace: &Workspace,
 ) -> (AudioManager<MockBackend>, Voice) {
-    let mut manager = mock_manager(8000, 80);
+    let mut manager = AudioManager::<MockBackend>::new(AudioManagerSettings {
+        backend_settings: MockBackendSettings { sample_rate: 8000 },
+        internal_buffer_size: 80,
+        ..AudioManagerSettings::default()
+    })
+    .expect("the mock backend starts");
     let active = workspace.active_of(CueId(1)).expect("the cue runs");
     let clip = active.sound().expect("the cue has sound");
     let data = StreamingSoundData::from_file(directory.path().join("silence.wav"))
@@ -124,17 +137,13 @@ fn played_while(
 }
 
 #[test]
-fn clock_of_run_follows_its_sound_for_a_video_or_audio_cue() {
+fn clock_of_run_goes_to_where_its_sound_is_and_stays() {
     // The sound is a buffer behind the clock, which holds from the second
     // sync on, since the position of the sound is where it was as the last
     // buffer began
-    [("video", video()), ("audio", audio())]
-        .into_iter()
-        .for_each(|(kind, cue)| {
-            let (last, heard) = played(cue, 2.0, &[BUFFER; 60])[59];
-            assert!(heard, "{kind}");
-            assert!((last - 0.59).abs() < 1e-3, "{kind}: {last}");
-        });
+    let played = played(video(), 2.0, &[BUFFER; 60]);
+    let (last, _) = played[59];
+    assert!((last - 0.59).abs() < 1e-3, "{last}");
 }
 
 #[test]
@@ -158,6 +167,14 @@ fn clock_of_run_keeps_going_once_its_sound_has_ended() {
 }
 
 #[test]
+fn clock_of_an_audio_cue_follows_its_sound_as_that_of_a_video_cue_does() {
+    let played = played(audio(), 2.0, &[BUFFER; 60]);
+    let (last, heard) = played[59];
+    assert!(heard);
+    assert!((last - 0.59).abs() < 1e-3, "{last}");
+}
+
+#[test]
 fn clock_of_run_waits_while_its_sound_stalls() {
     // Half a second in which the device takes no sound, as one that has
     // just opened can, which the clock waits through instead of running
@@ -169,16 +186,6 @@ fn clock_of_run_waits_while_its_sound_stalls() {
     assert!((last - 0.49).abs() < 0.02, "{last}");
 }
 
-/// Returns a target on the mixer of the device `key`, with its left sent to
-/// the first channel
-pub(super) fn target<'a>(key: &str, mixer: &'a mut Mixer) -> Target<'a> {
-    Target {
-        key: Some(key.to_owned()),
-        mixer,
-        gains: Box::new([[1.0, 0.0]; 2]),
-    }
-}
-
 /// Opens the sound of the audio cue on the mixers of `devices`, by their
 /// keys, as [`Voice::open`] does, from a file of two seconds of sound
 pub(super) fn opened(devices: Vec<(&str, &mut Mixer)>) -> Result<Voice, String> {
@@ -188,7 +195,11 @@ pub(super) fn opened(devices: Vec<(&str, &mut Mixer)>) -> Result<Voice, String> 
     let clip = active.sound().expect("the cue has sound");
     let targets = devices
         .into_iter()
-        .map(|(key, mixer)| target(key, mixer))
+        .map(|(key, mixer)| Target {
+            key: Some(key.to_owned()),
+            mixer,
+            gains: Box::new([[1.0, 0.0]; 2]),
+        })
         .collect();
     Voice::open(targets, &file, active, clip)
 }

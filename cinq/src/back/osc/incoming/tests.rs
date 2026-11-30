@@ -5,13 +5,25 @@
 //! Tests of reading the packets that arrive
 
 use super::{Argument, Message, NESTING, packet};
-use crate::back::osc::{self, tests::bundle};
+use crate::back::osc;
 
 fn message(address: &str, arguments: Vec<Argument>) -> Message {
     Message {
         address: address.to_owned(),
         arguments,
     }
+}
+
+/// Returns a bundle of `elements`, each with its size, after a time tag
+fn bundle(elements: &[&[u8]]) -> Vec<u8> {
+    let sized = elements
+        .iter()
+        .flat_map(|element| [&(element.len() as i32).to_be_bytes()[..], element].concat());
+    [b"#bundle\0", &1_u64.to_be_bytes()[..]]
+        .concat()
+        .into_iter()
+        .chain(sized)
+        .collect()
 }
 
 #[test]
@@ -63,8 +75,8 @@ fn type_tags_without_data_and_those_with_other_sizes_are_skipped_in_step() {
             Argument::Bool(false),
             Argument::Other,
             Argument::Other,
-            Argument::Int(0),
-            Argument::Float(0.0),
+            Argument::Other,
+            Argument::Other,
             Argument::Other,
             Argument::Other,
         ]

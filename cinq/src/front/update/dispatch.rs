@@ -2,22 +2,23 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Entry of a message into the update, [`App::next`], and what surrounds the
-//! handling of it: deciding what a message of any kind does to a command
-//! typed halfway, and handing commands to the back end
+//! What surrounds the handling of a message: handing commands to the back
+//! end, deciding what a message of any kind does to a command typed halfway,
+//! and running blocking work off the interface thread
 
-use iced::Task;
+use std::thread;
 
-use super::{editing::Stopping, focus::reveal_current_list};
+use iced::{Task, futures::channel::oneshot};
+
+use super::{reveal_list::reveal_current_list, stopping::Stopping};
 use crate::{
     back::Command,
-    front::{App, Message, Notices, app::Held},
+    front::{App, Message},
 };
 
 /// Returns whether `message` reports something that happened without the
 /// operator, which changes nothing that the operator was in the middle of,
-/// and moves no keyboard but for a window taking it, which drops the keys
-/// typed halfway
+/// and moves no keyboard
 pub(super) fn passive(message: &Message) -> bool {
     matches!(
         message,
@@ -26,18 +27,22 @@ pub(super) fn passive(message: &Message) -> bool {
             | Message::Recheck
             | Message::Rechecked(..)
             | Message::NetworkChecked
-            | Message::LightTold(_)
             | Message::OscFailed(_)
             | Message::OscIgnored(_)
             | Message::OscListening
             | Message::LinkOpened(_)
-            | Message::AudioDevicesListed(..)
+            | Message::AudioDevicesListed(_)
             | Message::AudioDeviceKept(_)
             | Message::Saved(_)
             | Message::SearchSettled
             | Message::Resized(..)
             | Message::WindowFocused(_)
             | Message::Held(_)
+            | Message::FileHeld(_)
+            | Message::CheckHeld(_)
+            | Message::ButtonHeld(_)
+            | Message::AddressHeld(_)
+            | Message::TextHeld(_)
             | Message::Landed { .. }
             | Message::Measured(_)
             | Message::Remeasure
@@ -73,17 +78,13 @@ impl App {
                 command,
                 Command::Undo | Command::Redo | Command::Collapse { .. }
             );
-        let turns =
-            self.notices.turns + usize::from(matches!(command, Command::Undo | Command::Redo));
+        let turns = self.turns + usize::from(matches!(command, Command::Undo | Command::Redo));
         let stopping = Stopping::of(&command, &self.workspace);
         let workspace = self.workspace.apply(command);
         let app = Self {
             list: self.list.min(workspace.lists().len().saturating_sub(1)),
-            notices: Notices {
-                stopped: stopping.stopped(&self.notices.stopped, &workspace),
-                turns,
-                ..self.notices
-            },
+            stopped: stopping.stopped(&self.stopped, &workspace),
+            turns,
             workspace,
             ..self
         };
@@ -113,8 +114,7 @@ impl App {
         // text, so that each visit makes a change of its own to undo, as each
         // stay in insert mode does in Vim
         let ends = matches!(message, Message::Focus(_) | Message::Clicked)
-            || (matches!(message, Message::Held(Held { any: false, .. }))
-                && self.keyboard.held.any);
+            || (matches!(message, Message::Held(false)) && self.held);
         let this = if ends {
             self.send(Command::EndRun)
         } else {
@@ -128,34 +128,44 @@ impl App {
         } else {
             this.settled()
         };
-        // A key sequence waits through nothing that moves the keyboard to
-        // another window, as one that another program took and gave back
-        let waiting = typing && !matches!(message, Message::WindowFocused(_));
         let app = Self {
-            keys: if waiting { app.keys } else { Vec::new() },
-            notices: app.notices.while_typing(typing),
+            keys: if typing { app.keys } else { Vec::new() },
+            clipped: app.clipped.filter(|_| typing),
+            remark: app.remark.filter(|_| typing),
+            unapplied: app.unapplied.filter(|_| typing),
             typed: app.typed.filter(|_| kept),
             ..app
         };
         let shown = app.shown_list();
         let (app, task) = app.handled(message);
-        let (app, task) = if app.shown_list() == shown {
-            (app, task)
+        let task = if app.shown_list() == shown {
+            task
         } else {
-            // Cues and outputs have registers of their own, so a copy notice no longer fits
-            let clipped = app
-                .notices
-                .clipped
-                .clone()
-                .filter(|_| app.outputs_shown == shown.1);
-            let notices = app.notices.with_clipped(clipped);
-            (Self { notices, ..app }, task.chain(reveal_current_list()))
+            task.chain(reveal_current_list())
         };
         let app = Self {
-            problems: app.problems.with_link_while(app.help),
-            notices: app.notices.preferring_unapplied(unapplied),
+            link_problem: app.link_problem.filter(|_| app.help),
+            unapplied: unapplied.or(app.unapplied),
             ..app
         };
         (app, task)
     }
+}
+
+/// Runs blocking `work` on a thread of its own once iced runs the task: off
+/// the interface thread, where GO and Panic must never wait, and off the
+/// workers of iced's executor, which keep the clock ticking.  The task gives
+/// what the work returns, or nothing when the program closes first.
+pub(super) fn on_own_thread<T: Send + 'static>(
+    work: impl FnOnce() -> T + Send + 'static,
+) -> Task<T> {
+    Task::future(async move {
+        let (sender, receiver) = oneshot::channel();
+        thread::spawn(move || {
+            // Receiver has gone only when the program is closing
+            let _ = sender.send(work());
+        });
+        receiver.await.ok()
+    })
+    .and_then(Task::done)
 }

@@ -17,13 +17,13 @@ use std::{
 use iced::Task;
 
 use super::on_own_thread;
-use crate::{
-    front::{App, Message, config},
-    warn,
-};
+use crate::front::{App, Message, keymap};
 
 /// Path of the tutorial under a data directory, as packages install it
 const TUTORIAL: &str = "doc/cinq/tutorial.pdf";
+
+/// What the help page tells when no data directory holds the tutorial
+const NOT_INSTALLED: &str = "The tutorial is not installed";
 
 impl App {
     /// Returns the state without the last failure to open a link, along
@@ -35,7 +35,7 @@ impl App {
     ) -> (Self, Task<Message>) {
         let task = on_own_thread(open).map(Message::LinkOpened);
         let app = Self {
-            problems: self.problems.with_link(None),
+            link_problem: None,
             ..self
         };
         (app, task)
@@ -54,7 +54,8 @@ pub(super) fn open_link(target: &OsStr) -> Result<(), String> {
 /// it when it is not there yet, except on Darwin, which opens it in the
 /// default text editor, since few programs there say they open TOML.
 pub(super) fn edit_config(file: &Path) -> Result<(), String> {
-    config::make(file).map_err(|error| format!("Cannot make {}: {error}", file.display()))?;
+    keymap::config::make(file)
+        .map_err(|error| format!("Cannot make {}: {error}", file.display()))?;
     if cfg!(target_os = "macos") {
         open_in_text_editor(file)
     } else {
@@ -62,7 +63,7 @@ pub(super) fn edit_config(file: &Path) -> Result<(), String> {
     }
 }
 
-/// Waits for `open -t`, which tells whether there is a default text editor
+/// Waits for `open -t`, which tells whether there is a default text editor.
 fn open_in_text_editor(file: &Path) -> Result<(), String> {
     let cannot = |why: String| format!("Cannot open {}: {why}", file.display());
     let status = std::process::Command::new("/usr/bin/open")
@@ -80,8 +81,7 @@ fn open_in_text_editor(file: &Path) -> Result<(), String> {
 /// Opens the tutorial as [`open_link`] does, from the first of
 /// [`tutorial_places`] that holds it.  A tutorial that is not installed is
 /// told in one line on the help page, and the directories searched go to
-/// standard error, where a long list does not crowd the page, once however
-/// often the link is followed.
+/// standard error, where a long list does not crowd the page.
 pub(super) fn open_tutorial() -> Result<(), String> {
     let (directories, name) = tutorial_places();
     directories
@@ -89,8 +89,8 @@ pub(super) fn open_tutorial() -> Result<(), String> {
         .map(|directory| directory.join(name))
         .find(|tutorial| tutorial.is_file())
         .ok_or_else(|| not_found(name, &directories))
-        .inspect_err(|searched| warn::once(searched))
-        .map_err(|_| "The tutorial is not installed".to_owned())
+        .inspect_err(|searched| eprintln!("cinq: {searched}"))
+        .map_err(|_| NOT_INSTALLED.to_owned())
         .and_then(|tutorial| open_link(tutorial.as_os_str()))
 }
 
@@ -109,7 +109,7 @@ fn tutorial_places() -> (Vec<PathBuf>, &'static str) {
     } else {
         let directories = data_directories(
             env::var_os("XDG_DATA_HOME"),
-            env::var_os("XDG_DATA_DIRS").as_deref(),
+            env::var_os("XDG_DATA_DIRS"),
             dirs::home_dir(),
         );
         (directories, TUTORIAL)
@@ -122,7 +122,7 @@ fn tutorial_places() -> (Vec<PathBuf>, &'static str) {
 /// directory of the user's data when `XDG_DATA_HOME` names none.
 fn data_directories(
     data_home: Option<OsString>,
-    data_dirs: Option<&OsStr>,
+    data_dirs: Option<OsString>,
     home: Option<PathBuf>,
 ) -> Vec<PathBuf> {
     let user = data_home
@@ -130,7 +130,7 @@ fn data_directories(
         .filter(|directory| directory.is_absolute())
         .or_else(|| Some(home?.join(".local/share")));
     let system: Vec<PathBuf> = data_dirs
-        .into_iter()
+        .iter()
         .flat_map(env::split_paths)
         .filter(|directory| directory.is_absolute())
         .collect();
@@ -150,9 +150,9 @@ fn not_found(name: &str, directories: &[PathBuf]) -> String {
         .map(|directory| directory.display().to_string())
         .collect();
     match shown.as_slice() {
-        [] => format!("cannot find {name}"),
-        [only] => format!("cannot find {name} in {only}"),
-        [first, second] => format!("cannot find {name} in {first} or {second}"),
-        [rest @ .., last] => format!("cannot find {name} in {}, or {last}", rest.join(", ")),
+        [] => format!("Cannot find {name}"),
+        [only] => format!("Cannot find {name} in {only}"),
+        [first, second] => format!("Cannot find {name} in {first} or {second}"),
+        [rest @ .., last] => format!("Cannot find {name} in {}, or {last}", rest.join(", ")),
     }
 }

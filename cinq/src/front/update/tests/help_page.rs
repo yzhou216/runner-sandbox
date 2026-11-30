@@ -8,7 +8,10 @@
 use super::*;
 
 fn stays_open(key: Key) -> bool {
-    let open = helping(App::default());
+    let open = App {
+        help: true,
+        ..App::default()
+    };
     open.typed(press(key), false).0.help
 }
 
@@ -83,7 +86,7 @@ fn help_page_comes_and_goes_without_touching_the_main_window() {
 }
 
 #[test]
-fn the_key_of_standby_opens_the_tutorial_once_from_the_help_page_and_leaves_it_open() {
+fn the_key_of_standby_opens_the_tutorial_from_the_help_page_and_leaves_it_open() {
     let enter = press(Key::Named(Named::Enter));
     let page = |help| App { help, ..show(None) };
     let (open, task) = page(true).typed(enter, false);
@@ -91,34 +94,16 @@ fn the_key_of_standby_opens_the_tutorial_once_from_the_help_page_and_leaves_it_o
     // With the page shut the key moves standby and opens nothing
     let (_, task) = page(false).typed(enter, false);
     assert_eq!(task.units(), 0);
-    // Held key opens it once
-    let (_, repeat) = page(true).typed(enter, true);
-    assert_eq!(repeat.units(), 0);
 }
 
 #[test]
-fn holding_the_key_of_help_leaves_the_page_as_it_is() {
-    [Key::Named(Named::F1), Key::Character("?".into())]
-        .into_iter()
-        .for_each(|key| {
-            assert!(!App::default().typed(press(key.clone()), true).0.help);
-            assert!(helping(App::default()).typed(press(key), true).0.help);
-        });
-}
-
-#[test]
-fn holding_the_key_of_open_or_save_opens_one_file_dialog() {
-    ["Control+l", "Control+s", "Control+S"]
-        .into_iter()
-        .for_each(|keys| {
-            let key = sequence(keys)
-                .expect("keys in the tests are valid")
-                .remove(0);
-            // First press builds a file chooser, which rfd builds only on the
-            // main thread on Darwin
-            if !cfg!(target_os = "macos") {
-                assert!(App::default().typed(key, false).1.units() > 0, "{keys}");
-            }
-            assert_eq!(App::default().typed(key, true).1.units(), 0, "{keys}");
-        });
+fn a_held_enter_opens_the_tutorial_once() {
+    let enter = press(Key::Named(Named::Enter));
+    let page = || App {
+        help: true,
+        ..show(None)
+    };
+    let (_, first) = page().typed(enter, false);
+    let (_, repeat) = page().typed(enter, true);
+    assert_eq!((first.units() > 0, repeat.units() > 0), (true, false));
 }

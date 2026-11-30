@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Replies of the open menu to the keys pressed
+//! What a key does while the menu is open
 
 use iced::keyboard::{Key, key::Named};
 
@@ -32,6 +32,7 @@ pub(super) enum Reply {
 }
 
 impl Reply {
+    /// Returns what a motion does
     pub(super) fn moving(action: Action) -> Option<Self> {
         match action {
             Action::Next => Some(Self::Step(1)),
@@ -55,8 +56,9 @@ pub(super) fn reply(keymap: &Keymap, key: &Key, press: Option<Press>) -> Reply {
         (Some(Action::Last), _) => Reply::Last,
         (Some(action), _) if action.acts_at_once() => Reply::Close,
         (Some(Action::Help), _) => Reply::Pass,
+        (Some(Action::Pick), _) => Reply::Pick,
         (Some(Action::CloseMenu | Action::Cancel), _) => Reply::Dismiss,
-        (Some(Action::Pick), _) | (_, Key::Named(Named::Enter)) => Reply::Pick,
+        (_, Key::Named(Named::Enter)) => Reply::Pick,
         // The keys of a page, as Vim's popup menu has them, whichever keys
         // the keymap binds, unless held with a modifier
         (_, Key::Named(named)) if press.is_some_and(Press::is_bare) => match named {

@@ -6,13 +6,11 @@
 
 use iced::advanced::widget::{Tree, tree};
 
-use super::{NAME_ROOM, levels::levels_now_fits, now_fits, page, shows_help};
+use super::{NAME_ROOM, levels_now_fits, now_fits, page, shows_help};
 use crate::{
     back::{Command, Cue, CueId, InstrumentId, Kind, PatchEdit, Workspace},
     front::{
         App,
-        app::{Held, Keyboard},
-        fixtures::{app_of, in_one_run},
         view::{char_width, widget::focus::State},
     },
 };
@@ -20,19 +18,13 @@ use crate::{
 #[test]
 fn the_help_on_addresses_shows_only_while_an_address_has_the_keyboard_or_is_refused() {
     let app = |address_held| App {
-        keyboard: Keyboard {
-            held: Held {
-                address: address_held,
-                ..Held::default()
-            },
-            ..Keyboard::default()
-        },
+        address_held,
         ..App::default()
     };
     let refused = Some("1 to 512".to_owned());
-    assert!(!shows_help(&app(false), None));
-    assert!(shows_help(&app(true), None));
-    assert!(shows_help(&app(false), refused.as_deref()));
+    assert!(!shows_help(&app(false), &None));
+    assert!(shows_help(&app(true), &None));
+    assert!(shows_help(&app(false), &refused));
 }
 
 /// Width of the inspector in the tests, which holds every column
@@ -60,7 +52,10 @@ fn patched(count: usize) -> App {
     let workspace = (0..count).fold(Workspace::default(), |workspace, _| {
         workspace.apply(Command::Patch(PatchEdit::Add))
     });
-    app_of(workspace)
+    App {
+        workspace,
+        ..App::default()
+    }
 }
 
 #[test]
@@ -80,18 +75,33 @@ fn the_keyboard_stays_at_the_place_of_a_removed_button_for_the_row_that_slides_i
 
 #[test]
 fn the_now_column_gives_way_to_a_name_that_would_keep_too_little_room() {
-    let kept = in_one_run(0..2000, now_fits);
+    let kept: Vec<f32> = (0..2000)
+        .map(|room| room as f32)
+        .filter(|&room| now_fits(room))
+        .collect();
     assert!(!now_fits(0.0) && now_fits(WIDE));
+    // The column does not come and go as the window grows
+    assert!(kept.windows(2).all(|pair| pair[1] == pair[0] + 1.0));
     // The name keeps its room beside the column, with nothing else to give
     assert!(kept[0] > NAME_ROOM * char_width());
 }
 
 #[test]
 fn the_now_column_of_the_levels_gives_way_where_the_patch_keeps_it_and_no_sooner() {
-    let kept = in_one_run(0..2000, levels_now_fits);
+    let kept: Vec<f32> = (0..2000)
+        .map(|room| room as f32)
+        .filter(|&room| levels_now_fits(room))
+        .collect();
     assert!(!levels_now_fits(0.0) && levels_now_fits(WIDE));
+    assert!(kept.windows(2).all(|pair| pair[1] == pair[0] + 1.0));
     // One column fewer than the patch, which has the Remove button too
-    assert!(kept[0] < in_one_run(0..2000, now_fits)[0]);
+    assert!(
+        kept[0]
+            < (0..2000)
+                .map(|room| room as f32)
+                .find(|&room| now_fits(room))
+                .unwrap_or(0.0)
+    );
 }
 
 #[test]
@@ -104,7 +114,7 @@ fn the_levels_list_an_instrument_that_the_patch_lacks_after_those_it_has() {
                 .collect(),
         )
         .build();
-    let names = super::levels::rows(&patch, &cue)
+    let names = super::rows(&patch, &cue)
         .iter()
         .map(ToString::to_string)
         .collect::<Vec<_>>();
@@ -113,5 +123,5 @@ fn the_levels_list_an_instrument_that_the_patch_lacks_after_those_it_has() {
 
 #[test]
 fn empty_levels_tell_which_tab_adds_an_instrument() {
-    assert!(super::levels::no_instruments().ends_with("on the Light Patch tab"));
+    assert!(super::no_instruments().ends_with("on the Light Patch tab"));
 }

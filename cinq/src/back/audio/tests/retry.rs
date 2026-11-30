@@ -14,24 +14,22 @@ use std::{
 use tempfile::TempDir;
 
 use super::{
-    ask, collecting,
+    ask,
     fakes::{Fake, open_on_both, overdue, patch, show, sounds},
-    settle, silent_file,
+    settle, silent_file, waiting,
 };
 use crate::back::{
     Audio, Channels, CueId, Fault,
-    audio::{
-        Wanted,
-        devices::fault::RETRY,
-        sound::{mixer::Mixer, opener::Opener},
-    },
+    audio::{Wanted, mixer::Mixer, opener::Opener, opening::RETRY},
 };
 
 /// Makes the sound of cue 1 ready in `audio`, waiting five seconds at most
 fn make_ready(audio: &mut Audio, wanted: &Wanted) {
     audio.preloader.want(vec![ask(wanted)]);
-    collecting(&mut audio.preloader, |preloader| preloader.ready(CueId(1)))
-        .expect("the sound is made ready within five seconds");
+    waiting(|| {
+        audio.preloader.collect();
+        audio.preloader.ready(CueId(1)).then_some(())
+    });
 }
 
 /// Returns audio on the show of Main on the device `a` and Sub on the
@@ -67,7 +65,7 @@ fn retrying_devices_that_are_not_there_keeps_the_sounds_made_ready() {
 }
 
 #[test]
-fn retrying_a_device_that_a_run_plays_on_keeps_the_sound_made_ready_for_its_next_go() {
+fn retrying_a_device_that_a_run_plays_on_makes_its_sound_again() {
     let (mut audio, mut mix_a, _) = open_on_both(Fake::default());
     let (directory, wanted) = silent_file();
     make_ready(&mut audio, &wanted);
@@ -75,10 +73,10 @@ fn retrying_a_device_that_a_run_plays_on_keeps_the_sound_made_ready_for_its_next
     audio.patched(patch(&show(Channels::MAIN, Channels::Stereo(11, 12))));
     settle(&mut audio);
     assert!(
-        audio.preloader.ready(CueId(1)),
-        "the sound that ended is not the one made ready"
+        !audio.preloader.ready(CueId(1)),
+        "the run on device b ended"
     );
-    assert_eq!(sounds(&mut mix_a), 2);
+    assert_eq!(sounds(&mut mix_a), 1);
 }
 
 /// Returns how many opens a retry asks for when the devices `a` and `b`
@@ -93,12 +91,15 @@ fn retried(faults: [Fault; 2]) -> usize {
 }
 
 #[test]
-fn only_faults_that_may_pass_are_tried_again() {
+fn a_fault_that_the_show_must_mend_is_never_tried_again() {
     let unplayable = || Fault::Unplayable("no samples that cinq plays".to_owned());
-    let refused = Fault::Refused("the device is busy".to_owned());
-    // A fault that the show must mend is never tried again
     assert_eq!(retried([unplayable(), unplayable()]), 0);
     assert_eq!(retried([missing(), unplayable()]), 1);
+}
+
+#[test]
+fn faults_that_may_pass_are_tried_again() {
+    let refused = Fault::Refused("the device is busy".to_owned());
     assert_eq!(retried([refused, Fault::Stopped("it went".to_owned())]), 2);
 }
 
@@ -125,15 +126,4 @@ fn device_that_offers_no_more_is_looked_at_ever_more_seldom() {
     assert_eq!(looks(&mut audio, RETRY), 1);
     assert_eq!(looks(&mut audio, RETRY), 1, "its wait is four seconds now");
     assert_eq!(looks(&mut audio, 2 * RETRY), 2);
-}
-
-#[test]
-fn interface_looks_again_every_retry_while_a_device_has_failed_in_a_way_that_may_pass() {
-    let unplayable = || Fault::Unplayable("no samples that cinq plays".to_owned());
-    let (idle, _) = failed(Fake::default(), [unplayable(), unplayable()]);
-    assert_eq!(idle.checks(), None, "the show must mend it");
-    let (one, _) = failed(Fake::default(), [missing(), unplayable()]);
-    assert_eq!(one.checks(), Some(RETRY));
-    let (fine, ..) = open_on_both(Fake::default());
-    assert_eq!(fine.checks(), None, "every device is open");
 }

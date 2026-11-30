@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Sentence that the help page gives for each action
+//! The sentence that the help page gives for each action
 
 use super::Action;
 
@@ -10,7 +10,7 @@ impl Action {
     pub fn description(self) -> &'static str {
         match self {
             Action::Go => "GO: fire the standby cue and its chain",
-            Action::Panic => "Panic: fade everything out, and stop it at once if pressed again",
+            Action::Panic => "Panic: fade everything out, or stop it at once",
             Action::Standby => "Put the selected cue on standby",
             Action::Cancel => {
                 "Drop the keys typed so far, close the search line or a menu, and leave a field or hint mode"
@@ -80,7 +80,7 @@ impl Action {
             Action::NextField => "Move to the next field",
             Action::PreviousField => "Move to the previous field",
             Action::Hint => {
-                "Label the buttons, check boxes, tabs, drop-down lists, fields, and links, to act on one by typing its label"
+                "Label the buttons, checkboxes, tabs, drop-down lists, fields, and links, to act on one by typing its label"
             }
             Action::Pick => "Pick the highlighted option of an open menu",
             Action::CloseMenu => "Close an open menu without picking an option",
@@ -101,8 +101,8 @@ impl Action {
             Action::Save => "Save the show",
             Action::SaveAs => "Save the show in another file",
             Action::Fullscreen => "Toggle fullscreen on the stage window",
-            Action::Help => "Open or close the help page",
-            Action::CloseHelp => "Close the help page",
+            Action::Help => "Show or hide the help page",
+            Action::CloseHelp => "Hide the help page",
         }
     }
 }
@@ -163,11 +163,17 @@ impl Action {
     /// Returns the sentence of the help page for the rows that show, so that
     /// the box of the keys that can follow names outputs where the outputs
     /// show and cues where a cue list does, instead of both
-    pub(in crate::front::keymap) fn description_in(self, rows: Rows) -> String {
+    pub fn description_in(self, rows: Rows) -> String {
         BOTH.iter().fold(
             self.description().to_owned(),
             |text, &(both, cues, outputs)| {
-                text.replace(both, if rows == Rows::Cues { cues } else { outputs })
+                text.replace(
+                    both,
+                    match rows {
+                        Rows::Cues => cues,
+                        Rows::Outputs => outputs,
+                    },
+                )
             },
         )
     }

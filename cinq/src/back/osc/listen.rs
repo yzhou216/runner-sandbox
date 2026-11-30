@@ -11,7 +11,6 @@
 //! sender and address, until [`warn`] has written so many lines that it
 //! ends them, so that a flood does not fill the terminal or the memory.
 
-mod notes;
 #[cfg(test)]
 mod tests;
 
@@ -19,7 +18,7 @@ use std::{
     io,
     net::{IpAddr, SocketAddr, UdpSocket},
     thread,
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use iced::futures::{Stream, channel::mpsc};
@@ -29,7 +28,6 @@ use super::{
     remote::{Reading, Remote},
 };
 use crate::warn;
-use notes::Notes;
 
 /// Longest that the thread waits for a datagram before it looks whether
 /// the stream has gone, which frees the port for the next setting
@@ -46,6 +44,7 @@ const RETRY: Duration = Duration::from_secs(2);
 /// closed
 const RELEASE: Duration = Duration::from_millis(500);
 
+/// Largest UDP datagram
 const DATAGRAM: usize = 65535;
 
 /// Most messages that one datagram gives commands for.  A real remote sends
@@ -55,21 +54,21 @@ const MESSAGES: usize = 32;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Heard {
+    /// Command from the host at the address
     Command(IpAddr, Remote),
     /// Packet or message from the host at the address that is no command,
     /// as the warnings tell it
     Ignored(String),
     /// Why the address could not be listened on, as the sidebar tells it
     Failed(String),
-    /// Address that failed, and was told to fail, is listened on now
+    /// The address that failed is listened on now
     Listening,
 }
 
 /// Returns the commands that arrive at `address`, or one failure when the
-/// address cannot be bound.  The channel has no bound for commands, since the
-/// interface takes them as fast as they come and a dropped GO would be worse
-/// than the memory of a flood.  What was no command goes on at most once a
-/// second, since the sidebar keeps one line of it.
+/// address cannot be bound.  The channel has no bound, since the interface
+/// takes commands as fast as they come and a dropped GO would be worse than
+/// the memory of a flood.
 pub fn listen(address: SocketAddr) -> impl Stream<Item = Heard> {
     let (sender, receiver) = mpsc::unbounded();
     thread::spawn(move || serve(address, &sender));
@@ -96,18 +95,37 @@ fn bound(address: SocketAddr, sender: &mpsc::UnboundedSender<Heard>) -> Option<U
             Ok(socket)
         })
     };
+    // Receiver has gone only when the subscription has
+    let tell = |heard| {
+        let _ = sender.unbounded_send(heard);
+    };
     let mut failures = 0_u32;
     while !sender.is_closed() {
         match bind() {
             Ok(socket) => {
                 if failures > 1 {
-                    tell(sender, Heard::Listening);
+                    tell(Heard::Listening);
                 }
                 return Some(socket);
             }
             Err(error) => {
                 failures += 1;
-                complain(address, &error, failures, sender);
+                if failures > 1 {
+                    warn::once(&format!(
+                        "osc_listen: cannot listen on {address}: {error}; trying again every {} seconds",
+                        RETRY.as_secs()
+                    ));
+                }
+                if failures == 2 {
+                    // The sidebar is narrow and its warnings lie below the
+                    // lists, so that the line leaves out the address, which
+                    // the file holds, and words the reason by the kind of
+                    // the error, without the system's text
+                    tell(Heard::Failed(format!(
+                        "osc_listen: cannot listen, {}; retrying",
+                        reason(&error)
+                    )));
+                }
                 thread::sleep(if failures == 1 { RELEASE } else { RETRY });
             }
         }
@@ -115,51 +133,18 @@ fn bound(address: SocketAddr, sender: &mpsc::UnboundedSender<Heard>) -> Option<U
     None
 }
 
-/// Tells of the failure to bind on `address` that is the `failures`th in a
-/// row: standard error hears of every one after the first, and the sidebar
-/// of the second
-fn complain(
-    address: SocketAddr,
-    error: &io::Error,
-    failures: u32,
-    sender: &mpsc::UnboundedSender<Heard>,
-) {
-    if failures > 1 {
-        warn::once(&format!(
-            "osc_listen: cannot listen on {address}: {error}; trying again every {} seconds",
-            RETRY.as_secs()
-        ));
-    }
-    if failures == 2 {
-        // The sidebar is narrow and its warnings lie below the lists, so
-        // that the line leaves out the address, which the file holds, and
-        // words the reason by the kind of the error, without the system's
-        // text
-        tell(
-            sender,
-            Heard::Failed(format!(
-                "osc_listen: cannot listen, {}; retrying",
-                reason(error)
-            )),
-        );
-    }
-}
-
-fn tell(sender: &mpsc::UnboundedSender<Heard>, heard: Heard) {
-    // Receiver has gone only when the subscription has
-    let _ = sender.unbounded_send(heard);
-}
-
 fn receive(socket: &UdpSocket, sender: &mpsc::UnboundedSender<Heard>) {
     let mut buffer = vec![0; DATAGRAM];
-    let notes = Notes::default();
     while !sender.is_closed() {
         match socket.recv_from(&mut buffer) {
-            Ok((length, from)) => commands(&buffer[..length], from.ip())
-                .into_iter()
-                .filter(|heard| notes.allow(heard, Instant::now()))
-                .for_each(|heard| tell(sender, heard)),
-            // Error that returns at once would spin the loop
+            Ok((length, from)) => {
+                commands(&buffer[..length], from.ip())
+                    .into_iter()
+                    .for_each(|heard| {
+                        let _ = sender.unbounded_send(heard);
+                    })
+            }
+            // An error that returns at once would spin the loop
             Err(error) if pauses(&error) => thread::sleep(LOOK),
             // Read timeout, which ends each wait of the socket so that the
             // loop sees a closed stream, means no datagram
