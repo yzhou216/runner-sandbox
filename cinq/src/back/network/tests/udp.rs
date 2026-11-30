@@ -57,8 +57,7 @@ fn udp_messages_may_go_to_a_broadcast_address() {
 
 #[test]
 fn a_burst_to_a_host_name_resolves_it_once() {
-    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
-    socket.set_read_timeout(Some(PATIENCE)).unwrap();
+    let socket = receiving();
     let to = socket.local_addr().unwrap();
     let lookups = Cell::new(0);
     let resolve = |_: &str| {
@@ -85,7 +84,5 @@ fn a_message_on_its_way_goes_out_before_the_network_is_dropped() {
     drop(network);
     // Nothing waits for the datagram now, so it has come or it never will
     socket.set_nonblocking(true).unwrap();
-    let mut datagram = [0; 16];
-    let length = socket.recv(&mut datagram).unwrap();
-    assert_eq!(datagram[..length], [9; 4]);
+    assert_eq!(datagram(&socket), [9; 4]);
 }

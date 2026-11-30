@@ -10,8 +10,6 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
-## v0.1.8
-
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
   file can still declare a keymap of its own under `keymaps`, starting from
   another keymap or from no keys, as cinq(5) shows.  A file that names `cua`
@@ -410,18 +408,6 @@ Major changes and improvements in each release of cinq, newest first.
   in use leaves unbound.  Before, they named that key `(no key)`.
 - The help page says `Close the help page` and `Open or close the help page`,
   as its Close button does.  Before, it said `Hide` and `Show or hide`.
-- A warning on standard error writes the control characters of a file name or
-  a network destination from a show file, such as an escape, as `\u{1b}`.
-  Before, it sent them to the terminal, which carried them out.
-- A standard error that is paused, as a terminal is by Control+s, or full, as a
-  pipe is whose reader stopped, no longer freezes the window or the threads
-  behind it when cinq warns of a sound that stopped early or an OSC command
-  that names no cue.  A thread of its own writes standard error, and cinq
-  waits at most two seconds for it as the program ends.
-- The deb, rpm, and Arch packages that Nix builds for riscv64, armv6l, armv7l,
-  and powerpc64le start cinq.  Before, they named the loader of the program
-  with a `*` in it, which no system has, and the packages for powerpc64le
-  looked for the loader in `/lib` rather than `/lib64`.
 
 ## v0.1.7
 
