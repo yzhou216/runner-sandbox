@@ -1,4 +1,4 @@
-From c0fbd394832dbdc9827891993b9a19db87348121 Mon Sep 17 00:00:00 2001
+From 6af249c4cb1065ac7b9f5304c44ef7837de8ee9e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:36 -0800
 Subject: [PATCH 2/3] tty: keep the graphics stack off on headless machines
@@ -18,9 +18,10 @@ it on in the session.nix of the graphic directory, whose plain
 definition takes precedence over that mkDefault.
 
 router loses the Mesa drivers, which tmpfiles linked to
-/run/opengl-driver, and the bochs module in the initrd.  The report of
-galago lists its panel, so the option was already true there, and its
-system stays the same.
+/run/opengl-driver, and the bochs module in the initrd.  mesa-libgbm,
+which holds only the GBM library, stays as a library of SDL 3 and
+Electron.  The report of galago lists its panel, so the option was
+already true there, and its system stays the same.
 ---
  modules/nixos/graphic/session.nix |  3 +++
  modules/nixos/tty/peripherals.nix | 11 +++++++++++
