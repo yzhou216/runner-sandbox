@@ -10,7 +10,7 @@ use super::{
 };
 use crate::{
     back::{CueId, OutputId},
-    front::{Message, Spot},
+    front::{Message, update::Spot},
 };
 
 #[test]

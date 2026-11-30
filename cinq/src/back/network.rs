@@ -7,21 +7,17 @@
 //! [`Network::send`] hands the messages of network cues to a thread of its
 //! own, which passes each to a worker thread of its destination.  A worker
 //! sends its messages in order over a TCP connection that lasts through a
-//! burst, as [`connection`] tells, or as one UDP datagram each to the
-//! address that the host name resolved to at the start of the burst.
-//! Messages to different destinations therefore do not wait for each other,
-//! and the host name of a destination is resolved on its own worker.
+//! burst, as [`connection`] tells, or as one UDP datagram each.  Messages
+//! to different destinations therefore do not wait for each other, and the
+//! host name of a destination is resolved on its own worker.
 //!
 //! A message that cannot go out within [`PATIENCE`] of being handed over,
 //! as one behind a console that does not answer, is dropped rather than
 //! sent late, since a console cue that fires late does more harm than one
-//! that does not fire.  Dropping the network waits for the messages on their
-//! way, so that a cue fired as the window closes still goes out.  Why a
-//! message to a destination last failed stays for the interface to show until
-//! a message gets there or no cue names the destination any more, and warns
-//! once on standard error.
+//! that does not fire.  Why a message to a destination last failed stays
+//! for the interface to show until a message gets there or no cue names the
+//! destination any more, and warns once on standard error.
 
-mod address;
 mod connection;
 #[cfg(test)]
 mod tests;
@@ -29,9 +25,9 @@ mod tests;
 use std::{
     collections::{BTreeMap, BTreeSet},
     io::{self, ErrorKind},
-    net::{SocketAddr, TcpStream},
+    net::{Ipv4Addr, SocketAddr, TcpStream, ToSocketAddrs, UdpSocket},
     sync::{
-        Arc, Mutex,
+        Arc, Mutex, MutexGuard, PoisonError,
         atomic::{AtomicUsize, Ordering},
         mpsc::{self, RecvTimeoutError},
     },
@@ -40,11 +36,10 @@ use std::{
 };
 
 use super::osc::{self, Destination, Outgoing};
-use crate::{lock::lock, warn};
-use address::{ipv4_address, udp_socket};
+use crate::warn;
 
 /// Longest that a message may wait to go out, and longest quiet that a TCP
-/// connection or the resolved address of a UDP host outlasts
+/// connection outlasts
 const PATIENCE: Duration = Duration::from_secs(1);
 
 const CHECK: Duration = Duration::from_millis(100);
@@ -55,6 +50,13 @@ struct Shared {
     /// [`warn::words`], until one gets there
     problems: Mutex<BTreeMap<String, String>>,
     pending: AtomicUsize,
+}
+
+impl Shared {
+    /// Ignores poisoning, since a panic leaves the problems as they were
+    fn problems(&self) -> MutexGuard<'_, BTreeMap<String, String>> {
+        self.problems.lock().unwrap_or_else(PoisonError::into_inner)
+    }
 }
 
 pub struct Network {
@@ -85,13 +87,8 @@ impl Network {
                 .into_iter()
                 .map(|message| (handed, message))
                 .collect();
-            // Fails only once the thread has gone, which a panic there causes,
-            // and then no worker will take the count back
-            if let Err(gone) = self.sender.send(stamped) {
-                self.shared
-                    .pending
-                    .fetch_sub(gone.0.len(), Ordering::Relaxed);
-            }
+            // Fails only once the thread has gone, which a panic there causes
+            let _ = self.sender.send(stamped);
         }
     }
 
@@ -102,7 +99,7 @@ impl Network {
     /// more is forgotten, since fixing a typo in a cue would otherwise leave
     /// the warning of the old one.
     pub fn problems<T: Copy>(&self, named: &BTreeMap<String, T>) -> Vec<(T, String)> {
-        let mut problems = lock(&self.shared.problems);
+        let mut problems = self.shared.problems();
         problems.retain(|destination, _| named.contains_key(destination));
         problems
             .iter()
@@ -117,7 +114,8 @@ impl Network {
     /// Returns the `named` destinations that messages last failed to reach,
     /// so that each cue that names one can tell so on its own row
     pub fn failed<T>(&self, named: &BTreeMap<String, T>) -> BTreeSet<String> {
-        lock(&self.shared.problems)
+        self.shared
+            .problems()
             .keys()
             .filter(|destination| named.contains_key(*destination))
             .cloned()
@@ -131,33 +129,12 @@ impl Network {
     }
 }
 
-impl Drop for Network {
-    /// Waits for the messages that are on their way, for [`PATIENCE`] at
-    /// most, which is as long as any of them may take, so that a network cue
-    /// fired just before the window closes still goes out
-    fn drop(&mut self) {
-        let end = Instant::now() + PATIENCE;
-        while self.shared.pending.load(Ordering::Relaxed) > 0 && Instant::now() < end {
-            thread::sleep(Duration::from_millis(5));
-        }
-    }
-}
-
 /// Queue into the worker of one destination, with each message as handed
 /// over
 type Queue = mpsc::Sender<(Instant, Outgoing)>;
 
-/// What a worker keeps of its destination, with when it last took a message
-type Kept = (Instant, Link);
-
-/// Open TCP connection of a destination, or the address that the host name
-/// of a UDP destination resolved to, which a burst of datagrams then looks
-/// up once instead of once each, since a name such as one ending in `.local`
-/// can take longer to resolve than the messages may wait
-enum Link {
-    Tcp(TcpStream),
-    Udp(SocketAddr),
-}
+/// Open TCP connection of a destination, with when it last took a message
+type Connection = (Instant, TcpStream);
 
 /// Hands each message to the worker of its destination, which it starts at
 /// the first message, so that a destination that does not answer cannot
@@ -168,13 +145,7 @@ fn dispatch(messages: &mpsc::Receiver<Vec<(Instant, Outgoing)>>, shared: &Arc<Sh
     // Each worker's queue by destination, with when it last took a message
     let mut workers = BTreeMap::<String, (Instant, Queue)>::new();
     loop {
-        // Without a worker to let go, only a message needs a wake
-        let received = if workers.is_empty() {
-            messages.recv().map_err(|_| RecvTimeoutError::Disconnected)
-        } else {
-            messages.recv_timeout(PATIENCE)
-        };
-        let batch = match received {
+        let batch = match messages.recv_timeout(PATIENCE) {
             Ok(batch) => batch,
             Err(RecvTimeoutError::Timeout) => Vec::new(),
             Err(RecvTimeoutError::Disconnected) => return,
@@ -184,18 +155,11 @@ fn dispatch(messages: &mpsc::Receiver<Vec<(Instant, Outgoing)>>, shared: &Arc<Sh
             let queue = workers
                 .remove(&destination)
                 .map_or_else(|| started(&destination, shared), |(_, queue)| queue);
-            hand(&queue, (handed, outgoing), shared);
+            // Fails only once the worker has gone, which a panic there causes
+            let _ = queue.send((handed, outgoing));
             workers.insert(destination, (Instant::now(), queue));
         }
         workers.retain(|_, (used, _)| used.elapsed() <= PATIENCE);
-    }
-}
-
-/// Gives the worker its message, or takes the count of it back where the
-/// worker has gone, which a panic there causes, since nothing else would
-fn hand(queue: &Queue, message: (Instant, Outgoing), shared: &Shared) {
-    if queue.send(message).is_err() {
-        shared.pending.fetch_sub(1, Ordering::Relaxed);
     }
 }
 
@@ -211,56 +175,47 @@ fn started(destination: &str, shared: &Arc<Shared>) -> Queue {
 /// which closes the connection
 fn work(destination: &str, messages: &mpsc::Receiver<(Instant, Outgoing)>, shared: &Shared) {
     messages.iter().fold(None, |kept, (handed, outgoing)| {
-        // Burst ends after a quiet second, whenever the dispatcher notices
-        let fresh = kept.filter(|(used, _): &Kept| used.elapsed() <= PATIENCE);
-        let kept = match deliver(fresh, outgoing, handed, ipv4_address) {
-            Ok(kept) => {
-                drop(lock(&shared.problems).remove(destination));
-                kept
+        // A burst ends after a quiet second, whenever the dispatcher notices
+        let fresh = kept.filter(|(used, _): &Connection| used.elapsed() <= PATIENCE);
+        let connection = match deliver(fresh, outgoing, handed) {
+            Ok(connection) => {
+                drop(shared.problems().remove(destination));
+                connection
             }
             Err(error) => {
                 warn::once(&format!("network cue to {destination}: {error}"));
-                lock(&shared.problems).insert(destination.to_owned(), warn::words(&error));
+                shared
+                    .problems()
+                    .insert(destination.to_owned(), warn::words(&error));
                 None
             }
         };
         shared.pending.fetch_sub(1, Ordering::Relaxed);
-        kept
+        connection
     });
 }
 
-/// Returns what the worker keeps of the destination after the message, if
-/// anything, with `resolve` finding the address of a UDP host that it does
-/// not keep
+/// Returns the connection of the destination as it stays open, if any
 fn deliver(
-    kept: Option<Kept>,
+    kept: Option<Connection>,
     Outgoing {
         destination,
         packet,
     }: Outgoing,
     handed: Instant,
-    resolve: impl FnOnce(&str) -> io::Result<SocketAddr>,
-) -> io::Result<Option<Kept>> {
-    let link = kept.map(|(_, link)| link);
+) -> io::Result<Option<Connection>> {
     match destination {
         Destination::Udp(address) => {
             time_left(handed)?;
-            let to = match link {
-                Some(Link::Udp(to)) => to,
-                _ => resolve(&address)?,
-            };
+            let to = ipv4_address(&address)?;
             // Finding the host may have taken the rest of the time
             time_left(handed)?;
-            udp_socket()?.send_to(&packet, to)?;
-            Ok(Some((Instant::now(), Link::Udp(to))))
+            udp_socket()?.send_to(&packet, to).map(|_| None)
         }
         Destination::Tcp(address) => {
-            let stream = link.and_then(|link| match link {
-                Link::Tcp(stream) => Some(stream),
-                Link::Udp(_) => None,
-            });
+            let stream = kept.map(|(_, stream)| stream);
             connection::written(stream, &address, &osc::framed(&packet), handed)
-                .map(|stream| Some((Instant::now(), Link::Tcp(stream))))
+                .map(|stream| Some((Instant::now(), stream)))
         }
     }
 }
@@ -269,5 +224,40 @@ fn time_left(handed: Instant) -> io::Result<Duration> {
     PATIENCE
         .checked_sub(handed.elapsed())
         .filter(|left| !left.is_zero())
-        .ok_or_else(|| io::Error::new(ErrorKind::TimedOut, "more than a second late"))
+        .ok_or_else(|| {
+            io::Error::new(
+                ErrorKind::TimedOut,
+                "dropped rather than sent more than a second late",
+            )
+        })
+}
+
+/// Network cues go out over IPv4, as the networks of consoles run, while a
+/// resolver can give IPv6 first, as `::1` for `localhost`.
+fn ipv4_address(address: &str) -> io::Result<SocketAddr> {
+    address
+        .to_socket_addrs()
+        .map_err(unfound)?
+        .find(SocketAddr::is_ipv4)
+        .ok_or_else(|| io::Error::new(ErrorKind::NotFound, "no IPv4 address for the host"))
+}
+
+/// Words a failed lookup as cinq's own, since the resolver's message, such
+/// as `failed to lookup address information: Name or service not known`,
+/// runs past the sidebar and adds nothing that the operator can act on,
+/// while an address that cannot be read keeps its own
+fn unfound(error: io::Error) -> io::Error {
+    match error.kind() {
+        ErrorKind::InvalidInput => error,
+        kind => io::Error::new(kind, "cannot find the host"),
+    }
+}
+
+/// Returns a socket that may send to a broadcast address, such as
+/// `255.255.255.255`, which the system otherwise refuses with a permission
+/// error
+fn udp_socket() -> io::Result<UdpSocket> {
+    let socket = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0))?;
+    socket.set_broadcast(true)?;
+    Ok(socket)
 }

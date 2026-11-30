@@ -32,9 +32,11 @@ impl Workspace {
             return self;
         }
         let (history, change) = self.history.undoing();
-        change
-            .into_iter()
-            .fold(Self { history, ..self }, Self::reverted)
+        let workspace = Self { history, ..self };
+        match change {
+            Some(change) => workspace.reverted(change),
+            None => workspace,
+        }
     }
 
     pub(in crate::back::workspace) fn redone(self) -> Self {
@@ -42,9 +44,11 @@ impl Workspace {
             return self;
         }
         let (history, change) = self.history.redoing();
-        change
-            .into_iter()
-            .fold(Self { history, ..self }, Self::remade)
+        let workspace = Self { history, ..self };
+        match change {
+            Some(change) => workspace.remade(change),
+            None => workspace,
+        }
     }
 
     pub(in crate::back::workspace) fn recorded(self, change: Change) -> Self {

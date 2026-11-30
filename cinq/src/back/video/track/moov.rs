@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tracks of an MP4 file, read from its moov box without decoding what
+//! The tracks of an MP4 file, read from its moov box without decoding what
 //! cinq does not use
 //!
 //! mp4-atom refuses a box that holds a box it cannot read, so that decoding
@@ -30,6 +30,7 @@ const SOUND: FourCC = FourCC::new(b"soun");
 pub(super) struct Movie {
     /// H.264 track with the lowest identity, with its configuration
     pub(super) video: Option<(Trak, Avcc)>,
+    /// Whether the file holds a sound track
     pub(super) sound: bool,
     /// Whether a track that cannot be read may have held the picture
     pub(super) lost: bool,
@@ -38,7 +39,8 @@ pub(super) struct Movie {
 }
 
 /// Reads the moov box of the MP4 file in `file`, which is `length` bytes
-/// long, or returns none when the file holds none that fits in it.
+/// long, or returns none when the file holds none that fits in it.  The
+/// boxes before it are skipped by their sizes.
 pub(super) fn read<R: Read + Seek>(file: &mut R, length: u64) -> Option<Movie> {
     let (_, body) = boxes(file, 0, length).find(|(kind, _)| *kind == Moov::KIND)?;
     file.seek(SeekFrom::Start(body.start)).ok()?;
@@ -47,18 +49,16 @@ pub(super) fn read<R: Read + Seek>(file: &mut R, length: u64) -> Option<Movie> {
         .take(body.end - body.start)
         .read_to_end(&mut bytes)
         .ok()?;
-    Some(
-        boxes(&mut Cursor::new(&bytes[..]), 0, bytes.len() as u64)
-            .filter(|(kind, _)| *kind == Trak::KIND)
-            .map(|(_, body)| within(&bytes, body))
-            .fold(Movie::default(), Movie::with),
-    )
+    let movie = boxes(&mut Cursor::new(&bytes[..]), 0, bytes.len() as u64)
+        .filter(|(kind, _)| *kind == Trak::KIND)
+        .map(|(_, body)| within(&bytes, body))
+        .fold(Movie::default(), Movie::with);
+    Some(movie)
 }
 
 /// Returns the configuration of H.264 that the description of `trak` holds,
-/// which makes the track one of H.264, whether its samples carry the
-/// parameter sets in their own bytes, as `avc3` allows, or not
-fn avcc(trak: &Trak) -> Option<&Avcc> {
+/// which makes the track one of H.264
+pub(super) fn avcc(trak: &Trak) -> Option<&Avcc> {
     trak.mdia
         .minf
         .stbl
@@ -67,7 +67,6 @@ fn avcc(trak: &Trak) -> Option<&Avcc> {
         .iter()
         .find_map(|codec| match codec {
             Codec::Avc1(avc) => Some(&avc.avcc),
-            Codec::Avc3(avc) => Some(&avc.avcc),
             _ => None,
         })
 }
@@ -76,29 +75,29 @@ impl Movie {
     /// Returns the movie once the track whose bytes after its header are
     /// `trak` is in it
     fn with(self, trak: &[u8]) -> Self {
-        if handler(trak) == Some(SOUND) {
-            return Self {
+        match handler(trak) {
+            Some(SOUND) => Self {
                 sound: true,
                 ..self
-            };
-        }
-        match decoded::<Trak>(trak) {
-            Ok(trak) => Self {
-                video: self
-                    .video
-                    .into_iter()
-                    .chain(avcc(&trak).cloned().map(|avc| (trak, avc)))
-                    .min_by_key(|(trak, _)| trak.tkhd.track_id),
-                ..self
             },
-            Err(error) => Self {
-                lost: true,
-                skipped: self
-                    .skipped
-                    .into_iter()
-                    .chain([format!("skipped a track, which cannot be read: {error}")])
-                    .collect(),
-                ..self
+            _ => match decoded::<Trak>(trak) {
+                Ok(trak) => Self {
+                    video: self
+                        .video
+                        .into_iter()
+                        .chain(avcc(&trak).cloned().map(|avc| (trak, avc)))
+                        .min_by_key(|(trak, _)| trak.tkhd.track_id),
+                    ..self
+                },
+                Err(error) => Self {
+                    lost: true,
+                    skipped: self
+                        .skipped
+                        .into_iter()
+                        .chain([format!("skipped a track, which cannot be read: {error}")])
+                        .collect(),
+                    ..self
+                },
             },
         }
     }

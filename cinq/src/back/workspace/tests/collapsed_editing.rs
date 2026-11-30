@@ -11,9 +11,44 @@ mod moving;
 use super::*;
 use crate::back::Change;
 
+fn collapse(id: u32) -> Command {
+    Command::Collapse {
+        cues: vec![CueId(id)],
+        collapsed: true,
+    }
+}
+
+fn depths(workspace: &Workspace) -> Vec<u8> {
+    workspace.lists()[0].depths()
+}
+
+fn raw_depths(workspace: &Workspace) -> Vec<u8> {
+    workspace.lists()[0]
+        .cues
+        .iter()
+        .map(|cue| cue.depth)
+        .collect()
+}
+
 /// Returns a collapsed group of two levels, with a cue above and below it
 fn closed() -> Workspace {
-    nested().apply(collapse(&[2], true))
+    workspace(vec![
+        audio(1),
+        group(2),
+        within(1, audio(3)),
+        within(1, group(4)),
+        within(2, audio(5)),
+        audio(6),
+    ])
+    .apply(collapse(2))
+}
+
+fn target(workspace: &Workspace, id: u32) -> Option<CueId> {
+    workspace.cue(CueId(id)).and_then(|cue| cue.target)
+}
+
+fn paste(cues: Vec<Cue>, at: Place) -> Command {
+    Command::Paste { list: 0, cues, at }
 }
 
 /// Asserts that undo and redo bring back the lists of `before`

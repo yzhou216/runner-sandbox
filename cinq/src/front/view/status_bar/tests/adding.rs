@@ -6,12 +6,11 @@
 
 use unicode_width::UnicodeWidthStr;
 
-use super::{YIELDING, add, added, fitted, opened, opened_with, owned, texts};
+use super::{YIELDING, fitted, hinted, opened, opened_with, owned};
 use crate::{
-    back::{Command, Workspace},
+    back::{Command, Kind, Place, Workspace},
     front::{
         App,
-        app::{Held, Keyboard},
         keymap::{Action, Keymap, desk},
     },
 };
@@ -19,15 +18,26 @@ use crate::{
 /// Returns the first two hints, which tell the latest change and then
 /// the key that renames the cue, after `command`
 fn told(keymap: Keymap, command: Command, text_held: bool) -> Vec<String> {
+    let workspace = Workspace::default();
     let app = App {
-        workspace: Workspace::default().apply(command),
-        keyboard: Keyboard::default().with_held(Held {
-            text: text_held,
-            ..Held::default()
-        }),
+        workspace: workspace.apply(command),
+        text_held,
         ..opened_with(keymap, false, false)
     };
-    texts(&app).into_iter().take(2).collect()
+    hinted(&app)
+        .into_iter()
+        .map(|(_, hint)| hint)
+        .take(2)
+        .collect()
+}
+
+fn add() -> Command {
+    Command::Add {
+        list: 0,
+        kind: Kind::Audio,
+        at: Place::End,
+        count: 1,
+    }
 }
 
 #[test]
@@ -55,22 +65,28 @@ fn a_text_field_that_keeps_every_key_hints_neither_undo_nor_rename() {
 
 #[test]
 fn the_show_mode_that_locks_the_name_hints_no_rename() {
-    let locked = added().apply(Command::ShowMode(true));
+    let locked = Workspace::default()
+        .apply(add())
+        .apply(Command::ShowMode(true));
     let app = App {
         workspace: locked,
         ..opened(false, false)
     };
-    assert!(texts(&app).iter().all(|hint| !hint.contains("rename")));
+    assert!(
+        hinted(&app)
+            .iter()
+            .all(|(_, hint)| !hint.contains("rename"))
+    );
 }
 
 #[test]
 fn the_outputs_hint_the_rename_of_an_output_and_not_that_of_the_cue_just_added() {
     let app = App {
-        workspace: added(),
+        workspace: Workspace::default().apply(add()),
         outputs_shown: true,
         ..opened(false, false)
     };
-    let hints = texts(&app);
+    let hints: Vec<_> = hinted(&app).into_iter().map(|(_, hint)| hint).collect();
     assert!(hints.contains(&"i: rename".to_owned()), "{hints:?}");
     assert!(!hints.contains(&"cc: rename".to_owned()), "{hints:?}");
 }
@@ -95,13 +111,4 @@ fn go_panic_save_and_help_give_way_before_the_rename_of_a_cue_just_added() {
     assert_eq!(fitted(&hints, with_help.width(), &YIELDING), with_help);
     let with_save = "Added cue 1 | u: undo | cc: rename | Control+s: save | ?: help";
     assert_eq!(fitted(&hints, with_save.width(), &YIELDING), with_save);
-}
-
-#[test]
-fn an_open_menu_hints_no_rename_since_its_keys_never_reach_the_name() {
-    let app = App {
-        workspace: added(),
-        ..opened(true, false)
-    };
-    assert!(texts(&app).iter().all(|hint| !hint.contains("rename")));
 }

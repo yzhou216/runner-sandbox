@@ -62,18 +62,14 @@ pub(super) fn wide((kind, body): &Part) -> Vec<u8> {
     [&1_u32.to_be_bytes()[..], kind, &size.to_be_bytes(), body].concat()
 }
 
-/// Returns where the type of the first box of `kind` starts in `bytes`
-pub(super) fn position_of(bytes: &[u8], kind: &[u8; 4]) -> usize {
-    bytes
-        .windows(4)
-        .position(|window| window == kind)
-        .expect("the box is there")
-}
-
 /// Returns `moov`, the bytes of a moov box after its header, with each
 /// chunk of samples `by` bytes further into the file
 pub(super) fn shifted(moov: &[u8], by: usize) -> Vec<u8> {
-    let at = position_of(moov, b"stco") + 8;
+    let at = moov
+        .windows(4)
+        .position(|window| window == b"stco")
+        .expect("the box is there")
+        + 8;
     let count = u32::from_be_bytes(moov[at..at + 4].try_into().expect("four bytes")) as usize;
     let offsets = moov[at + 4..]
         .chunks(4)
@@ -102,7 +98,7 @@ pub(super) fn ilst_udta() -> Vec<u8> {
 /// Returns `bytes`, the boxes of a test video, with the tables of the track
 /// in its moov box replaced by `revise` of them
 pub(super) fn revised(bytes: &[u8], revise: &impl Fn(Stbl) -> Stbl) -> Vec<u8> {
-    retracked(bytes, &|trak| Trak {
+    let track = |trak: Trak| Trak {
         mdia: Mdia {
             minf: Minf {
                 stbl: revise(trak.mdia.minf.stbl),
@@ -111,18 +107,13 @@ pub(super) fn revised(bytes: &[u8], revise: &impl Fn(Stbl) -> Stbl) -> Vec<u8> {
             ..trak.mdia
         },
         ..trak
-    })
-}
-
-/// Returns `bytes`, the boxes of a test video, with its track replaced by
-/// `revise` of it
-pub(super) fn retracked(bytes: &[u8], revise: &impl Fn(Trak) -> Trak) -> Vec<u8> {
+    };
     reworked(bytes, &[b"moov"], &|body| {
         let bytes = narrow(&(*b"moov", body));
         let moov = Moov::decode(&mut bytes.as_slice()).expect("the movie decodes");
         let mut encoded = Vec::new();
         Moov {
-            trak: moov.trak.into_iter().map(revise).collect(),
+            trak: moov.trak.into_iter().map(track).collect(),
             ..moov
         }
         .encode(&mut encoded)

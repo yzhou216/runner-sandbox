@@ -4,17 +4,33 @@
 
 //! Tests of the State column for a cue whose outputs failed
 
-use super::{
-    super::columns::states::{Look, lines},
-    show, told, yellows,
+use std::collections::BTreeSet;
+
+use iced::widget::text;
+
+use super::{super::columns::lines, show};
+use crate::{
+    back::{Command, CueId, Edit, Media, OutputId, Workspace},
+    front::view::theme,
 };
-use crate::back::{Command, CueId, Edit, Media, OutputId, Workspace, loaded};
 
 #[test]
 fn a_cue_whose_outputs_all_failed_reads_in_yellow_that_the_output_failed() {
     let read = |workspace: &Workspace, failing: &[OutputId]| {
         let cue = &workspace.lists()[0].cues[0];
-        yellows(lines(workspace, cue, Look::default().with_failing(failing)))
+        let theme = theme::modus_vivendi();
+        lines(
+            workspace,
+            cue,
+            false,
+            None,
+            failing,
+            &BTreeSet::new(),
+            false,
+        )
+        .into_iter()
+        .map(|(text_of, style)| (text_of, style(&theme).color == text::warning(&theme).color))
+        .collect::<Vec<_>>()
     };
     let failed = [OutputId(1)];
     let failure = ("OUTPUT FAILED".to_owned(), true);
@@ -34,11 +50,18 @@ fn a_cue_whose_outputs_all_failed_reads_in_yellow_that_the_output_failed() {
 fn a_cue_that_runs_keeps_its_state_above_the_line_that_the_output_failed() {
     let lines_of = |workspace: &Workspace| {
         let cue = &workspace.lists()[0].cues[0];
-        told(lines(
+        lines(
             workspace,
             cue,
-            Look::default().with_failing(&[OutputId(1)]),
-        ))
+            false,
+            None,
+            &[OutputId(1)],
+            &BTreeSet::new(),
+            false,
+        )
+        .into_iter()
+        .map(|(text_of, _)| text_of)
+        .collect::<Vec<_>>()
     };
     let playing = show(Some([(OutputId(1), 0.0)].into()))
         .apply(Command::Go { list: 0 })
@@ -54,14 +77,43 @@ fn a_cue_that_runs_keeps_its_state_above_the_line_that_the_output_failed() {
 fn a_cue_that_is_next_and_a_cue_with_a_problem_share_the_cell_with_the_failure_as_told() {
     let workspace = show(Some([(OutputId(1), 0.0)].into()));
     let cue = &workspace.lists()[0].cues[0];
-    let next = Look::default().with_next(true).with_failing(&[OutputId(1)]);
+    let next = lines(
+        &workspace,
+        cue,
+        true,
+        None,
+        &[OutputId(1)],
+        &BTreeSet::new(),
+        false,
+    );
     assert_eq!(
-        told(lines(&workspace, cue, next)),
+        next.into_iter()
+            .map(|(text_of, _)| text_of)
+            .collect::<Vec<_>>(),
         ["NEXT", "OUTPUT FAILED"]
     );
     // A cue that cannot play tells why alone, and GO skips it
-    let broken = workspace.apply(loaded(1, "rain.ogg", Media::Failed("no".to_owned())));
+    let broken = workspace.apply(Command::Loaded {
+        cue: CueId(1),
+        file: "rain.ogg".to_owned(),
+        media: Media::Failed("no".to_owned()),
+        seen: None,
+    });
     let cue = &broken.lists()[0].cues[0];
-    let failing = Look::default().with_failing(&[OutputId(1)]);
-    assert_eq!(told(lines(&broken, cue, failing)), ["BROKEN"]);
+    let broken = lines(
+        &broken,
+        cue,
+        false,
+        None,
+        &[OutputId(1)],
+        &BTreeSet::new(),
+        false,
+    );
+    assert_eq!(
+        broken
+            .into_iter()
+            .map(|(text_of, _)| text_of)
+            .collect::<Vec<_>>(),
+        ["BROKEN"]
+    );
 }

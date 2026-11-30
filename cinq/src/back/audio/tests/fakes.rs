@@ -19,12 +19,10 @@ use super::voice::opened;
 use crate::back::{
     Audio, Channels, Command, CueId, Device, Fault, OutputEdit, OutputId, Workspace,
     audio::{
-        devices::fault::RETRY,
+        mixer::{Mix, Mixer},
+        opener::{Make, Opener},
+        opening::RETRY,
         patch::{Need, Patch},
-        sound::{
-            mixer::{Mix, Mixer},
-            opener::{Make, Opener},
-        },
     },
 };
 

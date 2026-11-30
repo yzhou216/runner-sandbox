@@ -2,14 +2,13 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Cue lists, each with its own standby position
+//! Cue lists, each with its own standby position, the groups in them in
+//! [`groups`], and where a cue lands in [`placing`]
 
 mod groups;
 mod placing;
 
 pub use groups::Groups;
-
-use std::collections::HashSet;
 
 use crate::back::{Cue, CueId, Edit, Kind, Media, Place, Stamp, items::replaced_where};
 
@@ -47,12 +46,16 @@ impl CueList {
         Self { standby, ..self }
     }
 
-    /// Inserts a new cue of `kind` at `at`, named as new cues of its kind
-    /// are.  As in QLab, a new cue that acts on another cue targets the cue
-    /// it follows when it can act on that cue, but never a group that holds
-    /// the new cue, which a cue added below a group is in.  The cue it
-    /// follows is the row above it in the cue list, so that a cue added
-    /// below a collapsed group targets the group.
+    /// Inserts a new cue of `kind` with an identity, a number, and a depth at
+    /// a place in the list, named as new cues of its kind are.  As in QLab, a
+    /// new cue that acts on another cue targets the cue it follows when it
+    /// can act on that cue, but never a group that holds the new cue, which
+    /// a cue added below a group is in.  The cue it follows is the row above
+    /// it in the cue list, so that a cue added below a collapsed group
+    /// targets the group.  A cue that goes at the end of a list
+    /// whose standby waits past the end goes on standby, so that GO fires the
+    /// first cue of a new list, and the cue added to a list played to its
+    /// end.
     pub(in crate::back) fn with_new_cue(
         self,
         id: CueId,
@@ -75,12 +78,15 @@ impl CueList {
                     && !(before.kind == Kind::Group && depth > groups.depths()[row])
             })
             .map(|(_, before)| before.id);
-        self.with_pasted(index, vec![Cue { target, ..cue }])
+        Self {
+            standby: self.standby.or((index == self.cues.len()).then_some(id)),
+            ..self
+        }
+        .with_cue_at(index, Cue { target, ..cue })
     }
 
     /// Inserts cues at an index.  Standby waiting past the end moves to the
-    /// first cue inserted at the end, so that GO fires the first cue of a
-    /// new list, and a cue added to a list played to its end.
+    /// first cue pasted there, as for a cue added there.
     pub(in crate::back) fn with_pasted(self, index: usize, pasted: Vec<Cue>) -> Self {
         let index = index.min(self.cues.len());
         let standby = self.standby.or(pasted
@@ -96,25 +102,17 @@ impl CueList {
         }
     }
 
-    /// Removes cues in one pass.  Standby on a removed cue moves on to the
-    /// next cue that stays, or past the end after the last cue, so that GO
-    /// never goes back to a cue that has played.
-    pub(in crate::back) fn without(self, gone: &HashSet<CueId>) -> Self {
-        let standby = match self.standby {
-            Some(id) if gone.contains(&id) => self.position(id).and_then(|row| {
-                self.cues[row..]
-                    .iter()
-                    .find(|cue| !gone.contains(&cue.id))
-                    .map(|cue| cue.id)
-            }),
-            standby => standby,
+    /// Removes a cue.  Standby on that cue moves on to the next cue, or
+    /// past the end after the last cue, so that GO never goes back to a cue
+    /// that has played.
+    pub(in crate::back) fn without(self, id: CueId) -> Self {
+        let standby = if self.standby == Some(id) {
+            self.after(id)
+        } else {
+            self.standby
         };
         Self {
-            cues: self
-                .cues
-                .into_iter()
-                .filter(|cue| !gone.contains(&cue.id))
-                .collect(),
+            cues: self.cues.into_iter().filter(|cue| cue.id != id).collect(),
             standby,
             ..self
         }

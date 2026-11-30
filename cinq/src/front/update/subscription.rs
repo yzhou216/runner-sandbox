@@ -18,11 +18,11 @@ use itertools::chain;
 
 use super::keys;
 use crate::{
-    back::{Heard, TICK, Watch, osc_listen, watch},
-    front::{App, Message, config},
+    back::{Heard, TICK, osc_listen},
+    front::{App, Message, keymap},
 };
 
-/// Interval at which the files of the show are looked at, for a change
+/// Interval at which the files of the show are looked at again, for a change
 const RECHECK: Duration = Duration::from_secs(2);
 
 /// How long the search line tells that no row matches
@@ -34,82 +34,43 @@ const SOONEST: Duration = Duration::from_millis(1);
 
 impl App {
     pub(super) fn subscription(&self) -> Subscription<Message> {
-        let drawing = self.unmeasured().then(|| event::listen_with(drawn));
-        let settling = self
-            .search
-            .as_ref()
-            .is_some_and(|search| search.warned)
-            .then(|| time::every(NO_MATCH).map(|_| Message::SearchSettled));
-        let network = self
-            .network_checks
-            .map(|every| time::every(every).map(|_| Message::NetworkChecked));
-        Subscription::batch(chain!(
-            Self::always(self.main),
-            drawing,
-            self.ticks(),
-            self.rechecks(),
-            settling,
-            network,
-            self.reconfigured(),
-            self.listening()
-        ))
-    }
-
-    /// Returns the subscriptions that run from start to end: the keys, the
-    /// mouse, and the windows
-    fn always(main: Option<window::Id>) -> [Subscription<Message>; 6] {
-        [
-            keyboard::listen().filter_map(keys::key_press),
-            event::listen_with(clicked)
-                .with(main)
-                .filter_map(|(main, (window, message))| in_window(main, window, message)),
-            event::listen_with(side_pressed),
-            event::listen_with(focused),
-            window::resize_events().map(|(window, size)| Message::Resized(window, size)),
-            window::close_events().map(Message::Closed),
-        ]
-    }
-
-    /// Returns the clock, which ticks when a cue runs or a picture is due
-    fn ticks(&self) -> Option<Subscription<Message>> {
         let tick = self.running().then_some(TICK);
         let picture = self
             .stage
             .due()
             .filter(|_| self.stage.window().is_some() && self.moving_pictures())
             .map(|due| Duration::from_secs_f64(due).max(SOONEST));
-        chain!(tick, picture)
+        let ticks = chain!(tick, picture)
             .min()
-            .map(|wait| pace::after(self.last_tick, wait, self.paced_windows()).map(Message::Tick))
-    }
-
-    /// Returns the watch over the files that cues have read, if any
-    fn rechecks(&self) -> Option<Subscription<Message>> {
-        // The files that cues have read identify the watch, so that a file
-        // read anew starts the next one
-        Some(Watch::all(&self.workspace, self.workspace.to_recheck()))
-            .filter(|files| !files.is_empty())
-            .map(|files| {
-                Subscription::run_with(files, |files| watch(files.clone(), RECHECK))
-                    .map(|()| Message::Recheck)
-            })
-    }
-
-    /// Returns the watch over the file of the configuration, if it has one
-    fn reconfigured(&self) -> Option<Subscription<Message>> {
-        self.config.source.file().map(|file| {
+            .map(|wait| pace::after(self.last_tick, wait, self.paced_windows()).map(Message::Tick));
+        let rechecks = (!self.rechecking && self.workspace.to_recheck().next().is_some())
+            .then(|| time::every(RECHECK).map(|_| Message::Recheck));
+        let settling = self
+            .search
+            .as_ref()
+            .is_some_and(|search| search.warned)
+            .then(|| time::every(NO_MATCH).map(|_| Message::SearchSettled));
+        let drawing = self.unmeasured().then(|| event::listen_with(drawn));
+        let network = self
+            .network_checks
+            .map(|every| time::every(every).map(|_| Message::NetworkChecked));
+        let always = [
+            keyboard::listen().filter_map(keys::key_press),
+            event::listen_with(clicked),
+            event::listen_with(side_pressed),
+            event::listen_with(focused),
+            window::resize_events().map(|(window, size)| Message::Resized(window, size)),
+            window::close_events().map(Message::Closed),
+        ];
+        let reconfigured = self.config.source.file().map(|file| {
             Subscription::run_with(file.to_owned(), |file| {
-                config::watch(file.clone(), config::Errors::standard())
+                keymap::config::watch(file.clone(), keymap::config::Errors::standard())
             })
             .map(|config| Message::Reconfigured(Box::new(config)))
-        })
-    }
-
-    /// Returns the listener for incoming OSC, if the settings give an address
-    fn listening(&self) -> Option<Subscription<Message>> {
+        });
         // Another address ends this subscription and starts the next, which
         // iced does by the changed data
-        self.config.osc_listen.map(|address| {
+        let listening = self.config.osc_listen.map(|address| {
             Subscription::run_with(address, |address| osc_listen(*address)).map(|heard| match heard
             {
                 Heard::Command(from, remote) => Message::Remote(from, remote),
@@ -117,7 +78,17 @@ impl App {
                 Heard::Failed(problem) => Message::OscFailed(problem),
                 Heard::Listening => Message::OscListening,
             })
-        })
+        });
+        Subscription::batch(chain!(
+            always,
+            drawing,
+            ticks,
+            rechecks,
+            settling,
+            network,
+            reconfigured,
+            listening
+        ))
     }
 
     /// Returns the windows whose drawing the ticks of the clock wait for:
@@ -175,25 +146,14 @@ impl App {
 /// that a click drops a command typed halfway, and the end of a press or a
 /// turn of the wheel, after which the cue list may have scrolled and the labels
 /// of hint mode no longer lie on their places
-fn clicked(
-    event: Event,
-    _status: event::Status,
-    window: window::Id,
-) -> Option<(window::Id, Message)> {
+fn clicked(event: Event, _status: event::Status, _window: window::Id) -> Option<Message> {
     match event {
-        Event::Mouse(mouse::Event::ButtonPressed(_)) => Some((window, Message::Clicked)),
+        Event::Mouse(mouse::Event::ButtonPressed(_)) => Some(Message::Clicked),
         Event::Mouse(mouse::Event::ButtonReleased(_) | mouse::Event::WheelScrolled { .. }) => {
-            Some((window, Message::Remeasure))
+            Some(Message::Remeasure)
         }
         _ => None,
     }
-}
-
-/// Keeps `message` only for an event in the main window, since a click or a
-/// turn of the wheel in the stage window touches neither the search line, nor
-/// hint mode, nor the rows
-fn in_window(main: Option<window::Id>, window: window::Id, message: Message) -> Option<Message> {
-    (main == Some(window)).then_some(message)
 }
 
 fn drawn(event: Event, _status: event::Status, window: window::Id) -> Option<Message> {
@@ -205,6 +165,7 @@ fn focused(event: Event, _status: event::Status, id: window::Id) -> Option<Messa
     matches!(event, Event::Window(window::Event::Focused)).then_some(Message::WindowFocused(id))
 }
 
+/// Reports a press of the back or forward button of the mouse
 fn side_pressed(event: Event, _status: event::Status, window: window::Id) -> Option<Message> {
     match event {
         Event::Mouse(mouse::Event::ButtonPressed(

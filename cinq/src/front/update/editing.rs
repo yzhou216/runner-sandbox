@@ -6,25 +6,16 @@
 //! files of audio, video, and picture cues, and undoing and redoing changes
 //! to the show
 
-mod clipboard;
-mod operators;
-mod stopping;
-
 use std::ops::ControlFlow;
 
 use iced::Task;
 use itertools::Itertools;
 
-use clipboard::PASTE_LIMIT;
-pub(in crate::front) use clipboard::{Clipboard, Clipped};
-pub(super) use clipboard::{EMPTY, Register};
-pub(super) use stopping::Stopping;
-
 use crate::{
     back::{
         Change, Command, CueId, Kind, PICTURE_FILES, Place, SOUND_FILES, VIDEO_FILES, Workspace,
     },
-    front::{App, Message, Tab},
+    front::{App, Message, Tab, update::clipboard::PASTE_LIMIT},
 };
 
 impl App {
@@ -81,10 +72,8 @@ impl App {
             .add_filter(filter, &endings)
             .add_filter("All files", &["*"])
             .set_directory(self.workspace.file_directory(cue));
-        let show = self.show.id();
-        Task::future(chooser.pick_file()).and_then(move |chosen| {
-            Task::done(Message::FileChosen(show, id, chosen.path().to_owned()))
-        })
+        Task::future(chooser.pick_file())
+            .and_then(move |chosen| Task::done(Message::FileChosen(id, chosen.path().to_owned())))
     }
 
     pub(super) fn with_selected_moved(self, by: isize) -> Self {
@@ -98,7 +87,7 @@ impl App {
 
     /// Removes the selected row and the rows below it, as many as `count`
     /// holds, with the command that `remove` makes of their identities
-    fn taking_away(self, count: usize, remove: fn(Vec<CueId>) -> Command) -> Self {
+    pub(super) fn taking_away(self, count: usize, remove: fn(Vec<CueId>) -> Command) -> Self {
         let Some(first) = self.selected_row() else {
             return self;
         };
@@ -133,18 +122,10 @@ impl App {
     /// for the notice.  A turn that finds none leaves the count of the turn
     /// before, as it leaves that turn's notice.
     pub(super) fn counting(self, turn: impl FnOnce(Self) -> Self) -> Self {
-        let earlier = self.notices.turns;
-        let app = turn(Self {
-            notices: self.notices.with_turns(0),
-            ..self
-        });
-        let turns = if app.notices.turns == 0 {
-            earlier
-        } else {
-            app.notices.turns
-        };
+        let earlier = self.turns;
+        let app = turn(Self { turns: 0, ..self });
         Self {
-            notices: app.notices.with_turns(turns),
+            turns: if app.turns == 0 { earlier } else { app.turns },
             ..app
         }
     }
@@ -161,7 +142,7 @@ impl App {
         };
         self.turned(
             count,
-            &Command::Undo,
+            Command::Undo,
             Workspace::undoable,
             lands,
             Self::undone_outputs,
@@ -173,7 +154,7 @@ impl App {
         let lands = |change: &Change| change.cue().or_else(|| change.standing(true));
         self.turned(
             count,
-            &Command::Redo,
+            Command::Redo,
             Workspace::redoable,
             lands,
             Self::redone_outputs,
@@ -190,7 +171,7 @@ impl App {
     fn turned(
         self,
         count: usize,
-        command: &Command,
+        command: Command,
         next: fn(&Workspace) -> Option<&Change>,
         lands: fn(&Change) -> Option<CueId>,
         in_outputs: fn(Self, usize) -> Self,
@@ -203,7 +184,7 @@ impl App {
             Some(change) => {
                 let cue = lands(change);
                 let row = app.selected_row();
-                // Light patch has no row to select, so its tab shows
+                // The light patch has no row to select, so its tab shows
                 let tab = if matches!(change, Change::Patched { .. }) {
                     Tab::Patch
                 } else {
@@ -223,7 +204,7 @@ impl App {
     /// selected cue that the change took away, from the row `row`, leaves
     /// the selection to the cue that has taken its place, or to the last
     /// cue when none has.
-    fn showing(self, cue: Option<CueId>, row: Option<usize>) -> Self {
+    pub(super) fn showing(self, cue: Option<CueId>, row: Option<usize>) -> Self {
         let gone = |id: &CueId| self.workspace.cue(*id).is_none();
         match cue.filter(|id| !gone(id)) {
             Some(id) => self.with_selection(id),

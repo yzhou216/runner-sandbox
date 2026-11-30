@@ -6,36 +6,34 @@
 //! what is made ready for it, and how far kira's decoder runs ahead of the
 //! sound, which is why the voice of a run waits to take away its loop
 
-use std::{iter, thread, time::Duration};
+use std::{fs, iter, thread, time::Duration};
 
 use kira::{
-    AudioManager,
-    backend::mock::MockBackend,
+    AudioManager, AudioManagerSettings,
+    backend::mock::{MockBackend, MockBackendSettings},
     sound::{
         EndPosition, FromFileError, Region,
         streaming::{StreamingSoundData, StreamingSoundHandle},
     },
 };
+use tempfile::TempDir;
 
 use super::{
-    collecting,
     devamping::{RATE, vamp},
-    mock_manager, saved, silence_at, upcoming,
-    voice::target,
-    waiting as waiting_for,
+    silence_at, upcoming, waiting as waiting_for,
 };
 use crate::back::{
     Command, CueId, READY_AHEAD, Workspace,
-    audio::sound::{
+    audio::{
         mixer::Mixer,
         preload::{Ask, Preloader},
-        voice::Voice,
+        voice::{Target, Voice},
     },
     workspace::tests::GO,
 };
 
 /// Starts the sound of the cue that [`vamp`] fires, which loops from 1 to 2
-/// seconds into a file of 4, on a mixer that [`Mix`](super::super::sound::mixer::Mix)
+/// seconds into a file of 4, on a mixer that [`Mix`](super::super::mixer::Mix)
 /// renders, as a run that has played `played` seconds, and returns the voice
 /// with the seconds of sound that it still has after `rendered` seconds.
 /// Kira's decoder thread may run behind the mixer on a busy machine, and a
@@ -50,7 +48,11 @@ fn opened_at(played: f64, rendered: f64, ends: bool) -> (bool, bool) {
     let active = workspace.active_of(CueId(1)).expect("the cue runs");
     let clip = active.sound().expect("the cue has sound");
     let (mut mixer, mut mix) = Mixer::bench(2, 2, 8000, 16);
-    let targets = vec![target("a", &mut mixer)];
+    let targets = vec![Target {
+        key: Some("a".to_owned()),
+        mixer: &mut mixer,
+        gains: Box::new([[1.0, 0.0]; 2]),
+    }];
     let voice = Voice::open(targets, &directory.path().join("silence.wav"), active, clip)
         .expect("the sound starts");
     let mut render = || mix.render(&mut [0.0_f32; 512]);
@@ -91,8 +93,11 @@ fn a_run_devamped_in_its_pre_wait_still_takes_the_sound_made_ready() {
     };
     let mut preloader = Preloader::new();
     preloader.want(asks(&waiting));
-    collecting(&mut preloader, |preloader| preloader.ready(CueId(1)))
-        .expect("the sound is made ready");
+    waiting_for(|| {
+        preloader.collect();
+        preloader.ready(CueId(1)).then_some(())
+    })
+    .expect("the sound is made ready");
     let devamped = waiting.apply(GO);
     let after = asks(&devamped);
     let released = after[0].wanted.clone();
@@ -130,8 +135,15 @@ fn advanced(
 /// `frames` frames short of the end of the loop, with the decoder as far
 /// ahead as it runs.  Returns how many times the sound went back.
 fn wraps_after_taking_the_loop_away(frames: usize) -> usize {
-    let mut manager = mock_manager(RATE, 120);
-    let (_directory, file) = saved("silence.wav", &silence_at(4.0, RATE));
+    let mut manager = AudioManager::<MockBackend>::new(AudioManagerSettings {
+        backend_settings: MockBackendSettings { sample_rate: RATE },
+        internal_buffer_size: 120,
+        ..AudioManagerSettings::default()
+    })
+    .expect("the mock backend starts");
+    let directory = TempDir::new().expect("a temporary directory can be made");
+    let file = directory.path().join("silence.wav");
+    fs::write(&file, silence_at(4.0, RATE)).expect("the file can be written");
     let mut sound = manager
         .play(
             StreamingSoundData::from_file(&file)

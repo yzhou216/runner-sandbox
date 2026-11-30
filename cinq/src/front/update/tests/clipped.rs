@@ -7,7 +7,12 @@
 use iced::keyboard::Key;
 
 use super::*;
-use crate::front::keymap::Action;
+
+fn on_clipboard(app: &App) -> Option<(&str, bool)> {
+    app.clipped
+        .as_ref()
+        .map(|clipped| (clipped.told.as_str(), clipped.cut))
+}
 
 #[test]
 fn copy_and_cut_tell_what_went_to_the_clipboard() {
@@ -51,23 +56,22 @@ fn operators_over_a_motion_tell_the_cues_cut_or_copied_as_the_keys_of_a_cut_do()
             .handled(Message::Across(operator, motion, count))
             .0
     };
+    use crate::front::keymap::Action::{Copy, Cut, Delete, Last, Next};
     assert_eq!(
-        on_clipboard(&across(Action::Cut, Action::Next, Some(2))),
+        on_clipboard(&across(Cut, Next, Some(2))),
         Some(("Cut 3 cues", true))
     );
     assert_eq!(
-        on_clipboard(&across(Action::Copy, Action::Last, None)),
+        on_clipboard(&across(Copy, Last, None)),
         Some(("Copied 9 cues", false))
     );
     // Delete is not a cut, so it tells nothing of the clipboard
-    assert_eq!(
-        on_clipboard(&across(Action::Delete, Action::Next, None)),
-        None
-    );
+    assert_eq!(on_clipboard(&across(Delete, Next, None)), None);
 }
 
 #[test]
 fn a_cut_is_told_as_a_cut_by_the_change_it_records_and_a_delete_as_a_delete() {
+    use crate::front::keymap::Action;
     let done = |message| after(show(Some(CueId(4))), [message]);
     assert_eq!(told(&done(Message::Cut(2))), "cut 2 cues");
     assert_eq!(told(&done(Message::Delete(2))), "deleted 2 cues");
@@ -76,14 +80,4 @@ fn a_cut_is_told_as_a_cut_by_the_change_it_records_and_a_delete_as_a_delete() {
     // Undoing tells the same words
     let undone = done(Message::Cut(1)).handled(Message::Undo(1)).0;
     assert_eq!(told(&undone), "cut cue 4");
-}
-
-#[test]
-fn an_operator_over_a_motion_that_finds_no_rows_leaves_what_a_copy_told() {
-    let copied = typing(show(Some(CueId(1))), "y y");
-    // Nothing lies above the first cue, nor below the last
-    let up = typing(copied, "d k");
-    assert_eq!(on_clipboard(&up), Some(("Copied cue 1", false)));
-    let last = typing(up.handled(Message::Select(CueId(12))).0, "y j");
-    assert_eq!(on_clipboard(&last), Some(("Copied cue 1", false)));
 }

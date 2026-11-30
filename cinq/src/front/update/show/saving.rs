@@ -11,9 +11,9 @@ use std::{
 
 use iced::Task;
 
-use super::{EXTENSION, Saved, Show, chooser, file::write, named, with_extension};
+use super::{EXTENSION, Saved, Show, chooser, file::write, with_extension};
 use crate::{
-    front::{App, Message, Problems, update::on_own_thread},
+    front::{App, Message, update::on_own_thread},
     warn,
 };
 
@@ -63,8 +63,6 @@ impl App {
     /// it was being saved stays unsaved.  A save that ends after another show
     /// has opened leaves that show alone.
     pub(in crate::front::update) fn saved(self, saved: Saved) -> Self {
-        // Notices leave out the name of the show, which stands at the left of
-        // the bar
         match saved.result {
             Ok(()) if saved.show != self.show.id => self,
             Ok(()) => {
@@ -76,23 +74,29 @@ impl App {
                     ..self.show
                 };
                 Self {
-                    notices: self.notices.with_told(Some("Saved".to_owned())),
-                    problems: self.problems.without_files(),
+                    told: Some(format!("Saved {}", show.name())),
+                    file_problem: None,
+                    open_failed: false,
+                    keep_problem: None,
                     show,
                     ..self
                 }
             }
-            Err(reason) => Self {
-                notices: self
-                    .notices
-                    .with_told(Some(format!("Cannot save: {reason}"))),
-                problems: Problems {
-                    file: Some(format!("Cannot save {}: {reason}", named(&saved.file))),
+            Err(reason) => {
+                // File name rather than path, which the sidebar would cut short
+                let name = saved.file.file_name().map_or_else(
+                    || saved.file.to_string_lossy(),
+                    |name| name.to_string_lossy(),
+                );
+                let problem = format!("Cannot save {name}: {reason}");
+                // The name of the show already stands at the left of the bar
+                Self {
+                    told: Some(format!("Cannot save: {reason}")),
+                    file_problem: Some(problem),
                     open_failed: false,
-                    ..self.problems
-                },
-                ..self
-            },
+                    ..self
+                }
+            }
         }
     }
 }
