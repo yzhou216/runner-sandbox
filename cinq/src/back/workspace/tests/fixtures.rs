@@ -8,7 +8,7 @@
 use std::path::Path;
 
 use super::Workspace;
-use crate::back::{Active, Command, Cue, CueId, CueList, Edit, Kind, Media, Phase, Place, Problem};
+use crate::back::{Command, Cue, CueId, CueList, Edit, Kind, Media, Phase, Place, Problem};
 
 /// Returns a workspace with one list of cues, whose picture files have
 /// loaded as pictures and every other file as ten seconds of sound
@@ -17,7 +17,7 @@ pub(in crate::back) fn workspace(cues: Vec<Cue>) -> Workspace {
 }
 
 /// Returns a workspace with one list of cues, none of whose files has loaded
-pub(crate) fn fresh(cues: Vec<Cue>) -> Workspace {
+pub(in crate::back) fn fresh(cues: Vec<Cue>) -> Workspace {
     Workspace::new(vec![CueList::new("Main", cues)])
 }
 
@@ -51,7 +51,6 @@ pub(crate) fn sound(seconds: f32) -> Media {
     Media::Loaded {
         duration: seconds,
         sound: Some(seconds),
-        ahead: 0.0,
     }
 }
 
@@ -60,7 +59,6 @@ pub(crate) fn silent(seconds: f32) -> Media {
     Media::Loaded {
         duration: seconds,
         sound: None,
-        ahead: 0.0,
     }
 }
 
@@ -88,7 +86,6 @@ pub(super) fn add(list: usize, kind: Kind, at: Place) -> Command {
     }
 }
 
-/// Returns the command that adds `count` cues in a row to the first list
 pub(super) fn add_row(kind: Kind, at: Place, count: usize) -> Command {
     Command::Add {
         list: 0,
@@ -145,21 +142,11 @@ pub(super) fn move_standby(id: u32) -> Command {
     move_standby_in(0, id)
 }
 
-/// Returns the identities of the cues of the first list in order
-pub(crate) fn ids(workspace: &Workspace) -> Vec<u32> {
+pub(super) fn ids(workspace: &Workspace) -> Vec<u32> {
     workspace.lists()[0]
         .cues
         .iter()
         .map(|cue| cue.id.0)
-        .collect()
-}
-
-/// Returns the identity and target of each cue of the first list
-pub(crate) fn targets(workspace: &Workspace) -> Vec<(u32, Option<u32>)> {
-    workspace.lists()[0]
-        .cues
-        .iter()
-        .map(|cue| (cue.id.0, cue.target.map(|target| target.0)))
         .collect()
 }
 
@@ -179,7 +166,6 @@ pub(super) fn raw_depths(workspace: &Workspace) -> Vec<u8> {
         .collect()
 }
 
-/// Asserts the identities and the depths of the rows of the first list
 pub(super) fn assert_rows(workspace: &Workspace, rows: &[u32], shown: &[u8]) {
     assert_eq!(
         (ids(workspace), depths(workspace)),
@@ -191,7 +177,6 @@ pub(super) fn standby(workspace: &Workspace) -> Option<u32> {
     workspace.lists()[0].standby.map(|id| id.0)
 }
 
-/// Returns each cue that cannot play, with its identity
 pub(super) fn problems(workspace: &Workspace) -> Vec<(u32, Problem<'_>)> {
     workspace
         .problems()
@@ -219,13 +204,12 @@ pub(super) fn running(workspace: &Workspace) -> Vec<u32> {
         .collect()
 }
 
-/// Returns the standby of the list `list`
 pub(super) fn standby_of(workspace: &Workspace, list: usize) -> Option<u32> {
     workspace.lists()[list].standby.map(|id| id.0)
 }
 
 pub(super) fn phase_of(workspace: &Workspace, id: u32) -> Option<Phase> {
-    workspace.active_of(CueId(id)).map(Active::phase)
+    workspace.active_of(CueId(id)).map(|active| active.phase())
 }
 
 pub(super) fn assert_phase(workspace: &Workspace, id: u32, phase: Phase) {
@@ -254,4 +238,15 @@ pub(super) fn read_back(text: &str) -> Workspace {
     let read = Workspace::from_show(text, "/show").expect("the show reads back");
     assert_eq!(shown(&read), text);
     read
+}
+
+impl Command {
+    /// Returns the command that adds `count` outputs at `at`, with no anchor
+    pub(crate) fn add_output(at: usize, count: usize) -> Self {
+        Self::AddOutput {
+            at,
+            count,
+            anchor: None,
+        }
+    }
 }

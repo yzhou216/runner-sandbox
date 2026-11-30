@@ -97,14 +97,12 @@ impl App {
             scrolled: landing.offset,
             ..kept.shape
         };
-        let (app, _) = Self {
-            measures: Measures {
+        let (app, _) = app
+            .with_measures(|measures| Measures {
                 rows: Some(Kept { shape, ..kept }),
-                ..app.measures
-            },
-            ..app
-        }
-        .handled(arrive(landing.row));
+                ..measures
+            })
+            .handled(arrive(landing.row));
         (app, scroll(id, landing.offset).chain(measure))
     }
 
@@ -167,13 +165,10 @@ impl App {
     }
 
     pub(in crate::front::update) fn with_help_measure(self, view: f32) -> Self {
-        Self {
-            measures: Measures {
-                help: Some(view),
-                ..self.measures
-            },
-            ..self
-        }
+        self.with_measures(|measures| Measures {
+            help: Some(view),
+            ..measures
+        })
     }
 
     /// Returns the height of the help page in view, and the height of the main
@@ -185,19 +180,14 @@ impl App {
     /// Returns the state with the height of the main window it changed to,
     /// and no measure kept
     pub(in crate::front::update) fn with_window_height(self, height: f32) -> Self {
-        let app = self.remeasured();
-        Self {
-            measures: Measures {
-                window: Some(height),
-                help: None,
-                ..app.measures
-            },
-            ..app
-        }
+        self.remeasured().with_measures(|measures| Measures {
+            window: Some(height),
+            help: None,
+            ..measures
+        })
     }
 }
 
-/// Scrolls the scrollable of the rows to `offset`
 pub(super) fn scroll(id: &'static str, offset: f32) -> Task<Message> {
     operation::scroll_to(
         id,

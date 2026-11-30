@@ -91,7 +91,6 @@ fn the_key_of_standby_opens_the_tutorial_once_from_the_help_page_and_leaves_it_o
     // With the page shut the key moves standby and opens nothing
     let (_, task) = page(false).typed(enter, false);
     assert_eq!(task.units(), 0);
-    // Held key opens it once
     let (_, repeat) = page(true).typed(enter, true);
     assert_eq!(repeat.units(), 0);
 }
