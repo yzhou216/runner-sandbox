@@ -1,8 +1,32 @@
-From dabc0fbd7169d6188f8056892abf9f8e10dde56e Mon Sep 17 00:00:00 2001
+From e4a3dd07306e77860391969206b3314cfb131231 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Sun, 29 Nov 2026 22:18:23 -0800
-Subject: [PATCH] install: draft
+Date: Sun, 29 Nov 2026 23:08:05 -0800
+Subject: [PATCH] scripts: add an install script that builds on the target disk
 
+The live system of bcachefs-iso keeps its store in RAM.  The store
+paths that it adds go to an overlay on a tmpfs of half the RAM, and /,
+which holds /tmp and /nix/var, is another tmpfs of the same size.
+disko-install, and nixos-anywhere aimed at the live system itself,
+realise the whole system in that store before they copy it to the
+disk.  The closure of galago is about 40 GiB, so both fail with "No
+space left on device" long before they finish, which is why galago had
+to be installed from the minimal-install branch.
+
+nixos_install.sh formats and mounts the disks with disko, then runs
+nixos-install, which builds into the store at /mnt on the target disk.
+It passes --impure, which patched.nix needs, and moves the build
+directories of Lix to the target as well, since Lix creates them in its
+build-dir, /nix/var/nix/b of the live system, regardless of TMPDIR.
+Only the evaluation by disko still adds to the live store, about
+700 MiB, and the clone of Emacs by fetchGit adds about 500 MiB to the
+cache of root.
+
+In a virtual machine with 8 GiB of RAM, disko-install and
+nixos-anywhere ran out of space within five minutes, while the script
+installed galago in 14 minutes, and galago then booted from its disk.
+
+A comment next to the install tools of bcachefs-iso points to the
+script.  Every machine stays the same.
 ---
  machines/bcachefs-iso/default.nix |  6 +++++
  scripts/nixos_install.sh          | 42 +++++++++++++++++++++++++++++++
