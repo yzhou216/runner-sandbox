@@ -11,12 +11,29 @@
 //! interface nothing between changes, which a timer that fired every
 //! interval would not, since each message rebuilds the view.
 
-use std::{path::PathBuf, thread, time::Duration};
+use std::{
+    collections::BTreeSet,
+    path::{Path, PathBuf},
+    sync::{Mutex, MutexGuard, PoisonError, mpsc as reply},
+    thread,
+    time::Duration,
+};
 
 use iced::futures::{Stream, channel::mpsc};
 use itertools::Itertools;
 
-use crate::back::{Cue, Stamp, Workspace};
+use crate::{
+    back::{Cue, Stamp, Workspace},
+    survive,
+};
+
+/// Longest wait for the look at one file, past which the file is skipped for
+/// this look, since a stat on a mount that has gone can wait without end
+const LOOK_WAIT: Duration = Duration::from_millis(250);
+
+/// Paths that a helper thread is looking at, so that a file that does not
+/// answer costs one blocked thread, however often the watch starts anew
+static LOOKING: Mutex<BTreeSet<PathBuf>> = Mutex::new(BTreeSet::new());
 
 /// File that a cue has read, as the cue saw it
 ///
@@ -61,14 +78,78 @@ impl Watch {
 /// that the cue read again ends the difference, since its next watch holds
 /// the new stamp.
 pub fn watch(files: Vec<Watch>, every: Duration) -> impl Stream<Item = ()> {
+    following(files, every, |file| {
+        looked(&LOOKING, file, LOOK_WAIT, Watch::changed)
+    })
+}
+
+/// Runs [`watch`] with `changed` looking at each file.  A look that panics
+/// counts as no change and the thread looks again at the next interval,
+/// since a thread that had gone would never wake the interface again.
+pub(super) fn following(
+    files: Vec<Watch>,
+    every: Duration,
+    changed: impl Fn(&Watch) -> bool + Send + 'static,
+) -> impl Stream<Item = ()> {
     let (sender, receiver) = mpsc::unbounded();
     thread::spawn(move || {
         while !sender.is_closed() {
-            if files.iter().any(Watch::changed) && sender.unbounded_send(()).is_err() {
+            let differs = survive::survived("file watch", || files.iter().any(&changed));
+            if differs.unwrap_or(false) && sender.unbounded_send(()).is_err() {
                 return;
             }
             thread::sleep(every);
         }
     });
     receiver
+}
+
+/// Right to look at one path, held by the helper thread that does, and
+/// given back when that thread ends, whether it panics or not
+struct Claim(&'static Mutex<BTreeSet<PathBuf>>, PathBuf);
+
+impl Claim {
+    fn of(busy: &'static Mutex<BTreeSet<PathBuf>>, path: &Path) -> Option<Self> {
+        held(busy)
+            .insert(path.to_owned())
+            .then(|| Self(busy, path.to_owned()))
+    }
+}
+
+impl Drop for Claim {
+    fn drop(&mut self) {
+        held(self.0).remove(&self.1);
+    }
+}
+
+fn held(busy: &Mutex<BTreeSet<PathBuf>>) -> MutexGuard<'_, BTreeSet<PathBuf>> {
+    busy.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+/// Returns what `look` makes of `file` on a thread of its own, or no change
+/// when it has not answered after `wait`, so that the other files are still
+/// looked at and this one again at the next interval.  A file whose earlier
+/// look has not answered is skipped with no wait.  The thread ends when the
+/// look does.
+pub(super) fn looked(
+    busy: &'static Mutex<BTreeSet<PathBuf>>,
+    file: &Watch,
+    wait: Duration,
+    look: impl FnOnce(&Watch) -> bool + Send + 'static,
+) -> bool {
+    let Some(claim) = Claim::of(busy, &file.path) else {
+        return false;
+    };
+    let (sender, receiver) = reply::channel();
+    let file = file.clone();
+    thread::Builder::new()
+        .name("file look".to_owned())
+        .spawn(move || {
+            let _claim = claim;
+            let differs = survive::survived("file watch", || look(&file)).unwrap_or(false);
+            // Receiver has gone once the wait is over
+            let _ = sender.send(differs);
+        })
+        .is_ok()
+        && receiver.recv_timeout(wait).unwrap_or(false)
 }
