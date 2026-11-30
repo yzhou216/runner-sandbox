@@ -119,3 +119,29 @@ Fedora and Arch Linux images needs `docker run --cap-add=SYS_NICE`.
   qemu-system-x86_64 ... -device qemu-xhci \
     -device bochs-display,id=seat1 -device usb-kbd,display=seat1
   ```
+
+## A home of the job's own
+
+GNU/Linux runners set `XDG_CONFIG_HOME` to `/home/runner/.config`, so a job
+that points `HOME` at a test directory must point `XDG_CONFIG_HOME` there
+too.  Programs that read `XDG_CONFIG_HOME` first, such as LibreWolf looking
+for `librewolf.overrides.cfg`, otherwise keep using the runner's own
+configuration:
+
+```sh
+home=$RUNNER_TEMP/home
+printf '%s\n' "HOME=$home" "XDG_CONFIG_HOME=$home/.config" >> "$GITHUB_ENV"
+```
+
+## Firefox and LibreWolf under geckodriver
+
+- geckodriver refuses the wrapper script that Nixpkgs installs in `bin`
+  ("binary is not a Firefox executable").  Give it the program the wrapper
+  runs, in `lib/<name>/<name>`, such as `lib/librewolf/librewolf`, which
+  starts headless without the wrapper's environment.
+- Chrome context, for reading prefs and permissions through `Services`,
+  needs `--allow-system-access` on geckodriver itself, such as
+  `Service(service_args=["--allow-system-access"])` in Selenium.  Passing
+  `-remote-allow-system-access` to the browser as an argument is refused.
+- To keep a profile across restarts, pass `-profile <dir>` as a browser
+  argument; geckodriver then uses that directory instead of a copy.
