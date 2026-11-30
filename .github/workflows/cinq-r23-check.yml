@@ -40,6 +40,8 @@ jobs:
         run: nix develop -c rustc --version
       - name: rustfmt
         run: nix develop -c cargo fmt --check
+      - name: treefmt
+        run: nix build .#checks.x86_64-linux.treefmt -L
       - name: clippy
         run: nix develop -c cargo clippy --all-targets -- -D warnings
       - name: tests
