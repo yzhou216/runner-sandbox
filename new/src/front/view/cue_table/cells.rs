@@ -54,18 +54,29 @@ pub(super) fn broken<'a>(content: impl text::IntoFragment<'a>) -> text::Text<'a>
     text(content).wrapping(Wrapping::WordOrGlyph)
 }
 
+/// What the first row of a table of cues holds
+#[derive(Clone, Copy)]
+pub(super) enum Header {
+    /// The titles of the columns
+    Titled,
+    /// Nothing, which takes no height
+    Blank,
+    /// Nothing, as tall as the rows that the table leaves out above its own
+    Spacer(f32),
+}
+
 pub(super) fn table_column<'a>(
     app: &'a App,
     column: Column,
     width: Option<f32>,
-    titled: bool,
+    header: Header,
     counting: bool,
     layout: Rc<Layout<'a>>,
 ) -> table::Column<'a, 'a, &'a Cue, Message> {
-    let header: Element<'a, Message> = if titled {
-        text(column.title()).into()
-    } else {
-        space().into()
+    let header: Element<'a, Message> = match header {
+        Header::Titled => text(column.title()).into(),
+        Header::Blank => space().into(),
+        Header::Spacer(height) => space().height(height).into(),
     };
     table::column(header, move |cue| cell(app, column, cue, counting, &layout))
         .width(width.map_or(Fill, Length::Fixed))

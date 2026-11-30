@@ -36,7 +36,7 @@ use crate::{
     back::{Cue, Groups, InstrumentId, Workspace},
     front::{App, Message, keymap::Action},
 };
-use cells::table_column;
+use cells::{Header, table_column};
 use columns::Column;
 use fitting::{Fitted, fitting};
 use heights::heights;
@@ -147,8 +147,8 @@ fn list<'a>(app: &'a App, room: f32, virtual_from: usize) -> Element<'a, Message
     let fitting = fitting(app, &layout, room);
     // Where the Target column is gone, a collapsed group tells its count after its name
     let counting = fitting.iter().all(|&(column, _)| column != Column::Target);
-    let header =
-        table_of(app, &layout, &fitting, counting, true, Vec::new()).padding_y(ROW_PADDING);
+    let header = table_of(app, &layout, &fitting, counting, Header::Titled, Vec::new())
+        .padding_y(ROW_PADDING);
     let rows = if app.current().cues.is_empty() {
         empty(app)
     } else {
@@ -160,13 +160,13 @@ fn list<'a>(app: &'a App, room: f32, virtual_from: usize) -> Element<'a, Message
         match heights {
             Some(heights) => {
                 let (layout, fitting) = (Rc::clone(&layout), fitting.clone());
-                Rows::new(heights, selected, SELECTED, move |range| {
+                Rows::new(heights, selected, SELECTED, move |range, above| {
                     table_of(
                         app,
                         &layout,
                         &fitting,
                         counting,
-                        false,
+                        Header::Spacer(above),
                         layout.rows_in(range),
                     )
                     .padding_y(0)
@@ -175,7 +175,14 @@ fn list<'a>(app: &'a App, room: f32, virtual_from: usize) -> Element<'a, Message
                 .into()
             }
             None => {
-                let rows = table_of(app, &layout, &fitting, counting, false, layout.rows());
+                let rows = table_of(
+                    app,
+                    &layout,
+                    &fitting,
+                    counting,
+                    Header::Blank,
+                    layout.rows(),
+                );
                 marked_row(rows.padding_y(0), fitting.len(), selected, SELECTED)
             }
         }
@@ -183,18 +190,18 @@ fn list<'a>(app: &'a App, room: f32, virtual_from: usize) -> Element<'a, Message
     scrolling(header, rows, CUES)
 }
 
-/// Returns the table of `cues` in the columns of `fitting`, which is the
-/// header of the list where `titled`, and holds no cue
+/// Returns the table of `cues` in the columns of `fitting`, whose first row is
+/// the `header`
 fn table_of<'a>(
     app: &'a App,
     layout: &Rc<Layout<'a>>,
     fitting: &[Fitted],
     counting: bool,
-    titled: bool,
+    header: Header,
     cues: Vec<&'a Cue>,
 ) -> table::Table<'a, Message> {
     let columns = fitting.iter().map(|&(column, width)| {
-        table_column(app, column, width, titled, counting, Rc::clone(layout))
+        table_column(app, column, width, header, counting, Rc::clone(layout))
     });
     table::table(columns, cues)
         .padding_x(CELL_PADDING)

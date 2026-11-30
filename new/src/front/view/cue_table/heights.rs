@@ -91,8 +91,8 @@ impl Heights {
         Some((*self.tops.get(row)?, self.rows[row]))
     }
 
-    /// Returns where a table of the rows from `row` on must lie, as far
-    /// above the top of the row as the table puts the header and its separator
+    /// Returns the height of the spacer that stands in the place of the rows
+    /// before `row`, which a table adds to its separator to get the top of `row`
     pub(super) fn origin(&self, row: usize) -> f32 {
         self.tops.get(row).map_or(0.0, |top| top - ROW_SEPARATOR)
     }
@@ -133,7 +133,10 @@ pub(super) fn heights(
     let (target, state) = (width_of(Column::Target), width_of(Column::State));
     let failing = faults::failing(app);
     let line = line_height();
-    let height = |lines: f32| lines * line + 2.0 * ROW_PADDING;
+    // The text engine adds the line height once for each line, which rounds
+    // otherwise than a product does
+    let stacked = |lines: usize| (0..lines).fold(0.0, |height, _| height + line);
+    let height = |lines: usize| stacked(lines) + 2.0 * ROW_PADDING;
     layout
         .rows()
         .into_iter()
@@ -146,24 +149,19 @@ pub(super) fn heights(
                 let targeted = target.map(|width| {
                     let text =
                         Column::Target.text(&app.workspace, &layout.groups, layout.patched(), cue);
-                    height(lines(&text, width, false) as f32)
+                    height(lines(&text, width, false))
                 });
                 let stated = state.map(|width| {
                     let shown = state_lines(app, layout, cue, &failing);
                     shown.iter().fold(0.0, |total, (text, _)| {
-                        total + lines(text, width, false) as f32 * line
+                        total + stacked(lines(text, width, false))
                     }) + 2.0 * ROW_PADDING
                 });
                 // The Number cell takes one line, and the other columns never take more
-                [
-                    Some(height(1.0)),
-                    Some(height(named as f32)),
-                    targeted,
-                    stated,
-                ]
-                .into_iter()
-                .flatten()
-                .fold(0.0, f32::max)
+                [Some(height(1)), Some(height(named)), targeted, stated]
+                    .into_iter()
+                    .flatten()
+                    .fold(0.0, f32::max)
             })
         })
         .collect::<Option<Vec<_>>>()

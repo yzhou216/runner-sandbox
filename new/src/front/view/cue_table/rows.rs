@@ -8,7 +8,10 @@
 //! The list is as tall as all its rows, as the [`Heights`] worked out for
 //! them tell, but the widget builds only the rows that lie in view and a
 //! window of the same height above and below, as a table of the rows that
-//! lie there.  Where it lies is a matter of the scroll offset, which a widget
+//! lie there, under a spacer row as tall as the rows left out above them, so
+//! that the table adds up the tops of its rows from the same sum as the whole
+//! table does, to the last bit, and each row lies where it would in the whole
+//! table.  Where it lies is a matter of the scroll offset, which a widget
 //! sees only as the part of itself that is in view when it handles an event,
 //! so the widget keeps the rows that it built in its state, and asks for
 //! the layout again as soon as a row in view lies outside them, which iced
@@ -20,7 +23,7 @@
 use std::ops::Range;
 
 use iced::{
-    Element, Event, Length, Point, Rectangle, Renderer, Size, Theme, Vector,
+    Element, Event, Length, Rectangle, Renderer, Size, Theme, Vector,
     advanced::{
         Clipboard, Shell,
         layout::{self, Layout},
@@ -41,8 +44,9 @@ use crate::front::{Message, view::theme};
 /// of itself is in view
 const FIRST: usize = 64;
 
-/// Makes the table of the rows in a range
-type Build<'a> = Box<dyn Fn(Range<usize>) -> Element<'a, Message> + 'a>;
+/// Makes the table of the rows in a range, which a spacer of the height given
+/// stands above
+type Build<'a> = Box<dyn Fn(Range<usize>, f32) -> Element<'a, Message> + 'a>;
 
 pub(super) struct Rows<'a> {
     heights: Heights,
@@ -70,7 +74,7 @@ impl<'a> Rows<'a> {
         heights: Heights,
         selected: Option<usize>,
         id: &'static str,
-        build: impl Fn(Range<usize>) -> Element<'a, Message> + 'a,
+        build: impl Fn(Range<usize>, f32) -> Element<'a, Message> + 'a,
     ) -> Self {
         Self {
             heights,
@@ -85,9 +89,12 @@ impl<'a> Rows<'a> {
     /// Returns the area of the selected row in the widget at `bounds`
     fn marked(&self, bounds: Rectangle) -> Option<Rectangle> {
         let (top, height) = self.heights.span(self.selected?)?;
+        let y = bounds.y + top;
+        // The table marks the union of the cells, whose height is a difference of two
+        // offsets, so that the area is the same to the last bit
         Some(Rectangle {
-            y: bounds.y + top,
-            height,
+            y,
+            height: (y + height) - y,
             ..bounds
         })
     }
@@ -130,17 +137,14 @@ impl Widget<Message, Theme, Renderer> for Rows<'_> {
             .clone()
             .unwrap_or(0..FIRST);
         self.built = want.start.min(count)..want.end.min(count);
-        self.content = (self.build)(self.built.clone());
+        self.content = (self.build)(self.built.clone(), self.heights.origin(self.built.start));
         tree.diff_children(std::slice::from_ref(&self.content));
         let table = self
             .content
             .as_widget_mut()
             .layout(&mut tree.children[0], renderer, limits);
         let size = Size::new(table.size().width, self.heights.total());
-        layout::Node::with_children(
-            size,
-            vec![table.move_to(Point::new(0.0, self.heights.origin(self.built.start)))],
-        )
+        layout::Node::with_children(size, vec![table])
     }
 
     fn draw(

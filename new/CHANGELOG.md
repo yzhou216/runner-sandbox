@@ -88,6 +88,8 @@ Major changes and improvements in each release of cinq, newest first.
   cue no longer wait on a rebuild of every row.  Before, each of them took
   about 125 ms at 1,000 cues and 600 ms at 5,000.  The list looks and scrolls as
   it did.
+- On Darwin, removing the directory of `config.toml` now brings back the
+  defaults.  Before, cinq never saw the removal and kept the keys of the file.
 
 ## v0.1.8
 

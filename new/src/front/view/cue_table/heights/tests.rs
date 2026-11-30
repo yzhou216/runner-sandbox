@@ -15,7 +15,7 @@ use crate::{
     front::{
         App,
         view::{
-            cue_table::{Column, fitting::fitting, layout::Layout, table_of},
+            cue_table::{Column, cells::Header, fitting::fitting, layout::Layout, table_of},
             widget::probe::Rig,
         },
     },
@@ -121,25 +121,30 @@ fn compared(cues: Vec<Cue>, room: f32) -> Option<Compared> {
     let columns = fitting(&app, &layout, room);
     let counting = columns.iter().all(|&(column, _)| column != Column::Target);
     let worked = heights(&app, &layout, &columns, room, counting)?;
-    let table = table_of(&app, &layout, &columns, counting, false, layout.rows()).padding_y(0);
+    let table = table_of(
+        &app,
+        &layout,
+        &columns,
+        counting,
+        Header::Blank,
+        layout.rows(),
+    )
+    .padding_y(0);
     let rig = Rig::sized(table.into(), Size::new(room, f32::INFINITY));
     let root = rig.layout();
-    let tops: Vec<f32> = root
+    // A row is as tall as its tallest cell, and lies where its cells do
+    let laid = root
         .children()
         .skip(columns.len())
-        .step_by(columns.len())
-        .map(|cell| cell.bounds().y)
-        .collect();
-    let bounds = root.bounds();
-    let laid = tops
-        .iter()
-        .enumerate()
-        .map(|(row, &top)| {
-            // A row ends a separator above the top of the next
-            let end = tops
-                .get(row + 1)
-                .map_or(bounds.height, |next| next - super::ROW_SEPARATOR);
-            [top, end - top]
+        .collect::<Vec<_>>()
+        .chunks(columns.len())
+        .map(|row| {
+            [
+                row[0].bounds().y,
+                row.iter()
+                    .map(|cell| cell.bounds().height)
+                    .fold(0.0, f32::max),
+            ]
         })
         .collect();
     let spans = (0..worked.count())
@@ -148,33 +153,29 @@ fn compared(cues: Vec<Cue>, room: f32) -> Option<Compared> {
             [top, height]
         })
         .collect();
-    Some((spans, laid, [worked.total(), bounds.height]))
+    Some((spans, laid, [worked.total(), root.bounds().height]))
 }
 
-fn assert_close(worked: &[[f32; 2]], laid: &[[f32; 2]], room: f32) {
-    assert_eq!(worked.len(), laid.len());
-    worked
-        .iter()
-        .zip(laid)
-        .enumerate()
-        .for_each(|(row, (a, b))| {
-            assert!(
-                (a[0] - b[0]).abs() < 0.01 && (a[1] - b[1]).abs() < 0.01,
-                "row {row} in {room}: worked out {a:?}, laid out {b:?}"
-            );
-        });
-}
-
+/// Checks that the rows lie where iced lays them out, to the last bit, since
+/// a text that lies a hair from a pixel boundary is drawn a pixel off when
+/// its top rounds the other way
 fn check(count: u32, groups: bool) {
     let compared_rooms: usize = ROOMS
         .iter()
         .filter_map(|&room| {
             let (worked, laid, [total, height]) = compared(cues(count, groups), room)?;
-            assert_close(&worked, &laid, room);
-            assert!(
-                (total - height).abs() < 0.01,
-                "table in {room}: worked out {total}, laid out {height}"
-            );
+            assert_eq!(worked.len(), laid.len());
+            worked
+                .iter()
+                .zip(&laid)
+                .enumerate()
+                .for_each(|(row, (a, b))| {
+                    assert_eq!(
+                        a, b,
+                        "row {row} in {room}: worked out {a:?}, laid out {b:?}"
+                    );
+                });
+            assert_eq!(total, height, "table in {room}");
             Some(())
         })
         .count();

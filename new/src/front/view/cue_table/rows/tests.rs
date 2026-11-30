@@ -134,8 +134,10 @@ fn a_long_list_builds_the_rows_near_the_window_only() {
         let app = app(2_000, 1);
         scrolled(&mut rig(&app, usize::MAX), 0.0).texts.len()
     };
-    // Collapsed groups hide rows, and some cells hold no text
-    assert!(whole > 4_000, "the whole list builds {whole} texts");
+    // The fonts of a machine set the columns that fit, and with them the texts of a row, so
+    // that the count is no more than a floor for the comparison below, which fails where
+    // the list builds whole
+    assert!(whole > 1_000, "the whole list builds {whole} texts");
     [start, middle, end].iter().for_each(|&built| {
         assert!(
             built * 4 < whole,
@@ -180,18 +182,26 @@ fn the_window_shows_what_the_whole_list_shows_at_every_offset() {
         let (peek, full) = (scrolled(&mut rows, offset), scrolled(&mut whole, offset));
         assert!(!peek.seen().is_empty());
         assert_eq!(peek.seen(), full.seen(), "at offset {offset}");
-        assert_eq!(peek.view, full.view, "at offset {offset}");
-        assert!(
-            (peek.content - full.content).abs() < 0.01,
-            "the list is {} tall, not {}, at offset {offset}",
-            peek.content,
-            full.content
+        assert_eq!(peek.view, full.view, "the view at offset {offset}");
+        assert_eq!(
+            peek.content, full.content,
+            "the height of the list at offset {offset}"
         );
+        assert_eq!(
+            peek.selected, full.selected,
+            "the selected row at offset {offset}"
+        );
+        // A text that lies a hair off a pixel boundary may be drawn a pixel off, so each must lie
+        // exactly where the whole list lays it
+        let off: Vec<_> = peek
+            .texts
+            .iter()
+            .filter(|text| !full.texts.contains(text))
+            .take(3)
+            .collect();
         assert!(
-            near(peek.selected, full.selected),
-            "the selected row lies in {:?}, not {:?}, at offset {offset}",
-            peek.selected,
-            full.selected
+            off.is_empty(),
+            "texts off their place at offset {offset}: {off:?}"
         );
     });
 }
@@ -204,14 +214,4 @@ fn the_selected_row_is_reported_whether_or_not_it_is_built() {
     let reported = near.selected.expect("the selected row is reported");
     assert!(reported.y > near.view.expect("a view").height * 10.0);
     assert!(near.texts.iter().all(|(bounds, _)| bounds.y < reported.y));
-}
-
-/// Returns whether two areas are the same to a hundredth of a pixel
-fn near(a: Option<Rectangle>, b: Option<Rectangle>) -> bool {
-    match (a, b) {
-        (Some(a), Some(b)) => [a.x - b.x, a.y - b.y, a.width - b.width, a.height - b.height]
-            .iter()
-            .all(|difference| difference.abs() < 0.01),
-        (a, b) => a.is_none() && b.is_none(),
-    }
 }
