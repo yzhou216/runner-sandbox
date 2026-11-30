@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Checks whether the dotfiles' LibreWolf overrides keep the t3code sign-in
+# (cookies and localStorage of http://localhost:3773) across a restart.
+# "before" is the overrides file of dotfiles master; the other variants add
+# the default permissions file in one of its forms.
+name: dotfiles librewolf cookies
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  # nixpkgs of the flake that builds the user's systems
+  NIXPKGS: github:NixOS/nixpkgs/7387b85bd88ea125935fc231d98dbeec84ca33da
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [before, origin, host, both]
+    name: librewolf, ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch LibreWolf, geckodriver and Selenium
+        run: |
+          nix build --out-link "$RUNNER_TEMP/librewolf" "$NIXPKGS#librewolf"
+          nix build --out-link "$RUNNER_TEMP/geckodriver" "$NIXPKGS#geckodriver"
+          nix build --impure --out-link "$RUNNER_TEMP/python" --expr "
+            (builtins.getFlake \"$NIXPKGS\").legacyPackages.x86_64-linux
+              .python3.withPackages (p: [ p.selenium ])"
+          "$RUNNER_TEMP/librewolf/bin/librewolf" --version
+      - name: Install the overrides
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          home=$RUNNER_TEMP/home
+          dir=$home/.config/librewolf/librewolf
+          mkdir -p "$dir/test.profile" out
+          if [ "$VARIANT" = before ]; then
+            cp librewolf-cookies/before.cfg "$dir/librewolf.overrides.cfg"
+          else
+            cp librewolf-cookies/after.cfg "$dir/librewolf.overrides.cfg"
+            cp "librewolf-cookies/permissions-$VARIANT" "$dir/permissions"
+          fi
+          echo "HOME=$home" >> "$GITHUB_ENV"
+          find "$home" -type f | tee out/files.txt
+      - name: Sign in, restart and check
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          "$RUNNER_TEMP/python/bin/python3" -I librewolf-cookies/test.py \
+            "$VARIANT" "$RUNNER_TEMP/librewolf/bin/librewolf" \
+            "$RUNNER_TEMP/geckodriver/bin/geckodriver" \
+            "$HOME/.config/librewolf/librewolf/test.profile" out \
+            2>&1 | tee out/test.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.variant }}
+          path: out

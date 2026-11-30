@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Default permissions for LibreWolf, one per line, separated by tabs:
+# match type, permission type, value (1 allows), and origin or host
+origin	cookie	1	http://localhost:3773
