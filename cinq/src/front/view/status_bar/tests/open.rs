@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hint of the key that opens a show, which names the first step
-//! while no show is open
-
 use super::{cancel::COLUMNS, has_hint, hints_fitted, holding, memo, opened, opened_with, taken};
 use crate::{
     back::fresh,

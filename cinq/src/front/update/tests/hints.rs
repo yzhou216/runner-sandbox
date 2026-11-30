@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys typed in hint mode: the letters that choose a place,
-//! those that take a letter back or leave the mode, and the keys and clicks
-//! that act as everywhere
-
 mod choosing;
 mod leaving;
 mod toggling;
@@ -46,7 +42,6 @@ fn many_labelled() -> App {
     app.hinted(places.collect())
 }
 
-/// Returns the letters of the labels that the layer shows
 fn shown(app: &App) -> Vec<&str> {
     app.hints
         .as_ref()
