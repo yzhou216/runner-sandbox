@@ -1,4 +1,4 @@
-From bd1eda83a0d9488075c88d6f8ff778f2cf0f7586 Mon Sep 17 00:00:00 2001
+From 94c4f3443710125db3d1f396cb49f513e1ce2965 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:48:56 -0800
 Subject: [PATCH 2/8] nixos: drop the per-network keys from the main.conf of
@@ -21,8 +21,13 @@ Drop both keys, and with them the settings of bcachefs-iso, which held
 nothing else.  General.AddressRandomization stays in the tty
 directory.
 
-/etc/iwd/main.conf of galago, router, and bcachefs-iso changes, and
-with it their toplevel.
+The main.conf of galago and router now holds only
+General.AddressRandomization, and that of bcachefs-iso only the
+DriverQuirks.DefaultInterface that NixOS adds for NetworkManager.  The
+file and the restart trigger of iwd.service change, and with them the
+toplevel of all three, the vmWithDisko of galago and router, and
+packages.x86_64-linux.bcachefs-iso.  Their system paths and the
+diskoScript of galago and router stay the same.
 ---
  machines/bcachefs-iso/default.nix | 8 +-------
  modules/nixos/tty/network.nix     | 6 +-----

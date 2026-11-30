@@ -3,14 +3,14 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 Changes to github.com/yzhou216/flake under test, as a diff against
 e2503c4, under the terms of that repository:
 
-  4bd6225 bcachefs-iso: patch the bcachefs module for linux 7.4 as well
-  bd1eda8 nixos: drop the per-network keys from the main.conf of iwd
-  0d12069 graphic: move the emacs overlays out of tty
-  2b13113 tty: drop programs.neovim, which adds nothing to the neovim package
-  211972b disko: move the snapper configuration next to the subvolumes
-  23c05ad bcachefs-iso: drop the settings that the installer profiles set
-  ad42f6e disko: drop the partition names that default to their attributes
-  af2fb14 workstation: enable tailscale on both platforms from one place
+  b004f19 bcachefs-iso: patch the bcachefs module for linux 7.4 as well
+  94c4f34 nixos: drop the per-network keys from the main.conf of iwd
+  b59f67b graphic: move the emacs overlays out of tty
+  806df4b tty: drop programs.neovim, which adds nothing to the neovim package
+  0e675f8 disko: move the snapper configuration next to the subvolumes
+  d94b264 bcachefs-iso: drop the settings that the installer profiles set
+  c1d6bc4 disko: drop the partition names that default to their attributes
+  8ebaf35 workstation: enable tailscale on both platforms from one place
 
 diff --git a/machines/bcachefs-iso/default.nix b/machines/bcachefs-iso/default.nix
 index c5b85e2..2915e1a 100644
@@ -86,10 +86,10 @@ rename from modules/nixos/tty/bcachefs-linux-7.4.patch
 rename to modules/nixos/bcachefs/bcachefs-linux-7.4.patch
 diff --git a/modules/nixos/bcachefs/default.nix b/modules/nixos/bcachefs/default.nix
 new file mode 100644
-index 0000000..bb56898
+index 0000000..b128c4b
 --- /dev/null
 +++ b/modules/nixos/bcachefs/default.nix
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,25 @@
 +{ config, ... }:
 +let
 +  cfg = config.boot.bcachefs;
@@ -110,7 +110,9 @@ index 0000000..bb56898
 +    (config.boot.kernelPackages.callPackage cfg.package.kernelModule { }).overrideAttrs
 +      (prevAttrs: {
 +        patches = (prevAttrs.patches or [ ]) ++ [ ./bcachefs-linux-7.4.patch ];
-+        meta = prevAttrs.meta // { broken = false; };
++        meta = prevAttrs.meta // {
++          broken = false;
++        };
 +      });
 +}
 diff --git a/modules/nixos/disko/bcachefs.nix b/modules/nixos/disko/bcachefs.nix

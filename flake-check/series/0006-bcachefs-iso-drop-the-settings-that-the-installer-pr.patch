@@ -1,4 +1,4 @@
-From 23c05adf9dab05716bd80a06dc47c87689f259c3 Mon Sep 17 00:00:00 2001
+From d94b2648d4227c6f0644e31140eb8d330b5980b0 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:50:37 -0800
 Subject: [PATCH 6/8] bcachefs-iso: drop the settings that the installer
@@ -17,7 +17,11 @@ environment.systemPackages includes.
 Drop all four, and label the wifi backend with the iwd that it
 enables.
 
-Only bcachefs-iso changes.
+Only bcachefs-iso changes.  openssh, git, and iwd stay enabled, and its
+system path lists bcachefs-tools once instead of twice, the same store
+path both times, so it changes derivation but not content.  Its etc,
+system units, and toplevel change with the system path, and so does
+packages.x86_64-linux.bcachefs-iso.
 ---
  machines/bcachefs-iso/default.nix | 9 ++-------
  1 file changed, 2 insertions(+), 7 deletions(-)

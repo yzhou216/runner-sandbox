@@ -1,4 +1,4 @@
-From 2b13113f9bf05ae5ce34cd751f72a668c75fbc95 Mon Sep 17 00:00:00 2001
+From 806df4b2319a66d1f64d9aaad9603f10d9a9e1e6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:49:52 -0800
 Subject: [PATCH 4/8] tty: drop programs.neovim, which adds nothing to the
@@ -9,17 +9,24 @@ the editors.nix of the workstation directory already installs the
 neovim package on both platforms.  At the nixpkgs of flake.lock, the
 module with its defaults installs wrapNeovim of neovim-unwrapped
 without aliases, providers, configuration, or runtime files, which is
-how nixpkgs builds the neovim package itself, and sets no EDITOR.  Its
+the same store path as the neovim package, and sets no EDITOR.  Its
 only other effect is /share/nvim in environment.pathsToLink, which
-links share/nvim of the installed packages into the system path; on
-galago and router that is the runtime directory of neovim alone,
-which neovim finds in its own store path anyway.
+links share/nvim of the installed packages into the system path.  On
+router, and on the system that galago runs, that is only the runtime
+directory of neovim, which neovim finds in its own store path anyway.
 
 Drop the option, and with it the editors.nix of the tty directory,
 which held nothing else.  The workstation directory keeps the package,
 which the Macs need as well.
 
-The system path of galago and router changes, with their toplevel.
+The system path of galago and router lists neovim once instead of
+twice, and no longer links /share/nvim.  Built for router, it loses
+share/nvim/runtime and keeps every other file and link, bin/nvim
+included.  dbus-1, the restart triggers of dbus-broker and polkit, the
+user environment, and the user units change with the system path, and
+so do the toplevel and vmWithDisko of galago and router.  Their
+diskoScript stays the same, and so does bcachefs-iso, which enables
+programs.neovim itself.
 ---
  modules/nixos/tty/default.nix | 1 -
  modules/nixos/tty/editors.nix | 3 ---

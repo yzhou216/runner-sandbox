@@ -1,4 +1,4 @@
-From 0d120690580a09f4697fce63c5323f8f79e791df Mon Sep 17 00:00:00 2001
+From b59f67b13ebfa2e8e13ac30d37cdd4530717c914 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:49:11 -0800
 Subject: [PATCH 3/8] graphic: move the emacs overlays out of tty
@@ -16,9 +16,10 @@ Move both overlays next to the Emacs that they provide, with the patch
 under the same name, on which its store path depends, and name them in
 its comment.
 
-galago keeps the same overlays in the same order, and its system stays
-the same.  router stays the same as well, and no longer fetches
-emacs-overlay or Emacs master.
+galago keeps the same overlays in the same order, and router keeps the
+Emacs of nixpkgs, so every derivation of both stays the same, toplevel,
+system path, diskoScript, and vmWithDisko included.  router no longer
+fetches emacs-overlay or Emacs master.
 ---
  modules/nixos/graphic/editors.nix             | 24 ++++++++++++++++++-
  .../emacs-refill-newline.patch                |  0

@@ -1,4 +1,4 @@
-From af2fb14d561162265a5d4bc82d4ea97e58459d16 Mon Sep 17 00:00:00 2001
+From 8ebaf35ebc21c6503e9ee95a8183b208c556424f Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:51:12 -0800
 Subject: [PATCH 8/8] workstation: enable tailscale on both platforms from one
@@ -14,7 +14,7 @@ share.
 Move the network.nix of the darwin directory there, and drop the
 enable from the tty directory, which keeps the options of NixOS.  The
 option takes the same value on every machine, so every derivation
-stays the same.
+stays the same, iris and lexi included.
 ---
  modules/darwin/default.nix                  | 1 -
  modules/nixos/tty/network.nix               | 2 +-
