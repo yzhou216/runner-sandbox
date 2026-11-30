@@ -217,7 +217,7 @@ fn zz_diagnose() {
             let counting = columns.iter().all(|&(column, _)| column != Column::Target);
             let h = heights(&app, &layout, &columns, room, counting);
             eprintln!(
-                "DIAG room {room} groups {groups} columns {columns:?} heights {:?} total {:?}",
+                "DIAG room {} groups {} columns {:?} heights {:?} total {:?}", room, groups, columns,
                 h.as_ref().map(|h| h.count()),
                 h.as_ref().map(|h| h.total())
             );
