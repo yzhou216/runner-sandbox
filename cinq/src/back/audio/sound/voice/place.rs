@@ -86,7 +86,10 @@ fn stopped(targets: &mut [Target<'_>], plays: Vec<Play>) {
         });
 }
 
-/// Opens `file` on `target` as far into `clip` as `played` seconds
+/// Opens `file` on `target` as far into `clip` as `played` seconds.  This
+/// reads the file on the interface thread, as the second and later devices of
+/// a cue do in `Voice::start`, and as `Voice::joined` and restarts do, so a
+/// slow or hung drive can still freeze the window there.
 pub(super) fn opened(
     target: &mut Target<'_>,
     file: &Path,
