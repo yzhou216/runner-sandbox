@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of opening shows, which brings back the changes kept for them,
-//! and of reading them from their files
-
 use super::*;
 use crate::front::Message;
 
@@ -106,11 +103,12 @@ fn show_read_back_holds_what_was_written_along_with_its_kept_changes() {
     let file = directory.path().join("storm.cinq.toml");
     let unsaved_directory = directory.path().join("unsaved");
     write(&file, SHOW, true).expect("the show can be written");
-    write(&kept_file(&unsaved_directory, Some(&file)), "kept", false).expect("changes can be kept");
+    let kept = SHOW.replace("Note", "Kept");
+    write(&kept_file(&unsaved_directory, Some(&file)), &kept, false).expect("changes can be kept");
     let keeper = Keeper::new(Some(unsaved_directory));
     let read = Read::new(Some(file), keeper.reader().as_ref());
     assert_eq!(read.text, Ok(Some(SHOW.to_owned())));
-    assert_eq!(read.kept, Ok(Some("kept".to_owned())));
+    assert_eq!(read.kept, Ok(Some(kept)));
 }
 
 #[test]
@@ -235,4 +233,21 @@ fn opening_a_show_leaves_hint_mode_since_its_labels_stand_for_the_old_show() {
     assert!(hinting.hints.is_some());
     let opened = hinting.opened(found(Some(CALM), Some(SHOW), None));
     assert!(opened.hints.is_none());
+}
+
+#[test]
+fn opening_a_show_loads_its_files_though_the_loading_of_the_one_that_went_never_ends() {
+    let audio = SHOW.replace("memo", "audio") + "file = \"rain.ogg\"\n";
+    let stuck = App {
+        loading: true,
+        rechecking: true,
+        ..storm()
+    };
+    let (opened, task) = stuck.opened(found(Some(CALM), Some(&audio), None)).load();
+    assert_eq!(task.units(), 2);
+    assert!(opened.loading);
+    assert!(!opened.rechecking);
+    // What the show that went found is for no show on screen
+    let gone = opened.show.id().wrapping_sub(1);
+    assert!(opened.loaded(gone, None).loading);
 }

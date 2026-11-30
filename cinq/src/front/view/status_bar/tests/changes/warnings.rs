@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the warnings that a change to the outputs raises
-
 use super::*;
 use crate::front::Problems;
 

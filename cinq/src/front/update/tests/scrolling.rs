@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of where the cue list scrolls to show the selected row
-
 use crate::front::update::rows::scroll::{Span, scrolling_to};
 
 #[test]

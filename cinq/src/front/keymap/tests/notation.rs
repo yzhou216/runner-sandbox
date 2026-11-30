@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how keys are written, and of how iced reports them
-
 use iced::keyboard::{self, Key, Modifiers, key::Named};
 
 use super::*;
