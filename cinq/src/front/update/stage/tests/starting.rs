@@ -82,7 +82,6 @@ fn paused(closed: bool) -> App {
     if closed { closing(paused) } else { paused }
 }
 
-/// Returns the state once OSC starts the video cue
 fn osc_started(app: App) -> App {
     let from = IpAddr::V4(Ipv4Addr::LOCALHOST);
     app.handled(Message::Remote(from, Remote::Start("3".to_owned())))

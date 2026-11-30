@@ -6,6 +6,7 @@
 {
   perSystem =
     {
+      config,
       lib,
       pkgs,
       system,
@@ -16,21 +17,16 @@
       ...
     }:
     let
-      # cinq for the system of `nixpkgs`, so that the Nixpkgs of another
-      # system cross-builds the same package
-      callCinq =
-        nixpkgs:
-        nixpkgs.callPackage ./cinq.nix {
-          inherit
-            crate
-            sourceDateEpoch
-            installBundle
-            signBundle
-            ;
-        };
       # Bound here rather than read back from the packages, whose names
       # depend on whether the demo and the tutorial built from them evaluate
-      cinq = callCinq pkgs;
+      cinq = pkgs.callPackage ./cinq.nix {
+        inherit
+          crate
+          sourceDateEpoch
+          installBundle
+          signBundle
+          ;
+      };
       demo = pkgs.callPackage ./demo.nix { inherit crate; };
       doc = pkgs.callPackage ./doc.nix {
         inherit
@@ -43,12 +39,11 @@
       evaluates = drv: (builtins.tryEval drv.drvPath).success;
     in
     {
-      _module.args = { inherit callCinq; };
       packages = {
-        default = cinq;
+        default = config.packages.cinq;
         # Named after the system that it runs on, as the builds for other
         # systems are, so that each system's name gives cinq for it
-        ${system} = cinq;
+        ${system} = config.packages.cinq;
 
         inherit cinq;
       }
