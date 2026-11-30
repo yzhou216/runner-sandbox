@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the channels that a sound plays on
-
 use super::{Bench, SOUND, gains, steady};
 
 #[test]
@@ -31,5 +29,5 @@ fn sounds_on_one_channel_add_up_and_a_mono_channel_takes_both_halves() {
         .play(2, gains(2, &[(0, [1.0, 0.0]), (1, [0.5, 0.5])]));
     let channels = bench.render();
     assert!(steady(&channels[0], 2.0 * SOUND.left));
-    assert!(steady(&channels[1], f32::midpoint(SOUND.left, SOUND.right)));
+    assert!(steady(&channels[1], (SOUND.left + SOUND.right) / 2.0));
 }

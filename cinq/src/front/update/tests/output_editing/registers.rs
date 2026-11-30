@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the register of outputs, which the keys that copy and paste fill
-
 use super::{ALL, locked, names, on, on_clipboard, typed};
 use crate::{
     back::{CueId, Edit, OutputId, Place, Sends},

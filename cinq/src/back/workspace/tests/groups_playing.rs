@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of GO on a group and of the run that it makes
-
 mod advancing;
 mod lasting;
 mod panicking;

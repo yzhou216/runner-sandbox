@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of messages going out over loopback
-
 mod failures;
 mod tcp;
 mod udp;
@@ -19,7 +17,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use super::{Network, address::unfound, connection, deliver, ipv4_address, udp_socket};
+use super::{Network, connection, deliver, ipv4_address, udp_socket};
 use crate::back::osc::{Destination, Outgoing, framed};
 
 /// Longest that a test waits, which only a broken test reaches

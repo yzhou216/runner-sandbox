@@ -2,22 +2,17 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the sound of a cue that loops part of its clip, and of a devamp
-//! cue letting it go on, through kira itself: its streaming decoder runs
-//! ahead of the sound, which is what the voice of a run has to allow for.
-//! The sounds play in the mock backend of kira at 48000 frames a second,
-//! which plays one tick of sound each time a test lets it.
 mod devamped;
 mod looping;
 
-use std::{thread, time::Duration};
+use std::{fs, thread, time::Duration};
 
 use kira::{AudioManager, backend::mock::MockBackend, sound::streaming::StreamingSoundData};
 use tempfile::TempDir;
 
-use super::{mock_manager, saved, silence_at, voice::audio};
+use super::{mock_manager, silence_at, voice::audio};
 use crate::back::{
-    Active, Command, Cue, CueId, Workspace,
+    Command, Cue, CueId, Workspace,
     audio::sound::voice::{Voice, clipped},
     workspace::tests::{GO, devamp_cue, fresh, loaded, sound},
 };
@@ -43,7 +38,12 @@ pub(super) fn vamp(
     (from, to): (f32, f32),
     pre_wait: f32,
 ) -> (TempDir, Workspace) {
-    let (directory, _) = saved("silence.wav", &silence_at(seconds, rate));
+    let directory = TempDir::new().expect("a temporary directory can be made");
+    fs::write(
+        directory.path().join("silence.wav"),
+        silence_at(seconds, rate),
+    )
+    .expect("the file can be written");
     let cue = Cue {
         pre_wait: pre_wait.into(),
         looping: true,
@@ -125,7 +125,7 @@ impl Rig {
         let workspace = heard.clone().into_iter().fold(ticked, Workspace::apply);
         let seen = Seen {
             position: voice.position().expect("the voice has a sound"),
-            played: workspace.active_of(CueId(1)).map(Active::played),
+            played: workspace.active_of(CueId(1)).map(|active| active.played()),
             heard: heard.is_some(),
             cut,
         };
@@ -153,7 +153,6 @@ impl Rig {
     }
 }
 
-/// Returns an action that fires GO before step `step` only
 fn go_at(step: usize) -> impl Fn(usize, Workspace) -> Workspace {
     move |index, workspace| {
         if index == step {

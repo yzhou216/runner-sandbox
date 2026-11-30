@@ -47,9 +47,6 @@ use std::{
 use clap::Parser;
 
 fn main() -> ExitCode {
-    // Standard error is written by a thread, which must finish before the
-    // program ends, whether main returns or panics
-    let _drain = held::Drain;
     let cli = cli::Cli::parse();
     if cli.audio_devices {
         return audio_devices();
@@ -57,31 +54,22 @@ fn main() -> ExitCode {
     match front::run(cli.config_dir, cli.show) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            // What failed in words of cinq's own, since iced's message names
-            // "the application", and the reason that iced leaves out of it
-            let (failure, reason) = match error {
-                iced::Error::ExecutorCreationFailed(reason) => {
-                    ("cannot start the executor", reason.to_string())
-                }
-                iced::Error::WindowCreationFailed(reason) => {
-                    ("cannot create the window", reason.to_string())
-                }
-                iced::Error::GraphicsCreationFailed(reason) => {
-                    ("cannot create the graphics context", reason.to_string())
-                }
+            // Reason for the failure, which iced leaves out of its own message
+            let reason = match &error {
+                iced::Error::ExecutorCreationFailed(reason) => reason.to_string(),
+                iced::Error::WindowCreationFailed(reason) => reason.to_string(),
+                iced::Error::GraphicsCreationFailed(reason) => reason.to_string(),
             };
-            failed(&format!("{failure}: {reason}"))
+            failed(&format!("{error}: {reason}"))
         }
     }
 }
 
-/// Queues `message` for standard error, which [`main`] drains as it ends,
-/// and returns the status of a failure.  A write that fails, as to a closed
-/// pipe or a full disk, leaves the status as it is, where `eprintln!` would
-/// panic and end with another, and one that never returns delays the end by
-/// no more than the patience of [`held::drain`].
+/// Writes `message` on standard error and returns the status of a failure.
+/// A write that fails, as to a closed pipe or a full disk, leaves the status
+/// as it is, where `eprintln!` would panic and end with another.
 fn failed(message: &str) -> ExitCode {
-    held::write(format!("cinq: {message}\n").as_bytes());
+    let _ = writeln!(io::stderr(), "cinq: {message}");
     ExitCode::FAILURE
 }
 

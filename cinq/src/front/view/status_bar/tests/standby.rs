@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hint of the key that moves standby to the selected cue
-
 use super::{YIELDING, covered, fitted, has_hint, hinted, memo, opened};
 use crate::{
     back::{Command, CueId, fresh},

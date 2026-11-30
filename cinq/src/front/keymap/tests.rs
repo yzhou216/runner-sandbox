@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the key bindings, with the helpers that read the keys they type
-
 mod cancel;
 mod dropping;
 mod file;
