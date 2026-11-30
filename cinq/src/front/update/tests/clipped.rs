@@ -36,7 +36,7 @@ fn what_a_cut_told_stays_through_moves_and_list_switches_for_a_paste_into_the_ot
     let cut = typing(show(Some(CueId(4))), "d d");
     let moved = typing(cut, "j k l");
     assert_eq!(on_clipboard(&moved), Some(("Cut cue 4", true)));
-    assert_eq!(moved.list, 1);
+    assert_eq!(moved.navigation.list(), 1);
     // Key that does anything else takes it away
     assert_eq!(on_clipboard(&typing(moved, "u")), None);
     let pasted = typing(show(Some(CueId(4))), "y y l p");
@@ -73,7 +73,6 @@ fn a_cut_is_told_as_a_cut_by_the_change_it_records_and_a_delete_as_a_delete() {
     assert_eq!(told(&done(Message::Delete(2))), "deleted 2 cues");
     let operated = done(Message::Across(Action::Cut, Action::Next, None));
     assert_eq!(told(&operated), "cut 2 cues");
-    // Undoing tells the same words
     let undone = done(Message::Cut(1)).handled(Message::Undo(1)).0;
     assert_eq!(told(&undone), "cut cue 4");
 }
