@@ -4,12 +4,11 @@
 
 //! Tests of the keys that act in a checkbox or a button that Tab reached
 
-use iced::{
-    keyboard::{self, Location, Modifiers, key::Physical},
-    mouse,
-};
+mod operating;
 
-use super::*;
+use iced::{keyboard::Modifiers, mouse};
+
+use super::{super::probe::key_press, *};
 use crate::{
     back::{CueId, Edit},
     front::keymap::{Action, Press, desk},
@@ -20,15 +19,7 @@ fn enter() -> Key {
 }
 
 fn key_event(key: Key, repeat: bool) -> Event {
-    Event::Keyboard(keyboard::Event::KeyPressed {
-        key: key.clone(),
-        modified_key: key,
-        physical_key: Physical::Unidentified(keyboard::key::NativeCode::Unidentified),
-        location: Location::Standard,
-        modifiers: Modifiers::empty(),
-        text: None,
-        repeat,
-    })
+    key_press(key, Modifiers::empty(), None, repeat)
 }
 
 fn act() -> Message {
