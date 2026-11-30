@@ -392,11 +392,11 @@ in
     nodes = {
       router = {
         imports = [ (makimaFrom router) ];
-        systemd.user.extraConfig = router.systemd.user.extraConfig;
+        systemd.user.settings.Manager = router.systemd.user.settings.Manager;
       };
       galago = {
         imports = [ (makimaFrom galago) ];
-        systemd.user.extraConfig = galago.systemd.user.extraConfig;
+        systemd.user.settings.Manager = galago.systemd.user.settings.Manager;
       };
     };
 
@@ -609,8 +609,8 @@ in
         };
 
       nodes = {
-        plain.systemd.user.extraConfig = galago.systemd.user.extraConfig;
-        ttydefault.systemd.user.extraConfig = router.systemd.user.extraConfig;
+        plain.systemd.user.settings.Manager = galago.systemd.user.settings.Manager;
+        ttydefault.systemd.user.settings.Manager = router.systemd.user.settings.Manager;
       };
 
       skipTypeCheck = true;

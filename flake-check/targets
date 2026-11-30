@@ -32,6 +32,3 @@ nixosConfigurations.galago.config.services.makima.package
 nixosConfigurations.router.config.systemd.units."makima.service".unit
 nixosConfigurations.router.config.services.makima.package
 nixosConfigurations.router.config.systemd.units."keyd.service".unit
-# Configuration of the user managers
-nixosConfigurations.galago.config.environment.etc."systemd/user.conf".source
-nixosConfigurations.router.config.environment.etc."systemd/user.conf".source

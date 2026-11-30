@@ -3,10 +3,10 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 Changes to github.com/yzhou216/flake under test, as a diff against
 fcebaf3, under the terms of that repository:
 
-  3117c05 tty: replace keyd with makima on router as well
+  51cb04b tty: replace keyd with makima on router as well
 
 diff --git a/machines/router/default.nix b/machines/router/default.nix
-index 9105afa..f3fbc93 100644
+index 9105afa..c359b70 100644
 --- a/machines/router/default.nix
 +++ b/machines/router/default.nix
 @@ -9,20 +9,11 @@
@@ -30,7 +30,7 @@ index 9105afa..f3fbc93 100644
 -      };
 -    };
 -  };
-+  systemd.user.extraConfig = "DefaultEnvironment=XDG_SESSION_TYPE=tty";
++  systemd.user.settings.Manager.DefaultEnvironment = "XDG_SESSION_TYPE=tty";
  
    # Release of the first install, for the defaults of stateful data
    system.stateVersion = "23.11";
