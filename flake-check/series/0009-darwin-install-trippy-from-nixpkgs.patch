@@ -1,4 +1,4 @@
-From 12687e63d9beda3d9a7b2f7059bf4c52602774cb Mon Sep 17 00:00:00 2001
+From e93b6c78f404e5e56af0db639ef1a898ed0c895d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:49:45 -0800
 Subject: [PATCH 9/9] darwin: install trippy from nixpkgs
@@ -14,12 +14,15 @@ of darwin, and drop the TODO.
 trip, the program of trippy, traces through raw sockets.  On NixOS,
 programs.trippy grants it CAP_NET_RAW through a security wrapper, but
 macOS has no capabilities, and nixpkgs installs the program without
-setuid.  The privileges guide of trippy has it run as root on macOS, or
-with --unprivileged, which macOS alone supports, through the ICMP
-sockets that it opens to every user, without the paris and dublin ECMP
-strategies.  A comment next to the package says so.
+setuid.  The privileges guide of trippy therefore has it run as root on
+macOS, or with --unprivileged, which macOS alone supports, through the
+ICMP datagram sockets that macOS lets every user open, without the
+paris and dublin ECMP strategies.  A comment next to the package says
+so.
 
-iris and lexi gain trippy.  Every NixOS machine stays the same.
+The system-path and system-applications of iris and lexi gain
+trippy-0.13.0, which a build of iris fetched from cache.nixos.org.
+galago, router, bcachefs-iso, and openwrt stay the same.
 ---
  modules/darwin/homebrew.nix | 4 ----
  modules/darwin/tools.nix    | 7 ++++++-

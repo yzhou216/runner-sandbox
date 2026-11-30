@@ -1,4 +1,4 @@
-From e8d1f19817786aba09866989fc160634048c938f Mon Sep 17 00:00:00 2001
+From ff78a1f2dbe3da8ae70c1924466dbce598982346 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:49:29 -0800
 Subject: [PATCH 8/9] homebrew: take the bin directory on the system path from
@@ -12,7 +12,7 @@ alone.  Take the directory from homebrew.prefix as well, so that both
 follow the prefix.
 
 The prefix is /opt/homebrew on both Macs, so every machine stays the
-same.
+same, and the PATH of iris still starts with /opt/homebrew/bin.
 ---
  modules/darwin/homebrew.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

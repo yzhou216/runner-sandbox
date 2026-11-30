@@ -1,4 +1,4 @@
-From 6f3c240bc940a283457ea763000610b9f8791071 Mon Sep 17 00:00:00 2001
+From ecc764159163bc40f0d3d3aa41a7d89217767a3c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:48:00 -0800
 Subject: [PATCH 1/9] nix: trust the admin group on darwin
@@ -14,8 +14,10 @@ flake adds for their own nix commands.
 Trust @admin on darwin and keep @wheel on NixOS, through a test of
 stdenv.hostPlatform, as the shell.nix of the workstation does.
 
-The nix.conf of iris and lexi changes, and with it their system.
-galago, router, and bcachefs-iso stay the same.
+Only the nix.conf of iris and lexi changes, and with it their etc and
+system: its trusted-users go from root root @wheel to root root @admin,
+since nix-darwin lists root as well.  galago, router, bcachefs-iso, and
+openwrt stay the same.
 ---
  modules/nix.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)

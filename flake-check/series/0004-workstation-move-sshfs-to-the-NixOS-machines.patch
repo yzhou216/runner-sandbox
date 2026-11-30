@@ -1,4 +1,4 @@
-From 609e5b5068bb99e10c950398b3bbaca1130da79c Mon Sep 17 00:00:00 2001
+From f101132ac8303a5f4a7172c3bdcb2ba0198b053b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:48:41 -0800
 Subject: [PATCH 4/9] workstation: move sshfs to the NixOS machines
@@ -12,7 +12,11 @@ install no macFUSE cask, so sshfs could mount nothing there.
 Move it from the tools.nix of the workstation to that of the tty
 directory, under a network heading.
 
-iris and lexi lose sshfs.  galago and router keep it, in another order.
+The system-path and system-applications of iris and lexi lose
+sshfs-fuse-3.7.7.  galago and router keep it, and only its place in
+their system-path changes, and with it the toplevel and vmWithDisko of
+both, while their diskoScript stays the same.  bcachefs-iso and openwrt
+stay the same.
 ---
  modules/nixos/tty/tools.nix   | 3 +++
  modules/workstation/tools.nix | 1 -

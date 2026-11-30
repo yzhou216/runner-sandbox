@@ -1,4 +1,4 @@
-From cf1f5cbf66be7230b6d151d6c4c95c4102cba589 Mon Sep 17 00:00:00 2001
+From 685c060f7bba33f0ccc8e7932a687cdbd19b246b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:48:29 -0800
 Subject: [PATCH 3/9] typesetting: install lilypond and pandoc on the Macs as
@@ -17,8 +17,12 @@ engine, and drop the comment from the tools.nix of darwin.  The
 typesetting.nix of the tty directory is then empty, so remove it and
 its import.
 
-iris and lexi gain lilypond and pandoc.  galago and router install the
-same packages as before, in another order.
+The system-path and system-applications of iris and lexi gain
+lilypond-2.27.5 and pandoc-cli-3.11, and a build of iris fetched both
+from cache.nixos.org.  galago and router install the same packages as
+before.  Only their order in system-path changes, and with it the
+toplevel and vmWithDisko of both, while their diskoScript stays the
+same.  bcachefs-iso and openwrt stay the same.
 ---
  modules/darwin/tools.nix            | 7 +------
  modules/nixos/tty/default.nix       | 1 -

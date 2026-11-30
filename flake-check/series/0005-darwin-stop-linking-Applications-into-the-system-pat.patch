@@ -1,4 +1,4 @@
-From 85310fdd3547aaa7c119e1d5dc078f2f4d0357d5 Mon Sep 17 00:00:00 2001
+From 5d24a27a0e270245c3634a669a28188c19fa7b93 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 12:48:55 -0800
 Subject: [PATCH 5/9] darwin: stop linking /Applications into the system path
@@ -9,17 +9,17 @@ appeared in /run/current-system/sw/Applications.  Nothing reads them
 there.  nix-darwin builds system.build.applications from
 environment.systemPackages with a pathsToLink of its own, links it to
 /run/current-system/Applications, and copies its apps to
-"/Applications/Nix Apps" on activation, where mac-app-util makes its
-trampolines from them.  No module of nix-darwin, nix-homebrew, or
-mac-app-util, and no file of the flake or of the dotfiles, names
-/run/current-system/sw/Applications.
+"/Applications/Nix Apps" on activation.  No module of nix-darwin,
+nix-homebrew, or mac-app-util, and no file of the flake or of the
+dotfiles, names /run/current-system/sw/Applications.
 
 Drop the setting, and with it the environment attribute set that held
 only it and the packages.
 
-The system path of iris and lexi no longer has an Applications
-directory.  Their system-applications stays the same, and so does every
-NixOS machine.
+Only the pathsToLink of the system-path of iris and lexi changes, which
+loses /Applications, and with it their etc and system.  Their
+system-applications stays the same, and so do galago, router,
+bcachefs-iso, and openwrt.
 ---
  modules/darwin/graphic.nix | 30 +++++++++++++-----------------
  1 file changed, 13 insertions(+), 17 deletions(-)
