@@ -5,6 +5,8 @@
 //! Warnings of the sidebar: a header that counts them and the first few,
 //! each of which selects what it is about when pressed
 
+use std::fmt::Display;
+
 use iced::{
     Element, Fill, Theme,
     widget::{column, text, text::Wrapping},
@@ -17,7 +19,7 @@ use super::super::{
     format, warnings,
 };
 use crate::{
-    back::one_line,
+    back::{Cue, one_line},
     front::{App, Message},
 };
 
@@ -70,10 +72,7 @@ pub(super) fn list(app: &App) -> Option<Element<'_, Message>> {
 pub(super) fn lines(app: &App) -> impl Iterator<Item = Line> + '_ {
     outputs_failing(app)
         .chain(network(app))
-        .chain(stage(app))
-        .chain(files(app))
-        .chain(ignored(app))
-        .chain(settings(app))
+        .chain(warned(app))
         .chain(cues(app))
 }
 
@@ -106,77 +105,62 @@ fn outputs_failing(app: &App) -> impl Iterator<Item = Line> + '_ {
 }
 
 fn network(app: &App) -> impl Iterator<Item = Line> + '_ {
-    app.problems
-        .network
+    let problems = &app.problems;
+    let cues = problems.network.iter().filter_map(|(id, problem)| {
+        let cue = app.workspace.cue(*id)?;
+        Some(about(cue, problem))
+    });
+    let dangers = problems
+        .light
         .iter()
-        .filter_map(|(id, problem)| {
-            app.workspace
-                .cue(*id)
-                .map(|cue| Line::Press(format!("{cue}: {problem}"), Message::Select(cue.id)))
-        })
+        .map(|problem| format!("Light output: {problem}"))
+        .chain(problems.osc.iter().cloned())
         .chain(
-            app.problems
-                .light
+            problems
+                .crashed
                 .iter()
-                .map(|problem| Line::Plain(format!("Light output: {problem}"), text::danger)),
+                .map(|worker| format!("{}: internal error", capitalized(worker))),
         )
-        .chain(
-            app.problems
-                .osc
-                .iter()
-                .map(|problem| Line::Plain(problem.to_owned(), text::danger)),
-        )
-        .chain(app.problems.crashed.iter().map(|worker| {
-            Line::Plain(
-                format!("{}: internal error", capitalized(worker)),
-                text::danger,
-            )
-        }))
+        .map(|told| Line::Plain(told, text::danger));
+    cues.chain(dangers)
 }
 
-fn stage(app: &App) -> impl Iterator<Item = Line> + '_ {
-    app.stage
+fn warned(app: &App) -> impl Iterator<Item = Line> + '_ {
+    let problems = &app.problems;
+    let stage = app
+        .stage
         .missing(&app.workspace)
-        .then(|| Line::Plain("Stage window closed".to_owned(), text::warning))
+        .then(|| "Stage window closed".to_owned());
+    stage
         .into_iter()
-}
-
-fn files(app: &App) -> impl Iterator<Item = Line> + '_ {
-    [&app.problems.file, &app.problems.keep, &app.problems.device]
-        .into_iter()
-        .flatten()
-        .map(|problem| Line::Plain(problem.to_owned(), text::warning))
-}
-
-/// Returns the latest ignored OSC command alone, whatever the flood
-fn ignored(app: &App) -> impl Iterator<Item = Line> + '_ {
-    app.problems
-        .osc_ignored
-        .iter()
-        .map(|line| Line::Plain(line.to_owned(), text::warning))
-}
-
-fn settings(app: &App) -> impl Iterator<Item = Line> + '_ {
-    app.config
-        .warnings()
-        .map(|warning| Line::Plain(warning, text::warning))
+        .chain(
+            [&problems.file, &problems.keep, &problems.device]
+                .into_iter()
+                .flatten()
+                .cloned(),
+        )
+        // Latest ignored OSC command alone, whatever the flood
+        .chain(problems.osc_ignored.iter().cloned())
+        .chain(app.config.warnings())
+        .map(|told| Line::Plain(told, text::warning))
 }
 
 fn cues(app: &App) -> impl Iterator<Item = Line> + '_ {
     let workspace = &app.workspace;
     let problems = workspace
         .problems()
-        .map(|(cue, problem)| Line::Press(format!("{cue}: {problem}"), Message::Select(cue.id)));
-    let stranded = workspace.stranded().map(|cue| {
-        Line::Press(
-            format!("{cue}: sends to no output"),
-            Message::Select(cue.id),
-        )
-    });
-    let unlit = workspace
-        .unlit_cues()
-        .map(|(cue, unlit)| Line::Press(format!("{cue}: {unlit}"), Message::Select(cue.id)));
+        .map(|(cue, problem)| about(cue, problem));
+    let stranded = workspace
+        .stranded()
+        .map(|cue| about(cue, "sends to no output"));
+    let unlit = workspace.unlit_cues().map(|(cue, unlit)| about(cue, unlit));
     problems.chain(stranded).chain(unlit)
+}
+
+/// Returns a line that selects `cue` when pressed, and tells what is wrong
+/// with it
+fn about(cue: &Cue, wrong: impl Display) -> Line {
+    Line::Press(format!("{cue}: {wrong}"), Message::Select(cue.id))
 }
 
 /// Returns a warning that `message` answers when it is pressed.  A word that

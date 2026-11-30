@@ -22,7 +22,7 @@ mod tests;
 
 use std::{
     borrow::Cow,
-    env, iter,
+    env,
     path::{Path, PathBuf},
 };
 
@@ -211,9 +211,7 @@ fn with_extension(file: &Path) -> PathBuf {
 /// Returns `name` without its `.toml` endings and the `.cinq` before them, or
 /// `name` whole where that leaves nothing
 fn without_ending(name: &str) -> &str {
-    let untoml = iter::successors(Some(name), |name| name.strip_suffix(".toml"))
-        .last()
-        .unwrap_or(name);
+    let untoml = name.trim_end_matches(".toml");
     let bare = if untoml.len() == name.len() {
         name
     } else {

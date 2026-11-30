@@ -204,13 +204,10 @@ pub(super) fn receive(
 /// Tells what the round changed in the problem, if it did, and returns the
 /// problem that now stands
 fn report(reports: &Reporter, round: &Round, before: Option<String>) -> Option<String> {
-    match round.told(before.as_deref()) {
-        Some(now) => {
-            tell(reports, now.clone());
-            now
-        }
-        None => before,
-    }
+    round
+        .told(before.as_deref())
+        .inspect(|now| tell(reports, now.clone()))
+        .unwrap_or(before)
 }
 
 /// Hands the sidebar what changed in whether light gets out, and standard
