@@ -7,10 +7,7 @@
 use super::*;
 
 fn settled(network: &Network) {
-    let start = Instant::now();
-    while network.shared.pending.load(Ordering::Relaxed) > 0 && start.elapsed() < PATIENCE {
-        thread::sleep(Duration::from_millis(10));
-    }
+    pending_gone(&network.shared);
 }
 
 #[test]
@@ -119,6 +116,7 @@ fn messages_to_a_thread_that_has_gone_are_not_left_counted() {
     let network = Network {
         sender,
         shared: Default::default(),
+        patience: Patience::STANDARD,
     };
     network.send(message(Destination::Udp("127.0.0.1:9".to_owned()), 1));
     assert_eq!(network.shared.pending.load(Ordering::Relaxed), 0);
@@ -132,6 +130,57 @@ fn message_to_a_worker_that_has_gone_is_not_left_counted() {
     let shared = crate::back::network::Shared::default();
     shared.pending.store(1, Ordering::Relaxed);
     let outgoing = message(Destination::Udp("127.0.0.1:9".to_owned()), 1).remove(0);
-    crate::back::network::hand(&queue, (Instant::now(), outgoing), &shared);
+    crate::back::network::dispatch::hand(&queue, (Instant::now(), outgoing), &shared);
     assert_eq!(shared.pending.load(Ordering::Relaxed), 0);
+}
+
+fn panicking_resolver(address: &str) -> std::io::Result<std::net::SocketAddr> {
+    assert!(address != "panic.test:1", "the resolver failed");
+    ipv4_address(address)
+}
+
+/// Waits until nothing is pending, or until the patience has run out, whichever
+/// comes first.  It does not fail the test when the patience runs out.
+fn pending_gone(shared: &crate::back::network::Shared) {
+    waiting::within(PATIENCE, || {
+        (shared.pending.load(Ordering::Relaxed) == 0).then_some(())
+    });
+}
+
+#[test]
+fn message_whose_delivery_panics_fails_alone_and_the_worker_sends_the_next() {
+    let socket = receiving();
+    let shared = std::sync::Arc::new(crate::back::network::Shared::default());
+    let (queue, messages) = std::sync::mpsc::channel();
+    let worker = {
+        let shared = std::sync::Arc::clone(&shared);
+        thread::spawn(move || {
+            crate::back::network::worker::work(
+                "test",
+                &messages,
+                &shared,
+                Patience::STANDARD,
+                panicking_resolver,
+            );
+        })
+    };
+    let outgoing = |destination, byte| (Instant::now(), message(destination, byte).remove(0));
+    shared.pending.store(1, Ordering::Relaxed);
+    queue
+        .send(outgoing(Destination::Udp("panic.test:1".to_owned()), 1))
+        .unwrap();
+    pending_gone(&shared);
+    assert_eq!(
+        crate::lock::lock(&shared.problems)
+            .get("test")
+            .map(String::as_str),
+        Some("internal error: the resolver failed")
+    );
+    shared.pending.store(1, Ordering::Relaxed);
+    queue.send(outgoing(udp_to(&socket), 2)).unwrap();
+    assert_eq!(datagram(&socket), [2; 4]);
+    drop(queue);
+    worker.join().expect("the worker survived the panic");
+    assert_eq!(shared.pending.load(Ordering::Relaxed), 0);
+    assert!(crate::lock::lock(&shared.problems).is_empty());
 }
