@@ -162,5 +162,16 @@ if [ "$variant" = pr ]; then
 	check readonly-restored pass with_r2 rustc -vV
 fi
 
+# RUSTUP_HOME moved elsewhere, as some XDG guides suggest
+moved=$root/home/moved
+moved_gccld=$moved/toolchains/stable-$triple/lib/rustlib/$triple/bin/gcc-ld
+mv "$RUSTUP_HOME" "$moved"
+in_moved() {
+	RUSTUP_HOME=$moved RUSTFLAGS="-Clink-arg=-fuse-ld=lld -Clink-arg=-B$moved_gccld" \
+		with_r2 "$@"
+}
+check moved-rustc info in_moved rustc -vV
+check moved-hello info in_moved hello
+
 column -t "$res/summary.tsv"
 exit "$mismatch"
