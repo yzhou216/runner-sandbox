@@ -88,10 +88,11 @@ return {
 def launch(name):
     options = Options()
     options.binary_location = librewolf
-    for arg in ("-headless", "-remote-allow-system-access",
-                "-profile", profile):
+    for arg in ("-headless", "-profile", profile):
         options.add_argument(arg)
+    # Chrome context, for reading prefs and permissions
     service = Service(executable_path=geckodriver,
+                      service_args=["--allow-system-access"],
                       log_output=os.path.join(out, f"geckodriver-{name}.log"))
     return webdriver.Firefox(options=options, service=service)
 
