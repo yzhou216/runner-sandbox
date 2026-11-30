@@ -41,7 +41,8 @@ echo "after PlayPause again: $(status)"
 
 title() {
   busctl --user get-property "$player" /org/mpris/MediaPlayer2 \
-    org.mpris.MediaPlayer2.Player Metadata | grep -o 'sine=frequency=[0-9]*'
+    org.mpris.MediaPlayer2.Player Metadata |
+    grep -o 'sine=frequency=[0-9]*' | head -n 1
 }
 echo "playing: $(title)"
 "$mpris" Next
