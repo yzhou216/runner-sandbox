@@ -28,7 +28,6 @@ fn playable(selected: Option<CueId>) -> App {
     app.send_all(loads)
 }
 
-/// Host that the commands come from
 const FROM: IpAddr = IpAddr::V4(Ipv4Addr::new(192, 168, 1, 5));
 
 fn remote(app: App, remote: Remote) -> App {

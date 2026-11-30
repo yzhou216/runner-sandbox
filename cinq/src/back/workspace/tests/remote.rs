@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the commands that OSC gives for single cues in show mode, and of
-//! finding a cue by its number
-
 use super::*;
 use crate::back::Change;
 
@@ -61,7 +58,6 @@ fn start_hold_and_go_to_act_in_show_mode() {
     let lists = lists_of(vec![vec![audio(1), audio(2)], vec![audio(3), audio(4)]])
         .apply(Command::ShowMode(true))
         .apply(Command::GoTo(CueId(4)));
-    // Another list keeps its standby
     assert_eq!(
         (standby_of(&lists, 0), standby_of(&lists, 1)),
         (Some(1), Some(4))

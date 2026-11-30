@@ -2,15 +2,12 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the ticks that wait for the windows to draw
-
 use std::time::{Duration, Instant};
 
 use iced::window;
 
 use super::{GRACE, Pace, STALL};
 
-/// Time between two ticks of the paces under test
 const WAIT: Duration = Duration::from_millis(25);
 
 fn pace(windows: Vec<window::Id>, start: Instant) -> Pace {

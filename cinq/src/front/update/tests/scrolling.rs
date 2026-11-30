@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of where the cue list scrolls to show the selected row
-
 use crate::front::update::rows::scroll::{Span, scrolling_to};
 
 #[test]
@@ -18,7 +16,6 @@ fn a_row_far_outside_the_view_scrolls_to_the_middle_and_one_near_it_by_the_least
         };
         scrolling_to(span, 1000.0, 460.0)
     };
-    // In view, clear of the margin, nothing to do
     assert_eq!(scrolling(60.0), None);
     // One row below the view, as GO moves the standby by a row, the least scroll
     assert_eq!(scrolling(73.0), Some(1080.0));
@@ -29,6 +26,5 @@ fn a_row_far_outside_the_view_scrolls_to_the_middle_and_one_near_it_by_the_least
     // Above the view 6 rows scroll by the least, and 7 rows center
     assert_eq!(scrolling(44.0), Some(820.0));
     assert_eq!(scrolling(43.0), Some(640.0));
-    // Row in view but within the margin scrolls by the least too
     assert_eq!(scrolling(52.0), Some(980.0));
 }

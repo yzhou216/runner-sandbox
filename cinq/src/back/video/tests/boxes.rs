@@ -25,7 +25,6 @@ pub(super) fn split(bytes: &[u8]) -> Vec<Part> {
     })
 }
 
-/// Returns `part` with a header of eight bytes
 pub(super) fn narrow((kind, body): &Part) -> Vec<u8> {
     let size = u32::try_from(body.len() + 8).expect("the box is small");
     [&size.to_be_bytes()[..], kind, body].concat()
@@ -62,7 +61,6 @@ pub(super) fn wide((kind, body): &Part) -> Vec<u8> {
     [&1_u32.to_be_bytes()[..], kind, &size.to_be_bytes(), body].concat()
 }
 
-/// Returns where the type of the first box of `kind` starts in `bytes`
 pub(super) fn position_of(bytes: &[u8], kind: &[u8; 4]) -> usize {
     bytes
         .windows(4)

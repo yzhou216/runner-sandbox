@@ -36,7 +36,6 @@ fn parts() -> ([Part; 3], Vec<Vec<u8>>) {
     (parts, written(&bytes).expect("the video plays"))
 }
 
-/// Writes `bytes` as a video and returns the samples that it plays
 fn written(bytes: &[u8]) -> Result<Vec<Vec<u8>>, String> {
     let (_directory, path) = saved(bytes);
     played(&path)

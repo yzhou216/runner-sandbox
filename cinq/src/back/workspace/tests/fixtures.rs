@@ -88,7 +88,6 @@ pub(super) fn add(list: usize, kind: Kind, at: Place) -> Command {
     }
 }
 
-/// Returns the command that adds `count` cues in a row to the first list
 pub(super) fn add_row(kind: Kind, at: Place, count: usize) -> Command {
     Command::Add {
         list: 0,
@@ -145,7 +144,6 @@ pub(super) fn move_standby(id: u32) -> Command {
     move_standby_in(0, id)
 }
 
-/// Returns the identities of the cues of the first list in order
 pub(crate) fn ids(workspace: &Workspace) -> Vec<u32> {
     workspace.lists()[0]
         .cues
@@ -154,7 +152,6 @@ pub(crate) fn ids(workspace: &Workspace) -> Vec<u32> {
         .collect()
 }
 
-/// Returns the identity and target of each cue of the first list
 pub(crate) fn targets(workspace: &Workspace) -> Vec<(u32, Option<u32>)> {
     workspace.lists()[0]
         .cues
@@ -179,7 +176,6 @@ pub(super) fn raw_depths(workspace: &Workspace) -> Vec<u8> {
         .collect()
 }
 
-/// Asserts the identities and the depths of the rows of the first list
 pub(super) fn assert_rows(workspace: &Workspace, rows: &[u32], shown: &[u8]) {
     assert_eq!(
         (ids(workspace), depths(workspace)),
@@ -191,7 +187,6 @@ pub(super) fn standby(workspace: &Workspace) -> Option<u32> {
     workspace.lists()[0].standby.map(|id| id.0)
 }
 
-/// Returns each cue that cannot play, with its identity
 pub(super) fn problems(workspace: &Workspace) -> Vec<(u32, Problem<'_>)> {
     workspace
         .problems()
@@ -219,7 +214,6 @@ pub(super) fn running(workspace: &Workspace) -> Vec<u32> {
         .collect()
 }
 
-/// Returns the standby of the list `list`
 pub(super) fn standby_of(workspace: &Workspace, list: usize) -> Option<u32> {
     workspace.lists()[list].standby.map(|id| id.0)
 }

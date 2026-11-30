@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the key bindings, with the helpers that read the keys they type
-
 mod cancel;
 mod dropping;
 mod file;
@@ -11,6 +9,7 @@ mod manual;
 mod naming;
 mod notation;
 mod operators;
+mod sharing;
 mod typing;
 mod viewing;
 
@@ -41,7 +40,6 @@ fn listed(action: Action) -> String {
     Keymap::default().listed(action)
 }
 
-/// Returns what the last key amounts to on a keymap
 fn typed_on(keymap: &Keymap, text: &str) -> Outcome {
     keys(text)
         .into_iter()
@@ -152,7 +150,6 @@ fn a_key_may_pick_in_a_menu_and_scroll_the_cue_list() {
     ]);
     assert_eq!(menu("Control+e"), Some(Action::CloseMenu));
     assert_eq!(menu("Control+y"), Some(Action::Pick));
-    // Keys of the list are no keys of a menu
     assert_eq!(menu("Control+d"), None);
 }
 

@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which places the walk finds in sight, and of where their labels lie
-
 use iced::{
     Point, Rectangle, Size, Vector,
     advanced::widget::{Operation, operation::Outcome},
@@ -24,7 +22,6 @@ fn rectangle(x: f32, y: f32, width: f32, height: f32) -> Rectangle {
     Rectangle::new(Point::new(x, y), Size::new(width, height))
 }
 
-/// Tells the operation of a place whose act is the switch to list `number`
 fn place(operation: &mut dyn Operation<Vec<Site>>, number: usize, bounds: Rectangle) {
     operation.custom(
         None,
@@ -33,7 +30,6 @@ fn place(operation: &mut dyn Operation<Vec<Site>>, number: usize, bounds: Rectan
     );
 }
 
-/// Walks as `walking` leads, and returns the numbers of the places in sight
 fn seen(walking: impl FnOnce(&mut dyn Operation<Vec<Site>>)) -> Vec<usize> {
     let mut operation = walk();
     walking(&mut operation);
@@ -104,7 +100,6 @@ fn a_place_in_a_scrollable_that_lies_in_another_is_judged_by_both() {
                 &mut Scrolled::default(),
             );
             operation.traverse(&mut |operation| {
-                // Show at 60, 110, and 40 in the window
                 [(80.0, 0), (130.0, 1), (60.0, 2)]
                     .into_iter()
                     .for_each(|(y, number)| {

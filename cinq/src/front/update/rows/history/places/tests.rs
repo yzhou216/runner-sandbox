@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the history of places, which know nothing of the show
-
 use super::*;
 use crate::back::{CueId, OutputId};
 
@@ -15,7 +13,6 @@ fn everywhere(_: Spot) -> bool {
     true
 }
 
-/// Returns the history after a jump that leaves each of `places` in turn
 fn jumped_from(places: impl IntoIterator<Item = Spot>) -> History {
     places.into_iter().fold(History::default(), History::jumped)
 }

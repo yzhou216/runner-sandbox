@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the descriptions of the motions and rows after an operator
-
 use super::*;
 
 #[test]
@@ -37,7 +35,6 @@ fn box_lists_the_motions_after_an_operator_with_what_they_do() {
             ("Control+End", Action::Last, cut),
         ]
     );
-    // Count in the middle changes nothing, and half a motion narrows it
     assert_eq!(next("2 d 3"), after_d);
     assert_eq!(
         next("d g"),

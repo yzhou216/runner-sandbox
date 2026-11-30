@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that move through rows acting on the outputs while they
-//! show, by the code that the cue list uses, and never on the cue list out of
-//! sight
-
 mod in_view;
 mod search;
 mod stepping;
@@ -20,7 +16,6 @@ use crate::{
     front::{App, Message, Setting},
 };
 
-/// Names of the ten outputs of [`outputs`], from House L to Booth
 pub(super) const ALL: [&str; 10] = [
     "House L",
     "House R",
@@ -50,13 +45,11 @@ pub(super) fn outputs() -> App {
     after(named, [Message::Row(1)])
 }
 
-/// Returns the row of the selected output, counted from one
 pub(super) fn at(app: &App) -> usize {
     app.output_row().map_or(0, |row| row + 1)
 }
 
-/// Asserts that the cue list out of sight is where it was
 fn cue_list_kept(app: &App) {
     assert_eq!(place(app), (0, cue(3)));
-    assert!(app.outputs_shown);
+    assert!(app.navigation.outputs_shown());
 }

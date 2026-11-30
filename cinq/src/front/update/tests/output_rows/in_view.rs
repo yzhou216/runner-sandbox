@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of paging, scrolling, and selecting by the rows of the outputs in view
-
 use super::{
     super::{after, paging::typed},
     at, cue_list_kept, outputs,
@@ -51,7 +49,6 @@ fn half_pages_and_whole_pages_move_through_the_outputs_by_what_is_in_view() {
 
 #[test]
 fn a_measure_of_the_cue_list_does_not_hold_for_the_outputs() {
-    // Key waits for a measure of the outputs, and moves nothing yet
     let (waiting, started) = typed(measure(Rows::Cues(0), 0.0), "d", &[]);
     assert_eq!((at(&waiting), started > 0), (1, true));
 }
@@ -59,14 +56,12 @@ fn a_measure_of_the_cue_list_does_not_hold_for_the_outputs() {
 #[test]
 fn scrolling_and_the_rows_in_view_select_outputs_without_touching_the_cue_list() {
     let scrolled = after(measured(0.0), [Message::Scroll(2)]);
-    // Selection goes to the first row that is still in view
     assert_eq!(at(&scrolled), 3);
     let row = |height| {
         let app = after(measured(2.0), [Message::InView(height, None)]);
         cue_list_kept(&app);
         at(&app)
     };
-    // Rows 3 to 7 are in view
     assert_eq!(
         [Height::Top, Height::Middle, Height::Bottom].map(row),
         [3, 5, 7]

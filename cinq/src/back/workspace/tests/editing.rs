@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of adding, deleting, moving, numbering, and loading cues
-
 mod running;
 
 use super::*;

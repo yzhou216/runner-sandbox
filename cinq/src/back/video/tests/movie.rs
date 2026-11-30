@@ -19,13 +19,10 @@ use tempfile::TempDir;
 pub(super) use stream::sized_sequence_parameter_set;
 use stream::{MACROBLOCKS, STEP, picture};
 
-/// Width and height of a test video, in pixels
 const SIZE: (usize, usize) = (MACROBLOCKS.0 * 16, MACROBLOCKS.1 * 16);
 
-/// Pictures a second of a test video
 pub(super) const RATE: u32 = 30;
 
-/// Units of time a second in the track of a test video
 const TIMESCALE: u32 = 600;
 
 /// Shade of gray of the luma of the first picture, and how much lighter
@@ -49,8 +46,6 @@ pub(super) fn broken_movie(
     saved(&movie_bytes(count, sync_every, broken))
 }
 
-/// Returns a temporary directory holding `movie.mp4`, a file of `bytes`,
-/// with the path of the file
 pub(super) fn saved(bytes: &[u8]) -> (TempDir, PathBuf) {
     let directory = TempDir::new().expect("a temporary directory can be made");
     let path = directory.path().join("movie.mp4");
@@ -66,7 +61,6 @@ pub(super) fn picture_number(pixels: &[u8]) -> usize {
     ((luma - first as f64) / step as f64).round().max(0.0) as usize
 }
 
-/// Returns the bytes of the file of [`broken_movie`]
 pub(super) fn movie_bytes(count: usize, sync_every: usize, broken: &[usize]) -> Vec<u8> {
     let (first, step) = SHADES;
     let samples: Vec<Vec<u8>> = (0..count)

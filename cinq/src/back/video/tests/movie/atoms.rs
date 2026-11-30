@@ -24,7 +24,6 @@ use super::{
 /// those left
 const PER_CHUNK: usize = 4;
 
-/// Units of time a second in the whole movie
 const MOVIE_TIMESCALE: u32 = 1000;
 
 /// Returns the bytes of the MP4 file whose one track of H.264 holds
@@ -145,7 +144,6 @@ pub(super) fn file(samples: &[Vec<u8>], sync_every: usize) -> Vec<u8> {
     [ftyp, mdat, moov].concat()
 }
 
-/// Returns the bytes of `atom` with its header
 fn encoded(atom: &impl Encode) -> Vec<u8> {
     let mut bytes = Vec::new();
     atom.encode(&mut bytes).expect("the box can be encoded");

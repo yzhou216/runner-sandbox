@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that outlast the words of a notice that is cut
-
 use super::*;
 
 #[test]
@@ -86,7 +84,6 @@ fn a_notice_that_is_cut_keeps_the_words_that_tell_which_cue_before_those_that_do
     let key = " | Control+r: redo";
     let room = |text: &str| text.width() + key.width();
     assert_eq!(shown(told, room(told)), format!("{told}{key}"));
-    // Dropping the words before the last two, as many as the room asks
     assert_eq!(
         shown(told, room("Undid: changed the number… cue 6.5")),
         "Undid: changed the number… cue 6.5 | Control+r: redo"

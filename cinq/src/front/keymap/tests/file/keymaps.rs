@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keymaps that the configuration file chooses and defines
-
 use super::*;
 
 #[test]
@@ -22,7 +20,6 @@ fn file_defines_keymaps_of_its_own_from_others_or_from_no_keys() {
 
 const RETIRED: &str = "cinq no longer ships the cua keymap, so vi stands in for it";
 
-/// Returns the part of `text` that the first problem lies in
 fn lying<'a>(problems: &[config::Problem], text: &'a str) -> Option<&'a str> {
     problems
         .first()
@@ -85,7 +82,6 @@ fn a_line_of_thousands_of_keymaps_each_starting_from_the_next_keeps_the_last_key
 
 #[test]
 fn file_reports_what_is_wrong_with_its_keymaps() {
-    // Keymap that is not there leaves vi
     let (keymap, problems) = parsed("keymap = \"emacs\"\n");
     assert_eq!(messages(&problems), ["no keymap is named `emacs`"]);
     assert_eq!(keymap.name(), "vi");
@@ -132,7 +128,6 @@ fn keymap_that_no_setting_uses_is_checked_as_the_one_in_use_is() {
         ]
     );
     assert_eq!(keymap.name(), "vi");
-    // A problem that the keymap in use shares with another is told once
     let (_, problems) = parsed("keymap = \"booth\"\n[keymaps.booth]\nfly = \"f\"\n");
     assert_eq!(
         messages(&problems),

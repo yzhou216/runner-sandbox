@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of reading keys typed in a row, and of the keys that act alone
-
 use super::*;
 use crate::front::Message;
 
@@ -89,7 +87,6 @@ fn keys_of_vim_cut_help_first_and_last_take_counts_as_their_twins_do() {
         ("Control+End", Action::Last, None),
         ("7 Control+End", Action::Last, Some(7)),
     ]);
-    // Cutting with x leaves no second key to wait for
     let keymap = Keymap::default();
     assert!(typed("x").pending.is_empty());
     assert!(keymap.continuations(&keys("x")).next().is_none());
@@ -140,7 +137,6 @@ fn keys_that_move_by_a_page_are_those_of_vim_and_act_in_no_field() {
         assert_actions(&[(keys, page, None), (&format!("4 {keys}"), page, Some(4))]);
         assert!(!keymap.acts_in_fields(press(keys)), "{keys}");
     });
-    // Keys of the prefixes g and d stay theirs, apart from Control+d
     assert_actions(&[("g g", Action::First, None), ("d d", Action::Cut, None)]);
     assert_eq!(typed("d").pending.len(), 1);
 }
@@ -187,8 +183,6 @@ fn undo_redo_hints_and_adding_a_cue_act_in_a_closed_list_and_not_in_a_text_field
                 "{key}"
             );
         });
-    // Keys of scrolling and of the other edits stay out of the list
     assert!(!vi.acts_in_lists(press("Control+e")) && !vi.acts_in_lists(press("j")));
-    // Keys that act in every field act in a list too
     assert!(vi.acts_in_lists(press("Tab")) && vi.acts_in_lists(press("Control+c")));
 }

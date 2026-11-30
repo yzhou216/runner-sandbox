@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the words that tell why a sound file cannot be played
-
 use std::fs;
 
 use tempfile::TempDir;
@@ -11,7 +9,6 @@ use tempfile::TempDir;
 use super::{saved, silence, silence_in};
 use crate::back::audio::probe;
 
-/// Returns why the file that holds `bytes` cannot be played
 fn failing(bytes: &[u8]) -> String {
     let (_directory, path) = saved("sound.wav", bytes);
     probe(&path).expect_err("the file cannot be played")

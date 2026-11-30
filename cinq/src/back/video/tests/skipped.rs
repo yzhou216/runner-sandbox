@@ -15,13 +15,11 @@ use crate::back::video::track::probe;
 /// How long the test video plays, and that it holds no sound
 const PLAYS: (f32, bool) = (5.0 / 30.0, false);
 
-/// Probes the video that `bytes` make
 fn probed(bytes: Vec<u8>) -> Result<(f32, bool), String> {
     let (_directory, path) = saved(&bytes);
     probe(&path)
 }
 
-/// Returns the boxes in the body of the box of `kind` in `bytes`
 fn inside(bytes: &[u8], kind: &[u8; 4]) -> Vec<([u8; 4], Vec<u8>)> {
     let (_, body) = split(bytes)
         .into_iter()
@@ -30,7 +28,6 @@ fn inside(bytes: &[u8], kind: &[u8; 4]) -> Vec<([u8; 4], Vec<u8>)> {
     split(&body)
 }
 
-/// Returns `bytes` with `boxes` after the tables of the movie
 fn with_boxes(bytes: &[u8], boxes: &[u8]) -> Vec<u8> {
     reworked(bytes, &[b"moov"], &|body| [body, boxes.to_vec()].concat())
 }
@@ -57,7 +54,6 @@ fn renamed(bytes: &[u8], kind: &[u8; 4]) -> Vec<u8> {
     [&bytes[..at], b"skip", &bytes[at + 4..]].concat()
 }
 
-/// Returns `bytes` with `track` in place of the track of its movie
 fn with_only_track(bytes: &[u8], track: &[u8]) -> Vec<u8> {
     reworked(bytes, &[b"moov"], &|body| {
         split(&body)
@@ -127,11 +123,7 @@ fn video_in_a_profile_that_does_not_play_is_refused_with_the_ones_that_do() {
     // Profile_idc of the avcC box, which follows its tag and version
     let bytes = bytes();
     let at = position_of(&bytes, b"avcC") + 5;
-    let high_10 = bytes
-        .into_iter()
-        .enumerate()
-        .map(|(index, byte)| if index == at { 110 } else { byte })
-        .collect();
+    let high_10 = [&bytes[..at], &[110], &bytes[at + 1..]].concat();
     assert_eq!(
         probed(high_10),
         Err("holds H.264 video of a profile other than Baseline, Main, or High".to_owned())

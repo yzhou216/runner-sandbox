@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the State column of a collapsed group that hides a problem or a
-//! cue that runs
-
 use super::{
     super::{
         Column,
@@ -61,7 +58,6 @@ fn a_collapsed_group_reads_the_first_problem_of_the_cues_it_hides_as_they_do() {
     let target = Command::Edit(CueId(3), Edit::File("rain.ogg".to_owned()));
     let loaded = troubled(true).apply(target);
     assert_eq!(group_state(&loaded).0, "loading");
-    // An expanded group reads no problem of the cues it holds
     assert_eq!(group_state(&troubled(false)), (String::new(), false));
 }
 

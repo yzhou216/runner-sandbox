@@ -32,7 +32,6 @@ const QP: i32 = 24;
 struct Bits(Vec<bool>);
 
 impl Bits {
-    /// Adds the `count` lowest bits of `value`
     fn u(self, count: u32, value: u32) -> Self {
         let Self(mut bits) = self;
         bits.extend((0..count).rev().map(|bit| value >> bit & 1 == 1));
@@ -56,7 +55,6 @@ impl Bits {
         })
     }
 
-    /// Adds zero bits up to the start of the next byte
     fn aligned(self) -> Self {
         let pad = (8 - self.0.len() % 8) % 8;
         self.u(pad as u32, 0)

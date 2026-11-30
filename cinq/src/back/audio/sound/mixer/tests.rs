@@ -46,7 +46,6 @@ struct Bench {
     channels: usize,
     commands: Producer<Command>,
     gone: Consumer<Gone>,
-    /// Managers of the sounds, which hand the sounds their commands
     _managers: Vec<AudioManager<Feed>>,
 }
 
@@ -99,7 +98,6 @@ impl Bench {
         self
     }
 
-    /// Renders [`FRAMES`] frames and returns each channel of them
     fn render(&mut self) -> Vec<Vec<f32>> {
         let mut out = vec![1.0; FRAMES * self.channels];
         self.mix.render(&mut out);

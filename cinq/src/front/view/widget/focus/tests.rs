@@ -2,14 +2,11 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that act in a checkbox or a button that Tab reached
+mod operating;
 
-use iced::{
-    keyboard::{self, Location, Modifiers, key::Physical},
-    mouse,
-};
+use iced::{keyboard::Modifiers, mouse};
 
-use super::*;
+use super::{super::probe::key_press, *};
 use crate::{
     back::{CueId, Edit},
     front::keymap::{Action, Press, desk},
@@ -20,23 +17,13 @@ fn enter() -> Key {
 }
 
 fn key_event(key: Key, repeat: bool) -> Event {
-    Event::Keyboard(keyboard::Event::KeyPressed {
-        key: key.clone(),
-        modified_key: key,
-        physical_key: Physical::Unidentified(keyboard::key::NativeCode::Unidentified),
-        location: Location::Standard,
-        modifiers: Modifiers::empty(),
-        text: None,
-        repeat,
-    })
+    key_press(key, Modifiers::empty(), None, repeat)
 }
 
 fn act() -> Message {
     Message::Edit(CueId(1), Edit::Loop(true))
 }
 
-/// What a widget does with an event: whether it took it, what it sent, and
-/// whether it kept the event from the widgets after it
 #[derive(Debug, PartialEq)]
 struct Handled {
     taken: bool,
@@ -97,7 +84,6 @@ fn enter_acts_once_in_the_widget_that_has_the_keyboard_and_keeps_the_key_from_th
     assert_eq!(typing(true, enter(), false), handled(true, 1));
     // A held key repeats, but the widget acts once
     assert_eq!(typing(true, enter(), true), handled(true, 0));
-    // A widget without the keyboard takes no key
     assert_eq!(typing(false, enter(), false), handled(false, 0));
 }
 

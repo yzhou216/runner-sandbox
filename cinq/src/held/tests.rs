@@ -2,21 +2,17 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the buffer of held output and of what comes out of it
-
 use super::buffer::{Buffer, CAP};
 
 fn written(buffer: Buffer) -> String {
     String::from_utf8_lossy(&buffer.written()).into_owned()
 }
 
-/// Returns the line that tells how many bytes were dropped
 fn notice(dropped: usize) -> String {
     let bytes = if dropped == 1 { "byte" } else { "bytes" };
     format!("cinq: {dropped} {bytes} of output written while the problems showed were dropped")
 }
 
-/// Returns the notice line of a buffer that dropped bytes, and what it kept
 fn noticed(buffer: Buffer) -> (String, String) {
     let out = written(buffer);
     let (notice, kept) = out.split_once('\n').expect("a notice line comes first");
@@ -263,7 +259,6 @@ mod writing {
         assert_eq!(text(&out), "before\nheld one\nheld two\nafter\n");
     }
 
-    /// Sink that panics at its first write
     struct Panics;
 
     impl Write for Panics {

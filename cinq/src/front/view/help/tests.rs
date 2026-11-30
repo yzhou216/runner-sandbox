@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which actions the help page lists
-
 use super::{bound, counts, first_steps, names_fit};
 use crate::front::{
     fixtures::{in_one_run, wide},
@@ -74,7 +72,6 @@ fn the_names_in_the_configuration_file_give_way_in_a_window_too_narrow_for_them(
     [Keymap::default(), desk("")].iter().for_each(|keymap| {
         assert!(names_fit(keymap, wide(160.0)), "{}", keymap.name());
         assert!(!names_fit(keymap, wide(60.0)), "{}", keymap.name());
-        // Every width from the narrowest that keeps the names keeps them
         in_one_run(60..160, |room| names_fit(keymap, wide(room)));
     });
 }

@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the turns that a matrix makes, and of turning a picture by them
-
 use mp4_atom::Matrix;
 
 use super::{ONE, Picture, Turn};
@@ -32,7 +30,6 @@ fn counted() -> Picture {
     }
 }
 
-/// Returns the numbers of the pixels of `picture` as its rows read
 fn numbers(picture: &Picture) -> Vec<u8> {
     picture.pixels.chunks(4).map(|pixel| pixel[0]).collect()
 }
