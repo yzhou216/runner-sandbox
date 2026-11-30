@@ -41,7 +41,7 @@ pub(super) fn folded(app: App, fold: Fold) -> App {
 }
 
 pub(super) fn selected(app: &App) -> Option<u32> {
-    app.selected.map(|id| id.0)
+    app.navigation.selected().map(|id| id.0)
 }
 
 pub(super) fn closed(app: &App, id: u32) -> bool {
@@ -55,7 +55,7 @@ fn the_table_shows_one_row_for_a_collapsed_group() {
     let app = collapsed(1);
     assert_eq!(app.row_count(), 4);
     assert_eq!(app.row(), Some(0));
-    assert_eq!(app.selecting(Some(2)).selected, Some(CueId(7)));
+    assert_eq!(app.selecting(Some(2)).navigation.selected(), Some(CueId(7)));
     assert_eq!(collapsed(2).row(), Some(1));
     assert_eq!(collapsed(7).row(), Some(2));
 }
@@ -104,14 +104,11 @@ fn copying_and_cutting_a_collapsed_group_take_every_cue_that_it_holds() {
 
 #[test]
 fn indenting_the_rows_counts_the_group_as_one() {
-    // The cue below the group goes in as its last cue, and the group opens
     let app = typing(collapsed(7), "> >");
     assert_eq!(app.workspace.lists()[0].depths(), [0, 0, 1, 1, 2, 1, 1, 0]);
     assert_eq!(selected(&app), Some(7));
     assert!(!closed(&app, 2));
-    // A cue that no group lies above leaves the group closed
     assert!(closed(&typing(collapsed(1), "> >"), 2));
-    // A count takes the rows below as well
     let nested = typing(collapsed(7), "2 > >");
     assert_eq!(
         nested.workspace.lists()[0].depths(),
