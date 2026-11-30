@@ -101,3 +101,21 @@ parecord -d out.monitor --file-format=wav sound.wav &
 
 Container images of Ubuntu and Arch Linux leave out manual pages, and sway in
 Fedora and Arch Linux images needs `docker run --cap-add=SYS_NICE`.
+
+## NixOS VM tests
+
+- The NixOS test driver runs each command under `set -euo pipefail`, so a
+  probe such as `timeout 2 evtest DEV | grep -q TEXT` fails whenever
+  `timeout` stops evtest, whatever grep finds.  Write
+  `(timeout 2 evtest DEV || true) | grep -q TEXT`.
+- QEMU sends the keys of QMP `input-send-event` to the keyboard activated
+  last among those not bound to a console.  To test two keyboards in one VM,
+  bind a USB keyboard to a second display and send its keys with
+  `device: seat1`; keys sent without `device` go to the PS/2 keyboard.
+  QEMU ignores a wrong `display` without an error, so check in the guest,
+  for example with evtest, which keyboard gets which keys.
+
+  ```sh
+  qemu-system-x86_64 ... -device qemu-xhci \
+    -device bochs-display,id=seat1 -device usb-kbd,display=seat1
+  ```
