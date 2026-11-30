@@ -115,6 +115,7 @@ state_report() {
     df -m / /nix/.rw-store /mnt /mnt/disko-install-root
     swapon --show
     du -sxm /nix/.rw-store/store /tmp /nix/var/nix/b /root/.cache /home/nixos/.cache
+    du -sxm /root/.cache/nix/* /root/.cache/nix/gitv3/*
     ls /nix/.rw-store/store | wc -l
     ls -d /nix/store/*-nixpkgs-patched /nix/store/*-disko-patched /nix/store/*-nixos-system-galago-*
     ls -d /mnt/nix/store/*-nixpkgs-patched /mnt/nix/store/*-disko-patched /mnt/nix/store/*-nixos-system-galago-*
@@ -248,7 +249,8 @@ case $1 in
 
   probe)
     # Where Lix creates the build directory of a build into the store
-    # on the target, without and with build-dir
+    # on the target, without and with build-dir: a build that fails
+    # under --keep-failed names the directory it leaves behind
     vm bash -s <<'EOF' 2>&1 | tee "$out/probe.txt"
 probe() {
   local expr
@@ -256,21 +258,18 @@ probe() {
     name = "build-dir-probe-'"$(date +%s%N)"'";
     system = "x86_64-linux";
     builder = "/bin/sh";
-    args = [ "-c" "sleep 20; echo > $out" ];
+    args = [ "-c" "exit 1" ];
   }'
-  nix build --store /mnt --no-link --impure --expr "$expr" "$@" &
-  sleep 10
-  echo "live /nix/var/nix/b:"
-  ls -la /nix/var/nix/b 2>&1
-  echo "target /mnt/nix/var/nix/b:"
-  ls -la /mnt/nix/var/nix/b 2>&1
-  wait
+  nix build --store /mnt --no-link --impure --keep-failed --expr "$expr" "$@" 2>&1 |
+    grep -i 'keeping build directory'
 }
 echo "== Without build-dir"
 probe
 echo "== With build-dir on the target"
 probe --option build-dir /mnt/nix/var/nix/b
 EOF
+    grep -q "keeping build directory '/nix/var/nix/b/" "$out/probe.txt"
+    grep -q "keeping build directory '/mnt/nix/var/nix/b/" "$out/probe.txt"
     ;;
 
   boot)

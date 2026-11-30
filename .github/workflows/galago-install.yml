@@ -21,7 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        method: [disko-install, nixos-anywhere, script]
+        # A commit message with [script-only] skips the reproductions
+        method: ${{ fromJSON(contains(github.event.head_commit.message, '[script-only]') && '["script"]' || '["disko-install", "nixos-anywhere", "script"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
