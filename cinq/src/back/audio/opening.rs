@@ -75,8 +75,7 @@ impl Audio {
                     let grown = channels_of(&self.mixers, &key)
                         .zip(offered)
                         .is_some_and(|(have, offered)| offered > have);
-                    let need = needs.iter().find(|need| need.key == key);
-                    if let Some(need) = need.filter(|_| grown) {
+                    if let Some(need) = needs.iter().find(|need| grown && need.key == key) {
                         self.reopened(vec![need.clone()], &[]);
                     }
                 }
@@ -95,7 +94,6 @@ impl Audio {
     /// next part of the sync starts them, and so do those that come to play
     /// on a device that opens at last.
     pub(super) fn revived(&mut self) {
-        let due = self.tried.elapsed() >= RETRY;
         let (failed, rest): (Vec<Need>, Vec<Need>) = self
             .patch
             .needs()
@@ -118,7 +116,7 @@ impl Audio {
             self.probes.asked(&need.key);
             self.opener.probe(need);
         });
-        if due {
+        if self.tried.elapsed() >= RETRY {
             self.reopened(failed, &[]);
         }
     }
