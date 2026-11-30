@@ -1,0 +1,350 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+Changes to github.com/yzhou216/flake under test, as a diff against
+e2503c4, under the terms of that repository:
+
+  2b8f33c bcachefs-iso: patch the bcachefs module for linux 7.4 as well
+  71cebd8 nixos: drop the per-network keys from the main.conf of iwd
+  a0fd711 graphic: move the emacs overlays out of tty
+  fb1e1fc tty: drop programs.neovim, which adds nothing to the neovim package
+  7cc495a disko: move the snapper configuration next to the subvolumes
+  bf453cd bcachefs-iso: drop the settings that the installer profiles set
+  89f7ab0 disko: drop the partition names that default to their attributes
+  f3e99e2 workstation: enable tailscale on both platforms from one place
+
+diff --git a/machines/bcachefs-iso/default.nix b/machines/bcachefs-iso/default.nix
+index c5b85e2..2915e1a 100644
+--- a/machines/bcachefs-iso/default.nix
++++ b/machines/bcachefs-iso/default.nix
+@@ -3,20 +3,21 @@
+   ...
+ }:
+ {
+-  imports = [ ../../modules/nix.nix ];
++  imports = [
++    ../../modules/nix.nix
++    ../../modules/nixos/bcachefs
++  ];
+ 
+   boot.supportedFilesystems.bcachefs = true;
+   isoImage.squashfsCompression = "zstd";
+   zramSwap.enable = true;
+ 
+   services = {
+-    openssh.enable = true;
+     desktopManager.cosmic.enable = true;
+     displayManager.cosmic-greeter.enable = true;
+   };
+ 
+   programs = {
+-    git.enable = true;
+     neovim.enable = true;
+     tmux.enable = true;
+ 
+@@ -31,16 +32,8 @@
+     };
+   };
+ 
+-  networking = {
+-    networkmanager.wifi.backend = "iwd";
+-    wireless.iwd = {
+-      enable = true;
+-      settings = {
+-        IPv6.Enabled = true;
+-        Settings.AutoConnect = true;
+-      };
+-    };
+-  };
++  # NetworkManager of the installer profile, which then enables iwd
++  networking.networkmanager.wifi.backend = "iwd";
+ 
+   /*
+     Install a machine of the flake from this system with
+@@ -49,7 +42,6 @@
+     the store of the live system, which is in RAM.
+   */
+   environment.systemPackages = with pkgs; [
+-    bcachefs-tools
+     disko
+     dumbpipe
+     nixos-anywhere
+diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
+index 1bcafaa..2a39a0b 100644
+--- a/modules/darwin/default.nix
++++ b/modules/darwin/default.nix
+@@ -8,7 +8,6 @@
+     ./defaults.nix
+     ./homebrew.nix
+     ./editors.nix
+-    ./network.nix
+     ./shell.nix
+     ./tools.nix
+   ];
+diff --git a/modules/nixos/tty/bcachefs-linux-7.4.patch b/modules/nixos/bcachefs/bcachefs-linux-7.4.patch
+similarity index 100%
+rename from modules/nixos/tty/bcachefs-linux-7.4.patch
+rename to modules/nixos/bcachefs/bcachefs-linux-7.4.patch
+diff --git a/modules/nixos/bcachefs/default.nix b/modules/nixos/bcachefs/default.nix
+new file mode 100644
+index 0000000..b128c4b
+--- /dev/null
++++ b/modules/nixos/bcachefs/default.nix
+@@ -0,0 +1,25 @@
++{ config, ... }:
++let
++  cfg = config.boot.bcachefs;
++in
++{
++  /*
++    Linux 7.4 makes struct mnt_idmap const throughout the VFS, and the
++    bcachefs module of bcachefs-tools 1.39.7 does not build against
++    it.  Patch the module until nixpkgs packages a release with the
++    fix; the patch leaves older kernels as they are.  nixpkgs marks the
++    module broken from 7.4 on, so clear that mark as well, since
++    bcachefs-iso does not allow broken packages.
++
++    TODO: remove once linuxPackages.bcachefs builds on 7.4 in nixpkgs,
++    along with its imports in the tty directory and in bcachefs-iso
++  */
++  boot.bcachefs.modulePackage =
++    (config.boot.kernelPackages.callPackage cfg.package.kernelModule { }).overrideAttrs
++      (prevAttrs: {
++        patches = (prevAttrs.patches or [ ]) ++ [ ./bcachefs-linux-7.4.patch ];
++        meta = prevAttrs.meta // {
++          broken = false;
++        };
++      });
++}
+diff --git a/modules/nixos/disko/bcachefs.nix b/modules/nixos/disko/bcachefs.nix
+index b120c02..413a94c 100644
+--- a/modules/nixos/disko/bcachefs.nix
++++ b/modules/nixos/disko/bcachefs.nix
+@@ -16,7 +16,6 @@
+         type = "gpt";
+         partitions = {
+           ESP = {
+-            name = "ESP";
+             size = "512M";
+             type = "EF00";
+             content = {
+@@ -36,7 +35,6 @@
+             };
+           };
+           root = {
+-            name = "root";
+             size = "100%";
+             content = {
+               type = "bcachefs";
+@@ -92,8 +90,25 @@
+     };
+   };
+ 
+-  # Verify the checksums of all data once a month
+-  services.bcachefs.autoScrub.enable = true;
++  services = {
++    # Verify the checksums of all data once a month
++    bcachefs.autoScrub.enable = true;
++
++    # Snapshots of /home/yiyu, kept in its .snapshots subvolume
++    snapper.configs.home = {
++      SUBVOLUME = "/home/yiyu";
++      FSTYPE = "bcachefs";
++      ALLOW_USERS = [ "yiyu" ];
++      TIMELINE_CREATE = true;
++      TIMELINE_CLEANUP = true;
++
++      # Keep one day of hourly and three days of daily snapshots
++      TIMELINE_LIMIT_HOURLY = 24;
++      TIMELINE_LIMIT_DAILY = 3;
++      TIMELINE_LIMIT_MONTHLY = 0;
++      TIMELINE_LIMIT_YEARLY = 0;
++    };
++  };
+ 
+   /*
+     disko creates the nested subvolumes, and the directories above them,
+diff --git a/modules/nixos/graphic/editors.nix b/modules/nixos/graphic/editors.nix
+index 12cc5ca..eec8521 100644
+--- a/modules/nixos/graphic/editors.nix
++++ b/modules/nixos/graphic/editors.nix
+@@ -1,5 +1,27 @@
+ { pkgs, ... }:
+ {
+-  # Emacs from master, which the overlays of the tty directory provide
++  nixpkgs.overlays = [
++    (import (
++      builtins.fetchTarball {
++        url = "https://github.com/nix-community/emacs-overlay/archive/master.tar.gz";
++      }
++    ))
++
++    (_: prev: {
++      emacs-git = prev.emacs-git.overrideAttrs (
++        _: prevAttrs: {
++          src = builtins.fetchGit {
++            url = "https://github.com/emacsmirror/emacs.git";
++            ref = "master";
++          };
++
++          # Keep RET from being refilled away by `refill-mode' in Org
++          patches = (prevAttrs.patches or [ ]) ++ [ ./emacs-refill-newline.patch ];
++        }
++      );
++    })
++  ];
++
++  # Emacs from master, which the overlays above provide
+   services.emacs.package = pkgs.emacs-git;
+ }
+diff --git a/modules/nixos/tty/emacs-refill-newline.patch b/modules/nixos/graphic/emacs-refill-newline.patch
+similarity index 100%
+rename from modules/nixos/tty/emacs-refill-newline.patch
+rename to modules/nixos/graphic/emacs-refill-newline.patch
+diff --git a/modules/nixos/tty/boot.nix b/modules/nixos/tty/boot.nix
+index 0f45a09..c1e87eb 100644
+--- a/modules/nixos/tty/boot.nix
++++ b/modules/nixos/tty/boot.nix
+@@ -1,23 +1,9 @@
+-{ config, pkgs, ... }:
++{ pkgs, ... }:
+ {
+   # Bootloader
+   boot = {
+     kernelPackages = pkgs.linuxPackages_testing;
+ 
+-    /*
+-      Linux 7.4 makes struct mnt_idmap const throughout the VFS, and the
+-      bcachefs module of bcachefs-tools 1.39.7 does not build against
+-      it.  Patch the module until nixpkgs packages a release with the
+-      fix.
+-
+-      TODO: remove once linuxPackages.bcachefs builds on 7.4 in nixpkgs
+-    */
+-    bcachefs.modulePackage =
+-      (config.boot.kernelPackages.callPackage pkgs.bcachefs-tools.kernelModule { }).overrideAttrs
+-        (prevAttrs: {
+-          patches = (prevAttrs.patches or [ ]) ++ [ ./bcachefs-linux-7.4.patch ];
+-        });
+-
+     loader = {
+       systemd-boot.enable = true;
+       efi.canTouchEfiVariables = true;
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index 22e54b4..a41d8a1 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -3,19 +3,18 @@
+     ../../nix.nix
+     ../../nixpkgs.nix
+     ../../workstation
++    ../bcachefs
+     ./boot.nix
+     ./locale.nix
+     ./users.nix
+     ./network.nix
+     ./peripherals.nix
+-    ./snapshots.nix
+     ./podman.nix
+     ./guix.nix
+     ./rqbit.nix
+     ./gnupg.nix
+     ./nix.nix
+     ./tools.nix
+-    ./editors.nix
+     ./version-control.nix
+     ./documentation.nix
+     ./typesetting.nix
+diff --git a/modules/nixos/tty/editors.nix b/modules/nixos/tty/editors.nix
+deleted file mode 100644
+index e88795e..0000000
+--- a/modules/nixos/tty/editors.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{
+-  programs.neovim.enable = true;
+-
+-  nixpkgs.overlays = [
+-    (import (
+-      builtins.fetchTarball {
+-        url = "https://github.com/nix-community/emacs-overlay/archive/master.tar.gz";
+-      }
+-    ))
+-
+-    (_: prev: {
+-      emacs-git = prev.emacs-git.overrideAttrs (
+-        _: prevAttrs: {
+-          src = builtins.fetchGit {
+-            url = "https://github.com/emacsmirror/emacs.git";
+-            ref = "master";
+-          };
+-
+-          # Keep RET from being refilled away by `refill-mode' in Org
+-          patches = (prevAttrs.patches or [ ]) ++ [ ./emacs-refill-newline.patch ];
+-        }
+-      );
+-    })
+-  ];
+-}
+diff --git a/modules/nixos/tty/network.nix b/modules/nixos/tty/network.nix
+index 2cce018..b690aa5 100644
+--- a/modules/nixos/tty/network.nix
++++ b/modules/nixos/tty/network.nix
+@@ -3,11 +3,7 @@
+     # Wi-Fi through iwd on its own, with dhcpcd for the addresses
+     wireless.iwd = {
+       enable = true;
+-      settings = {
+-        General.AddressRandomization = "once";
+-        IPv6.Enabled = true;
+-        Settings.AutoConnect = true;
+-      };
++      settings.General.AddressRandomization = "once";
+     };
+ 
+     # Use nftables as the backend instead of iptables
+@@ -18,8 +14,8 @@
+     # OpenSSH daemon
+     openssh.enable = true;
+ 
++    # Options that only the tailscale module of NixOS has
+     tailscale = {
+-      enable = true;
+       useRoutingFeatures = "both";
+       extraSetFlags = [
+         "--exit-node-allow-lan-access=true"
+diff --git a/modules/nixos/tty/snapshots.nix b/modules/nixos/tty/snapshots.nix
+deleted file mode 100644
+index 85b71af..0000000
+--- a/modules/nixos/tty/snapshots.nix
++++ /dev/null
+@@ -1,15 +0,0 @@
+-{
+-  services.snapper.configs.home = {
+-    SUBVOLUME = "/home/yiyu";
+-    FSTYPE = "bcachefs";
+-    ALLOW_USERS = [ "yiyu" ];
+-    TIMELINE_CREATE = true;
+-    TIMELINE_CLEANUP = true;
+-
+-    # Keep one day of hourly and three days of daily snapshots
+-    TIMELINE_LIMIT_HOURLY = 24;
+-    TIMELINE_LIMIT_DAILY = 3;
+-    TIMELINE_LIMIT_MONTHLY = 0;
+-    TIMELINE_LIMIT_YEARLY = 0;
+-  };
+-}
+diff --git a/modules/workstation/default.nix b/modules/workstation/default.nix
+index 682b93d..d312be7 100644
+--- a/modules/workstation/default.nix
++++ b/modules/workstation/default.nix
+@@ -8,5 +8,6 @@
+     ./editors.nix
+     ./documentation.nix
+     ./typesetting.nix
++    ./network.nix
+   ];
+ }
+diff --git a/modules/darwin/network.nix b/modules/workstation/network.nix
+similarity index 100%
+rename from modules/darwin/network.nix
+rename to modules/workstation/network.nix
