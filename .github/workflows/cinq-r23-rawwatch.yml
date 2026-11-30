@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Diagnoses the removed config directory test on Darwin
+# Runs the whole config watch test module of cinq five times on Darwin and Windows
 name: cinq r23 rawwatch
 on: push
 concurrency:
@@ -12,22 +12,47 @@ permissions:
   contents: read
 defaults:
   run:
-    shell: bash
+    shell: bash # Git Bash, with pipefail, in place of PowerShell
     working-directory: cinq
+env:
+  RUST_VERSION: '1.99.1' # That of the dev shell, which flake.lock fixes through Nixpkgs
+  CINQ_SHARE_DIR: '' # No manual pages, which need scdoc
+  CARGO_PROFILE_DEV_DEBUG: '0' # No debug information, for a smaller build
 jobs:
   watch:
-    runs-on: macos-latest
+    name: watch tests on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            prefix: nix develop -c
+          - os: windows-latest
+            prefix: ''
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
-      - uses: cachix/install-nix-action@v31
+      - if: runner.os == 'macOS'
+        uses: cachix/install-nix-action@v31
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - if: runner.os == 'Windows'
+        run: rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update && rustup default "$RUST_VERSION"
       - name: build tests
-        run: nix develop -c cargo test --no-run 2>&1 | tail -5
-      - name: diag
-        shell: bash --noprofile --norc {0}
+        run: ${{ matrix.prefix }} cargo test --locked --no-run 2>&1 | tail -5
+      - name: run the module five times
         run: |
-          for V in n p g; do export V; echo VARIANT $V
-            nix develop -c cargo test keys_follow_a_directory_that_goes_and_comes_back_with_the_file -- --nocapture 2>&1 | grep -E "VARIANT|DIAG|test result" | cut -c1-1200
+          mkdir -p ../out
+          fail=0
+          for i in 1 2 3 4 5; do
+            echo "RUN $i"
+            ${{ matrix.prefix }} cargo test --locked front::config::watch 2>&1 | tee "../out/run-$i.log" | command grep -E '^test .*(FAILED|ignored)|test result|panicked' || true
+            command grep -q 'test result: ok' "../out/run-$i.log" || fail=1
           done
+          exit $fail
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: out-${{ matrix.os }}
+          path: out
