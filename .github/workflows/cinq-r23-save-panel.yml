@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: cinq r23 save panel
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  panel:
+    name: Save As and Open panels of ${{ matrix.build }} (${{ matrix.rfd }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - build: old
+            rfd: rfd 0.17
+          - build: new
+            rfd: rfd 0.18
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: cachix/cachix-action@v16
+        with:
+          name: yzhou216
+          skipPush: true
+      - name: System
+        run: |
+          sw_vers
+          uname -m
+          grep -n '^rfd' ${{ matrix.build }}/Cargo.toml
+      - name: Build
+        run: |
+          nix build ./${{ matrix.build }} -L -o result-${{ matrix.build }} 2>&1 | tee build.log | tail -30
+          ls -l result-${{ matrix.build }}/Applications/cinq.app/Contents/MacOS
+      - name: Driver
+        run: swiftc -O -o ui ui.swift
+      - name: Panels
+        run: |
+          ./drive.sh "$PWD/result-${{ matrix.build }}/Applications/cinq.app" "$PWD/out"
+      - name: Evidence
+        if: always()
+        run: |
+          mkdir -p out
+          ls -laR ~/shows > out/shows.txt 2>&1 || true
+          screencapture -x out/final.png || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.build }}
+          path: out
