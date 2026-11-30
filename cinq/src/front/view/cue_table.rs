@@ -17,10 +17,10 @@
 mod cells;
 mod columns;
 mod fitting;
-#[cfg(test)]
 mod heights;
 mod layout;
 mod name;
+mod rows;
 #[cfg(test)]
 mod tests;
 
@@ -39,7 +39,9 @@ use crate::{
 use cells::table_column;
 use columns::Column;
 use fitting::{Fitted, fitting};
+use heights::heights;
 use layout::Layout;
+use rows::Rows;
 
 /// Returns the texts of a cue that a search matches, which are those of the
 /// columns of the list apart from the waits and the state, which change as
@@ -115,24 +117,51 @@ const FAILED_ROOM: usize = 13;
 /// word of its states, so that a narrow list never breaks a word of it
 const STATE_LEAST: usize = 11;
 
+/// Fewest rows from which the list builds only those near the window, a
+/// shorter one costing too little to build whole to be worth its limits
+const VIRTUAL_FROM: usize = 200;
+
 pub(super) fn view(app: &App) -> Element<'_, Message> {
-    responsive(move |size| list(app, size.width - SCROLL_BAR)).into()
+    responsive(move |size| list(app, size.width - SCROLL_BAR, VIRTUAL_FROM)).into()
 }
 
-fn list<'a>(app: &'a App, room: f32) -> Element<'a, Message> {
+fn list<'a>(app: &'a App, room: f32, virtual_from: usize) -> Element<'a, Message> {
     let layout = Rc::new(Layout::of(&app.workspace, app.current()));
     let fitting = fitting(app, &layout, room);
     // Where the Target column is gone, a collapsed group tells its count after its name
     let counting = fitting.iter().all(|&(column, _)| column != Column::Target);
-    let table =
-        |titled: bool, cues: Vec<&'a Cue>| table_of(app, &layout, &fitting, counting, titled, cues);
-    let header = table(true, Vec::new()).padding_y(ROW_PADDING);
+    let header =
+        table_of(app, &layout, &fitting, counting, true, Vec::new()).padding_y(ROW_PADDING);
     let rows = if app.current().cues.is_empty() {
         empty(app)
     } else {
         let selected = app.navigation.selected().and_then(|id| layout.row_of(id));
-        let rows = table(false, layout.rows()).padding_y(0);
-        marked_row(rows, fitting.len(), selected, SELECTED)
+        // The prediction gives way in a list too narrow for its columns, which builds whole
+        let heights = (layout.count() >= virtual_from)
+            .then(|| heights(app, &layout, &fitting, room, counting))
+            .flatten();
+        match heights {
+            Some(heights) => {
+                let (layout, fitting) = (Rc::clone(&layout), fitting.clone());
+                Rows::new(heights, selected, SELECTED, move |range| {
+                    table_of(
+                        app,
+                        &layout,
+                        &fitting,
+                        counting,
+                        false,
+                        layout.rows_in(range),
+                    )
+                    .padding_y(0)
+                    .into()
+                })
+                .into()
+            }
+            None => {
+                let rows = table_of(app, &layout, &fitting, counting, false, layout.rows());
+                marked_row(rows.padding_y(0), fitting.len(), selected, SELECTED)
+            }
+        }
     };
     scrolling(header, rows, CUES)
 }

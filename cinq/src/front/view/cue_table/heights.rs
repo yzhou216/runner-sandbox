@@ -19,7 +19,7 @@
 //! gives way to none otherwise, so that a window too narrow for its columns
 //! is laid out as it always was.
 
-use std::{cell::RefCell, collections::HashMap, sync::LazyLock};
+use std::{cell::RefCell, collections::HashMap, ops::Range, sync::LazyLock};
 
 use iced::{
     Font, Size,
@@ -90,7 +90,25 @@ impl Heights {
     pub(super) fn span(&self, row: usize) -> Option<(f32, f32)> {
         Some((*self.tops.get(row)?, self.rows[row]))
     }
+
+    /// Returns where a table of the rows from `row` on must lie, as far
+    /// above the top of the row as the table puts the header and its separator
+    pub(super) fn origin(&self, row: usize) -> f32 {
+        self.tops.get(row).map_or(0.0, |top| top - ROW_SEPARATOR)
+    }
+
+    /// Returns the rows that lie in part between `from` and `to`, counted
+    /// in pixels from the top of the table
+    pub(super) fn within(&self, from: f32, to: f32) -> Range<usize> {
+        let first = self
+            .tops
+            .partition_point(|&top| top <= from)
+            .saturating_sub(1);
+        let end = self.tops.partition_point(|&top| top < to);
+        first.min(end)..end
+    }
 }
+
 /// Returns the heights of the rows that `layout` shows in the columns that
 /// `columns` fits in `room`, or none where the columns leave a name too
 /// little room for the prediction to hold.  The names of collapsed groups
@@ -221,4 +239,4 @@ fn paragraph(text: &str, width: f32, weight: Weight) -> Paragraph {
 }
 
 #[cfg(test)]
-mod tests;
+pub(super) mod tests;

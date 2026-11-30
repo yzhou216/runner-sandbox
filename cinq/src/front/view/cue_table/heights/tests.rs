@@ -61,7 +61,7 @@ impl Dice {
 
 /// Returns a list of `count` cues of every kind, with names and files of
 /// every length, in groups that hold groups, some of them collapsed
-fn cues(count: u32, groups: bool) -> Vec<Cue> {
+pub(in crate::front::view::cue_table) fn cues(count: u32, groups: bool) -> Vec<Cue> {
     let mut dice = Dice(7);
     let mut depth = 0_u8;
     (1..=count)

@@ -74,6 +74,11 @@ Major changes and improvements in each release of cinq, newest first.
   saved at the older one, or saved after the newer one failed.  Before, Control+s
   pressed twice on a slow disk could leave the mark wrong, or the older text on
   disk.
+- The cue list of a show of 200 cues or more builds only the rows near the
+  window, with room kept for the rest, so that keys and the clock of a running
+  cue no longer wait on a rebuild of every row.  Before, each of them took
+  about 125 ms at 1,000 cues and 600 ms at 5,000.  The list looks and scrolls as
+  it did.
 
 ## v0.1.8
 
