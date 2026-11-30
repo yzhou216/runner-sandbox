@@ -114,8 +114,9 @@ check "root is bcachefs with the UUID in fstab" \
   test "$(fstype $root)" = bcachefs -a "$(lsblk -dno UUID $root)" = "$uuid"
 check "initrd found root encrypted by bcachefs and locked" root_was_locked
 check "compression is zstd" test "$(cat "$options/compression")" = zstd
-check "background compression is zstd" \
-  test "$(cat "$options/background_compression")" = zstd
+# The flake has left background compression unset since 7a7afc4
+check "background compression is unset" \
+  test "$(cat "$options/background_compression")" = none
 # sysfs shows a device formatted without a label as `none`
 check "root device has no label" test "$(cat "$fsdir"/dev-*/label)" = none
 check "initrd unlocked bcachefs for / alone" \
