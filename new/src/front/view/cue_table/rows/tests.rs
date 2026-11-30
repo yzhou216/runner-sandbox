@@ -203,6 +203,15 @@ fn the_window_shows_what_the_whole_list_shows_at_every_offset() {
             off.is_empty(),
             "texts off their place at offset {offset}: {off:?}"
         );
+        // The lines between rows, the mark of the selected row, and the radio buttons are no
+        // texts, so that only their pixels tell whether each lies where the whole list lays it
+        let (seen, whole_seen) = (rows.pixels(), whole.pixels());
+        let drawn_otherwise = seen.iter().zip(&whole_seen).filter(|(a, b)| a != b).count();
+        assert_eq!(seen.len(), whole_seen.len());
+        assert_eq!(
+            drawn_otherwise, 0,
+            "bytes drawn otherwise at offset {offset}"
+        );
     });
 }
 

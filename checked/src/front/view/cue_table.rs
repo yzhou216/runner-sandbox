@@ -72,6 +72,9 @@ const CELL_PADDING: f32 = 10.0;
 const SEPARATOR: f32 = 1.0;
 /// Thickness of the line between rows, which is iced's own
 const ROW_SEPARATOR: f32 = 1.0;
+/// Padding above and below a row of a table that draws no line between rows
+/// itself, which together space the rows as a line does
+const HALF_SEPARATOR: f32 = ROW_SEPARATOR / 2.0;
 
 pub(super) const CELL_SPACE: f32 = 2.0 * CELL_PADDING + SEPARATOR;
 
@@ -170,7 +173,6 @@ fn list<'a>(app: &'a App, room: f32, virtual_from: usize) -> Element<'a, Message
                         layout.rows_in(range),
                     )
                     .padding_y(0)
-                    .into()
                 })
                 .into()
             }

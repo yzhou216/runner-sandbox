@@ -11,7 +11,11 @@
 //! lie there, under a spacer row as tall as the rows left out above them, so
 //! that the table adds up the tops of its rows from the same sum as the whole
 //! table does, to the last bit, and each row lies where it would in the whole
-//! table.  Where it lies is a matter of the scroll offset, which a widget
+//! table.  The table draws the lines between rows from another sum, which
+//! it cannot continue from the same bit as the tops, so that a table under a
+//! spacer draws none, spacing its rows by padding in their place, and the
+//! widget draws the lines from the sums that the [`Heights`] keep.  Where
+//! a row lies is a matter of the scroll offset, which a widget
 //! sees only as the part of itself that is in view when it handles an event,
 //! so the widget keeps the rows that it built in its state, and asks for
 //! the layout again as soon as a row in view lies outside them, which iced
@@ -34,10 +38,10 @@ use iced::{
             tree::{self, Tree},
         },
     },
-    widget::space,
+    widget::{space, table},
 };
 
-use super::heights::Heights;
+use super::{HALF_SEPARATOR, ROW_SEPARATOR, heights::Heights};
 use crate::front::{Message, view::theme};
 
 /// Rows that the first layout builds, before the widget has seen how much
@@ -46,7 +50,7 @@ const FIRST: usize = 64;
 
 /// Makes the table of the rows in a range, which a spacer of the height given
 /// stands above
-type Build<'a> = Box<dyn Fn(Range<usize>, f32) -> Element<'a, Message> + 'a>;
+type Build<'a> = Box<dyn Fn(Range<usize>, f32) -> table::Table<'a, Message> + 'a>;
 
 pub(super) struct Rows<'a> {
     heights: Heights,
@@ -74,7 +78,7 @@ impl<'a> Rows<'a> {
         heights: Heights,
         selected: Option<usize>,
         id: &'static str,
-        build: impl Fn(Range<usize>, f32) -> Element<'a, Message> + 'a,
+        build: impl Fn(Range<usize>, f32) -> table::Table<'a, Message> + 'a,
     ) -> Self {
         Self {
             heights,
@@ -137,7 +141,13 @@ impl Widget<Message, Theme, Renderer> for Rows<'_> {
             .clone()
             .unwrap_or(0..FIRST);
         self.built = want.start.min(count)..want.end.min(count);
-        self.content = (self.build)(self.built.clone(), self.heights.origin(self.built.start));
+        let table = (self.build)(self.built.clone(), self.heights.origin(self.built.start));
+        let table = if self.lines_drawn() {
+            table.padding_y(HALF_SEPARATOR).separator_y(0)
+        } else {
+            table
+        };
+        self.content = table.into();
         tree.diff_children(std::slice::from_ref(&self.content));
         let table = self
             .content
@@ -175,6 +185,17 @@ impl Widget<Message, Theme, Renderer> for Rows<'_> {
             cursor,
             viewport,
         );
+        let line = table::default(theme).separator_y;
+        self.lines(layout.bounds()).for_each(|bounds| {
+            renderer.fill_quad(
+                renderer::Quad {
+                    bounds,
+                    snap: true,
+                    ..renderer::Quad::default()
+                },
+                line,
+            );
+        });
     }
 
     fn operate(
@@ -265,6 +286,28 @@ impl Widget<Message, Theme, Renderer> for Rows<'_> {
 }
 
 impl Rows<'_> {
+    /// Returns whether the widget draws the lines above the built rows, which
+    /// the table draws itself from the top of the list, where it lies under
+    /// no spacer
+    fn lines_drawn(&self) -> bool {
+        self.built.start > 0
+    }
+
+    /// Returns the areas of the lines above the built rows in the widget at
+    /// `bounds`, where the widget draws them
+    fn lines(&self, bounds: Rectangle) -> impl Iterator<Item = Rectangle> + '_ {
+        let drawn = if self.lines_drawn() {
+            self.built.clone()
+        } else {
+            0..0
+        };
+        self.heights.lines_in(drawn).map(move |line| Rectangle {
+            y: bounds.y + line,
+            height: ROW_SEPARATOR,
+            ..bounds
+        })
+    }
+
     /// Returns where the table of the built rows lies
     fn table(layout: Layout<'_>) -> Layout<'_> {
         layout

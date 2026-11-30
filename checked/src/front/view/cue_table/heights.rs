@@ -31,7 +31,7 @@ use iced::{
 use unicode_width::UnicodeWidthStr;
 
 use super::{
-    CELL_PADDING, CELL_SPACE, INDENT, ROW_PADDING, ROW_SEPARATOR,
+    CELL_PADDING, CELL_SPACE, HALF_SEPARATOR, INDENT, ROW_PADDING, ROW_SEPARATOR,
     cells::{name_text, state_lines},
     columns::Column,
     fitting::Fitted,
@@ -55,6 +55,10 @@ pub(super) struct Heights {
     /// Distance from the top of the table to the top of each row, which
     /// lies below the header, and the height of all the rows
     tops: Vec<f32>,
+    /// Distance from the top of the table to the line above each row, as
+    /// the table draws it, which adds up the rows in another order than it
+    /// lays them out in
+    lines: Vec<f32>,
     total: f32,
 }
 
@@ -70,11 +74,25 @@ impl Heights {
                 (tops, (top, height))
             },
         );
+        // The table draws a line after the header and after each row but the last, each
+        // at the sum of what lies above it, and adds the thickness of the line afterwards
+        let (lines, _) = rows.iter().fold(
+            (Vec::with_capacity(rows.len()), 0.0_f32),
+            |(mut lines, line), &height| {
+                lines.push(line);
+                (lines, (line + ROW_SEPARATOR) + height)
+            },
+        );
         let total = tops
             .last()
             .zip(rows.last())
             .map_or(0.0, |(top, height)| top + height);
-        Self { rows, tops, total }
+        Self {
+            rows,
+            tops,
+            lines,
+            total,
+        }
     }
 
     pub(super) fn count(&self) -> usize {
@@ -92,9 +110,20 @@ impl Heights {
     }
 
     /// Returns the height of the spacer that stands in the place of the rows
-    /// before `row`, which a table adds to its separator to get the top of `row`
+    /// before `row`, which a table adds to its separator to get the top of
+    /// `row`.  A table that has no separator of its own, and whose padding
+    /// stands for half of one on each side, adds the padding of its top too.
     pub(super) fn origin(&self, row: usize) -> f32 {
-        self.tops.get(row).map_or(0.0, |top| top - ROW_SEPARATOR)
+        match self.tops.get(row) {
+            Some(top) if row > 0 => top - ROW_SEPARATOR - HALF_SEPARATOR,
+            _ => 0.0,
+        }
+    }
+
+    /// Returns the distances from the top of the table to the lines above the
+    /// rows in `range`, which lies within the rows
+    pub(super) fn lines_in(&self, range: Range<usize>) -> impl Iterator<Item = f32> + '_ {
+        self.lines[range].iter().copied()
     }
 
     /// Returns the rows that lie in part between `from` and `to`, counted

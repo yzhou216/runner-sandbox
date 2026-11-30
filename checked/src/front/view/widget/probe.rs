@@ -12,12 +12,12 @@
 use std::{cell::RefCell, rc::Rc};
 
 use iced::{
-    Element, Event, Length, Pixels, Rectangle, Renderer, Size, Theme,
+    Color, Element, Event, Length, Pixels, Rectangle, Renderer, Size, Theme,
     advanced::{
         Shell, clipboard,
         layout::{self, Layout},
         mouse, renderer,
-        renderer::Headless,
+        renderer::{Headless, Renderer as _},
         widget::{
             Operation, Widget,
             tree::{self, Tree},
@@ -134,6 +134,18 @@ impl<'a> Rig<'a> {
             mouse::Cursor::Unavailable,
             &Rectangle::with_size(self.size),
         );
+    }
+
+    /// Draws the widget on a clean renderer and returns the pixels of the
+    /// window, in RGBA order, so that two widgets can be compared as seen
+    pub(in crate::front::view) fn pixels(&mut self) -> Vec<u8> {
+        self.renderer.reset(Rectangle::with_size(self.size));
+        self.draw();
+        self.renderer.screenshot(
+            Size::new(self.size.width as u32, self.size.height as u32),
+            1.0,
+            Color::WHITE,
+        )
     }
 
     /// Returns what the pointer at `cursor` shows over the widget

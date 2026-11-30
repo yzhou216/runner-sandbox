@@ -15,7 +15,10 @@ use crate::{
     front::{
         App,
         view::{
-            cue_table::{Column, cells::Header, fitting::fitting, layout::Layout, table_of},
+            cue_table::{
+                Column, HALF_SEPARATOR, ROW_SEPARATOR, cells::Header, fitting::fitting,
+                layout::Layout, table_of,
+            },
             widget::probe::Rig,
         },
     },
@@ -105,13 +108,31 @@ pub(in crate::front::view::cue_table) fn cues(count: u32, groups: bool) -> Vec<C
 /// Top and height of each row
 type Spans = Vec<[f32; 2]>;
 
-/// Spans of the rows as they are worked out and as iced lays them out, and
-/// the height of the table in both
-type Compared = (Spans, Spans, [f32; 2]);
+/// Spans of the rows as they are worked out and as iced lays them out, the
+/// height of the table in both, and the distance to the line above each row
+/// as they are worked out and as iced draws it
+type Compared = (Spans, Spans, [f32; 2], [Vec<f32>; 2]);
+
+/// Returns the distance to each line between the rows of a table that iced
+/// draws, whose rows are `heights` tall under a header of no height, by the
+/// sums of its own: the height of the row and the line are added to the
+/// distance in turn, which is not how it adds the tops of the rows
+fn drawn(heights: &[f32]) -> Vec<f32> {
+    std::iter::once(0.0)
+        .chain(heights.iter().copied())
+        .scan(0.0_f32, |distance, height| {
+            let line = *distance + height;
+            *distance = line + ROW_SEPARATOR;
+            Some(line)
+        })
+        .take(heights.len())
+        .collect()
+}
 
 /// Returns, for each row of the list of `cues` in a room `room` wide, its top
-/// and height as they are worked out and as iced lays them out, and the
-/// height of the table in both, or none where the prediction gives way
+/// and height as they are worked out and as iced lays them out, the height of
+/// the table in both, and the lines above the rows as they are worked out and
+/// as iced draws them, or none where the prediction gives way
 fn compared(cues: Vec<Cue>, room: f32) -> Option<Compared> {
     let app = App {
         workspace: fresh(cues),
@@ -133,7 +154,7 @@ fn compared(cues: Vec<Cue>, room: f32) -> Option<Compared> {
     let rig = Rig::sized(table.into(), Size::new(room, f32::INFINITY));
     let root = rig.layout();
     // A row is as tall as its tallest cell, and lies where its cells do
-    let laid = root
+    let laid: Spans = root
         .children()
         .skip(columns.len())
         .collect::<Vec<_>>()
@@ -153,7 +174,21 @@ fn compared(cues: Vec<Cue>, room: f32) -> Option<Compared> {
             [top, height]
         })
         .collect();
-    Some((spans, laid, [worked.total(), root.bounds().height]))
+    // A table that draws no lines, padded by half of one, reaches the top of each row but the
+    // first from the spacer of its origin by the sums that iced makes
+    (1..worked.count()).for_each(|row| {
+        let (top, _) = worked.span(row).expect("a row in the list");
+        assert_eq!(
+            HALF_SEPARATOR + (worked.origin(row) + ROW_SEPARATOR),
+            top,
+            "origin of row {row} in {room}"
+        );
+    });
+    let lines = [
+        worked.lines_in(0..worked.count()).collect(),
+        drawn(&laid.iter().map(|&[_, height]| height).collect::<Vec<_>>()),
+    ];
+    Some((spans, laid, [worked.total(), root.bounds().height], lines))
 }
 
 /// Checks that the rows lie where iced lays them out, to the last bit, since
@@ -163,7 +198,8 @@ fn check(count: u32, groups: bool) {
     let compared_rooms: usize = ROOMS
         .iter()
         .filter_map(|&room| {
-            let (worked, laid, [total, height]) = compared(cues(count, groups), room)?;
+            let (worked, laid, [total, height], [worked_lines, drawn_lines]) =
+                compared(cues(count, groups), room)?;
             assert_eq!(worked.len(), laid.len());
             worked
                 .iter()
@@ -176,6 +212,10 @@ fn check(count: u32, groups: bool) {
                     );
                 });
             assert_eq!(total, height, "table in {room}");
+            assert_eq!(
+                worked_lines, drawn_lines,
+                "lines between the rows in {room}, worked out and drawn"
+            );
             Some(())
         })
         .count();
