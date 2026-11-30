@@ -18,13 +18,13 @@ use iced::{
 };
 
 use super::super::rows::scroll::scrolled_to;
-use crate::front::{App, stepping::reveal, view};
+use crate::front::{App, layout, stepping::reveal};
 
 impl App {
     /// Returns what the sidebar shows as current, which is a list or the
     /// outputs
     pub(in crate::front::update) fn shown_list(&self) -> (usize, bool) {
-        (self.list, self.outputs_shown)
+        (self.navigation.list(), self.navigation.outputs_shown())
     }
 }
 
@@ -52,13 +52,13 @@ impl Operation for Current {
         translation: Vector,
         _state: &mut dyn Scrollable,
     ) {
-        if id == Some(&Id::new(view::SIDEBAR_SCROLL)) {
+        if id == Some(&Id::new(layout::SIDEBAR_SCROLL)) {
             self.list = Some((content_bounds.y, translation.y, bounds.height));
         }
     }
 
     fn container(&mut self, id: Option<&Id>, bounds: Rectangle) {
-        if id == Some(&Id::new(view::CURRENT_LIST)) {
+        if id == Some(&Id::new(layout::CURRENT_LIST)) {
             self.entry = Some(bounds);
         }
     }
@@ -69,8 +69,11 @@ impl Operation for Current {
         };
         let top = entry.y - origin;
         // Gap of the column on each side keeps the whole radio in sight
-        let (above, below) = (top - view::SPACING, top + entry.height + view::SPACING);
-        scrolled_to(view::SIDEBAR_SCROLL, reveal(above, below, scrolled, height))
+        let (above, below) = (top - layout::SPACING, top + entry.height + layout::SPACING);
+        scrolled_to(
+            layout::SIDEBAR_SCROLL,
+            reveal(above, below, scrolled, height),
+        )
     }
 }
 
