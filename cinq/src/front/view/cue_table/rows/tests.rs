@@ -134,11 +134,14 @@ fn a_long_list_builds_the_rows_near_the_window_only() {
         let app = app(5_000, 1);
         scrolled(&mut rig(&app, usize::MAX), 0.0).texts.len()
     };
-    // Rows of every kind come with a few texts each
-    assert!(whole > 20_000, "the whole list builds {whole} texts");
-    [start, middle, end]
-        .iter()
-        .for_each(|&built| assert!(built < 1_500, "the window of 5,000 cues builds {built}"));
+    // Collapsed groups hide rows, and some cells hold no text
+    assert!(whole > 10_000, "the whole list builds {whole} texts");
+    [start, middle, end].iter().for_each(|&built| {
+        assert!(
+            built * 10 < whole,
+            "the window of 5,000 cues builds {built}"
+        )
+    });
     let (small, ..) = built(1_000);
     assert!(
         start < small * 2,
