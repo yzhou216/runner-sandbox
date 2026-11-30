@@ -17,7 +17,7 @@ use iced::{Size, window};
 
 use super::Stage;
 use crate::{
-    back::{Cue, CueId, Kind, Picture, fresh, loaded, silent},
+    back::{Cue, CueId, CueList, Kind, Picture, Workspace, loaded, silent},
     front::{App, MAIN_SIZE, Message, STAGE_SIZE, view},
 };
 
@@ -28,7 +28,7 @@ fn show(kind: Kind) -> App {
         .file("movie.mp4")
         .build();
     let loaded = loaded(1, "movie.mp4", silent(10.0));
-    let workspace = fresh(vec![cue]).apply(loaded);
+    let workspace = Workspace::new(vec![CueList::new("Main", vec![cue])]).apply(loaded);
     App {
         workspace,
         main: Some(window::Id::unique()),
@@ -36,17 +36,14 @@ fn show(kind: Kind) -> App {
     }
 }
 
-/// Returns the state with a show of video cues and its stage window open
 fn opened() -> App {
     show(Kind::Video).staged().0
 }
 
-/// Returns the stage window of `app`
 fn stage_of(app: &App) -> window::Id {
     app.stage.window().expect("the stage window opens")
 }
 
-/// Returns the state after the operator closes the stage window
 fn closing(app: App) -> App {
     let stage = stage_of(&app);
     app.closed(stage).0

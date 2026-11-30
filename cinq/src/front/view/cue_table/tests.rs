@@ -15,7 +15,7 @@ use iced::{Theme, widget::text};
 
 use super::Column;
 use crate::{
-    back::{Command, Cue, CueId, Edit, Kind, OutputId, Sends, Workspace, fresh, loaded, sound},
+    back::{Command, Cue, CueId, CueList, Edit, Kind, OutputId, Sends, Workspace, loaded, sound},
     front::view::theme,
 };
 
@@ -23,7 +23,7 @@ fn show(sends: Option<Sends>) -> Workspace {
     let cue = Cue::new(CueId(1), "1", Kind::Audio, "Rain")
         .file("rain.ogg")
         .build();
-    fresh(vec![cue])
+    Workspace::new(vec![CueList::new("Main", vec![cue])])
         .apply(loaded(1, "rain.ogg", sound(10.0)))
         .apply(Command::add_output(1, 1))
         .apply(Command::Edit(CueId(1), Edit::Sends(sends)))
@@ -44,7 +44,6 @@ fn told<Style>(lines: Vec<(String, Style)>) -> Vec<String> {
     lines.into_iter().map(|(line, _)| line).collect()
 }
 
-/// Returns whether `style` is the color of a warning
 fn yellow(style: impl Fn(&Theme) -> text::Style) -> bool {
     let theme = theme::modus_vivendi();
     style(&theme).color == text::warning(&theme).color

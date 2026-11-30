@@ -19,7 +19,7 @@ pub(super) fn picture(id: u32) -> Cue {
         .build()
 }
 
-pub(crate) fn video(id: u32) -> Cue {
+pub(in crate::back) fn video(id: u32) -> Cue {
     Cue::new(CueId(id), id.to_string(), Kind::Video, "Movie")
         .file("movie.mp4")
         .build()
@@ -43,15 +43,10 @@ pub(in crate::back) fn continuing_after(id: u32, post_wait: f32) -> Cue {
     }
 }
 
-pub(crate) fn memo(id: u32) -> Cue {
-    Cue::new(CueId(id), id.to_string(), Kind::Memo, "Note").build()
-}
-
-pub(crate) fn group(id: u32) -> Cue {
+pub(super) fn group(id: u32) -> Cue {
     Cue::new(CueId(id), id.to_string(), Kind::Group, "Group").build()
 }
 
-/// Returns the cue at `depth` in groups
 pub(super) fn within(depth: u8, cue: Cue) -> Cue {
     Cue { depth, ..cue }
 }
@@ -68,7 +63,6 @@ pub(super) fn vamp(id: u32) -> Cue {
     }
 }
 
-/// Returns the cue that waits `seconds` before it starts
 pub(in crate::back) fn pre_waiting(seconds: f32, cue: Cue) -> Cue {
     Cue {
         pre_wait: seconds.into(),
@@ -76,7 +70,6 @@ pub(in crate::back) fn pre_waiting(seconds: f32, cue: Cue) -> Cue {
     }
 }
 
-/// Returns the cue that loops the whole of its clip
 pub(in crate::back) fn looped(cue: Cue) -> Cue {
     Cue {
         looping: true,
@@ -84,7 +77,6 @@ pub(in crate::back) fn looped(cue: Cue) -> Cue {
     }
 }
 
-/// Returns the cue that starts the next cue as it starts
 pub(super) fn following(cue: Cue) -> Cue {
     Cue {
         advance: Advance::Follow,
