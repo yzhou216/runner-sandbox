@@ -22,7 +22,7 @@ use crate::{
             patch::{Gains, Key, Patch},
             sound::{
                 mixer::{Mixers, channels_of},
-                preload::{Preloader, Wanted},
+                preload::{Preloader, Taken, Wanted},
                 voice::{Target, Voice},
             },
         },
@@ -48,15 +48,16 @@ impl Audio {
             ..
         } = self;
         let sounding = sounding(workspace);
+        preloader.dismiss(|cue| sounding.contains_key(cue));
         let mut gains = routes(patch, mixers, workspace, &sounding);
         let (mut kept, ended) = settled(std::mem::take(voices), &sounding);
         ended.into_values().for_each(|voice| voice.stop(mixers));
-        let (playing, failures): (HashMap<_, _>, Vec<Command>) = sounding
+        let (playing, failures): (Vec<_>, Vec<Command>) = sounding
             .into_iter()
             .map(|(id, (cue, active, clip))| {
                 let wanted = gains.remove(&id).unwrap_or_default();
                 let voice = if let Some(voice) = kept.remove(&id) {
-                    reconciled(mixers, voice, wanted, workspace.path(cue), active, clip)
+                    reconciled(mixers, voice, wanted, workspace.path(cue), active, clip).map(Some)
                 } else {
                     let again = begun.get(&id) == Some(&active.run);
                     started(
@@ -69,10 +70,11 @@ impl Audio {
                     )
                 };
                 voice
-                    .map(|voice| (id, voice.followed(active)))
+                    .map(|voice| voice.map(|voice| (id, voice.followed(active))))
                     .map_err(|reason| unplayable(workspace, cue, reason))
             })
             .partition_result();
+        let playing: HashMap<_, _> = playing.into_iter().flatten().collect();
         *begun = playing.iter().map(|(&id, voice)| (id, voice.run)).collect();
         *voices = playing;
         let reports = reports(workspace, voices, mixers);
@@ -179,9 +181,12 @@ fn ended_early(workspace: &Workspace, cue: &Cue) -> Command {
 }
 
 /// Starts the sound of a run on each device that `gains` name, from the
-/// sound that `preloader` made ready for it where there is one.  A run that
-/// starts again, on other devices, has none to take, since the sound made
-/// ready waits at the start of its clip and is for the next GO of its cue.
+/// sound that `preloader` made ready for it where there is one, and returns
+/// none while a thread opens the file of one that was not made ready, since
+/// opening it here could wait on the disk, and GO may never wait.  A run that
+/// starts again, on other devices, has no sound to take, since the sound
+/// made ready waits at the start of its clip and is for the next GO of its
+/// cue, and it opens its file here, as no GO starts it.
 fn started(
     mixers: &mut Mixers,
     gains: &[(Key, Gains)],
@@ -189,20 +194,19 @@ fn started(
     path: Option<PathBuf>,
     active: &Active,
     clip: Clip,
-) -> Result<Voice, String> {
+) -> Result<Option<Voice>, String> {
     let path = path.ok_or_else(|| Problem::NoFile.to_string())?;
     let wanted = Wanted { path, clip };
     let targets = targets(mixers, gains);
     // With no device to play on, the sound made ready stays for the device
-    // that comes to play the run
-    let ready = preloader
-        .filter(|_| !targets.is_empty())
-        .and_then(|preloader| preloader.take(active.id, &wanted));
-    match ready {
-        Some(Ok(sound)) => Voice::start(targets, sound, &wanted.path, active, clip),
-        // Sound that could not be made ready, whose file may have come back
-        // since
-        _ => Voice::open(targets, &wanted.path, active, clip),
+    // that comes to play the run, and there is no file to open
+    let Some(preloader) = preloader.filter(|_| !targets.is_empty()) else {
+        return Voice::open(targets, &wanted.path, active, clip).map(Some);
+    };
+    match preloader.for_go(active.id, &wanted, active.level) {
+        Taken::Ready(sound) => Voice::start(targets, sound, &wanted.path, active, clip).map(Some),
+        Taken::Failed(reason) => Err(reason),
+        Taken::Waiting => Ok(None),
     }
 }
 

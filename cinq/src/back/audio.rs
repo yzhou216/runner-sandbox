@@ -8,12 +8,13 @@
 //! stays the only record of what should be heard, so a sound that cannot
 //! start, or that stops before its file ends, goes back to it as a file that
 //! cannot be played.  A thread of its own makes ready the sounds that runs
-//! may start next, so that GO waits on no file.  A thread for each audio
-//! device opens it and tries again if it fails, so that a slow device never
-//! stops the window.  The sound of a video file plays from the file's sound
-//! track, along with the silence that AAC encoders put around the sound,
-//! since the decoder reads no edit list, which marks that silence for
-//! players to skip.  Each cue plays on the outputs that it sends to, which
+//! may start next, so that GO waits on no file, and a sound that GO finds not
+//! ready opens on a thread of its own and starts once it has.  A thread for
+//! each audio device opens it and tries again if it fails, so that a slow
+//! device never stops the window.  The sound of a video file plays from the
+//! file's sound track, along with the silence that AAC encoders put around
+//! the sound, since the decoder reads no edit list, which marks that silence
+//! for players to skip.  Each cue plays on the outputs that it sends to, which
 //! play on channels of audio devices, as [`patch`] tells, and a
 //! [`mixer`](sound::mixer) of cinq's own plays each device, since kira mixes
 //! in stereo alone.
@@ -35,7 +36,7 @@ use std::{
 use itertools::Itertools;
 use kira::sound::{FromFileError, streaming::StreamingSoundData};
 
-use super::{CueId, OutputId, Workspace, failure::unreadable};
+use super::{CueId, OutputId, TICK, Workspace, failure::unreadable};
 pub use devices::{device::devices, fault::Fault};
 use devices::{fault::RETRY, probes::Probes};
 use patch::Patch;
@@ -133,13 +134,15 @@ impl Audio {
     /// again, since only a sync takes in what the threads of the devices
     /// answer and tries a device again, and an idle interface runs none.
     /// A device that is fine, or that cannot be tried again, asks for no
-    /// look.
+    /// look.  A sound that GO waits for to open asks for a look every tick,
+    /// which the clock gives while a cue runs, but not while all are paused.
     pub fn checks(&self) -> Option<Duration> {
         let failing = self.mixers.values().any(|mixer| match mixer {
             Ok(mixer) => mixer.failure().is_some(),
             Err(fault) => fault.retried(),
         });
-        (failing || self.opener.busy()).then_some(RETRY)
+        let slow = (failing || self.opener.busy()).then_some(RETRY);
+        self.preloader.hurrying().then_some(TICK).or(slow)
     }
 
     /// Makes the sound match the workspace, and returns the workspace with
@@ -212,11 +215,13 @@ pub(super) struct Probed {
 /// Reads how long the sound of a file plays, or why it cannot be played.
 /// This opens the file and reads its format without decoding the sound.
 pub(super) fn probe(file: &Path) -> Result<Probed, String> {
-    let data = StreamingSoundData::from_file(file).map_err(reason)?;
-    let channels = channels::of_wav(file).map_err(unreadable)?;
+    // Read first, so that no decoder of kira is made for a file that it
+    // would spin on
+    let channels = channels::of(file).map_err(unreadable)?;
     if channels.is_some_and(|count| count > 2) {
         return Err("holds more than two channels".to_owned());
     }
+    let data = StreamingSoundData::from_file(file).map_err(reason)?;
     let duration = data.duration().as_secs_f64();
     Ok(Probed {
         duration: duration as f32,
