@@ -43,7 +43,7 @@ env:
     haskell.compiler.ghc622Bootstrap
     haskell.compiler.ghc622Bootstrap.tests.fixpoint
     haskell.compiler.ghc622Bootstrap.tests.hello
-  FROM: 45547286231 # riscv64-export.yml, base and stage 2's part 1 at 4ce9145b
+  FROM: 46222822895 # Stage 2 at bc7a8d37
   # Memory, disk and load every ten minutes, in the background of each build
   RESLOG: >-
     while sleep 600; do
