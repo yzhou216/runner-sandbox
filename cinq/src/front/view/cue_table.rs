@@ -22,7 +22,7 @@ mod name;
 #[cfg(test)]
 mod tests;
 
-use std::rc::Rc;
+use std::{collections::HashSet, rc::Rc};
 
 use iced::{
     Element, Fill, padding,
@@ -31,7 +31,7 @@ use iced::{
 
 use super::{CUES, SELECTED, faults, marked_row};
 use crate::{
-    back::{Cue, Groups, Workspace},
+    back::{Cue, Groups, InstrumentId, Workspace},
     front::{App, Message, keymap::Action},
 };
 use cells::table_column;
@@ -45,11 +45,12 @@ use layout::Layout;
 pub(in crate::front) fn searchable(
     workspace: &Workspace,
     groups: &Groups,
+    patched: &HashSet<InstrumentId>,
     cue: &Cue,
 ) -> Vec<String> {
     use Column::{Action, Name, Number, Target, Then, Type};
     [Number, Type, Name, Target, Action, Then]
-        .map(|column| column.text(workspace, groups, cue))
+        .map(|column| column.text(workspace, groups, patched, cue))
         .to_vec()
 }
 
@@ -115,7 +116,7 @@ pub(super) fn view(app: &App) -> Element<'_, Message> {
 }
 
 fn list<'a>(app: &'a App, room: f32) -> Element<'a, Message> {
-    let layout = Rc::new(Layout::of(app.current()));
+    let layout = Rc::new(Layout::of(&app.workspace, app.current()));
     let fitting = fitting(app, &layout, room);
     // Where the Target column is gone, a collapsed group tells its count after its name
     let counting = fitting.iter().all(|&(column, _)| column != Column::Target);
@@ -132,7 +133,7 @@ fn list<'a>(app: &'a App, room: f32) -> Element<'a, Message> {
     let rows = if app.current().cues.is_empty() {
         empty(app)
     } else {
-        let selected = app.selected.and_then(|id| layout.row_of(id));
+        let selected = app.navigation.selected().and_then(|id| layout.row_of(id));
         let rows = table(false, layout.rows()).padding_y(0);
         marked_row(rows, fitting.len(), selected, SELECTED)
     };
