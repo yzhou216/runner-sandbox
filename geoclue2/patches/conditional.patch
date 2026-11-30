@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: MIT
+#
+# Change to pkgs/by-name/ge/geoclue2/package.nix of nixpkgs, under the
+# license of nixpkgs.
+
+diff --git i/pkgs/by-name/ge/geoclue2/package.nix w/pkgs/by-name/ge/geoclue2/package.nix
+index a2cf3a7ee..a5286cd8f 100644
+--- i/pkgs/by-name/ge/geoclue2/package.nix
++++ w/pkgs/by-name/ge/geoclue2/package.nix
+@@ -20,6 +20,7 @@
+   glib-networking,
+   python3,
+   wrapGAppsHook3,
++  wrapGAppsNoGuiHook,
+   gobject-introspection,
+   vala,
+   withDemoAgent ? false,
+@@ -57,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     intltool
+     meson
+     ninja
+-    wrapGAppsHook3
++    (if withDemoAgent then wrapGAppsHook3 else wrapGAppsNoGuiHook)
+     python3
+     vala
+     gobject-introspection
