@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hints of the keys that act where a field, a checkbox, or a
-//! drop-down list has the keyboard
-
 mod hinting;
 mod notices;
 
@@ -16,10 +13,10 @@ use super::{
         hints_in,
         order::{self, YIELDING_IN_FIELD},
     },
-    GO, added, before, has_hint, held, hinted, holding, opened, opened_with, texts,
+    GO, added, before, has_hint, held, hinted, opened, opened_with, texts,
 };
 use crate::{
-    back::{Cue, CueId, Kind, fresh},
+    back::{Cue, CueId, CueList, Kind, Workspace},
     front::{
         App,
         app::{Held, Keyboard},
@@ -36,7 +33,7 @@ fn holding_file(keymap: Keymap, file: &str, keyboard: Keyboard) -> App {
     App {
         keyboard,
         selected: Some(CueId(1)),
-        workspace: fresh(vec![cue]),
+        workspace: Workspace::new(vec![CueList::new("Main", vec![cue])]),
         ..opened_with(keymap, false, false)
     }
 }

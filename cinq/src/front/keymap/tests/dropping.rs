@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a key that ends no command, which drops the keys typed so far
-
 use super::*;
 
 #[test]
