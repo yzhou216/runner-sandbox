@@ -5,7 +5,7 @@
 //! Undo and redo on a workspace, which take changes back and make them
 //! again without recording them as new changes
 
-use super::{Change, Placed, Standby, Turn};
+use super::{Change, Entry, Placed, Standby, Turn};
 use crate::back::workspace::Workspace;
 
 impl Workspace {
@@ -72,8 +72,11 @@ impl Workspace {
         }
     }
 
-    fn allows(&self, change: &Change) -> bool {
-        !self.show_mode || matches!(change, Change::Standby(_))
+    fn allowed<'a>(&self, entries: &'a [Entry]) -> Option<&'a Change> {
+        entries
+            .last()
+            .map(|entry| &entry.change)
+            .filter(|change| !self.show_mode || matches!(change, Change::Standby(_)))
     }
 
     fn reverted(self, change: Change) -> Self {
