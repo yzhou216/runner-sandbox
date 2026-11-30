@@ -16,8 +16,7 @@ use crate::{
 
 /// Returns whether `message` reports something that happened without the
 /// operator, which changes nothing that the operator was in the middle of,
-/// and moves no keyboard but for a window taking it, which drops the keys
-/// typed halfway
+/// and moves no keyboard
 pub(super) fn passive(message: &Message) -> bool {
     matches!(
         message,
@@ -31,7 +30,7 @@ pub(super) fn passive(message: &Message) -> bool {
             | Message::OscIgnored(_)
             | Message::OscListening
             | Message::LinkOpened(_)
-            | Message::AudioDevicesListed(..)
+            | Message::AudioDevicesListed(_)
             | Message::AudioDeviceKept(_)
             | Message::Saved(_)
             | Message::SearchSettled
@@ -128,28 +127,18 @@ impl App {
         } else {
             this.settled()
         };
-        // A key sequence waits through nothing that moves the keyboard to
-        // another window, as one that another program took and gave back
-        let waiting = typing && !matches!(message, Message::WindowFocused(_));
         let app = Self {
-            keys: if waiting { app.keys } else { Vec::new() },
+            keys: if typing { app.keys } else { Vec::new() },
             notices: app.notices.while_typing(typing),
             typed: app.typed.filter(|_| kept),
             ..app
         };
         let shown = app.shown_list();
         let (app, task) = app.handled(message);
-        let (app, task) = if app.shown_list() == shown {
-            (app, task)
+        let task = if app.shown_list() == shown {
+            task
         } else {
-            // Cues and outputs have registers of their own, so a copy notice no longer fits
-            let clipped = app
-                .notices
-                .clipped
-                .clone()
-                .filter(|_| app.outputs_shown == shown.1);
-            let notices = app.notices.with_clipped(clipped);
-            (Self { notices, ..app }, task.chain(reveal_current_list()))
+            task.chain(reveal_current_list())
         };
         let app = Self {
             problems: app.problems.with_link_while(app.help),

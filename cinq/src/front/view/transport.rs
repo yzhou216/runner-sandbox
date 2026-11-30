@@ -14,7 +14,7 @@ use super::{
     widget::{Button, shortened},
 };
 use crate::{
-    back::{Cue, one_line},
+    back::Cue,
     front::{App, Message},
 };
 
@@ -34,7 +34,10 @@ pub(super) fn view(app: &App, window: f32) -> Element<'_, Message> {
     let list = app.current();
     let standby = list.standby.and_then(|id| app.workspace.cue(id));
     let [title, notes, chain] = lines(app, standby);
-    let chain = chain_line(app, chain);
+    let chain = match app.workspace.moving(app.list) {
+        Some((target, seconds)) => format!("{}; {chain}", format::moving(target, seconds)),
+        None => chain,
+    };
     let buttons = buttons(app);
     // The notes and the chain take the width under the title and the buttons,
     // which a narrow window puts under the title, so that it reads
@@ -58,35 +61,13 @@ pub(super) fn view(app: &App, window: f32) -> Element<'_, Message> {
     .into()
 }
 
-/// Returns `chain` led by how many cues are paused and by the move of the
-/// list that is under way, each where there is one
-fn chain_line(app: &App, chain: String) -> String {
-    let held = app
-        .workspace
-        .active()
-        .iter()
-        .filter(|active| active.paused)
-        .count();
-    [
-        format::paused(held),
-        app.workspace
-            .moving(app.list)
-            .map(|(target, seconds)| format::moving(target, seconds)),
-    ]
-    .into_iter()
-    .flatten()
-    .chain([chain])
-    .collect::<Vec<_>>()
-    .join("; ")
-}
-
 /// Returns the title, the notes, and the chain of `standby`, or of the end
 /// of the list, always three lines, so that the parts below stay where they
 /// are as standby moves
 fn lines(app: &App, standby: Option<&Cue>) -> [String; 3] {
     match standby {
         Some(cue) => {
-            let notes = Some(one_line(&cue.notes))
+            let notes = Some(Cue::one_line(&cue.notes))
                 .filter(|notes| !notes.is_empty())
                 .unwrap_or_else(|| "none".to_owned());
             [

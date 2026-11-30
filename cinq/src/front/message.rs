@@ -150,9 +150,7 @@ pub enum Message {
     Patch(PatchEdit),
     /// Asks which file an audio, video, or picture cue plays or shows
     ChooseFile(CueId),
-    /// Answers [`Self::ChooseFile`] with the file for the cue of the show
-    /// with that serial number, which a show opened since does not take
-    FileChosen(u64, CueId, PathBuf),
+    FileChosen(CueId, PathBuf),
     /// Undoes a number of changes, stopping at the oldest
     Undo(usize),
     /// Redoes a number of changes, stopping at the newest
@@ -212,8 +210,8 @@ pub enum Message {
     /// Asks for the audio devices afresh, as their list opens
     ListAudioDevices,
     /// ID and name of each audio device that sound can play on, or why they
-    /// could not be listed, for the asking of that number
-    AudioDevicesListed(u64, Result<Vec<(String, String)>, String>),
+    /// could not be listed
+    AudioDevicesListed(Result<Vec<(String, String)>, String>),
     /// Plays the sound on the audio device of an ID, or on the default
     /// device without one, and keeps the choice in the configuration file
     ChooseAudioDevice(Option<String>),

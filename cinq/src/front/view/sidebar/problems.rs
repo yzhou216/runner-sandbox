@@ -5,6 +5,8 @@
 //! Warnings of the sidebar: a header that counts them and the first few,
 //! each of which selects what it is about when pressed
 
+use std::fmt::Display;
+
 use iced::{
     Element, Fill,
     widget::{column, text, text::Wrapping},
@@ -16,10 +18,7 @@ use super::super::{
     faults::{self, Warning},
     format, warnings,
 };
-use crate::{
-    back::one_line,
-    front::{App, Message},
-};
+use crate::front::{App, Message};
 
 /// Most warnings that the sidebar lists, so that the Default device list
 /// below them stays in view, the rest being counted in a line of their own
@@ -39,10 +38,7 @@ pub(super) fn header(app: &App) -> Element<'_, Message> {
 pub(super) fn list(app: &App) -> Option<Element<'_, Message>> {
     let everything: Vec<Element<'_, Message>> = outputs_failing(app)
         .chain(network(app))
-        .chain(stage(app))
-        .chain(files(app))
-        .chain(ignored(app))
-        .chain(settings(app))
+        .chain(warned(app))
         .chain(cues(app))
         .collect();
     let (shown, left) = limited(everything);
@@ -71,11 +67,7 @@ fn outputs_failing(app: &App) -> impl Iterator<Item = Element<'_, Message>> {
                 format!("{}: {state} ({count}){reason}", named(app, device))
             }
             Warning::Channels { output, fault } => {
-                format!(
-                    "{}: {}",
-                    one_line(&output.name),
-                    fault.state().to_lowercase()
-                )
+                format!("{}: {}", output.name, fault.state().to_lowercase())
             }
         };
         pressing(told, Message::InspectOutput(warning.output()))
@@ -97,8 +89,8 @@ fn network(app: &App) -> impl Iterator<Item = Element<'_, Message>> {
                 .into()
         }))
         .chain(
-            app.problems
-                .osc
+            problems
+                .crashed
                 .iter()
                 .map(|problem| text(problem).style(text::danger).into()),
         )
@@ -147,6 +139,12 @@ fn cues(app: &App) -> impl Iterator<Item = Element<'_, Message>> {
         .unlit_cues()
         .map(|(cue, unlit)| pressing(format!("{cue}: {unlit}"), Message::Select(cue.id)));
     problems.chain(stranded).chain(unlit)
+}
+
+/// Returns a line that selects `cue` when pressed, and tells what is wrong
+/// with it
+fn about(cue: &Cue, wrong: impl Display) -> Line {
+    Line::Press(format!("{cue}: {wrong}"), Message::Select(cue.id))
 }
 
 /// Returns a warning that `message` answers when it is pressed.  A word that

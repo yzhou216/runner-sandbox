@@ -15,41 +15,24 @@
 //! buffer keeps the newest megabyte of output and [`release`] says how many
 //! bytes before it were dropped.  The problems screen itself draws on
 //! [`terminal`], which stays the real one meanwhile.
-//!
-//! No caller waits for standard error, which can block without end while a
-//! terminal is paused or a pipe is full: [`write()`] and [`release`] queue
-//! their bytes for a thread of its own, in the order of the calls, and
-//! return at once.  A program that ends calls [`drain`], or holds a
-//! [`Drain`], to let the thread write what is queued first.
 
 mod buffer;
 #[cfg(unix)]
 mod redirect;
 #[cfg(test)]
 mod tests;
-mod writer;
 
 #[cfg(unix)]
 use std::{fs::File, os::fd::AsFd};
 use std::{
-    io, mem,
-    sync::{Mutex, OnceLock},
-    time::Duration,
+    io::{self, Write},
+    mem,
+    sync::{Mutex, MutexGuard, PoisonError},
 };
 
-use crate::lock::lock;
 use buffer::Buffer;
 #[cfg(unix)]
 use redirect::Redirect;
-use writer::Writer;
-
-/// Longest wait for the thread of standard error to write what is queued,
-/// since a standard error that never unblocks would otherwise keep the
-/// program from ending
-const PATIENCE: Duration = Duration::from_secs(2);
-
-/// Writer of standard error, or nothing where its thread could not start
-static WRITER: OnceLock<Option<Writer>> = OnceLock::new();
 
 /// Terminal on standard error, the real one while output is held
 #[cfg(unix)]
@@ -95,26 +78,29 @@ impl Held {
         if let Some(redirect) = self.redirect {
             redirect.stop();
         }
-        (Self::default(), mem::take(&mut *lock(&BUFFER)).written())
+        (Self::default(), mem::take(&mut *buffer()).written())
     }
 }
 
-/// Queues `bytes` for standard error, or holds them until [`release`] while
+/// Writes `bytes` on standard error, or holds them until [`release`] while
 /// output is held
 pub fn write(bytes: &[u8]) {
-    apply(writing(bytes));
+    apply(|held| {
+        if held.holding {
+            retain(bytes);
+            (held, Vec::new())
+        } else {
+            (held, bytes.to_vec())
+        }
+    });
 }
 
 /// Holds output, from before the problems screen takes the terminal
 pub fn hold() {
-    // Lines queued before belong to the screen that shows now, and the
-    // redirect would send them to the buffer.  The wait takes no lock, so
-    // that no caller of [`write()`] waits for it.
-    drain();
     apply(|held| (held.hold(), Vec::new()));
 }
 
-/// Queues the held output for standard error, once the main screen shows
+/// Writes the held output on standard error, once the main screen shows
 /// again, and stops holding
 pub fn release() {
     apply(Held::released);
@@ -124,7 +110,7 @@ pub fn release() {
 /// to draw on and to ask about the terminal
 #[cfg(unix)]
 pub fn terminal() -> io::Result<Terminal> {
-    match &lock(&HELD).redirect {
+    match &locked().redirect {
         Some(redirect) => redirect.terminal(),
         None => io::stderr().as_fd().try_clone_to_owned().map(File::from),
     }
@@ -135,66 +121,29 @@ pub fn terminal() -> io::Result<Terminal> {
     Ok(io::stderr())
 }
 
-/// Waits until what [`write()`] and [`release`] queued is written, but at
-/// most [`PATIENCE`], for a program that is about to end
-pub fn drain() {
-    if let Some(writer) = WRITER.get().and_then(Option::as_ref) {
-        writer.drain(PATIENCE);
-    }
-}
-
-/// Drains when dropped, so that a program that ends by returning or by a
-/// panic loses nothing queued
-pub struct Drain;
-
-impl Drop for Drain {
-    fn drop(&mut self) {
-        drain();
-    }
-}
-
-/// Steps the state and queues what the step returns while the lock is held,
+/// Steps the state and writes what the step returns while the lock is held,
 /// so that no line comes between a switch of screens and the hold or release
 /// that goes with it
 fn apply(step: impl FnOnce(Held) -> (Held, Vec<u8>)) {
-    apply_to(&HELD, writer(), step);
-}
-
-fn apply_to(
-    state: &Mutex<Held>,
-    writer: Option<&Writer>,
-    step: impl FnOnce(Held) -> (Held, Vec<u8>),
-) {
-    let mut held = lock(state);
+    let mut held = locked();
     let (next, bytes) = step(mem::take(&mut *held));
     *held = next;
-    if let Some(writer) = writer {
-        writer.write(bytes);
-    }
-}
-
-/// Returns the step that holds `bytes`, or writes them when output is not
-/// held
-fn writing(bytes: &[u8]) -> impl FnOnce(Held) -> (Held, Vec<u8>) {
-    move |held| {
-        if held.holding {
-            retain(bytes);
-            (held, Vec::new())
-        } else {
-            (held, bytes.to_vec())
-        }
-    }
-}
-
-/// Returns the writer of standard error, started with the first use, or
-/// nothing where no thread could start, which drops what is written
-fn writer() -> Option<&'static Writer> {
-    WRITER
-        .get_or_init(|| Writer::start(io::stderr()).ok())
-        .as_ref()
+    let _ = io::stderr().write_all(&bytes);
 }
 
 fn retain(bytes: &[u8]) {
-    let mut buffer = lock(&BUFFER);
+    let mut buffer = buffer();
     *buffer = mem::take(&mut *buffer).pushed(bytes);
+}
+
+/// Locks [`HELD`], which a thread that panicked while it held the lock leaves
+/// as it was
+fn locked() -> MutexGuard<'static, Held> {
+    HELD.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+/// Locks [`BUFFER`], which a thread that panicked while it held the lock
+/// leaves as it was
+fn buffer() -> MutexGuard<'static, Buffer> {
+    BUFFER.lock().unwrap_or_else(PoisonError::into_inner)
 }
