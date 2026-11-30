@@ -20,17 +20,18 @@ use crate::back::audio::{
     Audio, Fault,
     devices::fault::RETRY,
     patch::{Key, Need, Patch},
-    sound::{mixer::channels_of, opener::Answer},
+    sound::{mixer::channels_of, opener::Answer, preload::Preloader},
 };
 
 impl Audio {
     /// Opens the devices that the outputs need and that are not open, or
     /// that were opened for fewer channels than the outputs need now.
     /// Closes those that the outputs no longer need, which ends the sounds
-    /// on them.  The other devices play on unbroken, so that a change to one
-    /// output cannot cut the sound of the rest.  Outputs that move within
-    /// the channels that are open only ramp the sounds there, as the next
-    /// sync does.
+    /// on them as [`Audio::route`] does for all.  The other devices play on
+    /// unbroken, so that a change to one output cannot cut the sound of the
+    /// rest.  A device that fails to open, or that stops, opens again as
+    /// [`Audio::revived`] tells.  Outputs that move within the channels that
+    /// are open only ramp the sounds there, as the next sync does.
     pub(super) fn patched(&mut self, patch: Patch) {
         let needs = patch.needs();
         let fits = |need: &Need| match self.mixers.get(&need.key) {
@@ -38,7 +39,7 @@ impl Audio {
             Some(Err(_)) => true,
             None => self.opener.opening(&need.key),
         };
-        let gone: Vec<Key> = self
+        let gone = self
             .mixers
             .keys()
             .filter(|key| needs.iter().all(|need| need.key != **key))
@@ -46,7 +47,7 @@ impl Audio {
             .collect();
         let changed = needs.into_iter().filter(|need| !fits(need)).collect();
         self.patch = patch;
-        self.reopened(changed, &gone);
+        self.reopened(changed, gone);
     }
 
     /// Takes in what the threads of the devices have answered since the last
@@ -77,13 +78,10 @@ impl Audio {
                         .is_some_and(|(have, offered)| offered > have);
                     let need = needs.iter().find(|need| need.key == key);
                     if let Some(need) = need.filter(|_| grown) {
-                        self.reopened(vec![need.clone()], &[]);
+                        self.reopened(vec![need.clone()], Vec::new());
                     }
                 }
             });
-        // After the answers, since a device that was let go while it opened
-        // is idle only once they have come
-        self.opener.retain(&needs);
     }
 
     /// Opens again each device that is absent or has stopped, once every
@@ -114,20 +112,21 @@ impl Audio {
             })
             .filter(|need| self.probes.due(&need.key))
             .collect();
-        short.iter().for_each(|need| {
+        short.into_iter().for_each(|need| {
             self.probes.asked(&need.key);
             self.opener.probe(need);
         });
         if due {
-            self.reopened(failed, &[]);
+            self.reopened(failed, Vec::new());
         }
     }
 
     /// Opens the devices of `needs` anew and closes those of the keys in
-    /// `gone`, after ending the sounds that play on any of them.  A device
-    /// that failed keeps its fault until its thread answers, and one that
-    /// was open and stopped keeps that, so that the warnings do not flicker.
-    fn reopened(&mut self, needs: Vec<Need>, gone: &[Key]) {
+    /// `gone`, after ending the sounds that play on any of them, which the
+    /// next part of the sync starts again where they should play.  A device
+    /// that failed keeps its fault until its thread answers, and one that was
+    /// open and stopped keeps that, so that the warnings do not flicker.
+    fn reopened(&mut self, needs: Vec<Need>, gone: Vec<Key>) {
         let keys: Vec<Key> = needs
             .iter()
             .map(|need| need.key.clone())
@@ -137,16 +136,19 @@ impl Audio {
         if keys.is_empty() {
             return;
         }
-        self.voices = std::mem::take(&mut self.voices)
+        let (stopped, kept): (Vec<_>, Vec<_>) = std::mem::take(&mut self.voices)
             .into_iter()
-            .map(|(id, voice)| {
-                (
-                    id,
-                    voice.retained(|key| !keys.contains(key), &mut self.mixers),
-                )
-            })
-            .filter(|(_, voice)| !voice.is_empty())
-            .collect();
+            .partition(|(_, voice)| voice.keys().iter().any(|key| keys.contains(key)));
+        self.voices = kept.into_iter().collect();
+        // Only a run that restarts needs its sound made again, as
+        // `route` explains, and a retry of a device that nobody
+        // plays on keeps the sounds that are ready for the next GO
+        if !stopped.is_empty() {
+            self.preloader = Preloader::new();
+        }
+        stopped
+            .into_iter()
+            .for_each(|(_, voice)| voice.stop(&mut self.mixers));
         // Old streams close first, which frees a device that a new one may
         // open again, as the thread of a device takes its jobs in order
         keys.iter().for_each(|key| {

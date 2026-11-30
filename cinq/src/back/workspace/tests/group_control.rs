@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the cues that act on a group and of what waits inside it
-
 mod control;
 mod readying;
 mod stopping;
@@ -21,7 +19,10 @@ fn grouped() -> Vec<Cue> {
             ..group(1)
         },
         within(1, audio(2)),
-        pre_waiting(2.0, within(1, group(3))),
+        Cue {
+            pre_wait: 2.0.into(),
+            ..within(1, group(3))
+        },
         within(2, audio(4)),
         audio(5),
     ]

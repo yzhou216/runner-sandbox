@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of copying, cutting, and pasting cues in one show: counts, the order
-//! of the paste, and an empty clipboard
-
 use super::*;
 
 #[test]
@@ -85,10 +82,8 @@ fn pasting_with_an_empty_clipboard_changes_nothing_and_says_that_it_is_empty() {
     assert!(app.workspace.latest_change().is_none());
     assert_eq!(app.notices.told, None);
     assert_eq!(app.notices.remark, Some("The clipboard is empty"));
-    // Next key of any action takes the remark away
     let (moved, _) = app.next(Message::Step(1));
     assert_eq!(moved.notices.remark, None);
-    // Paste that finds cues says nothing
     let pasted = after(
         show(Some(CueId(4))),
         [Message::Copy(1), Message::Paste(Place::After, 1)],

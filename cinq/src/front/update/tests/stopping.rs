@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of what an edit tells of the cues that it stopped
-
 use super::{after, on_clipboard, playing, show, typed_into, typed_setting};
 use crate::{
     back::CueId,

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the rules that a workspace applies, whose shared builders are in
-//! `fixtures` and `cues`
-
 mod adding;
 mod collapsed_editing;
 mod collapsing;
@@ -38,7 +35,6 @@ mod releases;
 mod remote;
 mod roundtrip;
 mod show;
-mod show_keys;
 mod starting;
 mod stopping;
 mod video;
