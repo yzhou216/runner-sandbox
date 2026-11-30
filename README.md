@@ -88,10 +88,9 @@ the PS/2, the USB, and the hot-plugged keyboard:
   `(timeout 2 evtest DEV || true) | grep -q TEXT`.
 - QEMU sends keys from QMP `input-send-event` to the keyboard activated
   last among those not bound to a console.  A USB keyboard with
-  `display=<id>` of a
-  display device takes only the keys sent with `device: <id>`, which lets
-  one VM test two keyboards; QEMU ignores a wrong `display` silently, so
-  check the routing in the guest.
+  `display=<id>` of a display device takes only the keys sent with
+  `device: <id>`, which lets one VM test two keyboards; QEMU ignores a
+  wrong `display` silently, so check the routing in the guest.
 - makima#67 never matches devices made through uinput, so a second
   keyboard for such a test has to be an emulated one, not a uinput one.
 - QEMU's PS/2 keyboard sends no typematic repeats, so makima, which
