@@ -1,0 +1,134 @@
+From 4bd6225c3efd53f0df0eab4b829c4e0bf6e48ab8 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:48:42 -0800
+Subject: [PATCH 1/8] bcachefs-iso: patch the bcachefs module for linux 7.4 as
+ well
+
+The boot.nix of the tty directory builds the bcachefs module of
+bcachefs-tools with bcachefs-linux-7.4.patch, for the const struct
+mnt_idmap of Linux 7.4.  galago and router evaluate with it only
+because modules/nixpkgs.nix allows broken packages, since nixpkgs
+marks the module broken on every kernel from 7.4 on.  bcachefs-iso
+builds on installation-cd-minimal-new-kernel-no-zfs, whose
+linuxPackages_latest is 7.3.6 at the nixpkgs of flake.lock, and it has
+neither the patch nor allowBroken.  Once nixpkgs moves linux_latest to
+7.4, the module of the installer image is marked broken, and the image
+no longer evaluates.
+
+Move the override into modules/nixos/bcachefs, with the patch beside
+it under the same name, and import that directory from the tty
+directory and from bcachefs-iso.  Build the module from
+config.boot.bcachefs.package, as the default of the bcachefs module of
+NixOS does; the package is pkgs.bcachefs-tools on every machine here.
+Clear meta.broken as well, so that the module no longer depends on
+allowBroken.  The patch declares the parameters const only from 7.4 on,
+through a check of LINUX_VERSION_CODE, so the module still builds for
+7.3.
+
+galago and router stay the same: meta does not reach the derivation,
+and the patch keeps its name and contents, on which its store path
+depends.  The bcachefs module of bcachefs-iso gains the patch, which
+changes its toplevel and its image.
+---
+ machines/bcachefs-iso/default.nix             |  5 +++-
+ .../bcachefs-linux-7.4.patch                  |  0
+ modules/nixos/bcachefs/default.nix            | 23 +++++++++++++++++++
+ modules/nixos/tty/boot.nix                    | 16 +------------
+ modules/nixos/tty/default.nix                 |  1 +
+ 5 files changed, 29 insertions(+), 16 deletions(-)
+ rename modules/nixos/{tty => bcachefs}/bcachefs-linux-7.4.patch (100%)
+ create mode 100644 modules/nixos/bcachefs/default.nix
+
+diff --git a/machines/bcachefs-iso/default.nix b/machines/bcachefs-iso/default.nix
+index c5b85e2..b28c6bd 100644
+--- a/machines/bcachefs-iso/default.nix
++++ b/machines/bcachefs-iso/default.nix
+@@ -3,7 +3,10 @@
+   ...
+ }:
+ {
+-  imports = [ ../../modules/nix.nix ];
++  imports = [
++    ../../modules/nix.nix
++    ../../modules/nixos/bcachefs
++  ];
+ 
+   boot.supportedFilesystems.bcachefs = true;
+   isoImage.squashfsCompression = "zstd";
+diff --git a/modules/nixos/tty/bcachefs-linux-7.4.patch b/modules/nixos/bcachefs/bcachefs-linux-7.4.patch
+similarity index 100%
+rename from modules/nixos/tty/bcachefs-linux-7.4.patch
+rename to modules/nixos/bcachefs/bcachefs-linux-7.4.patch
+diff --git a/modules/nixos/bcachefs/default.nix b/modules/nixos/bcachefs/default.nix
+new file mode 100644
+index 0000000..bb56898
+--- /dev/null
++++ b/modules/nixos/bcachefs/default.nix
+@@ -0,0 +1,23 @@
++{ config, ... }:
++let
++  cfg = config.boot.bcachefs;
++in
++{
++  /*
++    Linux 7.4 makes struct mnt_idmap const throughout the VFS, and the
++    bcachefs module of bcachefs-tools 1.39.7 does not build against
++    it.  Patch the module until nixpkgs packages a release with the
++    fix; the patch leaves older kernels as they are.  nixpkgs marks the
++    module broken from 7.4 on, so clear that mark as well, since
++    bcachefs-iso does not allow broken packages.
++
++    TODO: remove once linuxPackages.bcachefs builds on 7.4 in nixpkgs,
++    along with its imports in the tty directory and in bcachefs-iso
++  */
++  boot.bcachefs.modulePackage =
++    (config.boot.kernelPackages.callPackage cfg.package.kernelModule { }).overrideAttrs
++      (prevAttrs: {
++        patches = (prevAttrs.patches or [ ]) ++ [ ./bcachefs-linux-7.4.patch ];
++        meta = prevAttrs.meta // { broken = false; };
++      });
++}
+diff --git a/modules/nixos/tty/boot.nix b/modules/nixos/tty/boot.nix
+index 0f45a09..c1e87eb 100644
+--- a/modules/nixos/tty/boot.nix
++++ b/modules/nixos/tty/boot.nix
+@@ -1,23 +1,9 @@
+-{ config, pkgs, ... }:
++{ pkgs, ... }:
+ {
+   # Bootloader
+   boot = {
+     kernelPackages = pkgs.linuxPackages_testing;
+ 
+-    /*
+-      Linux 7.4 makes struct mnt_idmap const throughout the VFS, and the
+-      bcachefs module of bcachefs-tools 1.39.7 does not build against
+-      it.  Patch the module until nixpkgs packages a release with the
+-      fix.
+-
+-      TODO: remove once linuxPackages.bcachefs builds on 7.4 in nixpkgs
+-    */
+-    bcachefs.modulePackage =
+-      (config.boot.kernelPackages.callPackage pkgs.bcachefs-tools.kernelModule { }).overrideAttrs
+-        (prevAttrs: {
+-          patches = (prevAttrs.patches or [ ]) ++ [ ./bcachefs-linux-7.4.patch ];
+-        });
+-
+     loader = {
+       systemd-boot.enable = true;
+       efi.canTouchEfiVariables = true;
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index 22e54b4..cb9bfec 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -3,6 +3,7 @@
+     ../../nix.nix
+     ../../nixpkgs.nix
+     ../../workstation
++    ../bcachefs
+     ./boot.nix
+     ./locale.nix
+     ./users.nix
+-- 
+2.56.1
+

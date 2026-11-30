@@ -1,0 +1,42 @@
+From ad42f6e9bcd4a4b5fb2f33138f7b1d17854469bb Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:50:46 -0800
+Subject: [PATCH 7/8] disko: drop the partition names that default to their
+ attributes
+
+The ESP and root partitions of the bcachefs layout set `name` to the
+names of their attributes.  The gpt type of disko defaults `name` to
+the attribute name, and derives the partition label, disk-disk1-ESP or
+disk-disk1-root, from it.  Neither pull request that patched.nix
+applies to disko changes the gpt type.  plainSwap already relies on
+the default.
+
+Drop both lines.  The layout stays the same, and so does every
+derivation, diskoScript included.
+---
+ modules/nixos/disko/bcachefs.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/modules/nixos/disko/bcachefs.nix b/modules/nixos/disko/bcachefs.nix
+index 4d35bde..413a94c 100644
+--- a/modules/nixos/disko/bcachefs.nix
++++ b/modules/nixos/disko/bcachefs.nix
+@@ -16,7 +16,6 @@
+         type = "gpt";
+         partitions = {
+           ESP = {
+-            name = "ESP";
+             size = "512M";
+             type = "EF00";
+             content = {
+@@ -36,7 +35,6 @@
+             };
+           };
+           root = {
+-            name = "root";
+             size = "100%";
+             content = {
+               type = "bcachefs";
+-- 
+2.56.1
+
