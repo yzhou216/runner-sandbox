@@ -1,0 +1,67 @@
+From 4b5f653a6042b53061cb843b1c4122d838cb975d Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:52:25 -0800
+Subject: [PATCH 02/27] flake: give the patched systems the version of their
+ nixpkgs
+
+nixosSystem-patched evaluates galago and router with the plain lib of
+the patched tree, whose version suffix is "pre-git" and whose revision
+is unset, so both systems call themselves 27.05pre-git, as in the name
+of their toplevel, nixos-system-galago-27.05pre-git, and nixos-version
+cannot tell which nixpkgs they come from.  nixpkgs.lib.nixosSystem
+passes the lib of the flake of nixpkgs instead, which the overlay of
+lib/flake-version-info.nix extends with a version suffix made of the
+date and short revision of the flake, and with its revision.  Extend
+the lib of the patched tree with the same overlay, given the unpatched
+nixpkgs input, so that each system reports the nixpkgs revision that
+patched.nix applies its pull requests to.  The comment on
+nixosSystem-patched now says how it differs from nixosSystem.
+
+galago and router now report the version 27.05.20261127.7387b85 and the
+revision 7387b85bd88ea125935fc231d98dbeec84ca33da of the nixpkgs that
+flake.lock pins, as bcachefs-iso, which nixpkgs.lib.nixosSystem builds,
+already does.  Their toplevels, now named
+nixos-system-galago-27.05.20261127.7387b85 and
+nixos-system-router-27.05.20261127.7387b85, change through these
+strings alone: in the nixos-version command, which gains the revision
+and nixpkgsRevision, in BUILD_ID of /etc/os-release, in the greeting of
+/etc/issue, and in the label of the boot entry in boot.json, with the
+units and the system path that depend on these.  Their vmWithDisko
+changes with the toplevel, and their diskoScript stays the same, as do
+bcachefs-iso, openwrt, iris, and lexi.
+---
+ patched.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/patched.nix b/patched.nix
+index 92d9208..656d5ac 100644
+--- a/patched.nix
++++ b/patched.nix
+@@ -45,12 +45,22 @@ rec {
+     ];
+   };
+ 
+-  # Same as `nixpkgs.lib.nixosSystem`, but from the patched tree
++  /*
++    Like `nixpkgs.lib.nixosSystem`, but with the modules and lib of the
++    patched tree, which also becomes nixpkgs.flake.source.  The lib gets
++    the overlay of lib/flake-version-info.nix that the flake of nixpkgs
++    applies to its own, from the unpatched input, so that the version
++    and revision of the system name the nixpkgs revision that the tree
++    was patched from.  It lacks the nixos and nixosSystem attributes
++    that the flake of nixpkgs adds.
++  */
+   nixosSystem-patched =
+     args:
+     import "${nixpkgs-patched}/nixos/lib/eval-config.nix" (
+       {
+-        lib = import "${nixpkgs-patched}/lib";
++        lib = (import "${nixpkgs-patched}/lib").extend (
++          import "${nixpkgs-patched}/lib/flake-version-info.nix" nixpkgs
++        );
+         system = null;
+         # Errors in inline modules name the file of the caller, not this one
+         modulesLocation = (builtins.unsafeGetAttrPos "modules" args).file or null;
+-- 
+2.56.1
+

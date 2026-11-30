@@ -1,0 +1,70 @@
+From 1f1a850f1bda255c6b48fffb8adc5416dc90190a Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:48:55 -0800
+Subject: [PATCH 20/27] darwin: stop linking /Applications into the system path
+
+The graphic.nix of darwin added /Applications to
+environment.pathsToLink, so that the app bundles of the packages
+appeared in /run/current-system/sw/Applications.  Nothing reads them
+there.  nix-darwin builds system.build.applications from
+environment.systemPackages with a pathsToLink of its own, links it to
+/run/current-system/Applications, and copies its apps to
+"/Applications/Nix Apps" on activation.  No module of nix-darwin,
+nix-homebrew, or mac-app-util, and no file of the flake or of the
+dotfiles, names /run/current-system/sw/Applications.
+
+Drop the setting, and with it the environment attribute set that held
+only it and the packages.
+
+Only the pathsToLink of the system-path of iris and lexi changes, which
+loses /Applications, and with it their etc and system.  Their
+system-applications stays the same, and so do galago, router,
+bcachefs-iso, and openwrt.
+---
+ modules/darwin/graphic.nix | 30 +++++++++++++-----------------
+ 1 file changed, 13 insertions(+), 17 deletions(-)
+
+diff --git a/modules/darwin/graphic.nix b/modules/darwin/graphic.nix
+index 4c2d0f6..50a723d 100644
+--- a/modules/darwin/graphic.nix
++++ b/modules/darwin/graphic.nix
+@@ -1,23 +1,19 @@
+ { pkgs, ... }:
+ {
+-  environment = {
+-    systemPackages = with pkgs; [
+-      alacritty-graphics
+-      jankyborders
++  environment.systemPackages = with pkgs; [
++    alacritty-graphics
++    jankyborders
+ 
+-      # graphics
+-      firefox
+-      thunderbird
+-      mpv
+-      gurk-rs
+-      tdf
+-      digital
+-      musescore
+-      swift-quit
+-    ];
+-
+-    pathsToLink = [ "/Applications" ];
+-  };
++    # graphics
++    firefox
++    thunderbird
++    mpv
++    gurk-rs
++    tdf
++    digital
++    musescore
++    swift-quit
++  ];
+ 
+   fonts.packages = with pkgs; [ nerd-fonts.hack ];
+ 
+-- 
+2.56.1
+

@@ -1,0 +1,32 @@
+From 377e65f5d4eb0938dd1c802918aae66eb404300e Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:52:57 -0800
+Subject: [PATCH 04/27] treefmt: drop the exclude of the old report directory
+
+895ebf2 moved the hardware reports from
+machines/nixos/facter/<name>.json to machines/<name>/facter.json, which
+the exclude after it already covers.  Nothing is left in
+machines/nixos, so drop the exclude of the old directory.
+
+The formatters of x86_64-linux and aarch64-darwin and the treefmt check
+change with the configuration of treefmt, and nix fmt still changes no
+file.  Every system and package stays the same.
+---
+ treefmt.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/treefmt.nix b/treefmt.nix
+index b6ca8b9..f48e90c 100644
+--- a/treefmt.nix
++++ b/treefmt.nix
+@@ -57,7 +57,6 @@ in
+     excludes = [
+       ".editorconfig"
+       # Hardware reports that nixos-facter writes
+-      "machines/nixos/facter/*.json"
+       "machines/*/facter.json"
+     ];
+   };
+-- 
+2.56.1
+

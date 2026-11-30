@@ -1,0 +1,53 @@
+From 9f047379ebd47bce0f34143acca2c67ade7839c7 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:48:41 -0800
+Subject: [PATCH 19/27] workstation: move sshfs to the NixOS machines
+
+sshfs mounts through FUSE.  On darwin, nixpkgs builds sshfs-fuse
+against macfuse-stubs, which provide only the headers and libraries to
+link with, and its description says that the package needs macFUSE,
+which Nix cannot install outside of NixOS, to work on macOS.  The Macs
+install no macFUSE cask, so sshfs could mount nothing there.
+
+Move it from the tools.nix of the workstation to that of the tty
+directory, under a network heading.
+
+The system-path and system-applications of iris and lexi lose
+sshfs-fuse-3.7.7.  galago and router keep it, and only its place in
+their system-path changes, and with it the toplevel and vmWithDisko of
+both, while their diskoScript stays the same.  bcachefs-iso and openwrt
+stay the same.
+---
+ modules/nixos/tty/tools.nix   | 3 +++
+ modules/workstation/tools.nix | 1 -
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/modules/nixos/tty/tools.nix b/modules/nixos/tty/tools.nix
+index a8fe7d3..8073288 100644
+--- a/modules/nixos/tty/tools.nix
++++ b/modules/nixos/tty/tools.nix
+@@ -6,6 +6,9 @@
+   };
+ 
+   environment.systemPackages = with pkgs; [
++    # network
++    sshfs
++
+     # NixOS
+     nixos-facter
+   ];
+diff --git a/modules/workstation/tools.nix b/modules/workstation/tools.nix
+index 2a60555..f951b18 100644
+--- a/modules/workstation/tools.nix
++++ b/modules/workstation/tools.nix
+@@ -9,7 +9,6 @@
+ 
+     # network
+     wget
+-    sshfs
+     dumbpipe
+     miniserve
+ 
+-- 
+2.56.1
+

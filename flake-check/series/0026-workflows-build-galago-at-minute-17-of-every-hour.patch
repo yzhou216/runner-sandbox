@@ -1,0 +1,37 @@
+From d7dd6af3ab2ca1f01a1439f4abe77e1fe7bc5b5c Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:57:10 -0800
+Subject: [PATCH 26/27] workflows: build galago at minute 17 of every hour
+
+build-galago.yml updates the inputs and builds galago every hour, on
+the hour, to fill the Cachix cache, but from 2026-11-01 to 2026-11-30
+GitHub started 100 of the nearly 700 runs that the schedule asks for,
+about three a day, and none of them on the hour.  The documentation of
+GitHub names the start of every hour as a time of high load, when
+scheduled runs are delayed and some are dropped, and advises another
+minute of the hour.  Run the workflow at minute 17, and write the hour
+as `*`, which is what `*/1` means.
+
+No output of the flake changes; only the treefmt check changes, with
+the source.
+---
+ .github/workflows/build-galago.yml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/.github/workflows/build-galago.yml b/.github/workflows/build-galago.yml
+index c4133dd..a3a6c5b 100644
+--- a/.github/workflows/build-galago.yml
++++ b/.github/workflows/build-galago.yml
+@@ -1,6 +1,8 @@
+ on:
+   schedule:
+-    - cron: "0 */1 * * *"
++    # Every hour at minute 17, away from the start of the hour, when
++    # GitHub delays scheduled runs the most and drops some of them
++    - cron: "17 * * * *"
+   workflow_dispatch:
+ 
+ jobs:
+-- 
+2.56.1
+

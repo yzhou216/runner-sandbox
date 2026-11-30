@@ -1,0 +1,90 @@
+From 01be4105247ce855de0b567f901da9494f733bf4 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:48:29 -0800
+Subject: [PATCH 18/27] typesetting: install lilypond and pandoc on the Macs as
+ well
+
+The Macs kept lilypond-unstable-with-fonts commented out, since it did
+not build on aarch64-darwin at the time, and the NixOS machines
+installed it with pandoc from the typesetting.nix of the tty directory.
+Hydra now builds both on aarch64-darwin: the trunk jobset of nixpkgs
+built lilypond-with-fonts-2.27.5 in build 354536736 and pandoc-cli-3.11
+in build 354563728, for every evaluation from 2026-11-23 through
+2026-11-30, around the nixpkgs that flake.lock pins.
+
+Move both into the typesetting.nix of the workstation, next to the TeX
+engine, and drop the comment from the tools.nix of darwin.  The
+typesetting.nix of the tty directory is then empty, so remove it and
+its import.
+
+The system-path and system-applications of iris and lexi gain
+lilypond-2.27.5 and pandoc-cli-3.11, and a build of iris fetched both
+from cache.nixos.org.  galago and router install the same packages as
+before.  Only their order in system-path changes, and with it the
+toplevel and vmWithDisko of both, while their diskoScript stays the
+same.  bcachefs-iso and openwrt stay the same.
+---
+ modules/darwin/tools.nix            | 7 +------
+ modules/nixos/tty/default.nix       | 1 -
+ modules/nixos/tty/typesetting.nix   | 8 --------
+ modules/workstation/typesetting.nix | 2 ++
+ 4 files changed, 3 insertions(+), 15 deletions(-)
+ delete mode 100644 modules/nixos/tty/typesetting.nix
+
+diff --git a/modules/darwin/tools.nix b/modules/darwin/tools.nix
+index f492569..16dd3a4 100644
+--- a/modules/darwin/tools.nix
++++ b/modules/darwin/tools.nix
+@@ -1,9 +1,4 @@
+ { pkgs, ... }:
+ {
+-  environment.systemPackages = with pkgs; [
+-    coreutils
+-
+-    # typesetting
+-    #lilypond-unstable-with-fonts
+-  ];
++  environment.systemPackages = with pkgs; [ coreutils ];
+ }
+diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
+index a41d8a1..2710e47 100644
+--- a/modules/nixos/tty/default.nix
++++ b/modules/nixos/tty/default.nix
+@@ -17,7 +17,6 @@
+     ./tools.nix
+     ./version-control.nix
+     ./documentation.nix
+-    ./typesetting.nix
+     ./t3code
+   ];
+ }
+diff --git a/modules/nixos/tty/typesetting.nix b/modules/nixos/tty/typesetting.nix
+deleted file mode 100644
+index 898c5ec..0000000
+--- a/modules/nixos/tty/typesetting.nix
++++ /dev/null
+@@ -1,8 +0,0 @@
+-{ pkgs, ... }:
+-{
+-  environment.systemPackages = with pkgs; [
+-    # typesetting
+-    lilypond-unstable-with-fonts
+-    pandoc
+-  ];
+-}
+diff --git a/modules/workstation/typesetting.nix b/modules/workstation/typesetting.nix
+index 3c40931..a55571d 100644
+--- a/modules/workstation/typesetting.nix
++++ b/modules/workstation/typesetting.nix
+@@ -3,6 +3,8 @@
+   environment.systemPackages = with pkgs; [
+     tectonic
+     texlab
++    lilypond-unstable-with-fonts
++    pandoc
+     # LaTeX previews of Org
+     imagemagick
+     ghostscript
+-- 
+2.56.1
+

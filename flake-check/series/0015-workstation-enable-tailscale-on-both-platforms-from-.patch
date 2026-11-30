@@ -1,0 +1,69 @@
+From 58295d10afed4650856d29d84a08efc1b5cb4499 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:51:12 -0800
+Subject: [PATCH 15/27] workstation: enable tailscale on both platforms from
+ one place
+
+Both platforms enabled services.tailscale, the darwin directory from
+its network.nix, which held nothing else, and the tty directory from
+its network.nix, together with the routing features and the flags of
+`tailscale set` that only the NixOS module has.  The workstation
+directory, which both platforms import, holds the settings that they
+share.
+
+Move the network.nix of the darwin directory there, and drop the
+enable from the tty directory, which keeps the options of NixOS.  The
+option takes the same value on every machine, so every derivation
+stays the same, iris and lexi included.
+---
+ modules/darwin/default.nix                  | 1 -
+ modules/nixos/tty/network.nix               | 2 +-
+ modules/workstation/default.nix             | 1 +
+ modules/{darwin => workstation}/network.nix | 0
+ 4 files changed, 2 insertions(+), 2 deletions(-)
+ rename modules/{darwin => workstation}/network.nix (100%)
+
+diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
+index 1bcafaa..2a39a0b 100644
+--- a/modules/darwin/default.nix
++++ b/modules/darwin/default.nix
+@@ -8,7 +8,6 @@
+     ./defaults.nix
+     ./homebrew.nix
+     ./editors.nix
+-    ./network.nix
+     ./shell.nix
+     ./tools.nix
+   ];
+diff --git a/modules/nixos/tty/network.nix b/modules/nixos/tty/network.nix
+index 58e6e58..b690aa5 100644
+--- a/modules/nixos/tty/network.nix
++++ b/modules/nixos/tty/network.nix
+@@ -14,8 +14,8 @@
+     # OpenSSH daemon
+     openssh.enable = true;
+ 
++    # Options that only the tailscale module of NixOS has
+     tailscale = {
+-      enable = true;
+       useRoutingFeatures = "both";
+       extraSetFlags = [
+         "--exit-node-allow-lan-access=true"
+diff --git a/modules/workstation/default.nix b/modules/workstation/default.nix
+index 682b93d..d312be7 100644
+--- a/modules/workstation/default.nix
++++ b/modules/workstation/default.nix
+@@ -8,5 +8,6 @@
+     ./editors.nix
+     ./documentation.nix
+     ./typesetting.nix
++    ./network.nix
+   ];
+ }
+diff --git a/modules/darwin/network.nix b/modules/workstation/network.nix
+similarity index 100%
+rename from modules/darwin/network.nix
+rename to modules/workstation/network.nix
+-- 
+2.56.1
+
