@@ -63,16 +63,12 @@ impl App {
         (self, task)
     }
 
-    /// Hands a command to the back end, and brings the show as its file
-    /// would hold it up to date after a command that can change the cues.
+    /// Hands a command to the back end, and takes in the revision of the show
+    /// after a command that can change the cues.
     /// The list on screen stays within the lists, whose number undo and
     /// bringing back unsaved changes can change.
     pub(super) fn send(self, command: Command) -> Self {
-        let changes = command.edits()
-            || matches!(
-                command,
-                Command::Undo | Command::Redo | Command::Collapse { .. }
-            );
+        let changes = command.changes_text();
         let turns =
             self.notices.turns + usize::from(matches!(command, Command::Undo | Command::Redo));
         let stopping = Stopping::of(&command, &self.workspace);
@@ -87,7 +83,7 @@ impl App {
             workspace,
             ..self
         };
-        if changes { app.with_text() } else { app }
+        if changes { app.with_revision() } else { app }
     }
 
     pub(super) fn send_all(self, commands: impl IntoIterator<Item = Command>) -> Self {
