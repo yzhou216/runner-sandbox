@@ -1,0 +1,90 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Checks that the change of this session applies to makima 0.10.3 alone
+# and together with cyber-sushi/makima#67 and #68 in every order, builds
+# and checks each variant, and compares the clippy warnings of each
+# variant with and without the change; see makima-desktop-list/.
+name: makima desktop list cargo
+on:
+  push:
+    paths:
+      - makima-desktop-list/**
+      - "!makima-desktop-list/vm.*"
+      - .github/workflows/makima-desktop-list-cargo.yml
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@main
+      - name: Apply the diffs in every order
+        run: makima-desktop-list/apply.sh results
+      - name: Show the results
+        if: always()
+        run: |
+          if [ -f results/results.md ]; then
+            tee -a "$GITHUB_STEP_SUMMARY" <results/results.md
+          fi
+          tar -cf results.tar results
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: apply
+          path: results.tar
+  cargo:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [base, pr, "67", 67-pr, "68", 68-pr, 67-68, 67-68-pr]
+    name: cargo (${{ matrix.variant }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@main
+      - name: Install libudev
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libudev-dev
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rustfmt
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: Check the variant
+        run: makima-desktop-list/cargo.sh "${{ matrix.variant }}" results
+      - name: Show the results
+        if: always()
+        run: |
+          if [ -f results/results.md ]; then
+            tee -a "$GITHUB_STEP_SUMMARY" <results/results.md
+          fi
+          tar -cf results.tar results
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: cargo-${{ matrix.variant }}
+          path: results.tar
+  clippy:
+    needs: cargo
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@main
+      - uses: actions/download-artifact@main
+        with:
+          pattern: cargo-*
+          path: artifacts
+      - name: Compare the warnings
+        run: |
+          for d in artifacts/cargo-*; do tar -xf "$d/results.tar" -C "$d"; done
+          makima-desktop-list/clippy-compare.sh artifacts | tee -a "$GITHUB_STEP_SUMMARY"
