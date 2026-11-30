@@ -442,11 +442,14 @@ let
           imports = [
             yiyu
             graphicalVM
+            # makima of galago, with the package of this test
+            {
+              services.makima = {
+                inherit (galago.services.makima) enable user devices;
+                inherit package;
+              };
+            }
           ];
-          services.makima = {
-            inherit (galago.services.makima) enable user devices;
-            inherit package;
-          };
           services.makima.devices."*::foot".remap = galago.services.makima.devices."*".remap // {
             KEY_A = [ "KEY_B" ];
           };
