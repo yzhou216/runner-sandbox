@@ -198,8 +198,9 @@ fn touches(burst: &[notify::Result<Event>], names: &[PathBuf]) -> bool {
 /// editor may write in place, and returns the directories now watched, the
 /// nearest first, or why no directory can be watched.  A file that is a
 /// symbolic link has the directory of its target watched too, where its
-/// edits show up.  The watch goes in anew even when the directory is the
-/// same, since a directory that was deleted and made again takes its old
+/// edits show up, and on Darwin the directory above the nearest one, which
+/// tells of its removal.  The watch goes in anew even when the directory is
+/// the same, since a directory that was deleted and made again takes its old
 /// watch with it.
 fn rewatch(
     watcher: &mut RecommendedWatcher,
@@ -221,9 +222,18 @@ fn rewatch(
         let _ = watcher.unwatch(file);
         let _ = watcher.watch(file, RecursiveMode::NonRecursive);
     }
+    // FSEvents tells of the removal of a watched directory, or of the one that
+    // holds it, only through the directory above, so that one is watched too.
+    // A failure is moot, as the watch is then as it was.
+    let above = directory
+        .as_deref()
+        .and_then(Path::parent)
+        .filter(|_| RecommendedWatcher::kind() == WatcherKind::Fsevent)
+        .filter(|above| watcher.watch(above, RecursiveMode::NonRecursive).is_ok())
+        .map(Path::to_owned);
     let target = link_directory(file)
         .filter(|target| watcher.watch(target, RecursiveMode::NonRecursive).is_ok());
-    Ok(directory.into_iter().chain(target).collect())
+    Ok(directory.into_iter().chain(above).chain(target).collect())
 }
 
 /// Returns the directory of the file that `file` links to, or none when
