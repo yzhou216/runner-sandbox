@@ -53,6 +53,30 @@ jobs:
           name: results-${{ matrix.variant }}
           path: results.tar
 
+  platforms:
+    if: ${{ !contains(github.event.head_commit.message, '[no-platforms]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build geoclue2 with the nogui patch
+        run: bash -x geoclue2/platform.sh nogui
+      - name: Pack the results
+        if: always()
+        run: tar -cf results.tar results
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: results-platform-${{ matrix.os }}
+          path: results.tar
+
   rebuilds:
     if: ${{ !contains(github.event.head_commit.message, '[no-rebuilds]') }}
     strategy:
