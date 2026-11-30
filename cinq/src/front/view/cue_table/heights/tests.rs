@@ -104,10 +104,17 @@ fn cues(count: u32, groups: bool) -> Vec<Cue> {
         .collect()
 }
 
+/// Top and height of each row
+type Spans = Vec<[f32; 2]>;
+
+/// Spans of the rows as they are worked out and as iced lays them out, and
+/// the height of the table in both
+type Compared = (Spans, Spans, [f32; 2]);
+
 /// Returns, for each row of the list of `cues` in a room `room` wide, its top
 /// and height as they are worked out and as iced lays them out, and the
 /// height of the table in both, or none where the prediction gives way
-fn compared(cues: Vec<Cue>, room: f32) -> Option<(Vec<[f32; 2]>, Vec<[f32; 2]>, [f32; 2])> {
+fn compared(cues: Vec<Cue>, room: f32) -> Option<Compared> {
     let app = App {
         workspace: fresh(cues),
         ..App::default()
