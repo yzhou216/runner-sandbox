@@ -1,7 +1,45 @@
-diff --git c/machines/router/default.nix w/machines/router/default.nix
+From 9e80731c22533a851e8b2df6fccc5d4a1d2857e9 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 22:57:39 -0800
+Subject: [PATCH] tty: replace keyd with makima on router as well
+
+galago remaps every keyboard with makima from the graphic directory,
+and router kept keyd with the same mapping.  At startup, makima copies
+the environment of the user manager of its user and exits unless that
+names a session type, through XDG_SESSION_TYPE or WAYLAND_DISPLAY.
+UWSM exports both at the graphical login of galago, and router has no
+graphical session.
+
+cyber-sushi/makima#68 keeps makima running without a session type, with
+the bindings that are not specific to an application, and makes it read
+the environment of the user manager again every five seconds, so that
+it follows a graphical session that starts or ends later.  Apply it next
+to #67 in the override of the package, fetched the same way.  makima
+then runs from boot on both machines, without a login and without a
+session type for the user manager, so the console of galago is remapped
+before the first graphical login as well.
+
+Move services.makima, with the override of its package, from the
+graphic directory to the tty directory, so that both machines run it,
+and drop keyd from router.
+
+galago's toplevel changes only by the makima package, which gains the
+patch, since galago imports both directories.  router loses keyd.service
+and /etc/keyd/default.conf, and gains makima.service, the same unit as
+galago's; it keeps uinput, which the makima module enables as well.  The
+vmWithDisko, diskoImages, and diskoImagesScript of both machines change
+with their toplevels, and their diskoScripts stay the same.
+bcachefs-iso, openwrt, iris, and lexi stay the same.
+---
+ machines/router/default.nix           | 16 --------------
+ modules/nixos/graphic/peripherals.nix | 27 ----------------------
+ modules/nixos/tty/peripherals.nix     | 32 ++++++++++++++++++++++++++-
+ 3 files changed, 31 insertions(+), 44 deletions(-)
+
+diff --git a/machines/router/default.nix b/machines/router/default.nix
 index 9105afa..9433979 100644
---- c/machines/router/default.nix
-+++ w/machines/router/default.nix
+--- a/machines/router/default.nix
++++ b/machines/router/default.nix
 @@ -8,22 +8,6 @@
    services.dnsmasq.enable = true;
    networking.hostName = "router";
@@ -25,10 +63,10 @@ index 9105afa..9433979 100644
    # Release of the first install, for the defaults of stateful data
    system.stateVersion = "23.11";
  }
-diff --git c/modules/nixos/graphic/peripherals.nix w/modules/nixos/graphic/peripherals.nix
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
 index 2e695de..c54bafb 100644
---- c/modules/nixos/graphic/peripherals.nix
-+++ w/modules/nixos/graphic/peripherals.nix
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
 @@ -12,33 +12,6 @@
      # Touchpad support (enabled default in most desktopManager)
      libinput.enable = true;
@@ -63,10 +101,10 @@ index 2e695de..c54bafb 100644
      # Grant uaccess to MTP devices, which systemd only does for adb
      udev.packages = [ pkgs.libmtp ];
    };
-diff --git c/modules/nixos/tty/peripherals.nix w/modules/nixos/tty/peripherals.nix
-index af446cb..83b5cb4 100644
---- c/modules/nixos/tty/peripherals.nix
-+++ w/modules/nixos/tty/peripherals.nix
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index af446cb..96f138f 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
 @@ -1,4 +1,4 @@
 -{ lib, ... }:
 +{ lib, pkgs, ... }:
@@ -103,8 +141,11 @@ index af446cb..83b5cb4 100644
 +        # udev_monitor: match every keyboard with a wildcard config file
 +        (builtins.fetchurl "https://github.com/cyber-sushi/makima/pull/67.diff")
 +        # udev_monitor: run without a graphical session and follow it later
-+        (builtins.fetchurl "https://github.com/yzhou216/makima/commit/eb4813e303f4130093585ee92dee0d2f9150f4ea.diff")
++        (builtins.fetchurl "https://github.com/cyber-sushi/makima/pull/68.diff")
 +      ];
 +    });
 +  };
  }
+-- 
+2.56.1
+

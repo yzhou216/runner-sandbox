@@ -751,7 +751,8 @@ in
           machine.screenshot("session")
 
       with subtest("foot has the focus: the bindings of *::foot"):
-          machine.succeed(AS_YIYU + "systemd-run --user --unit=foot -p StandardOutput=file:/tmp/foot.log -p StandardError=file:/tmp/foot.err ${pkgs.foot}/bin/foot")
+          # foot exits with a failure when stopped, so its unit goes away then
+          machine.succeed(AS_YIYU + "systemd-run --user --unit=foot -p CollectMode=inactive-or-failed -p StandardOutput=file:/tmp/foot.log -p StandardError=file:/tmp/foot.err ${pkgs.foot}/bin/foot")
           wait_focus("foot")
           time.sleep(1)
           results["foot"], _ = record(machine, CASES, "foot")
