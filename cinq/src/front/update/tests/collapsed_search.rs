@@ -12,8 +12,6 @@ use super::{
 };
 use crate::front::message::Fold;
 
-/// Returns the show of `collapsed` with both groups closed, and the search
-/// line open from the cue `from`
 fn closing(from: u32, backward: bool) -> App {
     opening(folded(collapsed(from), Fold::CloseAll), backward)
 }
@@ -34,7 +32,7 @@ fn control_c_and_escape_close_what_the_preview_opened() {
     let (control_c, _) = typed(closing(7, true), "gust").handled(Message::Cancel);
     let (escape, _) = found.handled(Message::Panic);
     for cancelled in [control_c, escape] {
-        assert!(cancelled.search.is_none());
+        assert!(cancelled.typing.search().is_none());
         assert_eq!(selected(&cancelled), Some(7));
         assert!(closed(&cancelled, 2) && closed(&cancelled, 4));
     }

@@ -11,7 +11,6 @@ mod settings;
 
 use super::*;
 
-/// Returns the keymap that a file makes and the problems that it raises
 fn parsed(text: &str) -> (Keymap, Vec<config::Problem>) {
     let (keymap, _, _, problems) = config::parse(text);
     (keymap, problems)
