@@ -1,0 +1,105 @@
+From a33056266cd361f4196e58c8c221d1ed7ead3bb3 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Fri, 27 Nov 2026 17:48:52 -0800
+Subject: [PATCH 4/7] flake: apply the bcachefs pull requests of disko in
+ patched.nix
+
+disko unlocks an encrypted bcachefs filesystem again for each mounted
+subvolume, which fails with EBUSY once the first is mounted, and then
+takes /sys/fs/bcachefs/<uuid> as proof that it is unlocked.  bcachefs
+names that directory after the device for a single-device filesystem,
+so an install with an encrypted root stops at its second mount.
+nix-community/disko#1316 fixes this.
+
+disko also passes `--label=` to `bcachefs format` even for a device
+whose label is left at its default of "", which bcachefs-tools rejects
+with "error creating disk path: Invalid argument".
+nix-community/disko#1317 fixes this.
+
+Apply both in patched.nix, the way it applies the pull requests of
+nixpkgs: at their current heads, without pinned commits or hashes, so
+that the machines follow new pushes to them.  The NixOS machines take
+the disko module from the patched tree.  Both diffs also change the
+bcachefs example and test of disko, and apply as a whole and without
+fuzz to the disko master that flake.lock pins, on which both pull
+requests are based.
+
+Neither fix changes what disko generates for the layout of galago and
+router: the first only touches the unlocking of an encrypted
+filesystem, and the second leaves the arguments of a labeled device as
+they were.  Their toplevel, diskoScript, and vmWithDisko stay the same.
+---
+ flake.nix   |  5 ++---
+ patched.nix | 21 ++++++++++++++++++++-
+ 2 files changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/flake.nix b/flake.nix
+index e92ddff..738a0c0 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -58,7 +58,6 @@
+       nixpkgs,
+       nix-flatpak,
+       nixos-facter-modules,
+-      disko,
+       openwrt-imagebuilder,
+       darwin,
+       nix-homebrew,
+@@ -67,7 +66,7 @@
+       ...
+     }@inputs:
+     let
+-      inherit (import ./patched.nix inputs) nixosSystem-patched;
++      inherit (import ./patched.nix inputs) nixosSystem-patched disko-patched;
+ 
+       /*
+         Build the NixOS system of the machine in machines/<name>, with
+@@ -92,7 +91,7 @@
+                 else
+                   throw "machines/${name}/facter.json is missing from the flake source; run nixos-anywhere with `--generate-hardware-config nixos-facter machines/${name}/facter.json` and `git add` the report";
+             }
+-            disko.nixosModules.disko
++            "${disko-patched}/module.nix"
+             ./machines/${name}
+           ];
+         };
+diff --git a/patched.nix b/patched.nix
+index 2047743..0c2dc38 100644
+--- a/patched.nix
++++ b/patched.nix
+@@ -7,7 +7,7 @@
+   TODO: remove each pull request once it is merged, and this file once
+   none are left.
+ */
+-{ nixpkgs, ... }:
++{ nixpkgs, disko, ... }:
+ let
+   pkgs = nixpkgs.legacyPackages.x86_64-linux;
+ 
+@@ -58,4 +58,23 @@ rec {
+         modules = args.modules ++ [ { config.nixpkgs.flake.source = nixpkgs-patched.outPath; } ];
+       }
+     );
++
++  /*
++    This is disko, at the commit that flake.lock pins, with the pull
++    requests below applied.  The NixOS machines import the disko module
++    from the patched tree, which is also built before evaluation.
++
++    TODO: go back to `disko.nixosModules.disko` once no pull requests
++    are left.
++  */
++  disko-patched = applyPullRequests {
++    name = "disko-patched";
++    src = disko;
++    pullRequests = [
++      # lib/types/bcachefs_filesystem: detect unlocked single-device filesystems
++      "https://github.com/nix-community/disko/pull/1316"
++      # lib/types/bcachefs: format devices without a label
++      "https://github.com/nix-community/disko/pull/1317"
++    ];
++  };
+ }
+-- 
+2.56.1
+

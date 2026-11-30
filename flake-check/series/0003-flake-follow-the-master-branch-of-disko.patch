@@ -1,0 +1,78 @@
+From 4ad734d3f17f9d169d620ef5f947e62b42ae3f81 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 20:10:10 -0800
+Subject: [PATCH 3/7] flake: follow the master branch of disko
+
+nixpkgs has split the kernel of vmTools from the tree of its modules,
+and rejects a module tree passed as the kernel, which is how disko
+passed the tree of its image builder, the one that
+modules/nixos/disko/image-builder.nix extends with the bcachefs module.
+The flake therefore pinned disko to the head of
+nix-community/disko#1277, which passes the tree as `kernelModules`
+instead.
+
+#1277 is still open, but disko merged #1301 on 2026-10-20, which
+supersedes it.  On a nixpkgs whose vmTools takes `kernelModules`, as the
+nixpkgs that disko follows here does, #1301 passes the same kernel and
+module tree as #1277, and it keeps the old argument for an older
+nixpkgs.  Follow disko master again, without a pinned commit, and drop
+the TODO.  flake.lock changes for disko only.
+
+The toplevel of galago and router stays the same, and so do the kernel
+and the module tree that the image builder boots and the system that it
+installs.  Their diskoScript changes, since disko now passes the devices
+to `bcachefs format` after the options of the filesystem (#1270), and
+the mount part of the script gains blank lines (#1281).  The diskoImages
+and diskoImagesScript of both change with that script alone.  Their
+vmWithDisko changes with those images, and its fstab lists the swap
+partition once instead of twice, since disko no longer applies the
+layout to the configuration of the VM a second time (#1300).  Every
+other output stays the same.
+---
+ flake.lock | 7 +++----
+ flake.nix  | 4 +---
+ 2 files changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/flake.lock b/flake.lock
+index 6be3177..08bc4f9 100644
+--- a/flake.lock
++++ b/flake.lock
+@@ -65,17 +65,16 @@
+         ]
+       },
+       "locked": {
+-        "lastModified": 1783617614,
+-        "narHash": "sha256-d0ZLm5yZtJewZI6kU/j4wWtoqEIKgDIG8Gd/qhZkOa4=",
++        "lastModified": 1795168368,
++        "narHash": "sha256-D35n2Q2v1KrlF9LS/pFl8Z3EBMJW6qvPw5q4HMbXXLg=",
+         "owner": "nix-community",
+         "repo": "disko",
+-        "rev": "6747342da148f6cb28c8405a70fe00455a0ba027",
++        "rev": "44761d4f745b95e037458a0e57133c5700c8e320",
+         "type": "github"
+       },
+       "original": {
+         "owner": "nix-community",
+         "repo": "disko",
+-        "rev": "6747342da148f6cb28c8405a70fe00455a0ba027",
+         "type": "github"
+       }
+     },
+diff --git a/flake.nix b/flake.nix
+index 040928b..e92ddff 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -21,9 +21,7 @@
+ 
+     nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
+     disko = {
+-      # TODO: revert to master once
+-      # https://github.com/nix-community/disko/pull/1277 is merged
+-      url = "github:nix-community/disko/6747342da148f6cb28c8405a70fe00455a0ba027";
++      url = "github:nix-community/disko";
+       inputs.nixpkgs.follows = "nixpkgs";
+     };
+ 
+-- 
+2.56.1
+

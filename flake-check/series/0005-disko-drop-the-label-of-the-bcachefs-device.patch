@@ -1,0 +1,33 @@
+From 04194a9a46203dbf21d616769ae909d2e8c5319e Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sat, 28 Nov 2026 00:31:30 -0800
+Subject: [PATCH 5/7] disko: drop the label of the bcachefs device
+
+bcachefs groups devices by their labels for tiering targets, and
+nothing targets the single device of the layout; group_a.root came from
+the bcachefs example of disko.  Formatting a device without a label
+needs the disko fix of the previous commit.
+
+Only the format of the device changes, so the diskoScript and
+vmWithDisko of galago and router change, and their toplevel stays the
+same.  A machine formatted already keeps its label until it is
+formatted again.
+---
+ modules/nixos/disko/bcachefs.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/modules/nixos/disko/bcachefs.nix b/modules/nixos/disko/bcachefs.nix
+index a8c9766..b120c02 100644
+--- a/modules/nixos/disko/bcachefs.nix
++++ b/modules/nixos/disko/bcachefs.nix
+@@ -41,7 +41,6 @@
+             content = {
+               type = "bcachefs";
+               filesystem = "mounted_subvolumes";
+-              label = "group_a.root";
+             };
+           };
+         };
+-- 
+2.56.1
+
