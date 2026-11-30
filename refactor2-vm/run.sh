@@ -26,12 +26,19 @@ case $vm in
 esac
 
 export TMPDIR=$work
+# /tmp/shared of the virtual machine, where the probe writes its report
+export SHARED_DIR=$work/shared
+mkdir -p "$SHARED_DIR"
 # QEMU keeps its monitor and the serial console on standard input and
 # output, so give it an input that stays open
 timeout 1800 "${cmd[@]}" < <(sleep 3600) >"$out/serial.log" 2>&1
 echo "virtual machine exited with status $?"
 
-tr -d '\r' <"$out/serial.log" | sed -n '/PROBE-BEGIN/,/PROBE-END/p' >"$out/probe.txt"
+if [ -s "$SHARED_DIR/probe.txt" ]; then
+  cp "$SHARED_DIR/probe.txt" "$out/probe.txt"
+else
+  tr -d '\r' <"$out/serial.log" | sed -n '/PROBE-BEGIN/,/PROBE-END/p' >"$out/probe.txt"
+fi
 cat "$out/probe.txt"
 
 failed=0

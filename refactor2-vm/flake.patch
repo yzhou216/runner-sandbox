@@ -3,14 +3,14 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 Changes to github.com/yzhou216/flake under test, as a diff against
 e2503c4, under the terms of that repository:
 
-  2b8f33c bcachefs-iso: patch the bcachefs module for linux 7.4 as well
-  71cebd8 nixos: drop the per-network keys from the main.conf of iwd
-  a0fd711 graphic: move the emacs overlays out of tty
-  fb1e1fc tty: drop programs.neovim, which adds nothing to the neovim package
-  7cc495a disko: move the snapper configuration next to the subvolumes
-  bf453cd bcachefs-iso: drop the settings that the installer profiles set
-  89f7ab0 disko: drop the partition names that default to their attributes
-  f3e99e2 workstation: enable tailscale on both platforms from one place
+  b004f19 bcachefs-iso: patch the bcachefs module for linux 7.4 as well
+  94c4f34 nixos: drop the per-network keys from the main.conf of iwd
+  b59f67b graphic: move the emacs overlays out of tty
+  806df4b tty: drop programs.neovim, which adds nothing to the neovim package
+  0e675f8 disko: move the snapper configuration next to the subvolumes
+  d94b264 bcachefs-iso: drop the settings that the installer profiles set
+  c1d6bc4 disko: drop the partition names that default to their attributes
+  8ebaf35 workstation: enable tailscale on both platforms from one place
 
 diff --git a/machines/bcachefs-iso/default.nix b/machines/bcachefs-iso/default.nix
 index c5b85e2..2915e1a 100644

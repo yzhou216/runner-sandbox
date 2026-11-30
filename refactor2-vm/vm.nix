@@ -13,7 +13,9 @@
 let
   flake = builtins.getFlake flakePath;
 
-  # Writes the report of a probe between markers, then powers off
+  # Writes the report of a probe between markers to the journal, the
+  # console, and /tmp/shared/probe.txt, which is $SHARED_DIR on the
+  # host, then powers off
   probe =
     { pkgs, ... }:
     name: packages: script: {
@@ -30,9 +32,8 @@ let
         path = packages;
         serviceConfig = {
           Type = "oneshot";
-          StandardOutput = "tty";
-          StandardError = "tty";
-          TTYPath = "/dev/ttyS0";
+          StandardOutput = "journal+console";
+          StandardError = "journal+console";
         };
         script = ''
           set +e
@@ -40,7 +41,6 @@ let
           PATH=$PATH:/run/wrappers/bin:/run/current-system/sw/bin
           # Let the services of the machine settle
           sleep 45
-          echo "PROBE-BEGIN ${name}"
           report() {
             echo "\$ $*"
             "$@" 2>&1
@@ -49,10 +49,14 @@ let
           unit() {
             echo "PROBE unit $1: $(systemctl is-active "$1") $(systemctl show -p SubState --value "$1")"
           }
-          report uname -r
-          report systemctl --failed --no-legend --no-pager
-          ${script}
-          echo "PROBE-END ${name}"
+          {
+            echo "PROBE-BEGIN ${name}"
+            report uname -r
+            report systemctl --failed --no-legend --no-pager
+            ${script}
+            echo "PROBE-END ${name}"
+          } 2>&1 | tee /tmp/shared/probe.txt
+          sync
           systemctl poweroff
         '';
       };
