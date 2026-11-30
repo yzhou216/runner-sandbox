@@ -89,8 +89,8 @@ saveas ending bravo.cinq.toml
 check "ending: bravo.cinq.toml written" test -s ~/shows/bravo.cinq.toml
 check "ending: no bravo.cinq.toml.toml" test ! -e ~/shows/bravo.cinq.toml.toml
 saveas toml charlie.toml
-check "toml: charlie.toml written" test -s ~/shows/charlie.toml
-check "toml: no charlie.toml.toml" test ! -e ~/shows/charlie.toml.toml
+check "toml: charlie.cinq.toml written" test -s ~/shows/charlie.cinq.toml
+check "toml: no charlie.toml or charlie.toml.toml" test ! -e ~/shows/charlie.toml -a ! -e ~/shows/charlie.toml.toml
 saveas kept -
 note "kept: small.cinq.toml still holds the show"
 check "kept: small.cinq.toml holds the show" grep -q "Small show" ~/shows/small.cinq.toml
@@ -126,7 +126,7 @@ if ! grep -q "other.cinq.toml - cinq" "$out/open-4-after.txt"; then
   shot open-6-after-go-to
 fi
 check "open: other.cinq.toml opened" grep -q "other.cinq.toml - cinq" "$out"/open-[46]-after*.txt
-for name in small.cinq.toml other.cinq.toml alpha.cinq.toml bravo.cinq.toml charlie.toml plain.toml notes.txt; do
+for name in small.cinq.toml other.cinq.toml alpha.cinq.toml bravo.cinq.toml charlie.cinq.toml plain.toml notes.txt; do
   note "open panel text lists $name: $(grep -c "$name" "$out/open-2-panel-later.txt")"
 done
 
