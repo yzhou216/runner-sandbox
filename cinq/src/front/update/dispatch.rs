@@ -31,7 +31,7 @@ pub(super) fn passive(message: &Message) -> bool {
             | Message::OscIgnored(_)
             | Message::OscListening
             | Message::LinkOpened(_)
-            | Message::AudioDevicesListed(..)
+            | Message::AudioDevicesListed(_)
             | Message::AudioDeviceKept(_)
             | Message::Saved(_)
             | Message::SearchSettled
@@ -139,17 +139,10 @@ impl App {
         };
         let shown = app.shown_list();
         let (app, task) = app.handled(message);
-        let (app, task) = if app.shown_list() == shown {
-            (app, task)
+        let task = if app.shown_list() == shown {
+            task
         } else {
-            // Cues and outputs have registers of their own, so a copy notice no longer fits
-            let clipped = app
-                .notices
-                .clipped
-                .clone()
-                .filter(|_| app.outputs_shown == shown.1);
-            let notices = app.notices.with_clipped(clipped);
-            (Self { notices, ..app }, task.chain(reveal_current_list()))
+            task.chain(reveal_current_list())
         };
         let app = Self {
             problems: app.problems.with_link_while(app.help),
