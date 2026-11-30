@@ -151,6 +151,14 @@ fn compared(cues: Vec<Cue>, room: f32) -> Option<Compared> {
     Some((spans, laid, [worked.total(), bounds.height]))
 }
 
+/// Returns whether two lengths are the same to a hundredth of a pixel, give or
+/// take the noise of sums of `f32` numbers.  The same rows summed in another
+/// order differ by a few units in the last place of the sum, which grows with
+/// the offset `at` that the lengths lie at.
+pub(in crate::front::view::cue_table) fn close(a: f32, b: f32, at: f32) -> bool {
+    (a - b).abs() <= 0.01 + 8.0 * f32::EPSILON * at.abs()
+}
+
 fn assert_close(worked: &[[f32; 2]], laid: &[[f32; 2]], room: f32) {
     assert_eq!(worked.len(), laid.len());
     worked
@@ -158,8 +166,9 @@ fn assert_close(worked: &[[f32; 2]], laid: &[[f32; 2]], room: f32) {
         .zip(laid)
         .enumerate()
         .for_each(|(row, (a, b))| {
+            let at = a[0].max(b[0]);
             assert!(
-                (a[0] - b[0]).abs() < 0.01 && (a[1] - b[1]).abs() < 0.01,
+                close(a[0], b[0], at) && close(a[1], b[1], at),
                 "row {row} in {room}: worked out {a:?}, laid out {b:?}"
             );
         });
@@ -172,7 +181,7 @@ fn check(count: u32, groups: bool) {
             let (worked, laid, [total, height]) = compared(cues(count, groups), room)?;
             assert_close(&worked, &laid, room);
             assert!(
-                (total - height).abs() < 0.01,
+                close(total, height, total.max(height)),
                 "table in {room}: worked out {total}, laid out {height}"
             );
             Some(())
@@ -200,36 +209,4 @@ fn rows_of_the_list_take_more_than_one_line_in_the_test() {
     let (worked, ..) = compared(cues(400, true), 800.0).expect("a prediction");
     let tall = worked.iter().filter(|[_, height]| *height > 40.0).count();
     assert!(tall > 20, "only {tall} rows are taller than two lines");
-}
-
-
-#[test]
-fn zz_diagnose() {
-    for count in [220_u32, 400] {
-        for groups in [true, false] {
-            for &room in &ROOMS {
-                if let Some((worked, laid, [total, height])) = compared(cues(count, groups), room) {
-                    let (mut abs, mut rel, mut at) = (0.0_f32, 0.0_f32, 0.0_f32);
-                    for (a, b) in worked.iter().zip(&laid) {
-                        for k in 0..2 {
-                            let d = (a[k] - b[k]).abs();
-                            abs = abs.max(d);
-                            let r = d / a[0].abs().max(b[0].abs()).max(1.0);
-                            if r > rel {
-                                rel = r;
-                                at = a[0];
-                            }
-                        }
-                    }
-                    eprintln!(
-                        "DIAG count {} groups {} room {} rows {} maxabs {} maxrel {} at {} total {} {}",
-                        count, groups, room, worked.len(), abs, rel, at, total, height
-                    );
-                } else {
-                    eprintln!("DIAG count {} groups {} room {} none", count, groups, room);
-                }
-            }
-        }
-    }
-    panic!("diagnosed");
 }
