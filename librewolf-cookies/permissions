@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Default permissions of LibreWolf, which librewolf.overrides.cfg loads.
+# Each line holds, separated by tabs: "origin", the permission type, 1 to
+# allow, and the origin.
+
+# Keep the t3code sign-in when LibreWolf clears site data on exit
+origin	persist-data-on-shutdown	1	http://localhost:3773

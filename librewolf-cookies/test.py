@@ -18,10 +18,10 @@ starts again on the same profile.  The script exits 1 when a result differs
 from what the variant expects:
 
 - before: master's overrides; both origins resisted and cleared.
-- after: the candidate overrides; localhost exempt from resistance, both
-  cleared.
-- exception: master's overrides plus a cookie exception for localhost added
-  as Settings adds one; localhost kept.
+- after: the candidate overrides and permissions file; localhost exempt
+  from resistance (letterboxing aside) and kept.
+- exception: master's overrides plus a shutdown exception for localhost
+  added as Manage Exceptions in Settings adds one; localhost kept.
 - policy: master's overrides plus the Cookies.Allow policy; localhost kept.
 
 Usage: test.py <variant> <librewolf> <geckodriver> <profile> <out-dir>
@@ -87,8 +87,12 @@ CHROME_STATE = """
 const origins = ["http://localhost:3773", "http://127.0.0.1:3773"];
 const test = origin => Services.perms.testPermissionFromPrincipal(
   Services.scriptSecurityManager.createContentPrincipalFromOrigin(origin),
-  "cookie");
+  "persist-data-on-shutdown");
+const listed = type => Services.perms.getAllByTypes([type])
+  .map(p => [p.principal.origin, p.capability, p.expireType]);
 return {
+  defaultsUrl: Services.prefs.getStringPref(
+    "permissions.manager.defaultsUrl", "<unset>"),
   exemptedDomains: Services.prefs.getStringPref(
     "privacy.resistFingerprinting.exemptedDomains", "<unset>"),
   resistFingerprinting: Services.prefs.getBoolPref(
@@ -96,18 +100,20 @@ return {
   letterboxing: Services.prefs.getBoolPref(
     "privacy.resistFingerprinting.letterboxing", false),
   verticalTabs: Services.prefs.getBoolPref("sidebar.verticalTabs", false),
-  cookiePermission: Object.fromEntries(origins.map(o => [o, test(o)])),
-  cookiePermissions: Services.perms.getAllByTypes(["cookie"])
-    .map(p => [p.principal.origin, p.capability, p.expireType]),
+  persistPermission: Object.fromEntries(origins.map(o => [o, test(o)])),
+  // Sanitizer.sys.mjs keeps data on shutdown only for this type
+  persistPermissions: listed("persist-data-on-shutdown"),
+  cookiePermissions: listed("cookie"),
 };
 """
 
-# What Settings > Cookies and Site Data > Manage Exceptions > Allow does
+# What Settings > Cookies and Site Data > Manage Exceptions > Allow does in
+# LibreWolf 161, going by Sanitizer.sys.mjs
 ADD_EXCEPTION = """
 Services.perms.addFromPrincipal(
   Services.scriptSecurityManager.createContentPrincipalFromOrigin(
     "http://localhost:3773"),
-  "cookie", Services.perms.ALLOW_ACTION);
+  "persist-data-on-shutdown", Services.perms.ALLOW_ACTION);
 """
 
 
@@ -216,7 +222,7 @@ seen = {
     for origin in ("localhost", "127.0.0.1")
 }
 expect_exempt = variant == "after"
-expect_kept = variant in ("exception", "policy")
+expect_kept = variant in ("after", "exception", "policy")
 localhost = seen["localhost"]
 checks = {
     "signed in": first["localhost"]["cookie"] == "t3session=abc",

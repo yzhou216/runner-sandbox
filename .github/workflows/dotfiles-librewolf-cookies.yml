@@ -65,6 +65,7 @@ jobs:
           mkdir -p "$dir/test.profile" out
           if [ "$VARIANT" = after ]; then
             cp librewolf-cookies/after.cfg "$dir/librewolf.overrides.cfg"
+            cp librewolf-cookies/permissions "$dir/permissions"
           else
             cp librewolf-cookies/before.cfg "$dir/librewolf.overrides.cfg"
           fi
