@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the problems shown for destinations that cannot be reached
-
 use super::*;
 
 fn settled(network: &Network) {

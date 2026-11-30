@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of what leaves hint mode: keys that are no letters, clicks, the wheel, resizes, and changes of what lies below
-
 use iced::window;
 
 use super::*;
