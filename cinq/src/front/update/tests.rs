@@ -34,6 +34,7 @@ mod output_stranded;
 mod outputs;
 mod paging;
 mod remote;
+pub(in crate::front::update) mod screen;
 mod scrolling;
 mod search;
 mod search_columns;
@@ -68,7 +69,7 @@ use crate::{
 /// Returns the state of the interface with `selected` selected in a show of
 /// two lists of audio cues, numbered as they are identified: twelve in
 /// Main, and two from twenty in Preshow
-fn show(selected: Option<CueId>) -> App {
+pub(super) fn show(selected: Option<CueId>) -> App {
     let cues = |ids: RangeInclusive<u32>| ids.map(audio).collect();
     App {
         workspace: Workspace::new(vec![

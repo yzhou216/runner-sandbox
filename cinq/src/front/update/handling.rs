@@ -82,7 +82,7 @@ fn family(message: &Message) -> Family {
         | Message::Row(..)
         | Message::Page(..)
         | Message::Drawn(..)
-        | Message::Remeasure
+        | Message::Wheeled
         | Message::Scroll(..)
         | Message::InView(..)
         | Message::Place(..)
@@ -116,6 +116,7 @@ fn family(message: &Message) -> Family {
         | Message::SaveAs
         | Message::SaveTo(..)
         | Message::ChooseFile(..)
+        | Message::ChooserClosed
         | Message::ChooseAudioDevice(..)
         | Message::ListAudioDevices
         | Message::EditConfig(..)

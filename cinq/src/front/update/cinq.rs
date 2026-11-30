@@ -14,6 +14,7 @@ use super::{Keeper, device, dispatch::passive, focus::held, hints::Above, show};
 use crate::{
     back::{Audio, Lights, Network, Video},
     front::{App, Cinq, MAIN_SIZE, Message, Problems, config, view, window_settings},
+    survive,
 };
 
 impl Cinq {
@@ -93,7 +94,7 @@ impl Cinq {
         self.lights.sync(&workspace);
         let (workspace, messages) = workspace.drained();
         self.network.send(messages);
-        let kept = self.keeper.keep(&app.show);
+        let kept = self.keeper.keep(&app.show, &workspace);
         App {
             stage: app.stage.with_pictures(&workspace, pictures).with_due(due),
             // Checks first: once they stop, the problems read after them are
@@ -107,6 +108,7 @@ impl Cinq {
             problems: Problems {
                 audio: self.audio.problems(),
                 light: self.lights.problem().map(str::to_owned),
+                crashed: survive::failed(),
                 network: self.network.problems(&workspace.destinations()),
                 network_failed: self.network.failed(&workspace.destinations()),
                 ..app.problems

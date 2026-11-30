@@ -13,6 +13,12 @@
 //! the list, as does the first drawing after each change that makes the
 //! measure out of date, such as a resize, so that a key finds one kept.  A
 //! key that still finds nothing kept measures the list first.
+//!
+//! The wheel and the scroll bar move the list with no message that could
+//! measure it, and measuring after each notch would rebuild the whole
+//! window twice more for it.  Such a move only marks the measure kept as
+//! moved away from, so that the next key measures the list first, as it
+//! does when nothing is kept, and no earlier answer replaces the measure.
 
 use iced::{
     Task,
@@ -53,6 +59,8 @@ pub struct Measures {
     /// Number of the latest measure that was asked for, which the answers
     /// to earlier ones fall short of
     serial: u64,
+    /// Whether the mouse may have scrolled the rows since the measure kept
+    moved: bool,
 }
 
 impl Measures {
@@ -84,7 +92,10 @@ impl App {
         land: impl Fn(Shape) -> Option<Landing> + Send + 'static,
     ) -> (Self, Task<Message>) {
         let id = self.scrollable();
-        let kept = self.measures.rows.filter(|kept| self.fits(*kept));
+        let kept = self
+            .measures
+            .rows
+            .filter(|kept| self.fits(*kept) && !self.measures.moved);
         let app = self.remeasured();
         let measure = app.measure_rows();
         let Some(kept) = kept else {
@@ -120,10 +131,32 @@ impl App {
             measures: Measures {
                 rows: None,
                 serial: self.measures.serial.wrapping_add(1),
+                moved: false,
                 ..self.measures
             },
             ..self
         }
+    }
+
+    /// Returns the state once the mouse may have scrolled the rows, which
+    /// leaves the measure kept out of date until a landing measures again,
+    /// and the answers to the measures asked for before it too
+    pub(in crate::front::update) fn scrolled_away(self) -> Self {
+        Self {
+            measures: Measures {
+                moved: true,
+                serial: self.measures.serial.wrapping_add(1),
+                ..self.measures
+            },
+            ..self
+        }
+    }
+
+    /// Returns whether a turn of the wheel tells anything new, which it
+    /// does not once the measure is out of date, unless hint mode shows
+    /// labels that it must leave
+    pub(in crate::front::update) fn watching_wheel(&self) -> bool {
+        !self.measures.moved || self.typing.hints().is_some()
     }
 
     /// Returns whether the rows are in view with no measure kept that fits
@@ -160,6 +193,7 @@ impl App {
         Self {
             measures: Measures {
                 rows: Some(Kept { rows, count, shape }),
+                moved: false,
                 ..self.measures
             },
             ..self

@@ -39,7 +39,7 @@ fn a_held_letter_does_not_choose_the_labels_that_it_begins() {
 
 #[test]
 fn a_click_or_a_turn_of_the_wheel_leaves_the_mode() {
-    [Message::Clicked, Message::Remeasure]
+    [Message::Clicked, Message::Wheeled]
         .into_iter()
         .for_each(|message| {
             let (left, _) = labelled().next(message.clone());

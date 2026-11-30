@@ -64,8 +64,9 @@ pub enum Message {
         row: usize,
     },
     Measured(Measured),
-    /// The mouse may have scrolled the list, so that it is measured again
-    Remeasure,
+    /// The wheel of the mouse turned over the main window, which may have
+    /// scrolled the rows
+    Wheeled,
     /// A window has drawn, which measures the rows when no measure of them
     /// is kept, since the list is laid out only once the window has drawn
     Drawn(window::Id),
@@ -153,6 +154,8 @@ pub enum Message {
     /// Answers [`Self::ChooseFile`] with the file for the cue of the show
     /// with that serial number, which a show opened since does not take
     FileChosen(u64, CueId, PathBuf),
+    /// Tells that the chooser of [`Self::ChooseFile`] closed, with a file or not
+    ChooserClosed,
     /// Undoes a number of changes, stopping at the oldest
     Undo(usize),
     /// Redoes a number of changes, stopping at the newest
@@ -175,8 +178,9 @@ pub enum Message {
         press: Press,
         repeat: bool,
     },
-    /// What loading the files of cues found, for the show of an identity
-    Loaded(u64, Vec<Command>),
+    /// What loading the files of cues found, for the show of an identity,
+    /// for one file at a time, and none once every file is done
+    Loaded(u64, Option<Vec<Command>>),
     /// Time to read again the files that have changed, gone, or come back
     Recheck,
     /// Time to look for news of the network output
@@ -194,8 +198,9 @@ pub enum Message {
     /// The address of `osc_listen` that could not be listened on is now
     OscListening,
     /// What loading again the files that could not be played found, for
-    /// the show of an identity
-    Rechecked(u64, Vec<Command>),
+    /// the show of an identity, for one file at a time, and none once every
+    /// file is done
+    Rechecked(u64, Option<Vec<Command>>),
     /// Configuration as its file holds it, read once the watch on the file
     /// is in place and again after each change to it
     Reconfigured(Box<Config>),
