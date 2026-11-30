@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: nixos-install disko-install fix
+on:
+  push:
+    paths:
+      - disko-install-fix/**
+      - .github/workflows/nixos-install-disko-fix.yml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  NIXPKGS_REV: e713fda5ec9fad59317d86214b1ee646a11896ea
+  # disko master
+  DISKO_REV: b4b178f363e2e301a6137d734414b1c0182690aa
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run disko-install with and without fix.patch under Nix and Lix
+        run: disko-install-fix/test.sh 2>&1 | tee disko-install-fix.txt
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: disko-install-fix
+          path: disko-install-fix.txt
+          if-no-files-found: ignore
