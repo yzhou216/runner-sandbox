@@ -4,44 +4,25 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# rumdl: sentence ends inside emphasis, tests and cinq's Markdown
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Checks the rumdl patch of rvben/rumdl#1041 (yzhou216/rumdl at
+b435e8c60914a7bc16c8d58a919e543af5de42ba), which makes MD064's
+`allow-sentence-double-space` and MD013's `reflow-sentence-double-space`
+treat `.**`, `?_`, `!~~` and the like as sentence ends.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+The workflow clones the fork at that commit on `ubuntu-latest`, installs
+the pinned 1.100.0 toolchain, and runs `cargo fmt --check`, the clippy step
+of `make lint`, and `cargo nextest run --profile ci`.  `samples/run.sh` then
+formats `samples/input.md` with reflow and both double-space options,
+compares it with `samples/expected.md`, checks that `check` is clean and a
+second pass changes nothing, and does the same over every Markdown file of
+cinq's master.
 
-## Setup
+## Outcome
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- Run 46361002920: format, clippy, and 17679 tests passed; the sample
+  failed only because MD050 rewrote `__second!__` to `**second!**`.
+- Run 46362288867 (after the sample used `**`): all green.  17679 tests
+  passed, the sample matched, and cinq bcbc2b2ff came out unchanged with
+  313 two-space sentence ends before and after, its check clean.
