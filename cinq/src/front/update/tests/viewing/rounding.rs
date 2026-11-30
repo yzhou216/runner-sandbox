@@ -60,7 +60,6 @@ fn control_e_and_y_move_the_selection_one_row_at_a_time_whatever_the_rounding() 
             "Y, drift {drift}"
         );
     });
-    // Row that stays in view keeps the selection
     assert_eq!(through(1, 0.0, 0.0, 9), [9, 9, 9, 9]);
     assert_eq!(through(-1, 0.0, bottom, 45), [45, 45, 45, 45]);
 }

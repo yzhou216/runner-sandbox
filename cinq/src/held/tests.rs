@@ -153,9 +153,10 @@ mod redirect {
 mod writing {
     use std::{
         io::{self, Write},
+        mem,
         sync::{
             Arc, Mutex,
-            mpsc::{self, Receiver, Sender},
+            mpsc::{self, Sender},
         },
         time::Duration,
     };
@@ -167,18 +168,12 @@ mod writing {
     /// is done, so that it costs nothing unless the test is wrong
     const LONG: Duration = Duration::from_secs(60);
 
-    /// Sink that waits for a turn from the gate before each write, and goes
-    /// on without waiting once the gate is dropped
-    struct Gated {
-        gate: Receiver<()>,
-        out: Arc<Mutex<Vec<u8>>>,
-    }
+    /// Sink that hands each write to a closure, which says whether it worked
+    struct Sink<F>(F);
 
-    impl Write for Gated {
+    impl<F: FnMut(&[u8]) -> io::Result<()>> Write for Sink<F> {
         fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
-            let _ = self.gate.recv();
-            lock(&self.out).extend(bytes);
-            Ok(bytes.len())
+            (self.0)(bytes).map(|()| bytes.len())
         }
 
         fn flush(&mut self) -> io::Result<()> {
@@ -186,15 +181,18 @@ mod writing {
         }
     }
 
-    /// Returns a writer whose sink waits for the gate, the gate, and what the
-    /// sink wrote
+    /// Returns a writer whose sink waits for a turn from the gate before each
+    /// write and goes on without waiting once the gate is dropped, the gate,
+    /// and what the sink wrote
     fn gated() -> (Writer, Sender<()>, Arc<Mutex<Vec<u8>>>) {
         let (gate, turns) = mpsc::channel();
         let out = Arc::new(Mutex::new(Vec::new()));
-        let writer = Writer::start(Gated {
-            gate: turns,
-            out: Arc::clone(&out),
-        })
+        let kept = Arc::clone(&out);
+        let writer = Writer::start(Sink(move |bytes: &[u8]| {
+            let _ = turns.recv();
+            lock(&kept).extend(bytes);
+            Ok(())
+        }))
         .expect("the thread starts");
         (writer, gate, out)
     }
@@ -263,58 +261,33 @@ mod writing {
         assert_eq!(text(&out), "before\nheld one\nheld two\nafter\n");
     }
 
-    /// Sink that panics at its first write
-    struct Panics;
-
-    impl Write for Panics {
-        fn write(&mut self, _: &[u8]) -> io::Result<usize> {
-            panic!("the sink panics");
-        }
-
-        fn flush(&mut self) -> io::Result<()> {
-            Ok(())
-        }
-    }
-
     #[test]
     fn a_panicking_sink_leaves_its_callers_as_they_were() {
-        let writer = Writer::start(Panics).expect("the thread starts");
+        let writer = Writer::start(Sink(|_: &[u8]| -> io::Result<()> {
+            panic!("the sink panics")
+        }))
+        .expect("the thread starts");
         writer.write(b"a".to_vec());
         writer.drain(LONG);
         writer.write(b"b".to_vec());
         writer.drain(LONG);
     }
 
-    /// Sink that fails its first write as a closed standard error does, and
-    /// keeps the bytes of the next
-    struct Closed {
-        failed: bool,
-        out: Arc<Mutex<Vec<u8>>>,
-    }
-
-    impl Write for Closed {
-        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
-            if self.failed {
-                lock(&self.out).extend(bytes);
-                Ok(bytes.len())
-            } else {
-                self.failed = true;
-                Err(io::ErrorKind::BrokenPipe.into())
-            }
-        }
-
-        fn flush(&mut self) -> io::Result<()> {
-            Ok(())
-        }
-    }
-
     #[test]
     fn a_closed_sink_is_ignored() {
         let out = Arc::new(Mutex::new(Vec::new()));
-        let writer = Writer::start(Closed {
-            failed: false,
-            out: Arc::clone(&out),
-        })
+        let kept = Arc::clone(&out);
+        // Fails its first write as a closed standard error does, and keeps the
+        // bytes of the next
+        let mut failed = false;
+        let writer = Writer::start(Sink(move |bytes: &[u8]| -> io::Result<()> {
+            if mem::replace(&mut failed, true) {
+                lock(&kept).extend(bytes);
+                Ok(())
+            } else {
+                Err(io::ErrorKind::BrokenPipe.into())
+            }
+        }))
         .expect("the thread starts");
         writer.write(b"lost".to_vec());
         writer.write(b"kept".to_vec());
