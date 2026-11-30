@@ -255,3 +255,14 @@ pub(super) fn read_back(text: &str) -> Workspace {
     assert_eq!(shown(&read), text);
     read
 }
+
+impl Command {
+    /// Returns the command that adds `count` outputs at `at`, with no anchor
+    pub(crate) fn add_output(at: usize, count: usize) -> Self {
+        Self::AddOutput {
+            at,
+            count,
+            anchor: None,
+        }
+    }
+}
