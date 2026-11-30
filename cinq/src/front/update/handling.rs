@@ -82,7 +82,7 @@ fn family(message: &Message) -> Family {
         | Message::Row(..)
         | Message::Page(..)
         | Message::Drawn(..)
-        | Message::Wheeled
+        | Message::Remeasure
         | Message::Scroll(..)
         | Message::InView(..)
         | Message::Place(..)

@@ -22,10 +22,8 @@ impl App {
                 self.with_keyboard(|keyboard| keyboard.with_default_highlighted(highlighted))
             }
             // Click on blank space would leave the search line open with no
-            // way to close it but Panic, and any click leaves hint mode.  A
-            // press may begin a drag of the scroll bar, which no later
-            // message reports.
-            Message::Clicked => self.without_search().without_hints().scrolled_away(),
+            // way to close it but Panic, and any click leaves hint mode
+            Message::Clicked => self.without_search().without_hints(),
             // Stage window holds no cue list to keep in view, nor places that
             // hint mode could label out of its sight
             Message::WindowFocused(window) => {

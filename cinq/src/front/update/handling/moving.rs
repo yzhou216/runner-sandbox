@@ -21,9 +21,11 @@ impl App {
                 let measure = self.measure_rows();
                 (self, measure)
             }
-            // Nothing measures until a key needs it, so that a turn of the
-            // wheel costs no more than this message
-            Message::Wheeled => (self.without_hints().scrolled_away(), Task::none()),
+            Message::Remeasure => {
+                let app = self.without_hints().remeasured();
+                let measure = app.measure_rows();
+                (app, measure)
+            }
             Message::Scroll(rows) => self.scrolled(rows),
             Message::InView(height, count) => self.in_view(height, count),
             Message::Place(height, count) => self.placed(height, count),

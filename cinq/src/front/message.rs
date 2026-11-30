@@ -64,9 +64,8 @@ pub enum Message {
         row: usize,
     },
     Measured(Measured),
-    /// The wheel of the mouse turned over the main window, which may have
-    /// scrolled the rows
-    Wheeled,
+    /// The mouse may have scrolled the list, so that it is measured again
+    Remeasure,
     /// A window has drawn, which measures the rows when no measure of them
     /// is kept, since the list is laid out only once the window has drawn
     Drawn(window::Id),
