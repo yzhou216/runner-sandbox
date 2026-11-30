@@ -38,7 +38,7 @@ impl Audio {
             Some(Err(_)) => true,
             None => self.opener.opening(&need.key),
         };
-        let gone: Vec<Key> = self
+        let gone = self
             .mixers
             .keys()
             .filter(|key| needs.iter().all(|need| need.key != **key))
@@ -46,7 +46,7 @@ impl Audio {
             .collect();
         let changed = needs.into_iter().filter(|need| !fits(need)).collect();
         self.patch = patch;
-        self.reopened(changed, &gone);
+        self.reopened(changed, gone);
     }
 
     /// Takes in what the threads of the devices have answered since the last
@@ -77,7 +77,7 @@ impl Audio {
                         .is_some_and(|(have, offered)| offered > have);
                     let need = needs.iter().find(|need| need.key == key);
                     if let Some(need) = need.filter(|_| grown) {
-                        self.reopened(vec![need.clone()], &[]);
+                        self.reopened(vec![need.clone()], Vec::new());
                     }
                 }
             });
@@ -114,12 +114,12 @@ impl Audio {
             })
             .filter(|need| self.probes.due(&need.key))
             .collect();
-        short.iter().for_each(|need| {
+        short.into_iter().for_each(|need| {
             self.probes.asked(&need.key);
             self.opener.probe(need);
         });
         if due {
-            self.reopened(failed, &[]);
+            self.reopened(failed, Vec::new());
         }
     }
 
@@ -127,7 +127,7 @@ impl Audio {
     /// `gone`, after ending the sounds that play on any of them.  A device
     /// that failed keeps its fault until its thread answers, and one that
     /// was open and stopped keeps that, so that the warnings do not flicker.
-    fn reopened(&mut self, needs: Vec<Need>, gone: &[Key]) {
+    fn reopened(&mut self, needs: Vec<Need>, gone: Vec<Key>) {
         let keys: Vec<Key> = needs
             .iter()
             .map(|need| need.key.clone())

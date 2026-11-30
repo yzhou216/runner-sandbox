@@ -12,7 +12,7 @@ use std::thread;
 
 use super::voice::{DECODING, audio, fired_promising, sounding, target, video};
 use crate::back::{
-    Active, Cue, CueId,
+    Cue, CueId,
     audio::{
         patch::Key,
         sound::{mixer::Mixer, voice::Voice},
@@ -34,7 +34,7 @@ fn cut(cue: Cue, seconds: f32, promised: f32, buffers: usize) -> bool {
     let cue = workspace.cue(CueId(1)).expect("the cue is there");
     let clip = workspace
         .active_of(CueId(1))
-        .and_then(Active::sound)
+        .and_then(|active| active.sound())
         .expect("the cue has sound");
     let ends = cue.sound_ends(clip).expect("the cue has sound");
     voice.cut_short(clip, ends, |_| true)

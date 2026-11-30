@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of `GoTo` cues, which move standby to their target, and of the three
+//! Tests of GoTo cues, which move standby to their target, and of the three
 //! control cues in show mode and in show files
 
 use super::*;
