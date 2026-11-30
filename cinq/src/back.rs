@@ -38,7 +38,9 @@ pub use cue::{
     SILENCE, Stamp, one_line, parse_level, parse_percent, parse_send,
 };
 pub use light::{Lights, Reports as LightReports};
-pub use load::{Load, Watch, load_files, watch};
+#[cfg(test)]
+pub use load::load_files;
+pub use load::{Load, Watch, load_each, watch};
 pub use network::Network;
 pub use osc::{Destination, Heard, Outgoing, Remote, listen as osc_listen, packet as osc_packet};
 pub use output::{
@@ -46,7 +48,7 @@ pub use output::{
 };
 pub use patch::{Instrument, InstrumentId, PatchEdit, parse_address};
 pub use video::{PICTURE_FILES, Picture, VIDEO_FILES, Video};
-pub use workspace::{Active, Change, Command, Phase, Place, Turn, Unlit, Workspace};
+pub use workspace::{Active, Change, Command, Phase, Place, Revision, Turn, Unlit, Workspace};
 
 /// Cues and workspaces that the tests of the front end build, and the
 /// readings that they take of them, as those of the back end do
