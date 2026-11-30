@@ -9,42 +9,43 @@
 //! start, or that stops before its file ends, goes back to it as a file that
 //! cannot be played.  A thread of its own makes ready the sounds that runs
 //! may start next, so that GO waits on no file.  A thread for each audio
-//! device opens it and tries again if it fails, so that a slow device never
-//! stops the window.  The sound of a video file plays from the file's sound
-//! track, along with the silence that AAC encoders put around the sound,
-//! since the decoder reads no edit list, which marks that silence for
-//! players to skip.  Each cue plays on the outputs that it sends to, which
-//! play on channels of audio devices, as [`patch`] tells, and a
-//! [`mixer`](sound::mixer) of cinq's own plays each device, since kira mixes
-//! in stereo alone.
+//! device opens it and tries again if it fails, so that a device that is
+//! slow to answer never stops the window.  The sound of a video file plays
+//! from the file's sound track, along with the silence that AAC encoders put
+//! around the sound, since the decoder reads no edit list, which marks that
+//! silence for players to skip.  Each cue plays on the outputs that it sends
+//! to, which play on channels of audio devices, as [`patch`] tells, and a
+//! [`mixer`] of cinq's own plays each device, since kira mixes in stereo
+//! alone.
 
-mod channels;
-mod devices;
+mod device;
+mod fault;
+mod feed;
+mod mixer;
+mod opener;
 mod opening;
 mod patch;
-mod sound;
+mod play;
+mod preload;
+mod probes;
 #[cfg(test)]
 pub(super) mod tests;
+mod voice;
 
-use std::{
-    collections::HashMap,
-    path::Path,
-    time::{Duration, Instant},
-};
+use std::{collections::HashMap, path::Path, time::Instant};
 
 use itertools::Itertools;
 use kira::sound::{FromFileError, streaming::StreamingSoundData};
 
-use super::{CueId, OutputId, Workspace, failure::unreadable};
-pub use devices::{device::devices, fault::Fault};
-use devices::{fault::RETRY, probes::Probes};
+use super::{CueId, OutputId, Workspace, load::unreadable};
+pub use device::devices;
+pub use fault::Fault;
+use mixer::Mixer;
+use opener::Opener;
 use patch::Patch;
-use sound::{
-    mixer::{Mixer, Mixers},
-    opener::Opener,
-    preload::{Ask, Preloader, Wanted},
-    voice::Voice,
-};
+use preload::{Ask, Preloader, Wanted};
+use probes::Probes;
+use voice::{Mixers, Voice};
 
 /// Endings of the names of the sound files that the sound output plays,
 /// which the features of kira in `Cargo.toml` decide
@@ -58,14 +59,12 @@ pub struct Audio {
     /// ID of the device that outputs on the default device play on, or none
     /// for the default device of the system
     default: Option<String>,
+    /// Where the outputs play, as the mixers opened for them
     patch: Patch,
     mixers: Mixers,
     /// Thread that opens the devices, which answers once each is open
     opener: Opener,
     voices: HashMap<CueId, Voice>,
-    /// Latest run of each cue whose sound has started, which a sound that
-    /// starts again for the same run is told from the first start by
-    begun: HashMap<CueId, u32>,
     preloader: Preloader,
     /// When a device last answered an open, from which the devices that
     /// failed are tried again
@@ -87,20 +86,33 @@ impl Audio {
             mixers: HashMap::new(),
             opener: Opener::new(),
             voices: HashMap::new(),
-            begun: HashMap::new(),
             preloader: Preloader::new(),
             tried: Instant::now(),
             probes: Probes::default(),
         }
     }
 
-    /// Changes the device that outputs on the default device play on, as
-    /// [`Audio::open`] takes it.  The next sync opens the new device and
-    /// closes the old, which ends the sounds on the old one and starts them
-    /// again on the new from where they are.  Outputs on named devices play
-    /// on unbroken.
+    /// Plays the outputs on the default device on the device whose ID is
+    /// `default`, unless they play there already.  The sounds that play end
+    /// with the old devices, and the next sync starts them on the new ones
+    /// from where they are.  The sounds made ready ahead are made again, or
+    /// a cue that plays and that the next GO fires again would start over
+    /// from the sound made ready for that GO.
     pub fn route(&mut self, default: Option<&str>) {
-        self.default = default.map(str::to_owned);
+        if self.default.as_deref() != default {
+            self.default = default.map(str::to_owned);
+            self.patch = Patch::default();
+            self.voices.clear();
+            self.preloader = Preloader::new();
+            // Old streams close first, which frees a device that a new one
+            // may open again
+            self.mixers.clear();
+            // The threads of the devices go on, so that none opens one
+            // device twice at once
+            self.opener.restart();
+            self.probes.clear();
+            self.tried = Instant::now();
+        }
     }
 
     /// Returns why each output that cannot play cannot: its device is not
@@ -126,20 +138,6 @@ impl Audio {
                 Some((patched.id, fault))
             })
             .collect()
-    }
-
-    /// Returns how often the interface should look again while a device is
-    /// being opened or asked about, or has failed in a way that is tried
-    /// again, since only a sync takes in what the threads of the devices
-    /// answer and tries a device again, and an idle interface runs none.
-    /// A device that is fine, or that cannot be tried again, asks for no
-    /// look.
-    pub fn checks(&self) -> Option<Duration> {
-        let failing = self.mixers.values().any(|mixer| match mixer {
-            Ok(mixer) => mixer.failure().is_some(),
-            Err(fault) => fault.retried(),
-        });
-        (failing || self.opener.busy()).then_some(RETRY)
     }
 
     /// Makes the sound match the workspace, and returns the workspace with
@@ -195,37 +193,14 @@ fn upcoming(workspace: &Workspace, ahead: f64) -> Vec<Ask> {
     fired.chain(next).unique_by(|ask| ask.cue).collect()
 }
 
-/// Frames that the streaming decoder of kira reads ahead of where its sound
-/// plays, which is the size of its buffer of decoded frames
-const READ_AHEAD: f64 = 16_384.0;
-
-/// What a sound file tells without decoding its sound
-#[derive(Debug, Clone, Copy)]
-pub(super) struct Probed {
-    /// Seconds that the sound plays
-    pub duration: f32,
-    /// Seconds of the sound that the decoder reads ahead of where it plays,
-    /// which are more for a file whose rate is lower
-    pub ahead: f32,
+/// Reads how many seconds the sound of a file plays, or why it cannot be
+/// played.  This opens the file and reads its format without decoding the
+/// sound.
+pub(super) fn probe(file: &Path) -> Result<f32, String> {
+    StreamingSoundData::from_file(file)
+        .map(|data| data.duration().as_secs_f32())
+        .map_err(reason)
 }
-
-/// Reads how long the sound of a file plays, or why it cannot be played.
-/// This opens the file and reads its format without decoding the sound.
-pub(super) fn probe(file: &Path) -> Result<Probed, String> {
-    let data = StreamingSoundData::from_file(file).map_err(reason)?;
-    let channels = channels::of_wav(file).map_err(unreadable)?;
-    if channels.is_some_and(|count| count > 2) {
-        return Err("holds more than two channels".to_owned());
-    }
-    let duration = data.duration().as_secs_f64();
-    Ok(Probed {
-        duration: duration as f32,
-        ahead: (READ_AHEAD * duration / data.num_frames().max(1) as f64) as f32,
-    })
-}
-
-/// Reason of a file that no decoder of sound reads
-pub(super) const NOT_SOUND: &str = "not a sound file that cinq can play";
 
 /// Tells why a file cannot be played, in words of cinq's own where the
 /// decoder fails, since its errors name the library and the stage, as
@@ -233,6 +208,6 @@ pub(super) const NOT_SOUND: &str = "not a sound file that cinq can play";
 fn reason(error: FromFileError) -> String {
     match error {
         FromFileError::IoError(error) => unreadable(error),
-        _ => NOT_SOUND.to_owned(),
+        _ => "not a sound file that cinq can play".to_owned(),
     }
 }

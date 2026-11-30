@@ -4,7 +4,7 @@
 
 //! Tests of the names cut short to fit their room
 
-use super::{shortened, shortened_start};
+use super::shortened;
 
 #[test]
 fn name_too_long_ends_in_an_ellipsis_within_its_columns() {
@@ -23,46 +23,10 @@ fn name_too_long_ends_in_an_ellipsis_within_its_columns() {
         ("show.cinq.toml", 1, "\u{2026}"),
         ("Default device", 0, "\u{2026}"),
     ];
-    cases.into_iter().for_each(|(name, columns, expected)| {
-        assert_eq!(shortened(name, columns), expected, "{name} in {columns}");
-    });
-}
-
-#[test]
-fn name_cut_at_its_start_keeps_the_end_within_its_columns() {
-    let cases = [
-        ("Booth monitors", 14, "Booth monitors"),
-        ("Booth monitors", 13, "\u{2026}oth monitors"),
-        // Wide characters take two columns each
-        ("\u{97f3}\u{97ff}\u{5353}", 4, "\u{2026}\u{5353}"),
-        ("show.cinq.toml", 1, "\u{2026}"),
-        ("Default device", 0, "\u{2026}"),
-    ];
-    cases.into_iter().for_each(|(name, columns, expected)| {
-        assert_eq!(
-            shortened_start(name, columns),
-            expected,
-            "{name} in {columns}"
-        );
-    });
-}
-
-#[test]
-fn name_cut_at_its_start_never_begins_with_a_mark_that_lost_its_letter() {
-    // Accent after its letter takes no column, so the cut that drops the
-    // letter must drop the accent too
-    assert_eq!(shortened_start("abe\u{301}f", 2), "\u{2026}f");
-    assert_eq!(shortened_start("abe\u{301}f", 3), "\u{2026}e\u{301}f");
-}
-
-#[test]
-fn name_with_control_characters_never_outgrows_its_columns() {
-    use unicode_width::UnicodeWidthStr;
-    // A tab takes a column in the width of a string, as the check that a
-    // name needs no cut counts it
-    let tabs = "\t".repeat(10);
-    let cut = shortened(&format!("{tabs}abcdef"), 5);
-    assert!(cut.width() <= 5, "{cut:?}");
-    let cut = shortened_start(&format!("abcdef{tabs}"), 5);
-    assert!(cut.width() <= 5, "{cut:?}");
+    let wrong: Vec<_> = cases
+        .into_iter()
+        .map(|(name, columns, expected)| (name, columns, expected, shortened(name, columns)))
+        .filter(|(.., expected, got)| expected != got)
+        .collect();
+    assert!(wrong.is_empty(), "{wrong:?}");
 }

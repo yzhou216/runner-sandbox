@@ -12,8 +12,9 @@
 //! which double quotes keep whole across spaces, as in
 //! `/scene/recall "Act 1" 2`.
 //!
-//! The encoding, and the decoding of the packets that arrive, are written by
-//! hand, since the `rosc` crate is unmaintained.
+//! The encoding is written by hand, since the `rosc` crate is unmaintained.
+//! So is the decoding of the packets that arrive, which [`incoming`] reads,
+//! [`remote`] turns into commands, and [`listen`] receives over UDP.
 
 mod incoming;
 mod listen;
@@ -21,15 +22,14 @@ mod remote;
 #[cfg(test)]
 mod tests;
 
-use std::{fmt, net::Ipv4Addr};
+use std::fmt;
 
 pub use listen::{Heard, listen};
 pub use remote::Remote;
 
 /// Characters that no host holds, of the names and IPv4 addresses that are
-/// taken: those of an IPv6 literal, of a URL, and of a second port, and the
-/// null that the resolver rejects
-const NOT_IN_HOST: [char; 5] = [':', '[', ']', '/', '\0'];
+/// taken: those of an IPv6 literal, of a URL, and of a second port
+const NOT_IN_HOST: [char; 4] = [':', '[', ']', '/'];
 
 /// Ends a SLIP frame and starts one too, so that a receiver drops any noise
 /// before it
@@ -79,7 +79,7 @@ impl Destination {
 
     /// Returns whether `text` reads as `host:port` with a good host but a
     /// port that is not a number from 1 to 65535
-    pub(super) fn port_is_bad(text: &str) -> bool {
+    pub fn port_is_bad(text: &str) -> bool {
         Self::split(text)
             .1
             .rsplit_once(':')
@@ -94,31 +94,20 @@ impl Destination {
         }
     }
 
-    /// Holds a name or an IPv4 address.  A host of digits and dots must read
-    /// as an address in full, since the system resolver also takes a zero
-    /// before an octet for octal and fewer than four octets for a short
-    /// form, and would send to a machine other than the one that is written.
     fn host_is_valid(host: &str) -> bool {
-        !host.is_empty()
-            && !host.contains(char::is_whitespace)
-            && !host.contains(NOT_IN_HOST)
-            && (!reads_as_number(host) || host.parse::<Ipv4Addr>().is_ok())
+        !host.is_empty() && !host.contains(char::is_whitespace) && !host.contains(NOT_IN_HOST)
     }
 
-    pub fn port_is_valid(port: &str) -> bool {
+    fn port_is_valid(port: &str) -> bool {
         port.parse::<u16>().is_ok_and(|port| port > 0)
     }
-}
-
-pub(super) fn has_open_quote(text: &str) -> bool {
-    text.matches('"').count() % 2 == 1
 }
 
 /// Returns the OSC message that `text` reads as, or none unless it starts
 /// with an address, holds no null, which OSC reads as the end of a string,
 /// and closes every double quote that it opens
 pub fn packet(text: &str) -> Option<Vec<u8>> {
-    if text.contains('\0') || has_open_quote(text) {
+    if text.contains('\0') || text.matches('"').count() % 2 == 1 {
         return None;
     }
     let mut words = words(text).into_iter();
@@ -135,7 +124,8 @@ pub fn packet(text: &str) -> Option<Vec<u8>> {
     )
 }
 
-pub(super) fn framed(packet: &[u8]) -> Vec<u8> {
+/// Returns `packet` as one SLIP frame, for a stream
+pub fn framed(packet: &[u8]) -> Vec<u8> {
     let escaped = packet.iter().flat_map(|&byte| match byte {
         END => vec![ESC, ESCAPED_END],
         ESC => vec![ESC, ESCAPED_ESC],
@@ -185,17 +175,4 @@ fn words(text: &str) -> Vec<Word> {
             })
         })
         .collect()
-}
-
-/// Returns whether the system resolver reads `host` as an address, as it
-/// does a host of digits and dots, one whose last label is a number, or one
-/// whose last label starts with `0x`, reading a leading zero as octal and
-/// `0x` as hexadecimal
-fn reads_as_number(host: &str) -> bool {
-    let last = host.rsplit('.').next().unwrap_or(host);
-    host.chars().all(|c| c.is_ascii_digit() || c == '.')
-        || (!last.is_empty() && last.chars().all(|c| c.is_ascii_digit()))
-        || last
-            .get(..2)
-            .is_some_and(|start| start.eq_ignore_ascii_case("0x"))
 }

@@ -6,7 +6,10 @@
 //! their settings, and of what a copy keeps of its file and its target
 
 use super::*;
-use std::path::{Path, PathBuf};
+
+fn paste(cues: Vec<Cue>, at: Place) -> Command {
+    Command::Paste { list: 0, cues, at }
+}
 
 /// Returns copies of the cues of `from` with the identities `ids`
 fn copies(from: &Workspace, ids: &[u32]) -> Vec<Cue> {
@@ -36,19 +39,14 @@ fn copy_of_a_cue_forgets_the_stamp_of_its_file_so_that_it_loads() {
 
 #[test]
 fn pasted_cues_take_new_identities_and_keep_their_settings_in_order() {
-    let shown = workspace(vec![audio(1), audio(2), audio(3)])
-        .apply(rename(1, "Rain"))
-        .apply(rename(2, "Wind"))
-        .apply(rename(3, "Hail"));
+    let shown = workspace(vec![audio(1), audio(2), audio(3)]);
     let cues = copies(&shown, &[1, 2]);
     let pasted = shown.apply(paste(cues, Place::After(CueId(3))));
     assert_eq!(ids(&pasted), [1, 2, 3, 4, 5]);
-    let names: Vec<_> = pasted.cues().map(|cue| cue.name.as_str()).collect();
-    assert_eq!(names, ["Rain", "Wind", "Hail", "Rain", "Wind"]);
-    assert!(
-        pasted
-            .cues()
-            .all(|cue| (cue.kind, cue.file.as_str()) == (Kind::Audio, "sound.ogg"))
+    let (copy, original) = (pasted.cue(CueId(4)).unwrap(), pasted.cue(CueId(1)).unwrap());
+    assert_eq!(
+        (&copy.name, &copy.file, copy.kind),
+        (&original.name, &original.file, original.kind)
     );
 }
 
@@ -114,24 +112,20 @@ fn pasting_nothing_or_in_show_mode_changes_nothing() {
 
 #[test]
 fn copy_holds_its_file_by_absolute_path_and_paste_makes_it_relative_where_it_lands() {
-    // Windows takes a drive for the root of an absolute path
-    let shows = Path::new(if cfg!(windows) { r"C:\shows" } else { "/shows" });
-    let storm = shows.join("storm");
     let cue = Cue::new(CueId(1), "1", Kind::Audio, "Rain")
         .file("sounds/rain.ogg")
         .build();
-    let cues = copies(&fresh(vec![cue]).directory(&storm), &[1]);
-    // Separator of the platform throughout, though the name has a slash
-    let absolute = storm.join("sounds").join("rain.ogg");
-    assert_eq!(cues[0].file, absolute.to_string_lossy());
-    let file_after = |directory: PathBuf| {
+    let from = Workspace::new(vec![CueList::new("Main", vec![cue])]).directory("/shows/storm");
+    let cues = copies(&from, &[1]);
+    assert_eq!(cues[0].file, "/shows/storm/sounds/rain.ogg");
+    let file_after = |directory: &str| {
         let into = Workspace::new(Vec::new()).directory(directory);
         let pasted = into.apply(paste(cues.clone(), Place::End));
         pasted.lists()[0].cues[0].file.clone()
     };
-    assert_eq!(file_after(storm.clone()), "sounds/rain.ogg");
-    assert_eq!(file_after(storm.join("sounds")), "rain.ogg");
-    assert_eq!(file_after(shows.join("calm")), absolute.to_string_lossy());
+    assert_eq!(file_after("/shows/storm"), "sounds/rain.ogg");
+    assert_eq!(file_after("/shows/storm/sounds"), "rain.ogg");
+    assert_eq!(file_after("/shows/calm"), "/shows/storm/sounds/rain.ogg");
 }
 
 #[test]
@@ -147,7 +141,10 @@ fn copy_forgets_what_loading_found_and_a_cue_without_a_file_keeps_none() {
 
 #[test]
 fn pasted_cue_keeps_a_target_that_is_a_cue_of_the_show_and_loses_any_other() {
-    let shown = workspace(vec![audio(1), control(2, Kind::Fade, 1)]);
+    let fade = Cue::new(CueId(2), "2", Kind::Fade, "Fade")
+        .target(CueId(1))
+        .build();
+    let shown = workspace(vec![audio(1), fade]);
     let cue = copies(&shown, &[2]);
     let target =
         |workspace: &Workspace| workspace.lists()[0].cues.last().and_then(|cue| cue.target);
@@ -160,14 +157,23 @@ fn pasted_cue_keeps_a_target_that_is_a_cue_of_the_show_and_loses_any_other() {
 
 #[test]
 fn a_target_among_the_cues_pasted_goes_to_their_copy_in_each_round() {
-    let fade = |id, target| control(id, Kind::Fade, target);
+    let fade = |id, target| {
+        Cue::new(CueId(id), id.to_string(), Kind::Fade, "Fade")
+            .target(CueId(target))
+            .build()
+    };
     // First fade targets the cue after it, and the second the cue before
     let shown = workspace(vec![fade(1, 2), audio(2), fade(3, 4), audio(4)]);
     let cues = copies(&shown, &[1, 2]);
     let twice = [cues.clone(), cues].concat();
     let pasted = shown.apply(paste(twice, Place::End));
+    let targets: Vec<_> = pasted.lists()[0]
+        .cues
+        .iter()
+        .map(|cue| (cue.id.0, cue.target.map(|target| target.0)))
+        .collect();
     assert_eq!(
-        targets(&pasted)[4..],
+        targets[4..],
         [(5, Some(6)), (6, None), (7, Some(8)), (8, None)]
     );
 }

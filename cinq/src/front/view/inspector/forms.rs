@@ -19,7 +19,7 @@ use crate::{
     back::Cue,
     front::{
         App, Message,
-        view::{FORMS, SPACING, char_width, cue_table::CELL_SPACE, dropdown_width, widest},
+        view::{FORMS, SPACING, char_width, cue_table::CELL_SPACE, dropdown_width},
     },
 };
 
@@ -27,7 +27,8 @@ use crate::{
 /// read a time or the first words of a name
 const VALUE_ROOM: usize = 10;
 
-/// Returns the fields of `fields` that the cue has a row for
+/// Returns the fields of `fields` that the cue has a row for, as the cue
+/// shows them
 fn rows<'a>(cue: &'a Cue, fields: &'a [Field]) -> impl Iterator<Item = Field> + 'a {
     fields
         .iter()
@@ -35,6 +36,7 @@ fn rows<'a>(cue: &'a Cue, fields: &'a [Field]) -> impl Iterator<Item = Field> + 
         .filter(|field| field.has_row(cue))
 }
 
+/// Returns the form of the `fields` that the cue has a row for
 fn form<'a>(app: &'a App, cue: &'a Cue, fields: &[Field]) -> Element<'a, Message> {
     table::table(
         [
@@ -50,7 +52,9 @@ fn form<'a>(app: &'a App, cue: &'a Cue, fields: &[Field]) -> Element<'a, Message
 /// header, and a value of [`VALUE_ROOM`] columns, which a drop-down list takes
 /// more room for than a text field
 fn least(cue: &Cue, fields: &[Field]) -> f32 {
-    let label = widest(rows(cue, fields).map(|field| field.label(cue))).max("Setting".width());
+    let label = rows(cue, fields)
+        .map(|field| field.label(cue).width())
+        .fold("Setting".width(), usize::max);
     label as f32 * char_width() + CELL_SPACE + dropdown_width(VALUE_ROOM as f32) + CELL_SPACE
 }
 

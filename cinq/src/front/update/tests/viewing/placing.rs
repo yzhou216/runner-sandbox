@@ -13,7 +13,7 @@ use crate::{
     front::{
         Message,
         message::Height,
-        update::rows::{paging::viewport::Shape, viewing::place},
+        update::{paging::viewport::Shape, viewing::place},
     },
 };
 

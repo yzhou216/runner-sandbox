@@ -10,15 +10,14 @@
 
 #[cfg(test)]
 mod tests;
-mod watch;
 
-use std::{collections::HashMap, panic, path::PathBuf};
+use std::{collections::HashMap, io, path::PathBuf};
 
 use itertools::Itertools;
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 
-pub use self::watch::{Watch, watch};
 use super::{Command, Cue, CueId, Kind, Media, Stamp, Workspace, audio, video};
+use crate::warn;
 
 pub struct Load {
     cue: CueId,
@@ -45,9 +44,10 @@ impl Load {
     }
 
     /// Returns whether the file has to be read, given the stamp that it has
-    /// now.  A file that has changed or gone is read again, while one that
-    /// stayed as it was keeps what reading it found, a failure that playing
-    /// found included.
+    /// now.  It does unless it is there and stamped as the cue saw it, so
+    /// that a file that has changed or gone is read again, while one that
+    /// stayed as it was keeps what reading it found, a failure that
+    /// playing found included.
     fn stale(&self, now: Option<Stamp>) -> bool {
         now.is_none() || self.seen != now
     }
@@ -56,9 +56,9 @@ impl Load {
 /// Reads the files of `loads` that no cue has read, or that have changed or
 /// gone since, and returns the commands that record what reading found.
 /// A show whose files stay as they are costs one look at the stamp of each.
-/// Each distinct file is read once for each kind of cue that plays it, in
-/// parallel, which shortens opening a large show whose files are not
-/// cached yet.
+/// Each distinct file is read once for each kind of cue that plays it, and
+/// the files are read in parallel, which shortens opening a large show
+/// whose files are not cached yet.
 pub fn load_files(loads: Vec<Load>) -> Vec<Command> {
     let paths: Vec<&PathBuf> = loads.iter().map(|load| &load.path).unique().collect();
     let stamps: HashMap<PathBuf, Option<Stamp>> = paths
@@ -97,46 +97,48 @@ pub fn load_files(loads: Vec<Load>) -> Vec<Command> {
 }
 
 /// Reads how long a file plays for the kind of cue that plays it, and how
-/// long its sound plays, or why it cannot be played.  A reader that panics
-/// counts as one that cannot read the file, since the panic would end the
-/// load of every file of the show, and the interface would wait for it for
-/// good.
-fn probe(file: &(PathBuf, Kind)) -> Media {
-    panic::catch_unwind(|| read(file))
-        .unwrap_or_else(|_| Media::Failed("cannot be read".to_owned()))
-}
-
-/// Reads the file for [`probe`].  The sound track of a video file has to
-/// play as well, since the cue plays it along with the picture, while a
-/// video file without one plays its picture alone.
-fn read((path, kind): &(PathBuf, Kind)) -> Media {
+/// long its sound plays, or why it cannot be played.  The sound track of a
+/// video file has to play as well, since the cue plays it along with the
+/// picture, while a video file without one plays its picture alone.
+fn probe((path, kind): &(PathBuf, Kind)) -> Media {
     let loaded = match kind {
         Kind::Video => video::probe(path).and_then(|(duration, sound)| {
             let sound = sound
                 .then(|| audio::probe(path))
                 .transpose()
-                .map_err(|reason| video_sound_reason(&reason))?;
+                .map_err(|reason| format!("its sound cannot play: {reason}"))?;
             Ok((duration, sound))
         }),
         Kind::Picture => video::probe_still(path).map(|()| (0.0, None)),
-        _ => audio::probe(path).map(|probed| (probed.duration, Some(probed))),
+        _ => audio::probe(path).map(|duration| (duration, Some(duration))),
     };
     match loaded {
-        Ok((duration, sound)) => Media::Loaded {
-            duration,
-            sound: sound.map(|probed| probed.duration),
-            ahead: sound.map_or(0.0, |probed| probed.ahead),
-        },
+        Ok((duration, sound)) => Media::Loaded { duration, sound },
         Err(reason) => Media::Failed(reason),
     }
 }
 
-/// Tells why the sound track of a video file cannot play.  A video that
-/// opened is no file of the wrong kind, so the reason of a file that no
-/// decoder of sound reads gets words that blame the track.
-fn video_sound_reason(reason: &str) -> String {
-    match reason {
-        audio::NOT_SOUND => "its sound is in a format that cinq cannot play".to_owned(),
-        _ => format!("its sound cannot play: {reason}"),
+/// Returns the command that records why the file of `cue` cannot be
+/// played, as the sound and video outputs find when they play it, with the
+/// stamp that the file has now, so that the failure stays until the file
+/// changes, which a read of its header alone could not say it had cured
+pub(super) fn unplayable(workspace: &Workspace, cue: &Cue, reason: String) -> Command {
+    let seen = workspace
+        .path(cue)
+        .and_then(|path| Stamp::of(&path)?.when_readable(&path));
+    Command::Loaded {
+        cue: cue.id,
+        file: cue.file.clone(),
+        media: Media::Failed(reason),
+        seen,
+    }
+}
+
+/// Tells why a file cannot be read, in the same words for sound, video,
+/// and picture files, and without the error number of the operating system
+pub(super) fn unreadable(error: io::Error) -> String {
+    match error.kind() {
+        io::ErrorKind::NotFound => "file not found".to_owned(),
+        _ => warn::words(&error),
     }
 }

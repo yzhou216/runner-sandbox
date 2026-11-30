@@ -10,7 +10,11 @@ use crate::front::keymap::Action::{self, Copy, Cut, Delete, First, Last, Next, P
 
 /// Returns the identities of the cues of the first list in order
 pub(super) fn rows(app: &App) -> Vec<u32> {
-    crate::back::ids(&app.workspace)
+    app.workspace.lists()[0]
+        .cues
+        .iter()
+        .map(|cue| cue.id.0)
+        .collect()
 }
 
 pub(super) fn across(app: App, operator: Action, motion: Action, count: Option<usize>) -> App {
@@ -140,6 +144,18 @@ fn locked() -> App {
 }
 
 #[test]
+fn show_mode_locks_cutting_and_deleting_over_a_motion() {
+    let refused = across(across(locked(), Cut, Next, Some(2)), Delete, Next, Some(2));
+    assert_eq!(rows(&refused).len(), 12);
+    assert_eq!(refused.selected, Some(CueId(4)));
+    assert!(refused.workspace.latest_change().is_none());
+    assert!(
+        pasted(refused).is_empty(),
+        "cut copied nothing while locked"
+    );
+}
+
+#[test]
 fn show_mode_lets_copying_over_a_motion_act() {
     let copied = across(locked(), Copy, Previous, Some(2));
     assert_eq!(copied.selected, Some(CueId(2)));
@@ -201,7 +217,10 @@ fn operator_dropped_by_a_stray_key_cuts_nothing() {
 
 #[test]
 fn help_page_ignores_an_operator_with_its_motion() {
-    let app = helping(show(Some(CueId(2))));
+    let app = App {
+        help: true,
+        ..show(Some(CueId(2)))
+    };
     let app = typing(app, "d j");
     assert_eq!(rows(&app).len(), 12);
     assert_eq!(app.selected, Some(CueId(2)));
@@ -227,13 +246,4 @@ fn cutting_or_deleting_the_standby_cue_moves_standby_to_the_cue_that_takes_its_p
         .handled(Message::Cut(1))
         .0;
     assert_eq!(standby(&last), None);
-}
-
-#[test]
-fn an_operator_typed_halfway_is_dropped_when_the_keyboard_goes_to_another_window_and_back() {
-    let waiting = typing(show(Some(CueId(4))), "d");
-    assert_eq!(waiting.keys.len(), 1);
-    let (back, _) = waiting.next(Message::WindowFocused(iced::window::Id::unique()));
-    assert!(back.keys.is_empty());
-    assert_eq!(rows(&typing(back, "j")).len(), 12);
 }

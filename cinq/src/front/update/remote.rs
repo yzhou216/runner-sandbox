@@ -7,9 +7,12 @@
 
 use std::net::IpAddr;
 
-use iced::Task;
+use iced::{
+    Task,
+    advanced::widget::{operate, operation::focusable},
+};
 
-use super::{App, focus::unfocus};
+use super::App;
 use crate::{
     back::{Command, CueId, Problem, Remote},
     front::Message,
@@ -25,9 +28,9 @@ impl App {
     /// click does, and acts in show mode, while a field has the keyboard,
     /// and over the help page, as GO and Panic do, since none of the
     /// commands edits the show.  A command that moves the selection or the
-    /// list in view takes the keyboard out of a text field and closes the
-    /// search line, as going back does, so that what is typed next cannot
-    /// edit another cue.  A cue number that no cue has, and a start of a cue that cannot play, do nothing to the
+    /// list in view takes the keyboard out of a text field, as going back does,
+    /// so that what is typed next cannot edit another cue.  A cue number that
+    /// no cue has, and a start of a cue that cannot play, do nothing to the
     /// show, and to the keys typed halfway, and tell where they came from and
     /// what they named, on standard error once and in the sidebar until a
     /// later command acts.
@@ -39,27 +42,27 @@ impl App {
         }
         let here = (self.selected, self.list);
         let (app, task) = Self {
-            problems: self.problems.with_osc_ignored(None),
+            osc_ignored: None,
             ..self
         }
         .carried_out(remote);
         if (app.selected, app.list) == here {
             (app, task)
         } else {
-            (app.without_search(), Task::batch([task, unfocus()]))
+            (app, Task::batch([task, operate(focusable::unfocus())]))
         }
     }
 
     /// Returns the state with `line` as the command that did nothing.  A first
     /// line moves what lies below it in the sidebar, so that it leaves hint mode.
     pub(super) fn with_ignored(self, line: String) -> Self {
-        let app = if self.problems.osc_ignored.is_none() {
+        let app = if self.osc_ignored.is_none() {
             self.without_hints()
         } else {
             self
         };
         Self {
-            problems: app.problems.with_osc_ignored(Some(line)),
+            osc_ignored: Some(line),
             ..app
         }
     }
@@ -121,14 +124,11 @@ impl App {
     /// Fires a cue as a start cue does, and cues the stage window as GO does
     /// when a cue that it fires shows on stage
     fn started(self, id: CueId) -> (Self, Task<Message>) {
-        // A paused cue only resumes, which fires nothing
-        let resuming = self.workspace.active_of(id).is_some_and(|run| run.paused);
-        let staged = !resuming
-            && self
-                .workspace
-                .firing(id)
-                .iter()
-                .any(|(cue, _)| cue.kind.on_stage());
+        let staged = self
+            .workspace
+            .firing(id)
+            .iter()
+            .any(|(cue, _)| cue.kind.on_stage());
         let app = self.send(Command::Start(id));
         let stage = if staged { app.stage.cued() } else { app.stage };
         (Self { stage, ..app }, Task::none())

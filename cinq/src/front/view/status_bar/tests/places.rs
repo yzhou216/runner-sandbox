@@ -6,13 +6,14 @@
 
 use unicode_width::UnicodeWidthStr;
 
-use super::{super::hints::keyboard::place, memo, opened};
+use super::{super::hints::place, opened};
 use crate::{
-    back::{Cue, CueId, CueList, Kind, OutputId, Workspace, fresh},
-    front::{App, Spot},
+    back::{Cue, CueId, CueList, Kind, OutputId, Workspace},
+    front::{App, update::Spot},
 };
 
 fn on_show(outputs_shown: bool) -> App {
+    let memo = |id: u32| Cue::new(CueId(id), id.to_string(), Kind::Memo, "Note").build();
     App {
         workspace: Workspace::new(vec![
             CueList::new("Main", vec![memo(1), memo(2)]),
@@ -41,10 +42,16 @@ fn a_cue_of_the_list_on_show_is_named_by_its_number_and_any_other_by_its_list() 
 }
 
 #[test]
+fn a_long_name_of_a_list_is_cut_to_keep_the_hint_short() {
+    let app = on_show(false);
+    assert!(place(&app, Spot::List(1)).width() <= 16);
+}
+
+#[test]
 fn a_long_number_or_name_of_a_cue_is_cut_as_that_of_a_list_is() {
     let long = Cue::new(CueId(9), "", Kind::Memo, "A cue with a very long name").build();
     let app = App {
-        workspace: fresh(vec![long]),
+        workspace: Workspace::new(vec![CueList::new("Main", vec![long])]),
         ..opened(false, false)
     };
     assert!(place(&app, Spot::Cue(CueId(9))).width() <= "cue ".len() + 16);

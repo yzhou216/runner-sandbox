@@ -14,8 +14,10 @@ use crate::back::{Cue, CueList, Kind, OutputId, Workspace};
 /// auto-continue and auto-follow chains are visible before they run.  The
 /// count leaves out the cues that cannot play, which GO skips, and each of
 /// them says why.  A cue that sends to no output that can play, among `failing`
-/// or in the show, is told as silent, though GO fires it.  A chain with no cue
-/// that can play says so before it names the cues and why each cannot.
+/// or in the show, is told as silent, though GO fires it.  A start, stop,
+/// pause, devamp, or GoTo cue tells what it does to its target, which it
+/// names by the list too where that is another.  A chain with no cue that can
+/// play says so in words before it names the cues and why each cannot play.
 pub fn chain(workspace: &Workspace, list: &CueList, standby: &Cue, failing: &[OutputId]) -> String {
     let fired = workspace.next_go(list).count();
     let cues = list.chain(standby.id);
@@ -31,11 +33,18 @@ pub fn chain(workspace: &Workspace, list: &CueList, standby: &Cue, failing: &[Ou
         let skipped = workspace
             .problem(cue)
             .map(|problem| format!("skipped: {problem}"));
+        let silent = if workspace.sends_nowhere(cue) {
+            Some("silent: no output")
+        } else if workspace.sends_to_failing(cue, failing) {
+            Some("silent: output failed")
+        } else {
+            None
+        };
         let notes = delay
             .into_iter()
             .chain(acts(workspace, cue))
             .chain(skipped)
-            .chain(silence(workspace, cue, failing))
+            .chain(silent.map(str::to_owned))
             .join(", ");
         if notes.is_empty() {
             number(cue)
@@ -50,30 +59,11 @@ pub fn chain(workspace: &Workspace, list: &CueList, standby: &Cue, failing: &[Ou
     )
 }
 
-/// Tells that `cue` makes no sound, for want of an output or because the
-/// outputs that it sends to are among `failing`, or nothing where it can play
-fn silence(workspace: &Workspace, cue: &Cue, failing: &[OutputId]) -> Option<String> {
-    let why = if workspace.sends_nowhere(cue) {
-        "no output"
-    } else if workspace.sends_to_failing(cue, failing) {
-        "output failed"
-    } else {
-        return None;
-    };
-    Some(format!("silent: {why}"))
-}
-
-/// Tells that a `GoTo` cue is about to move standby to `target` in `seconds`,
-/// for the chain to lead with, since the standby that the panel names is
-/// about to change
+/// Tells that a GoTo cue is about to move standby to `target` in `seconds`,
+/// for the line of the chain to lead with, since the standby that the panel
+/// names is about to change
 pub fn moving(target: &Cue, seconds: f64) -> String {
     format!("Standby moves to {} in {}", number(target), span(seconds))
-}
-
-/// Tells how many cues are paused, for the chain to lead with, since a GO
-/// fires beside them
-pub fn paused(count: usize) -> Option<String> {
-    (count > 0).then(|| format!("{count} paused"))
 }
 
 /// Tells what the control cue `cue` does, as `GoTo 2` or

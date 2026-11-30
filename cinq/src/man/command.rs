@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! cinq(1), which `clap_mangen` renders from the command line, together with
+//! cinq(1), which clap_mangen renders from the command line, together with
 //! the sections that it cannot derive from it
 
 use std::{
@@ -20,12 +20,13 @@ use super::{super::cli::Cli, Platform};
 
 type Section = fn(&Man, &mut dyn Write) -> io::Result<()>;
 
-/// Sections of cinq(1) that `clap_mangen` derives from the command line
+/// Sections of cinq(1) that clap_mangen derives from the command line
 /// before the synopsis and after it, in the order of man-pages(7)
 const BEFORE_SYNOPSIS: [Section; 2] = [Man::render_title, Man::render_name_section];
 const AFTER_SYNOPSIS: [Section; 2] = [Man::render_description_section, Man::render_options_section];
 
-/// Returns cinq(1) for `platform`, dated `date`
+/// Each section comes with the same preamble, which defines the apostrophe,
+/// and the page keeps it only once.
 pub fn command_page(platform: Platform, date: &str) -> String {
     let mut command = Cli::command();
     // Help and version options, which building adds
@@ -54,15 +55,13 @@ pub fn command_page(platform: Platform, date: &str) -> String {
         .and_then(|()| render(&AFTER_SYNOPSIS, &mut page))
         .and_then(|()| epilogue(platform, &notice).to_writer(&mut page))
         .expect("writing to memory does not fail");
-    // Each section comes with the same preamble, which defines the
-    // apostrophe, and the page keeps it only once
     let preamble = Roff::new().render();
     let body = String::from_utf8(page).expect("the page is UTF-8");
     format!("{preamble}{}", body.replace(&preamble, ""))
 }
 
 /// Returns the SYNOPSIS section of cinq(1), which, unlike the one that
-/// `clap_mangen` renders, gives the value that each option takes
+/// clap_mangen renders, gives the value that each option takes
 fn synopsis(command: &Command) -> Roff {
     let (positionals, options): (Vec<&Arg>, Vec<&Arg>) = command
         .get_arguments()

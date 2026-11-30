@@ -5,10 +5,11 @@
 //! Outputs of the show, which the main window shows in place of a cue list
 //! once the sidebar or the keys that step through the lists choose them
 //!
-//! Each row tells, in a few words, why an output cannot play where it
-//! cannot: in yellow where cinq tries its device again by itself, and in red
-//! where the output must change.  A click selects the output, which the
-//! inspector then edits.
+//! Each row shows an output with the device and the channels it plays on,
+//! the level at which new cues send to it, and, in a few words, why it
+//! cannot play where it cannot: in yellow where cinq tries its device again
+//! by itself, and in red where the output must change.  A click selects the
+//! output, which the inspector then edits.
 
 mod rows;
 #[cfg(test)]
@@ -21,10 +22,10 @@ use unicode_width::UnicodeWidthStr;
 use super::{
     char_width,
     cue_table::{CELL_SPACE, RADIO, SCROLL_BAR},
-    giving_way, widest,
+    giving_way,
 };
 use crate::{
-    back::{Device, Fault, Output, one_line},
+    back::{Device, Fault, Output},
     front::{
         App, Message,
         view::{faults, format},
@@ -92,10 +93,11 @@ enum Column {
 }
 
 impl Column {
+    /// Returns what the column shows of the output at index `row`
     fn text(self, app: &App, row: usize, output: &Output) -> String {
         match self {
             Column::Number => (row + 1).to_string(),
-            Column::Name => one_line(&output.name),
+            Column::Name => output.name.clone(),
             Column::Device => device(&output.device).to_owned(),
             Column::Channels => output.channels.to_string(),
             Column::NewCues => output.new_cues.map_or_else(
@@ -106,21 +108,22 @@ impl Column {
         }
     }
 
-    /// Returns the width of the widest text of the column, its title included
+    /// Returns the width of the widest text of the column, its title among
+    /// them
     fn widest(self, app: &App) -> f32 {
-        let texts = app
-            .workspace
+        app.workspace
             .outputs()
             .iter()
             .enumerate()
-            .map(|(row, output)| self.text(app, row, output));
-        widest(texts).max(<&str>::from(self).width()) as f32 * char_width()
+            .map(|(row, output)| self.text(app, row, output).width())
+            .fold(<&str>::from(self).width(), usize::max) as f32
+            * char_width()
     }
 
-    /// Returns the width of the column: Device takes what the others leave,
-    /// which fit their widest text, so that the state of an output keeps to
-    /// one line, and names wrap past [`NAME_ROOM`], unless `gone` has them
-    /// give way to the device.
+    /// Returns the width of the column.  Devices take what the others
+    /// leave, which fit their widest text, so that the state of an output
+    /// keeps to one line, and names wrap past [`NAME_ROOM`], unless `gone`
+    /// has them give way to the device.
     fn width(self, app: &App, gone: &[Yield]) -> Length {
         let widest = || self.widest(app);
         let squeezed = |gives: Yield, room: f32| {
@@ -142,8 +145,8 @@ impl Column {
 }
 
 /// Returns the width that the Device column needs to keep its widest text
-/// on one line, at most [`DEVICE_WIDEST`] columns, so that a name too long
-/// for any table does not drive the New cues column away
+/// on one line, and no more than [`DEVICE_WIDEST`] columns, so that a name
+/// too long for any table does not drive the New cues column away
 fn device_wanted(app: &App) -> f32 {
     Column::Device
         .widest(app)
@@ -172,30 +175,20 @@ fn fitting(app: &App, room: f32) -> Vec<(Column, Length)> {
                 .map(|&column| (column, column.width(app, gone)))
                 .collect::<Vec<_>>()
         },
-        |columns| device_room(columns, room) >= device_needed(app, columns),
+        |columns| {
+            let shows = |shown: Column| columns.iter().any(|(column, _)| *column == shown);
+            let wanted = match (shows(Column::NewCues), shows(Column::State)) {
+                (true, _) => device_wanted(app),
+                (false, true) => DEVICE_ROOM * char_width(),
+                (false, false) => DEVICE_LEAST * char_width(),
+            };
+            device_room(columns, room) >= wanted
+        },
     );
     let spare = device_room(&columns, room) - device_wanted(app);
-    regrown(app, columns, spare.max(0.0))
-}
-
-/// Returns the width that the Device column needs beside the other `columns`,
-/// which is less once the New cues column has gone, and less again once the
-/// State column has gone too
-fn device_needed(app: &App, columns: &[(Column, Length)]) -> f32 {
-    let shows = |shown: Column| columns.iter().any(|(column, _)| *column == shown);
-    match (shows(Column::NewCues), shows(Column::State)) {
-        (true, _) => device_wanted(app),
-        (false, true) => DEVICE_ROOM * char_width(),
-        (false, false) => DEVICE_LEAST * char_width(),
-    }
-}
-
-/// Returns `columns` with the Name and State columns grown back toward the
-/// width of their text, in turn, by as many pixels of `spare` as they take
-fn regrown(app: &App, columns: Vec<(Column, Length)>, spare: f32) -> Vec<(Column, Length)> {
     columns
         .into_iter()
-        .scan(spare, |spare, (column, width)| {
+        .scan(spare.max(0.0), |spare, (column, width)| {
             let grown = match (column, width, column.width(app, &[])) {
                 (Column::Name | Column::State, Length::Fixed(now), Length::Fixed(whole)) => {
                     let grown = whole.min(now + *spare).max(now);
@@ -210,7 +203,7 @@ fn regrown(app: &App, columns: Vec<(Column, Length)>, spare: f32) -> Vec<(Column
 }
 
 /// Returns the width that the Device column has in `room` beside the other
-/// `columns`
+/// `columns`, and the space between the columns
 fn device_room(columns: &[(Column, Length)], room: f32) -> f32 {
     let fixed: f32 = columns
         .iter()
@@ -226,6 +219,7 @@ pub(super) fn view(app: &App) -> Element<'_, Message> {
     responsive(move |size| rows::list(app, size.width - SCROLL_BAR)).into()
 }
 
+/// Returns the name that an output goes by for its device
 pub(super) fn device(device: &Device) -> &str {
     match device {
         Device::Default => "Default device",
