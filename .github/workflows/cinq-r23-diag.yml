@@ -13,7 +13,11 @@ defaults:
     working-directory: cinq
 jobs:
   rows:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
@@ -22,9 +26,9 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - run: |
           cat ../diag-tests.rs >> src/front/view/cue_table/heights/tests.rs
-          nix develop -c cargo test where_the_rows_differ -- --nocapture 2>&1 | tee ../rows.log | grep -E "DIAG|test result|^error" | cut -c1-1500
+          nix develop -c cargo test -- --nocapture where_the_rows_differ number_cells 2>&1 | tee ../rows.log | grep -E "DIAG|test result|^error" | cut -c1-1500
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rows
+          name: rows-${{ matrix.os }}
           path: rows.log

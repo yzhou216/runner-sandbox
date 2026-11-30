@@ -43,3 +43,45 @@ mod diag {
         }
     }
 }
+
+#[cfg(test)]
+mod diag2 {
+    use super::*;
+    use iced::advanced::{layout::Layout as Placed, text::Paragraph as _};
+    use iced::font::Weight;
+
+    fn dump(layout: Placed<'_>, depth: usize) {
+        println!("DIAG2 {}{:?}", "  ".repeat(depth), layout.bounds());
+        layout.children().for_each(|child| dump(child, depth + 1));
+    }
+
+    #[test]
+    fn number_cells() {
+        let room = 420.0_f32;
+        let app = App {
+            workspace: fresh(cues(220, true)),
+            ..App::default()
+        };
+        let layout = Rc::new(Layout::of(&app.workspace, app.current()));
+        let columns = fitting(&app, &layout, room);
+        let counting = columns.iter().all(|&(column, _)| column != Column::Target);
+        let table = table_of(&app, &layout, &columns, counting, Header::Blank, layout.rows())
+            .padding_y(0);
+        let rig = Rig::sized(table.into(), Size::new(room, f32::INFINITY));
+        let root = rig.layout();
+        let cells: Vec<_> = root.children().skip(columns.len()).collect();
+        for row in [12, 17, 22] {
+            println!("DIAG2 row {row} number {:?}", layout.rows()[row].number);
+            dump(cells[row * columns.len()], 0);
+        }
+        println!("DIAG2 RADIO {}", crate::front::view::cue_table::RADIO);
+        for text in ["xa\u{672c}\u{e9}e_", "xx-a\u{672c}-", "/\u{65e5}", "0123456"] {
+            let unbounded = super::super::paragraph(text, f32::INFINITY, Weight::Normal);
+            println!("DIAG2 {text:?} min_width {} min_bounds {:?}", unbounded.min_width(), unbounded.min_bounds());
+            for width in [86.7_f32, 60.0, 40.0, 30.0, 20.0] {
+                let p = super::super::paragraph(text, width, Weight::Normal);
+                println!("DIAG2   in {width}: {:?}", p.min_bounds());
+            }
+        }
+    }
+}
