@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of operators, which take a motion and counts
-
 mod completing;
 mod describing;
 mod indenting;

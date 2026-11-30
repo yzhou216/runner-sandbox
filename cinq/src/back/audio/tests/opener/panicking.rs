@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! A device whose driver panics is refused and answers on the next try, and
-//! one whose stream panics as it closes answers still
-
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use super::on_a;
@@ -71,7 +68,7 @@ fn device_whose_driver_panics_while_asked_what_it_offers_offers_nothing_then_ans
         channels: 1,
     };
     let offered = |opener: &mut Opener| {
-        opener.probe(&need);
+        opener.probe(need.clone());
         waiting(|| match opener.answers().as_slice() {
             [] => None,
             [Answer::Offered { offered, .. }] => Some(*offered),
@@ -119,7 +116,7 @@ fn device_whose_stream_panics_as_it_closes_goes_on_to_answer() {
     let opened = waiting(|| opener.answers().pop()).expect("the device opens");
     // Dropping the mixer asks the thread of the device to close its stream
     drop(opened);
-    opener.probe(&need);
+    opener.probe(need);
     let offered = waiting(|| opener.answers().pop());
     assert!(offered.is_some(), "the thread of the device still answers");
 }

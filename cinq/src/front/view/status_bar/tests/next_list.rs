@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hint of the key that shows the next cue list
-
 use super::{super::order::yielding, YIELDING, covered, has_hint, hints_fitted, memo, opened_with};
 use crate::{
     back::{CueList, Workspace},

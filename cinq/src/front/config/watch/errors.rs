@@ -26,7 +26,7 @@ use std::{
     io::{self, IsTerminal, Write},
     iter, panic, process,
     sync::{
-        Mutex, TryLockError,
+        Mutex, MutexGuard, PoisonError, TryLockError,
         mpsc::{self, RecvTimeoutError},
     },
     thread,
@@ -35,7 +35,7 @@ use std::{
 
 use terminal_size::terminal_size_of;
 
-use crate::{front::config::Config, held, lock::lock};
+use crate::{front::config::Config, held};
 
 /// Escape sequence that switches a terminal to its alternate screen
 const ENTER: &str = "\x1b[?1049h";
@@ -96,8 +96,6 @@ pub fn guard() {
     // Only a handler set before makes this fail, and none is
     let _ = ctrlc::set_handler(|| {
         restore();
-        // Process::exit runs no destructors, and the problems left are queued
-        held::drain();
         process::exit(130);
     });
 }
@@ -105,7 +103,7 @@ pub fn guard() {
 /// Switches standard error back from the problems screen, if it shows, and
 /// writes out the problems left once
 pub fn restore() {
-    restored(&mut lock(&SHOWN));
+    restored(&mut shown());
 }
 
 /// Starts the thread of a watch that writes out to `errors` the problems of
@@ -134,7 +132,7 @@ fn screen(configs: &mpsc::Receiver<Config>) {
     };
     // Readings, and while the problems show, a pause now and then without one
     let readings = iter::from_fn(|| {
-        let reading = if lock(&SHOWN).is_some() {
+        let reading = if shown().is_some() {
             configs.recv_timeout(RESIZE)
         } else {
             configs.recv().map_err(|_| RecvTimeoutError::Disconnected)
@@ -146,28 +144,23 @@ fn screen(configs: &mpsc::Receiver<Config>) {
     });
     readings.fold(size(), |seen, reading| {
         let now = size();
-        let mut shown = lock(&SHOWN);
+        let mut shown = shown();
         let resized = shown.as_ref().filter(|_| now != seen).cloned();
         if let Some(config) = reading.or(resized) {
-            redrawn(&mut shown, config);
+            let problems = !config.problems.is_empty();
+            if problems {
+                held::hold();
+            }
+            let _ = held::terminal().and_then(|mut terminal| {
+                terminal.write_all(switched(shown.is_some(), &config).as_bytes())
+            });
+            *shown = problems.then_some(config);
+            if !problems {
+                held::release();
+            }
         }
         now
     });
-}
-
-/// Draws the problems of `config` on the terminal in place of those that
-/// `shown` holds, and holds the output of the program while any are left
-fn redrawn(shown: &mut Option<Config>, config: Config) {
-    let problems = !config.problems.is_empty();
-    if problems {
-        held::hold();
-    }
-    let _ = held::terminal()
-        .and_then(|mut terminal| terminal.write_all(switched(shown.is_some(), &config).as_bytes()));
-    *shown = problems.then_some(config);
-    if !problems {
-        held::release();
-    }
 }
 
 /// Returns what takes a terminal from the problems screen, when it is
@@ -198,7 +191,7 @@ fn restored(shown: &mut Option<Config>) {
     if let Some(config) = shown.take() {
         let _ = held::terminal().and_then(|mut terminal| terminal.write_all(LEAVE.as_bytes()));
         held::release();
-        held::write(written(&config).as_bytes());
+        let _ = io::stderr().write_all(written(&config).as_bytes());
     }
 }
 
@@ -209,4 +202,10 @@ fn switchable() -> bool {
     let escapes = anstyle_query::windows::enable_ansi_colors() == Some(true)
         || env::var_os("TERM").is_some_and(|term| term != "dumb");
     held::terminal().is_ok_and(|terminal| terminal.is_terminal()) && escapes
+}
+
+/// Locks [`SHOWN`], which a thread that panicked while it held the lock
+/// leaves as it was
+fn shown() -> MutexGuard<'static, Option<Config>> {
+    SHOWN.lock().unwrap_or_else(PoisonError::into_inner)
 }

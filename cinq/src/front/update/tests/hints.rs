@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys typed in hint mode: the letters that choose a place,
-//! those that take a letter back or leave the mode, and the keys and clicks
-//! that act as everywhere
-
 mod choosing;
 mod leaving;
 mod toggling;
