@@ -2,13 +2,8 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Checks the snapshot of cinq under cinq/ as cinq's own checks do, in its
-# flake's dev shell: rustfmt, clippy with warnings denied, and the tests.
-# Clippy's pedantic lints go to an artifact for review and never fail.  The
-# build restores the newest cache that warm-cache.yml saved for this round
-# and saves none of its own, so that agent branches start warm without
-# filling the sandbox's cache space.
-name: cinq r23 check
+# Counts a chosen set of clippy lints over the snapshot of cinq under cinq/.
+name: cinq r24 lints
 on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -20,7 +15,7 @@ defaults:
     shell: bash
     working-directory: cinq
 jobs:
-  check:
+  lints:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -36,26 +31,11 @@ jobs:
             cinq/target
           key: cinq-r23-ubuntu-latest-${{ github.sha }}
           restore-keys: cinq-r23-ubuntu-latest-
-      - name: dev shell
-        run: nix develop -c rustc --version
-      - name: rustfmt
-        run: nix develop -c cargo fmt --check
-      - name: treefmt
-        run: nix build .#checks.x86_64-linux.treefmt -L
-      - name: clippy
-        run: nix develop -c cargo clippy --all-targets -- -D warnings
-      - name: tests
-        env:
-          FONTCONFIG_FILE: /dev/null
-        run: nix develop -c cargo test 2>&1 | tee ../tests.log
-      - name: pedantic
-        if: always()
-        run: nix develop -c cargo clippy --all-targets -- -W clippy::pedantic 2> ../pedantic.txt || true
+      - name: lints
+        run: nix develop -c cargo clippy --all-targets --message-format=short -- -A clippy::all -W clippy::match_same_arms -W clippy::manual_let_else -W clippy::redundant_else -W clippy::map_unwrap_or -W clippy::needless_continue -W clippy::collapsible_if -W clippy::collapsible_else_if -W clippy::collapsible_match -W clippy::option_if_let_else -W clippy::if_not_else -W clippy::manual_map -W clippy::manual_filter_map -W clippy::manual_find_map -W clippy::bool_to_int_with_if -W clippy::redundant_closure_for_method_calls -W clippy::unnested_or_patterns -W clippy::single_match_else -W clippy::equatable_if_let -W clippy::manual_unwrap_or_default -W clippy::needless_bool -W clippy::question_mark 2> ../lints.txt || true
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: reports
-          path: |
-            tests.log
-            pedantic.txt
+          path: lints.txt
           if-no-files-found: ignore
