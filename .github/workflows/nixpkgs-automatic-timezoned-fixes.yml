@@ -1,0 +1,128 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Two fixes of nixos/automatic-timezoned in nixpkgs, as commits of
+# yzhou216/nixpkgs on top of NIXPKGS_REV: the NixOS test of
+# automatic-timezoned/tests.nix under KVM, configurations evaluated by
+# automatic-timezoned/eval.nix, nixosTests.geoclue2, the formatting check,
+# and the rebuild count of nixpkgs CI.  A commit message with [no-test]
+# or [no-rebuilds] skips those jobs.
+name: nixpkgs automatic-timezoned fixes
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  NIXPKGS_REV: e713fda5ec9fad59317d86214b1ee646a11896ea
+  DEMO_AGENT_REV: f87a7d76fdda602f9abf95ed911132cffa27334f
+  POLKIT_REV: 180b659c364d28f7cb938a60b0f675ff9f2c0512
+jobs:
+  test:
+    if: ${{ !contains(github.event.head_commit.message, '[no-test]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [base, demo-agent, polkit, both]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@main
+      - name: Let the build of Nix use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
+            sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            system-features = nixos-test benchmark big-parallel kvm
+      - name: Evaluation, NixOS tests, and formatting
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: bash -x automatic-timezoned/run.sh "$VARIANT"
+      - name: Pack the results
+        if: always()
+        run: tar -cf results.tar results
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: results-${{ matrix.variant }}
+          path: results.tar
+
+  rebuilds:
+    if: ${{ !contains(github.event.head_commit.message, '[no-rebuilds]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        fix: [demo-agent, polkit]
+    # Same runner as the eval workflow of nixpkgs
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@main
+      - name: Enable swap
+        run: |
+          sudo fallocate -l 10G /swap
+          sudo chmod 600 /swap
+          sudo mkswap /swap
+          sudo swapon /swap
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Evaluate the base and the fix
+        env:
+          FIX: ${{ matrix.fix }}
+        run: |
+          case $FIX in
+            demo-agent) rev=$DEMO_AGENT_REV ;;
+            polkit) rev=$POLKIT_REV ;;
+          esac
+          bash -x automatic-timezoned/rebuilds.sh x86_64-linux "$rev"
+      - uses: actions/upload-artifact@main
+        with:
+          name: diff-${{ matrix.fix }}
+          path: diff/
+
+  compare:
+    needs: rebuilds
+    strategy:
+      fail-fast: false
+      matrix:
+        fix: [demo-agent, polkit]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@main
+        with:
+          name: diff-${{ matrix.fix }}
+          path: diff
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Combine and compare, as the eval workflow of nixpkgs does
+        run: |
+          git init -q base
+          git -C base fetch -q --depth 1 https://github.com/NixOS/nixpkgs "$NIXPKGS_REV"
+          git -C base -c advice.detachedHead=false checkout -q FETCH_HEAD
+          nix-build base/ci -A eval.combine --arg diffDir ./diff --out-link combined
+          echo '["nixos/modules/services/system/automatic-timezoned.nix"]' >touched-files.json
+          nix-build base/ci -A eval.compare \
+            --arg combinedDir ./combined \
+            --arg touchedFilesJson ./touched-files.json \
+            --argstr baseBranch master \
+            --out-link comparison
+          mkdir -p out
+          cp -rL comparison/. out/
+          jq '{labels, rebuildCountByKernel}' out/changed-paths.json
+          tee -a "$GITHUB_STEP_SUMMARY" <out/step-summary.md
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: comparison-${{ matrix.fix }}
+          path: out/
