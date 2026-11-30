@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-use cosmic_text::{fontdb, Attrs, Wrap, Buffer, Color, FontSystem, Metrics, Shaping, SwashCache};
+use cosmic_text::{fontdb, Attrs, Family, Wrap, Buffer, Color, FontSystem, Metrics, Shaping, SwashCache};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 fn font_system(db: &str) -> FontSystem {
@@ -25,14 +25,14 @@ fn run(db: &str, text: &str, width: Option<f32>, wrap: Wrap) {
     {
         buffer.set_wrap(&mut fs, wrap);
         buffer.set_size(&mut fs, width, Some(f32::INFINITY));
-        buffer.set_text(&mut fs, text, &Attrs::new(), Shaping::Advanced, None);
+        buffer.set_text(&mut fs, text, &Attrs::new().family(Family::Monospace), Shaping::Advanced, None);
         buffer.shape_until_scroll(&mut fs, false);
     }
     #[cfg(v019)]
     {
         buffer.set_wrap(wrap);
         buffer.set_size(width, Some(f32::INFINITY));
-        buffer.set_text(text, &Attrs::new(), Shaping::Advanced, None);
+        buffer.set_text(text, &Attrs::new().family(Family::Monospace), Shaping::Advanced, None);
         buffer.shape_until_scroll(&mut fs, false);
     }
     let glyphs = buffer
@@ -51,6 +51,7 @@ fn run(db: &str, text: &str, width: Option<f32>, wrap: Wrap) {
 
 fn main() {
     let db = std::env::args().nth(1).unwrap_or_else(|| "system".into());
+    survey(&db);
     for text in ["abc", "\u{4e2d}\u{6587}", "1 \u{4e2d}\u{6587}"] {
         for (width, wrap) in [(None, Wrap::Word), (Some(100.0), Wrap::Word), (Some(f32::INFINITY), Wrap::Word), (Some(f32::INFINITY), Wrap::WordOrGlyph), (Some(f32::INFINITY), Wrap::Glyph), (Some(f32::INFINITY), Wrap::None)] {
             if let Err(e) = catch_unwind(AssertUnwindSafe(|| run(&db, text, width, wrap))) {
@@ -58,4 +59,15 @@ fn main() {
             }
         }
     }
+}
+
+// Lists every monospaced face with its em width, the value cosmic-text divides by
+#[allow(dead_code)]
+fn survey(db: &str) {
+    let mut fs = font_system(db);
+    let ids = fs.db().faces().filter(|f| f.monospaced).map(|f| (f.id, f.post_script_name.clone())).collect::<Vec<_>>();
+    ids.into_iter().for_each(|(id, name)| {
+        let w = fs.get_font(id, cosmic_text::fontdb::Weight::NORMAL).and_then(|f| f.monospace_em_width());
+        println!("mono face {name} em_width={w:?}");
+    });
 }
