@@ -13,7 +13,7 @@ use std::{
 use futures::{FutureExt, Stream, StreamExt};
 
 use super::{
-    Heard, MESSAGES, Remote, commands, listen,
+    Heard, MESSAGES, Remote, commands, listen, listen_paced,
     notes::{NOTE, Notes},
     pauses, reason,
 };
@@ -156,7 +156,8 @@ fn bind_failure_without_a_plain_kind_gives_the_text_of_the_system() {
 fn port_that_comes_free_later_is_bound_and_the_stream_says_so() {
     let taken = UdpSocket::bind((LOOPBACK, 0)).unwrap();
     let address = taken.local_addr().unwrap();
-    let mut stream = Box::pin(listen(address));
+    let wait = Duration::from_millis(20);
+    let mut stream = Box::pin(listen_paced(address, wait, wait));
     let mut next = || waiting::until("the stream giving something", || ready(&mut stream));
     assert!(matches!(next(), Heard::Failed(_)));
     drop(taken);
