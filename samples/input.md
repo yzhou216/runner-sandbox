@@ -6,6 +6,6 @@
 **Joined.**
 This line follows a bold sentence on the next line and runs on past the eighty column limit.
 
-*First.*  Then __second!__  And ~~third?~~  Then **a note:**  this one runs on past the limit of eighty columns.
+*First.*  Then **second!**  And ~~third?~~  Then **a note:**  this one runs on past the limit of eighty columns.
 
 Ask **Dr.**  Smith about the plan, and the line goes on and on beyond the limit of eighty.
