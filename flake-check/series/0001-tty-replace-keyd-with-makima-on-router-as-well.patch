@@ -1,4 +1,4 @@
-From 3117c057d5e857071def08d8d0e6b05ab5129565 Mon Sep 17 00:00:00 2001
+From 51cb04be6d07d740f2aed44d8f4b48f99f2427cf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 22:57:39 -0800
 Subject: [PATCH] tty: replace keyd with makima on router as well
@@ -39,7 +39,7 @@ bcachefs-iso, openwrt, iris, and lexi stay the same.
  3 files changed, 36 insertions(+), 41 deletions(-)
 
 diff --git a/machines/router/default.nix b/machines/router/default.nix
-index 9105afa..f3fbc93 100644
+index 9105afa..c359b70 100644
 --- a/machines/router/default.nix
 +++ b/machines/router/default.nix
 @@ -9,20 +9,11 @@
@@ -63,7 +63,7 @@ index 9105afa..f3fbc93 100644
 -      };
 -    };
 -  };
-+  systemd.user.extraConfig = "DefaultEnvironment=XDG_SESSION_TYPE=tty";
++  systemd.user.settings.Manager.DefaultEnvironment = "XDG_SESSION_TYPE=tty";
  
    # Release of the first install, for the defaults of stateful data
    system.stateVersion = "23.11";
