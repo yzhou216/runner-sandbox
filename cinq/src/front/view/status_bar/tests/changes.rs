@@ -18,7 +18,7 @@ use super::{
 };
 use crate::{
     back::{Command, Cue, CueId, Edit, Kind, OutputEdit, OutputId, Sends, Workspace, fresh},
-    front::{App, app::Notices, update::Clipped, view::format},
+    front::{App, app::Notices, format, update::Clipped},
 };
 
 /// Returns a show of one cue that plays a file, with a second output
