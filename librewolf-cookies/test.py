@@ -81,6 +81,16 @@ return {
   cookiePermissions: Services.perms.all
     .filter(p => p.type == "cookie")
     .map(p => [p.principal.origin, p.capability]),
+  // Where LibreWolf looks for the overrides file, and why
+  globalConfigUrl: Services.prefs.getStringPref(
+    "autoadmin.global_config_url", "<unset>"),
+  supportsXdg: Services.prefs.getBoolPref("widget.support-xdg-config", null),
+  profD: Services.dirsvc.get("ProfD", Ci.nsIFile).path,
+  home: Services.env.get("HOME"),
+  console: Services.console.getMessageArray()
+    .map(m => m.message || String(m))
+    .filter(m => /autoconfig|autoadmin|overrides|[.]cfg|prefcalls|permission/i
+      .test(m)),
 };
 """
 
