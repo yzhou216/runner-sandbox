@@ -1,7 +1,7 @@
-From 6b959e5d6dfba1dc1cfbd1153733fbc8e4d4d2db Mon Sep 17 00:00:00 2001
+From 04194a9a46203dbf21d616769ae909d2e8c5319e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sat, 28 Nov 2026 00:31:30 -0800
-Subject: [PATCH 6/7] disko: drop the label of the bcachefs device
+Subject: [PATCH 5/6] disko: drop the label of the bcachefs device
 
 bcachefs groups devices by their labels for tiering targets, and
 nothing targets the single device of the layout; group_a.root came from

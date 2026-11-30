@@ -1,7 +1,7 @@
-From 7ed00c161b7be9b46f8217f1f65dd55cb377b424 Mon Sep 17 00:00:00 2001
+From 845b7d1044fe602be1183b67b0c57ee84c2452b7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 27 Nov 2026 17:48:52 -0800
-Subject: [PATCH 7/7] galago: encrypt the disk with bcachefs and swap with a
+Subject: [PATCH 6/6] galago: encrypt the disk with bcachefs and swap with a
  random key
 
 Encrypt the bcachefs filesystem, unlocked in the initrd, and swap with

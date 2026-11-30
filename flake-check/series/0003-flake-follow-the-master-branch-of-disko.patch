@@ -1,7 +1,7 @@
-From 453b19017ab494ca609e7d54ec42bc71a9d552a9 Mon Sep 17 00:00:00 2001
+From 4ad734d3f17f9d169d620ef5f947e62b42ae3f81 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 20:10:10 -0800
-Subject: [PATCH 4/7] flake: follow the master branch of disko
+Subject: [PATCH 3/6] flake: follow the master branch of disko
 
 nixpkgs has split the kernel of vmTools from the tree of its modules,
 and rejects a module tree passed as the kernel, which is how disko

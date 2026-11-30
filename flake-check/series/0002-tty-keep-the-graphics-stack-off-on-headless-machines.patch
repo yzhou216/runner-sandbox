@@ -1,7 +1,7 @@
 From 6af249c4cb1065ac7b9f5304c44ef7837de8ee9e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:36 -0800
-Subject: [PATCH 2/7] tty: keep the graphics stack off on headless machines
+Subject: [PATCH 2/6] tty: keep the graphics stack off on headless machines
 
 nixos-facter-modules sets facter.detected.graphics.enable from the
 hardware report, true when the report lists a monitor, and the option
