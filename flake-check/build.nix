@@ -572,7 +572,9 @@ in
           assert "DefaultEnvironment" not in conf, conf
           assert boot["active"] == "active" and boot["virtual"] == 2, boot
           assert boot["restarts"] == 0 and boot["exits"] == 0, boot
-          assert boot["no_session"] == 1 and boot["reinit"] == 0 and boot["running_on"] == 0, boot
+          # Reinitializations at boot come from udev; one that follows the
+          # session prints the session it finds
+          assert boot["no_session"] == 1 and boot["running_on"] == 0 and boot["unsupported"] == 0, boot
           assert not [s for s in found if "CLASS=user" in s], found
 
       with subtest("makima grabs the keyboards alone"):
@@ -627,7 +629,7 @@ in
           assert got == [want for _, _, want in typed], got
           assert not [s for s in found if "CLASS=user" in s], found
           assert end["pid"] == boot["pid"] and end["restarts"] == 0, end
-          assert end["no_session"] == 1 and end["reinit"] == 0, end
+          assert end["no_session"] == 1 and end["reinit"] == boot["reinit"], end
 
       with subtest("keys reach the keyboard of their console, with makima stopped"):
           router.succeed("systemctl stop makima.service")
@@ -661,15 +663,18 @@ in
 
         programs.sway.enable = true;
         programs.uwsm.enable = true;
-        # Only the export of the variables of the session, with the socket
-        # of sway, which makima asks for the focused window
+        # Only the export of the variables of the session; the sway plugin
+        # of UWSM adds SWAYSOCK, which makima asks for the focused window
         environment.etc."sway/config".text = ''
-          exec uwsm finalize SWAYSOCK
+          exec uwsm finalize
         '';
         environment.systemPackages = [ pkgs.foot ];
+        # The sway plugin of UWSM sets XDG_CURRENT_DESKTOP to sway:wlroots
+        # unless the desktop names are exclusive, and makima 0.10.3
+        # recognizes sway only by the whole value
         programs.bash.loginShellInit = ''
           if [ "$(tty)" = /dev/tty1 ] && uwsm check may-start; then
-            exec uwsm start -F -- /run/current-system/sw/bin/sway
+            exec uwsm start -e -D sway -F -- /run/current-system/sw/bin/sway
           fi
         '';
       };
