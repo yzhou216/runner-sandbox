@@ -18,7 +18,6 @@ fn problems(audio: &mut Audio, workspace: Workspace) -> Vec<(OutputId, Fault)> {
     audio.problems()
 }
 
-/// Returns the problem of Main whose device `name` is not there
 fn missing(name: &str) -> [(OutputId, Fault); 1] {
     let reason = format!("there is no audio device {name}");
     [(MAIN, Fault::Missing(reason))]
