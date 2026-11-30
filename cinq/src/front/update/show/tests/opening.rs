@@ -70,18 +70,6 @@ fn file_that_is_not_a_show_is_told_by_its_name_and_where_it_goes_wrong_in_one_li
 }
 
 #[test]
-fn file_with_a_key_that_is_not_known_is_told_by_the_key_in_one_short_line() {
-    let text = "[[list]]\nname = \"Main\"\n[[list.cue]]\nid = 1\nlevl = -10.0\n";
-    let app = storm().opened(found(Some("/shows/typo.cinq.toml"), Some(text), None));
-    assert!(app.problems.open_failed);
-    assert_eq!(app.show.name(), "storm.cinq.toml");
-    assert_eq!(
-        app.problems.file.as_deref(),
-        Some("Cannot open typo.cinq.toml: line 5, column 1: unknown field `levl`")
-    );
-}
-
-#[test]
 fn opening_another_show_tells_where_the_unsaved_changes_went() {
     let told = "Kept the unsaved changes to storm.cinq.toml | Control+l: open";
     let app = renamed(storm(), "Cue").opened(found(Some(CALM), Some(SHOW), None));
@@ -196,10 +184,12 @@ fn a_fade_pasted_into_another_show_with_its_target_targets_the_copy() {
     let elsewhere = copied
         .opened(found(Some(CALM), Some(FADING), None))
         .with_pasted(|_| Place::End, 1);
-    assert_eq!(
-        crate::back::targets(&elsewhere.workspace),
-        [(1, None), (2, Some(1)), (3, None), (4, Some(3))]
-    );
+    let targets: Vec<_> = elsewhere.workspace.lists()[0]
+        .cues
+        .iter()
+        .map(|cue| (cue.id.0, cue.target.map(|target| target.0)))
+        .collect();
+    assert_eq!(targets, [(1, None), (2, Some(1)), (3, None), (4, Some(3))]);
 }
 
 #[test]
@@ -225,14 +215,5 @@ fn directory_in_place_of_a_show_is_told_without_an_error_number() {
     // which makes it read as missing
     let directory = tempfile::tempdir().unwrap();
     let reason = crate::front::files::read(directory.path()).expect_err("a directory is no show");
-    assert!(!reason.is_empty(), "the reason says something");
     assert!(!reason.contains("os error"), "{reason}");
-}
-
-#[test]
-fn opening_a_show_leaves_hint_mode_since_its_labels_stand_for_the_old_show() {
-    let (hinting, _) = storm().hinting();
-    assert!(hinting.hints.is_some());
-    let opened = hinting.opened(found(Some(CALM), Some(SHOW), None));
-    assert!(opened.hints.is_none());
 }

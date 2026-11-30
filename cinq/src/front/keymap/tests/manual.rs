@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the manual page of the configuration file, whose table lists
-//! the keys of every action in the order of the help page
-
 use std::iter;
 
 use super::*;

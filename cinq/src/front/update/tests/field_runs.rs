@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the edits of one field that undo takes back one visit at a time:
-//! keys typed in a row make one change, until the keyboard leaves the field or
-//! enters it again
-
 use super::{after, history::cue, output_editing::on, show, typed_into, typing};
 use crate::{
     back::{CueId, Edit},

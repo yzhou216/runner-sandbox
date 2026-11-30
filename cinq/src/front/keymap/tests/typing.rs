@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of reading keys typed in a row, and of the keys that act alone
-
 use super::*;
 use crate::front::Message;
 
