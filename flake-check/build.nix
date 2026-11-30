@@ -48,6 +48,9 @@ let
       keyd = c.services.keyd.enable;
       automaticTimezoned = c.services.automatic-timezoned.enable;
       geoclue = c.services.geoclue2.enable;
+      users = lib.attrNames (lib.filterAttrs (_: u: u.enable or true) c.users.users);
+      groups = lib.attrNames c.users.groups;
+      bcachefsModule = drv c.boot.bcachefs.modulePackage;
     };
 
   line =
@@ -82,10 +85,25 @@ let
       sha256sum *.json >SHA256SUMS
     '';
 
-  # The runtime closure of the system of a machine
-  closureOf =
+  /*
+    The system of a machine without the out-of-tree kernel module of
+    bcachefs, which fails to build against Linux 7.4-rc4 on the base as
+    well, so that both trees build.  The module is the same derivation
+    in both trees, so the closures differ as the systems do.
+  */
+  buildableOf =
     tree: name:
-    pkgs.closureInfo { rootPaths = [ tree.nixosConfigurations.${name}.config.system.build.toplevel ]; };
+    (tree.nixosConfigurations.${name}.extendModules {
+      modules = [
+        {
+          boot.bcachefs.modulePackage = lib.mkForce pkgs.emptyDirectory;
+          boot.initrd.allowMissingModules = true;
+        }
+      ];
+    }).config.system.build.toplevel;
+
+  # The runtime closure of the buildable system of a machine
+  closureOf = tree: name: pkgs.closureInfo { rootPaths = [ (buildableOf tree name) ]; };
 in
 {
   # The settings and derivations of galago and router before and after
@@ -117,15 +135,16 @@ in
     } | tee $out/report.txt
   '';
 
-  # The runtime closure of router before and after flake.patch: its size,
-  # and the packages and udev rules that the series moves out of it
+  # The runtime closure of router before and after flake.patch, without
+  # the module of bcachefs: its size, and the packages and udev rules
+  # that the series moves out of it
   routerClosure = pkgs.runCommand "router-closure-compare" { } ''
     mkdir $out
     {
       ${lib.concatMapStrings
         (side: ''
           info=${closureOf sides.${side} "router"}
-          top=${sides.${side}.nixosConfigurations.router.config.system.build.toplevel}
+          top=${buildableOf sides.${side} "router"}
           echo "${side}: $top"
           echo "  store paths: $(wc -l <$info/store-paths)"
           echo "  NAR size: $(cat $info/total-nar-size) bytes"

@@ -1,8 +1,26 @@
-From 51a7aa80f524b9ca36a81ea2cfa425a14103b56c Mon Sep 17 00:00:00 2001
+From c0fbd394832dbdc9827891993b9a19db87348121 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 04:54:36 -0800
 Subject: [PATCH 2/3] tty: keep the graphics stack off on headless machines
 
+nixos-facter-modules sets facter.detected.graphics.enable from the
+hardware report, true when the report lists a monitor, and the option
+enables hardware.graphics, which installs Mesa with libx11, libxcb,
+and wayland, and puts the kernel modules of the graphics card into the
+initrd.  The report of router lists the display of QEMU as a monitor,
+with the bochs DRM driver, so router got a graphics stack that nothing
+on it uses.
+
+Turn the option off with mkDefault, which takes precedence over its
+default from the report, in the peripherals.nix of the tty directory,
+which holds the settings for the devices attached to a machine.  Turn
+it on in the session.nix of the graphic directory, whose plain
+definition takes precedence over that mkDefault.
+
+router loses the Mesa drivers, which tmpfiles linked to
+/run/opengl-driver, and the bochs module in the initrd.  The report of
+galago lists its panel, so the option was already true there, and its
+system stays the same.
 ---
  modules/nixos/graphic/session.nix |  3 +++
  modules/nixos/tty/peripherals.nix | 11 +++++++++++

@@ -1,8 +1,16 @@
-From afef3fcd7626d35bfb9278e4932894dfabc21a4f Mon Sep 17 00:00:00 2001
+From 6d65725cf859f3761f075761fc0c90905ccceabe Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 18:07:38 -0800
 Subject: [PATCH 3/3] tty: leave a todo to replace keyd with makima
 
+keyd maps Caps Lock to Control and Control-[ to Escape on every
+keyboard, but it is unmaintained.  makima, a daemon that remaps the
+keys of keyboards, mice, and controllers, is packaged in nixpkgs, but
+NixOS has no module for it, so the move needs a service of its own.
+Leave a TODO above the keyd settings in the peripherals.nix of the tty
+directory until then.
+
+The change is a comment, and every machine stays the same.
 ---
  modules/nixos/tty/peripherals.nix | 2 ++
  1 file changed, 2 insertions(+)
