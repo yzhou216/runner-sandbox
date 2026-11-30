@@ -5,6 +5,8 @@
 //! Tests that a long cue list builds only the rows near the window, and that
 //! the window shows what the whole list would show
 
+mod timing;
+
 use std::time::Instant;
 
 use iced::{
