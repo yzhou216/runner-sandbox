@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# cinq's cue table before and after two changes of its list view, in a real
+# window: old (v0.1.8, bcbc2b2ff), mid (ceadceefe, everything of the round
+# but the virtual rows), and new (5c8c9ac15), each driven twice through the
+# same keys and wheel notches on a show of 2,000 cues, with a screenshot after
+# each step, and the screenshots compared
+name: cinq gui scroll
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  drive:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [old, mid, new]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      # Commit before wimpysworld/nothing-but-nix#56, whose TMPDIR under /nix
+      # makes the installer of Nix 2.35.4 fail with permission denied
+      - uses: wimpysworld/nothing-but-nix@baf7355748bb5651f08b839669d6bb39051b2874
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore the build
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: nixcache
+          key: gui-${{ matrix.version }}-${{ hashFiles(format('{0}/**', matrix.version)) }}
+      - name: Build cinq
+        run: |
+          mkdir -p nixcache
+          if [ -f nixcache/closure.zst ]; then
+            zstd -d --stdout nixcache/closure.zst | nix-store --import > /dev/null
+          fi
+          nix build --out-link cinq-build "./${{ matrix.version }}" --print-build-logs
+          if [ ! -f nixcache/closure.zst ]; then
+            # shellcheck disable=SC2046
+            nix-store --export $(nix-store -qR cinq-build) | zstd -T0 -3 > nixcache/closure.zst
+          fi
+      - name: Build the tools
+        run: |
+          nix build --inputs-from ./new --out-link tools nixpkgs#sway nixpkgs#wtype nixpkgs#grim nixpkgs#wf-recorder
+          nix build --inputs-from ./new --out-link fonts nixpkgs#dejavu_fonts nixpkgs#noto-fonts-cjk-sans
+          nix shell --inputs-from ./new nixpkgs#gcc nixpkgs#wayland-scanner -c bash gui/vptrd.sh vptrd-build
+          for link in tools*; do echo "$(readlink -f "$link")/bin" >> "$GITHUB_PATH"; done
+          echo "$PWD/vptrd-build" >> "$GITHUB_PATH"
+          echo "$(readlink -f cinq-build)/bin" >> "$GITHUB_PATH"
+          echo "FONTS=$(for link in fonts*; do printf '%s ' "$(readlink -f "$link")/share/fonts"; done)" >> "$GITHUB_ENV"
+      - name: Drive cinq twice
+        run: |
+          mkdir -p out
+          { uname -a; nproc; cinq --version; } | tee out/runner.txt
+          bash gui/make-show.sh > show.cinq.toml
+          for pass in 1 2; do
+            bash -x gui/drive.sh show.cinq.toml "$FONTS" "out/${{ matrix.version }}-$pass" > "out/drive-$pass.log" 2>&1 || echo "pass $pass exit $?"
+          done
+          ls out/*
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gui-${{ matrix.version }}
+          path: out
+  compare:
+    needs: drive
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gui-*
+          path: shots
+          merge-multiple: true
+      - run: sudo apt-get update && sudo apt-get install -y imagemagick
+      - run: bash gui/compare.sh shots
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compare
+          path: |
+            shots/table.txt
+            shots/diff
