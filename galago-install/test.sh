@@ -35,10 +35,9 @@ vm() {
 }
 
 # User nixos of the live system, who runs the install as the owner of
-# the clone of the flake would
-vmu() {
-  ssh -i "$key" -p 2222 "${ssh_opts[@]}" nixos@127.0.0.1 "$@"
-}
+# the clone of the flake would; a command rather than a function, for
+# timeout to run
+vmu=(ssh -i "$key" -p 2222 "${ssh_opts[@]}" nixos@127.0.0.1)
 
 qemu_running() {
   [ -e "$work/qemu.pid" ] && kill -0 "$(cat "$work/qemu.pid")" 2>/dev/null
@@ -153,14 +152,14 @@ case $1 in
     wait_for_ssh 900
     # The clone of the flake, as the nixos user would make it
     tar -C "$flake_dir" -c . |
-      vmu 'mkdir ~/flake && tar -C ~/flake -x && git -C ~/flake log --oneline -3'
+      "${vmu[@]}" 'mkdir ~/flake && tar -C ~/flake -x && git -C ~/flake log --oneline -3'
     {
       vm 'uname -r; grep VARIANT /etc/os-release; nix --version; lsblk
         findmnt -o TARGET,SOURCE,FSTYPE,SIZE,OPTIONS -t tmpfs,overlay,squashfs
         free -m
         nix config show | grep -E "^(build-dir|temp-dir|sandbox|substituters|accept-flake-config) "
         systemctl is-active display-manager.service' || true
-      vmu 'sudo env | grep -E "^TMPDIR=" || echo "TMPDIR unset under sudo"'
+      "${vmu[@]}" 'sudo env | grep -E "^TMPDIR=" || echo "TMPDIR unset under sudo"'
     } 2>&1 | tee "$out/installer.txt"
     ;;
 
@@ -184,15 +183,15 @@ case $1 in
     status=0
     case $method in
       disko-install)
-        timeout 150m vmu 'sudo disko-install --flake ~/flake#galago \
+        timeout 150m "${vmu[@]}" 'sudo disko-install --flake ~/flake#galago \
           --disk disk1 /dev/nvme0n1' 2>&1 | tee "$log" || status=$?
         ;;
       nixos-anywhere)
         # The key of the runner, which root of the live system takes
-        vmu 'mkdir -p -m 700 ~/.ssh && install -m 600 /dev/stdin ~/.ssh/id_ed25519' <"$key"
+        "${vmu[@]}" 'mkdir -p -m 700 ~/.ssh && install -m 600 /dev/stdin ~/.ssh/id_ed25519' <"$key"
         # patched.nix needs impure evaluation, which nixos-anywhere
         # has no flag for
-        timeout 150m vmu 'nixos-anywhere --flake ~/flake#galago \
+        timeout 150m "${vmu[@]}" 'nixos-anywhere --flake ~/flake#galago \
           --option pure-eval false -i ~/.ssh/id_ed25519 \
           --ssh-option StrictHostKeyChecking=no \
           --ssh-option UserKnownHostsFile=/dev/null \
@@ -200,7 +199,7 @@ case $1 in
         ;;
       script)
         # Answers the prompt of disko before it wipes the disk
-        timeout 240m vmu 'echo y | sudo ~/flake/scripts/nixos_install.sh galago' \
+        timeout 240m "${vmu[@]}" 'echo y | sudo ~/flake/scripts/nixos_install.sh galago' \
           2>&1 | tee "$log" || status=$?
         ;;
       *)
@@ -229,9 +228,18 @@ case $1 in
       # Store path that the system profile on the disk points to
       vm 'readlink /mnt/nix/var/nix/profiles/$(readlink /mnt/nix/var/nix/profiles/system)' |
         tee "$out/installed.txt"
-    elif [ "$status" -eq 0 ]; then
-      echo "$method installed galago, against the expectation" >&2
-      exit 1
+    else
+      # The failure has to come from the lack of space or memory, not
+      # from the harness or a timeout
+      if [ "$status" -eq 0 ]; then
+        echo "$method installed galago, against the expectation" >&2
+        exit 1
+      fi
+      # Leaving out the trace of the commands of state_report
+      cat "$log" "$out/after-$method.txt" | grep -v '^+ ' |
+        grep -iE 'no space left|out of memory|cannot allocate|oom' |
+        sort | uniq -c | sort -rn | head -n 20 | tee "$out/evidence-$method.txt"
+      test -s "$out/evidence-$method.txt"
     fi
     ;;
 
