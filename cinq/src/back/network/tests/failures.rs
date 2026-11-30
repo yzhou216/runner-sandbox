@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the problems shown for destinations that cannot be reached
-
 use super::*;
 
 fn settled(network: &Network) {
@@ -119,6 +117,7 @@ fn messages_to_a_thread_that_has_gone_are_not_left_counted() {
     let network = Network {
         sender,
         shared: Default::default(),
+        patience: Patience::STANDARD,
     };
     network.send(message(Destination::Udp("127.0.0.1:9".to_owned()), 1));
     assert_eq!(network.shared.pending.load(Ordering::Relaxed), 0);
