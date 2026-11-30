@@ -10,14 +10,18 @@
 mod devamped;
 mod looping;
 
-use std::{thread, time::Duration};
+use std::{fs, thread, time::Duration};
 
-use kira::{AudioManager, backend::mock::MockBackend, sound::streaming::StreamingSoundData};
+use kira::{
+    AudioManager, AudioManagerSettings,
+    backend::mock::{MockBackend, MockBackendSettings},
+    sound::streaming::StreamingSoundData,
+};
 use tempfile::TempDir;
 
-use super::{mock_manager, saved, silence_at, voice::audio};
+use super::silence_at;
 use crate::back::{
-    Active, Command, Cue, CueId, Workspace,
+    Command, Cue, CueId, Kind, Workspace,
     audio::sound::voice::{Voice, clipped},
     workspace::tests::{GO, devamp_cue, fresh, loaded, sound},
 };
@@ -43,13 +47,20 @@ pub(super) fn vamp(
     (from, to): (f32, f32),
     pre_wait: f32,
 ) -> (TempDir, Workspace) {
-    let (directory, _) = saved("silence.wav", &silence_at(seconds, rate));
+    let directory = TempDir::new().expect("a temporary directory can be made");
+    fs::write(
+        directory.path().join("silence.wav"),
+        silence_at(seconds, rate),
+    )
+    .expect("the file can be written");
     let cue = Cue {
         pre_wait: pre_wait.into(),
         looping: true,
         loop_start: from.into(),
         loop_end: to.into(),
-        ..audio()
+        ..Cue::new(CueId(1), "1", Kind::Audio, "Vamp")
+            .file("silence.wav")
+            .build()
     };
     let workspace = fresh(vec![cue, devamp_cue(2, 1)])
         .directory(directory.path())
@@ -82,7 +93,12 @@ impl Rig {
     /// Starts the sound of cue 1, which runs in `workspace`, as one opened
     /// where the run is
     fn start(directory: &TempDir, workspace: Workspace) -> Self {
-        let mut manager = mock_manager(RATE, FRAMES);
+        let mut manager = AudioManager::<MockBackend>::new(AudioManagerSettings {
+            backend_settings: MockBackendSettings { sample_rate: RATE },
+            internal_buffer_size: FRAMES,
+            ..AudioManagerSettings::default()
+        })
+        .expect("the mock backend starts");
         let active = workspace.active_of(CueId(1)).expect("the cue runs");
         let clip = active.sound().expect("the cue has sound");
         let data = StreamingSoundData::from_file(directory.path().join("silence.wav"))
@@ -125,7 +141,7 @@ impl Rig {
         let workspace = heard.clone().into_iter().fold(ticked, Workspace::apply);
         let seen = Seen {
             position: voice.position().expect("the voice has a sound"),
-            played: workspace.active_of(CueId(1)).map(Active::played),
+            played: workspace.active_of(CueId(1)).map(|active| active.played()),
             heard: heard.is_some(),
             cut,
         };
@@ -153,18 +169,8 @@ impl Rig {
     }
 }
 
-/// Returns an action that fires GO before step `step` only
-fn go_at(step: usize) -> impl Fn(usize, Workspace) -> Workspace {
-    move |index, workspace| {
-        if index == step {
-            workspace.apply(GO)
-        } else {
-            workspace
-        }
-    }
-}
-
-/// Returns how many times the sound went back, as at the end of a loop pass
+/// Returns how many times the sound went back, as it does at the end of a
+/// pass of a loop
 fn wraps(seen: &[Seen]) -> usize {
     seen.windows(2)
         .filter(|pair| pair[1].position < pair[0].position - 0.5)

@@ -38,7 +38,6 @@ mod releases;
 mod remote;
 mod roundtrip;
 mod show;
-mod show_keys;
 mod starting;
 mod stopping;
 mod video;
