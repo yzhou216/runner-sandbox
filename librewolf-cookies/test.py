@@ -11,15 +11,15 @@ scheme, which resistance forces to light; and the time zone, which it
 forces to UTC.  The system asks for a dark scheme and the job runs in
 America/Los_Angeles, so an exempt page sees both.
 
-LibreWolf signs in at http://localhost:3773 and at http://127.0.0.1:3773
-(the control), leaves for about:blank so that session restore reloads
-neither page, quits normally, which runs its clearing on shutdown, and
-starts again on the same profile.  The script exits 1 when a result differs
-from what the variant expects:
+LibreWolf signs in at http://localhost:3773, at http://localhost:3774 (a
+second local service) and at http://127.0.0.1:3773 (the control), leaves
+for about:blank so that session restore reloads no page, quits normally,
+which runs its clearing on shutdown, and starts again on the same profile.
+The script exits 1 when a result differs from what the variant expects:
 
-- before: master's overrides; both origins resisted and cleared.
-- after: the candidate overrides and permissions file; localhost exempt
-  from resistance (letterboxing aside) and kept.
+- before: master's overrides; all origins resisted and cleared.
+- after: the candidate overrides; localhost exempt from resistance
+  (letterboxing aside) and kept on both ports.
 - exception: master's overrides plus a shutdown exception for localhost
   added as Manage Exceptions in Settings adds one; localhost kept.
 - policy: master's overrides plus the Cookies.Allow policy; localhost kept.
@@ -80,8 +80,9 @@ class Server(http.server.ThreadingHTTPServer):
     address_family = socket.AF_INET6
 
 
-server = Server(("::", 3773), Handler)
-threading.Thread(target=server.serve_forever, daemon=True).start()
+servers = [Server(("::", port), Handler) for port in (3773, 3774)]
+for server in servers:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
 
 CHROME_STATE = """
 const origins = ["http://localhost:3773", "http://127.0.0.1:3773"];
@@ -177,23 +178,27 @@ result = {"variant": variant}
 driver = launch("first")
 if variant == "exception":
     chrome(driver, ADD_EXCEPTION)
-result["first"] = {
-    "localhost": visit(driver, "http://localhost:3773/login"),
-    "127.0.0.1": visit(driver, "http://127.0.0.1:3773/login"),
-    "chrome": chrome(driver, CHROME_STATE),
+ORIGINS = {
+    "localhost": "http://localhost:3773",
+    "localhost:3774": "http://localhost:3774",
+    "127.0.0.1": "http://127.0.0.1:3773",
 }
+result["first"] = {
+    name: visit(driver, origin + "/login") for name, origin in ORIGINS.items()
+}
+result["first"]["chrome"] = chrome(driver, CHROME_STATE)
 driver.get("about:blank")
 driver.quit()
 result["cookiesAfterQuit"] = cookie_rows()
 
 driver = launch("second")
 result["second"] = {
-    "localhost": visit(driver, "http://localhost:3773/"),
-    "127.0.0.1": visit(driver, "http://127.0.0.1:3773/"),
-    "chrome": chrome(driver, CHROME_STATE),
+    name: visit(driver, origin + "/") for name, origin in ORIGINS.items()
 }
+result["second"]["chrome"] = chrome(driver, CHROME_STATE)
 driver.quit()
-server.shutdown()
+for server in servers:
+    server.shutdown()
 
 print(json.dumps(result, indent=2))
 with open(os.path.join(out, "result.json"), "w") as f:
@@ -219,7 +224,7 @@ seen = {
             "storage": second[origin]["storage"] == "kept",
         },
     }
-    for origin in ("localhost", "127.0.0.1")
+    for origin in ORIGINS
 }
 expect_exempt = variant == "after"
 expect_kept = variant in ("after", "exception", "policy")
@@ -237,6 +242,9 @@ checks = {
         all(localhost["kept"].values()) if expect_kept
         else not any(localhost["kept"].values())),
 }
+if variant in ("before", "after"):
+    checks["localhost:3774 kept as expected"] = (
+        seen["localhost:3774"]["kept"]["storage"] == (variant == "after"))
 print("seen:", json.dumps(seen))
 for name, ok in checks.items():
     print(f"{'PASS' if ok else 'FAIL'}: {name}")

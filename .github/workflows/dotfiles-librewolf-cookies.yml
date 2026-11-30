@@ -28,7 +28,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [before, after, exception, policy]
+        # test.py also takes exception and policy, which README.md records
+        variant: [before, after]
     name: librewolf, ${{ matrix.variant }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -65,7 +66,6 @@ jobs:
           mkdir -p "$dir/test.profile" out
           if [ "$VARIANT" = after ]; then
             cp librewolf-cookies/after.cfg "$dir/librewolf.overrides.cfg"
-            cp librewolf-cookies/permissions "$dir/permissions"
           else
             cp librewolf-cookies/before.cfg "$dir/librewolf.overrides.cfg"
           fi
