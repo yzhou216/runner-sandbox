@@ -10,16 +10,15 @@ use crate::{
     front::App,
 };
 
-/// Returns an app of two cues with standby on the first and `selected` selected
 fn with(selected: Option<u32>) -> App {
     App {
         workspace: fresh(vec![memo(1), memo(2)]).apply(Command::Standby {
             list: 0,
             cue: Some(CueId(1)),
         }),
-        selected: selected.map(CueId),
         ..opened(false, false)
     }
+    .navigating(|navigation| navigation.with_selected(selected.map(CueId)))
 }
 
 fn told(app: &App) -> bool {
