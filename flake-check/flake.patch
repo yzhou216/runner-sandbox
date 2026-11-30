@@ -1,0 +1,273 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+Changes to github.com/yzhou216/flake under test, as a diff against
+3141a24, under the terms of that repository:
+
+  5a67515 graphic: move the services of a graphical session out of tty
+  6af249c tty: keep the graphics stack off on headless machines
+  4ad734d flake: follow the master branch of disko
+  a330562 flake: apply the bcachefs pull requests of disko in patched.nix
+  04194a9 disko: drop the label of the bcachefs device
+  ec377db flake: apply the makima pull request of nixpkgs in patched.nix
+  0ed5742 graphic: remap the internal keyboard with makima instead of keyd
+
+diff --git a/flake.lock b/flake.lock
+index 6be3177..08bc4f9 100644
+--- a/flake.lock
++++ b/flake.lock
+@@ -65,17 +65,16 @@
+         ]
+       },
+       "locked": {
+-        "lastModified": 1783617614,
+-        "narHash": "sha256-d0ZLm5yZtJewZI6kU/j4wWtoqEIKgDIG8Gd/qhZkOa4=",
++        "lastModified": 1795168368,
++        "narHash": "sha256-D35n2Q2v1KrlF9LS/pFl8Z3EBMJW6qvPw5q4HMbXXLg=",
+         "owner": "nix-community",
+         "repo": "disko",
+-        "rev": "6747342da148f6cb28c8405a70fe00455a0ba027",
++        "rev": "44761d4f745b95e037458a0e57133c5700c8e320",
+         "type": "github"
+       },
+       "original": {
+         "owner": "nix-community",
+         "repo": "disko",
+-        "rev": "6747342da148f6cb28c8405a70fe00455a0ba027",
+         "type": "github"
+       }
+     },
+diff --git a/flake.nix b/flake.nix
+index 040928b..738a0c0 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -21,9 +21,7 @@
+ 
+     nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
+     disko = {
+-      # TODO: revert to master once
+-      # https://github.com/nix-community/disko/pull/1277 is merged
+-      url = "github:nix-community/disko/6747342da148f6cb28c8405a70fe00455a0ba027";
++      url = "github:nix-community/disko";
+       inputs.nixpkgs.follows = "nixpkgs";
+     };
+ 
+@@ -60,7 +58,6 @@
+       nixpkgs,
+       nix-flatpak,
+       nixos-facter-modules,
+-      disko,
+       openwrt-imagebuilder,
+       darwin,
+       nix-homebrew,
+@@ -69,7 +66,7 @@
+       ...
+     }@inputs:
+     let
+-      inherit (import ./patched.nix inputs) nixosSystem-patched;
++      inherit (import ./patched.nix inputs) nixosSystem-patched disko-patched;
+ 
+       /*
+         Build the NixOS system of the machine in machines/<name>, with
+@@ -94,7 +91,7 @@
+                 else
+                   throw "machines/${name}/facter.json is missing from the flake source; run nixos-anywhere with `--generate-hardware-config nixos-facter machines/${name}/facter.json` and `git add` the report";
+             }
+-            disko.nixosModules.disko
++            "${disko-patched}/module.nix"
+             ./machines/${name}
+           ];
+         };
+diff --git a/modules/nixos/disko/bcachefs.nix b/modules/nixos/disko/bcachefs.nix
+index a8c9766..b120c02 100644
+--- a/modules/nixos/disko/bcachefs.nix
++++ b/modules/nixos/disko/bcachefs.nix
+@@ -41,7 +41,6 @@
+             content = {
+               type = "bcachefs";
+               filesystem = "mounted_subvolumes";
+-              label = "group_a.root";
+             };
+           };
+         };
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index 8c43259..4539dd6 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -1,5 +1,45 @@
+ { pkgs, ... }:
+ {
+-  # Grant uaccess to MTP devices, which systemd only does for adb
+-  services.udev.packages = [ pkgs.libmtp ];
++  services = {
++    pipewire.alsa = {
++      enable = true;
++      support32Bit = true;
++    };
++
++    # Common UNIX Printing System
++    printing.enable = true;
++
++    # Touchpad support (enabled default in most desktopManager)
++    libinput.enable = true;
++
++    /*
++      Caps Lock acts as Control, and Control with [ sends Escape.  makima
++      reads only the devices named here, by their exact names, which
++      covers the internal keyboard of a laptop; other keyboards keep
++      their own layout.  It starts once the graphical session has
++      exported its variables to the user manager of yiyu.
++    */
++    makima = {
++      enable = true;
++      user = "yiyu";
++      devices."AT Translated Set 2 keyboard".remap = {
++        KEY_CAPSLOCK = [ "KEY_LEFTCTRL" ];
++        "KEY_LEFTCTRL-KEY_LEFTBRACE" = [ "KEY_ESC" ];
++        "KEY_RIGHTCTRL-KEY_LEFTBRACE" = [ "KEY_ESC" ];
++      };
++    };
++
++    # Grant uaccess to MTP devices, which systemd only does for adb
++    udev.packages = [ pkgs.libmtp ];
++  };
++
++  hardware = {
++    bluetooth.enable = true;
++    acpilight.enable = true;
++  };
++
++  security.rtkit.enable = true;
++
++  # Access to the backlight and the GPU devices
++  users.users.yiyu.extraGroups = [ "video" ];
+ }
+diff --git a/modules/nixos/graphic/session.nix b/modules/nixos/graphic/session.nix
+index 745e1a1..3a7511c 100644
+--- a/modules/nixos/graphic/session.nix
++++ b/modules/nixos/graphic/session.nix
+@@ -1,5 +1,8 @@
+ { pkgs, ... }:
+ {
++  # Graphics stack of nixos-facter-modules, which tty turns off
++  facter.detected.graphics.enable = true;
++
+   environment.systemPackages = with pkgs; [
+     # Theming
+     adwaita-icon-theme
+diff --git a/modules/nixos/tty/locale.nix b/modules/nixos/tty/locale.nix
+index 14c97d4..79cd332 100644
+--- a/modules/nixos/tty/locale.nix
++++ b/modules/nixos/tty/locale.nix
+@@ -17,4 +17,7 @@
+   };
+ 
+   services.automatic-timezoned.enable = true;
++
++  # For the polkit rule that lets automatic-timezoned set the time zone
++  security.polkit.enable = true;
+ }
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index 986a6ed..af446cb 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -1,32 +1,12 @@
++{ lib, ... }:
+ {
+-  services = {
+-    pipewire.alsa = {
+-      enable = true;
+-      support32Bit = true;
+-    };
+-
+-    # Common UNIX Printing System
+-    printing.enable = true;
+-
+-    # Touchpad support (enabled default in most desktopManager)
+-    libinput.enable = true;
+-
+-    keyd = {
+-      enable = true;
+-      keyboards.default = {
+-        ids = [ "*" ];
+-        settings = {
+-          main.capslock = "leftcontrol";
+-          "control"."[" = "esc";
+-        };
+-      };
+-    };
+-  };
+-
+-  hardware = {
+-    bluetooth.enable = true;
+-    acpilight.enable = true;
+-  };
+-
+-  security.rtkit.enable = true;
++  /*
++    nixos-facter-modules turns on the graphics stack, hardware.graphics
++    with Mesa and the DRM modules of the graphics card in the initrd,
++    whenever the hardware report lists a monitor.  The report of a
++    virtual machine lists the display of QEMU as one, so a machine
++    without a screen would get a graphics stack that nothing uses.  Keep
++    it off by default; the graphic directory turns it back on.
++  */
++  facter.detected.graphics.enable = lib.mkDefault false;
+ }
+diff --git a/modules/nixos/tty/users.nix b/modules/nixos/tty/users.nix
+index 4b999b4..5d76741 100644
+--- a/modules/nixos/tty/users.nix
++++ b/modules/nixos/tty/users.nix
+@@ -5,7 +5,6 @@
+     description = "Yiyu Zhou";
+     extraGroups = [
+       "wheel"
+-      "video"
+       "podman"
+     ];
+ 
+diff --git a/patched.nix b/patched.nix
+index 2047743..92d9208 100644
+--- a/patched.nix
++++ b/patched.nix
+@@ -7,7 +7,7 @@
+   TODO: remove each pull request once it is merged, and this file once
+   none are left.
+ */
+-{ nixpkgs, ... }:
++{ nixpkgs, disko, ... }:
+ let
+   pkgs = nixpkgs.legacyPackages.x86_64-linux;
+ 
+@@ -40,6 +40,8 @@ rec {
+       "https://github.com/NixOS/nixpkgs/pull/550395"
+       # nixos/t3code: init
+       "https://github.com/NixOS/nixpkgs/pull/566470"
++      # nixos/makima: init
++      "https://github.com/NixOS/nixpkgs/pull/595374"
+     ];
+   };
+ 
+@@ -58,4 +60,23 @@ rec {
+         modules = args.modules ++ [ { config.nixpkgs.flake.source = nixpkgs-patched.outPath; } ];
+       }
+     );
++
++  /*
++    This is disko, at the commit that flake.lock pins, with the pull
++    requests below applied.  The NixOS machines import the disko module
++    from the patched tree, which is also built before evaluation.
++
++    TODO: go back to `disko.nixosModules.disko` once no pull requests
++    are left.
++  */
++  disko-patched = applyPullRequests {
++    name = "disko-patched";
++    src = disko;
++    pullRequests = [
++      # lib/types/bcachefs_filesystem: detect unlocked single-device filesystems
++      "https://github.com/nix-community/disko/pull/1316"
++      # lib/types/bcachefs: format devices without a label
++      "https://github.com/nix-community/disko/pull/1317"
++    ];
++  };
+ }
