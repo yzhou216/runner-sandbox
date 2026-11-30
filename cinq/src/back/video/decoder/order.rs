@@ -28,6 +28,7 @@ pub(super) struct Order<T> {
     showing: Vec<usize>,
     /// How many places of `showing` have had their turn
     next: usize,
+    /// Pictures that have decoded and wait for their turn
     held: BTreeMap<usize, T>,
 }
 
@@ -45,12 +46,6 @@ impl<T> Order<T> {
             next: 0,
             held: BTreeMap::new(),
         }
-    }
-
-    /// Returns how many decoded pictures wait for samples that show before
-    /// them
-    pub(super) fn waiting(&self) -> usize {
-        self.held.len()
     }
 
     /// Returns the pictures that go out once the sample at `place` in the

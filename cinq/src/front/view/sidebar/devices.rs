@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! List of the audio devices, which chooses the device that outputs on the
-//! default device play on
+//! List of the audio devices, which chooses the default device of the
+//! machine, the one that outputs on the default device play on
 
 use iced::Element;
 
@@ -12,11 +12,21 @@ use crate::{
     front::{
         App, Message,
         view::{
-            devices::{Choice, choices},
-            dropdown, faults, keep_keys, theme,
+            devices::{Choice, choices, default_label},
+            dropdown, faults, keep_keys, outputs, theme,
         },
     },
 };
+
+/// Returns what a warning calls `device`: the ID of the device that the
+/// Default device list chooses where the warning is about the default, so
+/// that the warning names what to fix
+pub(super) fn named(app: &App, device: &Device) -> String {
+    match device {
+        Device::Default => default_label(app),
+        device => outputs::device(device).to_owned(),
+    }
+}
 
 /// Returns whether an output on the default device cannot play, while the
 /// list shows a device that it does not find
@@ -36,8 +46,7 @@ pub(super) fn view(app: &App) -> Element<'_, Message> {
         .cloned();
     let keymap = &app.config.keymap;
     // Device that is not there reads in yellow, as its warning does, rather
-    // than in the gray of a list where nothing is chosen, and says so first,
-    // so that a name cut to the room of the list keeps the words
+    // than in the gray of a list where nothing is chosen
     let lost = selected.is_none() && missing(app);
     let list = dropdown(
         options,
@@ -46,25 +55,16 @@ pub(super) fn view(app: &App) -> Element<'_, Message> {
         keymap,
     )
     // Device that is not there goes by its ID, which the warnings name
-    .placeholder(placeholder(chosen.unwrap_or_default(), lost))
+    .placeholder(chosen.unwrap_or_default())
     .on_open(Message::ListAudioDevices)
     // Outputs on the default device play on the device that this list
     // chooses, which the Device list of an output tells in blue while its
     // highlight rests on the default
-    .lit(app.keyboard.menu && app.keyboard.default_highlighted);
-    keep_keys(
-        list.placeholder_color(lost.then_some(theme::PALETTE.warning)),
-        keymap,
-    )
-}
-
-/// Returns what the list reads while it shows no choice: the ID of the device
-/// that is not there, led by words where it is `lost`, so that the yellow is
-/// not the only sign
-pub(super) fn placeholder(chosen: &str, lost: bool) -> String {
-    if lost {
-        format!("Not found: {chosen}")
+    .lit(app.menu && app.default_highlighted);
+    let list = if lost {
+        list.placeholder_color(theme::PALETTE.warning)
     } else {
-        chosen.to_owned()
-    }
+        list
+    };
+    keep_keys(list, keymap)
 }

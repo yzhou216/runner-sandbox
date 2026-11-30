@@ -6,9 +6,8 @@
 //! outputs are cut, deleted, or brought back
 
 use super::{
-    after, noticed, on_clipboard,
+    after, noticed,
     output_editing::{on, typed},
-    typed_setting,
 };
 use crate::{
     back::{Command, CueId, Edit, OutputId, Sends},
@@ -30,19 +29,17 @@ fn sending_to_the_house() -> App {
 #[test]
 fn a_cut_that_takes_every_output_of_a_cue_counts_the_cues_that_send_nowhere() {
     let cut = typed(sending_to_the_house(), "2dd");
+    let clipped = cut.clipped.as_ref().map(|clipped| clipped.told.as_str());
     assert_eq!(
-        on_clipboard(&cut),
-        Some((
-            "1 cue now sends to no output, cues without sends play on Sub, cut 2 outputs",
-            true
-        ))
+        clipped,
+        Some("1 cue now sends to no output, cues without sends play on Sub, cut 2 outputs")
     );
     assert_eq!(cut.workspace.stranded().count(), 1);
     // One output of the two is enough for the cue to play
     let part = typed(sending_to_the_house(), "dd");
     assert_eq!(
-        on_clipboard(&part),
-        Some(("Cues without sends play on House R, cut House L", true))
+        part.clipped.map(|clipped| clipped.told).as_deref(),
+        Some("Cues without sends play on House R, cut House L")
     );
 }
 
@@ -68,7 +65,13 @@ fn a_delete_counts_them_too_and_undo_and_redo_tell_only_what_they_bring_about() 
 fn cues_that_were_stranded_already_are_not_told_again() {
     let cut = typed(sending_to_the_house(), "2dd");
     let id = cut.workspace.outputs()[0].id;
-    let renamed = typed_setting(cut, Setting::OutputName(id), "Sub 2");
+    let renamed = after(
+        cut,
+        [Message::SettingTyped(
+            Setting::OutputName(id),
+            "Sub 2".to_owned(),
+        )],
+    );
     assert_eq!(noticed(&renamed), "Renamed Sub to Sub 2");
     assert!(!noticed(&renamed).contains("nowhere"));
 }

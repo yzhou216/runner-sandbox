@@ -4,16 +4,16 @@
 
 //! Interface together with the parts that have side effects: the sound,
 //! video, light, and network output, the keeper of unsaved changes, and the
-//! windows.  This is the only place where state is replaced.
+//! windows
 
 use std::path::{Path, PathBuf};
 
 use iced::{Element, Subscription, Task, window};
 
-use super::{Keeper, device, dispatch::passive, focus::held, hints::Above, show};
+use super::{Keeper, device, dispatch::passive, keyboard::held_after, show};
 use crate::{
     back::{Audio, Lights, Network, Video},
-    front::{App, Cinq, MAIN_SIZE, Message, Problems, config, view, window_settings},
+    front::{App, Cinq, MAIN_SIZE, Message, keymap, view, window_settings},
 };
 
 impl Cinq {
@@ -23,40 +23,42 @@ impl Cinq {
         config: Option<&Path>,
         show: Option<PathBuf>,
     ) -> (Self, Task<Message>) {
-        let config = config::load(config);
+        let config = keymap::config::load(config);
         let audio = Audio::open(config.sound.device.as_deref());
-        let (lights, light_reports) = Lights::open();
         let keeper = Keeper::new(show::unsaved_directory());
         let reader = keeper.reader();
         let (main, opened) = window::open(window_settings(MAIN_SIZE));
         let cinq = Self {
             app: App {
                 main: Some(main),
-                problems: Problems {
-                    audio: audio.problems(),
-                    ..Problems::default()
-                },
+                audio_problems: audio.problems(),
                 config,
                 reader: reader.clone(),
                 ..App::default()
             },
             audio,
             video: Video::default(),
-            lights,
-            light_reports,
+            lights: Lights::open(),
             network: Network::open(),
             keeper,
         };
         let opening = show::open(show, reader);
         (
             cinq,
-            Task::batch([opened.discard(), opening, device::listing(0)]),
+            Task::batch([opened.discard(), opening, device::listing()]),
         )
     }
 
-    /// Applies one message and lets the parts with side effects catch up,
-    /// as [`Cinq::synced`] tells.  Taking the state out of `self` instead
-    /// of cloning it keeps updates free of copies.
+    /// Applies one message and lets the parts with side effects catch up.
+    /// This is the only place where state is replaced, and the video,
+    /// sound, light, and network output and the keeper of unsaved changes
+    /// are the only parts it calls that have side effects; everything else
+    /// builds new values.  The video output goes first, so that a run whose
+    /// picture cannot play has its sound stopped in the same update.  Each
+    /// reading of the configuration file and each choice of an audio device
+    /// routes the sound to the device chosen, or tries again to open one
+    /// that failed.  Taking the state out of `self` instead of cloning it
+    /// keeps updates free of copies.
     pub(in crate::front) fn update(&mut self, message: Message) -> Task<Message> {
         let routed = matches!(
             message,
@@ -65,25 +67,8 @@ impl Cinq {
         // Whatever the operator does can move the keyboard between fields,
         // which only the widgets know
         let asking = !passive(&message);
-        if let Message::LightTold(problem) = &message {
-            self.lights.told(problem.clone());
-        }
         let above = self.app.hints.is_some().then(|| self.app.above_places());
         let (app, task) = std::mem::take(&mut self.app).next(message);
-        let (app, load) = self.synced(app, routed, above.as_ref()).load();
-        let (app, stage) = app.staged();
-        self.app = app;
-        let task = if asking { task.chain(held()) } else { task };
-        Task::batch([task, load, stage])
-    }
-
-    /// Returns `app` after the outputs have caught up with it.  The video
-    /// output goes first, so that a run whose picture cannot play has its
-    /// sound stopped in the same update.  A `routed` message, a reading of
-    /// the configuration file or a choice of an audio device, routes the
-    /// sound to the device chosen.  Hint mode ends unless the sidebar still
-    /// holds what it held `above`.
-    fn synced(&mut self, app: App, routed: bool, above: Option<&Above>) -> App {
         if routed {
             self.audio.route(app.config.sound.device.as_deref());
         }
@@ -94,29 +79,31 @@ impl Cinq {
         let (workspace, messages) = workspace.drained();
         self.network.send(messages);
         let kept = self.keeper.keep(&app.show);
-        App {
+        let app = App {
             stage: app.stage.with_pictures(&workspace, pictures).with_due(due),
+            audio_problems: self.audio.problems(),
             // Checks first: once they stop, the problems read after them are
             // final
             network_checks: self
                 .network
                 .checks()
                 .into_iter()
-                .chain(self.audio.checks())
+                .chain(self.lights.checks())
                 .min(),
-            problems: Problems {
-                audio: self.audio.problems(),
-                light: self.lights.problem().map(str::to_owned),
-                network: self.network.problems(&workspace.destinations()),
-                network_failed: self.network.failed(&workspace.destinations()),
-                ..app.problems
-            },
+            light_problem: self.lights.problem().map(str::to_owned),
+            network_problems: self.network.problems(&workspace.destinations()),
+            network_failed: self.network.failed(&workspace.destinations()),
             workspace,
             ..app
         }
         .with_keep_problem(kept)
-        .hints_after(above)
-        .clocked()
+        .hints_after(above.as_ref())
+        .clocked();
+        let (app, load) = app.load();
+        let (app, stage) = app.staged();
+        self.app = app;
+        let task = if asking { held_after(task) } else { task };
+        Task::batch([task, load, stage])
     }
 
     pub(in crate::front) fn view(&self, window: window::Id) -> Element<'_, Message> {
@@ -137,9 +124,6 @@ impl Cinq {
     }
 
     pub(in crate::front) fn subscription(&self) -> Subscription<Message> {
-        Subscription::batch([
-            self.app.subscription(),
-            self.light_reports.subscription().map(Message::LightTold),
-        ])
+        self.app.subscription()
     }
 }

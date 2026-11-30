@@ -45,11 +45,11 @@ fn failed_saving_leaves_the_changes_unsaved() {
     let app = changed.saved(failed);
     assert!(app.show.unsaved());
     assert_eq!(
-        app.problems.file.as_deref(),
+        app.file_problem.as_deref(),
         Some("Cannot save storm.cinq.toml: disk full")
     );
     assert_eq!(
-        app.notices.told.as_deref(),
+        app.told.as_deref(),
         Some("Cannot save: disk full"),
         "the bar answers the key too, without the name that stands at its left"
     );
@@ -120,42 +120,18 @@ fn saving_keeps_the_permissions_of_the_show_and_the_link_to_it() {
     assert_eq!(mode.ok(), Some(0o640));
 }
 
-#[cfg(unix)]
-#[test]
-fn saving_through_a_link_to_a_file_that_is_not_there_creates_that_file() {
-    use std::os::unix::fs::symlink;
-
-    let directory = temporary();
-    let show = directory.path().join("storm.cinq.toml");
-    let middle = directory.path().join("middle.cinq.toml");
-    let link = directory.path().join("link.cinq.toml");
-    symlink("storm.cinq.toml", &middle).expect("the link can be made");
-    symlink("middle.cinq.toml", &link).expect("the link can be made");
-    write(&link, "changed", true).expect("the show can be saved");
-    assert_eq!(fs::read_to_string(&show).ok().as_deref(), Some("changed"));
-    assert!(fs::symlink_metadata(&link).is_ok_and(|metadata| metadata.file_type().is_symlink()));
-}
-
 #[test]
 fn saving_ends_the_failure_to_open_whether_it_succeeds_or_fails() {
     let broken =
         || App::default().opened(found(Some("/shows/big.cinq.toml"), Some("[[list"), None));
-    assert!(broken().problems.open_failed);
+    assert!(broken().open_failed);
     let file = "/shows/other.cinq.toml";
     let succeeded = broken().saved(saving(&broken(), file));
-    assert!(!succeeded.problems.open_failed && succeeded.problems.file.is_none());
+    assert!(!succeeded.open_failed && succeeded.file_problem.is_none());
     let failed = Saved {
         result: Err("disk full".to_owned()),
         ..saving(&broken(), file)
     };
     let failed = broken().saved(failed);
-    assert!(!failed.problems.open_failed && failed.problems.file.is_some());
-}
-
-#[test]
-fn saving_tells_only_that_it_saved_since_the_bar_names_the_show() {
-    let app = renamed(storm(), "Cue");
-    let save = saving(&app, "/shows/storm.cinq.toml");
-    let told = app.saved(save).notices.told;
-    assert_eq!(told.as_deref(), Some("Saved"));
+    assert!(!failed.open_failed && failed.file_problem.is_some());
 }

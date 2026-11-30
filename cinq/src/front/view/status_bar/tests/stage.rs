@@ -8,10 +8,10 @@ use strum::VariantArray;
 
 use super::{
     super::hints::{acts_here, notices},
-    added, has_hint, hinted, opened, opened_with,
+    hinted, opened, opened_with,
 };
 use crate::{
-    back::{Command, Cue, CueId, Kind, fresh, loaded, silent},
+    back::{Command, Cue, CueId, CueList, Kind, Place, Workspace, loaded, silent},
     front::{
         App,
         keymap::{Action, Keymap, desk},
@@ -25,7 +25,11 @@ fn closed(go: bool) -> App {
     let cue = Cue::new(CueId(1), "1", Kind::Video, "Film")
         .file("film.mp4")
         .build();
-    let workspace = fresh(vec![cue]).apply(loaded(1, "film.mp4", silent(10.0)));
+    let workspace = Workspace::new(vec![CueList::new("Main", vec![cue])]).apply(loaded(
+        1,
+        "film.mp4",
+        silent(10.0),
+    ));
     let workspace = if go {
         workspace.apply(Command::Go { list: 0 })
     } else {
@@ -38,21 +42,32 @@ fn closed(go: bool) -> App {
     }
 }
 
+fn told(app: &App) -> Vec<String> {
+    hinted(app).into_iter().map(|(_, hint)| hint).collect()
+}
+
 #[test]
-fn a_closed_stage_window_that_a_cue_shows_on_hints_its_key_but_not_over_the_help_page() {
-    let told = |app: App| has_hint(&app, "F11: open stage");
-    assert!(told(closed(true)));
-    assert!(!told(closed(false)), "nothing to show");
+fn a_closed_stage_window_that_a_cue_shows_on_hints_the_key_that_opens_it() {
+    assert!(told(&closed(true)).contains(&"F11: open stage".to_owned()));
+}
+
+#[test]
+fn a_closed_stage_window_with_nothing_to_show_hints_nothing() {
+    assert!(!told(&closed(false)).contains(&"F11: open stage".to_owned()));
     let open = App {
         stage: Stage::default(),
         ..closed(true)
     };
-    assert!(!told(open));
-    let help = App {
+    assert!(!told(&open).contains(&"F11: open stage".to_owned()));
+}
+
+#[test]
+fn the_hint_of_opening_the_stage_window_stays_off_the_help_page() {
+    let app = App {
         help: true,
         ..closed(true)
     };
-    assert!(!told(help));
+    assert!(!told(&app).contains(&"F11: open stage".to_owned()));
 }
 
 #[test]
@@ -80,7 +95,12 @@ fn the_stage_window_with_the_keyboard_gets_only_the_hints_of_keys_that_act_there
         .into_iter()
         .for_each(|keymap| {
             let hints = hinted(&App {
-                workspace: added(),
+                workspace: Workspace::default().apply(Command::Add {
+                    list: 0,
+                    kind: Kind::Audio,
+                    at: Place::End,
+                    count: 1,
+                }),
                 ..keyboard(keymap)
             });
             let words = hints
@@ -103,7 +123,12 @@ fn the_stage_window_with_the_keyboard_gets_only_the_hints_of_keys_that_act_there
 #[test]
 fn the_notice_of_a_change_names_no_undo_while_the_stage_window_has_the_keyboard() {
     let app = |stage| App {
-        workspace: added(),
+        workspace: Workspace::default().apply(Command::Add {
+            list: 0,
+            kind: Kind::Audio,
+            at: Place::End,
+            count: 1,
+        }),
         stage,
         ..opened(false, false)
     };

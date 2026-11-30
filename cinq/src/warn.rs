@@ -17,13 +17,18 @@
 #[cfg(test)]
 mod tests;
 
-use std::{collections::BTreeSet, io, mem, sync::Mutex};
+use std::{
+    collections::BTreeSet,
+    io, mem,
+    sync::{Mutex, MutexGuard, PoisonError},
+};
 
-use crate::{held, lock::lock};
+use crate::held;
 
 /// Text of the kind that a system error without a kind of its own has
 const UNCATEGORIZED: &str = "uncategorized error";
 
+/// Most distinct lines that go out
 const LIMIT: usize = 1000;
 
 static WARNINGS: Mutex<Warnings> = Mutex::new(Warnings {
@@ -44,19 +49,7 @@ impl Warnings {
     /// its line, unless it was given before or [`LIMIT`] lines went out, in
     /// which case the first warning past it gives the line that ends them
     fn warned(self, warning: &str) -> (Self, String) {
-        // Text of a show file or the network may hold control characters,
-        // which a terminal would carry out, as the escape that resets it
-        let plain: String = warning
-            .chars()
-            .map(|c| {
-                if c.is_control() {
-                    c.escape_default().to_string()
-                } else {
-                    c.to_string()
-                }
-            })
-            .collect();
-        let line = format!("cinq: {plain}\n");
+        let line = format!("cinq: {warning}\n");
         if self.silenced || self.given.contains(&line) {
             (self, String::new())
         } else if self.given.len() >= LIMIT {
@@ -81,10 +74,16 @@ impl Warnings {
 /// Writes a line on standard error that says `warning` after `cinq: `,
 /// unless it did before
 pub fn once(warning: &str) {
-    let mut warnings = lock(&WARNINGS);
+    let mut warnings = locked();
     let (next, line) = mem::take(&mut *warnings).warned(warning);
     *warnings = next;
     held::write(line.as_bytes());
+}
+
+/// Locks [`WARNINGS`], which a thread that panicked while it held the lock
+/// leaves as it was
+fn locked() -> MutexGuard<'static, Warnings> {
+    WARNINGS.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
 /// Returns the words of `error` for the screen: the text of its kind, as

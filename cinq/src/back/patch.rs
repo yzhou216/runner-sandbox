@@ -9,19 +9,13 @@ use std::{fmt, ops::RangeInclusive};
 
 use serde::{Deserialize, Serialize};
 
-use super::{cue::one_line, items::replaced_where};
+use super::items::replaced_where;
 
 /// Universes as sACN numbers them, from 1, which Art-Net sends as
 /// Port-Addresses from 0
 pub(super) const UNIVERSES: RangeInclusive<u16> = 1..=32_768;
 
-/// DMX channels of a universe
-pub(super) const SLOTS: usize = 512;
-
-pub(super) const DARK: [u8; SLOTS] = [0; SLOTS];
-
-/// Addresses that an instrument may have in its universe
-pub(super) const ADDRESSES: RangeInclusive<u16> = 1..=SLOTS as u16;
+pub(super) const ADDRESSES: RangeInclusive<u16> = 1..=512;
 
 /// Identity of an instrument that stays stable when it is renamed, by which
 /// light cues name it
@@ -31,7 +25,6 @@ pub struct InstrumentId(pub u32);
 
 /// Light of the patch, whose intensity one DMX address sets
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Instrument {
     pub id: InstrumentId,
     #[serde(default, skip_serializing_if = "String::is_empty")]
@@ -48,15 +41,16 @@ pub enum PatchEdit {
     Add,
     Remove(InstrumentId),
     Name(InstrumentId, String),
+    /// Universe and DMX address of an instrument
     Address(InstrumentId, u16, u16),
 }
 
 impl fmt::Display for Instrument {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if one_line(&self.name).is_empty() {
+        if self.name.trim().is_empty() {
             write!(f, "{}", self.id.0)
         } else {
-            f.write_str(&one_line(&self.name))
+            f.write_str(&self.name)
         }
     }
 }

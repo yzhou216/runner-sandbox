@@ -2,13 +2,16 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of searching the cues, and the helpers that the search tests share
+//! Tests of searching the cues: matching, the row that a search
+//! starts from, wrapping, searching up the list, cancelling by Backspace and
+//! by Escape, no match, and the keys of GO and Panic, which still act over
+//! the search line
 
 use iced::keyboard::{Key, key::Named};
 
-use super::{one_list, press};
+use super::press;
 use crate::{
-    back::{Cue, CueId, Kind},
+    back::{Cue, CueId, CueList, Kind, Workspace},
     front::{App, Message, view},
 };
 
@@ -24,7 +27,11 @@ pub(super) fn show(selected: Option<CueId>) -> App {
         cue(4, "4", "Storm end"),
         cue(5, "A5", "Wind"),
     ];
-    one_list(cues, selected)
+    App {
+        workspace: Workspace::new(vec![CueList::new("Main", cues)]),
+        selected,
+        ..App::default()
+    }
 }
 
 /// Opens the search line in the state, for a search down the list or up it
