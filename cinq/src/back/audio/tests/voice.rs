@@ -5,12 +5,16 @@
 //! Tests of the clock of a run following its sound, on the mock backend of
 //! kira, which plays ten milliseconds of sound each time a test lets it
 
-use std::{thread, time::Duration};
+use std::{fs, thread, time::Duration};
 
-use kira::{AudioManager, backend::mock::MockBackend, sound::streaming::StreamingSoundData};
+use kira::{
+    AudioManager, AudioManagerSettings,
+    backend::mock::{MockBackend, MockBackendSettings},
+    sound::streaming::StreamingSoundData,
+};
 use tempfile::TempDir;
 
-use super::{mock_manager, saved, silence};
+use super::silence;
 use crate::back::{
     Command, Cue, CueId, Kind, Media, Workspace,
     audio::sound::{
@@ -48,10 +52,15 @@ fn fired(cue: Cue, seconds: f32) -> (TempDir, Workspace) {
 /// Returns what [`fired`] does, for a file whose header promises `promised`
 /// seconds of sound where it holds `seconds`, as a file cut short does
 pub(super) fn fired_promising(cue: Cue, seconds: f32, promised: f32) -> (TempDir, Workspace) {
+    let directory = TempDir::new().expect("a temporary directory can be made");
     // Header and 16 bits of sound a frame, as silence makes them
     let kept = 44 + (seconds * 8000.0) as usize * 2;
     let whole = silence(promised);
-    let (directory, _) = saved("silence.wav", &whole[..kept.min(whole.len())]);
+    fs::write(
+        directory.path().join("silence.wav"),
+        &whole[..kept.min(whole.len())],
+    )
+    .expect("the file can be written");
     let media = Media::Loaded {
         duration: 10.0,
         sound: Some(promised),
@@ -71,7 +80,12 @@ pub(super) fn sounding(
     directory: &TempDir,
     workspace: &Workspace,
 ) -> (AudioManager<MockBackend>, Voice) {
-    let mut manager = mock_manager(8000, 80);
+    let mut manager = AudioManager::<MockBackend>::new(AudioManagerSettings {
+        backend_settings: MockBackendSettings { sample_rate: 8000 },
+        internal_buffer_size: 80,
+        ..AudioManagerSettings::default()
+    })
+    .expect("the mock backend starts");
     let active = workspace.active_of(CueId(1)).expect("the cue runs");
     let clip = active.sound().expect("the cue has sound");
     let data = StreamingSoundData::from_file(directory.path().join("silence.wav"))
@@ -124,7 +138,7 @@ fn played_while(
 }
 
 #[test]
-fn clock_of_run_follows_its_sound_for_a_video_or_audio_cue() {
+fn clock_of_run_goes_to_where_its_sound_is_and_stays_as_a_video_or_audio_cue_plays() {
     // The sound is a buffer behind the clock, which holds from the second
     // sync on, since the position of the sound is where it was as the last
     // buffer began

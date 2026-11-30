@@ -25,6 +25,9 @@ use crate::{
 /// Path of the tutorial under a data directory, as packages install it
 const TUTORIAL: &str = "doc/cinq/tutorial.pdf";
 
+/// What the help page tells when no data directory holds the tutorial
+const NOT_INSTALLED: &str = "The tutorial is not installed";
+
 impl App {
     /// Returns the state without the last failure to open a link, along
     /// with the task that runs `open` on a thread of its own, since an
@@ -90,7 +93,7 @@ pub(super) fn open_tutorial() -> Result<(), String> {
         .find(|tutorial| tutorial.is_file())
         .ok_or_else(|| not_found(name, &directories))
         .inspect_err(|searched| warn::once(searched))
-        .map_err(|_| "The tutorial is not installed".to_owned())
+        .map_err(|_| NOT_INSTALLED.to_owned())
         .and_then(|tutorial| open_link(tutorial.as_os_str()))
 }
 
@@ -109,7 +112,7 @@ fn tutorial_places() -> (Vec<PathBuf>, &'static str) {
     } else {
         let directories = data_directories(
             env::var_os("XDG_DATA_HOME"),
-            env::var_os("XDG_DATA_DIRS").as_deref(),
+            env::var_os("XDG_DATA_DIRS"),
             dirs::home_dir(),
         );
         (directories, TUTORIAL)
@@ -122,7 +125,7 @@ fn tutorial_places() -> (Vec<PathBuf>, &'static str) {
 /// directory of the user's data when `XDG_DATA_HOME` names none.
 fn data_directories(
     data_home: Option<OsString>,
-    data_dirs: Option<&OsStr>,
+    data_dirs: Option<OsString>,
     home: Option<PathBuf>,
 ) -> Vec<PathBuf> {
     let user = data_home
@@ -130,7 +133,7 @@ fn data_directories(
         .filter(|directory| directory.is_absolute())
         .or_else(|| Some(home?.join(".local/share")));
     let system: Vec<PathBuf> = data_dirs
-        .into_iter()
+        .iter()
         .flat_map(env::split_paths)
         .filter(|directory| directory.is_absolute())
         .collect();
@@ -150,9 +153,9 @@ fn not_found(name: &str, directories: &[PathBuf]) -> String {
         .map(|directory| directory.display().to_string())
         .collect();
     match shown.as_slice() {
-        [] => format!("cannot find {name}"),
-        [only] => format!("cannot find {name} in {only}"),
-        [first, second] => format!("cannot find {name} in {first} or {second}"),
-        [rest @ .., last] => format!("cannot find {name} in {}, or {last}", rest.join(", ")),
+        [] => format!("Cannot find {name}"),
+        [only] => format!("Cannot find {name} in {only}"),
+        [first, second] => format!("Cannot find {name} in {first} or {second}"),
+        [rest @ .., last] => format!("Cannot find {name} in {}, or {last}", rest.join(", ")),
     }
 }

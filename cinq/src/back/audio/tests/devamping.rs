@@ -10,14 +10,18 @@
 mod devamped;
 mod looping;
 
-use std::{thread, time::Duration};
+use std::{fs, thread, time::Duration};
 
-use kira::{AudioManager, backend::mock::MockBackend, sound::streaming::StreamingSoundData};
+use kira::{
+    AudioManager, AudioManagerSettings,
+    backend::mock::{MockBackend, MockBackendSettings},
+    sound::streaming::StreamingSoundData,
+};
 use tempfile::TempDir;
 
-use super::{mock_manager, saved, silence_at, voice::audio};
+use super::{silence_at, voice::audio};
 use crate::back::{
-    Active, Command, Cue, CueId, Workspace,
+    Command, Cue, CueId, Workspace,
     audio::sound::voice::{Voice, clipped},
     workspace::tests::{GO, devamp_cue, fresh, loaded, sound},
 };
@@ -43,7 +47,12 @@ pub(super) fn vamp(
     (from, to): (f32, f32),
     pre_wait: f32,
 ) -> (TempDir, Workspace) {
-    let (directory, _) = saved("silence.wav", &silence_at(seconds, rate));
+    let directory = TempDir::new().expect("a temporary directory can be made");
+    fs::write(
+        directory.path().join("silence.wav"),
+        silence_at(seconds, rate),
+    )
+    .expect("the file can be written");
     let cue = Cue {
         pre_wait: pre_wait.into(),
         looping: true,
@@ -82,7 +91,12 @@ impl Rig {
     /// Starts the sound of cue 1, which runs in `workspace`, as one opened
     /// where the run is
     fn start(directory: &TempDir, workspace: Workspace) -> Self {
-        let mut manager = mock_manager(RATE, FRAMES);
+        let mut manager = AudioManager::<MockBackend>::new(AudioManagerSettings {
+            backend_settings: MockBackendSettings { sample_rate: RATE },
+            internal_buffer_size: FRAMES,
+            ..AudioManagerSettings::default()
+        })
+        .expect("the mock backend starts");
         let active = workspace.active_of(CueId(1)).expect("the cue runs");
         let clip = active.sound().expect("the cue has sound");
         let data = StreamingSoundData::from_file(directory.path().join("silence.wav"))
@@ -125,7 +139,7 @@ impl Rig {
         let workspace = heard.clone().into_iter().fold(ticked, Workspace::apply);
         let seen = Seen {
             position: voice.position().expect("the voice has a sound"),
-            played: workspace.active_of(CueId(1)).map(Active::played),
+            played: workspace.active_of(CueId(1)).map(|active| active.played()),
             heard: heard.is_some(),
             cut,
         };
@@ -153,7 +167,6 @@ impl Rig {
     }
 }
 
-/// Returns an action that fires GO before step `step` only
 fn go_at(step: usize) -> impl Fn(usize, Workspace) -> Workspace {
     move |index, workspace| {
         if index == step {

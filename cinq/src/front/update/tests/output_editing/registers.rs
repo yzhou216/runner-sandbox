@@ -64,7 +64,6 @@ fn a_copy_pasted_is_an_output_of_its_own_with_a_free_name() {
     let cue = pasted.workspace.cue(CueId(3)).expect("the cue is there");
     let sends: Vec<_> = pasted.workspace.sends(cue).into_iter().collect();
     assert_eq!(sends, [(OutputId(3), -4.0)]);
-    // Count pastes that many, each under a name of its own
     let twice = typed(typed(on(3), "yy"), "2p");
     assert_eq!(names(&twice)[2..6], ["Sub", "Sub 2", "Sub 3", "Monitor"]);
     // Above, with capital P

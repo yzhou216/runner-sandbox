@@ -9,13 +9,7 @@
 //! leave the filled radio out of view.  The operation finds the entry that the
 //! sidebar marks as current and scrolls to show it, as little as it can.
 
-use iced::{
-    Rectangle, Task, Vector,
-    advanced::widget::{
-        Id, Operation, operate,
-        operation::{Outcome, Scrollable},
-    },
-};
+use iced::{Task, advanced::widget::operate};
 
 use super::super::rows::scroll::scrolled_to;
 use crate::front::{App, stepping::reveal, view};
@@ -29,14 +23,11 @@ impl App {
 }
 
 pub(in crate::front::update) fn reveal_current_list<T: Send + 'static>() -> Task<T> {
-    operate(Current::default()).discard()
+    operate(current()).discard()
 }
 
-#[derive(Default)]
-struct Current {
-    /// Top of the content, how far it has scrolled, and the height in view
-    list: Option<(f32, f32, f32)>,
-    entry: Option<Rectangle>,
+fn current() -> Locate {
+    Locate::new(layout::SIDEBAR_SCROLL, layout::CURRENT_LIST, showing_gap)
 }
 
 impl Operation for Current {
