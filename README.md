@@ -4,44 +4,71 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# scrollreversed: trackpad as the default device, from unit tests to a nix-darwin switch on macOS
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Tested an unpushed commit of
+[scrollreversed](https://github.com/yzhou216/scrollreversed), 08d02f9
+"reverser: reverse the trackpad by default", on top of its `darwin-module`
+branch (f4a318c).  `scrollreversed/` holds the tree of that commit, and
+`scrollreversed.bundle` the branches `master` and `darwin-module`.  The
+harness is the one of `scrollreversed/2026-11-29-darwin-module`, with the
+configurations of the switch job changed to test the default.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## How
 
-## Setup
+[.github/workflows/scrollreversed-trackpad-default.yml](.github/workflows/scrollreversed-trackpad-default.yml)
+runs four jobs:
 
-Fork this repository, then clone it into the agent's skills directory:
+- `test` (macos-latest, macOS 26.7.2 arm64, Rust 1.100.0): checks that the
+  snapshot matches 08d02f9 in the bundle, then runs `cargo test --workspace`,
+  `cargo clippy --workspace --all-targets -- -D warnings`,
+  `cargo fmt --all --check`, and checks that `--help` shows
+  `[default: trackpad]` and not `[default: mouse]`.
+- `check` (ubuntu-latest and macos-latest): `nix flake check -L --keep-going`
+  of the snapshot, which on Darwin builds the package and runs the
+  `darwin-module` check, then `nix fmt` with an empty diff required.  On
+  Darwin it renders the manual pages of the package with mandoc and checks
+  the default, the sentence on natural scrolling, and the two examples of
+  scrollreversed(5).
+- `switch` (macos-latest): [darwin/flake.nix](darwin/flake.nix) imports the
+  module of the snapshot, and [darwin/test.sh](darwin/test.sh) switches to
+  its configurations as the primary user `runner`, as in the earlier
+  session.  [probe/observe.swift](probe/observe.swift) posts wheel-like
+  events (tags 1 to 3, 5, and 6) and a trackpad-like event (tag 4) and
+  compares what the session tap sees with `probe/expected/`.
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+The switch job, in order:
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+1. Natural scrolling turned on, a misspelled key, and `lines = 256` fail to
+   evaluate.
+2. `plain`, the module alone: an empty configuration file, natural scrolling
+   0, the daemon logs "reversing trackpad scrolling on both axes", and only
+   the trackpad event is reversed
+   ([probe/expected/default.txt](probe/expected/default.txt)).
+3. `lines`, `settings.lines = 3` without `device`: "reversing trackpad
+   scrolling on both axes, and scrolling 3 lines per wheel step", the
+   trackpad event reversed and the wheel events in unreversed steps of 3
+   lines ([probe/expected/trackpad.txt](probe/expected/trackpad.txt)).
+4. `mouse`, `device = "mouse"` and `lines = 3`: the wheel events reversed in
+   steps of 3 lines, the trackpad event unchanged
+   ([probe/expected/mouse.txt](probe/expected/mouse.txt), the `lines.txt` of
+   the earlier session, which was the default then).
+5. `disabled`: no agent, process, or package, and nothing reversed
+   ([probe/expected/none.txt](probe/expected/none.txt)).
 
-## Contributing
+## Runs
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
+| Run | Outcome |
+| --- | --- |
+| 46333368852 | All four jobs passed: 44 library tests and 1 xtask test, Clippy and both formatting checks clean, every flake check passed on both systems with the `darwin-module` check built on Darwin, the manual pages name the trackpad, and every switch gave the expected events |
 
-## License
+For the old default, run 46328293262 of `scrollreversed/2026-11-29-darwin-module`
+switched to the same `lines` configuration and saw the mouse reversed.
 
-Licensed under `0BSD OR CC0-1.0`
+## Findings
+
+- After the grant through `TCC.db` and a restart of tccd, the waiting daemon
+  did not install its tap within 30 seconds this time, and `test.sh grant`
+  restarted it with `launchctl kickstart -k`.  In the earlier session it
+  picked the grant up in the same process.  The commit does not touch that
+  code.
