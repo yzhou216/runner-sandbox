@@ -24,7 +24,6 @@ fn opening_again_the_show_on_screen_brings_back_its_changes_on_screen() {
     let app = renamed(storm(), "Newer").opened(found(Some(STORM), Some(SHOW), Some(&older)));
     let name = app.workspace.cue(CueId(1)).map(|cue| cue.name.as_str());
     assert_eq!(name, Some("Newer"));
-    // Nothing to tell of changes that stay on screen
     assert_eq!(app.notices.told, None);
     assert!(!app.send(Command::Undo).show.unsaved());
 }
@@ -235,4 +234,21 @@ fn opening_a_show_leaves_hint_mode_since_its_labels_stand_for_the_old_show() {
     assert!(hinting.hints.is_some());
     let opened = hinting.opened(found(Some(CALM), Some(SHOW), None));
     assert!(opened.hints.is_none());
+}
+
+#[test]
+fn opening_a_show_loads_its_files_though_the_loading_of_the_one_that_went_never_ends() {
+    let audio = SHOW.replace("memo", "audio") + "file = \"rain.ogg\"\n";
+    let stuck = App {
+        loading: true,
+        rechecking: true,
+        ..storm()
+    };
+    let (opened, task) = stuck.opened(found(Some(CALM), Some(&audio), None)).load();
+    assert_eq!(task.units(), 2);
+    assert!(opened.loading);
+    assert!(!opened.rechecking);
+    // What the show that went found is for no show on screen
+    let gone = opened.show.id().wrapping_sub(1);
+    assert!(opened.loaded(gone, None).loading);
 }

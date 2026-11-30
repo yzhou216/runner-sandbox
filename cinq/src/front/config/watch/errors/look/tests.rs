@@ -10,7 +10,6 @@ use miette::{MietteDiagnostic, ReportHandler, Severity};
 
 use super::Look;
 
-/// Returns a diagnostic as a handler of `look` draws it at `width`
 fn drawn(look: Look, width: Option<u16>) -> String {
     struct Show<'a>(&'a dyn ReportHandler, &'a MietteDiagnostic);
     impl fmt::Display for Show<'_> {
