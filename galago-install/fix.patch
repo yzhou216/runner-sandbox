@@ -1,4 +1,4 @@
-From e4a3dd07306e77860391969206b3314cfb131231 Mon Sep 17 00:00:00 2001
+From 9314d58bd9018f770e713b7c065fb69db3dae804 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 29 Nov 2026 23:08:05 -0800
 Subject: [PATCH] scripts: add an install script that builds on the target disk
@@ -23,7 +23,8 @@ cache of root.
 
 In a virtual machine with 8 GiB of RAM, disko-install and
 nixos-anywhere ran out of space within five minutes, while the script
-installed galago in 14 minutes, and galago then booted from its disk.
+installed galago in under 20 minutes, and galago then booted from its
+disk.
 
 A comment next to the install tools of bcachefs-iso points to the
 script.  Every machine stays the same.
