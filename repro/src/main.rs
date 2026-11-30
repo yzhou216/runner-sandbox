@@ -42,7 +42,7 @@ fn run(db: &str, text: &str, width: Option<f32>, wrap: Wrap) {
     let faces = fs.db().faces().count();
     println!("db={db} faces={faces} text={text:?} width={width:?} wrap={wrap:?} glyphs={}", glyphs.len());
     glyphs.iter().for_each(|(lw, x, w, id)| {
-        let upem = fs.get_font(*id, fontdb::Weight::NORMAL).map(|f| f.as_swash().metrics(&[]).units_per_em);
+        let upem = fs.get_font(*id, fontdb::Weight::NORMAL).map(|f| (f.as_swash().metrics(&[]).units_per_em, f.metrics().units_per_em));
         let name = fs.db().face(*id).map(|f| f.post_script_name.clone()).unwrap_or_default();
         println!("  line_w={lw} x={x} w={w} font={name} units_per_em={upem:?}");
     });
@@ -59,6 +59,7 @@ fn run(db: &str, text: &str, width: Option<f32>, wrap: Wrap) {
 fn main() {
     let db = std::env::args().nth(1).unwrap_or_else(|| "system".into());
     survey(&db);
+    position();
     for text in ["abc", "\u{4e2d}\u{6587}", "1 \u{4e2d}\u{6587}"] {
         for (width, wrap) in [(None, Wrap::Word), (Some(100.0), Wrap::Word), (Some(f32::INFINITY), Wrap::Word), (Some(f32::INFINITY), Wrap::WordOrGlyph), (Some(f32::INFINITY), Wrap::Glyph), (Some(f32::INFINITY), Wrap::None)] {
             if let Err(e) = catch_unwind(AssertUnwindSafe(|| run(&db, text, width, wrap))) {
@@ -77,4 +78,15 @@ fn survey(db: &str) {
         let w = fs.get_font(id, cosmic_text::fontdb::Weight::NORMAL).and_then(|f| f.monospace_em_width());
         println!("mono face {name} em_width={w:?}");
     });
+}
+
+// The panic itself, with the position an infinite advance gives a glyph
+#[allow(dead_code)]
+fn position() {
+    for pos in [f32::INFINITY, f32::NAN] {
+        match catch_unwind(|| cosmic_text::SubpixelBin::new(pos)) {
+            Ok(r) => println!("SubpixelBin::new({pos}) = {r:?}"),
+            Err(_) => println!("SubpixelBin::new({pos}) PANIC"),
+        }
+    }
 }
