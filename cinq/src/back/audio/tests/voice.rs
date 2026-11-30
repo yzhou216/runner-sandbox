@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the clock of a run following its sound, on the mock backend of
-//! kira, which plays ten milliseconds of sound each time a test lets it
-
 use std::{thread, time::Duration};
 
 use kira::{AudioManager, backend::mock::MockBackend, sound::streaming::StreamingSoundData};
@@ -21,7 +18,8 @@ use crate::back::{
 };
 
 /// Longest that a test lets the thread of a sound decode it, which takes
-/// far less
+/// far less.  The tests sleep for it because the symphonia decoder of kira is
+/// `pub(crate)` and cannot be wrapped to count its reads.
 pub(super) const DECODING: Duration = Duration::from_millis(300);
 
 /// Time that the sound moves on each time a test lets the backend play
