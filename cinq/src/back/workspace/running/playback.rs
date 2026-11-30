@@ -102,28 +102,16 @@ impl Workspace {
     }
 
     pub(in crate::back::workspace) fn tick(self, seconds: f64) -> Self {
-        let held = self.active_where(|active| active.paused);
-        self.with_each_active(|active| active.advanced_unless_held(seconds, &held))
+        self.with_each_active(|active| active.advanced(seconds))
             .started()
             .dimmed()
             .without_finished()
     }
 
-    /// Moves the clock of the run `run` of a cue toward the time its sound
-    /// has reached, and those of the runs that it would start by as much,
-    /// so that its chain stays with what is heard.
     pub(in crate::back::workspace) fn heard(self, cue: CueId, run: u32, played: f64) -> Self {
-        let Some(by) = self
-            .active_of(cue)
-            .filter(|active| active.run == run)
-            .map(|active| active.drift(played))
-        else {
-            return self;
-        };
-        let following = self.followers(run);
-        self.with_each_active(|active| {
-            if active.run == run || following.contains(&active.run) {
-                active.shifted(by)
+        self.with_active(cue, |active| {
+            if active.run == run {
+                active.heard(played)
             } else {
                 active
             }
@@ -143,18 +131,10 @@ impl Workspace {
             then_stop: true,
             opacity: 1.0,
         };
-        // A group that has begun lasts while the cues it holds fade out, and
-        // one that waits out its pre-wait goes as any waiting cue does
         self.without_active_where(|active| {
-            fading || active.paused || !(active.playing() || (active.holds() && active.started))
+            fading || active.paused || (!active.holds() && !active.playing())
         })
-        .with_each_active(|active| {
-            if active.holds() {
-                active
-            } else {
-                active.under(fade)
-            }
-        })
+        .with_active_where(|active| !active.holds(), |active| active.under(fade))
         .without_ended_groups()
     }
 

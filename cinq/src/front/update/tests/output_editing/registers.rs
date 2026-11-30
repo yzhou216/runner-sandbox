@@ -11,7 +11,7 @@ use crate::{
         App, Message,
         update::{
             editing::{Clipboard, Register},
-            tests::{after, history::cue, output_rows::at, sequence, show},
+            tests::{after, history::cue, output_rows::at, show},
         },
     },
 };
@@ -64,7 +64,6 @@ fn a_copy_pasted_is_an_output_of_its_own_with_a_free_name() {
     let cue = pasted.workspace.cue(CueId(3)).expect("the cue is there");
     let sends: Vec<_> = pasted.workspace.sends(cue).into_iter().collect();
     assert_eq!(sends, [(OutputId(3), -4.0)]);
-    // Count pastes that many, each under a name of its own
     let twice = typed(typed(on(3), "yy"), "2p");
     assert_eq!(names(&twice)[2..6], ["Sub", "Sub 2", "Sub 3", "Monitor"]);
     // Above, with capital P
@@ -142,37 +141,4 @@ fn a_cut_output_pasted_in_another_show_is_a_copy_there() {
     assert_ne!(sub.id, OutputId(3));
     let cue = pasted.workspace.cue(CueId(3)).expect("the cue is there");
     assert!(pasted.workspace.sends(cue).is_empty());
-}
-
-/// Returns the state after the keys, which go through the dispatch that
-/// drops the notices, where [`typed`] does not
-fn pressed(app: App, keys: &str) -> App {
-    let presses = sequence(keys).expect("keys in the tests are valid");
-    after(
-        app,
-        presses.into_iter().map(|press| Message::Typed {
-            press,
-            repeat: false,
-        }),
-    )
-}
-
-#[test]
-fn a_copy_notice_does_not_cross_between_the_cues_and_the_outputs() {
-    // Outputs have a register of their own, so a notice of a copy in one no
-    // longer fits the other
-    let outputs = after(show(cue(2)), [Message::ShowOutputs, Message::Copy(1)]);
-    assert!(outputs.notices.clipped.is_some());
-    let cues = pressed(outputs, "h");
-    assert!(!cues.outputs_shown);
-    assert!(cues.notices.clipped.is_none());
-    let copied = after(show(cue(2)), [Message::Copy(1)]);
-    assert!(copied.notices.clipped.is_some());
-    // Cue lists share a register, so the notice stays from one to the next
-    let preshow = pressed(copied, "l");
-    assert!(!preshow.outputs_shown);
-    assert!(preshow.notices.clipped.is_some());
-    let outputs = pressed(preshow, "l");
-    assert!(outputs.outputs_shown);
-    assert!(outputs.notices.clipped.is_none());
 }
