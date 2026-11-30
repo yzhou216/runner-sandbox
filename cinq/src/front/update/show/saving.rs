@@ -63,8 +63,6 @@ impl App {
     /// it was being saved stays unsaved.  A save that ends after another show
     /// has opened leaves that show alone.
     pub(in crate::front::update) fn saved(self, saved: Saved) -> Self {
-        // Notices leave out the name of the show, which stands at the left of
-        // the bar
         match saved.result {
             Ok(()) if saved.show != self.show.id => self,
             Ok(()) => {
@@ -76,13 +74,16 @@ impl App {
                     ..self.show
                 };
                 Self {
-                    notices: self.notices.with_told(Some("Saved".to_owned())),
+                    notices: self
+                        .notices
+                        .with_told(Some(format!("Saved {}", show.name()))),
                     problems: self.problems.without_files(),
                     show,
                     ..self
                 }
             }
             Err(reason) => Self {
+                // Name of the show already stands at the left of the bar
                 notices: self
                     .notices
                     .with_told(Some(format!("Cannot save: {reason}"))),

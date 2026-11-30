@@ -50,9 +50,10 @@ pub(super) fn view<'a>(app: &'a App, output: &'a Output) -> Element<'a, Message>
     )
     .placeholder(placeholder)
     // Sidebar tells in color which device the default stands for
-    .on_highlight(move |row| Message::DefaultHighlighted(row.is_some() && row == default_row))
-    .placeholder_color(missing.then_some(theme::PALETTE.warning))
-    .on_open(Message::ListAudioDevices);
+    .on_highlight(move |row| Message::DefaultHighlighted(row.is_some() && row == default_row));
+    let list = list
+        .placeholder_color(missing.then_some(theme::PALETTE.warning))
+        .on_open(Message::ListAudioDevices);
     keep_keys(list, keymap)
 }
 
@@ -62,7 +63,7 @@ pub(super) fn view<'a>(app: &'a App, output: &'a Output) -> Element<'a, Message>
 pub(super) fn placeholder(app: &App, output: &Output) -> String {
     let name = named(app, &output.device);
     if missing(app, output) {
-        format!("Not found: {name}")
+        format!("{name}, not found")
     } else {
         name
     }
@@ -76,6 +77,6 @@ pub(super) fn hint(app: &App, output: &Output) -> &'static str {
     match (missing(app, output), &output.device) {
         (false, _) => "",
         (true, Device::Default) => "Connect it, or choose another Default device in the sidebar",
-        (true, _) => "Connect the device, or choose another",
+        (true, _) => "Connect the device, or pick another",
     }
 }
