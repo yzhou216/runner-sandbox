@@ -30,6 +30,11 @@ fn stepping(app: App, offsets: impl IntoIterator<Item = isize>) -> Vec<u32> {
         .collect()
 }
 
+/// Whether a line for a search is open and searches down the list
+fn searching_down(app: App) -> bool {
+    app.typing.search().is_some_and(|search| !search.backward)
+}
+
 #[test]
 fn next_and_previous_match_wrap_around_the_list() {
     let accepted = searched(opened(3), "storm");
@@ -52,18 +57,13 @@ fn the_next_match_follows_the_direction_of_the_search_and_the_previous_goes_agai
 fn the_keys_of_next_and_previous_match_name_the_direction_in_a_search_up_the_list() {
     // Cues 1, 2, and 4 hold an o
     let up = || searched(opened_backward(4), "o");
-    assert_eq!(up().navigation.selected(), Some(CueId(2)));
-    assert_eq!(typing(up(), "n").navigation.selected(), Some(CueId(1)));
-    assert_eq!(typing(up(), "N").navigation.selected(), Some(CueId(4)));
-    assert_eq!(typing(up(), "2 n").navigation.selected(), Some(CueId(4)));
+    assert_eq!(landed(up()), Some(2));
+    assert_eq!(landed(typing(up(), "n")), Some(1));
+    assert_eq!(landed(typing(up(), "N")), Some(4));
+    assert_eq!(landed(typing(up(), "2 n")), Some(4));
     // The slash opens a line for a search down the list, and the question
     // mark shows the help page, which leaves the direction alone
-    assert!(
-        typing(up(), "/")
-            .typing
-            .search()
-            .is_some_and(|search| !search.backward)
-    );
+    assert!(searching_down(typing(up(), "/")));
     let help = typing(up(), "?");
     assert!(
         help.typing.help() && help.typing.search().is_none() && help.typing.searched().backward
@@ -74,36 +74,21 @@ fn the_keys_of_next_and_previous_match_name_the_direction_in_a_search_up_the_lis
 fn next_and_previous_match_do_nothing_before_a_search() {
     let stepped = |offset| stepped(show(Some(CueId(3))), offset);
     assert_eq!(
-        (
-            stepped(1).navigation.selected(),
-            stepped(-1).navigation.selected()
-        ),
-        (Some(CueId(3)), Some(CueId(3)))
+        (landed(stepped(1)), landed(stepped(-1))),
+        (Some(3), Some(3))
     );
-    assert_eq!(
-        show(None)
-            .handled(Message::SearchStep(1))
-            .0
-            .navigation
-            .selected(),
-        None
-    );
+    assert_eq!(landed(self::stepped(show(None), 1)), None);
 }
 
 #[test]
 fn next_and_previous_match_keys_step_with_the_count() {
     // Matches are cues 1, 2, and 4, which hold an o
     let accepted = || searched(opened(1), "o");
-    assert_eq!(accepted().navigation.selected(), Some(CueId(2)));
+    assert_eq!(landed(accepted()), Some(2));
     assert_eq!(landed(typing(accepted(), "n")), Some(4));
     assert_eq!(landed(typing(accepted(), "2 n")), Some(1));
     assert_eq!(landed(typing(accepted(), "N")), Some(1));
-    assert!(
-        typing(accepted(), "/")
-            .typing
-            .search()
-            .is_some_and(|s| !s.backward)
-    );
+    assert!(searching_down(typing(accepted(), "/")));
 }
 
 #[test]
@@ -111,7 +96,7 @@ fn empty_line_accepted_repeats_the_last_search_in_the_direction_of_the_line() {
     let accepted = searched(opened(1), "storm");
     let (again, _) = opening(accepted, false).handled(Message::SearchAccepted);
     assert!(again.typing.search().is_none());
-    assert_eq!(again.navigation.selected(), Some(CueId(1)));
+    assert_eq!(landed(again), Some(1));
     let (up, _) = opening(searched(opened(1), "storm"), true).handled(Message::SearchAccepted);
     assert_eq!(up.navigation.selected(), Some(CueId(1)));
     assert!(up.typing.searched().backward);
@@ -120,22 +105,18 @@ fn empty_line_accepted_repeats_the_last_search_in_the_direction_of_the_line() {
 #[test]
 fn a_huge_count_steps_at_most_one_lap() {
     // Two cues hold storm, so an even count comes back and an odd one moves
-    let stepped = |offset| {
-        stepped(searched(opened(3), "storm"), offset)
-            .navigation
-            .selected()
-    };
-    assert_eq!(stepped(99_999_999), Some(CueId(1)));
-    assert_eq!(stepped(100_000_000), Some(CueId(4)));
-    assert_eq!(stepped(isize::MAX), Some(CueId(1)));
-    assert_eq!(stepped(isize::MIN), Some(CueId(4)));
+    let stepped = |offset| landed(stepped(searched(opened(3), "storm"), offset));
+    assert_eq!(stepped(99_999_999), Some(1));
+    assert_eq!(stepped(100_000_000), Some(4));
+    assert_eq!(stepped(isize::MAX), Some(1));
+    assert_eq!(stepped(isize::MIN), Some(4));
     // Count equal to the matches comes back to the same cue, as in Vim
-    assert_eq!(stepped(2), Some(CueId(4)));
-    assert_eq!(stepped(-2), Some(CueId(4)));
-    assert_eq!(stepped(3), Some(CueId(1)));
+    assert_eq!(stepped(2), Some(4));
+    assert_eq!(stepped(-2), Some(4));
+    assert_eq!(stepped(3), Some(1));
     // The key takes the count typed digit by digit
     let typed = typing(searched(opened(3), "storm"), "9 9 9 9 9 9 9 9 n");
-    assert_eq!(typed.navigation.selected(), Some(CueId(1)));
+    assert_eq!(landed(typed), Some(1));
 }
 
 /// Returns the state with an accepted search for `text` that no cue holds
