@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Flake attributes whose values flake-check compares, one per line, as
+# `<attribute>` or `<attribute> | <function>`, the function applied to
+# the value before `nix eval --json`.  Darwin configurations are
+# evaluated on the macOS runner only.
+
+# Version and revision of the systems
+nixosConfigurations.galago.config.system.nixos.version
+nixosConfigurations.galago.config.system.nixos.revision
+nixosConfigurations.galago.config.system.build.toplevel.name
+nixosConfigurations.router.config.system.nixos.version
+nixosConfigurations.router.config.system.nixos.revision
+nixosConfigurations.router.config.system.build.toplevel.name
+nixosConfigurations.bcachefs-iso.config.system.nixos.version
+nixosConfigurations.bcachefs-iso.config.system.nixos.revision
+
+# Settings of the facter module
+nixosConfigurations.galago.config.hardware.facter.enable
+nixosConfigurations.router.config.hardware.facter.enable
+nixosConfigurations.galago.config.nixpkgs.hostPlatform.system
+nixosConfigurations.router.config.nixpkgs.hostPlatform.system
+nixosConfigurations.galago.config.hardware.graphics.enable
+nixosConfigurations.router.config.hardware.graphics.enable
+nixosConfigurations.galago.config.boot.initrd.availableKernelModules
+nixosConfigurations.router.config.boot.initrd.availableKernelModules
+nixosConfigurations.galago.config.boot.initrd.kernelModules
+nixosConfigurations.router.config.boot.initrd.kernelModules
+nixosConfigurations.galago.config.boot.kernelModules
+nixosConfigurations.router.config.boot.kernelModules
+nixosConfigurations.galago.config.boot.kernelParams
+nixosConfigurations.router.config.boot.kernelParams
+nixosConfigurations.galago.config.hardware.cpu.intel.updateMicrocode
+nixosConfigurations.router.config.hardware.cpu.intel.updateMicrocode
+nixosConfigurations.galago.config.hardware.enableRedistributableFirmware
+nixosConfigurations.router.config.hardware.enableRedistributableFirmware
+nixosConfigurations.galago.config.hardware.bluetooth.enable
+nixosConfigurations.router.config.hardware.bluetooth.enable
+nixosConfigurations.galago.config.services.fprintd.enable
+nixosConfigurations.galago.config.hardware.ipu6.enable
+nixosConfigurations.galago.config.boot.loader.grub.efiSupport
+nixosConfigurations.router.config.boot.loader.grub.efiSupport
+nixosConfigurations.galago.config.networking.useDHCP
+nixosConfigurations.router.config.networking.useDHCP
+nixosConfigurations.galago.config.networking.interfaces | i: builtins.mapAttrs (_: v: v.useDHCP) i
+nixosConfigurations.router.config.networking.interfaces | i: builtins.mapAttrs (_: v: v.useDHCP) i
+
+# nix-homebrew and mac-app-util on the Macs
+darwinConfigurations.iris.config.nix-homebrew.prefixes | p: builtins.mapAttrs (_: v: v.enable) p
+darwinConfigurations.lexi.config.nix-homebrew.prefixes | p: builtins.mapAttrs (_: v: v.enable) p
+darwinConfigurations.iris.config.system.activationScripts.postActivation.text | t: builtins.length (builtins.split "sync-trampolines" t) > 1
+darwinConfigurations.iris.config.system.activationScripts.setup-homebrew.text | t: builtins.length (builtins.split "/usr/local" t) > 1
