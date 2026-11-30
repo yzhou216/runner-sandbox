@@ -14,7 +14,7 @@ use std::{
 use iced::futures::{FutureExt, Stream, StreamExt};
 
 use super::{
-    Heard, MESSAGES, Remote, commands, listen,
+    Heard, MESSAGES, Remote, commands, listen, listen_paced,
     notes::{NOTE, Notes},
     pauses, reason,
 };

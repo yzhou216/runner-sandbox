@@ -113,7 +113,6 @@ fn a_run_devamped_in_its_pre_wait_still_takes_the_sound_made_ready() {
         "the run takes it"
     );
 }
-/// Plays `manager` one buffer on and returns where the sound is
 fn advanced(
     manager: &mut AudioManager<MockBackend>,
     sound: &StreamingSoundHandle<FromFileError>,
