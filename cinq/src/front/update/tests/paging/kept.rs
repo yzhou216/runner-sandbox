@@ -60,7 +60,6 @@ fn pages_and_half_pages_pressed_in_a_row_each_move_a_full_step_by_the_measure_ke
     // First row in view after each page, then the last cue at the end
     let (third, seen) = presses(app, "f", 3);
     assert_eq!(seen, [(cue(4), 2), (cue(7), 2), (cue(12), 2)]);
-    // Page up lands on the last row in view
     let (up, _) = typed(third, "b", &[]);
     assert_eq!(up.selected, Some(CueId(9)));
     // Half pages keep their row on the screen
@@ -76,7 +75,6 @@ fn a_move_that_scrolls_or_a_change_in_the_list_drops_the_measure_kept() {
     };
     let kept = || measured_list(show(Some(CueId(1))));
     assert!(moved(kept()));
-    // Without a measure the key waits for one, and moves nothing yet
     let (stepped, _) = kept().handled(Message::Step(1));
     assert!(!moved(stepped));
     let (wheeled, _) = kept().handled(Message::Remeasure);
