@@ -11,6 +11,7 @@ mod cutting;
 mod devamping;
 mod device;
 mod fakes;
+mod faults;
 mod leaving;
 mod opener;
 mod opening;

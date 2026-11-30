@@ -52,6 +52,7 @@ fn saving(app: &App, file: &str) -> Saved {
     Saved {
         show: app.show.id,
         revision: app.workspace.revision(),
+        serial: 0,
         file,
         result: Ok(()),
     }

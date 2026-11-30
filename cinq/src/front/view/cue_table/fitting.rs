@@ -28,7 +28,7 @@ enum Step {
 }
 
 /// Column with its width in pixels, or none for the name, which takes the rest
-type Fitted = (Column, Option<f32>);
+pub(super) type Fitted = (Column, Option<f32>);
 
 /// Returns `columns` with the State column narrowed by `deficit`, but not
 /// below [`STATE_LEAST`] columns of the font, and unchanged where the deficit
@@ -94,17 +94,14 @@ fn shown(app: &App, layout: &Layout) -> Vec<Fitted> {
         .iter()
         .filter(|column| column.shown(&app.workspace, groups, layout.patched()))
         .map(|&column| {
-            (
-                column,
-                column.width(&app.workspace, groups, layout.patched()),
-            )
-        })
-        .map(|(column, width)| match column {
-            Column::State if failed => (
-                column,
-                width.map(|width| width.max(FAILED_ROOM as f32 * char_width())),
-            ),
-            _ => (column, width),
+            let width = column.width(&app.workspace, groups, layout.patched());
+            match column {
+                Column::State if failed => (
+                    column,
+                    width.map(|width| width.max(FAILED_ROOM as f32 * char_width())),
+                ),
+                _ => (column, width),
+            }
         })
         .collect()
 }

@@ -66,6 +66,30 @@ Major changes and improvements in each release of cinq, newest first.
   processor core for good.
 - A picture with transparency takes half the memory while it loads, which
   leaves more room for large pictures fired close together.
+- A cue file that is a pipe, or that sits on a drive that has stopped answering,
+  no longer stops the watch over the media files from seeing changes to the
+  other files, and no longer leaves a blocked thread at each restart of the
+  watch.
+- Two saves of one show that finish in the other order no longer mark the show
+  saved at the older one, or saved after the newer one failed.  Before,
+  Control+s pressed twice on a slow disk could leave the mark wrong, or the
+  older text on disk.
+- When a part of cinq meets an internal error on one item of its work, as the
+  light output does, the sidebar lists a warning that names the part, such as
+  `Light output: internal error`, and the status bar counts it, until that part
+  next finishes an item without an error.  Before, only standard error told.
+- A kept file of unsaved changes that cannot be read, as after damage to the
+  disk, or that is not a show, as one cut short by a crash, is renamed to
+  `.unreadable` after its name (or `.unreadable.2`, `.unreadable.3`, and so
+  on), and the sidebar says where it went.  Before, the next kept change
+  replaced the file, and the changes in it were lost.
+- The cue list of a show of 200 cues or more builds only the rows near the
+  window, with room kept for the rest, so that keys and the clock of a running
+  cue no longer wait on a rebuild of every row.  Before, each of them took
+  about 125 ms at 1,000 cues and 600 ms at 5,000.  The list looks and scrolls as
+  it did.
+- On Darwin, removing the directory of `config.toml` now brings back the
+  defaults.  Before, cinq never saw the removal and kept the keys of the file.
 
 ## v0.1.8
 

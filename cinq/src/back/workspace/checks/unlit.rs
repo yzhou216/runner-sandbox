@@ -45,11 +45,9 @@ impl Workspace {
     /// Returns what keeps the light cue `cue` from setting all that it
     /// names, or none for any other cue
     pub fn unlit(&self, cue: &Cue) -> Option<Unlit> {
-        match cue.kind {
-            Kind::Light if cue.lights.is_empty() => Some(Unlit::Empty),
-            Kind::Light => self.unlit_with(cue, &self.patched_ids()),
-            _ => None,
-        }
+        (cue.kind == Kind::Light)
+            .then(|| self.unlit_with(cue, &self.patched_ids()))
+            .flatten()
     }
 
     /// Returns what [`Workspace::unlit`] returns for `cue`, given the

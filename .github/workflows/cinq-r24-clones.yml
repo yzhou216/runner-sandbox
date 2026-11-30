@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+name: cinq r24 clones
+on: push
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  jscpd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: jscpd
+        run: |
+          mkdir -p out
+          npx --yes jscpd@4 --min-tokens 40 --format rust --max-size 5mb \
+            --reporters json,console --output out cinq/src 2>&1 | tee out/jscpd.log || echo "jscpd exited $?"
+          test -s out/jscpd-report.json || echo "NO JSON"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: duplication
+          path: out

@@ -246,3 +246,9 @@ fn flood_of_junk_gives_the_stream_one_note_and_still_the_command_after_it() {
         .count();
     assert!(notes <= 1, "{notes} notes of fifty datagrams");
 }
+
+#[test]
+fn datagram_that_panics_is_heard_as_nothing_and_the_next_is_heard() {
+    assert!(super::heard(|| panic!("odd datagram")).is_empty());
+    assert_eq!(super::heard(|| vec![Heard::Listening]).len(), 1);
+}

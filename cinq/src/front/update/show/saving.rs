@@ -7,13 +7,14 @@
 use std::{
     convert, io,
     path::{Path, PathBuf},
+    sync::atomic::{AtomicU64, Ordering},
 };
 
 use iced::Task;
 
 use super::{EXTENSION, Saved, Show, chooser, named, with_extension};
 use crate::{
-    atomic::write,
+    atomic::write_ordered,
     front::{App, Message, Problems, update::on_own_thread},
     survive::survived,
     warn,
@@ -32,8 +33,12 @@ pub(super) fn refused(file: &Path, error: &io::Error) -> String {
 /// panic ends in the failure to save that the screen tells and not in
 /// silence
 pub(super) fn survivingly(work: impl FnOnce() -> Result<(), String>) -> Result<(), String> {
-    survived("save thread", work).and_then(convert::identity)
+    survived("saving", work).and_then(convert::identity)
 }
+
+/// Serial of the newest save that began, which orders results that end in
+/// another order than the saves began
+static SAVES: AtomicU64 = AtomicU64::new(0);
 
 impl App {
     pub(in crate::front::update) fn choose_file(&self) -> Task<Message> {
@@ -60,32 +65,37 @@ impl App {
         let show = self.show.id;
         let draft = self.workspace.draft();
         let revision = self.workspace.revision();
+        let serial = SAVES.fetch_add(1, Ordering::Relaxed) + 1;
         // Writing out the text of a large show takes time, which the thread
         // takes rather than the interface
         on_own_thread(move || Saved {
             result: survivingly(|| {
-                write(&file, &draft.show(file.parent()), true)
+                write_ordered(&file, &draft.show(file.parent()), true, serial)
                     .map_err(|error| refused(&file, &error))
             }),
             show,
             file,
             revision,
+            serial,
         })
         .map(Message::Saved)
     }
 
     /// The show then goes by the file it went to, and any change made while
     /// it was being saved stays unsaved.  A save that ends after another show
-    /// has opened leaves that show alone.
+    /// has opened leaves that show alone, and so does one that ends after a
+    /// newer save of the show, whose result already stands.
     pub(in crate::front::update) fn saved(self, saved: Saved) -> Self {
         // Notices leave out the name of the show, which stands at the left of
         // the bar
         match saved.result {
+            _ if saved.serial < self.show.written => self,
             Ok(()) if saved.show != self.show.id => self,
             Ok(()) => {
                 let show = Show {
                     file: Some(saved.file),
                     saved: saved.revision,
+                    written: saved.serial,
                     version: self.show.version + 1,
                     ..self.show
                 };
@@ -97,6 +107,10 @@ impl App {
                 }
             }
             Err(reason) => Self {
+                show: Show {
+                    written: saved.serial,
+                    ..self.show
+                },
                 notices: self
                     .notices
                     .with_told(Some(format!("Cannot save: {reason}"))),

@@ -6,7 +6,7 @@
 //! search that they follow, wrapping, and counts of any size
 
 use super::{
-    search::{opened, opened_backward, opening, searched, show, typed},
+    search::{landed, opened, opened_backward, opening, searched, show, typed},
     typing,
 };
 use crate::{
@@ -97,18 +97,9 @@ fn next_and_previous_match_keys_step_with_the_count() {
     // Matches are cues 1, 2, and 4, which hold an o
     let accepted = || searched(opened(1), "o");
     assert_eq!(accepted().navigation.selected(), Some(CueId(2)));
-    assert_eq!(
-        typing(accepted(), "n").navigation.selected(),
-        Some(CueId(4))
-    );
-    assert_eq!(
-        typing(accepted(), "2 n").navigation.selected(),
-        Some(CueId(1))
-    );
-    assert_eq!(
-        typing(accepted(), "N").navigation.selected(),
-        Some(CueId(1))
-    );
+    assert_eq!(landed(typing(accepted(), "n")), Some(4));
+    assert_eq!(landed(typing(accepted(), "2 n")), Some(1));
+    assert_eq!(landed(typing(accepted(), "N")), Some(1));
     assert!(
         typing(accepted(), "/")
             .typing
@@ -162,10 +153,7 @@ fn lost(app: App, text: &str) -> App {
 #[test]
 fn stepping_with_no_matching_cue_does_nothing_at_any_count() {
     let missing = lost(show(Some(CueId(3))), "zz");
-    assert_eq!(
-        stepped(missing, isize::MAX).navigation.selected(),
-        Some(CueId(3))
-    );
+    assert_eq!(landed(stepped(missing, isize::MAX)), Some(3));
 }
 
 const TOP: Option<&str> = Some("Search continued at the top");

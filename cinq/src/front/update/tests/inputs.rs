@@ -140,6 +140,9 @@ fn a_path_typed_again_after_the_field_was_emptied_names_the_cue_again() {
     assert_eq!(named(&again, id).1, "wind");
 }
 
+// Opening builds a file chooser, which rfd builds only on the main thread on
+// Darwin
+#[cfg(not(target_os = "macos"))]
 #[test]
 fn a_held_enter_opens_one_file_chooser_until_it_closes() {
     let (app, id) = added();

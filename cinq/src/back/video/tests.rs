@@ -11,6 +11,7 @@ mod decoding;
 mod devamp;
 mod layouts;
 pub(in crate::back) mod movie;
+mod panics;
 mod player;
 mod probing;
 mod runs;

@@ -115,12 +115,9 @@ impl Workspace {
             .filter_map(|member| self.active_of(member))
             .flat_map(|run| iter::once(run.run).chain(self.followers(run.run)))
             .collect();
-        self.with_each_active(|active| {
-            if held.contains(&active.run) {
-                Active { paused, ..active }
-            } else {
-                active
-            }
-        })
+        self.with_active_where(
+            |active| held.contains(&active.run),
+            |active| Active { paused, ..active },
+        )
     }
 }

@@ -41,7 +41,7 @@ pub(super) fn passive(message: &Message) -> bool {
             | Message::Held(_)
             | Message::Landed { .. }
             | Message::Measured(_)
-            | Message::Remeasure
+            | Message::Wheeled
             | Message::Hinted(_)
             | Message::Drawn(_)
             | Message::Reached { .. }

@@ -134,14 +134,9 @@ fn no_selection_does_nothing() {
     assert!(pasted(none).is_empty());
 }
 
-/// Returns the show in show mode with cue 4 selected
-fn locked() -> App {
-    show(Some(CueId(4))).handled(Message::ShowMode(true)).0
-}
-
 #[test]
 fn show_mode_lets_copying_over_a_motion_act() {
-    let copied = across(locked(), Copy, Previous, Some(2));
+    let copied = across(locked(show(Some(CueId(4)))), Copy, Previous, Some(2));
     assert_eq!(copied.navigation.selected(), Some(CueId(2)));
     assert_eq!(rows(&copied).len(), 12);
     assert!(copied.workspace.latest_change().is_none());
@@ -150,7 +145,7 @@ fn show_mode_lets_copying_over_a_motion_act() {
 
 #[test]
 fn keys_of_vi_copy_over_a_motion_in_show_mode_but_cut_nothing() {
-    let cut = typing(locked(), "d j");
+    let cut = typing(locked(show(Some(CueId(4)))), "d j");
     assert_eq!(rows(&cut).len(), 12);
     assert_eq!(cut.navigation.selected(), Some(CueId(4)));
     assert!(cut.typing.keys().is_empty());

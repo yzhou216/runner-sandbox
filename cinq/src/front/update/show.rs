@@ -51,6 +51,9 @@ pub struct Show {
     revision: Revision,
     /// Count of the changes to the show or to its file
     version: u64,
+    /// Serial of the newest save whose result has come in, so that the result
+    /// of an older one that ends late changes nothing
+    written: u64,
 }
 
 impl Show {
@@ -116,7 +119,7 @@ impl Read {
             .and_then(Path::parent)
             .map_or_else(|| env::current_dir().unwrap_or_default(), Path::to_owned);
         let text = file.as_deref().map_or(Ok(None), read);
-        let kept = reader.map_or(Ok(None), |reader| reader.read(file.as_deref()));
+        let kept = reader.map_or(Ok(None), |reader| reader.read(file.as_deref(), &directory));
         Self {
             file,
             directory,
@@ -134,6 +137,8 @@ pub struct Saved {
     show: u64,
     /// File that the show went to
     file: PathBuf,
+    /// Order in which the save began, among the saves of the run
+    serial: u64,
     /// Revision of the show that was written, so that a change made while
     /// the file was being written stays unsaved
     revision: Revision,

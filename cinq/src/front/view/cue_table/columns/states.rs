@@ -18,7 +18,7 @@ use crate::{
 };
 
 /// Line of the State column with the style of its color
-type Line = (String, fn(&Theme) -> text::Style);
+pub(in crate::front::view::cue_table) type Line = (String, fn(&Theme) -> text::Style);
 
 /// Returns the lines of the State column for a cue as its `look` describes
 /// the row.  NEXT comes first, so that the mark stays where GO lands whatever

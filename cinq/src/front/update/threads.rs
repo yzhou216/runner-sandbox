@@ -6,6 +6,7 @@
 
 use std::thread;
 
+use crate::survive;
 use iced::{
     Task,
     futures::{
@@ -27,15 +28,20 @@ const BATCH: usize = 4096;
 pub(super) fn on_own_thread<T: Send + 'static>(
     work: impl FnOnce() -> T + Send + 'static,
 ) -> Task<T> {
-    Task::future(async move {
-        let (sender, receiver) = oneshot::channel();
-        thread::spawn(move || {
-            // Receiver has gone only when the program is closing
-            let _ = sender.send(work());
-        });
-        receiver.await.ok()
-    })
-    .and_then(Task::done)
+    Task::future(finished(work)).and_then(Task::done)
+}
+
+/// Returns what `work` returns on a thread of its own, or nothing when it
+/// panics, which standard error hears of, so that the task ends instead of
+/// waiting for a message that never comes, or when the program closes first
+async fn finished<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'static) -> Option<T> {
+    let (sender, receiver) = oneshot::channel();
+    thread::spawn(move || {
+        // Receiver has gone only when the program is closing, and the sender
+        // drops unsent when the work panics
+        let _ = survive::survived("background work", work).map(|done| sender.send(done));
+    });
+    receiver.await.ok()
 }
 
 /// Runs blocking `work` on a thread of its own once iced runs the task, as
@@ -46,12 +52,20 @@ pub(super) fn on_own_thread<T: Send + 'static>(
 pub(super) fn streamed_from_own_thread<T: Send + 'static>(
     work: impl FnOnce(UnboundedSender<T>) + Send + 'static,
 ) -> Task<Vec<T>> {
-    Task::future(async move {
-        let (sender, receiver) = mpsc::unbounded();
-        thread::spawn(move || work(sender));
-        ready_together(receiver)
-    })
-    .then(Task::stream)
+    Task::future(async move { ready_together(sent_by(work)) }).then(Task::stream)
+}
+
+/// Returns the receiver of what `work` sends from a thread of its own.  A
+/// panic ends the stream as a return does, once standard error has heard of
+/// it, since the sender drops with the work.
+fn sent_by<T: Send + 'static>(
+    work: impl FnOnce(UnboundedSender<T>) + Send + 'static,
+) -> UnboundedReceiver<T> {
+    let (sender, receiver) = mpsc::unbounded();
+    thread::spawn(move || {
+        let _ = survive::survived("background work", || work(sender));
+    });
+    receiver
 }
 
 /// Returns the items of `receiver` in batches, where a batch holds every
@@ -68,6 +82,21 @@ mod tests {
     use iced::futures::executor::block_on;
 
     use super::*;
+
+    #[test]
+    fn work_that_panics_ends_its_task_without_a_result_and_the_next_work_runs() {
+        assert_eq!(block_on(finished(|| -> u8 { panic!("odd work") })), None);
+        assert_eq!(block_on(finished(|| 7)), Some(7));
+    }
+
+    #[test]
+    fn streamed_work_that_panics_ends_its_stream_with_what_it_sent() {
+        let sent = sent_by(|sender| {
+            sender.unbounded_send(1).expect("the receiver is held");
+            panic!("odd work");
+        });
+        assert_eq!(block_on(sent.collect::<Vec<_>>()), vec![1]);
+    }
 
     #[test]
     fn items_ready_before_the_first_poll_arrive_in_one_batch() {

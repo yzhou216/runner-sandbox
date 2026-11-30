@@ -6,7 +6,7 @@
 name = "cinq"
 version = "0.1.8"
 edition = "2024"
-rust-version = "1.91" # Path::with_added_extension in the build script
+rust-version = "1.92" # Rust that rfd 0.18 asks for, past the 1.91 of Path::with_added_extension
 description = "Minimal cue-based show controller in the spirit of QLab"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/yzhou216/cinq"
@@ -37,7 +37,9 @@ ctrlc = { version = "3.5", features = [ # Problems screen left on Control+c
   "termination",
 ] }
 dirs = "7.0"
-futures = { version = "0.3", default-features = false, features = ["std"] } # Streams and channels of the back end
+futures = { version = "0.3", default-features = false, features = [
+  "std",
+] } # Streams and channels of the back end
 iced = { version = "0.14", default-features = false, features = [ # Wayland alone, and cinq's own theme
   "advanced",
   "crisp",
@@ -70,11 +72,11 @@ miette = { version = "7.6", default-features = false, features = [
   "fancy-no-backtrace",
 ] }
 mp4-atom = "0.17" # Tracks of the files of video cues, which the tests write too
-notify-debouncer-full = "0.7"
+notify = "9.0"
 open = "5.4"
 pathdiff = "0.2"
 rayon = "1.12"
-rfd = "0.17"
+rfd = "0.18"
 rtrb = "0.4" # Commands to the threads that mix sound, which kira brings
 rust_h264 = "0.6" # Decoder of H.264 that needs no C++ compiler
 sacn = "0.12" # Packets of sACN

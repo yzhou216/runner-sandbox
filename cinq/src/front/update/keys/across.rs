@@ -10,7 +10,6 @@ use iced::Task;
 use crate::front::{App, Message, keymap::Action};
 
 impl App {
-    /// Applies the `operator` that a key completed over `motion`
     pub(super) fn operated(
         self,
         operator: Action,

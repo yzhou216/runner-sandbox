@@ -20,8 +20,7 @@ fn keeper_keeps_unsaved_changes_until_they_are_gone() {
     let changed = renamed(app, "Cue");
     assert_eq!(kept_by(&mut keeper, &changed), None);
     keeper.settled();
-    let text = fs::read_to_string(&kept).ok();
-    assert_eq!(text.as_ref(), Some(&text_of(&changed)));
+    assert_eq!(fs::read_to_string(&kept).ok(), Some(text_of(&changed)));
     assert_eq!(kept_by(&mut keeper, &changed.send(Command::Undo)), None);
     keeper.settled();
     assert!(!kept.exists());
@@ -126,13 +125,13 @@ fn reading_kept_changes_waits_for_the_newest_change_sent_before_the_asking() {
     let (mut keeper, _directory) = keeper();
     let reader = keeper.reader().expect("the keeper has a directory");
     let file = Some(Path::new(STORM));
-    assert_eq!(reader.read(file), Ok(None));
+    assert_eq!(reader.read(file, Path::new("/shows")), Ok(None));
     let release = stalled(&keeper);
     let changed = renamed(storm(), "Cue");
     kept_by(&mut keeper, &changed);
     let later = renamed(changed, "Later");
     kept_by(&mut keeper, &later);
-    let answer = reader.asked(file);
+    let answer = reader.asked(file, Path::new("/shows"));
     drop(release);
     assert_eq!(answer.recv(), Ok(Ok(Some(text_of(&later)))));
 }
@@ -157,8 +156,7 @@ fn keeper_goes_on_keeping_after_a_job_panics() {
         keeper.settled_within(Duration::from_secs(10)),
         "the thread is still there to settle"
     );
-    let text = fs::read_to_string(&kept).ok();
-    assert_eq!(text.as_ref(), Some(&text_of(&changed)));
+    assert_eq!(fs::read_to_string(&kept).ok(), Some(text_of(&changed)));
 }
 
 #[test]
@@ -203,4 +201,21 @@ fn kept_file_goes_by_the_directory_of_the_show_at_the_time_it_is_kept() {
     let held = fs::read_to_string(&kept).expect("the change made since saving is kept");
     assert_eq!(held, text_of(&saved));
     assert!(held.contains("../shows/sound.ogg"), "{held}");
+}
+
+#[test]
+fn keeper_holds_one_draft_while_the_disk_is_held_whatever_the_edits() {
+    let (mut keeper, directory) = keeper();
+    let kept = kept_file(directory.path(), Some(Path::new(STORM)));
+    let release = stalled(&keeper);
+    let last = (1..=200).fold(storm(), |app, number| {
+        let app = renamed(app, &format!("Cue {number}"));
+        assert_eq!(kept_by(&mut keeper, &app), None);
+        assert_eq!(keeper.drafts_waiting(), 1);
+        app
+    });
+    drop(release);
+    keeper.settled();
+    assert_eq!(keeper.drafts_waiting(), 0);
+    assert_eq!(fs::read_to_string(&kept).ok(), Some(text_of(&last)));
 }

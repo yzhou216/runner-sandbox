@@ -236,3 +236,36 @@ fn panic_while_saving_tells_a_failure_to_save() {
         Some("Cannot save storm.cinq.toml: no such cue")
     );
 }
+
+#[test]
+fn older_save_ending_late_leaves_the_newer_result_standing() {
+    let first = renamed(storm(), "One");
+    let older = Saved {
+        serial: 1,
+        ..saving(&first, STORM)
+    };
+    let second = renamed(first, "Two");
+    let newer = Saved {
+        serial: 2,
+        ..saving(&second, STORM)
+    };
+    let app = second.saved(newer.clone()).saved(older.clone());
+    assert!(
+        !app.show.unsaved(),
+        "the older revision does not mark it back"
+    );
+
+    let failed = Saved {
+        result: Err("disk full".to_owned()),
+        ..newer
+    };
+    let app = renamed(storm(), "Two").saved(failed).saved(older);
+    assert!(
+        app.show.unsaved(),
+        "the older success does not mark it clean"
+    );
+    assert_eq!(
+        app.problems.file.as_deref(),
+        Some("Cannot save storm.cinq.toml: disk full")
+    );
+}

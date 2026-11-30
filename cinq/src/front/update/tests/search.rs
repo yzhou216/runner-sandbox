@@ -54,61 +54,39 @@ fn warned(app: &App) -> bool {
     app.typing.search().is_some_and(|search| search.warned)
 }
 
+/// Returns the number of the cue that is selected in the state
+pub(super) fn landed(app: App) -> Option<u32> {
+    app.navigation.selected().map(|cue| cue.0)
+}
+
 pub(super) fn searched(app: App, text: &str) -> App {
     typed(app, text).handled(Message::SearchAccepted).0
 }
 
 #[test]
 fn search_selects_the_first_cue_below_the_selection_that_holds_the_text() {
-    assert_eq!(
-        typed(opened(2), "storm").navigation.selected(),
-        Some(CueId(4))
-    );
+    assert_eq!(landed(typed(opened(2), "storm")), Some(4));
     // Number counts, and wrapping goes back to the top
-    assert_eq!(typed(opened(1), "a5").navigation.selected(), Some(CueId(5)));
-    assert_eq!(
-        typed(opened(5), "storm").navigation.selected(),
-        Some(CueId(1))
-    );
-    assert_eq!(typed(opened(5), "ra").navigation.selected(), Some(CueId(2)));
+    assert_eq!(landed(typed(opened(1), "a5")), Some(5));
+    assert_eq!(landed(typed(opened(5), "storm")), Some(1));
+    assert_eq!(landed(typed(opened(5), "ra")), Some(2));
 }
 
 #[test]
 fn search_goes_on_past_the_selection_and_ends_on_it_last_as_in_vim() {
     // Cue 4 holds the text, and the search wraps around to the other cue
-    assert_eq!(
-        typed(opened(4), "STORM").navigation.selected(),
-        Some(CueId(1))
-    );
-    assert_eq!(
-        typed(opened(1), "storm").navigation.selected(),
-        Some(CueId(4))
-    );
+    assert_eq!(landed(typed(opened(4), "STORM")), Some(1));
+    assert_eq!(landed(typed(opened(1), "storm")), Some(4));
     // Selection alone holds it, so the search comes back to it
-    assert_eq!(
-        typed(opened(5), "wind").navigation.selected(),
-        Some(CueId(5))
-    );
+    assert_eq!(landed(typed(opened(5), "wind")), Some(5));
 }
 
 #[test]
 fn search_up_the_list_selects_the_first_cue_above_the_selection_that_holds_the_text() {
-    assert_eq!(
-        typed(opened_backward(4), "storm").navigation.selected(),
-        Some(CueId(1))
-    );
-    assert_eq!(
-        typed(opened_backward(1), "storm").navigation.selected(),
-        Some(CueId(4))
-    );
-    assert_eq!(
-        typed(opened_backward(3), "o").navigation.selected(),
-        Some(CueId(2))
-    );
-    assert_eq!(
-        typed(opened_backward(5), "wind").navigation.selected(),
-        Some(CueId(5))
-    );
+    assert_eq!(landed(typed(opened_backward(4), "storm")), Some(1));
+    assert_eq!(landed(typed(opened_backward(1), "storm")), Some(4));
+    assert_eq!(landed(typed(opened_backward(3), "o")), Some(2));
+    assert_eq!(landed(typed(opened_backward(5), "wind")), Some(5));
     assert!(
         opened_backward(2)
             .typing

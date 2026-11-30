@@ -126,6 +126,12 @@ fn network(app: &App) -> impl Iterator<Item = Line> + '_ {
                 .iter()
                 .map(|problem| Line::Plain(problem.to_owned(), text::danger)),
         )
+        .chain(app.problems.crashed.iter().map(|worker| {
+            Line::Plain(
+                format!("{}: internal error", capitalized(worker)),
+                text::danger,
+            )
+        }))
 }
 
 fn stage(app: &App) -> impl Iterator<Item = Line> + '_ {
@@ -200,4 +206,13 @@ pub(super) fn limited<T>(warnings: impl IntoIterator<Item = T>) -> (Vec<T>, usiz
         head.into_iter().take(shown).collect(),
         total.saturating_sub(shown),
     )
+}
+
+/// Returns `name` with its first letter in upper case
+fn capitalized(name: &str) -> String {
+    let mut letters = name.chars();
+    letters
+        .next()
+        .map(|first| first.to_uppercase().chain(letters).collect())
+        .unwrap_or_default()
 }

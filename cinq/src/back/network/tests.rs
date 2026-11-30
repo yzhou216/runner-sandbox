@@ -19,7 +19,12 @@ use std::{
     time::{Duration, Instant},
 };
 
-use super::{Network, Patience, address::unfound, connection, deliver, ipv4_address, udp_socket};
+use super::{
+    Network, Patience,
+    address::{ipv4_address, udp_socket, unfound},
+    connection,
+    worker::deliver,
+};
 use crate::{
     back::osc::{Destination, Outgoing, framed},
     waiting,

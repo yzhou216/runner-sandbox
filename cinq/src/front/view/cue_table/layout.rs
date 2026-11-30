@@ -5,7 +5,7 @@
 //! How the cues of a list lie in groups and which rows show, worked out once
 //! for a view
 
-use std::collections::HashSet;
+use std::{collections::HashSet, ops::Range};
 
 use super::INDENT;
 use crate::back::{Cue, CueId, CueList, Groups, InstrumentId, Kind, Workspace};
@@ -47,15 +47,22 @@ impl<'a> Layout<'a> {
         }
     }
 
-    /// Returns the instruments of the patch that the light cues of the view
-    /// are checked against.
     pub(super) fn patched(&self) -> &HashSet<InstrumentId> {
         &self.patched
     }
 
     pub(super) fn rows(&self) -> Vec<&'a Cue> {
+        self.rows_in(0..self.count())
+    }
+
+    pub(super) fn count(&self) -> usize {
+        self.shown.len()
+    }
+
+    /// Returns the rows shown in `range`, which lies within the rows shown
+    pub(super) fn rows_in(&self, range: Range<usize>) -> Vec<&'a Cue> {
         let cues = &self.groups.list().cues;
-        self.shown.iter().map(|&row| &cues[row]).collect()
+        self.shown[range].iter().map(|&row| &cues[row]).collect()
     }
 
     /// Returns the position among the rows shown of the row that stands for

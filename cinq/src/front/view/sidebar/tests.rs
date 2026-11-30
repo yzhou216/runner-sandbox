@@ -183,3 +183,36 @@ fn a_fade_of_a_target_that_is_not_playing_says_so() {
         "target not playing"
     );
 }
+
+#[test]
+fn a_worker_that_survived_a_panic_is_listed_and_counted_until_it_recovers() {
+    let told = |app: &App| {
+        lines(app)
+            .map(|line| match line {
+                Line::Plain(told, _) | Line::Press(told, _) => told,
+            })
+            .collect::<Vec<_>>()
+    };
+    let calm = App::default();
+    let crashed = App {
+        problems: Problems {
+            crashed: vec!["light output".to_owned()],
+            ..Problems::default()
+        },
+        ..App::default()
+    };
+    assert_eq!(told(&calm), Vec::<String>::new());
+    assert_eq!(told(&crashed), ["Light output: internal error"]);
+    assert_eq!(
+        crate::front::warnings::warnings(&crashed),
+        crate::front::warnings::warnings(&calm) + 1
+    );
+    let recovered = App {
+        problems: Problems {
+            crashed: Vec::new(),
+            ..crashed.problems
+        },
+        ..crashed
+    };
+    assert_eq!(told(&recovered), Vec::<String>::new());
+}

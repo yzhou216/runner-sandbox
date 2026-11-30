@@ -14,6 +14,7 @@ use super::{Keeper, device, dispatch::passive, focus::held, hints::Above, show};
 use crate::{
     back::{Audio, LightReports, Lights, Network, Video},
     front::{App, Cinq, MAIN_SIZE, Message, Problems, config, view, window_settings},
+    survive,
 };
 
 impl Cinq {
@@ -113,6 +114,7 @@ impl Cinq {
             problems: Problems {
                 audio: self.audio.problems(),
                 light: self.lights.problem().map(str::to_owned),
+                crashed: survive::failed(),
                 network: self.network.problems(&workspace.destinations()),
                 network_failed: self.network.failed(&workspace.destinations()),
                 ..app.problems
