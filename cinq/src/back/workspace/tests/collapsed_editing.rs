@@ -11,7 +11,6 @@ mod moving;
 use super::*;
 use crate::back::Change;
 
-/// Returns a collapsed group of two levels, with a cue above and below it
 fn closed() -> Workspace {
     nested().apply(collapse(&[2], true))
 }

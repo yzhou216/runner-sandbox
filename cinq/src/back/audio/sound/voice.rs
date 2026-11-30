@@ -174,24 +174,23 @@ impl Voice {
         active: &Active,
         clip: Clip,
     ) -> Result<Self, (String, Self)> {
-        match each(&mut targets, |target| {
+        let started = match each(&mut targets, |target| {
             opened(target, file, active, clip, active.played())
         }) {
-            Ok(started) => {
-                let paused = self.paused;
-                let joining = started.into_iter().map(|mut play| {
-                    if paused {
-                        play.sound.pause(Tween::default());
-                    }
-                    play
-                });
-                Ok(Self {
-                    plays: self.plays.into_iter().chain(joining).collect(),
-                    ..self
-                })
+            Ok(started) => started,
+            Err(reason) => return Err((reason, self)),
+        };
+        let paused = self.paused;
+        let joining = started.into_iter().map(|mut play| {
+            if paused {
+                play.sound.pause(Tween::default());
             }
-            Err(reason) => Err((reason, self)),
-        }
+            play
+        });
+        Ok(Self {
+            plays: self.plays.into_iter().chain(joining).collect(),
+            ..self
+        })
     }
 
     /// Stops the sounds, which their mixers fade out as quickly as kira's

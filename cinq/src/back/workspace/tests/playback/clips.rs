@@ -5,7 +5,6 @@
 //! Tests of the clips that audio cues play, loops, and progress
 
 use super::*;
-use crate::back::Active;
 
 #[test]
 fn audio_cue_plays_from_its_start_to_its_end() {
@@ -64,7 +63,7 @@ fn audio_cue_that_loops_leaves_the_cue_it_would_follow_to_go() {
 #[test]
 fn progress_waits_out_the_pre_wait_and_then_counts_the_clip_played() {
     let waiting = workspace(vec![pre_waiting(4.0, audio(1))]).apply(GO);
-    let progress = |workspace: &Workspace| workspace.active_of(CueId(1)).map(Active::progress);
+    let progress = |workspace: &Workspace| workspace.active_of(CueId(1)).map(|a| a.progress());
     assert_eq!(progress(&waiting), Some(0.0));
     let in_wait = waiting.clone().apply(Command::Tick(2.0));
     assert_eq!(progress(&in_wait), Some(0.0));
