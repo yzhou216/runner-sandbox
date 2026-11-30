@@ -1,0 +1,22 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+Changes to github.com/yzhou216/flake under test, as a diff against
+3141a24, under the terms of that repository:
+
+  7cbe5db flake: follow the master branch of disko
+
+diff --git a/flake.nix b/flake.nix
+index 040928b..e92ddff 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -21,9 +21,7 @@
+ 
+     nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
+     disko = {
+-      # TODO: revert to master once
+-      # https://github.com/nix-community/disko/pull/1277 is merged
+-      url = "github:nix-community/disko/6747342da148f6cb28c8405a70fe00455a0ba027";
++      url = "github:nix-community/disko";
+       inputs.nixpkgs.follows = "nixpkgs";
+     };
+ 
