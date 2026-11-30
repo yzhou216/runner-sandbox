@@ -5,7 +5,7 @@
 //! Tests of the rows that the cue list shows
 
 use super::Layout;
-use crate::back::{Cue, CueId, CueList, Kind, memo};
+use crate::back::{Cue, CueId, CueList, Kind, Workspace, memo};
 
 /// Returns a list of the memo 1, the collapsed group 2 that holds the memos 3
 /// and 4 and the group 5, which holds the memo 6, and the memo 7, with standby
@@ -41,13 +41,16 @@ fn ids(cues: Vec<&Cue>) -> Vec<u32> {
 #[test]
 fn the_table_draws_the_rows_that_the_list_shows_and_leaves_out_the_cues_a_collapsed_group_holds() {
     let list = list(1);
-    assert_eq!(ids(Layout::of(&list).rows()), [1, 2, 7]);
+    assert_eq!(
+        ids(Layout::of(&Workspace::default(), &list).rows()),
+        [1, 2, 7]
+    );
 }
 
 #[test]
 fn a_hidden_cue_stands_on_the_row_of_the_collapsed_group_that_holds_it() {
     let list = list(1);
-    let layout = Layout::of(&list);
+    let layout = Layout::of(&Workspace::default(), &list);
     let rows: Vec<_> = [1, 2, 3, 6, 7]
         .map(|id| layout.row_of(CueId(id)))
         .into_iter()
@@ -60,7 +63,7 @@ fn a_hidden_cue_stands_on_the_row_of_the_collapsed_group_that_holds_it() {
 fn the_row_of_standby_reads_next_and_so_does_that_of_the_collapsed_group_that_holds_it() {
     let next = |standby| {
         let list = list(standby);
-        let layout = Layout::of(&list);
+        let layout = Layout::of(&Workspace::default(), &list);
         list.cues
             .iter()
             .map(|cue| layout.is_next(cue))
@@ -74,7 +77,10 @@ fn the_row_of_standby_reads_next_and_so_does_that_of_the_collapsed_group_that_ho
 #[test]
 fn only_a_list_that_holds_a_group_leaves_a_gutter_for_the_mark() {
     let grouped = list(1);
-    assert_eq!(Layout::of(&grouped).gutter(), super::INDENT);
+    assert_eq!(
+        Layout::of(&Workspace::default(), &grouped).gutter(),
+        super::INDENT
+    );
     let plain = CueList::new("Main", vec![memo(1)]);
-    assert_eq!(Layout::of(&plain).gutter(), 0);
+    assert_eq!(Layout::of(&Workspace::default(), &plain).gutter(), 0);
 }

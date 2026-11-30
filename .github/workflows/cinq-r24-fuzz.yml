@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Mutation fuzzing of cinq's readers of untrusted input.  The harness is in
+# the snapshot under cinq/src/fuzz.rs, with one ignored test per reader, and
+# each job runs one reader in one profile for a fixed time.
+name: cinq r24 fuzz
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        reader:
+          - { test: fuzz_show, limit: 5000, heap: 1024 }
+          - { test: fuzz_config, limit: 5000, heap: 1024 }
+          - { test: fuzz_osc, limit: 5000, heap: 1024 }
+          - { test: fuzz_channels, limit: 5000, heap: 1024 }
+          - { test: fuzz_track, limit: 5000, heap: 1024 }
+          - { test: fuzz_still, limit: 30000, heap: 3072 }
+        profile: [debug, release]
+    env:
+      FUZZ_SECONDS: "1200"
+      FONTCONFIG_FILE: /dev/null
+      FUZZ_OUT: ${{ github.workspace }}/fuzz-out
+      FUZZ_LIMIT_MS: ${{ matrix.reader.limit }}
+      FUZZ_HEAP_MB: ${{ matrix.reader.heap }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r23-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r23-ubuntu-latest-
+      - name: build
+        run: |
+          flag=$([ "${{ matrix.profile }}" = release ] && echo --release || true)
+          nix develop -c cargo test $flag --no-run
+      - name: fuzz
+        run: |
+          flag=$([ "${{ matrix.profile }}" = release ] && echo --release || true)
+          mkdir -p "$FUZZ_OUT"
+          nix develop -c cargo test $flag ${{ matrix.reader.test }} -- --ignored --nocapture --test-threads=1 2>&1 | tee "$FUZZ_OUT/log.txt"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-${{ matrix.reader.test }}-${{ matrix.profile }}
+          path: fuzz-out
+          if-no-files-found: ignore

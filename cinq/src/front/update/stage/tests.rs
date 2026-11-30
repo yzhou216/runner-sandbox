@@ -36,17 +36,14 @@ fn show(kind: Kind) -> App {
     }
 }
 
-/// Returns the state with a show of video cues and its stage window open
 fn opened() -> App {
     show(Kind::Video).staged().0
 }
 
-/// Returns the stage window of `app`
 fn stage_of(app: &App) -> window::Id {
     app.stage.window().expect("the stage window opens")
 }
 
-/// Returns the state after the operator closes the stage window
 fn closing(app: App) -> App {
     let stage = stage_of(&app);
     app.closed(stage).0
@@ -157,9 +154,10 @@ fn stage_draws_with_and_without_pictures() {
 
 #[test]
 fn stage_window_changing_size_leaves_the_cue_list_as_it_is() {
+    let open = opened();
     let open = App {
-        selected: Some(CueId(1)),
-        ..opened()
+        navigation: open.navigation.with_selected(Some(CueId(1))),
+        ..open
     };
     let stage = stage_of(&open);
     let main = open.main.expect("the main window opens");
