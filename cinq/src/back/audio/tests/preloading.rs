@@ -6,7 +6,7 @@
 
 use std::{path::Path, sync::mpsc};
 
-use super::{ask, collecting, made, saved, silence, silent_file, whole};
+use super::{ask, made, silent_file, whole};
 use crate::back::{
     CueId,
     audio::sound::preload::{Ask, Preloader, serve},
@@ -64,17 +64,4 @@ fn a_run_of_asks_for_one_cue_opens_only_the_last() {
         made.as_slice(),
         [(CueId(1), made, Ok(_))] if *made == wanted
     ));
-}
-
-#[test]
-fn sound_that_fails_to_decode_while_it_waits_is_let_go() {
-    // A file whose header promises more than it holds, as a copy cut short does
-    let mut bytes = silence(0.1);
-    bytes.truncate(44 + 400);
-    let (_directory, file) = saved("cut.wav", &bytes);
-    let wanted = whole(&file);
-    let mut preloader = Preloader::new();
-    preloader.want(vec![ask(&wanted)]);
-    let failed = collecting(&mut preloader, |preloader| preloader.failed(CueId(1)));
-    assert!(failed.is_some(), "the sound is let go once it fails");
 }

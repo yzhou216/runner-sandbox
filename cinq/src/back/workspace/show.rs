@@ -25,14 +25,13 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
-use super::{Workspace, files};
+use super::Workspace;
 use crate::back::{Cue, CueList, Instrument, Output};
 use cue::CueFile;
 use outputs::OutputFile;
 use syntax::read_problem;
 
 #[derive(Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 struct ShowFile {
     #[serde(default, rename = "output", skip_serializing_if = "Vec::is_empty")]
     outputs: Vec<OutputFile>,
@@ -43,7 +42,6 @@ struct ShowFile {
 }
 
 #[derive(Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 struct ListFile {
     name: String,
     #[serde(default, rename = "cue", skip_serializing_if = "Vec::is_empty")]
@@ -84,22 +82,19 @@ impl Workspace {
             lists: self
                 .lists
                 .iter()
-                .map(|list| self.written_list(list, directory))
+                .map(|list| ListFile {
+                    name: list.name.clone(),
+                    cues: list
+                        .cues
+                        .iter()
+                        .map(|cue| {
+                            CueFile::of(cue, self.written_file(cue, directory), &self.outputs)
+                        })
+                        .collect(),
+                })
                 .collect(),
         };
         toml::to_string(&show).expect("TOML holds every setting of a show")
-    }
-
-    /// Returns `list` as a show file in `directory` holds it
-    fn written_list(&self, list: &CueList, directory: Option<&Path>) -> ListFile {
-        ListFile {
-            name: list.name.clone(),
-            cues: list
-                .cues
-                .iter()
-                .map(|cue| CueFile::of(cue, self.written_file(cue, directory), &self.outputs))
-                .collect(),
-        }
     }
 
     /// Returns the file that `cue` plays as a show file in `directory`
@@ -114,11 +109,11 @@ impl Workspace {
             return name.to_owned();
         }
         let absolute = self.directory.join(name);
-        files::written(
-            &directory
-                .and_then(|directory| pathdiff::diff_paths(&absolute, directory))
-                .unwrap_or(absolute),
-        )
+        directory
+            .and_then(|directory| pathdiff::diff_paths(&absolute, directory))
+            .unwrap_or(absolute)
+            .to_string_lossy()
+            .into_owned()
     }
 }
 

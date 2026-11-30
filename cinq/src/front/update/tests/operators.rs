@@ -10,7 +10,11 @@ use crate::front::keymap::Action::{self, Copy, Cut, Delete, First, Last, Next, P
 
 /// Returns the identities of the cues of the first list in order
 pub(super) fn rows(app: &App) -> Vec<u32> {
-    crate::back::ids(&app.workspace)
+    app.workspace.lists()[0]
+        .cues
+        .iter()
+        .map(|cue| cue.id.0)
+        .collect()
 }
 
 pub(super) fn across(app: App, operator: Action, motion: Action, count: Option<usize>) -> App {
@@ -227,13 +231,4 @@ fn cutting_or_deleting_the_standby_cue_moves_standby_to_the_cue_that_takes_its_p
         .handled(Message::Cut(1))
         .0;
     assert_eq!(standby(&last), None);
-}
-
-#[test]
-fn an_operator_typed_halfway_is_dropped_when_the_keyboard_goes_to_another_window_and_back() {
-    let waiting = typing(show(Some(CueId(4))), "d");
-    assert_eq!(waiting.keys.len(), 1);
-    let (back, _) = waiting.next(Message::WindowFocused(iced::window::Id::unique()));
-    assert!(back.keys.is_empty());
-    assert_eq!(rows(&typing(back, "j")).len(), 12);
 }

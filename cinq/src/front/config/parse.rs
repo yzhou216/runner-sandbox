@@ -19,7 +19,7 @@ use toml::{
 
 use super::{Problem, Sound};
 use crate::front::keymap::{Action, Keymap, binding, vi};
-use line::{audit, build};
+use line::build;
 use settings::{audio_device, osc_listen, ready_ahead};
 
 const SETTINGS: [&str; 6] = [
@@ -45,11 +45,15 @@ pub(in crate::front) fn parse(text: &str) -> (Keymap, Sound, Option<SocketAddr>,
     let (name, named_at, unnamed) = keymap_name(&table);
     let (chosen, built) =
         build(name, named_at, keymaps).unwrap_or_else(|problem| (Keymap::default(), vec![problem]));
-    let (keymap, unbound) = bind_keys(chosen, &table);
+    let keys_table = table.get("keys").and_then(|keys| keys.get_ref().as_table());
+    let (keymap, unbound) = match table.get("keys").map(spanned) {
+        Some((DeValue::Table(keys), _)) => bind(chosen, keys, ""),
+        Some((_, span)) => (chosen, vec![Problem::at(span, "keys should be a table")]),
+        None => (chosen, Vec::new()),
+    };
     let (device, unrouted) = audio_device(&table);
     let (ready_ahead, unready) = ready_ahead(&table);
     let (osc_listen, unlistened) = osc_listen(&table);
-    let keys_table = table.get("keys").and_then(|keys| keys.get_ref().as_table());
     let clashing = clashes(&keymap, keys_table);
     let problems = unknown
         .into_iter()
@@ -57,14 +61,11 @@ pub(in crate::front) fn parse(text: &str) -> (Keymap, Sound, Option<SocketAddr>,
         .chain(shadowed)
         .chain(unnamed)
         .chain(built)
-        .chain(audit(keymaps))
         .chain(unbound)
         .chain(unrouted)
         .chain(unready)
         .chain(unlistened)
-        .chain(clashing)
-        // The audit repeats the problems that the keymap in use found
-        .unique_by(|problem| (problem.span.clone(), problem.message.clone()));
+        .chain(clashing);
     (
         keymap,
         Sound {
@@ -106,16 +107,6 @@ fn shadowed_keymaps(keymaps: &DeTable) -> Vec<Problem> {
         .collect()
 }
 
-/// Binds the entries of `[keys]` over `keymap`, with the problem of a `keys`
-/// that is not a table
-fn bind_keys(keymap: Keymap, table: &DeTable) -> (Keymap, Vec<Problem>) {
-    match table.get("keys").map(spanned) {
-        Some((DeValue::Table(keys), _)) => bind(keymap, keys, ""),
-        Some((_, span)) => (keymap, vec![Problem::at(span, "keys should be a table")]),
-        None => (keymap, Vec::new()),
-    }
-}
-
 /// Name of the keymap to build and where the file names it, with the
 /// problem of a name that is not one
 fn keymap_name<'a>(table: &'a DeTable<'a>) -> (&'a str, Option<Range<usize>>, Option<Problem>) {
@@ -138,11 +129,8 @@ fn clashes(keymap: &Keymap, keys_table: Option<&DeTable>) -> Vec<Problem> {
         .map(|(action, said)| {
             let entry = keys_table
                 .and_then(|keys| keys.keys().find(|name| name.get_ref() == action.name()));
-            Problem::at(entry.map(Spanned::span), said)
+            Problem::at(entry.map(|name| name.span()), said)
         })
-        // Actions of different places may hold one sequence, which a key
-        // that acts at once cuts short for each of them
-        .unique_by(|problem| (problem.span.clone(), problem.message.clone()))
         .collect()
 }
 
@@ -177,22 +165,18 @@ fn bind<'a>(
         })
 }
 
-/// Returns what to say of a setting added below a table, which lands in it,
-/// where only the cause helps
-fn below_a_table(name: &str) -> Option<String> {
-    SETTINGS
-        .contains(&name)
-        .then(|| format!("`{name}` is a setting, which belongs above the first table"))
-}
-
 fn entry(
     keymap: Keymap,
     name: &Spanned<DeString>,
     value: &Spanned<DeValue>,
 ) -> (Keymap, Vec<Problem>) {
     let Ok(action) = name.get_ref().parse::<Action>() else {
-        let unknown =
-            below_a_table(name.get_ref()).unwrap_or_else(|| format!("no action is named `{name}`"));
+        // A setting added below a table lands in it, where only the cause helps
+        let unknown = if SETTINGS.contains(&name.get_ref().as_ref()) {
+            format!("`{name}` is a setting, which belongs above the first table")
+        } else {
+            format!("no action is named `{name}`")
+        };
         return (keymap, vec![Problem::at(name.span(), unknown)]);
     };
     let values = match value.get_ref() {
