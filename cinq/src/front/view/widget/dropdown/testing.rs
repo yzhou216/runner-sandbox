@@ -46,7 +46,6 @@ pub(super) struct Sent {
 }
 
 impl Sent {
-    /// Returns whether the menu opened or closed, in order
     pub(super) fn opens(&self) -> Vec<bool> {
         self.messages
             .iter()
@@ -70,8 +69,6 @@ impl Sent {
     }
 }
 
-/// Lets `act` hand events to a widget through a shell, and returns what it
-/// did with them
 pub(super) fn sent(act: impl FnOnce(&mut Shell<'_, Message>)) -> Sent {
     let mut messages = Vec::new();
     let mut shell = Shell::new(&mut messages);

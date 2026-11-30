@@ -27,7 +27,6 @@ fn broken(config: &Config) -> bool {
     !config.problems.is_empty()
 }
 
-/// Returns whether the sidebar lists a problem that says `what`
 fn listing(what: &'static str) -> impl Fn(&Config) -> bool {
     move |config| config.warnings().any(|warning| warning.contains(what))
 }

@@ -4,6 +4,8 @@
 
 //! Tests of scrolling the sidebar back to its current list
 
+use iced::advanced::widget::{Id, Operation};
+
 use super::{
     super::scrolled::{at, scrolled_to, visit},
     *,
@@ -14,7 +16,7 @@ use super::{
 /// and returns where it scrolls to, if it does
 fn scrolling(entry_y: f32, scrolled: f32) -> Option<f32> {
     let id = Id::new(layout::SIDEBAR_SCROLL);
-    let mut operation = Current::default();
+    let mut operation = current();
     visit(&mut operation, &id, scrolled);
     operation.container(Some(&Id::new(layout::CURRENT_LIST)), at(entry_y, 20.0));
     scrolled_to(operation.finish(), &id, scrolled)

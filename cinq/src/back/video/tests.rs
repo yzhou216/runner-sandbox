@@ -34,8 +34,6 @@ use crate::{
 use boxes::reworked;
 use movie::{RATE, picture_number};
 
-/// Returns a workspace of one cue of `kind` that plays the file at `path`
-/// and has loaded it
 fn showing(path: &Path, kind: Kind) -> Workspace {
     let file = path.file_name().and_then(|name| name.to_str());
     let cue = Cue::new(CueId(1), "1", kind, "Cue").file(file.expect("the file has a name"));

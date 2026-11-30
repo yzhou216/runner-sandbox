@@ -73,7 +73,6 @@ fn a_cut_is_told_as_a_cut_by_the_change_it_records_and_a_delete_as_a_delete() {
     assert_eq!(told(&done(Message::Delete(2))), "deleted 2 cues");
     let operated = done(Message::Across(Action::Cut, Action::Next, None));
     assert_eq!(told(&operated), "cut 2 cues");
-    // Undoing tells the same words
     let undone = done(Message::Cut(1)).handled(Message::Undo(1)).0;
     assert_eq!(told(&undone), "cut cue 4");
 }

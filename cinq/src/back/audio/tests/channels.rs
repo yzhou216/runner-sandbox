@@ -9,8 +9,6 @@
 use super::saved;
 use crate::back::audio::{channels, probe};
 
-/// Returns the start of a FLAC file whose stream information names
-/// `channels`
 fn flac(channels: u8) -> Vec<u8> {
     // Block of type 0, the last, of 34 bytes, and in it 10 bytes of sizes,
     // then the rate of 20 bits, and the channels less one in the next three
@@ -18,8 +16,6 @@ fn flac(channels: u8) -> Vec<u8> {
     [b"fLaC".as_slice(), &[0x80, 0, 0, 34], &info].concat()
 }
 
-/// Returns the start of an Ogg Vorbis file whose identification header names
-/// `channels`
 fn vorbis(channels: u8) -> Vec<u8> {
     let packet = [b"\x01vorbis".as_slice(), &[0; 4], &[channels], &[0; 18]].concat();
     // Capture pattern, 22 bytes of page header, and one segment of the packet

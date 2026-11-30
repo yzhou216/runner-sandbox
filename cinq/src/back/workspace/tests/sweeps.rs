@@ -7,7 +7,6 @@
 
 use super::*;
 
-/// Returns a show of an audio cue and a fade cue that fades it out
 fn sample() -> Workspace {
     workspace(vec![
         Cue::new(CueId(1), "1", Kind::Audio, "Storm")

@@ -51,8 +51,6 @@ fn quiet_window(control: Duration) -> Duration {
     (control * 10).max(EVERY * 20)
 }
 
-/// Returns whether the watch of the files that have been read stays silent
-/// for `window`
 fn stays_quiet(workspace: &Workspace, window: Duration) -> bool {
     let mut woken = watch(watched(workspace), EVERY).boxed();
     waiting::quiet_for(window, || woken.next().now_or_never().flatten().is_some())

@@ -8,7 +8,6 @@
 use super::*;
 use crate::back::Change;
 
-/// Returns the cues reached when GO fires cues 1 and 2 at once, with delays
 fn reached_from_first_two(workspace: &Workspace) -> Vec<(u32, f32)> {
     let fired = [1, 2].map(|id| (workspace.cue(CueId(id)).unwrap(), 0.0));
     workspace
@@ -157,7 +156,6 @@ fn cues_ahead_take_in_what_start_cues_fire_with_their_delays() {
         vec![waiting, audio(2)],
         vec![continuing_after(3, 2.0), audio(4)],
     ]);
-    // Next GO of the second list fires cue 3 as well
     assert_eq!(
         ahead(&workspace),
         [(1, 0.0), (3, 1.0), (4, 3.0), (3, 0.0), (4, 2.0)]

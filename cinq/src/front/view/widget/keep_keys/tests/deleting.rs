@@ -25,7 +25,6 @@ fn rig_of(keymap: &Keymap) -> Rig<'_> {
     rig
 }
 
-/// Returns the texts that the field reports for the control key `text`
 fn texts(keymap: &Keymap, text: &str) -> Vec<String> {
     rig_of(keymap)
         .send(&control(text))
@@ -68,7 +67,6 @@ fn escape_is_panic_in_iceds_text_field_which_gives_up_the_keyboard_and_enter_the
     let keymap = Keymap::default();
     let mut rig = rig_of(&keymap);
     let enter = press(named(Named::Enter), Modifiers::empty());
-    // Enter of a field that does not submit leaves it for the cue list
     assert_eq!(outcome(&rig.send(&enter)), (true, vec![Sent::Cues]));
     let escape = press(named(Named::Escape), Modifiers::empty());
     assert_eq!(

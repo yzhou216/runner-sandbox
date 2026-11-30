@@ -33,7 +33,6 @@ fn rename(id: u32, name: &str) -> Command {
     Command::EditOutput(OutputId(id), OutputEdit::Name(name.to_owned()))
 }
 
-/// Returns the notice of the change that `edit` makes to cue 1 of `rain`
 fn edited(edit: Edit) -> Option<String> {
     notice(&App {
         workspace: rain().apply(Command::Edit(CueId(1), edit)),

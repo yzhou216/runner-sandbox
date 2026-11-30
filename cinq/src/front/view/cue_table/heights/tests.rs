@@ -48,7 +48,6 @@ impl Dice {
             .collect()
     }
 
-    /// Returns up to `words` words, each of up to `longest` characters
     fn text(&mut self, words: usize, longest: usize) -> String {
         (0..=self.below(words))
             .map(|_| self.word(longest))

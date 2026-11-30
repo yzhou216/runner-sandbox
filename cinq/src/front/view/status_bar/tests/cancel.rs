@@ -41,7 +41,6 @@ fn the_bar_hints_the_key_of_cancel_while_keys_wait() {
         cancel_hint(&waiting(Keymap::default())).as_deref(),
         Some("Control+c: cancel")
     );
-    // A keymap that binds no key to it has no hint
     assert_eq!(cancel_hint(&waiting(desk(""))), None);
 }
 

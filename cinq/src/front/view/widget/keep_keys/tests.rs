@@ -81,7 +81,6 @@ fn submits(event: &Event) -> bool {
         )
 }
 
-/// Field that captures every event
 fn takes_all(_: &Event) -> bool {
     true
 }

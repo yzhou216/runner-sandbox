@@ -76,7 +76,6 @@ impl Operation for Peek {
 }
 
 impl Peek {
-    /// Returns the texts of the cells in view, from the top left
     fn seen(&self) -> Vec<String> {
         let view = self.view.expect("the list scrolls");
         let mut seen: Vec<_> = self
@@ -89,7 +88,6 @@ impl Peek {
     }
 }
 
-/// Returns the app of `count` cues, with the cue `selected` selected
 fn app(count: u32, selected: u32) -> App {
     App {
         workspace: fresh(cues(count, true)),

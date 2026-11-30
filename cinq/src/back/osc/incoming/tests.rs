@@ -44,7 +44,6 @@ fn message_without_a_type_tag_string_has_no_arguments() {
     assert_eq!(packet(b"/go"), None, "address that ends unpadded");
 }
 
-/// Returns a message with a tag of every size that the reader skips or reads
 fn flags() -> Vec<u8> {
     [
         &b"/x\0\0,TFNIhdtb\0\0\0"[..],
@@ -134,7 +133,6 @@ fn malformed_packets_are_refused() {
     assert_eq!(packet(&negative), None);
 }
 
-/// Returns valid packets of every shape that the reader tells apart
 fn packets() -> Vec<Vec<u8>> {
     let message = |text: &str| osc::packet(text).unwrap();
     let go = message("/go");

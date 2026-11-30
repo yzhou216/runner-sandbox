@@ -48,7 +48,6 @@ fn states(tree: &mut Tree) -> Vec<&mut State> {
         .collect()
 }
 
-/// Returns whether each of those has the keyboard
 fn held(tree: &mut Tree) -> Vec<bool> {
     states(tree)
         .into_iter()
@@ -56,7 +55,6 @@ fn held(tree: &mut Tree) -> Vec<bool> {
         .collect()
 }
 
-/// Returns an app whose light patch holds `count` instruments
 fn patched(count: usize) -> App {
     let workspace = (0..count).fold(Workspace::default(), |workspace, _| {
         workspace.apply(Command::Patch(PatchEdit::Add))

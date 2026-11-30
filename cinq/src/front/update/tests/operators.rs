@@ -8,7 +8,6 @@
 use super::*;
 use crate::front::keymap::Action::{self, Copy, Cut, Delete, First, Last, Next, Previous};
 
-/// Returns the identities of the cues of the first list in order
 pub(super) fn rows(app: &App) -> Vec<u32> {
     crate::back::ids(&app.workspace)
 }
@@ -43,7 +42,6 @@ fn cutting_down_takes_the_rows_in_one_change_and_fills_the_clipboard_in_order() 
     assert_eq!(rows(&app), [1, 2, 3, 7, 8, 9, 10, 11, 12]);
     // Cue that took the place of the first row cut
     assert_eq!(app.navigation.selected(), Some(CueId(7)));
-    // One change takes all the rows
     let undone = across(show(Some(CueId(4))), Cut, Next, Some(2)).handled(Message::Undo(1));
     assert_eq!(rows(&undone.0), (1..=12).collect::<Vec<_>>());
     assert_eq!(pasted(app), ["4", "5", "6"]);

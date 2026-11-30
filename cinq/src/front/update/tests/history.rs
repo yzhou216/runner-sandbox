@@ -19,7 +19,6 @@ pub(super) fn jumped() -> App {
     after(show(cue(5)), [Message::SwitchList(1)])
 }
 
-/// Returns the list and the selection, the place that the operator sees
 pub(super) fn place(app: &App) -> (usize, Option<CueId>) {
     (app.navigation.list(), app.navigation.selected())
 }

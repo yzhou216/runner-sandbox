@@ -18,7 +18,6 @@ fn a_change_to_a_cue_is_not_told_while_the_outputs_show_so_that_their_keys_stay(
     };
     assert!(notice(&app(edited.clone(), false)).is_some());
     assert_eq!(notice(&app(edited, true)), None);
-    // A change to the outputs is told there
     let renamed = rain().apply(rename(1, "Pit"));
     assert!(notice(&app(renamed, true)).is_some_and(|told| told.contains("Pit")));
 }
@@ -47,7 +46,6 @@ fn the_notice_of_a_delete_or_a_new_file_tells_that_the_cue_it_changed_stopped() 
         notice(&app(file(), &[])).as_deref(),
         Some("Changed the file of cue 1 | u: undo")
     );
-    // The undo of the change does not claim the stop
     let undone = App {
         workspace: rain().apply(file()).apply(Command::Undo),
         notices: Notices {

@@ -52,14 +52,12 @@ fn udp_to(socket: &UdpSocket) -> Destination {
     Destination::Udp(socket.local_addr().unwrap().to_string())
 }
 
-/// Returns a socket on loopback whose reads wait for a datagram
 fn receiving() -> UdpSocket {
     let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
     socket.set_read_timeout(Some(PATIENCE)).unwrap();
     socket
 }
 
-/// Returns the next datagram that `socket` gets
 fn datagram(socket: &UdpSocket) -> Vec<u8> {
     let mut bytes = [0; 16];
     let length = socket.recv(&mut bytes).unwrap();
@@ -89,7 +87,6 @@ fn next(mut stream: &TcpStream) -> Vec<u8> {
     frame
 }
 
-/// Returns the next frame on a connection of its own
 fn frame(listener: &TcpListener) -> Vec<u8> {
     next(&accepted(listener))
 }

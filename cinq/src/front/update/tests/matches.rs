@@ -18,8 +18,6 @@ fn stepped(app: App, offset: isize) -> App {
     app.handled(Message::SearchStep(offset)).0
 }
 
-/// Returns the identity of the selected cue after each of the steps from the
-/// state
 fn stepping(app: App, offsets: impl IntoIterator<Item = isize>) -> Vec<u32> {
     offsets
         .into_iter()
@@ -184,9 +182,7 @@ fn the_keys_of_the_next_and_previous_match_tell_where_they_continued_too() {
         (previous.navigation.selected(), previous.notices.remark),
         (Some(CueId(4)), BOTTOM)
     );
-    // Step that stays within the list tells nothing, and takes the remark away
     assert_eq!(stepped(previous, -1).notices.remark, None);
-    // Count that goes round tells it
     assert_eq!(stepped(searched(opened(1), "storm"), 3).notices.remark, TOP);
 }
 
@@ -194,7 +190,6 @@ fn the_keys_of_the_next_and_previous_match_tell_where_they_continued_too() {
 fn the_next_match_with_no_match_says_no_cue_matches_as_typing_does() {
     let lost = lost(searched(opened(2), "storm"), "zzz");
     assert_eq!(stepped(lost, 1).notices.remark, Some("No cue matches"));
-    // Before any search it says that there is none
     assert_eq!(
         stepped(show(Some(CueId(2))), 1).notices.remark,
         Some("No previous search")

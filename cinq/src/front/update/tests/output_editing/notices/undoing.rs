@@ -17,7 +17,6 @@ fn undo_and_redo_select_the_output_that_the_change_touched() {
     // Restored output is selected, wherever the keys left the selection
     let far = typed(typed(on(3), "dd"), "5j");
     assert_eq!(at(&typed(far, "u")), 3);
-    // Move selects the output that moved, both ways
     let moved = after(on(3), [Message::Move(2)]);
     let back = after(moved, [Message::Undo(1)]);
     assert_eq!((names(&back), at(&back)), (ALL.to_vec(), 3));
@@ -42,7 +41,6 @@ fn undo_of_a_change_to_a_cue_leaves_the_outputs_for_the_cue_list_as_a_jump() {
     assert!(!undone.navigation.outputs_shown());
     assert_eq!(undone.workspace.cues().count(), 14);
     assert_eq!(place(&undone).0, 0);
-    // Control+o returns to the outputs
     let back = after(undone, [Message::Back(1)]);
     assert!(back.navigation.outputs_shown());
     // Redo does the same for a change that only cues made
@@ -73,11 +71,9 @@ fn undoing_an_addition_or_a_paste_selects_the_output_that_it_was_made_next_to() 
     // Wherever the selection went before the undo
     let moved = typed(typed(on(3), "o"), "4j");
     assert_eq!(at(&typed(moved, "u")), 3);
-    // Redo selects what was added again, and undo goes back to the anchor
     let redone = after(typed(typed(on(3), "o"), "u"), [Message::Redo(1)]);
     assert_eq!(at(&redone), 4);
     assert_eq!(at(&typed(redone, "u")), 3);
-    // Undo of a delete still selects what it brought back
     assert_eq!(at(&typed(typed(on(3), "dd"), "u")), 3);
 }
 
@@ -122,7 +118,6 @@ fn a_count_that_reaches_a_change_to_the_outputs_shows_them_as_one_change_does() 
     // Control+o leaves them for the cue list, where the count began
     let back = after(undone, [Message::Back(1)]);
     assert!(!back.navigation.outputs_shown());
-    // Redo does the same on its way, and ends where the last change lies
     let redone = after(back, [Message::Redo(2)]);
     assert!(!redone.navigation.outputs_shown());
     assert_eq!(redone.workspace.cues().count(), 15);

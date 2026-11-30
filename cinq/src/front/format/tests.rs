@@ -16,7 +16,6 @@ use crate::back::{
     Sends, Workspace, fresh, group, loaded, memo, sound,
 };
 
-/// Returns what the latest change to `workspace` says of itself
 fn told(workspace: &Workspace) -> String {
     let (_, latest) = workspace.latest_change().expect("a command is a change");
     change(workspace, latest)

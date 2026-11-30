@@ -202,14 +202,3 @@ pub enum Place {
     /// not in the list
     End,
 }
-
-#[cfg(test)]
-impl Command {
-    pub fn add_output(at: usize, count: usize) -> Self {
-        Self::AddOutput {
-            at,
-            count,
-            anchor: None,
-        }
-    }
-}

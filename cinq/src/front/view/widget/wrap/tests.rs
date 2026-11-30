@@ -45,7 +45,6 @@ impl Probe {
         note(&self.log, call.to_owned());
     }
 
-    /// Returns a space wrapped in a probe, and the log that the probe keeps
     fn around(shown: bool, before: bool) -> (Element<'static, Message>, Log) {
         let log = Log::default();
         let probe = Self {
@@ -152,7 +151,6 @@ fn updated(shown: bool, before: bool) -> Vec<String> {
     calls(&log)
 }
 
-/// Returns the calls that the wrapped space logs as it is drawn
 fn drawn(shown: bool) -> Vec<String> {
     let (element, log) = Probe::around(shown, true);
     let tree = Tree::new(element.as_widget());

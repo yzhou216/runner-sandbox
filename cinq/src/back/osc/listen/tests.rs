@@ -52,7 +52,6 @@ fn heard_from(
     })
 }
 
-/// Sends `datagram` to `address` until the stream gives something
 fn heard_after(stream: impl Stream<Item = Heard>, address: SocketAddr, datagram: &[u8]) -> Heard {
     let sender = UdpSocket::bind((LOOPBACK, 0)).unwrap();
     heard_from(&mut Box::pin(stream), &sender, address, datagram)

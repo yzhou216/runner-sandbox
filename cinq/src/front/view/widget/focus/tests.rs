@@ -88,7 +88,6 @@ fn enter_acts_once_in_the_widget_that_has_the_keyboard_and_keeps_the_key_from_th
     assert_eq!(typing(true, enter(), false), handled(true, 1));
     // A held key repeats, but the widget acts once
     assert_eq!(typing(true, enter(), true), handled(true, 0));
-    // A widget without the keyboard takes no key
     assert_eq!(typing(false, enter(), false), handled(false, 0));
 }
 

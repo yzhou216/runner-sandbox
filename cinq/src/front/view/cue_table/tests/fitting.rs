@@ -12,7 +12,6 @@ use crate::{
     front::{App, view::char_width},
 };
 
-/// Returns an app whose one list holds `cue` alone
 fn lone(cue: Cue) -> App {
     App {
         workspace: fresh(vec![cue]),
