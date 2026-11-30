@@ -83,7 +83,6 @@ fn named(destinations: &[Destination]) -> BTreeMap<String, ()> {
     destinations.iter().map(|to| (to.to_string(), ())).collect()
 }
 
-/// Returns a TCP destination that refuses every connection
 fn refusing() -> Destination {
     tcp_to(&TcpListener::bind("127.0.0.1:0").unwrap())
 }
@@ -119,6 +118,7 @@ fn messages_to_a_thread_that_has_gone_are_not_left_counted() {
     let network = Network {
         sender,
         shared: Default::default(),
+        patience: Patience::STANDARD,
     };
     network.send(message(Destination::Udp("127.0.0.1:9".to_owned()), 1));
     assert_eq!(network.shared.pending.load(Ordering::Relaxed), 0);

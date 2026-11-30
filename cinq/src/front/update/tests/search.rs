@@ -12,8 +12,6 @@ use crate::{
     front::{App, Message, view},
 };
 
-/// Returns the state of the interface with `selected` selected in a list of
-/// five cues
 pub(super) fn show(selected: Option<CueId>) -> App {
     let cue =
         |id: u32, number: &str, name: &str| Cue::new(CueId(id), number, Kind::Fade, name).build();
@@ -27,7 +25,6 @@ pub(super) fn show(selected: Option<CueId>) -> App {
     one_list(cues, selected)
 }
 
-/// Opens the search line in the state, for a search down the list or up it
 pub(super) fn opening(app: App, backward: bool) -> App {
     app.handled(Message::Search { backward }).0
 }
@@ -36,12 +33,10 @@ fn opened_with(selected: Option<CueId>, backward: bool) -> App {
     opening(show(selected), backward)
 }
 
-/// Opens the search line with `selected` selected
 pub(super) fn opened(selected: u32) -> App {
     opened_with(Some(CueId(selected)), false)
 }
 
-/// Opens the line of a search up the list
 pub(super) fn opened_backward(selected: u32) -> App {
     opened_with(Some(CueId(selected)), true)
 }
@@ -52,6 +47,10 @@ pub(super) fn typed(app: App, text: &str) -> App {
 
 fn warned(app: &App) -> bool {
     app.search.as_ref().is_some_and(|search| search.warned)
+}
+
+pub(super) fn landed(app: App) -> Option<u32> {
+    app.navigation.selected().map(|cue| cue.0)
 }
 
 pub(super) fn searched(app: App, text: &str) -> App {
@@ -158,7 +157,6 @@ fn search_with_no_match_leaves_the_selection_where_it_began_and_tells_so() {
         (entered.selected, entered.searched.text.as_str()),
         (Some(CueId(2)), "")
     );
-    // Without a selection, the selection stays empty
     assert_eq!(
         typed(typed(opened_with(None, false), "w"), "wz").selected,
         None
