@@ -13,11 +13,12 @@ use std::time::{Duration, Instant};
 use iced::Size;
 use iced_runtime::user_interface::{Cache, UserInterface};
 
-use super::{
-    super::super::super::{LIMIT, VIRTUAL_FROM},
-    app,
+use super::app;
+use crate::front::view::{
+    cue_table::{LIMIT, VIRTUAL_FROM},
+    view,
+    widget::probe,
 };
-use crate::front::view::{view, widget::probe};
 
 /// Builds and lays out the main window of `count` cues, as iced does after
 /// each message, and returns the shortest of a few tries, with the cue list
