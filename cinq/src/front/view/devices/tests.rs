@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the labels of the audio devices
-
 use super::{choices, chosen, default_label, named};
 use crate::{
     back::Device,

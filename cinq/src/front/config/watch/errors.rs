@@ -96,8 +96,6 @@ pub fn guard() {
     // Only a handler set before makes this fail, and none is
     let _ = ctrlc::set_handler(|| {
         restore();
-        // Process::exit runs no destructors, and the problems left are queued
-        held::drain();
         process::exit(130);
     });
 }
@@ -149,25 +147,20 @@ fn screen(configs: &mpsc::Receiver<Config>) {
         let mut shown = lock(&SHOWN);
         let resized = shown.as_ref().filter(|_| now != seen).cloned();
         if let Some(config) = reading.or(resized) {
-            redrawn(&mut shown, config);
+            let problems = !config.problems.is_empty();
+            if problems {
+                held::hold();
+            }
+            let _ = held::terminal().and_then(|mut terminal| {
+                terminal.write_all(switched(shown.is_some(), &config).as_bytes())
+            });
+            *shown = problems.then_some(config);
+            if !problems {
+                held::release();
+            }
         }
         now
     });
-}
-
-/// Draws the problems of `config` on the terminal in place of those that
-/// `shown` holds, and holds the output of the program while any are left
-fn redrawn(shown: &mut Option<Config>, config: Config) {
-    let problems = !config.problems.is_empty();
-    if problems {
-        held::hold();
-    }
-    let _ = held::terminal()
-        .and_then(|mut terminal| terminal.write_all(switched(shown.is_some(), &config).as_bytes()));
-    *shown = problems.then_some(config);
-    if !problems {
-        held::release();
-    }
 }
 
 /// Returns what takes a terminal from the problems screen, when it is
@@ -198,7 +191,7 @@ fn restored(shown: &mut Option<Config>) {
     if let Some(config) = shown.take() {
         let _ = held::terminal().and_then(|mut terminal| terminal.write_all(LEAVE.as_bytes()));
         held::release();
-        held::write(written(&config).as_bytes());
+        let _ = io::stderr().write_all(written(&config).as_bytes());
     }
 }
 

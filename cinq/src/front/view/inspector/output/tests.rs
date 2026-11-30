@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the help beside the device list
-
 use super::device;
 use crate::{
     back::{Command, Device, Fault, OutputEdit, OutputId},
@@ -50,7 +48,7 @@ fn a_missing_default_device_keeps_its_name_and_points_to_the_sidebar() {
     let gone = missing("alsa:gone");
     assert_eq!(
         device::placeholder(&gone, &main_of(&gone)),
-        "Not found: Default device (alsa:gone)"
+        "Default device (alsa:gone), not found"
     );
     // Device that is there needs neither, and a named device keeps its own
     let there = App {
@@ -73,10 +71,10 @@ fn a_missing_default_device_keeps_its_name_and_points_to_the_sidebar() {
     };
     assert_eq!(
         device::placeholder(&named, &main_of(&named)),
-        "Not found: USB Audio"
+        "USB Audio, not found"
     );
     assert_eq!(
         device::hint(&named, &main_of(&named)),
-        "Connect the device, or choose another"
+        "Connect the device, or pick another"
     );
 }

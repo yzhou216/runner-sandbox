@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the video output and its decoder, on videos that [`movie`]
-//! makes and [`boxes`] changes, and on pictures that [`still`] makes
-
 mod boxes;
 mod damaged;
 mod decoding;

@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a file chosen for a new cue and a failed link
-
 use super::{after, helping, typed_into};
 use crate::{
     back::{CueId, Edit, Place, Workspace},
