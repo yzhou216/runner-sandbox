@@ -44,9 +44,8 @@ fn message_without_a_type_tag_string_has_no_arguments() {
     assert_eq!(packet(b"/go"), None, "address that ends unpadded");
 }
 
-#[test]
-fn type_tags_without_data_and_those_with_other_sizes_are_skipped_in_step() {
-    let bytes = [
+fn flags() -> Vec<u8> {
+    [
         &b"/x\0\0,TFNIhdtb\0\0\0"[..],
         &[0; 8],
         &[0; 8],
@@ -54,8 +53,12 @@ fn type_tags_without_data_and_those_with_other_sizes_are_skipped_in_step() {
         &3_i32.to_be_bytes(),
         b"abc\0",
     ]
-    .concat();
-    let read = packet(&bytes).unwrap();
+    .concat()
+}
+
+#[test]
+fn type_tags_without_data_and_those_with_other_sizes_are_skipped_in_step() {
+    let read = packet(&flags()).unwrap();
     assert_eq!(
         read[0].arguments,
         [
