@@ -65,11 +65,9 @@ impl Display for Layer {
                 rounded(width)
             ),
         };
-        let opacity = if self.opacity < 1.0 {
-            format!(" opacity=\"{}\"", self.opacity)
-        } else {
-            String::new()
-        };
+        let opacity = (self.opacity < 1.0)
+            .then(|| format!(" opacity=\"{}\"", self.opacity))
+            .unwrap_or_default();
         writeln!(
             f,
             "  <path d=\"{}\" {paint}{opacity}/>",

@@ -4,6 +4,8 @@
 
 //! Tests of the keys that act in a checkbox or a button that Tab reached
 
+mod operating;
+
 use iced::{
     keyboard::{self, Location, Modifiers, key::Physical},
     mouse,
