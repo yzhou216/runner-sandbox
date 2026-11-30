@@ -1,0 +1,150 @@
+From 5a67515624159098d0d183fe202a3ee5f2947386 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 29 Nov 2026 04:54:01 -0800
+Subject: [PATCH 1/7] graphic: move the services of a graphical session out of
+ tty
+
+Sound, printing, the touchpad, Bluetooth, and the backlight serve a
+machine with a screen, which router lacks.  Move the ALSA support of
+PipeWire, rtkit, services.printing, services.libinput,
+hardware.bluetooth, and hardware.acpilight, with their labels, from
+the peripherals.nix of the tty directory into that of the graphic
+directory.  Move the video group, which opens the backlight and the
+GPU devices, from the user account in users.nix there too, where the
+module system merges it into the same account.  keyd stays in tty, so
+that the console of every machine keeps its key mappings.
+
+rtkit was the only module that enabled polkit on router, and
+automatic-timezoned, which tty keeps, sets the time zone through a
+rule of polkit.  Enable polkit next to automatic-timezoned in the
+locale.nix of the tty directory, so that it stays on there.
+
+router loses rtkit with its unit and D-Bus service; the units of
+CUPS, cups-browsed, and colord, the D-Bus services of CUPS and colord,
+the tmpfiles of colord, the PAM service of CUPS, the CUPS_DATADIR
+variable, the blacklist of the usblp module, which the initrd carries
+too, xdg-utils, and cups-pk-helper with the rule of polkit that lets
+the wheel group administer printers; the bluetooth and obex units of
+BlueZ, its D-Bus service, and its configuration in /etc/bluetooth; the
+udev rules and hwdb entries of acpilight, BlueZ, colord, and libinput;
+and the users and groups of these services.  The packages of CUPS and
+BlueZ stay as libraries of other packages: ghostscript, GTK, Electron,
+Racket, and the JDKs link CUPS, and the PipeWire that SDL 3 brings to
+ffmpeg links BlueZ.  The user is no longer a member of the video
+group.  router does not enable the PipeWire service, so the ALSA
+settings did nothing there.  polkit, automatic-timezoned, and keyd
+stay.  galago sets all of these as before, and its system stays the
+same.
+---
+ modules/nixos/graphic/peripherals.nix | 27 +++++++++++++++++++--
+ modules/nixos/tty/locale.nix          |  3 +++
+ modules/nixos/tty/peripherals.nix     | 34 ++++++---------------------
+ modules/nixos/tty/users.nix           |  1 -
+ 4 files changed, 35 insertions(+), 30 deletions(-)
+
+diff --git a/modules/nixos/graphic/peripherals.nix b/modules/nixos/graphic/peripherals.nix
+index 8c43259..c54bafb 100644
+--- a/modules/nixos/graphic/peripherals.nix
++++ b/modules/nixos/graphic/peripherals.nix
+@@ -1,5 +1,28 @@
+ { pkgs, ... }:
+ {
+-  # Grant uaccess to MTP devices, which systemd only does for adb
+-  services.udev.packages = [ pkgs.libmtp ];
++  services = {
++    pipewire.alsa = {
++      enable = true;
++      support32Bit = true;
++    };
++
++    # Common UNIX Printing System
++    printing.enable = true;
++
++    # Touchpad support (enabled default in most desktopManager)
++    libinput.enable = true;
++
++    # Grant uaccess to MTP devices, which systemd only does for adb
++    udev.packages = [ pkgs.libmtp ];
++  };
++
++  hardware = {
++    bluetooth.enable = true;
++    acpilight.enable = true;
++  };
++
++  security.rtkit.enable = true;
++
++  # Access to the backlight and the GPU devices
++  users.users.yiyu.extraGroups = [ "video" ];
+ }
+diff --git a/modules/nixos/tty/locale.nix b/modules/nixos/tty/locale.nix
+index 14c97d4..79cd332 100644
+--- a/modules/nixos/tty/locale.nix
++++ b/modules/nixos/tty/locale.nix
+@@ -17,4 +17,7 @@
+   };
+ 
+   services.automatic-timezoned.enable = true;
++
++  # For the polkit rule that lets automatic-timezoned set the time zone
++  security.polkit.enable = true;
+ }
+diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
+index 986a6ed..ddd5a35 100644
+--- a/modules/nixos/tty/peripherals.nix
++++ b/modules/nixos/tty/peripherals.nix
+@@ -1,32 +1,12 @@
+ {
+-  services = {
+-    pipewire.alsa = {
+-      enable = true;
+-      support32Bit = true;
+-    };
+-
+-    # Common UNIX Printing System
+-    printing.enable = true;
+-
+-    # Touchpad support (enabled default in most desktopManager)
+-    libinput.enable = true;
+-
+-    keyd = {
+-      enable = true;
+-      keyboards.default = {
+-        ids = [ "*" ];
+-        settings = {
+-          main.capslock = "leftcontrol";
+-          "control"."[" = "esc";
+-        };
++  services.keyd = {
++    enable = true;
++    keyboards.default = {
++      ids = [ "*" ];
++      settings = {
++        main.capslock = "leftcontrol";
++        "control"."[" = "esc";
+       };
+     };
+   };
+-
+-  hardware = {
+-    bluetooth.enable = true;
+-    acpilight.enable = true;
+-  };
+-
+-  security.rtkit.enable = true;
+ }
+diff --git a/modules/nixos/tty/users.nix b/modules/nixos/tty/users.nix
+index 4b999b4..5d76741 100644
+--- a/modules/nixos/tty/users.nix
++++ b/modules/nixos/tty/users.nix
+@@ -5,7 +5,6 @@
+     description = "Yiyu Zhou";
+     extraGroups = [
+       "wheel"
+-      "video"
+       "podman"
+     ];
+ 
+-- 
+2.56.1
+
