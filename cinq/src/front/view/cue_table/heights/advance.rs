@@ -12,7 +12,7 @@
 
 use std::sync::LazyLock;
 
-use iced::font::Weight;
+use iced::{advanced::text::Paragraph as _, font::Weight};
 
 use super::paragraph;
 
