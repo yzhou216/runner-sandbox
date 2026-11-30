@@ -1,0 +1,42 @@
+From e60c33f4ce9bc9e4a1f4f447e01e4036150f89ea Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:58:30 -0800
+Subject: [PATCH 10/10] scripts: stop darwin_setup.sh on unset variables and
+ failed pipelines
+
+darwin_setup.sh sets only -e, while nixos_install.sh sets -u and
+pipefail as well.  Set all three here too.
+
+Every variable that the script expands is set before it.  The
+nix-daemon.sh that it sources after installing Nix expands those that
+may be unset, such as XDG_STATE_HOME, XDG_DATA_DIRS, and
+NIX_SSL_CERT_FILE, with defaults, as it has since Nix 2.25.
+
+Under pipefail, the pipeline that installs Nix fails when curl fails,
+where sh ran an empty script before.  curl meets no closed pipe, since
+the installer is a single block of about 5 KiB, which sh reads in full
+before it runs any of it.  The grep commands that test the output of
+sqlite3 and csrutil read to the end, so neither command meets a closed
+pipe either.  Each printf that feeds the password to sudo writes a
+single line, which the pipe takes in full whether or not sudo reads it.
+
+EFFECT
+---
+ scripts/darwin_setup.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index 66049c5..3af9628 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env bash
+ 
+-set -e
++set -euo pipefail
+ 
+ usage() {
+   echo 'usage: darwin_setup.sh <system>' >&2
+-- 
+2.56.1
+

@@ -1,0 +1,115 @@
+From d6098ffccfebb55e27085fba4711a2fc2e0ad4e8 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 12:54:55 -0800
+Subject: [PATCH 05/10] treewide: name the package overrides among the reasons
+ for --impure
+
+The override of the makima package in the peripherals.nix of the tty
+directory fetches cyber-sushi/makima#67 and #68 at their heads, as
+patched.nix does with its pull requests, so every NixOS machine needs
+--impure for it as well.  The comments that say what --impure is for,
+in check.yml, build-galago.yml, flake.nix, and nixos_install.sh, name
+patched.nix and the fetches of Emacs, but not the override.  Say
+instead that patched.nix and the package overrides of the modules fetch
+pull requests at their heads, which covers any later override as well,
+and describe the fetches of Emacs without the path of the module that
+holds them.  The comment on testing router in a VM names the pull
+requests alone, which suffice to fail pure evaluation.
+
+EFFECT
+---
+ .github/workflows/build-galago.yml |  6 +++---
+ .github/workflows/check.yml        | 20 ++++++++++----------
+ flake.nix                          |  8 ++++----
+ scripts/nixos_install.sh           |  5 +++--
+ 4 files changed, 20 insertions(+), 19 deletions(-)
+
+diff --git a/.github/workflows/build-galago.yml b/.github/workflows/build-galago.yml
+index d1451f7..c4133dd 100644
+--- a/.github/workflows/build-galago.yml
++++ b/.github/workflows/build-galago.yml
+@@ -23,9 +23,9 @@ jobs:
+         run: nix flake update
+ 
+       # Same target as `nixos-rebuild switch --flake . --impure`;
+-      # `--impure` lets patched.nix fetch the current diffs of its pull
+-      # requests, and modules/nixos/tty/editors.nix fetch emacs-overlay
+-      # and Emacs from master.
++      # `--impure` lets patched.nix and the package overrides of the
++      # modules fetch the current diffs of their pull requests, and the
++      # modules fetch emacs-overlay and Emacs from master.
+       # `--keep-going` builds the rest if one package fails, and
+       # cachix's daemon pushes each successful path as it builds.
+       - name: Build galago
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index bdd6bd3..257b3a3 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -1,9 +1,9 @@
+ # Runs `nix flake check` with the inputs that flake.lock pins, Emacs and
+-# emacs-overlay from master, the pull requests of patched.nix at their
+-# heads, and the OpenWrt package indexes as they are now, on each push
+-# and pull request.  It evaluates every NixOS and nix-darwin
+-# configuration and package, and checks the formatting, in a few
+-# minutes, without building any system.
++# emacs-overlay from master, the pull requests of patched.nix and of the
++# package overrides of the modules at their heads, and the OpenWrt
++# package indexes as they are now, on each push and pull request.  It
++# evaluates every NixOS and nix-darwin configuration and package, and
++# checks the formatting, in a few minutes, without building any system.
+ name: check
+ on:
+   push:
+@@ -24,10 +24,10 @@ jobs:
+             accept-flake-config = true
+ 
+       # --all-systems evaluates the checks of aarch64-darwin, which are
+-      # the nix-darwin configurations.  --impure lets patched.nix fetch
+-      # the current diffs of its pull requests, lets
+-      # modules/nixos/tty/editors.nix fetch emacs-overlay and Emacs from
+-      # master, and lets flake.nix fetch the current OpenWrt package
+-      # indexes.
++      # the nix-darwin configurations.  --impure lets patched.nix and
++      # the package overrides of the modules fetch the current diffs of
++      # their pull requests, lets the modules fetch emacs-overlay and
++      # Emacs from master, and lets flake.nix fetch the current OpenWrt
++      # package indexes.
+       - name: Check the flake
+         run: nix flake check --impure --all-systems --keep-going
+diff --git a/flake.nix b/flake.nix
+index 9b42d0d..def1096 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -142,10 +142,10 @@
+           `system.build.vm`, which boots a blank root disk image and
+           ignores the disko layout entirely (no bcachefs partitions,
+           no swap, and no mounted subvolumes).  It also fails pure
+-          evaluation, because modules/nixos/tty/editors.nix fetches
+-          emacs-overlay and Emacs from master without pinned hashes.
+-          Instead, build a VM backed by a real disko image, which boots
+-          the actual bcachefs and swap layout:
++          evaluation, because patched.nix and the package overrides of
++          the modules fetch pull requests at their heads, without
++          pinned hashes.  Instead, build a VM backed by a real disko
++          image, which boots the actual bcachefs and swap layout:
+           `$ nix build .#nixosConfigurations.router.config.system.build.vmWithDisko --impure`
+         */
+         router = mkNixos "router";
+diff --git a/scripts/nixos_install.sh b/scripts/nixos_install.sh
+index c19ca10..2be2947 100755
+--- a/scripts/nixos_install.sh
++++ b/scripts/nixos_install.sh
+@@ -36,7 +36,8 @@ disko --mode destroy,format,mount --flake "$flake#$system"
+ 
+ # Lix creates build directories in /nix/var/nix/b of the live system
+ # rather than in TMPDIR, so move them to the target disk as well.
+-# patched.nix fetches pull requests at their current head, which needs
+-# --impure.
++# patched.nix and the package overrides of the modules fetch pull
++# requests at their current heads, and Emacs comes from master, which
++# needs --impure.
+ nixos-install --flake "$flake#$system" --impure \
+   --option build-dir /mnt/nix/var/nix/b
+-- 
+2.56.1
+
