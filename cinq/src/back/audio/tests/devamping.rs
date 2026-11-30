@@ -153,7 +153,6 @@ impl Rig {
     }
 }
 
-/// Returns an action that fires GO before step `step` only
 fn go_at(step: usize) -> impl Fn(usize, Workspace) -> Workspace {
     move |index, workspace| {
         if index == step {
