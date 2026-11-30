@@ -144,8 +144,8 @@ macOS grants Accessibility access to a binary by its path and code signature,
 so every new store path of the package, as after an update of Nixpkgs or of
 this flake, is a new program to it.  After a switch to one, the agent asks for
 access again and waits; allow it under System Settings > Privacy & Security >
-Accessibility, and it restarts on its own.  Remove the entries of earlier store
-paths there.
+Accessibility, and it starts reversing without a restart by hand.  Remove the
+entries of earlier store paths there.
 
 ## Usage
 

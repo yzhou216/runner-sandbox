@@ -45,8 +45,9 @@ in
         package, as after an update of Nixpkgs or of scrollreversed, is thus a
         new program to macOS.  After a switch to one, the agent asks for
         access and waits until it is allowed under System Settings > Privacy
-        & Security > Accessibility, then restarts on its own.  Entries of
-        earlier store paths stay in that list until removed.
+        & Security > Accessibility, then starts reversing without a restart
+        by hand.  Entries of earlier store paths stay in that list until
+        removed.
       '';
     };
 
