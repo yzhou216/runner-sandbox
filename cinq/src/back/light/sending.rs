@@ -7,7 +7,7 @@
 
 use std::{
     io,
-    net::UdpSocket,
+    net::{Ipv4Addr, UdpSocket},
     sync::mpsc::{self, RecvTimeoutError},
     time::{Duration, Instant},
 };
@@ -15,13 +15,8 @@ use std::{
 use uuid::Uuid;
 
 use super::{
-    Interface, Universe, Universes, artnet,
-    binding::{self, bound},
-    leaving::Leaving,
-    listing::Listing,
-    reports::Reporter,
-    sacn,
-    status::Round,
+    Interface, Universe, Universes, artnet, leaving::Leaving, listing::Listing, reports::Reporter,
+    sacn, status::Round,
 };
 use crate::{
     back::{TICK, patch::DARK},
@@ -100,12 +95,18 @@ impl Frame<'_> {
 /// workspace.  Each change in whether any light gets out goes to `reports`,
 /// and once to standard error.
 pub(super) fn send(levels: &mpsc::Receiver<Universes>, reports: &Reporter) {
-    let Some((socket, first)) = bound(levels, reports, binding::open, binding::RETRY) else {
-        return;
+    let opened = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0))
+        .and_then(|socket| socket.set_broadcast(true).map(|()| socket));
+    let socket = match opened {
+        Ok(socket) => socket,
+        Err(error) => {
+            tell(reports, Some(format!("not sent: {}", warn::words(&error))));
+            return;
+        }
     };
     // Random for each run, so that receivers tell sources apart
     let cid = Uuid::new_v4();
-    let mut latest = first;
+    let mut latest = Universes::new();
     let mut leaving = Leaving::default();
     let mut listing = Listing::new();
     let mut announced = None::<Instant>;
@@ -117,12 +118,9 @@ pub(super) fn send(levels: &mpsc::Receiver<Universes>, reports: &Reporter) {
             return;
         };
         (latest, leaving) = received;
-        let due = !latest.is_empty() || !leaving.is_empty();
-        // An idle round sends nothing, so it reads no list from the system
-        if due {
-            listing = listing.at(Instant::now(), super::interfaces);
-        }
+        listing = listing.at(Instant::now(), super::interfaces);
         let interfaces = listing.items();
+        let due = !latest.is_empty() || !leaving.is_empty();
         let frame = Frame {
             socket: &socket,
             interfaces,
@@ -135,26 +133,20 @@ pub(super) fn send(levels: &mpsc::Receiver<Universes>, reports: &Reporter) {
         let (listed, last) = frame.listed(&latest, announced);
         announced = last;
         let sends: Sends = steady.into_iter().chain(ending).chain(listed).collect();
-        problem = report(reports, &Round::of(interfaces.len(), due, &sends), problem);
+        problem = report(reports, Round::of(interfaces.len(), due, &sends), problem);
     }
 }
 
 /// Waits for the next change of the patch, or for the pace of the round to
 /// pass, and returns the universes and the leaving ones that the round
 /// starts with, or none once the sender is dropped
-pub(super) fn receive(
+fn receive(
     levels: &mpsc::Receiver<Universes>,
     latest: Universes,
     leaving: Leaving,
 ) -> Option<(Universes, Leaving)> {
     let wait = if leaving.is_empty() { REFRESH } else { TICK };
-    // With nothing to send or to end, only a change needs a wake
-    let received = if latest.is_empty() && leaving.is_empty() {
-        levels.recv().map_err(|_| RecvTimeoutError::Disconnected)
-    } else {
-        levels.recv_timeout(wait)
-    };
-    match received {
+    match levels.recv_timeout(wait) {
         Ok(universes) => {
             let leaving = leaving.changed(&latest, &universes);
             Some((universes, leaving))
@@ -166,8 +158,8 @@ pub(super) fn receive(
 
 /// Tells what the round changed in the problem, if it did, and returns the
 /// problem that now stands
-fn report(reports: &Reporter, round: &Round, before: Option<String>) -> Option<String> {
-    match round.told(before.as_deref()) {
+fn report(reports: &Reporter, round: Round, before: Option<String>) -> Option<String> {
+    match round.told(&before) {
         Some(now) => {
             tell(reports, now.clone());
             now
@@ -178,7 +170,7 @@ fn report(reports: &Reporter, round: &Round, before: Option<String>) -> Option<S
 
 /// Hands the sidebar what changed in whether light gets out, and standard
 /// error the problem, once
-pub(super) fn tell(reports: &Reporter, problem: Option<String>) {
+fn tell(reports: &Reporter, problem: Option<String>) {
     if let Some(words) = &problem {
         warn::once(&format!("light output: {words}"));
     }
