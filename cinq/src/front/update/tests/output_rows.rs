@@ -58,5 +58,5 @@ pub(super) fn at(app: &App) -> usize {
 /// Asserts that the cue list out of sight is where it was
 fn cue_list_kept(app: &App) {
     assert_eq!(place(app), (0, cue(3)));
-    assert!(app.outputs_shown);
+    assert!(app.navigation.outputs_shown());
 }
