@@ -1,0 +1,94 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: nixos-install build-dir
+on:
+  push:
+    paths:
+      - nixos-install-build-dir/**
+      - .github/workflows/nixos-install-build-dir.yml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  # Head of nixos-unstable, a commit of master with the same
+  # nixos-install.sh, Lix 2.95.4, and Nix 2.35.6 as master 7ea2d82
+  NIXPKGS_REV: e713fda5ec9fad59317d86214b1ee646a11896ea
+jobs:
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        impl: [lix, nix]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      IMPL: ${{ matrix.impl }}
+    steps:
+      - uses: actions/checkout@main
+      - uses: wimpysworld/nothing-but-nix@main
+        with:
+          hatchet-protocol: holster
+      - name: Let QEMU use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
+            sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            system-features = nixos-test benchmark big-parallel kvm
+      - name: Build the installer with ${{ matrix.impl }}
+        run: nixos-install-build-dir/test.sh build
+      - name: Boot it with 6 GiB of RAM
+        run: nixos-install-build-dir/test.sh boot
+      - name: Format and mount the target, record the live system
+        run: nixos-install-build-dir/test.sh prepare
+      - name: Probe the build directory of a build into /mnt
+        run: nixos-install-build-dir/test.sh probe
+      - name: Run nixos-install as it is
+        run: nixos-install-build-dir/test.sh install stock 4096
+      - name: Run nixos-install with fix.patch
+        if: always()
+        run: nixos-install-build-dir/test.sh install fixed 4096
+      - name: Reproduce the disko-install failure
+        if: always()
+        run: nixos-install-build-dir/test.sh disko
+      - name: Collect logs
+        if: always()
+        run: nixos-install-build-dir/test.sh collect
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: build-dir-${{ matrix.impl }}
+          path: build-dir-${{ matrix.impl }}.tar
+          if-no-files-found: ignore
+
+  flake-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reduce the disko-install failure without a virtual machine
+        run: |
+          nix --version | tee flake-metadata.txt
+          for impl in nix lix; do
+            out=$(nix build --no-link --print-out-paths "github:NixOS/nixpkgs/$NIXPKGS_REV#$impl^out")
+            bash nixos-install-build-dir/flake-metadata.sh "$impl-on-runner" "$out/bin" \
+              "$RUNNER_TEMP/flake-$impl" 2>&1 | tee -a flake-metadata.txt
+          done
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: flake-metadata
+          path: flake-metadata.txt
+          if-no-files-found: ignore
