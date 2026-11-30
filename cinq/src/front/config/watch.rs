@@ -121,8 +121,10 @@ async fn follow(file: &Path, output: &mut mpsc::Sender<Config>) -> notify::Resul
     let mut watcher = RecommendedWatcher::new(raw, notify::Config::default())?;
     thread::spawn(move || {
         // Channel closes only once the stream has gone
-        let _ =
-            iter::from_fn(|| settled(&incoming)).try_for_each(|burst| sender.unbounded_send(burst));
+        let _ = iter::from_fn(|| settled(&incoming)).try_for_each(|burst| {
+            eprintln!("DIAG burst {burst:?}");
+            sender.unbounded_send(burst)
+        });
     });
     let mut watched = Vec::new();
     // First reading follows the start, which leaves the file as it was
@@ -134,6 +136,7 @@ async fn follow(file: &Path, output: &mut mpsc::Sender<Config>) -> notify::Resul
         watcher = back;
         let names;
         (watched, names) = ready?;
+        eprintln!("DIAG watched {watched:?} names {names:?}");
         if let Some(config) = loaded(file, changed).await {
             let _ = output.send(config).await;
         }
@@ -221,9 +224,10 @@ fn rewatch(
         let _ = watcher.unwatch(file);
         let _ = watcher.watch(file, RecursiveMode::NonRecursive);
     }
+    let above: Vec<PathBuf> = directory.iter().flat_map(|d| d.ancestors().skip(1).take(match std::env::var("V").as_deref() { Ok("p") => 1, Ok("g") => 2, _ => 0 })).filter(|a| watcher.watch(a, RecursiveMode::NonRecursive).is_ok()).map(Path::to_owned).collect();
     let target = link_directory(file)
         .filter(|target| watcher.watch(target, RecursiveMode::NonRecursive).is_ok());
-    Ok(directory.into_iter().chain(target).collect())
+    Ok(directory.into_iter().chain(above).chain(target).collect())
 }
 
 /// Returns the directory of the file that `file` links to, or none when
