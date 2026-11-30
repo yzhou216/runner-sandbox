@@ -1,0 +1,20 @@
+diff --git a/machines/galago/default.nix b/machines/galago/default.nix
+index 2c2de1a..ba18e1b 100644
+--- a/machines/galago/default.nix
++++ b/machines/galago/default.nix
+@@ -1,4 +1,4 @@
+-{ ... }:
++{ lib, pkgs, ... }:
+ {
+   imports = [
+     ../../modules/nixos/tty
+@@ -11,4 +11,9 @@
+ 
+   # Release of the first install, for the defaults of stateful data
+   system.stateVersion = "23.11";
++
++  # Test only: the bcachefs module fails to build on linuxPackages_testing
++  boot.kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
++  # Test only: kernel messages on the serial console of the virtual machine
++  boot.kernelParams = [ "console=ttyS0,115200n8" ];
+ }

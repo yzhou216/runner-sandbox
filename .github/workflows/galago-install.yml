@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: galago install
+on:
+  push:
+    paths:
+      - galago-install/**
+      - .github/workflows/galago-install.yml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  FLAKE_BASE: a356297631404bf6b15d5719896e4d39c72bc758
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [disko-install, nixos-anywhere, script]
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@main
+      - uses: wimpysworld/nothing-but-nix@main
+        with:
+          hatchet-protocol: rampage
+      - name: Let QEMU use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
+            sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            system-features = nixos-test benchmark big-parallel kvm
+            extra-substituters = https://nix-community.cachix.org https://yzhou216.cachix.org
+            extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+      - name: Check out the flake with the fix and the test overrides
+        run: |
+          git config --global user.name runner
+          git config --global user.email runner@localhost
+          git clone --quiet https://github.com/yzhou216/flake "$RUNNER_TEMP/flake"
+          cd "$RUNNER_TEMP/flake"
+          git checkout --quiet "$FLAKE_BASE"
+          git am --quiet "$GITHUB_WORKSPACE/galago-install/fix.patch"
+          git apply --index "$GITHUB_WORKSPACE/galago-install/test.patch"
+          git commit --quiet -m "galago-install: test overrides"
+          git log --oneline -3
+          echo "FLAKE_DIR=$PWD" >>"$GITHUB_ENV"
+          echo "FLAKE=git+file://$PWD?rev=$(git rev-parse HEAD)" >>"$GITHUB_ENV"
+      - name: Build the installer
+        run: galago-install/test.sh build
+      - name: Boot the installer with 8 GiB of RAM
+        run: galago-install/test.sh installer
+      - name: Install galago with ${{ matrix.method }}
+        run: galago-install/test.sh run ${{ matrix.method }}
+      - name: Probe where Lix builds for the store on the target
+        if: matrix.method == 'script'
+        run: galago-install/test.sh probe
+      - name: Boot galago from its disk
+        if: matrix.method == 'script'
+        run: galago-install/test.sh boot
+      - name: Collect logs
+        if: always()
+        run: galago-install/test.sh collect
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: galago-install-${{ matrix.method }}
+          path: galago-install.tar
+          if-no-files-found: ignore
