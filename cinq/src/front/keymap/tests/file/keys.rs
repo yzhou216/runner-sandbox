@@ -13,7 +13,6 @@ fn file_chooses_a_keymap_and_replaces_the_keys_of_the_actions_it_names() {
     );
     assert_eq!(keymap.name(), "vi");
     assert_eq!(keymap.keys(Action::Go), [keys("F5")]);
-    // Keys listed twice for one action are bound once
     assert_eq!(keymap.keys(Action::Next), [keys("m"), keys("ArrowDown")]);
     assert!(keymap.keys(Action::Cut).is_empty());
     assert_eq!(keymap.keys(Action::Undo), [keys("u")]);
