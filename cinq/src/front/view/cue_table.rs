@@ -17,12 +17,14 @@
 mod cells;
 mod columns;
 mod fitting;
+#[cfg(test)]
+mod heights;
 mod layout;
 mod name;
 #[cfg(test)]
 mod tests;
 
-use std::rc::Rc;
+use std::{collections::HashSet, rc::Rc};
 
 use iced::{
     Element, Fill, padding,
@@ -31,12 +33,12 @@ use iced::{
 
 use super::{CUES, SELECTED, faults, marked_row};
 use crate::{
-    back::{Cue, Groups, Workspace},
+    back::{Cue, Groups, InstrumentId, Workspace},
     front::{App, Message, keymap::Action},
 };
 use cells::table_column;
 use columns::Column;
-use fitting::fitting;
+use fitting::{Fitted, fitting};
 use layout::Layout;
 
 /// Returns the texts of a cue that a search matches, which are those of the
@@ -45,11 +47,12 @@ use layout::Layout;
 pub(in crate::front) fn searchable(
     workspace: &Workspace,
     groups: &Groups,
+    patched: &HashSet<InstrumentId>,
     cue: &Cue,
 ) -> Vec<String> {
     use Column::{Action, Name, Number, Target, Then, Type};
     [Number, Type, Name, Target, Action, Then]
-        .map(|column| column.text(workspace, groups, cue))
+        .map(|column| column.text(workspace, groups, patched, cue))
         .to_vec()
 }
 
@@ -65,6 +68,8 @@ pub(super) const ROW_PADDING: f32 = 5.0;
 const CELL_PADDING: f32 = 10.0;
 /// Width of the line between columns, which both tables set as well
 const SEPARATOR: f32 = 1.0;
+/// Thickness of the line between rows, which is iced's own
+const ROW_SEPARATOR: f32 = 1.0;
 
 pub(super) const CELL_SPACE: f32 = 2.0 * CELL_PADDING + SEPARATOR;
 
@@ -115,28 +120,40 @@ pub(super) fn view(app: &App) -> Element<'_, Message> {
 }
 
 fn list<'a>(app: &'a App, room: f32) -> Element<'a, Message> {
-    let layout = Rc::new(Layout::of(app.current()));
+    let layout = Rc::new(Layout::of(&app.workspace, app.current()));
     let fitting = fitting(app, &layout, room);
     // Where the Target column is gone, a collapsed group tells its count after its name
     let counting = fitting.iter().all(|&(column, _)| column != Column::Target);
-    let table = |titled: bool, cues: Vec<&'a Cue>| {
-        let layout = Rc::clone(&layout);
-        let columns = fitting.iter().map(move |&(column, width)| {
-            table_column(app, column, width, titled, counting, Rc::clone(&layout))
-        });
-        table::table(columns, cues)
-            .padding_x(CELL_PADDING)
-            .separator_x(SEPARATOR)
-    };
+    let table =
+        |titled: bool, cues: Vec<&'a Cue>| table_of(app, &layout, &fitting, counting, titled, cues);
     let header = table(true, Vec::new()).padding_y(ROW_PADDING);
     let rows = if app.current().cues.is_empty() {
         empty(app)
     } else {
-        let selected = app.selected.and_then(|id| layout.row_of(id));
+        let selected = app.navigation.selected().and_then(|id| layout.row_of(id));
         let rows = table(false, layout.rows()).padding_y(0);
         marked_row(rows, fitting.len(), selected, SELECTED)
     };
     scrolling(header, rows, CUES)
+}
+
+/// Returns the table of `cues` in the columns of `fitting`, which is the
+/// header of the list where `titled`, and holds no cue
+fn table_of<'a>(
+    app: &'a App,
+    layout: &Rc<Layout<'a>>,
+    fitting: &[Fitted],
+    counting: bool,
+    titled: bool,
+    cues: Vec<&'a Cue>,
+) -> table::Table<'a, Message> {
+    let columns = fitting.iter().map(|&(column, width)| {
+        table_column(app, column, width, titled, counting, Rc::clone(layout))
+    });
+    table::table(columns, cues)
+        .padding_x(CELL_PADDING)
+        .separator_x(SEPARATOR)
+        .separator_y(ROW_SEPARATOR)
 }
 
 /// Returns the `header` above the `rows`, which alone scroll in the
