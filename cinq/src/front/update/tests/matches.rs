@@ -6,7 +6,7 @@
 //! search that they follow, wrapping, and counts of any size
 
 use super::{
-    search::{opened, opened_backward, opening, searched, show, typed},
+    search::{landed, opened, opened_backward, opening, searched, show, typed},
     typing,
 };
 use crate::{
@@ -18,8 +18,6 @@ fn stepped(app: App, offset: isize) -> App {
     app.handled(Message::SearchStep(offset)).0
 }
 
-/// Returns the identity of the selected cue after each of the steps from the
-/// state
 fn stepping(app: App, offsets: impl IntoIterator<Item = isize>) -> Vec<u32> {
     offsets
         .into_iter()
@@ -30,6 +28,11 @@ fn stepping(app: App, offsets: impl IntoIterator<Item = isize>) -> Vec<u32> {
             Some(selected)
         })
         .collect()
+}
+
+/// Whether a line for a search is open and searches down the list
+fn searching_down(app: App) -> bool {
+    app.typing.search().is_some_and(|search| !search.backward)
 }
 
 #[test]
@@ -110,9 +113,9 @@ fn a_huge_count_steps_at_most_one_lap() {
     assert_eq!(stepped(isize::MAX), Some(CueId(1)));
     assert_eq!(stepped(isize::MIN), Some(CueId(4)));
     // Count equal to the matches comes back to the same cue, as in Vim
-    assert_eq!(stepped(2), Some(CueId(4)));
-    assert_eq!(stepped(-2), Some(CueId(4)));
-    assert_eq!(stepped(3), Some(CueId(1)));
+    assert_eq!(stepped(2), Some(4));
+    assert_eq!(stepped(-2), Some(4));
+    assert_eq!(stepped(3), Some(1));
     // The key takes the count typed digit by digit
     let typed = typing(searched(opened(3), "storm"), "9 9 9 9 9 9 9 9 n");
     assert_eq!(typed.selected, Some(CueId(1)));
@@ -160,9 +163,7 @@ fn the_keys_of_the_next_and_previous_match_tell_where_they_continued_too() {
         (previous.selected, previous.notices.remark),
         (Some(CueId(4)), BOTTOM)
     );
-    // Step that stays within the list tells nothing, and takes the remark away
     assert_eq!(stepped(previous, -1).notices.remark, None);
-    // Count that goes round tells it
     assert_eq!(stepped(searched(opened(1), "storm"), 3).notices.remark, TOP);
 }
 
@@ -170,7 +171,6 @@ fn the_keys_of_the_next_and_previous_match_tell_where_they_continued_too() {
 fn the_next_match_with_no_match_says_no_cue_matches_as_typing_does() {
     let lost = lost(searched(opened(2), "storm"), "zzz");
     assert_eq!(stepped(lost, 1).notices.remark, Some("No cue matches"));
-    // Before any search it says that there is none
     assert_eq!(
         stepped(show(Some(CueId(2))), 1).notices.remark,
         Some("No previous search")

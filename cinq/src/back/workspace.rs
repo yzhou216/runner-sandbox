@@ -20,6 +20,7 @@ mod files;
 mod history;
 mod lookup;
 mod outputs;
+mod revision;
 mod running;
 mod show;
 #[cfg(test)]
@@ -29,7 +30,9 @@ use std::{collections::BTreeMap, iter, path::PathBuf};
 
 pub use command::{Command, Place};
 pub use history::{Change, Turn};
+pub use revision::Revision;
 pub use running::active::{Active, Phase};
+pub use show::Draft;
 
 use crate::back::{
     CueId, CueList, Instrument, InstrumentId, Outgoing, Output, OutputId,
@@ -137,6 +140,20 @@ impl Workspace {
             active: self.active.into_iter().map(change).collect(),
             ..self
         }
+    }
+
+    fn with_active_where(
+        self,
+        test: impl Fn(&Active) -> bool,
+        change: impl Fn(Active) -> Active,
+    ) -> Self {
+        self.with_each_active(|active| {
+            if test(&active) {
+                change(active)
+            } else {
+                active
+            }
+        })
     }
 
     /// Returns the workspace with a command applied.  Commands that change
