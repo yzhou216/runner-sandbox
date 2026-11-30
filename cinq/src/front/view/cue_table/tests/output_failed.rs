@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the State column for a cue whose outputs failed
-
 use super::{
     super::columns::states::{Look, lines},
     show, told, yellows,
