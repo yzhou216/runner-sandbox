@@ -110,13 +110,14 @@ fn a_fade_pasted_after_its_target_was_cut_tells_that_it_lost_the_target() {
     let app = after(
         one_list(vec![audio(1), fade, audio(3)], Some(CueId(2))),
         [
-            Message::Copy(1),
             Message::Select(CueId(1)),
             Message::Cut(1),
+            Message::Select(CueId(2)),
+            Message::Copy(1),
             Message::Paste(Place::After, 1),
         ],
     );
     assert_eq!(crate::back::targets(&app.workspace)[1], (4, None));
     let said = format!("{:?} {}", on_clipboard(&app), noticed(&app));
-    assert!(said.contains("target"), "{said}");
+    assert!(said.contains("dropped 1 target"), "{said}");
 }
