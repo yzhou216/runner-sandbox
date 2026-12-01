@@ -10,8 +10,11 @@
 //! where it is, as a sound cannot move from one device to another, while
 //! its sounds on the devices it keeps play on unbroken.
 
-use std::{collections::HashMap, path::PathBuf};
+mod begin;
 
+use std::collections::HashMap;
+
+use begin::{started, targets};
 use itertools::Itertools;
 
 use crate::{
@@ -19,11 +22,11 @@ use crate::{
         Active, Clip, Command, Cue, CueId, Problem, Workspace,
         audio::{
             Audio,
-            patch::{Gains, Key, Patch},
+            patch::{Gains, Key},
             sound::{
                 mixer::{Mixers, channels_of},
                 preload::{Preloader, Wanted},
-                voice::{Target, Voice},
+                voice::Voice,
             },
         },
         failure::unplayable,
@@ -33,9 +36,6 @@ use crate::{
 
 /// Cues whose sound plays, each with its active run and its clip
 type Sounding<'a> = HashMap<CueId, (&'a Cue, &'a Active, Clip)>;
-
-/// Gains of each cue on the devices that its sends name
-type Routes = HashMap<CueId, Vec<(Key, Gains)>>;
 
 impl Audio {
     pub(in crate::back::audio) fn play(&mut self, workspace: &Workspace) -> Vec<Command> {
@@ -48,31 +48,30 @@ impl Audio {
             ..
         } = self;
         let sounding = sounding(workspace);
-        let mut gains = routes(patch, mixers, workspace, &sounding);
         let (mut kept, ended) = settled(std::mem::take(voices), &sounding);
         ended.into_values().for_each(|voice| voice.stop(mixers));
-        let (playing, failures): (HashMap<_, _>, Vec<Command>) = sounding
+        let (playing, failures): (Vec<_>, Vec<Command>) = sounding
             .into_iter()
             .map(|(id, (cue, active, clip))| {
-                let wanted = gains.remove(&id).unwrap_or_default();
+                let gains = patch.gains(&workspace.sends(cue), |key| channels_of(mixers, key));
+                let wanted = workspace.path(cue).map(|path| Wanted::new(path, clip));
+                // A voice that starts now has the clock of its run ahead of
+                // its sound, which the sync puts right only once it ends, so
+                // that its other devices join from the next sync on
                 let voice = if let Some(voice) = kept.remove(&id) {
-                    reconciled(mixers, voice, wanted, workspace.path(cue), active, clip)
+                    reconciled(mixers, preloader, voice, gains, wanted, active).map(Some)
                 } else {
                     let again = begun.get(&id) == Some(&active.run);
-                    started(
-                        mixers,
-                        &wanted,
-                        (!again).then_some(&mut *preloader),
-                        workspace.path(cue),
-                        active,
-                        clip,
-                    )
+                    let preloader = (!again).then_some(&mut *preloader);
+                    started(mixers, &gains, preloader, wanted.as_ref(), active, clip)
                 };
                 voice
-                    .map(|voice| (id, voice.followed(active)))
+                    .map(|voice| voice.map(|voice| (id, voice.followed(active))))
                     .map_err(|reason| unplayable(workspace, cue, reason))
             })
             .partition_result();
+        preloader.dismiss();
+        let playing: HashMap<_, _> = playing.into_iter().flatten().collect();
         *begun = playing.iter().map(|(&id, voice)| (id, voice.run)).collect();
         *voices = playing;
         let reports = reports(workspace, voices, mixers);
@@ -87,16 +86,6 @@ fn sounding(workspace: &Workspace) -> Sounding<'_> {
         .filter_map(|active| {
             let cue = workspace.cue(active.id)?;
             Some((cue.id, (cue, active, active.sound()?)))
-        })
-        .collect()
-}
-
-fn routes(patch: &Patch, mixers: &Mixers, workspace: &Workspace, sounding: &Sounding) -> Routes {
-    sounding
-        .iter()
-        .map(|(id, (cue, ..))| {
-            let gains = patch.gains(&workspace.sends(cue), |key| channels_of(mixers, key));
-            (*id, gains)
         })
         .collect()
 }
@@ -116,14 +105,16 @@ fn settled(
 
 /// Returns the voice of a run that goes on, as it plays on the devices that
 /// `gains` name now.  Moving an output among the devices that it plays on
-/// leaves the sound where it is.
+/// leaves the sound where it is.  A device that the run comes to play on
+/// joins once a thread has opened the file for it, so that no sync waits on
+/// a disk.
 fn reconciled(
     mixers: &mut Mixers,
+    preloader: &mut Preloader,
     voice: Voice,
     gains: Vec<(Key, Gains)>,
-    path: Option<PathBuf>,
+    wanted: Option<Wanted>,
     active: &Active,
-    clip: Clip,
 ) -> Result<Voice, String> {
     let voice = voice
         .retained(|key| gains.iter().any(|(wanted, _)| wanted == key), mixers)
@@ -135,12 +126,12 @@ fn reconciled(
     if missing.is_empty() {
         return Ok(voice);
     }
-    let Some(path) = path else {
+    let Some(wanted) = wanted else {
         voice.stop(mixers);
         return Err(Problem::NoFile.to_string());
     };
     voice
-        .joined(targets(mixers, &missing), &path, active, clip)
+        .joined(targets(mixers, &missing), preloader, &wanted, active)
         .map_err(|(reason, voice)| {
             voice.stop(mixers);
             reason
@@ -176,51 +167,4 @@ fn ended_early(workspace: &Workspace, cue: &Cue) -> Command {
         .iter()
         .for_each(|path| warn::once(&format!("{}: {reason}", path.display())));
     unplayable(workspace, cue, reason)
-}
-
-/// Starts the sound of a run on each device that `gains` name, from the
-/// sound that `preloader` made ready for it where there is one.  A run that
-/// starts again, on other devices, has none to take, since the sound made
-/// ready waits at the start of its clip and is for the next GO of its cue.
-fn started(
-    mixers: &mut Mixers,
-    gains: &[(Key, Gains)],
-    preloader: Option<&mut Preloader>,
-    path: Option<PathBuf>,
-    active: &Active,
-    clip: Clip,
-) -> Result<Voice, String> {
-    let path = path.ok_or_else(|| Problem::NoFile.to_string())?;
-    let wanted = Wanted { path, clip };
-    let targets = targets(mixers, gains);
-    // With no device to play on, the sound made ready stays for the device
-    // that comes to play the run
-    let ready = preloader
-        .filter(|_| !targets.is_empty())
-        .and_then(|preloader| preloader.take(active.id, &wanted));
-    match ready {
-        Some(Ok(sound)) => Voice::start(targets, sound, &wanted.path, active, clip),
-        // Sound that could not be made ready, whose file may have come back
-        // since
-        _ => Voice::open(targets, &wanted.path, active, clip),
-    }
-}
-
-/// Returns the mixer of each device that `gains` name, in their order,
-/// leaving out those that could not open
-fn targets<'a>(mixers: &'a mut Mixers, gains: &[(Key, Gains)]) -> Vec<Target<'a>> {
-    mixers
-        .iter_mut()
-        .filter_map(|(key, mixer)| {
-            let order = gains.iter().position(|(wanted, _)| wanted == key)?;
-            let target = Target {
-                key: key.clone(),
-                mixer: mixer.as_mut().ok()?,
-                gains: gains[order].1.clone(),
-            };
-            Some((order, target))
-        })
-        .sorted_by_key(|(order, _)| *order)
-        .map(|(_, target)| target)
-        .collect()
 }
