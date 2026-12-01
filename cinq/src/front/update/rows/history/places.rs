@@ -72,16 +72,6 @@ impl History {
         .capped()
     }
 
-    #[cfg(test)]
-    fn can_go_back(&self, here: Spot, alive: impl Fn(Spot) -> bool) -> bool {
-        self.behind.iter().any(|&spot| spot != here && alive(spot))
-    }
-
-    #[cfg(test)]
-    fn can_go_forward(&self, here: Spot, alive: impl Fn(Spot) -> bool) -> bool {
-        self.ahead.iter().any(|&spot| spot != here && alive(spot))
-    }
-
     /// Drops the oldest places past the limit, those behind first
     fn capped(self) -> Self {
         let excess = (self.behind.len() + self.ahead.len()).saturating_sub(LIMIT);
