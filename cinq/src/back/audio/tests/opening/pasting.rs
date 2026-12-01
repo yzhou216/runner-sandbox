@@ -9,7 +9,7 @@ use super::super::{
     settle,
 };
 use crate::back::{
-    Audio, Channels, Command, Fault,
+    Audio, Channels, Command, Fault, Workspace,
     audio::sound::{mixer::Mixer, opener::Opener},
 };
 
