@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of cues that send nowhere, because their outputs are gone or fail
-
 use super::*;
 
 #[test]
@@ -15,7 +13,6 @@ fn a_cue_whose_sends_all_name_outputs_that_are_gone_sends_nowhere() {
     assert_eq!(stranded(&gone), 1);
     assert_eq!(gone.stranded_among(show.outputs()), 0);
     assert_eq!(show.stranded_among(gone.outputs()), 1);
-    // Undo brings the output and the sound back
     assert_eq!(stranded(&gone.apply(Command::Undo)), 0);
 }
 
@@ -33,7 +30,6 @@ fn a_cue_that_sends_nowhere_by_choice_or_by_name_does_not_count() {
     // purpose
     assert_eq!(edited(None), 0);
     assert_eq!(edited(Some(Sends::new())), 0);
-    // One send that remains plays
     assert_eq!(edited(Some(sends(&[(1, 0.0), (2, 0.0)]))), 0);
     assert_eq!(edited(Some(sends(&[(2, 0.0)]))), 1);
 }
