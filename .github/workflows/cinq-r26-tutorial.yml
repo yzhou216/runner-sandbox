@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: cinq r26 tutorial
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  doc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - run: |
+          set -x
+          sudo apt-get update && sudo apt-get install -y poppler-utils imagemagick
+          mkdir -p out
+          nix build --no-link --print-out-paths github:yzhou216/cinq/f514b673e#doc -L > out/old.path 2> out/old.log || { tail -n 60 out/old.log; exit 1; }
+          nix build --no-link --print-out-paths ./new#doc -L > out/new.path 2> out/new.log || { tail -n 60 out/new.log; exit 1; }
+          old=$(cat out/old.path); new=$(cat out/new.path)
+          cp "$old"/share/doc/cinq/tutorial.pdf out/old.pdf
+          cp "$new"/share/doc/cinq/tutorial.pdf out/new.pdf
+          pdftotext -layout out/old.pdf out/old.txt
+          pdftotext -layout out/new.pdf out/new.txt
+          cmp out/old.txt out/new.txt && echo TEXT SAME
+          mkdir out/oi out/ni
+          pdfimages -png out/old.pdf out/oi/i
+          pdfimages -png out/new.pdf out/ni/i
+          ls out/oi | wc -l
+          for f in out/oi/*.png; do
+            compare -metric AE "$f" "out/ni/$(basename "$f")" null: 2>&1
+            echo " $f"
+          done | tee out/images.log
+          test "$(ls out/oi | wc -l)" = "$(ls out/ni | wc -l)"
+          ! grep -v '^0 ' out/images.log
+      - run: nix build ./new#checks.x86_64-linux.treefmt -L 2>&1 | tail -n 40
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out
