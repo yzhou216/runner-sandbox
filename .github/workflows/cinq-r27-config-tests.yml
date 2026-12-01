@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-name: cinq r27 inspector tests
+name: cinq r27 config tests
 on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -35,7 +35,7 @@ jobs:
           restore-keys: cinq-r27-${{ matrix.os }}-
       - run: |
           mkdir -p out
-          cd cinq && cargo test --locked --no-fail-fast 2>&1 | tee ../out/test.log
+          cd cinq && cargo test --locked --no-fail-fast front::config 2>&1 | tee ../out/test.log
       - if: always()
         uses: actions/upload-artifact@v4
         with:

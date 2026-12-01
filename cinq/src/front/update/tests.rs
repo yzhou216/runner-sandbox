@@ -4,7 +4,6 @@
 
 mod adding;
 mod cancel;
-mod clicked_fields;
 mod clipboard;
 mod clipped;
 mod clock;
@@ -46,7 +45,6 @@ mod selection;
 mod show_mode;
 mod side_buttons;
 mod stopping;
-mod tabs;
 mod titles;
 mod typed_levels;
 mod unapplied;

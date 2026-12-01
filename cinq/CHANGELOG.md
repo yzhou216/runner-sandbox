@@ -111,20 +111,22 @@ Major changes and improvements in each release of cinq, newest first.
   several devices is made ready on each of them, so that GO still starts them
   together, and a device that comes back during a run joins in step with the
   others.
-- A click inside the level, file, send, address, or channels field that the
-  operator is typing in no longer applies the half-typed text.  Before, the
-  click moved a playing cue to the `-2` of `-25`, or stopped it at the half of a
-  path.  A click anywhere else still applies the field, as leaving it does.
-- A click away from a level, file, send, address, or channels field that holds
-  text that does not apply now tells the reason in the status bar.  Before, the
-  text vanished with no word, as the field showed the value that holds again.
-- A level typed with more than one unit after it, such as `-6 dBdB` or
-  `-6 bdbd`, now reads as no level.  Before, any run of the letters d and b
-  after the number was cut off, so that the text applied as -6 dB.
-- A light level typed with more than one percent sign, such as `50%%`, or with a
-  sign and no number, now reads as no level.  Before, every sign was cut off, so
-  that `50%%` applied as 50 and `%` alone took the instrument out of the light
-  cue.
+- A `config.toml` edited while the system dropped file change events, as when
+  an editor writes it in a burst that overflows the watch queue, is read
+  again.  Before, the edit went unseen until the next change to the file.
+- Choosing an audio device keeps it when `config.toml` is a symbolic link to a
+  file that is not there yet, as with dotfiles not yet checked out, and makes
+  that file.  Before, the choice failed with `No such file`.
+- The problems of `config.toml` that the sidebar lists come in the order of the
+  lines that they start on.  Before, a problem with a list of keys came by the
+  line that the list ends on, after the problems of lines below its start.
+- A `ready_ahead` that is a whole number past 9223372036854775807, such as
+  `99999999999999999999`, is read as the number of seconds that it says, and one
+  past every integer type as the largest that fits.  Before, `config.toml` was
+  said to have a `ready_ahead` that is not 0 or more.
+- Choosing an audio device in a `config.toml` with CRLF line endings adds its
+  line with CRLF.  Before, the line ended with LF and left the file mixed until
+  cinq formatted it, which it cannot where the file is read-only.
 
 ## v0.1.8
 

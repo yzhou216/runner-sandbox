@@ -75,8 +75,8 @@ impl App {
     /// operator left half done.  A command typed halfway goes, so that a stray
     /// `d` cannot wait through a click and an edit to delete a cue.  A level
     /// or the channels typed into a field apply once it is left or at any
-    /// click outside it, before the message acts, so that GO fires a cue at the
-    /// level typed and no key after a click opens a device.  A link that failed to
+    /// click, before the message acts, so that GO fires a cue at the level
+    /// typed and no key after a click opens a device.  A link that failed to
     /// open is forgotten once its help page closes.
     pub(super) fn next(self, message: Message) -> (Self, Task<Message>) {
         let passive = passive(&message) || self.aimless(&message);
@@ -84,9 +84,7 @@ impl App {
         let clicked = matches!(message, Message::Clicked);
         // Typing into a field keeps its text, which the operator leaves with
         // anything else, Enter included
-        let in_field = matches!(message, Message::SettingTyped(..) | Message::ClickedIn(..));
-        // Click in the field being typed in, as to mend a typo, leaves nothing
-        let inside = clicked && self.typing.pressed_in_typed();
+        let in_field = matches!(message, Message::SettingTyped(..));
         let kept = passive || clicked || in_field;
         // Field that the keyboard enters or leaves ends the run of edits to its
         // text, so that each visit makes a change of its own to undo, as each
@@ -103,9 +101,8 @@ impl App {
         };
         // Field that the keyboard leaves takes its rejected text with it, so
         // that the status bar tells the reason, which the field no longer does
-        let leaves = !kept || (clicked && !inside && this.typing.waiting());
-        let unapplied = leaves.then(|| this.unapplied()).flatten();
-        let app = if passive || in_field || inside {
+        let unapplied = (!kept).then(|| this.unapplied()).flatten();
+        let app = if passive || in_field {
             this
         } else {
             this.settled()
@@ -114,13 +111,7 @@ impl App {
         // another window, as one that another program took and gave back
         let waiting = typing && !matches!(message, Message::Report(Report::WindowFocused(_)));
         let app = Self {
-            typing: app
-                .typing
-                .lingering(waiting, kept)
-                .with_pressed_in(match message {
-                    Message::ClickedIn(setting) => Some(setting),
-                    _ => None,
-                }),
+            typing: app.typing.lingering(waiting, kept),
             notices: app.notices.while_typing(typing),
             ..app
         };

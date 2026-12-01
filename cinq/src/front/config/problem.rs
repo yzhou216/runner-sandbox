@@ -88,6 +88,6 @@ fn line_start(text: &str, span: &Range<usize>) -> usize {
 }
 
 /// Returns the line of `text` that `span` starts on, counted from one
-fn line(text: &str, span: &Range<usize>) -> usize {
+pub(super) fn line(text: &str, span: &Range<usize>) -> usize {
     text[..span.start].matches('\n').count() + 1
 }

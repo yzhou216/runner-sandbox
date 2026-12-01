@@ -15,7 +15,7 @@ use crate::{
     front::{
         App, Message, Setting,
         message::reasons,
-        view::{OUTPUT_NAME, SPACING, clicked_in, format, reached, theme},
+        view::{OUTPUT_NAME, SPACING, format, reached, theme},
     },
 };
 
@@ -72,10 +72,7 @@ fn channels<'a>(app: &App, output: &Output) -> [Element<'a, Message>; 2] {
         CHANNELS_ROOM,
         &reasons::channels,
     );
-    [
-        clicked_in(reached(channels), Setting::Channels(output.id)),
-        help(reasons::channels_help(), rejection),
-    ]
+    [reached(channels), help(reasons::channels_help(), rejection)]
 }
 
 /// Returns the cells of the level that new cues send to `output`
@@ -92,12 +89,9 @@ fn new_cues<'a>(app: &App, output: &Output) -> [Element<'a, Message>; 2] {
         // Unit keeps a gap from the help that follows it, which would
         // otherwise read on from it
         container(
-            row![
-                clicked_in(reached(new_cues), Setting::NewCues(output.id)),
-                text("dB")
-            ]
-            .spacing(SPACING)
-            .align_y(Center),
+            row![reached(new_cues), text("dB")]
+                .spacing(SPACING)
+                .align_y(Center),
         )
         .padding(Padding::ZERO.right(SPACING))
         .into(),
