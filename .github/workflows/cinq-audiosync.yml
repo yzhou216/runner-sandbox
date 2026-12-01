@@ -6,7 +6,9 @@
 # (master f514b673e) and after (08db1ad98) the start of devices together, on
 # recordings of null sinks of a PulseAudio server (audiosync/record.sh)
 name: cinq audiosync
-on: push
+on:
+  push:
+    paths: ['audiosync/**', 'cinq-new/**', '.github/workflows/cinq-audiosync.yml']
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true

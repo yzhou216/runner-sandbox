@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Checks the ALSA route devices of audiosync/record.sh on a null sink
+name: cinq routetest
+on:
+  push:
+    paths: ['routetest/**', '.github/workflows/cinq-routetest.yml']
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          nix build --out-link tools nixpkgs#pulseaudio nixpkgs#ffmpeg-headless nixpkgs#alsa-utils nixpkgs#bc
+          nix build --out-link alsa-plugins nixpkgs#alsa-plugins
+          PATH=$(for tool in tools*; do printf '%s/bin:' "$(readlink -f "$tool")"; done)$PATH
+          export ALSA_PLUGIN_DIR
+          ALSA_PLUGIN_DIR=$(readlink -f alsa-plugins)/lib/alsa-lib
+          bash -x routetest/run.sh out 2>&1 | tee out.log
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: route
+          path: |
+            out
+            out.log
