@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how the hints of back and forward name the place they go to
-
 use unicode_width::UnicodeWidthStr;
 
 use super::{super::hints::keyboard::place, memo, opened};
@@ -18,9 +16,9 @@ fn on_show(outputs_shown: bool) -> App {
             CueList::new("Main", vec![memo(1), memo(2)]),
             CueList::new("A cue list with a very long name", vec![memo(3)]),
         ]),
-        outputs_shown,
         ..opened(false, false)
     }
+    .navigating(|navigation| navigation.with_outputs_shown(outputs_shown))
 }
 
 #[test]
