@@ -1,0 +1,147 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Checks the example projects of the project-flake skill, a snapshot of which
+# project-flake/examples holds: nix flake check, the build, nix fmt, and the
+# dev shell of the C and Rust examples on x86_64 and aarch64 GNU/Linux and
+# aarch64 Darwin, the riscv64 example cross-built on both GNU/Linux runners
+# and run on RISE's riscv64 runner, and the builds of the cross.nix snippet
+# of references/cross.md, which project-flake/cross holds, on both.
+name: project-flake examples
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  check:
+    name: ${{ matrix.example }} on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [c, rust]
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - name: nix flake check
+        run: |
+          mkdir -p out
+          nix flake check -L ./project-flake/examples/${{ matrix.example }} 2>&1 | tee out/check.log
+      - name: Build and run greet
+        run: |
+          nix build ./project-flake/examples/${{ matrix.example }}
+          [ "$(result/bin/greet Nix | tee out/run.log)" = 'Hello, Nix!' ]
+      - name: nix fmt changes nothing
+        working-directory: project-flake/examples/${{ matrix.example }}
+        run: |
+          nix fmt 2>&1 | tee ../../../out/fmt.log
+          git diff --exit-code
+      - name: Dev shell
+        working-directory: project-flake/examples/${{ matrix.example }}
+        run: |
+          case ${{ matrix.example }} in
+          c) nix develop -c sh -c 'make check && make clean' ;;
+          rust) nix develop -c sh -c 'cargo clippy -- --deny warnings && cargo test && rustfmt --edition 2024 --check src/*.rs' ;;
+          esac 2>&1 | tee ../../../out/shell.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.example }}-${{ matrix.os }}
+          path: out
+  riscv64-build:
+    name: riscv64 built on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - name: nix flake check
+        run: |
+          mkdir -p out
+          nix flake check -L ./project-flake/examples/riscv64 2>&1 | tee out/check.log
+          grep -q 'rvsum-tests' out/check.log
+      - name: Dev shell
+        working-directory: project-flake/examples/riscv64
+        run: |
+          # shellcheck disable=SC2016 # The dev shell expands CC
+          nix develop -c sh -c 'echo "CC=$CC" && make && make check RUN=qemu-riscv64 && make clean' 2>&1 | tee ../../../out/shell.log
+      - name: Package for the riscv64 runner
+        run: |
+          nix build ./project-flake/examples/riscv64
+          mkdir run
+          readlink -f result > run/path.txt
+          nix-store -qR result | tar -cf run/closure.tar -T -
+          cp project-flake/examples/riscv64/tests/run.sh run
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: riscv64-${{ matrix.os }}
+          path: out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: run-${{ matrix.os }}
+          path: run
+          retention-days: 3
+  riscv64-run:
+    name: riscv64 built on ${{ matrix.os }}, run on riscv64
+    needs: riscv64-build
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ubuntu-24.04-riscv
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: run-${{ matrix.os }}
+      - run: |
+          uname -m
+          sudo tar -xf closure.tar -C /
+          sh -x run.sh "$(cat path.txt)/bin/rvsum"
+  cross:
+    name: cross.nix snippet built on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - name: Build for every system of the snippet
+        run: |
+          mkdir -p out
+          flake=./project-flake/cross
+          system=$(nix eval --raw --impure --expr builtins.currentSystem)
+          nix eval --json "$flake#packages.$system" --apply builtins.attrNames | tee out/attrs.json
+          status=0
+          for target in x86_64-linux aarch64-linux riscv64-linux x86_64-freebsd; do
+            if nix build -L "$flake#$target" -o "result-$target" > "out/$target.log" 2>&1; then
+              echo "$target: built $(readlink -f "result-$target")" | tee -a out/summary.txt
+            else
+              echo "$target: failed" | tee -a out/summary.txt
+              tail -20 "out/$target.log"
+              status=1
+            fi
+          done
+          exit $status
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cross-${{ matrix.os }}
+          path: out
