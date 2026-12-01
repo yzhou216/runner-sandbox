@@ -4,44 +4,33 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# project-flake: examples of the skill on GNU/Linux, Darwin, and riscv64
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+The project-flake skill, which writes flake-parts flakes in the layout of
+cinq and rv64_emu, ships three example projects.  `project-flake/examples`
+holds a snapshot of them, and `project-flake/cross` holds the C example with
+the `flake/cross.nix` snippet of the skill's `references/cross.md`.
+`.github/workflows/project-flake-examples.yml` checks them.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Runs
 
-## Setup
+Run 46661500724 on 94ebe06, all twelve jobs passed:
 
-Fork this repository, then clone it into the agent's skills directory:
+- `examples/c` and `examples/rust` on `ubuntu-latest`, `ubuntu-24.04-arm`,
+  and `macos-latest`: `nix flake check` (the build with `make check` or
+  `cargo test`, `reuse lint`, and treefmt), `nix build` with
+  `result/bin/greet Nix` printing `Hello, Nix!`, `nix fmt` changing nothing
+  (11 and 14 files), and the dev shell (`make check`, or `cargo clippy`,
+  `cargo test`, and the nightly `rustfmt --check`).
+- `examples/riscv64` cross-built on `ubuntu-latest` and `ubuntu-24.04-arm`:
+  `nix flake check` with the tests under `qemu-riscv64`, and the dev shell's
+  `CC=riscv64-unknown-linux-gnu-gcc` building and testing with
+  `make check RUN=qemu-riscv64`.  Both builds ran natively on RISE's
+  `ubuntu-24.04-riscv` (`uname -m` printed `riscv64`), unpacked from their
+  store closures, and passed `tests/run.sh`.
+- The `cross.nix` snippet built `.#x86_64-linux`, `.#aarch64-linux`,
+  `.#riscv64-linux`, and `.#x86_64-freebsd` on both GNU/Linux runners,
+  aarch64 to x86_64-freebsd included.
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+The first push, b893194, started run 46661289692, which the second push
+cancelled before it finished.
