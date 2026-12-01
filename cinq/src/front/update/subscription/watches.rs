@@ -21,6 +21,14 @@ fn units(app: &App) -> usize {
     app.subscription().units()
 }
 
+/// Returns the default configuration once `set` has changed it, since its
+/// text is private to the module
+fn configured(set: impl FnOnce(&mut Config)) -> Config {
+    let mut config = Config::default();
+    set(&mut config);
+    config
+}
+
 #[test]
 fn files_that_cues_have_read_are_watched_and_a_show_without_any_is_not() {
     let app = show(None);
@@ -36,10 +44,7 @@ fn files_that_cues_have_read_are_watched_and_a_show_without_any_is_not() {
 fn the_file_of_the_configuration_is_watched_when_there_is_one() {
     let with = |source| {
         units(&App {
-            config: Config {
-                source,
-                ..Config::default()
-            },
+            config: configured(|config| config.source = source),
             ..App::default()
         })
     };
@@ -50,12 +55,9 @@ fn the_file_of_the_configuration_is_watched_when_there_is_one() {
 
 #[test]
 fn an_address_to_listen_on_starts_a_listener_and_none_does_not() {
-    let with = |osc_listen| {
+    let with = |address| {
         units(&App {
-            config: Config {
-                osc_listen,
-                ..Config::default()
-            },
+            config: configured(|config| config.osc_listen = address),
             ..App::default()
         })
     };
