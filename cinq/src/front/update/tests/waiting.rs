@@ -24,7 +24,6 @@ fn cues(app: &App) -> usize {
 }
 
 #[test]
-#[ignore = "a turn of the wheel in the main window keeps a typed operator waiting"]
 fn a_turn_of_the_wheel_drops_the_keys_typed_halfway() {
     let waiting = delivered(show(Some(CueId(4))), "2 d");
     assert_eq!(waiting.typing.keys().len(), 2);
@@ -34,14 +33,13 @@ fn a_turn_of_the_wheel_drops_the_keys_typed_halfway() {
 }
 
 #[test]
-#[ignore = "z z, z t, and z b drop the hint to paste, though they only scroll"]
 fn keys_that_only_scroll_keep_the_hint_to_paste() {
-    let copied = delivered(show(Some(CueId(4))), "y y");
-    assert!(on_clipboard(&copied).is_some());
+    let copied = || delivered(show(Some(CueId(4))), "y y");
+    assert!(on_clipboard(&copied()).is_some());
     ["Control+e", "Control+y", "z z", "z t", "z b"]
         .into_iter()
         .for_each(|keys| {
-            let after = delivered(copied.clone(), keys);
+            let after = delivered(copied(), keys);
             assert!(on_clipboard(&after).is_some(), "{keys}");
         });
 }
