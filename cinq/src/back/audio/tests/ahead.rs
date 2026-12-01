@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which sounds are made ready ahead, by the cues that start soon
-
 use std::path::PathBuf;
 
 use super::{READY_AHEAD, cues_within, upcoming, upcoming_cues};
