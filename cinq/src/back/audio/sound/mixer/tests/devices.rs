@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the streams and the devices that the mix renders for
-
 use std::time::Duration;
 
 use kira::backend::cpal::cpal::{ErrorKind, SampleFormat};

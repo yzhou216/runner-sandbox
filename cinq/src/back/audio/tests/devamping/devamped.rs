@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a devamped run leaving its loop at the planned pass end
-
 use super::*;
 use crate::back::{Media, audio::probe, workspace::tests::loaded};
 
