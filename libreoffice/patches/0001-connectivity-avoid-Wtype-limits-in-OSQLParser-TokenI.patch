@@ -1,0 +1,44 @@
+From b3979de76d99f583b8b4d30bbcb7e90a3cc2c15b Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 1 Dec 2026 05:38:50 -0800
+Subject: [PATCH] connectivity: avoid -Wtype-limits in OSQLParser::TokenIDToStr
+
+Since Bison 3.6, YYTRANSLATE checks that its argument is not negative:
+
+  (0 <= (YYX) && (YYX) <= YYMAXUTOK ? ... : YYSYMBOL_YYUNDEF)
+
+TokenIDToStr passes a sal_uInt32, so every GCC build with such a Bison
+warns:
+
+  workdir/YaccTarget/connectivity/source/parse/sqlbison.cxx:
+  warning: comparison of unsigned expression in '>= 0' is always true
+  [-Wtype-limits]
+
+Coverity reported the same as cid#1497933, which
+77919edd1fe447d9574ff3636e036d6459cf445a suppressed.  Pass the token
+number as int, the type that yylex returns and YYTRANSLATE expects, and
+drop the suppression.  A value above YYMAXUTOK still maps to
+YYSYMBOL_YYUNDEF, whether it stays positive or wraps to a negative int,
+so TokenIDToStr returns the same string for every input.
+---
+ connectivity/source/parse/sqlbison.y | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/connectivity/source/parse/sqlbison.y b/connectivity/source/parse/sqlbison.y
+index 553df4f..5bb1f08 100644
+--- a/connectivity/source/parse/sqlbison.y
++++ b/connectivity/source/parse/sqlbison.y
+@@ -4609,8 +4609,8 @@ OString OSQLParser::TokenIDToStr(sal_uInt32 nTokenID, const IParseContext* pCont
+ 
+ 	if (aStr.isEmpty())
+ 	{
+-		// coverity[unsigned_compare : SUPPRESS] - YYTRANSLATE is out of our control
+-		aStr = yytname[YYTRANSLATE(nTokenID)];
++		// YYTRANSLATE tests 0 <= its argument, so pass a signed int as yylex returns
++		aStr = yytname[YYTRANSLATE(static_cast<int>(nTokenID))];
+ 		if(aStr.startsWith("SQL_TOKEN_"))
+ 			aStr = aStr.copy(10);
+ 		switch( nTokenID )
+-- 
+2.56.1
+
