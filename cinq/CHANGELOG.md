@@ -119,7 +119,6 @@ Major changes and improvements in each release of cinq, newest first.
 - Keys that only scroll the list, such as `z z`, `z t`, and `z b`, keep the
   hint to paste what a copy or cut took.  Before, they dropped it.
 
-
 ## v0.1.8
 
 - cinq ships one keymap, `vi`, and no longer the `cua` keymap.  A configuration
