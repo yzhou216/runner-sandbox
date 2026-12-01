@@ -1,0 +1,216 @@
+// SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! Where the lines of a block come from: text that the reader has not read yet, or `Syntax`
+//! that a `%let` form already holds.  Text is read one line at a time, with the token rules
+//! that are in scope when the line is reached.
+
+use std::sync::Arc;
+
+use meta_lisp_diagnostics::{Outcome, SourceFile, Span};
+use meta_lisp_notation::{Context, parse_line};
+use meta_lisp_reader::{BlockShape, Item, Line, TokenKind, next_block_line, peek_line};
+use meta_lisp_tree::{BlockReference, ScopeSet, Syntax, SyntaxKind};
+
+use crate::State;
+
+#[derive(Clone, Debug)]
+pub(crate) enum Source {
+    Text {
+        source: Arc<SourceFile>,
+        offset: usize,
+        shape: BlockShape,
+        /// Scopes of the block itself, before the block's own let and step scopes
+        base: ScopeSet,
+    },
+    Syntax {
+        items: Arc<[Syntax]>,
+        index: usize,
+    },
+}
+
+impl Source {
+    pub(crate) fn of_block(block: &BlockReference, base: ScopeSet) -> Self {
+        Source::Text {
+            source: block.source.clone(),
+            offset: block.start,
+            shape: BlockShape {
+                column: block.column,
+                end: block.end,
+            },
+            base,
+        }
+    }
+
+    pub(crate) fn of_file(source: &Arc<SourceFile>, base: ScopeSet) -> Self {
+        Source::Text {
+            source: source.clone(),
+            offset: 0,
+            shape: BlockShape::file(source),
+            base,
+        }
+    }
+}
+
+/// One line and where reading continues after it.
+pub(crate) struct NextLine {
+    pub(crate) syntax: Syntax,
+    pub(crate) span: Option<Span>,
+    pub(crate) rest: Vec<Source>,
+}
+
+fn replaced(sources: &[Source], top: Source) -> Vec<Source> {
+    sources[..sources.len() - 1]
+        .iter()
+        .cloned()
+        .chain(std::iter::once(top))
+        .collect()
+}
+
+/// The next line from a stack of sources, read with the notation in `state` and with the scopes
+/// the block has added so far.
+pub(crate) fn next_line(
+    sources: &[Source],
+    added: &ScopeSet,
+    state: &State,
+    is_binding: &dyn Fn(&Syntax) -> bool,
+) -> Outcome<Option<NextLine>> {
+    match sources.last() {
+        None => Ok(None),
+        Some(Source::Text {
+            source,
+            offset,
+            shape,
+            base,
+        }) => match next_block_line(source, *offset, *shape, &state.notation.tokens)? {
+            None => next_line(&sources[..sources.len() - 1], added, state, is_binding),
+            Some(line) => {
+                let context = Context {
+                    scope: state.notation.clone(),
+                    scopes: base.union(added),
+                    source: source.clone(),
+                };
+                let (syntax, line) = joined_line(source, *shape, line, &context, is_binding)?;
+                let rest = replaced(
+                    sources,
+                    Source::Text {
+                        source: source.clone(),
+                        offset: line.end,
+                        shape: *shape,
+                        base: base.clone(),
+                    },
+                );
+                Ok(Some(NextLine {
+                    syntax,
+                    span: Some(line.span(source)),
+                    rest,
+                }))
+            }
+        },
+        Some(Source::Syntax { items, index }) => match items.get(*index) {
+            None => next_line(&sources[..sources.len() - 1], added, state, is_binding),
+            Some(item) => {
+                let after = replaced(
+                    sources,
+                    Source::Syntax {
+                        items: items.clone(),
+                        index: index + 1,
+                    },
+                );
+                match &item.kind {
+                    SyntaxKind::Block(block) => {
+                        let nested = after
+                            .into_iter()
+                            .chain([Source::of_block(block, item.scopes.clone())])
+                            .collect::<Vec<_>>();
+                        next_line(&nested, added, state, is_binding)
+                    }
+                    _ => Ok(Some(NextLine {
+                        syntax: item.with_scopes(added),
+                        span: item.span.clone(),
+                        rest: after,
+                    })),
+                }
+            }
+        },
+    }
+}
+
+/// Source offset just after a line's last item, not counting its indented group.
+fn line_end(line: &Line) -> usize {
+    line.items
+        .iter()
+        .rev()
+        .find(|item| !matches!(item, Item::Nested(_)))
+        .map_or(line.start, |item| item.span().end())
+}
+
+/// Whether a line starts with a literal that continues the line before it, such as `else` or
+/// a repeated `|`.
+fn starts_continuation(line: &Line, context: &Context) -> bool {
+    match line.items.first() {
+        Some(Item::Token(token)) => {
+            matches!(token.kind, TokenKind::Name | TokenKind::Delimiter)
+                && context.scope.continues_line(&token.text)
+        }
+        _ => false,
+    }
+}
+
+/// Reads a line, joined with the sibling lines after it that continue it.  A line that is a
+/// complete binding stands alone; any other line takes the next line when that line starts
+/// with a literal that only something already read can be waiting for, so that `else` and
+/// further `|` clauses may start lines of their own.
+fn joined_line(
+    source: &Arc<SourceFile>,
+    shape: BlockShape,
+    line: Line,
+    context: &Context,
+    is_binding: &dyn Fn(&Syntax) -> bool,
+) -> Outcome<(Syntax, Line)> {
+    let parsed = parse_line(line.items.clone(), line_end(&line), context);
+    if matches!(&parsed, Ok(syntax) if is_binding(syntax)) {
+        return parsed.map(|syntax| (syntax, line));
+    }
+    match next_block_line(source, line.end, shape, &context.scope.tokens)? {
+        Some(next) if starts_continuation(&next, context) => {
+            let merged = Line {
+                items: line
+                    .items
+                    .iter()
+                    .chain(next.items.iter())
+                    .cloned()
+                    .collect(),
+                indentation: line.indentation,
+                start: line.start,
+                end: next.end,
+            };
+            joined_line(source, shape, merged, context, is_binding)
+        }
+        _ => parsed.map(|syntax| (syntax, line)),
+    }
+}
+
+/// Whether any line remains in a stack of sources.
+pub(crate) fn has_more(sources: &[Source], state: &State) -> Outcome<bool> {
+    match sources.last() {
+        None => Ok(false),
+        Some(Source::Text {
+            source,
+            offset,
+            shape,
+            ..
+        }) => match peek_line(source, *offset, &state.notation.tokens)? {
+            Some(start) if start.first < shape.end => Ok(true),
+            _ => has_more(&sources[..sources.len() - 1], state),
+        },
+        Some(Source::Syntax { items, index }) => {
+            if *index < items.len() {
+                Ok(true)
+            } else {
+                has_more(&sources[..sources.len() - 1], state)
+            }
+        }
+    }
+}

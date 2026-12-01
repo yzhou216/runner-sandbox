@@ -1,0 +1,506 @@
+// SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! Whole programs in memory, from source text to the value of `main`.
+
+use std::{collections::HashMap, path::Path};
+
+use super::*;
+
+/// Source files held in memory.
+#[derive(Default)]
+struct Memory(HashMap<PathBuf, String>);
+
+impl Sources for Memory {
+    fn read(&self, path: &Path) -> Option<String> {
+        self.0.get(path).cloned()
+    }
+}
+
+fn kernel_only() -> Manifest {
+    Manifest {
+        prelude: PreludeChoice::None,
+        ..Manifest::default()
+    }
+}
+
+/// The value of `main` in a kernel-only program, or the rendered error.
+fn kernel_program(text: &str) -> Result<String, String> {
+    let memory = Memory::default();
+    let session = Session::new("/project", kernel_only(), &memory);
+    session
+        .compile_text("main.mlisp", text)
+        .map(|compiled| main_value(&compiled.value).to_string())
+        .map_err(|diagnostic| format!("{}: {}", diagnostic.code, diagnostic.render()))
+}
+
+fn value(text: &str) -> String {
+    kernel_program(text).unwrap_or_else(|error| panic!("{error}"))
+}
+
+fn error_code(text: &str) -> String {
+    match kernel_program(text) {
+        Ok(value) => panic!("expected an error, got {value}"),
+        Err(error) => error.split(':').next().unwrap_or_default().to_owned(),
+    }
+}
+
+#[test]
+fn the_kernel_example_computes_a_mean() {
+    let program = r#"(%token comment ";")
+; A semicolon starts a comment from this line on.
+
+(%data Sequence (element) Done (More element (Sequence element)))
+
+(%signature sum (%arrow (Sequence %integer) %integer))
+(%define sum
+  (%lambda
+    (%clause (Done) 0)
+    (%clause ((More head tail)) (%integer.add head (sum tail)))))
+
+(%define count
+  (%lambda
+    (%clause (Done) 0)
+    (%clause ((More _ tail)) (%integer.add 1 (count tail)))))
+
+; The integers from low to high, inclusive.
+(%define range
+  (%lambda
+    (%clause (low high) (%when (%compare low high) 1) Done)
+    (%clause (low high) (More low (range (%integer.add low 1) high)))))
+
+(%define statistics
+  (%lambda
+    (%clause (numbers)
+      (%let ((%define total (sum numbers))
+             (%define size (count numbers)))
+        (%record (total total) (size size) (mean (%integer.divide total size)))))))
+
+(%define main (%field (statistics (range 1 10)) mean))
+"#;
+    assert_eq!(value(program), "5");
+}
+
+#[test]
+fn integers_have_arbitrary_precision() {
+    let program = "(%define factorial (%lambda (%clause (0) 1) (%clause (n) (%integer.multiply n (factorial (%integer.subtract n 1))))))
+(%define main (factorial 30))";
+    assert_eq!(value(program), "265252859812191058636308480000000");
+}
+
+#[test]
+fn mutually_recursive_tail_calls_run_in_constant_space() {
+    let program =
+        "(%define isEven (%lambda (%clause (0) 1) (%clause (n) (isOdd (%integer.subtract n 1)))))
+(%define isOdd (%lambda (%clause (0) 0) (%clause (n) (isEven (%integer.subtract n 1)))))
+(%define main (isEven 1000000))";
+    assert_eq!(value(program), "1");
+}
+
+#[test]
+fn deep_recursion_and_long_lists_do_not_overflow() {
+    let program = "(%define build (%lambda (%clause (0 list) list) (%clause (n list) (build (%integer.subtract n 1) (%cons n list)))))
+(%define length (%lambda (%clause (%nil) 0) (%clause ((%cons _ rest)) (%integer.add 1 (length rest)))))
+(%define main (length (build 200000 %nil)))";
+    assert_eq!(value(program), "200000");
+}
+
+#[test]
+fn division_by_zero_aborts() {
+    assert_eq!(error_code("(%define main (%integer.divide 1 0))"), "abort");
+}
+
+#[test]
+fn comment_markers_can_change_in_the_middle_of_a_file() {
+    let program = "(%token comment \"#\")
+# A comment (with an unbalanced parenthesis
+(%define first 1)
+(%hide (%token comment \"#\"))
+(%token comment \";\")
+; Another comment ) here
+(%define main (%integer.add first 1))";
+    assert_eq!(value(program), "2");
+}
+
+#[test]
+fn records_project_and_update() {
+    let program = "(%define person (%record (name \"Ada\") (age 36)))
+(%define older (%update person (age 37)))
+(%define main (%record (name (%field older name)) (age (%field older age)) (was (%field person age))))";
+    assert_eq!(value(program), "{ age = 37, name = \"Ada\", was = 36 }");
+}
+
+#[test]
+fn lists_and_shown_values() {
+    let program = "(%data Option (a) None (Some a))
+(%define main (%list (Some (Some 1)) None (Some None)))";
+    assert_eq!(value(program), "[Some (Some 1), None, Some None]");
+    assert_eq!(value("(%define main (%show (%list 1 2)))"), "\"[1, 2]\"");
+}
+
+#[test]
+fn a_block_line_without_parentheses_is_a_group() {
+    let program = "%define double (%lambda (%clause (x) (%integer.add x x)))
+%define main (double 21)";
+    assert_eq!(value(program), "42");
+}
+
+#[test]
+fn errors_name_the_problem() {
+    assert_eq!(error_code("(%define main undefinedName)"), "unbound-name");
+    assert_eq!(
+        error_code("(%define main 1)\n(%integer.add 1 2)\n(%define other 2)"),
+        "expression-before-end"
+    );
+    assert_eq!(
+        error_code("(%define ones (%cons 1 ones))\n(%define main ones)"),
+        "recursive-value"
+    );
+    assert_eq!(
+        error_code(
+            "(%define size (%lambda (%clause (x) x)))\n(%define other 1)\n(%define size (%lambda (%clause (y) y)))"
+        ),
+        "duplicate-definition"
+    );
+}
+
+#[test]
+fn imports_between_files() {
+    let memory = Memory(HashMap::from([
+        (
+            PathBuf::from("/project/main.mlisp"),
+            "(%define Helper (%import \"./helper\"))\n(%open Helper)\n(%define main (double (%field Helper base)))".to_owned(),
+        ),
+        (
+            PathBuf::from("/project/helper.mlisp"),
+            "(%define base 21)\n(%define double (%lambda (%clause (x) (%integer.add x x))))".to_owned(),
+        ),
+    ]));
+    let session = Session::new("/project", kernel_only(), &memory);
+    let compiled = session
+        .compile_file(Path::new("main.mlisp"))
+        .unwrap_or_else(|error| panic!("{}", error.render()));
+    assert_eq!(main_value(&compiled.value).to_string(), "42");
+}
+
+#[test]
+fn import_cycles_are_errors() {
+    let memory = Memory(HashMap::from([
+        (
+            PathBuf::from("/project/a.mlisp"),
+            "(%define B (%import \"./b\"))\n(%define main 1)".to_owned(),
+        ),
+        (
+            PathBuf::from("/project/b.mlisp"),
+            "(%define A (%import \"./a\"))\n(%define other 1)".to_owned(),
+        ),
+    ]));
+    let session = Session::new("/project", kernel_only(), &memory);
+    let error = session
+        .compile_file(Path::new("a.mlisp"))
+        .expect_err("a cycle fails");
+    assert_eq!(error.code, "import-cycle");
+}
+
+/// The value of `main` in a program written with the standard prelude, or the rendered error.
+fn standard_program(text: &str) -> Result<String, String> {
+    let memory = Memory::default();
+    let session = Session::new("/project", Manifest::default(), &memory);
+    session
+        .compile_text("main.mlisp", text)
+        .map(|compiled| main_value(&compiled.value).to_string())
+        .map_err(|diagnostic| format!("{}: {}", diagnostic.code, diagnostic.render()))
+}
+
+fn standard(text: &str) -> String {
+    standard_program(text).unwrap_or_else(|error| panic!("{error}"))
+}
+
+fn standard_error(text: &str) -> String {
+    match standard_program(text) {
+        Ok(value) => panic!("expected an error, got {value}"),
+        Err(error) => error.split(':').next().unwrap_or_default().to_owned(),
+    }
+}
+
+#[test]
+fn operators_follow_the_prelude_table() {
+    assert_eq!(standard("main = 1 + 2 * 3"), "7");
+    assert_eq!(standard("main = 1 + 2 * 3 == 7"), "True");
+    assert_eq!(standard("main = - 1 + 2"), "1");
+    assert_eq!(standard("main = 10 - 3 - 2"), "5");
+    assert_eq!(standard("main = 1 :: 2 :: Nil"), "[1, 2]");
+    assert_eq!(standard("main = (1, \"one\")"), "(1, \"one\")");
+    assert_eq!(
+        standard("main = [1, 2, 3] |> map (x => x * 10)"),
+        "[10, 20, 30]"
+    );
+    assert_eq!(standard_error("main = 1 == 2 == 3"), "parse");
+}
+
+#[test]
+fn if_is_a_function_with_lazy_branches() {
+    let program = "factorial n = if n == 0 then 1 else n * factorial (n - 1)
+main = factorial 20";
+    assert_eq!(standard(program), "2432902008176640000");
+    assert_eq!(
+        standard("main = if 1 < 2 then \"yes\" else abort \"never\""),
+        "\"yes\""
+    );
+    assert_eq!(standard("main = False && abort \"never\""), "False");
+    assert_eq!(
+        standard("main = if 2 < 1 then 1 else if 3 < 2 then 2 else 3"),
+        "3"
+    );
+}
+
+#[test]
+fn data_types_and_clauses() {
+    let program = "type Tree a =
+  | Leaf
+  | Node (Tree a) a (Tree a)
+
+insert x Leaf = Node Leaf x Leaf
+insert x (Node left value right) =
+  if x < value then Node (insert x left) value right
+  else if x > value then Node left value (insert x right)
+  else Node left value right
+
+toList Leaf = Nil
+toList (Node left value right) = append (toList left) (value :: toList right)
+
+main = [5, 2, 8, 1, 5] |> foldLeft (tree x => insert x tree) Leaf |> toList";
+    assert_eq!(standard(program), "[1, 2, 5, 8]");
+}
+
+#[test]
+fn match_and_multi_clause_lambdas() {
+    let program = "type Shape =
+  | Circle Integer
+  | Rectangle Integer Integer
+
+area shape = match shape
+  | Circle radius => 3 * radius * radius
+  | Rectangle width height => width * height
+
+describe =
+  | 0 => \"none\"
+  | 1 => \"one\"
+  | n when n < 0 => \"negative\"
+  | _ => \"many\"
+
+main = (map area [Circle 1, Rectangle 2 3], map describe [0, 1, - 5, 7])";
+    assert_eq!(
+        standard(program),
+        "([3, 6], [\"none\", \"one\", \"negative\", \"many\"])"
+    );
+}
+
+#[test]
+fn records_with_punning_updates_and_projection() {
+    let program = "ada = { name = \"Ada\", age = 36 }
+older = { ada with age = 37 }
+summary person =
+  name = person.name
+  age = person.age
+  { name, age }
+main = (summary older, ada.age)";
+    assert_eq!(standard(program), "({ age = 37, name = \"Ada\" }, 36)");
+    assert_eq!(standard("main = {}"), "{}");
+}
+
+#[test]
+fn where_binds_after_the_body() {
+    let program = "sumOfSquares a b = square a + square b
+  where square x = x * x
+
+average numbers = total / size
+  where
+    total = sum numbers
+    size = length numbers
+
+main = (sumOfSquares 3 4, average [2, 4, 9])";
+    assert_eq!(standard(program), "(25, 5)");
+}
+
+#[test]
+fn blocks_are_nested_lets() {
+    let program = "greet person =
+  title = if person.formal then \"Dr. \" else \"\"
+  name = title ++ person.name
+  \"Hello, \" ++ name ++ \"!\"
+main = greet { formal = True, name = \"Hopper\" }";
+    assert_eq!(standard(program), "\"Hello, Dr. Hopper!\"");
+}
+
+#[test]
+fn literal_tokens_are_contextual() {
+    let program = "then = 3
+ready = True
+main = if ready then (then) else 0";
+    assert_eq!(standard(program), "3");
+}
+
+#[test]
+fn fixity_is_scoped_and_belongs_to_the_spelling() {
+    let program = "leftToRight a b c =
+  infix left 7 _+_
+  a + b * c
+main = (leftToRight 1 2 3, 1 + 2 * 3)";
+    assert_eq!(standard(program), "(9, 7)");
+    let shadowed = "joined a b =
+  x + y = x ++ y
+  a + b
+main = joined \"con\" \"cat\"";
+    assert_eq!(standard(shadowed), "\"concat\"");
+}
+
+#[test]
+fn templates_keep_their_meaning_where_names_are_shadowed() {
+    let program = "syntax expression \"unless\" condition:expression \"then\" body:expression \"else\" other:expression =
+  if condition then other else body
+
+check ready =
+  if_then_else_ = 0
+  unless ready then 1 else 2
+
+main = (check True, check False)";
+    assert_eq!(standard(program), "(2, 1)");
+}
+
+#[test]
+fn template_binders_do_not_capture_use_site_names() {
+    let program = "syntax expression \"withDefault\" option:expression \"or\" fallback:expression =
+  match option
+    | Some value => value
+    | None => fallback
+
+lookup value = withDefault None or value
+main = lookup 42";
+    assert_eq!(standard(program), "42");
+}
+
+#[test]
+fn new_operators_with_lazy_signatures() {
+    let program = "infix right 1 _?_:_
+_?_:_ : Boolean -> Lazy a -> Lazy a -> a
+True ? whenTrue : _ = whenTrue
+False ? _ : whenFalse = whenFalse
+
+safeDivide x y = y == 0 ? 0 : x / y
+main = (safeDivide 10 2, safeDivide 1 0)";
+    assert_eq!(standard(program), "(5, 0)");
+}
+
+#[test]
+fn opening_float_shadows_the_operators() {
+    let program = "circleArea radius =
+  open Float
+  pi * radius * radius
+main = circleArea 2.0";
+    assert_eq!(standard(program), "12.566370614359172");
+}
+
+#[test]
+fn lambdas_and_folds() {
+    assert_eq!(
+        standard(
+            "main = foldLeft (total item => total + item.price) 0 [{ price = 3 }, { price = 4 }]"
+        ),
+        "7"
+    );
+    assert_eq!(
+        standard("main = map (| Some x => x | None => 0) [Some 1, None]"),
+        "[1, 0]"
+    );
+    assert_eq!(
+        standard("main = range 1 5 |> filter (x => remainder x 2 == 1) |> reverse"),
+        "[5, 3, 1]"
+    );
+    assert_eq!(standard("main = show [Some 1, None]"), "\"[Some 1, None]\"");
+}
+
+#[test]
+fn missing_cases_and_unreachable_clauses_are_errors() {
+    assert_eq!(
+        standard_error(
+            "type Color = | Red | Green | Blue\nname = | Red => \"red\" | Green => \"green\"\nmain = name Red"
+        ),
+        "non-exhaustive-match"
+    );
+    assert_eq!(
+        standard_error(
+            "value option = match option\n  | Nnoe => 0\n  | Some x => x\nmain = value None"
+        ),
+        "unreachable-clause"
+    );
+    assert_eq!(
+        standard_error("first (x :: _) = x\nmain = first [1]"),
+        "non-exhaustive-match"
+    );
+    assert_eq!(
+        standard(
+            "describe = | 0 => \"zero\" | n when n > 0 => \"positive\" | _ => \"negative\"\nmain = describe 5"
+        ),
+        "\"positive\""
+    );
+}
+
+#[test]
+fn the_missing_case_and_the_misspelling_are_named() {
+    let error = standard_program(
+        "type Color = | Red | Green | Blue\nname = | Red => 1 | Green => 2\nmain = name Red",
+    )
+    .expect_err("a case is missing");
+    assert!(error.contains("no clause matches `Blue`"), "{error}");
+    let error = standard_program(
+        "value option = match option\n  | Nnoe => 0\n  | Some x => x\nmain = value None",
+    )
+    .expect_err("a clause is unreachable");
+    assert!(error.contains("did you mean `None`?"), "{error}");
+}
+
+#[test]
+fn type_errors_are_reported() {
+    assert_eq!(standard_error("main = 1 + \"two\""), "type-mismatch");
+    assert_eq!(
+        standard_error("main = (x => x) == (y => y)"),
+        "compare-functions"
+    );
+    assert_eq!(
+        standard_error(
+            "type Box = | Box (Integer -> Integer)\nmain = Box (x => x) == Box (x => x)"
+        ),
+        "compare-functions"
+    );
+    assert_eq!(
+        standard_error("selfApply x = x x\nmain = 1"),
+        "infinite-type"
+    );
+    assert_eq!(standard_error("main = { a = 1 }.b"), "record-fields");
+    assert_eq!(
+        standard_error("broken : a -> a\nbroken x = x + 1\nmain = broken 1"),
+        "type-mismatch"
+    );
+    assert_eq!(standard_error("main = if 1 then 2 else 3"), "type-mismatch");
+}
+
+#[test]
+fn polymorphism_rows_and_signatures() {
+    let program = "getName person = person.name
+pair = (getName { name = \"Ada\", age = 36 }, getName { name = \"Grace\" })
+identity2 : a -> a
+identity2 x = x
+main = (pair, identity2 1, identity2 \"one\", map identity2 [True])";
+    assert_eq!(
+        standard(program),
+        "((\"Ada\", \"Grace\"), (1, (\"one\", [True])))"
+    );
+    let polymorphic_recursion = "type Nested a = | Flat a | Deeper (Nested (List a))
+depth : Nested a -> Integer
+depth (Flat _) = 0
+depth (Deeper inner) = 1 + depth inner
+main = depth (Deeper (Deeper (Flat [[1]])))";
+    assert_eq!(standard(polymorphic_recursion), "2");
+}

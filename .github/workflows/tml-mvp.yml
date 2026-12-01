@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The Meta Lisp MVP (tml) on every platform it should build on: the flake's
+# checks with Nix on GNU/Linux and Darwin, and cargo's tests on Windows.
+name: tml mvp
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  nix:
+    name: nix flake check on ${{ matrix.system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {system: x86_64-linux, os: ubuntu-latest}
+          - {system: aarch64-linux, os: ubuntu-24.04-arm}
+          - {system: aarch64-darwin, os: macos-latest}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: mkdir -p out
+      - run: nix flake check -L ./tml 2>&1 | tee out/flake-check.log
+      - name: Run a program with the built tool
+        run: |
+          nix build ./tml
+          printf 'type Tree a =\n  | Leaf\n  | Node (Tree a) a (Tree a)\n\nsize Leaf = 0\nsize (Node left _ right) = size left + 1 + size right\n\nmain = size (Node (Node Leaf 1 Leaf) 2 Leaf)\n' > out/tree.mlisp
+          ./result/bin/mlisp types out/tree.mlisp | tee out/types.txt
+          test "$(./result/bin/mlisp run out/tree.mlisp | tee out/run.txt)" = 2
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.system }}
+          path: out
+  windows:
+    name: cargo test on windows-latest
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: mkdir -p out && rustc --version | tee out/rustc.txt
+      - run: cd tml && cargo test --workspace 2>&1 | tee ../out/cargo-test.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-windows
+          path: out
