@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Debug cargo test of two cinq snapshots (tip/ and master/) in a FreeBSD
+# virtual machine, with the target directory outside the workspace.
+name: cinq r26 freebsd
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [tip, master]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.1'
+          arch: x86_64
+          mem: 6144
+          cpu: 4
+          envs: 'TREE'
+          prepare: pkg install -y rust scdoc pkgconf alsa-lib alsa-plugins wayland libxkbcommon mesa-libs mesa-dri vulkan-loader dejavu git
+          run: |
+            cd "${{ matrix.tree }}"
+            export CARGO_TARGET_DIR=/tmp/target
+            cargo test > "$GITHUB_WORKSPACE/test-${{ matrix.tree }}.log" 2>&1 || echo "exit $?" >> "$GITHUB_WORKSPACE/test-${{ matrix.tree }}.log"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-${{ matrix.tree }}
+          path: test-${{ matrix.tree }}.log
+          if-no-files-found: ignore
