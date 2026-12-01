@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which texts a search takes for each other
-
 use super::matching;
 
 fn finds(name: &str, typed: &str) -> bool {
