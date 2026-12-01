@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keeper of unsaved changes, which keeps them in the state
-//! directory until they are gone
-
 use std::time::Duration;
 
 use super::*;

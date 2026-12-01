@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a search matching the text of every column that the list shows
-//! of a row, as Vim matches the whole line, but for the state, in the cue
-//! list and in the outputs
-
 use super::{after, one_list, output_editing::on, output_rows::at, search::searched};
 use crate::{
     back::{
