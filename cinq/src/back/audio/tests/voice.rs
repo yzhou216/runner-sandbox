@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the clock of a run following its sound, on the mock backend of
-//! kira, which plays ten milliseconds of sound each time a test lets it
-
 use std::{thread, time::Duration};
 
 use kira::{AudioManager, backend::mock::MockBackend, sound::streaming::StreamingSoundData};
