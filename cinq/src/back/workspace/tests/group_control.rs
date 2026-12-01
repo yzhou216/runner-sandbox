@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the cues that act on a group and of what waits inside it
-
 mod control;
 mod readying;
 mod stopping;
