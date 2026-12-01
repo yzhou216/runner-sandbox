@@ -126,8 +126,9 @@ fn unsaved_changes_are_kept_under_cinq_unsaved_of_a_state_directory() {
 fn revision_counts_only_a_change_of_the_show() {
     let app = storm();
     let version = app.show.version;
-    assert_eq!(app.clone().with_revision().show.version, version);
+    let app = app.with_revision();
+    assert_eq!(app.show.version, version);
     let changed = renamed(app, "Cue");
     assert_eq!(changed.show.version, version + 1);
-    assert_eq!(changed.clone().with_revision().show.version, version + 1);
+    assert_eq!(changed.with_revision().show.version, version + 1);
 }

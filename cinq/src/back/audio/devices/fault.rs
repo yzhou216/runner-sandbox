@@ -142,7 +142,8 @@ mod tests {
 
     #[test]
     fn reason_is_given_only_for_a_failure_beyond_absence_and_channels() {
-        let reasons: Vec<_> = faults().iter().map(Fault::reason).collect();
+        let all = faults();
+        let reasons: Vec<_> = all.iter().map(Fault::reason).collect();
         assert_eq!(
             reasons,
             [None, Some("busy"), Some("odd"), Some("pulled"), None, None]
