@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# rv64_emu: commits that split the sources into small files
+# rv64_emu: split into small files, and its fold into master
 
 This session checked 12 commits of
 [yzhou216/rv64_emu](https://github.com/yzhou216/rv64_emu) on top of master
@@ -28,6 +28,7 @@ runner without QEMU.
 | Run | Runners | Result |
 |-----|---------|--------|
 | [46600749610](https://github.com/yzhou216/runner-sandbox/actions/runs/46600749610) | `ubuntu-latest`, `ubuntu-24.04-arm`, `ubuntu-24.04-riscv` | Passed |
+| [46604298042](https://github.com/yzhou216/runner-sandbox/actions/runs/46604298042) | `ubuntu-latest`, `ubuntu-24.04-arm`, `ubuntu-24.04-riscv` | Passed |
 
 ## Outcome
 
@@ -38,3 +39,18 @@ reused their results from the commit before it.  On aarch64 the last
 commit passed `nix flake check`, and natively on riscv64 it passed all 416
 golden cases and 14 agree cases, so the golden output does not depend on
 QEMU.
+
+## Fold
+
+The 12 commits were then folded into the 2026 commits of master whose
+subjects cover them, from `d932b1a` (the flake) to `22c296f` (getopt),
+while the 2024 commits kept their hashes.
+[check/fold.bundle](check/fold.bundle) holds the 18 rewritten commits,
+tip `257e910ec6c6301ea78eaf316ea0f51c0772625d`, whose tree equals the tip
+above.  Run 46604298042 passed `nix flake check` and `make check` on each
+of them with no warnings, with 371 to 416 golden cases as the history
+adds them; commits without a check target only built.  The rewritten
+commits from the CI commit on also passed the CI of rv64_emu itself on
+temporary branches, after one rerun each for two jobs whose
+`nothing-but-nix` step failed to download `rmz` with HTTP 618.  The fold
+was force-pushed to master of rv64_emu from the laptop.
