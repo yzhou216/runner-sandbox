@@ -1,0 +1,87 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Checks the commits that split rv64_emu into small files, which
+# check/series.bundle holds on top of master of yzhou216/rv64_emu: every
+# commit with check/check-commits.sh on x86_64, the last one with nix flake
+# check on aarch64, and the tests of the last one natively on riscv64.
+name: rv64_emu split small files
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  TIP: fea15224e081184fcf501c8718ac7370a4bfe099
+jobs:
+  commits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: wimpysworld/nothing-but-nix@v12
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/checkout@v7
+      - name: Clone rv64_emu and fetch the series
+        run: |
+          git clone https://github.com/yzhou216/rv64_emu "$RUNNER_TEMP/rv64_emu"
+          git -C "$RUNNER_TEMP/rv64_emu" fetch "$PWD/check/series.bundle" \
+            t3/refactor-split-small-files:series
+          git -C "$RUNNER_TEMP/rv64_emu" log --oneline origin/master^..series
+      - name: Check every commit
+        run: |
+          mkdir -p out
+          status=0
+          REPO="$RUNNER_TEMP/rv64_emu" check/check-commits.sh out/commits.log || status=$?
+          cat out/commits.log
+          exit $status
+      - name: Package the last commit for riscv64
+        run: |
+          nix build "git+file://$RUNNER_TEMP/rv64_emu?rev=$TIP"
+          mkdir run
+          readlink -f result > run/path.txt
+          nix-store -qR result | tar -cf run/closure.tar -T -
+          git -C "$RUNNER_TEMP/rv64_emu" archive "$TIP" tests | tar -x -C run
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: commits
+          path: out/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: run
+          path: run/
+          retention-days: 3
+  aarch64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: wimpysworld/nothing-but-nix@v12
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/checkout@v7
+      - name: Check the last commit
+        run: |
+          git clone https://github.com/yzhou216/rv64_emu "$RUNNER_TEMP/rv64_emu"
+          git -C "$RUNNER_TEMP/rv64_emu" fetch "$PWD/check/series.bundle" \
+            t3/refactor-split-small-files:series
+          nix flake check -L "git+file://$RUNNER_TEMP/rv64_emu?rev=$TIP" 2>&1 | tee flake.log
+          grep 'cases passed' flake.log
+  riscv64:
+    needs: commits
+    runs-on: ubuntu-24.04-riscv
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: run
+      - name: Run the tests of the last commit natively
+        run: |
+          sudo tar -xf closure.tar -C /
+          prog="$(cat path.txt)/bin/rv64_emu"
+          uname -m
+          sh tests/agree.sh "$prog"
+          sh tests/run.sh "$prog"
