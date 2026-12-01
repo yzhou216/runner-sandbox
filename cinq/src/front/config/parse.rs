@@ -146,7 +146,7 @@ fn in_file_order(text: &str, problems: impl Iterator<Item = Problem>) -> Vec<Pro
     problems
         .sorted_by_key(|problem| {
             problem.span.as_ref().map_or((true, 0, 0), |span| {
-                (false, problem::line(text, span), span.end)
+                (false, problem::line_start(text, span), span.end)
             })
         })
         .collect()
