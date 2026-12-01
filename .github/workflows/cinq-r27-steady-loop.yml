@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Loops the hang test of cinq's audio tests, and its neighbours, before and
+# after the change that waits on the gate, in debug and release
+name: cinq r27 steady loop
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  loop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        profile: [debug, release]
+        tree: [before, after]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: loops
+        run: nix develop ./${{ matrix.tree }} -c ./loop.sh ${{ matrix.tree }} ${{ matrix.profile }} 2>&1 | tee loop-${{ matrix.tree }}-${{ matrix.profile }}.log
+      - if: always()
+        run: grep -E 'RESULT|failure' loop-*.log || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: loop-${{ matrix.os }}-${{ matrix.profile }}-${{ matrix.tree }}
+          path: loop-*.log
