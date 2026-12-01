@@ -9,6 +9,6 @@ mod commands;
 mod loading;
 mod readings;
 
-pub(crate) use commands::*;
+pub(in crate::back) use commands::*;
 pub(crate) use loading::*;
 pub(crate) use readings::*;
