@@ -206,9 +206,8 @@ impl Mixer {
         // Stream that has called has done so after its start, so zero
         // nanoseconds mean that it has not
         let tells = &self.tells;
-        let called = Some(tells.called.load(Ordering::Relaxed))
-            .filter(|nanos| *nanos > 0)
-            .map(Duration::from_nanos);
+        let nanos = tells.called.load(Ordering::Relaxed);
+        let called = (nanos > 0).then(|| Duration::from_nanos(nanos));
         let stalled = stalled(tells.started.elapsed(), called);
         (tells.lost.load(Ordering::Relaxed) || stalled).then(|| {
             tells

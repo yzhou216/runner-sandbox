@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the edits of one field that undo takes back one visit at a time:
-//! keys typed in a row make one change, until the keyboard leaves the field or
-//! enters it again
-
 use super::{after, history::cue, output_editing::on, show, typed_into, typing};
 use crate::{
     back::{CueId, Edit},
@@ -15,7 +11,7 @@ use crate::{
 /// Types `text` into the name of the selected output, one key at a time, with
 /// the reports of the widgets that the keyboard stays in the field
 fn into_output(app: App, text: &str) -> App {
-    let id = app.output.expect("an output is selected");
+    let id = app.navigation.output().expect("an output is selected");
     typed_into(app, text, |prefix| {
         Message::SettingTyped(Setting::OutputName(id), prefix)
     })

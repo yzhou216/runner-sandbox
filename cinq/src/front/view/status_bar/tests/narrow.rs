@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a bar too narrow for its text, down to none
-
 use unicode_width::UnicodeWidthStr;
 
 use super::{
