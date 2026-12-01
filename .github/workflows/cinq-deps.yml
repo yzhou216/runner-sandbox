@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: cinq deps audit
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: tools
+        run: cargo install cargo-audit cargo-outdated --locked
+      - name: run
+        working-directory: cinq
+        run: |
+          mkdir -p ../out
+          # Cargo.toml needs src targets to resolve, so add stubs
+          mkdir -p src && echo 'fn main(){}' > src/main.rs && echo 'fn main(){}' > build.rs
+          cargo audit 2>&1 | tee ../out/audit.txt || true
+          cargo tree -d --locked 2>&1 | tee ../out/tree-d.txt || true
+          cargo update --dry-run 2>&1 | tee ../out/update-dry.txt || true
+          cargo outdated -R --root-deps-only 2>&1 | tee ../out/outdated.txt || true
+          cargo outdated -R 2>&1 | tee ../out/outdated-all.txt || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out
