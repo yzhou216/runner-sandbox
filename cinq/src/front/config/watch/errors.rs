@@ -17,37 +17,22 @@
 //! the problems clear, or before those left at the end.  The problems
 //! screen itself draws on the terminal that [`held`] keeps apart.
 
+mod bounded;
 mod look;
+mod screen;
 #[cfg(test)]
 mod tests;
 
 use std::{
     env,
     io::{self, IsTerminal, Write},
-    iter, panic, process,
-    sync::{
-        Mutex, TryLockError,
-        mpsc::{self, RecvTimeoutError},
-    },
+    panic, process,
+    sync::{Mutex, TryLockError, mpsc},
     thread,
-    time::Duration,
 };
 
-use terminal_size::terminal_size_of;
-
 use crate::{front::config::Config, held, lock::lock};
-
-/// Escape sequence that switches a terminal to its alternate screen
-const ENTER: &str = "\x1b[?1049h";
-
-/// Escape sequence that switches a terminal back to its main screen
-const LEAVE: &str = "\x1b[?1049l";
-
-/// Escape sequence that homes the cursor and erases the screen
-const CLEAR: &str = "\x1b[H\x1b[2J";
-
-/// Time between looks at the size of the terminal while the problems show
-const RESIZE: Duration = Duration::from_millis(250);
+use screen::{restored, screen, written};
 
 /// Configuration whose problems the alternate screen of standard error
 /// shows, while it does
@@ -121,85 +106,6 @@ pub(super) fn warner(errors: Errors) -> mpsc::Sender<Config> {
         }),
     });
     sender
-}
-
-/// Draws the problems of each configuration from `configs` on the problems
-/// screen of standard error, and draws them again when the terminal changes
-/// size while they show
-fn screen(configs: &mpsc::Receiver<Config>) {
-    let size = || {
-        held::terminal()
-            .ok()
-            .and_then(|terminal| terminal_size_of(&terminal))
-    };
-    // Readings, and while the problems show, a pause now and then without one
-    let readings = iter::from_fn(|| {
-        let reading = if lock(&SHOWN).is_some() {
-            configs.recv_timeout(RESIZE)
-        } else {
-            configs.recv().map_err(|_| RecvTimeoutError::Disconnected)
-        };
-        match reading {
-            Err(RecvTimeoutError::Disconnected) => None,
-            reading => Some(reading.ok()),
-        }
-    });
-    readings.fold(size(), |seen, reading| {
-        let now = size();
-        let mut shown = lock(&SHOWN);
-        let resized = shown.as_ref().filter(|_| now != seen).cloned();
-        if let Some(config) = reading.or(resized) {
-            redrawn(&mut shown, config);
-        }
-        now
-    });
-}
-
-/// Draws the problems of `config` on the terminal in place of those that
-/// `shown` holds, and holds the output of the program while any are left
-fn redrawn(shown: &mut Option<Config>, config: Config) {
-    let problems = !config.problems.is_empty();
-    if problems {
-        held::hold();
-    }
-    let _ = held::terminal()
-        .and_then(|mut terminal| terminal.write_all(switched(shown.is_some(), &config).as_bytes()));
-    *shown = problems.then_some(config);
-    if !problems {
-        held::release();
-    }
-}
-
-/// Returns what takes a terminal from the problems screen, when it is
-/// `showing`, or from its main screen, to the problems of `config`: their
-/// own screen while there are any, and the main screen once there are none
-fn switched(showing: bool, config: &Config) -> String {
-    let drawn = written(config);
-    match (showing, drawn.is_empty()) {
-        (false, true) => String::new(),
-        (true, true) => LEAVE.to_owned(),
-        (false, false) => format!("{ENTER}{CLEAR}{drawn}"),
-        (true, false) => format!("{CLEAR}{drawn}"),
-    }
-}
-
-/// Returns the problems of `config` as miette draws them
-fn written(config: &Config) -> String {
-    config
-        .reports()
-        .map(|report| format!("{report:?}\n"))
-        .collect()
-}
-
-/// Switches the terminal back from the problems screen that shows those of
-/// `config`, then writes what was held meanwhile on the main screen, and
-/// last the problems, so that they stay in sight
-fn restored(shown: &mut Option<Config>) {
-    if let Some(config) = shown.take() {
-        let _ = held::terminal().and_then(|mut terminal| terminal.write_all(LEAVE.as_bytes()));
-        held::release();
-        held::write(written(&config).as_bytes());
-    }
 }
 
 /// Returns whether standard error is a terminal that can switch screens,
