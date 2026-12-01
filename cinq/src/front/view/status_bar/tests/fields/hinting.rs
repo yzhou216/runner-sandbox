@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which keys the bar hints where a field has the keyboard
-
 use super::*;
 
 #[test]
