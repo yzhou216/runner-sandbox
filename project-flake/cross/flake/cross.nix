@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
 {
   perSystem =
     {
@@ -13,7 +17,6 @@
         aarch64-linux = pkgs.pkgsCross.aarch64-multiplatform.callPackage ./greet.nix { };
         riscv64-linux = pkgs.pkgsCross.riscv64.callPackage ./greet.nix { };
         x86_64-freebsd = pkgs.pkgsCross.x86_64-freebsd.callPackage ./greet.nix { };
-        x86_64-windows = pkgs.pkgsCross.mingw-ucrt-x86_64.callPackage ./greet.nix { };
       };
     in
     {

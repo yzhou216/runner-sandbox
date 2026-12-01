@@ -19,7 +19,11 @@ stdenv.mkDerivation {
 
   enableParallelBuilding = true;
 
-  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+  installPhase = ''
+    runHook preInstall
+    install -D rvsum "$out/bin/rvsum"
+    runHook postInstall
+  '';
 
   meta = {
     description = "Sum of integers, added by RISC-V instructions";

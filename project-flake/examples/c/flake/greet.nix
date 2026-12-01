@@ -19,9 +19,13 @@ stdenv.mkDerivation {
 
   enableParallelBuilding = true;
 
-  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-
   doCheck = true;
+
+  installPhase = ''
+    runHook preInstall
+    install -D greet "$out/bin/greet"
+    runHook postInstall
+  '';
 
   meta = {
     description = "Greeting in C";
