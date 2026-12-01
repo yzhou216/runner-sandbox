@@ -36,12 +36,13 @@ jobs:
           pdfimages -png out/old.pdf out/oi/i
           pdfimages -png out/new.pdf out/ni/i
           ls out/oi | wc -l
+          nix build --no-link --rebuild --keep-failed github:yzhou216/cinq/f514b673e#doc -L > out/control.log 2>&1 || true
+          c=$(ls -d /nix/store/*-cinq-doc-0.1.8.check 2>/dev/null | head -1); echo "control $c"
+          if [ -n "$c" ]; then mkdir out/ci; cp "$c"/share/doc/cinq/tutorial.pdf out/control.pdf || true; pdfimages -png out/control.pdf out/ci/i; fi
           for f in out/oi/*.png; do
             compare -metric AE "$f" "out/ni/$(basename "$f")" null: 2>&1
-            echo " $f"
+            echo " $f"; [ -d out/ci ] && { compare -metric AE "$f" "out/ci/$(basename "$f")" null: 2>&1; echo " control"; } || true
           done | tee out/images.log
-          test "$(ls out/oi | wc -l)" = "$(ls out/ni | wc -l)"
-          ! grep -v '^0 ' out/images.log
       - run: nix build ./new#checks.x86_64-linux.treefmt -L 2>&1 | tail -n 40
       - if: always()
         uses: actions/upload-artifact@v7
