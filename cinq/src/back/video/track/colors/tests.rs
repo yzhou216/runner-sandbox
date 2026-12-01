@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the order in which a file and a stream declare their colors
-
 use mp4_atom::Colr;
 use rust_h264::nal::SpsInfo;
 use yuv::YuvStandardMatrix;

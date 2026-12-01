@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys and places that expand a collapsed group, which a
-//! selection, standby, or a jump that reaches a hidden cue opens
-
 use super::{
     collapsed::{closed, collapsed, folded, selected},
     operators::rows,
@@ -73,7 +70,7 @@ fn go_that_moves_the_selection_with_standby_into_a_group_expands_it() {
         );
         App {
             workspace: Workspace::new(vec![list]),
-            selected: Some(CueId(9)),
+            navigation: app.navigation.with_selected(Some(CueId(9))),
             ..app
         }
         .send(Command::Standby {
