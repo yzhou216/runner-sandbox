@@ -4,44 +4,37 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# rv64_emu: commits that split the sources into small files
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+This session checked 12 commits of
+[yzhou216/rv64_emu](https://github.com/yzhou216/rv64_emu) on top of master
+`22c296f9c7db2c39df2e05cd994f353a5e6309bc`.  They build each object next
+to its source, split the harness into `src/harness` and the cache into
+lookup, report and geometry files, read the test program arguments with
+`strtol()`, move `agree.sh` to `tests`, and tidy the assembly comments,
+prototypes and `.gitignore`.  The commits were not public yet, so they
+travelled as [check/series.bundle](check/series.bundle), tip
+`fea15224e081184fcf501c8718ac7370a4bfe099`.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+[check/check-commits.sh](check/check-commits.sh) ran `nix flake check` on
+every commit, counted the warnings in the Nix build log, and ran
+`make check` in the development shell of each commit under
+`qemu-riscv64`.  The last commit also ran `nix flake check` on aarch64,
+and its binary ran `tests/agree.sh` and `tests/run.sh` on a RISE riscv64
+runner without QEMU.
 
-## Setup
+## Runs
 
-Fork this repository, then clone it into the agent's skills directory:
+| Run | Runners | Result |
+|-----|---------|--------|
+| [46600749610](https://github.com/yzhou216/runner-sandbox/actions/runs/46600749610) | `ubuntu-latest`, `ubuntu-24.04-arm`, `ubuntu-24.04-riscv` | Passed |
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+## Outcome
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+All 12 commits passed both checks with no warnings: 410 golden cases up to
+the commit that switches to `strtol()`, 416 from it on, and 14 agree cases
+each.  The `.gitignore` commit changes no input of the test checks, so Nix
+reused their results from the commit before it.  On aarch64 the last
+commit passed `nix flake check`, and natively on riscv64 it passed all 416
+golden cases and 14 agree cases, so the golden output does not depend on
+QEMU.
