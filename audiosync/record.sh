@@ -56,8 +56,7 @@ done
 for sink in house booth mix; do
   pactl load-module module-null-sink sink_name=$sink rate=48000 channels=2 > /dev/null
 done
-printf '[keys]\ngo = ["Space", "F9"]\npanic = ["Escape", "F10"]\n' > "$XDG_CONFIG_HOME/cinq/config.toml"
-printf 'osc_listen = "127.0.0.1:53000"\n' >> "$XDG_CONFIG_HOME/cinq/config.toml"
+printf 'osc_listen = "127.0.0.1:53000"\n\n[keys]\ngo = ["Space", "F9"]\npanic = ["Escape", "F10"]\n' > "$XDG_CONFIG_HOME/cinq/config.toml"
 bash "$here/make-show.sh" "$show"
 cp -r "$show" "$out/show"
 
@@ -88,7 +87,7 @@ pcm.mixpulse {
 }
 pcm.houseroute {
   type route
-  slave { pcm "mixpulse"; channels 2 }
+  slave { pcm "mixpulse"; channels 2; format FLOAT_LE }
   ttable.0.0 1
   ttable.0.1 0
   ttable.1.0 0
@@ -96,7 +95,7 @@ pcm.houseroute {
 }
 pcm.boothroute {
   type route
-  slave { pcm "mixpulse"; channels 2 }
+  slave { pcm "mixpulse"; channels 2; format FLOAT_LE }
   ttable.0.0 0
   ttable.0.1 0
   ttable.1.0 0
@@ -139,6 +138,9 @@ run_mode() {
   local mode=$1 sinks
   "asoundrc_$mode"
   if [ "$mode" = sinks ]; then sinks='house booth'; else sinks=mix; fi
+  # What ALSA and cinq make of the two devices, kept as evidence
+  for dev in house booth; do aplay -D "$dev" "$show/cal.wav" >> "$out/aplay-$mode.log" 2>&1 || echo "aplay $dev failed" >> "$out/aplay-$mode.log"; done
+  "$cinq" --audio-devices > "$out/devices-$mode.tsv" 2>&1 || true
   recorders=()
   for sink in $sinks; do
     parecord -d "$sink.monitor" --rate=48000 --channels=2 --file-format=wav "$out/$mode-$sink.wav" &
@@ -157,7 +159,7 @@ run_mode() {
   (cd "$show" && exec "$cinq" sync.cinq.toml >> "$out/cinq-$mode.log" 2>&1) &
   pid=$!
   sleep 8
-  swaymsg -q '[title="^sync.cinq.toml - cinq$"] focus'
+  swaymsg -q '[title="^sync.cinq.toml - cinq$"] focus' || true
   sleep 1
   shot "$mode-start"
   # GO 1 to 12, each on both devices

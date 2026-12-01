@@ -42,7 +42,7 @@ jobs:
             nix build --out-link result-cinq ./cinq-new#cinq
           fi
           nix build --out-link tools nixpkgs#sway-unwrapped nixpkgs#wtype nixpkgs#grim \
-            nixpkgs#pulseaudio nixpkgs#ffmpeg-headless nixpkgs#gawk
+            nixpkgs#pulseaudio nixpkgs#ffmpeg-headless nixpkgs#gawk nixpkgs#alsa-utils
           nix build --out-link alsa-plugins nixpkgs#alsa-plugins
           ls -d tools* result-cinq alsa-plugins
       - name: Record the sound of both devices
