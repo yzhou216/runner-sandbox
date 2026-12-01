@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+name: cinq freebsd test
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [tip, master]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.1'
+          arch: x86_64
+          envs: 'TREE'
+          prepare: pkg install -y bash rust scdoc pkgconf alsa-lib alsa-plugins wayland libxkbcommon mesa-libs vulkan-loader
+          run: |
+            mkdir -p /tmp/out
+            cd "$TREE"
+            cargo test --locked -j 4 > /tmp/out/test.log 2>&1
+            echo "exit $?" >> /tmp/out/test.log
+            mkdir -p "$GITHUB_WORKSPACE/out"
+            cp /tmp/out/test.log "$GITHUB_WORKSPACE/out/test.log"
+        env:
+          TREE: ${{ matrix.tree }}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.tree }}
+          path: out
