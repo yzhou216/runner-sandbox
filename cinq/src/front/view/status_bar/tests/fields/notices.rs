@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that outlast the words of a notice that is cut
-
 use super::*;
 
 #[test]
