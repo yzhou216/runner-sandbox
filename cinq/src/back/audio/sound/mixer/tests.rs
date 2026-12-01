@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of mixing sounds into the channels of a device, which need no
-//! device: the mix renders into a buffer as the stream of a device would
-
 mod devices;
 mod fading;
 mod routing;
@@ -99,7 +96,6 @@ impl Bench {
         self
     }
 
-    /// Renders [`FRAMES`] frames and returns each channel of them
     fn render(&mut self) -> Vec<Vec<f32>> {
         let mut out = vec![1.0; FRAMES * self.channels];
         self.mix.render(&mut out);
