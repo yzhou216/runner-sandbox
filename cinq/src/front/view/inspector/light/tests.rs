@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of when the light patch shows its help on addresses
-
 use iced::advanced::widget::{Tree, tree};
 
 use super::{NAME_ROOM, levels::levels_now_fits, now_fits, page, shows_help};
@@ -19,15 +17,16 @@ use crate::{
 
 #[test]
 fn the_help_on_addresses_shows_only_while_an_address_has_the_keyboard_or_is_refused() {
-    let app = |address_held| App {
-        keyboard: Keyboard {
-            held: Held {
-                address: address_held,
-                ..Held::default()
-            },
-            ..Keyboard::default()
-        },
-        ..App::default()
+    let app = |address_held| {
+        App::default().typing_changed(|typing| {
+            typing.with_keyboard(Keyboard {
+                held: Held {
+                    address: address_held,
+                    ..Held::default()
+                },
+                ..Keyboard::default()
+            })
+        })
     };
     let refused = Some("1 to 512".to_owned());
     assert!(!shows_help(&app(false), None));
@@ -47,7 +46,6 @@ fn states(tree: &mut Tree) -> Vec<&mut State> {
         .collect()
 }
 
-/// Returns whether each of those has the keyboard
 fn held(tree: &mut Tree) -> Vec<bool> {
     states(tree)
         .into_iter()
@@ -55,7 +53,6 @@ fn held(tree: &mut Tree) -> Vec<bool> {
         .collect()
 }
 
-/// Returns an app whose light patch holds `count` instruments
 fn patched(count: usize) -> App {
     let workspace = (0..count).fold(Workspace::default(), |workspace, _| {
         workspace.apply(Command::Patch(PatchEdit::Add))

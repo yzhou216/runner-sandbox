@@ -4,9 +4,12 @@
 
 //! Sentences of the help page that name the keys of the keymap in use
 
+use itertools::Itertools;
+
 use crate::front::keymap::{Action, Keymap};
 
-/// Sentences of the first steps, with a mark of `KEYS` where a key goes
+/// Sentences of the first steps, each marked where the key of an action of
+/// `KEYS` goes
 const STEPS: [&str; 10] = [
     "{go} is GO, which fires the standby cue.",
     "{panic} is Panic, which stops everything.",
@@ -40,7 +43,7 @@ const KEYS: [(&str, Action); 12] = [
 /// add and name a cue.  A sentence that needs a key the keymap leaves unbound
 /// is left out, as the table leaves out its action.
 pub(super) fn first_steps(keymap: &Keymap) -> String {
-    let steps: Vec<String> = STEPS
+    let steps = STEPS
         .into_iter()
         .filter_map(|sentence| {
             KEYS.into_iter()
@@ -50,8 +53,8 @@ pub(super) fn first_steps(keymap: &Keymap) -> String {
                 })
         })
         .chain(["The table lists every key.".to_owned()])
-        .collect();
-    format!("First steps: {}", steps.join("  "))
+        .join("  ");
+    format!("First steps: {steps}")
 }
 
 /// Tells what a count typed before a key does, which is the same for the
