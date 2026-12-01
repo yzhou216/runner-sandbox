@@ -110,7 +110,6 @@ impl CueList {
 }
 
 impl<'a> Groups<'a> {
-    /// Returns the list that the groups are of
     pub fn list(&self) -> &'a CueList {
         self.list
     }

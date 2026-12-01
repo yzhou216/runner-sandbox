@@ -2,16 +2,12 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Timings of what a view of a long list works out, which take long to run
-//! and so are ignored.  Run them with
-//! `cargo test -- --ignored --nocapture speed`.
-
 use std::{
     hint::black_box,
     time::{Duration, Instant},
 };
 
-use super::super::{fitting::fitting, layout::Layout, list};
+use super::super::{fitting::fitting, layout::Layout};
 use crate::{
     back::{Cue, CueId, Kind, Workspace, fresh},
     front::fixtures::app_of,
@@ -48,12 +44,13 @@ fn best(work: impl Fn()) -> Duration {
 }
 
 #[test]
+// Run with `cargo test -- --ignored --nocapture speed`
 #[ignore = "timing"]
 fn speed_of_the_columns_and_problems_of_a_long_list_grows_in_step_with_its_cues() {
     let time = |count: u32| {
         let app = app_of(long(count));
         let took = best(|| {
-            let layout = Layout::of(app.current());
+            let layout = Layout::of(&app.workspace, app.current());
             black_box(fitting(&app, &layout, 1000.0));
             black_box(app.workspace.problems().count());
         });
@@ -65,16 +62,4 @@ fn speed_of_the_columns_and_problems_of_a_long_list_grows_in_step_with_its_cues(
         whole < half * 3,
         "twice the cues took {whole:?} for {half:?}"
     );
-}
-
-#[test]
-#[ignore = "timing"]
-fn speed_of_the_view_of_a_long_list() {
-    [1_000, 5_000].into_iter().for_each(|count| {
-        let app = app_of(long(count));
-        let took = best(|| {
-            black_box(list(&app, 1000.0));
-        });
-        println!("{count} cues: list {took:?}");
-    });
 }
