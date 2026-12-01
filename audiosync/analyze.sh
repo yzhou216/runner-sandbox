@@ -47,11 +47,16 @@ report() {
         for (i = 1; i <= n; i++) s[i] = g[i]
         printf "  GOs: n=%d, median %+.2f ms, largest absolute %.2f ms\n", n, median(s, n), m
       }
-      # Clicks of the train: every Booth onset after the GO clicks, against the nearest House onset
+      # Clicks of the train: House ones are the onsets from the 13th GO on that follow each other
+      # one second apart; every Booth onset within half a second of one, in House time, is a join click
+      nt = 0
+      for (j = ncal + 13; j <= nh; j++) if (j == ncal + 13 || (h[j] - h[j - 1] > 0.95 && h[j] - h[j - 1] < 1.05)) tr[++nt] = h[j]; else break
       k = 0
       for (i = ncal + 13; i <= nb; i++) {
-        best = ""; for (j = ncal + 13; j <= nh; j++) { e = b[i] - h[j]; if (best == "" || (e < 0 ? -e : e) < (best < 0 ? -best : best)) best = e }
-        if (best != "") { t[++k] = best * 1000 - cal; printf "  train click %d on Booth at %.3f s: Booth minus House %+.2f ms\n", k, b[i], t[k] }
+        bt = b[i] - cal / 1000
+        best = ""
+        for (j = 1; j <= nt; j++) { e = bt - tr[j]; if (best == "" || (e < 0 ? -e : e) < (best < 0 ? -best : best)) best = e }
+        if (best != "" && best > -0.5 && best < 0.5) { t[++k] = best * 1000; printf "  train click %d on Booth at %.3f s: Booth minus House %+.2f ms\n", k, b[i], t[k] }
       }
       if (k) {
         m = 0; for (i = 1; i <= k; i++) { e = t[i]; if (e < 0) e = -e; if (e > m) m = e }

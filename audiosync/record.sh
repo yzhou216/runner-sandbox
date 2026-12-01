@@ -87,7 +87,7 @@ pcm.mixpulse {
 }
 pcm.houseroute {
   type route
-  slave { pcm "mixpulse"; channels 2; format FLOAT_LE }
+  slave { pcm "mixpulse"; channels 2; format S32_LE }
   ttable.0.0 1
   ttable.0.1 0
   ttable.1.0 0
@@ -95,7 +95,7 @@ pcm.houseroute {
 }
 pcm.boothroute {
   type route
-  slave { pcm "mixpulse"; channels 2; format FLOAT_LE }
+  slave { pcm "mixpulse"; channels 2; format S32_LE }
   ttable.0.0 0
   ttable.0.1 0
   ttable.1.0 0
