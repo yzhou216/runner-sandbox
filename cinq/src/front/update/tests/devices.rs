@@ -61,11 +61,10 @@ fn choosing_a_device_without_a_configuration_directory_lasts_until_cinq_ends() {
 
 #[test]
 fn choosing_a_device_keeps_the_choice_in_the_configuration_file() {
+    let mut config = Config::default();
+    config.source = Source::Missing(PathBuf::from("cinq/config.toml"));
     let app = App {
-        config: Config {
-            source: Source::Missing(PathBuf::from("cinq/config.toml")),
-            ..Config::default()
-        },
+        config,
         ..failing()
     };
     let (chosen, task) = app.chose_audio_device(Some("usb".to_owned()));
