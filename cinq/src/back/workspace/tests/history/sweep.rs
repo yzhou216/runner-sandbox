@@ -99,7 +99,7 @@ fn undo_and_redo_of_every_kind_of_change_return_the_show_and_its_revision() {
                 .filter_map(move |(what, command)| {
                     let before = state(&base);
                     let done = base.clone().apply(command);
-                    done.undoable()?;
+                    (shown(&done) != shown(&base)).then_some(())?;
                     let after = state(&done);
                     let undone = done.apply(Command::Undo);
                     let redone = undone.clone().apply(Command::Redo);
@@ -145,7 +145,7 @@ fn undo_and_redo_of_two_changes_in_a_row_return_the_show_each_time() {
                     .filter_map(move |(which, second)| {
                         let one = base.clone().apply(first.clone());
                         let two = one.clone().apply(second);
-                        (one.undoable().is_some() && two.undoable().is_some()).then_some(())?;
+                        (shown(&one) != shown(&base) && shown(&two) != shown(&one)).then_some(())?;
                         let back = two.clone().apply(Command::Undo).apply(Command::Undo);
                         let again = back.clone().apply(Command::Redo).apply(Command::Redo);
                         let wrong = (shown(&back) != shown(&base))
