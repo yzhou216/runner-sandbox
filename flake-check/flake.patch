@@ -1,157 +1,75 @@
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
 Changes to github.com/yzhou216/flake under test, as a diff against
-2509dfe, under the terms of that repository:
+5ea8323, under the terms of that repository:
 
-  87c02c8 workstation: install plain vim in place of the vim modules
-  81e3adb workstation: collect the garbage of the Macs with nh as well
-  add3a4e darwin: install git-lfs
-  6b3efe2 homebrew: upgrade the casks on activation
-  cc8589b disko: give the disk image room for the closure of galago
-  6a53e5b darwin: drop trippy
+  2181b3c scripts: change the shell of the primary user in darwin_setup.sh
+  3ba2baa galapagos: add the MacBook Air M1 of yiyu
 
-diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
-index 2a39a0b..49c4c36 100644
---- a/modules/darwin/default.nix
-+++ b/modules/darwin/default.nix
-@@ -10,5 +10,7 @@
-     ./editors.nix
-     ./shell.nix
-     ./tools.nix
-+    ./version-control.nix
-+    ./nix.nix
-   ];
- }
-diff --git a/modules/darwin/homebrew.nix b/modules/darwin/homebrew.nix
-index 626edd2..8dc7ba8 100644
---- a/modules/darwin/homebrew.nix
-+++ b/modules/darwin/homebrew.nix
-@@ -13,6 +13,10 @@ in
-   homebrew = {
-     enable = true;
-     global.brewfile = true;
-+
-+    # Upgrade the casks to the versions in the taps that flake.lock pins
-+    onActivation.upgrade = true;
-+
-     casks = [
-       "libreoffice"
-       "scroll-reverser"
-diff --git a/modules/darwin/nix.nix b/modules/darwin/nix.nix
+diff --git a/flake.nix b/flake.nix
+index 4893742..d3e137c 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -195,6 +195,7 @@
+         );
+ 
+       darwinConfigurations = {
++        galapagos = mkDarwin "galapagos";
+         iris = mkDarwin "iris";
+         lexi = mkDarwin "lexi";
+       };
+diff --git a/machines/galapagos/default.nix b/machines/galapagos/default.nix
 new file mode 100644
-index 0000000..f8c3bd5
+index 0000000..c204c2b
 --- /dev/null
-+++ b/modules/darwin/nix.nix
-@@ -0,0 +1,5 @@
-+{ config, ... }:
-+{
-+  # Where darwin_setup.sh clones the flake
-+  programs.nh.flake = "/Users/${config.system.primaryUser}/.config/flake";
-+}
-diff --git a/modules/darwin/tools.nix b/modules/darwin/tools.nix
-index 235ecaf..2363185 100644
---- a/modules/darwin/tools.nix
-+++ b/modules/darwin/tools.nix
-@@ -2,8 +2,5 @@
- {
-   environment.systemPackages = with pkgs; [
-     coreutils
--
--    # network
--    trippy # Run as root, or with --unprivileged
-   ];
- }
-diff --git a/modules/darwin/version-control.nix b/modules/darwin/version-control.nix
-new file mode 100644
-index 0000000..c81ea89
---- /dev/null
-+++ b/modules/darwin/version-control.nix
-@@ -0,0 +1,8 @@
-+{ pkgs, ... }:
-+{
-+  /*
-+    NixOS installs git-lfs through programs.git.lfs, which nix-darwin
-+    lacks.  `git lfs install` writes the filter to ~/.gitconfig.
-+  */
-+  environment.systemPackages = [ pkgs.git-lfs ];
-+}
-diff --git a/modules/nixos/disko/bcachefs.nix b/modules/nixos/disko/bcachefs.nix
-index 413a94c..8523e9d 100644
---- a/modules/nixos/disko/bcachefs.nix
-+++ b/modules/nixos/disko/bcachefs.nix
-@@ -9,9 +9,11 @@
-       /*
-         `imageSize` is only used by the disko image builder
-         (e.g. `vmWithDisko`); real hardware ignores this and sizes the
--        disk from whatever device it lands on.
-+        disk from whatever device it lands on.  After the ESP and swap,
-+        80G leaves about 47G for the root of the image, room for the
-+        closure of galago, and the image file is sparse.
-       */
--      imageSize = "40G";
-+      imageSize = "80G";
-       content = {
-         type = "gpt";
-         partitions = {
-diff --git a/modules/nixos/tty/nix.nix b/modules/nixos/tty/nix.nix
-index 4b283d8..fe5d053 100644
---- a/modules/nixos/tty/nix.nix
-+++ b/modules/nixos/tty/nix.nix
-@@ -1,14 +1,6 @@
- {
-   programs = {
--    nh = {
--      enable = true;
--      flake = "/home/yiyu/.config/flake";
--      clean = {
--        enable = true;
--        extraArgs = "--keep-since 4d --keep 3";
--      };
--    };
--
-+    nh.flake = "/home/yiyu/.config/flake";
-     nix-index.enable = true;
-   };
- }
-diff --git a/modules/workstation/default.nix b/modules/workstation/default.nix
-index d312be7..927ad59 100644
---- a/modules/workstation/default.nix
-+++ b/modules/workstation/default.nix
-@@ -9,5 +9,6 @@
-     ./documentation.nix
-     ./typesetting.nix
-     ./network.nix
-+    ./nix.nix
-   ];
- }
-diff --git a/modules/workstation/editors.nix b/modules/workstation/editors.nix
-index 9b28daf..4c179d0 100644
---- a/modules/workstation/editors.nix
-+++ b/modules/workstation/editors.nix
-@@ -4,9 +4,9 @@
- }:
- {
-   services.emacs.enable = true;
--  programs.vim.enable = true;
-   environment.systemPackages = with pkgs; [
-     neovim
-     steelix
-+    vim
-   ];
- }
-diff --git a/modules/workstation/nix.nix b/modules/workstation/nix.nix
-new file mode 100644
-index 0000000..71c061a
---- /dev/null
-+++ b/modules/workstation/nix.nix
++++ b/machines/galapagos/default.nix
 @@ -0,0 +1,10 @@
++{ ... }:
 +{
-+  # Collect the garbage of the store weekly, keeping recent generations
-+  programs.nh = {
-+    enable = true;
-+    clean = {
-+      enable = true;
-+      extraArgs = "--keep-since 4d --keep 3";
-+    };
-+  };
++  imports = [ ../../modules/darwin ];
++
++  system.primaryUser = "yiyu";
++  networking.hostName = "galapagos";
++
++  # State version of the first install, for the defaults of stateful data
++  system.stateVersion = 7;
 +}
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index 3af9628..731b506 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -5,12 +5,12 @@ set -euo pipefail
+ usage() {
+   echo 'usage: darwin_setup.sh <system>' >&2
+   echo 'where <system> names one of the darwinConfigurations of the flake,' \
+-    'such as iris or lexi' >&2
++    'such as galapagos, iris, or lexi' >&2
+   exit 2
+ }
+ 
+ [ $# -eq 1 ] || usage
+-# Name of the configuration and its user, also written to ~/.zprofile
++# Name of the configuration, also written to ~/.zprofile
+ system=$1
+ case $system in
+   '' | *[![:alnum:]_-]*) usage ;;
+@@ -90,6 +90,10 @@ case " $systems " in
+     ;;
+ esac
+ 
++# The user that the configuration sets up, whose login shell becomes bash
++user=$(nix_flakes eval --raw \
++  ".#darwinConfigurations.$system.config.system.primaryUser")
++
+ # nix-darwin, with the darwin-rebuild of the darwin input that flake.lock pins
+ darwin_rebuild=$(nix_flakes build --no-link --print-out-paths \
+   ".#darwinConfigurations.$system.config.system.build.darwin-rebuild")
+@@ -99,7 +103,7 @@ sudo "$darwin_rebuild/bin/darwin-rebuild" switch --flake ".#$system" \
+ 
+ # Change login shell to bash for the user of the system
+ printf '%s\n' "$password" |
+-  sudo -S chsh -s /run/current-system/sw/bin/bash "$system"
++  sudo -S chsh -s /run/current-system/sw/bin/bash "$user"
+ 
+ # Nothing is left for the next login to run
+ rm -f ~/.zprofile

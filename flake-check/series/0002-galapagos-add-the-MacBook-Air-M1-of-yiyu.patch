@@ -1,0 +1,67 @@
+From 3ba2baa679a17ea4c4e04434dad185a3500872f6 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 1 Dec 2026 05:33:54 -0800
+Subject: [PATCH 2/2] galapagos: add the MacBook Air M1 of yiyu
+
+galapagos is a MacBook Air with an M1, set up like iris and lexi from
+the darwin directory, for the user yiyu.  Unlike theirs, its
+configuration has the name of its host, so a plain `darwin-rebuild
+switch --flake ~/.config/flake` and `nh darwin switch` find it without
+naming it.  Its state version is 7, that of a fresh install of the
+nix-darwin that flake.lock pins.  darwin_setup.sh lists it next to iris
+and lexi.
+
+darwinConfigurations and the aarch64-darwin checks gain galapagos.
+Every other output stays the same, and the treefmt check changes with
+the source.
+---
+ flake.nix                      |  1 +
+ machines/galapagos/default.nix | 10 ++++++++++
+ scripts/darwin_setup.sh        |  2 +-
+ 3 files changed, 12 insertions(+), 1 deletion(-)
+ create mode 100644 machines/galapagos/default.nix
+
+diff --git a/flake.nix b/flake.nix
+index 4893742..d3e137c 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -195,6 +195,7 @@
+         );
+ 
+       darwinConfigurations = {
++        galapagos = mkDarwin "galapagos";
+         iris = mkDarwin "iris";
+         lexi = mkDarwin "lexi";
+       };
+diff --git a/machines/galapagos/default.nix b/machines/galapagos/default.nix
+new file mode 100644
+index 0000000..c204c2b
+--- /dev/null
++++ b/machines/galapagos/default.nix
+@@ -0,0 +1,10 @@
++{ ... }:
++{
++  imports = [ ../../modules/darwin ];
++
++  system.primaryUser = "yiyu";
++  networking.hostName = "galapagos";
++
++  # State version of the first install, for the defaults of stateful data
++  system.stateVersion = 7;
++}
+diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
+index 7758422..731b506 100755
+--- a/scripts/darwin_setup.sh
++++ b/scripts/darwin_setup.sh
+@@ -5,7 +5,7 @@ set -euo pipefail
+ usage() {
+   echo 'usage: darwin_setup.sh <system>' >&2
+   echo 'where <system> names one of the darwinConfigurations of the flake,' \
+-    'such as iris or lexi' >&2
++    'such as galapagos, iris, or lexi' >&2
+   exit 2
+ }
+ 
+-- 
+2.56.1
+
