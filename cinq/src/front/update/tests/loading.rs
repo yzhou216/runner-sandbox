@@ -79,7 +79,9 @@ fn what_a_recheck_found_for_the_show_is_applied() {
         .map(|cue| (cue.id, cue.file_name().unwrap_or_default().to_owned()))
         .expect("a cue to recheck");
     let failed = loaded(cue.0, &file, Media::Failed("file not found".to_owned()));
-    let stale = read_once().rechecked(id + 1, Some(vec![failed.clone()]));
+    let stale = read_once();
+    let other = stale.show.id() + 1;
+    let stale = stale.rechecked(other, Some(vec![failed.clone()]));
     assert!(
         stale
             .workspace
