@@ -56,8 +56,6 @@ done
 for sink in house booth mix; do
   pactl load-module module-null-sink sink_name=$sink rate=48000 channels=2 > /dev/null
 done
-pactl load-module module-remap-sink sink_name=rhouse master=mix channels=1 channel_map=mono master_channel_map=front-left remix=no > /dev/null
-pactl load-module module-remap-sink sink_name=rbooth master=mix channels=1 channel_map=mono master_channel_map=front-right remix=no > /dev/null
 printf 'osc_listen = "127.0.0.1:53000"\n\n[keys]\ngo = ["Space", "F9"]\npanic = ["Escape", "F10"]\n' > "$XDG_CONFIG_HOME/cinq/config.toml"
 bash "$here/make-show.sh" "$show"
 cp -r "$show" "$out/show"
@@ -78,20 +76,43 @@ pcm.booth {
 }
 RC
 }
-# House is a mono remap sink onto the left channel of the sink mix and Booth one onto the right,
-# each a stream and a sink of its own
+# House is the left channel of the sink mix and Booth the right, each a stream of its own
 asoundrc_channels() {
   cat > "$HOME/.asoundrc" << RC
 pcm.!default { type pulse }
 ctl.!default { type pulse }
-pcm.house {
+pcm.mixpulse {
   type pulse
-  device rhouse
+  device mix
+}
+pcm.mixplug {
+  type plug
+  slave.pcm "mixpulse"
+}
+pcm.houseroute {
+  type route
+  slave { pcm "mixplug"; channels 2; format S32_LE }
+  ttable.0.0 1
+  ttable.0.1 0
+  ttable.1.0 0
+  ttable.1.1 0
+}
+pcm.boothroute {
+  type route
+  slave { pcm "mixplug"; channels 2; format S32_LE }
+  ttable.0.0 0
+  ttable.0.1 0
+  ttable.1.0 0
+  ttable.1.1 1
+}
+pcm.house {
+  type plug
+  slave.pcm "houseroute"
   hint { show on description "House" }
 }
 pcm.booth {
-  type pulse
-  device rbooth
+  type plug
+  slave.pcm "boothroute"
   hint { show on description "Booth" }
 }
 RC
@@ -116,11 +137,14 @@ export SWAYSOCK
 until swaymsg -t get_version > /dev/null 2>&1; do sleep 0.5; done
 sleep 1
 
+# Plays the calibration click on DEVICE, by PulseAudio in mode sinks and by ALSA in mode channels
+play() { if [ "$1" = sinks ]; then paplay -d "$2" "$show/cal.wav"; else aplay -q -D "$2" "$show/cal.wav"; fi; }
+
 # Runs the check in MODE ("sinks" or "channels"), keeping its recordings as MODE-*.wav in OUT
 run_mode() {
-  local mode=$1 sinks
+  local mode=$1 sinks cal
   "asoundrc_$mode"
-  if [ "$mode" = sinks ]; then sinks='house booth'; else sinks=mix; fi
+  if [ "$mode" = sinks ]; then sinks="house booth" cal="house booth"; else sinks=mix cal="house booth"; fi
   # What ALSA and cinq make of the two devices, kept as evidence
   for dev in house booth; do aplay -D "$dev" "$show/cal.wav" >> "$out/aplay-$mode.log" 2>&1 || echo "aplay $dev failed" >> "$out/aplay-$mode.log"; done
   "$cinq" --audio-devices > "$out/devices-$mode.tsv" 2>&1 || true
@@ -130,10 +154,10 @@ run_mode() {
     recorders+=("$!")
   done
   sleep 3
-  if [ "$mode" = sinks ]; then
+  if true; then
     for _ in $(seq 8); do
-      paplay -d house "$show/cal.wav" &
-      paplay -d booth "$show/cal.wav" &
+      play "$mode" "${cal% *}" &
+      play "$mode" "${cal#* }" &
       wait -n; wait -n
       sleep 1
     done
