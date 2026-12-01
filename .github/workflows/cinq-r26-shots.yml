@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: cinq r26 shots
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  doc:
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [base, new]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@v31
+      - run: |
+          cd ${{ matrix.tree }}
+          git init -q && git add -A && git -c user.name=x -c user.email=x@x commit -qm snap
+          nix build .#doc --no-link --print-out-paths -L > ../build.log 2> ../build.err || { tail -80 ../build.err; exit 1; }
+          out=$(cat ../build.log)
+          mkdir -p ../out/screenshots
+          find "$out" | tee ../out/find.txt
+          cp -r "$out"/share/doc/cinq/screenshots/. ../out/screenshots/ 2>/dev/null || true
+          cp "$out"/share/doc/cinq/tutorial.pdf ../out/ 2>/dev/null || true
+          ls ../out/screenshots
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.tree }}
+          path: |
+            out
+            build.err
