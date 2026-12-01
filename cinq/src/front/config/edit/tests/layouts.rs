@@ -89,7 +89,6 @@ fn line_added_to_a_file_with_crlf_ends_like_the_rest() {
 
 #[cfg(unix)]
 #[test]
-#[ignore = "a link to a file that is not there yet is taken for a file that cannot be read"]
 fn device_is_kept_through_a_link_to_a_file_not_there_yet() -> std::io::Result<()> {
     use std::{fs, os::unix::fs::symlink};
 
