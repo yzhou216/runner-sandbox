@@ -23,6 +23,7 @@
 //! no jumps.  Every move that a search makes goes through
 //! [`App::selecting_position`].
 
+mod entering;
 mod line;
 mod matching;
 mod previewing;
@@ -32,8 +33,7 @@ mod stepping;
 use iced::{Task, widget::operation};
 
 use super::{focus::unfocus, keys::MAIN_WINDOW};
-use crate::front::{App, Message, view};
-use matching::{found, wrapped};
+use crate::front::{App, Message, layout};
 pub(in crate::front) use state::{Search, Searched};
 
 /// What the status bar tells when a search goes past the end of the list and
@@ -64,91 +64,18 @@ impl App {
         let search = Search::opened_at(self.spot(), backward);
         (
             Self {
-                search: Some(search),
+                typing: self.typing.with_search(Some(search)),
                 ..self
             },
-            operation::focus(view::SEARCH),
+            operation::focus(layout::SEARCH),
         )
-    }
-
-    /// Takes the text that the operator typed into the line, and selects
-    /// the first row after where the search began that matches it, or else
-    /// the row where the search began.  Backspace on a line with no text
-    /// closes it.
-    pub(super) fn search_typed(self, text: String) -> (Self, Task<Message>) {
-        let Some(search) = &self.search else {
-            return (self, Task::none());
-        };
-        if text.is_empty() && search.text.is_empty() {
-            return self.search_cancelled().revealed_unfocused();
-        }
-        let (began, backward) = (search.began, search.backward);
-        let row = self.position_of(began);
-        let matched = found(&self.row_texts(), &text, row, backward);
-        let missed = !text.is_empty() && matched.is_none();
-        let went_round = wrapped(row, matched, backward);
-        let app = Self {
-            search: self.search.map(|search| Search {
-                text,
-                missed,
-                warned: missed,
-                recall: None,
-                ..search
-            }),
-            notices: self
-                .notices
-                .with_remark(went_round.then(|| continued(backward))),
-            ..self
-        };
-        app.search_reclosed()
-            .selecting_position(matched.or(row))
-            .search_previewed()
-            .revealed()
-    }
-
-    /// Accepts the text of the line, and remembers it for the keys of the
-    /// next and previous match.  A line with no text repeats the search
-    /// accepted last, in the direction of the line, as Vim does, and one with
-    /// text that no row matches stays open, so that it can tell so.
-    pub(super) fn search_accepted(self) -> (Self, Task<Message>) {
-        let Some(search) = &self.search else {
-            return (self, Task::none());
-        };
-        if search.text.is_empty() {
-            let searched = Searched {
-                backward: search.backward,
-                ..self.searched.clone()
-            };
-            let (app, task) = Self { searched, ..self }
-                .search_cancelled()
-                .search_stepped(1);
-            return (app, Task::batch([task, unfocus()]));
-        }
-        if search.missed {
-            return (self.warned(true), Task::none());
-        }
-        let began = search.began;
-        let searched = self
-            .searched
-            .clone()
-            .accepting(search.text.clone(), search.backward);
-        let went_round = wrapped(self.position_of(began), self.position(), searched.backward);
-        let remark = went_round.then(|| continued(searched.backward));
-        // Moves of the preview were no jumps, so the jump is the one from
-        // where the search began to the match
-        Self {
-            search: None,
-            searched,
-            notices: self.notices.with_remark(remark),
-            ..self
-        }
-        .jumped_from(began)
-        .revealed_unfocused()
     }
 
     fn warned(self, warned: bool) -> Self {
         Self {
-            search: self.search.map(|search| Search { warned, ..search }),
+            typing: self
+                .typing
+                .with_search_changed(|search| Search { warned, ..search }),
             ..self
         }
     }
@@ -156,23 +83,20 @@ impl App {
     /// Closes the line, if it is open, and puts the selection back where
     /// the search began
     pub(super) fn search_cancelled(self) -> Self {
-        match self.search.as_ref().map(|search| search.began) {
-            Some(began) => {
-                let row = self.position_of(began);
-                Self {
-                    search: None,
-                    ..self.search_reclosed().selecting_position(row)
-                }
-            }
-            None => self,
-        }
+        let Some(began) = self.typing.search().map(|search| search.began) else {
+            return self;
+        };
+        let row = self.position_of(began);
+        self.search_reclosed()
+            .selecting_position(row)
+            .without_search()
     }
 
     /// Closes the line as [`App::search_cancelled`] does, if it is open, and
     /// brings the selection that it put back into view, which leaves the view
     /// alone where no line was open
     pub(super) fn search_abandoned(self) -> (Self, Task<Message>) {
-        if self.search.is_some() {
+        if self.typing.search().is_some() {
             self.search_cancelled().revealed()
         } else {
             (self, Task::none())
@@ -182,7 +106,7 @@ impl App {
     /// Closes the line and keeps the selection where it is
     pub(super) fn without_search(self) -> Self {
         Self {
-            search: None,
+            typing: self.typing.with_search(None),
             ..self
         }
     }
