@@ -43,7 +43,8 @@ jobs:
             compare -metric AE "$f" "out/ni/$(basename "$f")" null: 2>&1
             echo " $f"; [ -d out/ci ] && { compare -metric AE "$f" "out/ci/$(basename "$f")" null: 2>&1; echo " control"; } || true
           done | tee out/images.log
-      - run: nix build ./new#checks.x86_64-linux.treefmt -L 2>&1 | tail -n 40
+      - if: always()
+        run: nix build ./new#checks.x86_64-linux.treefmt -L 2>&1 | tail -n 40
       - if: always()
         uses: actions/upload-artifact@v7
         with:
