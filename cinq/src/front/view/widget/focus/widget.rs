@@ -11,7 +11,7 @@
 mod focused;
 
 use iced::{
-    Element, Event, Length, Rectangle, Renderer, Size, Theme,
+    Event, Length, Rectangle, Renderer, Size, Theme,
     advanced::{
         Clipboard, Shell,
         layout::{self, Layout},

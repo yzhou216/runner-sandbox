@@ -66,7 +66,7 @@ impl Field {
 /// for an end or a loop time, which is then left empty.  A field that the
 /// cue ignores, `inside` a group or not, is passed over, since the view shows
 /// it greyed out.
-pub(super) fn unread(cue: &Cue, inside: bool, columns: &[&[Field]]) -> Option<String> {
+pub(in super::super) fn unread(cue: &Cue, inside: bool, columns: &[&[Field]]) -> Option<String> {
     columns
         .iter()
         .copied()

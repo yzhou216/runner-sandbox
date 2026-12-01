@@ -19,7 +19,7 @@ use crate::{
 impl Field {
     /// Returns the input for this field, or its value in a box that the
     /// keyboard skips where the show cannot be edited or the cue ignores it
-    pub(super) fn input<'a>(self, app: &'a App, cue: &'a Cue) -> Element<'a, Message> {
+    pub(in super::super) fn input<'a>(self, app: &'a App, cue: &'a Cue) -> Element<'a, Message> {
         let id = cue.id;
         let editable = app.editable();
         let inside = app.current().group_of(id).is_some();
@@ -57,7 +57,7 @@ impl Field {
 /// Returns the Then value that a locked box shows.  A cue in a group goes on
 /// to no cue, so the box gives only the reason, which the narrow column
 /// would otherwise cut after a long value such as `auto-continue`.
-fn then_text(cue: &Cue, inside: bool) -> String {
+pub(super) fn then_text(cue: &Cue, inside: bool) -> String {
     if inside {
         String::new()
     } else {
