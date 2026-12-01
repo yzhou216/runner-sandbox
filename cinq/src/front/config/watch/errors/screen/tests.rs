@@ -59,7 +59,7 @@ fn driven<T>(
                 },
             );
         });
-        let result = test(sender, &drawn, &columns, &shown);
+        let result = test(sender, &drawn, columns, shown);
         looping
             .join()
             .expect("the loop ends once the sender is gone");
