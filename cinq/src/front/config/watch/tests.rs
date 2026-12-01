@@ -2,35 +2,35 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of watching the configuration file as it comes, as an editor saves
-//! it, and as it goes, whatever becomes of the problems written out
+mod bursts;
+mod faults;
 
 use std::{
     fs,
     io::{self, Write},
     iter,
-    path::{Path, PathBuf},
+    path::PathBuf,
     sync::mpsc,
     thread,
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 use futures::executor;
 use iced::futures::{StreamExt, future};
-use notify_debouncer_full::notify;
 use tempfile::TempDir;
 
-use super::{Errors, watch, watch_nearest};
-use crate::front::config::{Config, Source};
+use super::{Errors, watch};
+use crate::{
+    front::config::{Config, Source},
+    waiting,
+};
 
 /// Text of a file that chooses a keymap of its own, which the defaults lack
 const BOOTH: &str = "keymap = \"booth\"\n[keymaps.booth]\nfrom = \"vi\"\n";
 
-/// Time that the watcher has to see a change before the test fails
-const PATIENCE: Duration = Duration::from_secs(10);
-
 fn until(configs: &mpsc::Receiver<Config>, wanted: impl Fn(&Config) -> bool) {
-    let found = iter::from_fn(|| configs.recv_timeout(PATIENCE).ok()).any(|config| wanted(&config));
+    let found =
+        iter::from_fn(|| configs.recv_timeout(waiting::LIMIT).ok()).any(|config| wanted(&config));
     assert!(found, "the watcher sent no such configuration");
 }
 
@@ -95,42 +95,21 @@ fn reading_the_file_does_not_make_the_watcher_read_it_again() -> io::Result<()> 
     let home = TempDir::new()?;
     let file = home.path().join("config.toml");
     fs::write(&file, BOOTH)?;
+    let start = Instant::now();
     let configs = watched(file, Errors::Log(Box::new(io::sink())));
     until(&configs, from_file("booth"));
+    // The first reading shows how long the watcher takes to send what it
+    // has seen, which a slow machine makes longer, so that the quiet after it
+    // lasts a multiple of that, and at least as long as it always did
+    let quiet = (start.elapsed() * 8).max(Duration::from_secs(2));
     // Reading opens the file, which the watcher sees as well, so a watcher
     // that took the opening for a change would read the file over and over.
     // FSEvents on Darwin may still report the write made just before the
     // watch began, which reads the file once more, and no more.
-    let again = iter::from_fn(|| configs.recv_timeout(Duration::from_secs(2)).ok())
+    let again = iter::from_fn(|| configs.recv_timeout(quiet).ok())
         .take(2)
         .count();
     assert!(again <= 1, "the watcher kept reading the file unasked");
-    Ok(())
-}
-
-#[cfg(unix)]
-#[test]
-fn changes_by_the_real_path_of_a_linked_directory_touch_the_file() -> io::Result<()> {
-    use std::{os::unix::fs::symlink, time::Instant};
-
-    use notify_debouncer_full::{
-        DebouncedEvent,
-        notify::{Event, EventKind, event::CreateKind},
-    };
-
-    use super::{names, touches};
-
-    let home = TempDir::new()?;
-    let real = home.path().join("real");
-    fs::create_dir(&real)?;
-    let link = home.path().join("link");
-    symlink(&real, &link)?;
-    let file = link.join("config.toml");
-    // FSEvents on Darwin reports a change past every symbolic link
-    let event = Event::new(EventKind::Create(CreateKind::File))
-        .add_path(real.canonicalize()?.join("config.toml"));
-    let burst = Ok(vec![DebouncedEvent::new(event, Instant::now())]);
-    assert!(touches(&burst, &names(&file, std::slice::from_ref(&link))));
     Ok(())
 }
 
@@ -159,38 +138,6 @@ fn keys_follow_the_file_while_standard_error_takes_nothing() -> io::Result<()> {
     until(&configs, |config| !config.problems.is_empty());
     fs::write(&file, BOOTH)?;
     until(&configs, from_file("booth"));
-    Ok(())
-}
-
-#[test]
-fn a_directory_that_vanishes_before_it_is_watched_gives_way_to_the_next_up() -> io::Result<()> {
-    let home = TempDir::new()?;
-    let nearest = home.path().join("config").join("cinq");
-    fs::create_dir_all(&nearest)?;
-    let file = nearest.join("config.toml");
-    // Directory goes after the check that it exists, so watching it fails
-    let add = |directory: &Path| {
-        if directory == nearest {
-            fs::remove_dir(directory)?;
-        }
-        directory
-            .is_dir()
-            .then_some(())
-            .ok_or_else(notify::Error::path_not_found)
-    };
-    let watched = watch_nearest(&file, add).map_err(io::Error::other)?;
-    assert_eq!(watched, Some(home.path().join("config")));
-    Ok(())
-}
-
-#[test]
-fn a_directory_that_refuses_the_watch_but_is_there_is_an_error() -> io::Result<()> {
-    let home = TempDir::new()?;
-    let file = home.path().join("config.toml");
-    let refuse =
-        |directory: &Path| Err(notify::Error::generic("refused").add_path(directory.into()));
-    let error = watch_nearest(&file, refuse).expect_err("the nearest directory refuses the watch");
-    assert_eq!(error.paths, [home.path()]);
     Ok(())
 }
 
