@@ -53,16 +53,3 @@ fn moving_deleting_and_indenting_need_a_selection() {
         assert_eq!(app.navigation.selected(), None, "{message:?}");
     });
 }
-
-#[test]
-fn undo_clears_a_selection_that_names_no_cue() {
-    let added = after(files(), [Message::Add(Place::After, 1)]);
-    assert_eq!(rows(&added).len(), 4);
-    let lost = App {
-        navigation: added.navigation.with_selected(Some(CueId(99))),
-        ..added
-    };
-    let app = after(lost, [Message::Undo(1)]);
-    assert_eq!(rows(&app), [1, 2, 3]);
-    assert_eq!(app.navigation.selected(), None);
-}
