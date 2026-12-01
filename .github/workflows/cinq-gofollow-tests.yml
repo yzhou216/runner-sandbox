@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs cinq's test suite natively on Windows and Darwin for the commit that
+# opens the later devices of a cue off the interface thread
+name: cinq gofollow tests
+on: push
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  CINQ_SHARE_DIR: '' # No manual pages, which need scdoc
+  FONTCONFIG_FILE: /dev/null
+  CARGO_TERM_COLOR: never
+  CARGO_PROFILE_DEV_DEBUG: '0'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - run: |
+          cd cinq
+          cargo test --locked --no-fail-fast 2>&1 | tee ../test.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-${{ matrix.os }}
+          path: test.log
+          if-no-files-found: ignore
