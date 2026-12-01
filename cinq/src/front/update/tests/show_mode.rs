@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of show mode, which locks the cues against every message that edits
-//! them
-
 use super::{operators::rows, *};
 use crate::front::keymap::Action::{Cut, Delete, Indent, Next};
 
@@ -33,7 +30,7 @@ fn state(app: &App) -> String {
             rows(app),
             list.depths(),
             list.standby,
-            app.selected,
+            app.navigation.selected(),
             held(app),
             app.workspace.latest_change(),
         )
