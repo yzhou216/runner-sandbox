@@ -198,11 +198,12 @@ Each cue is a table in the array *cue* of its list:
 	A cue whose file cannot be played, as one whose file is not there,
 	reads *BROKEN* in its state, the warnings in the sidebar tell why, and
 	GO skips it.
-	A file that no decoder of sound reads, as one of another format or
-	one cut off within its first bytes, reads _not a sound file that cinq
-	can play_.
-	A WAV file of more than two channels reads _holds more than two channels_,
-	since the decoder of *cinq* plays one or two.
+	A file that no decoder of sound reads, as one of another format or one
+	cut off within its first bytes, reads _not a sound file that cinq can
+	play_.
+	A WAV, FLAC, Ogg (Vorbis or FLAC), MP4, or QuickTime file of more than
+	two channels reads _holds more than two channels_, since the decoder of
+	*cinq* plays one or two.
 	Every two seconds, *cinq* looks at the size and the modification time of
 	each file of a cue that does not run, and reads again a file that has
 	changed or gone, so that a file that goes warns before its cue fires, and
@@ -211,10 +212,9 @@ Each cue is a table in the array *cue* of its list:
 	until the file changes.
 	A sound that stops while more than a second of its file remains, or a
 	sound that loops and stops at all, while its audio device plays on,
-	is such a failure, as a file cut short or one of more than two channels in
-	a format other than WAV, which *cinq* cannot decode, makes it: its cue
-	reads *BROKEN* with the reason _its sound stopped early_, and *cinq* says
-	so once on standard error.
+	is such a failure, as a file cut short makes it: its cue reads *BROKEN*
+	with the reason _its sound stopped early_, and *cinq* says so once on
+	standard error.
 	A device that stalls, a fade, a stop, a panic, or a devamp never
 	counts.
 
@@ -397,8 +397,8 @@ A video cue takes as long as the picture of its file, and its *start*, *end*,
 A picture cue shows a picture in PNG or JPEG, as files ending in _.png_,
 _.jpg_, or _.jpeg_ hold it, turned upright as the file tells, and laid on
 black where it is not wholly opaque.
-A picture of more than 134 million pixels, as a damaged file can declare, reads
-_holds a picture too large to show_.
+A picture of more than 134 million pixels, or one that decodes to more than 512
+MiB, as a damaged file can declare, reads _holds a picture too large to show_.
 It shows until something stops it, such as a fade cue that stops it, a stop
 cue, or a panic, so that the *follow* advance never fires the cue after it.
 
@@ -782,6 +782,14 @@ takes back to the show as saved.
 Saving the show, or taking back each of its changes, removes them.
 Saving the show over another file removes the changes kept for that file as
 well, so that they do not come back as changes to what the save wrote.
+
+A kept file that cannot be read, as one that a damaged disk leaves is, or that
+is not a show, as one cut short by a crash is, does not come back, and the
+sidebar says why.
+*cinq* renames it to its own name followed by _.unreadable_, so that the next
+changes do not replace it, and the sidebar names the new file.
+A second file set aside takes _.unreadable.2_, a third _.unreadable.3_, and so
+on, and no file set aside is ever replaced or removed.
 
 # BUGS
 
