@@ -116,7 +116,7 @@ Major changes and improvements in each release of cinq, newest first.
   group, to the time it shows left, or to the wait of a cue that follows it.
   Before, the group ran five seconds long.
 - A group shows the time it has left once a devamp cue lets the looping cue in
-  it go on, as the cue itself does.  Before, the group read _running_ until it
+  it go on, as the cue itself does.  Before, the group read *running* until it
   ended.
 - Stopping the last cue that plays in a group also cancels the cue that the
   group would have fired by follow, as stopping a cue by itself cancels the cue
