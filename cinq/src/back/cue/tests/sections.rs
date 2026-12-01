@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of where the sound of a clip with a loop section is, of a clip that
-//! a devamp cue has let go on, and of its passes
-
 use super::*;
 
 #[test]
@@ -19,7 +16,6 @@ fn clip_has_played_as_far_as_its_sound_has_reached_in_its_file() {
     // the other way round
     assert!((pass(2.1, 2.9) - 3.1).abs() < 1e-9);
     assert!((pass(4.9, 3.1) - 2.9).abs() < 1e-9);
-    // Each position of the sound maps back to the time it came from
     assert!(
         [0.0, 0.7, 3.0, 4.2, 20.5]
             .iter()
