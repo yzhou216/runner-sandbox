@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the thread that makes the sounds wanted ready
-
 use std::{path::Path, sync::mpsc};
 
 use super::{ask, collecting, made, saved, silence, silent_file, whole};

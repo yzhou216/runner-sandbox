@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how the menu scrolls its highlight into view, and of what it does
-//! with the keys as an iced overlay
-
 use iced::keyboard::key::Named;
 
 use super::*;

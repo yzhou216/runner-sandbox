@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of what a panic leaves of an item
-
 use super::survived;
 
 #[test]

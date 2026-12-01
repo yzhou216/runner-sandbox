@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the notices that tell a cue to play nowhere and outlast a key
-
 use super::*;
 use crate::front::app::{Held, Keyboard};
 

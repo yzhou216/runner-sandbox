@@ -47,18 +47,14 @@ impl<'a> Layout<'a> {
         }
     }
 
-    /// Returns the instruments of the patch that the light cues of the view
-    /// are checked against.
     pub(super) fn patched(&self) -> &HashSet<InstrumentId> {
         &self.patched
     }
 
     pub(super) fn rows(&self) -> Vec<&'a Cue> {
-        let cues = &self.groups.list().cues;
-        self.shown.iter().map(|&row| &cues[row]).collect()
+        self.rows_in(0..self.count())
     }
 
-    /// Returns the number of rows shown
     pub(super) fn count(&self) -> usize {
         self.shown.len()
     }

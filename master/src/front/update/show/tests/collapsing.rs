@@ -2,17 +2,12 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the collapsed groups of a saved show, which opening keeps
-//! collapsed and a cancelled search leaves as they were
-
 use super::*;
 use crate::{
     back::{Cue, fresh},
     front::{Message, message::Fold},
 };
 
-/// Returns the text of a show of a collapsed group of two cues, with a cue
-/// below it
 fn closed() -> String {
     let cue = |id: u32, depth: u8, kind: Kind, name: &str| Cue {
         depth,

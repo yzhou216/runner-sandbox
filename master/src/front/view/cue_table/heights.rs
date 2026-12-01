@@ -220,14 +220,9 @@ fn lines(text: &str, width: f32, bold: bool, wrapping: Wrapping) -> usize {
 /// pixels, as a text of the list is drawn, which it remembers
 fn measured(text: &str, width: f32, weight: Weight, wrapping: Wrapping) -> usize {
     thread_local! {
-        static KNOWN: RefCell<HashMap<(String, u32, bool, Wrapping), usize>> = RefCell::default();
+        static KNOWN: RefCell<HashMap<(String, u32, Weight, Wrapping), usize>> = RefCell::default();
     }
-    let key = (
-        text.to_owned(),
-        width.to_bits(),
-        weight == Weight::Bold,
-        wrapping,
-    );
+    let key = (text.to_owned(), width.to_bits(), weight, wrapping);
     KNOWN.with_borrow_mut(|known| {
         if known.len() >= KEPT {
             known.clear();

@@ -2,11 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of what the list does with clicks and keys, closed and open
-//!
-//! The state of the list after each is read through the [`Rig`] that the
-//! other test modules share.
-
 mod changing;
 mod parts;
 

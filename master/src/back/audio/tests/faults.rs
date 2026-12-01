@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the faults that the sidebar lists for a device that fails to
-//! open or goes away while it plays, and that they clear once the device
-//! comes back, with devices that a test brings back whenever it wants
-
 use std::sync::{
     Arc,
     atomic::{AtomicBool, Ordering},

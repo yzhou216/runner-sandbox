@@ -76,6 +76,7 @@ pub(super) fn read_kept(file: &Path, directory: &Path) -> Result<Option<String>,
 /// Renames `file` to its own name followed by `.unreadable`, or by
 /// `.unreadable.2`, `.unreadable.3`, and so on while those names are taken,
 /// so that no earlier file that was set aside is lost.  Returns the new path.
+/// Nothing lists or deletes these files later.
 fn set_aside(file: &Path) -> io::Result<PathBuf> {
     let aside = (1..1000)
         .map(|count| {

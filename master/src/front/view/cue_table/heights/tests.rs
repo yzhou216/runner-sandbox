@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests that the heights worked out for the rows of the cue list are those
-//! that iced lays out, for many rows and widths
-
 use std::rc::Rc;
 
 use iced::Size;
@@ -48,7 +45,6 @@ impl Dice {
             .collect()
     }
 
-    /// Returns up to `words` words, each of up to `longest` characters
     fn text(&mut self, words: usize, longest: usize) -> String {
         (0..=self.below(words))
             .map(|_| self.word(longest))

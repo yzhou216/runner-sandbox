@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the events that the subscription turns into messages
-
 use std::time::Duration;
 
 use iced::{Event, event::Status, mouse, window};

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keeper of unsaved changes, which keeps them in the state
-//! directory until they are gone
-
 use std::time::Duration;
 
 use super::*;
@@ -20,8 +17,7 @@ fn keeper_keeps_unsaved_changes_until_they_are_gone() {
     let changed = renamed(app, "Cue");
     assert_eq!(kept_by(&mut keeper, &changed), None);
     keeper.settled();
-    let text = fs::read_to_string(&kept).ok();
-    assert_eq!(text.as_ref(), Some(&text_of(&changed)));
+    assert_eq!(fs::read_to_string(&kept).ok(), Some(text_of(&changed)));
     assert_eq!(kept_by(&mut keeper, &changed.send(Command::Undo)), None);
     keeper.settled();
     assert!(!kept.exists());
@@ -157,8 +153,7 @@ fn keeper_goes_on_keeping_after_a_job_panics() {
         keeper.settled_within(Duration::from_secs(10)),
         "the thread is still there to settle"
     );
-    let text = fs::read_to_string(&kept).ok();
-    assert_eq!(text.as_ref(), Some(&text_of(&changed)));
+    assert_eq!(fs::read_to_string(&kept).ok(), Some(text_of(&changed)));
 }
 
 #[test]

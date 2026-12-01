@@ -2,12 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Timing of the build of the main window, which grows with the cues of the
-//! list unless the list builds only the rows near its window
-//!
-//! Run by hand, since the numbers depend on the machine:
-//! `cargo test --release timing -- --ignored --nocapture`.
-
 use std::time::{Duration, Instant};
 
 use iced::Size;
@@ -45,6 +39,7 @@ fn built(count: u32, limit: usize) -> Duration {
 }
 
 #[test]
+// Run by hand: `cargo test --release timing -- --ignored --nocapture`
 #[ignore = "timing, run by hand"]
 fn the_main_window_builds_in_a_time_that_stays_flat_with_the_cues() {
     let times: Vec<_> = [1_000, 5_000]

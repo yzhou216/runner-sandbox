@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of searching the cues, and the helpers that the search tests share
-
 use iced::keyboard::{Key, key::Named};
 
 use super::{one_list, press};
@@ -12,8 +10,6 @@ use crate::{
     front::{App, Message, view},
 };
 
-/// Returns the state of the interface with `selected` selected in a list of
-/// five cues
 pub(super) fn show(selected: Option<CueId>) -> App {
     let cue =
         |id: u32, number: &str, name: &str| Cue::new(CueId(id), number, Kind::Fade, name).build();
@@ -27,7 +23,6 @@ pub(super) fn show(selected: Option<CueId>) -> App {
     one_list(cues, selected)
 }
 
-/// Opens the search line in the state, for a search down the list or up it
 pub(super) fn opening(app: App, backward: bool) -> App {
     app.handled(Message::Search { backward }).0
 }
@@ -36,12 +31,10 @@ fn opened_with(selected: Option<CueId>, backward: bool) -> App {
     opening(show(selected), backward)
 }
 
-/// Opens the search line with `selected` selected
 pub(super) fn opened(selected: u32) -> App {
     opened_with(Some(CueId(selected)), false)
 }
 
-/// Opens the line of a search up the list
 pub(super) fn opened_backward(selected: u32) -> App {
     opened_with(Some(CueId(selected)), true)
 }
@@ -54,61 +47,37 @@ fn warned(app: &App) -> bool {
     app.typing.search().is_some_and(|search| search.warned)
 }
 
+pub(super) fn landed(app: App) -> Option<u32> {
+    app.navigation.selected().map(|cue| cue.0)
+}
+
 pub(super) fn searched(app: App, text: &str) -> App {
     typed(app, text).handled(Message::SearchAccepted).0
 }
 
 #[test]
 fn search_selects_the_first_cue_below_the_selection_that_holds_the_text() {
-    assert_eq!(
-        typed(opened(2), "storm").navigation.selected(),
-        Some(CueId(4))
-    );
+    assert_eq!(landed(typed(opened(2), "storm")), Some(4));
     // Number counts, and wrapping goes back to the top
-    assert_eq!(typed(opened(1), "a5").navigation.selected(), Some(CueId(5)));
-    assert_eq!(
-        typed(opened(5), "storm").navigation.selected(),
-        Some(CueId(1))
-    );
-    assert_eq!(typed(opened(5), "ra").navigation.selected(), Some(CueId(2)));
+    assert_eq!(landed(typed(opened(1), "a5")), Some(5));
+    assert_eq!(landed(typed(opened(5), "storm")), Some(1));
+    assert_eq!(landed(typed(opened(5), "ra")), Some(2));
 }
 
 #[test]
 fn search_goes_on_past_the_selection_and_ends_on_it_last_as_in_vim() {
-    // Cue 4 holds the text, and the search wraps around to the other cue
-    assert_eq!(
-        typed(opened(4), "STORM").navigation.selected(),
-        Some(CueId(1))
-    );
-    assert_eq!(
-        typed(opened(1), "storm").navigation.selected(),
-        Some(CueId(4))
-    );
+    assert_eq!(landed(typed(opened(4), "STORM")), Some(1));
+    assert_eq!(landed(typed(opened(1), "storm")), Some(4));
     // Selection alone holds it, so the search comes back to it
-    assert_eq!(
-        typed(opened(5), "wind").navigation.selected(),
-        Some(CueId(5))
-    );
+    assert_eq!(landed(typed(opened(5), "wind")), Some(5));
 }
 
 #[test]
 fn search_up_the_list_selects_the_first_cue_above_the_selection_that_holds_the_text() {
-    assert_eq!(
-        typed(opened_backward(4), "storm").navigation.selected(),
-        Some(CueId(1))
-    );
-    assert_eq!(
-        typed(opened_backward(1), "storm").navigation.selected(),
-        Some(CueId(4))
-    );
-    assert_eq!(
-        typed(opened_backward(3), "o").navigation.selected(),
-        Some(CueId(2))
-    );
-    assert_eq!(
-        typed(opened_backward(5), "wind").navigation.selected(),
-        Some(CueId(5))
-    );
+    assert_eq!(landed(typed(opened_backward(4), "storm")), Some(1));
+    assert_eq!(landed(typed(opened_backward(1), "storm")), Some(4));
+    assert_eq!(landed(typed(opened_backward(3), "o")), Some(2));
+    assert_eq!(landed(typed(opened_backward(5), "wind")), Some(5));
     assert!(
         opened_backward(2)
             .typing
@@ -154,7 +123,6 @@ fn backspace_on_an_empty_line_closes_it_and_gives_the_selection_back() {
     let (closed, _) = typed(typing, "").handled(Message::Searching(String::new()));
     assert!(closed.typing.search().is_none());
     assert_eq!(closed.navigation.selected(), Some(CueId(2)));
-    // Nothing was accepted
     assert_eq!(closed.typing.searched().text, "");
 }
 
@@ -196,7 +164,6 @@ fn search_with_no_match_leaves_the_selection_where_it_began_and_tells_so() {
         ),
         (Some(CueId(2)), "")
     );
-    // Without a selection, the selection stays empty
     assert_eq!(
         typed(typed(opened_with(None, false), "w"), "wz")
             .navigation

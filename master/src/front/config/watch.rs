@@ -224,7 +224,9 @@ fn rewatch(
     }
     // FSEvents tells of the removal of a watched directory, or of the one that
     // holds it, only through the directory above, so that one is watched too.
-    // A failure is moot, as the watch is then as it was.
+    // A failure is moot, as the watch is then as it was.  Only one level is
+    // watched, so the removal of a grandparent goes unseen, as raw FSEvents
+    // never reports the removal of a parent of the watched directory.
     let above = directory
         .as_deref()
         .and_then(Path::parent)

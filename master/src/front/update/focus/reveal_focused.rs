@@ -44,7 +44,6 @@ pub(in crate::front::update) fn reveal_focused<T: Send + 'static>() -> Task<T> {
     ])
 }
 
-/// Finds a scrollable and the field in it that has the keyboard
 struct Revealing {
     scrollable: &'static str,
     /// Height above a field that belongs to it and shows with it

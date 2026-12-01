@@ -2,11 +2,9 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the audio of cues and helpers that they share, none of which
-//! needs an audio device
-
 mod ahead;
 mod channels;
+mod containers;
 mod cutting;
 mod devamping;
 mod device;

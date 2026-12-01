@@ -9,15 +9,11 @@
 //! interface runs it off its own thread.
 
 #[cfg(test)]
-mod tests;
+pub(super) mod tests;
 mod watch;
 
-#[cfg(test)]
-use std::iter;
 use std::{collections::HashMap, num::NonZero, panic, path::PathBuf, thread};
 
-#[cfg(test)]
-use futures::channel::mpsc;
 use futures::channel::mpsc::UnboundedSender;
 use itertools::Itertools;
 use rayon::{
@@ -94,21 +90,6 @@ pub fn load_each(loads: Vec<Load>, sender: UnboundedSender<Vec<Command>>) {
     }
 }
 
-/// Reads every file of `loads` on this thread and returns the commands
-/// that record what reading found, in the order of the cues
-#[cfg(test)]
-pub fn load_files(loads: Vec<Load>) -> Vec<Command> {
-    let (sender, mut receiver) = mpsc::unbounded();
-    load_each(loads, sender);
-    iter::from_fn(|| receiver.try_recv().ok())
-        .flatten()
-        .sorted_by_key(|command| match command {
-            Command::Loaded { cue, .. } => cue.0,
-            _ => 0,
-        })
-        .collect()
-}
-
 /// Returns the threads that read `files` files, no more than there are
 /// files, or none where the system starts no more, which leaves the reading
 /// to the thread that asks
@@ -158,7 +139,8 @@ fn load_path(sender: &UnboundedSender<Vec<Command>>, (path, loads): (PathBuf, Ve
 /// long its sound plays, or why it cannot be played.  A reader that panics
 /// counts as one that cannot read the file, since the panic would end the
 /// load of every file of the show, and the interface would wait for it for
-/// good.
+/// good.  kira and symphonia panic on a WAV whose sample rate is 0, which
+/// this turns into a file that cannot be read.
 fn probe(file: &(PathBuf, Kind)) -> Media {
     panic::catch_unwind(|| read(file))
         .unwrap_or_else(|_| Media::Failed("cannot be read".to_owned()))

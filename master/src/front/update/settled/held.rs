@@ -43,7 +43,6 @@ impl App {
         }
     }
 
-    /// Returns the state with the keyboard as `update` leaves it
     fn with_keyboard(self, update: impl FnOnce(Keyboard) -> Keyboard) -> Self {
         Self {
             typing: self.typing.with_keyboard_changed(update),

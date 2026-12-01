@@ -82,7 +82,6 @@ impl<'a> Rig<'a> {
         }
     }
 
-    /// Hands an event to the widget with the pointer at `cursor`
     pub(in crate::front::view) fn send_at(&mut self, event: &Event, cursor: mouse::Cursor) -> Run {
         let mut messages = Vec::new();
         let mut shell = Shell::new(&mut messages);
@@ -108,7 +107,6 @@ impl<'a> Rig<'a> {
         Run { captured, messages }
     }
 
-    /// Hands an event to the widget with the pointer away
     pub(in crate::front::view) fn send(&mut self, event: &Event) -> Run {
         self.send_at(event, mouse::Cursor::Unavailable)
     }
@@ -136,7 +134,6 @@ impl<'a> Rig<'a> {
         );
     }
 
-    /// Returns what the pointer at `cursor` shows over the widget
     pub(in crate::front::view) fn interaction(&self, cursor: mouse::Cursor) -> mouse::Interaction {
         self.element.as_widget().mouse_interaction(
             &self.tree,
@@ -151,7 +148,6 @@ impl<'a> Rig<'a> {
         Layout::new(&self.node).bounds()
     }
 
-    /// Returns where the widget and what it holds lie
     pub(in crate::front::view) fn layout(&self) -> Layout<'_> {
         Layout::new(&self.node)
     }

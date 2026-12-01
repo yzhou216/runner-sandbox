@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a paste into another show: the sends and lights that it cannot
-//! take
-
 use super::*;
 
 /// Returns a show of one empty list with outputs of the `names`, which take

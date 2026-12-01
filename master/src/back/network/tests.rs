@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of messages going out over loopback
-
 mod failures;
 mod tcp;
 mod udp;
@@ -52,6 +50,18 @@ fn udp_to(socket: &UdpSocket) -> Destination {
     Destination::Udp(socket.local_addr().unwrap().to_string())
 }
 
+fn receiving() -> UdpSocket {
+    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+    socket.set_read_timeout(Some(PATIENCE)).unwrap();
+    socket
+}
+
+fn datagram(socket: &UdpSocket) -> Vec<u8> {
+    let mut bytes = [0; 16];
+    let length = socket.recv(&mut bytes).unwrap();
+    bytes[..length].to_vec()
+}
+
 fn message(destination: Destination, byte: u8) -> Vec<Outgoing> {
     vec![Outgoing {
         destination,
@@ -75,7 +85,6 @@ fn next(mut stream: &TcpStream) -> Vec<u8> {
     frame
 }
 
-/// Returns the next frame on a connection of its own
 fn frame(listener: &TcpListener) -> Vec<u8> {
     next(&accepted(listener))
 }

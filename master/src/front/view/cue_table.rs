@@ -118,7 +118,8 @@ const FAILED_ROOM: usize = 13;
 const STATE_LEAST: usize = 11;
 
 /// Fewest rows from which the list builds only those near the window, a
-/// shorter one costing too little to build whole to be worth its limits
+/// shorter one costing too little to build whole to be worth its limits.  The
+/// threshold was chosen, not measured.
 const VIRTUAL_FROM: usize = 200;
 
 #[cfg(test)]

@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that a focused field keeps and those that reach the key
-//! bindings, where Escape is Panic and Space is GO outside text and neither
-//! ever waits
-
 mod escape;
 
 use super::*;
@@ -73,7 +69,6 @@ fn every_other_key_that_a_field_lets_through_is_kept_from_the_bindings() {
 fn a_key_that_a_field_types_is_kept_and_sends_nothing() {
     let typed = key_press(letter("a"), NONE, Some("a"), false);
     assert_eq!(in_field(types, &typed), kept());
-    // Held down, the key types again
     let held = key_press(letter("a"), NONE, Some("a"), true);
     assert_eq!(in_field(types, &held), kept());
 }

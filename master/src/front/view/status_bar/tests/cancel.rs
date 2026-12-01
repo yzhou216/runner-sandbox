@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hint of the key that cancels what is typed
-
 use super::{
     super::order::yielding, YIELDING, fitted, has_hint, hinted, holding, opened, opened_with,
     taken, texts,
@@ -41,7 +39,6 @@ fn the_bar_hints_the_key_of_cancel_while_keys_wait() {
         cancel_hint(&waiting(Keymap::default())).as_deref(),
         Some("Control+c: cancel")
     );
-    // A keymap that binds no key to it has no hint
     assert_eq!(cancel_hint(&waiting(desk(""))), None);
 }
 

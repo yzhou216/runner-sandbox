@@ -9,8 +9,11 @@
 //! without end, so that it spins a core for good, even once the sound is let
 //! go.  The sound has to be refused before kira sees it, and kira does not
 //! tell the channels of a file, so the header is read here for the formats
-//! that carry more than two: WAV, FLAC, and Ogg Vorbis.  The decoder of AAC
-//! refuses more than two itself as the file opens, and MP3 holds two at most.
+//! that carry more than two: WAV, FLAC, Ogg Vorbis and Ogg FLAC, and the PCM or
+//! AAC of MP4 and QuickTime files.  MP3 holds two at most.
+
+mod mp4;
+mod ogg;
 
 use std::{
     fs::File,
@@ -36,9 +39,15 @@ pub(super) fn of(path: &Path) -> io::Result<Option<u16>> {
         }
         None => head,
     };
-    Ok(wav_channels(&head)
+    match wav_channels(&head)
         .or_else(|| flac_channels(&head))
-        .or_else(|| vorbis_channels(&head)))
+        .or_else(|| ogg::channels(&head))
+    {
+        Some(channels) => Ok(Some(channels)),
+        // The box that describes the tracks may lie anywhere in the file
+        None if head.get(4..8) == Some(b"ftyp".as_slice()) => mp4::channels(&mut file),
+        None => Ok(None),
+    }
 }
 
 fn read_head(file: &mut File) -> io::Result<Vec<u8>> {
@@ -85,18 +94,4 @@ fn flac_channels(head: &[u8]) -> Option<u16> {
     // 20 bits of the rate
     block.first().filter(|kind| *kind % 128 == 0)?;
     Some(u16::from((block.get(4 + 12)? >> 1) & 7) + 1)
-}
-
-/// Returns the channels that the identification header of an Ogg Vorbis file
-/// at the start of `head` names, which is the first packet of the first page
-fn vorbis_channels(head: &[u8]) -> Option<u16> {
-    // After the 4 bytes of the capture pattern, 22 bytes of the page header
-    // come before the count of segments, and a table of them follows it
-    let page = head.strip_prefix(b"OggS")?;
-    let packet = page.get(23 + usize::from(*page.get(22)?)..)?;
-    // After the 7 bytes that name the packet, 4 are the version of Vorbis
-    packet
-        .strip_prefix(b"\x01vorbis")?
-        .get(4)
-        .map(|&channels| u16::from(channels))
 }

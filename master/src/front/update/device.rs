@@ -58,6 +58,6 @@ impl App {
             problems: self.problems.with_device(None),
             ..self
         };
-        (app, keeping.unwrap_or_else(Task::none))
+        (app, Task::batch(keeping))
     }
 }

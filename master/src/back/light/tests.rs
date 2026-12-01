@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the packets that go out
-
 use std::{
     cell::Cell,
     collections::BTreeMap,

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Smoke tests of each kind of cue, each warning, and the show mode, as the
-//! main window draws them selected on each tab
-
 use strum::VariantArray;
 
 use super::{

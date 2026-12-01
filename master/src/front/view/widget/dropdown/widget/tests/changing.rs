@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a list whose menu is open while the options change, of what it
-//! tells the interface, and of when it redraws
-
 use iced::window::RedrawRequest;
 
 use super::*;

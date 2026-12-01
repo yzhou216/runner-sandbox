@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of reading the packets that arrive
-
 use super::{Argument, Message, NESTING, packet};
 use crate::back::osc::{self, tests::bundle};
 
@@ -44,9 +42,8 @@ fn message_without_a_type_tag_string_has_no_arguments() {
     assert_eq!(packet(b"/go"), None, "address that ends unpadded");
 }
 
-#[test]
-fn type_tags_without_data_and_those_with_other_sizes_are_skipped_in_step() {
-    let bytes = [
+fn flags() -> Vec<u8> {
+    [
         &b"/x\0\0,TFNIhdtb\0\0\0"[..],
         &[0; 8],
         &[0; 8],
@@ -54,8 +51,12 @@ fn type_tags_without_data_and_those_with_other_sizes_are_skipped_in_step() {
         &3_i32.to_be_bytes(),
         b"abc\0",
     ]
-    .concat();
-    let read = packet(&bytes).unwrap();
+    .concat()
+}
+
+#[test]
+fn type_tags_without_data_and_those_with_other_sizes_are_skipped_in_step() {
+    let read = packet(&flags()).unwrap();
     assert_eq!(
         read[0].arguments,
         [
@@ -130,24 +131,14 @@ fn malformed_packets_are_refused() {
     assert_eq!(packet(&negative), None);
 }
 
-/// Returns valid packets of every shape that the reader tells apart
 fn packets() -> Vec<Vec<u8>> {
     let message = |text: &str| osc::packet(text).unwrap();
     let go = message("/go");
     let cue = message(r#"/cue/1/start 7 2.5 "Act 1""#);
-    let flags = [
-        &b"/x\0\0,TFNIhdtb\0\0\0"[..],
-        &[0; 8],
-        &[0; 8],
-        &[0; 8],
-        &3_i32.to_be_bytes(),
-        b"abc\0",
-    ]
-    .concat();
     vec![
         go.clone(),
         cue.clone(),
-        flags,
+        flags(),
         bundle(&[&go, &bundle(&[&cue])]),
     ]
 }

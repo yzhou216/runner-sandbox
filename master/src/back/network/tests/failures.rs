@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the problems shown for destinations that cannot be reached
-
 use super::*;
 
 fn settled(network: &Network) {
@@ -80,7 +78,6 @@ fn named(destinations: &[Destination]) -> BTreeMap<String, ()> {
     destinations.iter().map(|to| (to.to_string(), ())).collect()
 }
 
-/// Returns a TCP destination that refuses every connection
 fn refusing() -> Destination {
     tcp_to(&TcpListener::bind("127.0.0.1:0").unwrap())
 }
@@ -149,8 +146,7 @@ fn pending_gone(shared: &crate::back::network::Shared) {
 
 #[test]
 fn message_whose_delivery_panics_fails_alone_and_the_worker_sends_the_next() {
-    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
-    socket.set_read_timeout(Some(PATIENCE)).unwrap();
+    let socket = receiving();
     let shared = std::sync::Arc::new(crate::back::network::Shared::default());
     let (queue, messages) = std::sync::mpsc::channel();
     let worker = {
@@ -179,9 +175,7 @@ fn message_whose_delivery_panics_fails_alone_and_the_worker_sends_the_next() {
     );
     shared.pending.store(1, Ordering::Relaxed);
     queue.send(outgoing(udp_to(&socket), 2)).unwrap();
-    let mut packet = [0; 8];
-    let length = socket.recv(&mut packet).unwrap();
-    assert_eq!(&packet[..length], &[2; 4]);
+    assert_eq!(datagram(&socket), [2; 4]);
     drop(queue);
     worker.join().expect("the worker survived the panic");
     assert_eq!(shared.pending.load(Ordering::Relaxed), 0);

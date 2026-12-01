@@ -31,7 +31,9 @@ pub(super) const TOO_LARGE: &str = "holds a picture too large to show";
 /// as the image crate lets a decoder hold by default.  Reading a decoder
 /// out of a file skips that limit, so that a file whose header names 65535
 /// pixels each way would make the thread ask for 16 GB, and the allocator
-/// would end cinq when it fails.
+/// would end cinq when it fails.  The limit counts pixels, not bytes, so
+/// a 16-bit RGBA picture just under it decodes to about 1 GiB, besides its
+/// RGBA copy.
 const LARGEST: u64 = 128 << 20;
 
 /// Reads the header of the picture file at `path`, without decoding its
@@ -43,7 +45,8 @@ pub(in crate::back) fn probe(path: &Path) -> Result<(), String> {
 pub(super) fn start(path: PathBuf) -> Receiver<Sent> {
     let (sender, picture) = mpsc::channel();
     thread::spawn(move || {
-        // Player that would take them may have gone since
+        // Player that would take them may have gone since, and the guard
+        // survives zune-jpeg, whose AVX2 inverse DCT can panic in debug builds
         let _ = match survive::survived("picture decoder", || decoded(&path))
             .and_then(convert::identity)
         {

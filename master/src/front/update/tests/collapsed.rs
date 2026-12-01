@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys and counts that move through the rows of a list with a
-//! collapsed group, which count the rows that the table shows, and of the
-//! selection, which a collapsed group never hides
-
 use super::{operators::rows, *};
 use crate::{
     back::{Cue, Kind},
@@ -104,14 +100,11 @@ fn copying_and_cutting_a_collapsed_group_take_every_cue_that_it_holds() {
 
 #[test]
 fn indenting_the_rows_counts_the_group_as_one() {
-    // The cue below the group goes in as its last cue, and the group opens
     let app = typing(collapsed(7), "> >");
     assert_eq!(app.workspace.lists()[0].depths(), [0, 0, 1, 1, 2, 1, 1, 0]);
     assert_eq!(selected(&app), Some(7));
     assert!(!closed(&app, 2));
-    // A cue that no group lies above leaves the group closed
     assert!(closed(&typing(collapsed(1), "> >"), 2));
-    // A count takes the rows below as well
     let nested = typing(collapsed(7), "2 > >");
     assert_eq!(
         nested.workspace.lists()[0].depths(),

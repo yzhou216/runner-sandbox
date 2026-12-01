@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the passes through a clip that loops part of its file, and of
-//! the pictures that follow once a devamp cue lets the clip go on
-
 use std::{path::Path, time::Instant};
 
 use super::{

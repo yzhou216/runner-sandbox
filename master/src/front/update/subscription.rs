@@ -222,6 +222,8 @@ fn in_window(main: Option<window::Id>, window: window::Id, message: Message) -> 
     (main == Some(window)).then_some(message)
 }
 
+// iced 0.14 never delivers `Drawn` from here, since its `listen_with` drops
+// RedrawRequested, so the first page key measures the rows itself
 fn drawn(event: Event, _status: event::Status, window: window::Id) -> Option<Message> {
     matches!(event, Event::Window(window::Event::RedrawRequested(_)))
         .then_some(Message::Drawn(window))

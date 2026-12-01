@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of opening and saving shows, and of keeping their unsaved changes
-//! as long as they last
-
 mod collapsing;
 mod keeper;
 mod opening;
@@ -83,17 +80,14 @@ fn stalled(keeper: &Keeper) -> mpsc::Sender<()> {
     release
 }
 
-/// Returns the text that the file of `app` would hold now
 fn text_of(app: &App) -> String {
     app.workspace.show(app.show.directory())
 }
 
-/// Has the `keeper` keep the unsaved changes of `app`
 fn kept_by(keeper: &mut Keeper, app: &App) -> Option<String> {
     keeper.keep(&app.show, &app.workspace)
 }
 
-/// Runs `task` to its end, and returns the messages that it gave
 fn run(task: Task<Message>) -> Vec<Message> {
     let Some(stream) = into_stream(task) else {
         return Vec::new();

@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that act as the keyboard moves from field to field
-
 use iced::{Element, widget::Row};
 
 use super::*;

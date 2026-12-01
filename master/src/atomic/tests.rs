@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of writing a file in one piece
-
 use std::{
     fs, io,
     sync::{
@@ -75,7 +73,6 @@ fn concurrent_writes_end_with_one_whole_file() -> io::Result<()> {
     Ok(())
 }
 
-#[cfg(unix)]
 #[cfg(unix)]
 #[test]
 fn failed_write_leaves_the_old_file() -> io::Result<()> {

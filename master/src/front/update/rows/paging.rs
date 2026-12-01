@@ -202,7 +202,9 @@ pub(in crate::front::update) fn rows_fitting(view: f32, content: f32, cues: usiz
 
 /// Measures the scrollable `id`, which holds the rows, as it is laid out,
 /// then scrolls it to where `land` puts it for that shape and reports the row
-/// that `land` puts the selection on with the message that `arrive` makes
+/// that `land` puts the selection on with the message that `arrive` makes.
+/// The first page key after a mouse scroll measures first, and its selection
+/// arrives with the next message.
 fn measured(
     id: &'static str,
     arrive: impl Fn(usize) -> Message + Send + 'static,

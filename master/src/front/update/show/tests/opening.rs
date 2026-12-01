@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of opening shows, which brings back the changes kept for them,
-//! and of reading them from their files
-
 use super::*;
 use crate::front::{Message, app::Navigation};
 
@@ -24,7 +21,6 @@ fn opening_again_the_show_on_screen_brings_back_its_changes_on_screen() {
     let app = renamed(storm(), "Newer").opened(found(Some(STORM), Some(SHOW), Some(&older)));
     let name = app.workspace.cue(CueId(1)).map(|cue| cue.name.as_str());
     assert_eq!(name, Some("Newer"));
-    // Nothing to tell of changes that stay on screen
     assert_eq!(app.notices.told, None);
     assert!(!app.send(Command::Undo).show.unsaved());
 }
@@ -35,7 +31,6 @@ fn new_show_brings_back_the_kept_changes_of_the_untitled_show() {
     let app = App::default().opened(found(None, None, Some(&kept)));
     let name = app.workspace.cue(CueId(1)).map(|cue| cue.name.as_str());
     assert_eq!(name, Some("Changed"));
-    // Selection is the standby of the cues that came back
     assert_eq!(app.navigation.selected(), Some(CueId(1)));
 }
 

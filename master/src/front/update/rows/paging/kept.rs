@@ -108,14 +108,12 @@ impl App {
             scrolled: landing.offset,
             ..kept.shape
         };
-        let (app, _) = Self {
-            measures: Measures {
+        let (app, _) = app
+            .with_measures(|measures| Measures {
                 rows: Some(Kept { shape, ..kept }),
-                ..app.measures
-            },
-            ..app
-        }
-        .handled(arrive(landing.row));
+                ..measures
+            })
+            .handled(arrive(landing.row));
         (app, scroll(id, landing.offset).chain(measure))
     }
 
@@ -127,27 +125,28 @@ impl App {
     /// Returns the state with the kept measure of the rows out of date, and
     /// the answers to the measures asked for before it too
     pub(in crate::front::update) fn remeasured(self) -> Self {
-        Self {
-            measures: Measures {
-                rows: None,
-                serial: self.measures.serial.wrapping_add(1),
-                moved: false,
-                ..self.measures
-            },
-            ..self
-        }
+        self.with_measures(|measures| Measures {
+            rows: None,
+            serial: measures.serial.wrapping_add(1),
+            moved: false,
+            ..measures
+        })
     }
 
     /// Returns the state once the mouse may have scrolled the rows, which
     /// leaves the measure kept out of date until a landing measures again,
     /// and the answers to the measures asked for before it too
     pub(in crate::front::update) fn scrolled_away(self) -> Self {
+        self.with_measures(|measures| Measures {
+            moved: true,
+            serial: measures.serial.wrapping_add(1),
+            ..measures
+        })
+    }
+
+    fn with_measures(self, change: impl FnOnce(Measures) -> Measures) -> Self {
         Self {
-            measures: Measures {
-                moved: true,
-                serial: self.measures.serial.wrapping_add(1),
-                ..self.measures
-            },
+            measures: change(self.measures),
             ..self
         }
     }
@@ -162,8 +161,9 @@ impl App {
     /// Returns whether the rows are in view with no measure kept that fits
     /// them, which the next drawing of the main window measures
     pub(in crate::front::update) fn unmeasured(&self) -> bool {
-        let fits = |kept: Kept| self.fits(kept);
-        self.main.is_some() && !self.typing.help() && !self.measures.rows.is_some_and(fits)
+        self.main.is_some()
+            && !self.typing.help()
+            && !self.measures.rows.is_some_and(|kept| self.fits(kept))
     }
 
     /// Measures the rows, whose answer keeps the measure unless another
@@ -190,24 +190,18 @@ impl App {
         if serial != self.measures.serial {
             return self;
         }
-        Self {
-            measures: Measures {
-                rows: Some(Kept { rows, count, shape }),
-                moved: false,
-                ..self.measures
-            },
-            ..self
-        }
+        self.with_measures(|measures| Measures {
+            rows: Some(Kept { rows, count, shape }),
+            moved: false,
+            ..measures
+        })
     }
 
     pub(in crate::front::update) fn with_help_measure(self, view: f32) -> Self {
-        Self {
-            measures: Measures {
-                help: Some(view),
-                ..self.measures
-            },
-            ..self
-        }
+        self.with_measures(|measures| Measures {
+            help: Some(view),
+            ..measures
+        })
     }
 
     /// Returns the height of the help page in view, and the height of the main
@@ -219,19 +213,14 @@ impl App {
     /// Returns the state with the height of the main window it changed to,
     /// and no measure kept
     pub(in crate::front::update) fn with_window_height(self, height: f32) -> Self {
-        let app = self.remeasured();
-        Self {
-            measures: Measures {
-                window: Some(height),
-                help: None,
-                ..app.measures
-            },
-            ..app
-        }
+        self.remeasured().with_measures(|measures| Measures {
+            window: Some(height),
+            help: None,
+            ..measures
+        })
     }
 }
 
-/// Scrolls the scrollable of the rows to `offset`
 pub(super) fn scroll(id: &'static str, offset: f32) -> Task<Message> {
     operation::scroll_to(
         id,

@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the bound on how much of a file the moov box may take
-
 use std::io::Cursor;
 
 use super::{LIMIT, read};

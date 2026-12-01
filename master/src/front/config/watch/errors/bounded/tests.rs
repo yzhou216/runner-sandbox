@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of writing to a terminal that may never take the bytes
-
 use std::{
     io::{self, Write},
     sync::{Arc, Mutex, mpsc},

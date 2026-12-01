@@ -94,17 +94,14 @@ fn shown(app: &App, layout: &Layout) -> Vec<Fitted> {
         .iter()
         .filter(|column| column.shown(&app.workspace, groups, layout.patched()))
         .map(|&column| {
-            (
-                column,
-                column.width(&app.workspace, groups, layout.patched()),
-            )
-        })
-        .map(|(column, width)| match column {
-            Column::State if failed => (
-                column,
-                width.map(|width| width.max(FAILED_ROOM as f32 * char_width())),
-            ),
-            _ => (column, width),
+            let width = column.width(&app.workspace, groups, layout.patched());
+            match column {
+                Column::State if failed => (
+                    column,
+                    width.map(|width| width.max(FAILED_ROOM as f32 * char_width())),
+                ),
+                _ => (column, width),
+            }
         })
         .collect()
 }

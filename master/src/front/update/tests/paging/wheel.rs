@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that read the measure of the cue list, pressed after
-//! the mouse has scrolled it, which measures nothing by itself, against a
-//! screen that lays the list out and runs the tasks of the update
-
 use super::super::{screen::Screen, show};
 use crate::{
     back::CueId,

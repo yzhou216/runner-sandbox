@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the columns that fit and of the room that they leave a name
-
 use strum::VariantArray;
 
 use super::super::{CELL_SPACE, Column, NAME_LEAST, NAME_MOST, fitting, layout::Layout};
@@ -12,7 +10,6 @@ use crate::{
     front::{App, view::char_width},
 };
 
-/// Returns an app whose one list holds `cue` alone
 fn lone(cue: Cue) -> App {
     App {
         workspace: fresh(vec![cue]),

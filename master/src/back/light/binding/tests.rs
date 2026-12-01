@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of opening the socket again while it fails
-
 use std::{cell::Cell, io, iter, net::UdpSocket, sync::mpsc, time::Duration};
 
 use futures::channel::mpsc as reporting;

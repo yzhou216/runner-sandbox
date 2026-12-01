@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the selection after deleting, undo, and standby move
-
 use super::show;
 use crate::{
     back::{CueId, Place},
@@ -47,7 +45,6 @@ fn undoing_an_addition_or_a_paste_selects_the_cue_that_was_selected_when_it_was_
         Message::Undo(1),
     ]);
     assert_eq!(moved, Some(CueId(4)));
-    // Redo selects what was added again
     let redone = selected_after(vec![
         Message::Add(Place::After, 1),
         Message::Undo(1),

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the pictures of picture cues, from their files to the video
-//! output
-
 use std::{fs, path::PathBuf};
 
 use image::{DynamicImage, Rgb, RgbImage, Rgba, RgbaImage};

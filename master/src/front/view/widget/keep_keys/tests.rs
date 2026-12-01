@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which keys a field that has the keyboard keeps, which it passes
-//! on, and how the region tells a text field from a drop-down list
-
 mod deleting;
 mod keys;
 mod moving;
@@ -81,7 +78,6 @@ fn submits(event: &Event) -> bool {
         )
 }
 
-/// Field that captures every event
 fn takes_all(_: &Event) -> bool {
     true
 }

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of watching the configuration file as it comes, as an editor saves
-//! it, and as it goes, whatever becomes of the problems written out
-
 mod faults;
 
 use std::{

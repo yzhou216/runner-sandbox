@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of scrolling the sends to the field that Tab reached
-
 use super::{
     super::scrolled::{at, scrolled_to, visit},
     *,

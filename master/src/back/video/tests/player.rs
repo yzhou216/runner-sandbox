@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the pictures that a player hands on as the clock of its run
-//! moves, through the passes of a clip that loops as well
-
 use std::{
     iter,
     ops::ControlFlow,

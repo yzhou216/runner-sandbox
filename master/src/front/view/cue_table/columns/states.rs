@@ -13,7 +13,7 @@ use itertools::Itertools;
 pub(in crate::front::view::cue_table) use look::Look;
 
 use crate::{
-    back::{Cue, Groups, Kind, Problem, Unlit, Workspace},
+    back::{Active, Cue, Groups, Kind, Problem, Unlit, Workspace},
     front::view::{format, theme},
 };
 
@@ -64,13 +64,12 @@ pub(in crate::front::view::cue_table) fn lines(
 /// since the time left of its phase says nothing of that.  A cue that sends
 /// only to outputs that are gone, or a light cue that sets no instrument or
 /// names one that the patch lacks, reads so in yellow, and GO does not skip
-/// it.  Red turns
-/// lighter where the cue is `selected`, so that it stays legible on the
-/// selected row.  A collapsed group reads the `hidden` problem of a cue that
-/// it hides as that cue would, so that GO does not fire a broken cue out of
-/// sight, but gives way to the state of the group while it runs.  The problem
-/// of the cue itself is `own`, which the row has worked out, and the check of
-/// its light levels is `unlit`.
+/// it.  Red turns lighter where the cue is `selected`, so that it stays
+/// legible on the selected row.  A collapsed group reads the `hidden` problem
+/// of a cue that it hides as that cue would, so that GO does not fire a broken
+/// cue out of sight, but gives way to the state of the group while it runs.
+/// The problem of the cue itself is `own`, which the row has worked out, and
+/// the check of its light levels is `unlit`.
 pub(in crate::front::view::cue_table) fn state_of(
     workspace: &Workspace,
     cue: &Cue,
@@ -194,16 +193,14 @@ fn hidden_runs(workspace: &Workspace, groups: &Groups, cue: &Cue) -> Vec<Line> {
     } else {
         &[]
     };
-    let runs = members
+    let (paused, running): (Vec<&Active>, Vec<&Active>) = members
         .iter()
         .filter(|member| member.kind != Kind::Group)
         .filter_map(|member| workspace.active_of(member.id))
-        .map(|active| active.paused)
-        .collect::<Vec<_>>();
-    let paused = runs.iter().filter(|&&paused| paused).count();
+        .partition(|active| active.paused);
     [
-        (paused, "paused", text::warning as fn(&Theme) -> _),
-        (runs.len() - paused, "running", text::success),
+        (paused.len(), "paused", text::warning as fn(&Theme) -> _),
+        (running.len(), "running", text::success),
     ]
     .into_iter()
     .filter(|&(count, ..)| count > 0)

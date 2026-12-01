@@ -62,7 +62,6 @@ impl Scrollable for Bar<'_> {
 }
 
 impl Screen {
-    /// Returns a screen for `app`, whose list shows its first rows
     pub fn of(app: App) -> Self {
         Self {
             app,

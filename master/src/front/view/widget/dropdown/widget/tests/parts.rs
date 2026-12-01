@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how the list takes part in the focus, layout, and overlay of iced
-
 use iced::advanced::widget::{Id, operation::Focusable};
 
 use super::*;

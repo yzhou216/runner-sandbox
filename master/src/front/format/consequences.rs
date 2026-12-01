@@ -55,7 +55,6 @@ pub fn leading(facts: Option<String>, told: &str) -> String {
         .collect()
 }
 
-/// Cuts the name of an output to the room that a notice keeps for it
 pub(super) fn short(name: &str) -> String {
     shortened(&one_line(name), NAME_ROOM)
 }

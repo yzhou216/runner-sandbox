@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of writing out the problems of each reading of the file
-
 use std::{
     io::{self, Write},
     sync::{Arc, Mutex},

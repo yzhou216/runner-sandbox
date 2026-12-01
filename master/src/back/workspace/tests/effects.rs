@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how commands are classified by what they do to the show
-
 use super::{super::command::Effect, *};
 use crate::back::{OutputEdit, OutputId, PatchEdit};
 

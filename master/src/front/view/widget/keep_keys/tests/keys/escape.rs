@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of Escape and of Space held with each set of modifiers, which are
-//! Panic and GO outside a text field and never wait
-
 use super::*;
 
 /// Modifiers that an operator can hold with Escape or the space bar

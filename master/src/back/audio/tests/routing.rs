@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the sounds that play while the outputs change, on mixers without
-//! devices
-
 use tempfile::TempDir;
 
 use super::{

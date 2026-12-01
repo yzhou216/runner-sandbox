@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the State column for a cue that plays, waits, or fails to load
-
 use std::collections::HashSet;
 
 use iced::widget::text;

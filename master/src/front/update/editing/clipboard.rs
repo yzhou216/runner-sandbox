@@ -168,7 +168,18 @@ impl App {
                 ..self
             };
         }
-        let told = self.paste_notice(&cues, &lost, elsewhere);
+        let unpatched = cues
+            .iter()
+            .filter(|cue| {
+                elsewhere && matches!(self.workspace.unlit(cue), Some(Unlit::Unpatched(_)))
+            })
+            .count();
+        let told = format::pasted_losses(
+            cues.len(),
+            lost.iter().map(|lost| lost.0).sum(),
+            lost.iter().map(|lost| lost.1).sum(),
+            unpatched,
+        );
         let first = self.workspace.next_cue_id();
         let paste = Command::Paste {
             list: self.navigation.list(),
@@ -209,26 +220,6 @@ impl App {
                 ..cue
             },
             lost,
-        )
-    }
-
-    /// Returns what the status bar tells of a paste of `cues`, whose
-    /// `lost` holds the sends and targets that each of them lost
-    fn paste_notice(
-        &self,
-        cues: &[Cue],
-        lost: &[(usize, usize)],
-        elsewhere: bool,
-    ) -> Option<String> {
-        format::pasted_losses(
-            cues.len(),
-            lost.iter().map(|lost| lost.0).sum(),
-            lost.iter().map(|lost| lost.1).sum(),
-            cues.iter()
-                .filter(|cue| {
-                    elsewhere && matches!(self.workspace.unlit(cue), Some(Unlit::Unpatched(_)))
-                })
-                .count(),
         )
     }
 

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the key that cancels: the keys typed so far, the search line,
-//! and the field with the keyboard, never playback
-
 use super::{
     chord, helping, playing, press,
     search::{opened, typed},
@@ -37,11 +34,9 @@ fn cancel_closes_the_search_line_and_puts_the_selection_back_where_the_search_be
     let (cancelled, _) = searching.handled(Message::Cancel);
     assert!(cancelled.typing.search().is_none());
     assert_eq!(cancelled.navigation.selected(), Some(CueId(2)));
-    // Key does the same
     let (by_key, _) = typed(opened(2), "wind").typed(control_c(), false);
     assert!(by_key.typing.search().is_none());
     assert_eq!(by_key.navigation.selected(), Some(CueId(2)));
-    // And nothing was accepted
     assert_eq!(by_key.typing.searched().text, "");
 }
 

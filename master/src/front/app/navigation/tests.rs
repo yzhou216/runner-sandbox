@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the rules that tie the list on screen and the selection to the
-//! show
-
 use super::Navigation;
 use crate::back::{CueId, CueList, Workspace, audio};
 

@@ -198,11 +198,12 @@ Each cue is a table in the array *cue* of its list:
 	A cue whose file cannot be played, as one whose file is not there,
 	reads *BROKEN* in its state, the warnings in the sidebar tell why, and
 	GO skips it.
-	A file that no decoder of sound reads, as one of another format, an AAC
-	file of more than two channels, or one cut off within its first bytes,
-	reads _not a sound file that cinq can play_.
-	A WAV, FLAC, or Ogg Vorbis file of more than two channels reads _holds
-	more than two channels_, since the decoder of *cinq* plays one or two.
+	A file that no decoder of sound reads, as one of another format or one
+	cut off within its first bytes, reads _not a sound file that cinq can
+	play_.
+	A WAV, FLAC, Ogg (Vorbis or FLAC), MP4, or QuickTime file of more than
+	two channels reads _holds more than two channels_, since the decoder of
+	*cinq* plays one or two.
 	Every two seconds, *cinq* looks at the size and the modification time of
 	each file of a cue that does not run, and reads again a file that has
 	changed or gone, so that a file that goes warns before its cue fires, and

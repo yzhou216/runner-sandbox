@@ -161,17 +161,13 @@ impl App {
     /// Closes the line, if it is open, and puts the selection back where
     /// the search began
     pub(super) fn search_cancelled(self) -> Self {
-        match self.typing.search().map(|search| search.began) {
-            Some(began) => {
-                let row = self.position_of(began);
-                let app = self.search_reclosed().selecting_position(row);
-                Self {
-                    typing: app.typing.with_search(None),
-                    ..app
-                }
-            }
-            None => self,
-        }
+        let Some(began) = self.typing.search().map(|search| search.began) else {
+            return self;
+        };
+        let row = self.position_of(began);
+        self.search_reclosed()
+            .selecting_position(row)
+            .without_search()
     }
 
     /// Closes the line as [`App::search_cancelled`] does, if it is open, and

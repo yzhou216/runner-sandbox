@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the actions that follow the count typed before their keys: undo
-//! and redo by several changes, and the inspector tab by number or by steps
-
 use super::show;
 use crate::{
     back::{CueId, Turn},
@@ -70,7 +67,6 @@ fn undo_and_redo_with_nothing_to_turn_change_nothing() {
     assert_eq!(cues(&redone), 9);
 }
 
-/// Returns the tab shown after the keys of `action` with `count`, from `tab`
 fn shown(action: Action, count: Option<usize>, tab: Tab) -> Tab {
     let app = App::default().navigating(|navigation| navigation.with_tab(tab));
     app.handled(action.message(count)).0.navigation.tab()

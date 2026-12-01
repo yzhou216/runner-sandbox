@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the help beside the device list
-
 use super::device;
 use crate::{
     back::{Command, Device, Fault, OutputEdit, OutputId},

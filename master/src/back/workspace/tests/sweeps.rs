@@ -2,12 +2,8 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests that show files cut short or changed by a byte are read or refused
-//! and never bring the program down
-
 use super::*;
 
-/// Returns a show of an audio cue and a fade cue that fades it out
 fn sample() -> Workspace {
     workspace(vec![
         Cue::new(CueId(1), "1", Kind::Audio, "Storm")

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of video files whose boxes or tables are damaged, which fail to
-//! load with a reason and never hang or end cinq
-
 use std::{fs, path::Path, sync::mpsc, thread};
 
 use super::{

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of where the menu opens and what it draws, and the helpers that the
-//! tests of its keys and of its pointer share
-
 mod keys;
 mod pointer;
 

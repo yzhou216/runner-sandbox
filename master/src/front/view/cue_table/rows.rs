@@ -98,6 +98,14 @@ impl<'a> Rows<'a> {
             ..bounds
         })
     }
+
+    /// Returns where the table of the built rows lies
+    fn table(layout: Layout<'_>) -> Layout<'_> {
+        layout
+            .children()
+            .next()
+            .expect("the layout holds the table of the built rows")
+    }
 }
 
 impl<'a> From<Rows<'a>> for Element<'a, Message> {
@@ -261,16 +269,6 @@ impl Widget<Message, Theme, Renderer> for Rows<'_> {
             viewport,
             translation,
         )
-    }
-}
-
-impl Rows<'_> {
-    /// Returns where the table of the built rows lies
-    fn table(layout: Layout<'_>) -> Layout<'_> {
-        layout
-            .children()
-            .next()
-            .expect("the layout holds the table of the built rows")
     }
 }
 

@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of what the watcher tells when the file goes wrong: a file that
-//! disappears, becomes a directory, or cannot be read, a directory that goes
-//! and comes back, and problems that appear and clear
-
 use std::{
     fs,
     io::{self, Write},
@@ -27,7 +23,10 @@ fn broken(config: &Config) -> bool {
     !config.problems.is_empty()
 }
 
-/// Returns whether the sidebar lists a problem that says `what`
+fn restored(config: &Config) -> bool {
+    from_file("booth")(config) && config.problems.is_empty()
+}
+
 fn listing(what: &'static str) -> impl Fn(&Config) -> bool {
     move |config| config.warnings().any(|warning| warning.contains(what))
 }
@@ -84,9 +83,7 @@ fn problems_reach_the_log_and_the_sidebar_and_clear_with_the_next_save() -> io::
         log.text().contains("colour").then_some(())
     });
     fs::write(&file, BOOTH)?;
-    until(&configs, |config| {
-        from_file("booth")(config) && config.problems.is_empty()
-    });
+    until(&configs, restored);
     Ok(())
 }
 
@@ -120,9 +117,7 @@ fn a_file_that_becomes_a_directory_cannot_be_read_until_the_file_returns() -> io
     });
     fs::remove_dir(&file)?;
     fs::write(&file, BOOTH)?;
-    until(&configs, |config| {
-        from_file("booth")(config) && config.problems.is_empty()
-    });
+    until(&configs, restored);
     Ok(())
 }
 
@@ -157,9 +152,7 @@ fn a_file_that_cannot_be_read_tells_so_until_it_can() -> io::Result<()> {
     let again = home.path().join("config.toml.again");
     fs::write(&again, BOOTH)?;
     fs::rename(&again, &file)?;
-    until(&configs, |config| {
-        from_file("booth")(config) && config.problems.is_empty()
-    });
+    until(&configs, restored);
     Ok(())
 }
 
@@ -188,8 +181,6 @@ fn problems_still_reach_the_sidebar_while_standard_error_is_gone() -> io::Result
     let configs = watched(file.clone(), Errors::Log(Box::new(Gone)));
     until(&configs, listing("colour"));
     fs::write(&file, BOOTH)?;
-    until(&configs, |config| {
-        from_file("booth")(config) && config.problems.is_empty()
-    });
+    until(&configs, restored);
     Ok(())
 }

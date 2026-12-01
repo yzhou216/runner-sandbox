@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of going back and forward between the places that jumps have left
-
 use super::{after, show, typing};
 use crate::{
     back::{CueId, Place},
@@ -19,7 +17,6 @@ pub(super) fn jumped() -> App {
     after(show(cue(5)), [Message::SwitchList(1)])
 }
 
-/// Returns the list and the selection, the place that the operator sees
 pub(super) fn place(app: &App) -> (usize, Option<CueId>) {
     (app.navigation.list(), app.navigation.selected())
 }

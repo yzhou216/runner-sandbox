@@ -2,14 +2,10 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests that the groups that one walk of a list answers for equal what a
-//! walk for each question answered, which the oracles below still do
-
 use std::ops::Range;
 
 use super::*;
 
-/// Returns the next of a run of numbers that spread over `bound` values
 fn next(seed: &mut u64, bound: u64) -> u64 {
     *seed ^= *seed << 13;
     *seed ^= *seed >> 7;
