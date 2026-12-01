@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-name: cinq r27 inspector tests
+name: cinq r27 routing tests
 on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

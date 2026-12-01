@@ -7,7 +7,6 @@ mod following;
 mod levels;
 mod naming;
 mod sections;
-mod typed_text;
 mod video;
 
 use super::*;

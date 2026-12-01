@@ -10,7 +10,6 @@
 
 mod button;
 mod check;
-mod clicked_in;
 mod dropdown;
 pub(super) mod focus;
 mod hide;
@@ -29,7 +28,6 @@ use iced::{Event, Rectangle, mouse, touch};
 use crate::front::keymap::KeyPress;
 pub use button::{Button, button};
 pub use check::{check, check_and_leave};
-pub use clicked_in::clicked_in;
 pub(super) use dropdown::{ELLIPSIS, shortened, shortened_start};
 pub use dropdown::{dropdown, width as dropdown_width};
 pub use hide::hide;

@@ -155,7 +155,6 @@ fn family(message: &Message) -> Family {
         | Message::SettingTyped(..)
         | Message::OutputDevice(..)
         | Message::Clicked
-        | Message::ClickedIn(..)
         | Message::Report(..) => Family::Settled,
     }
 }

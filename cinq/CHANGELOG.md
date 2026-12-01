@@ -111,20 +111,20 @@ Major changes and improvements in each release of cinq, newest first.
   several devices is made ready on each of them, so that GO still starts them
   together, and a device that comes back during a run joins in step with the
   others.
-- A click inside the level, file, send, address, or channels field that the
-  operator is typing in no longer applies the half-typed text.  Before, the
-  click moved a playing cue to the `-2` of `-25`, or stopped it at the half of a
-  path.  A click anywhere else still applies the field, as leaving it does.
-- A click away from a level, file, send, address, or channels field that holds
-  text that does not apply now tells the reason in the status bar.  Before, the
-  text vanished with no word, as the field showed the value that holds again.
-- A level typed with more than one unit after it, such as `-6 dBdB` or
-  `-6 bdbd`, now reads as no level.  Before, any run of the letters d and b
-  after the number was cut off, so that the text applied as -6 dB.
-- A light level typed with more than one percent sign, such as `50%%`, or with a
-  sign and no number, now reads as no level.  Before, every sign was cut off, so
-  that `50%%` applied as 50 and `%` alone took the instrument out of the light
-  cue.
+- An idle cinq now looks again at a device that has fewer channels than its
+  outputs need, every two seconds at first and ever more seldom up to every
+  thirty, as cinq-show(5) says.  Before, only an edit or a cue run made it
+  look, so a Dante Virtual Soundcard whose channels were raised stayed short
+  until the operator did something.
+- A device is found by the name that any of its outputs gives it, so that a
+  named output finds a device whose ID changed even when an output on the
+  default device is listed before it.  Before, only the first output of a
+  device lent it a name.
+- A cue whose outputs were all deleted still warns that it has no output after
+  the show is saved and opened again.  The file now marks such a cue with
+  `no_output = true`.  Before, the file kept nothing of its sends, so the cue
+  read back as one that sends nowhere by choice and the warning was gone while
+  the cue stayed silent.
 
 ## v0.1.8
 
