@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: cinq zune-jpeg idct panic
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        ver:
+          - name: v0.5.15
+            dep: 'zune-jpeg = "=0.5.15"'
+          - name: v0.5.16-rc3
+            dep: 'zune-jpeg = "=0.5.16-rc3"'
+          - name: git-main
+            dep: 'zune-jpeg = { git = "https://github.com/etemesi254/zune-image" }'
+          - name: v0.5.15-nosimd
+            dep: 'zune-jpeg = { version = "=0.5.15", default-features = false, features = ["std"] }'
+          - name: rc3-nosimd
+            dep: 'zune-jpeg = { version = "=0.5.16-rc3", default-features = false, features = ["std"] }'
+          - name: git-nosimd
+            dep: 'zune-jpeg = { git = "https://github.com/etemesi254/zune-image", default-features = false, features = ["std"] }'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mkdir -p out
+          grep -m1 -o avx2 /proc/cpuinfo | tee out/cpu.log
+          cd zt
+          sed 's|^DEP$|${{ matrix.ver.dep }}|' Cargo.toml.in > Cargo.toml
+          for p in debug release; do
+            f=; [ $p = release ] && f=--release
+            cargo build $f 2>&1 | tail -5 | tee ../out/build-$p.log
+            { RUST_BACKTRACE=0 target/$p/zt in.jpg; echo "exit $?"; } > ../out/run-$p.log 2>&1
+            echo "== $p"; cat ../out/run-$p.log
+          done
+          # simd-on crates also with AVX2 compile feature off
+          cargo tree | head -3 | tee ../out/tree.log
+          grep -A3 'name = "zune-jpeg"' Cargo.lock | tee -a ../out/tree.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.ver.name }}
+          path: out
