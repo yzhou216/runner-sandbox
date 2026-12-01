@@ -28,10 +28,11 @@ jobs:
           run: |
             mkdir -p /tmp/out
             cd "$TREE"
-            cargo test --locked -j 4 > /tmp/out/test.log 2>&1
-            echo "exit $?" >> /tmp/out/test.log
+            cargo test --locked -j 4 --no-run > /tmp/out/build.log 2>&1 || { tail -30 /tmp/out/build.log; }
+            timeout 600 cargo test --locked -j 4 2>&1 | tee /tmp/out/test.log | tail -n 400
+            ps -axo pid,etime,command | grep -E "cinq|deps" | head >> /tmp/out/test.log
             mkdir -p "$GITHUB_WORKSPACE/out"
-            cp /tmp/out/test.log "$GITHUB_WORKSPACE/out/test.log"
+            cp /tmp/out/*.log "$GITHUB_WORKSPACE/out/"
         env:
           TREE: ${{ matrix.tree }}
       - if: always()
