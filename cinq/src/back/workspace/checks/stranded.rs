@@ -32,7 +32,6 @@ impl Workspace {
             && sent.keys().all(|id| failing.contains(id))
     }
 
-    /// Returns the cues that send to no output that the show has
     pub fn stranded(&self) -> impl Iterator<Item = &Cue> {
         self.cues().filter(|cue| self.sends_nowhere(cue))
     }

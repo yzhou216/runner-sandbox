@@ -2,13 +2,12 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the levels typed into fields, which apply once the operator
-//! leaves the field, so that a cue that plays does not follow each key
+mod lights;
 
 use super::{after, show, typed_setting, with_sound};
 use crate::{
     back::{Command, CueId, Edit, InstrumentId, Kind, OutputId, PatchEdit, Place},
-    front::{App, Focus, Message, Setting},
+    front::{App, Focus, Message, Report, Setting},
 };
 
 const CUE: CueId = CueId(1);
@@ -41,10 +40,10 @@ fn level_typed_into_a_playing_cue_applies_once_the_field_is_left() {
         .into_iter()
         .fold(playing(), |app, text| typed_setting(app, level, text));
     assert_eq!(run_level(&app), Some(-30.0), "no prefix moves the run");
-    assert_eq!(app.typed, Some((level, "-25".to_owned())));
+    assert_eq!(app.typing.typed().cloned(), Some((level, "-25".to_owned())));
     let entered = after(app, [Message::Focus(Focus::Cues)]);
     assert_eq!(run_level(&entered), Some(-25.0), "Enter leaves the field");
-    assert_eq!(entered.typed, None);
+    assert_eq!(entered.typing.typed(), None);
 }
 
 #[test]
@@ -62,7 +61,7 @@ fn level_typed_is_applied_by_anything_that_leaves_the_field_but_a_tick() {
     });
     let ticked = after(
         typed_setting(playing(), level, "-25"),
-        [Message::Tick(std::time::Instant::now())],
+        [Message::Report(Report::Tick(std::time::Instant::now()))],
     );
     assert_eq!(
         run_level(&ticked),
@@ -87,7 +86,7 @@ fn slider_moves_a_cue_at_once_and_text_left_in_the_field_applies_first() {
         [Message::Edit(CUE, Edit::Level(-10.0))],
     );
     assert_eq!(run_level(&app), Some(-10.0));
-    assert_eq!(app.typed, None);
+    assert_eq!(app.typing.typed(), None);
 }
 
 #[test]
@@ -144,85 +143,4 @@ fn off_typed_in_a_send_takes_it_away_and_minus_infinity_sends_silently() {
     assert_eq!(sends(&off), None);
     let silent = after(typed_setting(playing(), send, "-inf"), [Message::Step(1)]);
     assert_eq!(sends(&silent), Some(-60.0));
-}
-
-#[test]
-fn light_level_applies_once_its_field_is_left() {
-    let id = InstrumentId(1);
-    let app = show(Some(CUE));
-    let workspace = app
-        .workspace
-        .apply(Command::Add {
-            list: 0,
-            kind: Kind::Light,
-            at: Place::After(CUE),
-            count: 1,
-        })
-        .apply(Command::Patch(PatchEdit::Add));
-    let app = App { workspace, ..app };
-    let cue = app.workspace.lists()[0].cues[1].id;
-    let lights = |app: &App| {
-        app.workspace
-            .cue(cue)
-            .and_then(|cue| cue.lights.get(&id).copied())
-    };
-    let app = typed_setting(app, Setting::Light(cue, id), "80");
-    assert_eq!(lights(&app), None);
-    let left = after(app, [Message::Focus(Focus::Cues)]);
-    assert_eq!(lights(&left), Some(80.0));
-}
-
-#[test]
-fn address_applies_once_its_field_is_left_and_a_refused_text_keeps_the_old_one() {
-    let id = InstrumentId(1);
-    let app = App {
-        workspace: show(None).workspace.apply(Command::Patch(PatchEdit::Add)),
-        ..show(None)
-    };
-    let address = |app: &App| {
-        app.workspace
-            .patch()
-            .iter()
-            .find(|instrument| instrument.id == id)
-            .map(|instrument| instrument.address_text())
-    };
-    let before = address(&app);
-    assert_eq!(before.as_deref(), Some("1"));
-    let typing = ["2", "2/", "2/5", "2/50", "2/500"]
-        .into_iter()
-        .fold(app, |app, text| {
-            typed_setting(app, Setting::Address(id), text)
-        });
-    assert_eq!(address(&typing), before, "no prefix moves the dimmer");
-    let left = after(typing, [Message::Focus(Focus::Cues)]);
-    assert_eq!(address(&left).as_deref(), Some("2/500"));
-    let refused = after(
-        typed_setting(left, Setting::Address(id), "2/5000"),
-        [Message::Focus(Focus::Cues)],
-    );
-    assert_eq!(address(&refused).as_deref(), Some("2/500"), "the old stays");
-}
-
-#[test]
-fn adding_an_instrument_past_the_last_address_tells_why() {
-    let id = InstrumentId(1);
-    let one = || App {
-        workspace: show(None).workspace.apply(Command::Patch(PatchEdit::Add)),
-        ..show(None)
-    };
-    let added = after(one(), [Message::Patch(PatchEdit::Add)]);
-    assert_eq!(added.workspace.patch().len(), 2);
-    assert_eq!(added.notices.remark, None);
-    let full = App {
-        workspace: one()
-            .workspace
-            .apply(Command::Patch(PatchEdit::Address(id, 32_768, 512))),
-        ..one()
-    };
-    let refused = after(full, [Message::Patch(PatchEdit::Add)]);
-    assert_eq!(refused.workspace.patch().len(), 1);
-    assert_eq!(
-        refused.notices.remark,
-        Some("The light patch has no address left for another instrument")
-    );
 }
