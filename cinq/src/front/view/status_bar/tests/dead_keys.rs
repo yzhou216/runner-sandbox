@@ -36,9 +36,13 @@ fn an_open_menu_hints_no_key_of_save() {
 }
 
 #[test]
-fn the_help_page_hints_no_key_of_save_or_undo() {
+fn the_help_page_hints_no_key_of_save() {
+    assert!(!has_hint(&unsaved(opened(false, true)), "Control+s: save"));
+}
+
+#[test]
+fn the_help_page_hints_no_key_of_undo() {
     let app = unsaved(opened(false, true));
-    assert!(!has_hint(&app, "Control+s: save"));
     assert!(
         hinted(&app)
             .iter()
