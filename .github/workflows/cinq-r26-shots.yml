@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
-      - uses: wimpysworld/nothing-but-nix@main
+      - run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
       - uses: cachix/install-nix-action@v31
       - run: |
           cd ${{ matrix.tree }}
