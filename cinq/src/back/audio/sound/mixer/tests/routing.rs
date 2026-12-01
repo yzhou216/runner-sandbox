@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the channels that a sound plays on
-
 use super::{Bench, SOUND, gains, steady};
 
 #[test]

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the notices that cuts, pastes, adds, and changes of the first
-//! output show
-
 use super::*;
 
 #[test]
