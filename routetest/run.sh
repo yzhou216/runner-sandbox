@@ -15,7 +15,7 @@ pulseaudio -n --daemonize=yes --exit-idle-time=-1 --realtime=no --high-priority=
 for _ in $(seq 100); do pactl info > /dev/null 2>&1 && break; sleep 0.1; done
 pactl load-module module-null-sink sink_name=mix rate=48000 channels=2 > /dev/null
 # Reuse the device definitions of record.sh
-sed -n '/^asoundrc_channels() {/,/^}/p' "$(dirname "$0")/../audiosync/record.sh" > "$work/fn.sh"
+sed -n '/^asoundrc_channels() {/,/^RC$/p' "$(dirname "$0")/../audiosync/record.sh" > "$work/fn.sh"; echo '}' >> "$work/fn.sh"
 . "$work/fn.sh"
 asoundrc_channels
 cat "$HOME/.asoundrc" > "$out/asoundrc"
