@@ -94,10 +94,12 @@ fn the_keys_of_a_menu_follow_cancel_and_precede_the_moves_that_act_there_too() {
 #[test]
 fn the_keys_source_links_its_file_or_says_the_defaults_are_in_use() {
     let file = std::path::PathBuf::from("/home/me/cinq/config.toml");
-    let (before, linked, after) = source_words(&Source::File(file.clone())).expect("a file");
+    let present = Source::File(file.clone());
+    let (before, linked, after) = source_words(&present).expect("a file");
     assert_eq!(linked, file);
     assert!(before.starts_with("These keys come from") && after.contains("change as it does"));
-    let (before, linked, after) = source_words(&Source::Missing(file.clone())).expect("a file");
+    let missing = Source::Missing(file.clone());
+    let (before, linked, after) = source_words(&missing).expect("a file");
     assert_eq!(linked, file);
     assert!(before.contains("default keys") && after.contains("Following the link creates it"));
     assert!(source_words(&Source::NoDirectory).is_none());
