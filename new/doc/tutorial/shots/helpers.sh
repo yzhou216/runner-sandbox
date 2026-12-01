@@ -35,14 +35,19 @@ quit() {
 }
 # Sends a batch that must change the inspector, which fills the lower part
 # of the window and holds no timer, since sway or wtype sometimes drops a
-# whole batch.  The batch goes again once if the region has not changed
-# within five seconds, and the build fails if it still has not.
+# whole batch.  The image is first given time to settle after earlier keys.
+# The batch goes again once if the region has not changed within five
+# seconds, and the build fails if it still has not.
 region="0,690 1280x200"
 look() { grim -t ppm -g "$region" - | cksum; }
 change() {
-  # Settle first, so that the redraw of an earlier batch is not a change
-  sleep 1
   before=$(look)
+  for _ in $(seq 20); do
+    sleep 0.25
+    now=$(look)
+    [ "$now" = "$before" ] && break
+    before=$now
+  done
   for _ in 1 2; do
     keys "$@"
     for _ in $(seq 20); do

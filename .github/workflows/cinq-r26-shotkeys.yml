@@ -16,8 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {tree: drop, part: b, ns: "2"}
+          - {tree: base, part: a, ns: "1"}
           - {tree: drop, part: a, ns: "1"}
+          - {tree: new, part: a, ns: "1 2"}
+          - {tree: new, part: b, ns: "3 4"}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
