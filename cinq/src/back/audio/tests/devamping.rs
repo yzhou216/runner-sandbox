@@ -2,11 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the sound of a cue that loops part of its clip, and of a devamp
-//! cue letting it go on, through kira itself: its streaming decoder runs
-//! ahead of the sound, which is what the voice of a run has to allow for.
-//! The sounds play in the mock backend of kira at 48000 frames a second,
-//! which plays one tick of sound each time a test lets it.
 mod devamped;
 mod looping;
 
@@ -153,7 +148,6 @@ impl Rig {
     }
 }
 
-/// Returns an action that fires GO before step `step` only
 fn go_at(step: usize) -> impl Fn(usize, Workspace) -> Workspace {
     move |index, workspace| {
         if index == step {
