@@ -51,3 +51,9 @@ nixosConfigurations.router.config.networking.interfaces | i: builtins.mapAttrs (
 darwinConfigurations.iris.config.nix-homebrew.prefixes | p: builtins.mapAttrs (_: v: v.enable) p
 darwinConfigurations.lexi.config.nix-homebrew.prefixes | p: builtins.mapAttrs (_: v: v.enable) p
 darwinConfigurations.iris.config.system.activationScripts.postActivation.text | t: builtins.length (builtins.split "sync-trampolines" t) > 1
+
+# scrollreversed in place of the Scroll Reverser cask
+darwinConfigurations.galapagos.config.homebrew.casks | cs: map (c: c.name) cs
+darwinConfigurations.galapagos.config.launchd.user.agents | a: builtins.attrNames a
+darwinConfigurations.galapagos.config.launchd.user.agents.scrollreversed.serviceConfig
+darwinConfigurations.iris.config.services.scrollreversed.settings

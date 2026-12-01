@@ -1,75 +1,64 @@
-SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
-
-Changes to github.com/yzhou216/flake under test, as a diff against
-5ea8323, under the terms of that repository:
-
-  2181b3c scripts: change the shell of the primary user in darwin_setup.sh
-  3ba2baa galapagos: add the MacBook Air M1 of yiyu
-
-diff --git a/flake.nix b/flake.nix
-index 4893742..d3e137c 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -195,6 +195,7 @@
-         );
+diff --git i/flake.nix w/flake.nix
+index d3e137c..0a6cab1 100644
+--- i/flake.nix
++++ w/flake.nix
+@@ -50,6 +50,14 @@
+       url = "github:numtide/treefmt-nix";
+       inputs.nixpkgs.follows = "nixpkgs";
+     };
++
++    scrollreversed = {
++      url = "github:yzhou216/scrollreversed";
++      inputs = {
++        nixpkgs.follows = "nixpkgs";
++        treefmt-nix.follows = "treefmt-nix";
++      };
++    };
+   };
  
-       darwinConfigurations = {
-+        galapagos = mkDarwin "galapagos";
-         iris = mkDarwin "iris";
-         lexi = mkDarwin "lexi";
-       };
-diff --git a/machines/galapagos/default.nix b/machines/galapagos/default.nix
-new file mode 100644
-index 0000000..c204c2b
---- /dev/null
-+++ b/machines/galapagos/default.nix
-@@ -0,0 +1,10 @@
-+{ ... }:
-+{
-+  imports = [ ../../modules/darwin ];
+   outputs =
+@@ -61,6 +69,7 @@
+       darwin,
+       nix-homebrew,
+       treefmt-nix,
++      scrollreversed,
+       ...
+     }@inputs:
+     let
+@@ -103,6 +112,7 @@
+           modules = [
+             { nixpkgs.hostPlatform = "aarch64-darwin"; }
+             nix-homebrew.darwinModules.nix-homebrew
++            scrollreversed.darwinModules.default
+             (
+               { config, ... }:
+               {
+diff --git i/modules/darwin/graphic.nix w/modules/darwin/graphic.nix
+index 50a723d..f17f3cd 100644
+--- i/modules/darwin/graphic.nix
++++ w/modules/darwin/graphic.nix
+@@ -22,5 +22,12 @@
+     yabai.enableScriptingAddition = true;
+     skhd.enable = true;
+     sketchybar.enable = true;
 +
-+  system.primaryUser = "yiyu";
-+  networking.hostName = "galapagos";
-+
-+  # State version of the first install, for the defaults of stateful data
-+  system.stateVersion = 7;
-+}
-diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
-index 3af9628..731b506 100755
---- a/scripts/darwin_setup.sh
-+++ b/scripts/darwin_setup.sh
-@@ -5,12 +5,12 @@ set -euo pipefail
- usage() {
-   echo 'usage: darwin_setup.sh <system>' >&2
-   echo 'where <system> names one of the darwinConfigurations of the flake,' \
--    'such as iris or lexi' >&2
-+    'such as galapagos, iris, or lexi' >&2
-   exit 2
++    # Natural scrolling on the trackpad alone, and three lines per step
++    # of a mouse wheel, without acceleration
++    scrollreversed = {
++      enable = true;
++      settings.lines = 3;
++    };
+   };
  }
+diff --git i/modules/darwin/homebrew.nix w/modules/darwin/homebrew.nix
+index 8dc7ba8..21787dc 100644
+--- i/modules/darwin/homebrew.nix
++++ w/modules/darwin/homebrew.nix
+@@ -19,7 +19,6 @@ in
  
- [ $# -eq 1 ] || usage
--# Name of the configuration and its user, also written to ~/.zprofile
-+# Name of the configuration, also written to ~/.zprofile
- system=$1
- case $system in
-   '' | *[![:alnum:]_-]*) usage ;;
-@@ -90,6 +90,10 @@ case " $systems " in
-     ;;
- esac
- 
-+# The user that the configuration sets up, whose login shell becomes bash
-+user=$(nix_flakes eval --raw \
-+  ".#darwinConfigurations.$system.config.system.primaryUser")
-+
- # nix-darwin, with the darwin-rebuild of the darwin input that flake.lock pins
- darwin_rebuild=$(nix_flakes build --no-link --print-out-paths \
-   ".#darwinConfigurations.$system.config.system.build.darwin-rebuild")
-@@ -99,7 +103,7 @@ sudo "$darwin_rebuild/bin/darwin-rebuild" switch --flake ".#$system" \
- 
- # Change login shell to bash for the user of the system
- printf '%s\n' "$password" |
--  sudo -S chsh -s /run/current-system/sw/bin/bash "$system"
-+  sudo -S chsh -s /run/current-system/sw/bin/bash "$user"
- 
- # Nothing is left for the next login to run
- rm -f ~/.zprofile
+     casks = [
+       "libreoffice"
+-      "scroll-reverser"
+       "signal"
+       "steam"
+     ];
