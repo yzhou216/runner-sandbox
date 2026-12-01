@@ -2,25 +2,25 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! A device whose driver panics is refused and answers on the next try, and
-//! one whose stream panics as it closes answers still
-
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use super::on_a;
-use crate::back::{
-    Audio, Channels, Fault, READY_AHEAD,
-    audio::{
-        patch::Need,
-        sound::{
-            mixer::Mixer,
-            opener::{Answer, Make, Opener},
-        },
-        tests::{
-            fakes::{MAIN, is_open, overdue},
-            settle, until, waiting,
+use crate::{
+    back::{
+        Audio, Channels, Fault, READY_AHEAD,
+        audio::{
+            patch::Need,
+            sound::{
+                mixer::Mixer,
+                opener::{Answer, Make, Opener},
+            },
+            tests::{
+                fakes::{MAIN, is_open, overdue},
+                settle, until,
+            },
         },
     },
+    waiting,
 };
 
 /// Devices of which the driver panics on the first open and on the first look,
@@ -72,12 +72,13 @@ fn device_whose_driver_panics_while_asked_what_it_offers_offers_nothing_then_ans
     };
     let offered = |opener: &mut Opener| {
         opener.probe(&need);
-        waiting(|| match opener.answers().as_slice() {
-            [] => None,
-            [Answer::Offered { offered, .. }] => Some(*offered),
-            _ => panic!("one look gets one answer"),
+        waiting::until("an answer of the device", || {
+            match opener.answers().as_slice() {
+                [] => None,
+                [Answer::Offered { offered, .. }] => Some(*offered),
+                _ => panic!("one look gets one answer"),
+            }
         })
-        .expect("the device answers")
     };
     assert_eq!(offered(&mut opener), None);
     assert_eq!(offered(&mut opener), Some(2));
@@ -116,10 +117,11 @@ fn device_whose_stream_panics_as_it_closes_goes_on_to_answer() {
         channels: 1,
     };
     opener.open(need.clone());
-    let opened = waiting(|| opener.answers().pop()).expect("the device opens");
+    let opened = waiting::until("the device opening", || opener.answers().pop());
     // Dropping the mixer asks the thread of the device to close its stream
     drop(opened);
     opener.probe(&need);
-    let offered = waiting(|| opener.answers().pop());
-    assert!(offered.is_some(), "the thread of the device still answers");
+    waiting::until("an answer of the thread of the device", || {
+        opener.answers().pop()
+    });
 }
