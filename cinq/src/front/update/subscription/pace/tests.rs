@@ -5,7 +5,7 @@
 use std::time::{Duration, Instant};
 
 use iced::{
-    Event, Executor,
+    Event,
     advanced::subscription,
     event::Status,
     executor,
