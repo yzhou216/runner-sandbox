@@ -8,6 +8,7 @@ Changes to github.com/yzhou216/flake under test, as a diff against
   add3a4e darwin: install git-lfs
   6b3efe2 homebrew: upgrade the casks on activation
   cc8589b disko: give the disk image room for the closure of galago
+  6a53e5b darwin: drop trippy
 
 diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
 index 2a39a0b..49c4c36 100644
@@ -47,6 +48,19 @@ index 0000000..f8c3bd5
 +  # Where darwin_setup.sh clones the flake
 +  programs.nh.flake = "/Users/${config.system.primaryUser}/.config/flake";
 +}
+diff --git a/modules/darwin/tools.nix b/modules/darwin/tools.nix
+index 235ecaf..2363185 100644
+--- a/modules/darwin/tools.nix
++++ b/modules/darwin/tools.nix
+@@ -2,8 +2,5 @@
+ {
+   environment.systemPackages = with pkgs; [
+     coreutils
+-
+-    # network
+-    trippy # Run as root, or with --unprivileged
+   ];
+ }
 diff --git a/modules/darwin/version-control.nix b/modules/darwin/version-control.nix
 new file mode 100644
 index 0000000..c81ea89

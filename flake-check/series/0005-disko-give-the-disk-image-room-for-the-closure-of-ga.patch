@@ -1,7 +1,7 @@
 From cc8589ba46f9d7f11e0c858509eb89f745d4d309 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 16:02:09 -0800
-Subject: [PATCH 5/5] disko: give the disk image room for the closure of galago
+Subject: [PATCH 5/6] disko: give the disk image room for the closure of galago
 
 The bcachefs layout gives its disk image 40G, of which the ESP takes 512M and the swap 32G, so the root of the image has about 7.5G.  The image builder of disko installs the whole system into that root, and the closure of galago is about 40 GiB, so galago's diskoImages and vmWithDisko cannot hold it.
 

@@ -243,8 +243,10 @@ r=$out/results.md
   echo "### Evaluation errors and warnings"
   echo
   for tree in base cand; do
+    # grep exits 1 when a tree has no messages, which pipefail would turn
+    # into a failure of the whole run
     cat "$out/$tree"/*.err 2>/dev/null |
-      grep -E 'warning|error|trace' |
+      { grep -E 'warning|error|trace' || true; } |
       sed -E "s#$work/$tree#<tree>#g; s#/nix/store/[a-z0-9]{32}-#/nix/store/…-#g" |
       sort -u >"$out/$tree.messages"
   done

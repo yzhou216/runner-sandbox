@@ -1,7 +1,7 @@
 From 81e3adba2cf93127703614893dd12460df1dcbec Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 16:00:59 -0800
-Subject: [PATCH 2/5] workstation: collect the garbage of the Macs with nh as
+Subject: [PATCH 2/6] workstation: collect the garbage of the Macs with nh as
  well
 
 The nix.nix of the tty directory enables nh with its weekly clean, which keeps the generations of the last four days and at least three of each profile, but nothing on darwin collects garbage, so the stores of iris and lexi only ever grow.  nix-darwin has programs.nh with the same enable, flake, clean.enable, and clean.extraArgs options, and runs the clean as the launchd daemon nh-clean, at 03:15 every Sunday by default.

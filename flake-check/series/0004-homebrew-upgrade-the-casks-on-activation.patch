@@ -1,7 +1,7 @@
 From 6b3efe2a160ea4a7bc9fe16361b638ee65dfec95 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 16:01:53 -0800
-Subject: [PATCH 4/5] homebrew: upgrade the casks on activation
+Subject: [PATCH 4/6] homebrew: upgrade the casks on activation
 
 nix-darwin runs brew bundle with --no-upgrade unless homebrew.onActivation.upgrade is set, so that repeated activations stay idempotent.  The casks of the Macs therefore stay at the version they were first installed with, whatever homebrew-cask version flake.lock pins: the pinned tap has libreoffice 26.8.3, which the Macs never get.  signal, steam, and scroll-reverser are marked auto_updates, and brew leaves those to update themselves either way.
 

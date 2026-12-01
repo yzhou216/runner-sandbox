@@ -1,7 +1,7 @@
 From 87c02c8ca8bf181ac1040855edc27f43c26ff49b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 30 Nov 2026 16:00:43 -0800
-Subject: [PATCH 1/5] workstation: install plain vim in place of the vim
+Subject: [PATCH 1/6] workstation: install plain vim in place of the vim
  modules
 
 The editors.nix of the workstation enabled programs.vim, which means a different vim on each platform.  On NixOS, the module installs pkgs.vim and links /share/vim-plugins into the system path.  On darwin, the module of nix-darwin builds vim-full, with GTK 3, Lua, Python, and Ruby, through vim-full.customize, whose wrapper starts vim with -u and a vimrc of the module, the same text that it writes to /etc/vimrc.  -u replaces the search for a user vimrc, so vim on the Macs never read ~/.config/vim/vimrc of the dotfiles.  The module also sets EDITOR to the store path of that vim, which the .bashrc of the dotfiles sets to vim anyway.
