@@ -23,12 +23,14 @@ launch() {
   done
   sleep 4
   main "${1:-untitled}"
+  # Settle first, so that the redraw of an earlier batch is not a change
   sleep 1
 }
 quit() {
   kill "$pid"
   wait "$pid" 2> /dev/null || true
   pid=''
+  # Settle first, so that the redraw of an earlier batch is not a change
   sleep 1
 }
 # Sends a batch that must change the inspector, which fills the lower part
@@ -38,6 +40,8 @@ quit() {
 region="0,690 1280x200"
 look() { grim -t ppm -g "$region" - | cksum; }
 change() {
+  # Settle first, so that the redraw of an earlier batch is not a change
+  sleep 1
   before=$(look)
   for _ in 1 2; do
     if [ -e "$work/dropped" ]; then keys "$@"; else touch "$work/dropped"; fi
