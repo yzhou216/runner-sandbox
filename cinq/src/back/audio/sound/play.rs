@@ -19,7 +19,7 @@ use crate::{
         Active, Clip, Command, Cue, CueId, Problem, Workspace,
         audio::{
             Audio,
-            patch::{Gains, Key, Patch},
+            patch::{Gains, Key},
             sound::{
                 mixer::{Mixers, channels_of},
                 preload::{Preloader, Wanted},
@@ -34,9 +34,6 @@ use crate::{
 /// Cues whose sound plays, each with its active run and its clip
 type Sounding<'a> = HashMap<CueId, (&'a Cue, &'a Active, Clip)>;
 
-/// Gains of each cue on the devices that its sends name
-type Routes = HashMap<CueId, Vec<(Key, Gains)>>;
-
 impl Audio {
     pub(in crate::back::audio) fn play(&mut self, workspace: &Workspace) -> Vec<Command> {
         let Self {
@@ -48,13 +45,12 @@ impl Audio {
             ..
         } = self;
         let sounding = sounding(workspace);
-        let mut gains = routes(patch, mixers, workspace, &sounding);
         let (mut kept, ended) = settled(std::mem::take(voices), &sounding);
         ended.into_values().for_each(|voice| voice.stop(mixers));
         let (playing, failures): (HashMap<_, _>, Vec<Command>) = sounding
             .into_iter()
             .map(|(id, (cue, active, clip))| {
-                let wanted = gains.remove(&id).unwrap_or_default();
+                let wanted = patch.gains(&workspace.sends(cue), |key| channels_of(mixers, key));
                 let voice = if let Some(voice) = kept.remove(&id) {
                     reconciled(mixers, voice, wanted, workspace.path(cue), active, clip)
                 } else {
@@ -87,16 +83,6 @@ fn sounding(workspace: &Workspace) -> Sounding<'_> {
         .filter_map(|active| {
             let cue = workspace.cue(active.id)?;
             Some((cue.id, (cue, active, active.sound()?)))
-        })
-        .collect()
-}
-
-fn routes(patch: &Patch, mixers: &Mixers, workspace: &Workspace, sounding: &Sounding) -> Routes {
-    sounding
-        .iter()
-        .map(|(id, (cue, ..))| {
-            let gains = patch.gains(&workspace.sends(cue), |key| channels_of(mixers, key));
-            (*id, gains)
         })
         .collect()
 }
@@ -201,7 +187,9 @@ fn started(
     match ready {
         Some(Ok(sound)) => Voice::start(targets, sound, &wanted.path, active, clip),
         // Sound that could not be made ready, whose file may have come back
-        // since
+        // since, or whose start lies past `ready_ahead`.  Opening it here
+        // blocks the interface thread until the file opens, so a slow or hung
+        // drive freezes the window.
         _ => Voice::open(targets, &wanted.path, active, clip),
     }
 }

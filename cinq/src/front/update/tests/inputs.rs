@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a file chosen for a new cue and a failed link
-
 use super::{after, helping, typed_into};
 use crate::{
     back::{CueId, Edit, Place, Workspace},
@@ -60,7 +58,6 @@ fn typed_path(app: App, id: CueId, path: &str) -> App {
     })
 }
 
-/// Returns the state after the keyboard leaves the File field
 fn left(app: App) -> App {
     after(app, [Message::Held(Held::default()), Message::Clicked])
 }
