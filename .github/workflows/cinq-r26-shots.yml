@@ -25,17 +25,16 @@ jobs:
       - run: |
           cd ${{ matrix.tree }}
           git init -q && git add -A && git -c user.name=x -c user.email=x@x commit -qm snap
-          nix build .#doc --no-link --print-out-paths -L > ../build.log 2> ../build.err || { tail -80 ../build.err; exit 1; }
-          out=$(cat ../build.log)
-          mkdir -p ../out/screenshots
-          find "$out" | tee ../out/find.txt
-          cp -r "$out"/share/doc/cinq/screenshots/. ../out/screenshots/ 2>/dev/null || true
-          cp "$out"/share/doc/cinq/tutorial.pdf ../out/ 2>/dev/null || true
-          ls ../out/screenshots
+          mkdir -p ../out
+          for n in 1 2; do
+            p=$(nix build --impure --no-link --print-out-paths -L --expr "(builtins.getFlake \"git+file://$PWD\").packages.x86_64-linux.doc.overrideAttrs (o: { NOISE = \"$n\"; })" 2> ../build$n.err) || { tail -80 ../build$n.err; exit 1; }
+            echo "$p"
+            cp "$p"/share/doc/cinq/tutorial.pdf ../out/tutorial-$n.pdf
+          done
       - if: always()
         uses: actions/upload-artifact@v7
         with:
           name: out-${{ matrix.tree }}
           path: |
             out
-            build.err
+            build*.err
