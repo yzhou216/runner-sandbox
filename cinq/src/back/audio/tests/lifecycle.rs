@@ -15,28 +15,25 @@ use std::{
         Arc,
         atomic::{AtomicUsize, Ordering},
     },
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use tempfile::TempDir;
 
 use super::{
     ask_on, collecting,
-    devamping::vamp,
-    fakes::{Fake, Gate, cues, patch, sounds},
+    fakes::{Fake, Gate, patch},
     going::wanted,
     routing::on_both,
-    voice::{audio, fired_promising},
 };
 use crate::{
     back::{
-        Audio, Command, CueId, READY_AHEAD, Workspace,
+        Audio, CueId, READY_AHEAD, Workspace,
         audio::sound::{
             mixer::{Mix, Mixer},
             opener::Opener,
             preload::{Opened, Preloader, Wanted, opened},
         },
-        workspace::tests::GO,
     },
     waiting,
 };
