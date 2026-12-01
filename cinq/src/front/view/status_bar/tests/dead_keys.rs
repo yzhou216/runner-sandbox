@@ -28,7 +28,6 @@ fn the_bar_hints_the_key_of_save_and_of_undo_while_the_cue_list_has_the_keys() {
 }
 
 #[test]
-#[ignore = "the bar hints the key of save while a menu is open, which swallows it"]
 fn an_open_menu_hints_no_key_of_save() {
     let app = keyed(unsaved(opened(false, false)), |keyboard| {
         keyboard.with_menu(true)
@@ -37,7 +36,6 @@ fn an_open_menu_hints_no_key_of_save() {
 }
 
 #[test]
-#[ignore = "the bar hints the keys of save and undo over the help page, which ignores them"]
 fn the_help_page_hints_no_key_of_save_or_undo() {
     let app = unsaved(opened(false, true));
     assert!(!has_hint(&app, "Control+s: save"));

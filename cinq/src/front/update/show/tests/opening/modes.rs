@@ -9,7 +9,6 @@ fn locked(app: App) -> App {
 }
 
 #[test]
-#[ignore = "opening a show silently turns show mode off"]
 fn opening_another_show_keeps_show_mode_on() {
     let app = locked(storm()).opened(found(Some(CALM), Some(SHOW), None));
     assert!(app.workspace.show_mode());
