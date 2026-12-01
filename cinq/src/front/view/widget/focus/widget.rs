@@ -7,6 +7,7 @@
 //! It draws the widget of iced inside the border of a focused text field while
 //! it has the keyboard, and takes part in the operations that move the
 //! keyboard from field to field.  Enter is handled by [`keyed`].  Space stays
+//! GO and Escape stays Panic.
 
 mod focused;
 

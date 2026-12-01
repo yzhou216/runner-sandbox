@@ -4,6 +4,7 @@
 
 use super::*;
 
+/// Returns the state after the messages, which a test sends one at a time
 pub(in crate::front::update) fn after(
     app: App,
     messages: impl IntoIterator<Item = Message>,
@@ -40,10 +41,10 @@ pub(in crate::front::update) fn typed_into(
             app,
             [
                 message(prefix),
-                Message::Held(Held {
+                Message::Report(Report::Held(Held {
                     any: true,
                     ..Held::default()
-                }),
+                })),
             ],
         )
     })

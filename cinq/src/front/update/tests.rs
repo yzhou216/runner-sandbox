@@ -43,6 +43,7 @@ mod selection;
 mod show_mode;
 mod side_buttons;
 mod stopping;
+mod titles;
 mod typed_levels;
 mod unapplied;
 mod viewing;
@@ -58,7 +59,7 @@ use iced::{
 use crate::{
     back::{Cue, CueId, CueList, Place, Workspace, audio, fresh, loaded, sound},
     front::{
-        App, Message, Setting, Tab,
+        App, Message, Report, Setting, Tab,
         app::{Held, Navigation},
         format,
         keymap::{Press, sequence},
