@@ -40,17 +40,17 @@ quit() {
 region="0,690 1280x200"
 look() { grim -t ppm -g "$region" - | cksum; }
 change() {
-  # Settle first, so that the redraw of an earlier batch is not a change
   sleep 1
   before=$(look)
-  for _ in 1 2; do
+  echo "before $before" >> "$out/keys.log"
+  for t in 1 2; do
     if [ -e "$work/dropped" ]; then keys "$@"; else touch "$work/dropped"; fi
     for _ in $(seq 20); do
       sleep 0.25
-      [ "$(look)" != "$before" ] && return 0
+      now=$(look)
+      echo "try $t now $now" >> "$out/keys.log"
+      [ "$now" != "$before" ] && exit 1
     done
-    echo "shots.sh: keys $* changed nothing, sending again" >&2
   done
-  echo "shots.sh: keys $* changed nothing twice" >&2
   exit 1
 }
