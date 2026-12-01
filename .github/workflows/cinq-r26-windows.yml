@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: cinq r26 windows tests
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  RUST_VERSION: '1.99.1'
+  CINQ_SHARE_DIR: ''
+  CARGO_PROFILE_DEV_DEBUG: '0'
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm]
+        tree: [tip, master]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update && rustup default "$RUST_VERSION"
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ${{ matrix.tree }}/target
+          key: cinq-r26-${{ matrix.os }}-${{ matrix.tree }}-${{ github.sha }}
+          restore-keys: cinq-r26-${{ matrix.os }}-${{ matrix.tree }}-
+      - run: |
+          mkdir -p out
+          cd ${{ matrix.tree }} && cargo test --locked --no-fail-fast 2>&1 | tee ../out/test.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.os }}-${{ matrix.tree }}
+          path: out
