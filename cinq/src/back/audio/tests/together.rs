@@ -17,7 +17,7 @@ use crate::{
 
 #[test]
 fn a_cue_made_ready_for_two_devices_asks_for_a_sound_on_each() {
-    let (mut audio, workspace, ..) = on_both();
+    let (mut audio, workspace, _mix_a, _mix_b, _directory) = on_both();
     audio.patch = patch(&workspace);
     let workspace = workspace.apply(Command::Standby {
         list: 0,
@@ -39,7 +39,7 @@ fn a_cue_made_ready_for_two_devices_asks_for_a_sound_on_each() {
 
 #[test]
 fn a_cue_made_ready_on_two_devices_starts_both_in_the_first_sync_at_one_position() {
-    let (mut audio, workspace, ..) = on_both();
+    let (mut audio, workspace, _mix_a, _mix_b, _directory) = on_both();
     let workspace = started(&mut audio, workspace, 2);
     let workspace = readied(&mut audio, workspace);
     audio.sync(workspace.apply(GO), READY_AHEAD);
@@ -57,7 +57,7 @@ fn a_cue_made_ready_on_two_devices_starts_both_in_the_first_sync_at_one_position
 #[test]
 fn a_device_that_joins_late_starts_where_the_run_is_at_the_sync_that_places_it() {
     let gate = Gate::default();
-    let (mut audio, workspace, mut mix_a, ..) = gated(&gate);
+    let (mut audio, workspace, mut mix_a, _mix_b, _directory) = gated(&gate);
     gate.close();
     // GO starts the first device, and the file of the second hangs
     let workspace = (0..3).fold(workspace, |workspace, _| audio.sync(workspace, READY_AHEAD));
