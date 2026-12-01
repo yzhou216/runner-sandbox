@@ -78,23 +78,20 @@ fn what_a_recheck_found_for_the_show_is_applied() {
         .next()
         .map(|cue| (cue.id, cue.file_name().unwrap_or_default().to_owned()))
         .expect("a cue to recheck");
-    let failed = loaded(cue.0, &file, Media::Failed("file not found".to_owned()));
-    let stale = read_once();
-    let other = stale.show.id() + 1;
-    let stale = stale.rechecked(other, Some(vec![failed.clone()]));
-    assert!(
-        stale
-            .workspace
+    let found = loaded(cue.0, &file, Media::Failed("drive gone".to_owned()));
+    let media = |app: &App| {
+        app.workspace
             .cues()
-            .all(|cue| !matches!(cue.media, Media::Failed(_)))
+            .find(|each| each.id == cue)
+            .map(|each| each.media.clone())
+    };
+    let other = read_once();
+    let stale = other.show.id() + 1;
+    let ignored = other.rechecked(stale, Some(vec![found.clone()]));
+    assert_ne!(
+        media(&ignored),
+        Some(Media::Failed("drive gone".to_owned()))
     );
-    let after = app.rechecked(id, Some(vec![failed]));
-    assert_eq!(
-        after
-            .workspace
-            .cues()
-            .filter(|cue| matches!(cue.media, Media::Failed(_)))
-            .count(),
-        1
-    );
+    let after = app.rechecked(id, Some(vec![found]));
+    assert_eq!(media(&after), Some(Media::Failed("drive gone".to_owned())));
 }
