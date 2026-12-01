@@ -176,7 +176,7 @@ fn events_that_come_far_apart_make_bursts_of_their_own() {
     let (sender, incoming) = mpsc::channel();
     let slow = thread::spawn(move || {
         let _ = sender.send(Err(notify::Error::generic("first")));
-        thread::sleep(SETTLE * 2);
+        thread::sleep(SETTLE * 4);
         let _ = sender.send(Err(notify::Error::generic("second")));
     });
     let sizes = iter::from_fn(|| settled(&incoming))

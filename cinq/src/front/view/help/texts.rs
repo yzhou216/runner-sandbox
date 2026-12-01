@@ -8,7 +8,8 @@ use itertools::Itertools;
 
 use crate::front::keymap::{Action, Keymap};
 
-/// Sentences of the first steps, with a mark of `KEYS` where a key goes
+/// Sentences of the first steps, where each placeholder of `KEYS` stands for
+/// the key of its action
 const STEPS: [&str; 10] = [
     "{go} is GO, which fires the standby cue.",
     "{panic} is Panic, which stops everything.",

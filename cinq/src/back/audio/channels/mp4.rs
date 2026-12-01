@@ -40,7 +40,8 @@ fn movie(file: &mut File) -> io::Result<Option<Vec<u8>>> {
     let length = file.metadata()?.len();
     let mut at = 0_u64;
     for _ in 0..TOP {
-        // A box that claims more than the file holds ends the walk
+        // Nothing is left to read, as after a box that claims more than the
+        // file holds
         if at >= length {
             return Ok(None);
         }

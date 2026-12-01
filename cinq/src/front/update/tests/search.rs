@@ -58,6 +58,7 @@ pub(super) fn searched(app: App, text: &str) -> App {
 #[test]
 fn search_selects_the_first_cue_below_the_selection_that_holds_the_text() {
     assert_eq!(landed(typed(opened(2), "storm")), Some(4));
+    // Number counts, and wrapping goes back to the top
     assert_eq!(landed(typed(opened(1), "a5")), Some(5));
     assert_eq!(landed(typed(opened(5), "storm")), Some(1));
     assert_eq!(landed(typed(opened(5), "ra")), Some(2));

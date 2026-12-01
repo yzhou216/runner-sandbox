@@ -216,9 +216,9 @@ fn a_key_that_cuts_two_default_sequences_short_tells_it_once() {
 
 #[test]
 fn problem_far_along_a_line_draws_without_its_mark() {
-    // Miette pads a line to the column of a mark with a width that Rust refuses
-    // past 65535, as a file of 65536 invalid bytes, which read as replacement
-    // characters, found
+    // Miette pads a line to the column of a mark with a width that Rust
+    // refuses past 65535, which a file of 65536 invalid bytes, read as
+    // replacement characters, goes past
     let drawn = draw(&read(&"\u{fffd}".repeat(65_536)));
     assert!(drawn.contains("config.toml: is not TOML"), "{drawn}");
     let text = format!("{}\n", "x".repeat(70_000));
