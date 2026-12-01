@@ -8,21 +8,23 @@ use itertools::Itertools;
 
 use super::{
     patch::Key,
-    sound::{
-        mixer::channels_of,
-        preload::{Ask, Wanted},
-    },
+    sound::preload::{Ask, Wanted},
 };
 use crate::back::{Cue, Workspace};
 
 impl super::Audio {
-    /// Returns the devices that are open and that `cue` sends to, whose
-    /// sounds a run starts together
+    /// Returns the devices that `cue` sends to, which are open or may open,
+    /// whose sounds a run starts together.  A device that has failed has
+    /// none made ready, but one that reopens keeps its sound.
     fn devices_of(&self, workspace: &Workspace, cue: &Cue) -> Vec<Key> {
+        let sends = workspace.sends(cue);
         self.patch
-            .gains(&workspace.sends(cue), |key| channels_of(&self.mixers, key))
-            .into_iter()
-            .map(|(key, _)| key)
+            .outputs()
+            .iter()
+            .filter(|patched| sends.contains_key(&patched.id))
+            .map(|patched| patched.key.clone())
+            .unique()
+            .filter(|key| !matches!(self.mixers.get(key), Some(Err(_))))
             .collect()
     }
 
