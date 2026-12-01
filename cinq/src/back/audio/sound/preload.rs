@@ -11,36 +11,30 @@
 //! then waits on nothing.  A sound made ready that no run wants any more is
 //! let go, which ends its decoding.  Edits to a clip replace its ask faster
 //! than files open, so the thread opens only the newest ask of each cue.
+//! A sound that GO finds not ready, as one past the time that the
+//! configuration file gives, and a sound that a run starts on another device
+//! later, are opened on threads of their own at once, as the `hurry` module
+//! tells, so that no run waits on a file.
+
+mod hurry;
+mod serve;
+mod wanted;
 
 use std::{
-    collections::HashMap, convert::Infallible, iter, mem, path::PathBuf, sync::mpsc, thread,
+    collections::HashMap,
+    convert::Infallible,
+    mem,
+    sync::{Arc, mpsc},
+    thread,
 };
 
-use itertools::Itertools;
+use kira::sound::{FromFileError, Sound, SoundData, streaming::StreamingSoundHandle};
 
-use kira::sound::{
-    FromFileError, Sound, SoundData,
-    streaming::{StreamingSoundData, StreamingSoundHandle},
-};
-
-use super::voice;
-use crate::back::{Clip, CueId, items::taken};
-
-/// Part of a file that a run of an audio or video cue may start.  Two asks
-/// are the same where they differ only in whether a devamp cue has let the
-/// clip go on from its loop, since the sound made ready ahead plays either,
-/// and its voice takes the loop away when the run reaches its last pass.
-#[derive(Clone)]
-pub(in crate::back::audio) struct Wanted {
-    pub(in crate::back::audio) path: PathBuf,
-    pub(in crate::back::audio) clip: Clip,
-}
-
-impl PartialEq for Wanted {
-    fn eq(&self, other: &Self) -> bool {
-        self.path == other.path && self.clip.unreleased() == other.clip.unreleased()
-    }
-}
+use crate::back::{CueId, items::taken};
+use hurry::Hurry;
+pub(in crate::back::audio) use hurry::Taken;
+pub(in crate::back::audio) use serve::{preloaded, served};
+pub(in crate::back::audio) use wanted::Wanted;
 
 pub(in crate::back::audio) struct Preloaded {
     sound: Box<dyn Sound>,
@@ -75,25 +69,44 @@ pub(in crate::back::audio) struct Ask {
 
 type Made = (CueId, Wanted, Result<Preloaded, String>);
 
+/// Opens the sound of a [`Wanted`] at a level, which a test replaces with
+/// one that waits as a slow drive does
+type Make = dyn Fn(&Wanted, f32) -> Result<Preloaded, String> + Send + Sync;
+
 pub(in crate::back::audio) struct Preloader {
     asks: mpsc::Sender<Ask>,
     made: mpsc::Receiver<Made>,
     ready: HashMap<CueId, (Wanted, Result<Preloaded, String>)>,
     /// Sounds asked for and not made yet, by cue
     asked: HashMap<CueId, Wanted>,
+    make: Arc<Make>,
+    /// Sounds that runs wait for, which threads of their own open
+    hurry: Hurry,
 }
 
 impl Preloader {
     /// Starts the thread, which runs until the preloader goes
     pub(in crate::back::audio) fn new() -> Self {
+        Self::with(preloaded)
+    }
+
+    /// Starts the thread as [`Preloader::new`] does, opening each sound
+    /// with `make`
+    pub(in crate::back::audio) fn with(
+        make: impl Fn(&Wanted, f32) -> Result<Preloaded, String> + Send + Sync + 'static,
+    ) -> Self {
+        let make: Arc<Make> = Arc::new(make);
         let (asks, waiting) = mpsc::channel::<Ask>();
         let (done, made) = mpsc::channel();
-        thread::spawn(move || serve(&waiting, &done));
+        let opens = Arc::clone(&make);
+        thread::spawn(move || served(&waiting, &done, |wanted, level| opens(wanted, level)));
         Self {
             asks,
             made,
             ready: HashMap::new(),
             asked: HashMap::new(),
+            make,
+            hurry: Hurry::new(),
         }
     }
 
@@ -102,6 +115,7 @@ impl Preloader {
     /// have failed to decode meanwhile, whose decoding would otherwise try
     /// again without pause until a run takes them
     pub(in crate::back::audio) fn collect(&mut self) {
+        self.hurry.collect();
         self.made.try_iter().for_each(|(cue, wanted, sound)| {
             if self.asked.get(&cue) == Some(&wanted) {
                 self.asked.remove(&cue);
@@ -155,30 +169,9 @@ impl Preloader {
             .collect();
         missing.into_iter().for_each(|ask| {
             self.asked.insert(ask.cue, ask.wanted.clone());
-            // Fails only once the thread has panicked, after which GO opens
-            // every file itself
+            // Fails only once the thread has panicked outside the making of
+            // a sound, after which GO opens every file itself
             let _ = self.asks.send(ask);
         });
     }
-}
-
-fn preloaded(wanted: &Wanted, level: f32) -> Result<Preloaded, String> {
-    let data = StreamingSoundData::from_file(&wanted.path).map_err(crate::back::audio::reason)?;
-    let (sound, handle) = voice::clipped(data, wanted.clip, 0.0, level)
-        .into_sound()
-        .map_err(crate::back::audio::reason)?;
-    Ok(Preloaded { sound, handle })
-}
-
-/// Makes ready the sounds that `waiting` brings and sends them to `done`,
-/// taking all that wait in a round and opening only the last ask of each cue
-pub(in crate::back::audio) fn serve(waiting: &mpsc::Receiver<Ask>, done: &mpsc::Sender<Made>) {
-    iter::from_fn(|| waiting.recv().ok()).for_each(|first| {
-        let round: Vec<Ask> = iter::once(first).chain(waiting.try_iter()).collect();
-        let latest: Vec<Ask> = round.into_iter().rev().unique_by(|ask| ask.cue).collect();
-        latest.into_iter().rev().for_each(|ask| {
-            let sound = preloaded(&ask.wanted, ask.level);
-            let _ = done.send((ask.cue, ask.wanted, sound));
-        });
-    });
 }

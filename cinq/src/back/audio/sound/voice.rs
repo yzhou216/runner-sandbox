@@ -11,15 +11,18 @@
 
 mod follow;
 mod hearing;
+mod join;
 mod place;
 
-use std::{path::Path, time::Duration};
+use std::time::Duration;
 
 use kira::Tween;
 
 use super::{mixer::Mixers, preload::Preloaded};
 use crate::back::{Active, Clip, audio::patch::Key};
-use place::{Play, circles, each, opened, placed};
+#[cfg(test)]
+use place::each;
+use place::{Play, circles, placed};
 pub(in crate::back::audio) use place::{Target, clipped};
 
 pub(in crate::back::audio) struct Voice {
@@ -36,37 +39,43 @@ pub(in crate::back::audio) struct Voice {
 }
 
 impl Voice {
+    /// Returns the voice of a run that plays on no device yet, whose sounds
+    /// [`Voice::joined`] starts as threads open their files, as it does for
+    /// a run that starts again or has no device to play on
+    pub(in crate::back::audio) fn empty(active: &Active, clip: Clip) -> Self {
+        Self::with(Vec::new(), active, circles(clip, active.played()))
+    }
+
     /// Opens the file of a run on each target and starts its sound at the
-    /// level of the run, as far into its clip as the run has played, since
-    /// the clock may have passed the start by part of a tick.  The sound
-    /// streams from the file, so long files start as quickly as short ones,
-    /// but opening the file can wait on the disk, which [`Voice::start`]
-    /// avoids.  Returns why the sound cannot start, as when its file has
-    /// gone since it loaded or a mixer has more to do than it can take.
+    /// level of the run, as far into its clip as the run has played.  This
+    /// waits on the disk, so that only a test uses it.
+    #[cfg(test)]
     pub(in crate::back::audio) fn open(
         mut targets: Vec<Target<'_>>,
-        file: &Path,
+        file: &std::path::Path,
         active: &Active,
         clip: Clip,
     ) -> Result<Self, String> {
+        use kira::sound::streaming::StreamingSoundData;
+
         let plays = each(&mut targets, |target| {
-            opened(target, file, active, clip, active.played())
+            let data = StreamingSoundData::from_file(file).map_err(crate::back::audio::reason)?;
+            let data = clipped(data, clip, active.played(), active.level);
+            placed(target, data).map(Some)
         })?;
         Ok(Self::with(plays, active, circles(clip, active.played())))
     }
 
     /// Starts a sound made ready ahead on the first target, which waits at
-    /// the start of its clip, at the level that the run has now, and opens
-    /// the file on the others at the start of the clip too, so that every
-    /// device plays together.  The sound starts late by what the clock has
-    /// played of the run since: kira keeps what it has decoded ahead when a
-    /// playing sound seeks, so seeking would play the start twice.  Returns
-    /// why the sound cannot start, as when a mixer has more to do than it
-    /// can take.
+    /// the start of its clip, at the level that the run has now.  The sound
+    /// starts late by what the clock has played of the run since: kira keeps
+    /// what it has decoded ahead when a playing sound seeks, so seeking
+    /// would play the start twice.  The other devices join as their files
+    /// open, as [`Voice::joined`] tells.  Returns why the sound cannot start,
+    /// as when a mixer has more to do than it can take.
     pub(super) fn start(
         mut targets: Vec<Target<'_>>,
         preloaded: Preloaded,
-        file: &Path,
         active: &Active,
         clip: Clip,
     ) -> Result<Self, String> {
@@ -74,17 +83,22 @@ impl Voice {
             duration: Duration::ZERO,
             ..Tween::default()
         };
-        let mut ready = Some(preloaded);
-        let plays = each(&mut targets, |target| match ready.take() {
-            Some(data) => placed(target, data).map(|mut play| {
-                play.sound.set_volume(active.level, now);
-                play
-            }),
-            None => opened(target, file, active, clip, 0.0),
-        })?;
+        let play = targets
+            .first_mut()
+            .map(|target| {
+                placed(target, preloaded).map(|mut play| {
+                    play.sound.set_volume(active.level, now);
+                    play
+                })
+            })
+            .transpose()?;
         // The sound made ready ahead has the loop of its clip, whether or not
         // the clip has been let go on since
-        Ok(Self::with(plays, active, clip.looping.is_some()))
+        Ok(Self::with(
+            play.into_iter().collect(),
+            active,
+            clip.looping.is_some(),
+        ))
     }
 
     #[cfg(test)]
@@ -162,36 +176,6 @@ impl Voice {
     /// Returns whether no sound of the run plays
     pub(in crate::back::audio) fn is_empty(&self) -> bool {
         self.plays.is_empty()
-    }
-
-    /// Starts the run on `targets` as well, from where it has played, in the
-    /// pause state of its other sounds.  Where a sound cannot start, returns
-    /// the reason with the voice as it was, for the caller to stop.
-    pub(in crate::back::audio) fn joined(
-        self,
-        mut targets: Vec<Target<'_>>,
-        file: &Path,
-        active: &Active,
-        clip: Clip,
-    ) -> Result<Self, (String, Self)> {
-        match each(&mut targets, |target| {
-            opened(target, file, active, clip, active.played())
-        }) {
-            Ok(started) => {
-                let paused = self.paused;
-                let joining = started.into_iter().map(|mut play| {
-                    if paused {
-                        play.sound.pause(Tween::default());
-                    }
-                    play
-                });
-                Ok(Self {
-                    plays: self.plays.into_iter().chain(joining).collect(),
-                    ..self
-                })
-            }
-            Err(reason) => Err((reason, self)),
-        }
     }
 
     /// Stops the sounds, which their mixers fade out as quickly as kira's

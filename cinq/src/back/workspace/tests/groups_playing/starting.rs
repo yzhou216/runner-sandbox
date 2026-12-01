@@ -2,12 +2,8 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which run starts which: the cues of a group, the cue after it, GO
-//! with standby, and a start cue
-
 use super::*;
 
-/// Returns the run that starts the run of cue `id`
 fn started_by(workspace: &Workspace, id: u32) -> Option<u32> {
     workspace
         .active_of(CueId(id))
