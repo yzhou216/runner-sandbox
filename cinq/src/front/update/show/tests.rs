@@ -2,23 +2,21 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of opening and saving shows, and of keeping their unsaved changes
-//! as long as they last
-
 mod collapsing;
 mod keeper;
 mod opening;
+mod restoring;
 mod saving;
 
 use std::{fs, sync::mpsc};
 
 use tempfile::TempDir;
 
-use super::{
-    file::{kept_file, write},
-    *,
+use super::{file::kept_file, *};
+use crate::{
+    atomic::write,
+    back::{Command, CueId, Edit, Kind, Place},
 };
-use crate::back::{Command, CueId, Edit, Kind, Place};
 
 /// Show file of one list of one memo cue
 const SHOW: &str = "[[list]]\nname = \"Main\"\n\n[[list.cue]]\nid = 1\nnumber = \"1\"\nkind = \"memo\"\nname = \"Note\"\n";
@@ -48,7 +46,7 @@ fn saving(app: &App, file: &str) -> Saved {
     let file = PathBuf::from(file);
     Saved {
         show: app.show.id,
-        text: app.workspace.show(file.parent()),
+        revision: app.workspace.revision(),
         file,
         result: Ok(()),
     }

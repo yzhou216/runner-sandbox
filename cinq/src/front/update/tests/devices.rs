@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of listing the audio devices, whose answers come in any order
-
 use crate::front::App;
 
 fn listed(id: &str) -> Result<Vec<(String, String)>, String> {
