@@ -74,6 +74,12 @@ pub enum Target {
     Module(ModuleId),
     /// A field of a module's record, which `open` binds
     ModuleField(ModuleId, Symbol),
+    /// A procedural macro: the function, defined at the top level of a compiled module, that
+    /// expands a call
+    Macro {
+        module: ModuleId,
+        function: VariableId,
+    },
     Hidden,
 }
 
@@ -151,7 +157,29 @@ impl BindingTable {
         resolve_in(&self.types, identifier)
     }
 
-    /// Every value binding of a name, for diagnostics that suggest one.
+    /// The binding of the unique mixfix name whose first part is the identifier's name, as an
+    /// unbound `*` means `_*_` and an unbound `if` means `if_then_else_`.  This is how the
+    /// Lisp surface, which writes operators in prefix position, reaches them.
+    pub fn resolve_by_first_part(&self, identifier: &Identifier) -> Resolution<'_, Target> {
+        first_part_in(&self.values, identifier)
+    }
+
+    pub fn resolve_type_by_first_part(
+        &self,
+        identifier: &Identifier,
+    ) -> Resolution<'_, TypeTarget> {
+        first_part_in(&self.types, identifier)
+    }
+
+    /// Every binding of a value name, in any scope.
+    pub fn value_bindings(&self, name: &Symbol) -> impl Iterator<Item = &Binding<Target>> {
+        self.values
+            .get(name)
+            .into_iter()
+            .flat_map(|bindings| bindings.iter())
+    }
+
+    /// Every name with a value binding, for diagnostics that suggest one.
     pub fn value_names(&self) -> impl Iterator<Item = &Symbol> {
         self.values.keys()
     }
@@ -176,6 +204,41 @@ fn union_of<T: Clone>(
             let existing = table.get(name).cloned().unwrap_or_default();
             table.update(name.clone(), existing + bindings.clone())
         })
+}
+
+fn first_part_in<'table, T>(
+    table: &'table HashMap<Symbol, Vector<Binding<T>>>,
+    identifier: &Identifier,
+) -> Resolution<'table, T> {
+    let candidates: Vec<&Binding<T>> = table
+        .keys()
+        .filter(|name| {
+            meta_lisp_tree::mixfix_elements(name).is_some_and(|elements| {
+                elements.iter().find_map(|element| match element {
+                    meta_lisp_tree::MixfixElement::Part(part) => Some(part.clone()),
+                    meta_lisp_tree::MixfixElement::Hole => None,
+                }) == Some(identifier.name.clone())
+            })
+        })
+        .filter_map(|name| {
+            match resolve_in(
+                table,
+                &Identifier::new(
+                    name.clone(),
+                    identifier.scopes.clone(),
+                    identifier.span.clone(),
+                ),
+            ) {
+                Resolution::Found(binding) => Some(binding),
+                _ => None,
+            }
+        })
+        .collect();
+    match candidates.as_slice() {
+        [] => Resolution::Unbound,
+        [only] => Resolution::Found(only),
+        _ => Resolution::Ambiguous(candidates),
+    }
 }
 
 /// The binding whose scopes are the largest subset of the identifier's scopes.  Among

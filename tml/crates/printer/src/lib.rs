@@ -1,0 +1,428 @@
+// SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! Surface conversion: a module's kernel terms printed in the standard surface or the Lisp
+//! surface.  Both surfaces expand to the same kernel terms, so printing those terms in another
+//! surface keeps the program's meaning.  The output is meant for a project whose prelude
+//! matches the target surface.
+//!
+//! Names are printed by what they refer to.  A name that a surface's own alias or first-part
+//! rule settles, such as the Lisp layer's `pair` or `+`, is printed by the operator it stands
+//! for, so that the other surface can read it without that alias.
+//!
+//! Kernel terms do not hold comments, so the printers read them from the source around the
+//! terms (see `comments`).  A construct that the target surface cannot write is reported
+//! instead of guessed, except when formatting, where it stays as written.
+
+mod comments;
+mod lisp;
+mod standard;
+
+use comments::{
+    Comment, Origin, after_leading, blank_line_before, module_comments, place, rendered,
+};
+use meta_lisp_diagnostics::{Diagnostic, Outcome, SourceFile, Span};
+use meta_lisp_expander::ExpandedModule;
+use meta_lisp_kernel::{
+    BindingTable, Expression, Fragment, Identifier, Pattern, Resolution, Target, TypeSyntax,
+};
+use meta_lisp_tree::{MixfixElement, Symbol, Syntax, SyntaxKind, mixfix_elements};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Surface {
+    Standard,
+    Lisp,
+}
+
+/// Columns a printed line may take before the printers break it
+pub(crate) const WIDTH: usize = 96;
+
+/// Bundled module that holds the Lisp surface's notation
+pub(crate) const LISP_NOTATION: &str = "lisp/notation";
+
+/// What the printers are asked for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Mode {
+    /// Another surface, so everything is printed from kernel terms
+    Convert,
+    /// The module's own surface, so a raw kernel form, and a top-level item the printer cannot
+    /// write, stays as written
+    Format,
+}
+
+pub(crate) fn unconvertible(what: &str, span: Option<&Span>) -> Box<Diagnostic> {
+    Box::new(
+        Diagnostic::error(
+            "unconvertible",
+            format!("the target surface has no way to write {what} yet"),
+        )
+        .at_optional(span.cloned()),
+    )
+}
+
+/// The top-level fragments of a module, and its final expression unless the module ends in a
+/// binding.
+pub(crate) fn parts(module: &ExpandedModule) -> (Vec<Fragment>, Option<Expression>) {
+    match &module.body {
+        Expression::Let {
+            fragments, body, ..
+        } => (
+            fragments.to_vec(),
+            (!module.ends_in_binding).then(|| (**body).clone()),
+        ),
+        other => (Vec::new(), Some(other.clone())),
+    }
+}
+
+/// The holes and parts of a mixfix operator name, when the name is one.
+pub(crate) fn operator(name: &str) -> Option<Vec<MixfixElement>> {
+    mixfix_elements(name).map(|elements| elements.to_vec())
+}
+
+pub(crate) fn hole_count(elements: &[MixfixElement]) -> usize {
+    elements
+        .iter()
+        .filter(|element| matches!(element, MixfixElement::Hole))
+        .count()
+}
+
+/// A block that binds nothing, as a definition's right side on lines of its own reads, is the
+/// expression it ends with.
+pub(crate) fn without_empty_blocks(expression: &Expression) -> &Expression {
+    match expression {
+        Expression::Let {
+            fragments, body, ..
+        } if fragments.is_empty() => without_empty_blocks(body),
+        other => other,
+    }
+}
+
+/// Whether a module expression opens the bundled Lisp notation, as a standard-surface file
+/// does to continue in the Lisp surface.
+pub(crate) fn opens_lisp_notation(module: &Syntax) -> bool {
+    match module.as_group() {
+        Some([head, path]) => {
+            (head.is_name("%import") || head.is_name("import"))
+                && matches!(&path.kind, SyntaxKind::Text(text) if &**text == LISP_NOTATION)
+        }
+        _ => false,
+    }
+}
+
+/// The patterns of a clause grouped by constructor arity, as the resolver groups them: a
+/// constructor with `n` fields takes the next `n` patterns.  A clause's patterns are read one
+/// after another, so `| Circle radius =>` holds two patterns until they are grouped.  There is
+/// no grouping when a constructor lacks patterns.
+pub(crate) fn grouped(bindings: &BindingTable, patterns: &[Pattern]) -> Option<Vec<Pattern>> {
+    if patterns.is_empty() {
+        return Some(Vec::new());
+    }
+    let (pattern, rest) = taken(bindings, patterns)?;
+    grouped(bindings, rest).map(|rest| std::iter::once(pattern).chain(rest).collect())
+}
+
+/// One pattern from the front of a clause's patterns, and the patterns after it.
+fn taken<'patterns>(
+    bindings: &BindingTable,
+    patterns: &'patterns [Pattern],
+) -> Option<(Pattern, &'patterns [Pattern])> {
+    let (first, rest) = patterns.split_first()?;
+    let arity = match first {
+        Pattern::Name(name) => match target(bindings, name) {
+            Some(Target::Constructor(info)) => info.arity,
+            _ => 0,
+        },
+        _ => 0,
+    };
+    let (arguments, rest) = (0..arity).try_fold((Vec::new(), rest), |(arguments, rest), _| {
+        taken(bindings, rest).map(|(argument, rest)| {
+            (
+                arguments.into_iter().chain([argument]).collect::<Vec<_>>(),
+                rest,
+            )
+        })
+    })?;
+    Some(if arguments.is_empty() {
+        (first.clone(), rest)
+    } else {
+        (
+            Pattern::Group(
+                std::iter::once(first.clone()).chain(arguments).collect(),
+                first.span().cloned(),
+            ),
+            rest,
+        )
+    })
+}
+
+/// Whether a function was written as a name bound to a lambda, as `not = | True => False`
+/// is, rather than clause by clause: the lambda starts after its definition does.  A lambda
+/// that a definition rule builds from clauses, as the Lisp layer's `define` does, starts where
+/// the definition does.
+pub(crate) fn written_as_value(
+    source: &SourceFile,
+    start: Option<usize>,
+    lambda: &Expression,
+) -> bool {
+    match (start, comments::start_in(source, lambda.span())) {
+        (Some(start), Some(lambda)) => lambda > start,
+        _ => false,
+    }
+}
+
+/// Whether a type is the function type `a -> b`, however the surface spelled the arrow.
+pub(crate) fn is_arrow(head: &TypeSyntax) -> bool {
+    matches!(head, TypeSyntax::Name(name) if matches!(&*name.name, "_->_" | "->"))
+}
+
+/// What a name refers to, through the first-part rule when it is not bound itself.
+pub(crate) fn target(bindings: &BindingTable, identifier: &Identifier) -> Option<Target> {
+    let found = match bindings.resolve(identifier) {
+        Resolution::Unbound => bindings.resolve_by_first_part(identifier),
+        other => other,
+    };
+    match found {
+        Resolution::Found(binding) if binding.target != Target::Hidden => {
+            Some(binding.target.clone())
+        }
+        _ => None,
+    }
+}
+
+/// How a name is spelled where the aliases of the surface it was written in may be missing.
+/// An operator is spelled by its mixfix name and an alias of a constructor by the
+/// constructor's own name, when exactly that spelling refers to the same thing at the same
+/// place.  Any other name is spelled as written.
+pub(crate) fn canonical(bindings: &BindingTable, identifier: &Identifier) -> Symbol {
+    if operator(&identifier.name).is_some() {
+        return identifier.name.clone();
+    }
+    let Some(meaning) = target(bindings, identifier) else {
+        return identifier.name.clone();
+    };
+    let means_the_same = |name: &Symbol| {
+        let candidate = Identifier::new(name.clone(), identifier.scopes.clone(), None);
+        matches!(
+            bindings.resolve(&candidate),
+            Resolution::Found(binding) if binding.target == meaning
+        )
+    };
+    let operators: Vec<&Symbol> = bindings
+        .value_names()
+        .filter(|name| operator(name).is_some() && means_the_same(name))
+        .collect();
+    match (operators.as_slice(), &meaning) {
+        ([only], _) => (*only).clone(),
+        (_, Target::Constructor(info))
+            if !info.name.starts_with('%') && means_the_same(&info.name) =>
+        {
+            info.name.clone()
+        }
+        _ => identifier.name.clone(),
+    }
+}
+
+/// Printed top-level items, each on the lines after the one before it, with a blank line
+/// between two items where the source has one.
+pub(crate) fn joined(items: &[(bool, String)]) -> String {
+    items
+        .iter()
+        .enumerate()
+        .map(|(index, (blank, text))| match (index, blank) {
+            (0, _) => text.clone(),
+            (_, true) => format!("\n\n{text}"),
+            (_, false) => format!("\n{text}"),
+        })
+        .collect::<String>()
+        + "\n"
+}
+
+/// One top-level item of a module: a fragment, or the expression the module ends with.
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum Unit<'module> {
+    Fragment(&'module Fragment),
+    Body(&'module Expression),
+}
+
+impl Unit<'_> {
+    fn origin(self, source: &SourceFile) -> Option<Origin> {
+        match self {
+            Unit::Fragment(fragment) => Origin::of_fragment(source, fragment),
+            Unit::Body(body) => Origin::of_expression(source, body),
+        }
+    }
+}
+
+fn line_start(text: &str, offset: usize) -> usize {
+    text[..offset].rfind('\n').map_or(0, |newline| newline + 1)
+}
+
+/// The source of a top-level item as written, with the comments before it: from the start of
+/// its first line to the comments before the next item, without trailing whitespace.
+fn verbatim(
+    source: &SourceFile,
+    origins: &[Option<Origin>],
+    leading: &[Vec<Comment>],
+    trailing: &[Comment],
+    index: usize,
+) -> Option<String> {
+    let text = source.text();
+    let first = leading[index]
+        .first()
+        .map_or(origins[index]?.start, |comment| comment.start);
+    let start = line_start(text, first);
+    let end = origins
+        .iter()
+        .zip(leading)
+        .skip(index + 1)
+        .find_map(|(origin, leading)| {
+            origin.map(|origin| {
+                leading
+                    .first()
+                    .map_or(origin.start, |comment| comment.start)
+            })
+        })
+        .or_else(|| trailing.first().map(|comment| comment.start))
+        .map_or(text.len(), |end| line_start(text, end));
+    // The printers write LF line endings, so text kept as written does too
+    Some(text[start..end].trim_end().replace("\r\n", "\n"))
+}
+
+/// The top-level loop that both printers share.  It places the module's comments among its
+/// items, prints each item with the printer in effect where it is, and joins the items.
+/// `print` writes one item with the comments inside it, or nothing for an item the target
+/// surface leaves out; `after` gives the printer for what follows a fragment.
+pub(crate) fn print_module<P: Clone>(
+    module: &ExpandedModule,
+    surface: Surface,
+    mode: Mode,
+    printer: P,
+    after: impl Fn(&P, &Fragment) -> P,
+    print: impl Fn(&P, Unit, &[Comment]) -> Outcome<Option<String>>,
+) -> Outcome<String> {
+    let marker = match surface {
+        Surface::Standard => "--",
+        Surface::Lisp => ";",
+    };
+    let source = &*module.source;
+    let (fragments, body) = parts(module);
+    let units = fragments
+        .iter()
+        .map(Unit::Fragment)
+        .chain(body.iter().map(Unit::Body))
+        .collect::<Vec<_>>();
+    let origins = units
+        .iter()
+        .map(|unit| unit.origin(source))
+        .collect::<Vec<_>>();
+    let placed = place(&module_comments(module, &fragments)?, &origins);
+    let as_written =
+        |index: usize| verbatim(source, &origins, &placed.leading, &placed.trailing, index);
+    let is_raw = |index: usize| {
+        origins[index].is_some_and(|origin| {
+            source.text()[line_start(source.text(), origin.start)..]
+                .trim_start()
+                .starts_with("(%")
+        })
+    };
+    // An item follows a blank line where the source has one before it or its comments
+    let separated = |index: usize, first: Option<usize>| {
+        first
+            .or(origins[index].map(|origin| origin.start))
+            .is_none_or(|first| blank_line_before(source, first))
+    };
+    // Formatting a standard-surface file that goes on in the Lisp surface keeps the rest of
+    // it as written
+    let switches_surface = |unit: &Unit| {
+        surface == Surface::Standard
+            && matches!(unit, Unit::Fragment(Fragment::Step { form, syntax, .. })
+                if &**form == "%open"
+                    && syntax.as_group().is_some_and(|items| items.get(1).is_some_and(opens_lisp_notation)))
+    };
+    let initial = (printer, false, Vec::<(bool, String)>::new());
+    let (_, switched, items) = units.iter().enumerate().try_fold(
+        initial,
+        |(printer, switched, items), (index, unit)| -> Outcome<_> {
+            let switched = switched || (mode == Mode::Format && switches_surface(unit));
+            // Text kept as written already holds the comments before it
+            let (printed, written) = match mode {
+                Mode::Format if switched || is_raw(index) => (as_written(index), true),
+                Mode::Format => match print(&printer, *unit, &placed.inner[index]) {
+                    Ok(printed) => (printed, false),
+                    Err(_) => (as_written(index), true),
+                },
+                Mode::Convert => (print(&printer, *unit, &placed.inner[index])?, false),
+            };
+            let fragment = match unit {
+                Unit::Fragment(fragment) => Some(*fragment),
+                Unit::Body(_) => None,
+            };
+            let leading = &placed.leading[index];
+            let start = origins[index].map_or(0, |origin| origin.start);
+            let blank = separated(index, leading.first().map(|comment| comment.start));
+            let item = match printed {
+                Some(text) if written => Some((blank, text)),
+                Some(text) => Some((
+                    blank,
+                    after_leading(source, leading, start, text, 0, marker),
+                )),
+                None if leading.is_empty() => None,
+                // The comments before an item that the target leaves out stay where it was
+                None => Some((
+                    blank,
+                    comments::leading_lines(source, leading, start, marker)
+                        .join("\n")
+                        .trim_end()
+                        .to_owned(),
+                )),
+            };
+            let next = match fragment {
+                Some(fragment) => after(&printer, fragment),
+                None => printer.clone(),
+            };
+            Ok((next, switched, items.into_iter().chain(item).collect()))
+        },
+    )?;
+    let trailing = (!placed.trailing.is_empty()).then(|| {
+        (
+            placed
+                .trailing
+                .first()
+                .is_none_or(|comment| blank_line_before(source, comment.start)),
+            match (switched, placed.trailing.first()) {
+                // After a switch to the other surface, the comments are in its spelling
+                (true, Some(first)) => source.text()[line_start(source.text(), first.start)..]
+                    .trim_end()
+                    .replace("\r\n", "\n"),
+                _ => placed
+                    .trailing
+                    .iter()
+                    .flat_map(|comment| rendered(comment, marker))
+                    .collect::<Vec<_>>()
+                    .join("\n"),
+            },
+        )
+    });
+    Ok(joined(
+        &items.into_iter().chain(trailing).collect::<Vec<_>>(),
+    ))
+}
+
+/// Prints a module in a surface.
+pub fn convert(module: &ExpandedModule, surface: Surface) -> Outcome<String> {
+    match surface {
+        Surface::Lisp => lisp::module(module, Mode::Convert),
+        Surface::Standard => standard::module(module, Mode::Convert),
+    }
+}
+
+/// Prints a module again in its own surface.  A raw kernel form, a line the printer cannot
+/// write, and the rest of a standard-surface file after it opens the Lisp notation stay as
+/// written.
+pub fn format(module: &ExpandedModule, surface: Surface) -> Outcome<String> {
+    match surface {
+        Surface::Lisp => lisp::module(module, Mode::Format),
+        Surface::Standard => standard::module(module, Mode::Format),
+    }
+}

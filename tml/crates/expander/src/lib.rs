@@ -30,6 +30,16 @@ pub trait ModuleLoader: Sync {
         importer: &ModuleId,
         span: Option<Span>,
     ) -> Outcome<Arc<ModuleExports>>;
+
+    /// Runs a macro: applies the function, defined at the top level of a compiled module, to
+    /// the trees of a call's arguments, and returns the tree it builds.
+    fn run_macro(
+        &self,
+        module: &ModuleId,
+        function: meta_lisp_kernel::VariableId,
+        arguments: Vec<meta_lisp_tree::Syntax>,
+        span: Option<Span>,
+    ) -> Outcome<meta_lisp_tree::Syntax>;
 }
 
 /// What another module needs from a compiled module in order to expand code that uses it.
@@ -41,6 +51,8 @@ pub struct ModuleExports {
     pub notation: Vec<NotationBinding>,
     /// Every binding of the module, which templates from it resolve against
     pub bindings: BindingTable,
+    /// The scopes at the end of the module, where its top-level names are all visible
+    pub final_scopes: ScopeSet,
 }
 
 /// How a module's outermost scope starts.
@@ -60,6 +72,10 @@ pub struct ExpandedModule {
     pub body: Expression,
     pub exports: ModuleExports,
     pub imports: Vec<ModuleId>,
+    /// Whether the file ends in a binding, so that its value is the record the expander built
+    pub ends_in_binding: bool,
+    /// The notation the module starts in, which surface conversion reads fixities from
+    pub notation: Arc<NotationScope>,
 }
 
 /// A position in the program, hashed, which names the scopes and variables made there.  The
@@ -136,6 +152,7 @@ pub fn kernel_exports() -> ModuleExports {
         types,
         notation: Vec::new(),
         bindings: BindingTable::new(),
+        final_scopes: ScopeSet::empty(),
     }
 }
 
@@ -200,12 +217,15 @@ pub fn expand_module(
         source: source.clone(),
         loader,
     };
-    let (body, exports, state) = module.file(root_scopes, state)?;
+    let notation = state.notation.clone();
+    let (body, exports, ends_in_binding, state) = module.file(root_scopes, state)?;
     Ok(ExpandedModule {
         id,
         source,
         body,
         exports,
         imports: state.imports.into_iter().collect(),
+        ends_in_binding,
+        notation,
     })
 }

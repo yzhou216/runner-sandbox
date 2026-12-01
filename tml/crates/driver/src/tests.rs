@@ -6,6 +6,8 @@
 
 use std::{collections::HashMap, path::Path};
 
+use meta_lisp_printer::{Surface, convert};
+
 use super::*;
 
 /// Source files held in memory.
@@ -503,4 +505,607 @@ depth (Flat _) = 0
 depth (Deeper inner) = 1 + depth inner
 main = depth (Deeper (Deeper (Flat [[1]])))";
     assert_eq!(standard(polymorphic_recursion), "2");
+}
+
+fn lisp_program(text: &str) -> Result<String, String> {
+    let memory = Memory::default();
+    let manifest = Manifest {
+        prelude: PreludeChoice::Lisp,
+        ..Manifest::default()
+    };
+    let session = Session::new("/project", manifest, &memory);
+    session
+        .compile_text("main.mlisp", text)
+        .map(|compiled| main_value(&compiled.value).to_string())
+        .map_err(|diagnostic| format!("{}: {}", diagnostic.code, diagnostic.render()))
+}
+
+fn lisp(text: &str) -> String {
+    lisp_program(text).unwrap_or_else(|error| panic!("{error}"))
+}
+
+#[test]
+fn the_lisp_surface_reads_the_same_language() {
+    let program = "; A tree in the Lisp surface
+(type (Tree a) Leaf (Node (Tree a) a (Tree a)))
+
+(signature insert (-> a (-> (Tree a) (Tree a))))
+(define insert
+  ([item Leaf] (Node Leaf item Leaf))
+  ([item (Node left value right)]
+     (cond
+       ((< item value) (Node (insert item left) value right))
+       ((> item value) (Node left value (insert item right)))
+       (otherwise (Node left value right)))))
+
+(define (toList tree)
+  (match tree
+    (Leaf Nil)
+    ((Node left value right) (append (toList left) (:: value (toList right))))))
+
+(define main (toList (foldLeft (lambda (tree x) (insert x tree)) Leaf (list 5 2 8 1 5))))";
+    assert_eq!(lisp(program), "[1, 2, 5, 8]");
+}
+
+#[test]
+fn lisp_conditions_bindings_and_records() {
+    assert_eq!(
+        lisp(
+            "(define (factorial n) (if (== n 0) 1 (* n (factorial (- n 1)))))\n(define main (factorial 10))"
+        ),
+        "3628800"
+    );
+    assert_eq!(
+        lisp("(define main (if (< 1 2) \"yes\" (abort \"never\")))"),
+        "\"yes\""
+    );
+    assert_eq!(lisp("(define main (let ((x 1) (y 2)) (+ x y)))"), "3");
+    assert_eq!(
+        lisp(
+            "(define ada (record (name \"Ada\") (age 36)))\n(define main (update ada (age (+ ada.age 1))))"
+        ),
+        "{ age = 37, name = \"Ada\" }"
+    );
+    assert_eq!(
+        lisp(
+            "(define describe (match-lambda (0 \"none\") (n (when (< n 0)) \"negative\") (_ \"many\")))\n(define main (map describe (list 0 (negate 3) 7)))"
+        ),
+        "[\"none\", \"negative\", \"many\"]"
+    );
+    assert_eq!(
+        lisp(
+            "(define (first list) (match list ((:: x _) x) (Nil 0)))\n(define main (first (list 4 5)))"
+        ),
+        "4"
+    );
+}
+
+#[test]
+fn surfaces_share_values_across_modules() {
+    let memory = Memory(HashMap::from([
+        (
+            PathBuf::from("/project/geometry.mlisp"),
+            "type Shape =\n  | Circle Integer\n  | Square Integer\n\narea = | Circle r => 3 * r * r | Square s => s * s\n".to_owned(),
+        ),
+        (
+            PathBuf::from("/project/main.mlisp"),
+            "open (import \"lisp/notation\")\n; From here on this file is read as Lisp\n(define Geometry (import \"./geometry\"))\n(define main (map Geometry.area (list (Geometry.Circle 1) (Geometry.Square 2))))\n".to_owned(),
+        ),
+    ]));
+    let session = Session::new("/project", Manifest::default(), &memory);
+    let error = session
+        .compile_file(Path::new("main.mlisp"))
+        .map(|compiled| main_value(&compiled.value).to_string());
+    assert_eq!(
+        error.unwrap_or_else(|error| panic!("{}", error.render())),
+        "[3, 4]"
+    );
+}
+
+fn with_macros(main: &str) -> Result<String, String> {
+    let macros = "macro twice (expression : Syntax) : Syntax = quote (unquote expression + unquote expression)
+
+macro withOne (body : Syntax) : Syntax = quote ((temporary => unquote body) 1)
+
+macro bindTemporary (body : Syntax) : Syntax = quote ((temporary => unquote body) 100)
+
+macro width (tree : Syntax) : Syntax = match tree
+  | Group items => IntegerLiteral (length items)
+  | _ => IntegerLiteral 1
+";
+    let memory = Memory(HashMap::from([
+        (PathBuf::from("/project/macros.mlisp"), macros.to_owned()),
+        (PathBuf::from("/project/main.mlisp"), main.to_owned()),
+    ]));
+    let session = Session::new("/project", Manifest::default(), &memory);
+    session
+        .compile_file(Path::new("main.mlisp"))
+        .map(|compiled| main_value(&compiled.value).to_string())
+        .map_err(|diagnostic| format!("{}: {}", diagnostic.code, diagnostic.render()))
+}
+
+#[test]
+fn macros_run_at_compile_time() {
+    assert_eq!(
+        with_macros("open (import \"./macros\")\nmain = twice 21").unwrap(),
+        "42"
+    );
+    assert_eq!(
+        with_macros("open (import \"./macros\")\nmain = width (f x y)").unwrap(),
+        "3"
+    );
+}
+
+#[test]
+fn macros_are_hygienic() {
+    // The macro's own binder does not capture the caller's variable
+    assert_eq!(
+        with_macros("open (import \"./macros\")\ntemporary = 5\nmain = withOne temporary").unwrap(),
+        "5"
+    );
+    // And the caller's binder does not capture the macro's use of the parameter it binds
+    assert_eq!(
+        with_macros("open (import \"./macros\")\nmain = (temporary => bindTemporary temporary) 7")
+            .unwrap(),
+        "7"
+    );
+}
+
+#[test]
+fn a_macro_cannot_be_used_where_it_is_defined() {
+    let program = "macro identityMacro (tree : Syntax) : Syntax = tree\nmain = identityMacro 1";
+    assert_eq!(standard_error(program), "macro-phase");
+}
+
+#[test]
+fn quotes_are_values() {
+    assert_eq!(standard("main = show (quote (x + 1))"), "\"(_+_ x 1)\"");
+    assert_eq!(
+        standard("main = match (quote (f a b)) | Group items => length items | _ => 0"),
+        "3"
+    );
+}
+
+/// A program in one surface, compiled with the prelude that reads that surface.
+fn compiled_in(surface: Surface, text: &str) -> Arc<CompiledModule> {
+    let memory = Memory::default();
+    let prelude = match surface {
+        Surface::Standard => PreludeChoice::Standard,
+        Surface::Lisp => PreludeChoice::Lisp,
+    };
+    let manifest = Manifest {
+        prelude,
+        ..Manifest::default()
+    };
+    let session = Session::new("/project", manifest, &memory);
+    session
+        .compile_text("main.mlisp", text)
+        .unwrap_or_else(|diagnostic| panic!("{}\n{text}", diagnostic.render()))
+}
+
+fn converted(module: &CompiledModule, surface: Surface) -> String {
+    convert(&module.expanded, surface)
+        .unwrap_or_else(|diagnostic| panic!("{}", diagnostic.render()))
+}
+
+/// Converts a program to the other surface and back.  Every version computes the same `main`,
+/// and converting the converted program again gives the same text, so the printers reach a
+/// fixed point after one conversion.
+fn assert_round_trip(surface: Surface, text: &str) {
+    let other = match surface {
+        Surface::Standard => Surface::Lisp,
+        Surface::Lisp => Surface::Standard,
+    };
+    let original = compiled_in(surface, text);
+    let expected = main_value(&original.value).to_string();
+    let there = converted(&original, other);
+    let there_module = compiled_in(other, &there);
+    assert_eq!(
+        main_value(&there_module.value).to_string(),
+        expected,
+        "{there}"
+    );
+    let back = converted(&there_module, surface);
+    let back_module = compiled_in(surface, &back);
+    assert_eq!(
+        main_value(&back_module.value).to_string(),
+        expected,
+        "{back}"
+    );
+    assert_eq!(converted(&back_module, other), there, "{back}");
+}
+
+#[test]
+fn standard_programs_convert_to_lisp_and_back() {
+    [
+        "main = 1 + 2 * 3 == 7",
+        "main = - 1 + 2",
+        "main = 10 - 3 - 2",
+        "main = 1 :: 2 :: Nil",
+        "main = [1, 2, 3] |> map (x => x * 10)",
+        "factorial n = if n == 0 then 1 else n * factorial (n - 1)\nmain = factorial 20",
+        "main = if 2 < 1 then 1 else if 3 < 2 then 2 else 3",
+        "main = False && abort \"never\"",
+        "main = map (| Some x => x | None => 0) [Some 1, None]",
+        "main = range 1 5 |> filter (x => remainder x 2 == 1) |> reverse",
+        "main = foldLeft (total item => total + item.price) 0 [{ price = 3 }, { price = 4 }]",
+        "main = foldLeft _+_ 0 [1, 2, 3]",
+        "then = 3\nready = True\nmain = if ready then (then) else 0",
+    ]
+    .iter()
+    .for_each(|program| assert_round_trip(Surface::Standard, program));
+}
+
+#[test]
+fn definitions_data_and_blocks_convert() {
+    let tree = "type Tree a =
+  | Leaf
+  | Node (Tree a) a (Tree a)
+
+insert : a -> Tree a -> Tree a
+insert x Leaf = Node Leaf x Leaf
+insert x (Node left value right) =
+  if x < value then Node (insert x left) value right
+  else if x > value then Node left value (insert x right)
+  else Node left value right
+
+toList Leaf = Nil
+toList (Node left value right) = append (toList left) (value :: toList right)
+
+main = [5, 2, 8, 1, 5] |> foldLeft (tree x => insert x tree) Leaf |> toList";
+    let shapes = "type Shape =
+  | Circle Integer
+  | Rectangle Integer Integer
+
+area shape = match shape
+  | Circle radius => 3 * radius * radius
+  | Rectangle width height => width * height
+
+describe =
+  | 0 => \"none\"
+  | 1 => \"one\"
+  | n when n < 0 => \"negative\"
+  | _ => \"many\"
+
+main = (map area [Circle 1, Rectangle 2 3], map describe [0, 1, - 5, 7])";
+    let records = "ada = { name = \"Ada\", age = 36 }
+older = { ada with age = 37 }
+summary person =
+  name = person.name
+  age = person.age
+  { name, age }
+main = (summary older, ada.age, {})";
+    let wheres = "sumOfSquares a b = square a + square b
+  where square x = x * x
+
+average numbers = total / size
+  where
+    total = sum numbers
+    size = length numbers
+
+main = (sumOfSquares 3 4, average [2, 4, 9], 10 * (x + y where x = 1) where y = 2)";
+    let operators = "infix right 1 _?_:_
+_?_:_ : Boolean -> Lazy a -> Lazy a -> a
+True ? whenTrue : _ = whenTrue
+False ? _ : whenFalse = whenFalse
+
+safeDivide x y = y == 0 ? 0 : x / y
+main = (safeDivide 10 2, safeDivide 1 0)";
+    [tree, shapes, records, wheres, operators]
+        .iter()
+        .for_each(|program| assert_round_trip(Surface::Standard, program));
+}
+
+#[test]
+fn a_program_that_defines_pair_keeps_the_pair_operator() {
+    let program = "getName person = person.name
+pair = (getName { name = \"Ada\", age = 36 }, getName { name = \"Grace\" })
+main = (pair, map identity [True])";
+    let lisp = converted(&compiled_in(Surface::Standard, program), Surface::Lisp);
+    assert!(lisp.contains("(define pair (_,_ "), "{lisp}");
+    assert_round_trip(Surface::Standard, program);
+}
+
+#[test]
+fn lisp_programs_convert_to_standard_and_back() {
+    let tree = "; A tree in the Lisp surface
+(type (Tree a) Leaf (Node (Tree a) a (Tree a)))
+
+(signature insert (-> a (-> (Tree a) (Tree a))))
+(define insert
+  ([item Leaf] (Node Leaf item Leaf))
+  ([item (Node left value right)]
+     (cond
+       ((< item value) (Node (insert item left) value right))
+       ((> item value) (Node left value (insert item right)))
+       (otherwise (Node left value right)))))
+
+(define (toList tree)
+  (match tree
+    (Leaf Nil)
+    ((Node left value right) (append (toList left) (:: value (toList right))))))
+
+(define main (toList (foldLeft (lambda (tree x) (insert x tree)) Leaf (list 5 2 8 1 5))))";
+    [
+        tree,
+        "(define (factorial n) (if (== n 0) 1 (* n (factorial (- n 1)))))\n(define main (factorial 10))",
+        "(define main (if (< 1 2) \"yes\" (abort \"never\")))",
+        "(define main (let ((x 1) (y (+ x 1))) (+ x y)))",
+        "(define ada (record (name \"Ada\") (age 36)))\n(define main (update ada (age (+ ada.age 1))))",
+        "(define describe (match-lambda (0 \"none\") (n (when (< n 0)) \"negative\") (_ \"many\")))\n(define main (map describe (list 0 (negate 3) 7)))",
+        "(define (first list) (match list ((:: x _) x) (Nil 0)))\n(define main (first (list 4 5)))",
+        "(define (swap (pair x y)) (pair y x))\n(define main (swap (pair 1 (foldLeft + 0 (list 1 2)))))",
+    ]
+    .iter()
+    .for_each(|program| assert_round_trip(Surface::Lisp, program));
+}
+
+#[test]
+fn a_file_that_switches_to_lisp_converts_to_one_surface() {
+    let memory = Memory(HashMap::from([
+        (
+            PathBuf::from("/project/geometry.mlisp"),
+            "type Shape =\n  | Circle Integer\n  | Square Integer\n\narea = | Circle r => 3 * r * r | Square s => s * s\n".to_owned(),
+        ),
+        (
+            PathBuf::from("/project/main.mlisp"),
+            "open (import \"lisp/notation\")\n(define Geometry (import \"./geometry\"))\n(define main (map Geometry.area (list (Geometry.Circle 1) (Geometry.Square 2))))\n".to_owned(),
+        ),
+    ]));
+    let session = Session::new("/project", Manifest::default(), &memory);
+    let mixed = session
+        .compile_file(Path::new("main.mlisp"))
+        .unwrap_or_else(|diagnostic| panic!("{}", diagnostic.render()));
+    let standard = converted(&mixed, Surface::Standard);
+    assert_eq!(
+        standard,
+        "Geometry = import \"./geometry\"\nmain = map Geometry.area [Geometry.Circle 1, Geometry.Square 2]\n"
+    );
+    let memory = Memory(HashMap::from([
+        (
+            PathBuf::from("/project/geometry.mlisp"),
+            "type Shape =\n  | Circle Integer\n  | Square Integer\n\narea = | Circle r => 3 * r * r | Square s => s * s\n".to_owned(),
+        ),
+        (PathBuf::from("/project/main.mlisp"), standard),
+    ]));
+    let session = Session::new("/project", Manifest::default(), &memory);
+    let value = session
+        .compile_file(Path::new("main.mlisp"))
+        .map(|compiled| main_value(&compiled.value).to_string());
+    assert_eq!(
+        value.unwrap_or_else(|error| panic!("{}", error.render())),
+        "[3, 4]"
+    );
+}
+
+#[test]
+fn constructs_without_a_spelling_are_reported() {
+    let unconvertible = |surface: Surface, program: &str| {
+        let module = compiled_in(Surface::Standard, program);
+        convert(&module.expanded, surface)
+            .map(|text| panic!("expected an error, got {text}"))
+            .unwrap_or_else(|diagnostic| diagnostic.code)
+    };
+    assert_eq!(
+        unconvertible(
+            Surface::Lisp,
+            "circleArea radius =\n  open Float\n  pi * radius * radius\nmain = circleArea 2.0"
+        ),
+        "unconvertible"
+    );
+    assert_eq!(
+        unconvertible(
+            Surface::Lisp,
+            "syntax expression \"twice\" body:expression = body + body\nmain = twice 2"
+        ),
+        "unconvertible"
+    );
+    assert_eq!(
+        unconvertible(Surface::Standard, "main = show (quote (x + 1))"),
+        "unconvertible"
+    );
+    assert_eq!(
+        unconvertible(Surface::Lisp, "list x = [x]\nmain = list 1"),
+        "unconvertible"
+    );
+}
+
+#[test]
+fn operators_are_parenthesized_where_precedence_needs_it() {
+    let standard_of = |lisp: &str| {
+        converted(&compiled_in(Surface::Lisp, lisp), Surface::Standard)
+            .trim_end()
+            .to_owned()
+    };
+    [
+        ("(define main (* (+ 1 2) 3))", "main = (1 + 2) * 3"),
+        ("(define main (+ 1 (* 2 3)))", "main = 1 + 2 * 3"),
+        ("(define main (- 10 (- 3 2)))", "main = 10 - (3 - 2)"),
+        ("(define main (- (- 10 3) 2))", "main = 10 - 3 - 2"),
+        (
+            "(define main (:: 1 (:: 2 (list 3))))",
+            "main = 1 :: 2 :: [3]",
+        ),
+        ("(define main (+ (negate 1) 2))", "main = - 1 + 2"),
+        ("(define main (negate (+ 1 2)))", "main = - (1 + 2)"),
+        (
+            "(define main (+ 1 (if True 1 2)))",
+            "main = 1 + if True then 1 else 2",
+        ),
+        (
+            "(define main (+ (if True 1 2) 1))",
+            "main = (if True then 1 else 2) + 1",
+        ),
+        (
+            "(define main (pair (if True 1 2) (pair 3 4)))",
+            "main = ((if True then 1 else 2), 3, 4)",
+        ),
+        ("(define main (pair (pair 1 2) 3))", "main = ((1, 2), 3)"),
+        ("(define main (== (+ 1 1) 2))", "main = 1 + 1 == 2"),
+        (
+            "(define main (== (== 1 1) True))",
+            "main = (1 == 1) == True",
+        ),
+        (
+            "(define main (map (lambda (x) (+ x 1)) (list 1)))",
+            "main = map (x => x + 1) [1]",
+        ),
+        (
+            "(define (_<+>_ a b) (+ a b))\n(define main (<+> 1 2))",
+            "_<+>_ a b = a + b\nmain = _<+>_ 1 2",
+        ),
+    ]
+    .iter()
+    .for_each(|(lisp, standard)| {
+        assert_eq!(standard_of(lisp), *standard, "{lisp}");
+        assert_round_trip(Surface::Lisp, lisp);
+    });
+}
+
+#[test]
+fn comments_follow_the_code_into_the_other_surface() {
+    let program = "-- Squares\nsquare x = x * x -- the square\n\n-- The answer\nmain = square 3\n";
+    let lisp = converted(&compiled_in(Surface::Standard, program), Surface::Lisp);
+    assert_eq!(
+        lisp,
+        "; Squares\n(define (square x) (* x x)) ; the square\n\n; The answer\n(define main (square 3))\n"
+    );
+    assert_eq!(
+        converted(&compiled_in(Surface::Lisp, &lisp), Surface::Standard),
+        program
+    );
+}
+
+/// A file formatted in a project whose prelude reads a surface.
+fn formatted_in(surface: Surface, text: &str) -> String {
+    let prelude = match surface {
+        Surface::Standard => PreludeChoice::Standard,
+        Surface::Lisp => PreludeChoice::Lisp,
+    };
+    let memory = Memory(HashMap::from([(
+        PathBuf::from("/project/main.mlisp"),
+        text.to_owned(),
+    )]));
+    let manifest = Manifest {
+        prelude,
+        ..Manifest::default()
+    };
+    Session::new("/project", manifest, &memory)
+        .format_file(Path::new("main.mlisp"))
+        .unwrap_or_else(|diagnostic| panic!("{}\n{text}", diagnostic.render()))
+}
+
+/// Formatting keeps the meaning, which `format_file` checks, and formatting the result again
+/// changes nothing.
+fn assert_formats(surface: Surface, text: &str) -> String {
+    let once = formatted_in(surface, text);
+    assert_eq!(formatted_in(surface, &once), once, "{text}");
+    once
+}
+
+#[test]
+fn formatting_keeps_meaning_and_is_idempotent() {
+    let commented = "-- A file header
+
+-- Binary search trees
+
+type Tree a = | Leaf | Node (Tree a) a (Tree a)
+
+-- Insertion keeps the tree ordered
+insert : a -> Tree a -> Tree a
+insert item Leaf = Node Leaf item Leaf -- a new leaf
+-- An existing node
+insert item (Node left value right) =
+  if item < value then Node (insert item left) value right
+  else if item > value then Node left value (insert item right)
+  else Node left value right
+
+statistics numbers =
+  -- The sum first
+  total = sum numbers
+  size = length numbers -- never zero here
+
+  -- Then the record
+  { total, size, mean = total / size }
+  -- end of statistics
+
+main = statistics [1, 2, 3] -- the answer
+
+-- The end
+";
+    assert_eq!(assert_formats(Surface::Standard, commented), commented);
+    let reformatted = assert_formats(
+        Surface::Standard,
+        "describe =\n  | 0 => \"none\"\n  -- negative numbers\n  | n when n < 0 => \"negative\"\n  | _ => \"many\"\nmain   =   describe (1  +  2)\n",
+    );
+    assert_eq!(
+        reformatted,
+        "describe =\n  | 0 => \"none\"\n  -- negative numbers\n  | n when n < 0 => \"negative\"\n  | _ => \"many\"\nmain = describe (1 + 2)\n"
+    );
+    [
+        "syntax expression \"twice\" body:expression = body + body\nmain = twice 2",
+        "main = show (quote (x + 1))",
+        "circleArea radius =\n  open Float\n  pi * radius * radius\nmain = circleArea 2.0",
+        "open (import \"lisp/notation\")\n; Lisp from here on\n(define main (+ 1 2))",
+    ]
+    .iter()
+    .for_each(|program| {
+        assert_formats(Surface::Standard, program);
+    });
+    [
+        "; A comment\n(define (square x) (* x x))\n\n(define main (square 3)) ; nine",
+        "(define describe (match-lambda (0 \"none\") (n (when (< n 0)) \"negative\") (_ \"many\")))\n(define main (map describe (list 0 (negate 3) 7)))",
+    ]
+    .iter()
+    .for_each(|program| {
+        assert_formats(Surface::Lisp, program);
+    });
+}
+
+#[test]
+fn the_library_formats() {
+    let memory = Memory::default();
+    let session = Session::new("/project", Manifest::default(), &memory);
+    [
+        ("standard/prelude", Surface::Standard),
+        ("standard/float", Surface::Standard),
+        ("lisp/notation", Surface::Lisp),
+    ]
+    .iter()
+    .for_each(|(name, surface)| {
+        let id = Symbol::from(*name);
+        let origin = Origin::Bundled(name);
+        let once = session
+            .formatted(&id, &origin, *surface)
+            .unwrap_or_else(|diagnostic| panic!("{}", diagnostic.render()));
+        let twice = session
+            .formatted_source(
+                &id,
+                &origin,
+                SourceFile::new(*name, once.as_str()),
+                *surface,
+            )
+            .unwrap_or_else(|diagnostic| panic!("{}\n{once}", diagnostic.render()));
+        assert_eq!(twice, once, "{name}");
+        // The library is written the way the formatter writes it
+        assert_eq!(once, bundled(name).unwrap_or_default(), "{name}");
+    });
+}
+
+#[test]
+fn formatting_writes_lf_line_endings() {
+    let program = "-- Squares\r\nsquare x =\r\n  x * x -- the square\r\n\r\nmain = square 3\r\n";
+    let formatted = assert_formats(Surface::Standard, program);
+    assert_eq!(
+        formatted,
+        "-- Squares\nsquare x = x * x -- the square\n\nmain = square 3\n"
+    );
+}
+
+#[test]
+fn data_declarations_keep_their_lines() {
+    let broken = "type Shape =\n  | Circle Integer\n  | Square Integer\n\nmain = Circle 1\n";
+    assert_eq!(assert_formats(Surface::Standard, broken), broken);
+    let flat = "type Shape = | Circle Integer | Square Integer\n\nmain = Circle 1\n";
+    assert_eq!(assert_formats(Surface::Standard, flat), flat);
 }

@@ -37,6 +37,14 @@ jobs:
           printf 'type Tree a =\n  | Leaf\n  | Node (Tree a) a (Tree a)\n\nsize Leaf = 0\nsize (Node left _ right) = size left + 1 + size right\n\nmain = size (Node (Node Leaf 1 Leaf) 2 Leaf)\n' > out/tree.mlisp
           ./result/bin/mlisp types out/tree.mlisp | tee out/types.txt
           test "$(./result/bin/mlisp run out/tree.mlisp | tee out/run.txt)" = 2
+      - name: Convert the program to Lisp, run it, and check formatting
+        run: |
+          ./result/bin/mlisp format --check out/tree.mlisp
+          mkdir -p out/lisp
+          printf '[package]\nprelude = "lisp"\n' > out/lisp/mlisp.toml
+          ./result/bin/mlisp convert --to lisp out/tree.mlisp | tee out/lisp/tree.mlisp
+          test "$(./result/bin/mlisp run out/lisp/tree.mlisp)" = 2
+          ./result/bin/mlisp format --check out/lisp/tree.mlisp
       - if: always()
         uses: actions/upload-artifact@v7
         with:

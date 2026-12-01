@@ -25,6 +25,7 @@ use meta_lisp_expander::{
 };
 use meta_lisp_kernel::ModuleId;
 use meta_lisp_patterns::{Universe, check_module, module_data};
+use meta_lisp_printer::{convert, format};
 use meta_lisp_resolver::{LazyTable, ResolvedModule, resolve_module};
 use meta_lisp_tree::Symbol;
 use meta_lisp_types::{
@@ -33,6 +34,7 @@ use meta_lisp_types::{
 use rayon::prelude::*;
 
 pub use manifest::{Manifest, PreludeChoice};
+pub use meta_lisp_printer::Surface;
 
 use crate::modules::{Claim, Modules};
 
@@ -50,6 +52,10 @@ const BUNDLED: &[(&str, &str)] = &[
     (
         "standard/float",
         include_str!("../../../library/standard/float.mlisp"),
+    ),
+    (
+        "lisp/notation",
+        include_str!("../../../library/lisp/notation.mlisp"),
     ),
 ];
 
@@ -150,6 +156,102 @@ impl<'sources> Session<'sources> {
         self.module(&module_id(&path), Origin::File(path), None, None)
     }
 
+    /// Expands the module in a file without checking or evaluating it, as `mlisp expand` and
+    /// surface conversion need.  The modules it imports are compiled as usual, since reading
+    /// it needs their notation and their macros.
+    pub fn expand_file(&self, path: &Path) -> Outcome<ExpandedModule> {
+        let (id, origin) = self.file_origin(path);
+        let source = self.read(&origin, None)?;
+        self.expand_source(&id, &origin, source)
+    }
+
+    /// A file printed in a surface, for a project whose prelude reads that surface.
+    pub fn convert_file(&self, path: &Path, surface: Surface) -> Outcome<String> {
+        convert(&self.expand_file(path)?, surface)
+    }
+
+    /// A file formatted in the surface its project's prelude reads.
+    pub fn format_file(&self, path: &Path) -> Outcome<String> {
+        let (id, origin) = self.file_origin(path);
+        self.formatted(&id, &origin, self.own_surface()?)
+    }
+
+    fn file_origin(&self, path: &Path) -> (ModuleId, Origin) {
+        let path = normalized(&self.root.join(path));
+        (module_id(&path), Origin::File(path))
+    }
+
+    fn expand_source(
+        &self,
+        id: &ModuleId,
+        origin: &Origin,
+        source: Arc<SourceFile>,
+    ) -> Outcome<ExpandedModule> {
+        let starting = self.starting_for(id, origin)?;
+        expand_module(id.clone(), source, &starting, self)
+    }
+
+    /// The surface the project's prelude reads, which formatting keeps.
+    fn own_surface(&self) -> Outcome<Surface> {
+        match self.manifest.prelude {
+            PreludeChoice::Standard => Ok(Surface::Standard),
+            PreludeChoice::Lisp => Ok(Surface::Lisp),
+            PreludeChoice::None | PreludeChoice::Path(_) => Err(Box::new(
+                Diagnostic::error(
+                    "no-surface",
+                    "formatting needs a project whose prelude is \"standard\" or \"lisp\"",
+                )
+                .with_note("a project with its own prelude has no surface the formatter knows"),
+            )),
+        }
+    }
+
+    /// A module formatted in a surface.  The result is expanded again and must give the same
+    /// kernel terms as the module, so formatting never changes what a module means; a
+    /// difference is a fault of the formatter, reported instead of written.
+    fn formatted(&self, id: &ModuleId, origin: &Origin, surface: Surface) -> Outcome<String> {
+        self.formatted_source(id, origin, self.read(origin, None)?, surface)
+    }
+
+    fn formatted_source(
+        &self,
+        id: &ModuleId,
+        origin: &Origin,
+        source: Arc<SourceFile>,
+        surface: Surface,
+    ) -> Outcome<String> {
+        let expanded = self.expand_source(id, origin, source.clone())?;
+        let text = format(&expanded, surface)?;
+        let fault = |detail: String| {
+            Box::new(
+                Diagnostic::error(
+                    "format-fault",
+                    format!(
+                        "formatting `{}` would change it, so it was left alone",
+                        source.path()
+                    ),
+                )
+                .with_note(detail)
+                .with_hint("this is a fault of the formatter; please report it with the file"),
+            )
+        };
+        let again = self
+            .expand_source(id, origin, SourceFile::new(source.path(), text.as_str()))
+            .map_err(|diagnostic| {
+                fault(format!(
+                    "the formatted text does not read: {}",
+                    diagnostic.message
+                ))
+            })?;
+        if kernel_terms(&again) == kernel_terms(&expanded) {
+            Ok(text)
+        } else {
+            Err(fault(
+                "the formatted text expands to different kernel terms".to_owned(),
+            ))
+        }
+    }
+
     /// Compiles several files in parallel.  The prelude is compiled once, before them.
     pub fn compile_files(&self, paths: &[PathBuf]) -> Vec<(PathBuf, Compiled)> {
         match self.user_starting() {
@@ -180,7 +282,7 @@ impl<'sources> Session<'sources> {
     fn prelude_origin(&self) -> Option<(ModuleId, Origin)> {
         match &self.manifest.prelude {
             PreludeChoice::None => None,
-            PreludeChoice::Standard => Some((
+            PreludeChoice::Standard | PreludeChoice::Lisp => Some((
                 Symbol::from("standard/prelude"),
                 Origin::Bundled("standard/prelude"),
             )),
@@ -191,23 +293,54 @@ impl<'sources> Session<'sources> {
         }
     }
 
+    fn bundled_module(&self, name: &'static str) -> Compiled {
+        self.module(&Symbol::from(name), Origin::Bundled(name), None, None)
+    }
+
     /// The starting scope of the project's own modules.
     fn user_starting(&self) -> Outcome<Starting> {
-        match self.prelude_origin() {
-            None => Ok(Starting::Kernel),
-            Some((id, origin)) => self
+        match (&self.manifest.prelude, self.prelude_origin()) {
+            (_, None) => Ok(Starting::Kernel),
+            (PreludeChoice::Lisp, _) => {
+                let standard = self.bundled_module("standard/prelude")?;
+                let lisp = self.bundled_module("lisp/notation")?;
+                // The standard notation comes first, as when a standard-surface file opens
+                // the Lisp layer: the layer hides its tokens and rules, and its fixities stay
+                // with their spellings for surface conversion
+                Ok(Starting::Prelude(Arc::new(combined(
+                    "lisp/prelude",
+                    &[&standard.exports, &lisp.exports],
+                    standard
+                        .exports
+                        .notation
+                        .iter()
+                        .chain(&lisp.exports.notation)
+                        .cloned()
+                        .collect(),
+                ))))
+            }
+            (_, Some((id, origin))) => self
                 .module(&id, origin, None, None)
                 .map(|prelude| Starting::Prelude(prelude.exports.clone())),
         }
     }
 
     /// The starting scope of a module: the kernel for the prelude and the bundled library,
-    /// the prelude for everything else.
+    /// with the standard values as well for the Lisp layer, and the prelude for everything
+    /// else.
     fn starting_for(&self, id: &ModuleId, origin: &Origin) -> Outcome<Starting> {
         let is_prelude = self
             .prelude_origin()
             .is_some_and(|(prelude, _)| prelude == *id);
         match origin {
+            Origin::Bundled("lisp/notation") => {
+                let standard = self.bundled_module("standard/prelude")?;
+                Ok(Starting::Prelude(Arc::new(combined(
+                    "lisp/starting",
+                    &[&kernel_exports(), &standard.exports],
+                    Vec::new(),
+                ))))
+            }
             Origin::Bundled(_) => Ok(Starting::Kernel),
             Origin::File(_) if is_prelude => Ok(Starting::Kernel),
             Origin::File(_) => self.user_starting(),
@@ -268,6 +401,14 @@ impl<'sources> Session<'sources> {
     }
 
     fn read_and_compile(&self, id: &ModuleId, origin: &Origin, span: Option<Span>) -> Compiled {
+        let source = self.read(origin, span)?;
+        let starting = self.starting_for(id, origin)?;
+        self.compile(id.clone(), source, &starting)
+    }
+
+    /// A module's source text, which `span`, the import that names the module, is blamed for
+    /// when it cannot be read.
+    fn read(&self, origin: &Origin, span: Option<Span>) -> Outcome<Arc<SourceFile>> {
         let (display, text) = match origin {
             Origin::Bundled(name) => (
                 format!("<library>/{name}.mlisp"),
@@ -281,8 +422,7 @@ impl<'sources> Session<'sources> {
                     .at_optional(span),
             )
         })?;
-        let starting = self.starting_for(id, origin)?;
-        self.compile(id.clone(), SourceFile::new(display, text), &starting)
+        Ok(SourceFile::new(display, text))
     }
 
     fn compile(&self, id: ModuleId, source: Arc<SourceFile>, starting: &Starting) -> Compiled {
@@ -384,6 +524,94 @@ impl ModuleLoader for Session<'_> {
         })?;
         self.module(&id, origin, Some(importer), span)
             .map(|compiled| compiled.exports.clone())
+    }
+
+    fn run_macro(
+        &self,
+        module: &ModuleId,
+        function: meta_lisp_kernel::VariableId,
+        arguments: Vec<meta_lisp_tree::Syntax>,
+        span: Option<Span>,
+    ) -> Outcome<meta_lisp_tree::Syntax> {
+        let context = lock(&self.runtime).clone();
+        let defining = lock(&self.modules).done(module).cloned();
+        let scopes = match defining {
+            Some(Ok(compiled)) => compiled.exports.final_scopes.clone(),
+            _ => meta_lisp_tree::ScopeSet::empty(),
+        };
+        let function = context.globals.get(&function).cloned().ok_or_else(|| {
+            Box::new(
+                Diagnostic::error("internal", "the macro's function has no value")
+                    .at_optional(span.clone()),
+            )
+        })?;
+        let arguments = arguments.into_iter().map(Value::Syntax).collect();
+        match meta_lisp_evaluator::apply_value(function, arguments, &context) {
+            // Names a macro builds from text resolve where the macro is defined
+            Ok(Value::Syntax(tree)) => Ok(with_scopes_where_missing(&tree, &scopes)),
+            Ok(other) => Err(Box::new(
+                Diagnostic::error(
+                    "macro-result",
+                    format!("a macro must build a syntax tree, but this one returned {other}"),
+                )
+                .at_optional(span),
+            )),
+            Err(abort) => Err(Box::new(
+                Diagnostic::error("macro-abort", format!("a macro aborted: {}", abort.message))
+                    .at_optional(span.or(abort.span)),
+            )),
+        }
+    }
+}
+
+/// The tree with every name that carries no scopes given these.
+fn with_scopes_where_missing(
+    tree: &meta_lisp_tree::Syntax,
+    scopes: &meta_lisp_tree::ScopeSet,
+) -> meta_lisp_tree::Syntax {
+    use meta_lisp_tree::SyntaxKind;
+    match &tree.kind {
+        SyntaxKind::Name(_) if tree.scopes.is_empty() => meta_lisp_tree::Syntax {
+            scopes: scopes.clone(),
+            ..tree.clone()
+        },
+        SyntaxKind::Group(items) => meta_lisp_tree::Syntax {
+            kind: SyntaxKind::Group(
+                items
+                    .iter()
+                    .map(|item| with_scopes_where_missing(item, scopes))
+                    .collect(),
+            ),
+            ..tree.clone()
+        },
+        _ => tree.clone(),
+    }
+}
+
+/// Several modules' values, types and bindings as one, with the given notation, as the
+/// starting scope of a surface that sits on another library's values.
+fn combined(
+    id: &str,
+    parts: &[&ModuleExports],
+    notation: Vec<meta_lisp_tree::NotationBinding>,
+) -> ModuleExports {
+    ModuleExports {
+        id: Symbol::from(id),
+        values: parts
+            .iter()
+            .flat_map(|part| part.values.iter().cloned())
+            .collect(),
+        types: parts
+            .iter()
+            .flat_map(|part| part.types.iter().cloned())
+            .collect(),
+        notation,
+        bindings: parts
+            .iter()
+            .fold(meta_lisp_kernel::BindingTable::new(), |bindings, part| {
+                bindings.union(&part.bindings)
+            }),
+        final_scopes: meta_lisp_tree::ScopeSet::empty(),
     }
 }
 
