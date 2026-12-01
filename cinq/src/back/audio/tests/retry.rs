@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which failed devices are tried again, and what a retry keeps:
-//! the devices that the threads of the devices open are replaced with some
-//! that fail
-
 use std::{
     sync::{Arc, atomic::Ordering},
     time::Duration,
@@ -21,9 +17,8 @@ use super::{
 use crate::back::{
     Audio, Channels, CueId, Fault,
     audio::{
-        Wanted,
         devices::fault::RETRY,
-        sound::{mixer::Mixer, opener::Opener},
+        sound::{mixer::Mixer, opener::Opener, preload::Wanted},
     },
 };
 
