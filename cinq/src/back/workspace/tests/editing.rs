@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of adding, deleting, moving, numbering, and loading cues
-
 mod running;
 
 use super::*;
@@ -134,8 +132,10 @@ fn deleting_cues_of_two_lists_together_keeps_each_standby_in_its_list() {
         vec![audio(3), audio(4), audio(5)],
     ])
     .apply(delete(&[2, 3, 4]));
-    let standbys: Vec<Option<CueId>> = workspace.lists().iter().map(|list| list.standby).collect();
-    assert_eq!(standbys, [Some(CueId(1)), Some(CueId(5))]);
+    assert_eq!(
+        [0, 1].map(|list| standby_of(&workspace, list)),
+        [Some(1), Some(5)]
+    );
 }
 
 /// Returns the number of the memo cue that goes to the end after `others`
@@ -185,16 +185,8 @@ fn commands_for_cues_and_lists_that_are_not_there_change_nothing() {
         Command::Hold(gone),
         Command::Resume(gone),
         Command::GoTo(gone),
-        Command::Standby {
-            list: 9,
-            cue: Some(CueId(1)),
-        },
-        Command::Add {
-            list: 9,
-            kind: Kind::Memo,
-            at: Place::End,
-            count: 1,
-        },
+        move_standby_in(9, 1),
+        add(9, Kind::Memo, Place::End),
         Command::Paste {
             list: 9,
             cues: vec![audio(1)],

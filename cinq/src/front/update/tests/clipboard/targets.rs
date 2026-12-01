@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the targets of fade and stop cues that are pasted
-
 use super::*;
 
 /// Returns the state of a show of audio cue 1, fade cue 2 that targets it,
@@ -15,7 +13,6 @@ fn fading() -> App {
     one_list(vec![audio(1), fade, audio(3)], Some(CueId(1)))
 }
 
-/// Returns the identity and target of each cue of the first list
 fn targets(app: &App) -> Vec<(u32, Option<u32>)> {
     crate::back::targets(&app.workspace)
 }
@@ -88,6 +85,5 @@ fn a_fade_cut_or_copied_over_a_motion_remaps_its_target_as_a_count_does() {
     assert_eq!(targets(&pasted(Cut)), [(3, None), (4, None), (5, Some(4))]);
     let copied = [(1, None), (2, Some(1)), (3, None), (4, None), (5, Some(4))];
     assert_eq!(targets(&pasted(Copy)), copied);
-    // Undo takes the paste and leaves the cut
     assert_eq!(targets(&typing(pasted(Cut), "u")), [(3, None)]);
 }
