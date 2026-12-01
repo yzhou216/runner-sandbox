@@ -24,7 +24,7 @@ fn closed_list_draws_in_every_state_it_can_be_in() {
     let mut list = list(&keymap);
     let mut rig = Rig::new(&list);
     let viewport = Rectangle::with_size(Size::new(1000.0, 1000.0));
-    let mut draw = |list: &Dropdown<'_>, rig: &mut Rig, cursor| {
+    let draw = |list: &Dropdown<'_>, rig: &mut Rig, cursor| {
         let Rig {
             tree,
             renderer,
