@@ -20,7 +20,7 @@ use toml::{
 
 use super::{Problem, Sound};
 use crate::front::keymap::{Keymap, vi};
-use bind::{below_a_table, bind, bind_keys};
+use bind::bind_keys;
 use line::{audit, build};
 use settings::{audio_device, osc_listen, ready_ahead};
 

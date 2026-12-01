@@ -44,7 +44,7 @@ use iced::{
     },
     stream,
 };
-use notify::{Event, RecommendedWatcher};
+use notify::{Event, RecommendedWatcher, Watcher as _};
 
 use super::{Config, Problem, load};
 use errors::warner;
