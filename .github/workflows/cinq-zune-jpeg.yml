@@ -40,7 +40,7 @@ jobs:
           for p in debug release; do
             f=; [ $p = release ] && f=--release
             cargo build $f 2>&1 | tail -5 | tee ../out/build-$p.log
-            { RUST_BACKTRACE=0 target/$p/zt in.jpg; echo "exit $?"; } > ../out/run-$p.log 2>&1
+            { RUST_BACKTRACE=0 target/$p/zt in.jpg || echo "exit $?"; } > ../out/run-$p.log 2>&1
             echo "== $p"; cat ../out/run-$p.log
           done
           # simd-on crates also with AVX2 compile feature off
