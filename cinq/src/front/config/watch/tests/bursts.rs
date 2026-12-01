@@ -128,5 +128,8 @@ fn a_rescan_after_lost_events_touches_the_file() {
 
     // Where inotify overflows, the changes between are gone
     let lost = Event::new(EventKind::Other).set_flag(Flag::Rescan);
-    assert!(touches(&[Ok(lost)], &[PathBuf::from("config").join("config.toml")]));
+    assert!(touches(
+        &[Ok(lost)],
+        &[PathBuf::from("config").join("config.toml")]
+    ));
 }
