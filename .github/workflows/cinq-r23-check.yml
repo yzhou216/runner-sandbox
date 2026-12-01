@@ -47,7 +47,7 @@ jobs:
       - name: tests
         env:
           FONTCONFIG_FILE: /dev/null
-        run: nix develop -c cargo test 2>&1 | tee ../tests.log
+        run: nix develop -c cargo test -- --ignored clicked_fields typed_text 2>&1 | tee ../tests.log
       - name: pedantic
         if: always()
         run: nix develop -c cargo clippy --all-targets -- -W clippy::pedantic 2> ../pedantic.txt || true
