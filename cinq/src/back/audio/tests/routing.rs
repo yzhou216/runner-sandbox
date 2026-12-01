@@ -2,24 +2,23 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the sounds that play while the outputs change, on mixers without
-//! devices
-
 use tempfile::TempDir;
 
 use super::{
     fakes::{Fake, MAIN, SUB, named, sounds},
     voice::{audio, fired_promising},
-    waiting,
 };
-use crate::back::{
-    Audio, Channels, Command, CueId, Device, Edit, OutputEdit, OutputId, READY_AHEAD, Sends,
-    Workspace,
-    audio::sound::{
-        mixer::{Mix, Mixer},
-        opener::Opener,
+use crate::{
+    back::{
+        Audio, Channels, Command, CueId, Device, Edit, OutputEdit, OutputId, READY_AHEAD, Sends,
+        Workspace,
+        audio::sound::{
+            mixer::{Mix, Mixer},
+            opener::Opener,
+        },
+        workspace::tests::GO,
     },
-    workspace::tests::GO,
+    waiting,
 };
 
 /// Returns audio with the devices a and b open, the mixes of their mixers,
@@ -64,11 +63,10 @@ fn readied(audio: &mut Audio, workspace: Workspace) -> Workspace {
         list: 0,
         cue: Some(CueId(1)),
     });
-    waiting(|| {
+    waiting::until("the sound being made ready", || {
         workspace = audio.sync(std::mem::take(&mut workspace), READY_AHEAD);
         audio.preloader.ready(CueId(1)).then_some(())
-    })
-    .expect("the sound is made ready");
+    });
     workspace
 }
 
