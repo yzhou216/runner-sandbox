@@ -6,6 +6,7 @@
 
 mod effect;
 
+#[cfg(test)]
 pub use effect::Effect;
 
 use crate::back::{
