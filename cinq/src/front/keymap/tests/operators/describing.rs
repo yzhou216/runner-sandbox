@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the descriptions of the motions and rows after an operator
-
 use super::*;
 
 #[test]

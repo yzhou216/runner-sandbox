@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the levels typed into fields, which apply once the operator
-//! leaves the field, so that a cue that plays does not follow each key
-
 use super::{after, show, typed_setting, with_sound};
 use crate::{
     back::{Command, CueId, Edit, InstrumentId, Kind, OutputId, PatchEdit, Place},
@@ -41,10 +38,10 @@ fn level_typed_into_a_playing_cue_applies_once_the_field_is_left() {
         .into_iter()
         .fold(playing(), |app, text| typed_setting(app, level, text));
     assert_eq!(run_level(&app), Some(-30.0), "no prefix moves the run");
-    assert_eq!(app.typed, Some((level, "-25".to_owned())));
+    assert_eq!(app.typing.typed().cloned(), Some((level, "-25".to_owned())));
     let entered = after(app, [Message::Focus(Focus::Cues)]);
     assert_eq!(run_level(&entered), Some(-25.0), "Enter leaves the field");
-    assert_eq!(entered.typed, None);
+    assert_eq!(entered.typing.typed(), None);
 }
 
 #[test]
@@ -87,7 +84,7 @@ fn slider_moves_a_cue_at_once_and_text_left_in_the_field_applies_first() {
         [Message::Edit(CUE, Edit::Level(-10.0))],
     );
     assert_eq!(run_level(&app), Some(-10.0));
-    assert_eq!(app.typed, None);
+    assert_eq!(app.typing.typed(), None);
 }
 
 #[test]
