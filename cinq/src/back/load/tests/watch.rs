@@ -2,48 +2,69 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the watch over the files that cues have read, which wakes the
-//! interface only for a file that is not as its cue saw it
+use std::{
+    collections::BTreeSet,
+    fs,
+    path::PathBuf,
+    sync::{Mutex, mpsc},
+    time::{Duration, Instant},
+};
 
-use std::{fs, thread, time::Duration};
-
-use iced::futures::{FutureExt, StreamExt};
+use futures::{FutureExt, StreamExt};
 
 use super::recheck::{directory, looked_at, read};
-use crate::back::{
-    Workspace,
-    audio::tests::silence,
-    load::{Watch, watch},
+use crate::{
+    back::{
+        Workspace,
+        audio::tests::silence,
+        load::{
+            Watch, watch,
+            watch::{following, looked},
+        },
+    },
+    waiting,
 };
+
+/// Time between the looks of a watch at its files
+const EVERY: Duration = Duration::from_millis(10);
 
 fn watched(workspace: &Workspace) -> Vec<Watch> {
     Watch::all(workspace, workspace.to_recheck())
 }
 
-/// Returns whether the watch of the files that have been read wakes within
-/// five seconds, which takes a few intervals unless the machine is busy
-fn wakes(workspace: &Workspace) -> bool {
-    let every = Duration::from_millis(10);
-    let mut woken = watch(watched(workspace), every).boxed();
-    (0..500).any(|_| {
-        thread::sleep(every);
-        woken.next().now_or_never().flatten().is_some()
-    })
+/// Returns how long the watch of the files that have been read takes to
+/// wake, which is a few intervals unless the machine is busy, and fails the
+/// test if it does not wake
+fn waking(workspace: &Workspace) -> Duration {
+    let mut woken = watch(watched(workspace), EVERY).boxed();
+    waiting::latency("the watch waking", || woken.next().now_or_never().flatten())
 }
 
-/// Returns whether the watch of the files that have been read stays silent
-/// for twenty intervals
-fn stays_quiet(workspace: &Workspace) -> bool {
-    let every = Duration::from_millis(10);
-    let mut woken = watch(watched(workspace), every).boxed();
-    thread::sleep(every * 20);
-    woken.next().now_or_never().flatten().is_none()
+/// Returns the time to watch for a wake that must not come, which is ten
+/// times as long as `control`, a watch that did wake, took, and at least
+/// twenty intervals.  A watch that is merely slow stays silent for any fixed
+/// time, so that the time follows what the control showed.
+fn quiet_window(control: Duration) -> Duration {
+    (control * 10).max(EVERY * 20)
+}
+
+fn stays_quiet(workspace: &Workspace, window: Duration) -> bool {
+    let mut woken = watch(watched(workspace), EVERY).boxed();
+    waiting::quiet_for(window, || woken.next().now_or_never().flatten().is_some())
 }
 
 #[test]
 fn files_that_stay_as_they_were_never_wake_the_watch() {
+    // Control that does wake, on a file of its own, sets how long to watch
+    let control = directory();
+    let changing = read(&control, &["good.wav"]);
+    fs::write(control.path().join("good.wav"), silence(2.0)).expect("the file can be written");
+    let window = quiet_window(waking(&changing));
     let directory = directory();
-    assert!(stays_quiet(&read(&directory, &["good.wav", "fake.wav"])));
+    assert!(stays_quiet(
+        &read(&directory, &["good.wav", "fake.wav"]),
+        window
+    ));
 }
 
 #[test]
@@ -51,7 +72,7 @@ fn file_that_changes_wakes_the_watch() {
     let directory = directory();
     let workspace = read(&directory, &["good.wav"]);
     fs::write(directory.path().join("good.wav"), silence(2.0)).expect("the file can be written");
-    assert!(wakes(&workspace));
+    waking(&workspace);
 }
 
 #[test]
@@ -61,11 +82,11 @@ fn file_that_goes_wakes_the_watch_once_and_wakes_it_again_when_it_comes_back() {
     let path = directory.path().join("good.wav");
     let kept = fs::read(&path).expect("the file can be read");
     fs::remove_file(&path).expect("the file can be removed");
-    assert!(wakes(&workspace));
+    let window = quiet_window(waking(&workspace));
     let gone = looked_at(workspace);
-    assert!(stays_quiet(&gone));
+    assert!(stays_quiet(&gone, window));
     fs::write(&path, kept).expect("the file can be written");
-    assert!(wakes(&gone));
+    waking(&gone);
 }
 
 #[test]
@@ -75,4 +96,60 @@ fn reading_a_file_anew_gives_the_next_watch_another_identity() {
     let before = watched(&workspace);
     fs::remove_file(directory.path().join("good.wav")).expect("the file can be removed");
     assert_ne!(watched(&looked_at(workspace)), before);
+}
+
+#[test]
+fn look_that_panics_costs_one_interval_and_not_the_watch() {
+    let directory = directory();
+    let workspace = read(&directory, &["good.wav"]);
+    let every = Duration::from_millis(10);
+    let looks = std::cell::Cell::new(0);
+    let mut woken = following(watched(&workspace), every, move |_| {
+        looks.set(looks.get() + 1);
+        assert!(looks.get() > 1, "the look failed");
+        true
+    })
+    .boxed();
+    waiting::until("the watch waking after a look that panicked", || {
+        woken.next().now_or_never().flatten()
+    });
+}
+
+#[cfg(unix)]
+#[test]
+fn pipe_among_the_files_does_not_hold_back_the_others() {
+    use std::process::Command;
+
+    let directory = directory();
+    // Absent when read, so that the cue holds no stamp and the watch opens
+    // the file to see whether it has come back
+    let workspace = read(&directory, &["hung.wav", "good.wav"]);
+    let made = Command::new("mkfifo")
+        .arg(directory.path().join("hung.wav"))
+        .status();
+    assert!(
+        made.as_ref().is_ok_and(std::process::ExitStatus::success),
+        "{made:?}"
+    );
+    fs::write(directory.path().join("good.wav"), silence(2.0)).expect("the file can be written");
+    waking(&workspace);
+}
+
+#[test]
+fn file_that_never_answers_is_skipped_while_the_others_are_looked_at() {
+    static BUSY: Mutex<BTreeSet<PathBuf>> = Mutex::new(BTreeSet::new());
+    let directory = directory();
+    let files = watched(&read(&directory, &["good.wav", "fake.wav"]));
+    let (_held, blocked) = mpsc::channel::<()>();
+    let started = Instant::now();
+    // Waits until the test ends, as a stat on a dead mount does
+    let first = looked(&BUSY, &files[0], Duration::from_millis(20), move |_| {
+        let _ = blocked.recv();
+        true
+    });
+    let again = looked(&BUSY, &files[0], Duration::from_secs(5), |_| true);
+    let other = looked(&BUSY, &files[1], waiting::LIMIT, |_| true);
+    assert!(!first && !again && other);
+    // One short wait in all, and none for the file that still holds its helper
+    assert!(started.elapsed() < Duration::from_secs(5));
 }
