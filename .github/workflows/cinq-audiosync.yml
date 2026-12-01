@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Measures the offset between two audio devices of one cue in cinq, before
+# (master f514b673e) and after (08db1ad98) the start of devices together, on
+# recordings of null sinks of a PulseAudio server (audiosync/record.sh)
+name: cinq audiosync
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  sync:
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [old, new]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@main
+      # Commit before wimpysworld/nothing-but-nix#56, whose TMPDIR under /nix
+      # makes the installer of Nix 2.35.4 fail with permission denied
+      - uses: wimpysworld/nothing-but-nix@baf7355748bb5651f08b839669d6bb39051b2874
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            extra-substituters = https://yzhou216.cachix.org
+            extra-trusted-public-keys = yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+      - name: Build cinq and the tools of the session
+        run: |
+          if [ "${{ matrix.tree }}" = old ]; then
+            nix build --out-link result-cinq github:yzhou216/cinq/f514b673efd86041f6fa93e96f20c01b4c3ccd70#cinq
+          else
+            nix build --out-link result-cinq ./cinq-new#cinq
+          fi
+          nix build --out-link tools nixpkgs#sway-unwrapped nixpkgs#wtype nixpkgs#grim \
+            nixpkgs#pulseaudio nixpkgs#ffmpeg-headless nixpkgs#gawk
+          nix build --out-link alsa-plugins nixpkgs#alsa-plugins
+          ls -d tools* result-cinq alsa-plugins
+      - name: Record the sound of both devices
+        run: |
+          mkdir -p out logs
+          PATH=$(for tool in tools*; do printf '%s/bin:' "$(readlink -f "$tool")"; done)$PATH
+          export ALSA_PLUGIN_DIR
+          ALSA_PLUGIN_DIR=$(readlink -f alsa-plugins)/lib/alsa-lib
+          timeout -k 10 900 bash -x audiosync/record.sh result-cinq/bin/cinq out 2>&1 | tee logs/record.log
+      - name: Find the onsets
+        run: |
+          PATH=$(for tool in tools*; do printf '%s/bin:' "$(readlink -f "$tool")"; done)$PATH
+          bash audiosync/analyze.sh out | tee out/report.txt
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: sync-${{ matrix.tree }}
+          path: |
+            out
+            logs
+          if-no-files-found: ignore
