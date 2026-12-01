@@ -86,3 +86,12 @@ shell of the configuration's primary user.
 | --- | --- |
 | 46657705165 | Series: commit 1 changes only the treefmt check, commit 2 adds galapagos and leaves iris and lexi the same; `nix flake check` passed |
 | 46657705296 | `darwinConfigurations.galapagos.system` built on macos-latest as /nix/store/n8gqadpwli0hnl7xs1gznkrmhkr8ilg8-darwin-system-26.11.594c680, the same store path that darwin_setup.sh then installed on the MacBook Air itself |
+
+## scrollreversed
+
+One commit on 3ba2baa that runs scrollreversed from its nix-darwin
+module in place of the Scroll Reverser cask.
+
+| Run | Outcome |
+| --- | --- |
+| 46771511703 | Linux targets the same, `nix flake check` passed, and nix flake lock added scrollreversed, its flake-parts, and rust-overlay; the Macs change in the Brewfile and the new agent, and `darwinConfigurations.galapagos.system` built on macos-latest as /nix/store/dbxlk3375203z099qvg83flaq2mm0cvz-darwin-system-26.11.594c680, the same store path that darwin-rebuild then switched the MacBook Air to |
