@@ -4,9 +4,14 @@
 
 //! The calls that the interface makes on the sound output
 
-use std::time::Duration;
+use std::{
+    collections::HashMap,
+    time::{Duration, Instant},
+};
 
-use super::{Audio, Fault, Mixer, OutputId, Patch, RETRY, TICK, Workspace};
+use super::{
+    Audio, Fault, Mixer, Opener, OutputId, Patch, Preloader, Probes, RETRY, TICK, Workspace,
+};
 
 impl Audio {
     /// Plays the outputs on the default device on the device whose ID is
