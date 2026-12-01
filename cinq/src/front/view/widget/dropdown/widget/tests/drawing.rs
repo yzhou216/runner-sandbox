@@ -14,6 +14,11 @@ const BOX: Rectangle = Rectangle {
     height: 30.0,
 };
 
+const WIDE: Rectangle = Rectangle {
+    width: 400.0,
+    ..BOX
+};
+
 fn empty<'a>(keymap: &'a Keymap) -> Dropdown<'a> {
     dropdown(OPTIONS, None, Message::Step, keymap)
 }
@@ -68,7 +73,7 @@ fn list_without_a_choice_shows_its_placeholder_in_the_color_it_is_given() {
     let keymap = Keymap::default();
     let plain = empty(&keymap).placeholder("Pick one");
     let look = plain.look(&Theme::Light, Status::Active);
-    let (name, _, color) = plain.name(&look, BOX);
+    let (name, _, color) = plain.name(&look, WIDE);
     assert_eq!(name.content, "Pick one");
     assert_eq!(color, look.placeholder_color);
     let red = Color::from_rgb(1.0, 0.0, 0.0);
