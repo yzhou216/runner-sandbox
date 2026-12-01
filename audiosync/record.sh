@@ -9,7 +9,7 @@
 # on both sinks first.  Mode "channels" plays the devices into mono remap sinks, which feed the left and
 # right channel of one null sink, "mix", which one recorder takes, so that
 # the offset between the devices is exact to the sample.  In each mode GO is
-# an OSC /go, sent 12 times 3 s apart, and then a 13th GO starts a cue that
+# an OSC /go, sent 20 times 3 s apart, and then a 21st GO starts a cue that
 # plays on House alone, after which the send to Booth is typed into the Levels
 # tab, which makes Booth join while the cue plays.
 #
@@ -137,16 +137,23 @@ export SWAYSOCK
 until swaymsg -t get_version > /dev/null 2>&1; do sleep 0.5; done
 sleep 1
 
-# Plays the calibration click on DEVICE, by PulseAudio in mode sinks and by ALSA in mode channels
-play() { if [ "$1" = sinks ]; then paplay -d "$2" "$show/cal.wav"; else aplay -q -D "$2" "$show/cal.wav"; fi; }
+# Plays the calibration click on DEVICE, each straight to a sink in mode sinks and to a channel of mix in mode channels
+play() {
+  case "$1:$2" in
+    sinks:*) paplay -d "$2" "$show/cal.wav" ;;
+    channels:house) paplay -d mix --channel-map=front-left "$show/cal-mono.wav" ;;
+    channels:booth) paplay -d mix --channel-map=front-right "$show/cal-mono.wav" ;;
+  esac
+}
 
 # Runs the check in MODE ("sinks" or "channels"), keeping its recordings as MODE-*.wav in OUT
 run_mode() {
   local mode=$1 sinks cal
   "asoundrc_$mode"
+  rm -rf "$XDG_STATE_HOME/cinq"
   if [ "$mode" = sinks ]; then sinks="house booth" cal="house booth"; else sinks=mix cal="house booth"; fi
   # What ALSA and cinq make of the two devices, kept as evidence
-  for dev in house booth; do aplay -D "$dev" "$show/cal.wav" >> "$out/aplay-$mode.log" 2>&1 || echo "aplay $dev failed" >> "$out/aplay-$mode.log"; done
+  for dev in house booth; do timeout 40 aplay -D "$dev" "$show/cal.wav" >> "$out/aplay-$mode.log" 2>&1 || echo "aplay $dev failed" >> "$out/aplay-$mode.log"; done
   "$cinq" --audio-devices > "$out/devices-$mode.tsv" 2>&1 || true
   recorders=()
   for sink in $sinks; do
@@ -169,16 +176,16 @@ run_mode() {
   swaymsg -q '[title="^sync.cinq.toml - cinq$"] focus' || true
   sleep 1
   shot "$mode-start"
-  # GO 1 to 12, each on both devices
-  for _ in $(seq 12); do
+  # GO 1 to 20, each on both devices
+  for _ in $(seq 20); do
     osc /go
     sleep 3
   done
-  # GO 13 starts the train on House alone, and the send to Booth joins 4 s later
+  # GO 21 starts the train on House alone, and the send to Booth joins 4 s later
   osc /go
   sleep 4
   key gg
-  key jjjjjjjjjjjj
+  key jjjjjjjjjjjjjjjjjjjj
   key gtgt
   shot "$mode-before-join"
   for _ in 1 2 3; do key -k Tab; done

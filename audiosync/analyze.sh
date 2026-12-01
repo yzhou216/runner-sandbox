@@ -38,7 +38,7 @@ report() {
         printf "  recorder offset (median) %.2f ms, spread around it at most %.2f ms\n", cal, mx
       }
       n = 0
-      for (i = 1; i <= 12; i++) {
+      for (i = 1; i <= 20; i++) {
         hi = ncal + i
         if (hi in h && hi in b) { g[++n] = (b[hi] - h[hi]) * 1000 - cal; printf "  GO %2d: Booth minus House %+.2f ms\n", i, g[n] }
       }
@@ -47,12 +47,12 @@ report() {
         for (i = 1; i <= n; i++) s[i] = g[i]
         printf "  GOs: n=%d, median %+.2f ms, largest absolute %.2f ms\n", n, median(s, n), m
       }
-      # Clicks of the train: House ones are the onsets from the 13th GO on that follow each other
+      # Clicks of the train: House ones are the onsets from the 21st GO on that follow each other
       # one second apart; every Booth onset within half a second of one, in House time, is a join click
       nt = 0
-      for (j = ncal + 13; j <= nh; j++) if (j == ncal + 13 || (h[j] - h[j - 1] > 0.95 && h[j] - h[j - 1] < 1.05)) tr[++nt] = h[j]; else break
+      for (j = ncal + 21; j <= nh; j++) if (j == ncal + 21 || (h[j] - h[j - 1] > 0.95 && h[j] - h[j - 1] < 1.05)) tr[++nt] = h[j]; else break
       k = 0
-      for (i = ncal + 13; i <= nb; i++) {
+      for (i = ncal + 21; i <= nb; i++) {
         bt = b[i] - cal / 1000
         best = ""
         for (j = 1; j <= nt; j++) { e = bt - tr[j]; if (best == "" || (e < 0 ? -e : e) < (best < 0 ? -best : best)) best = e }
