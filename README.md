@@ -4,44 +4,36 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# libreoffice: -Wtype-limits of OSQLParser::TokenIDToStr with Bison 3.8, before and after an int cast
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Bison 3.6 and later define `YYTRANSLATE(YYX)` as
+`(0 <= (YYX) && (YYX) <= YYMAXUTOK ? ... : YYSYMBOL_YYUNDEF)`.
+`OSQLParser::TokenIDToStr` in `connectivity/source/parse/sqlbison.y` passes
+a `sal_uInt32`, so GCC warns with `-Wtype-limits` in every build.  The patch
+in `libreoffice/patches` passes `static_cast<int>(nTokenID)` instead and drops
+the Coverity suppression of cid#1497933.  It applies to LibreOffice master
+(0c04bb4) and to 26.8.3.1, whose `sqlbison.y` is the same.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+`libreoffice/check.nix` overrides `libreoffice-unwrapped` of nixpkgs
+`nixpkgs-unstable` 7687e73ff439 (LibreOffice 26.8.3.1) to build only
+`Library_dbtools` and `CppunitTest_connectivity_commontools`, with
+`libreoffice/TokenIDToStrDump.cxx` added to that test.  The dump test writes
+`TokenIDToStr` of every token number below 4096 and of the edges of the
+signed and unsigned 32-bit ranges.  `libreoffice/compare.sh` checks the
+warnings and compares the dumps of the two builds.
 
-## Setup
+## Results
 
-Fork this repository, then clone it into the agent's skills directory:
+Run 46659530856, `ubuntu-latest` with `nothing-but-nix`, Bison 3.8.2, GCC 16.2.0:
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+| Job | Time | sqlbison.cxx warnings | Tests |
+| --- | --- | --- | --- |
+| build (base) | 44 min | `sqlbison.cxx:1144:6: warning: comparison of unsigned expression in '>= 0' is always true [-Wtype-limits]` | OK (42) |
+| build (patched) | 33 min | none | OK (42) |
+| compare | 7 s | base warns, patched does not | dumps identical, 4102 lines |
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+Values above `YYMAXUTOK`, `0x7fffffff`, `0x80000000`, and `0xffffffff`
+included, map to `"invalid token"` in both builds.  The warnings left in
+the dbtools build come from Bison itself (`%pure-parser` deprecated in
+`unoidl/source/sourceprovider-parser.y`, the conflicts of `sqlbison.y`) and
+from `yynerrs` set but not used in the generated unoidl parser.
