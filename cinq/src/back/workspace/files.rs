@@ -30,7 +30,7 @@ impl Workspace {
     /// becomes the path from the new one, as the saved file writes it.  Such
     /// names would mean other files in the old history, so that undo and redo
     /// are forgotten where a name changed.
-    pub fn moved_to(self, directory: &Path) -> Self {
+    pub fn relocated(self, directory: &Path) -> Self {
         let draft = self.draft();
         let renamed = |cue: &Cue| {
             Some(draft.written_file(cue, Some(directory))).filter(|name| {

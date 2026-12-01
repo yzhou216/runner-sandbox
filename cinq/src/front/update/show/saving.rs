@@ -95,7 +95,7 @@ impl App {
             _ if saved.serial < self.show.written || saved.show != self.show.id => self,
             Ok(()) => {
                 let workspace = match saved.file.parent() {
-                    Some(directory) => self.workspace.moved_to(directory),
+                    Some(directory) => self.workspace.relocated(directory),
                     None => self.workspace,
                 };
                 let show = Show {
