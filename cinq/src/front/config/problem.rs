@@ -80,7 +80,7 @@ impl Config {
 }
 
 /// Returns the byte of `text` that the line of `span` starts at
-fn line_start(text: &str, span: &Range<usize>) -> usize {
+pub(super) fn line_start(text: &str, span: &Range<usize>) -> usize {
     text.as_bytes()
         .get(..span.start)
         .and_then(|before| before.iter().rposition(|&byte| byte == b'\n'))
@@ -88,6 +88,6 @@ fn line_start(text: &str, span: &Range<usize>) -> usize {
 }
 
 /// Returns the line of `text` that `span` starts on, counted from one
-pub(super) fn line(text: &str, span: &Range<usize>) -> usize {
+fn line(text: &str, span: &Range<usize>) -> usize {
     text[..span.start].matches('\n').count() + 1
 }
