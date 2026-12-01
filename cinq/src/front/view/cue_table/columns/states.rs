@@ -10,7 +10,9 @@ mod look;
 
 use iced::{Theme, widget::text};
 
-pub(in crate::front::view::cue_table) use hidden::{counted, hidden_problem, shown_lines};
+#[cfg(test)]
+pub(in crate::front::view::cue_table) use hidden::hidden_problem;
+pub(in crate::front::view::cue_table) use hidden::{counted, shown_lines};
 pub(in crate::front::view::cue_table) use look::Look;
 
 use crate::{
