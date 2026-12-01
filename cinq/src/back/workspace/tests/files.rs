@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of where the files of cues are
-
 use std::{fs, path::PathBuf};
 
 use tempfile::TempDir;
