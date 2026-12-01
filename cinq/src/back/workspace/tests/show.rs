@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of show files, which hold the settings that each kind of cue uses
-//! and where its sound file is, of the loop sections that it leaves out, and
-//! of bringing back cue lists kept from before as one change
-
 use super::*;
 use std::path::{Path, PathBuf};
 

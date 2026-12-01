@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of searching the cues, and the helpers that the search tests share
-
 use iced::keyboard::{Key, key::Named};
 
 use super::{one_list, press};

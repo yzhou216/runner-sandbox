@@ -7,7 +7,6 @@
 
 use super::*;
 
-/// Returns a group, two levels of cues in it, and a cue below it
 fn nested() -> Workspace {
     workspace(vec![
         group(1),
