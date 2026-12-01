@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of scrolling a row at a time, selecting the rows in view, and
-//! putting the selected row in view
-
 mod in_view;
 mod placing;
 mod rounding;
