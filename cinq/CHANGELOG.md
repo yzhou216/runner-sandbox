@@ -111,11 +111,9 @@ Major changes and improvements in each release of cinq, newest first.
   several devices is made ready on each of them, so that GO still starts them
   together, and a device that comes back during a run joins in step with the
   others.
-
 - A turn of the wheel in the main window drops the keys typed halfway, as a
   click does and as cinq(5) says.  Before, `2 d`, a turn of the wheel, and
   another `d` cut the selected cue, which could lie out of sight.
-
 - Keys that only scroll the list, such as `z z`, `z t`, and `z b`, keep the
   hint to paste what a copy or cut took.  Before, they dropped it.
 
