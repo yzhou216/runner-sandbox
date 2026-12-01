@@ -16,7 +16,7 @@ impl App {
     /// change that it takes back or makes again, and counts those changes
     /// for the notice.  A turn that finds none leaves the count of the turn
     /// before, as it leaves that turn's notice.
-    pub(super) fn counting(self, turn: impl FnOnce(Self) -> Self) -> Self {
+    pub(in crate::front::update) fn counting(self, turn: impl FnOnce(Self) -> Self) -> Self {
         let earlier = self.notices.turns;
         let app = turn(Self {
             notices: self.notices.with_turns(0),
@@ -36,7 +36,7 @@ impl App {
     /// Undoes up to `count` changes, and stops quietly at the oldest.  An
     /// addition or a paste below a cue gives the selection back to that cue,
     /// as the cursor of Vim goes back to where the change was made.
-    pub(super) fn undone(self, count: usize) -> Self {
+    pub(in crate::front::update) fn undone(self, count: usize) -> Self {
         let lands = |change: &Change| {
             change
                 .anchor()
@@ -53,7 +53,7 @@ impl App {
     }
 
     /// Redoes up to `count` changes, and stops quietly at the newest
-    pub(super) fn redone(self, count: usize) -> Self {
+    pub(in crate::front::update) fn redone(self, count: usize) -> Self {
         let lands = |change: &Change| change.cue().or_else(|| change.standing(true));
         self.turned(
             count,
