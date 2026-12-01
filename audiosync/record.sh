@@ -137,12 +137,11 @@ export SWAYSOCK
 until swaymsg -t get_version > /dev/null 2>&1; do sleep 0.5; done
 sleep 1
 
-# Plays the calibration click on DEVICE, each straight to a sink in mode sinks and to a channel of mix in mode channels
+# Plays the calibration click on DEVICE, by PulseAudio to a sink in mode sinks and by ALSA to the device in mode channels, cut off after 3 s since aplay on a pulse device drains for 30 s
 play() {
   case "$1:$2" in
     sinks:*) paplay -d "$2" "$show/cal.wav" ;;
-    channels:house) paplay -d mix --channel-map=front-left "$show/cal-mono.wav" ;;
-    channels:booth) paplay -d mix --channel-map=front-right "$show/cal-mono.wav" ;;
+    channels:*) timeout 3 aplay -q -D "$2" "$show/cal.wav" || true ;;
   esac
 }
 

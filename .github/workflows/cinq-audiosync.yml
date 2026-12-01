@@ -23,6 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         tree: [old, new]
+        run: [1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -61,7 +62,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@main
         with:
-          name: sync-${{ matrix.tree }}
+          name: sync-${{ matrix.tree }}-${{ matrix.run }}
           path: |
             out
             logs
