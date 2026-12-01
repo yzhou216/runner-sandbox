@@ -71,4 +71,4 @@ onsets "$out/channels-mix.wav" 0 > "$dir/ch"
 onsets "$out/channels-mix.wav" 1 > "$dir/cb"
 cp "$dir"/s? "$dir"/c? "$out/" 2> /dev/null || true
 report "two sinks, two recorders" "$dir/sh" "$dir/sb" 8
-report "one sink, House left and Booth right" "$dir/ch" "$dir/cb" 0
+report "one sink, House left and Booth right, through remap sinks" "$dir/ch" "$dir/cb" 0

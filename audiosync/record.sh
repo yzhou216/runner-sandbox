@@ -6,7 +6,7 @@
 # Plays cinq through the sync check twice in a headless sway session, in a
 # PulseAudio server of its own.  Mode "sinks" gives House and Booth a null sink
 # each, which two recorders take at once, and puts eight calibration clicks
-# on both sinks first.  Mode "channels" plays both devices into the left and
+# on both sinks first.  Mode "channels" plays the devices into mono remap sinks, which feed the left and
 # right channel of one null sink, "mix", which one recorder takes, so that
 # the offset between the devices is exact to the sample.  In each mode GO is
 # an OSC /go, sent 12 times 3 s apart, and then a 13th GO starts a cue that
@@ -56,6 +56,8 @@ done
 for sink in house booth mix; do
   pactl load-module module-null-sink sink_name=$sink rate=48000 channels=2 > /dev/null
 done
+pactl load-module module-remap-sink sink_name=rhouse master=mix channels=1 channel_map=mono master_channel_map=front-left remix=no > /dev/null
+pactl load-module module-remap-sink sink_name=rbooth master=mix channels=1 channel_map=mono master_channel_map=front-right remix=no > /dev/null
 printf 'osc_listen = "127.0.0.1:53000"\n\n[keys]\ngo = ["Space", "F9"]\npanic = ["Escape", "F10"]\n' > "$XDG_CONFIG_HOME/cinq/config.toml"
 bash "$here/make-show.sh" "$show"
 cp -r "$show" "$out/show"
@@ -76,39 +78,20 @@ pcm.booth {
 }
 RC
 }
-# House is the left channel of the sink mix and Booth the right, each a stream of its own
+# House is a mono remap sink onto the left channel of the sink mix and Booth one onto the right,
+# each a stream and a sink of its own
 asoundrc_channels() {
   cat > "$HOME/.asoundrc" << RC
 pcm.!default { type pulse }
 ctl.!default { type pulse }
-pcm.mixpulse {
-  type pulse
-  device mix
-}
-pcm.houseroute {
-  type route
-  slave { pcm "mixpulse"; channels 2; format S32_LE }
-  ttable.0.0 1
-  ttable.0.1 0
-  ttable.1.0 0
-  ttable.1.1 0
-}
-pcm.boothroute {
-  type route
-  slave { pcm "mixpulse"; channels 2; format S32_LE }
-  ttable.0.0 0
-  ttable.0.1 0
-  ttable.1.0 0
-  ttable.1.1 1
-}
 pcm.house {
-  type plug
-  slave.pcm "houseroute"
+  type pulse
+  device rhouse
   hint { show on description "House" }
 }
 pcm.booth {
-  type plug
-  slave.pcm "boothroute"
+  type pulse
+  device rbooth
   hint { show on description "Booth" }
 }
 RC
