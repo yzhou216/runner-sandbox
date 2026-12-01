@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the levels typed into fields, which apply once the operator
-//! leaves the field, so that a cue that plays does not follow each key
-
 use super::{after, show, typed_setting, with_sound};
 use crate::{
     back::{Command, CueId, Edit, InstrumentId, Kind, OutputId, PatchEdit, Place},

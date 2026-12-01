@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of stepping through the outputs, and of the landings and jumps there
-
 use super::{
     super::{after, typing},
     at, cue_list_kept, outputs,
@@ -64,6 +62,5 @@ fn page_keys_found_by_the_spot_of_the_outputs_land_there() {
         }],
     );
     assert_eq!(at(&reached), 9);
-    // Reaching is a jump
     assert_eq!(at(&after(reached, [Message::Back(1)])), 6);
 }
