@@ -18,8 +18,9 @@ impl App {
     /// elsewhere stays where the operator put it.  The stage comes up for a
     /// GO that fires a picture or video cue, itself or through a start cue.
     pub(in crate::front::update) fn gone(self) -> Self {
-        let following = self.navigation.selected().is_some()
-            && self.navigation.selected() == standing(self.current());
+        let before = self.navigation.selected();
+        let on_standby = before.is_some() && before == self.current().standby;
+        let on_stand_in = before.is_some() && before == standing(self.current());
         let fired = self.workspace.next_go(self.current()).collect();
         let staged = self
             .workspace
@@ -30,8 +31,14 @@ impl App {
             list: self.navigation.list(),
         };
         let app = self.send(go);
-        let selected = standing(app.current())
-            .filter(|_| following)
+        // Standby itself moves the selection to the cue it lands on, which
+        // opens the groups that hide it, and a group that stood for standby
+        // gives way to the row that stands for the next
+        let selected = app
+            .current()
+            .standby
+            .filter(|_| on_standby)
+            .or_else(|| standing(app.current()).filter(|_| on_stand_in))
             .or(app.navigation.selected());
         Self {
             typing: app.typing.with_help(false),

@@ -34,7 +34,7 @@ impl App {
             return self;
         };
         let rows = span.end() - span.start() + 1;
-        let before = self.navigation.selected();
+        let before = self.navigation.output();
         let outputs = self.workspace.outputs().len();
         let app = self.at_row(span.start() + 1);
         let app = match (app.navigation.outputs_shown(), operator) {
@@ -53,7 +53,7 @@ impl App {
             && app.workspace.outputs().len() == outputs;
         if refused {
             Self {
-                navigation: app.navigation.with_selected(before),
+                navigation: app.navigation.with_output(before),
                 ..app
             }
         } else {
