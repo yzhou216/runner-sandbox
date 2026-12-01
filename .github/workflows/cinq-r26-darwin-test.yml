@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Debug tests of cinq on Darwin aarch64 for the r26 tip and for master
+name: cinq r26 darwin test
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [tip, master]
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: tests
+        working-directory: ${{ matrix.tree }}
+        run: nix develop -c cargo test --no-fail-fast 2>&1 | tee ../tests-${{ matrix.tree }}.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-${{ matrix.tree }}
+          path: tests-${{ matrix.tree }}.log
