@@ -3,7 +3,8 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 #
-# Checks every commit of the branch series in REPO on top of origin/master:
+# Checks every commit of the branch series in REPO after BASE, the commits
+# of master that the fold rewrote:
 # nix flake check, which builds rv64_emu with the -O2 of the hardening of
 # Nixpkgs and runs the golden tests, agree.sh, the REUSE lint and treefmt,
 # the warnings of that build, and make check in the development shell of
@@ -17,7 +18,7 @@ work=$(mktemp -d)
 ulimit -c 0
 
 : >"$log"
-for c in $(git -C "$REPO" rev-list --reverse origin/master..series); do
+for c in $(git -C "$REPO" rev-list --reverse "$BASE"..series); do
 	flake="git+file://$REPO?rev=$c"
 	if nix flake check -L "$flake" >"$work/flake.log" 2>&1; then
 		cases=$(grep -o 'All [0-9]* cases passed' "$work/flake.log" | head -1)
@@ -33,6 +34,8 @@ for c in $(git -C "$REPO" rev-list --reverse origin/master..series); do
 	if ! nix develop "$flake" --command make -C "$work/tree" \
 		>"$work/build.log" 2>&1; then
 		make_result="MAKE FAILED"
+	elif ! grep -q "^check:" "$work/tree/Makefile"; then
+		make_result="make built it, no check target yet"
 	elif nix develop "$flake" --command make -C "$work/tree" check \
 		RUN=qemu-riscv64 >"$work/check.log" 2>&1; then
 		make_result="make check: $(grep -o 'All [0-9]* cases passed' "$work/check.log")"

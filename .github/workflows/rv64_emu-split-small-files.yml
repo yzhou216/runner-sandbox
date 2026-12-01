@@ -2,10 +2,11 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Checks the commits that split rv64_emu into small files, which
-# check/series.bundle holds on top of master of yzhou216/rv64_emu: every
-# commit with check/check-commits.sh on x86_64, the last one with nix flake
-# check on aarch64, and the tests of the last one natively on riscv64.
+# Checks master of yzhou216/rv64_emu with the split into small files folded
+# into its history, which check/fold.bundle holds from the first rewritten
+# commit on: every rewritten commit with check/check-commits.sh on x86_64,
+# the last one with nix flake check on aarch64, and the tests of the last
+# one natively on riscv64.
 name: rv64_emu split small files
 on: push
 concurrency:
@@ -17,7 +18,8 @@ defaults:
   run:
     shell: bash
 env:
-  TIP: fea15224e081184fcf501c8718ac7370a4bfe099
+  TIP: 257e910ec6c6301ea78eaf316ea0f51c0772625d
+  BASE: 317ec3d2a5b70d233211cc6e61435400144976ac
 jobs:
   commits:
     runs-on: ubuntu-latest
@@ -29,14 +31,14 @@ jobs:
       - name: Clone rv64_emu and fetch the series
         run: |
           git clone https://github.com/yzhou216/rv64_emu "$RUNNER_TEMP/rv64_emu"
-          git -C "$RUNNER_TEMP/rv64_emu" fetch "$PWD/check/series.bundle" \
-            t3/refactor-split-small-files:series
-          git -C "$RUNNER_TEMP/rv64_emu" log --oneline origin/master^..series
+          git -C "$RUNNER_TEMP/rv64_emu" fetch "$PWD/check/fold.bundle" \
+            t3/fold-master:series
+          git -C "$RUNNER_TEMP/rv64_emu" log --oneline "$BASE"..series
       - name: Check every commit
         run: |
           mkdir -p out
           status=0
-          REPO="$RUNNER_TEMP/rv64_emu" check/check-commits.sh out/commits.log || status=$?
+          REPO="$RUNNER_TEMP/rv64_emu" BASE="$BASE" check/check-commits.sh out/commits.log || status=$?
           cat out/commits.log
           exit $status
       - name: Package the last commit for riscv64
@@ -66,8 +68,8 @@ jobs:
       - name: Check the last commit
         run: |
           git clone https://github.com/yzhou216/rv64_emu "$RUNNER_TEMP/rv64_emu"
-          git -C "$RUNNER_TEMP/rv64_emu" fetch "$PWD/check/series.bundle" \
-            t3/refactor-split-small-files:series
+          git -C "$RUNNER_TEMP/rv64_emu" fetch "$PWD/check/fold.bundle" \
+            t3/fold-master:series
           nix flake check -L "git+file://$RUNNER_TEMP/rv64_emu?rev=$TIP" 2>&1 | tee flake.log
           grep 'cases passed' flake.log
   riscv64:
