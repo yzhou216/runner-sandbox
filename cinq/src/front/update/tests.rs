@@ -15,6 +15,8 @@ mod counts;
 mod devices;
 mod entering;
 mod field_runs;
+mod file_choosing;
+mod folding;
 mod grouping;
 mod help_page;
 mod hints;
