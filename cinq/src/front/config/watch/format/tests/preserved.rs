@@ -8,7 +8,10 @@ use super::formatted;
 
 /// Texts that an operator may save, which formatting may reshape but must
 /// not change the meaning of
-const TEXTS: [&str; 16] = [
+const TEXTS: [&str; 19] = [
+    "\u{feff}keymap=\"vi\"\n",
+    "\u{feff}# c\r\nkeymap=\"vi\"\r\n",
+    "a = 1\n\u{feff}b = 2\n",
     "[keys]\ngo = { a = \"Space\", b = \"F5\", c = \"Enter\", d = \"Escape\", e = \"Tab\", f = \"x\" }\n",
     "[keys]\ngo = [\n  # Space bar\n  \"Space\", # main\n  \"F5\",\n  # last\n]\n",
     "note = \"\"\"\nline  \n\tindented\n\"\"\"\nraw = '''\nkept   \n'''\n",

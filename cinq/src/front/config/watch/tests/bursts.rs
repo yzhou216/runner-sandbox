@@ -120,7 +120,7 @@ fn a_directory_that_refuses_the_watch_but_is_there_is_an_error() -> io::Result<(
 }
 
 #[test]
-#[ignore = "an overflow of the watch queue is a Rescan event with no path, which touches nothing"]
+//IGN
 fn a_rescan_after_lost_events_touches_the_file() {
     use notify::{Event, EventKind, event::Flag};
 

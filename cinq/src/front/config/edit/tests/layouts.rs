@@ -86,3 +86,22 @@ fn line_added_to_a_file_with_crlf_ends_like_the_rest() {
     let kept = with_audio_device("keymap = \"vi\"\r\n", Some("new")).expect("the text is TOML");
     assert!(!kept.replace("\r\n", "").contains('\n'), "{kept:?}");
 }
+
+#[cfg(unix)]
+#[test]
+#[ignore = "a link to a file that is not there yet is taken for a file that cannot be read"]
+fn device_is_kept_through_a_link_to_a_file_not_there_yet() -> std::io::Result<()> {
+    use std::{fs, os::unix::fs::symlink};
+
+    let home = tempfile::TempDir::new()?;
+    let dotfiles = home.path().join("dotfiles");
+    fs::create_dir(&dotfiles)?;
+    let target = dotfiles.join("config.toml");
+    let file = home.path().join("config.toml");
+    symlink(&target, &file)?;
+    super::super::keep_audio_device(&file, Some("alsa:default"))
+        .expect("the device is kept through the link");
+    assert!(file.symlink_metadata()?.is_symlink());
+    assert!(fs::read_to_string(&target)?.contains("audio_device = \"alsa:default\""));
+    Ok(())
+}
