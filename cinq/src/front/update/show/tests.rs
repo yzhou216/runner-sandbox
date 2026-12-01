@@ -2,12 +2,10 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of opening and saving shows, and of keeping their unsaved changes
-//! as long as they last
-
 mod collapsing;
 mod keeper;
 mod opening;
+mod restoring;
 mod saving;
 
 use std::{fs, sync::mpsc};
@@ -48,7 +46,7 @@ fn saving(app: &App, file: &str) -> Saved {
     let file = PathBuf::from(file);
     Saved {
         show: app.show.id,
-        text: app.workspace.show(file.parent()),
+        revision: app.workspace.revision(),
         file,
         result: Ok(()),
     }

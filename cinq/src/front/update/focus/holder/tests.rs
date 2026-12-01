@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of finding the widget that has the keyboard
-
 use futures::{FutureExt, StreamExt};
 use iced::Rectangle;
 use iced_runtime::{Action, task::into_stream};
@@ -108,7 +106,6 @@ impl Window {
 /// Polls of a task that give nothing, after which it has nothing more to say
 const POLLS_TO_SETTLE: usize = 4;
 
-/// What the status bar learns last, which is what it shows
 fn last(messages: &[Message]) -> Option<Held> {
     messages.iter().rev().find_map(|message| match message {
         Message::Held(held) => Some(*held),
