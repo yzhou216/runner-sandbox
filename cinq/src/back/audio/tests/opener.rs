@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the threads that open the devices, on devices that need no
-//! sound card
-
 mod panicking;
 
 use std::{
@@ -100,7 +97,6 @@ fn on_a(channels: Channels) -> Workspace {
         .apply(Command::EditOutput(MAIN, OutputEdit::Channels(channels)))
 }
 
-/// Waits until a device has noted `event`
 fn noted(events: &Mutex<Vec<String>>, event: &str) {
     waiting(|| {
         logged(events)
