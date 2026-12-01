@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use super::{draw, read};
+use super::{draw, lying, read};
 use crate::front::config::{Config, Problem};
 
 #[test]

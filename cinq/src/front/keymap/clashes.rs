@@ -4,6 +4,8 @@
 
 //! Bindings that hide others, which the configuration file reports
 
+use itertools::Itertools;
+
 use super::{Action, Binding, Keymap, written};
 
 impl Keymap {

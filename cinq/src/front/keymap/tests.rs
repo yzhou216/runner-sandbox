@@ -14,6 +14,7 @@ mod sharing;
 mod typing;
 mod viewing;
 
+use itertools::Itertools;
 use strum::VariantArray;
 
 use super::{
