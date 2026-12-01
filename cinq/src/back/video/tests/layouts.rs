@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests that video files whose boxes lie in the other ways that the
-//! format allows play as they do in the way that the tests write them
-
 use std::{cell::RefCell, iter, path::Path};
 
 use mp4_atom::{
