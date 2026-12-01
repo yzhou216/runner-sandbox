@@ -1,1186 +1,143 @@
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
 Changes to github.com/yzhou216/flake under test, as a diff against
-e2503c4, under the terms of that repository:
+2509dfe, under the terms of that repository:
 
-  66c2464 flake: take the facter module from nixpkgs
-  4b5f653 flake: give the patched systems the version of their nixpkgs
-  c5a000e flake: stop passing the inputs to the NixOS modules
-  377e65f treefmt: drop the exclude of the old report directory
-  32228e4 flake: let openwrt-imagebuilder follow nixpkgs
-  af9b1df flake: drop mac-app-util
-  649f29f flake: stop setting up the Intel prefix of Homebrew
-  3b95454 bcachefs-iso: patch the bcachefs module for linux 7.4 as well
-  db69ff9 nixos: drop the per-network keys from the main.conf of iwd
-  21f48cb graphic: move the emacs overlays out of tty
-  5ddcad9 tty: drop programs.neovim, which adds nothing to the neovim package
-  33788d0 disko: move the snapper configuration next to the subvolumes
-  5b6bae8 bcachefs-iso: drop the settings that the installer profiles set
-  2b7d435 disko: drop the partition names that default to their attributes
-  58295d1 workstation: enable tailscale on both platforms from one place
-  698b136 nix: trust the admin group on darwin
-  1741313 darwin: drop the commented nixos-facter
-  01be410 typesetting: install lilypond and pandoc on the Macs as well
-  9f04737 workstation: move sshfs to the NixOS machines
-  1f1a850 darwin: stop linking /Applications into the system path
-  612c03a workstation: drop the settings that restate their defaults
-  652a1b5 homebrew: drop the empty masApps
-  fb7a903 homebrew: take the bin directory on the system path from the prefix
-  c1d00e0 darwin: install trippy from nixpkgs
-  c9e1e1d treewide: name the package overrides among the reasons for --impure
-  d7dd6af workflows: build galago at minute 17 of every hour
-  c55b2a6 scripts: stop darwin_setup.sh on unset variables and failed pipelines
+  87c02c8 workstation: install plain vim in place of the vim modules
+  81e3adb workstation: collect the garbage of the Macs with nh as well
+  add3a4e darwin: install git-lfs
+  6b3efe2 homebrew: upgrade the casks on activation
+  cc8589b disko: give the disk image room for the closure of galago
 
-diff --git a/.github/workflows/build-galago.yml b/.github/workflows/build-galago.yml
-index d1451f7..a3a6c5b 100644
---- a/.github/workflows/build-galago.yml
-+++ b/.github/workflows/build-galago.yml
-@@ -1,6 +1,8 @@
- on:
-   schedule:
--    - cron: "0 */1 * * *"
-+    # Every hour at minute 17, away from the start of the hour, when
-+    # GitHub delays scheduled runs the most and drops some of them
-+    - cron: "17 * * * *"
-   workflow_dispatch:
- 
- jobs:
-@@ -23,9 +25,9 @@ jobs:
-         run: nix flake update
- 
-       # Same target as `nixos-rebuild switch --flake . --impure`;
--      # `--impure` lets patched.nix fetch the current diffs of its pull
--      # requests, and modules/nixos/tty/editors.nix fetch emacs-overlay
--      # and Emacs from master.
-+      # `--impure` lets patched.nix and the package overrides of the
-+      # modules fetch the current diffs of their pull requests, and the
-+      # modules fetch emacs-overlay and Emacs from master.
-       # `--keep-going` builds the rest if one package fails, and
-       # cachix's daemon pushes each successful path as it builds.
-       - name: Build galago
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index bdd6bd3..257b3a3 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -1,9 +1,9 @@
- # Runs `nix flake check` with the inputs that flake.lock pins, Emacs and
--# emacs-overlay from master, the pull requests of patched.nix at their
--# heads, and the OpenWrt package indexes as they are now, on each push
--# and pull request.  It evaluates every NixOS and nix-darwin
--# configuration and package, and checks the formatting, in a few
--# minutes, without building any system.
-+# emacs-overlay from master, the pull requests of patched.nix and of the
-+# package overrides of the modules at their heads, and the OpenWrt
-+# package indexes as they are now, on each push and pull request.  It
-+# evaluates every NixOS and nix-darwin configuration and package, and
-+# checks the formatting, in a few minutes, without building any system.
- name: check
- on:
-   push:
-@@ -24,10 +24,10 @@ jobs:
-             accept-flake-config = true
- 
-       # --all-systems evaluates the checks of aarch64-darwin, which are
--      # the nix-darwin configurations.  --impure lets patched.nix fetch
--      # the current diffs of its pull requests, lets
--      # modules/nixos/tty/editors.nix fetch emacs-overlay and Emacs from
--      # master, and lets flake.nix fetch the current OpenWrt package
--      # indexes.
-+      # the nix-darwin configurations.  --impure lets patched.nix and
-+      # the package overrides of the modules fetch the current diffs of
-+      # their pull requests, lets the modules fetch emacs-overlay and
-+      # Emacs from master, and lets flake.nix fetch the current OpenWrt
-+      # package indexes.
-       - name: Check the flake
-         run: nix flake check --impure --all-systems --keep-going
-diff --git a/flake.lock b/flake.lock
-index 08bc4f9..bc61647 100644
---- a/flake.lock
-+++ b/flake.lock
-@@ -17,27 +17,6 @@
-         "type": "github"
-       }
-     },
--    "cl-nix-lite": {
--      "inputs": {
--        "flake-parts": "flake-parts",
--        "nixpkgs": "nixpkgs",
--        "systems": "systems",
--        "treefmt-nix": "treefmt-nix"
--      },
--      "locked": {
--        "lastModified": 1782994178,
--        "narHash": "sha256-VGc3/2fe6hnOmNSLlOygEAbeS69v7A7rjKDKRzAgE2Q=",
--        "owner": "hraban",
--        "repo": "cl-nix-lite",
--        "rev": "eb584721e5e799bafe0c6210a8a1a398f90e8ac0",
--        "type": "github"
--      },
--      "original": {
--        "owner": "hraban",
--        "repo": "cl-nix-lite",
--        "type": "github"
--      }
--    },
-     "darwin": {
-       "inputs": {
-         "nixpkgs": [
-@@ -78,42 +57,7 @@
-         "type": "github"
-       }
-     },
--    "flake-compat": {
--      "flake": false,
--      "locked": {
--        "lastModified": 1766808011,
--        "narHash": "sha256-s83BS0abtIj7vzUf8JE0209KphfHA6qRw/92D9k/F+0=",
--        "owner": "hraban",
--        "repo": "flake-compat",
--        "rev": "6e0aafdc4c4c2043c66f756d5045374b42184fc5",
--        "type": "github"
--      },
--      "original": {
--        "owner": "hraban",
--        "ref": "fixed-output",
--        "repo": "flake-compat",
--        "type": "github"
--      }
--    },
-     "flake-parts": {
--      "inputs": {
--        "nixpkgs-lib": "nixpkgs-lib"
--      },
--      "locked": {
--        "lastModified": 1765835352,
--        "narHash": "sha256-XswHlK/Qtjasvhd1nOa1e8MgZ8GS//jBoTqWtrS1Giw=",
--        "owner": "hercules-ci",
--        "repo": "flake-parts",
--        "rev": "a34fae9c08a15ad73f295041fec82323541400a9",
--        "type": "github"
--      },
--      "original": {
--        "owner": "hercules-ci",
--        "repo": "flake-parts",
--        "type": "github"
--      }
--    },
--    "flake-parts_2": {
-       "inputs": {
-         "nixpkgs-lib": [
-           "openwrt-imagebuilder",
-@@ -134,26 +78,6 @@
-         "type": "github"
-       }
-     },
--    "flake-utils": {
--      "inputs": {
--        "systems": [
--          "mac-app-util",
--          "systems"
--        ]
--      },
--      "locked": {
--        "lastModified": 1731533236,
--        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
--        "owner": "numtide",
--        "repo": "flake-utils",
--        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
--        "type": "github"
--      },
--      "original": {
--        "id": "flake-utils",
--        "type": "indirect"
--      }
--    },
-     "homebrew-cask": {
-       "flake": false,
-       "locked": {
-@@ -186,29 +110,6 @@
-         "type": "github"
-       }
-     },
--    "mac-app-util": {
--      "inputs": {
--        "cl-nix-lite": "cl-nix-lite",
--        "flake-compat": "flake-compat",
--        "flake-utils": "flake-utils",
--        "nixpkgs": "nixpkgs_3",
--        "systems": "systems_2",
--        "treefmt-nix": "treefmt-nix_2"
--      },
--      "locked": {
--        "lastModified": 1783182903,
--        "narHash": "sha256-7IteXipJZfFepi5zakxe0jQ5i3vRBQguk0+Gtte1Fu4=",
--        "owner": "hraban",
--        "repo": "mac-app-util",
--        "rev": "039f33deef21782d4db97087f426504951239887",
--        "type": "github"
--      },
--      "original": {
--        "owner": "hraban",
--        "repo": "mac-app-util",
--        "type": "github"
--      }
--    },
-     "nix-flatpak": {
-       "locked": {
-         "lastModified": 1791644268,
-@@ -242,101 +143,7 @@
-         "type": "github"
-       }
-     },
--    "nixos-facter-modules": {
--      "locked": {
--        "lastModified": 1773858690,
--        "narHash": "sha256-oW0/lC0oRG5H5LaK6Rmh9L1wmkn9TbenM4bXwnIEDKA=",
--        "owner": "numtide",
--        "repo": "nixos-facter-modules",
--        "rev": "139dcef4dfc97009629c445806f197883351ab4a",
--        "type": "github"
--      },
--      "original": {
--        "owner": "numtide",
--        "repo": "nixos-facter-modules",
--        "type": "github"
--      }
--    },
-     "nixpkgs": {
--      "locked": {
--        "lastModified": 1779796641,
--        "narHash": "sha256-ZsIrKmhp4vbBXoXXmR/tBXA/UCsAQiJL9vsgZEduhVY=",
--        "owner": "nixos",
--        "repo": "nixpkgs",
--        "rev": "25f538306313eae3927264466c70d7001dcea1df",
--        "type": "github"
--      },
--      "original": {
--        "owner": "nixos",
--        "ref": "nixos-25.11",
--        "repo": "nixpkgs",
--        "type": "github"
--      }
--    },
--    "nixpkgs-lib": {
--      "locked": {
--        "lastModified": 1765674936,
--        "narHash": "sha256-k00uTP4JNfmejrCLJOwdObYC9jHRrr/5M/a/8L2EIdo=",
--        "owner": "nix-community",
--        "repo": "nixpkgs.lib",
--        "rev": "2075416fcb47225d9b68ac469a5c4801a9c4dd85",
--        "type": "github"
--      },
--      "original": {
--        "owner": "nix-community",
--        "repo": "nixpkgs.lib",
--        "type": "github"
--      }
--    },
--    "nixpkgs_2": {
--      "locked": {
--        "lastModified": 1761236834,
--        "narHash": "sha256-+pthv6hrL5VLW2UqPdISGuLiUZ6SnAXdd2DdUE+fV2Q=",
--        "owner": "nixos",
--        "repo": "nixpkgs",
--        "rev": "d5faa84122bc0a1fd5d378492efce4e289f8eac1",
--        "type": "github"
--      },
--      "original": {
--        "owner": "nixos",
--        "ref": "nixpkgs-unstable",
--        "repo": "nixpkgs",
--        "type": "github"
--      }
--    },
--    "nixpkgs_3": {
--      "locked": {
--        "lastModified": 1782999065,
--        "narHash": "sha256-5Dgj5+pIQYZKrXUGaLCk7CKfN3MmpwIhO94++WVxvng=",
--        "owner": "NixOS",
--        "repo": "nixpkgs",
--        "rev": "80d591ed473cfc46329932c2aadac9b435342c7c",
--        "type": "github"
--      },
--      "original": {
--        "owner": "NixOS",
--        "ref": "nixos-26.05",
--        "repo": "nixpkgs",
--        "type": "github"
--      }
--    },
--    "nixpkgs_4": {
--      "locked": {
--        "lastModified": 1770107345,
--        "narHash": "sha256-tbS0Ebx2PiA1FRW8mt8oejR0qMXmziJmPaU1d4kYY9g=",
--        "owner": "nixos",
--        "repo": "nixpkgs",
--        "rev": "4533d9293756b63904b7238acb84ac8fe4c8c2c4",
--        "type": "github"
--      },
--      "original": {
--        "owner": "nixos",
--        "ref": "nixpkgs-unstable",
--        "repo": "nixpkgs",
--        "type": "github"
--      }
--    },
--    "nixpkgs_5": {
-       "locked": {
-         "lastModified": 1795772528,
-         "narHash": "sha256-d0N1WvnGFNxDKfdB1J1iqm/Y41qDWqw6DkIH7rwdyNM=",
-@@ -352,27 +159,13 @@
-         "type": "github"
-       }
-     },
--    "nixpkgs_6": {
--      "locked": {
--        "lastModified": 1772624091,
--        "narHash": "sha256-QKyJ0QGWBn6r0invrMAK8dmJoBYWoOWy7lN+UHzW1jc=",
--        "owner": "NixOS",
--        "repo": "nixpkgs",
--        "rev": "80bdc1e5ce51f56b19791b52b2901187931f5353",
--        "type": "github"
--      },
--      "original": {
--        "owner": "NixOS",
--        "ref": "nixos-unstable",
--        "repo": "nixpkgs",
--        "type": "github"
--      }
--    },
-     "openwrt-imagebuilder": {
-       "inputs": {
--        "flake-parts": "flake-parts_2",
--        "nixpkgs": "nixpkgs_6",
--        "systems": "systems_3"
-+        "flake-parts": "flake-parts",
-+        "nixpkgs": [
-+          "nixpkgs"
-+        ],
-+        "systems": "systems"
-       },
-       "locked": {
-         "lastModified": 1795717388,
-@@ -394,46 +187,14 @@
-         "disko": "disko",
-         "homebrew-cask": "homebrew-cask",
-         "homebrew-core": "homebrew-core",
--        "mac-app-util": "mac-app-util",
-         "nix-flatpak": "nix-flatpak",
-         "nix-homebrew": "nix-homebrew",
--        "nixos-facter-modules": "nixos-facter-modules",
--        "nixpkgs": "nixpkgs_5",
-+        "nixpkgs": "nixpkgs",
-         "openwrt-imagebuilder": "openwrt-imagebuilder",
--        "treefmt-nix": "treefmt-nix_3"
-+        "treefmt-nix": "treefmt-nix"
-       }
-     },
-     "systems": {
--      "locked": {
--        "lastModified": 1681028828,
--        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
--        "owner": "nix-systems",
--        "repo": "default",
--        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
--        "type": "github"
--      },
--      "original": {
--        "owner": "nix-systems",
--        "repo": "default",
--        "type": "github"
--      }
--    },
--    "systems_2": {
--      "locked": {
--        "lastModified": 1689347925,
--        "narHash": "sha256-ozenz5bFe1UUqOn7f60HRmgc01BgTGIKZ4Xl+HbocGQ=",
--        "owner": "nix-systems",
--        "repo": "default-darwin",
--        "rev": "2235d7e6cc29ae99878133c95e9fe5e157661ffb",
--        "type": "github"
--      },
--      "original": {
--        "owner": "nix-systems",
--        "repo": "default-darwin",
--        "type": "github"
--      }
--    },
--    "systems_3": {
-       "locked": {
-         "lastModified": 1680978846,
-         "narHash": "sha256-Gtqg8b/v49BFDpDetjclCYXm8mAnTrUzR0JnE2nv5aw=",
-@@ -449,42 +210,6 @@
-       }
-     },
-     "treefmt-nix": {
--      "inputs": {
--        "nixpkgs": "nixpkgs_2"
--      },
--      "locked": {
--        "lastModified": 1766000401,
--        "narHash": "sha256-+cqN4PJz9y0JQXfAK5J1drd0U05D5fcAGhzhfVrDlsI=",
--        "owner": "numtide",
--        "repo": "treefmt-nix",
--        "rev": "42d96e75aa56a3f70cab7e7dc4a32868db28e8fd",
--        "type": "github"
--      },
--      "original": {
--        "owner": "numtide",
--        "repo": "treefmt-nix",
--        "type": "github"
--      }
--    },
--    "treefmt-nix_2": {
--      "inputs": {
--        "nixpkgs": "nixpkgs_4"
--      },
--      "locked": {
--        "lastModified": 1780220602,
--        "narHash": "sha256-eynAfOmbmxJnkp7YewvCEbShNnnYJ9gLLqkzsYtBPeM=",
--        "owner": "numtide",
--        "repo": "treefmt-nix",
--        "rev": "db947814a175b7ca6ded66e21383d938df01c227",
--        "type": "github"
--      },
--      "original": {
--        "owner": "numtide",
--        "repo": "treefmt-nix",
--        "type": "github"
--      }
--    },
--    "treefmt-nix_3": {
-       "inputs": {
-         "nixpkgs": [
-           "nixpkgs"
-diff --git a/flake.nix b/flake.nix
-index 738a0c0..4893742 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -19,13 +19,15 @@
-     nixpkgs.url = "github:nixos/nixpkgs?ref=master";
-     nix-flatpak.url = "github:gmodena/nix-flatpak";
- 
--    nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
-     disko = {
-       url = "github:nix-community/disko";
-       inputs.nixpkgs.follows = "nixpkgs";
-     };
- 
--    openwrt-imagebuilder.url = "github:astro/nix-openwrt-imagebuilder";
-+    openwrt-imagebuilder = {
-+      url = "github:astro/nix-openwrt-imagebuilder";
-+      inputs.nixpkgs.follows = "nixpkgs";
-+    };
- 
-     darwin = {
-       url = "github:nix-darwin/nix-darwin";
-@@ -44,8 +46,6 @@
-       flake = false;
-     };
- 
--    mac-app-util.url = "github:hraban/mac-app-util";
--
-     treefmt-nix = {
-       url = "github:numtide/treefmt-nix";
-       inputs.nixpkgs.follows = "nixpkgs";
-@@ -57,11 +57,9 @@
-       self,
-       nixpkgs,
-       nix-flatpak,
--      nixos-facter-modules,
-       openwrt-imagebuilder,
-       darwin,
-       nix-homebrew,
--      mac-app-util,
-       treefmt-nix,
-       ...
-     }@inputs:
-@@ -71,18 +69,16 @@
-       /*
-         Build the NixOS system of the machine in machines/<name>, with
-         the hardware report that nixos-facter wrote for it in
--        machines/<name>/facter.json.  The facter module sets
-+        machines/<name>/facter.json.  The facter module of nixpkgs sets
-         nixpkgs.hostPlatform from the report.
-       */
-       mkNixos =
-         name:
-         nixosSystem-patched {
--          specialArgs = { inherit inputs; };
-           modules = [
-             nix-flatpak.nixosModules.nix-flatpak
--            nixos-facter-modules.nixosModules.facter
-             {
--              config.facter.reportPath =
-+              config.hardware.facter.reportPath =
-                 let
-                   report = ./machines/${name}/facter.json;
-                 in
-@@ -106,14 +102,12 @@
-         darwin.lib.darwinSystem {
-           modules = [
-             { nixpkgs.hostPlatform = "aarch64-darwin"; }
--            mac-app-util.darwinModules.default
-             nix-homebrew.darwinModules.nix-homebrew
-             (
-               { config, ... }:
-               {
-                 nix-homebrew = {
-                   enable = true;
--                  enableRosetta = true;
-                   user = config.system.primaryUser;
-                   taps = {
-                     "homebrew/homebrew-core" = inputs.homebrew-core;
-@@ -146,10 +140,10 @@
-           `system.build.vm`, which boots a blank root disk image and
-           ignores the disko layout entirely (no bcachefs partitions,
-           no swap, and no mounted subvolumes).  It also fails pure
--          evaluation, because modules/nixos/tty/editors.nix fetches
--          emacs-overlay and Emacs from master without pinned hashes.
--          Instead, build a VM backed by a real disko image, which boots
--          the actual bcachefs and swap layout:
-+          evaluation, because patched.nix and the package overrides of
-+          the modules fetch pull requests at their heads, without
-+          pinned hashes.  Instead, build a VM backed by a real disko
-+          image, which boots the actual bcachefs and swap layout:
-           `$ nix build .#nixosConfigurations.router.config.system.build.vmWithDisko --impure`
-         */
-         router = mkNixos "router";
-diff --git a/machines/bcachefs-iso/default.nix b/machines/bcachefs-iso/default.nix
-index c5b85e2..2915e1a 100644
---- a/machines/bcachefs-iso/default.nix
-+++ b/machines/bcachefs-iso/default.nix
-@@ -3,20 +3,21 @@
-   ...
- }:
- {
--  imports = [ ../../modules/nix.nix ];
-+  imports = [
-+    ../../modules/nix.nix
-+    ../../modules/nixos/bcachefs
-+  ];
- 
-   boot.supportedFilesystems.bcachefs = true;
-   isoImage.squashfsCompression = "zstd";
-   zramSwap.enable = true;
- 
-   services = {
--    openssh.enable = true;
-     desktopManager.cosmic.enable = true;
-     displayManager.cosmic-greeter.enable = true;
-   };
- 
-   programs = {
--    git.enable = true;
-     neovim.enable = true;
-     tmux.enable = true;
- 
-@@ -31,16 +32,8 @@
-     };
-   };
- 
--  networking = {
--    networkmanager.wifi.backend = "iwd";
--    wireless.iwd = {
--      enable = true;
--      settings = {
--        IPv6.Enabled = true;
--        Settings.AutoConnect = true;
--      };
--    };
--  };
-+  # NetworkManager of the installer profile, which then enables iwd
-+  networking.networkmanager.wifi.backend = "iwd";
- 
-   /*
-     Install a machine of the flake from this system with
-@@ -49,7 +42,6 @@
-     the store of the live system, which is in RAM.
-   */
-   environment.systemPackages = with pkgs; [
--    bcachefs-tools
-     disko
-     dumbpipe
-     nixos-anywhere
 diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
-index 1bcafaa..2a39a0b 100644
+index 2a39a0b..49c4c36 100644
 --- a/modules/darwin/default.nix
 +++ b/modules/darwin/default.nix
-@@ -8,7 +8,6 @@
-     ./defaults.nix
-     ./homebrew.nix
+@@ -10,5 +10,7 @@
      ./editors.nix
--    ./network.nix
      ./shell.nix
      ./tools.nix
++    ./version-control.nix
++    ./nix.nix
    ];
-diff --git a/modules/darwin/graphic.nix b/modules/darwin/graphic.nix
-index 4c2d0f6..50a723d 100644
---- a/modules/darwin/graphic.nix
-+++ b/modules/darwin/graphic.nix
-@@ -1,23 +1,19 @@
- { pkgs, ... }:
- {
--  environment = {
--    systemPackages = with pkgs; [
--      alacritty-graphics
--      jankyborders
-+  environment.systemPackages = with pkgs; [
-+    alacritty-graphics
-+    jankyborders
- 
--      # graphics
--      firefox
--      thunderbird
--      mpv
--      gurk-rs
--      tdf
--      digital
--      musescore
--      swift-quit
--    ];
--
--    pathsToLink = [ "/Applications" ];
--  };
-+    # graphics
-+    firefox
-+    thunderbird
-+    mpv
-+    gurk-rs
-+    tdf
-+    digital
-+    musescore
-+    swift-quit
-+  ];
- 
-   fonts.packages = with pkgs; [ nerd-fonts.hack ];
- 
+ }
 diff --git a/modules/darwin/homebrew.nix b/modules/darwin/homebrew.nix
-index 0925aac..626edd2 100644
+index 626edd2..8dc7ba8 100644
 --- a/modules/darwin/homebrew.nix
 +++ b/modules/darwin/homebrew.nix
-@@ -8,22 +8,17 @@ let
-   cfg = config.homebrew;
- in
- {
--  environment.systemPath = [ "/opt/homebrew/bin" ];
-+  environment.systemPath = [ "${cfg.prefix}/bin" ];
- 
+@@ -13,6 +13,10 @@ in
    homebrew = {
      enable = true;
      global.brewfile = true;
--    masApps = { };
++
++    # Upgrade the casks to the versions in the taps that flake.lock pins
++    onActivation.upgrade = true;
++
      casks = [
        "libreoffice"
        "scroll-reverser"
-       "signal"
-       "steam"
-     ];
--
--    # TODO: broken! migrate taps to using nix-homebrew
--    # taps = ["fujiapple852/trippy"];
--    # brews = ["trippy"];
-   };
- 
-   /*
-diff --git a/modules/darwin/tools.nix b/modules/darwin/tools.nix
-index 7e20939..235ecaf 100644
---- a/modules/darwin/tools.nix
-+++ b/modules/darwin/tools.nix
-@@ -3,10 +3,7 @@
-   environment.systemPackages = with pkgs; [
-     coreutils
- 
--    # NixOS
--    #nixos-facter
--
--    # typesetting
--    #lilypond-unstable-with-fonts
-+    # network
-+    trippy # Run as root, or with --unprivileged
-   ];
- }
-diff --git a/modules/nix.nix b/modules/nix.nix
-index d294a1c..0e59508 100644
---- a/modules/nix.nix
-+++ b/modules/nix.nix
-@@ -14,7 +14,8 @@
-       auto-optimise-store = true;
-       trusted-users = [
-         "root"
--        "@wheel"
-+        # Administrators, in the admin group on macOS, whose wheel holds only root
-+        (if pkgs.stdenv.hostPlatform.isDarwin then "@admin" else "@wheel")
-       ];
-     };
-   };
-diff --git a/modules/nixos/tty/bcachefs-linux-7.4.patch b/modules/nixos/bcachefs/bcachefs-linux-7.4.patch
-similarity index 100%
-rename from modules/nixos/tty/bcachefs-linux-7.4.patch
-rename to modules/nixos/bcachefs/bcachefs-linux-7.4.patch
-diff --git a/modules/nixos/bcachefs/default.nix b/modules/nixos/bcachefs/default.nix
+diff --git a/modules/darwin/nix.nix b/modules/darwin/nix.nix
 new file mode 100644
-index 0000000..b128c4b
+index 0000000..f8c3bd5
 --- /dev/null
-+++ b/modules/nixos/bcachefs/default.nix
-@@ -0,0 +1,25 @@
++++ b/modules/darwin/nix.nix
+@@ -0,0 +1,5 @@
 +{ config, ... }:
-+let
-+  cfg = config.boot.bcachefs;
-+in
++{
++  # Where darwin_setup.sh clones the flake
++  programs.nh.flake = "/Users/${config.system.primaryUser}/.config/flake";
++}
+diff --git a/modules/darwin/version-control.nix b/modules/darwin/version-control.nix
+new file mode 100644
+index 0000000..c81ea89
+--- /dev/null
++++ b/modules/darwin/version-control.nix
+@@ -0,0 +1,8 @@
++{ pkgs, ... }:
 +{
 +  /*
-+    Linux 7.4 makes struct mnt_idmap const throughout the VFS, and the
-+    bcachefs module of bcachefs-tools 1.39.7 does not build against
-+    it.  Patch the module until nixpkgs packages a release with the
-+    fix; the patch leaves older kernels as they are.  nixpkgs marks the
-+    module broken from 7.4 on, so clear that mark as well, since
-+    bcachefs-iso does not allow broken packages.
-+
-+    TODO: remove once linuxPackages.bcachefs builds on 7.4 in nixpkgs,
-+    along with its imports in the tty directory and in bcachefs-iso
++    NixOS installs git-lfs through programs.git.lfs, which nix-darwin
++    lacks.  `git lfs install` writes the filter to ~/.gitconfig.
 +  */
-+  boot.bcachefs.modulePackage =
-+    (config.boot.kernelPackages.callPackage cfg.package.kernelModule { }).overrideAttrs
-+      (prevAttrs: {
-+        patches = (prevAttrs.patches or [ ]) ++ [ ./bcachefs-linux-7.4.patch ];
-+        meta = prevAttrs.meta // {
-+          broken = false;
-+        };
-+      });
++  environment.systemPackages = [ pkgs.git-lfs ];
 +}
 diff --git a/modules/nixos/disko/bcachefs.nix b/modules/nixos/disko/bcachefs.nix
-index b120c02..413a94c 100644
+index 413a94c..8523e9d 100644
 --- a/modules/nixos/disko/bcachefs.nix
 +++ b/modules/nixos/disko/bcachefs.nix
-@@ -16,7 +16,6 @@
+@@ -9,9 +9,11 @@
+       /*
+         `imageSize` is only used by the disko image builder
+         (e.g. `vmWithDisko`); real hardware ignores this and sizes the
+-        disk from whatever device it lands on.
++        disk from whatever device it lands on.  After the ESP and swap,
++        80G leaves about 47G for the root of the image, room for the
++        closure of galago, and the image file is sparse.
+       */
+-      imageSize = "40G";
++      imageSize = "80G";
+       content = {
          type = "gpt";
          partitions = {
-           ESP = {
--            name = "ESP";
-             size = "512M";
-             type = "EF00";
-             content = {
-@@ -36,7 +35,6 @@
-             };
-           };
-           root = {
--            name = "root";
-             size = "100%";
-             content = {
-               type = "bcachefs";
-@@ -92,8 +90,25 @@
-     };
-   };
- 
--  # Verify the checksums of all data once a month
--  services.bcachefs.autoScrub.enable = true;
-+  services = {
-+    # Verify the checksums of all data once a month
-+    bcachefs.autoScrub.enable = true;
-+
-+    # Snapshots of /home/yiyu, kept in its .snapshots subvolume
-+    snapper.configs.home = {
-+      SUBVOLUME = "/home/yiyu";
-+      FSTYPE = "bcachefs";
-+      ALLOW_USERS = [ "yiyu" ];
-+      TIMELINE_CREATE = true;
-+      TIMELINE_CLEANUP = true;
-+
-+      # Keep one day of hourly and three days of daily snapshots
-+      TIMELINE_LIMIT_HOURLY = 24;
-+      TIMELINE_LIMIT_DAILY = 3;
-+      TIMELINE_LIMIT_MONTHLY = 0;
-+      TIMELINE_LIMIT_YEARLY = 0;
-+    };
-+  };
- 
-   /*
-     disko creates the nested subvolumes, and the directories above them,
-diff --git a/modules/nixos/graphic/editors.nix b/modules/nixos/graphic/editors.nix
-index 12cc5ca..eec8521 100644
---- a/modules/nixos/graphic/editors.nix
-+++ b/modules/nixos/graphic/editors.nix
-@@ -1,5 +1,27 @@
- { pkgs, ... }:
- {
--  # Emacs from master, which the overlays of the tty directory provide
-+  nixpkgs.overlays = [
-+    (import (
-+      builtins.fetchTarball {
-+        url = "https://github.com/nix-community/emacs-overlay/archive/master.tar.gz";
-+      }
-+    ))
-+
-+    (_: prev: {
-+      emacs-git = prev.emacs-git.overrideAttrs (
-+        _: prevAttrs: {
-+          src = builtins.fetchGit {
-+            url = "https://github.com/emacsmirror/emacs.git";
-+            ref = "master";
-+          };
-+
-+          # Keep RET from being refilled away by `refill-mode' in Org
-+          patches = (prevAttrs.patches or [ ]) ++ [ ./emacs-refill-newline.patch ];
-+        }
-+      );
-+    })
-+  ];
-+
-+  # Emacs from master, which the overlays above provide
-   services.emacs.package = pkgs.emacs-git;
- }
-diff --git a/modules/nixos/tty/emacs-refill-newline.patch b/modules/nixos/graphic/emacs-refill-newline.patch
-similarity index 100%
-rename from modules/nixos/tty/emacs-refill-newline.patch
-rename to modules/nixos/graphic/emacs-refill-newline.patch
-diff --git a/modules/nixos/graphic/session.nix b/modules/nixos/graphic/session.nix
-index 3a7511c..ff647d2 100644
---- a/modules/nixos/graphic/session.nix
-+++ b/modules/nixos/graphic/session.nix
-@@ -1,7 +1,7 @@
- { pkgs, ... }:
- {
--  # Graphics stack of nixos-facter-modules, which tty turns off
--  facter.detected.graphics.enable = true;
-+  # Graphics stack of the facter module of nixpkgs, which tty turns off
-+  hardware.facter.detected.graphics.enable = true;
- 
-   environment.systemPackages = with pkgs; [
-     # Theming
-diff --git a/modules/nixos/tty/boot.nix b/modules/nixos/tty/boot.nix
-index 0f45a09..c1e87eb 100644
---- a/modules/nixos/tty/boot.nix
-+++ b/modules/nixos/tty/boot.nix
-@@ -1,23 +1,9 @@
--{ config, pkgs, ... }:
-+{ pkgs, ... }:
- {
-   # Bootloader
-   boot = {
-     kernelPackages = pkgs.linuxPackages_testing;
- 
--    /*
--      Linux 7.4 makes struct mnt_idmap const throughout the VFS, and the
--      bcachefs module of bcachefs-tools 1.39.7 does not build against
--      it.  Patch the module until nixpkgs packages a release with the
--      fix.
--
--      TODO: remove once linuxPackages.bcachefs builds on 7.4 in nixpkgs
--    */
--    bcachefs.modulePackage =
--      (config.boot.kernelPackages.callPackage pkgs.bcachefs-tools.kernelModule { }).overrideAttrs
--        (prevAttrs: {
--          patches = (prevAttrs.patches or [ ]) ++ [ ./bcachefs-linux-7.4.patch ];
--        });
--
-     loader = {
-       systemd-boot.enable = true;
-       efi.canTouchEfiVariables = true;
-diff --git a/modules/nixos/tty/default.nix b/modules/nixos/tty/default.nix
-index 22e54b4..2710e47 100644
---- a/modules/nixos/tty/default.nix
-+++ b/modules/nixos/tty/default.nix
-@@ -3,22 +3,20 @@
-     ../../nix.nix
-     ../../nixpkgs.nix
-     ../../workstation
-+    ../bcachefs
-     ./boot.nix
-     ./locale.nix
-     ./users.nix
-     ./network.nix
-     ./peripherals.nix
--    ./snapshots.nix
-     ./podman.nix
-     ./guix.nix
-     ./rqbit.nix
-     ./gnupg.nix
-     ./nix.nix
-     ./tools.nix
--    ./editors.nix
-     ./version-control.nix
-     ./documentation.nix
--    ./typesetting.nix
-     ./t3code
-   ];
- }
-diff --git a/modules/nixos/tty/editors.nix b/modules/nixos/tty/editors.nix
-deleted file mode 100644
-index e88795e..0000000
---- a/modules/nixos/tty/editors.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{
--  programs.neovim.enable = true;
--
--  nixpkgs.overlays = [
--    (import (
--      builtins.fetchTarball {
--        url = "https://github.com/nix-community/emacs-overlay/archive/master.tar.gz";
--      }
--    ))
--
--    (_: prev: {
--      emacs-git = prev.emacs-git.overrideAttrs (
--        _: prevAttrs: {
--          src = builtins.fetchGit {
--            url = "https://github.com/emacsmirror/emacs.git";
--            ref = "master";
--          };
--
--          # Keep RET from being refilled away by `refill-mode' in Org
--          patches = (prevAttrs.patches or [ ]) ++ [ ./emacs-refill-newline.patch ];
--        }
--      );
--    })
--  ];
--}
-diff --git a/modules/nixos/tty/network.nix b/modules/nixos/tty/network.nix
-index 2cce018..b690aa5 100644
---- a/modules/nixos/tty/network.nix
-+++ b/modules/nixos/tty/network.nix
-@@ -3,11 +3,7 @@
-     # Wi-Fi through iwd on its own, with dhcpcd for the addresses
-     wireless.iwd = {
-       enable = true;
--      settings = {
--        General.AddressRandomization = "once";
--        IPv6.Enabled = true;
--        Settings.AutoConnect = true;
--      };
-+      settings.General.AddressRandomization = "once";
-     };
- 
-     # Use nftables as the backend instead of iptables
-@@ -18,8 +14,8 @@
-     # OpenSSH daemon
-     openssh.enable = true;
- 
-+    # Options that only the tailscale module of NixOS has
-     tailscale = {
--      enable = true;
-       useRoutingFeatures = "both";
-       extraSetFlags = [
-         "--exit-node-allow-lan-access=true"
-diff --git a/modules/nixos/tty/peripherals.nix b/modules/nixos/tty/peripherals.nix
-index 96f138f..ba8359b 100644
---- a/modules/nixos/tty/peripherals.nix
-+++ b/modules/nixos/tty/peripherals.nix
-@@ -1,14 +1,15 @@
- { lib, pkgs, ... }:
- {
-   /*
--    nixos-facter-modules turns on the graphics stack, hardware.graphics
--    with Mesa and the DRM modules of the graphics card in the initrd,
--    whenever the hardware report lists a monitor.  The report of a
--    virtual machine lists the display of QEMU as one, so a machine
--    without a screen would get a graphics stack that nothing uses.  Keep
--    it off by default; the graphic directory turns it back on.
-+    The facter module of nixpkgs turns on the graphics stack,
-+    hardware.graphics with Mesa and the DRM modules of the graphics card
-+    in the initrd, whenever the hardware report lists a monitor.  The
-+    report of a virtual machine lists the display of QEMU as one, so a
-+    machine without a screen would get a graphics stack that nothing
-+    uses.  Keep it off by default; the graphic directory turns it back
-+    on.
-   */
--  facter.detected.graphics.enable = lib.mkDefault false;
-+  hardware.facter.detected.graphics.enable = lib.mkDefault false;
- 
-   /*
-     Caps Lock acts as Control, and Control with [ sends Escape, on every
-diff --git a/modules/nixos/tty/snapshots.nix b/modules/nixos/tty/snapshots.nix
-deleted file mode 100644
-index 85b71af..0000000
---- a/modules/nixos/tty/snapshots.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{
--  services.snapper.configs.home = {
--    SUBVOLUME = "/home/yiyu";
--    FSTYPE = "bcachefs";
--    ALLOW_USERS = [ "yiyu" ];
--    TIMELINE_CREATE = true;
--    TIMELINE_CLEANUP = true;
--
--    # Keep one day of hourly and three days of daily snapshots
--    TIMELINE_LIMIT_HOURLY = 24;
--    TIMELINE_LIMIT_DAILY = 3;
--    TIMELINE_LIMIT_MONTHLY = 0;
--    TIMELINE_LIMIT_YEARLY = 0;
--  };
--}
-diff --git a/modules/nixos/tty/tools.nix b/modules/nixos/tty/tools.nix
-index a8fe7d3..8073288 100644
---- a/modules/nixos/tty/tools.nix
-+++ b/modules/nixos/tty/tools.nix
-@@ -6,6 +6,9 @@
-   };
- 
-   environment.systemPackages = with pkgs; [
-+    # network
-+    sshfs
-+
-     # NixOS
-     nixos-facter
-   ];
-diff --git a/modules/nixos/tty/typesetting.nix b/modules/nixos/tty/typesetting.nix
-deleted file mode 100644
-index 898c5ec..0000000
---- a/modules/nixos/tty/typesetting.nix
-+++ /dev/null
-@@ -1,8 +0,0 @@
--{ pkgs, ... }:
--{
--  environment.systemPackages = with pkgs; [
--    # typesetting
--    lilypond-unstable-with-fonts
--    pandoc
--  ];
--}
-diff --git a/modules/workstation/default.nix b/modules/workstation/default.nix
-index 682b93d..d312be7 100644
---- a/modules/workstation/default.nix
-+++ b/modules/workstation/default.nix
-@@ -8,5 +8,6 @@
-     ./editors.nix
-     ./documentation.nix
-     ./typesetting.nix
-+    ./network.nix
-   ];
- }
-diff --git a/modules/workstation/documentation.nix b/modules/workstation/documentation.nix
-index 748e541..11be323 100644
---- a/modules/workstation/documentation.nix
-+++ b/modules/workstation/documentation.nix
-@@ -1,12 +1,5 @@
- { pkgs, ... }:
- {
--  documentation = {
--    enable = true;
--    man.enable = true;
--    info.enable = true;
--    doc.enable = true;
--  };
--
-   environment.systemPackages = with pkgs; [
-     # manuals
-     man-pages
-diff --git a/modules/darwin/network.nix b/modules/workstation/network.nix
-similarity index 100%
-rename from modules/darwin/network.nix
-rename to modules/workstation/network.nix
-diff --git a/modules/workstation/shell.nix b/modules/workstation/shell.nix
-index 042a467..855b451 100644
---- a/modules/workstation/shell.nix
-+++ b/modules/workstation/shell.nix
-@@ -26,7 +26,6 @@ in
+diff --git a/modules/nixos/tty/nix.nix b/modules/nixos/tty/nix.nix
+index 4b283d8..fe5d053 100644
+--- a/modules/nixos/tty/nix.nix
++++ b/modules/nixos/tty/nix.nix
+@@ -1,14 +1,6 @@
  {
    programs = {
-     bash = {
+-    nh = {
 -      enable = true;
-       completion.enable = true;
-     }
-     // (
-@@ -41,7 +40,6 @@ in
-     direnv = {
-       enable = true;
-       silent = true;
--      nix-direnv.enable = true;
-     };
+-      flake = "/home/yiyu/.config/flake";
+-      clean = {
+-        enable = true;
+-        extraArgs = "--keep-since 4d --keep 3";
+-      };
+-    };
+-
++    nh.flake = "/home/yiyu/.config/flake";
+     nix-index.enable = true;
    };
  }
-diff --git a/modules/workstation/tools.nix b/modules/workstation/tools.nix
-index 2a60555..f951b18 100644
---- a/modules/workstation/tools.nix
-+++ b/modules/workstation/tools.nix
-@@ -9,7 +9,6 @@
- 
-     # network
-     wget
--    sshfs
-     dumbpipe
-     miniserve
- 
-diff --git a/modules/workstation/typesetting.nix b/modules/workstation/typesetting.nix
-index 3c40931..a55571d 100644
---- a/modules/workstation/typesetting.nix
-+++ b/modules/workstation/typesetting.nix
-@@ -3,6 +3,8 @@
+diff --git a/modules/workstation/default.nix b/modules/workstation/default.nix
+index d312be7..927ad59 100644
+--- a/modules/workstation/default.nix
++++ b/modules/workstation/default.nix
+@@ -9,5 +9,6 @@
+     ./documentation.nix
+     ./typesetting.nix
+     ./network.nix
++    ./nix.nix
+   ];
+ }
+diff --git a/modules/workstation/editors.nix b/modules/workstation/editors.nix
+index 9b28daf..4c179d0 100644
+--- a/modules/workstation/editors.nix
++++ b/modules/workstation/editors.nix
+@@ -4,9 +4,9 @@
+ }:
+ {
+   services.emacs.enable = true;
+-  programs.vim.enable = true;
    environment.systemPackages = with pkgs; [
-     tectonic
-     texlab
-+    lilypond-unstable-with-fonts
-+    pandoc
-     # LaTeX previews of Org
-     imagemagick
-     ghostscript
-diff --git a/patched.nix b/patched.nix
-index 92d9208..656d5ac 100644
---- a/patched.nix
-+++ b/patched.nix
-@@ -45,12 +45,22 @@ rec {
-     ];
-   };
- 
--  # Same as `nixpkgs.lib.nixosSystem`, but from the patched tree
-+  /*
-+    Like `nixpkgs.lib.nixosSystem`, but with the modules and lib of the
-+    patched tree, which also becomes nixpkgs.flake.source.  The lib gets
-+    the overlay of lib/flake-version-info.nix that the flake of nixpkgs
-+    applies to its own, from the unpatched input, so that the version
-+    and revision of the system name the nixpkgs revision that the tree
-+    was patched from.  It lacks the nixos and nixosSystem attributes
-+    that the flake of nixpkgs adds.
-+  */
-   nixosSystem-patched =
-     args:
-     import "${nixpkgs-patched}/nixos/lib/eval-config.nix" (
-       {
--        lib = import "${nixpkgs-patched}/lib";
-+        lib = (import "${nixpkgs-patched}/lib").extend (
-+          import "${nixpkgs-patched}/lib/flake-version-info.nix" nixpkgs
-+        );
-         system = null;
-         # Errors in inline modules name the file of the caller, not this one
-         modulesLocation = (builtins.unsafeGetAttrPos "modules" args).file or null;
-diff --git a/scripts/darwin_setup.sh b/scripts/darwin_setup.sh
-index 66049c5..3af9628 100755
---- a/scripts/darwin_setup.sh
-+++ b/scripts/darwin_setup.sh
-@@ -1,6 +1,6 @@
- #!/usr/bin/env bash
- 
--set -e
-+set -euo pipefail
- 
- usage() {
-   echo 'usage: darwin_setup.sh <system>' >&2
-diff --git a/scripts/nixos_install.sh b/scripts/nixos_install.sh
-index c19ca10..2be2947 100755
---- a/scripts/nixos_install.sh
-+++ b/scripts/nixos_install.sh
-@@ -36,7 +36,8 @@ disko --mode destroy,format,mount --flake "$flake#$system"
- 
- # Lix creates build directories in /nix/var/nix/b of the live system
- # rather than in TMPDIR, so move them to the target disk as well.
--# patched.nix fetches pull requests at their current head, which needs
--# --impure.
-+# patched.nix and the package overrides of the modules fetch pull
-+# requests at their current heads, and Emacs comes from master, which
-+# needs --impure.
- nixos-install --flake "$flake#$system" --impure \
-   --option build-dir /mnt/nix/var/nix/b
-diff --git a/treefmt.nix b/treefmt.nix
-index b6ca8b9..f48e90c 100644
---- a/treefmt.nix
-+++ b/treefmt.nix
-@@ -57,7 +57,6 @@ in
-     excludes = [
-       ".editorconfig"
-       # Hardware reports that nixos-facter writes
--      "machines/nixos/facter/*.json"
-       "machines/*/facter.json"
-     ];
-   };
+     neovim
+     steelix
++    vim
+   ];
+ }
+diff --git a/modules/workstation/nix.nix b/modules/workstation/nix.nix
+new file mode 100644
+index 0000000..71c061a
+--- /dev/null
++++ b/modules/workstation/nix.nix
+@@ -0,0 +1,10 @@
++{
++  # Collect the garbage of the store weekly, keeping recent generations
++  programs.nh = {
++    enable = true;
++    clean = {
++      enable = true;
++      extraArgs = "--keep-since 4d --keep 3";
++    };
++  };
++}

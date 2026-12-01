@@ -1,0 +1,93 @@
+From 81e3adba2cf93127703614893dd12460df1dcbec Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 30 Nov 2026 16:00:59 -0800
+Subject: [PATCH 2/5] workstation: collect the garbage of the Macs with nh as
+ well
+
+The nix.nix of the tty directory enables nh with its weekly clean, which keeps the generations of the last four days and at least three of each profile, but nothing on darwin collects garbage, so the stores of iris and lexi only ever grow.  nix-darwin has programs.nh with the same enable, flake, clean.enable, and clean.extraArgs options, and runs the clean as the launchd daemon nh-clean, at 03:15 every Sunday by default.
+
+Move nh and its clean into a nix.nix of the workstation, and keep the path of the flake in the tty directory.  The darwin directory names the clone of the flake that darwin_setup.sh makes, ~/.config/flake of the primary user, for NH_FLAKE.  nh darwin switch picks the configuration by the host name, which is m1 or air rather than iris or lexi, so it needs -H with the name of the configuration.
+
+EFFECT PENDING
+---
+ modules/darwin/default.nix      |  1 +
+ modules/darwin/nix.nix          |  5 +++++
+ modules/nixos/tty/nix.nix       | 10 +---------
+ modules/workstation/default.nix |  1 +
+ modules/workstation/nix.nix     | 10 ++++++++++
+ 5 files changed, 18 insertions(+), 9 deletions(-)
+ create mode 100644 modules/darwin/nix.nix
+ create mode 100644 modules/workstation/nix.nix
+
+diff --git a/modules/darwin/default.nix b/modules/darwin/default.nix
+index 2a39a0b..46f147c 100644
+--- a/modules/darwin/default.nix
++++ b/modules/darwin/default.nix
+@@ -10,5 +10,6 @@
+     ./editors.nix
+     ./shell.nix
+     ./tools.nix
++    ./nix.nix
+   ];
+ }
+diff --git a/modules/darwin/nix.nix b/modules/darwin/nix.nix
+new file mode 100644
+index 0000000..f8c3bd5
+--- /dev/null
++++ b/modules/darwin/nix.nix
+@@ -0,0 +1,5 @@
++{ config, ... }:
++{
++  # Where darwin_setup.sh clones the flake
++  programs.nh.flake = "/Users/${config.system.primaryUser}/.config/flake";
++}
+diff --git a/modules/nixos/tty/nix.nix b/modules/nixos/tty/nix.nix
+index 4b283d8..fe5d053 100644
+--- a/modules/nixos/tty/nix.nix
++++ b/modules/nixos/tty/nix.nix
+@@ -1,14 +1,6 @@
+ {
+   programs = {
+-    nh = {
+-      enable = true;
+-      flake = "/home/yiyu/.config/flake";
+-      clean = {
+-        enable = true;
+-        extraArgs = "--keep-since 4d --keep 3";
+-      };
+-    };
+-
++    nh.flake = "/home/yiyu/.config/flake";
+     nix-index.enable = true;
+   };
+ }
+diff --git a/modules/workstation/default.nix b/modules/workstation/default.nix
+index d312be7..927ad59 100644
+--- a/modules/workstation/default.nix
++++ b/modules/workstation/default.nix
+@@ -9,5 +9,6 @@
+     ./documentation.nix
+     ./typesetting.nix
+     ./network.nix
++    ./nix.nix
+   ];
+ }
+diff --git a/modules/workstation/nix.nix b/modules/workstation/nix.nix
+new file mode 100644
+index 0000000..71c061a
+--- /dev/null
++++ b/modules/workstation/nix.nix
+@@ -0,0 +1,10 @@
++{
++  # Collect the garbage of the store weekly, keeping recent generations
++  programs.nh = {
++    enable = true;
++    clean = {
++      enable = true;
++      extraArgs = "--keep-since 4d --keep 3";
++    };
++  };
++}
+-- 
+2.56.1
+
