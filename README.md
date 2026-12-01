@@ -61,3 +61,28 @@ configurations.
 
 The commit messages were reworded once after the runs, in commit 20 only,
 with every tree unchanged.
+
+## Follow-up commits on master 2509dfe
+
+Six more commits, all on master since: plain vim on both platforms, nh's
+garbage collection on the Macs, git-lfs on darwin, cask upgrades on
+activation, an 80G disk image for the bcachefs layout, and dropping
+trippy from darwin.  `flake-check/run.sh` here also tolerates a run with
+no evaluation messages, where grep used to fail the job under pipefail.
+
+| Run | Outcome |
+| --- | --- |
+| 46541831371 | First five commits as one patch: Linux evaluation and `nix flake check` passed, and `darwinConfigurations.iris.system` built; the darwin evaluation failed on the grep of the harness |
+| 46541831462 | VM boot of router's vmWithDisko from the 80G image: passed |
+| 46558262265 | Series of the six commits: formatting clean at each, iris and lexi evaluate at each, `nix flake check` passed at commit 6, and the changed derivations match each commit message |
+
+## galapagos
+
+Two commits on 5ea8323 that add `darwinConfigurations.galapagos`, a
+MacBook Air M1 for the user yiyu, and make darwin_setup.sh change the
+shell of the configuration's primary user.
+
+| Run | Outcome |
+| --- | --- |
+| 46657705165 | Series: commit 1 changes only the treefmt check, commit 2 adds galapagos and leaves iris and lexi the same; `nix flake check` passed |
+| 46657705296 | `darwinConfigurations.galapagos.system` built on macos-latest as /nix/store/n8gqadpwli0hnl7xs1gznkrmhkr8ilg8-darwin-system-26.11.594c680, the same store path that darwin_setup.sh then installed on the MacBook Air itself |
