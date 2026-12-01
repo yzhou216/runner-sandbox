@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys of Vim's command line in the search line: recalling the
-//! searches accepted earlier
-
 use iced::keyboard::{Key, Modifiers, key::Named};
 
 use super::{
@@ -60,7 +57,6 @@ fn arrow_up_and_down_recall_the_searches_that_start_with_the_text_typed() {
     // Nothing older that starts with it, so it stays
     let third = keyed(second, &[LineKey::Older]);
     assert_eq!(text(&third), Some("storm"));
-    // Back through the newer, and then the text typed
     let back = keyed(third, &[LineKey::Newer]);
     assert_eq!(text(&back), Some("stor"));
     let typed_again = keyed(back, &[LineKey::Newer]);
