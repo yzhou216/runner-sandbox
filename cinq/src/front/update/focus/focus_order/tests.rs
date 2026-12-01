@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the order in which Tab visits the fields
-
 use super::*;
 use crate::front::fixtures::Field;
 
