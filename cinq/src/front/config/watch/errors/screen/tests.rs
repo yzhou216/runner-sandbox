@@ -46,10 +46,11 @@ fn driven<T>(
     let (sender, configs) = mpsc::channel();
     let (log, drawn) = mpsc::channel();
     thread::scope(|scope| {
-        let looping = scope.spawn(|| {
+        let (shown, columns, log) = (&shown, &columns, &log);
+        let looping = scope.spawn(move || {
             screen_on(
                 &configs,
-                &shown,
+                shown,
                 PAUSE,
                 || Some((Width(columns.load(Ordering::SeqCst)), Height(24))),
                 |shown, config| {
