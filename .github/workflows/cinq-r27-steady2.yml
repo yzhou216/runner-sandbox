@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Loops one routing test of cinq, built in debug and in release, idle and
+# with every core busy, and runs its whole suite in parallel, on GNU/Linux
+# and Darwin.
+name: cinq r27 steady2
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  RUST_VERSION: '1.99.1'
+  CINQ_SHARE_DIR: ''
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  FONTCONFIG_FILE: /dev/null
+jobs:
+  loop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        profile: [debug, release]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - if: runner.os == 'Linux'
+        uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - if: runner.os == 'macOS'
+        run: rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update && rustup default "$RUST_VERSION"
+      - name: build
+        working-directory: cinq
+        run: |
+          flags=()
+          [ "${{ matrix.profile }}" = release ] && flags+=(--release)
+          run() { if [ "$RUNNER_OS" = Linux ]; then nix develop -c "$@"; else "$@"; fi; }
+          run cargo test --locked --no-run "${flags[@]}" --message-format=json > ../build.json
+          jq -r 'select(.executable != null and .profile.test == true) | .executable' ../build.json > ../bin.txt
+          cat ../bin.txt
+      - name: loop
+        working-directory: cinq
+        run: |
+          bin=$(head -1 ../bin.txt)
+          label=${{ matrix.os }}-${{ matrix.profile }}
+          if [ "$RUNNER_OS" = Linux ]; then
+            nix develop -c ../scripts/steady-loop.sh "$bin" "$label"
+          else
+            ../scripts/steady-loop.sh "$bin" "$label"
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.os }}-${{ matrix.profile }}
+          path: cinq/out
+          if-no-files-found: ignore
