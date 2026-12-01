@@ -7,7 +7,7 @@
 use tempfile::TempDir;
 
 use super::{
-    fakes::{MAIN, SUB, named},
+    fakes::{MAIN, SUB, named, sounds},
     routing::{after_a_frame, on_both, readied, sent_to, started},
 };
 use crate::{
@@ -113,7 +113,7 @@ fn an_output_moved_to_another_device_joins_there_and_the_next_go_starts_both_tog
     });
     let at = audio.voices[&CueId(1)].positions();
     assert!(together(&at, 2, 0.05) && at[1] >= led, "{at:?} after {led}");
-    assert_eq!(after_a_frame(&mut mix_b), 0, "the old device is silent");
+    assert_eq!(sounds(&mut mix_b), 0, "the old device is silent");
     assert_eq!(after_a_frame(&mut mix_c), 1);
     assert_eq!(after_a_frame(&mut mix_a), 1);
     let ready = readied(&mut audio, moved);

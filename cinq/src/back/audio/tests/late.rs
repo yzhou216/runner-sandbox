@@ -148,7 +148,10 @@ fn a_device_that_joins_after_a_pass_of_the_loop_lands_in_step() {
     let mut workspace = workspace;
     waiting::until("the run passing the loop", || {
         render(&mut mix_a, 80);
-        workspace = audio.sync(std::mem::take(&mut workspace), READY_AHEAD);
+        workspace = audio.sync(
+            std::mem::take(&mut workspace).apply(Command::Tick(0.01)),
+            READY_AHEAD,
+        );
         workspace
             .active_of(CueId(1))
             .is_some_and(|active| active.played() > 0.7)
@@ -223,7 +226,11 @@ fn many_gos_made_ready_ahead_leave_no_file_open_once_the_cue_has_stopped() {
     let (mut audio, workspace, mut mix_a, mut mix_b, directory) = on_both();
     let path = directory.path().join("silence.wav");
     let workspace = started(&mut audio, workspace, 2);
+    // The mixes render in between, as devices do, so that their rings of
+    // commands do not fill
     let workspace = (0..15).fold(workspace, |workspace, _| {
+        render(&mut mix_a, 400);
+        render(&mut mix_b, 400);
         let ready = readied(&mut audio, workspace);
         audio.sync(ready.apply(GO), READY_AHEAD)
     });
