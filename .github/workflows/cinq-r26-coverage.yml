@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Line coverage of the cinq snapshot under cinq/ with cargo-llvm-cov
+name: cinq r26 coverage
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  FONTCONFIG_FILE: /dev/null
+  CARGO_TERM_COLOR: never
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r26-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r26-ubuntu-latest-
+      - name: llvm-cov
+        working-directory: cinq
+        run: |
+          mkdir -p ../out
+          nix develop -c rustc -vV | tee ../out/rustc.txt
+          major=$(sed -n 's/^LLVM version: \([0-9]*\)\..*/\1/p' ../out/rustc.txt)
+          echo "LLVM major $major"
+          cat > ../cov.sh <<'SH'
+          set -x
+          LLVM_COV=$(command -v llvm-cov)
+          LLVM_PROFDATA=$(command -v llvm-profdata)
+          export LLVM_COV LLVM_PROFDATA
+          llvm-cov --version
+          cargo llvm-cov --no-report --no-fail-fast
+          cargo llvm-cov report --lcov --output-path ../out/lcov.info
+          cargo llvm-cov report --json --summary-only --output-path ../out/summary.json
+          cargo llvm-cov report > ../out/summary.txt
+          SH
+          nix develop -c nix shell --inputs-from . \
+            "nixpkgs#llvmPackages_${major}.llvm" nixpkgs#cargo-llvm-cov \
+            -c bash ../cov.sh 2>&1 | tee ../out/coverage.log || true
+          test -s ../out/lcov.info || echo "NO LCOV: coverage numbers not produced"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: out
+          if-no-files-found: warn
+
