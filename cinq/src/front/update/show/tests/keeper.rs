@@ -2,10 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keeper of unsaved changes, which keeps them in the state
-//! directory until they are gone
-
-use std::time::Duration;
+mod waiting;
 
 use super::*;
 
@@ -14,15 +11,14 @@ fn keeper_keeps_unsaved_changes_until_they_are_gone() {
     let (mut keeper, directory) = keeper();
     let kept = kept_file(directory.path(), Some(Path::new(STORM)));
     let app = storm();
-    assert_eq!(keeper.keep(&app.show), None);
+    assert_eq!(kept_by(&mut keeper, &app), None);
     keeper.settled();
     assert!(!kept.exists());
     let changed = renamed(app, "Cue");
-    assert_eq!(keeper.keep(&changed.show), None);
+    assert_eq!(kept_by(&mut keeper, &changed), None);
     keeper.settled();
-    let text = fs::read_to_string(&kept).ok();
-    assert_eq!(text.as_ref(), Some(&changed.show.text));
-    assert_eq!(keeper.keep(&changed.send(Command::Undo).show), None);
+    assert_eq!(fs::read_to_string(&kept).ok(), Some(text_of(&changed)));
+    assert_eq!(kept_by(&mut keeper, &changed.send(Command::Undo)), None);
     keeper.settled();
     assert!(!kept.exists());
 }
@@ -32,9 +28,9 @@ fn keeper_leaves_the_kept_changes_of_a_show_that_another_takes_the_place_of() {
     let (mut keeper, directory) = keeper();
     let kept = kept_file(directory.path(), Some(Path::new(STORM)));
     let changed = renamed(storm(), "Cue");
-    keeper.keep(&changed.show);
+    kept_by(&mut keeper, &changed);
     let other = changed.opened(found(Some(CALM), Some(SHOW), None));
-    assert_eq!(keeper.keep(&other.show), None);
+    assert_eq!(kept_by(&mut keeper, &other), None);
     keeper.settled();
     assert!(kept.exists());
 }
@@ -45,10 +41,10 @@ fn kept_changes_move_along_with_their_show() {
     let kept = kept_file(directory.path(), Some(Path::new(STORM)));
     let moved = "/elsewhere/storm.cinq.toml";
     let changed = renamed(storm(), "Cue");
-    keeper.keep(&changed.show);
+    kept_by(&mut keeper, &changed);
     let save = saving(&changed, moved);
     let saved = renamed(changed, "Later").saved(save);
-    assert_eq!(keeper.keep(&saved.show), None);
+    assert_eq!(kept_by(&mut keeper, &saved), None);
     keeper.settled();
     assert!(!kept.exists());
     assert!(kept_file(directory.path(), Some(Path::new(moved))).exists());
@@ -58,15 +54,15 @@ fn kept_changes_move_along_with_their_show() {
 fn saving_over_another_show_takes_away_the_changes_kept_for_that_show() {
     let (mut keeper, directory) = keeper();
     let kept = kept_file(directory.path(), Some(Path::new(STORM)));
-    keeper.keep(&renamed(storm(), "Cue").show);
+    kept_by(&mut keeper, &renamed(storm(), "Cue"));
     let calm = renamed(storm(), "Cue").opened(found(Some(CALM), Some(SHOW), None));
     let changed = renamed(calm, "Later");
-    keeper.keep(&changed.show);
+    kept_by(&mut keeper, &changed);
     keeper.settled();
     assert!(kept.exists());
     let save = saving(&changed, STORM);
     let saved = changed.saved(save);
-    assert_eq!(keeper.keep(&saved.show), None);
+    assert_eq!(kept_by(&mut keeper, &saved), None);
     keeper.settled();
     assert!(!kept.exists());
 }
@@ -85,9 +81,9 @@ fn keeper_tells_at_its_next_turn_why_a_change_failed() {
     fs::write(&blocked, "").expect("the file can be written");
     let mut keeper = Keeper::new(Some(blocked));
     let changed = renamed(storm(), "Cue");
-    assert_eq!(keeper.keep(&changed.show), None);
+    assert_eq!(kept_by(&mut keeper, &changed), None);
     keeper.settled();
-    let failed = keeper.keep(&changed.show);
+    let failed = kept_by(&mut keeper, &changed);
     assert!(
         failed.as_deref().is_some_and(
             |why| why.starts_with("Cannot keep the unsaved changes to storm.cinq.toml: ")
@@ -101,9 +97,9 @@ fn keeper_makes_every_change_sent_to_it_before_it_goes() {
     let (mut keeper, directory) = keeper();
     let kept = kept_file(directory.path(), Some(Path::new(STORM)));
     let changed = renamed(storm(), "Cue");
-    keeper.keep(&changed.show);
+    kept_by(&mut keeper, &changed);
     drop(keeper);
-    assert_eq!(fs::read_to_string(&kept).ok(), Some(changed.show.text));
+    assert_eq!(fs::read_to_string(&kept).ok(), Some(text_of(&changed)));
 }
 
 #[cfg(windows)]
@@ -119,29 +115,4 @@ fn shows_on_other_drives_keep_their_changes_in_other_files() {
     );
     assert_eq!(kept(r"\\?\C:\x\a.cinq.toml"), kept(r"C:\x\a.cinq.toml"));
     assert_eq!(kept(r"C:\x\..\a.cinq.toml"), kept(r"C:\a.cinq.toml"));
-}
-
-#[test]
-fn reading_kept_changes_waits_for_the_newest_change_sent_before_the_asking() {
-    let (mut keeper, _directory) = keeper();
-    let reader = keeper.reader().expect("the keeper has a directory");
-    let file = Some(Path::new(STORM));
-    assert_eq!(reader.read(file), Ok(None));
-    let release = stalled(&keeper);
-    let changed = renamed(storm(), "Cue");
-    keeper.keep(&changed.show);
-    let later = renamed(changed, "Later");
-    keeper.keep(&later.show);
-    let answer = reader.asked(file);
-    drop(release);
-    assert_eq!(answer.recv(), Ok(Ok(Some(later.show.text))));
-}
-
-#[test]
-fn waiting_for_a_thread_that_a_slow_disk_holds_ends_at_the_limit() {
-    let (keeper, _directory) = keeper();
-    let release = stalled(&keeper);
-    assert!(!keeper.settled_within(Duration::from_millis(50)));
-    drop(release);
-    assert!(keeper.settled_within(Duration::from_secs(10)));
 }
