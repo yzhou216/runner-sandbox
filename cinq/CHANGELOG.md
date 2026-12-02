@@ -216,6 +216,15 @@ Major changes and improvements in each release of cinq, newest first.
 - Choosing an audio device in a `config.toml` with CRLF line endings adds its
   line with CRLF.  Before, the line ended with LF and left the file mixed until
   cinq formatted it, which it cannot where the file is read-only.
+- The sidebar builds only the running cues near the window once more than 64
+  run.  Before, a chain that ran thousands of cues at once took 130 to 260 ms
+  in each frame of a show of 5,000 cues, and a key pressed meanwhile waited
+  for the frame.
+- A show of thousands of cues answers each message in a few milliseconds
+  while a long chain runs.  The cue list, the watch over the files, the audio
+  output, and the runs that wait for a run looked through every running cue
+  for each cue, so that 4,700 running cues in a show of 5,000 took 22 to 49 ms
+  for each message.
 
 ## v0.1.8
 
