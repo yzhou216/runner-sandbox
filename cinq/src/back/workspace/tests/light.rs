@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the patch, light cues, and the DMX that their levels make
-
 mod levels;
 mod patch;
+mod running;
 mod show_file;
+mod typing;
 
 use super::*;
 use crate::back::{Instrument, InstrumentId};

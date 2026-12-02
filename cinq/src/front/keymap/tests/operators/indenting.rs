@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of indent and outdent, which are operators
-
 use super::*;
 
 #[test]
