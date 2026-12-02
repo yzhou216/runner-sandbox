@@ -4,44 +4,28 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# t3code: services.t3code of nix-darwin#1921, its release test and switches on macOS
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+`t3code-darwin-module/flake.nix` builds throwaway nix-darwin systems from
+the branch of [nix-darwin/nix-darwin#1921](https://github.com/nix-darwin/nix-darwin/pull/1921)
+(`yzhou216/nix-darwin` at c85e112) on nixpkgs-unstable 1916008, and
+`t3code-darwin-module/test.sh` checks them after a switch.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+Run [46792610653](https://github.com/yzhou216/runner-sandbox/actions/runs/46792610653)
+on `macos-latest` (aarch64) passed every step:
 
-## Setup
+- `tests.services-t3code` of the pull request's `release.nix` built.
+- With `services.t3code.enable` and the package built with
+  `enableClaude = true`, the user agent `org.nixos.t3code` of `runner`
+  served the web GUI on 127.0.0.1:3773.  Its server ran from `$HOME`, with
+  claude-code, codex, gh and git ahead of `/usr/bin:/bin:/usr/sbin:/sbin`
+  on its PATH, and `/run/current-system/sw/bin/t3` linked to the package.
+- After `kill`, launchd started the server again (KeepAlive) and it served
+  the page.
+- After a switch to a system without the module, but with another user
+  agent, the property list was gone, the agent was unloaded, and nothing
+  served the port.
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+The first run, [46789952849](https://github.com/yzhou216/runner-sandbox/actions/runs/46789952849),
+failed only on the test's `command -v t3`, since the job's shell does not
+have the system profile on its PATH.
