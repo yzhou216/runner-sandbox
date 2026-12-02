@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the reason that the status bar tells when the keyboard leaves a
-//! field that holds a value that was not applied
-
 use super::{after, show, typed_setting};
 use crate::{
     back::{OutputId, Place},
@@ -40,6 +37,11 @@ fn leaving_a_field_with_a_value_that_was_rejected_tells_the_reason() {
         Some("Not applied: another output has this name"),
         "any other way out tells it too"
     );
+    assert_eq!(
+        leaving(name(), Message::Clicked).as_deref(),
+        Some("Not applied: another output has this name"),
+        "so does a click outside it"
+    );
     let channels = typed(Setting::Channels(MAIN), "1-3");
     assert_eq!(
         leaving(channels, Message::Focus(Focus::Previous)).as_deref(),
@@ -53,17 +55,12 @@ fn leaving_a_field_with_a_value_that_was_rejected_tells_the_reason() {
 }
 
 #[test]
-fn a_value_that_applied_or_a_click_or_typing_in_the_field_tells_nothing() {
+fn a_value_that_applied_or_typing_in_the_field_tells_nothing() {
     let fine = typed(Setting::OutputName(MAIN), "Front");
     assert_eq!(leaving(fine, Message::Focus(Focus::Next)), None);
-    let bad = || typed(Setting::OutputName(MAIN), "Output 1");
-    assert_eq!(
-        leaving(bad(), Message::Clicked),
-        None,
-        "a click can land in it"
-    );
+    let bad = typed(Setting::OutputName(MAIN), "Output 1");
     let more = Message::SettingTyped(Setting::OutputName(MAIN), "Output 12".to_owned());
-    assert_eq!(leaving(bad(), more), None);
+    assert_eq!(leaving(bad, more), None);
 }
 
 #[test]
