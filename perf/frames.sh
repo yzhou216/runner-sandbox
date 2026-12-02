@@ -19,7 +19,7 @@ out=$(mkdir -p "$2" && readlink -f "$2")
 count=$3
 work=$(mktemp -d)
 show=$work/show
-pid='' sway=''
+pid="" sway="" sampler=""
 
 export HOME=$work/home XDG_RUNTIME_DIR=$work/run XDG_CONFIG_HOME=$work/home/.config
 export XDG_STATE_HOME=$work/home/.state
@@ -39,7 +39,7 @@ trap cleanup EXIT
 osc() { printf '%s\0,\0\0\0' "$1" > /dev/udp/127.0.0.1/53000; }
 mark() { printf '%s\t%s\n' "$1" "$EPOCHREALTIME" >> "$out/phases.tsv"; }
 # Samples the interface thread of cinq for SECONDS seconds, into perf-NAME.data
-sampling() { perf record -q -F 1999 --call-graph fp -t "$pid" -o "$out/perf-$1.data" -- sleep "$2" 2> "$out/perf-$1.err" & }
+sampling() { perf record -q -F 1999 --call-graph fp -t "$pid" -o "$out/perf-$1.data" -- sleep "$2" 2> "$out/perf-$1.err" & sampler=$!; }
 type_in() { wtype -s 300 -d "${2:-70}" "$1"; }
 
 pulseaudio -n --daemonize=yes --exit-idle-time=-1 --realtime=no --high-priority=no \
@@ -106,7 +106,7 @@ wtype -k Escape
 type_in 'jjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkk' 100
 sleep 1
 mark typing-end
-wait
+wait "$sampler"
 grim "$out/typed.png"
 
 # 51 GOs, the last of which starts the chain of the rest of the show
@@ -132,7 +132,7 @@ wtype -k Escape
 type_in 'jjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkk' 150
 sleep 1
 mark playtyping-end
-wait
+wait "$sampler"
 grim "$out/playtyped.png"
 for phase in idle typing play playtyping; do
   perf report -i "$out/perf-$phase.data" --children --stdio -g none --percent-limit 0.7 --no-demangle > "$out/perf-$phase.children.txt" 2> /dev/null || true

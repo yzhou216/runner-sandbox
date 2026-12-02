@@ -20,9 +20,9 @@ for phase in idle typing play playtyping; do
     }
     END {
       for (k in n) {
-        m = n[k]; for (i = 1; i <= m; i++) a[i] = v[k, i]
+        m = n[k]; p90 = int(m * 0.9); if (p90 < 1) p90 = 1; for (i = 1; i <= m; i++) a[i] = v[k, i]
         asort(a)
-        printf "%-10s n=%-5d median=%-7d p90=%-7d max=%-7d total_ms=%.0f\n", k, m, a[int((m + 1) / 2)], a[int(m * 0.9) > 0 ? int(m * 0.9) : 1], a[m], sum[k] / 1000
+        printf "%-10s n=%-5d median=%-7d p90=%-7d max=%-7d total_ms=%.0f\n", k, m, a[int((m + 1) / 2)], a[p90], a[m], sum[k] / 1000
         delete a
       }
     }' "$dir/cinq.log" | sort
