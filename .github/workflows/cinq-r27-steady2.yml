@@ -24,9 +24,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
+        tree: [before, after]
         profile: [debug, release]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v5
       - if: runner.os == 'Linux'
@@ -36,7 +37,7 @@ jobs:
       - if: runner.os == 'macOS'
         run: rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update && rustup default "$RUST_VERSION"
       - name: build
-        working-directory: cinq
+        working-directory: cinq-${{ matrix.tree }}
         run: |
           flags=()
           [ "${{ matrix.profile }}" = release ] && flags+=(--release)
@@ -45,10 +46,10 @@ jobs:
           jq -r 'select(.executable != null and .profile.test == true) | .executable' ../build.json > ../bin.txt
           cat ../bin.txt
       - name: loop
-        working-directory: cinq
+        working-directory: cinq-${{ matrix.tree }}
         run: |
           bin=$(head -1 ../bin.txt)
-          label=${{ matrix.os }}-${{ matrix.profile }}
+          label=${{ matrix.os }}-${{ matrix.profile }}-${{ matrix.tree }}
           if [ "$RUNNER_OS" = Linux ]; then
             nix develop -c ../scripts/steady-loop.sh "$bin" "$label"
           else
@@ -57,6 +58,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: out-${{ matrix.os }}-${{ matrix.profile }}
-          path: cinq/out
+          name: out-${{ matrix.os }}-${{ matrix.profile }}-${{ matrix.tree }}
+          path: cinq-${{ matrix.tree }}/out
           if-no-files-found: ignore
