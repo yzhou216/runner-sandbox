@@ -12,6 +12,7 @@ mod collapsed;
 mod collapsed_changes;
 mod collapsed_expanding;
 mod collapsed_go;
+mod collapsed_modes;
 mod collapsed_search;
 mod collapsed_standby;
 mod collapsed_walk;
