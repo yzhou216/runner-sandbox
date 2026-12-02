@@ -4,44 +4,35 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Meta Lisp (tml) built and tested with Nix on GNU/Linux and Darwin, and with cargo on Windows
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Each commit of this branch holds a snapshot of the Meta Lisp compiler (the `tml` repository) in
+`tml/`, made with `git archive`. The workflow `tml-mvp.yml` runs `nix flake check -L ./tml` on
+`ubuntu-latest` (x86_64-linux), `ubuntu-24.04-arm` (aarch64-linux) and `macos-latest`
+(aarch64-darwin), and `cargo test --workspace` on `windows-latest`. The flake check builds the
+`mlisp` tool, runs every test (the interpreter, the formatter and converter, native code
+through LLVM and clang, and the programs under `tests/`), runs clippy and the REUSE lint, and
+from snapshot 80f263b on builds the Lean model with Lake and compares it with the interpreter.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Runs
 
-## Setup
+| Run | Snapshot | What it added | Outcome |
+|---|---|---|---|
+| 46720669364 | 82f2f2a | Type inference and patterns | all four succeeded |
+| 46771894813 | ae848a3 | Surface conversion and formatting | all four succeeded |
+| 46778013261 | e82ccb6 | The Lisp surface and procedural macros | all four succeeded |
+| 46787398455 | b1a6504 | Native code through LLVM | all four succeeded |
+| 46790901229 | f10d1ae | Reference counting in the runtime | all four succeeded |
+| 46793769166 | 52e4485 | Decision trees | all four succeeded |
+| 46797053028 | 7654c40 | Direct calls and inline arithmetic | all four succeeded |
+| 46812184392 | c38014a | The test programs of the milestones | cancelled while queued, superseded |
+| 46813581485 | 938c2a9 | The Lean model of the untyped kernel | all four succeeded |
+| 46821691110 | f3c1050 | More test programs, warnings, and the LGPL library | all four succeeded |
+| 46829646683 | ef707c6 | The typed kernel in Lean and its type safety proof | all four succeeded |
 
-Fork this repository, then clone it into the agent's skills directory:
+## Notes
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- Darwin jobs often waited twenty to forty minutes for a runner.
+- The Lean toolchain comes from Nixpkgs (`lean4`), so Lake builds the model offline in the
+  sandbox; the model and its proofs build on all three Nix platforms.
+- The Windows job runs the interpreter half of the test programs; native code is Unix only.
