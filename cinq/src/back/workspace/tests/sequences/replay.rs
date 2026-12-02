@@ -49,6 +49,10 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
             checks::show(&after).map_err(|error| format!("{error}, step {index} {command:?}"))?;
             checks::reverts(&text, &after, command)
                 .map_err(|error| format!("{error}, step {index} {command:?}"))?;
+            if index % 10 == 0 {
+                checks::saves(&after)
+                    .map_err(|error| format!("{error}, step {index} {command:?}"))?;
+            }
             seen.insert(kept(&after));
             Ok::<_, String>(after)
         })?;
@@ -70,6 +74,7 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
             .map(|(workspace, _)| workspace)
     };
     let end = step(end, &Command::ShowMode(false))?;
+    checks::saves(&end)?;
     let top = back(end, Command::Redo, "redo of the rest")?;
     let last = kept(&top);
     let undone = back(top, Command::Undo, "undo")?;

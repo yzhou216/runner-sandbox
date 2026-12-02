@@ -130,3 +130,17 @@ pub(super) fn reverts(before: &str, after: &Workspace, command: &Command) -> Res
     );
     Ok(())
 }
+
+/// Checks that the text of the show reads back as the same show, since a
+/// show that cinq saves and cannot open again loses the work
+pub(super) fn saves(workspace: &Workspace) -> Result<(), String> {
+    let text = shown(workspace);
+    let read = Workspace::from_show(&text, "/show")
+        .map_err(|error| format!("a show that is written cannot be read: {error}"))?;
+    ensure!(
+        shown(&read) == text,
+        "a show that is read back is written differently{}",
+        differ(&text, &shown(&read))
+    );
+    Ok(())
+}
