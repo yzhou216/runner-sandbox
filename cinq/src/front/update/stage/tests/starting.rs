@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the stage window as GO fires a picture or video cue through a
-//! start cue
-
 use std::net::{IpAddr, Ipv4Addr};
 
 use iced::window;
@@ -82,7 +79,6 @@ fn paused(closed: bool) -> App {
     if closed { closing(paused) } else { paused }
 }
 
-/// Returns the state once OSC starts the video cue
 fn osc_started(app: App) -> App {
     let from = IpAddr::V4(Ipv4Addr::LOCALHOST);
     app.handled(Message::Remote(from, Remote::Start("3".to_owned())))
@@ -98,4 +94,14 @@ fn stage_window_stays_as_it_is_when_osc_only_resumes_a_paused_video_cue() {
         let window = resumed.stage.window().is_some();
         assert_eq!((window, raising.units()), (!closed, 0), "closed: {closed}");
     });
+}
+
+#[test]
+fn osc_go_opens_the_stage_window_that_the_operator_closed_as_the_key_does() {
+    let (open, _) = show(vec![video(3)]).staged();
+    let from = IpAddr::V4(Ipv4Addr::LOCALHOST);
+    let (gone, _) = closing(open).handled(Message::Remote(from, Remote::Go));
+    let (reopened, opening) = gone.staged();
+    assert!(reopened.stage.window().is_some());
+    assert_eq!(opening.units(), 1);
 }
