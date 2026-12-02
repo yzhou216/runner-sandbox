@@ -24,7 +24,6 @@ fn heard(mix: &mut Mix, frames: usize) -> [Vec<f32>; 2] {
 }
 
 #[test]
-#[ignore = "a route that finds the ring of commands full is lost without a word"]
 fn route_that_finds_the_ring_full_reaches_the_sound_all_the_same() {
     let (mut mixer, mut mix, id, _manager) = crowded();
     mixer.route(id, gains(2, &[(1, [1.0, 0.0])]));
@@ -35,7 +34,6 @@ fn route_that_finds_the_ring_full_reaches_the_sound_all_the_same() {
 }
 
 #[test]
-#[ignore = "a removal that finds the ring of commands full is lost, and the sound plays on"]
 fn removal_that_finds_the_ring_full_still_stops_the_sound() {
     let (mut mixer, mut mix, id, _manager) = crowded();
     mixer.remove(id);
