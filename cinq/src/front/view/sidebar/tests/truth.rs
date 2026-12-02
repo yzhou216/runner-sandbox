@@ -68,3 +68,17 @@ fn a_cue_whose_file_is_still_loading_is_no_warning() {
     assert_eq!(told(&app), Vec::<String>::new());
     assert_eq!(warnings(&app), 0);
 }
+
+#[test]
+fn a_cue_whose_file_fails_to_load_is_one_warning() {
+    let app = App {
+        workspace: fresh(vec![audio(1)]).apply(loaded(
+            1,
+            "sound.ogg",
+            Media::Failed("gone".into()),
+        )),
+        ..App::default()
+    };
+    assert_eq!(told(&app), ["1 Sound: gone"].map(String::from));
+    assert_eq!(warnings(&app), 1);
+}

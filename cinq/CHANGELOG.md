@@ -292,6 +292,15 @@ Major changes and improvements in each release of cinq, newest first.
   ahead, which is about a third of a second, go round once more at most.
   Before, such a loop of a tenth of a second went round three times more, and
   one of a fiftieth of a second twenty times.
+- A cue whose file is still loading is no warning.  The sidebar does not list
+  it and the status bar does not count it, as the State column, the inspector,
+  and the OSC check already treat it, and it warns once the file fails to
+  load.  Before, opening a large show listed each such cue as "file not
+  loaded" and counted it until its file loaded.
+- A video cue whose file holds no sound, and which sends only to outputs that
+  were deleted, is no warning, since its picture still shows, as it is for
+  outputs whose devices failed.  Before, the cue list read *NO OUTPUT* and the
+  sidebar warned that it sent to no output.
 
 ## v0.1.8
 
