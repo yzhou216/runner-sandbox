@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the fade out of a sound that goes
-
 use super::{Bench, FRAMES, RAMP, SOUND, gains};
 
 /// Removes the sound of ID 1 from `bench`, which plays it on the first
