@@ -65,7 +65,8 @@ running)
   # The system path of nix-darwin, with $HOME expanded by the start script
   grep -q ':/run/current-system/sw/bin:' out/path.txt
   grep -qF "$HOME/.nix-profile/bin" out/path.txt
-  ! grep -qF '$HOME' out/path.txt
+  # shellcheck disable=SC2016
+  if grep -qF '$HOME' out/path.txt; then exit 1; fi
   # The job's shell lacks the system profile, so check the link itself
   readlink -f /run/current-system/sw/bin/t3 | tee out/t3.txt
   grep -q -- '-t3code-0.1.8/bin/t3$' out/t3.txt

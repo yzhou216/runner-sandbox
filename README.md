@@ -29,3 +29,12 @@ on `macos-latest` (aarch64) passed every step:
 The first run, [46789952849](https://github.com/yzhou216/runner-sandbox/actions/runs/46789952849),
 failed only on the test's `command -v t3`, since the job's shell does not
 have the system profile on its PATH.
+
+After the agent got the system path of nix-darwin (6e25e2c of the pull
+request), run [46825608107](https://github.com/yzhou216/runner-sandbox/actions/runs/46825608107)
+passed again.  The server's PATH held claude-code, codex, gh and git, then
+`/Users/runner/.nix-profile/bin` with `$HOME` expanded by the start script,
+`/run/current-system/sw/bin`, `/nix/var/nix/profiles/default/bin` and the
+defaults of macOS.  In that run the check for an unexpanded `$HOME` used
+`! grep`, which `set -e` ignores; the outcome above comes from its
+artifacts, and the check now fails its step on its own.
