@@ -35,9 +35,24 @@ inductive Value where
   | partialApplication (function : Value) (arguments : List Value)
   | primitive (name : String)
   | constructorFunction (constructor : Constructor)
+  /-- A term not yet evaluated, with the environment it is evaluated in.  The language is
+  pure, so forcing it again gives the same value, and the model does not record it -/
+  | thunk (environment : List (String × Value)) (term : Term)
   deriving Inhabited
 
 abbrev Environment := List (String × Value)
+
+/-- A field among fields sorted by label, before the first with a greater label. -/
+def insertByLabel {α : Type} (field : String × α) : List (String × α) → List (String × α)
+  | [] => [field]
+  | first :: rest =>
+    if field.1 ≤ first.1 then field :: first :: rest else first :: insertByLabel field rest
+
+/-- Fields sorted by label, as records keep them.  The type checker sorts the types of a
+record's fields the same way. -/
+def sortByLabel {α : Type} : List (String × α) → List (String × α)
+  | [] => []
+  | field :: fields => insertByLabel field (sortByLabel fields)
 
 /-- Why evaluation stopped without a value. -/
 inductive Failure where
@@ -56,18 +71,29 @@ def stuck {α : Type} (message : String) : Result α := throw (.stuck message)
 def withGroup (values : Environment) (group : List (String × List Clause)) : Environment :=
   group.map (fun (name, _) => (name, Value.recursive values group name)) ++ values
 
+/-- The functions of a block: its definitions whose values are lambdas. -/
+def lambdasOf (definitions : List (String × Term)) : List (String × List Clause) :=
+  definitions.filterMap fun (name, value) =>
+    match value with
+    | .lambda clauses => some (name, clauses)
+    | _ => none
+
+/-- A record's fields after an update, each with the updated value when there is one. -/
+def updateFields (fields updates : List (String × Value)) : List (String × Value) :=
+  fields.map fun (label, value) => (label, ((updates.find? (·.1 == label)).map (·.2)).getD value)
+
 def lookup (environment : Environment) (name : String) : Result Value :=
   match environment.find? (·.1 == name) with
   | some (_, value) => pure value
   | none => stuck s!"`{name}` is not bound"
 
 /-- How many arguments a function takes before it runs. -/
-def primitiveArity (name : String) : Option Nat :=
-  if ["%integer.toString", "%string.length", "%show", "%abort"].contains name then some 1
-  else if name == "%string.slice" then some 3
-  else if name.startsWith "%integer." || name.startsWith "%string." ||
-      ["%equal", "%compare"].contains name then some 2
-  else none
+def primitiveArity : String → Option Nat
+  | "%integer.add" | "%integer.subtract" | "%integer.multiply" | "%integer.divide"
+  | "%integer.remainder" | "%string.append" | "%equal" | "%compare" => some 2
+  | "%integer.toString" | "%string.length" | "%show" | "%abort" => some 1
+  | "%string.slice" => some 3
+  | _ => none
 
 def Value.arity : Value → Option Nat
   | .closure _ (clause :: _) => some clause.patterns.length
@@ -78,33 +104,44 @@ def Value.arity : Value → Option Nat
   | _ => none
 
 /-- The elements of a list value, if it is one. -/
-partial def Value.listElements : Value → Option (List Value)
+def Value.listElements : Value → Option (List Value)
   | .constructed constructor [] => if constructor.name == "%nil" then some [] else none
   | .constructed constructor [head, tail] =>
     if constructor.name == "%cons" then tail.listElements.map (head :: ·) else none
   | _ => none
 
-/-- Structural order: constructors by position in their type and then by fields, records by
-labels and then values, strings by code point.  Functions cannot be compared. -/
-partial def compare : Value → Value → Result Ordering
-  | .integer left, .integer right => pure (Ord.compare left right)
-  | .text left, .text right => pure (Ord.compare left right)
-  | .constructed left leftFields, .constructed right rightFields =>
-    match Ord.compare left.index right.index with
-    | .eq => compareAll leftFields rightFields
-    | other => pure other
-  | .record left, .record right =>
-    match Ord.compare (left.map (·.1)) (right.map (·.1)) with
-    | .eq => compareAll (left.map (·.2)) (right.map (·.2))
-    | other => pure other
-  | _, _ => stuck "only data can be compared"
-where
-  compareAll : List Value → List Value → Result Ordering
+mutual
+  /-- Structural order: constructors by position in their type and then by fields, records by
+  labels and then values, strings by code point.  Functions cannot be compared. -/
+  def compare : Value → Value → Result Ordering
+    | .integer left, .integer right => pure (Ord.compare left right)
+    | .text left, .text right => pure (Ord.compare left right)
+    | .constructed left leftFields, .constructed right rightFields =>
+      match Ord.compare left.index right.index with
+      | .eq => compareAll leftFields rightFields
+      | other => pure other
+    | .record left, .record right =>
+      match Ord.compare (left.map (·.1)) (right.map (·.1)) with
+      | .eq => compareFields left right
+      | other => pure other
+    | _, _ => stuck "only data can be compared"
+
+  /-- The order of the first values that differ. -/
+  def compareAll : List Value → List Value → Result Ordering
     | left :: lefts, right :: rights => do
       match ← compare left right with
       | .eq => compareAll lefts rights
       | other => pure other
     | _, _ => pure .eq
+
+  /-- The order of the first field values that differ, the labels being the same. -/
+  def compareFields : List (String × Value) → List (String × Value) → Result Ordering
+    | (_, left) :: lefts, (_, right) :: rights => do
+      match ← compare left right with
+      | .eq => compareFields lefts rights
+      | other => pure other
+    | _, _ => pure .eq
+end
 
 /-- A character the interpreter shows as an escape. -/
 def isControl (character : Char) : Bool :=
@@ -197,7 +234,7 @@ def primitive (name : String) (arguments : List Value) : Result Value :=
 
 mutual
   /-- The bindings a pattern makes when it matches a value. -/
-  partial def matchPattern : Pattern → Value → Option Environment
+  def matchPattern : Pattern → Value → Option Environment
     | .wildcard, _ => some []
     | .variable name, value => some [(name, value)]
     | .integer expected, .integer value => if expected == value then some [] else none
@@ -208,15 +245,15 @@ mutual
     | .or alternatives, value => matchFirst alternatives value
     | _, _ => none
 
-  partial def matchAll : List Pattern → List Value → Option Environment
+  def matchAll : List Pattern → List Value → Option Environment
     | [], [] => some []
-    | pattern :: patterns, value :: values => do
-      let first ← matchPattern pattern value
-      let others ← matchAll patterns values
-      some (first ++ others)
+    | pattern :: patterns, value :: values =>
+      match matchPattern pattern value, matchAll patterns values with
+      | some first, some others => some (first ++ others)
+      | _, _ => none
     | _, _ => none
 
-  partial def matchFirst : List Pattern → Value → Option Environment
+  def matchFirst : List Pattern → Value → Option Environment
     | [], _ => none
     | alternative :: alternatives, value =>
       (matchPattern alternative value).orElse fun _ => matchFirst alternatives value
@@ -240,15 +277,12 @@ mutual
         let arguments ← evalAll fuel environment arguments
         apply fuel function arguments
       | .block definitions body => do
-        let group := definitions.filterMap fun (name, value) =>
-          match value with
-          | .lambda clauses => some (name, clauses)
-          | _ => none
+        let group := lambdasOf definitions
         let values ← evalBlock fuel environment group definitions
         eval fuel (withGroup values group) body
       | .record fields => do
         let values ← evalFields fuel environment fields
-        pure (.record (values.mergeSort fun left right => decide (left.1 ≤ right.1)))
+        pure (.record (sortByLabel values))
       | .field record label => do
         match ← eval fuel environment record with
         | .record fields => lookup fields label
@@ -259,10 +293,14 @@ mutual
         match record with
         | .record fields =>
           if updates.all fun (label, _) => fields.any (·.1 == label) then
-            pure (.record (fields.map fun (label, value) =>
-              (label, ((updates.find? (·.1 == label)).map (·.2)).getD value)))
+            pure (.record (updateFields fields updates))
           else stuck "an update names a field the record does not have"
         | _ => stuck "a value that is not a record is updated"
+      | .delay inner => pure (.thunk environment inner)
+      | .force inner => do
+        match ← eval fuel environment inner with
+        | .thunk saved term => eval fuel saved term
+        | value => pure value
 
   def evalAll : Nat → Environment → List Term → Result (List Value)
     | 0, _, _ => throw .outOfFuel
