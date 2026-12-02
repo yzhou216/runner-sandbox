@@ -17,7 +17,7 @@ for name in plain trim; do
   ffprobe -v error -show_entries stream=codec_type,start_time,duration -of compact "$f"
   ffprobe -v error -ignore_editlist 1 -show_entries stream=codec_type,start_time,duration -of compact "$f" | sed 's/^/no edit list: /'
   ffprobe -v error -select_streams v:0 -show_entries frame=pkt_pos,pts_time -of csv=p=0 \
-    -read_intervals '%+#1' "$f" | tee "$out/$name.first"
+    -read_intervals '%+5' "$f" | sed -n 1p | tee "$out/$name.first"
   ffmpeg -v error -y -i "$f" -map 0:a:0 -ac 1 -f f32le "$out/$name.with"
   ffmpeg -v error -y -ignore_editlist 1 -i "$f" -map 0:a:0 -ac 1 -f f32le "$out/$name.without"
   pos=$(cut -d, -f2 "$out/$name.first")
