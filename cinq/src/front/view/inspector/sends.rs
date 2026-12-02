@@ -83,7 +83,6 @@ fn labels(app: &App) -> (usize, Vec<(String, Option<&Fault>)>) {
         .map(|output| one_line(&output.name))
         .collect();
     let columns = widest(&shown).min(NAME_MOST);
-    let plain: Vec<String> = shown.iter().map(|name| cut(name, columns)).collect();
     let names = outputs
         .iter()
         .zip(&shown)
@@ -92,7 +91,7 @@ fn labels(app: &App) -> (usize, Vec<(String, Option<&Fault>)>) {
             (named(name, columns, fault), fault)
         })
         .collect();
-    (widest(&plain), names)
+    (widest(shown.iter().map(|name| cut(name, columns))), names)
 }
 
 pub(super) fn view<'a>(app: &'a App, cue: &'a Cue) -> Element<'a, Message> {
@@ -141,7 +140,7 @@ fn send<'a>(
     let setting = Setting::Send(cue.id, output);
     let (field, shown) = typing(app, setting, "off", level.unwrap_or_default(), LEVEL_ROOM);
     let valid = rejection(app, setting, &shown).is_none();
-    let field = styled(app, field, &shown, "off", LEVEL_ROOM, valid);
+    let field = styled(app, setting, field, &shown, "off", LEVEL_ROOM, valid);
     let name = text(name)
         .width(fault.map_or(Length::Fixed(name_room), |_| Length::Shrink))
         .wrapping(Wrapping::None)
