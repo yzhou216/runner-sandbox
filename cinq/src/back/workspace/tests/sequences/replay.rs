@@ -1,0 +1,100 @@
+// SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+use std::collections::HashSet;
+
+use super::{
+    super::*,
+    checks::{self, differ, ensure, step},
+    commands,
+    dice::Dice,
+    show,
+};
+
+/// Returns the commands that a seed makes, each chosen for the show that the
+/// ones before it left
+pub(super) fn commands(seed: u64, steps: usize) -> Vec<Command> {
+    let dice = &mut Dice::new(seed);
+    let mut clipboard = Vec::new();
+    let mut workspace = show::start();
+    (0..steps)
+        .map(|_| {
+            let command = commands::command(&workspace, dice, &mut clipboard);
+            workspace = workspace.clone().apply(command.clone());
+            command
+        })
+        .collect()
+}
+
+/// Applies `commands` to the starting show, checking the show after each,
+/// then takes back every change and makes every change again, which must
+/// bring the show back to how it began and how it ended
+pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
+    let start = show::start();
+    let first = shown(&start);
+    let mut seen = HashSet::from([first.clone()]);
+    let end = commands
+        .iter()
+        .enumerate()
+        .try_fold(start, |before, (index, command)| {
+            let after = step(before, command)
+                .map_err(|error| format!("{error}, step {index} {command:?}"))?;
+            checks::show(&after).map_err(|error| format!("{error}, step {index} {command:?}"))?;
+            seen.insert(shown(&after));
+            Ok::<_, String>(after)
+        })?;
+    let last = shown(&end);
+    let back = |from: Workspace, command: Command, name: &str| {
+        (0..=commands.len()).try_fold(from, |workspace, index| {
+            let before = shown(&workspace);
+            let after = step(workspace, &command)?;
+            checks::show(&after)?;
+            let text = shown(&after);
+            ensure!(
+                seen.contains(&text),
+                "{name} {index} reaches a show that it never had{}",
+                differ(&before, &text)
+            );
+            Ok::<_, String>(after)
+        })
+    };
+    let undone = back(end, Command::Undo, "undo")?;
+    ensure!(
+        shown(&undone) == first,
+        "undo of all leaves the show changed{}",
+        differ(&first, &shown(&undone))
+    );
+    let redone = back(undone, Command::Redo, "redo")?;
+    ensure!(
+        shown(&redone) == last,
+        "redo of all leaves the show changed{}",
+        differ(&last, &shown(&redone))
+    );
+    Ok(())
+}
+
+/// Returns `commands` with as many removed as keep it failing, by trying
+/// to leave out ever smaller runs of them
+pub(super) fn shrunk(commands: Vec<Command>) -> Vec<Command> {
+    let mut size = commands.len();
+    let mut kept = commands;
+    while size > 0 {
+        let mut at = 0;
+        while at < kept.len() {
+            let trial: Vec<Command> = kept
+                .iter()
+                .enumerate()
+                .filter(|(index, _)| !(at..at + size).contains(index))
+                .map(|(_, command)| command.clone())
+                .collect();
+            if verdict(&trial).is_err() {
+                kept = trial;
+            } else {
+                at += size;
+            }
+        }
+        size /= 2;
+    }
+    kept
+}
