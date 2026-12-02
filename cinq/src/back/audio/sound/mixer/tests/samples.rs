@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the samples that the mix renders, past full scale and as integers
-
 use kira::backend::cpal::cpal::I24;
 
 use super::{Bench, FRAMES, SOUND, gains};

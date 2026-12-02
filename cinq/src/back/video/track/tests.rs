@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the times at which the samples of a track show, B-frames among
-//! them, and of where decoding a part of the picture starts, in open groups
-//! of pictures as well
-
 use super::{
     Sample, Track,
     timing::{span, timeline},
@@ -85,4 +81,16 @@ fn decoding_starts_at_the_sync_sample_before_the_picture_that_shows_first() {
     let (from, to, first) = track.span(0.35, 0.5).expect("the part has pictures");
     assert_eq!((from, to), (8, 14));
     assert!((first * 30.0 - 10.0).abs() < 1e-9, "{first}");
+}
+
+#[test]
+fn sync_samples_listed_out_of_order_still_start_decoding() {
+    let (samples, _) = timeline([1; 5].into_iter(), [].into_iter(), Some(&[4, 1]), 1);
+    let syncs: Vec<usize> = samples
+        .iter()
+        .enumerate()
+        .filter(|(_, sample)| sample.sync)
+        .map(|(index, _)| index)
+        .collect();
+    assert_eq!(syncs, [0, 3]);
 }
