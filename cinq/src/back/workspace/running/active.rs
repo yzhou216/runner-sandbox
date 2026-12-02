@@ -32,7 +32,7 @@ pub struct Active {
     pub id: CueId,
     /// Serial number of this firing, which tells a cue that GO fired again
     /// apart from one that kept running
-    pub(in crate::back) run: u32,
+    pub(crate) run: u32,
     /// Run of the cue whose start, or whose end for an auto-follow, starts
     /// this one, or `None` for the cue that GO itself starts.  A group
     /// starts the cues that it holds directly, and the cue that follows it
@@ -56,7 +56,7 @@ pub struct Active {
     pub(super) length: f64,
     pub(super) effect: Effect,
     /// Whether the action has begun, so that a fade or stop cue acts once
-    pub(super) started: bool,
+    pub(in crate::back::workspace) started: bool,
 }
 
 /// Where an active cue is in its lifetime.  An audio or video cue whose
