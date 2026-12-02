@@ -1,0 +1,24 @@
+== idle
+== typing
+diff       n=147   median=0       p90=1       max=6       total_ms=0
+draw       n=151   median=35      p90=62      max=90      total_ms=6
+event      n=274   median=26      p90=127     max=203     total_ms=13
+layout     n=147   median=10263   p90=10580   max=11713   total_ms=1517
+operate    n=149   median=19      p90=25      max=73      total_ms=3
+update     n=149   median=578     p90=7652    max=8101    total_ms=394
+view       n=147   median=8       p90=13      max=30      total_ms=1
+== play
+diff       n=94    median=1       p90=1       max=2       total_ms=0
+draw       n=94    median=88      p90=109     max=146     total_ms=9
+event      n=94    median=2773    p90=3148    max=3608    total_ms=259
+layout     n=94    median=130535  p90=141673  max=167145  total_ms=11559
+update     n=94    median=22179   p90=62508   max=63746   total_ms=3339
+view       n=94    median=12      p90=14      max=34      total_ms=1
+== playtyping
+diff       n=27    median=1       p90=1       max=2       total_ms=0
+draw       n=26    median=89      p90=116     max=136     total_ms=2
+event      n=126   median=1340    p90=1546    max=2807    total_ms=178
+layout     n=29    median=132781  p90=138032  max=141258  total_ms=3492
+operate    n=124   median=1513    p90=2585    max=3836    total_ms=216
+update     n=141   median=22462   p90=64588   max=73277   total_ms=4976
+view       n=27    median=13      p90=14      max=32      total_ms=0
