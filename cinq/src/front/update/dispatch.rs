@@ -73,8 +73,8 @@ impl App {
 
     /// Applies a message, after anything other than typing drops what the
     /// operator left half done.  A command typed halfway goes, so that a stray
-    /// `d` cannot wait through a click and an edit to delete a cue.  A level
-    /// or the channels typed into a field apply once it is left or at any
+    /// `d` cannot wait through a click and an edit to delete a cue.  Text
+    /// typed into a field applies once it is left or at any
     /// click outside it, before the message acts, so that GO fires a cue at the
     /// level typed and no key after a click opens a device.  A link that failed to
     /// open is forgotten once its help page closes.

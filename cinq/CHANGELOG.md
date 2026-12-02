@@ -293,8 +293,8 @@ Major changes and improvements in each release of cinq, newest first.
   Before, such a loop of a tenth of a second went round three times more, and
   one of a fiftieth of a second twenty times.
 - An output cannot take a name that another output has but for spaces around
-  it, so that `House` and `House ` are not both names in the list, the sends,
-  and the sidebar.  Before, both were accepted and read the same.
+  it, as the list, the sends, and the sidebar show both as `House`.  Before,
+  both were accepted and read the same.
 - Clearing the last send of a cue to an output that exists makes the cue play
   nowhere by choice, though it still holds a send to an output that was
   deleted.  Before, that send kept the cue stranded, so the sidebar said it
