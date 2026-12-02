@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the threads that open the devices, on devices that need no
-//! sound card
-
 mod panicking;
 
 use std::{
@@ -18,17 +15,20 @@ use std::{
 
 use super::{
     fakes::{Gate, MAIN, is_open, named, show},
-    settle, until, waiting,
+    settle, until,
 };
-use crate::back::{
-    Audio, Channels, Command, Fault, OutputEdit, READY_AHEAD, Workspace,
-    audio::{
-        patch::Need,
-        sound::{
-            mixer::Mixer,
-            opener::{Make, Opener},
+use crate::{
+    back::{
+        Audio, Channels, Command, Fault, OutputEdit, READY_AHEAD, Workspace,
+        audio::{
+            patch::Need,
+            sound::{
+                mixer::Mixer,
+                opener::{Make, Opener},
+            },
         },
     },
+    waiting,
 };
 
 /// Stream that tells when it closes
@@ -100,15 +100,13 @@ fn on_a(channels: Channels) -> Workspace {
         .apply(Command::EditOutput(MAIN, OutputEdit::Channels(channels)))
 }
 
-/// Waits until a device has noted `event`
 fn noted(events: &Mutex<Vec<String>>, event: &str) {
-    waiting(|| {
+    waiting::until("the device noting the event", || {
         logged(events)
             .iter()
             .any(|noted| noted == event)
             .then_some(())
-    })
-    .expect("the device noted the event within five seconds");
+    });
 }
 
 #[test]
