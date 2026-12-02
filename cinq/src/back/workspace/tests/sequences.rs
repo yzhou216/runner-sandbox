@@ -17,7 +17,7 @@ fn report(seed: u64, steps: usize) -> Option<String> {
     let error = replay::verdict(&shrunk).unwrap_err();
     let lines: Vec<String> = shrunk
         .iter()
-        .map(|command| format!("{command:.600?}"))
+        .map(|command| format!("{command:?}").chars().take(500).collect())
         .collect();
     Some(format!(
         "seed {seed}: {error}\nfewest commands, {}:\n{}",

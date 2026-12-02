@@ -44,7 +44,7 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
             seen.insert(shown(&after));
             Ok::<_, String>(after)
         })?;
-    let last = shown(&end);
+
     let back = |from: Workspace, command: Command, name: &str| {
         (0..=commands.len()).try_fold(from, |workspace, index| {
             let before = shown(&workspace);
@@ -59,7 +59,9 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
             Ok::<_, String>(after)
         })
     };
-    let undone = back(end, Command::Undo, "undo")?;
+    let top = back(end, Command::Redo, "redo of the rest")?;
+    let last = shown(&top);
+    let undone = back(top, Command::Undo, "undo")?;
     ensure!(
         shown(&undone) == first,
         "undo of all leaves the show changed{}",
@@ -77,6 +79,7 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
 /// Returns `commands` with as many removed as keep it failing, by trying
 /// to leave out ever smaller runs of them
 pub(super) fn shrunk(commands: Vec<Command>) -> Vec<Command> {
+    let wanted = verdict(&commands).err().unwrap_or_default();
     let mut size = commands.len();
     let mut kept = commands;
     while size > 0 {
@@ -88,7 +91,7 @@ pub(super) fn shrunk(commands: Vec<Command>) -> Vec<Command> {
                 .filter(|(index, _)| !(at..at + size).contains(index))
                 .map(|(_, command)| command.clone())
                 .collect();
-            if verdict(&trial).is_err() {
+            if verdict(&trial).is_err_and(|error| kind(&error) == kind(&wanted)) {
                 kept = trial;
             } else {
                 at += size;
@@ -97,4 +100,13 @@ pub(super) fn shrunk(commands: Vec<Command>) -> Vec<Command> {
         size /= 2;
     }
     kept
+}
+
+/// Returns what a failure says before its first number, to tell failures of
+/// one kind from another while shrinking
+fn kind(error: &str) -> &str {
+    error
+        .split(|c: char| c.is_ascii_digit())
+        .next()
+        .unwrap_or("")
 }
