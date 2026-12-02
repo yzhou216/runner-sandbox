@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the settings of the configuration file and where it lies
-
 use std::{fs, io, path::Path};
 
 use tempfile::TempDir;
@@ -113,4 +111,11 @@ fn file_gives_the_address_to_take_osc_commands_on() {
         );
         assert_eq!(messages(&problems), problem.as_slice(), "{value}");
     });
+}
+
+#[test]
+#[ignore = "an empty --config-dir stays relative, which the watcher cannot match"]
+fn file_of_an_empty_directory_name_is_absolute() {
+    let file = config::file(Some(Path::new("")));
+    assert!(file.as_deref().is_some_and(Path::is_absolute), "{file:?}");
 }
