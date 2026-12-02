@@ -84,6 +84,26 @@ impl Column {
         }
     }
 
+    /// Returns the text of every cue of the list in the column, in the order
+    /// of the list, which `known` keeps once it has worked them out, as the
+    /// width, the columns that show, and the heights of the rows each ask for
+    /// them all
+    pub(super) fn texts<'k>(
+        self,
+        workspace: &Workspace,
+        groups: &Groups,
+        known: &'k Known,
+    ) -> &'k [String] {
+        known.texts[self as usize].get_or_init(|| {
+            groups
+                .list()
+                .cues
+                .iter()
+                .map(|cue| self.text(workspace, groups, known, cue))
+                .collect()
+        })
+    }
+
     /// Returns whether the list shows the column at all, which a yielding
     /// column that holds no text in any row does not, as it tells nothing.
     /// A list with no cue keeps them all, so that its header names them.
@@ -91,19 +111,18 @@ impl Column {
         let cues = &groups.list().cues;
         !Self::YIELDING.contains(&self)
             || cues.is_empty()
-            || cues
+            || self
+                .texts(workspace, groups, known)
                 .iter()
-                .any(|cue| !self.text(workspace, groups, known, cue).is_empty())
+                .any(|text| !text.is_empty())
     }
 
     /// Returns the columns of the font that the longest text of the column
     /// takes, its title included
     pub(super) fn widest(self, workspace: &Workspace, groups: &Groups, known: &Known) -> usize {
-        groups
-            .list()
-            .cues
+        self.texts(workspace, groups, known)
             .iter()
-            .map(|cue| widest(self.text(workspace, groups, known, cue).lines()))
+            .map(|text| widest(text.lines()))
             .fold(self.title().width(), usize::max)
     }
 
