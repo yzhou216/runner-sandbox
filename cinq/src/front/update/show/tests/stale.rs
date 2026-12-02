@@ -46,10 +46,12 @@ fn failure_to_keep_goes_once_keeping_works_again() {
     fs::remove_file(&unsaved).expect("the file can go");
     app = renamed(app, "Three");
     // Tells the second failure, which came before the repair
-    app = app.with_keep_problem(kept_by(&mut keeper, &app));
+    let failed = kept_by(&mut keeper, &app);
+    app = app.with_keep_problem(failed);
     keeper.settled();
     app = renamed(app, "Four");
-    app = app.with_keep_problem(kept_by(&mut keeper, &app));
+    let failed = kept_by(&mut keeper, &app);
+    app = app.with_keep_problem(failed);
     keeper.settled();
     assert!(kept_file(&unsaved, Some(Path::new(STORM))).exists());
     assert_eq!(app.problems.keep, None);
