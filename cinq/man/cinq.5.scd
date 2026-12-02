@@ -38,8 +38,11 @@ TOML by default: it evens out spaces and blank lines, lines up the comments at
 the ends of lines, and folds each array onto one line or unfolds it over
 several to fit 80 columns, but never reorders keys or the items of arrays and
 inline tables.
-A file that is not TOML, or that *cinq* cannot write, stays as it is, and an
-editor that has the file open may offer to load it again.
+A file that is not TOML, or that *cinq* cannot write, stays as it is.
+*cinq* writes the file through a temporary file in the same directory that then
+takes its place, whenever it keeps the audio device or formats the file, so a
+file in a directory that *cinq* cannot write stays as it is too.
+An editor that has the file open may offer to load it again.
 
 The help page, which the key of *help* opens, names the keymap in use, opens
 with a short paragraph of first steps that names the keys to try first,
@@ -114,6 +117,8 @@ _tutorial.pdf_
 	the system.
 	*cinq --audio-devices* lists the ID and the name of each device, separated
 	by a tab, one device to a line.
+	A tab, line break, or backslash in a name prints as \\t, \\n, \\r, or
+	\\\\, so that each line keeps its two fields.
 	The *Default device* list in the sidebar of the main window chooses a
 	device as well, and *cinq* writes the choice here.
 	The *Device* list of an output names that choice in its default option, as
@@ -223,6 +228,9 @@ _tutorial.pdf_
 	A packet is a message or a bundle of them.
 	A message is carried out at once, and the time tag of a bundle is
 	ignored.
+	An element of a bundle that is not a message that *cinq* reads, as one with a
+	type tag that it does not know, is skipped with a warning, and the messages
+	beside it are carried out.
 	Of the messages of one packet the first 32 are carried out, and a warning
 	in the sidebar and on standard error says that the rest were dropped.
 	The addresses are those that QLab names, so that remote controls made for
@@ -258,6 +266,10 @@ _tutorial.pdf_
 	A command that moves the selection or the cue list in view also closes the
 	search line and takes the keyboard out of the field, so that what is typed
 	next cannot edit another cue.
+	A command that moves neither, as a pause, a resume, a stop, or a start,
+	leaves the field as it is, and a level typed into it keeps waiting until the
+	operator leaves the field.
+	_/go_ and _/panic_ apply it at once, as the keys do.
 	None of them changes the show, and none can be undone.
 	A packet that is not OSC, an address that is not listed, a number that no
 	cue has, and a start of a cue that cannot play, as one with no file or no
@@ -296,11 +308,15 @@ _tutorial.pdf_
 	start at the instant of GO always are, even at 0.
 	As time passes the sounds of a long chain follow, so that a chain of any
 	length keeps ahead of its sounds.
-	A sound that is not ready when it starts opens as it starts, and a slow
-	disk can make it late.
+	A cue that plays on several devices has its sound made ready on each,
+	so that GO starts every device together.
+	A sound that is not ready when GO fires it, as one on a device that comes
+	back or that a send returns to, opens on a thread of its own, and starts
+	as soon as it is open, a tick after GO on a quick disk and later on a slow
+	one, where the run has reached, while GO and the keys wait for nothing.
 	Each sound made ready holds its file open and a decoder thread that wakes
-	about every millisecond, so a small system may do better with fewer
-	seconds.
+	about every millisecond, for each device of its cue, so a small system may
+	do better with fewer seconds.
 	It is 10 unless the file sets another number.
 
 # KEYMAPS
@@ -572,10 +588,16 @@ more than move the selection or switch lists, so that a paste into the other
 list keeps its hint, and until the view crosses between the cue lists and the
 outputs, which keep registers apart.
 A paste into another show drops the sends to outputs that have no namesake
-there and the targets outside the cues pasted, and the status bar says how
-many, as in *Pasted 3 cues, dropped 2 sends*, with the key of undo.
+there and the targets outside the cues pasted, and a paste into the same show
+drops the targets of cues that were cut or deleted since.  The status bar says
+how many, as in *Pasted 3 cues, dropped 2 sends*, with the key of undo.
 It also counts the light cues that name instruments which the patch of that
 show lacks, as in *Pasted 3 cues, 2 unpatched*.
+A cue that was cut and pasted back into the show that it came from takes back
+its identity, so that the stop, pause, start, GoTo, and fade cues that act on
+it keep acting on it.
+A copy, a second paste of the same cut, and anything pasted into another show
+have identities of their own.
 Show mode locks *d*, *>*, and *<* with a motion as it locks *cut*, *delete*,
 *indent*, and *outdent*, and leaves *y* with a motion alone, as it leaves
 *copy*.
@@ -762,9 +784,10 @@ A text field of the inspector, a drop-down list, or a check box
 	which takes the keyboard from there, presses a button, and flips a check box.
 	A level typed into a field, the level of a cue, a send, the level of new
 	cues of an output, or that of an instrument of a light cue, applies once
-	the field is left, by Enter, Tab, a click, GO, or anything else the
-	operator does, so that a cue that plays does not follow each key, as the
-	*2* of *-25* would make it.
+	the field is left, by Enter, Tab, a click outside it, GO, or anything
+	else the operator does, so that a cue that plays does not follow each key,
+	as the *2* of *-25* would make it.
+	A click inside the field, as to mend a typo, leaves it as it is.
 	A level field takes *-inf* as -60, silence, and shows -60 as *-inf*, so
 	that silence reads as it is typed in every field of a level.
 	A send field or the field of new cues takes *off* as it takes an empty
@@ -869,8 +892,8 @@ The inspector of an output has a line of help beside each field, which says
 what the field takes and what it does, and which turns red and says why where
 the value typed is not applied, as for a name that another output has,
 channels that are neither one nor two, or a level out of range.
-Where the keyboard leaves a field that holds such a value, the status bar
-tells the reason, since the field shows the value that holds again.
+Where the keyboard or a click leaves a field that holds such a value, the
+status bar tells the reason, since the field shows the value that holds again.
 The actions that edit cues edit the outputs in the same way while they show.
 *edit*, *edit_start*, and *change_name* enter the Name field of the output
 with the caret at its end, at its start, or with all of it selected.
@@ -1348,7 +1371,8 @@ page.
 	A key that types a character but continues no label is ignored, and the mode
 	stays on, so that a slip never runs the keys after it as commands.
 	A key that types no character leaves hint mode and does nothing else, the key
-	of *cancel* among them.
+	of *cancel* among them, except a bare letter bound to *cancel* in a keymap of
+	the file's own, which the mode reads as a letter of a label.
 	The keys of *go* and *panic* act as everywhere and leave it too, and so does
 	any press of a mouse button or turn of the wheel in the main window, any
 	change of the size of the window, any start or end of a cue in the Active
@@ -1363,8 +1387,8 @@ page.
 	outputs show.
 	While the mode is on, it shows only what acts there: a request for a label,
 	or the letters typed so far, the key of *cancel* as the key that leaves, or
-	Backspace where no key is bound to *cancel*, and the keys of *go* and
-	*panic*.
+	Backspace where no key is bound to *cancel* or the key is a bare letter, and
+	the keys of *go* and *panic*.
 	It does nothing while a text field has the keyboard, which takes the key for
 	typing, or while the stage window has it.
 	A closed drop-down list, a check box, or a button that has the keyboard gives
@@ -1511,6 +1535,9 @@ page.
 *save_as*
 	Save the show in a file that the file chooser of the desktop picks,
 	which the show goes by from then on.
+	The name loses its *.toml* endings and one *.cinq* before them, and then
+	takes *.cinq.toml*, so *NAME*, *NAME.toml*, and *NAME.cinq.toml* all save
+	*NAME.cinq.toml*.
 
 *fullscreen*
 	Toggle the stage window, which shows the pictures of picture and video
@@ -1560,7 +1587,8 @@ Where exactly one warning would be left out, the sidebar lists it instead of
 the line *and 1 more*.
 Each time *cinq* reads the file, as it starts and after each change, it writes
 the problems to standard error as well, quoting the lines of the file around
-each problem that lies in a part of it, with that part marked.
+each problem that lies in a part of it, with that part marked, except a
+problem more than 16000 bytes along its line, which shows without the mark.
 On a terminal, the problems take a screen of their own while any are left, as
 a pager's text does, and those of each reading take the place of those before.
 Once none are left, the terminal shows again what it showed before, and
@@ -1620,6 +1648,13 @@ terminal that cannot switch screens, such as one whose *TERM* is _dumb_.
 
 The help page shows the keys as they ended up, and leaves out the actions that
 the keymap in use binds to no key.
+
+When a part of *cinq* meets an internal error on one item of its work, as the
+light output does on one round of sending, it goes on with the next item and
+writes the error to standard error.
+The sidebar then lists a warning of the form *Light output: internal error*,
+and the status bar counts it, until that part next finishes an item without an
+error.
 
 # EXAMPLES
 

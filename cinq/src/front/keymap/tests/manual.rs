@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the manual page of the configuration file, whose table lists
-//! the keys of every action in the order of the help page
-
 use std::iter;
 
 use super::*;
@@ -61,4 +58,14 @@ fn manual_lists_the_keys_of_the_keymap_in_order() {
         Action::listed().map(|action| vec![action.name().to_owned(), notated(&keymap, action)]);
     // Fails on the first row of man/cinq.5.scd that differs
     itertools::assert_equal(table(), iter::chain([header], actions));
+}
+
+#[test]
+fn examples_of_the_manual_page_raise_no_problem() {
+    let examples: Vec<&str> = MANUAL.split("```").skip(1).step_by(2).collect();
+    assert_eq!(examples.len(), 6);
+    examples.into_iter().for_each(|example| {
+        let (_, _, _, problems) = config::parse(example);
+        assert!(problems.is_empty(), "{example}: {problems:?}");
+    });
 }
