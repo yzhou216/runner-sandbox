@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tree: [base, base2, c2, c3, c4, c5, c6]
+        tree: [base3, c5, c7]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -38,7 +38,7 @@ jobs:
       - name: Build cinq with symbols and frame pointers
         run: |
           tree=${{ matrix.tree }}
-          [ "$tree" = base2 ] && tree=base
+          case "$tree" in base?) tree=base ;; esac
           cp -r "trees/$tree" "$RUNNER_TEMP/src"
           cd "$RUNNER_TEMP/src"
           git init -q && git add -A && git -c user.name=x -c user.email=x@x commit -qm snapshot
