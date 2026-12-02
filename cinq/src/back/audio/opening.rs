@@ -75,8 +75,7 @@ impl Audio {
                     let grown = channels_of(&self.mixers, &key)
                         .zip(offered)
                         .is_some_and(|(have, offered)| offered > have);
-                    let need = needs.iter().find(|need| need.key == key);
-                    if let Some(need) = need.filter(|_| grown) {
+                    if let Some(need) = needs.iter().find(|need| grown && need.key == key) {
                         self.reopened(vec![need.clone()], &[]);
                     }
                 }
@@ -95,7 +94,6 @@ impl Audio {
     /// next part of the sync starts them, and so do those that come to play
     /// on a device that opens at last.
     pub(super) fn revived(&mut self) {
-        let due = self.tried.elapsed() >= RETRY;
         let (failed, rest): (Vec<Need>, Vec<Need>) = self
             .patch
             .needs()
@@ -109,18 +107,22 @@ impl Audio {
         // Dante Virtual Soundcard offers more channels once they are raised
         let short: Vec<Need> = rest
             .into_iter()
-            .filter(|need| {
-                channels_of(&self.mixers, &need.key).is_some_and(|have| have < need.channels)
-            })
+            .filter(|need| self.short(need))
             .filter(|need| self.probes.due(&need.key))
             .collect();
         short.iter().for_each(|need| {
             self.probes.asked(&need.key);
             self.opener.probe(need);
         });
-        if due {
+        if self.tried.elapsed() >= RETRY {
             self.reopened(failed, &[]);
         }
+    }
+
+    /// Returns whether the device of `need` is open with fewer channels
+    /// than its outputs need
+    pub(super) fn short(&self, need: &Need) -> bool {
+        channels_of(&self.mixers, &need.key).is_some_and(|have| have < need.channels)
     }
 
     /// Opens the devices of `needs` anew and closes those of the keys in

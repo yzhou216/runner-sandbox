@@ -2,15 +2,12 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how the problems are drawn, wherever standard error points
-
 use std::fmt;
 
 use miette::{MietteDiagnostic, ReportHandler, Severity};
 
 use super::Look;
 
-/// Returns a diagnostic as a handler of `look` draws it at `width`
 fn drawn(look: Look, width: Option<u16>) -> String {
     struct Show<'a>(&'a dyn ReportHandler, &'a MietteDiagnostic);
     impl fmt::Display for Show<'_> {
@@ -62,4 +59,22 @@ fn characters_follow_the_terminal_that_was_asked() {
 fn report_wraps_at_the_width_it_is_given() {
     let lines = |width| drawn(PLAIN, Some(width)).lines().count();
     assert!(lines(20) > lines(120));
+}
+
+#[test]
+fn colors_of_sixteen_million_follow_the_terminal_that_was_asked() {
+    let look = Look {
+        color: true,
+        ..PLAIN
+    };
+    let palette = drawn(look, None);
+    let truecolor = drawn(
+        Look {
+            truecolor: true,
+            ..look
+        },
+        None,
+    );
+    assert!(!palette.contains(";2;"), "{palette:?}");
+    assert!(truecolor.contains(";2;"), "{truecolor:?}");
 }

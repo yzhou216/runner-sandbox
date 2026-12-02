@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how typed seconds read
-
 use super::Seconds;
 
 fn seconds(text: &str) -> Seconds {
@@ -42,4 +40,12 @@ fn text_that_reads_as_no_time_is_invalid_unless_empty() {
     assert!(!seconds("1:").is_valid());
     assert!(!seconds("-2").is_valid());
     assert!(!seconds("1e40").is_valid());
+}
+
+#[test]
+fn widening_keeps_the_digits_typed() {
+    assert_eq!(super::widen(0.7), 0.7);
+    assert_eq!(super::widen(2.001), 2.001);
+    assert_eq!(super::widen(0.0), 0.0);
+    assert_eq!(super::widen(f32::MAX), f64::from(f32::MAX));
 }
