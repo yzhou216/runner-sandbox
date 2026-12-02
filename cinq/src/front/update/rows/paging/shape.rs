@@ -66,15 +66,18 @@ impl Shape {
         self.scrolled + (self.top(to, rows) - self.top(from, rows))
     }
 
-    /// Returns how many rows of a list of `rows` rows fit whole in the view
-    /// from the row at the top of it
+    /// Returns how many rows fit whole in the view from the row at the top
+    /// of it, in a list of `rows` rows.  Room that is left past the last row
+    /// counts as rows of the average height, so that a list shorter than its
+    /// view still has a page of rows.
     pub(in crate::front::update) fn fitting(&self, rows: usize) -> usize {
         if self.content <= 0.0 {
             return 0;
         }
         let from = self.row_at(self.scrolled, rows);
         let end = self.top(from, rows) + self.view;
-        partition(from, rows, &|row| self.top(row + 1, rows) <= end) - from
+        let spare = ((end - self.content) / (self.content / rows as f32)).max(0.0);
+        partition(from, rows, &|row| self.top(row + 1, rows) <= end) - from + spare as usize
     }
 
     /// Returns the first and the last row, counted from zero, that are in
