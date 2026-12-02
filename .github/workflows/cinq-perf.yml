@@ -2,15 +2,13 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Measures cinq on a show of 5000 cues, master f514b673e (old) against
-# 0fbe09b69 (new): the time of a view build and of opening and saving the show
-# (cargo tests in release, job units), and the time from an OSC /go to the
-# sound on two null sinks, with the memory and threads of cinq while it plays
-# through the show (job go, perf/record.sh)
+# Times the view build, the columns, and opening and saving a show of 5000
+# cues for the trees between master f514b673e and 0fbe09b69 on one runner, the
+# trees taking turns, to tell the runner from the change
 name: cinq perf
 on:
   push:
-    paths: ['perf/**', 'cinq-new/**', '.github/workflows/cinq-perf.yml']
+    paths: ['perf-same/**', 'trees/**', '.github/workflows/cinq-perf.yml']
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -22,17 +20,11 @@ defaults:
 env:
   OLD: f514b673efd86041f6fa93e96f20c01b4c3ccd70
 jobs:
-  units:
-    strategy:
-      fail-fast: false
-      matrix:
-        tree: [old, new]
+  same:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@main
-      # Commit before wimpysworld/nothing-but-nix#56, whose TMPDIR under /nix
-      # makes the installer of Nix 2.35.4 fail with permission denied
       - uses: wimpysworld/nothing-but-nix@baf7355748bb5651f08b839669d6bb39051b2874
       - uses: cachix/install-nix-action@master
         with:
@@ -40,94 +32,51 @@ jobs:
           extra_nix_config: |
             extra-substituters = https://yzhou216.cachix.org
             extra-trusted-public-keys = yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-      - name: Get the source and add the timing test
-        run: |
-          mkdir -p "$RUNNER_TEMP/work"
-          src=$RUNNER_TEMP/work/src
-          if [ "${{ matrix.tree }}" = old ]; then
-            mkdir "$src"
-            git -C "$src" init -q
-            git -C "$src" fetch -q --depth 1 https://github.com/yzhou216/cinq "$OLD"
-            git -C "$src" checkout -q FETCH_HEAD
-          else
-            cp -r cinq-new "$src"
-            git -C "$src" init -q
-            git -C "$src" add -A
-            git -C "$src" -c user.name=x -c user.email=x@x commit -qm snapshot
-          fi
-          cat perf/opensave.rs "perf/extra-${{ matrix.tree }}.rs" > "$src/src/opensave.rs"
-          printf '\n#[cfg(test)]\nmod opensave;\n' >> "$src/src/main.rs"
-          echo "src=$src" >> "$GITHUB_ENV"
       - name: Make the show
         run: |
           nix build --out-link "$RUNNER_TEMP/tools" nixpkgs#ffmpeg-headless nixpkgs#gawk
           PATH=$(for tool in "$RUNNER_TEMP"/tools*; do printf '%s/bin:' "$(readlink -f "$tool")"; done)$PATH
           bash perf/make-show.sh "$RUNNER_TEMP/show"
-          ls -l "$RUNNER_TEMP/show"
-      - name: Build the tests
+      - name: Build the test binary of each tree
         run: |
-          cd "$src"
-          nix develop .#default -c cargo test --release --no-run 2>&1 | tail -20
-      - name: Time them
+          mkdir -p "$RUNNER_TEMP/work" "$RUNNER_TEMP/bins"
+          export CARGO_TARGET_DIR=$RUNNER_TEMP/target
+          for tree in old b45a32254 a7ffe649b 5d66e3610 d8b2d9685 4a462d2f4 new; do
+            src=$RUNNER_TEMP/work/$tree
+            mkdir "$src"
+            case "$tree" in
+              old)
+                git -C "$src" init -q
+                git -C "$src" fetch -q --depth 1 https://github.com/yzhou216/cinq "$OLD"
+                git -C "$src" checkout -q FETCH_HEAD ;;
+              new) cp -r cinq-new/. "$src" ;;
+              *) cp -r "trees/$tree/." "$src" ;;
+            esac
+            [ -d "$src/.git" ] || {
+              git -C "$src" init -q
+              git -C "$src" add -A
+              git -C "$src" -c user.name=x -c user.email=x@x commit -qm snapshot
+            }
+            case "$tree" in
+              old | b45a32254 | a7ffe649b) extra=old ;;
+              *) extra=new ;;
+            esac
+            cat perf/opensave.rs "perf/extra-$extra.rs" > "$src/src/opensave.rs"
+            printf '\n#[cfg(test)]\nmod opensave;\n' >> "$src/src/main.rs"
+            bin=$(cd "$src" && nix develop .#default -c cargo test --release --no-run --message-format=json 2> "$RUNNER_TEMP/build-$tree.log" | grep -F '"test":true' | grep -o '"executable":"[^"]*"' | tail -1 | cut -d\" -f4)
+            echo "$tree: $bin"
+            cp "$bin" "$RUNNER_TEMP/bins/$tree"
+          done
+          ls -l "$RUNNER_TEMP/bins"
+      - name: Time them, taking turns
         run: |
           mkdir -p out
-          cd "$src"
-          for run in 1 2 3 4 5; do
-            echo "==== run $run"
-            nix develop .#default -c cargo test --release timing -- --ignored --nocapture --test-threads=1 2>&1 | tee -a "$GITHUB_WORKSPACE/out/view.log" | grep -E 'cues:|test result|panicked|FAILED' || true
-            nix develop .#default -c cargo test --release speed -- --ignored --nocapture --test-threads=1 2>&1 | tee -a "$GITHUB_WORKSPACE/out/speed.log" | grep -E 'cues:|test result|panicked|FAILED' || true
-            SHOW=$RUNNER_TEMP/show/perf.cinq.toml nix develop .#default -c cargo test --release opening_and_saving -- --ignored --nocapture --test-threads=1 2>&1 | tee -a "$GITHUB_WORKSPACE/out/opensave.log" | grep -E '_ms|test result|panicked|FAILED' || true
-          done
+          # Each round runs the trees in the order of their names
+          cd "$RUNNER_TEMP/work/new"
+          nix develop .#default -c bash "$GITHUB_WORKSPACE/perf-same/run.sh" "$RUNNER_TEMP/bins" "$RUNNER_TEMP/show/perf.cinq.toml" "$GITHUB_WORKSPACE/out"
       - if: always()
         uses: actions/upload-artifact@main
         with:
-          name: units-${{ matrix.tree }}
-          path: out
-          if-no-files-found: ignore
-  go:
-    strategy:
-      fail-fast: false
-      matrix:
-        tree: [old, new]
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@main
-      - uses: wimpysworld/nothing-but-nix@baf7355748bb5651f08b839669d6bb39051b2874
-      - uses: cachix/install-nix-action@master
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-          extra_nix_config: |
-            extra-substituters = https://yzhou216.cachix.org
-            extra-trusted-public-keys = yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-      - name: Build cinq and the tools
-        run: |
-          if [ "${{ matrix.tree }}" = old ]; then
-            nix build --out-link result-cinq "github:yzhou216/cinq/$OLD#cinq"
-          else
-            nix build --out-link result-cinq ./cinq-new#cinq
-          fi
-          nix build --out-link tools nixpkgs#sway-unwrapped nixpkgs#grim \
-            nixpkgs#pulseaudio nixpkgs#ffmpeg-headless nixpkgs#gawk
-          nix build --out-link alsa-plugins nixpkgs#alsa-plugins
-          ls -d tools* result-cinq alsa-plugins
-          mkdir -p out
-          { stat -c 'cinq binary: %s bytes' "$(readlink -f result-cinq/bin/cinq)"
-            nix path-info -S "$(readlink -f result-cinq)" | gawk '{ print "closure: " $2 " bytes" }'
-            nix path-info -s "$(readlink -f result-cinq)" | gawk '{ print "output: " $2 " bytes" }'; } | tee out/size.txt
-      - name: Play through the show twice
-        run: |
-          PATH=$(for tool in tools*; do printf '%s/bin:' "$(readlink -f "$tool")"; done)$PATH
-          export ALSA_PLUGIN_DIR
-          ALSA_PLUGIN_DIR=$(readlink -f alsa-plugins)/lib/alsa-lib
-          for run in 1 2; do
-            mkdir -p "out/run$run"
-            timeout -k 10 1200 bash -x perf/record.sh result-cinq/bin/cinq "out/run$run" 600 2>&1 | tee "out/run$run/record.log" > /dev/null
-            bash perf/analyze.sh "out/run$run" | tee "out/run$run/report.txt"
-          done
-      - if: always()
-        uses: actions/upload-artifact@main
-        with:
-          name: go-${{ matrix.tree }}
+          name: same
           path: out
           if-no-files-found: ignore
