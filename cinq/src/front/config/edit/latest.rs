@@ -5,7 +5,7 @@
 //! Order of the writes of the audio device, which threads make
 
 use std::{
-    collections::HashMap,
+    collections::BTreeMap,
     path::{Path, PathBuf},
     sync::Mutex,
 };
@@ -14,7 +14,7 @@ use super::keep_audio_device;
 use crate::lock::lock;
 
 /// Number of the latest choice that each file has taken
-static KEPT: Mutex<HashMap<PathBuf, u64>> = Mutex::new(HashMap::new());
+static KEPT: Mutex<BTreeMap<PathBuf, u64>> = Mutex::new(BTreeMap::new());
 
 /// Keeps the audio device as [`keep_audio_device`] does, unless `file` has
 /// taken a later choice already, so that the latest choice wins whichever
