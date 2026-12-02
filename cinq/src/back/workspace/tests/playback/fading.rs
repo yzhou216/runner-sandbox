@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of fades, and of the cues that they leave alone or cancel
-
 use super::*;
 
 #[test]
