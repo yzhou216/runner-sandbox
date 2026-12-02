@@ -154,7 +154,6 @@ fn one_channel_is_singular() {
 }
 
 #[test]
-#[ignore = "outputs on one device share one warning only if they spell its name alike"]
 fn outputs_on_one_device_share_a_warning_even_where_one_kept_an_older_name() {
     let renamed = Device::Named {
         id: "coreaudio:DanteVirtualSoundcard_UID".to_owned(),

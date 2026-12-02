@@ -53,7 +53,6 @@ fn opened(opens: &Mutex<Vec<String>>, key: &str) -> usize {
 }
 
 #[test]
-#[ignore = "the retry of a device waits from the latest answer of any device"]
 fn a_device_is_tried_again_two_seconds_after_its_own_answer_whatever_another_device_does() {
     let make = Slow {
         gate: Gate::closed(),
