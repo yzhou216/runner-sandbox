@@ -16,16 +16,19 @@ use std::{
 use itertools::Itertools;
 
 use super::voice::opened;
-use crate::back::{
-    Audio, Channels, Command, CueId, Device, Fault, OutputEdit, OutputId, Workspace,
-    audio::{
-        devices::fault::RETRY,
-        patch::{Need, Patch},
-        sound::{
-            mixer::{Mix, Mixer},
-            opener::{Make, Opener},
+use crate::{
+    back::{
+        Audio, Channels, Command, CueId, Device, Fault, OutputEdit, OutputId, Workspace,
+        audio::{
+            devices::fault::RETRY,
+            patch::{Need, Patch},
+            sound::{
+                mixer::{Mix, Mixer},
+                opener::{Make, Opener},
+            },
         },
     },
+    waiting,
 };
 
 pub(super) const MAIN: OutputId = OutputId(1);
@@ -61,40 +64,65 @@ const HANG: Duration = Duration::from_secs(10);
 /// the device is busy exactly as long as the scenario needs, however slow the
 /// machine is.  A gate that is open lets every thread through.
 #[derive(Clone)]
-pub(super) struct Gate(Arc<(Mutex<bool>, Condvar)>);
+pub(super) struct Gate {
+    open: Arc<(Mutex<bool>, Condvar)>,
+    /// Threads that have found the gate closed, so that a test can tell that
+    /// an open is under way
+    held: Arc<AtomicUsize>,
+}
 
 impl Default for Gate {
     fn default() -> Self {
-        Self(Arc::new((Mutex::new(true), Condvar::new())))
+        Self::new(true)
     }
 }
 
 impl Gate {
-    pub(super) fn closed() -> Self {
-        Self(Arc::new((Mutex::new(false), Condvar::new())))
+    fn new(open: bool) -> Self {
+        Self {
+            open: Arc::new((Mutex::new(open), Condvar::new())),
+            held: Arc::new(AtomicUsize::new(0)),
+        }
     }
 
-    /// Lets the threads that wait at the gate through, now and later
+    pub(super) fn closed() -> Self {
+        Self::new(false)
+    }
+
+    /// Holds the threads that pass from now on, as a drive that goes to sleep
+    pub(super) fn close(&self) {
+        let (open, _) = &*self.open;
+        *open.lock().unwrap_or_else(PoisonError::into_inner) = false;
+    }
+
     pub(super) fn release(&self) {
-        let (open, waiting) = &*self.0;
+        let (open, waiting) = &*self.open;
         *open.lock().unwrap_or_else(PoisonError::into_inner) = true;
         waiting.notify_all();
     }
 
-    /// Waits until the gate is open
     pub(super) fn pass(&self) {
-        let (open, waiting) = &*self.0;
-        let _ = waiting.wait_timeout_while(
-            open.lock().unwrap_or_else(PoisonError::into_inner),
-            HANG,
-            |open| !*open,
-        );
+        let (open, waiting) = &*self.open;
+        let guard = open.lock().unwrap_or_else(PoisonError::into_inner);
+        if !*guard {
+            self.held.fetch_add(1, Ordering::SeqCst);
+        }
+        let _ = waiting.wait_timeout_while(guard, HANG, |open| !*open);
+    }
+
+    /// Waits until `threads` threads have been held at the gate, so that a
+    /// test acts only once the opens it means to interrupt are under way
+    pub(super) fn holds(&self, threads: usize) {
+        waiting::until("the opens held at the gate", || {
+            (self.held.load(Ordering::SeqCst) >= threads).then_some(())
+        });
     }
 }
 
 /// Devices that fail to open once `gate` lets them, and that offer `offers`
 /// channels, and the counts of the opens and of the looks that they were
-/// asked for
+/// asked for.  The failures show where a device was opened again, and that a
+/// sync never waits on one.
 #[derive(Clone, Default)]
 pub(super) struct Fake {
     pub(super) gate: Gate,

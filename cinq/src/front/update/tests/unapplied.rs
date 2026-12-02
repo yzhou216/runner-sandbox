@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the reason that the status bar tells when the keyboard leaves a
-//! field that holds a value that was not applied
-
 use super::{after, show, typed_setting};
 use crate::{
     back::{OutputId, Place},
@@ -60,7 +57,7 @@ fn a_value_that_applied_or_a_click_or_typing_in_the_field_tells_nothing() {
     assert_eq!(
         leaving(bad(), Message::Clicked),
         None,
-        "a click can land in it"
+        "a name applies as it reads, so its field says why"
     );
     let more = Message::SettingTyped(Setting::OutputName(MAIN), "Output 12".to_owned());
     assert_eq!(leaving(bad(), more), None);
