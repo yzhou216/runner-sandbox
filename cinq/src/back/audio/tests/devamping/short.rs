@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use super::*;
+use crate::back::{Media, audio::probe};
 
 /// Returns how many seconds later than its devamp cue planned the sound of
 /// a run leaves a loop of `length` seconds that starts at half a second, for
@@ -10,6 +11,18 @@ use super::*;
 fn late_by(length: f32) -> f64 {
     let to = 0.5 + length;
     let (directory, workspace) = vamp(RATE, 3.0, (0.5, to), 0.0);
+    // The cue knows what the decoder reads ahead, as it does once its file has
+    // loaded
+    let probed = probe(&directory.path().join("silence.wav")).expect("the file can be played");
+    let workspace = workspace.apply(loaded(
+        1,
+        "silence.wav",
+        Media::Loaded {
+            duration: probed.duration,
+            sound: Some(probed.duration),
+            ahead: probed.ahead,
+        },
+    ));
     let (rig, before) = Rig::start(&directory, workspace).run(43, go_at(42));
     let planned = rig
         .workspace
