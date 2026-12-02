@@ -21,14 +21,10 @@ pub(super) fn osc_listen(table: &DeTable) -> (Option<SocketAddr>, Option<Problem
     let Some((value, span)) = table.get("osc_listen").map(spanned) else {
         return (None, None);
     };
-    let address = match value {
-        DeValue::String(text) => socket_address(text),
-        _ => None,
-    };
-    if address.is_some() {
-        return (address, None);
+    match value.as_str().and_then(socket_address) {
+        Some(address) => (Some(address), None),
+        None => (None, Some(Problem::at(span, osc_listen_fault(value)))),
     }
-    (None, Some(Problem::at(span, osc_listen_fault(value))))
 }
 
 /// Returns what to say of the value of `osc_listen` that is no address to

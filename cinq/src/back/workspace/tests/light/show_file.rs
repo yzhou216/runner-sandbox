@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the show file with a patch and light cues
-
 use super::*;
 use crate::back::PatchEdit;
 
