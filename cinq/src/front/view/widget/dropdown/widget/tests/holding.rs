@@ -19,7 +19,10 @@ fn enter_held_down_opens_the_menu_once_and_its_repeats_leave_it_open() {
     assert!(rig.is_open());
     let again = rig.send(&mut list, away(), &repeated_enter());
     assert!(again.steps().is_empty(), "a repeat picks nothing");
-    assert!(rig.is_open(), "the menu stays open for the operator to read");
+    assert!(
+        rig.is_open(),
+        "the menu stays open for the operator to read"
+    );
 }
 
 #[test]
