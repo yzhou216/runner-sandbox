@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the history of places, which know nothing of the show
-
 use super::*;
 use crate::back::{CueId, OutputId};
 
@@ -13,6 +11,16 @@ fn cue(id: u32) -> Spot {
 
 fn everywhere(_: Spot) -> bool {
     true
+}
+
+impl History {
+    fn can_go_back(&self, here: Spot, alive: impl Fn(Spot) -> bool) -> bool {
+        self.behind.iter().any(|&spot| spot != here && alive(spot))
+    }
+
+    fn can_go_forward(&self, here: Spot, alive: impl Fn(Spot) -> bool) -> bool {
+        self.ahead.iter().any(|&spot| spot != here && alive(spot))
+    }
 }
 
 /// Returns the history after a jump that leaves each of `places` in turn

@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of readying the cues of a group ahead
-
 use super::*;
 
 #[test]
