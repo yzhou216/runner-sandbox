@@ -1,0 +1,489 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The GHC bootstrap chain of nixpkgs#595759 (Hugs -> MicroHs -> GHC 6.2.2,
+# with aarch64 and riscv64 support), built by Nix natively on a RISE riscv64
+# board, from nixpkgs's riscv64 bootstrap tools.  The session branch
+# ghc-bootstrap/2026-11-23-riscv64-nix verified an earlier commit, partly
+# under QEMU; this workflow puts together the parts of it that worked:
+#
+# - The stdenv is built as root outside the sandbox, since the bootstrap
+#   tools' gcc maps itself below vm.mmap_min_addr, where only root may map
+#   (riseproject-dev/riscv-runner#138, NixOS/nixpkgs#514892).
+# - An amd64 job fetches the fixed outputs that cache.nixos.org lacks.
+#   Fetching them on riscv64 would build Python and tzdata 2026f, whose check
+#   fails since late November 2026.
+# - After each milestone, every store path is copied into the artifact
+#   `nix-cache`.  A run starts from that of run FROM, and a re-run from its
+#   own, so `gh run rerun` carries on after a stop or a lost runner.
+# - RISE loses its runners every day between about 03:10 and 03:30 UTC, so
+#   builds end by 02:00 UTC, a milestone that would not fit stops the run,
+#   and the board starts only after 04:00 UTC.
+name: ghc-bootstrap-riscv64
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-riscv64.yml
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  G: haskell.compiler.ghc622Bootstrap
+  REV: 2ba261e660d2e4ba2ed218dc1f78106eadbbf4c1
+  ATTRS: >-
+    haskell.compiler.ghc622Bootstrap
+    haskell.compiler.ghc622Bootstrap.tests.fixpoint
+    haskell.compiler.ghc622Bootstrap.tests.hello
+  # Run whose artifact `nix-cache` a first attempt starts from, if any
+  FROM: ''
+  # The stdenv's bootstrap stages: stage 2 has the xgcc that the bootstrap
+  # tools' gcc builds, stage 3 the glibc and stage 4 the final gcc
+  STAGE2: stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv
+  STAGE3: stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv
+  STAGE4: stdenv.__bootPackages.stdenv.__bootPackages.stdenv
+  # Memory, disk and load every ten minutes, in the background of each build
+  RESLOG: >-
+    while sleep 600; do
+    echo "[res] $(date -u +%T)
+    mem $(free -m | awk '/^Mem/ { print $3 "M used, " $7 "M available" }'),
+    disk $(df -h / | awk 'NR == 2 { print $3 " used, " $4 " free" }'),
+    load $(cut -d ' ' -f 1-3 /proc/loadavg)";
+    done
+  # Fails and stops the run unless $1 more minutes end by the deadline
+  FITS: |
+    if [ $(($(date +%s) + $1 * 60)) -gt "$DEADLINE" ]; then
+      echo "::notice::$1 more minutes would run past $(date -u -d "@$DEADLINE" +%R) UTC, so this run stops here"
+      echo "STOP=1" >> "$GITHUB_ENV"
+      exit 1
+    fi
+  # Builds the attributes $@ until the deadline, and stops the run if cut off
+  BUILD: |
+    left=$((DEADLINE - $(date +%s)))
+    [ "$left" -gt 0 ] || left=1 # timeout 0 would mean no limit
+    rc=0
+    timeout "$left" nice -n 19 nix build --keep-going --no-link -f . "$@" || rc=$?
+    if [ "$rc" = 124 ]; then
+      echo "::warning::The build ran into the deadline, so this run stops here"
+      echo "STOP=1" >> "$GITHUB_ENV"
+    fi
+    exit "$rc"
+  # The same for the attribute $1 of the stdenv, as root outside the sandbox,
+  # then gives the store back to the runner user
+  ROOT_BUILD: |
+    left=$((DEADLINE - $(date +%s)))
+    [ "$left" -gt 0 ] || left=1 # timeout 0 would mean no limit
+    rc=0
+    sudo timeout "$left" nice -n 19 env "PATH=$PATH" "NIX_SSL_CERT_FILE=$NIX_SSL_CERT_FILE" \
+      nix-build -Q --no-out-link --keep-going -A "$1" \
+      --option sandbox false --option max-jobs 1 --option cores 4 \
+      --option extra-substituters "file://$RUNNER_TEMP/nix-cache?trusted=true" || rc=$?
+    sudo chown -R "$(id -u):$(id -g)" /nix
+    if [ "$rc" = 124 ]; then
+      echo "::warning::The build ran into the deadline, so this run stops here"
+      echo "STOP=1" >> "$GITHUB_ENV"
+    fi
+    exit "$rc"
+  # Copies every store path into the binary cache and packs it for upload
+  PACK: >-
+    nix copy --all --to "file://$RUNNER_TEMP/nix-cache?compression=zstd" &&
+    echo "$(find "$RUNNER_TEMP/nix-cache" -name '*.narinfo' | wc -l) paths, $(du -sh "$RUNNER_TEMP/nix-cache" | cut -f1)" &&
+    tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/nix-cache.tar" nix-cache
+
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+
+      - name: checkout nixpkgs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.REV }}
+          path: nixpkgs
+          persist-credentials: false
+
+      # Fixed outputs are the same on every platform.  The amd64 derivations
+      # with the same name, hash and method, which make up a fixed output's
+      # path, fetch them with amd64's fetchers from cache.nixos.org.
+      - name: fetch sources natively
+        working-directory: nixpkgs
+        run: |
+          read -ra attrs <<< "$ATTRS"
+          # shellcheck disable=SC2016
+          key='def fixed: .value as $d | $d.outputs.out | select(.hash != null) | "\($d.name) \(.method) \(.hash)";'
+          nix build --dry-run --argstr system riscv64-linux -f . "${attrs[@]}" 2>&1 |
+            sed -n '/will be built:$/,/will be fetched/p' | { grep -o '/nix/store/[^ ]*\.drv$' || true; } > riscv64.txt
+          xargs -r nix derivation show < riscv64.txt |
+            jq -r "$key"' .derivations | to_entries[] | fixed' | sort -u > fixed.txt
+          nix derivation show -r -f . "${attrs[@]}" |
+            jq -r --rawfile fixed fixed.txt "$key"'
+              ($fixed | split("\n") | map(select(. != "") | {(.): true}) | add // {}) as $f
+              | .derivations | to_entries[] | select($f[fixed] // false) | "/nix/store/" + .key' > amd64.txt
+          echo "$(wc -l < fixed.txt) fixed outputs to fetch, $(wc -l < amd64.txt) of them from amd64:"
+          cut -d ' ' -f 1 fixed.txt
+          sed 's/$/^*/' amd64.txt | xargs -r nix build --no-link
+          xargs -r nix-store -q --outputs < amd64.txt |
+            xargs -r nix copy --to "file://$RUNNER_TEMP/nix-cache?compression=zstd"
+          mkdir -p "$RUNNER_TEMP/nix-cache"
+          tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/sources.tar" nix-cache
+
+      - name: upload the sources
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sources
+          path: ${{ runner.temp }}/sources.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
+
+      # Under two hours of the board before the deadline would not repay the
+      # download of the binary cache
+      - name: wait for the board's day
+        run: |
+          now=$(date +%s)
+          start=$(date -u -d 04:00 +%s)
+          if [ "$now" -lt "$start" ]; then
+            echo "waiting until $(date -u -d "@$start")"
+            sleep $((start - now))
+          fi
+
+  chain:
+    needs: sources
+    runs-on: ubuntu-24.04-riscv
+    # Under RISE's pod deadline of about six days
+    timeout-minutes: 7200
+    steps:
+      # 6.2.2's fixed heap address must lie below where mmap starts with the
+      # unlimited stack of the builds
+      - name: machine
+        run: |
+          uname -a
+          nproc
+          free -g
+          df -h / "$RUNNER_TEMP"
+          echo "vm.mmap_min_addr: $(cat /proc/sys/vm/mmap_min_addr)"
+          echo "stack limit: $(ulimit -s) soft, $(ulimit -Hs) hard"
+          (ulimit -s unlimited && grep -m 3 -v '^0' /proc/self/maps) || true
+
+      - name: deadline
+        run: |
+          d=$(date -u -d 02:00 +%s)
+          [ "$d" -gt "$(date +%s)" ] || d=$((d + 86400))
+          echo "DEADLINE=$d" >> "$GITHUB_ENV"
+          echo "builds end by $(date -u -d "@$d")"
+
+      - name: download the binary cache
+        if: github.run_attempt != '1' || env.FROM != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/download
+          run-id: ${{ github.run_attempt != '1' && github.run_id || env.FROM }}
+          github-token: ${{ github.token }}
+
+      - name: download the sources
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sources
+          path: ${{ runner.temp }}/download
+
+      - name: unpack the binary cache
+        run: |
+          for t in nix-cache sources; do
+            [ ! -f "$RUNNER_TEMP/download/$t.tar" ] || tar -C "$RUNNER_TEMP" -xf "$RUNNER_TEMP/download/$t.tar"
+          done
+          rm -r "$RUNNER_TEMP/download"
+          cache=$RUNNER_TEMP/nix-cache
+          mkdir -p "$cache/nar" "$cache/log" "$cache/realisations" "$cache/debuginfo"
+          [ -f "$cache/nix-cache-info" ] ||
+            printf 'StoreDir: /nix/store\nWantMassQuery: 1\nPriority: 10\n' > "$cache/nix-cache-info"
+          echo "$(find "$cache" -name '*.narinfo' | wc -l) paths, $(du -sh "$cache" | cut -f1)"
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 2
+            cores = 4
+            extra-substituters = file://${{ runner.temp }}/nix-cache?trusted=true
+            log-lines = 100
+
+      - name: checkout nixpkgs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.REV }}
+          path: nixpkgs
+          persist-credentials: false
+
+      - name: plan
+        working-directory: nixpkgs
+        run: |
+          read -ra attrs <<< "$ATTRS"
+          nix build --dry-run -f . "${attrs[@]}" 2> plan.txt || { cat plan.txt; exit 1; }
+          grep 'will be' plan.txt
+
+      # One step per milestone, since a running job's log cannot be read.
+      # Each step first checks that its expected time on the board still fits.
+      - name: build the stdenv's xgcc
+        working-directory: nixpkgs
+        run: |
+          bash -c "$FITS" fits 600 || exit 0
+          bash -c "$RESLOG" & reslog=$!
+          trap 'kill "$reslog"' EXIT
+          bash -c "$ROOT_BUILD" build "$STAGE2"
+          bash -c "$PACK"
+
+      - name: upload the binary cache (xgcc)
+        if: env.STOP == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
+
+      - name: build the stdenv's glibc
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          bash -c "$FITS" fits 150 || exit 0
+          bash -c "$RESLOG" & reslog=$!
+          trap 'kill "$reslog"' EXIT
+          bash -c "$ROOT_BUILD" build "$STAGE3"
+          bash -c "$PACK"
+
+      - name: upload the binary cache (glibc)
+        if: env.STOP == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
+
+      - name: build the stdenv's final gcc
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          bash -c "$FITS" fits 660 || exit 0
+          bash -c "$RESLOG" & reslog=$!
+          trap 'kill "$reslog"' EXIT
+          bash -c "$ROOT_BUILD" build "$STAGE4"
+          bash -c "$PACK"
+
+      - name: upload the binary cache (gcc)
+        if: env.STOP == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
+
+      - name: build the stdenv
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          bash -c "$FITS" fits 540 || exit 0
+          bash -c "$RESLOG" & reslog=$!
+          trap 'kill "$reslog"' EXIT
+          bash -c "$ROOT_BUILD" build stdenv
+          bash -c "$PACK"
+
+      - name: upload the binary cache (stdenv)
+        if: env.STOP == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
+
+      - name: build Hugs, MicroHs, stage 1 and the runtime
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          bash -c "$FITS" fits 600 || exit 0
+          bash -c "$RESLOG" & reslog=$!
+          trap 'kill "$reslog"' EXIT
+          bash -c "$BUILD" build "$G.stage1" "$G.rts"
+          bash -c "$PACK"
+
+      - name: upload the binary cache (stage 1)
+        if: env.STOP == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
+
+      - name: build base and haskell98
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          bash -c "$FITS" fits 420 || exit 0
+          bash -c "$RESLOG" & reslog=$!
+          trap 'kill "$reslog"' EXIT
+          bash -c "$BUILD" build "$G.base" "$G.stage2.haskell98"
+          bash -c "$PACK"
+
+      - name: upload the binary cache (base)
+        if: env.STOP == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
+
+      - name: build stage 2, part 1
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          bash -c "$FITS" fits 470 || exit 0
+          bash -c "$RESLOG" & reslog=$!
+          trap 'kill "$reslog"' EXIT
+          bash -c "$BUILD" build "$G.stage2.hc1"
+          bash -c "$PACK"
+
+      - name: upload the binary cache (part 1)
+        if: env.STOP == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
+
+      - name: build stage 2, part 2
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          bash -c "$FITS" fits 400 || exit 0
+          bash -c "$RESLOG" & reslog=$!
+          trap 'kill "$reslog"' EXIT
+          bash -c "$BUILD" build "$G.stage2.hc2"
+          bash -c "$PACK"
+
+      - name: upload the binary cache (part 2)
+        if: env.STOP == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
+
+      - name: build stage 2, part 3, and link it
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          bash -c "$FITS" fits 470 || exit 0
+          bash -c "$RESLOG" & reslog=$!
+          trap 'kill "$reslog"' EXIT
+          bash -c "$BUILD" build "$G.stage2"
+          bash -c "$PACK"
+
+      - name: upload the binary cache (stage 2)
+        if: env.STOP == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
+
+      - name: build stages 3 to 5 and the fixpoint check
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          bash -c "$FITS" fits 180 || exit 0
+          bash -c "$RESLOG" & reslog=$!
+          trap 'kill "$reslog"' EXIT
+          bash -c "$BUILD" build "$G.tests.fixpoint"
+          bash -c "$PACK"
+
+      - name: upload the binary cache (stages 3 to 5)
+        if: env.STOP == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
+
+      - name: build the installed compiler and its test
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          bash -c "$FITS" fits 200 || exit 0
+          bash -c "$RESLOG" & reslog=$!
+          trap 'kill "$reslog"' EXIT
+          bash -c "$BUILD" build "$G" "$G.tests.hello"
+
+      # The report without the stage 3 files, which all differ from stage 2's
+      - name: fixpoint report
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          out=$(nix build --no-link --print-out-paths -f . "$G.tests.fixpoint")
+          awk '/^stage 3 vs stage 2/ { p = 1 } p || !/^differs: /' "$out/report.txt"
+
+      - name: collect the build logs
+        if: always()
+        run: sudo tar -C /nix/var/log/nix -cf "$RUNNER_TEMP/logs.tar" drvs
+
+      - name: upload the build logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs
+          path: ${{ runner.temp }}/logs.tar
+          overwrite: true
+
+      # Also after a failed or cut-off build, while the upload still ends
+      # well before the runners are lost
+      - name: fill the binary cache
+        if: always()
+        run: |
+          if [ "$(date +%s)" -gt $((DEADLINE + 40 * 60)) ]; then
+            echo "::notice::Too late to upload the binary cache again"
+            exit 0
+          fi
+          bash -c "$PACK"
+          echo "FILLED=1" >> "$GITHUB_ENV"
+
+      - name: upload the binary cache
+        if: always() && env.FILLED == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache
+          path: ${{ runner.temp }}/nix-cache.tar
+          overwrite: true
+          compression-level: 0
+          retention-days: 14
