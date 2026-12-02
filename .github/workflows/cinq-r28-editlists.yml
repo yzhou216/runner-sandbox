@@ -62,7 +62,7 @@ jobs:
             cinq/target
           key: cinq-r23-ubuntu-latest-${{ github.sha }}
           restore-keys: cinq-r23-ubuntu-latest-
-      - run: sudo apt-get install -y ffmpeg
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: ./proof.sh 2>&1 | tee proof.log
       - if: always()
         uses: actions/upload-artifact@v4
