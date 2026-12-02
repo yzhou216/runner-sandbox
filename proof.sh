@@ -20,7 +20,7 @@ for name in plain trim; do
     -read_intervals '%+#1' "$f" | tee "$out/$name.first"
   ffmpeg -v error -y -i "$f" -map 0:a:0 -ac 1 -f f32le "$out/$name.with"
   ffmpeg -v error -y -ignore_editlist 1 -i "$f" -map 0:a:0 -ac 1 -f f32le "$out/$name.without"
-  pos=$(cut -d, -f1 "$out/$name.first")
+  pos=$(cut -d, -f2 "$out/$name.first")
   (cd cinq && PROOF_FILE=$out/$name.mp4 PROOF_PICTURE_POS=$pos PROOF_WITH=$out/$name.with \
     PROOF_WITHOUT=$out/$name.without \
     nix develop -c cargo test proof_ -- --nocapture --test-threads=1 2>&1 | command grep -E "^PROOF|test result|panicked|error" )
