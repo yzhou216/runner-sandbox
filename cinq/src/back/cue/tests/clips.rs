@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the clip that a cue plays and of the loop inside it
-
 use super::*;
 
 #[test]
@@ -116,4 +114,11 @@ fn loop_shorter_than_a_millisecond_plays_nothing_as_kira_would_spin_on_it() {
     assert!(!vamp(2.0, 2.002).loops_briefly());
     assert!(vamp(2.0, 2.002).clip().is_some());
     assert!(!vamp(5.0, 3.0).loops_briefly());
+}
+
+#[test]
+fn loop_of_exactly_a_millisecond_is_not_shorter_than_a_millisecond() {
+    let exact = vamp(2.0, 2.001);
+    assert!(!exact.loops_briefly(), "a loop of 2 to 2.001 plays nothing");
+    assert!(exact.clip().is_some());
 }
