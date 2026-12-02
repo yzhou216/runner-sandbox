@@ -34,19 +34,22 @@ fn acted(app: App, message: Message) -> (usize, bool) {
 }
 
 #[test]
-fn a_cue_moved_under_its_field_keeps_the_keyboard_there_and_a_changed_one_takes_it_away() {
-    let (stays, changed) = acted(held(), Message::Move(1));
-    assert!(!changed, "the moved cue is still the selected one");
+fn a_cue_moved_under_its_field_is_still_the_selected_one() {
+    assert!(!acted(held(), Message::Move(1)).1);
+}
+
+#[test]
+fn a_delete_a_paste_or_an_undo_that_changes_the_cue_takes_the_keyboard_from_its_field() {
     let copied = after(held(), [Message::Copy(1)]);
     let added = after(held(), [Message::Add(Place::After, 1)]);
-    [
-        ("delete", acted(held(), Message::Delete(1))),
-        ("paste", acted(copied, Message::Paste(Place::After, 1))),
-        ("undo", acted(added, Message::Undo(1))),
-    ]
-    .into_iter()
-    .for_each(|(what, (units, changed))| {
-        assert!(changed, "{what} selects another cue");
-        assert_eq!(units, stays + 1, "{what} takes the keyboard from the field");
-    });
+    // Revealing the selection and measuring the rows make two tasks, and the
+    // unfocus a third
+    assert_eq!(
+        [
+            acted(held(), Message::Delete(1)),
+            acted(copied, Message::Paste(Place::After, 1)),
+            acted(added, Message::Undo(1)),
+        ],
+        [(3, true); 3]
+    );
 }
