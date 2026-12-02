@@ -49,3 +49,17 @@ fn clearing_the_send_to_the_only_output_left_is_no_send_to_a_gone_output() {
     let app = after(app, [Message::Focus(Focus::Cues)]);
     assert_eq!(app.workspace.stranded().count(), 0, "cleared on purpose");
 }
+
+#[test]
+fn a_name_typed_over_an_output_applies_once_the_field_is_left_and_undoes_whole() {
+    let app = typed_name(two(), MAIN, "Front");
+    assert_eq!(
+        names(&app),
+        ["Main", "Output 1"],
+        "nothing half typed applies"
+    );
+    let left = app.next(Message::Focus(Focus::Next)).0;
+    assert_eq!(names(&left), ["Front", "Output 1"]);
+    let undone = after(left, [Message::Undo(1)]);
+    assert_eq!(names(&undone), ["Main", "Output 1"]);
+}
