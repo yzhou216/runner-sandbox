@@ -39,17 +39,16 @@ jobs:
       - uses: actions/cache/restore@v6
         with:
           path: |
-            ~/.cargo/registry
-            ~/.cargo/git
             /mnt/viewperf-target
-          key: viewperf-ubuntu-latest-${{ github.sha }}
-          restore-keys: viewperf-ubuntu-latest-
+          key: viewperf2-ubuntu-latest-${{ github.sha }}
+          restore-keys: viewperf2-ubuntu-latest-
       - name: Build cinq with symbols and frame pointers
         run: |
+          rm -rf ~/.cargo/registry/src
           cd cinq
           git init -q && git add -A && git -c user.name=x -c user.email=x@x commit -qm snapshot
           export CARGO_TARGET_DIR=/mnt/viewperf-target CARGO_PROFILE_RELEASE_DEBUG=line-tables-only RUSTFLAGS='-C force-frame-pointers=yes'
-          for try in 1 2 3; do
+          for _ in 1 2 3; do
             nix develop .#default -c cargo build --release 2>&1 | tail -40 && break
           done
           test -x /mnt/viewperf-target/release/cinq
@@ -60,10 +59,8 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: |
-            ~/.cargo/registry
-            ~/.cargo/git
             /mnt/viewperf-target
-          key: viewperf-ubuntu-latest-${{ github.sha }}
+          key: viewperf2-ubuntu-latest-${{ github.sha }}
       - name: Fetch the tools
         run: |
           nix build --out-link tools nixpkgs#sway-unwrapped nixpkgs#wtype nixpkgs#grim \
