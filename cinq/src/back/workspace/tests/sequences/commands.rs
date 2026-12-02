@@ -9,6 +9,16 @@ use crate::back::{Advance, Edit};
 
 const WORDS: [&str; 5] = ["", "Storm", "Rain \"a\"", "x\ny", "  "];
 const TIMES: [f32; 6] = [0.0, 0.025, 0.5, 1.0, 3.0, 12.0];
+const TYPED: [&str; 7] = ["", "-1", "NaN", "inf", "1e40", "abc", "0,5"];
+
+/// Returns text typed into a field of seconds, mostly a time that reads
+fn typed(dice: &mut Dice) -> String {
+    if dice.chance(25) {
+        dice.pick(&TYPED).to_owned()
+    } else {
+        dice.pick(&TIMES).to_string()
+    }
+}
 
 fn ids(workspace: &Workspace, dice: &mut Dice) -> Vec<CueId> {
     let all: Vec<CueId> = workspace.cues().map(|cue| cue.id).collect();
@@ -40,11 +50,12 @@ fn edit(workspace: &Workspace, dice: &mut Dice, id: CueId) -> Edit {
     match dice.below(12) {
         0 => Edit::Name(dice.pick(&WORDS).to_owned()),
         1 => Edit::Number(dice.pick(&WORDS).to_owned()),
+        2 if dice.chance(10) => Edit::Level(dice.pick(&[f32::NEG_INFINITY, -60.0, 12.0])),
         2 => Edit::Level(-60.0 + dice.below(70) as f32),
         3 => Edit::Advance(dice.pick(Advance::VARIANTS)),
-        4 => Edit::PreWait(dice.pick(&TIMES).into()),
-        5 => Edit::PostWait(dice.pick(&TIMES).into()),
-        6 => Edit::Duration(dice.pick(&TIMES).into()),
+        4 => Edit::PreWait(typed(dice).into()),
+        5 => Edit::PostWait(typed(dice).into()),
+        6 => Edit::Duration(typed(dice).into()),
         7 => Edit::Loop(dice.chance(50)),
         8 => Edit::StopTarget(dice.chance(50)),
         9 => Edit::Notes(dice.pick(&WORDS).to_owned()),
@@ -76,7 +87,11 @@ pub(super) fn command(workspace: &Workspace, dice: &mut Dice, clipboard: &mut Ve
             list,
             kind: dice.pick(Kind::VARIANTS),
             at: place(workspace, dice, list),
-            count: 1 + dice.below(3),
+            count: if dice.chance(5) {
+                dice.pick(&[0, 40])
+            } else {
+                1 + dice.below(3)
+            },
         },
         8..=15 => Command::Delete(chosen),
         16..=19 => {
@@ -94,7 +109,11 @@ pub(super) fn command(workspace: &Workspace, dice: &mut Dice, clipboard: &mut Ve
         },
         27..=35 => Command::Move {
             cue: id,
-            by: dice.below(9) as isize - 4,
+            by: if dice.chance(5) {
+                dice.pick(&[isize::MIN, isize::MAX])
+            } else {
+                dice.below(9) as isize - 4
+            },
         },
         36..=42 => Command::Indent(chosen),
         43..=48 => Command::Outdent(chosen),
@@ -117,7 +136,17 @@ pub(super) fn command(workspace: &Workspace, dice: &mut Dice, clipboard: &mut Ve
             cue: dice.chance(80).then_some(id),
         },
         88..=89 => Command::Start(id),
-        90..=94 => Command::Undo,
+        90..=92 => Command::Undo,
+        93..=94 => Command::Redo,
+        95 => Command::ShowMode(dice.chance(40)),
+        96 => workspace
+            .active()
+            .first()
+            .map_or(Command::Tick(0.0), |run| Command::Heard {
+                cue: run.id,
+                run: run.run,
+                played: f64::from(dice.pick(&TIMES)),
+            }),
         _ => Command::Redo,
     }
 }

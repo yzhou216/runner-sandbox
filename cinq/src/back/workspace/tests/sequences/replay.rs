@@ -38,8 +38,13 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
         .iter()
         .enumerate()
         .try_fold(start, |before, (index, command)| {
+            let locked = before.show_mode().then(|| kept(&before));
             let after = step(before, command)
                 .map_err(|error| format!("{error}, step {index} {command:?}"))?;
+            ensure!(
+                locked.is_none_or(|text| text == kept(&after)),
+                "a command changes the show in show mode, step {index} {command:?}"
+            );
             checks::show(&after).map_err(|error| format!("{error}, step {index} {command:?}"))?;
             seen.insert(kept(&after));
             Ok::<_, String>(after)
@@ -61,6 +66,7 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
             })
             .map(|(workspace, _)| workspace)
     };
+    let end = step(end, &Command::ShowMode(false))?;
     let top = back(end, Command::Redo, "redo of the rest")?;
     let last = kept(&top);
     let undone = back(top, Command::Undo, "undo")?;
