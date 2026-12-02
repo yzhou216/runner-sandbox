@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Counts how often a connection to a port that was just closed succeeds
+name: cinq r27 steady4 probe
+on: push
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  probe:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          cat > "$RUNNER_TEMP/probe.rs" <<'RS'
+          use std::{net::{TcpListener, TcpStream}, thread, time::Duration};
+          fn main() {
+              let (mut same, mut connected, mut refused, mut other, mut bind_failed) = (0, 0, 0, 0, 0);
+              for _ in 0..30_000 {
+                  let first = match TcpListener::bind("127.0.0.1:0") {
+                      Ok(listener) => listener.local_addr().unwrap(),
+                      Err(_) => { bind_failed += 1; thread::sleep(Duration::from_millis(1)); continue; }
+                  };
+                  if TcpListener::bind("127.0.0.1:0").is_ok_and(|l| l.local_addr().unwrap() == first) { same += 1; }
+                  match TcpStream::connect_timeout(&first, Duration::from_secs(1)) {
+                      Ok(_) => connected += 1,
+                      Err(error) if error.kind() == std::io::ErrorKind::ConnectionRefused => refused += 1,
+                      Err(_) => other += 1,
+                  }
+              }
+              println!("RESULT same port twice {same}, connected to a closed port {connected}, refused {refused}, other errors {other}, bind failures {bind_failed}");
+          }
+          RS
+          rustc -O -o "$RUNNER_TEMP/probe" "$RUNNER_TEMP/probe.rs"
+          "$RUNNER_TEMP/probe"
