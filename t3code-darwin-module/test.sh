@@ -62,8 +62,9 @@ running)
   grep -qxF "n$HOME" out/cwd.txt
   ps -E -ww -o command= -p "$pid" | tr ' ' '\n' | grep '^PATH=' | tee out/path.txt
   grep -q 'claude-code' out/path.txt
-  command -v t3 | tee out/t3.txt
-  test "$(command -v t3)" = /run/current-system/sw/bin/t3
+  # The job's shell lacks the system profile, so check the link itself
+  readlink -f /run/current-system/sw/bin/t3 | tee out/t3.txt
+  grep -q -- '-t3code-0.1.8/bin/t3$' out/t3.txt
   ;;
 restart)
   old=$(cat "$state/pid")
