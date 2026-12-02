@@ -36,7 +36,7 @@ jobs:
           df -h / /mnt /nix
           sudo mkdir -p /mnt/viewperf-target
           sudo chown "$USER" /mnt/viewperf-target
-      - uses: actions/cache@v6
+      - uses: actions/cache/restore@v6
         with:
           path: |
             ~/.cargo/registry
@@ -49,10 +49,21 @@ jobs:
           cd cinq
           git init -q && git add -A && git -c user.name=x -c user.email=x@x commit -qm snapshot
           export CARGO_TARGET_DIR=/mnt/viewperf-target CARGO_PROFILE_RELEASE_DEBUG=line-tables-only RUSTFLAGS='-C force-frame-pointers=yes'
-          nix develop .#default -c cargo build --release 2>&1 | tail -40| tail -5
+          for try in 1 2 3; do
+            nix develop .#default -c cargo build --release 2>&1 | tail -40 && break
+          done
+          test -x /mnt/viewperf-target/release/cinq
           nix develop .#default -c printenv LD_LIBRARY_PATH > "$RUNNER_TEMP/ldpath"
           printf '#!/bin/sh\nLD_LIBRARY_PATH=%s exec %s "$@"\n' "$(cat "$RUNNER_TEMP/ldpath")" /mnt/viewperf-target/release/cinq > "$RUNNER_TEMP/cinq"
           chmod +x "$RUNNER_TEMP/cinq"
+      - if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            /mnt/viewperf-target
+          key: viewperf-ubuntu-latest-${{ github.sha }}
       - name: Fetch the tools
         run: |
           nix build --out-link tools nixpkgs#sway-unwrapped nixpkgs#wtype nixpkgs#grim \
