@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tree: [base, base2, c1, c2, c3, c4, c5]
+        tree: [base, base2, c2, c3, c4, c5, c6]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
