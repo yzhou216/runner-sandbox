@@ -10,6 +10,7 @@
 
 mod button;
 mod check;
+mod clicked_in;
 mod dropdown;
 pub(super) mod focus;
 mod hide;
@@ -18,6 +19,8 @@ mod keep_keys;
 mod line_keys;
 mod marked_row;
 mod pictures;
+#[cfg(test)]
+pub(in crate::front::view) mod probe;
 mod radio;
 mod wrap;
 
@@ -26,10 +29,11 @@ use iced::{Event, Rectangle, mouse, touch};
 use crate::front::keymap::KeyPress;
 pub use button::{Button, button};
 pub use check::{check, check_and_leave};
+pub use clicked_in::clicked_in;
 pub(super) use dropdown::{ELLIPSIS, shortened, shortened_start};
 pub use dropdown::{dropdown, width as dropdown_width};
 pub use hide::hide;
-pub use hint::{Act, Site, Target, hinted, reached, window};
+pub use hint::{Act, Target, hinted, reached, window};
 pub use keep_keys::keep_keys;
 pub use line_keys::line_keys;
 pub use marked_row::marked_row;
