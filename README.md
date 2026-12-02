@@ -38,3 +38,14 @@ passed again.  The server's PATH held claude-code, codex, gh and git, then
 defaults of macOS.  In that run the check for an unexpanded `$HOME` used
 `! grep`, which `set -e` ignores; the outcome above comes from its
 artifacts, and the check now fails its step on its own.
+
+Run [46835487951](https://github.com/yzhou216/runner-sandbox/actions/runs/46835487951)
+compared the PATH of the server's resource monitor, which T3 Code starts
+after reading the PATH of the login shell, for c85e112 and 6e25e2c of the
+pull request.  Both got the runner's login PATH, so that reading works
+under launchd.  `/run/current-system/sw/bin` was missing for c85e112 only
+because the throwaway configuration leaves the runner's zsh files alone.
+On galapagos, which runs c85e112 with its own shell setup, the resource
+monitor had `/run/current-system/sw/bin` and the profiles of Nix, so the
+export of 6e25e2c was unnecessary and the pull request went back to
+c85e112.
