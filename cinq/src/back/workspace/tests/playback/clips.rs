@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the clips that audio cues play, loops, and progress
-
 use super::*;
 use crate::back::Active;
 
