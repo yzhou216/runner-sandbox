@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of what a menu tells the interface when it opens and closes
-
 use super::*;
 
 /// Opens a menu of [`OPTIONS`] that tells where its highlight rests, lets
@@ -25,7 +23,6 @@ fn listened<T>(
     messages.iter().filter_map(heard).collect()
 }
 
-/// Returns the `MenuOpen` messages that opening a menu and then `act` send
 fn announced(act: impl Fn(Choice<'_>, &mut Shell<'_, Message>)) -> Vec<bool> {
     listened(act, |message| match message {
         Message::MenuOpen(open) => Some(*open),
@@ -58,7 +55,6 @@ fn the_interface_hears_when_a_menu_opens_and_each_way_it_closes() {
     closes
         .iter()
         .for_each(|heard| assert_eq!(heard, &[true, false]));
-    // Keys that keep it open say nothing
     assert_eq!(announced(typing(letter("j"))), [true]);
 }
 
