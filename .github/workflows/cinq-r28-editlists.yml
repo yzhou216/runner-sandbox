@@ -1,0 +1,71 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Tests cinq's edit list fix on Darwin and Windows, and proves on GNU/Linux
+# against ffmpeg's own files that picture and sound start where ffmpeg starts them
+name: cinq r28 editlists
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  RUST_VERSION: '1.99.1'
+  CINQ_SHARE_DIR: ''
+  CARGO_PROFILE_DEV_DEBUG: '0'
+jobs:
+  test:
+    name: cinq tested on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update && rustup default "$RUST_VERSION"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cargo-${{ matrix.os }}-${{ env.RUST_VERSION }}-${{ hashFiles('cinq/Cargo.lock') }}
+          restore-keys: cargo-${{ matrix.os }}-${{ env.RUST_VERSION }}-
+      - run: cargo test --locked --no-fail-fast 2>&1 | tee ../tests.log
+        working-directory: cinq
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-${{ matrix.os }}
+          path: tests.log
+  proof:
+    name: ffmpeg files on ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r23-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r23-ubuntu-latest-
+      - run: sudo apt-get install -y ffmpeg
+      - run: ./proof.sh 2>&1 | tee proof.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof
+          path: proof.log
