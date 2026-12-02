@@ -87,13 +87,20 @@ fn moving_a_row_moves_it_by_shown_rows_and_never_into_a_collapsed_group() {
         let after = before.clone().apply(moving(id, by));
         let rows = shown_ids(&before);
         let from = rows.iter().position(|&row| row == id).unwrap();
-        let to = from.saturating_add_signed(by).min(rows.len() - 1);
-        let expected: Vec<u32> = {
-            let mut rest = rows.clone();
-            rest.remove(from);
-            rest.insert(to, id);
-            rest
-        };
+        let moving_block = block(&before, id);
+        let mut rest: Vec<u32> = rows
+            .iter()
+            .copied()
+            .filter(|row| !moving_block.contains(row))
+            .collect();
+        let to = from.saturating_add_signed(by).min(rest.len());
+        let carried: Vec<u32> = rows
+            .iter()
+            .copied()
+            .filter(|row| moving_block.contains(row))
+            .collect();
+        rest.splice(to..to, carried);
+        let expected = rest;
         let what = format!("seed {seed}: {:?} move {id} by {by}", state(&before));
         assert_eq!(shown_ids(&after), expected, "{what}");
         assert!(!hidden(&after, id), "{what}");
