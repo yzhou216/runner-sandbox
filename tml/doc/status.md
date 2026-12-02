@@ -20,7 +20,7 @@ target, and the entries below say what the code does today.
 | Reader | Scoped token rules that change mid-file, string and number literals, layout with lazily read indented blocks |
 | Notation | `syntax` rules with every piece kind, mixfix operators with levels and associativity, the cover grammar for `=>` and definitions, scoped and exported fixity, token rules and aliases |
 | Hygiene | Sets of scopes, for templates and for procedural macros |
-| Standard prelude | `library/standard/prelude.mlisp`, built from raw kernel forms one rule at a time, with `if`, `&&` and `\|\|` as functions with `Lazy` parameters |
+| Standard prelude | `library/standard/prelude.mlisp`, built from raw kernel forms one rule at a time, with `if`, `∧` and `∨` as functions with `Lazy` parameters, and Unicode main spellings for its symbols with ASCII shorthands from `library/standard/symbols.mlisp` |
 | Lisp surface | `library/lisp/notation.mlisp`, selected with `prelude = "lisp"` or by opening it in a standard-surface file |
 | Types | Hindley-Milner with levels, rows for records, equality types, rigid signature variables and polymorphic recursion through a signature |
 | Patterns | Exhaustiveness and redundancy checks, with a missing case named in the error and a hint for a misspelled constructor |
@@ -290,8 +290,9 @@ would take minutes over ten million.
 ### Kernel model
 
 `model/` reads what `mlisp expand` prints for a module, evaluates it, and prints `main` as
-`mlisp run` does. `model/differential.sh` runs every program under `tests/kernel/` both ways
-and compares the values, the exit statuses and the messages of aborts; the flake's `model`
+`mlisp run` does. `model/differential.sh` runs every program under `tests/kernel/` three ways,
+under `mlisp run`, as the executable `mlisp build` makes and in the model, and compares the
+values, the exit statuses and the messages of aborts, which is milestone L3; the flake's `model`
 check builds the model with Lake and runs it.
 
 - **No `cargo xtask model`.** The flake check and the script take its place, and there is no
