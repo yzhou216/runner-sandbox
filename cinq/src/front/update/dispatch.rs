@@ -11,7 +11,7 @@ use iced::Task;
 use super::{editing::Stopping, focus::reveal_current_list};
 use crate::{
     back::Command,
-    front::{App, Message, Notices, app::Held},
+    front::{App, Message, Notices, Report, app::Held},
 };
 
 /// Returns whether `message` reports something that happened without the
@@ -19,32 +19,13 @@ use crate::{
 /// and moves no keyboard but for a window taking it, which drops the keys
 /// typed halfway
 pub(super) fn passive(message: &Message) -> bool {
-    matches!(
-        message,
-        Message::Tick(_)
-            | Message::Loaded(..)
-            | Message::Recheck
-            | Message::Rechecked(..)
-            | Message::NetworkChecked
-            | Message::LightTold(_)
-            | Message::OscFailed(_)
-            | Message::OscIgnored(_)
-            | Message::OscListening
-            | Message::LinkOpened(_)
-            | Message::AudioDevicesListed(..)
-            | Message::AudioDeviceKept(_)
-            | Message::Saved(_)
-            | Message::SearchSettled
-            | Message::Resized(..)
-            | Message::WindowFocused(_)
-            | Message::Held(_)
-            | Message::Landed { .. }
-            | Message::Measured(_)
-            | Message::Remeasure
-            | Message::Hinted(_)
-            | Message::Drawn(_)
-            | Message::Reached { .. }
-    )
+    match message {
+        // Keys typed halfway went by the bindings before, so a new
+        // configuration drops them, as an operator's message does
+        Message::Report(Report::Reconfigured(_)) => false,
+        Message::Report(_) | Message::ChooserClosed => true,
+        _ => false,
+    }
 }
 
 impl App {
@@ -63,22 +44,18 @@ impl App {
         (self, task)
     }
 
-    /// Hands a command to the back end, and brings the show as its file
-    /// would hold it up to date after a command that can change the cues.
+    /// Hands a command to the back end, and takes in the revision of the show
+    /// after a command that can change the cues.
     /// The list on screen stays within the lists, whose number undo and
     /// bringing back unsaved changes can change.
     pub(super) fn send(self, command: Command) -> Self {
-        let changes = command.edits()
-            || matches!(
-                command,
-                Command::Undo | Command::Redo | Command::Collapse { .. }
-            );
+        let changes = command.changes_text();
         let turns =
             self.notices.turns + usize::from(matches!(command, Command::Undo | Command::Redo));
         let stopping = Stopping::of(&command, &self.workspace);
         let workspace = self.workspace.apply(command);
         let app = Self {
-            list: self.list.min(workspace.lists().len().saturating_sub(1)),
+            navigation: self.navigation.clamped(workspace.lists().len()),
             notices: Notices {
                 stopped: stopping.stopped(&self.notices.stopped, &workspace),
                 turns,
@@ -87,7 +64,7 @@ impl App {
             workspace,
             ..self
         };
-        if changes { app.with_text() } else { app }
+        if changes { app.with_revision() } else { app }
     }
 
     pub(super) fn send_all(self, commands: impl IntoIterator<Item = Command>) -> Self {
@@ -98,23 +75,29 @@ impl App {
     /// operator left half done.  A command typed halfway goes, so that a stray
     /// `d` cannot wait through a click and an edit to delete a cue.  A level
     /// or the channels typed into a field apply once it is left or at any
-    /// click, before the message acts, so that GO fires a cue at the level
-    /// typed and no key after a click opens a device.  A link that failed to
+    /// click outside it, before the message acts, so that GO fires a cue at the
+    /// level typed and no key after a click opens a device.  A link that failed to
     /// open is forgotten once its help page closes.
     pub(super) fn next(self, message: Message) -> (Self, Task<Message>) {
         let passive = passive(&message) || self.aimless(&message);
         let typing = passive || matches!(message, Message::Typed { .. });
-        let clicked = matches!(message, Message::Clicked);
+        let clicked = matches!(message, Message::Clicked | Message::Wheeled);
         // Typing into a field keeps its text, which the operator leaves with
-        // anything else, Enter included
-        let in_field = matches!(message, Message::SettingTyped(..));
+        // anything else, Enter included, but for a command from the network
+        // that moves neither the selection nor the keyboard
+        let in_field = matches!(message, Message::SettingTyped(..) | Message::ClickedIn(..))
+            || matches!(&message, Message::Remote(_, remote) if remote.leaves_field_alone());
+        // Click in the field being typed in, as to mend a typo, leaves nothing
+        let inside = clicked && self.typing.pressed_in_typed();
         let kept = passive || clicked || in_field;
         // Field that the keyboard enters or leaves ends the run of edits to its
         // text, so that each visit makes a change of its own to undo, as each
         // stay in insert mode does in Vim
         let ends = matches!(message, Message::Focus(_) | Message::Clicked)
-            || (matches!(message, Message::Held(Held { any: false, .. }))
-                && self.keyboard.held.any);
+            || (matches!(
+                message,
+                Message::Report(Report::Held(Held { any: false, .. }))
+            ) && self.typing.keyboard().held.any);
         let this = if ends {
             self.send(Command::EndRun)
         } else {
@@ -122,19 +105,25 @@ impl App {
         };
         // Field that the keyboard leaves takes its rejected text with it, so
         // that the status bar tells the reason, which the field no longer does
-        let unapplied = (!kept).then(|| this.unapplied()).flatten();
-        let app = if passive || in_field {
+        let leaves = !kept || (clicked && !inside && this.typing.typed().is_some());
+        let unapplied = leaves.then(|| this.unapplied()).flatten();
+        let app = if passive || in_field || inside {
             this
         } else {
             this.settled()
         };
         // A key sequence waits through nothing that moves the keyboard to
         // another window, as one that another program took and gave back
-        let waiting = typing && !matches!(message, Message::WindowFocused(_));
+        let waiting = typing && !matches!(message, Message::Report(Report::WindowFocused(_)));
         let app = Self {
-            keys: if waiting { app.keys } else { Vec::new() },
+            typing: app
+                .typing
+                .lingering(waiting, kept)
+                .with_pressed_in(match message {
+                    Message::ClickedIn(setting) => Some(setting),
+                    _ => None,
+                }),
             notices: app.notices.while_typing(typing),
-            typed: app.typed.filter(|_| kept),
             ..app
         };
         let shown = app.shown_list();
@@ -147,12 +136,12 @@ impl App {
                 .notices
                 .clipped
                 .clone()
-                .filter(|_| app.outputs_shown == shown.1);
+                .filter(|_| app.navigation.outputs_shown() == shown.1);
             let notices = app.notices.with_clipped(clipped);
             (Self { notices, ..app }, task.chain(reveal_current_list()))
         };
         let app = Self {
-            problems: app.problems.with_link_while(app.help),
+            problems: app.problems.with_link_while(app.typing.help()),
             notices: app.notices.preferring_unapplied(unapplied),
             ..app
         };
