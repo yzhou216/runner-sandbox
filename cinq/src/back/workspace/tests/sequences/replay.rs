@@ -32,7 +32,7 @@ pub(super) fn commands(seed: u64, steps: usize) -> Vec<Command> {
 /// bring the show back to how it began and how it ended
 pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
     let start = show::start();
-    let first = shown(&start);
+    let first = kept(&start);
     let mut seen = HashSet::from([first.clone()]);
     let end = commands
         .iter()
@@ -41,16 +41,16 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
             let after = step(before, command)
                 .map_err(|error| format!("{error}, step {index} {command:?}"))?;
             checks::show(&after).map_err(|error| format!("{error}, step {index} {command:?}"))?;
-            seen.insert(shown(&after));
+            seen.insert(kept(&after));
             Ok::<_, String>(after)
         })?;
 
     let back = |from: Workspace, command: Command, name: &str| {
         (0..=commands.len()).try_fold(from, |workspace, index| {
-            let before = shown(&workspace);
+            let before = kept(&workspace);
             let after = step(workspace, &command)?;
             checks::show(&after)?;
-            let text = shown(&after);
+            let text = kept(&after);
             ensure!(
                 seen.contains(&text),
                 "{name} {index} reaches a show that it never had{}",
@@ -60,18 +60,18 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
         })
     };
     let top = back(end, Command::Redo, "redo of the rest")?;
-    let last = shown(&top);
+    let last = kept(&top);
     let undone = back(top, Command::Undo, "undo")?;
     ensure!(
-        shown(&undone) == first,
+        kept(&undone) == first,
         "undo of all leaves the show changed{}",
-        differ(&first, &shown(&undone))
+        differ(&first, &kept(&undone))
     );
     let redone = back(undone, Command::Redo, "redo")?;
     ensure!(
-        shown(&redone) == last,
+        kept(&redone) == last,
         "redo of all leaves the show changed{}",
-        differ(&last, &shown(&redone))
+        differ(&last, &kept(&redone))
     );
     Ok(())
 }
@@ -109,4 +109,14 @@ fn kind(error: &str) -> &str {
         .split(|c: char| c.is_ascii_digit())
         .next()
         .unwrap_or("")
+}
+
+/// Returns the text of the show without which groups are collapsed, which
+/// no change records and undo leaves as it is
+fn kept(workspace: &Workspace) -> String {
+    shown(workspace)
+        .lines()
+        .filter(|line| !line.starts_with("collapsed"))
+        .collect::<Vec<_>>()
+        .join("\n")
 }
