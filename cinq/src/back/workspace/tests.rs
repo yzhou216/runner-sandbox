@@ -2,17 +2,19 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the rules that a workspace applies, whose shared builders are in
-//! `fixtures` and `cues`
-
 mod adding;
 mod collapsed_editing;
+mod collapsed_model;
 mod collapsing;
 mod controls;
 mod cues;
+mod cut_targets;
 mod devamp_cues;
 mod devamping;
+mod edges;
 mod editing;
+mod effects;
+mod fades;
 mod files;
 mod fixtures;
 mod going;
@@ -23,8 +25,10 @@ mod groups_deleting;
 mod groups_moving;
 mod groups_pasting;
 mod groups_playing;
+mod groups_timing;
 mod history;
 mod holding;
+mod invariants;
 mod levels;
 mod light;
 mod loop_progress;
@@ -34,13 +38,19 @@ mod outputs;
 mod pasting;
 mod picture;
 mod playback;
+mod reached_cost;
+mod reached_equivalence;
+mod regrouping;
 mod releases;
 mod remote;
+mod revision;
 mod roundtrip;
 mod show;
+mod show_files;
 mod show_keys;
 mod starting;
 mod stopping;
+mod sweeps;
 mod video;
 
 use std::path::Path;

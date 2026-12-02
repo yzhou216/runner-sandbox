@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the most cues that a paste adds
-
 use super::*;
 
 #[test]
