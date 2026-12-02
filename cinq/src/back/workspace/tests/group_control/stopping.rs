@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of stopping a group, the cue after it, and the cues that wait inside it
-
 use super::*;
 
 #[test]
