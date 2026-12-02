@@ -796,7 +796,10 @@ A text field of the inspector, a drop-down list, or a check box
 	The address of an instrument applies the same way, so that the
 	instrument does not move through the prefixes of the address on its way
 	to the rig, and text that is no address leaves the old address as it was.
-	Names apply as they are typed.
+	The name of a cue applies as it is typed.
+	The name of an output applies when the field is left, as one change, so
+	that a name that another output has leaves the old name as it was and no
+	prefix of it names the output on the way.
 
 The help page
 	The page fills the main window, while the stage window keeps showing the

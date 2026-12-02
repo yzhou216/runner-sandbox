@@ -299,6 +299,10 @@ Major changes and improvements in each release of cinq, newest first.
   nowhere by choice, though it still holds a send to an output that was
   deleted.  Before, that send kept the cue stranded, so the sidebar said it
   sends to no output and the show file marked it `no_output = true`.
+- The name typed over an output applies once the field is left, as one change.
+  Before, each key applied the prefix typed so far, so a name that another
+  output has, such as Output 1, left the output named Output while the status
+  bar said that the name was not applied.
 
 ## v0.1.8
 

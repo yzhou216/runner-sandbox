@@ -91,26 +91,26 @@ impl App {
         let inside = clicked && self.typing.pressed_in_typed();
         let kept = passive || clicked || in_field;
         // Field that the keyboard enters or leaves ends the run of edits to its
-        // text, so that each visit makes a change of its own to undo, as each
-        // stay in insert mode does in Vim
+        // text, after the text that waited has applied, so that each visit makes
+        // a change of its own to undo, as each stay in insert mode does in Vim
         let ends = matches!(message, Message::Focus(_) | Message::Clicked)
             || (matches!(
                 message,
                 Message::Report(Report::Held(Held { any: false, .. }))
             ) && self.typing.keyboard().held.any);
-        let this = if ends {
-            self.send(Command::EndRun)
-        } else {
-            self
-        };
         // Field that the keyboard leaves takes its rejected text with it, so
         // that the status bar tells the reason, which the field no longer does
-        let leaves = !kept || (clicked && !inside && this.typing.typed().is_some());
-        let unapplied = leaves.then(|| this.unapplied()).flatten();
-        let app = if passive || in_field || inside {
-            this
+        let leaves = !kept || (clicked && !inside && self.typing.typed().is_some());
+        let unapplied = leaves.then(|| self.unapplied()).flatten();
+        let settled = if passive || in_field || inside {
+            self
         } else {
-            this.settled()
+            self.settled()
+        };
+        let app = if ends {
+            settled.send(Command::EndRun)
+        } else {
+            settled
         };
         // A key sequence waits through nothing that moves the keyboard to
         // another window, as one that another program took and gave back
