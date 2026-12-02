@@ -4,15 +4,14 @@
 
 use super::{show, typed_setting, windowed, with_sound};
 use crate::{
-    back::{CueId, OutputId},
+    back::CueId,
     front::{App, Message, Setting},
 };
 
 const CUE: CueId = CueId(1);
 
 fn level(app: &App) -> Option<f32> {
-    let cue = app.workspace.cue(CUE)?;
-    app.workspace.sends(cue).get(&OutputId(1)).copied()
+    app.workspace.cue(CUE).map(|cue| cue.level)
 }
 
 #[test]
