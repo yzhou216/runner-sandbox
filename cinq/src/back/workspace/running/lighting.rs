@@ -90,7 +90,9 @@ impl Workspace {
     /// brings back, never pass to another.
     pub(in crate::back::workspace) fn patched(self, edit: PatchEdit) -> Self {
         let before = self.patch.clone();
-        let after = edit.clone().applied(before.clone(), self.identities());
+        let after = edit
+            .clone()
+            .applied(before.clone(), self.taken_instruments());
         if after == before {
             return self;
         }
@@ -102,7 +104,7 @@ impl Workspace {
     }
 
     /// Returns the identities that an instrument added cannot take
-    fn identities(&self) -> impl Iterator<Item = InstrumentId> + '_ {
+    fn taken_instruments(&self) -> impl Iterator<Item = InstrumentId> + '_ {
         let named = self.cues().flat_map(|cue| cue.lights.keys().copied());
         self.patch
             .iter()
@@ -115,7 +117,7 @@ impl Workspace {
     /// tells an instrument refused for want of one from one refused for want
     /// of an address
     pub fn has_identity_left(&self) -> bool {
-        next_identity(self.identities()).is_some()
+        next_identity(self.taken_instruments()).is_some()
     }
 
     pub(in crate::back::workspace) fn with_patch(self, patch: Vec<Instrument>) -> Self {
