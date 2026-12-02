@@ -47,8 +47,6 @@ impl<T> Order<T> {
         }
     }
 
-    /// Returns how many decoded pictures wait for samples that show before
-    /// them
     pub(super) fn waiting(&self) -> usize {
         self.held.len()
     }

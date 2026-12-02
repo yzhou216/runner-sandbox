@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Loops the chained keymaps growth test 50 times with every core busy, on
+# the commit as it is (head), with the quadratic reading put back (must
+# fail), and with an impossible ratio (prints the timings).
+name: cinq r27 steady3
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [head, quadratic, measure]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r23-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r23-ubuntu-latest-
+      - name: patch
+        run: |
+          case ${{ matrix.variant }} in
+            quadratic) perl -0pi -e 's/problems\.extend\(unbound\);\s*Ok\(\(keymap, problems\)\)/Ok((keymap, [problems, unbound].concat()))/' src/front/config/parse/line.rs ;;
+            measure) sed -i 's/small \* 10/small * 0/' src/front/config/problem/tests.rs ;;
+          esac
+          git diff --no-index /dev/null /dev/null || true
+      - name: build
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: nix develop -c cargo test --no-run
+      - name: loop
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: |
+          for _ in $(seq "$(nproc)"); do (while :; do :; done) & done
+          times=$([ ${{ matrix.variant }} = measure ] && echo 6 || echo 50)
+          failed=0
+          for i in $(seq "$times"); do
+            nix develop -c cargo test chained_keymaps 2>&1 | tee -a ../loop.log | command grep -E 'took|test result' || true
+            [ "${PIPESTATUS[0]}" = 0 ] || failed=$((failed + 1))
+          done
+          echo "runs=$times failed=$failed"
+          case ${{ matrix.variant }} in
+            head) [ "$failed" = 0 ] ;;
+            *) [ "$failed" = "$times" ] ;;
+          esac

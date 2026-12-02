@@ -74,9 +74,46 @@ impl Workspace {
         check::problem(&workspace).map_or(Ok(workspace), Err)
     }
 
+    /// Returns what the show file holds as a [`Draft`], which writes out the
+    /// text on a thread of its own, since writing it out takes time in
+    /// proportion to the size of the show
+    pub fn draft(&self) -> Draft {
+        Draft {
+            lists: self.lists.clone(),
+            outputs: self.outputs.clone(),
+            patch: self.patch.clone(),
+            directory: self.directory.clone(),
+        }
+    }
+
     /// Returns the text of the show as a file in `directory` holds it, with
     /// the relative paths of the files of cues going from that directory,
     /// or as absolute paths without one
+    pub fn show(&self, directory: Option<&Path>) -> String {
+        self.draft().show(directory)
+    }
+}
+
+/// What the show file of a workspace holds at one time, apart from what
+/// playback and loading find
+#[derive(Debug, Clone)]
+pub struct Draft {
+    lists: Vec<CueList>,
+    outputs: Vec<Output>,
+    patch: Vec<Instrument>,
+    /// Directory that the relative paths of the files of cues go from
+    directory: PathBuf,
+}
+
+impl Draft {
+    /// Returns the text that keeps the unsaved changes of a show, which a
+    /// show without a file holds as the draft does, with its relative paths
+    /// going from the directory that its workspace started in
+    pub fn kept(&self, directory: Option<&Path>) -> String {
+        self.show(Some(directory.unwrap_or(&self.directory)))
+    }
+
+    /// Returns the text of the show, as [`Workspace::show`] does
     pub fn show(&self, directory: Option<&Path>) -> String {
         let show = ShowFile {
             outputs: outputs::written(&self.outputs),
@@ -106,7 +143,7 @@ impl Workspace {
     /// names it: an absolute path as it is, and a relative one from
     /// `directory` rather than from the directory of the workspace, or as
     /// an absolute path without one
-    fn written_file(&self, cue: &Cue, directory: Option<&Path>) -> String {
+    pub(super) fn written_file(&self, cue: &Cue, directory: Option<&Path>) -> String {
         let Some(name) = cue.file_name().filter(|_| cue.kind.has_file()) else {
             return String::new();
         };
