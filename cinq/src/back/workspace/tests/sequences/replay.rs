@@ -6,7 +6,7 @@ use std::collections::HashSet;
 
 use super::{
     super::*,
-    checks::{self, differ, ensure, step},
+    checks::{self, differ, ensure, kept, step},
     commands,
     dice::Dice,
     show,
@@ -38,7 +38,8 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
         .iter()
         .enumerate()
         .try_fold(start, |before, (index, command)| {
-            let locked = before.show_mode().then(|| kept(&before));
+            let text = kept(&before);
+            let locked = before.show_mode().then(|| text.clone());
             let after = step(before, command)
                 .map_err(|error| format!("{error}, step {index} {command:?}"))?;
             ensure!(
@@ -46,6 +47,8 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
                 "a command changes the show in show mode, step {index} {command:?}"
             );
             checks::show(&after).map_err(|error| format!("{error}, step {index} {command:?}"))?;
+            checks::reverts(&text, &after, command)
+                .map_err(|error| format!("{error}, step {index} {command:?}"))?;
             seen.insert(kept(&after));
             Ok::<_, String>(after)
         })?;
@@ -117,14 +120,4 @@ fn kind(error: &str) -> &str {
         .split(|c: char| c.is_ascii_digit())
         .next()
         .unwrap_or("")
-}
-
-/// Returns the text of the show without which groups are collapsed, which
-/// no change records and undo leaves as it is
-fn kept(workspace: &Workspace) -> String {
-    shown(workspace)
-        .lines()
-        .filter(|line| !line.starts_with("collapsed"))
-        .collect::<Vec<_>>()
-        .join("\n")
 }

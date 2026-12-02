@@ -89,3 +89,44 @@ pub(super) fn show(workspace: &Workspace) -> Result<(), String> {
         format!("a run is inconsistent: {}", said.unwrap_or("no message"))
     })
 }
+
+/// Returns the text of the show without which groups are collapsed, which
+/// no change records and undo leaves as it is
+pub(super) fn kept(workspace: &Workspace) -> String {
+    shown(workspace)
+        .lines()
+        .filter(|line| !line.starts_with("collapsed"))
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+/// Checks that undo right after a change to the cues takes it back and redo
+/// makes it again, as the text `before` and the show `after` it hold
+pub(super) fn reverts(before: &str, after: &Workspace, command: &Command) -> Result<(), String> {
+    let changes = matches!(
+        command,
+        Command::Add { .. }
+            | Command::Paste { .. }
+            | Command::Delete(_)
+            | Command::Cut(_)
+            | Command::Indent(_)
+            | Command::Outdent(_)
+    );
+    let text = kept(after);
+    if !changes || after.show_mode() || before == text {
+        return Ok(());
+    }
+    let undone = step(after.clone(), &Command::Undo)?;
+    ensure!(
+        kept(&undone) == before,
+        "undo right after the change does not take it back{}",
+        differ(before, &kept(&undone))
+    );
+    let redone = step(undone, &Command::Redo)?;
+    ensure!(
+        kept(&redone) == text,
+        "redo right after that undo does not make it again{}",
+        differ(&text, &kept(&redone))
+    );
+    Ok(())
+}

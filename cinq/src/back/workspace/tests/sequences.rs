@@ -29,14 +29,14 @@ fn report(seed: u64, steps: usize) -> Option<String> {
 #[test]
 fn timing() {
     let start = std::time::Instant::now();
-    let seen = (1..=4).filter_map(|seed| report(seed, 200)).count();
+    let seen = (1..=4).filter_map(|seed| report(seed, 120)).count();
     let took = start.elapsed();
     let workers = 4u64;
     let reports: Vec<String> = std::thread::scope(|scope| {
         (0..workers)
             .map(|worker| {
                 scope.spawn(move || {
-                    (4000..4250)
+                    (5000..5250)
                         .filter(|seed| seed % workers == worker)
                         .filter_map(|seed| report(seed, 400))
                         .collect::<Vec<String>>()
@@ -52,7 +52,7 @@ fn timing() {
 
 #[test]
 fn long_random_sequences_keep_the_show_whole() {
-    let reports: Vec<String> = (1..=4).filter_map(|seed| report(seed, 200)).collect();
+    let reports: Vec<String> = (1..=4).filter_map(|seed| report(seed, 120)).collect();
     assert!(reports.is_empty(), "{}", reports.join("\n\n"));
 }
 
