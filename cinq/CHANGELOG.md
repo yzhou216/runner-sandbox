@@ -292,6 +292,29 @@ Major changes and improvements in each release of cinq, newest first.
   ahead, which is about a third of a second, go round once more at most.
   Before, such a loop of a tenth of a second went round three times more, and
   one of a fiftieth of a second twenty times.
+- A cue cut and pasted elsewhere in its show takes back its identity, so that
+  the stop, pause, start, GoTo, and fade cues that act on it keep acting on it.
+  Before, the paste gave it a new identity, so that those cues pointed at
+  nothing.  A copy, a second paste of the same cut, and a paste into another
+  show still take new identities.
+- Holding Enter on a list opens its menu once and leaves it open, and a held
+  Enter after a pick leaves it closed.  Before, the repeats of the key picked
+  the highlighted option at once and then opened the menu again, so that the
+  menu flickered for as long as the key was held.
+- A delete, a paste, an undo, a redo, or any other
+  change that selects another cue takes the keyboard from the field that has
+  it, as going back and a command by OSC do.  Before, the same field of the
+  next cue kept the keyboard, and what was typed next edited that cue.
+- A video or MP4 sound file whose tracks hold an edit list of one edit plays
+  what the edit keeps, picture and sound alike, as other players play it.  A
+  trim that copies the streams, as `ffmpeg -ss -c copy` makes, no longer shows
+  the pictures or plays the sound that it cut, and the silence that AAC
+  encoders put before the sound is skipped, which also holds for a sound file
+  in MP4 or M4A, whose cue is shorter by it.  Lists of several edits, of an
+  empty edit that delays the start, or of an edit at another speed still play
+  the whole file.  Before, cinq read no edit list, so that a trim played from
+  the pictures and the sound before its first keyframe, and the sound of an
+  AAC file came a few hundredths of a second late.
 
 ## v0.1.8
 
