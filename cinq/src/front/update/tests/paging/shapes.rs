@@ -46,7 +46,6 @@ fn rows_shown(heights: &[f32], offset: f32) -> (usize, usize) {
 }
 
 #[test]
-#[ignore = "H and L take the rows to be as tall as the average, so rows that wrap put them out of view"]
 fn h_and_l_select_the_first_and_the_last_row_in_view_whatever_the_heights() {
     let heights = mixed();
     let at = |scrolled| {
@@ -60,7 +59,6 @@ fn h_and_l_select_the_first_and_the_last_row_in_view_whatever_the_heights() {
 }
 
 #[test]
-#[ignore = "a page takes the rows to be as tall as the average, so rows that wrap put the selection out of view"]
 fn a_page_selects_the_first_or_the_last_row_in_view_whatever_the_heights() {
     let heights = mixed();
     let page = |page, scrolled, current| {
@@ -82,7 +80,6 @@ fn a_page_selects_the_first_or_the_last_row_in_view_whatever_the_heights() {
 }
 
 #[test]
-#[ignore = "z takes the rows to be as tall as the average, so rows that wrap leave the selected row out of place"]
 fn z_puts_the_selected_row_at_the_top_or_the_bottom_whatever_the_heights() {
     let heights = mixed();
     let shape = measured(&heights, 0.0);

@@ -98,7 +98,6 @@ fn a_list_without_the_selected_row_stays_where_it_is() {
 }
 
 #[test]
-#[ignore = "a row taller than the view flips between its top and its bottom at every reveal"]
 fn revealing_a_row_taller_than_the_view_twice_leaves_the_list_where_the_first_put_it() {
     // Row of 60 pixels at 100 in a view of 30, as a window shorter than a wrapped row has
     let revealed = |scrolled| showing_selected(100.0, 60.0, scrolled, 30.0);
