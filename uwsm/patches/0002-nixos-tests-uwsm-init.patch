@@ -1,0 +1,97 @@
+From 5897118d06bc2fe5c76033c50e99d4f2de095256 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 1 Dec 2026 23:45:01 -0800
+Subject: [PATCH 2/2] nixos/tests/uwsm: init
+
+---
+ nixos/tests/all-tests.nix        |  1 +
+ nixos/tests/uwsm.nix             | 44 ++++++++++++++++++++++++++++++++
+ pkgs/by-name/uw/uwsm/package.nix |  2 ++
+ 3 files changed, 47 insertions(+)
+ create mode 100644 nixos/tests/uwsm.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 279c554b701e..f2beee8256ae 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1996,6 +1996,7 @@ in
+   utils = pkgs.callPackage ./utils { inherit runTest; };
+   utmp = runTest ./utmp.nix;
+   uwsgi = runTest ./uwsgi.nix;
++  uwsm = runTest ./uwsm.nix;
+   v2ray = runTest ./v2ray.nix;
+   valkey = runTest {
+     imports = [ ./redis.nix ];
+diff --git a/nixos/tests/uwsm.nix b/nixos/tests/uwsm.nix
+new file mode 100644
+index 000000000000..ed25c536fa35
+--- /dev/null
++++ b/nixos/tests/uwsm.nix
+@@ -0,0 +1,44 @@
++{ pkgs, lib, ... }:
++{
++  name = "uwsm";
++  meta.maintainers = with lib.maintainers; [ yiyu ];
++
++  nodes.machine = {
++    imports = [ ./common/user-account.nix ];
++    services.getty.autologinUser = "alice";
++
++    programs.sway.enable = true;
++    programs.uwsm = {
++      enable = true;
++      waylandCompositors.sway = {
++        prettyName = "Sway";
++        binPath = "/run/current-system/sw/bin/sway";
++      };
++    };
++
++    # The GLES2 renderer of wlroots does not work in the VM
++    environment.variables.WLR_RENDERER = "pixman";
++
++    programs.bash.loginShellInit = ''
++      if [ "$(tty)" = /dev/tty1 ]; then
++        exec uwsm start -- sway-uwsm.desktop
++      fi
++    '';
++  };
++
++  testScript = ''
++    machine.wait_for_unit("graphical-session.target", "alice")
++
++    env = machine.succeed("systemctl --user --machine=alice@ show-environment")
++    assert "WAYLAND_DISPLAY=" in env, "uwsm did not export the session environment"
++    for guard in ["__ETC_PROFILE_DONE", "__NIXOS_SET_ENVIRONMENT_DONE"]:
++        assert f"{guard}=" not in env, f"{guard} leaked into the user manager"
++
++    # A login shell of a user service with a minimal PATH sets up the environment
++    machine.succeed(
++        "systemd-run --user --machine=alice@ --wait --collect --pipe"
++        " --setenv=PATH=${lib.makeBinPath [ pkgs.coreutils ]}"
++        " ${lib.getExe pkgs.bashInteractive} -lc 'command -v sway'"
++    )
++  '';
++}
+diff --git a/pkgs/by-name/uw/uwsm/package.nix b/pkgs/by-name/uw/uwsm/package.nix
+index b59e8fd97d4e..5e8e4b4fc9b8 100644
+--- a/pkgs/by-name/uw/uwsm/package.nix
++++ b/pkgs/by-name/uw/uwsm/package.nix
+@@ -9,6 +9,7 @@
+   pkg-config,
+   fetchpatch,
+   nix-update-script,
++  nixosTests,
+   bash,
+   dmenu,
+   libnotify,
+@@ -91,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     updateScript = nix-update-script { };
++    tests.nixos = nixosTests.uwsm;
+   };
+ 
+   meta = {
+-- 
+2.56.1
+
