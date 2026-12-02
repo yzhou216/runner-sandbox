@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of what the notice of a change tells while the outputs show, and how
-//! it shortens
 mod fitting;
 mod silence;
 mod telling;
@@ -14,23 +12,36 @@ use unicode_width::UnicodeWidthStr;
 use super::{
     super::{hints::notices::notice, hints_in, name},
     cancel::COLUMNS,
-    opened,
+    clipping, opened,
 };
 use crate::{
-    back::{Command, Cue, CueId, Edit, Kind, OutputEdit, OutputId, Sends, Workspace, fresh},
-    front::{App, app::Notices, update::Clipped, view::format},
+    back::{
+        Command, Cue, CueId, Edit, Kind, Media, OutputEdit, OutputId, Sends, Workspace, fresh,
+        loaded,
+    },
+    front::{App, app::Notices, format},
 };
 
-/// Returns a show of one cue that plays a file, with a second output
+/// Returns a show of one cue that plays a file, which failed to load so that
+/// the status carries a warning, with a second output
 fn rain() -> Workspace {
     let cue = Cue::new(CueId(1), "1", Kind::Audio, "Rain")
         .file("rain.ogg")
         .build();
-    fresh(vec![cue]).apply(Command::add_output(1, 1))
+    fresh(vec![cue])
+        .apply(loaded(1, "rain.ogg", Media::Failed("gone".to_owned())))
+        .apply(Command::add_output(1, 1))
 }
 
 fn rename(id: u32, name: &str) -> Command {
     Command::EditOutput(OutputId(id), OutputEdit::Name(name.to_owned()))
+}
+
+fn edited(edit: Edit) -> Option<String> {
+    notice(&App {
+        workspace: rain().apply(Command::Edit(CueId(1), edit)),
+        ..App::default()
+    })
 }
 
 /// Returns the hints beside the status of the app that shows `workspace`,
