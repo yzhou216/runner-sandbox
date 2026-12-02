@@ -10,7 +10,7 @@
 //! other instruments and its time count, so that it is a warning and no
 //! problem.
 
-use std::fmt;
+use std::{collections::HashSet, fmt};
 
 use itertools::Itertools;
 
@@ -45,15 +45,18 @@ impl Workspace {
     /// Returns what keeps the light cue `cue` from setting all that it
     /// names, or none for any other cue
     pub fn unlit(&self, cue: &Cue) -> Option<Unlit> {
-        let missing: Vec<InstrumentId> = cue
-            .lights
-            .keys()
-            .copied()
-            .filter(|id| self.patch.iter().all(|instrument| instrument.id != *id))
-            .collect();
+        (cue.kind == Kind::Light)
+            .then(|| self.unlit_with(cue, &self.patched_ids()))
+            .flatten()
+    }
+
+    /// Returns what [`Workspace::unlit`] returns for `cue`, given the
+    /// instruments of the patch from [`Workspace::patched_ids`], so that a
+    /// view which checks many cues builds that set once
+    pub fn unlit_with(&self, cue: &Cue, patched: &HashSet<InstrumentId>) -> Option<Unlit> {
         match cue.kind {
             Kind::Light if cue.lights.is_empty() => Some(Unlit::Empty),
-            Kind::Light if !missing.is_empty() => Some(Unlit::Unpatched(missing)),
+            Kind::Light => unpatched(cue, patched),
             _ => None,
         }
     }
@@ -61,7 +64,25 @@ impl Workspace {
     /// Returns the light cues that set no instrument or name one that the
     /// patch lacks, each with what is wrong
     pub fn unlit_cues(&self) -> impl Iterator<Item = (&Cue, Unlit)> {
+        // One set for the whole show, so that each cue costs its own levels only
+        let patched = self.patched_ids();
         self.cues()
-            .filter_map(|cue| self.unlit(cue).map(|unlit| (cue, unlit)))
+            .filter_map(move |cue| self.unlit_with(cue, &patched).map(|unlit| (cue, unlit)))
     }
+
+    /// Returns the identities of the instruments that the patch holds
+    pub fn patched_ids(&self) -> HashSet<InstrumentId> {
+        self.patch.iter().map(|instrument| instrument.id).collect()
+    }
+}
+
+/// Returns the instruments that `cue` names and `patched` lacks, if any
+fn unpatched(cue: &Cue, patched: &HashSet<InstrumentId>) -> Option<Unlit> {
+    let missing: Vec<InstrumentId> = cue
+        .lights
+        .keys()
+        .copied()
+        .filter(|id| !patched.contains(id))
+        .collect();
+    (!missing.is_empty()).then_some(Unlit::Unpatched(missing))
 }
