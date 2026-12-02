@@ -13,6 +13,7 @@ impl Workspace {
         let held = self.active_where(|active| active.paused);
         self.with_each_active(|active| active.advanced_unless_held(seconds, &held))
             .started()
+            .respanned()
             .dimmed()
             .without_finished()
     }
@@ -56,7 +57,7 @@ impl Workspace {
         };
         match fired.effect {
             Effect::Fade { target, fade } => self.with_active(target, |active| {
-                if active.playing() && active.fade.is_none_or(|current| current.yields_to(&fade)) {
+                if active.fadable_by(&fade) {
                     active.under(fade).faded(fired.played())
                 } else {
                     active

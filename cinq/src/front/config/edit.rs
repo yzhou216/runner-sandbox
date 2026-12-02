@@ -6,6 +6,7 @@
 //! only the line of their setting, so that the rest of the text stays as
 //! the operator wrote it, comments and all
 
+mod latest;
 #[cfg(test)]
 mod tests;
 
@@ -14,6 +15,7 @@ use std::{fs, io, ops::Range, path::Path};
 use toml::{Value, de::DeTable};
 
 use super::{MADE, make, rewriting, write};
+pub use latest::keep_latest_audio_device;
 
 const AUDIO_DEVICE: &str = "audio_device";
 

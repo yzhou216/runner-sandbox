@@ -20,6 +20,7 @@ mod opening;
 mod patch;
 mod preloading;
 mod retry;
+mod retrying;
 mod routing;
 mod several;
 mod starting;
