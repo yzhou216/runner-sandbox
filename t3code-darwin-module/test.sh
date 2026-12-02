@@ -62,6 +62,10 @@ running)
   grep -qxF "n$HOME" out/cwd.txt
   ps -E -ww -o command= -p "$pid" | tr ' ' '\n' | grep '^PATH=' | tee out/path.txt
   grep -q 'claude-code' out/path.txt
+  # The system path of nix-darwin, with $HOME expanded by the start script
+  grep -q ':/run/current-system/sw/bin:' out/path.txt
+  grep -qF "$HOME/.nix-profile/bin" out/path.txt
+  ! grep -qF '$HOME' out/path.txt
   # The job's shell lacks the system profile, so check the link itself
   readlink -f /run/current-system/sw/bin/t3 | tee out/t3.txt
   grep -q -- '-t3code-0.1.8/bin/t3$' out/t3.txt
