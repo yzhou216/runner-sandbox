@@ -134,14 +134,9 @@ fn revision_counts_only_a_change_of_the_show() {
 }
 
 #[test]
-#[ignore = "kept file goes by the relative path, so shows of two directories share one"]
-fn kept_file_goes_by_the_absolute_path_of_a_show_given_by_a_relative_one() {
-    let absolute = env::current_dir().expect("the program has a directory");
-    assert_eq!(
-        kept_of("storm.cinq.toml"),
-        kept_file(
-            Path::new("/unsaved"),
-            Some(&absolute.join("storm.cinq.toml"))
-        )
-    );
+fn show_given_by_a_relative_path_is_read_by_its_absolute_path_from_the_start_directory() {
+    let start = env::current_dir().expect("the program has a directory");
+    let read = Read::new(Some(PathBuf::from("storm.cinq.toml")), None);
+    assert_eq!(read.file, Some(start.join("storm.cinq.toml")));
+    assert_eq!(read.directory, start);
 }

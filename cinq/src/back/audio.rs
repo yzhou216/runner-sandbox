@@ -14,9 +14,9 @@
 //! opens on a thread of its own and starts once it has.  A thread for
 //! each audio device opens it and tries again if it fails, so that a slow
 //! device never stops the window.  The sound of a video file plays from the
-//! file's sound track, along with the silence that AAC encoders put around
-//! the sound, since the decoder reads no edit list, which marks that silence
-//! for players to skip.  Each cue plays on the outputs that it sends to, which
+//! file's sound track, cut as the edit list of the track says, which skips
+//! the silence that AAC encoders put before the sound and the sound that a
+//! trim cut, where [`edit`] reads the list.  Each cue plays on the outputs that it sends to, which
 //! play on channels of audio devices, as [`patch`] tells, and a
 //! [`mixer`](sound::mixer) of cinq's own plays each device, since kira mixes
 //! in stereo alone.
@@ -24,6 +24,7 @@
 mod channels;
 mod control;
 mod devices;
+mod edit;
 mod opening;
 mod patch;
 mod probing;
@@ -37,7 +38,7 @@ use std::{collections::HashMap, time::Instant};
 use super::{CueId, OutputId, TICK, Workspace};
 pub use devices::{device::devices, fault::Fault};
 use devices::{fault::RETRY, probes::Probes};
-use patch::Patch;
+use patch::{Key, Patch};
 use probing::reason;
 pub(super) use probing::{NOT_SOUND, probe};
 use sound::{
@@ -70,9 +71,8 @@ pub struct Audio {
     /// starts again for the same run is told from the first start by
     begun: HashMap<CueId, u32>,
     preloader: Preloader,
-    /// When a device last answered an open, from which the devices that
-    /// failed are tried again
-    tried: Instant,
+    /// When each device last answered an open, from which it is tried again
+    tried: HashMap<Key, Instant>,
     /// When to look at the devices that have fewer channels than needed
     probes: Probes,
 }

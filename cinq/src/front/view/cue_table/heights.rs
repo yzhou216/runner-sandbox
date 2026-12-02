@@ -20,7 +20,7 @@
 //! gives way to none otherwise, so that a window too narrow for its columns
 //! is laid out as it always was.
 
-use std::ops::Range;
+use std::{ops::Range, sync::Arc};
 
 use iced::widget::text::Wrapping;
 
@@ -35,6 +35,7 @@ use crate::{
     back::Kind,
     front::{
         App, faults,
+        layout::Tops,
         view::{char_width, line_height},
     },
 };
@@ -48,8 +49,9 @@ pub(super) struct Heights {
     /// Height of each row
     rows: Vec<f32>,
     /// Distance from the top of the table to the top of each row, which
-    /// lies below the header, and the height of all the rows
-    tops: Vec<f32>,
+    /// lies below the header, shared with the operations that page by them,
+    /// and the height of all the rows
+    tops: Arc<[f32]>,
     total: f32,
 }
 
@@ -69,7 +71,16 @@ impl Heights {
             .last()
             .zip(rows.last())
             .map_or(0.0, |(top, height)| top + height);
-        Self { rows, tops, total }
+        Self {
+            rows,
+            tops: tops.into(),
+            total,
+        }
+    }
+
+    /// Returns where the rows start, for a table whose top lies at `origin`
+    pub(super) fn tops(&self, origin: f32) -> Tops {
+        Tops::of(origin, Arc::clone(&self.tops))
     }
 
     pub(super) fn count(&self) -> usize {
@@ -143,17 +154,17 @@ pub(super) fn heights(
     let stacked = |lines: usize| (0..lines).fold(0.0, |height, _| height + line);
     let height = |lines: usize| stacked(lines) + 2.0 * ROW_PADDING;
     layout
-        .rows()
+        .numbered()
         .into_iter()
-        .map(|cue| {
+        .map(|(row, cue)| {
             let room = name - named(layout, cue);
             // A name that leaves a column of the font or less could not be told from a wrap gone wrong
             (room >= char_width()).then(|| {
                 let bold = cue.kind == Kind::Group;
                 let named = lines(&name_text(app, layout, cue, counting), room, bold, BROKEN);
                 let plain = texted.iter().map(|&(column, width, wrapping)| {
-                    let text = column.text(&app.workspace, &layout.groups, layout.patched(), cue);
-                    height(lines(&text, width, false, wrapping))
+                    let text = &column.texts(&app.workspace, &layout.groups, layout.known())[row];
+                    height(lines(text, width, false, wrapping))
                 });
                 let stated = state.map(|width| {
                     let shown = state_lines(app, layout, cue, &failing);

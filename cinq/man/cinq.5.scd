@@ -117,6 +117,8 @@ _tutorial.pdf_
 	the system.
 	*cinq --audio-devices* lists the ID and the name of each device, separated
 	by a tab, one device to a line.
+	A tab, line break, or backslash in a name prints as \\t, \\n, \\r, or
+	\\\\, so that each line keeps its two fields.
 	The *Default device* list in the sidebar of the main window chooses a
 	device as well, and *cinq* writes the choice here.
 	The *Device* list of an output names that choice in its default option, as
@@ -226,6 +228,9 @@ _tutorial.pdf_
 	A packet is a message or a bundle of them.
 	A message is carried out at once, and the time tag of a bundle is
 	ignored.
+	An element of a bundle that is not a message that *cinq* reads, as one with a
+	type tag that it does not know, is skipped with a warning, and the messages
+	beside it are carried out.
 	Of the messages of one packet the first 32 are carried out, and a warning
 	in the sidebar and on standard error says that the rest were dropped.
 	The addresses are those that QLab names, so that remote controls made for
@@ -261,6 +266,10 @@ _tutorial.pdf_
 	A command that moves the selection or the cue list in view also closes the
 	search line and takes the keyboard out of the field, so that what is typed
 	next cannot edit another cue.
+	A command that moves neither, as a pause, a resume, a stop, or a start,
+	leaves the field as it is, and a level typed into it keeps waiting until the
+	operator leaves the field.
+	_/go_ and _/panic_ apply it at once, as the keys do.
 	None of them changes the show, and none can be undone.
 	A packet that is not OSC, an address that is not listed, a number that no
 	cue has, and a start of a cue that cannot play, as one with no file or no
@@ -584,6 +593,11 @@ drops the targets of cues that were cut or deleted since.  The status bar says
 how many, as in *Pasted 3 cues, dropped 2 sends*, with the key of undo.
 It also counts the light cues that name instruments which the patch of that
 show lacks, as in *Pasted 3 cues, 2 unpatched*.
+A cue that was cut and pasted back into the show that it came from takes back
+its identity, so that the stop, pause, start, GoTo, and fade cues that act on
+it keep acting on it.
+A copy, a second paste of the same cut, and anything pasted into another show
+have identities of their own.
 Show mode locks *d*, *>*, and *<* with a motion as it locks *cut*, *delete*,
 *indent*, and *outdent*, and leaves *y* with a motion alone, as it leaves
 *copy*.
@@ -692,6 +706,8 @@ view and a row past the bottom of the view, which is 13 rows past the last
 row in view in a view of 23 rows.
 Vim counts lines of equal height, while a long name that wraps makes a row of
 the list taller, so the thresholds of *cinq* are in pixels of the view.
+A row taller than the view, as a window shorter than a wrapped row makes, shows
+its top and stays where it is while the view lies within it.
 
 # WHERE KEYS ACT
 
@@ -734,6 +750,9 @@ A text field of the inspector, a drop-down list, or a check box
 	of them gives the keyboard back to the cue list, so that the labels of hint
 	mode take letters and the cue that was added has the keys.
 	A check box and a button do the same.
+	An *undo* or *redo*, a *delete*, or a *paste_below* or *paste_above* that
+	selects another cue takes the keyboard from any of them, so that what is typed
+	next cannot edit that cue.
 	The check boxes of the inspector, *Loop until stopped or devamped* and
 	*Stop target when done*, are stops of these keys as well, and show the same
 	border around their label.
@@ -787,7 +806,10 @@ A text field of the inspector, a drop-down list, or a check box
 	The address of an instrument applies the same way, so that the
 	instrument does not move through the prefixes of the address on its way
 	to the rig, and text that is no address leaves the old address as it was.
-	Names apply as they are typed.
+	The name of a cue applies as it is typed.
+	The name of an output applies when the field is left, as one change, so
+	that a name that another output has leaves the old name as it was and no
+	prefix of it names the output on the way.
 
 The help page
 	The page fills the main window, while the stage window keeps showing the
@@ -876,10 +898,12 @@ line tells that no output matches.
 *first* and *last*, and the searches, are jumps there, as they are for cues.
 The inspector of an output has a line of help beside each field, which says
 what the field takes and what it does, and which turns red and says why where
-the value typed is not applied, as for a name that another output has,
-channels that are neither one nor two, or a level out of range.
+the value typed is not applied, as for a name that another output has, channels
+that are neither one nor two, or a level out of range.
 Where the keyboard or a click leaves a field that holds such a value, the
 status bar tells the reason, since the field shows the value that holds again.
+Two names are the same where they differ only by spaces around them, so that
+*House* and *House * cannot both be names.
 The actions that edit cues edit the outputs in the same way while they show.
 *edit*, *edit_start*, and *change_name* enter the Name field of the output
 with the caret at its end, at its start, or with all of it selected.
@@ -929,6 +953,8 @@ shows.
 A cue whose sends were all cleared plays nowhere by choice, and gets no
 warning, but the status bar says *Changed cue 6 to play nowhere* where the last
 send was cleared, so that the edit tells what it did.
+That holds too where the sends left were to outputs that were deleted, since
+clearing the last send to an output that the show has is the choice.
 *undo* and *redo* select the output that the change touched, or the neighbor
 of one that it took away, except that undoing an addition or a paste selects
 the output that was selected when it was made, as the cursor of Vim returns to

@@ -123,7 +123,6 @@ fn older_write_that_finishes_last_leaves_the_newer_text() -> io::Result<()> {
 }
 
 #[test]
-#[ignore = "a save recreates a vanished directory and tells that it saved"]
 fn ordered_write_into_a_directory_that_is_gone_fails_and_creates_nothing() -> io::Result<()> {
     let home = TempDir::new()?;
     // As a show on a drive that was taken out
@@ -142,5 +141,14 @@ fn write_to_a_bare_relative_name_lands_in_the_current_directory() -> io::Result<
     let text = fs::read_to_string(file);
     fs::remove_file(file)?;
     assert_eq!(text?, "text");
+    Ok(())
+}
+
+#[test]
+fn write_creates_the_directory_that_is_not_there() -> io::Result<()> {
+    let home = TempDir::new()?;
+    let file = home.path().join("a").join("b").join("config.toml");
+    write(&file, "text", false)?;
+    assert_eq!(fs::read_to_string(&file)?, "text");
     Ok(())
 }

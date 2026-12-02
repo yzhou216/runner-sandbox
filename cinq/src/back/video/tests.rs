@@ -14,9 +14,12 @@ mod panics;
 mod player;
 mod probing;
 mod replaced;
+mod running;
 mod runs;
 mod skipped;
 mod still;
+mod tracks;
+mod vanished;
 
 use std::{cell::Cell, iter, ops::RangeInclusive, path::Path, sync::Arc};
 
@@ -83,6 +86,7 @@ fn clip(start: f64, end: f64, looping: bool) -> Clip {
             start,
             end,
             released: None,
+            ahead: 0.0,
         }),
     }
 }

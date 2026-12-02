@@ -46,6 +46,7 @@ fn samples_show_at_their_offsets_from_the_first_picture() {
         [1024, 2048, 512, 512].into_iter(),
         Some(&[1]),
         15360,
+        None,
     );
     let picture = 512.0 / 15360.0;
     let expected =
@@ -59,7 +60,7 @@ fn samples_show_at_their_offsets_from_the_first_picture() {
 
 #[test]
 fn samples_without_offsets_or_a_list_of_sync_samples_show_as_they_decode() {
-    let (samples, end) = timeline([20; 3].into_iter(), [].into_iter(), None, 600);
+    let (samples, end) = timeline([20; 3].into_iter(), [].into_iter(), None, 600, None);
     let shows: Vec<f64> = samples.iter().map(|sample| sample.shows * 30.0).collect();
     assert_eq!(shows, [0.0, 1.0, 2.0]);
     assert!(samples.iter().all(|sample| sample.sync));
@@ -81,4 +82,16 @@ fn decoding_starts_at_the_sync_sample_before_the_picture_that_shows_first() {
     let (from, to, first) = track.span(0.35, 0.5).expect("the part has pictures");
     assert_eq!((from, to), (8, 14));
     assert!((first * 30.0 - 10.0).abs() < 1e-9, "{first}");
+}
+
+#[test]
+fn sync_samples_listed_out_of_order_still_start_decoding() {
+    let (samples, _) = timeline([1; 5].into_iter(), [].into_iter(), Some(&[4, 1]), 1, None);
+    let syncs: Vec<usize> = samples
+        .iter()
+        .enumerate()
+        .filter(|(_, sample)| sample.sync)
+        .map(|(index, _)| index)
+        .collect();
+    assert_eq!(syncs, [0, 3]);
 }

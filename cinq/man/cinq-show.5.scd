@@ -96,7 +96,7 @@ An output that cannot play, as one whose device is not there, shows among the
 warnings, and the cues play on the others.
 So does an output on channels past those of its device, while the other outputs
 of the device play.
-*cinq* tries such a device again every two seconds, so that a device plugged in,
+*cinq* tries such a device again two seconds after its own last answer, however slowly another device answers, so that a device plugged in,
 or a Dante Virtual Soundcard started, plays with nothing for the operator to do.
 A device that takes no samples that *cinq* can play, as an ALSA card that takes
 packed 24-bit samples alone does, is not tried again, and its warning says
@@ -378,10 +378,18 @@ files ending in _.mp4_, _.m4v_, or _.mov_ hold it, along with the sound of its
 AAC track, in mono or stereo.
 A picture that the header of its track turns by a quarter, half, or three
 quarters of a turn, as a phone that films on its side writes it, shows upright.
+A file with several H.264 tracks plays the one with the lowest track ID of those
+that are enabled, or of all where none is.
 A file without a sound track plays its picture alone.
+A file whose tracks hold an edit list of one edit, as an encoder writes it to
+skip the silence before the sound, or as a trim that copies the streams cuts
+the start and the end, plays only what the edit keeps, picture and sound alike.
+Sound files in MP4 play the same way.
 The colors of a picture follow what its file declares: the colr box of the
-track, else the parameter sets of the H.264 stream, give the matrix, as BT.601
-or BT.709, and whether the range is the full range of a byte.
+track, in its QuickTime form too, else the parameter sets of the H.264 stream,
+give the matrix, as BT.601 or BT.709, and whether the range is the full range of
+a byte.
+A QuickTime colr box declares no range, so that the parameter sets give it.
 A file that declares no matrix gets BT.709 where the picture is at least 1280
 pixels wide or 720 lines high and BT.601 where it is smaller, and one that
 declares no range has the limited range.
@@ -391,6 +399,8 @@ reads _is cut short, or is not an MP4 file_, and one that holds an index but no
 H.264 track reads _holds no H.264 video_.
 One in another profile reads _holds H.264 video of a profile other than
 Baseline, Main, or High_.
+A fragmented MP4 file, whose samples lie in moof boxes after its index, reads
+_is a fragmented MP4 file, which cinq does not support_.
 A track whose parameter sets may lie in its samples, as one of the kind _avc3_
 allows, plays as one whose description holds them.
 A file whose pictures are larger than any level of H.264 allows, as a damaged
@@ -684,7 +694,8 @@ holds:
 - *follow* fires it once the action of the group ends, which is when the
   last of the actions of the cues that it holds ends, each counted from the end
   of the pre-wait of the group.
-  A cue that GO skips, as a fade cue with no target, counts for nothing.
+  A cue that GO skips, as a fade cue with no target or an audio cue with no
+  file, counts for nothing.
   A group never ends its action where a cue in it never ends, as a cue that
   loops, or a picture cue, never does, so that it fires nothing by *follow*.
 
@@ -696,6 +707,8 @@ Where the last of them stops, the cues that wait for the group are stopped as
 well, as they are for a cue that stops.
 The cue list and the sidebar show it as they show any run: the time that is
 left, while the group has an end, and _running_ while a cue in it never ends.
+The time left follows the cues that the group holds as they run, so a cue that
+GO fires again, or that a pause cue holds, moves it.
 
 The cues that act on other cues act on a group as follows:
 
@@ -793,6 +806,8 @@ Closing the window, opening another show, or a crash leaves the kept changes
 in place.
 Closing the window first waits for the changes to be written, for five seconds at
 most, so that a disk that hangs cannot keep *cinq* running.
+A signal that ends *cinq*, such as SIGTERM or Control+c in the terminal that
+started it, waits for them in the same way.
 The next time that the show opens, they come back as one change, which undo
 takes back to the show as saved.
 Saving the show, or taking back each of its changes, removes them.
@@ -817,9 +832,9 @@ While a video is paused, its sound stands a hundredth of a second ahead of its
 picture, the length of the fade that keeps a pause from clicking, until the
 video resumes and the picture catches up.
 
-The sound of a video plays the silence that AAC encoders put before and after
-it, which the file marks for players to skip, so that it comes a few
-hundredths of a second after its picture.
+An edit list of several edits, of an empty edit that delays the start, or of
+an edit that plays at another speed is not read, so that the file plays whole,
+and its picture and sound may start apart.
 
 A picture wider or taller than the largest texture of the GPU, as a video in
 4K or a large photograph is on some older GPUs, does not show.

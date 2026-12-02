@@ -7,10 +7,12 @@
 mod behavior;
 mod clip;
 mod edit;
+mod ids;
 mod kind;
 mod levels;
 mod list;
 mod media;
+mod problem;
 mod seconds;
 #[cfg(test)]
 mod tests;
@@ -25,11 +27,13 @@ use super::{InstrumentId, output::Sends};
 pub(super) use clip::Loop;
 pub(super) use clip::{Clip, Pass, Shown};
 pub use edit::Edit;
+pub use ids::IdMap;
 pub use kind::{Advance, Kind};
 pub use levels::{LEVELS, LOUDEST, PERCENT, SILENCE, parse_level, parse_percent, parse_send};
 pub use list::{CueList, Groups};
 pub use media::{Media, Problem, Stamp};
 pub use seconds::Seconds;
+pub(in crate::back) use seconds::widen;
 
 /// Identity of a cue that stays stable when the operator renumbers it
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

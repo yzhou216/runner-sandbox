@@ -4,10 +4,7 @@
 
 //! The calls that the interface makes on the sound output
 
-use std::{
-    collections::HashMap,
-    time::{Duration, Instant},
-};
+use std::{collections::HashMap, time::Duration};
 
 use super::{
     Audio, Fault, Mixer, Opener, OutputId, Patch, Preloader, Probes, RETRY, TICK, Workspace,
@@ -28,7 +25,7 @@ impl Audio {
             voices: HashMap::new(),
             begun: HashMap::new(),
             preloader: Preloader::new(),
-            tried: Instant::now(),
+            tried: HashMap::new(),
             probes: Probes::default(),
         }
     }
@@ -77,7 +74,7 @@ impl Audio {
     /// which the clock gives while a cue runs, but not while all are paused.
     pub fn checks(&self) -> Option<Duration> {
         let failing = self.mixers.values().any(|mixer| match mixer {
-            Ok(mixer) => mixer.failure().is_some(),
+            Ok(mixer) => mixer.failure().is_some() || mixer.waiting(),
             Err(fault) => fault.retried(),
         });
         let short = self.patch.needs().iter().any(|need| self.short(need));
