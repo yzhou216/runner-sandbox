@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that edit the show, which the stage window leaves to
-//! the main window
-
 use super::{focusing, opened};
 use crate::{
     back::CueId,
@@ -14,9 +11,10 @@ use crate::{
 /// Returns the state of the interface after the window that `main` picks
 /// takes the keyboard, with the only cue selected
 fn focused(main: bool) -> App {
+    let open = opened();
     let open = App {
-        selected: Some(CueId(1)),
-        ..opened()
+        navigation: open.navigation.with_selected(Some(CueId(1))),
+        ..open
     };
     focusing(open, !main)
 }
@@ -70,6 +68,5 @@ fn a_refused_key_tells_why_and_a_key_that_edits_nothing_tells_nothing() {
     );
     assert_eq!(typing(focused(false), "j").notices.remark, None);
     assert_eq!(typing(focused(true), "o").notices.remark, None);
-    // Next key that acts takes the remark back
     assert_eq!(typing(refused, "j").notices.remark, None);
 }
