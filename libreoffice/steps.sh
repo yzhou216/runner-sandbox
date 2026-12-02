@@ -42,8 +42,12 @@ lo_make() {
 bison --version | head -n 1 > "$results/bison-version.txt"
 $CXX --version | head -n 1 > "$results/cxx-version.txt"
 
-step build lo_make Library_dbtools Library_unoidl Executable_unoidl-write \
-  Library_pdfimport Executable_pdfunzip
+# One make per goal: the top-level Makefile runs a gbuild for each goal, and
+# parallel ones race, such as two applying the same patches to libeot
+for goal in Library_dbtools Library_unoidl Executable_unoidl-write \
+  Library_pdfimport Executable_pdfunzip; do
+  step "build-$goal" lo_make "$goal"
+done
 cp workdir/YaccTarget/connectivity/source/parse/sqlbison.cxx \
   workdir/YaccTarget/unoidl/source/sourceprovider-parser.cxx "$results/" || true
 find workdir/UnoApiTarget -name '*.rdb' | sort | xargs -r sha256sum \
@@ -74,7 +78,8 @@ printf '%%PDF-1.4\n1 0 obj\n<< >>\nstream\nabc\nendstream\nstream\nabc\nendstrea
 printf '%%PDF-1.4\n1 0 obj\ntrailer\n<< >>\nendobj\n' > "$pdfs/broken-trailer.pdf"
 printf '%%PDF-1.4\n%%%%EOF\n' > "$pdfs/broken-eof.pdf"
 
-pdfunzip=$(find workdir/LinkTarget/Executable -name pdfunzip -type f | head -n 1)
+pdfunzip=$(find workdir instdir -name pdfunzip -type f -perm -u+x | head -n 1)
+echo "pdfunzip: ${pdfunzip:-not found}"
 for pdf in "$pdfs"/*.pdf; do
   name=$(basename "$pdf" .pdf)
   rc=0

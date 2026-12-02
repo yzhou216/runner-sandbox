@@ -15,12 +15,14 @@ fail() {
   status=1
 }
 
-# Compiler warnings of a build, without paths, line numbers, and colours
+# Compiler warnings of a build, without paths, line numbers, and colours,
+# from the logs of the steps
 warnings() {
-  cat "$1"/*.log | sed -E $'s/\x1b\\[[0-9;]*[mK]//g' |
+  find "$1" -maxdepth 1 -name '*.log' ! -name nix-build.log -exec cat {} + |
+    sed -E $'s/\x1b\\[[0-9;]*[mK]//g' |
     grep -E ':[0-9]+:[0-9]+: warning:' |
     sed -E 's|/build/libreoffice-[^/]*/||; s/:[0-9]+:[0-9]+: warning:/: warning:/' |
-    sort -u
+    sort -u || true
 }
 
 declare -A fixed=(
