@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a group that continues or follows to the next cue
-
 use super::*;
 
 #[test]
