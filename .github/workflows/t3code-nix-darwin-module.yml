@@ -17,7 +17,19 @@ permissions:
   contents: read
 jobs:
   switch:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # services/t3code: init, before and after the agent exported the system path
+          - rev: c85e112514205e141b7d8ae68759d07545bcf4ad
+            export: "0"
+          - rev: 6e25e2caa3e181007d68a67229fb64653a067677
+            export: "1"
+    name: switch (${{ matrix.rev }})
     runs-on: macos-latest
+    env:
+      EXPECT_EXPORT: ${{ matrix.export }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@main
@@ -30,7 +42,7 @@ jobs:
           flake=$RUNNER_TEMP/darwin
           cp -R t3code-darwin-module "$flake"
           echo "FLAKE=$flake" >>"$GITHUB_ENV"
-          nix flake lock "$flake"
+          nix flake lock "$flake" --override-input nix-darwin "github:yzhou216/nix-darwin/${{ matrix.rev }}"
           nix flake metadata "$flake" | tee out/flake-metadata.txt
           cp "$flake/flake.lock" out/
       - name: Test of the pull request in release.nix
@@ -62,5 +74,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@main
         with:
-          name: switch
+          name: switch-${{ matrix.rev }}
           path: out
