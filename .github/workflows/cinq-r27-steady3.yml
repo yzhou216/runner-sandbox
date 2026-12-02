@@ -41,7 +41,7 @@ jobs:
         run: |
           case ${{ matrix.variant }} in
             quadratic) perl -0pi -e 's/problems\.extend\(unbound\);\s*Ok\(\(keymap, problems\)\)/Ok((keymap, [problems, unbound].concat()))/' src/front/config/parse/line.rs ;;
-            measure) sed -i 's/small \* 10/small * 0/' src/front/config/problem/tests.rs ;;
+            measure) sed -i 's/small \* 8/small * 0/' src/front/config/problem/tests.rs ;;
           esac
           git diff --no-index /dev/null /dev/null || true
       - name: build
@@ -56,8 +56,8 @@ jobs:
           times=$([ ${{ matrix.variant }} = measure ] && echo 6 || echo 50)
           failed=0
           for i in $(seq "$times"); do
-            nix develop -c cargo test chained_keymaps 2>&1 | tee -a ../loop.log | command grep -E 'took|test result' || true
-            [ "${PIPESTATUS[0]}" = 0 ] || failed=$((failed + 1))
+            if nix develop -c cargo test chained_keymaps > ../one.log 2>&1; then :; else failed=$((failed + 1)); fi
+            command grep -E "took|test result" ../one.log || true
           done
           echo "runs=$times failed=$failed"
           case ${{ matrix.variant }} in

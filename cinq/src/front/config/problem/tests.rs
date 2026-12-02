@@ -157,7 +157,7 @@ fn chained_keymaps_with_problems_read_in_time_that_grows_with_their_number() {
     // Four times the keymaps take about four times as long, and sixteen times
     // as long when each keymap copies the problems of those after it
     assert!(
-        large < small * 10,
+        large < small * 8,
         "{many} keymaps took {large:?}, {few} took {small:?}"
     );
 }
