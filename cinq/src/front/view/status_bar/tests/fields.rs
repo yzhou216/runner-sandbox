@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hints of the keys that act where a field, a checkbox, or a
-//! drop-down list has the keyboard
-
 mod hinting;
 mod notices;
 
@@ -34,9 +31,9 @@ fn holding_file(keymap: Keymap, file: &str, keyboard: Keyboard) -> App {
         .file(file)
         .build();
     App {
-        keyboard,
-        selected: Some(CueId(1)),
         workspace: fresh(vec![cue]),
         ..opened_with(keymap, false, false)
     }
+    .typing_changed(|typing| typing.with_keyboard(keyboard))
+    .navigating(|navigation| navigation.with_selected(Some(CueId(1))))
 }
