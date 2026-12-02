@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how an operator completes a command, with counts and interruptions
-
 use super::*;
 
 #[test]
@@ -36,7 +34,6 @@ fn counts_before_the_operator_or_the_motion_or_both_multiply() {
         ("d 4 g g", Action::Cut, Action::First, Some(4)),
         (&most, Action::Cut, Action::Next, Some(usize::MAX)),
     ]);
-    // Parts stay apart in the outcome
     let outcome = typed("2 d 3 j");
     assert_eq!(outcome.action, Some((Action::Cut, Some(2))));
     assert_eq!(outcome.motion, Some((Action::Next, Some(3))));

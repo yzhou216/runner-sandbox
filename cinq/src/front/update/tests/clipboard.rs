@@ -2,12 +2,11 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of copying, cutting, and pasting cues
-
 mod basic;
 mod elsewhere;
 mod limits;
 mod targets;
+mod undoing;
 
 use super::{operators::rows, *};
 use crate::{
