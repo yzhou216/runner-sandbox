@@ -112,7 +112,6 @@ fn an_instrument_removed_with_its_address_half_typed_leaves_nothing_to_apply() {
 }
 
 #[test]
-#[ignore = "show mode refuses an instrument and the notice says that no address is left"]
 fn an_instrument_that_show_mode_refuses_does_not_tell_that_no_address_is_left() {
     let app = show(None);
     let locked = App {
@@ -125,7 +124,6 @@ fn an_instrument_that_show_mode_refuses_does_not_tell_that_no_address_is_left() 
 }
 
 #[test]
-#[ignore = "an instrument refused for want of an identity is told as one for want of an address"]
 fn an_instrument_refused_for_want_of_an_identity_does_not_tell_that_no_address_is_left() {
     let (app, cue) = lit();
     let named = App {
