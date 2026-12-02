@@ -2,13 +2,12 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of cues and their clips
-
 mod clips;
 mod following;
 mod levels;
 mod naming;
 mod sections;
+mod typed_text;
 mod video;
 
 use super::*;
