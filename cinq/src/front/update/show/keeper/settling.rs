@@ -59,7 +59,9 @@ fn settling(jobs: &mpsc::Sender<Job>) -> mpsc::Receiver<()> {
 }
 
 impl Keeper {
-    /// Has the thread run `then` once it has made every change sent before
+    /// Has the thread run `then` once it has made every change sent before,
+    /// which only the tests need
+    #[cfg(test)]
     pub(in crate::front::update::show) fn after(&self, then: impl FnOnce() + Send + 'static) {
         after(&self.jobs, then);
     }
