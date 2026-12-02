@@ -10,7 +10,7 @@ use crate::back::{SILENCE, dmx};
 /// Silence reads `-inf`, which every level field also takes as typed.  A
 /// level above silence never reads `-60.0`, which a field takes for silence,
 /// nor `-0.0`, which zero spells `+0.0`.
-pub(super) fn decibels(db: f32) -> String {
+pub(in crate::front) fn decibels(db: f32) -> String {
     if db <= SILENCE {
         "-inf".to_owned()
     } else {
@@ -24,7 +24,7 @@ pub(super) fn decibels(db: f32) -> String {
 /// Formats the level of an instrument in percent, whole, apart from a level
 /// that rounds to nothing and still sends a DMX value above 0, which reads as
 /// tenths, so that a column of levels never says 0% of a channel that is lit
-pub(super) fn light_now(percent: f32) -> String {
+pub(in crate::front) fn light_now(percent: f32) -> String {
     let whole = format!("{percent:.0}%");
     if whole == "0%" && dmx(percent) > 0 {
         format!("{percent:.1}%")

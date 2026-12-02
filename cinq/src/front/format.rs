@@ -20,7 +20,7 @@ pub use chain::{chain, moving, paused};
 pub use change::change;
 use consequences::short;
 pub use consequences::{consequences, consequences_of, leading, silences, strands};
-pub(super) use levels::{decibels, light_now};
+pub(in crate::front) use levels::{decibels, light_now};
 pub use notices::{clipped, clipped_outputs, pasted_losses, stopping, turned};
 use notices::{of_cues, the_output};
 
