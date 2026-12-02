@@ -31,36 +31,23 @@ jobs:
           extra_nix_config: |
             extra-substituters = https://yzhou216.cachix.org
             extra-trusted-public-keys = yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-      - name: Put the build directory on the big disk
-        run: |
-          df -h / /mnt /nix
-          sudo mkdir -p /mnt/viewperf-target
-          sudo chown "$USER" /mnt/viewperf-target
-      - uses: actions/cache/restore@v6
-        with:
-          path: |
-            /mnt/viewperf-target
-          key: viewperf2-ubuntu-latest-${{ github.sha }}
-          restore-keys: viewperf2-ubuntu-latest-
       - name: Build cinq with symbols and frame pointers
         run: |
-          rm -rf ~/.cargo/registry/src
           cd cinq
           git init -q && git add -A && git -c user.name=x -c user.email=x@x commit -qm snapshot
-          export CARGO_TARGET_DIR=/mnt/viewperf-target CARGO_PROFILE_RELEASE_DEBUG=line-tables-only RUSTFLAGS='-C force-frame-pointers=yes'
-          for _ in 1 2 3; do
-            nix develop .#default -c cargo build --release 2>&1 | tail -40 && break
-          done
-          test -x /mnt/viewperf-target/release/cinq
-          nix develop .#default -c printenv LD_LIBRARY_PATH > "$RUNNER_TEMP/ldpath"
-          printf '#!/bin/sh\nLD_LIBRARY_PATH=%s exec %s "$@"\n' "$(cat "$RUNNER_TEMP/ldpath")" /mnt/viewperf-target/release/cinq > "$RUNNER_TEMP/cinq"
-          chmod +x "$RUNNER_TEMP/cinq"
-      - if: always()
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            /mnt/viewperf-target
-          key: viewperf2-ubuntu-latest-${{ github.sha }}
+          # The package of the flake, whose dependencies Nix fetches, with symbols kept
+          nix build --impure --out-link "$RUNNER_TEMP/cinq-pkg" --expr "
+            let package = (builtins.getFlake \"git+file://$PWD\").packages.x86_64-linux.cinq;
+            in package.overrideAttrs (old: {
+              dontStrip = true;
+              doCheck = false;
+              env = old.env // {
+                RUSTFLAGS = \"-C force-frame-pointers=yes\";
+                CARGO_PROFILE_RELEASE_DEBUG = \"line-tables-only\";
+              };
+            })
+          "
+          ln -s "$RUNNER_TEMP/cinq-pkg/bin/cinq" "$RUNNER_TEMP/cinq"
       - name: Fetch the tools
         run: |
           nix build --out-link tools nixpkgs#sway-unwrapped nixpkgs#wtype nixpkgs#grim \
