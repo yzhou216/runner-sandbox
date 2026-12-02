@@ -6,7 +6,7 @@
 # matrix variant) 200 times, idle and with every core busy, in debug and
 # release, on GNU/Linux and Darwin.
 name: cinq r27 steady4 loop
-on: workflow_dispatch
+on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -24,7 +24,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
         profile: [debug, release]
-        variant: [before]
+        variant: [after]
     env:
       CARGO_TARGET_DIR: ${{ github.workspace }}/target-${{ matrix.variant }}
       FONTCONFIG_FILE: /dev/null
