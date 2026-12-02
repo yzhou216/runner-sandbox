@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the settings of the configuration file and where it lies
-
 use std::{fs, io, path::Path};
 
 use tempfile::TempDir;
