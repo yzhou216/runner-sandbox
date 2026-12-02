@@ -5,18 +5,23 @@
 use super::*;
 use crate::back::PatchEdit;
 
-/// Returns a show with light cue 1 and instruments of the `names`, which take
-/// identities from one in that order, the cue setting the instruments of the
-/// `lit` identities to 50
+/// Returns a show with instruments of the `names`, which take
+/// identities from one in that order, and light cue 1 setting the instruments of the
+/// `lit` identities to 50 unless that is empty, which leaves no cue
 fn lit_show(names: &[&str], lit: &[u32]) -> Workspace {
     let cue = Cue {
         lights: lit.iter().map(|&id| (InstrumentId(id), 50.0)).collect(),
         ..Cue::new(CueId(1), "1", Kind::Light, "").build()
     };
+    let cues = if lit.is_empty() {
+        Vec::new()
+    } else {
+        vec![cue]
+    };
     names
         .iter()
         .zip(1..)
-        .fold(fresh(vec![cue]), |workspace, (name, id)| {
+        .fold(fresh(cues), |workspace, (name, id)| {
             workspace
                 .apply(Command::Patch(PatchEdit::Add))
                 .apply(Command::Patch(PatchEdit::Name(
@@ -38,7 +43,7 @@ fn pasted_app(from: &[&str], lit: &[u32], names: &[&str]) -> App {
         [Message::Copy(1)],
     );
     let elsewhere = App {
-        workspace: lit_show(names, &[]).apply(Command::Delete(vec![CueId(1)])),
+        workspace: lit_show(names, &[]),
         clipboard: Clipboard {
             show: copied.show.id().wrapping_add(1),
             ..copied.clipboard
