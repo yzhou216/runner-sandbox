@@ -4,44 +4,19 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# cinq edit lists: tests on Darwin and Windows, and picture and sound against ffmpeg
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Snapshot of cinq commit 49d5167cb under `cinq/`, with sandbox-only proof tests
+(`proof.rs` of the video track and of the audio module) and `proof.sh`.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+Run 46915221812: macos-latest 2007 passed, windows-latest 1990 passed, 0
+failed, 12 ignored each; ubuntu-latest made files with ffmpeg and compared.
 
-## Setup
+| file | picture error before / after | sound error before / after |
+| --- | --- | --- |
+| plain encode (B-frames, AAC) | 0 / 0 | -23.220 ms / 0 |
+| `-ss 2.5 -c copy` trim | -500 ms / 0 | -572.744 ms / 0 |
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+Errors are cinq's first picture or sound against ffmpeg's: the byte offset of
+ffmpeg's first output picture, and the frame at which ffmpeg's decode, bit for
+bit, starts within the whole decode of the sound.
