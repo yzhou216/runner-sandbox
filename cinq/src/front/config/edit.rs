@@ -22,7 +22,7 @@ const AUDIO_DEVICE: &str = "audio_device";
 /// Keeps the audio device whose ID is `device` in `file`, making the file
 /// when it is not there yet, or takes the setting out for the default
 /// device
-pub fn keep_audio_device(file: &Path, device: Option<&str>) -> Result<(), String> {
+fn keep_audio_device(file: &Path, device: Option<&str>) -> Result<(), String> {
     let cannot = |why: String| format!("config.toml cannot keep the audio device: {why}");
     let _rewriting = rewriting();
     make(file).map_err(|error| cannot(error.to_string()))?;
