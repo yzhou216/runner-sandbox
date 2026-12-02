@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the video output following the runs of video cues
-
 use std::{fs, path::Path};
 
 use super::{
