@@ -5,7 +5,7 @@
 use strum::VariantArray;
 
 use super::{super::*, dice::Dice};
-use crate::back::{Advance, Edit, Seconds};
+use crate::back::{Advance, Edit};
 
 const WORDS: [&str; 5] = ["", "Storm", "Rain \"a\"", "x\ny", "  "];
 const TIMES: [f32; 6] = [0.0, 0.025, 0.5, 1.0, 3.0, 12.0];
@@ -24,24 +24,27 @@ fn ids(workspace: &Workspace, dice: &mut Dice) -> Vec<CueId> {
 }
 
 fn place(workspace: &Workspace, dice: &mut Dice, list: usize) -> Place {
-    let cues = &workspace.lists()[list].cues;
+    let ids: Vec<CueId> = workspace.lists()[list]
+        .cues
+        .iter()
+        .map(|cue| cue.id)
+        .collect();
     match dice.below(3) {
-        0 if !cues.is_empty() => Place::After(dice.pick(cues).id),
-        1 if !cues.is_empty() => Place::Before(dice.pick(cues).id),
+        0 if !ids.is_empty() => Place::After(dice.pick(&ids)),
+        1 if !ids.is_empty() => Place::Before(dice.pick(&ids)),
         _ => Place::End,
     }
 }
 
 fn edit(workspace: &Workspace, dice: &mut Dice, id: CueId) -> Edit {
-    let seconds = |dice: &mut Dice| Seconds::from(dice.pick(&TIMES));
     match dice.below(12) {
         0 => Edit::Name(dice.pick(&WORDS).to_owned()),
         1 => Edit::Number(dice.pick(&WORDS).to_owned()),
         2 => Edit::Level(-60.0 + dice.below(70) as f32),
         3 => Edit::Advance(dice.pick(Advance::VARIANTS)),
-        4 => Edit::PreWait(seconds(dice)),
-        5 => Edit::PostWait(seconds(dice)),
-        6 => Edit::Duration(seconds(dice)),
+        4 => Edit::PreWait(dice.pick(&TIMES).into()),
+        5 => Edit::PostWait(dice.pick(&TIMES).into()),
+        6 => Edit::Duration(dice.pick(&TIMES).into()),
         7 => Edit::Loop(dice.chance(50)),
         8 => Edit::StopTarget(dice.chance(50)),
         9 => Edit::Notes(dice.pick(&WORDS).to_owned()),
@@ -102,7 +105,7 @@ pub(super) fn command(workspace: &Workspace, dice: &mut Dice, clipboard: &mut Ve
         51..=63 => Command::Edit(id, edit(workspace, dice, id)),
         64 => Command::EndRun,
         65..=70 => Command::Go { list },
-        71..=77 => Command::Tick(dice.pick(&TIMES)),
+        71..=77 => Command::Tick(f64::from(dice.pick(&TIMES))),
         78..=79 => Command::Stop(id),
         80 => Command::Panic,
         81..=82 => Command::Pause(dice.chance(50)),
