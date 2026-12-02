@@ -14,14 +14,20 @@
 
 mod app;
 mod config;
+mod faults;
 mod files;
 #[cfg(test)]
 mod fixtures;
+mod format;
 mod keymap;
+mod layout;
 mod message;
+mod shorten;
 mod stepping;
+mod texts;
 mod update;
 mod view;
+mod warnings;
 
 use std::{
     env,
@@ -32,7 +38,7 @@ use iced::{Size, window};
 
 use crate::back::{Audio, LightReports, Lights, Network, Video};
 use app::{App, Notices, Problems};
-use message::{Caret, Focus, Message, Setting, Spot, Tab};
+use message::{Caret, Focus, Message, Report, Setting, Spot, Tab};
 use update::{History, Keeper, Search};
 
 /// Opens the main window with the show in `show`, or a new show without
@@ -56,8 +62,8 @@ pub fn run(config_dir: Option<PathBuf>, show: Option<PathBuf>) -> iced::Result {
     .title(Cinq::title)
     .theme(view::theme::modus_vivendi())
     .settings(iced::Settings {
-        default_font: view::FONT,
-        default_text_size: view::TEXT_SIZE,
+        default_font: layout::FONT,
+        default_text_size: layout::TEXT_SIZE,
         ..iced::Settings::default()
     })
     .subscription(Cinq::subscription)
