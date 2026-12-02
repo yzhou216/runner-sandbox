@@ -9,7 +9,7 @@
 name: cinq viewperf
 on:
   push:
-    paths: ['perf/**', 'cinq/**', '.github/workflows/cinq-viewperf.yml']
+    paths: ['perf/**', 'trees/**', '.github/workflows/cinq-viewperf.yml']
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -20,6 +20,10 @@ defaults:
     shell: bash
 jobs:
   frames:
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [base, base2, c1, c2, c3, c4, c5]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -33,7 +37,10 @@ jobs:
             extra-trusted-public-keys = yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
       - name: Build cinq with symbols and frame pointers
         run: |
-          cd cinq
+          tree=${{ matrix.tree }}
+          [ "$tree" = base2 ] && tree=base
+          cp -r "trees/$tree" "$RUNNER_TEMP/src"
+          cd "$RUNNER_TEMP/src"
           git init -q && git add -A && git -c user.name=x -c user.email=x@x commit -qm snapshot
           # The package of the flake, whose dependencies Nix fetches, with symbols kept
           nix build --impure --out-link "$RUNNER_TEMP/cinq-pkg" --expr "
@@ -67,6 +74,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@main
         with:
-          name: frames
+          name: frames-${{ matrix.tree }}
           path: out
           if-no-files-found: ignore

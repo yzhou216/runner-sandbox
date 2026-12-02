@@ -135,7 +135,7 @@ mark playtyping-end
 wait "$sampler"
 grim "$out/playtyped.png"
 for phase in idle typing play playtyping; do
-  perf report -i "$out/perf-$phase.data" --children --stdio -g none --percent-limit 0.7 --no-demangle > "$out/perf-$phase.children.txt" 2> /dev/null || true
+  perf report -i "$out/perf-$phase.data" --children --stdio -g none --percent-limit 0.7 > "$out/perf-$phase.children.txt" 2> /dev/null || true
   perf report -i "$out/perf-$phase.data" --no-children --stdio -g none --percent-limit 0.7 > "$out/perf-$phase.self.txt" 2> /dev/null || true
 done
 kill "$pid" 2> /dev/null || true
