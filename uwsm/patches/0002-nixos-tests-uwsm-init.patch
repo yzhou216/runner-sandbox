@@ -1,13 +1,13 @@
-From 5897118d06bc2fe5c76033c50e99d4f2de095256 Mon Sep 17 00:00:00 2001
+From 3c7f14b08e14e1b3f971e932737956c2eb12b256 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 1 Dec 2026 23:45:01 -0800
 Subject: [PATCH 2/2] nixos/tests/uwsm: init
 
 ---
  nixos/tests/all-tests.nix        |  1 +
- nixos/tests/uwsm.nix             | 44 ++++++++++++++++++++++++++++++++
+ nixos/tests/uwsm.nix             | 45 ++++++++++++++++++++++++++++++++
  pkgs/by-name/uw/uwsm/package.nix |  2 ++
- 3 files changed, 47 insertions(+)
+ 3 files changed, 48 insertions(+)
  create mode 100644 nixos/tests/uwsm.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
@@ -24,10 +24,10 @@ index 279c554b701e..f2beee8256ae 100644
      imports = [ ./redis.nix ];
 diff --git a/nixos/tests/uwsm.nix b/nixos/tests/uwsm.nix
 new file mode 100644
-index 000000000000..ed25c536fa35
+index 000000000000..040213bf4e1b
 --- /dev/null
 +++ b/nixos/tests/uwsm.nix
-@@ -0,0 +1,44 @@
+@@ -0,0 +1,45 @@
 +{ pkgs, lib, ... }:
 +{
 +  name = "uwsm";
@@ -57,7 +57,8 @@ index 000000000000..ed25c536fa35
 +  };
 +
 +  testScript = ''
-+    machine.wait_for_unit("graphical-session.target", "alice")
++    machine.wait_for_unit("user@1000.service")
++    machine.wait_until_succeeds("systemctl --user --machine=alice@ is-active graphical-session.target")
 +
 +    env = machine.succeed("systemctl --user --machine=alice@ show-environment")
 +    assert "WAYLAND_DISPLAY=" in env, "uwsm did not export the session environment"
