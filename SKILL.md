@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 name: runner-sandbox
-description: Test on GitHub-hosted runners (GNU/Linux, Windows, and Darwin, on amd64 and aarch64), RISE RISC-V runners, and FreeBSD virtual machines through a public sandbox repository, one branch per session.  Use it whenever work needs an operating system or architecture the local machine lacks, such as building or testing on Windows, Darwin, FreeBSD, aarch64, or riscv64, reproducing a bug reported on another platform, checking a release or package before publishing, or taking screenshots, videos, or sound recordings of a program on another desktop.  Use it also when local builds would load a machine the user is busy on, even if the user does not name the sandbox.
+description: Test on GitHub-hosted runners (GNU/Linux, Windows, and Darwin, on amd64 and aarch64), RISE RISC-V runners, and FreeBSD virtual machines through a public sandbox repository, one branch per session.  Use it whenever work needs an operating system or architecture the local machine lacks, such as building or testing on Windows, Darwin, FreeBSD, aarch64, or riscv64, reproducing a bug reported on another platform, checking a release or package before publishing, or taking screenshots, videos, or sound recordings of a program on another desktop.  Use it also, even if the user does not name the sandbox, when a long build or test run would slow a machine with little to spare, such as a laptop, or one already busy with other work, and when several tests should run at once, each in a clean environment of its own.  Skip it for work that finishes locally in a couple of minutes.
 ---
 
 # runner-sandbox
@@ -14,6 +14,26 @@ helper scripts in `scripts/`, a starting workflow in `templates/`, and two
 workflows: one warms caches, the other reviews pull requests.  Each session
 works on its own branch, which stays as the record of what was tested and as
 an example for later sessions.
+
+## When to use it
+
+Use the sandbox when work needs a platform the local machine lacks, and also
+when the local machine could do the work but should not:
+
+- A laptop or another machine with little to spare slows down for everything
+  else while a long build or test suite runs on it.
+- A powerful machine may already be busy, and a build that takes every core
+  leaves the user waiting on their own computer.
+- Tests that must not affect each other, such as builds against different
+  dependency versions or installs that change the system, each get a fresh
+  runner.  Jobs run in parallel up to the account's limit on concurrent jobs,
+  so a matrix of a dozen jobs takes about as long as its slowest job, and the
+  agent waits once instead of a dozen times.
+
+Skip the sandbox for work that finishes locally in a couple of minutes, such
+as a short script or a small test run.  A session adds a clone, a push, a wait
+for a runner, and often a cold cache, which together take longer than that
+work.
 
 ## Rules
 
