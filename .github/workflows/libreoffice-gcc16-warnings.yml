@@ -2,10 +2,11 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# libreoffice-unwrapped of nixpkgs at NIXPKGS_REV, as it is and with
-# libreoffice/patches: dbtools and CppunitTest_connectivity_commontools, then
-# a comparison of the warnings and the TokenIDToStr dumps.
-name: libreoffice type limits
+# libreoffice-unwrapped of nixpkgs at NIXPKGS_REV, as it is and with the
+# series in libreoffice/patches: the libraries with the three GCC 16 warnings
+# of LibreOffice's own code and the tests that use them, then a comparison of
+# warnings, test results, and outputs.
+name: libreoffice gcc16 warnings
 on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -33,7 +34,7 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           extra_nix_config: |
             system-features = nixos-test benchmark big-parallel kvm
-      - name: Build dbtools and its tests
+      - name: Build and test the warned libraries
         timeout-minutes: 330
         env:
           VARIANT: ${{ matrix.variant }}

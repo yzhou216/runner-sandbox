@@ -1,0 +1,38 @@
+From e3511a7f4f4a8156f40bf1b495d2b79f398835d8 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 1 Dec 2026 17:40:37 -0800
+Subject: [PATCH 3/3] sdext: throw parser_error directly in
+ PDFGrammar::parseError
+
+parseError is [[noreturn]], but all it does is call
+boost::spirit::classic::throw_, which is [[noreturn]] only in our bundled
+Boost, through the external/boost/boost.spirit.noreturn.patch of
+b4eda68181eb422f4e58e4dccd93b1d9165afff8 "add noreturn to
+boost::spirit::throw_".  Built against a system Boost, as Linux
+distributions do, GCC warns:
+
+  sdext/source/pdfimport/pdfparse/pdfparse.cxx:233:5: warning: 'noreturn'
+  function does return
+
+Throw the parser_error that throw_ would throw instead, which the catch
+in PDFReader::read takes as before.
+---
+ sdext/source/pdfimport/pdfparse/pdfparse.cxx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sdext/source/pdfimport/pdfparse/pdfparse.cxx b/sdext/source/pdfimport/pdfparse/pdfparse.cxx
+index ee3f5d7..7284bf4 100644
+--- a/sdext/source/pdfimport/pdfparse/pdfparse.cxx
++++ b/sdext/source/pdfimport/pdfparse/pdfparse.cxx
+@@ -229,7 +229,7 @@ public:
+ 
+     [[noreturn]] static void parseError( const char* pMessage, const iteratorT& pLocation )
+     {
+-        throw_( pLocation, pMessage );
++        throw parser_error< const char*, iteratorT >( pLocation, pMessage );
+     }
+ 
+     OString iteratorToString( iteratorT first, const iteratorT& last ) const
+-- 
+2.56.1
+

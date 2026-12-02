@@ -3,10 +3,10 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Partial build of libreoffice-unwrapped of nixpkgs at rev, with or without
-# the patches in ./patches: the dbtools library, which holds the SQL parser
-# that Bison generates, and CppunitTest_connectivity_commontools with
-# TokenIDToStrDump added.  The output holds the logs, the generated parser,
-# and the dump of OSQLParser::TokenIDToStr.
+# the patches in ./patches, that runs ./steps.sh in place of the usual build:
+# the libraries that hold the GCC warnings of the patches, the tests that use
+# them, and pdfunzip.  CppunitTest_connectivity_commontools gets
+# TokenIDToStrDump in addition.  The output holds the logs and the results.
 {
   rev,
   nixpkgs ? builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/${rev}.tar.gz",
@@ -17,11 +17,13 @@ let
   inherit (pkgs) lib;
 in
 pkgs.libreoffice-unwrapped.overrideAttrs (old: {
-  pname = "libreoffice-dbtools-check";
+  pname = "libreoffice-warnings-check";
 
-  patches = old.patches ++ lib.optionals patched (
-    lib.filter (lib.hasSuffix ".patch") (lib.filesystem.listFilesRecursive ./patches)
-  );
+  patches =
+    old.patches
+    ++ lib.optionals patched (
+      lib.filter (lib.hasSuffix ".patch") (lib.filesystem.listFilesRecursive ./patches)
+    );
 
   postPatch = old.postPatch + ''
     cp ${./TokenIDToStrDump.cxx} connectivity/qa/connectivity/commontools/TokenIDToStrDump.cxx
@@ -31,21 +33,8 @@ pkgs.libreoffice-unwrapped.overrideAttrs (old: {
 
   buildPhase = ''
     runHook preBuild
-
-    results=$NIX_BUILD_TOP/results
-    mkdir -p "$results"
-    bison --version | head -n 1 > "$results/bison-version.txt"
-    $CXX --version | head -n 1 > "$results/cxx-version.txt"
-
-    make -j"$NIX_BUILD_CORES" "''${makeFlags[@]}" Library_dbtools 2>&1 |
-      tee "$results/dbtools.log"
-    cp workdir/YaccTarget/connectivity/source/parse/sqlbison.cxx "$results/"
-
-    export TOKENID_DUMP=$results/tokenid-dump.txt
-    make -j"$NIX_BUILD_CORES" "''${makeFlags[@]}" CppunitTest_connectivity_commontools 2>&1 |
-      tee "$results/commontools.log"
-    cp workdir/CppunitTest/connectivity_commontools.test.log "$results/" || true
-
+    throwlog=${./throwlog.cxx}
+    source ${./steps.sh}
     runHook postBuild
   '';
 
