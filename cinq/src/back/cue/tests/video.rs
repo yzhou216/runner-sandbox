@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the clips of video and picture cues
-
 use super::*;
 use crate::back::silent;
 
