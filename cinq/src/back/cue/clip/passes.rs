@@ -53,11 +53,15 @@ impl Clip {
 
     /// Returns how many seconds of the clip will have played when its sound
     /// is to lose its loop, once a devamp cue has let it go on.  The decoder
-    /// of the sound is already `ahead` seconds into the clip then, so that
-    /// it is in the last pass as the loop goes, even where a pass is shorter
-    /// than it reads ahead.
+    /// of the sound is `ahead` seconds into the clip by then, so that a loop
+    /// shorter than that goes as the decoder is half way through the last
+    /// pass, a pass early or late at worst.  A pass of twice that or more has
+    /// its loop go as it begins, since a decoder less far ahead than
+    /// expected would still be in the pass before.
     pub(in crate::back) fn unlooped_from(&self) -> Option<f64> {
-        Some(self.last_pass()? - self.looping?.ahead)
+        let section = self.looping?;
+        let reach = (section.ahead - section.length() / 2.0).max(0.0);
+        Some(self.last_pass()? - reach)
     }
 
     /// Returns pass `index` through the clip, counted from zero, or none

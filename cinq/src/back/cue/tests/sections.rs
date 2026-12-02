@@ -94,9 +94,11 @@ fn sound_in_the_last_pass_has_played_to_that_pass_whatever_the_clock_says() {
 }
 
 #[test]
-fn sound_loses_its_loop_as_far_ahead_of_its_last_pass_as_its_decoder_reads() {
-    let free = sectioned().released(4.2, 0.5, 0.75);
-    assert_eq!(free.last_pass(), Some(4.0));
-    assert_eq!(free.unlooped_from(), Some(3.25));
+fn sound_loses_its_loop_early_for_a_pass_shorter_than_its_decoder_reads_ahead() {
+    let unlooped = |ahead| sectioned().released(4.2, 0.5, ahead).unlooped_from();
+    // A pass of 2 seconds, which the decoder is half way through at 1
+    assert_eq!(unlooped(1.75), Some(3.25));
+    assert_eq!(unlooped(0.75), Some(4.0));
+    assert_eq!(unlooped(0.0), Some(4.0));
     assert_eq!(sectioned().unlooped_from(), None);
 }
