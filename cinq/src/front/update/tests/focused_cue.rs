@@ -2,12 +2,20 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use futures::{FutureExt, StreamExt};
+use iced::{
+    Rectangle, Task,
+    advanced::widget::{Operation, operation::Outcome},
+};
+use iced_runtime::{Action, task::into_stream};
+
 use super::{after, show};
 use crate::{
     back::{CueId, Place},
     front::{
         App, Message,
         app::{Held, Keyboard},
+        fixtures::Field,
     },
 };
 
@@ -25,32 +33,53 @@ fn held() -> App {
     })
 }
 
-/// Returns how many tasks `message` starts, and whether it moved the
-/// selection to another cue
-fn acted(app: App, message: Message) -> (usize, bool) {
+/// Runs the operations that `task` has ready against one field that has the
+/// keyboard, and tells whether it still has it
+fn keeps_the_keyboard(task: Task<Message>) -> bool {
+    let mut field = Field::new(true);
+    let mut stream = into_stream(task).expect("the task has actions");
+    while let Some(Some(action)) = stream.next().now_or_never() {
+        if let Action::Widget(mut operation) = action {
+            loop {
+                operation.traverse(&mut |operation| {
+                    operation.focusable(None, Rectangle::default(), &mut field);
+                });
+                match operation.finish() {
+                    Outcome::Chain(next) => operation = next,
+                    _ => break,
+                }
+            }
+        }
+    }
+    field.focused
+}
+
+/// Returns whether `message` selected another cue, and whether the field
+/// that had the keyboard still has it
+fn acted(app: App, message: Message) -> (bool, bool) {
     let before = app.navigation.selected();
     let (app, task) = app.next(message);
-    (task.units(), app.navigation.selected() != before)
+    (
+        app.navigation.selected() != before,
+        keeps_the_keyboard(task),
+    )
 }
 
 #[test]
-fn a_cue_moved_under_its_field_is_still_the_selected_one() {
-    assert!(!acted(held(), Message::Move(1)).1);
+fn a_cue_moved_under_its_field_is_still_the_selected_one_and_the_field_keeps_the_keyboard() {
+    assert_eq!(acted(held(), Message::Move(1)), (false, true));
 }
 
 #[test]
-#[ignore = "a delete, paste, or undo that changes the cue leaves the keyboard on the field"]
 fn a_delete_a_paste_or_an_undo_that_changes_the_cue_takes_the_keyboard_from_its_field() {
     let copied = after(held(), [Message::Copy(1)]);
     let added = after(held(), [Message::Add(Place::After, 1)]);
-    // Revealing the selection and measuring the rows make two tasks, and the
-    // unfocus a third
     assert_eq!(
         [
             acted(held(), Message::Delete(1)),
             acted(copied, Message::Paste(Place::After, 1)),
             acted(added, Message::Undo(1)),
         ],
-        [(3, true); 3]
+        [(true, false); 3]
     );
 }

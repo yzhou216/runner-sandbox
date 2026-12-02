@@ -220,6 +220,10 @@ Major changes and improvements in each release of cinq, newest first.
   Enter after a pick leaves it closed.  Before, the repeats of the key picked
   the highlighted option at once and then opened the menu again, so that the
   menu flickered for as long as the key was held.
+- A delete, a paste, an undo, a redo, or any other
+  change that selects another cue takes the keyboard from the field that has
+  it, as going back and a command by OSC do.  Before, the same field of the
+  next cue kept the keyboard, and what was typed next edited that cue.
 
 ## v0.1.8
 
