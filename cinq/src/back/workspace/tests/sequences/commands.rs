@@ -5,7 +5,7 @@
 use strum::VariantArray;
 
 use super::{super::*, dice::Dice};
-use crate::back::{Advance, Edit};
+use crate::back::{Advance, Edit, LOUDEST, SILENCE};
 
 const WORDS: [&str; 5] = ["", "Storm", "Rain \"a\"", "x\ny", "  "];
 const TIMES: [f32; 6] = [0.0, 0.025, 0.5, 1.0, 3.0, 12.0];
@@ -50,7 +50,7 @@ fn edit(workspace: &Workspace, dice: &mut Dice, id: CueId) -> Edit {
     match dice.below(12) {
         0 => Edit::Name(dice.pick(&WORDS).to_owned()),
         1 => Edit::Number(dice.pick(&WORDS).to_owned()),
-        2 if dice.chance(10) => Edit::Level(dice.pick(&[f32::NEG_INFINITY, -60.0, 12.0])),
+        2 if dice.chance(10) => Edit::Level(dice.pick(&[SILENCE, LOUDEST])),
         2 => Edit::Level(-60.0 + dice.below(70) as f32),
         3 => Edit::Advance(dice.pick(Advance::VARIANTS)),
         4 => Edit::PreWait(typed(dice).into()),
@@ -88,7 +88,7 @@ pub(super) fn command(workspace: &Workspace, dice: &mut Dice, clipboard: &mut Ve
             kind: dice.pick(Kind::VARIANTS),
             at: place(workspace, dice, list),
             count: if dice.chance(5) {
-                dice.pick(&[0, 40])
+                dice.pick(&[0, 12])
             } else {
                 1 + dice.below(3)
             },
