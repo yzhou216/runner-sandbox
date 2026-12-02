@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how long a group runs and what it shows: the cues it holds, a loop,
-//! and the groups inside it
-
 use super::*;
 
 #[test]
