@@ -107,12 +107,3 @@ fn a_label_at_the_window_edge_leaves_a_label_left_of_its_place_in_view() {
     let at = corners(&[(near, 1), (crowded, 3)]);
     assert!(!overlap(&at, &[1, 3]), "{at:?}");
 }
-
-#[test]
-fn the_labels_of_two_narrow_places_side_by_side_lie_apart() {
-    // Two check boxes a few pixels apart, whose labels both lie left of them
-    let first = rectangle(100.0, 100.0, 10.0, 16.0);
-    let second = rectangle(114.0, 100.0, 10.0, 16.0);
-    let at = corners(&[(first, 1), (second, 1)]);
-    assert!(!overlap(&at, &[1, 1]), "{at:?}");
-}

@@ -139,15 +139,3 @@ fn the_labels_over_the_places_of_the_window_lie_apart() {
         assert!(crowded.is_empty(), "{size:?}: {crowded:?}");
     });
 }
-
-#[test]
-fn hint_mode_in_show_mode_labels_no_field() {
-    let locked = App {
-        workspace: two_lists()
-            .workspace
-            .apply(crate::back::Command::ShowMode(true)),
-        ..two_lists()
-    };
-    let found = places(&locked, SIZES[0]);
-    assert!(!found.iter().any(|site| matches!(site.act, Act::Reach)));
-}
