@@ -152,7 +152,6 @@ fn player_of_a_loop_that_fell_many_passes_behind_catches_up_to_the_pass_of_the_c
 }
 
 #[test]
-#[ignore = "a clip start of a single-precision 0.7 shows the picture before the one that shows at 0.7"]
 fn clip_that_starts_on_a_picture_in_single_precision_starts_with_that_picture() {
     let (_directory, path) = movie(25, 5);
     let start = f64::from(0.7_f32);
