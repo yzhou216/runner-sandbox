@@ -2,15 +2,17 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of loading the files of audio and video cues, which read each file
-//! as the kind of its cue plays it
-
+#[cfg(unix)]
+mod hung;
 mod recheck;
 mod watch;
 
-use std::{fs, path::Path};
+use std::{fs, iter, path::Path};
 
-use super::{Load, load_files, video_sound_reason};
+use futures::channel::mpsc;
+use itertools::Itertools;
+
+use super::{Load, load_each, readers, video_sound_reason};
 use crate::back::{
     Command, Cue, CueId, Kind, Media,
     audio::{
@@ -22,14 +24,26 @@ use crate::back::{
     workspace::tests::fresh,
 };
 
+/// Reads every file of `loads` on this thread and returns the commands
+/// that record what reading found, in the order of the cues
+pub(crate) fn load_files(loads: Vec<Load>) -> Vec<Command> {
+    let (sender, mut receiver) = mpsc::unbounded();
+    load_each(loads, sender);
+    iter::from_fn(|| receiver.try_recv().ok())
+        .flatten()
+        .sorted_by_key(|command| match command {
+            Command::Loaded { cue, .. } => cue.0,
+            _ => 0,
+        })
+        .collect()
+}
+
 fn playing(id: u32, kind: Kind, file: &str) -> Cue {
     Cue::new(CueId(id), id.to_string(), kind, "Cue")
         .file(file)
         .build()
 }
 
-/// Returns what the loaded commands found, with the number of the cue that
-/// each finding belongs to
 fn findings(commands: Vec<Command>) -> Vec<(u32, Media)> {
     commands
         .into_iter()
@@ -103,4 +117,15 @@ fn sound_track_of_a_video_that_no_decoder_reads_is_blamed_on_its_format() {
         video_sound_reason("file not found"),
         "its sound cannot play: file not found"
     );
+}
+
+#[test]
+fn pool_has_a_thread_for_each_file_up_to_its_cap() {
+    let threads = |files| readers(files).map(|pool| pool.current_num_threads());
+    assert_eq!(threads(0), Some(1));
+    assert_eq!(threads(1), Some(1));
+    assert_eq!(threads(2).map(|count| count <= 2), Some(true));
+    let cap = threads(usize::MAX).expect("a pool can be made");
+    assert_eq!(threads(cap + 1), Some(cap));
+    assert!(cap >= 4);
 }
