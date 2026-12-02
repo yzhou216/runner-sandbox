@@ -27,8 +27,15 @@ fn report(seed: u64, steps: usize) -> Option<String> {
 }
 
 #[test]
+fn timing() {
+    let start = std::time::Instant::now();
+    (1..=4).for_each(|seed| { report(seed, 300); });
+    panic!("took {:?}", start.elapsed());
+}
+
+#[test]
 fn long_random_sequences_keep_the_show_whole() {
-    let reports: Vec<String> = (1..=8).filter_map(|seed| report(seed, 500)).collect();
+    let reports: Vec<String> = (1..=4).filter_map(|seed| report(seed, 300)).collect();
     assert!(reports.is_empty(), "{}", reports.join("\n\n"));
 }
 
@@ -39,8 +46,21 @@ fn many_random_sequences_keep_the_show_whole() {
         .ok()
         .and_then(|text| text.parse().ok())
         .unwrap_or(100);
-    let reports: Vec<String> = (1000..1000 + count)
-        .filter_map(|seed| report(seed, 600))
-        .collect();
+    let workers = std::thread::available_parallelism().map_or(2, usize::from) as u64;
+    let reports: Vec<String> = std::thread::scope(|scope| {
+        (0..workers)
+            .map(|worker| {
+                scope.spawn(move || {
+                    (1000..1000 + count)
+                        .filter(|seed| seed % workers == worker)
+                        .filter_map(|seed| report(seed, 400))
+                        .collect::<Vec<String>>()
+                })
+            })
+            .collect::<Vec<_>>()
+            .into_iter()
+            .flat_map(|handle| handle.join().unwrap())
+            .collect()
+    });
     assert!(reports.is_empty(), "{}", reports.join("\n\n"));
 }

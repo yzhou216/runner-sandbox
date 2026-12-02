@@ -42,18 +42,24 @@ pub(super) fn show(workspace: &Workspace) -> Result<(), String> {
     let all: Vec<CueId> = workspace.cues().map(|cue| cue.id).collect();
     let distinct: HashSet<&CueId> = all.iter().collect();
     ensure!(distinct.len() == all.len(), "two cues share an identity");
+    let problems: HashSet<CueId> = workspace.problems().map(|(cue, _)| cue.id).collect();
     workspace.lists().iter().try_for_each(|list| {
         ensure!(
             list.standby.is_none_or(|id| list.position(id).is_some()),
             "standby names a cue that is not in its list"
         );
         let groups = list.groups();
-        (0..list.cues.len()).try_for_each(|row| {
-            let own = groups.extent(row);
-            ensure!(!own.is_empty(), "empty extent at row {row}");
+        let ends: Vec<usize> = (0..list.cues.len())
+            .map(|row| groups.extent(row).end)
+            .collect();
+        list.cues.iter().enumerate().try_for_each(|(row, cue)| {
+            ensure!(ends[row] > row, "empty extent at row {row}");
+            let parent = groups.group_of(cue.id);
+            let above = parent.and_then(|group| groups.position(group.id));
             ensure!(
-                (row + 1..own.end).all(|inner| groups.extent(inner).end <= own.end),
-                "the extents of rows overlap without nesting, row {row}"
+                parent.is_none_or(|group| group.kind == Kind::Group)
+                    && above.is_none_or(|above| above < row && ends[row] <= ends[above]),
+                "the extent of row {row} leaves the group that holds it"
             );
             Ok(())
         })?;
@@ -61,9 +67,9 @@ pub(super) fn show(workspace: &Workspace) -> Result<(), String> {
             .iter()
             .filter(|cue| cue.kind.has_target())
             .try_for_each(|cue| {
-                let named = cue.target.is_some_and(|id| workspace.cue(id).is_some());
+                let named = cue.target.is_some_and(|id| distinct.contains(&id));
                 ensure!(
-                    named || workspace.problem(cue).is_some(),
+                    named || problems.contains(&cue.id),
                     "target of cue {} is gone and reads as no problem",
                     cue.id.0
                 );

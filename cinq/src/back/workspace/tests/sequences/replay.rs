@@ -46,18 +46,20 @@ pub(super) fn verdict(commands: &[Command]) -> Result<(), String> {
         })?;
 
     let back = |from: Workspace, command: Command, name: &str| {
-        (0..=commands.len()).try_fold(from, |workspace, index| {
-            let before = kept(&workspace);
-            let after = step(workspace, &command)?;
-            checks::show(&after)?;
-            let text = kept(&after);
-            ensure!(
-                seen.contains(&text),
-                "{name} {index} reaches a show that it never had{}",
-                differ(&before, &text)
-            );
-            Ok::<_, String>(after)
-        })
+        let text = kept(&from);
+        (0..=commands.len())
+            .try_fold((from, text), |(workspace, before), index| {
+                let after = step(workspace, &command)?;
+                checks::show(&after)?;
+                let text = kept(&after);
+                ensure!(
+                    seen.contains(&text),
+                    "{name} {index} reaches a show that it never had{}",
+                    differ(&before, &text)
+                );
+                Ok::<_, String>((after, text))
+            })
+            .map(|(workspace, _)| workspace)
     };
     let top = back(end, Command::Redo, "redo of the rest")?;
     let last = kept(&top);
