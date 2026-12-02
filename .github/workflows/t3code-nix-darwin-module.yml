@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Tests services.t3code of nix-darwin/nix-darwin#1921 on macOS: the test
+# that the pull request adds to release.nix, and switches to a system that
+# enables the module and to one that does not.
+name: t3code nix-darwin module
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+permissions:
+  contents: read
+jobs:
+  switch:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Throwaway flake
+        run: |
+          mkdir -p out
+          flake=$RUNNER_TEMP/darwin
+          cp -R t3code-darwin-module "$flake"
+          echo "FLAKE=$flake" >>"$GITHUB_ENV"
+          nix flake lock "$flake"
+          nix flake metadata "$flake" | tee out/flake-metadata.txt
+          cp "$flake/flake.lock" out/
+      - name: Test of the pull request in release.nix
+        run: |
+          src=$(nix flake metadata --json "$FLAKE" | jq -r '.locks.nodes."nix-darwin".locked | "github:\(.owner)/\(.repo)/\(.rev)"')
+          np=$(nix flake metadata --json "$FLAKE" | jq -r '.locks.nodes.nixpkgs.locked | "github:\(.owner)/\(.repo)/\(.rev)"')
+          echo "nix-darwin $src, nixpkgs $np" | tee out/release-test.log
+          nix build -L --impure --no-link --expr "
+            (import \"\${builtins.getFlake \"$src\"}/release.nix\" {
+              nixpkgs = (builtins.getFlake \"$np\").outPath;
+            }).tests.services-t3code
+          " 2>&1 | tee -a out/release-test.log
+      - name: Switch with the module enabled
+        run: |
+          bash -x t3code-darwin-module/test.sh switch t3code
+          bash -x t3code-darwin-module/test.sh running
+      - name: Restart by launchd
+        run: bash -x t3code-darwin-module/test.sh restart
+      - name: Switch with the module disabled and another user agent
+        run: |
+          bash -x t3code-darwin-module/test.sh switch disabled
+          bash -x t3code-darwin-module/test.sh gone
+      - name: Logs
+        if: always()
+        run: |
+          find ~/Library/LaunchAgents -ls | tee out/launch-agents.txt || true
+          find ~/.t3 -maxdepth 2 -ls 2>&1 | tee out/t3-state.txt || true
+          find ~/.t3 -name '*.log' -exec tail -n 50 {} + 2>&1 | tee out/t3-logs.txt || true
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: switch
+          path: out
