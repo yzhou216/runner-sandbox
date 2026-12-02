@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of where outputs play and of the gains that the sends of a cue
-//! make on each device
-
 use crate::back::{
     Channels, Device, Output, OutputId, Sends,
     audio::patch::{Key, Need, Patch},
@@ -100,4 +97,59 @@ fn channels_past_those_of_a_device_play_nowhere() {
         closed.is_empty(),
         "a device that did not open plays nothing"
     );
+}
+
+#[test]
+fn a_device_keeps_the_name_that_any_of_its_outputs_gives_it() {
+    let desk = |id: u32| Output {
+        device: Device::Named {
+            id: "desk".to_owned(),
+            name: "Desk".to_owned(),
+        },
+        ..output(id, None, Channels::MAIN)
+    };
+    let names = |outputs: &[Output]| -> Vec<Option<String>> {
+        Patch::of(outputs, &key("desk"))
+            .needs()
+            .into_iter()
+            .map(|need| need.name)
+            .collect()
+    };
+    let desk_first = names(&[desk(1), output(2, None, Channels::MAIN)]);
+    let default_first = names(&[output(1, None, Channels::MAIN), desk(2)]);
+    assert_eq!(desk_first, [Some("Desk".to_owned())]);
+    assert_eq!(default_first, desk_first, "the order of outputs decides");
+}
+
+#[test]
+fn sends_at_the_ends_of_the_levels_are_silence_and_four_times_the_amplitude() {
+    let at = |level: f32| patch().gains(&sends(&[(3, level)]), |_| Some(2));
+    let loud = at(12.0)[0].1[0][0];
+    assert!((loud - 3.981).abs() < 1e-2, "{loud}");
+    [-60.0, f32::NEG_INFINITY]
+        .into_iter()
+        .for_each(|level| assert_eq!(at(level)[0].1.as_ref(), [[0.0; 2]; 2], "{level}"));
+}
+
+#[test]
+fn stereo_output_with_its_channels_swapped_sends_left_to_the_higher_one() {
+    let swapped = Patch::of(&[output(1, Some("desk"), Channels::Stereo(1, 0))], &None);
+    let gains = swapped.gains(&sends(&[(1, 0.0)]), |_| Some(2));
+    assert_eq!(gains[0].1.as_ref(), [[0.0, 1.0], [1.0, 0.0]]);
+}
+
+#[test]
+fn outputs_that_share_a_channel_add_up_on_it() {
+    let shared = Patch::of(
+        &[
+            output(1, Some("desk"), Channels::Stereo(0, 1)),
+            output(2, Some("desk"), Channels::Mono(1)),
+        ],
+        &None,
+    );
+    let gains = shared.gains(&sends(&[(1, 0.0), (2, -6.0)]), |_| Some(2));
+    let half = 0.5 * 10.0_f32.powf(-6.0 / 20.0);
+    assert_eq!(gains[0].1[0], [1.0, 0.0]);
+    assert!((gains[0].1[1][0] - half).abs() < 1e-3);
+    assert!((gains[0].1[1][1] - (1.0 + half)).abs() < 1e-3);
 }
