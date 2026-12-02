@@ -19,7 +19,6 @@ fn run_level(app: &App) -> Option<f32> {
 }
 
 #[test]
-#[ignore = "a command that leaves the selection applies the half-typed level of the field kept"]
 fn command_that_leaves_the_field_alone_does_not_apply_the_half_typed_level_of_a_playing_cue() {
     let commands = [
         Remote::Pause,

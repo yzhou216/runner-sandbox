@@ -86,7 +86,6 @@ fn datagram_that_panics_is_heard_as_nothing_and_the_next_is_heard() {
 }
 
 #[test]
-#[ignore = "one element of a bundle that does not read drops the GO beside it"]
 fn bundle_with_an_unreadable_element_still_gives_the_commands_beside_it() {
     let from = LOOPBACK.into();
     let go = osc::packet("/go").unwrap();
