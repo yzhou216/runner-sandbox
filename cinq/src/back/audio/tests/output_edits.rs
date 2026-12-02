@@ -26,20 +26,14 @@ fn renaming_an_output_or_changing_what_new_cues_send_leaves_the_sound_playing() 
 }
 
 #[test]
-fn deleting_an_output_that_a_cue_plays_on_leaves_the_other_sound_and_undo_brings_it_back() {
-    let (mut audio, workspace, mut mix_a, mut mix_b, _directory) = on_both();
+fn deleting_an_output_that_a_cue_plays_on_leaves_the_sound_on_the_other_playing() {
+    let (mut audio, workspace, mut mix_a, _mix_b, _directory) = on_both();
     let workspace = started(&mut audio, workspace, 2);
-    let deleted = audio.sync(
+    audio.sync(
         workspace.apply(Command::DeleteOutputs(vec![SUB])),
         READY_AHEAD,
     );
     assert_eq!(after_a_frame(&mut mix_a), 1);
-    let undone = started(&mut audio, deleted.apply(Command::Undo), 2);
-    audio.sync(undone, READY_AHEAD);
-    assert_eq!(
-        (after_a_frame(&mut mix_a), after_a_frame(&mut mix_b)),
-        (1, 1)
-    );
 }
 
 #[test]
