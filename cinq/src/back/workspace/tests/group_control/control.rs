@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of pausing, starting, and restarting a group with the cues that act on it
-
 use super::*;
 
 #[test]
