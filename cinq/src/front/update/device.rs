@@ -14,13 +14,14 @@ use iced::Task;
 use super::on_own_thread;
 use crate::{
     back::audio_devices,
-    front::{App, Message, config},
+    front::{App, Message, Report, config},
 };
 
 /// Lists the audio devices on a thread of its own, since a sound server
 /// can keep the listing waiting
 pub(super) fn listing(serial: u64) -> Task<Message> {
-    on_own_thread(audio_devices).map(move |listed| Message::AudioDevicesListed(serial, listed))
+    on_own_thread(audio_devices)
+        .map(move |listed| Message::Report(Report::AudioDevicesListed(serial, listed)))
 }
 
 impl App {
@@ -28,12 +29,8 @@ impl App {
     /// since each opening of a list asks and the answers of a slow sound
     /// server come in any order.
     pub(super) fn list_devices(self) -> (Self, Task<Message>) {
-        let serial = self.device_serial + 1;
-        Self {
-            device_serial: serial,
-            ..self
-        }
-        .with_task(|_| listing(serial))
+        let (devices, serial) = self.devices.asked();
+        Self { devices, ..self }.with_task(|_| listing(serial))
     }
 
     /// A listing that fails keeps the devices listed before, since the
@@ -44,11 +41,8 @@ impl App {
         serial: u64,
         listed: Result<Vec<(String, String)>, String>,
     ) -> Self {
-        if serial != self.device_serial {
-            return self;
-        }
         Self {
-            audio_devices: listed.unwrap_or(self.audio_devices),
+            devices: self.devices.with_listing(serial, listed),
             ..self
         }
     }
@@ -58,13 +52,13 @@ impl App {
         let keeping = self.config.source.file().map(|file| {
             let (file, device) = (file.to_owned(), device.clone());
             on_own_thread(move || config::keep_audio_device(&file, device.as_deref()))
-                .map(Message::AudioDeviceKept)
+                .map(|kept| Message::Report(Report::AudioDeviceKept(kept)))
         });
         let app = Self {
             config: self.config.with_audio_device(device),
             problems: self.problems.with_device(None),
             ..self
         };
-        (app, keeping.unwrap_or_else(Task::none))
+        (app, Task::batch(keeping))
     }
 }
