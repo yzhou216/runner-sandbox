@@ -25,7 +25,7 @@ for p in "${patches[@]}"; do
   patch -d "$src" -p1 <"$p"
 done
 status=0
-nix-build "$src" -A nixosTests.uwsm -L --no-out-link >"$out/test.log" 2>&1 || status=$?
+nix build -f "$src" nixosTests.uwsm -L --no-link >"$out/test.log" 2>&1 || status=$?
 tail -n 40 "$out/test.log"
 echo "nix-build exited with $status" | tee -a "$out/summary"
 case $variant in
