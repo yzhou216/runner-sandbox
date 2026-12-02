@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the order in which a file and a stream declare their colors
-
 use mp4_atom::Colr;
 use rust_h264::nal::SpsInfo;
 use yuv::YuvStandardMatrix;
@@ -73,5 +71,19 @@ fn a_color_box_of_a_profile_declares_nothing() {
     assert_eq!(
         (declared.matrix, declared.full_range),
         (Some(YuvStandardMatrix::Bt709), true)
+    );
+}
+
+#[test]
+fn a_quicktime_color_box_declares_its_matrix() {
+    let nclc = Colr::Nclc {
+        colour_primaries: 1,
+        transfer_characteristics: 1,
+        matrix_coefficients: 1,
+    };
+    let declared = resolved(&[nclc], None);
+    assert_eq!(
+        (declared.matrix, declared.full_range),
+        (Some(YuvStandardMatrix::Bt709), false)
     );
 }
