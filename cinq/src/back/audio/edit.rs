@@ -29,14 +29,16 @@ const SHORTEST: f64 = 0.001;
 pub(super) fn opened(path: &Path) -> Result<StreamingSoundData<FromFileError>, FromFileError> {
     StreamingSoundData::from_file(path).map(|data| {
         let total = data.duration().as_secs_f64();
-        cut(path)
+        let part = cut(path)
             .map(|cut| {
                 let start = cut.seconds(cut.start);
-                let end = start + cut.seconds(cut.length).min(total);
-                (start, end.min(total))
+                (start, (start + cut.seconds(cut.length)).min(total))
             })
-            .filter(|&(start, end)| end - start >= SHORTEST)
-            .map_or(data, |(start, end)| data.slice(Region::from(start..end)))
+            .filter(|&(start, end)| end - start >= SHORTEST);
+        match part {
+            Some((start, end)) => data.slice(Region::from(start..end)),
+            None => data,
+        }
     })
 }
 
