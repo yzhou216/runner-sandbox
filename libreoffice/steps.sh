@@ -13,20 +13,25 @@
 # Stdenv sets makeFlags and check.nix sets throwlog
 # shellcheck disable=SC2154
 
+# Go on after failures; the end restores the strict mode of stdenv
+set +e +o pipefail
+
 results=$NIX_BUILD_TOP/results
 mkdir -p "$results/pdfunzip"
 : > "$results/status.txt"
 
-# Runs a command with its output in $results/NAME.log and records its status
+# Runs a command with its output in the Nix log and in $results/NAME.log and
+# records its status; a failure also prints the error lines of the log
 step() {
-  local name=$1 rc=0
+  local name=$1 rc
   shift
   echo "== $name: $*"
-  "$@" > "$results/$name.log" 2>&1 || rc=$?
+  "$@" 2>&1 | tee "$results/$name.log"
+  rc=${PIPESTATUS[0]}
   printf '%s %s\n' "$name" "$rc" >> "$results/status.txt"
   echo "== $name: exit $rc"
   if [ "$rc" -ne 0 ]; then
-    tail -n 40 "$results/$name.log"
+    grep -n -E 'Error|error:|No rule|\*\*\*' "$results/$name.log" | head -n 40
   fi
 }
 
@@ -82,3 +87,4 @@ done
 grep -h '^throw: ' "$results"/pdfunzip/*.stderr | sort | uniq -c \
   > "$results/pdfunzip-throws.txt" || true
 cat "$results/status.txt" "$results/pdfunzip-throws.txt"
+set -e -o pipefail
