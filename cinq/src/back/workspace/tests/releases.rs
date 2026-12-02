@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests that shows as the first and the fifth release wrote them still open
-//! with their meaning
-
 use super::*;
 use crate::back::{Channels, Device, Instrument, InstrumentId, Output, OutputId};
 
