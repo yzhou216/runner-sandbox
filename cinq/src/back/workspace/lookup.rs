@@ -56,7 +56,6 @@ impl Workspace {
             .position(|list| list.position(id).is_some())
     }
 
-    /// Returns the cue list that holds the cue `id`
     pub(super) fn list_holding(&self, id: CueId) -> Option<&CueList> {
         self.list_of(id).and_then(|list| self.lists.get(list))
     }
