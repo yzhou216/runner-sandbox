@@ -36,7 +36,7 @@ fn timing() {
         (0..workers)
             .map(|worker| {
                 scope.spawn(move || {
-                    (2000..2060)
+                    (3000..3300)
                         .filter(|seed| seed % workers == worker)
                         .filter_map(|seed| report(seed, 400))
                         .collect::<Vec<String>>()

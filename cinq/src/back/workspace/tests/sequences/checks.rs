@@ -76,8 +76,10 @@ pub(super) fn show(workspace: &Workspace) -> Result<(), String> {
                 Ok(())
             })
     })?;
+    // A group whose cues left it ends at the next tick, which no edit waits for
+    let ticked = workspace.clone().apply(Command::Tick(0.0));
     catch_unwind(AssertUnwindSafe(|| {
-        super::super::invariants::check_state(workspace, "");
+        super::super::invariants::check_state(&ticked, "");
     }))
     .map_err(|_| "a run is inconsistent".to_owned())
 }
