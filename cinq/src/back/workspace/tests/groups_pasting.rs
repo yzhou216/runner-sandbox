@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of pasting cues that lie in groups
-
 use super::*;
 
 /// Returns the cues of `ids` with the cues that they hold, as a copy takes them
@@ -15,7 +13,6 @@ fn copied(workspace: &Workspace, ids: &[u32]) -> Vec<Cue> {
         .collect()
 }
 
-/// Returns a list with a group that holds a sound and a group of its own
 fn nested() -> Workspace {
     workspace(vec![
         audio(1),

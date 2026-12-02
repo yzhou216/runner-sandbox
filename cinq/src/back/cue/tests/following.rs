@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of when a cue goes on to the next one
-
 use super::*;
 
 #[test]
