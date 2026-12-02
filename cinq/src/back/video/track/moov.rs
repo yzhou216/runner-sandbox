@@ -25,12 +25,25 @@ use mp4_atom::{
 /// Handler of the tracks that hold sound
 const SOUND: FourCC = FourCC::new(b"soun");
 
+/// Box of a movie whose samples lie in fragments after the moov box
+const MVEX: FourCC = FourCC::new(b"mvex");
+
+/// Most bytes that a moov box may hold, far above that of any real file,
+/// whose index of an hours-long video takes a few megabytes
+const LIMIT: u64 = 256 << 20;
+
+#[cfg(test)]
+mod tests;
+
 /// What cinq reads of the moov box of a file
 #[derive(Default)]
 pub(super) struct Movie {
-    /// H.264 track with the lowest identity, with its configuration
+    /// H.264 track that is enabled, else any, with the lowest identity of
+    /// them, with its configuration
     pub(super) video: Option<(Trak, Avcc)>,
     pub(super) sound: bool,
+    /// Whether the samples lie in fragments, which the tables here do not list
+    pub(super) fragmented: bool,
     /// Whether a track that cannot be read may have held the picture
     pub(super) lost: bool,
     /// What was skipped because it cannot be read, as the words that say so
@@ -41,18 +54,23 @@ pub(super) struct Movie {
 /// long, or returns none when the file holds none that fits in it.
 pub(super) fn read<R: Read + Seek>(file: &mut R, length: u64) -> Option<Movie> {
     let (_, body) = boxes(file, 0, length).find(|(kind, _)| *kind == Moov::KIND)?;
+    // A box past the limit is damaged or crafted, and reading it whole would
+    // allocate as much as the file holds
+    (body.end - body.start <= LIMIT).then_some(())?;
     file.seek(SeekFrom::Start(body.start)).ok()?;
     let mut bytes = Vec::new();
     file.by_ref()
         .take(body.end - body.start)
         .read_to_end(&mut bytes)
         .ok()?;
-    Some(
-        boxes(&mut Cursor::new(&bytes[..]), 0, bytes.len() as u64)
-            .filter(|(kind, _)| *kind == Trak::KIND)
-            .map(|(_, body)| within(&bytes, body))
-            .fold(Movie::default(), Movie::with),
-    )
+    let movie = boxes(&mut Cursor::new(&bytes[..]), 0, bytes.len() as u64)
+        .filter(|(kind, _)| *kind == Trak::KIND)
+        .map(|(_, body)| within(&bytes, body))
+        .fold(Movie::default(), Movie::with);
+    Some(Movie {
+        fragmented: inside(&bytes, MVEX).is_some(),
+        ..movie
+    })
 }
 
 /// Returns the configuration of H.264 that the description of `trak` holds,
@@ -88,7 +106,7 @@ impl Movie {
                     .video
                     .into_iter()
                     .chain(avcc(&trak).cloned().map(|avc| (trak, avc)))
-                    .min_by_key(|(trak, _)| trak.tkhd.track_id),
+                    .min_by_key(|(trak, _)| (!trak.tkhd.enabled, trak.tkhd.track_id)),
                 ..self
             },
             Err(error) => Self {
