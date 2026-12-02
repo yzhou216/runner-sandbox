@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Times the frames of the running main window of cinq (view, diff, layout,
+# draw, events, and update) on shows of 1000 and 5000 cues while it idles,
+# takes typing, plays a chain of cues, and both, and samples the interface
+# thread with perf (job frames, perf/frames.sh)
+name: cinq viewperf
+on:
+  push:
+    paths: ['perf/**', 'cinq/**', '.github/workflows/cinq-viewperf.yml']
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@main
+      - uses: wimpysworld/nothing-but-nix@baf7355748bb5651f08b839669d6bb39051b2874
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            extra-substituters = https://yzhou216.cachix.org
+            extra-trusted-public-keys = yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: viewperf-ubuntu-latest-${{ github.sha }}
+          restore-keys: viewperf-ubuntu-latest-
+      - name: Build cinq with symbols and frame pointers
+        run: |
+          cd cinq
+          git init -q && git add -A && git -c user.name=x -c user.email=x@x commit -qm snapshot
+          export CARGO_PROFILE_RELEASE_DEBUG=1 RUSTFLAGS='-C force-frame-pointers=yes'
+          nix develop .#default -c cargo build --release 2>&1 | tail -5
+          nix develop .#default -c printenv LD_LIBRARY_PATH > "$RUNNER_TEMP/ldpath"
+          printf '#!/bin/sh\nLD_LIBRARY_PATH=%s exec %s "$@"\n' "$(cat "$RUNNER_TEMP/ldpath")" "$PWD/target/release/cinq" > "$RUNNER_TEMP/cinq"
+          chmod +x "$RUNNER_TEMP/cinq"
+      - name: Fetch the tools
+        run: |
+          nix build --out-link tools nixpkgs#sway-unwrapped nixpkgs#wtype nixpkgs#grim \
+            nixpkgs#pulseaudio nixpkgs#ffmpeg-headless nixpkgs#gawk nixpkgs#linuxPackages.perf
+          nix build --out-link alsa-plugins nixpkgs#alsa-plugins
+          sudo sysctl -w kernel.perf_event_paranoid=-1 kernel.kptr_restrict=0
+      - name: Run the shows
+        run: |
+          PATH=$(for tool in tools*; do printf '%s/bin:' "$(readlink -f "$tool")"; done)$PATH
+          export ALSA_PLUGIN_DIR
+          ALSA_PLUGIN_DIR=$(readlink -f alsa-plugins)/lib/alsa-lib
+          for count in 1000 5000; do
+            mkdir -p "out/$count"
+            timeout -k 10 900 bash -x perf/frames.sh "$RUNNER_TEMP/cinq" "out/$count" "$count" 2>&1 | tee "out/$count/frames.log" > /dev/null || true
+            bash perf/summary.sh "out/$count" | tee "out/$count/summary.txt"
+          done
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: frames
+          path: out
+          if-no-files-found: ignore
