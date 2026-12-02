@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of probing video files for what they hold and how long they play
-
 use std::path::Path;
 
 use mp4_atom::{Avc1, Avcc, Codec, Stbl, Stsd};

@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of operators, which take a motion and counts
-
 mod completing;
 mod describing;
 mod indenting;
@@ -11,7 +9,6 @@ mod rebinding;
 
 use super::*;
 
-/// Returns the operator, the motion, and the counts that the keys complete
 fn across(text: &str) -> Option<(Action, Action, Option<usize>)> {
     typed(text).across()
 }
