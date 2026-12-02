@@ -17,8 +17,8 @@ use meta_lisp_kernel::{
 };
 use meta_lisp_notation::parse_pieces;
 use meta_lisp_tree::{
-    Associativity, Fixity, Level, MixfixElement, NotationBinding, Scope, ScopeSet, Symbol, Syntax,
-    SyntaxKind, SyntaxRule, TokenRule, mixfix_elements,
+    Associativity, BlockReference, Fixity, Level, MixfixElement, NotationBinding, NotationScope,
+    Scope, ScopeSet, Symbol, Syntax, SyntaxKind, SyntaxRule, TokenRule, mixfix_elements,
 };
 
 use crate::{
@@ -130,6 +130,54 @@ impl FragmentOutcome {
             notation: Vec::new(),
         }
     }
+}
+
+/// A fixity as its declaration spells it, such as `infix left 6`.
+fn declared(fixity: &Fixity) -> String {
+    match fixity.associativity {
+        Associativity::Left => format!("infix left {}", fixity.level),
+        Associativity::Right => format!("infix right {}", fixity.level),
+        Associativity::None => format!("infix {}", fixity.level),
+        Associativity::Prefix => format!("prefix {}", fixity.level),
+        Associativity::Postfix => format!("postfix {}", fixity.level),
+    }
+}
+
+/// A warning for each fixity that an `open` brings for a spelling that already has another
+/// one in scope.  The opened fixity wins for the rest of the block.
+fn fixity_changes(
+    current: &NotationScope,
+    opened: &[NotationBinding],
+    span: Option<&Span>,
+) -> Vector<Diagnostic> {
+    opened
+        .iter()
+        .filter_map(|binding| match binding {
+            NotationBinding::Fixity(new) => current
+                .fixities
+                .get(&new.spelling)
+                .filter(|old| (old.associativity, old.level) != (new.associativity, new.level))
+                .map(|old| {
+                    Diagnostic::warning(
+                        "open-fixity",
+                        format!("open changes the fixity of {}", new.spelling),
+                    )
+                    .at_optional(span.cloned())
+                    .with_note(format!(
+                        "{} was {}, and the opened module declares {}, which holds from here to \
+                         the end of the block",
+                        new.spelling,
+                        declared(old),
+                        declared(new)
+                    ))
+                    .with_hint(
+                        "open only the names you need, or open the module in one expression, \
+                         as in `Module.( ... )`, where its fixity is wanted",
+                    )
+                }),
+            _ => None,
+        })
+        .collect()
 }
 
 fn error(code: &'static str, message: impl Into<String>, span: Option<&Span>) -> Box<Diagnostic> {
@@ -305,6 +353,9 @@ impl Module<'_> {
             sources = line.rest;
             let line_path = path.child(index);
             index += 1;
+            if self.is_program_macro(&line.syntax, &state) {
+                state = state.with_macro_call(line.syntax.span.as_ref().or(line.span.as_ref()));
+            }
             let line = NextLine {
                 syntax: self.expand_macros(line.syntax, &state, line_path, &[])?,
                 span: line.span,
@@ -455,10 +506,12 @@ impl Module<'_> {
                     let (exports, state) = self.static_module(module, state)?;
                     let scopes = first_name_scopes(module).with(step);
                     let bindings = bind_exports(&state.bindings, &exports, &scopes, span.cloned());
+                    let changed = fixity_changes(&state.notation, &exports.notation, span);
                     let notation = Arc::new(state.notation.apply_all(&exports.notation));
                     Ok(FragmentOutcome::of(State {
                         bindings,
                         notation,
+                        warnings: state.warnings.clone() + changed,
                         ..state
                     }))
                 }
@@ -566,6 +619,12 @@ impl Module<'_> {
         }
     }
 
+    /// Whether a tree calls a macro that the program defines, rather than the bundled library.
+    fn is_program_macro(&self, syntax: &Syntax, state: &State) -> bool {
+        self.head_macro(syntax, state)
+            .is_some_and(|(module, _, _)| !self.loader.is_bundled(&module))
+    }
+
     /// The tree with calls of macros at its head expanded, until its head names no macro.
     /// Each expansion is one step of a loop rather than a nested call, so a long chain of
     /// expansions needs no deep stack.  `chain` names the macros already expanded on the way
@@ -613,10 +672,24 @@ impl Module<'_> {
         chain: &Vector<Symbol>,
     ) -> Outcome<Syntax> {
         if *module == self.id {
-            return Err(error(
-                "macro-phase",
-                "a macro can be used only in modules that import the module defining it",
-                syntax.span.as_ref(),
+            let head = syntax
+                .as_group()
+                .and_then(|items| items.first())
+                .unwrap_or(syntax);
+            let named = head.as_name().map_or_else(
+                || "this macro".to_owned(),
+                |name| format!("the macro `{name}`"),
+            );
+            return Err(Box::new(
+                Diagnostic::error(
+                    "macro-phase",
+                    format!("{named} is defined in this module, so it cannot be called here"),
+                )
+                .at_optional(syntax.span.clone())
+                .with_note(
+                    "a macro runs while its callers are read, so its module must be compiled first",
+                )
+                .with_hint("move the macro to a module of its own, and import that module here"),
             ));
         }
         let depth = chain.len();
@@ -1609,6 +1682,11 @@ impl Module<'_> {
                 // A group led by a macro is a call, even with no arguments, as `(+)` is
                 _ if self.head_macro(syntax, &state).is_some() => {
                     let expanded = self.expand_macros(syntax.clone(), &state, path, &[])?;
+                    let state = if self.is_program_macro(syntax, &state) {
+                        state.with_macro_call(syntax.span.as_ref())
+                    } else {
+                        state
+                    };
                     self.expression(&expanded, state, path.child("expanded"))
                 }
                 [single] if self.head_form(syntax, &state).is_none() => {
@@ -1751,8 +1829,9 @@ impl Module<'_> {
                     state,
                 ))
             }
-            (KernelForm::Quote, [_, item]) => {
-                let (template, unquoted) = self.unquotes(item, &state, 0, Vec::new());
+            (KernelForm::Quote, [head, item]) => {
+                let (template, unquoted) =
+                    self.unquotes(item, &head.scopes, &state, 0, Vec::new())?;
                 let (splices, state) = unquoted.iter().enumerate().try_fold(
                     (Vec::new(), state),
                     |(splices, state), (index, expression)| {
@@ -1813,14 +1892,23 @@ impl Module<'_> {
     }
 
     /// A quoted tree with its own unquotes replaced by `(%splice n)` placeholders, and the
-    /// expressions they held.  An unquote inside a nested quote belongs to that quote.
+    /// expressions they held.  An unquote inside a nested quote belongs to that quote.  An
+    /// indented block is read first, since its unquotes are still text until then; `kernel`
+    /// holds the scopes of the `%quote` form, where the kernel's forms are bound.
     fn unquotes(
         &self,
         syntax: &Syntax,
+        kernel: &ScopeSet,
         state: &State,
         depth: usize,
         found: Vec<Syntax>,
-    ) -> (Syntax, Vec<Syntax>) {
+    ) -> Outcome<(Syntax, Vec<Syntax>)> {
+        if let SyntaxKind::Block(block) = &syntax.kind
+            && !block.bindings_only
+        {
+            let read = self.quoted_block(block, &syntax.scopes, kernel, state)?;
+            return self.unquotes(&read, kernel, state, depth, found);
+        }
         match (self.head_form(syntax, state), syntax.as_group()) {
             (Some(KernelForm::Unquote), Some([_, inner])) if depth == 0 => {
                 let index = found.len();
@@ -1835,7 +1923,7 @@ impl Module<'_> {
                     ],
                     syntax.span.clone(),
                 );
-                (placeholder, pushed(found, inner.clone()))
+                Ok((placeholder, pushed(found, inner.clone())))
             }
             (form, Some(items)) => {
                 let depth = match form {
@@ -1846,13 +1934,63 @@ impl Module<'_> {
                 let (items, found) =
                     items
                         .iter()
-                        .fold((Vec::new(), found), |(items, found), item| {
-                            let (item, found) = self.unquotes(item, state, depth, found);
-                            (pushed(items, item), found)
-                        });
-                (Syntax::group(items, syntax.span.clone()), found)
+                        .try_fold((Vec::new(), found), |(items, found), item| {
+                            let (item, found) = self.unquotes(item, kernel, state, depth, found)?;
+                            Ok::<_, Box<Diagnostic>>((pushed(items, item), found))
+                        })?;
+                Ok((Syntax::group(items, syntax.span.clone()), found))
             }
-            _ => (syntax.clone(), found),
+            _ => Ok((syntax.clone(), found)),
+        }
+    }
+
+    /// A quoted indented block as the form `(%let (line ...) last)` of its lines, which the
+    /// expander reads as it would have read the block.  Every line is read with the notation at
+    /// the start of the block, so a fixity or rule that a line of a quoted block declares does
+    /// not change how the later lines read.
+    fn quoted_block(
+        &self,
+        block: &BlockReference,
+        scopes: &ScopeSet,
+        kernel: &ScopeSet,
+        state: &State,
+    ) -> Outcome<Syntax> {
+        let reading = State {
+            notation: block.notation.clone(),
+            ..state.clone()
+        };
+        let lines = self.block_lines(
+            vec![Source::of_block(block, scopes.clone())],
+            &reading,
+            Vec::new(),
+        )?;
+        match lines.split_last() {
+            Some((last, [])) => Ok(last.clone()),
+            Some((last, earlier)) => Ok(Syntax::group(
+                [
+                    Syntax::name("%let", last.span.clone(), kernel.clone()),
+                    Syntax::group(earlier.iter().cloned(), None),
+                    last.clone(),
+                ],
+                None,
+            )),
+            None => Err(error("malformed-quote", "a quoted block is empty", None)),
+        }
+    }
+
+    /// The lines still to read from a block, after those already read.
+    fn block_lines(
+        &self,
+        sources: Vec<Source>,
+        reading: &State,
+        read: Vec<Syntax>,
+    ) -> Outcome<Vec<Syntax>> {
+        let line = next_line(&sources, &ScopeSet::empty(), reading, &|syntax| {
+            self.fragment_form(syntax, reading).is_some()
+        })?;
+        match line {
+            None => Ok(read),
+            Some(line) => self.block_lines(line.rest, reading, pushed(read, line.syntax)),
         }
     }
 
