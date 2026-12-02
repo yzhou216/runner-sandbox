@@ -1,0 +1,83 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Loops the network tests of each snapshot of cinq (a directory named by the
+# matrix variant) 200 times, idle and with every core busy, in debug and
+# release, on GNU/Linux and Darwin.
+name: cinq r27 steady4 loop
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  loop:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        profile: [debug, release]
+        variant: [before]
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target-${{ matrix.variant }}
+      FONTCONFIG_FILE: /dev/null
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target-${{ matrix.variant }}
+          key: cinq-r27-${{ matrix.os }}-${{ matrix.profile }}-${{ matrix.variant }}-${{ github.sha }}
+          restore-keys: cinq-r27-${{ matrix.os }}-${{ matrix.profile }}-${{ matrix.variant }}-
+      - name: build
+        working-directory: ${{ matrix.variant }}
+        run: |
+          flag=$([ "${{ matrix.profile }}" = release ] && echo --release || true)
+          nix develop -c cargo test $flag --bin cinq --no-run --message-format=json \
+            | jq -r 'select(.executable != null and .profile.test) | .executable' > "$RUNNER_TEMP/bin"
+          cat "$RUNNER_TEMP/bin"
+      - name: loop
+        working-directory: ${{ matrix.variant }}
+        run: nix develop -c ../scripts/loop.sh "$(tail -1 "$RUNNER_TEMP/bin")" 200 "${{ matrix.variant }}-${{ matrix.os }}-${{ matrix.profile }}"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: loop-${{ matrix.variant }}-${{ matrix.os }}-${{ matrix.profile }}
+          path: loop-*.txt
+          if-no-files-found: ignore
+  reuse:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v5
+      - name: how often a closed port comes back at once
+        run: |
+          cat > "$RUNNER_TEMP/reuse.rs" <<'RS'
+          use std::net::TcpListener;
+          fn main() {
+              let again = (0..100_000)
+                  .filter(|_| {
+                      let first = TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap();
+                      TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap() == first
+                  })
+                  .count();
+              println!("same port twice in a row: {again} of 100000");
+          }
+          RS
+          rustc -O -o "$RUNNER_TEMP/reuse" "$RUNNER_TEMP/reuse.rs"
+          "$RUNNER_TEMP/reuse"
