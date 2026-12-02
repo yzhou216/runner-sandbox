@@ -17,41 +17,36 @@
 //! the problems clear, or before those left at the end.  The problems
 //! screen itself draws on the terminal that [`held`] keeps apart.
 
+mod bounded;
 mod look;
+mod screen;
 #[cfg(test)]
 mod tests;
 
 use std::{
     env,
     io::{self, IsTerminal, Write},
-    iter, panic, process,
-    sync::{
-        Mutex, TryLockError,
-        mpsc::{self, RecvTimeoutError},
-    },
+    panic,
+    sync::{Mutex, mpsc},
     thread,
     time::Duration,
 };
 
-use terminal_size::terminal_size_of;
-
-use crate::{front::config::Config, held, lock::lock};
-
-/// Escape sequence that switches a terminal to its alternate screen
-const ENTER: &str = "\x1b[?1049h";
-
-/// Escape sequence that switches a terminal back to its main screen
-const LEAVE: &str = "\x1b[?1049l";
-
-/// Escape sequence that homes the cursor and erases the screen
-const CLEAR: &str = "\x1b[H\x1b[2J";
-
-/// Time between looks at the size of the terminal while the problems show
-const RESIZE: Duration = Duration::from_millis(250);
+use crate::{
+    front::config::Config,
+    held,
+    lock::{lock, lock_within},
+};
+use screen::{restored, screen, written};
 
 /// Configuration whose problems the alternate screen of standard error
 /// shows, while it does
 static SHOWN: Mutex<Option<Config>> = Mutex::new(None);
+
+/// Longest that a panic waits for the thread that draws the problems, which
+/// holds [`SHOWN`] while it holds the output of the program and while it
+/// draws, each for [`held::PATIENCE`] at most
+const DRAWING: Duration = held::PATIENCE.saturating_mul(2);
 
 pub enum Errors {
     /// Terminal on standard error
@@ -72,34 +67,37 @@ impl Errors {
 }
 
 /// Makes the program switch standard error back from the problems screen
-/// however it ends: on a panic, on Control+c, and on the signals that end
-/// a program
+/// when it ends by a panic, which the handler of signals does not see
 pub fn guard() {
     if !switchable() {
         return;
     }
     let hook = panic::take_hook();
     panic::set_hook(Box::new(move |info| {
-        // Panics on other threads, such as those that decode video, leave
-        // the program running
-        if thread::current().name() == Some("main") {
-            match SHOWN.try_lock() {
-                Ok(mut shown) => restored(&mut shown),
-                Err(TryLockError::Poisoned(poisoned)) => restored(&mut poisoned.into_inner()),
-                // Thread that panics while it holds the lock would wait for
-                // itself
-                Err(TryLockError::WouldBlock) => {}
-            }
-        }
+        restored_on_panic(thread::current().name(), &SHOWN, DRAWING, restored);
         hook(info);
     }));
-    // Only a handler set before makes this fail, and none is
-    let _ = ctrlc::set_handler(|| {
-        restore();
-        // Process::exit runs no destructors, and the problems left are queued
-        held::drain();
-        process::exit(130);
-    });
+}
+
+/// Switches back with `restore` from the problems screen that `shown` holds,
+/// when the thread named `thread` panics, once the thread that draws lets
+/// go of it, but after `patience` at most
+fn restored_on_panic(
+    thread: Option<&str>,
+    shown: &Mutex<Option<Config>>,
+    patience: Duration,
+    restore: impl FnOnce(&mut Option<Config>),
+) {
+    // Panics on other threads, such as those that decode video, leave the
+    // program running.  Giving up leaves the panic text in the buffer of
+    // [`held`], but a thread that panics while it holds the lock would
+    // wait for itself, and a terminal that stays paused would wait without
+    // end.
+    if thread == Some("main") {
+        lock_within(shown, patience)
+            .into_iter()
+            .for_each(|mut shown| restore(&mut shown));
+    }
 }
 
 /// Switches standard error back from the problems screen, if it shows, and
@@ -121,85 +119,6 @@ pub(super) fn warner(errors: Errors) -> mpsc::Sender<Config> {
         }),
     });
     sender
-}
-
-/// Draws the problems of each configuration from `configs` on the problems
-/// screen of standard error, and draws them again when the terminal changes
-/// size while they show
-fn screen(configs: &mpsc::Receiver<Config>) {
-    let size = || {
-        held::terminal()
-            .ok()
-            .and_then(|terminal| terminal_size_of(&terminal))
-    };
-    // Readings, and while the problems show, a pause now and then without one
-    let readings = iter::from_fn(|| {
-        let reading = if lock(&SHOWN).is_some() {
-            configs.recv_timeout(RESIZE)
-        } else {
-            configs.recv().map_err(|_| RecvTimeoutError::Disconnected)
-        };
-        match reading {
-            Err(RecvTimeoutError::Disconnected) => None,
-            reading => Some(reading.ok()),
-        }
-    });
-    readings.fold(size(), |seen, reading| {
-        let now = size();
-        let mut shown = lock(&SHOWN);
-        let resized = shown.as_ref().filter(|_| now != seen).cloned();
-        if let Some(config) = reading.or(resized) {
-            redrawn(&mut shown, config);
-        }
-        now
-    });
-}
-
-/// Draws the problems of `config` on the terminal in place of those that
-/// `shown` holds, and holds the output of the program while any are left
-fn redrawn(shown: &mut Option<Config>, config: Config) {
-    let problems = !config.problems.is_empty();
-    if problems {
-        held::hold();
-    }
-    let _ = held::terminal()
-        .and_then(|mut terminal| terminal.write_all(switched(shown.is_some(), &config).as_bytes()));
-    *shown = problems.then_some(config);
-    if !problems {
-        held::release();
-    }
-}
-
-/// Returns what takes a terminal from the problems screen, when it is
-/// `showing`, or from its main screen, to the problems of `config`: their
-/// own screen while there are any, and the main screen once there are none
-fn switched(showing: bool, config: &Config) -> String {
-    let drawn = written(config);
-    match (showing, drawn.is_empty()) {
-        (false, true) => String::new(),
-        (true, true) => LEAVE.to_owned(),
-        (false, false) => format!("{ENTER}{CLEAR}{drawn}"),
-        (true, false) => format!("{CLEAR}{drawn}"),
-    }
-}
-
-/// Returns the problems of `config` as miette draws them
-fn written(config: &Config) -> String {
-    config
-        .reports()
-        .map(|report| format!("{report:?}\n"))
-        .collect()
-}
-
-/// Switches the terminal back from the problems screen that shows those of
-/// `config`, then writes what was held meanwhile on the main screen, and
-/// last the problems, so that they stay in sight
-fn restored(shown: &mut Option<Config>) {
-    if let Some(config) = shown.take() {
-        let _ = held::terminal().and_then(|mut terminal| terminal.write_all(LEAVE.as_bytes()));
-        held::release();
-        held::write(written(&config).as_bytes());
-    }
 }
 
 /// Returns whether standard error is a terminal that can switch screens,
