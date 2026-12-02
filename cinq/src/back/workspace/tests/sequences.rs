@@ -29,7 +29,9 @@ fn report(seed: u64, steps: usize) -> Option<String> {
 #[test]
 fn timing() {
     let start = std::time::Instant::now();
-    (1..=4).for_each(|seed| { report(seed, 300); });
+    (1..=4).for_each(|seed| {
+        report(seed, 300);
+    });
     panic!("took {:?}", start.elapsed());
 }
 
