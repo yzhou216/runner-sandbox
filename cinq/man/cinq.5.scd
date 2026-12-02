@@ -117,6 +117,8 @@ _tutorial.pdf_
 	the system.
 	*cinq --audio-devices* lists the ID and the name of each device, separated
 	by a tab, one device to a line.
+	A tab, line break, or backslash in a name prints as \\t, \\n, \\r, or
+	\\\\, so that each line keeps its two fields.
 	The *Default device* list in the sidebar of the main window chooses a
 	device as well, and *cinq* writes the choice here.
 	The *Device* list of an output names that choice in its default option, as
@@ -226,6 +228,9 @@ _tutorial.pdf_
 	A packet is a message or a bundle of them.
 	A message is carried out at once, and the time tag of a bundle is
 	ignored.
+	An element of a bundle that is not a message that *cinq* reads, as one with a
+	type tag that it does not know, is skipped with a warning, and the messages
+	beside it are carried out.
 	Of the messages of one packet the first 32 are carried out, and a warning
 	in the sidebar and on standard error says that the rest were dropped.
 	The addresses are those that QLab names, so that remote controls made for
@@ -261,6 +266,10 @@ _tutorial.pdf_
 	A command that moves the selection or the cue list in view also closes the
 	search line and takes the keyboard out of the field, so that what is typed
 	next cannot edit another cue.
+	A command that moves neither, as a pause, a resume, a stop, or a start,
+	leaves the field as it is, and a level typed into it keeps waiting until the
+	operator leaves the field.
+	_/go_ and _/panic_ apply it at once, as the keys do.
 	None of them changes the show, and none can be undone.
 	A packet that is not OSC, an address that is not listed, a number that no
 	cue has, and a start of a cue that cannot play, as one with no file or no

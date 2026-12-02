@@ -14,6 +14,14 @@ pub(in crate::back::cue) fn sum(first: f32, second: f32) -> f32 {
     (first + second).min(f32::MAX)
 }
 
+/// Returns a time typed in single precision as double precision, through the
+/// shortest decimal that single precision prints for it, so that 0.7 is 0.7
+/// and not 0.69999999.  A time on the cue list then lands on the picture or
+/// the sample that its digits name, rather than a hair before it.
+pub(in crate::back) fn widen(time: f32) -> f64 {
+    time.to_string().parse().unwrap_or_else(|_| f64::from(time))
+}
+
 /// Time in seconds as the operator typed it, along with its value
 ///
 /// Keeping the text lets the operator type intermediate input such as `1.`

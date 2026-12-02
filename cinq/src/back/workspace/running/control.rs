@@ -76,7 +76,6 @@ impl Workspace {
         self.with_active(target, |active| {
             active.released(notice, ahead + COMMAND_LAG)
         })
-        .respanned_around(target)
     }
 
     /// Carries out a GoTo cue, which moves the standby of the list that

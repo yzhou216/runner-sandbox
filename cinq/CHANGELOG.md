@@ -216,6 +216,75 @@ Major changes and improvements in each release of cinq, newest first.
 - Choosing an audio device in a `config.toml` with CRLF line endings adds its
   line with CRLF.  Before, the line ended with LF and left the file mixed until
   cinq formatted it, which it cannot where the file is read-only.
+- An empty show name on the command line, as with `cinq "$SHOW"` and an unset
+  variable, is refused as a bad argument with exit code 2.  Before, cinq opened
+  a new show whose saves went to no file.
+- An empty `--config-dir`, as with `--config-dir="$CFG"` and an unset variable,
+  is refused as a bad argument with exit code 2.  Before, `config.toml` was
+  read from a relative path that the file watcher could not match.
+- `--audio-devices` prints a tab, line break, or backslash in a device name as
+  `\t`, `\n`, `\r`, or `\\`.  Before, it printed them as they were, and a name
+  with one broke the line of two fields that a script cuts at the tab.
+- A group that follows counts nothing for a cue in it that GO skips for any
+  problem, such as an audio cue with no file or a start cue that lies in its own
+  target.  Before, it counted the pre-wait of such a cue, so the cue after the
+  group waited for a cue that never played.
+- A group shows the time left of the cues in it as they run now.  Before, a cue
+  in it that GO fired again, or that a pause cue held, left the group counting
+  down to 0 while the cue still played.
+- Shift+Backspace in hint mode takes the last letter back, as Backspace does.
+  Before, it left hint mode.
+- A picture cue that a fade cue leaves playing, as a fade that does not stop it
+  changes nothing of a picture, does not read *fading*.  Before, the *State*
+  column and the list of running cues said *fading* until the fade ended.
+- Undo of a level edit that the loudest level, +12 dB, held back gives a playing
+  cue back the level that it had.  Before, a cue at +6 dB that an edit to +12 dB
+  took to the loudest level fell to 0 dB on undo, below where it began.
+- Undo of a level edit made while a fade cue fades a cue out leaves the cue as
+  the edit did, even once the fade cue is stopped.  Before, the cue moved by the
+  edit's change on undo, from -15 dB to -9 dB after an edit from 0 dB to -6 dB.
+- An OSC command that moves neither the selection nor the cue list in view,
+  as a pause, a resume, a stop of a cue, or a start, leaves the text that the
+  operator is typing into a level field waiting until the field is left.
+  Before, it applied the half-typed text, so that a playing cue jumped to the
+  `-2` of `-25`.  GO and Panic still apply it at once.
+- An OSC bundle with an element that does not read, as one with a type tag that
+  cinq does not know, still gives the commands beside it, and warns of that
+  element alone.  Before, the whole packet was dropped as not OSC, so that a GO
+  beside an odd message did nothing.
+- A video file whose track declares a timescale of zero reads `holds a damaged
+  H.264 track`, and the cue reads BROKEN.  Before, it played as a cue of 100
+  seconds or more, since the track counted one unit a second.
+- A video file with several H.264 tracks plays the enabled track with the
+  lowest ID, and one that is disabled only where none is enabled.  Before, the
+  lowest ID played whether its track was enabled or not, so that a disabled
+  alternate played in place of the picture.
+- A QuickTime file whose track declares its colors in an `nclc` box, as a
+  `.mov` often does, shows them in the matrix that it names.  The range comes
+  from the H.264 stream, as the box holds none.  Before, the box was ignored,
+  so that a picture tagged BT.709 below 1280 by 720 played in BT.601 colors.
+- A fragmented MP4 file, whose samples lie in `moof` boxes, reads `is a
+  fragmented MP4 file, which cinq does not support`, and the cue reads BROKEN.
+  Before, it read `holds no H.264 video`, which was untrue.
+- A send edited while the device of a sound cannot keep up, such as one with a
+  hung driver, reaches the sound once the device takes commands again.  Before,
+  the screen showed the new gains and the sound kept the old for good.
+- Escape or a stop on a device that cannot keep up, such as one with a hung
+  driver, ends the sound once the device takes commands again.  Before, the
+  stop was lost and the sound played on after the device recovered, with no cue
+  left to stop it.
+- Opening a show removes the changes kept for it when they equal the file, as
+  a crash right after a save leaves them.  Before, they stayed and came back
+  over an edit of the file by another program, which opened as that edit undone.
+- The sidebar line `Cannot keep the unsaved changes` goes once keeping works
+  again, as when the disk that was full has room.  Before, it stayed until the
+  next save or until another show opened.
+- Opening a show while the unsaved changes of the one on screen could not be
+  kept tells that failure in the status bar.  Before, it said that the changes
+  were kept.
+- Saving a show into a directory that is gone, as with a drive taken out, fails
+  and says why, and creates no directory.  Before, cinq made the directory
+  again on the system disk and said that the show was saved.
 - A loop of exactly one millisecond, such as 2 to 2.001, plays.  Before, cinq
   warned that the loop was shorter than a millisecond and the cue played
   nothing, as times are kept in single precision and 2.001 falls a hair short.
@@ -223,6 +292,9 @@ Major changes and improvements in each release of cinq, newest first.
   ahead, which is about a third of a second, go round once more at most.
   Before, such a loop of a tenth of a second went round three times more, and
   one of a fiftieth of a second twenty times.
+- A video clip or loop that starts at a time such as 0.7 starts on the picture
+  that shows at 0.7 seconds, on every pass of a loop.  Before, the picture
+  before it showed for one tick, as single precision keeps 0.7 a hair short.
 
 ## v0.1.8
 
