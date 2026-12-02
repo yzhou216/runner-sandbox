@@ -23,7 +23,7 @@ use comments::{
     Comment, Origin, after_leading, blank_line_before, module_comments, place, rendered,
 };
 use meta_lisp_diagnostics::{Diagnostic, Outcome, SourceFile, Span};
-use meta_lisp_expander::ExpandedModule;
+use meta_lisp_expander::{ExpandedModule, is_macro_function};
 use meta_lisp_kernel::{
     BindingTable, Expression, Fragment, Identifier, Pattern, Resolution, Target, TypeSyntax,
 };
@@ -171,9 +171,20 @@ pub(crate) fn written_as_value(
     }
 }
 
+/// The module of a local open, `M.(body)`: a block whose only line opens `M`.
+pub(crate) fn local_open(fragments: &[Fragment]) -> Option<&Syntax> {
+    match fragments {
+        [Fragment::Step { form, syntax, .. }] if &**form == "%open" => match syntax.as_group() {
+            Some([_, module]) if !opens_lisp_notation(module) => Some(module),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
 /// Whether a type is the function type `a -> b`, however the surface spelled the arrow.
 pub(crate) fn is_arrow(head: &TypeSyntax) -> bool {
-    matches!(head, TypeSyntax::Name(name) if matches!(&*name.name, "_->_" | "->"))
+    matches!(head, TypeSyntax::Name(name) if matches!(&*name.name, "_->_" | "->" | "%arrow"))
 }
 
 /// What a name refers to, through the first-part rule when it is not bound itself.
@@ -246,8 +257,11 @@ pub(crate) enum Unit<'module> {
 }
 
 impl Unit<'_> {
+    /// Where the unit is in the source.  The hidden function of a macro has no place of its
+    /// own, so the comments before a macro go with the macro's line.
     fn origin(self, source: &SourceFile) -> Option<Origin> {
         match self {
+            Unit::Fragment(Fragment::Define { name, .. }) if is_macro_function(&name.name) => None,
             Unit::Fragment(fragment) => Origin::of_fragment(source, fragment),
             Unit::Body(body) => Origin::of_expression(source, body),
         }
@@ -345,6 +359,10 @@ pub(crate) fn print_module<P: Clone>(
         initial,
         |(printer, switched, items), (index, unit)| -> Outcome<_> {
             let switched = switched || (mode == Mode::Format && switches_surface(unit));
+            // The hidden function of a macro is printed as the macro's own line
+            if matches!(unit, Unit::Fragment(Fragment::Define { name, .. }) if is_macro_function(&name.name)) {
+                return Ok((printer, switched, items));
+            }
             // Text kept as written already holds the comments before it
             let (printed, written) = match mode {
                 Mode::Format if switched || is_raw(index) => (as_written(index), true),

@@ -16,7 +16,7 @@ use meta_lisp_diagnostics::{Outcome, SourceFile, Span};
 use meta_lisp_expander::ExpandedModule;
 use meta_lisp_kernel::{
     BindingTable, Clause, ConstructorId, DataDeclaration, Expression, Fragment, Identifier,
-    KernelConstructor, Pattern, Target, TypeSyntax,
+    KernelConstructor, Pattern, TypeSyntax,
 };
 use meta_lisp_tree::{
     Associativity, Fixity, MixfixElement, NotationScope, Symbol, Syntax, SyntaxKind, text_literal,
@@ -28,8 +28,8 @@ use crate::{
         Comment, Origin, after_leading, blank_line_before, leading_lines, place, rendered,
         start_in, with_unplaced,
     },
-    hole_count, is_arrow, opens_lisp_notation, operator, print_module, target, unconvertible,
-    without_empty_blocks, written_as_value,
+    grouped, hole_count, is_arrow, local_open, opens_lisp_notation, operator, print_module,
+    unconvertible, without_empty_blocks, written_as_value,
 };
 
 /// Marker of the standard surface's line comments
@@ -291,6 +291,8 @@ struct Printer<'module> {
     notation: Arc<NotationScope>,
     /// Source of the module, where its comments are
     source: &'module SourceFile,
+    /// Whether the module stays in its own surface, where the source's line breaks are kept
+    mode: Mode,
 }
 
 pub(crate) fn module(module: &ExpandedModule, mode: Mode) -> Outcome<String> {
@@ -313,6 +315,7 @@ pub(crate) fn module(module: &ExpandedModule, mode: Mode) -> Outcome<String> {
         reserved: &reserved,
         notation: module.notation.clone(),
         source: &module.source,
+        mode,
     };
     print_module(
         module,
@@ -787,9 +790,13 @@ impl Printer<'_> {
     }
 
     /// Whether the source put part of an expression on a later line than its start: the last
-    /// `else` of an `if` chain, or the `|` clauses of a lambda.  Such an expression stays broken
-    /// across lines.
+    /// `else` of an `if` chain, or the `|` clauses of a lambda.  When formatting, such an
+    /// expression stays broken across lines.  A conversion breaks lines by width alone, since
+    /// the other surface breaks its lines by rules of its own.
     fn broken_in_source(&self, expression: &Expression) -> bool {
+        if self.mode != Mode::Format {
+            return false;
+        }
         let line = |span: Option<&Span>| {
             start_in(self.source, span).map(|start| self.source.location(start).line)
         };
@@ -900,15 +907,16 @@ impl Printer<'_> {
             })
             .collect::<Outcome<Vec<_>>>()?;
         let flat = format!("type {header} = {}", constructors.join(" "));
-        // Constructors written on lines of their own stay there
+        // When formatting, constructors written on lines of their own stay there
         let line = |span: Option<&Span>| {
             start_in(self.source, span).map(|start| self.source.location(start).line)
         };
-        let broken = line(data.span.as_ref()).is_some_and(|start| {
-            data.constructors.iter().any(|constructor| {
-                line(constructor.name.span.as_ref()).is_some_and(|at| at > start)
-            })
-        });
+        let broken = self.mode == Mode::Format
+            && line(data.span.as_ref()).is_some_and(|start| {
+                data.constructors.iter().any(|constructor| {
+                    line(constructor.name.span.as_ref()).is_some_and(|at| at > start)
+                })
+            });
         Ok(if indent + flat.len() <= WIDTH && !broken {
             flat
         } else {
@@ -957,6 +965,15 @@ impl Printer<'_> {
                 // leaves it bare
                 Ok(wrapped(text, position != Position::Line))
             }
+            Expression::Let {
+                fragments, body, ..
+            } if local_open(fragments).is_some() => Ok(format!(
+                "{}.({})",
+                local_open(fragments)
+                    .map(module_expression)
+                    .unwrap_or_default(),
+                self.expression(body, Position::Delimited, indent)?
+            )),
             Expression::Let {
                 fragments,
                 body,
@@ -1101,31 +1118,29 @@ impl Printer<'_> {
         Ok(wrapped(spaced(words), position == Position::Argument))
     }
 
-    /// The parameters of one clause of a lambda.  A clause of one parameter that is a
-    /// constructor applied to patterns is written without parentheses, as in
-    /// `| Circle radius =>`, since the patterns of a clause are grouped by constructor arity.
+    /// The parameters of one clause of a lambda.  A clause of one constructor pattern is
+    /// written without parentheses, as in `| Circle radius =>` or `| first :: rest =>`, since
+    /// the patterns of a clause are grouped by constructor arity.  When formatting, a pattern
+    /// the source put in parentheses keeps them, so that the kernel terms stay the same.
     fn parameters(&self, clause: &Clause, span: Option<&Span>) -> Outcome<String> {
-        let patterns = match &clause.patterns[..] {
-            [] => return Err(unconvertible("a function of no parameters", span)),
-            [Pattern::Group(items, _)] => match items.split_first() {
-                Some((Pattern::Name(head), arguments))
-                    if matches!(
-                        target(self.bindings, head),
-                        Some(Target::Constructor(info)) if info.arity == arguments.len()
-                    ) && !arguments.is_empty() =>
-                {
-                    items.to_vec()
-                }
-                _ => clause.patterns.to_vec(),
-            },
-            patterns => patterns.to_vec(),
-        };
-        Ok(spaced(
-            patterns
-                .iter()
-                .map(|pattern| self.pattern(pattern, Position::Argument))
-                .collect::<Outcome<Vec<_>>>()?,
-        ))
+        let patterns = &clause.patterns[..];
+        if patterns.is_empty() {
+            return Err(unconvertible("a function of no parameters", span));
+        }
+        let flat = !patterns
+            .iter()
+            .any(|pattern| matches!(pattern, Pattern::Group(..)));
+        match grouped(self.bindings, patterns).as_deref() {
+            Some([single @ Pattern::Group(..)]) if flat || self.mode == Mode::Convert => {
+                self.pattern(single, Position::Delimited)
+            }
+            _ => Ok(spaced(
+                patterns
+                    .iter()
+                    .map(|pattern| self.pattern(pattern, Position::Argument))
+                    .collect::<Outcome<Vec<_>>>()?,
+            )),
+        }
     }
 
     /// The `|` clauses of a lambda, one string each.

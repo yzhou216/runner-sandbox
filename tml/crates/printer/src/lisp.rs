@@ -16,8 +16,8 @@ use meta_lisp_tree::{MixfixElement, Symbol, Syntax, SyntaxKind, text_literal};
 use crate::{
     Mode, Surface, Unit, WIDTH, canonical,
     comments::{rendered, start_in, with_unplaced},
-    grouped, opens_lisp_notation, operator, print_module, target, unconvertible,
-    without_empty_blocks, written_as_value,
+    grouped, is_arrow, local_open, opens_lisp_notation, operator, print_module, target,
+    unconvertible, without_empty_blocks, written_as_value,
 };
 
 /// S-expression to lay out
@@ -78,7 +78,17 @@ impl Sexp {
 }
 
 /// Names that the Lisp layer binds with an alias, because its first-part rule cannot
-const LAYER_ALIASES: &[&str] = &["-", "negate", "pair"];
+const LAYER_ALIASES: &[&str] = &["-", "negate", "pair", "Cons"];
+
+/// The operators the Lisp layer writes as variadic macros, and the macros' names.  A call of
+/// one folds left, so `(+ a b c)` is `(_+_ (_+_ a b) c)`.
+const VARIADIC: &[(&str, &str)] = &[
+    ("_+_", "+"),
+    ("_*_", "*"),
+    ("_++_", "++"),
+    ("_&&_", "and"),
+    ("_||_", "or"),
+];
 
 /// Atoms that start a form of the Lisp layer
 const FORMS: &[&str] = &[
@@ -98,7 +108,9 @@ const FORMS: &[&str] = &[
     "when",
     "type",
     "type-alias",
-    "fixity",
+    "infix",
+    "prefix",
+    "postfix",
     "open",
     "alias",
 ];
@@ -110,6 +122,7 @@ fn lisp_spelling(spelling: &str) -> String {
         "-_" => "negate".to_owned(),
         "_-_" => "-".to_owned(),
         "_,_" => "pair".to_owned(),
+        "_::_" => "Cons".to_owned(),
         _ => operator(spelling)
             .and_then(|elements| {
                 elements.iter().find_map(|element| match element {
@@ -201,8 +214,14 @@ impl Printer<'_> {
     fn name(&self, identifier: &Identifier) -> Sexp {
         let spelling = canonical(self.bindings, identifier);
         let short = lisp_spelling(&spelling);
-        if *short == *spelling {
-            return atom(short);
+        // Outside the head of a call, a macro's name has no value
+        let macro_name = VARIADIC.iter().any(|(_, name)| *name == short);
+        if *short == *spelling || macro_name {
+            return atom(if macro_name {
+                spelling.to_string()
+            } else {
+                short
+            });
         }
         let meaning = target(
             self.bindings,
@@ -221,6 +240,56 @@ impl Printer<'_> {
             }
         };
         atom(if settled { short } else { spelling.to_string() })
+    }
+
+    /// The variadic macro and its operands for an operator the layer writes as one, applied to
+    /// two operands: `(+ a b c)` for `(a + b) + c`, folding the operator's left operands in.
+    fn variadic<'term>(
+        &self,
+        function: &Expression,
+        arguments: &'term [Expression],
+    ) -> Option<(&'static str, Vec<&'term Expression>)> {
+        let Expression::Name(name) = function else {
+            return None;
+        };
+        let spelling = canonical(self.bindings, name);
+        let (_, macro_name) = VARIADIC.iter().find(|(full, _)| **full == *spelling)?;
+        let [first, second] = arguments else {
+            return None;
+        };
+        Some((
+            macro_name,
+            self.left_operands(&spelling, first)
+                .into_iter()
+                .chain([second])
+                .collect(),
+        ))
+    }
+
+    /// The operands of a chain of one operator nested to the left, as `(a + b) + c` is.
+    fn left_operands<'term>(
+        &self,
+        spelling: &str,
+        operand: &'term Expression,
+    ) -> Vec<&'term Expression> {
+        match without_empty_blocks(operand) {
+            Expression::Apply {
+                function,
+                arguments,
+                ..
+            } => match (&**function, &arguments[..]) {
+                (Expression::Name(name), [first, second])
+                    if *canonical(self.bindings, name) == *spelling =>
+                {
+                    self.left_operands(spelling, first)
+                        .into_iter()
+                        .chain([second])
+                        .collect()
+                }
+                _ => vec![operand],
+            },
+            _ => vec![operand],
+        }
     }
 
     /// A group led by an atom, which must not be one of the Lisp layer's forms, since the layer
@@ -387,16 +456,35 @@ impl Printer<'_> {
                         .chain(self.single_pattern_clauses(clauses, span.as_ref())?)
                         .collect::<Outcome<Vec<_>>>()?,
                 )),
-                _ => self.led_by(
-                    self.expression(function)?,
-                    arguments
-                        .iter()
-                        .map(|argument| self.expression(argument))
-                        .collect::<Outcome<Vec<_>>>()?,
-                    span.as_ref(),
-                ),
+                _ => match self.variadic(function, arguments) {
+                    Some((name, operands)) => Ok(list(
+                        std::iter::once(Ok(atom(name)))
+                            .chain(operands.into_iter().map(|operand| self.expression(operand)))
+                            .collect::<Outcome<Vec<_>>>()?,
+                    )),
+                    None => self.led_by(
+                        self.expression(function)?,
+                        arguments
+                            .iter()
+                            .map(|argument| self.expression(argument))
+                            .collect::<Outcome<Vec<_>>>()?,
+                        span.as_ref(),
+                    ),
+                },
             },
             Expression::Lambda { clauses, span } => self.lambda(clauses, span.as_ref()),
+            Expression::Let {
+                fragments, body, ..
+            } if local_open(fragments).is_some() => Ok(atom(format!(
+                "{}.{}",
+                local_open(fragments)
+                    .map(|module| module_expression(module).flat())
+                    .unwrap_or_default(),
+                match self.expression(body)? {
+                    sexp @ Sexp::List(_) => sexp.flat(),
+                    other => format!("({})", other.flat()),
+                }
+            ))),
             Expression::Let {
                 fragments,
                 body,
@@ -444,7 +532,7 @@ impl Printer<'_> {
             Expression::Import { path, .. } => Ok(list([atom("import"), atom(text_literal(path))])),
             Expression::Constructor(info, _) => Ok(atom(match info.id {
                 ConstructorId::Kernel(KernelConstructor::Nil) => "Nil".to_owned(),
-                ConstructorId::Kernel(KernelConstructor::Cons) => "::".to_owned(),
+                ConstructorId::Kernel(KernelConstructor::Cons) => "Cons".to_owned(),
                 _ => info.name.to_string(),
             })),
             Expression::Quote { span, .. } => Err(unconvertible("a quotation", span.as_ref())),
@@ -546,9 +634,11 @@ impl Printer<'_> {
             }
             Pattern::Constructor(info, arguments, _) => match (info.id, &arguments[..]) {
                 (ConstructorId::Kernel(KernelConstructor::Nil), _) => Ok(atom("Nil")),
-                (ConstructorId::Kernel(KernelConstructor::Cons), [head, tail]) => {
-                    Ok(list([atom("::"), self.pattern(head)?, self.pattern(tail)?]))
-                }
+                (ConstructorId::Kernel(KernelConstructor::Cons), [head, tail]) => Ok(list([
+                    atom("Cons"),
+                    self.pattern(head)?,
+                    self.pattern(tail)?,
+                ])),
                 _ => Ok(list(
                     std::iter::once(Ok(atom(&*info.name)))
                         .chain(arguments.iter().map(|argument| self.pattern(argument)))
@@ -561,6 +651,18 @@ impl Printer<'_> {
     fn type_syntax(&self, syntax: &TypeSyntax) -> Outcome<Sexp> {
         match syntax {
             TypeSyntax::Name(name) => Ok(atom(lisp_spelling(&name.name))),
+            // A function type is written with every parameter, as in (-> a b c)
+            TypeSyntax::Apply(head, arguments, _) if is_arrow(head) && arguments.len() == 2 => {
+                Ok(list(
+                    std::iter::once(Ok(atom("->")))
+                        .chain(
+                            arrow_parts(syntax)
+                                .into_iter()
+                                .map(|part| self.type_syntax(part)),
+                        )
+                        .collect::<Outcome<Vec<_>>>()?,
+                ))
+            }
             TypeSyntax::Apply(head, arguments, _) => Ok(list(
                 std::iter::once(self.type_syntax(head))
                     .chain(arguments.iter().map(|argument| self.type_syntax(argument)))
@@ -571,6 +673,20 @@ impl Printer<'_> {
     }
 }
 
+/// The parameters and the result of a function type, with a result that is itself a function
+/// type taken apart too.
+fn arrow_parts(syntax: &TypeSyntax) -> Vec<&TypeSyntax> {
+    match syntax {
+        TypeSyntax::Apply(head, arguments, _) if is_arrow(head) => match &arguments[..] {
+            [parameter, result] => std::iter::once(parameter)
+                .chain(arrow_parts(result))
+                .collect(),
+            _ => vec![syntax],
+        },
+        _ => vec![syntax],
+    }
+}
+
 /// A step in the Lisp surface's spelling.  Opening the Lisp notation is left out, since the
 /// whole file is now written in it.
 fn step(form: &str, syntax: &Syntax, span: Option<&Span>) -> Outcome<Option<Sexp>> {
@@ -578,11 +694,23 @@ fn step(form: &str, syntax: &Syntax, span: Option<&Span>) -> Outcome<Option<Sexp
     match (form, items) {
         ("%open", [_, module]) if opens_lisp_notation(module) => Ok(None),
         ("%open", [_, module]) => Ok(Some(list([atom("open"), module_expression(module)]))),
-        ("%fixity", [_, associativity, level, names @ ..]) => Ok(Some(list(
-            [atom("fixity"), raw(associativity), raw(level)]
-                .into_iter()
-                .chain(names.iter().map(raw)),
-        ))),
+        ("%fixity", [_, associativity, level, names @ ..]) => {
+            let words = match associativity.as_name().map(|name| &**name) {
+                Some("left") => vec!["infix", "left"],
+                Some("right") => vec!["infix", "right"],
+                Some("none") => vec!["infix"],
+                Some("prefix") => vec!["prefix"],
+                Some("postfix") => vec!["postfix"],
+                _ => return Err(unconvertible("this fixity", span)),
+            };
+            Ok(Some(list(
+                words
+                    .into_iter()
+                    .map(atom)
+                    .chain([raw(level)])
+                    .chain(names.iter().map(raw)),
+            )))
+        }
         ("%alias", [_, new, existing])
             if new.as_name().is_some() && existing.as_name().is_some() =>
         {
