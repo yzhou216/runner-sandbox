@@ -4,6 +4,11 @@
 
 //! Requests that change a workspace
 
+mod effect;
+
+#[cfg(test)]
+pub use effect::Effect;
+
 use crate::back::{
     Cue, CueId, CueList, Edit, Instrument, Kind, Media, Output, OutputEdit, OutputId, PatchEdit,
     Stamp,
@@ -130,31 +135,6 @@ pub enum Command {
     },
 }
 
-impl Command {
-    /// Returns whether the command edits the show, which show mode forbids
-    pub fn edits(&self) -> bool {
-        matches!(
-            self,
-            Command::Add { .. }
-                | Command::Paste { .. }
-                | Command::Delete(_)
-                | Command::Cut(_)
-                | Command::Move { .. }
-                | Command::Indent(_)
-                | Command::Outdent(_)
-                | Command::Edit(..)
-                | Command::Patch(_)
-                | Command::Restore(..)
-                | Command::AddOutput { .. }
-                | Command::DeleteOutputs(_)
-                | Command::CutOutputs(_)
-                | Command::PasteOutputs { .. }
-                | Command::MoveOutput { .. }
-                | Command::EditOutput(..)
-        )
-    }
-}
-
 /// Where in its list a new cue goes
 #[derive(Debug, Clone, Copy)]
 pub enum Place {
@@ -163,15 +143,4 @@ pub enum Place {
     /// End of the list, which is also where a cue goes whose neighbour is
     /// not in the list
     End,
-}
-
-#[cfg(test)]
-impl Command {
-    pub fn add_output(at: usize, count: usize) -> Self {
-        Self::AddOutput {
-            at,
-            count,
-            anchor: None,
-        }
-    }
 }

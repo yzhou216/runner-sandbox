@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the clip that a cue plays and of the loop inside it
-
 use super::*;
 
 #[test]
