@@ -3,22 +3,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use super::*;
-use crate::back::PatchEdit;
+use crate::back::{Edit, PatchEdit};
 
-/// Returns a show with instruments of the `names`, which take
-/// identities from one in that order, and light cue 1 setting the instruments of the
-/// `lit` identities to 50 unless that is empty, which leaves no cue
+/// Returns a show with instruments of the `names`, which take identities
+/// from one in that order, and light cue 1 setting those of the `lit`
+/// identities to 50, or no cue where `lit` is empty.  The instruments come
+/// first, since an instrument added takes no identity that a cue names.
 fn lit_show(names: &[&str], lit: &[u32]) -> Workspace {
-    let cue = Cue {
-        lights: lit.iter().map(|&id| (InstrumentId(id), 50.0)).collect(),
-        ..Cue::new(CueId(1), "1", Kind::Light, "").build()
-    };
     let cues = if lit.is_empty() {
         Vec::new()
     } else {
-        vec![cue]
+        vec![Cue::new(CueId(1), "1", Kind::Light, "").build()]
     };
-    names
+    let patched = names
         .iter()
         .zip(1..)
         .fold(fresh(cues), |workspace, (name, id)| {
@@ -28,7 +25,13 @@ fn lit_show(names: &[&str], lit: &[u32]) -> Workspace {
                     InstrumentId(id),
                     (*name).to_owned(),
                 )))
-        })
+        });
+    lit.iter().fold(patched, |workspace, &id| {
+        workspace.apply(Command::Edit(
+            CueId(1),
+            Edit::Light(InstrumentId(id), Some(50.0)),
+        ))
+    })
 }
 
 /// Returns the state after light cue 1 of a show of the instruments `from`
