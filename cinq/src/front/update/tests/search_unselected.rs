@@ -23,15 +23,15 @@ fn remembered(backward: bool) -> App {
 #[test]
 fn the_next_match_with_no_selection_is_the_first_match_from_the_top() {
     let next = remembered(false).handled(Message::SearchStep(1)).0;
-    assert_eq!(landed(next), Some(1));
     assert_eq!(next.notices.remark, None);
+    assert_eq!(landed(next), Some(1));
 }
 
 #[test]
 fn the_previous_match_with_no_selection_is_the_last_match_from_the_bottom() {
     let previous = remembered(false).handled(Message::SearchStep(-1)).0;
-    assert_eq!(landed(previous), Some(4));
     assert_eq!(previous.notices.remark, None);
+    assert_eq!(landed(previous), Some(4));
 }
 
 #[test]
