@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how a cue reads as text and takes its name from a file
-
 use super::*;
 
 #[test]
