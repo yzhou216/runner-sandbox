@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of finding the widget that has the keyboard
-
 use futures::{FutureExt, StreamExt};
 use iced::Rectangle;
 use iced_runtime::{Action, task::into_stream};
@@ -47,7 +45,7 @@ impl Window {
     fn new() -> Self {
         Self(vec![
             (Some(Id::new("name")), Field::new(true)),
-            (Some(Id::new(view::FILE)), Field::new(false)),
+            (Some(Id::new(layout::FILE)), Field::new(false)),
         ])
     }
 
@@ -108,10 +106,9 @@ impl Window {
 /// Polls of a task that give nothing, after which it has nothing more to say
 const POLLS_TO_SETTLE: usize = 4;
 
-/// What the status bar learns last, which is what it shows
 fn last(messages: &[Message]) -> Option<Held> {
     messages.iter().rev().find_map(|message| match message {
-        Message::Held(held) => Some(*held),
+        Message::Report(Report::Held(held)) => Some(*held),
         _ => None,
     })
 }
@@ -160,12 +157,14 @@ fn a_check_box_and_a_button_are_told_from_a_drop_down_list_by_their_identity() {
         let held = found(fields);
         (held.check, held.button)
     };
-    [view::CHECK, view::BUTTON].into_iter().for_each(|field| {
-        let (idle, focused) = ((Some(field), false), (Some(field), true));
-        assert_eq!(
-            told(&[idle, focused]),
-            (field == view::CHECK, field == view::BUTTON)
-        );
-        assert_eq!(told(&[(None, true), idle]), (false, false));
-    });
+    [layout::CHECK, layout::BUTTON]
+        .into_iter()
+        .for_each(|field| {
+            let (idle, focused) = ((Some(field), false), (Some(field), true));
+            assert_eq!(
+                told(&[idle, focused]),
+                (field == layout::CHECK, field == layout::BUTTON)
+            );
+            assert_eq!(told(&[(None, true), idle]), (false, false));
+        });
 }
