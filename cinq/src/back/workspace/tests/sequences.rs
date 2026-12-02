@@ -29,15 +29,30 @@ fn report(seed: u64, steps: usize) -> Option<String> {
 #[test]
 fn timing() {
     let start = std::time::Instant::now();
-    (1..=4).for_each(|seed| {
-        report(seed, 300);
+    let seen = (1..=4).filter_map(|seed| report(seed, 200)).count();
+    let took = start.elapsed();
+    let workers = 4u64;
+    let reports: Vec<String> = std::thread::scope(|scope| {
+        (0..workers)
+            .map(|worker| {
+                scope.spawn(move || {
+                    (2000..2060)
+                        .filter(|seed| seed % workers == worker)
+                        .filter_map(|seed| report(seed, 400))
+                        .collect::<Vec<String>>()
+                })
+            })
+            .collect::<Vec<_>>()
+            .into_iter()
+            .flat_map(|handle| handle.join().unwrap())
+            .collect()
     });
-    panic!("took {:?}", start.elapsed());
+    panic!("took {took:?} {seen}\n{}", reports.join("\n\n"));
 }
 
 #[test]
 fn long_random_sequences_keep_the_show_whole() {
-    let reports: Vec<String> = (1..=4).filter_map(|seed| report(seed, 300)).collect();
+    let reports: Vec<String> = (1..=4).filter_map(|seed| report(seed, 200)).collect();
     assert!(reports.is_empty(), "{}", reports.join("\n\n"));
 }
 

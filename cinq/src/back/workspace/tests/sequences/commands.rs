@@ -72,27 +72,27 @@ pub(super) fn command(workspace: &Workspace, dice: &mut Dice, clipboard: &mut Ve
             .collect();
     };
     match dice.below(100) {
-        0..=11 => Command::Add {
+        0..=7 => Command::Add {
             list,
             kind: dice.pick(Kind::VARIANTS),
             at: place(workspace, dice, list),
             count: 1 + dice.below(3),
         },
-        12..=14 => Command::Delete(chosen),
-        15..=17 => {
+        8..=15 => Command::Delete(chosen),
+        16..=19 => {
             taken(&chosen, clipboard);
             Command::Cut(chosen)
         }
-        18..=20 => {
+        20..=21 => {
             taken(&chosen, clipboard);
             Command::Tick(0.0)
         }
-        21..=27 => Command::Paste {
+        22..=26 => Command::Paste {
             list,
             cues: clipboard.clone(),
             at: place(workspace, dice, list),
         },
-        28..=35 => Command::Move {
+        27..=35 => Command::Move {
             cue: id,
             by: dice.below(9) as isize - 4,
         },
