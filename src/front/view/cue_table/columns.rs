@@ -17,7 +17,7 @@ use crate::{
     back::{Cue, Groups, InstrumentId, Workspace, one_line},
     front::view::{char_width, format, widest},
 };
-pub(super) use states::{Look, counted, shown_lines};
+pub(super) use states::{Line, Look, counted, shown_lines};
 
 #[derive(Clone, Copy, PartialEq, Eq, VariantArray, IntoStaticStr)]
 pub(super) enum Column {

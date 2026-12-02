@@ -2,17 +2,14 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the settings of outputs typed into fields
-
 use std::time::Instant;
 
 use super::super::{after, output_editing::names, show, typed_setting};
 use crate::{
     back::{CueId, OutputId, Place},
-    front::{App, Focus, Message, Setting},
+    front::{App, Focus, Message, Report, Setting},
 };
 
-/// Returns the interface with the outputs shown, Main selected
 fn outputs_shown() -> App {
     after(show(None), [Message::ShowOutputs])
 }
@@ -97,7 +94,7 @@ fn channels_apply_when_the_operator_goes_on_to_anything_else() {
         None,
         "so that no key after it applies them"
     );
-    let tick = next(typing("3-4"), Message::Tick(Instant::now()));
+    let tick = next(typing("3-4"), Message::Report(Report::Tick(Instant::now())));
     assert_eq!(channels(&tick), "1-2", "a tick is not the operator");
     assert_eq!(channels(&next(typing("3-"), Message::Step(1))), "1-2");
 }

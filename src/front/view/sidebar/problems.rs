@@ -5,21 +5,16 @@
 //! Warnings of the sidebar: a header that counts them and the first few,
 //! each of which selects what it is about when pressed
 
+mod sources;
+
 use iced::{
     Element, Fill, Theme,
     widget::{column, text, text::Wrapping},
 };
 
-use super::super::{
-    SPACING, button,
-    devices::named,
-    faults::{self, Warning},
-    format, warnings,
-};
-use crate::{
-    back::one_line,
-    front::{App, Message},
-};
+use super::super::{SPACING, button, warnings};
+use crate::front::{App, Message};
+pub(super) use sources::lines;
 
 /// Most warnings that the sidebar lists, so that the Default device list
 /// below them stays in view, the rest being counted in a line of their own
@@ -63,114 +58,6 @@ pub(super) fn list(app: &App) -> Option<Element<'_, Message>> {
             .spacing(SPACING)
             .into()
     })
-}
-
-/// Returns every line of the list in its order, lazily, so that `limited`
-/// keeps the first few and counts the rest without a widget for any of them
-pub(super) fn lines(app: &App) -> impl Iterator<Item = Line> + '_ {
-    outputs_failing(app)
-        .chain(network(app))
-        .chain(stage(app))
-        .chain(files(app))
-        .chain(ignored(app))
-        .chain(settings(app))
-        .chain(cues(app))
-}
-
-fn outputs_failing(app: &App) -> impl Iterator<Item = Line> + '_ {
-    faults::warnings(app).into_iter().map(|warning| {
-        let told = match &warning {
-            Warning::Device {
-                device,
-                fault,
-                outputs: affected,
-            } => {
-                let state = fault.state().to_lowercase();
-                let reason = fault
-                    .reason()
-                    .map(|reason| format!(": {reason}"))
-                    .unwrap_or_default();
-                let count = format::count(affected.len(), "output");
-                format!("{}: {state} ({count}){reason}", named(app, device))
-            }
-            Warning::Channels { output, fault } => {
-                format!(
-                    "{}: {}",
-                    one_line(&output.name),
-                    fault.state().to_lowercase()
-                )
-            }
-        };
-        Line::Press(told, Message::InspectOutput(warning.output()))
-    })
-}
-
-fn network(app: &App) -> impl Iterator<Item = Line> + '_ {
-    app.problems
-        .network
-        .iter()
-        .filter_map(|(id, problem)| {
-            app.workspace
-                .cue(*id)
-                .map(|cue| Line::Press(format!("{cue}: {problem}"), Message::Select(cue.id)))
-        })
-        .chain(
-            app.problems
-                .light
-                .iter()
-                .map(|problem| Line::Plain(format!("Light output: {problem}"), text::danger)),
-        )
-        .chain(
-            app.problems
-                .osc
-                .iter()
-                .map(|problem| Line::Plain(problem.to_owned(), text::danger)),
-        )
-}
-
-fn stage(app: &App) -> impl Iterator<Item = Line> + '_ {
-    app.stage
-        .missing(&app.workspace)
-        .then(|| Line::Plain("Stage window closed".to_owned(), text::warning))
-        .into_iter()
-}
-
-fn files(app: &App) -> impl Iterator<Item = Line> + '_ {
-    [&app.problems.file, &app.problems.keep, &app.problems.device]
-        .into_iter()
-        .flatten()
-        .map(|problem| Line::Plain(problem.to_owned(), text::warning))
-}
-
-/// Returns the latest ignored OSC command alone, whatever the flood
-fn ignored(app: &App) -> impl Iterator<Item = Line> + '_ {
-    app.problems
-        .osc_ignored
-        .iter()
-        .map(|line| Line::Plain(line.to_owned(), text::warning))
-}
-
-fn settings(app: &App) -> impl Iterator<Item = Line> + '_ {
-    app.config
-        .warnings()
-        .map(|warning| Line::Plain(warning, text::warning))
-}
-
-fn cues(app: &App) -> impl Iterator<Item = Line> + '_ {
-    let workspace = &app.workspace;
-    let problems = workspace
-        .problems()
-        .map(|(cue, problem)| Line::Press(format!("{cue}: {problem}"), Message::Select(cue.id)));
-    let stranded = workspace.stranded().map(|cue| {
-        Line::Press(
-            format!("{cue}: sends to no output"),
-            Message::Select(cue.id),
-        )
-    });
-    let unlit = workspace
-        .unlit_cues()
-        .map(|(cue, unlit)| Line::Press(format!("{cue}: {unlit}"), Message::Select(cue.id)));
-    problems.chain(stranded).chain(unlit)
 }
 
 /// Returns a warning that `message` answers when it is pressed.  A word that

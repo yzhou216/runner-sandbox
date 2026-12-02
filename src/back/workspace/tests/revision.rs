@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of revisions, which tell whether the show stands as it did without
-//! writing its text
-
 use super::*;
 
 #[test]

@@ -55,9 +55,7 @@ const PADDING: Padding = button::DEFAULT_PADDING;
 
 pub struct Dropdown<'a> {
     names: Vec<String>,
-    /// Index of the selected option
     chosen: Option<usize>,
-    /// Makes the message of the option at an index, if there is one
     pick: Box<dyn Fn(usize) -> Option<Message> + 'a>,
     /// Message that each opening of the menu sends, such as one that asks
     /// for the options afresh

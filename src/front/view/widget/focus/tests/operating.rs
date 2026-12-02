@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the widget that Tab reaches, as iced hands it events and
-//! operations, where the keyboard moves between fields and Space and Escape
-//! stay GO and Panic
-
 use iced::{
     Element, Point,
     advanced::widget::{Id, Operation, operation::focusable},

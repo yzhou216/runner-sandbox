@@ -41,7 +41,7 @@ impl Change {
     /// file only has to outlast a crash of the program.  A panic fails the
     /// change like an error, since the thread must go on to the next.
     pub(super) fn made(&self, waiting: &Waiting) -> Result<(), String> {
-        survive::survived("keeper of unsaved changes", || match self {
+        survive::survived("unsaved changes", || match self {
             Change::Write(file, started) => {
                 let slot = {
                     let mut waiting = locked(waiting);
@@ -54,7 +54,7 @@ impl Change {
                     |Slot {
                          draft, directory, ..
                      }| {
-                        write(file, &draft.show(directory.as_deref()), false)
+                        write(file, &draft.kept(directory.as_deref()), false)
                             .map_err(|error| error.to_string())
                     },
                 )

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that move cues into groups and out of them, and of
-//! copying and cutting a group
-
 use super::{operators::rows, *};
 use crate::back::{Cue, group};
 
@@ -53,7 +50,6 @@ fn a_count_or_a_motion_covers_the_cues_from_the_selection_down() {
     assert_eq!(depths(&counted), [0, 0, 1, 1, 2, 1]);
     let reached = typing(grouped(5), "< k");
     assert_eq!(depths(&reached), [0, 0, 1, 0, 1, 0]);
-    // The selection stays on the first cue moved
     assert_eq!(reached.navigation.selected(), Some(CueId(4)));
 }
 

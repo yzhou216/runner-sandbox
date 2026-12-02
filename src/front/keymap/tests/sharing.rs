@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests that the default keymap is built once, since every update builds a
-//! default state to take the real one out with
-
 use std::sync::Arc;
 
 use super::*;
@@ -18,6 +15,7 @@ fn defaults_share_one_set_of_bindings() {
     ));
 }
 
+// Every update builds a default state to take the real one out with
 #[test]
 fn taking_the_state_parses_no_keymap() {
     let mut app = App::default();

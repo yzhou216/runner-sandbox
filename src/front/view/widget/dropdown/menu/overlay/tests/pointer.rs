@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of what the menu does with the mouse as an iced overlay
-
 use iced::Point;
 
 use super::*;

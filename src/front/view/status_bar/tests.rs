@@ -2,12 +2,10 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hints that fit in the status bar, and of the room that the
-//! search line keeps from them
-
 mod adding;
 mod cancel;
 mod changes;
+mod dead_keys;
 mod fields;
 mod fixtures;
 mod hint_mode;

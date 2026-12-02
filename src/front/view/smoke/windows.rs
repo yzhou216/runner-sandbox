@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Smoke tests of the main window and the stage window, the outputs, the
-//! labels of hint mode, and the search line, at each size
-
 use iced::{Point, Size};
 
 use super::{

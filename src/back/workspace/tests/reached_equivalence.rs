@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The cues that start cues reach on random shows, against the search that
-//! scanned every cue for each cue that it reached
-
 use itertools::Itertools;
 
 use super::*;
@@ -86,6 +83,8 @@ fn chain_of(workspace: &Workspace, target: CueId) -> Fired<'_> {
         .collect()
 }
 
+/// Returns the cues that the search of earlier cinq reached, which scanned every
+/// cue for each cue that it reached
 fn reached<'a>(workspace: &'a Workspace, fired: Fired<'a>) -> Fired<'a> {
     std::iter::successors(Some((fired.clone(), fired)), |(fired, news)| {
         reached_once(workspace, fired, news)

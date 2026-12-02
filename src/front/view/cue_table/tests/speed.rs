@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Timings of what a view of a long list works out, which take long to run
-//! and so are ignored.  Run them with
-//! `cargo test -- --ignored --nocapture speed`.
-
 use std::{
     hint::black_box,
     time::{Duration, Instant},
@@ -48,6 +44,7 @@ fn best(work: impl Fn()) -> Duration {
 }
 
 #[test]
+// Run with `cargo test -- --ignored --nocapture speed`
 #[ignore = "timing"]
 fn speed_of_the_columns_and_problems_of_a_long_list_grows_in_step_with_its_cues() {
     let time = |count: u32| {

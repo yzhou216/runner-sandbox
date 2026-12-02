@@ -59,7 +59,6 @@ pub fn window<'a>(content: impl Into<Element<'a, Message>>) -> Element<'a, Messa
     wrap(content, Window)
 }
 
-/// What the content of a window tells operations about its bounds
 struct Window;
 
 impl Intercept for Window {

@@ -55,7 +55,6 @@ pub(super) fn owned<const N: usize>(
         .collect()
 }
 
-/// Returns the hints after a change, with unsaved changes
 pub(super) fn hints() -> Vec<(Option<Action>, String)> {
     owned([
         (None, "Added cue 1 | u: undo"),
@@ -70,7 +69,6 @@ pub(super) fn opened(menu: bool, help: bool) -> App {
     opened_with(Keymap::default(), menu, help)
 }
 
-/// Returns a keyboard that a text field or a drop-down list has when `any`
 pub(super) fn holding(any: bool) -> Keyboard {
     Keyboard::default().with_held(Held {
         any,
@@ -135,7 +133,6 @@ pub(super) fn before<const N: usize>(
     }
 }
 
-/// Returns the app of a cut or a copy that told `told`, in `workspace`
 pub(super) fn clipping(told: &str, cut: bool, workspace: Workspace) -> App {
     App {
         notices: Notices {
@@ -150,8 +147,6 @@ pub(super) fn clipping(told: &str, cut: bool, workspace: Workspace) -> App {
     }
 }
 
-/// Returns an app under `keymap` in which a list has the keyboard, or a text
-/// field does
 pub(super) fn held(keymap: Keymap, text: bool) -> App {
     opened_with(keymap, false, false).typing_changed(|typing| {
         typing.with_keyboard(Keyboard::default().with_held(Held {

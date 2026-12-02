@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the commands that play, pause, and stop cues over OSC
-
 use super::*;
 use crate::back::Media;
 

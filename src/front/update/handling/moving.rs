@@ -6,7 +6,7 @@
 
 use iced::{Task, mouse};
 
-use super::{App, Message};
+use super::{App, Message, Report};
 
 impl App {
     pub(super) fn moved_by(self, message: Message) -> (Self, Task<Message>) {
@@ -17,15 +17,15 @@ impl App {
             Message::Step(offset) => self.stepped(offset).revealed(),
             Message::Row(row) => self.jumping(|app| app.at_row(row)).revealed(),
             Message::Page(page, count) => self.paged(page, count),
-            Message::Drawn(window) if self.main == Some(window) && self.unmeasured() => {
+            Message::Report(Report::Drawn(window))
+                if self.main == Some(window) && self.unmeasured() =>
+            {
                 let measure = self.measure_rows();
                 (self, measure)
             }
-            Message::Remeasure => {
-                let app = self.without_hints().remeasured();
-                let measure = app.measure_rows();
-                (app, measure)
-            }
+            // Nothing measures until a key needs it, so that a turn of the
+            // wheel costs no more than this message
+            Message::Wheeled => (self.without_hints().scrolled_away(), Task::none()),
             Message::Scroll(rows) => self.scrolled(rows),
             Message::InView(height, count) => self.in_view(height, count),
             Message::Place(height, count) => self.placed(height, count),

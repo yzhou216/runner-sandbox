@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! A device whose driver panics is refused and answers on the next try, and
-//! one whose stream panics as it closes answers still
-
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use super::on_a;

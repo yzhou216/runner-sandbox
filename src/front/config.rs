@@ -137,7 +137,8 @@ fn rewriting() -> MutexGuard<'static, ()> {
 
 /// Writes config.toml through `atomic::write`, which replaces a file that
 /// cannot be written, so that a file the operator made read-only is refused
-/// as a plain write would refuse it
+/// as a plain write would refuse it.  The temporary file needs the directory,
+/// so a file in a directory that cinq cannot write stays as it is.
 fn write(file: &Path, text: &str) -> io::Result<()> {
     if fs::metadata(file).is_ok_and(|metadata| metadata.permissions().readonly()) {
         File::options().write(true).open(file)?;

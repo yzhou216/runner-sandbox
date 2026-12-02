@@ -2,118 +2,29 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of what the intercept of a wrap sees, and of what reaches its
-//! content when the content is hidden
+mod logging;
 
-use std::{
-    any::Any,
-    sync::{Arc, Mutex},
-};
+use std::sync::Arc;
 
 use iced::{
-    Element, Event, Rectangle, Size, Theme,
+    Event, Rectangle, Size, Theme,
     advanced::{
         Shell,
         clipboard::Null,
         layout::{self, Layout},
         renderer,
-        widget::{Id, Operation, Tree},
+        widget::Tree,
     },
     mouse,
-    widget::space,
 };
 
-use super::{Intercept, wrap};
-use crate::front::{
-    Message,
-    view::widget::{hint::Hidden, probe::renderer},
-};
-
-/// Calls that the intercept and the operations it meets have logged
-type Log = Arc<Mutex<Vec<String>>>;
-
-/// Intercept that logs the calls it takes, and that shows its content and
-/// lets events through as it is told
-struct Probe {
-    shown: bool,
-    before: bool,
-    log: Log,
-}
-
-impl Probe {
-    fn note(&self, call: &str) {
-        self.log
-            .lock()
-            .expect("the calls can be locked")
-            .push(call.to_owned());
-    }
-}
-
-impl Intercept for Probe {
-    fn before(
-        &self,
-        _event: &Event,
-        _layout: Layout<'_>,
-        _cursor: mouse::Cursor,
-        _shell: &mut Shell<'_, Message>,
-    ) -> bool {
-        self.note("before");
-        self.before
-    }
-
-    fn after(
-        &self,
-        _content: &mut Element<'_, Message>,
-        _tree: &mut Tree,
-        _event: &Event,
-        _layout: Layout<'_>,
-        _renderer: &iced::Renderer,
-        _shell: &mut Shell<'_, Message>,
-    ) {
-        self.note("after");
-    }
-
-    fn under(&self, _layout: Layout<'_>, _renderer: &mut iced::Renderer, _theme: &Theme) {
-        self.note("under");
-    }
-
-    fn operate(&self, _layout: Layout<'_>, _operation: &mut dyn Operation) {
-        self.note("operate");
-    }
-
-    fn shown(&self) -> bool {
-        self.shown
-    }
-}
-
-/// Operation that logs the markers of hidden content that reach it
-struct Markers(Log);
-
-impl Operation for Markers {
-    fn traverse(&mut self, operate: &mut dyn FnMut(&mut dyn Operation)) {
-        operate(self);
-    }
-
-    fn custom(&mut self, _id: Option<&Id>, _bounds: Rectangle, state: &mut dyn Any) {
-        if let Some(Hidden(hidden)) = state.downcast_ref() {
-            self.0
-                .lock()
-                .expect("the calls can be locked")
-                .push(format!("hidden {hidden}"));
-        }
-    }
-}
+use self::logging::{Markers, Probe, calls};
+use crate::front::view::widget::probe::renderer;
 
 /// Returns the calls that the wrapped space logs as the operation of
 /// `shown` or hidden content goes through it
 fn operated(shown: bool) -> Vec<String> {
-    let log = Log::default();
-    let probe = Probe {
-        shown,
-        before: true,
-        log: Arc::clone(&log),
-    };
-    let mut element = wrap(space(), probe);
+    let (mut element, log) = Probe::around(shown, true);
     let mut tree = Tree::new(element.as_widget());
     let node = layout::Node::new(Size::ZERO);
     element.as_widget_mut().operate(
@@ -122,19 +33,13 @@ fn operated(shown: bool) -> Vec<String> {
         &renderer(),
         &mut Markers(Arc::clone(&log)),
     );
-    log.lock().expect("the calls can be locked").clone()
+    calls(&log)
 }
 
 /// Returns the calls that the wrapped space logs as a cursor leaves it, where
 /// the intercept lets the event through when `before` says so
 fn updated(shown: bool, before: bool) -> Vec<String> {
-    let log = Log::default();
-    let probe = Probe {
-        shown,
-        before,
-        log: Arc::clone(&log),
-    };
-    let mut element = wrap(space(), probe);
+    let (mut element, log) = Probe::around(shown, before);
     let mut tree = Tree::new(element.as_widget());
     let node = layout::Node::new(Size::ZERO);
     let mut messages = Vec::new();
@@ -148,18 +53,11 @@ fn updated(shown: bool, before: bool) -> Vec<String> {
         &mut Shell::new(&mut messages),
         &Rectangle::default(),
     );
-    log.lock().expect("the calls can be locked").clone()
+    calls(&log)
 }
 
-/// Returns the calls that the wrapped space logs as it is drawn
 fn drawn(shown: bool) -> Vec<String> {
-    let log = Log::default();
-    let probe = Probe {
-        shown,
-        before: true,
-        log: Arc::clone(&log),
-    };
-    let element = wrap(space(), probe);
+    let (element, log) = Probe::around(shown, true);
     let tree = Tree::new(element.as_widget());
     let node = layout::Node::new(Size::ZERO);
     element.as_widget().draw(
@@ -173,7 +71,7 @@ fn drawn(shown: bool) -> Vec<String> {
         mouse::Cursor::Unavailable,
         &Rectangle::default(),
     );
-    log.lock().expect("the calls can be locked").clone()
+    calls(&log)
 }
 
 #[test]
@@ -209,4 +107,22 @@ fn shown_content_draws_over_the_intercept_underneath() {
 #[test]
 fn hidden_content_draws_nothing_and_the_intercept_is_not_asked() {
     assert_eq!(drawn(false), Vec::<&str>::new());
+}
+
+#[test]
+fn overlay_of_content_without_one_is_none_shown_or_hidden() {
+    let viewport = Rectangle::default();
+    [true, false].into_iter().for_each(|shown| {
+        let (mut element, _log) = Probe::around(shown, true);
+        let mut tree = Tree::new(element.as_widget());
+        let node = layout::Node::new(Size::ZERO);
+        let overlay = element.as_widget_mut().overlay(
+            &mut tree,
+            Layout::new(&node),
+            &renderer(),
+            &viewport,
+            iced::Vector::ZERO,
+        );
+        assert!(overlay.is_none());
+    });
 }

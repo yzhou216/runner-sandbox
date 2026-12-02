@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a decoder that panics
-
 use super::decoder::{self, Sent, UNDECODABLE};
 
 #[test]

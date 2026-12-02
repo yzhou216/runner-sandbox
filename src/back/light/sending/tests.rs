@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the loop of the light thread, whose packets go to sockets of the
-//! loopback address that the tests hold, as a console's would
-
 mod console;
 mod running;
 

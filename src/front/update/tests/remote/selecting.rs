@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the playhead command and of a cue number that no cue has
-
 use super::*;
 
 #[test]
@@ -95,7 +93,6 @@ fn command_that_moves_the_selection_closes_the_search_line_it_unfocuses() {
     let moved = remote(searching(1), Remote::Go);
     assert_eq!(moved.navigation.selected(), Some(CueId(2)));
     assert!(moved.typing.search().is_none());
-    // Selection that stays leaves the line open
     let kept = remote(searching(5), Remote::Go);
     assert_eq!(kept.navigation.selected(), Some(CueId(5)));
     assert!(kept.typing.search().is_some());

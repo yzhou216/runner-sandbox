@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how long half-typed input lives
-
 use iced::keyboard::{Key, Modifiers};
 
 use super::Typing;

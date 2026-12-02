@@ -2,13 +2,20 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of where the menu opens and what it draws, and the helpers that the
-//! tests of its keys and of its pointer share
-
 mod keys;
 mod pointer;
 
-use iced::{Point, advanced::clipboard, keyboard::Key};
+use iced::{
+    Point, Vector,
+    advanced::{
+        clipboard,
+        widget::{
+            Id,
+            operation::{self, Operation},
+        },
+    },
+    keyboard::Key,
+};
 
 use super::*;
 use crate::front::{

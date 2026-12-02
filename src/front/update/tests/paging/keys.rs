@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys of a page in the cue list and on the help page: what they
-//! start, what a landing does, and the rows of a half page that a count sets
-
 use iced::{
     Size,
     keyboard::{Key, key::Named},
@@ -17,7 +14,7 @@ use super::{
 };
 use crate::{
     back::CueId,
-    front::{App, Message, Spot},
+    front::{App, Message, Report, Spot},
 };
 
 #[test]
@@ -51,7 +48,7 @@ fn landing_selects_the_row_without_a_jump_or_going_past_the_end() {
 
 fn landing_at(app: App, list: usize, from: Option<CueId>, row: usize) -> App {
     let from = from.map_or(Spot::List(list), Spot::Cue);
-    app.next(Message::Landed { from, row }).0
+    app.next(Message::Report(Report::Landed { from, row })).0
 }
 
 #[test]
@@ -89,9 +86,9 @@ fn rows_of_a_half_page_that_a_count_set_reset_as_the_main_window_changes_size() 
         }
     };
     let size = Size::new(800.0, 600.0);
-    let (other, _) = counted().next(Message::Resized(window::Id::unique(), size));
+    let (other, _) = counted().next(Message::Report(Report::Resized(window::Id::unique(), size)));
     assert_eq!(other.navigation.scroll(), Some(5));
-    let (resized, _) = counted().next(Message::Resized(main, size));
+    let (resized, _) = counted().next(Message::Report(Report::Resized(main, size)));
     assert_eq!(resized.navigation.scroll(), None);
 }
 

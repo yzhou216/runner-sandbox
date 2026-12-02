@@ -38,7 +38,6 @@ impl Workspace {
         }
     }
 
-    /// Resumes the run of `target`, with the runs that it would start
     pub(in crate::back::workspace) fn resumed(self, target: CueId) -> Self {
         self.with_pause_of(target, false)
     }
@@ -71,6 +70,7 @@ impl Workspace {
         };
         let notice = RELEASE_NOTICE.max(ahead + MARGIN);
         self.with_active(target, |active| active.released(notice))
+            .respanned_around(target)
     }
 
     /// Carries out a GoTo cue, which moves the standby of the list that
@@ -115,12 +115,9 @@ impl Workspace {
             .filter_map(|member| self.active_of(member))
             .flat_map(|run| iter::once(run.run).chain(self.followers(run.run)))
             .collect();
-        self.with_each_active(|active| {
-            if held.contains(&active.run) {
-                Active { paused, ..active }
-            } else {
-                active
-            }
-        })
+        self.with_active_where(
+            |active| held.contains(&active.run),
+            |active| Active { paused, ..active },
+        )
     }
 }

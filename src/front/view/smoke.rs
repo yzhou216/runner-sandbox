@@ -55,7 +55,6 @@ impl Operation for Texts {
     }
 }
 
-/// Builds, lays out, and draws `rig`, and returns the text that it holds
 fn drawn(mut rig: Rig<'_>) -> Vec<String> {
     rig.draw();
     let _ = rig.interaction(Cursor::Unavailable);
@@ -64,7 +63,6 @@ fn drawn(mut rig: Rig<'_>) -> Vec<String> {
     texts.0
 }
 
-/// Returns the text of the fields of the main window of `app` at `size`
 fn main_window(app: &App, size: Size) -> Vec<String> {
     drawn(Rig::sized(view(app), size))
 }

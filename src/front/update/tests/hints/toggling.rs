@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of turning hint mode on and off by its action, and of the labels that it shows for the places in view
-
 use super::*;
 
 #[test]

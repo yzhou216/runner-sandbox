@@ -142,7 +142,6 @@ pub(super) fn warned() -> App {
     }
 }
 
-/// Returns a show of one cue of every kind named `name`
 pub(super) fn named(name: &str) -> App {
     let cues = Kind::VARIANTS
         .iter()
@@ -156,7 +155,6 @@ pub(super) fn named(name: &str) -> App {
     }
 }
 
-/// Returns the states that every size is tried on
 pub(super) fn states() -> Vec<App> {
     let outputs = every_kind().navigating(|navigation| {
         navigation

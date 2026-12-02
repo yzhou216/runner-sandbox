@@ -2,12 +2,10 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a file chosen for a new cue and a failed link
-
 use super::{after, helping, typed_into};
 use crate::{
     back::{CueId, Edit, Place, Workspace},
-    front::{App, Focus, Message, Setting, app::Held},
+    front::{App, Focus, Message, Report, Setting, app::Held},
 };
 
 #[test]
@@ -42,7 +40,7 @@ fn file_chosen_while_another_show_opened_changes_no_cue_of_it() {
 
 #[test]
 fn link_that_fails_to_open_shows_until_the_help_page_closes() {
-    let failure = || Message::LinkOpened(Err("Cannot open it".to_owned()));
+    let failure = || Message::Report(Report::LinkOpened(Err("Cannot open it".to_owned())));
     let open = helping(App::default());
     let (failed, _) = open.next(failure());
     assert_eq!(failed.problems.link.as_deref(), Some("Cannot open it"));
@@ -60,9 +58,14 @@ fn typed_path(app: App, id: CueId, path: &str) -> App {
     })
 }
 
-/// Returns the state after the keyboard leaves the File field
 fn left(app: App) -> App {
-    after(app, [Message::Held(Held::default()), Message::Clicked])
+    after(
+        app,
+        [
+            Message::Report(Report::Held(Held::default())),
+            Message::Clicked,
+        ],
+    )
 }
 
 fn added() -> (App, CueId) {

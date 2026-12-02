@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that enter the name of the selected cue, at its end,
-//! at its start, or with all of it selected
-
 use super::{locked, on_levels, show, typing, typing_task};
 use crate::{back::CueId, front::Tab};
 

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the audio device that cinq keeps in the text of the file
+mod layouts;
 
 use std::{fs, io};
 

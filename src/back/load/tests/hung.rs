@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a file that never finishes reading, as one on a drive that has
-//! gone does, which holds back only the cue that names it
-
 use std::{
     fs,
     process::{Command as Process, ExitStatus},

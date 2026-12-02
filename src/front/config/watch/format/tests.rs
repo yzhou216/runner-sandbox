@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of formatting the file after it changes
+mod preserved;
 
 use std::{fs, io};
 

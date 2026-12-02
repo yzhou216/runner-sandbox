@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the passes through a clip that loops part of its file, and of
-//! the pictures that follow once a devamp cue lets the clip go on
-
 use std::{path::Path, time::Instant};
 
 use super::{
@@ -99,6 +96,7 @@ fn player_made_ready_for_a_clip_serves_the_run_whose_clip_a_devamp_cue_has_let_g
     let showing = |shown| Showing {
         path: Path::new("/show/movie.mp4").to_owned(),
         shown,
+        seen: None,
     };
     let ready = showing(Shown::Clip(sectioned(None)));
     assert!(ready.matches(&showing(Shown::Clip(sectioned(Some(0.8))))));

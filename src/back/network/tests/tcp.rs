@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of messages going out over TCP connections
-
 use super::*;
 
 #[test]

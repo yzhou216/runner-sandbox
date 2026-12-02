@@ -15,6 +15,7 @@
 
 mod file;
 mod keeper;
+mod names;
 mod opening;
 mod saving;
 #[cfg(test)]
@@ -23,7 +24,7 @@ mod tests;
 use std::{
     borrow::Cow,
     env,
-    path::{Path, PathBuf},
+    path::{self, Path, PathBuf},
 };
 
 use iced::Task;
@@ -34,8 +35,7 @@ use crate::{
     front::{App, Message, files::read},
 };
 pub use keeper::{Keeper, Reader};
-
-const EXTENSION: &str = "cinq.toml";
+use names::{EXTENSION, chooser, named, with_extension};
 
 #[derive(Default)]
 pub struct Show {
@@ -62,6 +62,16 @@ impl Show {
         Self {
             file: Some(file.into()),
             ..Self::default()
+        }
+    }
+
+    /// Returns the show as it stands once its cues are those of `workspace`,
+    /// which leaves it with unsaved changes when they differ from the file
+    #[cfg(test)]
+    pub(in crate::front) fn revised_by(self, workspace: &crate::back::Workspace) -> Self {
+        Self {
+            revision: workspace.revision(),
+            ..self
         }
     }
 
@@ -112,14 +122,18 @@ pub struct Read {
 
 impl Read {
     /// A new show finds the files of its cues from the directory that cinq
-    /// started in.
+    /// started in.  A file given by a relative path is taken by its absolute
+    /// path from that directory, here once for every way of opening a show,
+    /// so that the kept file and the directory of the show do not depend on
+    /// where cinq is later.
     fn new(file: Option<PathBuf>, reader: Option<&Reader>) -> Self {
+        let file = file.map(|file| path::absolute(&file).unwrap_or(file));
         let directory = file
             .as_deref()
             .and_then(Path::parent)
             .map_or_else(|| env::current_dir().unwrap_or_default(), Path::to_owned);
         let text = file.as_deref().map_or(Ok(None), read);
-        let kept = reader.map_or(Ok(None), |reader| reader.read(file.as_deref()));
+        let kept = reader.map_or(Ok(None), |reader| reader.read(file.as_deref(), &directory));
         Self {
             file,
             directory,
@@ -179,31 +193,5 @@ impl App {
             notices: self.notices.with_told(None),
             ..self
         }
-    }
-}
-
-fn chooser(directory: Option<&Path>) -> rfd::AsyncFileDialog {
-    let chooser = rfd::AsyncFileDialog::new().add_filter("Shows", &[EXTENSION]);
-    match directory {
-        Some(directory) => chooser.set_directory(directory),
-        None => chooser,
-    }
-}
-
-/// Returns the name of `file`, or the whole path where it has none, which
-/// the sidebar shows rather than a path that it would cut short
-fn named(file: &Path) -> Cow<'_, str> {
-    file.file_name()
-        .map_or_else(|| file.to_string_lossy(), |name| name.to_string_lossy())
-}
-
-fn with_extension(file: &Path) -> PathBuf {
-    if file
-        .extension()
-        .is_some_and(|extension| extension == "toml")
-    {
-        file.to_owned()
-    } else {
-        file.with_added_extension(EXTENSION)
     }
 }

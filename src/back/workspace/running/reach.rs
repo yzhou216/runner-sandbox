@@ -18,13 +18,9 @@ type Fired<'a> = Vec<(&'a Cue, f32)>;
 fn soonest(fired: &[(&Cue, f32)]) -> HashMap<CueId, f32> {
     fired
         .iter()
-        .fold(HashMap::new(), |mut soonest, &(cue, delay)| {
-            soonest
-                .entry(cue.id)
-                .and_modify(|sooner| *sooner = sooner.min(delay))
-                .or_insert(delay);
-            soonest
-        })
+        .map(|&(cue, delay)| (cue.id, delay))
+        .into_grouping_map()
+        .fold(f32::INFINITY, |sooner, _, delay| sooner.min(delay))
 }
 
 /// Workspace with what a search of start cues looks up worked out once: the
