@@ -110,7 +110,8 @@ fn keys_over_collapsed_groups_never_hide_the_selection_or_break_the_list() {
                 0 => after(app, [Message::Go]),
                 1 => {
                     let ids: Vec<_> = app.current().cues.iter().map(|cue| cue.id).collect();
-                    after(app, [Message::Select(ids[dice.below(ids.len())])])
+                    let pick = dice.below(ids.len().max(1));
+                    after(app, ids.get(pick).map(|&id| Message::Select(id)))
                 }
                 2 => after(
                     app,
