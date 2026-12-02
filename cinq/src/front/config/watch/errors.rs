@@ -93,10 +93,10 @@ fn restored_on_panic(
     // [`held`], but a thread that panics while it holds the lock would
     // wait for itself, and a terminal that stays paused would wait without
     // end.
-    if thread == Some("main") {
-        lock_within(shown, patience)
-            .into_iter()
-            .for_each(|mut shown| restore(&mut shown));
+    if thread == Some("main")
+        && let Some(mut shown) = lock_within(shown, patience)
+    {
+        restore(&mut shown);
     }
 }
 
