@@ -2,12 +2,15 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which actions the help page lists
-
-use super::{bound, counts, first_steps, names_fit};
+use super::{
+    notes::source_words,
+    table::{bound, names_fit},
+    texts::{counts, first_steps},
+};
 use crate::front::{
+    config::Source,
     fixtures::{in_one_run, wide},
-    keymap::{Action, Keymap, declared, desk},
+    keymap::{Action, Keymap, declared, desk, sequence},
 };
 
 #[test]
@@ -86,4 +89,27 @@ fn the_keys_of_a_menu_follow_cancel_and_precede_the_moves_that_act_there_too() {
     assert_eq!(at(Action::Pick), at(Action::Cancel) + 1);
     assert_eq!(at(Action::CloseMenu), at(Action::Pick) + 1);
     assert_eq!(at(Action::Next), at(Action::CloseMenu) + 1);
+}
+
+#[test]
+fn the_keys_source_links_its_file_or_says_the_defaults_are_in_use() {
+    let file = std::path::PathBuf::from("/home/me/cinq/config.toml");
+    let present = Source::File(file.clone());
+    let (before, linked, after) = source_words(&present).expect("a file");
+    assert_eq!(linked, file);
+    assert!(before.starts_with("These keys come from") && after.contains("change as it does"));
+    let missing = Source::Missing(file.clone());
+    let (before, linked, after) = source_words(&missing).expect("a file");
+    assert_eq!(linked, file);
+    assert!(before.contains("default keys") && after.contains("Following the link creates it"));
+    assert!(source_words(&Source::NoDirectory).is_none());
+}
+
+#[test]
+#[ignore = "the first steps name j for undo while next holds j"]
+fn the_first_steps_name_no_key_that_another_action_holds() {
+    let keys = |text: &str| sequence(text).expect("keys");
+    let keymap = Keymap::default().with(Action::Undo, vec![keys("j"), keys("u")]);
+    let steps = first_steps(&keymap);
+    assert!(!steps.contains("j undoes"), "{steps}");
 }

@@ -2,15 +2,14 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hints that fit in the status bar, and of the room that the
-//! search line keeps from them
-
 mod adding;
 mod cancel;
 mod changes;
+mod dead_keys;
 mod fields;
 mod fixtures;
 mod hint_mode;
+mod key_forms;
 mod lists;
 mod menu;
 mod name;
@@ -32,7 +31,7 @@ use super::{
 };
 use crate::{
     back::{Command, Workspace, memo},
-    front::{App, app::Notices, keymap::Action, view::NO_MATCH},
+    front::{App, app::Notices, keymap::Action, texts::NO_MATCH},
 };
 use fixtures::{
     GO, add, added, before, clipping, covered, deleted, has_hint, held, hints, hints_fitted,
