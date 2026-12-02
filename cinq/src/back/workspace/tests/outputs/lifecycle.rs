@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the outputs that a show starts with, adds, edits, and deletes, and
-//! of the sends that new cues get
-
 use super::*;
 
 #[test]

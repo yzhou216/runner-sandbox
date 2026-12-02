@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests that a show with a cue of every kind, and every setting that its
-//! kind uses, reads back from its file as it was
-
 use super::*;
 use crate::back::{Channels, Device, Instrument, InstrumentId, Output, OutputId, Sends};
 
