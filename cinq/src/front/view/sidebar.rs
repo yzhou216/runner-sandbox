@@ -25,7 +25,7 @@ use super::{
     widget::shortened,
 };
 use crate::{
-    back::one_line,
+    back::{IdMap, one_line},
     front::{App, Message},
 };
 
@@ -84,10 +84,13 @@ fn lists(app: &App, columns: f32) -> Element<'_, Message> {
             let entry = radio(
                 label(&one_line(&list.name), list.cues.len(), room as usize),
                 index,
-                (!app.outputs_shown).then_some(app.list),
+                (!app.navigation.outputs_shown()).then_some(app.navigation.list()),
                 Message::SwitchList,
             );
-            current(entry, !app.outputs_shown && index == app.list)
+            current(
+                entry,
+                !app.navigation.outputs_shown() && index == app.navigation.list(),
+            )
         });
     column(entries).spacing(SPACING).into()
 }
@@ -97,29 +100,39 @@ fn outputs(app: &App) -> Element<'_, Message> {
         radio(
             format!("Outputs ({})", app.workspace.outputs().len()),
             (),
-            app.outputs_shown.then_some(()),
+            app.navigation.outputs_shown().then_some(()),
             |()| Message::ShowOutputs,
         ),
-        app.outputs_shown,
+        app.navigation.outputs_shown(),
     )
 }
 
 fn active(app: &App, columns: f32) -> Option<Element<'_, Message>> {
     let workspace = &app.workspace;
     let failing = faults::failing(app);
+    // Found in one pass each, as a scan for every entry would make a long
+    // list of running cues take as many passes as it has entries
+    let cues = workspace.cues_of(workspace.active().iter().map(|active| active.id));
+    let targets = workspace.cues_of(cues.values().filter_map(|cue| cue.target));
+    let running: IdMap<()> = workspace
+        .active()
+        .iter()
+        .map(|active| (active.id, ()))
+        .collect();
     let entries = workspace
         .active()
         .iter()
         .filter_map(|active| {
-            workspace.cue(active.id).map(|cue| {
+            cues.get(&active.id).map(|&cue| {
+                let target = cue.target.and_then(|id| targets.get(&id).copied());
                 let silent = workspace.sends_to_failing(cue, &failing);
                 running::active_cue(
                     active,
                     cue,
-                    workspace.target(cue),
+                    target,
                     columns as usize,
                     silent,
-                    running::idle(workspace, active, cue),
+                    running::idle(active, cue, target, &running),
                 )
             })
         })

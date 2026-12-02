@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the notices that count the cues which send to no output once
-//! outputs are cut, deleted, or brought back
-
 use super::{
     after, noticed, on_clipboard,
     output_editing::{on, typed},
@@ -15,7 +12,6 @@ use crate::{
     front::{App, Message, Setting},
 };
 
-/// Returns the app whose first cue sends to House L and House R alone
 fn sending_to_the_house() -> App {
     let app = on(1);
     let sends: Sends = [(OutputId(1), 0.0), (OutputId(2), -3.0)].into();
@@ -53,7 +49,6 @@ fn a_delete_counts_them_too_and_undo_and_redo_tell_only_what_they_bring_about() 
         noticed(&deleted),
         "1 cue now sends to no output, cues without sends play on Sub, deleted 2 outputs"
     );
-    // Undo brings the sound back, and the cue sends nowhere no more
     let undone = typed(deleted, "u");
     assert_eq!(undone.workspace.stranded().count(), 0);
     assert_eq!(

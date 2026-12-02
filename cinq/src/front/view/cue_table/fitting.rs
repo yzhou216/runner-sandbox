@@ -28,7 +28,7 @@ enum Step {
 }
 
 /// Column with its width in pixels, or none for the name, which takes the rest
-type Fitted = (Column, Option<f32>);
+pub(super) type Fitted = (Column, Option<f32>);
 
 /// Returns `columns` with the State column narrowed by `deficit`, but not
 /// below [`STATE_LEAST`] columns of the font, and unchanged where the deficit
@@ -87,18 +87,21 @@ fn shown(app: &App, layout: &Layout) -> Vec<Fitted> {
     let groups = &layout.groups;
     let failing = faults::failing(app);
     let failed = groups.list().cues.iter().any(|cue| {
-        app.workspace.problem(cue).is_none() && app.workspace.sends_to_failing(cue, &failing)
+        app.workspace.problem_in(groups, cue).is_none()
+            && app.workspace.sends_to_failing(cue, &failing)
     });
     Column::VARIANTS
         .iter()
-        .filter(|column| column.shown(&app.workspace, groups))
-        .map(|&column| (column, column.width(&app.workspace, groups)))
-        .map(|(column, width)| match column {
-            Column::State if failed => (
-                column,
-                width.map(|width| width.max(FAILED_ROOM as f32 * char_width())),
-            ),
-            _ => (column, width),
+        .filter(|column| column.shown(&app.workspace, groups, layout.known()))
+        .map(|&column| {
+            let width = column.width(&app.workspace, groups, layout.known());
+            match column {
+                Column::State if failed => (
+                    column,
+                    width.map(|width| width.max(FAILED_ROOM as f32 * char_width())),
+                ),
+                _ => (column, width),
+            }
         })
         .collect()
 }
@@ -147,7 +150,7 @@ fn remaining(all: &[Fitted], gone: &[Step]) -> Vec<Fitted> {
 /// widest of its texts or [`TARGET_GROWN`] columns of the font
 fn grown(app: &App, layout: &Layout, columns: Vec<Fitted>, spare: f32) -> Vec<Fitted> {
     let most = Column::Target
-        .widest(&app.workspace, &layout.groups)
+        .widest(&app.workspace, &layout.groups, layout.known())
         .min(TARGET_GROWN) as f32
         * char_width();
     columns
