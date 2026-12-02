@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the notices, undo and redo, and the keys that enter the name, for outputs
-
 mod naming;
 mod telling;
 mod undoing;

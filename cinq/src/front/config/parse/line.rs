@@ -12,7 +12,11 @@ use toml::{
     de::{DeString, DeTable, DeValue},
 };
 
-use super::{Problem, below_a_table, bind, spanned};
+use super::{
+    Problem,
+    bind::{below_a_table, bind},
+    spanned,
+};
 use crate::front::keymap::{Keymap, vi};
 
 /// Keys that a keymap starts from, or the problem that leaves it none
@@ -25,11 +29,12 @@ type Start = Result<(Keymap, Vec<Problem>), Problem>;
 pub(super) fn build(name: &str, named_at: Option<Range<usize>>, keymaps: &DeTable) -> Start {
     let (line, root) = line(name, named_at, keymaps);
     line.into_iter().rev().fold(root, |start, (name, entries)| {
-        let (start, problems) =
+        let (start, mut problems) =
             start.unwrap_or_else(|problem| (Keymap::empty(name), vec![problem]));
         let bindings = entries.iter().filter(|(key, _)| key.get_ref() != "from");
         let (keymap, unbound) = bind(start.named(name), bindings, &format!("keymaps.{name}: "));
-        Ok((keymap, [problems, unbound].concat()))
+        problems.extend(unbound);
+        Ok((keymap, problems))
     })
 }
 
