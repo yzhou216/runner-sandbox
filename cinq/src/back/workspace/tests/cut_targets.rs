@@ -37,7 +37,7 @@ fn cues_that_act_on_a_cue_follow_it_when_it_is_cut_and_pasted_elsewhere() {
 fn cut_cue_pasted_again_or_copied_takes_a_new_identity() {
     let shown = workspace(vec![audio(1), stop_cue(2, 1)]);
     let copies = vec![shown.copied(shown.cue(CueId(1)).expect("the cue is there"))];
-    let cut = shown.apply(Command::Cut(cue_ids(&[1])));
+    let cut = shown.clone().apply(Command::Cut(cue_ids(&[1])));
     let twice = cut
         .apply(paste(copies.clone(), Place::End))
         .apply(paste(copies.clone(), Place::End));
