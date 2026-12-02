@@ -26,7 +26,7 @@ use crate::{
     front::{
         App, Message, Setting,
         message::reasons::rejection,
-        view::{FORMS, SPACING, char_width, dropdown_width, reached, theme},
+        view::{FORMS, SPACING, char_width, clicked_in, dropdown_width, reached, theme},
     },
 };
 
@@ -58,7 +58,7 @@ pub(super) fn typing<'a>(
     value: String,
     columns: f32,
 ) -> (text_input::TextInput<'a, Message>, String) {
-    let shown = match &app.typed {
+    let shown = match app.typing.typed() {
         Some((typed, text)) if *typed == setting => text.clone(),
         _ => value,
     };
@@ -75,6 +75,7 @@ pub(super) fn typing<'a>(
 /// the show can be edited, or else `shown` in a box that the keyboard skips
 pub(super) fn styled<'a>(
     app: &App,
+    setting: Setting,
     input: text_input::TextInput<'a, Message>,
     shown: &str,
     placeholder: &str,
@@ -82,7 +83,7 @@ pub(super) fn styled<'a>(
     valid: bool,
 ) -> Element<'a, Message> {
     if app.editable() {
-        reached(input.style(theme::field(valid)))
+        clicked_in(reached(input.style(theme::field(valid))), setting)
     } else {
         locked(shown, placeholder, None, room(columns).into())
     }
@@ -96,8 +97,8 @@ pub(super) fn refused<'a>(reason: &str) -> Text<'a> {
 /// Returns the reason that the text typed into the latest field is not
 /// applied, if the field is of a setting that `of` accepts and it is not
 pub(super) fn refusal(app: &App, of: impl Fn(&Setting) -> bool) -> Option<String> {
-    app.typed
-        .as_ref()
+    app.typing
+        .typed()
         .filter(|(setting, _)| of(setting))
         .and_then(|(setting, typed)| rejection(app, *setting, typed))
 }
@@ -112,7 +113,11 @@ pub(super) fn help<'a>(hint: impl Into<String>, rejection: Option<String>) -> El
 }
 
 pub(super) fn view(app: &App) -> Element<'_, Message> {
-    let Some(output) = app.output.and_then(|id| app.workspace.output(id)) else {
+    let Some(output) = app
+        .navigation
+        .output()
+        .and_then(|id| app.workspace.output(id))
+    else {
         return text("Select an output to inspect it").into();
     };
     // Scrolls, so that no field is cut to a sliver in a low or narrow window
