@@ -58,12 +58,13 @@ jobs:
               git -C "$src" -c user.name=x -c user.email=x@x commit -qm snapshot
             }
             case "$tree" in
-              old | b45a32254 | a7ffe649b) extra=old ;;
+              old | b45a32254 | a7ffe649b | 5d66e3610) extra=old ;;
               *) extra=new ;;
             esac
             cat perf/opensave.rs "perf/extra-$extra.rs" > "$src/src/opensave.rs"
             printf '\n#[cfg(test)]\nmod opensave;\n' >> "$src/src/main.rs"
             bin=$(cd "$src" && nix develop .#default -c cargo test --release --no-run --message-format=json 2> "$RUNNER_TEMP/build-$tree.log" | grep -F '"test":true' | grep -o '"executable":"[^"]*"' | tail -1 | cut -d\" -f4)
+            [ -n "$bin" ] || { tail -40 "$RUNNER_TEMP/build-$tree.log"; exit 1; }
             echo "$tree: $bin"
             cp "$bin" "$RUNNER_TEMP/bins/$tree"
           done
