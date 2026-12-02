@@ -176,7 +176,7 @@ fn remove_column(app: &App) -> Column<'_> {
 }
 
 fn shows_help(app: &App, refusal: Option<&str>) -> bool {
-    app.keyboard.held.address || refusal.is_some()
+    app.typing.keyboard().held.address || refusal.is_some()
 }
 
 /// Returns the field of `setting`, red while the text in it is not applied
@@ -192,5 +192,5 @@ fn field<'a>(
         _ => input,
     };
     let valid = rejection(app, setting, &shown).is_none();
-    styled(app, input, &shown, placeholder, ROOM, valid)
+    styled(app, setting, input, &shown, placeholder, ROOM, valid)
 }
