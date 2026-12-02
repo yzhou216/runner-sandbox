@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the outputs and sends in show files, and of the problems that a
-//! file with a bad output shows
-
 use super::*;
 use crate::back::Device;
 
