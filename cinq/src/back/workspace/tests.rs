@@ -5,6 +5,7 @@
 mod adding;
 mod collapsed_editing;
 mod collapsed_model;
+mod collapsed_saved;
 mod collapsing;
 mod controls;
 mod cues;
