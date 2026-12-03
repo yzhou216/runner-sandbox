@@ -72,8 +72,9 @@ pub(in crate::back::workspace::running) enum Effect {
     /// Moves the standby of the list that holds a cue to that cue
     GoTo(CueId),
     /// Takes as long as the cues that a group holds last, which
-    /// [`Active::spanning`](super::Active::spanning) sets, and ends with them
-    Group { endless: bool },
+    /// [`Active::spanning`](super::Active::spanning) sets, and ends with them.
+    /// The cue after it waits for its end where it `follows`.
+    Group { endless: bool, follows: bool },
     /// Sends the message of a network cue
     Send,
     /// Takes time and does nothing else, as wait and memo cues do

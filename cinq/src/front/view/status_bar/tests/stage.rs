@@ -2,12 +2,10 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hints about the stage window
-
 use strum::VariantArray;
 
 use super::{
-    super::hints::{acts_here, notices},
+    super::hints::{keyboard::acts_here, notices},
     added, has_hint, hinted, opened, opened_with,
 };
 use crate::{
@@ -48,16 +46,13 @@ fn a_closed_stage_window_that_a_cue_shows_on_hints_its_key_but_not_over_the_help
         ..closed(true)
     };
     assert!(!told(open));
-    let help = App {
-        help: true,
-        ..closed(true)
-    };
+    let help = closed(true).typing_changed(|typing| typing.with_help(true));
     assert!(!told(help));
 }
 
 #[test]
 fn a_closed_stage_window_that_a_cue_shows_on_counts_as_a_warning() {
-    let counted = |app: &App| crate::front::view::warnings(app);
+    let counted = |app: &App| crate::front::warnings::warnings(app);
     let nothing = counted(&closed(false));
     assert_eq!(counted(&closed(true)), nothing + 1);
     let open = App {

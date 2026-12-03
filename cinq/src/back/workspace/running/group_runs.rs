@@ -5,7 +5,10 @@
 //! Rules of the run of a group: which cues it holds, which runs start
 //! which, and when it ends
 
-use crate::back::{CueId, Groups, Workspace};
+use crate::back::{Active, CueId, Groups, Workspace};
+
+/// Seconds of change in the span of a group that rounding explains
+const ROUNDING: f64 = 1e-9;
 
 impl Workspace {
     /// Returns a cue together with the cues that it holds, at any depth,
@@ -15,11 +18,81 @@ impl Workspace {
             .map_or_else(|| vec![id], |list| list.with_members(&[id]))
     }
 
+    /// Sets the span of each run of a group by the runs of the cues that
+    /// the group holds, at any depth, as they are now, so that a group
+    /// reads the time left of a cue in it that GO fired again, that a pause
+    /// holds, or that a devamp cue let go on.  The cues that wait for the end
+    /// of a group move with it, so that one fires only once the time left of
+    /// the group is over.
+    pub(in crate::back::workspace) fn respanned(self) -> Self {
+        let spans: Vec<(Active, f64)> = self
+            .active
+            .iter()
+            .filter(|group| group.holds())
+            .map(|group| {
+                let members: Vec<&Active> = self
+                    .with_members(group.id)
+                    .into_iter()
+                    .skip(1)
+                    .filter_map(|member| self.active_of(member))
+                    .filter(|member| !member.holds())
+                    .collect();
+                let spanned = group.spanned_by(members);
+                (spanned, group.length - spanned.length)
+            })
+            .collect();
+        let moved: Vec<(u32, f64)> = spans
+            .iter()
+            .filter(|(group, by)| group.followed() && by.abs() > ROUNDING)
+            .flat_map(|&(group, by)| {
+                self.waiting_for_end_of(&group)
+                    .into_iter()
+                    .map(move |run| (run, by))
+            })
+            .collect();
+        self.with_each_active(|active| {
+            let spanned = spans
+                .iter()
+                .find(|(group, _)| group.run == active.run)
+                .map_or(active, |&(group, _)| group);
+            moved
+                .iter()
+                .filter(|&&(run, _)| run == spanned.run)
+                .fold(spanned, |run, &(_, by)| run.shifted(by))
+        })
+    }
+
+    /// Returns the runs that wait for the run of a group to end, directly
+    /// or through other runs that have yet to start, which are not those of
+    /// the cues that the group holds
+    fn waiting_for_end_of(&self, group: &Active) -> Vec<u32> {
+        let members = self.with_members(group.id);
+        self.followers(group.run)
+            .into_iter()
+            .filter(|&run| {
+                self.active
+                    .iter()
+                    .any(|active| active.run == run && !members.contains(&active.id))
+            })
+            .collect()
+    }
+
     /// Drops the runs of groups whose actions have begun and whose cues
     /// have no run left.  Ending a group stops nothing.  A group that holds
     /// groups ends once theirs have, so the search goes on until it finds no
     /// more.
     pub(super) fn without_ended_groups(self) -> Self {
+        self.without_ended_groups_by(false)
+    }
+
+    /// Drops the runs of groups as [`Workspace::without_ended_groups`] does
+    /// after a stop.  As the stop of any cue does, it also cancels the cues
+    /// that the run of each group would start.
+    pub(super) fn without_stopped_groups(self) -> Self {
+        self.without_ended_groups_by(true)
+    }
+
+    fn without_ended_groups_by(self, stopped: bool) -> Self {
         let ended = self.active_where(|active| {
             active.holds()
                 && active.started
@@ -32,8 +105,17 @@ impl Workspace {
         if ended.is_empty() {
             self
         } else {
-            self.without_active_where(|active| ended.contains(&active.id))
-                .without_ended_groups()
+            ended
+                .iter()
+                .fold(self, |workspace, &id| {
+                    if stopped {
+                        workspace.without_followers_of(id)
+                    } else {
+                        workspace
+                    }
+                })
+                .without_active_where(|active| ended.contains(&active.id))
+                .without_ended_groups_by(stopped)
         }
     }
 }

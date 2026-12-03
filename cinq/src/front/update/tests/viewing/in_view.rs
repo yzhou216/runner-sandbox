@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of selecting the rows in view and of reaching a row in view
-
 use super::{
     super::{paging::shaped, show},
     pressed,
@@ -11,7 +9,7 @@ use super::{
 use crate::{
     back::CueId,
     front::{
-        App, Message,
+        App, Message, Report,
         message::{Height, Spot},
         update::rows::{paging::viewport::Shape, viewing::in_view},
     },
@@ -51,7 +49,7 @@ fn a_list_shorter_than_its_view_has_its_middle_among_its_rows() {
         content: 140.0,
         ..shaped(0.0)
     };
-    let row = |height| in_view(height, None, shape, 7).map(|landing| landing.row);
+    let row = |height| in_view(height, None, shape.clone(), 7).map(|landing| landing.row);
     assert_eq!(
         [Height::Top, Height::Middle, Height::Bottom].map(row),
         [Some(0), Some(3), Some(6)]
@@ -61,15 +59,15 @@ fn a_list_shorter_than_its_view_has_its_middle_among_its_rows() {
 
 fn reaching(app: App, from: Option<CueId>, row: usize) -> App {
     let from = from.map_or(Spot::List(0), Spot::Cue);
-    app.next(Message::Reached { from, row }).0
+    app.next(Message::Report(Report::Reached { from, row })).0
 }
 
 #[test]
 fn reaching_a_row_in_view_is_a_jump_that_back_returns_from() {
     let reached = reaching(show(Some(CueId(2))), Some(CueId(2)), 8);
-    assert_eq!(reached.selected, Some(CueId(9)));
+    assert_eq!(reached.navigation.selected(), Some(CueId(9)));
     let back = reached.handled(Message::Back(1)).0;
-    assert_eq!(back.selected, Some(CueId(2)));
+    assert_eq!(back.navigation.selected(), Some(CueId(2)));
     // Staying where it was leaves no place to go back to
     let stayed = reaching(show(Some(CueId(2))), Some(CueId(2)), 1);
     assert!(!stayed.can_go_back());
@@ -78,7 +76,7 @@ fn reaching_a_row_in_view_is_a_jump_that_back_returns_from() {
 #[test]
 fn reaching_is_dropped_when_a_key_moved_the_selection_meanwhile() {
     let moved = reaching(show(Some(CueId(5))), Some(CueId(2)), 8);
-    assert_eq!(moved.selected, Some(CueId(5)));
+    assert_eq!(moved.navigation.selected(), Some(CueId(5)));
     assert!(!moved.can_go_back());
 }
 
@@ -86,7 +84,7 @@ fn reaching_is_dropped_when_a_key_moved_the_selection_meanwhile() {
 fn keys_of_top_middle_and_bottom_measure_the_cue_list_before_the_selection_moves() {
     let typed = |keys| {
         let (app, started) = pressed(keys);
-        (app.selected, started)
+        (app.navigation.selected(), started)
     };
     ["H", "M", "L"]
         .into_iter()
