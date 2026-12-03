@@ -39,7 +39,8 @@ pub(super) fn named(layout: &Layout, cue: &Cue) -> f32 {
     indent + mark
 }
 
-/// Width of the mark of a group, as a text draws it
+/// Width of the mark of a group, as a text draws it, measured once,
+/// since the font stays the same while the program runs
 static MARK: LazyLock<f32> =
     LazyLock::new(|| paragraph("- ", f32::INFINITY, Weight::Normal, BROKEN).min_width());
 

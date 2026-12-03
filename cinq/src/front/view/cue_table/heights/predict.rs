@@ -36,7 +36,7 @@ type Texted = (Column, f32, Wrapping);
 /// The columns of the table as the prediction replays them
 struct Plan<'a> {
     app: &'a App,
-    layout: &'a Layout,
+    layout: &'a Layout<'a>,
     /// Whether the names of collapsed groups end with their count
     counting: bool,
     /// Room that the table leaves the name, as it divides what the others leave
