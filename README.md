@@ -29,6 +29,7 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 46813581485 | 938c2a9 | The Lean model of the untyped kernel | all four succeeded |
 | 46821691110 | f3c1050 | More test programs, warnings, and the LGPL library | all four succeeded |
 | 46829646683 | ef707c6 | The typed kernel in Lean and its type safety proof | all four succeeded |
+| 46998020106 | e4dfa9b | Unicode symbols, and native code in the model's differential check | all four succeeded |
 
 ## Notes
 
