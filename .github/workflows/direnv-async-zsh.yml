@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Tests the zsh hook of direnv's asynchronous loading in tmux, with the hook
+# of the snapshot (base) and with the changed hook (work)
+name: direnv async zsh
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  zsh:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        hook: [work, base]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          cache-dependency-path: direnv/go.sum
+      - name: Install zsh and tmux
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get update -q
+            sudo apt-get install -y -q zsh tmux
+          else
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install tmux
+            # Use the system zsh, also for go test and the upstream test
+            mkdir -p "$RUNNER_TEMP/zbin"
+            ln -s /bin/zsh "$RUNNER_TEMP/zbin/zsh"
+            echo "$RUNNER_TEMP/zbin" >> "$GITHUB_PATH"
+          fi
+      - name: Show tools
+        run: |
+          mkdir -p out
+          {
+            uname -a
+            command -v zsh tmux bash perl
+            zsh --version
+            tmux -V
+            bash --version | head -n 1
+            go version
+          } | tee out/tools.txt
+      - name: Use the hook of the snapshot
+        if: matrix.hook == 'base'
+        run: cp zsh/base-shell_zsh.go direnv/internal/cmd/shell_zsh.go
+      - name: Build
+        run: |
+          cd direnv
+          go build -o direnv .
+          ./direnv version
+          ./direnv hook zsh > ../out/hook.zsh
+      - name: go test
+        run: |
+          cd direnv
+          go test ./... 2>&1 | tee ../out/go-test.log
+      - name: Upstream zsh test
+        if: success() || failure()
+        run: |
+          cd direnv
+          zsh ./test/direnv-test.zsh 2>&1 | tee ../out/direnv-test-zsh.log
+      - name: Interactive checks
+        if: success() || failure()
+        run: |
+          TMPDIR=$RUNNER_TEMP TRACE=$PWD/out/trace.log \
+            bash zsh/zsh-async.sh direnv/direnv "$(command -v zsh)" out/interactive
+      - name: Archive
+        if: always()
+        run: tar -czf out.tgz out
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: out-${{ matrix.os }}-${{ matrix.hook }}
+          path: out.tgz
