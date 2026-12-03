@@ -17,6 +17,8 @@
 # Results go to out/results.txt as "STAGE KEYS switched|stayed ...", and
 # state between commands to $RUNNER_TEMP.
 set -euo pipefail
+# The system's programs, which the job's PATH lacks
+export PATH=/run/current-system/sw/bin:$PATH
 flake=${FLAKE:?}
 state=${RUNNER_TEMP:?}
 space=$state/space
@@ -51,6 +53,10 @@ ready() {
     sleep 1
   done
   echo "yabai or skhd did not come up"
+  yabai -m query --spaces || true
+  for label in org.nixos.yabai org.nixos.skhd; do
+    launchctl print "$domain/$label" || true
+  done
   return 1
 }
 
@@ -79,6 +85,9 @@ switch)
   ready
   yabai --version | tee -a out/versions.txt
   skhd --version | tee -a out/versions.txt
+  for label in org.nixos.yabai org.nixos.skhd; do
+    launchctl print "$domain/$label" >"out/launchctl-$name-$label.txt" 2>&1 || true
+  done
   defaults read com.apple.symbolichotkeys AppleSymbolicHotKeys >"out/symbolichotkeys-$name.txt" 2>&1 || true
   ;;
 dotfiles)
