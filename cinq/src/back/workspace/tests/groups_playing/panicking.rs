@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of Panic on a group that is running, paused, or waiting
-
 use super::*;
 
 #[test]
