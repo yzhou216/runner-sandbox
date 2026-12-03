@@ -13,7 +13,8 @@ use meta_lisp_kernel::{
     Resolution, TypeId, TypeTarget, VariableId,
 };
 use meta_lisp_resolver::{Clause, Group, Lambda, Pattern, Term};
-use meta_lisp_tree::Symbol;
+use meta_lisp_tree::{Symbol, serialization::sorted_map};
+use serde::{Deserialize, Serialize};
 
 use crate::{
     convert::{Conversion, Names, Unbound},
@@ -26,12 +27,17 @@ use crate::{
 /// What is known at a point of a program: the type of every variable and constructor in
 /// scope, which data types admit equality, the arity of each data type, and the record of
 /// every compiled module.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Environment {
+    #[serde(with = "sorted_map")]
     pub values: HashMap<VariableId, Scheme>,
+    #[serde(with = "sorted_map")]
     pub constructors: HashMap<ConstructorId, Scheme>,
+    #[serde(with = "sorted_map")]
     pub admission: Admission,
+    #[serde(with = "sorted_map")]
     pub arities: HashMap<TypeId, usize>,
+    #[serde(with = "sorted_map")]
     pub modules: HashMap<ModuleId, OrdMap<Symbol, Scheme>>,
 }
 
@@ -175,17 +181,33 @@ impl Checker<'_> {
             Term::PrimitiveRecord(record) => Ok(self.primitive_record(*record, level, state)),
             Term::Module(id) => {
                 let fields = environment.modules.get(id).cloned().unwrap_or_default();
-                let (fields, state) =
+                let (fields, state) = fields.iter().fold(
+                    (Vec::new(), state),
+                    |(fields, state): (Vec<(Symbol, Type, Vec<Type>)>, State), (label, scheme)| {
+                        let (field, instantiation, state) = state.instantiation(scheme, level);
+                        (
+                            fields
+                                .into_iter()
+                                .chain([(label.clone(), field, instantiation)])
+                                .collect(),
+                            state,
+                        )
+                    },
+                );
+                let type_ = Type::record(
                     fields
                         .iter()
-                        .fold((Vec::new(), state), |(fields, state), (label, scheme)| {
-                            let (field, state) = state.instantiate(scheme, level);
-                            (
-                                fields.into_iter().chain([(label.clone(), field)]).collect(),
-                                state,
-                            )
-                        });
-                Ok((Type::record(fields, None), Typed::Module(id.clone()), state))
+                        .map(|(label, field, _)| (label.clone(), field.clone())),
+                    None,
+                );
+                let typed = Typed::Module {
+                    module: id.clone(),
+                    fields: fields
+                        .into_iter()
+                        .map(|(label, _, instantiation)| (label, instantiation))
+                        .collect(),
+                };
+                Ok((type_, typed, state))
             }
             Term::Literal(literal, _) => Ok((
                 literal_type(literal),

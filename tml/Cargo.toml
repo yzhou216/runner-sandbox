@@ -14,8 +14,9 @@ license = "GPL-3.0-or-later"
 repository = "https://github.com/yzhou216/meta-lisp"
 
 [workspace.dependencies]
+blake3 = "1.8"
 clap = { version = "4.6", features = ["derive"] }
-imbl = "7.0"
+imbl = { version = "7.0", features = ["serde"] }
 insta = "1.49"
 malachite = "0.15"
 num-bigint = "0.4"
@@ -23,7 +24,8 @@ num-integer = "0.1"
 num-traits = "0.2"
 proptest = "1.12"
 rayon = "1.12"
-serde = { version = "1.0", features = ["derive"] }
+postcard = { version = "1.1", default-features = false, features = ["use-std"] }
+serde = { version = "1.0", features = ["derive", "rc"] }
 toml = "1.2"
 
 meta-lisp-code-generation = { path = "crates/code-generation" }
@@ -31,6 +33,7 @@ meta-lisp-diagnostics = { path = "crates/diagnostics" }
 meta-lisp-driver = { path = "crates/driver" }
 meta-lisp-evaluator = { path = "crates/evaluator" }
 meta-lisp-expander = { path = "crates/expander" }
+meta-lisp-generator = { path = "crates/generator" }
 meta-lisp-kernel = { path = "crates/kernel" }
 meta-lisp-lowering = { path = "crates/lowering" }
 meta-lisp-notation = { path = "crates/notation" }
