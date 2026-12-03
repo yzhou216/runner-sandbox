@@ -1,0 +1,93 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: geoai object storage pr
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  HTTPS_RASTER: https://raw.githubusercontent.com/OSGeo/gdal/v3.10.0/autotest/gcore/data/byte.tif
+  S3_RASTER: s3://elevation-tiles-prod/geotiff/0/0/0.tif
+jobs:
+  vm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Let the build of Nix use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
+            sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            system-features = nixos-test benchmark big-parallel kvm
+      - name: Test object storage in NixOS virtual machines
+        run: nix build -L --impure --expr "import ./storage.nix { workspace = \"$PWD\"; }"
+  flake-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check the flake of geoai
+        run: nix flake check -L --keep-going "git+file://$PWD?dir=geoai&shallow=1"
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            geoai/target
+          key: geoai-${{ matrix.os }}-${{ github.sha }}
+          restore-keys: geoai-${{ matrix.os }}-
+      - run: mkdir out
+      - name: Run the tests of geoai
+        working-directory: geoai
+        run: cargo test --locked 2>&1 | tee ../out/cargo-test.log
+      - name: Read rasters over HTTPS and from S3 without credentials
+        working-directory: geoai
+        env:
+          AWS_SKIP_SIGNATURE: "true"
+          AWS_REGION: us-east-1
+        run: |
+          cargo run --locked -q -- info "$HTTPS_RASTER" | tee ../out/https.txt
+          grep -q 'count=400 min=74.000000 max=255.000000' ../out/https.txt
+          cargo run --locked -q -- info "$S3_RASTER" | tee ../out/s3.txt
+          grep -q 'size: *512 x 512' ../out/s3.txt
+      - name: Build the Python package and run its tests
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python -m pip install -q "./geoai/python[test]" 2>&1 | tee out/pip.log
+          cd geoai/python
+          python -m pytest -q tests 2>&1 | tee ../../out/pytest.log
+          python -c "import geoai, os; print(geoai.read_grid(os.environ['HTTPS_RASTER']))" |
+            tee ../../out/python-https.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-${{ matrix.os }}
+          path: out

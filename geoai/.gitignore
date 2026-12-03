@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+/target
+
+flake.lock
+/result
+/.direnv
+/.rumdl_cache
+
+# Outputs of the examples in README.md
+/*.tif
+
+# Extension module that maturin develop builds in place, and Python caches
+/python/geoai/*.so
+/python/geoai/*.pyd
+__pycache__/
+.pytest_cache/
