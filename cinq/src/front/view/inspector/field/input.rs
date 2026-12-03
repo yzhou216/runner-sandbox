@@ -20,7 +20,7 @@ impl Field {
     /// Returns the input for this field, or its value in a box that the
     /// keyboard skips where the show cannot be edited or the cue ignores it
     pub(in super::super) fn input<'a>(self, app: &'a App, cue: &'a Cue) -> Element<'a, Message> {
-        let inside = app.current().group_of(id).is_some();
+        let inside = app.current().group_of(cue.id).is_some();
         let ignored = self.ignored(cue, inside);
         let field =
             |value: &str, edit: fn(String) -> Edit| self.entry(app, cue, ignored, value, edit);
