@@ -13,23 +13,59 @@ var Zsh Shell = zsh{}
 // Functions/Chpwd/chpwd_recent_dirs but does not skip a non-toplevel
 // ZSH_EVAL_CONTEXT. See https://github.com/direnv/direnv/issues/1633 as to why.
 //
+// A Ctrl-C while direnv export runs reaches direnv, which then stops waiting
+// for a slow load and prints the exports that record it.  Left alone, zsh
+// would abandon the hook at that point and drop those exports, so
+// _direnv_export notes the interrupt in a trap instead, applies the exports,
+// and _direnv_hook passes the interrupt on to the shell once the user's own
+// SIGINT handling is back in place.
+//
 // While an .envrc loads in the background, _direnv_loading_prompt puts
 // DIRENV_LOADING_PROMPT in front of PS1, and _direnv_async_watch has zle
 // watch a `direnv async-wait` process.  When that process exits, the load has
 // finished, and _direnv_async_ready applies it and redraws the prompt without
-// waiting for the next command.
+// waiting for the next command.  As zle owns the terminal at that point, the
+// messages of direnv are collected first.  If there are any, zle -I makes
+// room for them above the prompt, which zle then draws anew; a zle
+// reset-prompt after them would draw the prompt one line too high, over the
+// last message.  Without messages, zle reset-prompt redraws the prompt in
+// place.
 const zshHook = `
 _direnv_hook() {
-  setopt localoptions localtraps
   if [[ ! -o interactive || $ZSH_SUBSHELL -ne 0 ]]; then
     return
   fi
-  local vars="$({{.BashSelfPath}} export zsh --async)"
+  local _direnv_sigint=0
+  _direnv_export "$@"
+  if (( _direnv_sigint )); then
+    kill -INT $$
+  fi
+}
+_direnv_export() {
+  setopt localoptions localtraps
+  local vars log out
+  trap -- '_direnv_sigint=1' SIGINT
+  if [[ ${1-} == zle ]]; then
+    # The messages follow the exports behind a NUL byte
+    out="$({ log="$({{.BashSelfPath}} export zsh --async 2>&1 >&3 3>&-)"; print -rn -- $'\0'"$log"; } 3>&1)"
+    vars=${out%%$'\0'*}
+    log=${out:${#vars}+1}
+  else
+    vars="$({{.BashSelfPath}} export zsh --async)"
+  fi
   trap -- '' SIGINT
   eval "$vars"
   trap - SIGINT
   _direnv_loading_prompt
   _direnv_async_watch
+  if [[ ${1-} == zle ]]; then
+    if [[ -n $log ]]; then
+      zle -I
+      print -ru2 -- "$log"
+    else
+      zle reset-prompt
+    fi
+  fi
 }
 _direnv_loading_prompt() {
   local prefix=${DIRENV_LOADING_PROMPT-'(direnv: loading) '}
@@ -62,9 +98,7 @@ _direnv_async_ready() {
   zle -F $_direnv_async_fd 2>/dev/null
   exec {_direnv_async_fd}<&-
   typeset -g _direnv_async_fd=
-  zle -I
-  _direnv_hook
-  zle reset-prompt
+  _direnv_hook zle
 }
 typeset -ag precmd_functions
 if (( ! ${precmd_functions[(I)_direnv_hook]} )); then
