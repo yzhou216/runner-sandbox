@@ -11,6 +11,7 @@
 # - go test -race with zsh and fish installed
 # - the bash, zsh, and fish suites with every export forced to --async and a
 #   long async_timeout, which must pass as they do without it
+# - probes of the snapshot's background loads that the suites do not reach
 #
 # To test a newer snapshot, replace direnv/ (suite/update-snapshot.sh) and
 # push.  The base job finds the upstream commit by comparing trees; set
@@ -195,3 +196,26 @@ jobs:
         with:
           name: forced-${{ matrix.src }}-${{ matrix.os }}
           path: forced.tar
+
+  probes:
+    name: async probes ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          cache-dependency-path: direnv/go.sum
+      - run: bash -x suite/probes.sh direnv out 2> probes.trace
+      - if: always()
+        run: mkdir -p out && mv probes.trace out/ && tar -cf probes.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: probes-${{ matrix.os }}
+          path: probes.tar
