@@ -131,7 +131,20 @@ direnv async-wait
 step 5-parent
 check "the parent then gets FOO=bar" test "${FOO:-}" = bar
 check "the parent does not load again" not grep -q 'in the background' "$out/5-parent.err"
-reset 5-end
+
+echo "## a shell started while loading that works in another directory" | tee -a "$log"
+reset 6
+step 6-start
+check "the parent loads in the background" test -n "${DIRENV_LOADING:-}"
+(cd "$HOME" && bash -c 'eval "$(direnv export bash --async)"; printf %s "${DIRENV_LOADING:-}"') \
+  > "$out/6-child.out" 2> "$out/6-child.err"
+check "the child shell drops the inherited DIRENV_LOADING" test ! -s "$out/6-child.out"
+check "the worker of the parent keeps running" worker_running
+direnv async-wait
+step 6-parent
+check "the parent then gets FOO=bar" test "${FOO:-}" = bar
+check "the parent does not load again" not grep -q 'in the background' "$out/6-parent.err"
+reset 6-end
 
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   { echo '```'; cat "$log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
