@@ -71,22 +71,20 @@ fn movie(file: &mut File) -> io::Result<Option<Vec<u8>>> {
             return Ok(None);
         };
         if header.get(4..8) == Some(b"moov".as_slice()) {
-            return (total <= MOVIE)
-                .then(|| content(file, at + start, total - start))
-                .transpose();
+            return if total > MOVIE {
+                Ok(None)
+            } else {
+                file.seek(SeekFrom::Start(at + start))?;
+                let mut content = Vec::new();
+                file.by_ref()
+                    .take(total - start)
+                    .read_to_end(&mut content)?;
+                Ok(Some(content))
+            };
         }
         at = at.saturating_add(total);
     }
     Ok(None)
-}
-
-/// Returns the `length` bytes of `file` that start at `at`, or those that
-/// remain
-fn content(file: &mut File, at: u64, length: u64) -> io::Result<Vec<u8>> {
-    file.seek(SeekFrom::Start(at))?;
-    let mut content = Vec::new();
-    file.by_ref().take(length).read_to_end(&mut content)?;
-    Ok(content)
 }
 
 /// Returns the bytes of the header and of the whole of a box whose header is

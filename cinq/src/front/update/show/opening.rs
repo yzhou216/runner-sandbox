@@ -94,6 +94,7 @@ impl App {
                 revision,
                 version: self.show.version + 1,
                 written: 0,
+                saves: self.show.saves,
             },
             problems: self.problems.without_files(),
             // Labels stand for the places of the show that goes

@@ -11,8 +11,6 @@
 //! goes fades out over as many, so that neither clicks.
 
 mod slot;
-#[cfg(test)]
-mod testing;
 
 use kira::backend::cpal::cpal::FromSample;
 use rtrb::{Consumer, Producer};
@@ -32,12 +30,8 @@ pub(in crate::back::audio) struct Mix {
     /// Frames over which gains change, as long as the default fade of kira
     ramp: usize,
     /// Sounds in the boxes that the main thread made, which stay boxed so
-    /// that this thread frees none, as it would unboxing one, and the ring
-    /// of what goes back carries a pointer in place of a whole sound
-    #[allow(
-        clippy::vec_box,
-        reason = "the box is what the main thread allocated and frees"
-    )]
+    /// that this thread neither frees nor moves them
+    #[allow(clippy::vec_box)]
     slots: Vec<Box<Slot>>,
     /// Stereo frames of one chunk of a sound
     scratch: Box<[f32]>,
@@ -147,5 +141,13 @@ impl Mix {
         {
             let _ = self.gone.push(Gone::Slot(self.slots.swap_remove(index)));
         }
+    }
+}
+
+#[cfg(test)]
+impl Mix {
+    /// Returns how many sounds the mix holds, those that fade out included
+    pub(in crate::back::audio) fn sounds(&self) -> usize {
+        self.slots.len()
     }
 }

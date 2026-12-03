@@ -18,9 +18,9 @@ impl App {
             Message::Report(Report::Recheck) => self.recheck(),
             Message::Open => self.with_task(Self::choose_show),
             Message::Opened(read) => self.opened(*read).revealed(),
-            Message::Save => self.with_task(Self::save),
+            Message::Save => self.save(),
             Message::SaveAs => self.with_task(Self::choose_file),
-            Message::SaveTo(file) => self.with_task(|app| app.save_to(file)),
+            Message::SaveTo(file) => self.save_to(file),
             // A held Enter repeats before the chooser takes the keyboard
             Message::ChooseFile(_) if self.choosing => (self, Task::none()),
             Message::ChooseFile(id) => {

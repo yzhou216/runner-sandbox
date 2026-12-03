@@ -20,8 +20,6 @@
 mod ahead;
 mod hurry;
 mod serve;
-#[cfg(test)]
-mod testing;
 mod wanted;
 
 use std::{

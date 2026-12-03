@@ -90,7 +90,15 @@ fn a_delete_a_paste_or_an_undo_that_changes_the_cue_takes_the_keyboard_from_its_
 }
 
 #[test]
-#[ignore = "a GO that moves the selection leaves the keyboard on the field of the old cue"]
 fn a_go_that_moves_the_selection_takes_the_keyboard_from_its_field() {
     assert_eq!(acted(held_at(1), Message::Go), (true, false));
+}
+
+#[test]
+fn the_selection_that_follows_the_search_line_leaves_it_the_keyboard() {
+    let searching = after(held(), [Message::Search { backward: false }]);
+    assert_eq!(
+        acted(searching, Message::Searching("7".to_owned())),
+        (true, true)
+    );
 }

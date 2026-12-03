@@ -129,18 +129,14 @@ impl Preloader {
     /// and starts the thread where there is none
     fn hurried(&mut self, slot: Slot, wanted: &Wanted) -> Taken {
         self.hurry.asked.insert(slot.clone());
-        let opening = self
+        let opened = self
             .hurry
             .sounds
             .get(&slot)
-            .filter(|(held, _)| held == wanted);
-        match opening {
-            None => {
-                self.hurry(slot, wanted);
-                Taken::Waiting
-            }
-            Some((_, None)) => Taken::Waiting,
-            Some((_, Some(_))) => self
+            .filter(|(held, _)| held == wanted)
+            .map(|(_, made)| made.is_some());
+        match opened {
+            Some(true) => self
                 .hurry
                 .sounds
                 .remove(&slot)
@@ -148,6 +144,11 @@ impl Preloader {
                 .map_or(Taken::Waiting, |made| {
                     made.map_or_else(Taken::Failed, Taken::Opened)
                 }),
+            Some(false) => Taken::Waiting,
+            None => {
+                self.hurry(slot, wanted);
+                Taken::Waiting
+            }
         }
     }
 

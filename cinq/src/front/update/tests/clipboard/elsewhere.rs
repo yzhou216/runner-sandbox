@@ -100,7 +100,6 @@ fn a_paste_drops_the_levels_of_instruments_that_the_other_patch_lacks() {
 }
 
 #[test]
-#[ignore = "paste matches output names exactly, though names with spaces around them count as the same"]
 fn a_paste_finds_the_output_whose_name_differs_only_by_spaces_around_it() {
     // The output refuses a name that another has but for the spaces around
     // it, so that the two shows hold the same name for one output
