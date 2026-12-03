@@ -9,7 +9,7 @@ use super::{
     added, has_hint, hinted, opened, opened_with,
 };
 use crate::{
-    back::{Command, Cue, CueId, Kind},
+    back::{Cue, CueId, Kind},
     front::{
         App,
         keymap::{Action, Keymap, desk},
