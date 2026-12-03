@@ -205,14 +205,16 @@ desktops)
     [[ $attempt == 1 ]] && shot mission-control
     osascript ui/add-desktop.applescript || true
     sleep 2
-    # Else the + at the right end of the Spaces bar: 35 points from the
-    # right edge and 72 from the top on macOS 26, and 27 and 101 on macOS 27
-    # (session dotfiles/2026-12-03-yabai-space-focus)
+    # Else the + at the end of the Spaces bar away from the Dock: 35 points
+    # from the edge and 72 from the top on macOS 26, and 27 and 101 on macOS
+    # 27 (session dotfiles/2026-12-03-yabai-space-focus), and at the left end
+    # with the Dock on the right, as defaults.nix puts it (26 and 101 on
+    # macOS 27, run 47088160375)
     read -r width _ < <("$desk" screen)
-    for spot in "35 72" "27 101"; do
-      read -r right top <<<"$spot"
+    for spot in "26 101" "35 72" "$((width - 35)) 72" "$((width - 27)) 101"; do
+      read -r x y <<<"$spot"
       (($(count) > have)) && break
-      "$desk" click $((width - right)) "$top"
+      "$desk" click "$x" "$y"
       sleep 2
     done
     osascript -e 'tell application "System Events" to key code 53' || true
