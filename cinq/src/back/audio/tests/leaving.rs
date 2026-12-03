@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of where the sound of a run that a devamp cue lets go on starts,
-//! what is made ready for it, and how far kira's decoder runs ahead of the
-//! sound, which is why the voice of a run waits to take away its loop
-
 use std::{iter, thread, time::Duration};
 
 use kira::{
@@ -22,16 +18,18 @@ use super::{
     devamping::{RATE, vamp},
     mock_manager, saved, silence_at, upcoming,
     voice::target,
-    waiting as waiting_for,
 };
-use crate::back::{
-    Command, CueId, READY_AHEAD, Workspace,
-    audio::sound::{
-        mixer::Mixer,
-        preload::{Ask, Preloader},
-        voice::Voice,
+use crate::{
+    back::{
+        Command, CueId, READY_AHEAD, Workspace,
+        audio::sound::{
+            mixer::Mixer,
+            preload::{Ask, Preloader},
+            voice::Voice,
+        },
+        workspace::tests::GO,
     },
-    workspace::tests::GO,
+    waiting,
 };
 
 /// Starts the sound of the cue that [`vamp`] fires, which loops from 1 to 2
@@ -40,7 +38,7 @@ use crate::back::{
 /// with the seconds of sound that it still has after `rendered` seconds.
 /// Kira's decoder thread may run behind the mixer on a busy machine, and a
 /// sound without decoded frames waits instead of moving on, so a sound that
-/// `ends` is rendered on until it has stopped, for five seconds at most.
+/// `ends` is rendered on until it has stopped, for as long as the tests wait.
 fn opened_at(played: f64, rendered: f64, ends: bool) -> (bool, bool) {
     let (directory, workspace) = vamp(8000, 4.0, (1.0, 2.0), 0.0);
     let workspace = workspace
@@ -60,7 +58,7 @@ fn opened_at(played: f64, rendered: f64, ends: bool) -> (bool, bool) {
     });
     let heard = || voice.heard(active, |_| true).is_some();
     if ends {
-        waiting_for(|| {
+        waiting::until("the sound stopping", || {
             render();
             (!heard()).then_some(())
         });
@@ -84,7 +82,7 @@ fn a_voice_opened_before_the_last_pass_keeps_its_loop() {
 fn a_run_devamped_in_its_pre_wait_still_takes_the_sound_made_ready() {
     let (_directory, waiting) = vamp(8000, 2.5, (0.5, 1.5), 1.0);
     let asks = |workspace: &Workspace| -> Vec<Ask> {
-        upcoming(workspace, READY_AHEAD)
+        upcoming(workspace, READY_AHEAD, |_| vec![None])
             .into_iter()
             .filter(|ask| ask.cue == CueId(1))
             .collect()
@@ -109,11 +107,10 @@ fn a_run_devamped_in_its_pre_wait_still_takes_the_sound_made_ready() {
         "the sound is still wanted once the run is let go on"
     );
     assert!(
-        matches!(preloader.take(CueId(1), &released), Some(Ok(_))),
+        matches!(preloader.take(CueId(1), &None, &released), Some(Ok(_))),
         "the run takes it"
     );
 }
-/// Plays `manager` one buffer on and returns where the sound is
 fn advanced(
     manager: &mut AudioManager<MockBackend>,
     sound: &StreamingSoundHandle<FromFileError>,
