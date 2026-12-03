@@ -2,15 +2,12 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of group cues: which cues a group holds, what GO on one fires, and
-//! moving cues into groups and out of them
-
 use super::*;
 
 /// Returns each cue that GO on `start` fires with its delay
 fn chain(workspace: &Workspace, start: u32) -> Vec<(u32, f32)> {
     workspace.lists()[0]
-        .chain(CueId(start))
+        .chain(CueId(start), &|id| workspace.cue(id))
         .map(|(cue, delay)| (cue.id.0, delay))
         .collect()
 }

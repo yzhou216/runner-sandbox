@@ -46,9 +46,12 @@ use writer::Writer;
 /// Longest wait for the thread of standard error to write what is queued,
 /// since a standard error that never unblocks would otherwise keep the
 /// program from ending
-const PATIENCE: Duration = Duration::from_secs(2);
+pub const PATIENCE: Duration = Duration::from_secs(2);
 
 /// Writer of standard error, or nothing where its thread could not start
+///
+/// A static, since the process has one standard error and the order of what
+/// reaches it is the order of the calls, from any thread.
 static WRITER: OnceLock<Option<Writer>> = OnceLock::new();
 
 /// Terminal on standard error, the real one while output is held
@@ -58,6 +61,10 @@ type Terminal = File;
 #[cfg(not(unix))]
 type Terminal = io::Stderr;
 
+/// Whether standard error is held, and the redirect that holds it
+///
+/// A static for the same reason as [`WRITER`]: the descriptors that the
+/// redirect moves belong to the process.
 static HELD: Mutex<Held> = Mutex::new(Held {
     holding: false,
     #[cfg(unix)]

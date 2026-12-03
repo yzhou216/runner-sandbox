@@ -2,13 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hints that the outputs view shows
-
-use super::{
-    super::{hints::notices::notice, order::yielding},
-    cancel::COLUMNS,
-    hints_fitted, opened, opened_with,
-};
+use super::{super::order::yielding, cancel::COLUMNS, hints_fitted, notice, opened, opened_with};
 use crate::{
     back::{Command, OutputId, Workspace},
     front::{
@@ -19,10 +13,7 @@ use crate::{
 };
 
 fn in_outputs(keymap: Keymap) -> App {
-    App {
-        outputs_shown: true,
-        ..opened_with(keymap, false, false)
-    }
+    opened_with(keymap, false, false).navigating(|navigation| navigation.with_outputs_shown(true))
 }
 
 /// Returns the state with a file for the show, which names no key to open one
