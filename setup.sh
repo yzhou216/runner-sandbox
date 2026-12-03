@@ -16,7 +16,7 @@ apt)
   ;;
 dnf)
   dnf install -yq bash curl git make stow vim-enhanced neovim tmux \
-    emacs-nox ShellCheck findutils tar
+    emacs-nox ShellCheck findutils tar hunspell-en-US
   ;;
 pacman)
   pacman -Syu --noconfirm --needed bash curl git make stow vim neovim tmux \
