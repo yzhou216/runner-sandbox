@@ -11,12 +11,28 @@
 //! interface nothing between changes, which a timer that fired every
 //! interval would not, since each message rebuilds the view.
 
-use std::{path::PathBuf, thread, time::Duration};
+use std::{
+    path::PathBuf,
+    sync::mpsc::{self as blocking, RecvTimeoutError},
+    thread,
+    time::Duration,
+};
 
-use iced::futures::{Stream, channel::mpsc};
+use futures::{Stream, StreamExt, channel::mpsc};
 use itertools::Itertools;
 
-use crate::back::{Cue, Stamp, Workspace};
+use crate::{
+    back::{Cue, Stamp, Workspace, bounded::Claims},
+    survive,
+};
+
+/// Longest wait for the look at one file, past which the file is skipped for
+/// this look, since a stat on a mount that has gone can wait without end
+const LOOK_WAIT: Duration = Duration::from_millis(250);
+
+/// Paths that a helper thread is looking at, so that a file that does not
+/// answer costs one blocked thread, however often the watch starts anew
+static LOOKING: Claims<PathBuf> = Claims::new();
 
 /// File that a cue has read, as the cue saw it
 ///
@@ -61,14 +77,53 @@ impl Watch {
 /// that the cue read again ends the difference, since its next watch holds
 /// the new stamp.
 pub fn watch(files: Vec<Watch>, every: Duration) -> impl Stream<Item = ()> {
+    following(files, every, |file| {
+        looked(&LOOKING, file, LOOK_WAIT, Watch::changed)
+    })
+}
+
+/// Runs [`watch`] with `changed` looking at each file.  A look that panics
+/// counts as no change and the thread looks again at the next interval,
+/// since a thread that had gone would never wake the interface again.
+pub(super) fn following(
+    files: Vec<Watch>,
+    every: Duration,
+    changed: impl Fn(&Watch) -> bool + Send + 'static,
+) -> impl Stream<Item = ()> {
     let (sender, receiver) = mpsc::unbounded();
+    let (alive, dropped) = blocking::channel::<()>();
     thread::spawn(move || {
         while !sender.is_closed() {
-            if files.iter().any(Watch::changed) && sender.unbounded_send(()).is_err() {
+            let differs = survive::survived("media file watch", || files.iter().any(&changed));
+            if differs.unwrap_or(false) && sender.unbounded_send(()).is_err() {
                 return;
             }
-            thread::sleep(every);
+            // Nothing is ever sent, so that the wait lasts the interval or
+            // ends with the stream, which drops `alive`
+            if dropped.recv_timeout(every) != Err(RecvTimeoutError::Timeout) {
+                return;
+            }
         }
     });
-    receiver
+    receiver.map(move |wake| {
+        let _alive = &alive;
+        wake
+    })
+}
+
+/// Returns what `look` makes of `file` on a thread of its own, or no change
+/// when it has not answered after `wait`, so that the other files are still
+/// looked at and this one again at the next interval.  A file whose earlier
+/// look has not answered is skipped with no wait.
+pub(super) fn looked(
+    busy: &'static Claims<PathBuf>,
+    file: &Watch,
+    wait: Duration,
+    look: impl FnOnce(&Watch) -> bool + Send + 'static,
+) -> bool {
+    let seen = file.clone();
+    busy.answered(file.path.clone(), wait, "file look", move || {
+        survive::survived("media file watch", || look(&seen)).unwrap_or(false)
+    })
+    .unwrap_or(false)
 }
