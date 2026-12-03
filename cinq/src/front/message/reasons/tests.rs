@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the reasons that a setting of an output or of the light patch
-//! does not apply
-
 use super::{channels, channels_help, level, name, rejection};
 use crate::{
     back::{CueId, InstrumentId, OutputId},
