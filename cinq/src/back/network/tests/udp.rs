@@ -2,28 +2,28 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of UDP messages, to host names and to broadcast addresses
-
 use super::*;
 
 #[test]
 fn udp_messages_go_out_as_one_datagram_each_also_to_a_host_name() {
-    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
-    socket.set_read_timeout(Some(PATIENCE)).unwrap();
-    let port = socket.local_addr().unwrap().port();
-    let network = Network::open();
-    [
-        (udp_to(&socket), 3),
-        // Name that resolves to the IPv4 address
-        (Destination::Udp(format!("localhost:{port}")), 4),
-    ]
-    .into_iter()
-    .for_each(|(destination, byte)| {
-        network.send(message(destination, byte));
-        let mut datagram = [0; 16];
-        let length = socket.recv(&mut datagram).unwrap();
-        assert_eq!(datagram[..length], [byte; 4]);
-    });
+    let socket = receiving();
+    let to = socket.local_addr().unwrap();
+    network().send(message(udp_to(&socket), 3));
+    assert_eq!(datagram(&socket), [3; 4]);
+    // Name that the resolver of the test gives the IPv4 address, since the
+    // system resolver is slow or absent on some machines
+    let named = message(Destination::Udp(format!("localhost:{}", to.port())), 4).remove(0);
+    deliver(None, named, Instant::now(), PATIENT, |_| Ok(to)).unwrap();
+    assert_eq!(datagram(&socket), [4; 4]);
+}
+
+#[test]
+fn localhost_gives_an_ipv4_address_where_it_resolves() {
+    // Where the system has no `localhost`, there is nothing to check
+    if let Ok(address) = ipv4_address("localhost:9") {
+        assert!(address.is_ipv4());
+        assert_eq!(address.port(), 9);
+    }
 }
 
 #[test]
@@ -57,8 +57,7 @@ fn udp_messages_may_go_to_a_broadcast_address() {
 
 #[test]
 fn a_burst_to_a_host_name_resolves_it_once() {
-    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
-    socket.set_read_timeout(Some(PATIENCE)).unwrap();
+    let socket = receiving();
     let to = socket.local_addr().unwrap();
     let lookups = Cell::new(0);
     let resolve = |_: &str| {
@@ -68,10 +67,8 @@ fn a_burst_to_a_host_name_resolves_it_once() {
     let destination = Destination::Udp("console.local:9000".to_owned());
     (0..3).fold(None, |kept, byte| {
         let outgoing = message(destination.clone(), byte).remove(0);
-        let kept = deliver(kept, outgoing, Instant::now(), resolve).unwrap();
-        let mut datagram = [0; 16];
-        let length = socket.recv(&mut datagram).unwrap();
-        assert_eq!(datagram[..length], [byte; 4]);
+        let kept = deliver(kept, outgoing, Instant::now(), PATIENT, resolve).unwrap();
+        assert_eq!(datagram(&socket), [byte; 4]);
         kept
     });
     assert_eq!(lookups.get(), 1);
@@ -80,12 +77,48 @@ fn a_burst_to_a_host_name_resolves_it_once() {
 #[test]
 fn a_message_on_its_way_goes_out_before_the_network_is_dropped() {
     let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
-    let network = Network::open();
+    let network = network();
     network.send(message(udp_to(&socket), 9));
     drop(network);
     // Nothing waits for the datagram now, so it has come or it never will
     socket.set_nonblocking(true).unwrap();
-    let mut datagram = [0; 16];
-    let length = socket.recv(&mut datagram).unwrap();
-    assert_eq!(datagram[..length], [9; 4]);
+    assert_eq!(datagram(&socket), [9; 4]);
+}
+
+static LOOKUPS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+fn counted(address: &str) -> std::io::Result<std::net::SocketAddr> {
+    LOOKUPS.fetch_add(1, Ordering::Relaxed);
+    ipv4_address(address)
+}
+
+#[test]
+fn a_host_is_looked_up_again_for_the_first_message_after_a_quiet_spell() {
+    let socket = receiving();
+    let shared = std::sync::Arc::new(crate::back::network::Shared::default());
+    let patience = Patience {
+        quiet: Duration::from_millis(50),
+        ..PATIENT
+    };
+    let (queue, messages) = std::sync::mpsc::channel();
+    let worker = {
+        let shared = std::sync::Arc::clone(&shared);
+        thread::spawn(move || {
+            crate::back::network::worker::work("test", &messages, &shared, patience, counted);
+        })
+    };
+    let send = |byte| {
+        shared.pending.add(1);
+        queue
+            .send((Instant::now(), message(udp_to(&socket), byte).remove(0)))
+            .unwrap();
+        datagram(&socket)
+    };
+    assert_eq!(send(1), [1; 4]);
+    // Longer than the quiet spell, which a loaded machine only stretches
+    thread::sleep(Duration::from_millis(150));
+    assert_eq!(send(2), [2; 4]);
+    drop(queue);
+    worker.join().unwrap();
+    assert_eq!(LOOKUPS.load(Ordering::Relaxed), 2);
 }
