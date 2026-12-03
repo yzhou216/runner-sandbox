@@ -24,11 +24,13 @@ var Zsh Shell = zsh{}
 // DIRENV_LOADING_PROMPT in front of PS1, and _direnv_async_watch has zle
 // watch a `direnv async-wait` process.  When that process exits, the load has
 // finished, and _direnv_async_ready applies it and redraws the prompt without
-// waiting for the next command.  As zle owns the terminal at that point, the
-// messages of direnv are collected first.  If there are any, zle -I makes
-// room for them above the prompt, which zle then draws anew; a zle
-// reset-prompt after them would draw the prompt one line too high, over the
-// last message.  Without messages, zle reset-prompt redraws the prompt in
+// waiting for the next command.  It is a plain handler rather than a widget
+// (zle -F -w), so that running it does not count as the last widget, which,
+// for example, would make a later yank-pop fail.  As zle owns the terminal at
+// that point, the messages of direnv are collected first.  If there are any,
+// zle -I makes room for them above the prompt, which zle then draws anew; a
+// zle reset-prompt after them would draw the prompt one line too high, over
+// the last message.  Without messages, zle reset-prompt redraws the prompt in
 // place.
 const zshHook = `
 _direnv_hook() {
@@ -90,8 +92,7 @@ _direnv_async_watch() {
     typeset -g _direnv_async_job=$DIRENV_LOADING
     typeset -g _direnv_async_fd=
     exec {_direnv_async_fd}< <({{.BashSelfPath}} async-wait 2>/dev/null)
-    zle -N _direnv_async_ready
-    zle -F -w $_direnv_async_fd _direnv_async_ready
+    zle -F $_direnv_async_fd _direnv_async_ready
   fi
 }
 _direnv_async_ready() {
