@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which failed devices are tried again, and what a retry keeps:
-//! the devices that the threads of the devices open are replaced with some
-//! that fail
-
 use std::{
     sync::{Arc, atomic::Ordering},
     time::Duration,
@@ -21,9 +17,8 @@ use super::{
 use crate::back::{
     Audio, Channels, CueId, Fault,
     audio::{
-        Wanted,
         devices::fault::RETRY,
-        sound::{mixer::Mixer, opener::Opener},
+        sound::{mixer::Mixer, opener::Opener, preload::Wanted},
     },
 };
 
@@ -136,4 +131,15 @@ fn interface_looks_again_every_retry_while_a_device_has_failed_in_a_way_that_may
     assert_eq!(one.checks(), Some(RETRY));
     let (fine, ..) = open_on_both(Fake::default());
     assert_eq!(fine.checks(), None, "every device is open");
+}
+
+#[test]
+fn interface_looks_again_while_a_device_has_fewer_channels_than_its_outputs_need() {
+    let (mut audio, ..) = open_on_both(Fake::default());
+    let (short, _) = Mixer::bench(2, 4, 8000, 16);
+    audio.mixers.insert(Some("a".to_owned()), Ok(short));
+    audio.patch = patch(&show(Channels::Stereo(2, 3), Channels::Stereo(0, 1)));
+    assert_eq!(audio.problems().len(), 1, "the output is past the device");
+    // Only a sync looks at the device again, and an idle interface runs none
+    assert!(audio.checks().is_some(), "no look is asked for");
 }
