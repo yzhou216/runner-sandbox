@@ -15,6 +15,7 @@ mod levels;
 mod playing;
 
 use crate::back::{Cue, CueId, Kind, cue::widen};
+pub(in crate::back::workspace) use effect::PANIC_FADE;
 pub(super) use effect::{Effect, Fade};
 
 /// Cue that GO has fired and that has not finished yet
