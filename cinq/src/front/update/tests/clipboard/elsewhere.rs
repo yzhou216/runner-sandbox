@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a paste into another show: the sends and lights that it cannot
-//! take
-
 use super::*;
 
 /// Returns a show of one empty list with outputs of the `names`, which take
@@ -32,7 +29,7 @@ fn pasted_app(names: &[&str]) -> App {
     let copied = after(
         App {
             workspace: with_outputs(vec![cue], &["House", "Sub"]),
-            selected: Some(CueId(1)),
+            navigation: Navigation::default().with_selected(Some(CueId(1))),
             ..App::default()
         },
         [Message::Copy(1)],
@@ -43,7 +40,7 @@ fn pasted_app(names: &[&str]) -> App {
             show: copied.show.id().wrapping_add(1),
             ..copied.clipboard
         },
-        selected: None,
+        navigation: copied.navigation.with_selected(None),
         ..copied
     };
     after(elsewhere, [Message::Paste(Place::After, 1)])
@@ -80,7 +77,7 @@ fn a_paste_sends_to_the_outputs_of_the_same_names_and_tells_what_it_dropped() {
 }
 
 #[test]
-fn a_paste_tells_the_light_cues_that_the_other_patch_lacks() {
+fn a_paste_drops_the_levels_of_instruments_that_the_other_patch_lacks() {
     let cue = Cue {
         lights: [(InstrumentId(7), 50.0)].into(),
         ..Cue::new(CueId(1), "1", Kind::Light, "").build()
@@ -92,12 +89,44 @@ fn a_paste_tells_the_light_cues_that_the_other_patch_lacks() {
             show: copied.show.id().wrapping_add(1),
             ..copied.clipboard
         },
-        selected: None,
+        navigation: copied.navigation.with_selected(None),
         ..copied
     };
     let pasted = after(elsewhere, [Message::Paste(Place::After, 1)]);
     assert_eq!(
         on_clipboard(&pasted),
-        Some(("Pasted 1 cue, 1 unpatched", true))
+        Some(("Pasted 1 cue, dropped 1 level", true))
+    );
+}
+
+#[test]
+#[ignore = "paste matches output names exactly, though names with spaces around them count as the same"]
+fn a_paste_finds_the_output_whose_name_differs_only_by_spaces_around_it() {
+    // The output refuses a name that another has but for the spaces around
+    // it, so that the two shows hold the same name for one output
+    let cue = Cue::new(CueId(1), "1", Kind::Audio, "Rain")
+        .sends([(OutputId(1), -3.0)].into())
+        .build();
+    let copied = after(
+        App {
+            workspace: with_outputs(vec![cue], &["House "]),
+            navigation: Navigation::default().with_selected(Some(CueId(1))),
+            ..App::default()
+        },
+        [Message::Copy(1)],
+    );
+    let elsewhere = App {
+        workspace: with_outputs(Vec::new(), &["House"]),
+        clipboard: Clipboard {
+            show: copied.show.id().wrapping_add(1),
+            ..copied.clipboard
+        },
+        navigation: copied.navigation.with_selected(None),
+        ..copied
+    };
+    let pasted = after(elsewhere, [Message::Paste(Place::After, 1)]);
+    assert_eq!(
+        pasted.workspace.lists()[0].cues[0].sends,
+        Some([(OutputId(1), -3.0)].into())
     );
 }

@@ -29,6 +29,18 @@ pub enum Device {
     Named { id: String, name: String },
 }
 
+impl Device {
+    /// Returns whether `other` is the same device, which its ID alone tells,
+    /// since a name from before the device was renamed finds the same one
+    pub fn same_as(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Named { id, .. }, Self::Named { id: other, .. }) => id == other,
+            (Self::Default, Self::Default) => true,
+            _ => false,
+        }
+    }
+}
+
 /// Channels of a device that an output plays on, counted from zero
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Channels {
@@ -149,6 +161,12 @@ impl Output {
             channels: Channels::MAIN,
             new_cues: Some(0.0),
         }
+    }
+
+    /// Returns whether the output goes by `name`, which is the same name with
+    /// or without spaces around it
+    pub fn is_named(&self, name: &str) -> bool {
+        self.name.trim() == name.trim()
     }
 
     pub(super) fn edited(self, edit: OutputEdit) -> Self {
