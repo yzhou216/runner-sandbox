@@ -22,9 +22,6 @@ use std::{
 use crate::{lock::lock, warn};
 
 /// Workers whose latest item panicked, which the sidebar tells of
-///
-/// A static, since a panic ends on a worker thread that has no way to the
-/// interface of its own, and the sidebar asks for the set on each update.
 static FAILED: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
 
 /// Returns what `work` returns, or the reason where it panics, which also

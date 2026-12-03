@@ -26,10 +26,6 @@ const UNCATEGORIZED: &str = "uncategorized error";
 
 const LIMIT: usize = 1000;
 
-/// Warnings given so far
-///
-/// A static, since a warning comes out once for the process however many
-/// threads give it, and it goes to the one standard error.
 static WARNINGS: Mutex<Warnings> = Mutex::new(Warnings {
     given: BTreeSet::new(),
     silenced: false,

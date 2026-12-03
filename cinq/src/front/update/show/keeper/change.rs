@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 
 use super::drafts::{Slot, Waiting, locked};
 use crate::{
-    atomic::{Durability::Cached, write},
+    atomic::write,
     front::update::show::{file::remove, named},
     survive,
 };
@@ -54,7 +54,7 @@ impl Change {
                     |Slot {
                          draft, directory, ..
                      }| {
-                        write(file, &draft.kept(directory.as_deref()), Cached)
+                        write(file, &draft.kept(directory.as_deref()), false)
                             .map_err(|error| error.to_string())
                     },
                 )

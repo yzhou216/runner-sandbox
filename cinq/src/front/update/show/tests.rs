@@ -18,10 +18,7 @@ use tempfile::TempDir;
 
 use super::{file::kept_file, *};
 use crate::{
-    atomic::{
-        Durability::{Cached, Synced},
-        write,
-    },
+    atomic::write,
     back::{Command, Cue, CueId, Edit, Kind, Place, fresh},
     front::Report,
 };

@@ -40,12 +40,7 @@ use std::{
 };
 
 use super::keymap::Keymap;
-use crate::{
-    atomic::{self, Durability},
-    back::READY_AHEAD,
-    front::files::read,
-    lock::lock,
-};
+use crate::{back::READY_AHEAD, front::files::read, lock::lock};
 pub use edit::keep_latest_audio_device;
 pub(super) use parse::parse;
 pub use problem::Problem;
@@ -148,7 +143,7 @@ fn write(file: &Path, text: &str) -> io::Result<()> {
     if fs::metadata(file).is_ok_and(|metadata| metadata.permissions().readonly()) {
         File::options().write(true).open(file)?;
     }
-    atomic::write(file, text, Durability::Cached)
+    crate::atomic::write(file, text, false)
 }
 
 const MADE: &str = "# Settings of cinq, which the manual page cinq(5) describes\n";
