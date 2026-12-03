@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of picture cues: they show until something stops them, so that
-//! no cue follows them, fades and panics fade them out as they fade the
-//! pictures of video cues, and show files hold them with their file alone
-
 use super::*;
 
 #[test]
@@ -71,9 +67,11 @@ fn picture_cue_plays_once_its_file_has_loaded() {
         ..picture(2)
     };
     let unloaded = fresh(vec![picture(1), unnamed]);
+    assert_eq!(unloaded.problem(&picture(1)), Some(Problem::NotLoaded));
     assert_eq!(
         problems(&unloaded),
-        [(1, Problem::NotLoaded), (2, Problem::NoFile)]
+        [(2, Problem::NoFile)],
+        "a file that loads is no fault"
     );
     assert_eq!(workspace(vec![picture(1)]).problems().count(), 0);
 }
