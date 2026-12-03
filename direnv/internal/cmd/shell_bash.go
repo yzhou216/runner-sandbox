@@ -17,8 +17,11 @@ var Bash Shell = bash{}
 //
 // Without a SIGINT trap, Ctrl-C while direnv waits for async_timeout makes
 // bash abandon PROMPT_COMMAND and run it again, which throws away the
-// background load that direnv has just started and starts another one.  A
-// trap that does nothing lets the hook go on with what direnv prints.
+// background load that direnv has just started and starts another one.  Bash
+// 3.2 does the same with a trap that runs a command such as echo.  A trap that
+// does nothing lets the hook go on with what direnv prints, so the hook puts
+// one in place of any other trap while direnv runs.  A SIGINT that the shell
+// ignores stays ignored, which direnv inherits.
 //
 // The hook counts as installed if PROMPT_COMMAND, as a string or as the
 // elements of an array, already names _direnv_hook as a command.
@@ -26,7 +29,7 @@ const bashHook = `
 _direnv_hook() {
   local previous_exit_status=$?;
   local previous_sigint_trap="$(trap -p SIGINT)";
-  if [[ -z $previous_sigint_trap ]]; then
+  if [[ $previous_sigint_trap != "trap -- '' SIGINT" ]]; then
     trap -- : SIGINT;
   fi;
   vars="$({{.BashSelfPath}} export bash --async)";
