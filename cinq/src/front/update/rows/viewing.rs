@@ -5,14 +5,14 @@
 //! Scrolling the rows a row at a time, and selecting the rows in view,
 //! with the keys of Vim
 //!
-//! Like paging, it measures the rows as they are laid out, and takes the rows
-//! to be as tall as the average, since the rows that a long name wraps are
+//! Like paging, it measures the rows as they are laid out, and takes each row
+//! to be as tall as the list tells, since the rows that a long name wraps are
 //! taller than the rest.
 
 use iced::Task;
 
 use super::paging::{Landing, viewport::Shape};
-use crate::front::{App, Message, message::Height};
+use crate::front::{App, Message, Report, message::Height};
 
 impl App {
     /// Scrolls the rows by `by`, downwards when positive, and keeps
@@ -21,7 +21,7 @@ impl App {
     pub(in crate::front::update) fn scrolled(self, by: isize) -> (Self, Task<Message>) {
         let (rows, current, from) = (self.row_count(), self.row(), self.spot());
         self.landing(
-            move |row| Message::Landed { from, row },
+            move |row| Message::Report(Report::Landed { from, row }),
             move |shape| scroll(by, shape, rows, current),
         )
     }
@@ -35,14 +35,9 @@ pub(in crate::front::update) fn scroll(
     rows: usize,
     current: Option<usize>,
 ) -> Option<Landing> {
-    let row_height = shape.content / rows.max(1) as f32;
-    let wanted = shape.scrolled + by as f32 * row_height;
+    let wanted = shape.scrolled_by(by, rows);
     let offset = wanted.clamp(0.0, (shape.content - shape.view).max(0.0));
-    let (first, last) = Shape {
-        scrolled: offset,
-        ..shape
-    }
-    .rows_in_view(rows)?;
+    let (first, last) = shape.at(offset).rows_in_view(rows)?;
     Some(Landing {
         offset,
         row: current.unwrap_or(0).clamp(first, last),
@@ -61,7 +56,7 @@ impl App {
     ) -> (Self, Task<Message>) {
         let (rows, from) = (self.row_count(), self.spot());
         self.landing(
-            move |row| Message::Reached { from, row },
+            move |row| Message::Report(Report::Reached { from, row }),
             move |shape| in_view(height, count, shape, rows),
         )
     }
@@ -106,7 +101,7 @@ impl App {
         };
         let (rows, current, from) = (app.row_count(), app.row(), app.spot());
         app.landing(
-            move |row| Message::Landed { from, row },
+            move |row| Message::Report(Report::Landed { from, row }),
             move |shape| place(height, shape, rows, current?),
         )
     }
@@ -122,8 +117,7 @@ pub(in crate::front::update) fn place(
 ) -> Option<Landing> {
     let last = rows.checked_sub(1)?;
     let row = current.min(last);
-    let row_height = shape.content / rows as f32;
-    let (top, bottom) = (row as f32 * row_height, (row + 1) as f32 * row_height);
+    let (top, bottom) = (shape.top(row, rows), shape.top(row + 1, rows));
     let wanted = match height {
         Height::Top => top,
         Height::Middle => (top + bottom - shape.view) / 2.0,

@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the commands that OSC gives for single cues in show mode, and of
-//! finding a cue by its number
-
 use super::*;
 use crate::back::Change;
 
