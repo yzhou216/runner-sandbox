@@ -122,10 +122,18 @@ if [ -x /bin/bash ]; then
   step bash-system bash_system
 fi
 if [[ ${EMACS:-} == full ]]; then
+  # use-package reports an error in a :config or :init as a warning and goes
+  # on, so such lines fail the step too
   emacs_init() {
+    local status
     # macOS has no timeout
-    $(command -v timeout >/dev/null && echo timeout 900) emacs --batch -l "$HOME/.config/emacs/early-init.el" \
-      -l "$HOME/.config/emacs/init.el"
+    $(command -v timeout >/dev/null && echo timeout 900) emacs --batch \
+      -l "$HOME/.config/emacs/early-init.el" -l "$HOME/.config/emacs/init.el" \
+      >"$out/emacs-output.log" 2>&1
+    status=$?
+    cat "$out/emacs-output.log"
+    ! grep -E '^(Error|Warning) \(use-package\)|^Debugger entered' "$out/emacs-output.log" && return "$status"
+    return 1
   }
   step emacs-init emacs_init
 fi
