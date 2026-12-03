@@ -29,6 +29,18 @@ pub enum Device {
     Named { id: String, name: String },
 }
 
+impl Device {
+    /// Returns whether `other` is the same device, which its ID alone tells,
+    /// since a name from before the device was renamed finds the same one
+    pub fn same_as(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Named { id, .. }, Self::Named { id: other, .. }) => id == other,
+            (Self::Default, Self::Default) => true,
+            _ => false,
+        }
+    }
+}
+
 /// Channels of a device that an output plays on, counted from zero
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Channels {
@@ -139,6 +151,13 @@ pub fn output_moved_between<'a>(
         .and_then(|id| after.iter().find(|output| output.id == id))
 }
 
+/// Returns whether two output names are the same, which they are where they
+/// differ only by spaces around them, since the list, the sends, and the
+/// sidebar show them alike
+pub fn same_name(a: &str, b: &str) -> bool {
+    a.trim() == b.trim()
+}
+
 impl Output {
     /// Returns the output that a show has when its file names none
     pub fn main(id: OutputId) -> Self {
@@ -149,6 +168,18 @@ impl Output {
             channels: Channels::MAIN,
             new_cues: Some(0.0),
         }
+    }
+
+    /// Returns whether the output goes by `name`, which is the same name with
+    /// or without spaces around it
+    pub fn is_named(&self, name: &str) -> bool {
+        same_name(&self.name, name)
+    }
+
+    /// Returns the output of `outputs` that goes by `name`, which is the
+    /// one place that matches a name from a show file or a clipboard
+    pub fn named<'a>(outputs: &'a [Output], name: &str) -> Option<&'a Output> {
+        outputs.iter().find(|output| output.is_named(name))
     }
 
     pub(super) fn edited(self, edit: OutputEdit) -> Self {

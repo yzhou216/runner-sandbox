@@ -9,12 +9,14 @@
 //! was made, writes none, so that a file written before outputs reads as
 //! it did.  Outputs take their identities from their order in the file.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::BTreeMap;
 
 use itertools::Itertools;
 use serde::{Deserialize, Serialize};
 
-use crate::back::{Channels, Device, LEVELS, LOUDEST, Output, OutputId, SILENCE, Sends};
+use crate::back::{
+    Channels, Device, LEVELS, LOUDEST, Output, OutputId, SILENCE, Sends, output::same_name,
+};
 
 /// Output as the file names it.  An output without a device plays on the
 /// default device, and its channels count from one, as people count them.
@@ -40,13 +42,13 @@ pub(super) fn read(files: Vec<OutputFile>) -> Result<Vec<Output>, String> {
     if files.iter().any(|file| file.name.trim().is_empty()) {
         return Err("an output has no name".to_owned());
     }
-    if let Some(name) = files
+    if let Some((name, _)) = files
         .iter()
         .map(|file| file.name.as_str())
-        .duplicates()
-        .next()
+        .tuple_combinations()
+        .find(|&(a, b)| same_name(a, b))
     {
-        return Err(format!("more than one output has the name {name}"));
+        return Err(format!("more than one output has the name {}", name.trim()));
     }
     files
         .into_iter()
@@ -71,22 +73,30 @@ pub(super) fn sends_by_id(
     outputs: &[Output],
     cue: u32,
 ) -> Result<Sends, String> {
-    let ids: HashMap<&str, OutputId> = outputs
-        .iter()
-        .map(|output| (output.name.as_str(), output.id))
-        .collect();
     sends
         .into_iter()
         .map(|(name, level)| {
-            let id = ids.get(name.as_str()).ok_or_else(|| {
+            let output = Output::named(outputs, &name).ok_or_else(|| {
                 format!("the cue with the id {cue} sends to {name}, which no output is named")
             })?;
             playable(level, || {
                 format!("the cue with the id {cue} sends to {name}")
             })?;
-            Ok((*id, level))
+            Ok((output.id, level))
         })
         .collect()
+}
+
+/// Returns `sends`, or for a cue marked as having lost its outputs while it
+/// names none, a send to an output that no show has, so that the cue plays
+/// on none as it did, and a name that an output gets later does not take it
+/// back.  Identities from the file start at 1.
+pub(super) fn stranded(sends: Sends, no_output: bool) -> Sends {
+    if no_output && sends.is_empty() {
+        Sends::from([(OutputId(0), 0.0)])
+    } else {
+        sends
+    }
 }
 
 /// Returns `sends` by the names of the outputs, leaving out those to
