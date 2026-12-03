@@ -64,6 +64,9 @@ pub(crate) use cues::*;
 pub(crate) use fixtures::*;
 
 use super::{Workspace, running::playback::PANIC_FADE};
-use crate::back::{
-    Advance, Command, Cue, CueId, CueList, Edit, Kind, Media, Phase, Place, Problem, SILENCE,
+use crate::{
+    back::{
+        Advance, Command, Cue, CueId, CueList, Edit, Kind, Media, Phase, Place, Problem, SILENCE,
+    },
+    testing::{audio, fresh, group, ids, loaded, memo, silent, sound, targets, video},
 };
