@@ -2,13 +2,13 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of cues and their clips
-
 mod clips;
 mod following;
 mod levels;
 mod naming;
+mod releasing;
 mod sections;
+mod typed_text;
 mod video;
 
 use super::*;
@@ -17,7 +17,7 @@ use crate::back::sound;
 /// Returns the delay between a cue firing and it firing the next cue of a
 /// list that holds no group
 fn next_delay(cue: &Cue) -> Option<f32> {
-    cue.next_delay_in(&CueList::new("Main", Vec::new()).groups())
+    cue.next_delay_in(&CueList::new("Main", Vec::new()).groups(), &|_| None)
 }
 
 fn audio(name: &str, file: &str) -> Cue {
@@ -59,6 +59,7 @@ fn sectioned() -> Clip {
             start: 3.0,
             end: 5.0,
             released: None,
+            ahead: 0.0,
         }),
     }
 }
@@ -73,6 +74,7 @@ fn looping_clip(looping: bool) -> Clip {
             start: 2.0,
             end: 5.0,
             released: None,
+            ahead: 0.0,
         }),
     }
 }
