@@ -2,23 +2,22 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the stage window: when it opens, what closing it and closing
-//! the main window do, whether iced draws it once minimized, the pictures
-//! it keeps, going fullscreen as GO fires a picture or video cue, and the
-//! keys while it has the keyboard
-
 mod editing;
 mod fullscreen;
 mod keys;
+mod panicking;
+mod restarting;
 mod search;
 mod starting;
+mod windows;
 
-use iced::{Size, window};
+use iced::window;
 
 use super::Stage;
 use crate::{
-    back::{Cue, CueId, Kind, Picture, fresh, loaded, silent},
-    front::{App, MAIN_SIZE, Message, STAGE_SIZE, view},
+    back::{Cue, CueId, Kind, Picture},
+    front::{App, Message, Report, view},
+    testing::{fresh, loaded, silent},
 };
 
 /// Returns the state of the interface with a show of `kind` cues, whose
@@ -36,17 +35,14 @@ fn show(kind: Kind) -> App {
     }
 }
 
-/// Returns the state with a show of video cues and its stage window open
 fn opened() -> App {
     show(Kind::Video).staged().0
 }
 
-/// Returns the stage window of `app`
 fn stage_of(app: &App) -> window::Id {
     app.stage.window().expect("the stage window opens")
 }
 
-/// Returns the state after the operator closes the stage window
 fn closing(app: App) -> App {
     let stage = stage_of(&app);
     app.closed(stage).0
@@ -64,8 +60,10 @@ fn picture() -> Picture {
 /// window
 fn focusing(app: App, stage: bool) -> App {
     let window = if stage { app.stage.window() } else { app.main };
-    app.handled(Message::WindowFocused(window.expect("a window opens")))
-        .0
+    app.handled(Message::Report(Report::WindowFocused(
+        window.expect("a window opens"),
+    )))
+    .0
 }
 
 #[test]
@@ -155,29 +153,28 @@ fn stage_draws_with_and_without_pictures() {
     let _ = view::stage::view(&App { stage, ..playing });
 }
 
-#[test]
-fn stage_window_changing_size_leaves_the_cue_list_as_it_is() {
-    let open = App {
-        selected: Some(CueId(1)),
-        ..opened()
-    };
-    let stage = stage_of(&open);
-    let main = open.main.expect("the main window opens");
-    let (open, unmoved) = open.handled(Message::Resized(stage, STAGE_SIZE));
-    assert_eq!(unmoved.units(), 0);
-    let (_, revealing) = open.handled(Message::Resized(main, MAIN_SIZE));
-    assert_eq!(revealing.units(), 2);
-}
+impl Stage {
+    /// Returns the stage with its window open
+    pub(in crate::front) fn in_window(window: window::Id) -> Self {
+        Self {
+            window: Some(window),
+            ..Self::default()
+        }
+    }
 
-#[test]
-fn stage_window_minimized_and_then_closed_is_no_longer_drawn() {
-    let open = opened();
-    let stage = stage_of(&open);
-    let main = open.main.expect("the main window opens");
-    assert_eq!(open.drawn_windows(), [main, stage]);
-    let (minimized, _) = open.handled(Message::Resized(stage, Size::ZERO));
-    assert_eq!(minimized.drawn_windows(), [main]);
-    let (closed, _) = minimized.handled(Message::Closed(stage));
-    assert!(closed.minimized.is_empty());
-    assert_eq!(closed.drawn_windows(), [main]);
+    /// Returns the stage that was closed
+    pub(in crate::front) fn closed() -> Self {
+        Self {
+            closed: true,
+            ..Self::default()
+        }
+    }
+
+    /// Returns the stage that holds the keyboard
+    pub(in crate::front) fn holding_keyboard() -> Self {
+        Self {
+            keyboard: true,
+            ..Self::default()
+        }
+    }
 }
