@@ -6,7 +6,7 @@
 //! action takes
 
 use super::Groups;
-use crate::back::{Cue, CueId, Kind};
+use crate::back::{Cue, CueId, Kind, cue::seconds::sum};
 
 impl<'a> Groups<'a> {
     /// Returns the cues one GO on `start` fires, each paired with its delay
@@ -15,15 +15,21 @@ impl<'a> Groups<'a> {
     /// holds along with itself, each once the pre-waits of the groups that
     /// hold it are over, and the chain goes on from the row below the group,
     /// as its own setting says.  A cue in a group goes on to no cue, since
-    /// its group fires the cues beside it.
-    pub fn chain(&self, start: CueId) -> Vec<(&'a Cue, f32)> {
-        let from = self.list.position(start).unwrap_or(self.list.cues.len());
+    /// its group fires the cues beside it.  `find` looks up the cue that an
+    /// identity names in any list, which tells a target in another list from
+    /// one that is gone, as GO does.
+    pub fn chain<'t>(
+        &self,
+        start: CueId,
+        find: &dyn Fn(CueId) -> Option<&'t Cue>,
+    ) -> Vec<(&'a Cue, f32)> {
+        let from = self.position(start).unwrap_or(self.list.cues.len());
         let inside = self.depths.get(from).is_some_and(|&depth| depth > 0);
         std::iter::successors(Some((from, 0.0_f32)), |&(index, delay)| {
             let cue = self.list.cues.get(index)?;
-            cue.next_delay_in(self)
+            cue.next_delay_in(self, find)
                 .filter(|_| !inside)
-                .map(|gap| (self.extent(index).end, delay + gap))
+                .map(|gap| (self.extent(index).end, sum(delay, gap)))
         })
         .take_while(|&(index, _)| index < self.list.cues.len())
         .flat_map(|(index, delay)| self.fired_with(index, delay))
@@ -39,12 +45,12 @@ impl<'a> Groups<'a> {
             .scan(Vec::<(u8, f32)>::new(), |groups, row| {
                 let depth = self.depths[row];
                 groups.retain(|&(above, _)| above < depth);
-                let held: f32 = groups.iter().map(|(_, wait)| wait).sum();
+                let held = groups.iter().fold(0.0, |held, &(_, wait)| sum(held, wait));
                 let cue = &self.list.cues[row];
                 if cue.kind == Kind::Group {
                     groups.push((depth, cue.pre_wait.value()));
                 }
-                Some((cue, delay + held))
+                Some((cue, sum(delay, held)))
             })
             .collect()
     }
@@ -53,13 +59,22 @@ impl<'a> Groups<'a> {
     /// until the last of the actions of the cues that it holds directly
     /// ends, each counted from the end of the pre-wait of the group, and
     /// none for a group that holds no cue
-    pub fn action_of(&self, cue: &Cue) -> f32 {
+    pub fn action_of<'t>(&self, cue: &Cue, find: &dyn Fn(CueId) -> Option<&'t Cue>) -> f32 {
         if cue.kind != Kind::Group {
             return cue.action();
         }
         self.held(cue)
-            .map(|held| held.pre_wait.value() + self.action_of(held))
+            .filter(|held| self.plays(held, find))
+            .map(|held| sum(held.pre_wait.value(), self.action_of(held, find)))
             .fold(0.0, f32::max)
+    }
+
+    /// Returns whether GO fires a cue to play, which it does not for a cue
+    /// with a problem, as [`Cue::problem_with`] tells, such as a missing
+    /// file or a target that the cue cannot take or that is gone
+    fn plays<'t>(&self, cue: &Cue, find: &dyn Fn(CueId) -> Option<&'t Cue>) -> bool {
+        cue.problem_with(find, |target| self.holds(target.id, cue.id))
+            .is_none()
     }
 
     /// Returns whether the action of a cue has no end, as that of a group
@@ -74,7 +89,7 @@ impl<'a> Groups<'a> {
 
     /// Returns the cues that a group holds directly
     fn held(&self, group: &Cue) -> impl Iterator<Item = &'a Cue> {
-        let (rows, depth) = self.list.position(group.id).map_or((0..0, 0), |index| {
+        let (rows, depth) = self.position(group.id).map_or((0..0, 0), |index| {
             (self.extent(index), self.depths[index].saturating_add(1))
         });
         rows.skip(1)

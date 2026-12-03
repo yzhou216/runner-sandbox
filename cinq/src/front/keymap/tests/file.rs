@@ -2,16 +2,12 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the configuration file, which the keymap reads, and of its
-//! problems
-
 mod keymaps;
 mod keys;
 mod settings;
 
 use super::*;
 
-/// Returns the keymap that a file makes and the problems that it raises
 fn parsed(text: &str) -> (Keymap, Vec<config::Problem>) {
     let (keymap, _, _, problems) = config::parse(text);
     (keymap, problems)
