@@ -123,3 +123,20 @@ fn a_host_is_looked_up_again_for_the_first_message_after_a_quiet_spell() {
     worker.join().unwrap();
     assert_eq!(lookups.load(Ordering::Relaxed), 2);
 }
+
+#[test]
+fn quiet_spell_is_judged_by_the_time_of_the_message() {
+    let patience = Patience {
+        quiet: Duration::from_millis(50),
+        ..PATIENT
+    };
+    let used = Instant::now();
+    let handed = |millis| used + Duration::from_millis(millis);
+    assert!(!patience.outlasted(used, handed(50)));
+    assert!(patience.outlasted(used, handed(51)));
+    let earlier = used.checked_sub(Duration::from_secs(5)).unwrap();
+    assert!(
+        !patience.outlasted(used, earlier),
+        "a message handed over while the last one was delivered finds the link fresh"
+    );
+}
