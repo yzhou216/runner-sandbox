@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Probes of asynchronous loading that direnv's test suites do not reach,
-# with `direnv export bash --async` called and evaluated the way the bash
+# with `direnv export bash --async=$$` called and evaluated the way the bash
 # hook does, but without a terminal:
 #
 #   suite/probes.sh SOURCE_DIR OUT_DIR
@@ -51,7 +51,7 @@ no_jobs() { [ -z "$(ls "$jobs_dir" 2> /dev/null)" ]; }
 worker_running() { pgrep -f "async-load $jobs_dir/" > /dev/null; }
 # Runs and evaluates an export as the bash hook does, keeping its output
 step() {
-  direnv export bash --async > "$out/$1.out" 2> "$out/$1.err"
+  direnv export bash --async=$$ > "$out/$1.out" 2> "$out/$1.err"
   echo "exit status $?" >> "$out/$1.err"
   eval "$(cat "$out/$1.out")"
 }
@@ -105,7 +105,7 @@ echo "## Ctrl-C stops waiting and leaves the worker running" | tee -a "$log"
 reset 4
 config 10s
 start=$(date +%s)
-direnv export bash --async > "$out/4-interrupt.out" 2> "$out/4-interrupt.err" &
+direnv export bash --async=$$ > "$out/4-interrupt.out" 2> "$out/4-interrupt.err" &
 pid=$!
 sleep 0.5
 kill -INT "$pid"
@@ -124,7 +124,7 @@ echo "## a shell started while loading inherits DIRENV_LOADING" | tee -a "$log"
 reset 5
 step 5-start
 check "the parent loads in the background" test -n "${DIRENV_LOADING:-}"
-bash -c 'direnv async-wait; eval "$(direnv export bash --async)"; printf %s "${FOO:-}"' \
+bash -c 'direnv async-wait; eval "$(direnv export bash --async=$$)"; printf %s "${FOO:-}"' \
   > "$out/5-child.out" 2> "$out/5-child.err"
 check "the child shell applies the load" test "$(cat "$out/5-child.out")" = bar
 direnv async-wait
@@ -136,7 +136,7 @@ echo "## a shell started while loading that works in another directory" | tee -a
 reset 6
 step 6-start
 check "the parent loads in the background" test -n "${DIRENV_LOADING:-}"
-(cd "$HOME" && bash -c 'eval "$(direnv export bash --async)"; printf %s "${DIRENV_LOADING:-}"') \
+(cd "$HOME" && bash -c 'eval "$(direnv export bash --async=$$)"; printf %s "${DIRENV_LOADING:-}"') \
   > "$out/6-child.out" 2> "$out/6-child.err"
 check "the child shell drops the inherited DIRENV_LOADING" test ! -s "$out/6-child.out"
 check "the worker of the parent keeps running" worker_running
