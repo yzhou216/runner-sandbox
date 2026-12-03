@@ -2,21 +2,20 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hints about the stage window
-
 use strum::VariantArray;
 
 use super::{
-    super::hints::{acts_here, notices},
+    super::hints::{keyboard::acts_here, notices},
     added, has_hint, hinted, opened, opened_with,
 };
 use crate::{
-    back::{Command, Cue, CueId, Kind, fresh, loaded, silent},
+    back::{Command, Cue, CueId, Kind},
     front::{
         App,
         keymap::{Action, Keymap, desk},
         update::Stage,
     },
+    testing::{fresh, loaded, silent},
 };
 
 /// Returns the state with a video cue that shows once `go` fires it, and a
@@ -48,16 +47,13 @@ fn a_closed_stage_window_that_a_cue_shows_on_hints_its_key_but_not_over_the_help
         ..closed(true)
     };
     assert!(!told(open));
-    let help = App {
-        help: true,
-        ..closed(true)
-    };
+    let help = closed(true).typing_changed(|typing| typing.with_help(true));
     assert!(!told(help));
 }
 
 #[test]
 fn a_closed_stage_window_that_a_cue_shows_on_counts_as_a_warning() {
-    let counted = |app: &App| crate::front::view::warnings(app);
+    let counted = |app: &App| crate::front::warnings::warnings(app);
     let nothing = counted(&closed(false));
     assert_eq!(counted(&closed(true)), nothing + 1);
     let open = App {
@@ -107,7 +103,7 @@ fn the_notice_of_a_change_names_no_undo_while_the_stage_window_has_the_keyboard(
         stage,
         ..opened(false, false)
     };
-    let notice = |app: &App| notices::notice(app).expect("a change was made");
+    let notice = |app: &App| notices::notice(app).expect("a change was made").joined();
     assert!(notice(&app(Stage::default())).contains("u: undo"));
     assert!(!notice(&app(Stage::holding_keyboard())).contains("undo"));
 }
