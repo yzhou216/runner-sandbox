@@ -2,11 +2,10 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the commands that arrive over OSC, which do what their keys do
-
 mod listening;
 mod playing;
 mod selecting;
+mod typing;
 
 use std::net::{IpAddr, Ipv4Addr};
 
