@@ -17,20 +17,16 @@
 //! goes, since the labels would no longer lie on their places.
 
 mod labels;
+#[cfg(test)]
+mod testing;
+mod typing;
 
-use iced::{
-    Point, Task,
-    keyboard::{Key, Modifiers, key::Named},
-};
+use iced::{Point, Task};
 
-use super::{App, keys::reached};
+use super::App;
 use crate::{
     back::CueId,
-    front::{
-        Message,
-        keymap::Press,
-        view::{self, Act, Site, hint},
-    },
+    front::{Message, Report, message::Site, view::hint, warnings::warnings},
 };
 use labels::labels;
 
@@ -51,15 +47,6 @@ pub struct Above {
 }
 
 impl Hints {
-    /// Returns hint mode with `typed` already typed, over no places
-    #[cfg(test)]
-    pub fn after(typed: &str) -> Self {
-        Self {
-            typed: typed.to_owned(),
-            ..Self::default()
-        }
-    }
-
     /// Returns the letters typed so far, which the status bar shows
     pub fn typed(&self) -> &str {
         &self.typed
@@ -99,36 +86,36 @@ impl App {
     /// Turns hint mode on, which waits for the places that the widgets found,
     /// or turns it off
     pub(super) fn hinting(self) -> (Self, Task<Message>) {
-        if self.hints.is_some() {
+        if self.typing.hints().is_some() {
             return (self.without_hints(), Task::none());
         }
         (
             Self {
-                hints: Some(Hints::default()),
+                typing: self.typing.with_hints(Some(Hints::default())),
                 ..self
             },
-            hint::places().map(Message::Hinted),
+            hint::places().map(|places| Message::Report(Report::Hinted(places))),
         )
     }
 
     /// Gives the places that the widgets found a label each, unless hint mode
     /// went off while they were found
     pub(super) fn hinted(self, places: Vec<Site>) -> Self {
-        if self.hints.is_none() || places.is_empty() {
+        if self.typing.hints().is_none() || places.is_empty() {
             return self.without_hints();
         }
         Self {
-            hints: Some(Hints {
+            typing: self.typing.with_hints(Some(Hints {
                 places: labels(places.len()).into_iter().zip(places).collect(),
                 typed: String::new(),
-            }),
+            })),
             ..self
         }
     }
 
     pub(super) fn without_hints(self) -> Self {
         Self {
-            hints: None,
+            typing: self.typing.with_hints(None),
             ..self
         }
     }
@@ -145,7 +132,7 @@ impl App {
                 .iter()
                 .map(|active| active.id)
                 .collect(),
-            warnings: view::warnings(self),
+            warnings: warnings(self),
         }
     }
 
@@ -155,57 +142,10 @@ impl App {
     /// do
     pub(super) fn hints_after(self, before: Option<&Above>) -> Self {
         match before {
-            Some(before) if self.hints.is_some() && self.above_places() != *before => {
+            Some(before) if self.typing.hints().is_some() && self.above_places() != *before => {
                 self.without_hints()
             }
             _ => self,
-        }
-    }
-
-    /// Reads a key that arrives while hint mode is on
-    pub(super) fn hint_typed(self, press: Press, repeat: bool) -> (Self, Task<Message>) {
-        let backspace = Press::from_key(&Key::Named(Named::Backspace), Modifiers::empty());
-        let typed = self.hints.as_ref().map_or("", Hints::typed).to_owned();
-        match self.config.keymap.alone(press) {
-            Some(action) if action.acts_at_once() => self.without_hints().typed(press, repeat),
-            // Held letter would pick the labels that it begins in a row
-            _ if repeat => (self, Task::none()),
-            _ if Some(press) == backspace => match typed.char_indices().next_back() {
-                Some((last, _)) => self.hint_typed_as(typed[..last].to_owned()),
-                None => (self.without_hints(), Task::none()),
-            },
-            _ => match press.letter() {
-                // Labels are lowercase, whatever Caps Lock makes of the key
-                Some(letter) => self.hint_typed_as(format!("{typed}{}", letter.to_lowercase())),
-                None => (self.without_hints(), Task::none()),
-            },
-        }
-    }
-
-    /// Acts on the place whose label is `typed`, or goes on with those that
-    /// it begins, or stays as it is if it begins none
-    fn hint_typed_as(self, typed: String) -> (Self, Task<Message>) {
-        let hints = self.hints.clone().unwrap_or_default();
-        let whole = hints.places.iter().find(|(label, _)| *label == typed);
-        match whole {
-            Some((_, place)) => self.hint_chosen(place.clone()),
-            None if hints.begun(&typed) => (
-                Self {
-                    hints: Some(Hints { typed, ..hints }),
-                    ..self
-                },
-                Task::none(),
-            ),
-            None => (self, Task::none()),
-        }
-    }
-
-    /// Acts as the click on `place` would
-    fn hint_chosen(self, place: Site) -> (Self, Task<Message>) {
-        let app = self.without_hints();
-        match place.act {
-            Act::Send(message) => app.next(message),
-            Act::Reach => (app.without_search(), reached(hint::reach(place.at))),
         }
     }
 }
