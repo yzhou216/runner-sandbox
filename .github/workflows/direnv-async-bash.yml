@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Tests the bash hook of direnv's asynchronous loading in tmux with the
+# changed hook (direnv/), and repeats the checks that it changes with the hook
+# of the snapshot (bash/base-shell_bash.go) for comparison.  Also runs the
+# upstream bash and stdlib tests and go test with the bash under test first on
+# PATH.
+name: direnv async bash
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  bash:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ubuntu-bash5
+            os: ubuntu-latest
+            bash: system
+          - name: macos-bash3.2
+            os: macos-latest
+            bash: system
+          - name: macos-bash5
+            os: macos-latest
+            bash: brew
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      WHICH_BASH: ${{ matrix.bash }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          cache-dependency-path: direnv/go.sum
+      - name: Install tmux and pick bash
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            command -v tmux || { sudo apt-get update -q && sudo apt-get install -y -q tmux; }
+            driver=/bin/bash ut=/bin/bash
+          else
+            export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
+            command -v tmux || brew install tmux
+            prefix=$(brew --prefix)
+            [ -x "$prefix/bin/bash" ] || brew install bash
+            driver=$prefix/bin/bash
+            if [ "$WHICH_BASH" = brew ]; then ut=$prefix/bin/bash; else ut=/bin/bash; fi
+          fi
+          # Directory that puts the bash under test first on PATH
+          mkdir -p "$RUNNER_TEMP/bashbin"
+          ln -sf "$ut" "$RUNNER_TEMP/bashbin/bash"
+          {
+            echo "DRIVER_BASH=$driver"
+            echo "BASH_UT=$ut"
+            echo "BASHBIN=$RUNNER_TEMP/bashbin"
+          } >> "$GITHUB_ENV"
+      - name: Show tools
+        run: |
+          mkdir -p out
+          {
+            uname -a
+            echo "bash under test: $BASH_UT"
+            "$BASH_UT" --version | head -n 1
+            echo "driver: $DRIVER_BASH"
+            "$DRIVER_BASH" --version | head -n 1
+            PATH=$BASHBIN:$PATH bash --version | head -n 1
+            command -v tmux perl pgrep
+            tmux -V
+            go version
+          } | tee out/tools.txt
+      - name: Build
+        run: |
+          (cd direnv && go build -o direnv . && ./direnv version)
+          direnv/direnv hook bash > out/hook-patched.bash
+          cp -a direnv base-src
+          rm -f base-src/direnv
+          cp bash/base-shell_bash.go base-src/internal/cmd/shell_bash.go
+          (cd base-src && go build -o direnv .)
+          base-src/direnv hook bash > out/hook-base.bash
+          diff -u out/hook-base.bash out/hook-patched.bash > out/hook.diff || true
+      - name: Interactive checks, patched hook
+        run: |
+          TMPDIR=$RUNNER_TEMP "$DRIVER_BASH" bash/bash-async-test.sh "$BASH_UT" direnv/direnv out/patched 2>&1 \
+            | tee out/patched.log
+      - name: Interactive checks, hook of the snapshot, for comparison
+        if: success() || failure()
+        continue-on-error: true
+        run: |
+          TMPDIR=$RUNNER_TEMP SECTIONS="main pcarr venv sync" \
+            "$DRIVER_BASH" bash/bash-async-test.sh "$BASH_UT" base-src/direnv out/base 2>&1 \
+            | tee out/base.log
+      - name: Upstream bash test
+        if: success() || failure()
+        run: |
+          cd direnv
+          PATH=$BASHBIN:$PATH "$BASH_UT" ./test/direnv-test.bash 2>&1 | tee ../out/direnv-test-bash.log
+      - name: Upstream stdlib test
+        if: success() || failure()
+        run: |
+          cd direnv
+          PATH=$BASHBIN:$PATH "$BASH_UT" ./test/stdlib.bash 2>&1 | tee ../out/stdlib.log
+      - name: go test
+        if: success() || failure()
+        run: |
+          cd direnv
+          PATH=$BASHBIN:$PATH go test ./... 2>&1 | tee ../out/go-test.log
+      - name: Archive
+        if: always()
+        run: tar -czf out.tgz out
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: out-${{ matrix.name }}
+          path: out.tgz
