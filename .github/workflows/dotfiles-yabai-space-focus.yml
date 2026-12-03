@@ -53,8 +53,8 @@ jobs:
         run: |
           bash -x test.sh dotfiles before
           bash -x test.sh switch before
-      - name: Four desktops
-        run: bash -x test.sh desktops 4
+      - name: Four desktops, or at least two
+        run: bash -x test.sh desktops 4 2
       - name: Before the fix
         run: |
           bash -x test.sh press before
@@ -77,8 +77,10 @@ jobs:
         if: always()
         run: |
           cat out/results.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          # Every press of the stage switched, at least cmd+2 and cmd+1
           fixed() {
-            test "$(grep -c "^$1 cmd+[0-9] switched" out/results.txt)" = 3
+            test "$(grep -c "^$1 cmd+[0-9] switched" out/results.txt)" -ge 2 &&
+              ! grep -q "^$1 cmd+[0-9] \(stayed\|already\)" out/results.txt
           }
           # The symptom: cmd+2 leaves the desktop alone on macOS 27
           if [[ ${{ matrix.os }} == xcode-27 ]]; then

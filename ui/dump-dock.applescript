@@ -12,9 +12,9 @@ tell application "System Events"
 		repeat with i from 1 to count of elements
 			set element to item i of elements
 			set fields to {}
-			repeat with attribute in {"AXRole", "AXDescription", "AXTitle"}
+			repeat with attributeName in {"AXRole", "AXDescription", "AXTitle"}
 				try
-					set end of fields to (value of attribute (contents of attribute) of element) as text
+					set end of fields to (value of attribute (contents of attributeName) of element) as text
 				on error message
 					set end of fields to "error: " & message
 				end try
