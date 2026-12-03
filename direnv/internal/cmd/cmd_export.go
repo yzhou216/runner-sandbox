@@ -25,19 +25,23 @@ var CmdExport = &Cmd{
   Supported SHELL values are: ` + supportedShellFormattedString() + `.
   With --async, a load that takes longer than async_timeout finishes in the
   background if async is enabled in direnv.toml.`,
-	Args:    []string{"SHELL", "[--async]"},
+	Args:    []string{"SHELL", "[--async[=OWNER]]"},
 	Private: false,
 	Action:  cmdWithWarnTimeout(actionWithConfig(exportCommand)),
 }
 
 // parseExportArgs returns the target shell and whether the caller can pick up
-// a load that finishes in the background.  A target such as "-bash" from a
-// login shell's $0 is not a flag.
-func parseExportArgs(args []string) (target string, async bool) {
+// a load that finishes in the background.  With --async=OWNER, the caller
+// also names the shell it runs for, which the hooks do with the shell's PID.
+// A target such as "-bash" from a login shell's $0 is not a flag.
+func parseExportArgs(args []string) (target string, async bool, owner string) {
 	for _, arg := range args[1:] {
 		switch {
 		case arg == "--async":
 			async = true
+		case strings.HasPrefix(arg, "--async="):
+			async = true
+			owner = strings.TrimPrefix(arg, "--async=")
 		case target == "":
 			target = arg
 		}
@@ -55,7 +59,7 @@ func exportCommand(currentEnv Env, args []string, config *Config) (err error) {
 		return nil
 	}
 
-	target, async := parseExportArgs(args)
+	target, async, owner := parseExportArgs(args)
 
 	shell := DetectShell(target)
 	if shell == nil {
@@ -73,10 +77,12 @@ func exportCommand(currentEnv Env, args []string, config *Config) (err error) {
 	loadedRC := config.LoadedRC()
 	toLoad := findEnvUp(config.WorkDir, config.LoadDotenv)
 
-	// Only a shell hook that passes --async owns the job.  Other callers,
+	// Only a shell hook that passes --async picks up a job.  Other callers,
 	// such as an editor started from that shell, load in the foreground and
-	// leave the job alone.
+	// leave the job alone.  So does a shell that inherited the job from the
+	// shell that owns it, unless it waits for the same RC.
 	if job != nil && async {
+		owned := job.Owner == owner
 		if job.Path == toLoad && job.unchanged() {
 			switch job.status(config) {
 			case asyncRunning:
@@ -84,14 +90,16 @@ func exportCommand(currentEnv Env, args []string, config *Config) (err error) {
 				return nil
 			case asyncDone:
 				logDebug("background load of %s finished", job.Path)
-				return exportAsyncResult(shell, currentEnv, env, job, config)
+				return exportAsyncResult(shell, currentEnv, env, job, owned, config)
 			case asyncLost:
 				logDebug("background load of %s was lost, loading again", job.Path)
 			}
 		} else {
-			logDebug("canceling the background load of %s", job.Path)
+			logDebug("dropping the background load of %s", job.Path)
 		}
-		job.cancel(config)
+		if owned {
+			job.cancel(config)
+		}
 	}
 
 	if loadedRC == nil && toLoad == "" && env[DIRENV_DIFF] == "" {
@@ -139,7 +147,7 @@ func exportCommand(currentEnv Env, args []string, config *Config) (err error) {
 		newEnv.CleanContext()
 	} else {
 		if async && config.Async && asyncSupported {
-			if handled, asyncErr := exportAsync(shell, currentEnv, env, previousEnv, loadedRC, toLoad, config); handled {
+			if handled, asyncErr := exportAsync(shell, currentEnv, env, previousEnv, loadedRC, toLoad, owner, config); handled {
 				return asyncErr
 			}
 		}
@@ -194,14 +202,14 @@ func dropAsyncMarker(shell Shell, currentEnv, env Env) error {
 // async_timeout for it to finish.  Past that, it records the job in
 // DIRENV_LOADING and returns, which gives the prompt back while the worker
 // runs.  It reports false when the load has to run in the foreground instead.
-func exportAsync(shell Shell, currentEnv, env, previousEnv Env, loadedRC *RC, toLoad string, config *Config) (bool, error) {
+func exportAsync(shell Shell, currentEnv, env, previousEnv Env, loadedRC *RC, toLoad, owner string, config *Config) (bool, error) {
 	rc, err := RCFromPath(toLoad, config)
 	if err != nil || rc.Allowed() != Allowed {
 		// The foreground load reports the error or the blocked RC at once
 		return false, nil
 	}
 
-	job, worker, err := startAsyncJob(config, rc, previousEnv)
+	job, worker, err := startAsyncJob(config, rc, previousEnv, owner)
 	if err != nil {
 		logDebug("cannot load in the background: %v", err)
 		return false, nil
@@ -209,7 +217,7 @@ func exportAsync(shell Shell, currentEnv, env, previousEnv Env, loadedRC *RC, to
 
 	if waitAsyncWorker(worker, config.AsyncTimeout) {
 		if job.status(config) == asyncDone {
-			return true, exportAsyncResult(shell, currentEnv, env, job, config)
+			return true, exportAsyncResult(shell, currentEnv, env, job, true, config)
 		}
 		logDebug("the worker exited without a result, loading in the foreground")
 		job.replayLog(config)
@@ -230,11 +238,13 @@ func exportAsync(shell Shell, currentEnv, env, previousEnv Env, loadedRC *RC, to
 }
 
 // exportAsyncResult applies the result of a finished background load, as a
-// foreground load would have, and removes the job
-func exportAsyncResult(shell Shell, currentEnv, env Env, job *asyncJob, config *Config) error {
+// foreground load would have.  The shell that owns the job then removes it.
+func exportAsyncResult(shell Shell, currentEnv, env Env, job *asyncJob, owned bool, config *Config) error {
 	job.replayLog(config)
 	res, resErr := job.result(config)
-	job.cancel(config)
+	if owned {
+		job.cancel(config)
+	}
 
 	previousEnv, err := config.Revert(env)
 	if err != nil {

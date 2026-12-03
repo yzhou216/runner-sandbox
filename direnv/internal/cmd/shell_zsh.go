@@ -21,8 +21,10 @@ var Zsh Shell = zsh{}
 // SIGINT handling is back in place.
 //
 // While an .envrc loads in the background, _direnv_loading_prompt puts
-// DIRENV_LOADING_PROMPT in front of PS1, and _direnv_async_watch has zle
-// watch a `direnv async-wait` process.  When that process exits, the load has
+// DIRENV_LOADING_PROMPT in front of PS1 and removes it afterwards, wherever a
+// command such as the activate script of a Python virtual environment has
+// moved it.  _direnv_async_watch has zle watch a `direnv async-wait`
+// process.  When that process exits, the load has
 // finished, and _direnv_async_ready applies it and redraws the prompt without
 // waiting for the next command.  It is a plain handler rather than a widget
 // (zle -F -w), so that running it does not count as the last widget, which,
@@ -49,11 +51,11 @@ _direnv_export() {
   trap -- '_direnv_sigint=1' SIGINT
   if [[ ${1-} == zle ]]; then
     # The messages follow the exports behind a NUL byte
-    out="$({ log="$({{.BashSelfPath}} export zsh --async 2>&1 >&3 3>&-)"; print -rn -- $'\0'"$log"; } 3>&1)"
+    out="$({ log="$({{.BashSelfPath}} export zsh --async=$$ 2>&1 >&3 3>&-)"; print -rn -- $'\0'"$log"; } 3>&1)"
     vars=${out%%$'\0'*}
     log=${out:${#vars}+1}
   else
-    vars="$({{.BashSelfPath}} export zsh --async)"
+    vars="$({{.BashSelfPath}} export zsh --async=$$)"
   fi
   trap -- '' SIGINT
   eval "$vars"
@@ -72,7 +74,7 @@ _direnv_export() {
 _direnv_loading_prompt() {
   local prefix=${DIRENV_LOADING_PROMPT-'(direnv: loading) '}
   if [[ -n ${_direnv_prompt_prefix-} ]]; then
-    PS1=${PS1#"$_direnv_prompt_prefix"}
+    PS1=${PS1/"$_direnv_prompt_prefix"/}
     typeset -g _direnv_prompt_prefix=
   fi
   if [[ -n ${DIRENV_LOADING-} && -n $prefix ]]; then

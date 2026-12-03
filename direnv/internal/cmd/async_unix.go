@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"os/exec"
+	"os/signal"
 	"syscall"
 )
 
@@ -43,7 +44,10 @@ func waitAsyncLock(path string) {
 		return
 	}
 	defer func() { _ = f.Close() }()
-	for errors.Is(syscall.Flock(int(f.Fd()), syscall.LOCK_SH), syscall.EINTR) {
+	for {
+		if err := syscall.Flock(int(f.Fd()), syscall.LOCK_SH); !errors.Is(err, syscall.EINTR) {
+			return
+		}
 	}
 }
 
@@ -53,10 +57,20 @@ func keepAsyncLock() {
 	syscall.CloseOnExec(asyncLockFd)
 }
 
+// killAsyncWorker stops the process group of a worker.  The PID comes from
+// the environment, and -1 would signal every process of the user, so it must
+// be above 1.
 func killAsyncWorker(pid int) {
-	if pid > 0 {
+	if pid > 1 {
 		_ = syscall.Kill(-pid, syscall.SIGTERM)
 	}
+}
+
+// ignoreTerminalSignals keeps `direnv async-wait` alive when it shares the
+// process group of the shell, which gets the SIGINT of a Ctrl-C or the SIGTSTP
+// of a Ctrl-Z typed at the prompt
+func ignoreTerminalSignals() {
+	signal.Ignore(syscall.SIGINT, syscall.SIGQUIT, syscall.SIGTSTP)
 }
 
 // notifyAsyncParent sends SIGUSR1 to the shell that started `direnv

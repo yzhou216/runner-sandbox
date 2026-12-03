@@ -30,4 +30,6 @@ func keepAsyncLock() {}
 
 func killAsyncWorker(_ int) {}
 
+func ignoreTerminalSignals() {}
+
 func notifyAsyncParent(_ int) {}
