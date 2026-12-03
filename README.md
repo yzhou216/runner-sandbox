@@ -57,3 +57,14 @@ without the new environment; a nested shell inherits `DIRENV_LOADING`, takes
 the result, and the outer shell then loads again; on the macOS runner,
 Homebrew bash garbles the redraw of a line that wraps onto a third row with a
 long PS1, with or without direnv's prefix.
+
+## Final snapshot
+
+The snapshot was then replaced by the final tree: this branch's fixes for
+Ctrl-C and the stacked prefix, and hooks that pass the shell's PID
+(`--async=$$`), so that only the shell that started a load cancels or removes
+it.  The fix for re-adding `_direnv_hook` to an array PROMPT_COMMAND was left
+out, as it is an upstream bug for a change of its own.  Run 47046198609
+(commit `d41492b`): bash 3.2 on macOS passes everything; on bash 5 (ubuntu,
+macOS Homebrew) only `pcarr: hook added once after re-eval` fails, which is
+that upstream bug.  The `nested` check shows the outer shell keeping its load.
