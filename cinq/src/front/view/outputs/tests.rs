@@ -2,9 +2,10 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the columns of the outputs view, which give way to the device
-
-use super::{Column, DEVICE_ROOM, device_room, fitting};
+use super::{
+    Column,
+    fitting::{DEVICE_ROOM, device_room, fitting},
+};
 use crate::{
     back::{Command, Device, Fault, OutputEdit, OutputId, fresh},
     front::{
@@ -29,7 +30,6 @@ fn app() -> App {
     }
 }
 
-/// Returns an app whose Main plays on a device named `name`
 fn on_device(name: &str) -> App {
     let device = Device::Named {
         id: name.to_owned(),
@@ -38,7 +38,6 @@ fn on_device(name: &str) -> App {
     app_of(fresh(Vec::new()).apply(Command::EditOutput(OutputId(1), OutputEdit::Device(device))))
 }
 
-/// Returns whether the table of `room` columns keeps the New cues column
 fn shows_new_cues(app: &App, room: f32) -> bool {
     fitting(app, wide(room))
         .iter()
@@ -85,7 +84,6 @@ fn a_device_name_too_long_for_any_table_does_not_drive_new_cues_away() {
     assert!(shows_new_cues(&on_device(&"x".repeat(60)), 166.0));
 }
 
-/// Returns whether the table of `room` columns shows the `column`
 fn shows(app: &App, column: Column, room: f32) -> bool {
     fitting(app, wide(room))
         .iter()
