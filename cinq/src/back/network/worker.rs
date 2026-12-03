@@ -48,9 +48,7 @@ pub(super) fn work(
         })
         .fold(None, |link, message| {
             // Nothing came within the quiet spell, which ends the burst
-            let Some((handed, outgoing)) = message else {
-                return None;
-            };
+            let (handed, outgoing) = message?;
             let delivered = survive::survived("network output", || {
                 deliver(link, outgoing, handed, patience, &resolve)
             })
