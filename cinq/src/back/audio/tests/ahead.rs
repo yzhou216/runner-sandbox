@@ -2,16 +2,15 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which sounds are made ready ahead, by the cues that start soon
-
 use std::path::PathBuf;
 
 use super::{READY_AHEAD, cues_within, upcoming, upcoming_cues};
-use crate::back::{
-    Command,
-    workspace::tests::{
-        GO, audio, continued, continuing_after, loaded, pre_waiting, silent, video, workspace,
+use crate::{
+    back::{
+        Command,
+        workspace::tests::{GO, continued, continuing_after, pre_waiting, workspace},
     },
+    testing::{audio, loaded, silent, video},
 };
 
 #[test]
@@ -21,7 +20,9 @@ fn sounds_made_ready_are_those_of_the_next_go_and_of_runs_yet_to_sound() {
     assert_eq!(upcoming_cues(&workspace), [1, 2]);
     let fired = workspace.apply(GO);
     assert_eq!(upcoming_cues(&fired), [2, 3]);
-    let wanted = upcoming(&fired, READY_AHEAD).remove(0).wanted;
+    let wanted = upcoming(&fired, READY_AHEAD, |_| vec![None])
+        .remove(0)
+        .wanted;
     assert_eq!(wanted.path, PathBuf::from("/show/sound.ogg"));
 }
 

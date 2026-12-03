@@ -7,7 +7,6 @@
 use super::line::Recall;
 use crate::{back::CueId, front::Spot};
 
-/// Search line while it is open
 pub(in crate::front) struct Search {
     pub text: String,
     /// Whether the search goes up the list, as Vim's `?` does
@@ -15,7 +14,6 @@ pub(in crate::front) struct Search {
     /// Selection as it was when the line opened, where cancelling the search
     /// puts it back and where the search looks first
     pub(super) began: Spot,
-    /// Whether no row matches the text
     pub(super) missed: bool,
     /// Whether the line tells so, which it does for a while
     pub warned: bool,
