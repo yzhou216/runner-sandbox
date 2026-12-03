@@ -1,47 +1,58 @@
 <!--
-SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
-
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# direnv: zsh hook of asynchronous loading tested in tmux on Ubuntu and Darwin; redraw and Ctrl-C fixed
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+This session tests the zsh hook of direnv's asynchronous loading, an
+unreleased feature, with an interactive zsh driven in tmux.  `direnv/` is a
+snapshot of the feature with a changed `internal/cmd/shell_zsh.go`;
+`zsh/base-shell_zsh.go` is the hook of the snapshot before the change.  The
+workflow `.github/workflows/direnv-async-zsh.yml` runs a matrix over the
+runner and the hook (`work` is the changed hook, `base` the original one):
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+- `go test ./...` with zsh installed, which includes `TestHookPreservesSIGINT`
+  and `TestZshHookEvalContext`;
+- the upstream `zsh ./test/direnv-test.zsh`;
+- `zsh/zsh-async.sh`, 23 checks of the prompt, the redraw when a load
+  finishes, Ctrl-C, cancelling, reloading, `DIRENV_LOADING_PROMPT`, `async =
+  false`, the exit status, options and traps, yank-pop, a waiter that exits at
+  once, non-interactive shells and subshells, a shell without zle, quiet
+  logging, nested shells, PS2, incremental search, and open file
+  descriptors, with a pane capture after every step;
+- `zsh/zle-redraw.sh`, an experiment without direnv that compares ways for a
+  `zle -F` handler to print and redraw.
 
-## Setup
+The `base` jobs fail on purpose: they show the bugs that the change fixes.
 
-Fork this repository, then clone it into the agent's skills directory:
+## Runners and results
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+| Run | Commit | Jobs |
+| --- | --- | --- |
+| [47010189819](https://github.com/yzhou216/runner-sandbox/actions/runs/47010189819) | `4565840` | work: pass on ubuntu-latest and macos-latest; base: fail on both |
+| [47011810648](https://github.com/yzhou216/runner-sandbox/actions/runs/47011810648) | `781da31` | work: pass on ubuntu-latest, macos-latest cancelled by the next push; base: fail on both |
+| [47013720246](https://github.com/yzhou216/runner-sandbox/actions/runs/47013720246) | `e2e1d7a` | work: pass on ubuntu-latest (zsh 5.9), ubuntu-22.04 (zsh 5.8.1), and macos-latest (/bin/zsh 5.9); base: fail on ubuntu-latest and macos-latest |
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+`go test ./...` and the upstream zsh test passed in every job.  In the last
+run, the changed hook passed 23 checks and recorded 4 observations on every
+runner; the original hook failed 15 checks on both runners.
 
-## Contributing
+## Findings
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- The original ready widget ran `zle -I`, the export, and `zle reset-prompt`.
+  zle then drew the new prompt one line too high (it sends ESC M), over the
+  last replayed message, so `direnv: export +SLOW` vanished from the screen.
+  The changed hook collects the messages of direnv first: with messages, it
+  prints them after `zle -I` and lets zle draw the prompt anew; without
+  messages, it only calls `zle reset-prompt`.
+- Ctrl-C in the wait window made zsh abandon the hook, so the exports that
+  record the background load were dropped, the next prompt started a second
+  load and waited again, and the first worker ran on unclaimed.  The changed
+  hook notes the interrupt in a trap, applies the exports, and then passes the
+  interrupt on, so the rest of the command line is still aborted.
+- `zle -F -w` makes the handler count as the last widget, which breaks a
+  yank-pop right after the redraw; the changed hook registers a plain
+  handler, which redraws the same way.
+- A nested interactive shell inherits `DIRENV_LOADING`, claims the job, and
+  the outer shell then loads again from scratch; this needs a change in the Go
+  core.
