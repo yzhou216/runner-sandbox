@@ -89,7 +89,7 @@ fn saving_writes_the_text_that_the_file_holds_and_marks_the_show_saved() {
     let directory = temporary();
     let file = directory.path().join("storm.cinq.toml");
     let changed = renamed(storm(), "Cue");
-    let messages = run(changed.save_to(file.clone()));
+    let messages = run(changed.save_to(file.clone()).1);
     let [Message::Report(Report::Saved(saved))] = messages.as_slice() else {
         panic!("saving gives one answer");
     };
@@ -99,4 +99,23 @@ fn saving_writes_the_text_that_the_file_holds_and_marks_the_show_saved() {
         Some(changed.workspace.show(file.parent()))
     );
     assert!(!changed.saved(saved.clone()).show.unsaved());
+}
+
+#[test]
+fn saves_number_higher_each_time_and_carry_on_in_the_show_that_opens() {
+    let directory = temporary();
+    let file = directory.path().join("storm.cinq.toml");
+    let serial = |app: App| {
+        let (app, task) = app.save_to(file.clone());
+        let messages = run(task);
+        let [Message::Report(Report::Saved(saved))] = messages.as_slice() else {
+            panic!("saving gives one answer");
+        };
+        (app, saved.serial)
+    };
+    let (first, one) = serial(storm());
+    let (second, two) = serial(first);
+    let (opened, three) = serial(second.opened(found(Some(CALM), Some(SHOW), None)));
+    assert_eq!((one, two, three), (1, 2, 3));
+    assert_eq!(opened.show.saves, 3);
 }
