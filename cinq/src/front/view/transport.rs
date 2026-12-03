@@ -8,6 +8,7 @@ use iced::{
     Element, Fill,
     widget::{Row, column, container, responsive, row, text, text::Wrapping},
 };
+use itertools::Itertools;
 
 use super::{
     SPACING, TEXT_SIZE, button, char_width, faults, format, height_of, theme,
@@ -70,13 +71,12 @@ fn chain_line(app: &App, chain: String) -> String {
     [
         format::paused(held),
         app.workspace
-            .moving(app.list)
+            .moving(app.navigation.list())
             .map(|(target, seconds)| format::moving(target, seconds)),
     ]
     .into_iter()
     .flatten()
     .chain([chain])
-    .collect::<Vec<_>>()
     .join("; ")
 }
 

@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of GO, the clock, stops, pauses, and panics
-
 mod clips;
 mod fading;
 
