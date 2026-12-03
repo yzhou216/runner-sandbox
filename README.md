@@ -4,44 +4,43 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# direnv async loading: fish hook in tmux on fish 3.7.0, 4.2.1 and 4.9.3, patched hook passes all 85 checks, snapshot hook fails 11
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+This session tests the fish hook of an unreleased asynchronous loading mode
+of direnv (`async = true` in `direnv.toml`, `direnv export fish --async`,
+`direnv async-wait --signal`, SIGUSR1 handler that redraws the prompt).
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+- `direnv/` is a snapshot of the direnv tree with the async feature and a
+  patched `internal/cmd/shell_fish.go`.  It keeps direnv's MIT license.
+- `base/shell_fish.go` is the fish hook of the snapshot before the patch.
+  The `base` jobs copy it over the patched file before building.
+- `tests/fish-async.sh` drives an interactive fish in a 120x40 tmux pane,
+  one fresh fish and tmux session per check, with a throwaway HOME and XDG
+  directories, and saves a pane capture after every step.  Every check runs
+  even after another one failed; the script exits 1 if any assertion failed.
+- `.github/workflows/direnv-async-fish.yml` builds direnv, runs the script,
+  the upstream `fish ./test/direnv-test.fish`, and `go test ./...`, and
+  uploads everything as `out.tar.gz`.
 
-## Setup
+## Runners and results
 
-Fork this repository, then clone it into the agent's skills directory:
+| runner | fish | tmux | patched hook | snapshot hook |
+| --- | --- | --- | --- | --- |
+| ubuntu-24.04 (apt) | 3.7.0 | 3.4 | 85 of 85 pass | 11 failures |
+| ubuntu-latest, Ubuntu 26.04 (apt) | 4.2.1 | 3.6 | 85 of 85 pass | 11 failures |
+| macos-latest, macOS 26 arm64 (Homebrew) | 4.9.3 | 3.8 | 85 of 85 pass | not run |
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+The upstream fish test and `go test ./...` pass in every job.
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+- Run 47010609096 (commit 57d2a74): the final result above.
+- Run 47009557693 (commit 56871f3): the same, except that one assertion of
+  the script itself was wrong on fish 3.7.0 (tmux turns the tabs of `jobs`
+  into spaces); fixed in 57d2a74.
+- Run 47009412484 (commit f39917d): cancelled by the next push.
 
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+The snapshot hook fails because a Ctrl-C at the prompt kills the waiter
+(which shares the process group of fish), a Ctrl-C while direnv waits for
+the load cancels the fish event handler before it sources the result, the
+replayed messages are printed on the old prompt line (or over the command
+line), a user's `fish_mode_prompt` loses `$status` behind the wrapper, and an
+erased `fish_mode_prompt` comes back as an empty function.
