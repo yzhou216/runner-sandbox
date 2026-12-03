@@ -75,7 +75,7 @@ focused() {
 
 # Window frame as "x y w h", in whole points
 frame() {
-  yabai -m query --windows --window "$1" | jq -r '.frame | [.x, .y, .w, .h] | map(round) | join(" ")'
+  yabai -m query --windows --window "$1" | jq -r '.frame | [.x, .y, .w, .h] | map(round + 0) | join(" ")'
 }
 
 window() {
@@ -87,7 +87,7 @@ layout() {
 }
 
 display_frame() {
-  yabai -m query --displays --display | jq -r '.frame | [.x, .y, .w, .h] | map(round) | join(" ")'
+  yabai -m query --displays --display | jq -r '.frame | [.x, .y, .w, .h] | map(round + 0) | join(" ")'
 }
 
 # Windows of Alacritty on the current space, by id
@@ -302,11 +302,15 @@ bindings)
   press return cmd,alt
   check zoom-back "$little now [$(frame "$little")], want [$little_frame]" test "$(frame "$little")" = "$little_frame"
 
-  # cmd - f: fullscreen over the padding and the bar
+  # cmd - f: fullscreen over the padding and the bar, from edge to edge and
+  # down to the bottom; yabai leaves the room of the menu bar (run
+  # 47093514636)
   yabai -m window --focus "$little"
   before=$(frame "$little")
   press f cmd
-  check fullscreen "[$before] now [$(frame "$little")], want [$dx $dy $dw $dh]" test "$(frame "$little")" = "$dx $dy $dw $dh"
+  read -r x y w h <<<"$(frame "$little")"
+  check fullscreen "[$before] now [$x $y $w $h], want x $dx, width $dw, bottom $((dy + dh))" \
+    test "$x $w $((y + h))" = "$dx $dw $((dy + dh))"
   shot fullscreen
   press f cmd
   check fullscreen-off "now [$(frame "$little")], want [$before]" test "$(frame "$little")" = "$before"
@@ -343,14 +347,12 @@ bindings)
   after=$(for id in "${ids[@]}"; do frame "$id"; done)
   check rotate-back "frames as before" test "$before" = "$after"
 
-  # cmd + alt - equal and minus: the gap between the largest window and
-  # the nearest one to its right
+  # cmd + alt - equal and minus: the narrowest gap between two tiled windows
+  # side by side
   gap() {
-    local big
-    big=$(largest)
-    yabai -m query --windows --space | jq -r --argjson big "$big" '
-      (map(select(.id == $big))[0].frame) as $b
-      | [.[] | select((.app | ascii_downcase) == "alacritty" and .frame.x > $b.x + 1) | .frame.x - ($b.x + $b.w)]
+    yabai -m query --windows --space | jq -r '
+      [.[] | select((.app | ascii_downcase) == "alacritty" and ."is-floating" == false) | .frame] as $f
+      | [$f[] as $a | $f[] as $b | select($b.x > $a.x + $a.w - 1) | $b.x - ($a.x + $a.w)]
       | min | round'
   }
   before=$(gap)
@@ -457,7 +459,7 @@ bindings)
   click_space() {
     local x y w h height
     read -r x y w h <<<"$(sketchybar --query "space.$1" |
-      jq -r '.bounding_rects | to_entries[0].value | (.origin + .size) | map(round) | join(" ")')"
+      jq -r '.bounding_rects | to_entries[0].value | (.origin + .size) | map(round + 0) | join(" ")')"
     read -r _ height < <("$desk" screen)
     # Bounding rects may count from the bottom of the screen
     ((y > height / 2)) && y=$((height - y - h))
