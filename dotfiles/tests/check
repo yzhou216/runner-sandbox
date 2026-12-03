@@ -125,7 +125,12 @@ git_config() {
 
 check shellcheck shellcheck shellcheck_all
 check bash bash bash_login
-check vim vim vim_start
+# Ubuntu points vim at Neovim once both are installed
+if vim --version 2>/dev/null | grep -q '^NVIM'; then
+  printf 'skip vim: vim is Neovim\n'
+else
+  check vim vim vim_start
+fi
 check nvim nvim nvim_start
 check tmux tmux tmux_start
 check emacs emacs emacs_parens
