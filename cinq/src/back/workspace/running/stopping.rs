@@ -56,13 +56,20 @@ impl Workspace {
     /// through other runs that have yet to start, a step of the chain at a
     /// time, so that a chain of any length takes no more stack
     pub(super) fn followers(&self, run: u32) -> Vec<u32> {
+        self.followers_among(run, Active::waiting)
+    }
+
+    /// Returns the runs that the run `run` would start, as
+    /// [`Workspace::followers`] tells, counting only those that `pending`
+    /// holds for
+    pub(super) fn followers_among(&self, run: u32, pending: impl Fn(&Active) -> bool) -> Vec<u32> {
         // The runs that wait for each run, with their places among the
         // active, so that a step finds them without a scan of every run
         let waiting: HashMap<u32, Vec<(usize, u32)>> = self
             .active
             .iter()
             .enumerate()
-            .filter(|(_, next)| next.waiting())
+            .filter(|(_, next)| pending(next))
             .filter_map(|(place, next)| next.after.map(|after| (after, (place, next.run))))
             .into_group_map();
         iter::successors(Some(vec![run]), |started| {

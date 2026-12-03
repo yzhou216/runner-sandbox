@@ -63,11 +63,12 @@ impl Workspace {
     }
 
     /// Returns the runs that wait for the run of a group to end, directly
-    /// or through other runs that have yet to start, which are not those of
-    /// the cues that the group holds
+    /// or through other runs that have yet to act, which are not those of
+    /// the cues that the group holds.  A tick that moves the clocks far may
+    /// have taken one past its start, which it has yet to begin.
     fn waiting_for_end_of(&self, group: &Active) -> Vec<u32> {
         let members = self.with_members(group.id);
-        self.followers(group.run)
+        self.followers_among(group.run, |next| !next.started)
             .into_iter()
             .filter(|&run| {
                 self.active
