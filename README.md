@@ -4,44 +4,67 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# direnv asynchronous loading: complete test suite of a snapshot against upstream 3d0b4ae, with Nix on x86_64-linux and aarch64-darwin, cross builds, go test -race, forced --async suites, and probes
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+`direnv/` holds a snapshot of direnv with opt-in asynchronous loading
+(`direnv export --async`, `direnv async-load`, `direnv async-wait`, and new
+bash, zsh, and fish hooks).  It keeps direnv's MIT license.  The workflow
+[direnv-async-suite.yml](.github/workflows/direnv-async-suite.yml) tests it
+side by side with the upstream commit it is based on, so that each failure
+is either new or pre-existing:
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+| job | runners | what |
+| --- | --- | --- |
+| base | ubuntu-latest | finds the upstream base by comparing trees ([suite/find-base.sh](suite/find-base.sh)) |
+| nix | ubuntu-latest, macos-latest | every `checks.<system>` of the flake, `--keep-going`, one log per check ([suite/nix-checks.sh](suite/nix-checks.sh)) |
+| cross | ubuntu-latest | `go vet` and `go build` with CGO_ENABLED=0 for solaris, illumos, aix, dragonfly, windows, plan9, darwin, freebsd, netbsd, and openbsd ([suite/go-cross.sh](suite/go-cross.sh)) |
+| race | ubuntu-latest | `go vet` and `go test -race ./...` with zsh and fish from apt |
+| forced | ubuntu-latest, macos-latest | the bash, zsh, and fish suites with every export forced to `--async` and `async_timeout = "60s"` ([suite/forced-async.sh](suite/forced-async.sh)) |
+| probes | ubuntu-latest, macos-latest | background loads without a terminal, snapshot only ([suite/probes.sh](suite/probes.sh)) |
 
-## Setup
+[direnv-async-stress.yml](.github/workflows/direnv-async-stress.yml) runs
+only when its own files change.  It runs the plain bash and zsh suites 40
+times each next to `make dist` ([suite/stress.sh](suite/stress.sh)).
 
-Fork this repository, then clone it into the agent's skills directory:
+## Outcome
+
+| run | commit | result |
+| --- | --- | --- |
+| [47006114889](https://github.com/yzhou216/runner-sandbox/actions/runs/47006114889) | 23bc6f8 | all of nix, cross, and race pass for both sources |
+| [47008983284](https://github.com/yzhou216/runner-sandbox/actions/runs/47008983284) | 3cd2cd7 | forced suites pass; on Darwin, fish reached only 9 workers (fixed in the harness); last job cancelled by the next push |
+| [47010781958](https://github.com/yzhou216/runner-sandbox/actions/runs/47010781958) | 4efdad6 | test-zsh of the snapshot on x86_64-linux failed in process-fork (flaky, see below); probes fail; Darwin jobs cancelled by the next push |
+| [47013668147](https://github.com/yzhou216/runner-sandbox/actions/runs/47013668147) | 3cd37fd | everything passes except the nested-shell probes |
+| [47013668497](https://github.com/yzhou216/runner-sandbox/actions/runs/47013668497) | 3cd37fd | stress with busy loops: no failure in 26 runs per source |
+| [47043094641](https://github.com/yzhou216/runner-sandbox/actions/runs/47043094641) | cc48932 | stress next to `make dist`: process-fork failed in 12 of 40 runs for upstream and 1 of 40 for the snapshot, all in zsh |
+| [47044384594](https://github.com/yzhou216/runner-sandbox/actions/runs/47044384594) | e94768c | final: everything passes except the nested-shell probes |
+
+- Nix: all 12 checks on x86_64-linux and all 11 on aarch64-darwin pass for
+  both sources, golangci-lint with 0 issues.
+- Cross: vet and build pass on all 10 targets for both sources.  solaris,
+  illumos, aix, windows, and plan9 compile `async_other.go`; the others
+  compile `async_unix.go`.
+- go test -race: 64 tests pass for both sources, with no data race.  No
+  test covers the new code.
+- Forced --async: all suites pass on both runners.  The snapshot ran 42, 39,
+  and 19 workers in the bash, zsh, and fish suites, left no job directory
+  or worker behind, and upstream ran none, as it ignores the flag.
+- Probes: 27 checks pass and 5 fail on both runners.  A shell started while
+  its parent loads inherits `DIRENV_LOADING` and takes over the parent's
+  job: it either applies and removes it, or, in another directory, cancels
+  it and kills the parent's worker.  The parent then loads again.
+- The process-fork test fails when `direnv export` takes over a second,
+  which a busy runner causes for upstream as well, so its failure in
+  47010781958 is pre-existing.
+
+## Testing a newer snapshot
 
 ```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
+suite/update-snapshot.sh /path/to/snapshot "direnv: snapshot <what changed>"
+git push
+scripts/follow.sh
 ```
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+`update-snapshot.sh` replaces `direnv/` and adds
+`test/config/direnv/direnvrc`, which direnv's own `.gitignore` would leave
+out.  The base job finds the upstream commit again, also after a rebase;
+set `UPSTREAM_SHA` in the workflow to pin one.
