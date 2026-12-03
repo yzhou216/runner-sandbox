@@ -210,10 +210,11 @@ hole opened inside the group.  The clause lines below continue the line
 `area shape = match shape`, and each `|` starts a new repetition of the clause
 rule:
 
+<!-- example: skip -->
 ```haskell
 area shape = match shape
-  | Square side => side * side
-  | Rectangle width height => width * height
+  | Square side ⇒ side * side
+  | Rectangle width height ⇒ width * height
 ```
 
 A `where` group works the same way: the expression before `where` continues into
@@ -346,7 +347,7 @@ A `RuleTable` indexes its rules two ways.  Rules that start with a literal token
 are keyed by its spelling: `{`, `[`, `type`, `open`, `infix`, or `if` for the
 mixfix name `if_then_else_`.  Rules that start with a hole are keyed by the
 first literal after their leading holes: `.` for projection and local open,
-`where`, `=>` for the lambda, `+` for `_+_`, and `=` or `:` for binding rules.
+`where`, `⇒` for the lambda, `+` for `_+_`, and `=` or `:` for binding rules.
 A rule must contain at least one literal token, since a rule made only of holes
 has no key.
 
@@ -407,14 +408,14 @@ rule's parse.  Entering a paren group starts an empty set, so `(then)` inside an
 
 ### Cover grammar
 
-The lambda `patterns:pattern+ "=>" body:expression` and the binding rules keyed
+The lambda `patterns:pattern+ "⇒" body:expression` and the binding rules keyed
 on `=` begin with pattern holes, and the parser cannot know it is reading
 patterns until it reaches the literal.  It parses the left side as an expression
-and converts it there, as JavaScript parsers do for arrow functions.  The `=>`
+and converts it there, as JavaScript parsers do for arrow functions.  The `⇒`
 rule has the lowest left binding power, so its left operand reaches back to the
 start of the enclosing group or hole.  The conversion keeps names, `_`, literals
 and parenthesized parts, splits an application into a sequence of patterns,
-keeps operator applications as operator patterns (`x :: rest`), and rejects
+keeps operator applications as operator patterns (`x ∷ rest`), and rejects
 anything else with an error that names the rule.  The left side's concrete nodes
 are re-tagged as pattern holes.  Leading holes of category `pattern` or `name`
 are read through this conversion, and a rule whose leading hole has any other
@@ -428,8 +429,8 @@ a cover expression, and if a binding rule's literal follows, the line is a
 binding.  A line that matches no binding rule is an expression, which only the
 last line of a block may be.
 
-Juxtaposed patterns are ambiguous before resolution: `| Circle radius =>` is one
-pattern and `x y =>` is two, and only scope says which names are constructors.
+Juxtaposed patterns are ambiguous before resolution: `| Circle radius ⇒` is one
+pattern and `x y ⇒` is two, and only scope says which names are constructors.
 The parser produces a flat sequence, and the resolver groups it.  The standard
 surface's definition and destructuring rules are both keyed on `=` and match the
 same tokens; [prelude](prelude.md) chooses by whether the head of the left side
@@ -566,7 +567,7 @@ the rule is marked one-way and printers fall back for its nodes.
 
 ### Procedural macros
 
-`%macro name expression` binds `name` to a macro of type `Syntax -> Syntax`,
+`%macro name expression` binds `name` to a macro of type `Syntax → Syntax`,
 optionally with a `Context` argument.  Using a macro in the module that defines
 it is an error.  At a use in another module the expander calls
 `MacroRunner::run`, which the driver implements:
@@ -745,7 +746,7 @@ The resolver turns kernel terms into a `ResolvedModule` in which every name is a
 - Each `%let` group is split into strongly connected components with Tarjan's
   algorithm, in dependency order, which keeps inferred types as general as
   possible.  A recursive component must consist of `%lambda` definitions only.
-  Anything else, such as `ones = 1 :: ones`, is an error that names the cycle.
+  Anything else, such as `ones = 1 ∷ ones`, is an error that names the cycle.
   The output marks each component as a `RecursiveGroup`.
 - It reports duplicates: a variable bound twice in one clause, `%or` branches
   that bind different names, a label repeated in a record or record type, a
@@ -782,7 +783,7 @@ with a row, the unifier rewrites the other row until the label is at its head: a
 variable tail is bound to a fresh extension, and an `Empty` tail is a missing
 field error.  Leijen's side condition on the two tails keeps rewriting finite.
 A record literal has a closed row, `record.name` has type
-`{ name : a | rest } -> a`, and update keeps the set of labels but may change a
+`{ name : a | rest } → a`, and update keeps the set of labels but may change a
 field's type.
 
 ### Equality constraints
@@ -928,7 +929,7 @@ in the `i64` range are always `SmallInteger`; arithmetic uses checked `i64`
 operations and promotes to `BigInteger` on overflow, and the canonical form lets
 equality compare variants directly.  The large case uses `num-bigint`, with
 `num-integer` for division and remainder.  It is pure Rust, needs no C
-toolchain, and is licensed MIT or Apache 2.0 like the workspace; its speed
+toolchain, and is licensed MIT or Apache 2.0; its speed
 matters only for very large numbers, which the small-integer path keeps rare.
 `malachite` is faster on large numbers but is licensed LGPL 3.0, and `rug` wraps
 GMP, which adds a C dependency and the same license question.  Rounding of
@@ -1147,15 +1148,18 @@ these Rust forms:
 
 - the cache key: `blake3` hashes of the module's path and source text, of the
   manifest settings that affect the module (the prelude, the source directories
-  and the expansion limits), and of the interface of each module of its starting
+  and the expansion limits), of the interface of each module of its starting
   scope and each import, with the path the import was asked for, so that a path
-  that now finds another file invalidates the key,
-- the hash of the code that the module's macros run,
+  that now finds another file invalidates the key, and of the code that each
+  macro its expansion ran could run, by the module that defines the macro,
+- the hash of its code file and its interface hash, which importers record,
 - the module's `ModuleExports`: exported names and type members, the notation in
   declaration order (`SyntaxRule` values with pieces, templates as `Syntax` with
-  scope sets and provenance, fixities, token rules and the mixfix setting),
-  macro bindings as the variables of their functions in the code file, and the
-  module-level part of the binding table with the spans of its bindings,
+  scope sets and provenance, fixities, token rules and the mixfix setting), and
+  macro bindings as the variables of their functions in the code file,
+- the bindings the module makes at its top level, in order and with their spans,
+  hidden names included; the exports that an `open` or the starting scope binds
+  are kept as the module they come from with the scopes they get,
 - the type scheme of every field of the module's record, and what the module
   adds to the type environment: the scheme of every module-level binding, hidden
   ones included, its data types with their constructors, arities and equality
@@ -1164,11 +1168,50 @@ these Rust forms:
   warnings, which are reported again whenever it is loaded.
 
 Hash maps are encoded with their entries sorted, so equal modules give equal
-files.  A span refers to its whole source file, so each file holds a table of
-the source files its spans name, each by its path and the hash of its text, and
-a span is a position in that table and a byte range.  A module is loaded only
-after every module its key names, so the files a table names have all been read;
-a table entry that matches no file read is a miss like any other.
+files.  When a module is loaded, from source or from the cache, the driver makes
+the table its importers resolve against from its top-level bindings and from
+those of every module it imports, each once, with the exports they open as those
+modules have them then.  An importer's table is the union of the tables it
+loads, as [binding tables](#hygiene-data-structures) describe.
+
+The interface hash covers what importers can observe of a module: the encoding
+of all of its interface but the key, the code file's hash and the warnings, made
+with every span and source file left out and with the variables of each type
+scheme numbered in the order they appear, and after it the interface hashes of
+the modules the key names, since the module's own bindings hold their exports
+and its importers' tables hold their bindings.  Nothing in it depends on where
+text lies.  A definition is named by its block, its name and how many earlier
+definitions of the block share the name, and the clauses of one function share
+that name.  The scope that a line such as `open` or `syntax` adds to the rest of
+its block is named by how many such lines come before it.  The introduction
+scope of a rule's expansion is named by what the rule is (its category,
+literals, definition scopes and file) and by the use's place in its line, with
+the line named by its text and how many earlier lines have the same text, and a
+template places everything it introduces, literals included, at the use.  A
+comment, a blank line, a new body for a function whose scheme stays the same, or
+a removed signature that inference agrees with leaves the hash alone; a new
+export, scheme, data type, rule, fixity or macro changes it.
+
+The code that a module's macros run is something only the modules that run them
+can observe, so the interface hash leaves out code.  The driver records the
+modules whose macros each expansion runs, and the key holds, for each, a hash of
+that module's code file and of the code of every module it imports, made when
+those modules load, so an edit to anything such a macro can call recompiles the
+modules that called it.  A template's expansion runs nothing while its importer
+is compiled: it names the template's hidden helpers by their variables, whose
+names and schemes are in the interface hash, and calls their code when it runs.
+
+A span refers to its whole source file, so each file holds a table of the source
+files its spans name, each by its path and the hash of its text, and a span is a
+position in that table and a byte range.  A module is loaded only after every
+module its key names, so the files a table names have all been read; a table
+entry that matches no file read is a miss like any other.  A module loaded from
+the cache therefore never reports a place in text that has changed.  Its own
+spans point into its own file, which its key covers, and its interface keeps no
+binding or template place of another file, so an edit elsewhere leaves it valid.
+The trees that another module's macros build keep the places of that module's
+quotations, so a module that ran such a macro is compiled again when the
+macro's file changes, whatever its interface hash says.
 
 The code file holds the module's resolved terms.  Loading a module runs them in
 the interpreter, which gives the module its value and defines its macros'
@@ -1176,9 +1219,13 @@ functions for the modules that expand calls of them, and `mlisp build` lowers
 them to LLVM IR as it lowers a module compiled from source.  A module is
 recompiled when its key changes, and its importers only when its interface hash
 changes, so editing a function body without changing its type, any notation or
-any macro recompiles one module (early cutoff).  Importers link to the new code
-by name when it loads.  The files a command names are always compiled from
-source, and their interfaces are written like any other.
+any macro recompiles one module (early cutoff).  An importer's code names
+another module's definitions by their variables, which come from that module's
+interface, and its native code by their symbols, so an importer loaded from the
+cache runs against the new code of a module that was compiled again, and an
+abort in that code is reported where the new text has it.  The files a command
+names are always compiled from source, and their interfaces are written like any
+other.
 
 Reads go through the driver's `Cache` trait and the files to write are part of
 what a session produces, so the driver stays free of the file system.  The
@@ -1391,35 +1438,85 @@ The kernel-only suite under `tests/kernel/` has a manifest with
 syntax.  It runs from M0 onward, so no core feature can come to depend on the
 prelude.
 
-`cargo xtask prelude-names` enforces the nothing-reserved rule.  It compiles
-`library/`, collects every exported name and operator part (`if`, `then`,
-`match`, `=`, `->`, `|`, `.`, `[`), parses the Rust sources of the compiler
-crates with `syn`, and fails when a string or character literal equals one of
-them.  Its allow list holds the kernel's own spellings (`(`, `)`, `"`, `_`, the
-`%` names, and in the reader the point, exponent letter and sign of number
-literals), the manifest values `standard`, `lisp` and `none`, and the reserved
-package names `kernel` and `unicode`, each with a comment saying why.  Test code
-and test data are excluded.
+The test `crates/driver/tests/prelude_names.rs` enforces the nothing-reserved
+rule.  It expands every module of `library/` and collects every exported name
+and operator part (`if`, `then`, `match`, `=`, `→`, `|`, `.`, `[`) and the
+spellings of the exported token rules.  It parses the Rust sources of the
+compiler crates with `syn` and fails when a string, character or byte literal
+equals one of them, inside a macro call or not.  Test code and test data are
+excluded: `tests` modules and files, items marked `#[test]` or `#[cfg(test)]`,
+and the `generator` crate.  Its allow list groups literals by crate, and each
+group gives its reason: the kernel's own spellings (`(` and `)`, the point and
+exponent sign of number literals in the reader, the piece notation and hole
+categories of `%syntax` in the notation parser, the words of `%fixity` and
+`%token`, and the fields of the primitive records), the departures that
+[status](status.md) lists, output for people, such as the type names in
+diagnostics, and names that only look alike, such as diagnostic codes and the
+names of LLVM values.  An entry that no literal needs any more fails the test,
+so the list stays as short as the sources allow.  The manifest values and the
+reserved package names `kernel` and `unicode` need no entry, since no module of
+the library exports them.
 
-`cargo xtask doc-examples` extracts every `haskell` and `scheme` block from
-`doc/*.md` with `pulldown-cmark` and compiles it in memory: `haskell` blocks
-with the standard prelude, `scheme` blocks with the Lisp prelude, or with
-`prelude = "none"` when the first form starts with `(%`.  An HTML comment before
-a block changes what is checked: `<!-- example: skip -->` for grammar shapes,
-`<!-- example: error unreachable-clause -->` for a block that must fail with
-that code, and `<!-- example: value 3 -->` for a block whose `main` must print
-that value.  Until M5, `xtask/known-failures.txt` lists examples that need later
-milestones, and the list may only shrink.
+The test `crates/driver/tests/documentation.rs` extracts every `haskell` and
+`scheme` block from `doc/*.md` with `pulldown-cmark` and compiles it in memory:
+`haskell` blocks with the standard prelude, `scheme` blocks with the Lisp
+prelude, or with `prelude = "none"` when the first form starts with `(%`.  Each
+document is a project of its own.  A block must compile without warnings, and
+it must be formatted as `mlisp format` writes it; a Lisp block is compared up to
+its layout, since the Lisp printer writes each top-level form on one line.  When
+a `text` block right after it shows `$ mlisp run` and the output, or a
+diagnostic whose first line is its code, the block must print that output or
+fail with that code.  HTML comments before a block change what is checked, one
+directive in each:
 
-The reader and parser are fuzzed with `cargo-fuzz`.  Targets in `fuzz/` read
-arbitrary UTF-8 with kernel token rules, with the standard prelude's token
-rules, and through the full notation parser with the standard scope loaded from
-its embedded interface.  Each checks that nothing panics, that the concrete tree
-reproduces the input, and that every diagnostic span lies inside the input.  A
-fourth target checks format idempotence on inputs that read without errors.
-Continuous integration fuzzes each target every night for a fixed time, starting
-from a corpus of the test programs and doc examples. `criterion` benchmarks read
-a generated 10,000-line file in each surface and check a 100-module project.
+| Directive | Meaning |
+|---|---|
+| `<!-- example: skip -->` | A fragment, such as a grammar shape, signatures alone or a form's operands |
+| `<!-- example: error unreachable-clause -->` | The block must fail with that code |
+| `<!-- example: warning open-fixity -->` | The block must compile with a warning of that code |
+| `<!-- example: value 3 -->` | The block's `main` must print that value |
+| `<!-- example: file source/score.mlisp -->` | The block is saved as that file of the document's project and compiled as it, and later blocks can import it |
+| `<!-- example: continues -->` | The block adds to the program of the example before it, or of the example named after the word, such as `continues algebraic-data-types:1` |
+| `<!-- example: prelude standard -->` | The block is read with that prelude: `standard`, `lisp`, `none` or the path of a file of the project |
+| `<!-- example: unformatted -->` | The block's layout is not the formatter's on purpose, as in the examples of layout rules |
+
+An example is named by its document, the anchor of its section and its position
+among the section's examples, as in `types.md#lazy-constructor-fields:1`.
+`crates/driver/tests/documentation/known-failures.txt` lists the examples that
+show what the compiler does not do yet, each marked `fails` or `unformatted`
+with the reason.  A listed example that passes fails the test, so the list only
+shrinks.
+
+The reader and parser are fuzzed with `cargo-fuzz`.  `fuzz/` is a workspace of
+its own, which the compiler's workspace excludes, with four targets.
+`read-kernel` and `read-standard` read arbitrary UTF-8 with kernel token rules
+and with the token rules a module of the standard surface starts with.  Since
+the reader keeps no concrete tree beyond its tokens, they check that the tokens,
+the comments and the whitespace between them give the input back, that layout
+finds the tokens the lexer finds, and that each token's text is what its span
+holds or the main spelling of an alias it holds. `parse-standard` expands the
+input through the full notation parser with the standard prelude, which the
+target compiles once when it starts. `format-idempotent` formats the input in
+the standard and in the Lisp surface and checks that formatting the result again
+changes nothing; an input that does not read, or that the formatter refuses, is
+left alone.  Every target checks that nothing panics and that every span of a
+diagnostic or a kernel term lies inside its file on character boundaries, and
+draws each diagnostic as `mlisp` does. `fuzz/seed-corpus.sh` seeds the corpora
+from the programs under `tests/` and `library/` and the `haskell` and `scheme`
+blocks of the documents, and `fuzz/meta-lisp.dict` gives libFuzzer the kernel
+forms and the words and symbols of both layers.  `nix run .#fuzz -- <target>`
+fuzzes one target with the nightly Rust that the flake pins, without a
+sanitizer, since the crates forbid unsafe code, and with debug assertions.  The
+repository has no continuous integration of its own, so nothing fuzzes every
+night; long runs go to the runner sandbox.  `nix flake check` builds the targets
+with stable Rust and runs each over the seed corpus.  An input that a fuzzer
+finds becomes a test of the crate it fails in, so `cargo test` keeps it.
+
+`criterion` benchmarks in `crates/driver/benches/front-end.rs` expand a
+generated 10,000-line file in each surface, with the prelude compiled before the
+measurement, and check a generated 100-module project as `mlisp check` does,
+against an empty cache and against a warm one. `cargo bench` runs them, and
+`cargo test` leaves them out.
 
 ## Kernel model in Lean
 
@@ -1574,13 +1671,13 @@ declared signatures only, since inference arrives in M2.  It is done when:
 
 - `library/standard/` reads, starting from its raw kernel bootstrap lines,
 - `tests/standard/precedence.mlisp` evaluates `1 + 2 * 3 == 7`, `- 1 + 2`,
-  `x |> f` and the right-associative `::` and `++` as the operator table says,
+  `x ▷ f` and the right-associative `∷` and `⧺` as the operator table says,
 - `tests/standard/if-chains.mlisp` runs `else if` chains, and an `abort` in a
   branch not taken never runs,
 - `tests/standard/contextual-literals.mlisp` binds `then = 3` and uses it
   outside an `if`,
 - `tests/standard/template-hygiene.mlisp` shadows a name that the template of
-  the `| ... =>` clause rule uses, and `match` still works,
+  the `| ... ⇒` clause rule uses, and `match` still works,
 - `tests/standard/size.mlisp`, the `size` example from [goals](goals.md), runs,
 - golden diagnostics cover `a == b == c`, mixed associativity at one level and a
   missing `then`.
@@ -1590,8 +1687,8 @@ when:
 
 - `tests/types/` golden schemes show let-polymorphism, rigid signature
   variables, and `greet` inferred as
-  `{ formal : Boolean, name : String | rest } -> String`,
-- `equality-on-functions.mlisp` and `recursive-value.mlisp` (`ones = 1 :: ones`)
+  `{ formal : Boolean, name : String | rest } → String`,
+- `equality-on-functions.mlisp` and `recursive-value.mlisp` (`ones = 1 ∷ ones`)
   fail with their golden messages,
 - `lazy-without-signature.mlisp` shows that `_?_:_` without a signature
   evaluates both branches, and with the signature only one,
@@ -1619,7 +1716,7 @@ M4 adds the Lisp surface, mixing, conversion and the formatter.  It is done
 when:
 
 - `library/lisp/` is complete, and every `scheme` example in
-  [surfaces](surfaces.md) runs; until M5 the variadic `+`, `*`, `++`, `and` and
+  [surfaces](surfaces.md) runs; until M5 the variadic `+`, `*`, `⧺`, `and` and
   `or` are recursive template rules, and M5 replaces them with the procedural
   macros that [macros](macros.md) describes,
 - `tests/surfaces/area/` holds standard and Lisp versions of one program, and
@@ -1640,7 +1737,7 @@ M5 adds procedural macros.  It is done when:
 - `tests/macros/hygiene/` shows that a binding a macro introduces does not
   capture a user's variable, and that a user's binding does not capture a name
   the macro introduces,
-- `xtask/known-failures.txt` is empty.
+- `crates/driver/tests/documentation/known-failures.txt` is empty.
 
 M6 adds native code through LLVM.  It is done when:
 
@@ -1674,7 +1771,7 @@ JIT, debug information, parallel compilation, and the language server.
 
 | Risk | Mitigation |
 |---|---|
-| Parsing with scoped notation is slow, since every binding line can change the rule tables | Persistent `imbl` maps make a new scope cost a few allocations; rule tries are built once per scope change; tokens are never lexed twice; `criterion` benchmarks run in continuous integration |
+| Parsing with scoped notation is slow, since every binding line can change the rule tables | Persistent `imbl` maps make a new scope cost a few allocations; rule tries are built once per scope change; tokens are never lexed twice; `criterion` benchmarks of reading and checking |
 | Mixfix parse errors are hard to explain, as Agda's experience shows | Errors name the rule, its fixity and where it entered scope; expected-token sets come from the rule trie; recovery stays inside one line or group; golden tests cover the messages |
 | Hygiene is subtle, especially for recursive blocks and imported templates | Implement Flatt's model as published before optimizing; port applicable cases from Racket's hygiene tests; `mlisp expand --scopes` shows scope sets for debugging |
 | Rows, levels and equality flags interact inside one unifier | Keep row rewriting in one module with its own property tests; compare inferred schemes with annotated variants to check principality; equality flags touch rows only by propagation |

@@ -15,25 +15,30 @@ use std::{collections::HashSet, sync::Arc};
 use meta_lisp_diagnostics::{Outcome, SourceFile, Span};
 use meta_lisp_expander::ExpandedModule;
 use meta_lisp_kernel::{
-    BindingTable, Clause, ConstructorId, DataDeclaration, Expression, Fragment, Identifier,
-    KernelConstructor, Pattern, TypeSyntax,
+    BindingTable, Clause, ConstructorId, DataDeclaration, Expression, Fragment, Guard, Identifier,
+    KernelConstructor, Pattern, Target, TypeSyntax,
 };
 use meta_lisp_tree::{
-    Associativity, Fixity, MixfixElement, NotationScope, Symbol, Syntax, SyntaxKind, text_literal,
+    Associativity, Fixity, MixfixElement, NotationScope, ScopeSet, Symbol, Syntax, SyntaxKind,
+    text_literal,
 };
 
 use crate::{
-    Mode, Surface, Unit, WIDTH, canonical,
+    Mode, Surface, Unit, WIDTH,
     comments::{
         Comment, Origin, after_leading, blank_line_before, leading_lines, place, rendered,
         start_in, with_unplaced,
     },
-    grouped, hole_count, is_arrow, local_open, opens_lisp_notation, operator, print_module,
-    unconvertible, without_empty_blocks, written_as_value,
+    cond, grouped, hole_count, is_arrow, local_open, opens_lisp_notation, operator, print_module,
+    spelling, target, unconvertible, without_empty_blocks, written_as_local_open, written_as_value,
+    written_as_where,
 };
 
 /// Marker of the standard surface's line comments
 const MARKER: &str = "--";
+
+/// The prelude's conditional, whose last hole an `else if` chain continues
+const IF: &str = "if_then_else_";
 
 /// How strongly an operator holds its operands, as the parser compares operators.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -348,7 +353,7 @@ impl Printer<'_> {
     }
 
     fn spelling(&self, identifier: &Identifier) -> Symbol {
-        canonical(self.bindings, identifier)
+        spelling(self.bindings, identifier, self.mode)
     }
 
     /// A name as an expression or a pattern, in parentheses when its spelling is also a
@@ -368,15 +373,175 @@ impl Printer<'_> {
             .map(|fixity| (fixity, elements))
     }
 
-    /// One top-level item, with the comments inside it.
+    /// One top-level item, with the comments inside it.  A conversion prints each Lisp
+    /// `cond` in it as an `if` chain.
     fn unit(&self, unit: Unit, comments: &[Comment]) -> Outcome<Option<String>> {
-        match unit {
-            Unit::Fragment(fragment) => self.fragment(fragment, 0, comments),
-            Unit::Body(body) => {
-                let (lines, unplaced) = self.lines(body, 0, comments)?;
+        match (unit, self.mode) {
+            (Unit::Fragment(fragment), Mode::Format) => self.fragment(fragment, 0, comments),
+            (Unit::Fragment(fragment), Mode::Convert) => {
+                self.fragment(&self.fragment_with_if_chains(fragment), 0, comments)
+            }
+            (Unit::Body(body), mode) => {
+                let body = match mode {
+                    Mode::Format => body.clone(),
+                    Mode::Convert => self.with_if_chains(body),
+                };
+                let (lines, unplaced) = self.lines(&body, 0, comments)?;
                 Ok(Some(with_unplaced(lines.join("\n"), &unplaced, 0, MARKER)))
             }
         }
+    }
+
+    /// A binding with each Lisp `cond` in its value written as an `if` chain.
+    fn fragment_with_if_chains(&self, fragment: &Fragment) -> Fragment {
+        match fragment {
+            Fragment::Define { name, value, span } => Fragment::Define {
+                name: name.clone(),
+                value: self.with_if_chains(value),
+                span: span.clone(),
+            },
+            other => other.clone(),
+        }
+    }
+
+    /// An expression with each Lisp `cond` inside it written as the `if` chain it means: a
+    /// branch for each condition in order, and after them the result of a last condition
+    /// that always holds, as `otherwise` does, or else the `abort` that the `cond` falls
+    /// through to.  The chain and the `cond` are different kernel terms of the same meaning,
+    /// so only a conversion prints one for the other.
+    fn with_if_chains(&self, expression: &Expression) -> Expression {
+        let each = |expressions: &[Expression]| {
+            expressions
+                .iter()
+                .map(|expression| self.with_if_chains(expression))
+                .collect::<Arc<[_]>>()
+        };
+        let fields = |fields: &[(Identifier, Expression)]| {
+            fields
+                .iter()
+                .map(|(label, value)| (label.clone(), self.with_if_chains(value)))
+                .collect::<Arc<[_]>>()
+        };
+        match expression {
+            Expression::Apply {
+                function,
+                arguments,
+                span,
+            } => self
+                .if_chain_of_cond(function, arguments, span.as_ref())
+                .unwrap_or_else(|| Expression::Apply {
+                    function: Arc::new(self.with_if_chains(function)),
+                    arguments: each(arguments),
+                    span: span.clone(),
+                }),
+            Expression::Lambda { clauses, span } => Expression::Lambda {
+                clauses: clauses
+                    .iter()
+                    .map(|clause| Clause {
+                        guard: clause.guard.as_ref().map(|guard| Guard {
+                            expression: self.with_if_chains(&guard.expression),
+                            pattern: guard.pattern.clone(),
+                        }),
+                        body: self.with_if_chains(&clause.body),
+                        ..clause.clone()
+                    })
+                    .collect(),
+                span: span.clone(),
+            },
+            Expression::Let {
+                fragments,
+                body,
+                span,
+            } => Expression::Let {
+                fragments: fragments
+                    .iter()
+                    .map(|fragment| self.fragment_with_if_chains(fragment))
+                    .collect(),
+                body: Arc::new(self.with_if_chains(body)),
+                span: span.clone(),
+            },
+            Expression::Record {
+                fields: record_fields,
+                span,
+            } => Expression::Record {
+                fields: fields(record_fields),
+                span: span.clone(),
+            },
+            Expression::Update {
+                record,
+                fields: updated,
+                span,
+            } => Expression::Update {
+                record: Arc::new(self.with_if_chains(record)),
+                fields: fields(updated),
+                span: span.clone(),
+            },
+            Expression::Field {
+                record,
+                label,
+                span,
+            } => Expression::Field {
+                record: Arc::new(self.with_if_chains(record)),
+                label: label.clone(),
+                span: span.clone(),
+            },
+            Expression::Annotate {
+                expression: inner,
+                annotation,
+                span,
+            } => Expression::Annotate {
+                expression: Arc::new(self.with_if_chains(inner)),
+                annotation: annotation.clone(),
+                span: span.clone(),
+            },
+            Expression::Name(_)
+            | Expression::Literal(..)
+            | Expression::Quote { .. }
+            | Expression::Import { .. }
+            | Expression::Constructor(..) => expression.clone(),
+        }
+    }
+
+    /// The `if` chain that a Lisp `cond` means, when an application is one and `if` has its
+    /// fixity here.
+    fn if_chain_of_cond(
+        &self,
+        function: &Expression,
+        arguments: &[Expression],
+        span: Option<&Span>,
+    ) -> Option<Expression> {
+        let cond = cond(self.source, function, arguments, span)?;
+        self.fixity(IF, 3)?;
+        let always = |condition: &Expression| {
+            matches!(condition, Expression::Name(name)
+                if matches!(target(self.bindings, name),
+                    Some(Target::Constructor(info)) if &*info.name == "True"))
+        };
+        let (branches, otherwise) = match cond.clauses.split_last() {
+            Some(((condition, result), before)) if always(condition) && !before.is_empty() => {
+                (before, self.with_if_chains(result))
+            }
+            _ => (&cond.clauses[..], self.with_if_chains(cond.fallthrough)),
+        };
+        let head = Arc::new(Expression::Name(Identifier::new(
+            IF,
+            ScopeSet::empty(),
+            None,
+        )));
+        Some(
+            branches
+                .iter()
+                .rev()
+                .fold(otherwise, |rest, (condition, result)| Expression::Apply {
+                    function: head.clone(),
+                    arguments: Arc::from([
+                        self.with_if_chains(condition),
+                        self.with_if_chains(result),
+                        rest,
+                    ]),
+                    span: span.cloned(),
+                }),
+        )
     }
 
     /// One binding of a block or a module, with the comments inside it, on as many lines as it
@@ -413,7 +578,7 @@ impl Printer<'_> {
             }
             Fragment::Step {
                 form, syntax, span, ..
-            } => step(form, syntax, span.as_ref())?,
+            } => step(form, syntax, span.as_ref(), self.mode)?,
         };
         Ok(match printed {
             Some(text) => Some(with_unplaced(text, comments, indent, MARKER)),
@@ -565,12 +730,22 @@ impl Printer<'_> {
                 .collect::<String>()
         };
         match without_empty_blocks(value) {
+            // A local open stays one, and is printed as an expression
             Expression::Let {
                 fragments, body, ..
-            } => Ok((
-                under(self.block(fragments, body, inner, comments)?, inner),
-                Vec::new(),
-            )),
+            } if !written_as_local_open(self.source, fragments, body) => {
+                let written = written_as_where(self.source, fragments, body)
+                    .then(|| self.where_lines(fragments, body, indent, header, comments))
+                    .transpose()?
+                    .flatten();
+                match written {
+                    Some(written) => Ok(written),
+                    None => Ok((
+                        under(self.block(fragments, body, inner, comments)?, inner),
+                        Vec::new(),
+                    )),
+                }
+            }
             other => {
                 let flat = self.expression(other, Position::Line, inner)?;
                 if indent + header + 1 + flat.len() <= WIDTH && !self.broken_in_source(other) {
@@ -591,6 +766,174 @@ impl Printer<'_> {
         }
     }
 
+    /// A definition's right side written as a `where`: the expression, on the line of the left
+    /// side when it fits and otherwise on a line of its own, then its bindings after `where`.
+    /// When formatting, a `where` that the source puts on the line of the expression stays
+    /// there if it fits, as one that fits does in a conversion.  Otherwise `where` starts the
+    /// next line, further in than the expression's own line, followed by its binding when
+    /// there is one that fits there, or by each binding on a line of its own further in.  The
+    /// comments inside go among the bindings, and a single comment at the end of the
+    /// expression's line stays there.  There is no such layout, and so nothing, when the
+    /// expression does not fit on a line or the source breaks it across lines.
+    fn where_lines(
+        &self,
+        fragments: &[Fragment],
+        body: &Expression,
+        indent: usize,
+        header: usize,
+        comments: &[Comment],
+    ) -> Outcome<Option<(String, Vec<Comment>)>> {
+        let inner = indent + 2;
+        let expression = self.expression(
+            body,
+            Position::Operand(Neighbors {
+                after: Some(WHERE),
+                ..Neighbors::default()
+            }),
+            inner,
+        )?;
+        let on_left_line = indent + header + 1 + expression.len() <= WIDTH;
+        if !(on_left_line || inner + expression.len() <= WIDTH) || self.broken_in_source(body) {
+            return Ok(None);
+        }
+        // Where the expression starts, and the indentation of `where` under it
+        let (opening, at) = if on_left_line {
+            (" ".to_owned(), inner)
+        } else {
+            (format!("\n{}", indentation(inner)), inner + 2)
+        };
+        let origins = std::iter::once(Origin::of_expression(self.source, body))
+            .chain(
+                fragments
+                    .iter()
+                    .map(|fragment| Origin::of_fragment(self.source, fragment)),
+            )
+            .collect::<Vec<_>>();
+        let placed = place(comments, &origins);
+        let body_comments = placed.leading[0]
+            .iter()
+            .chain(&placed.inner[0])
+            .cloned()
+            .collect::<Vec<_>>();
+        // A single binding without comments on lines of their own, on one line
+        let single = match (fragments, &placed.leading[1..]) {
+            ([fragment], [leading]) if leading.is_empty() && placed.trailing.is_empty() => self
+                .fragment(fragment, at + "where ".len(), &placed.inner[1])?
+                .filter(|text| !text.contains('\n')),
+            _ => None,
+        };
+        let line =
+            |origin: Option<Origin>| origin.map(|origin| self.source.location(origin.start).line);
+        let written_on_one_line = self.mode == Mode::Convert
+            || line(origins[0]).is_some_and(|body| line(origins[1]) == Some(body));
+        let one_line = single.as_ref().filter(|text| {
+            on_left_line
+                && written_on_one_line
+                && body_comments.is_empty()
+                && indent + header + 1 + expression.len() + " where ".len() + text.len() <= WIDTH
+        });
+        if let Some(text) = one_line {
+            return Ok(Some((format!(" {expression} where {text}"), Vec::new())));
+        }
+        // A single comment at the end of the expression's line stays there
+        let (ending, unplaced) = match &body_comments[..] {
+            [comment] if !comment.own_line && !comment.body.contains('\n') => {
+                (format!(" {MARKER}{}", comment.body.trim_end()), Vec::new())
+            }
+            _ => (String::new(), body_comments),
+        };
+        let first = format!("{opening}{expression}{ending}\n{}where", indentation(at));
+        match single.filter(|text| at + "where ".len() + text.len() <= WIDTH) {
+            Some(text) => Ok(Some((format!("{first} {text}"), unplaced))),
+            None => {
+                let further = at + 2;
+                let (_, lines) = self.binding_lines(
+                    fragments,
+                    &origins[1..],
+                    &placed.leading[1..],
+                    &placed.inner[1..],
+                    further,
+                )?;
+                let lines = lines
+                    .into_iter()
+                    .chain(comment_lines(&placed.trailing))
+                    .map(|line| {
+                        if line.is_empty() {
+                            "\n".to_owned()
+                        } else {
+                            format!("\n{}{line}", indentation(further))
+                        }
+                    })
+                    .collect::<String>();
+                Ok(Some((format!("{first}{lines}"), unplaced)))
+            }
+        }
+    }
+
+    /// A blank line where the source has one before a line of a block, or before its
+    /// comments, unless the line starts on the line where the one before it starts, as the
+    /// bindings and the expression of a Lisp `let` can.
+    fn blank_line(
+        &self,
+        leading: &[Comment],
+        origin: Option<Origin>,
+        previous: Option<Origin>,
+    ) -> Option<String> {
+        let line = |offset: usize| self.source.location(offset).line;
+        leading
+            .first()
+            .map(|comment| comment.start)
+            .or(origin.map(|origin| origin.start))
+            .filter(|first| previous.is_none_or(|previous| line(*first) > line(previous.start)))
+            .is_some_and(|first| blank_line_before(self.source, first))
+            .then(String::new)
+    }
+
+    /// The lines of the bindings of a block, each after the comments before it and after a
+    /// blank line where the source has one between two bindings, and the printer for what
+    /// follows them, since a step changes the notation for the lines after it.  `origins`,
+    /// `leading` and `inner` give each binding's place in the source and its comments.
+    fn binding_lines(
+        &self,
+        fragments: &[Fragment],
+        origins: &[Option<Origin>],
+        leading: &[Vec<Comment>],
+        inner: &[Vec<Comment>],
+        indent: usize,
+    ) -> Outcome<(Self, Vec<String>)> {
+        fragments.iter().enumerate().try_fold(
+            (self.clone(), Vec::new()),
+            |(printer, lines), (index, fragment)| -> Outcome<_> {
+                let printed = printer
+                    .fragment(fragment, indent, &inner[index])?
+                    .map(|text| {
+                        after_leading(
+                            self.source,
+                            &leading[index],
+                            Self::start_of(origins[index]),
+                            text,
+                            indent,
+                            MARKER,
+                        )
+                    });
+                let blank = printed
+                    .as_ref()
+                    .and(index.checked_sub(1))
+                    .and_then(|previous| {
+                        self.blank_line(&leading[index], origins[index], origins[previous])
+                    });
+                Ok((
+                    printer.after(fragment),
+                    lines
+                        .into_iter()
+                        .chain(blank)
+                        .chain(printed)
+                        .collect::<Vec<_>>(),
+                ))
+            },
+        )
+    }
+
     /// The lines of a block, with the comments inside it: its bindings, then the expression it
     /// ends with.  A step changes the notation for the lines after it.  Each string is one
     /// line, or one binding whose later lines carry their own indentation; an empty string is
@@ -608,42 +951,14 @@ impl Printer<'_> {
             .chain(std::iter::once(Origin::of_expression(self.source, body)))
             .collect::<Vec<_>>();
         let placed = place(comments, &origins);
-        // A blank line in the source before a line of the block, or before its comments, stays
-        let separated = |index: usize| {
-            let first = placed.leading[index]
-                .first()
-                .map(|comment| comment.start)
-                .or(origins[index].map(|origin| origin.start));
-            (index > 0 && first.is_some_and(|first| blank_line_before(self.source, first)))
-                .then(String::new)
-        };
-        let (printer, lines) = fragments.iter().enumerate().try_fold(
-            (self.clone(), Vec::new()),
-            |(printer, lines), (index, fragment)| -> Outcome<_> {
-                let printed = printer
-                    .fragment(fragment, indent, &placed.inner[index])?
-                    .map(|text| {
-                        after_leading(
-                            self.source,
-                            &placed.leading[index],
-                            Self::start_of(origins[index]),
-                            text,
-                            indent,
-                            MARKER,
-                        )
-                    });
-                let blank = printed.as_ref().and_then(|_| separated(index));
-                Ok((
-                    printer.after(fragment),
-                    lines
-                        .into_iter()
-                        .chain(blank)
-                        .chain(printed)
-                        .collect::<Vec<_>>(),
-                ))
-            },
-        )?;
         let last = fragments.len();
+        let (printer, lines) = self.binding_lines(
+            fragments,
+            &origins[..last],
+            &placed.leading[..last],
+            &placed.inner[..last],
+            indent,
+        )?;
         let (body_lines, unplaced) = printer.lines(body, indent, &placed.inner[last])?;
         let body_lines = match &unplaced[..] {
             [single] if !single.own_line && !single.body.contains('\n') => {
@@ -665,9 +980,13 @@ impl Printer<'_> {
                 .chain(body_lines)
                 .collect::<Vec<_>>(),
         };
+        // A blank line in the source before the last line, or before its comments, stays
+        let blank = last.checked_sub(1).and_then(|previous| {
+            self.blank_line(&placed.leading[last], origins[last], origins[previous])
+        });
         Ok(lines
             .into_iter()
-            .chain(separated(last))
+            .chain(blank)
             .chain(leading_lines(
                 self.source,
                 &placed.leading[last],
@@ -863,9 +1182,9 @@ impl Printer<'_> {
                 ..
             } => match (&**function, &arguments[..]) {
                 (Expression::Name(name), [condition, result, otherwise])
-                    if &*self.spelling(name) == "if_then_else_" =>
+                    if &*self.spelling(name) == IF =>
                 {
-                    let (fixity, _) = self.fixity("if_then_else_", 3)?;
+                    let (fixity, _) = self.fixity(IF, 3)?;
                     let (rest, last) = self
                         .if_chain(otherwise)
                         .map(|(rest, last, _)| (rest, last))
@@ -1382,7 +1701,7 @@ impl Printer<'_> {
 
 /// A step in the standard surface's spelling.  Opening the Lisp notation is left out, since
 /// the rest of the file is now written in this surface.
-fn step(form: &str, syntax: &Syntax, span: Option<&Span>) -> Outcome<Option<String>> {
+fn step(form: &str, syntax: &Syntax, span: Option<&Span>, mode: Mode) -> Outcome<Option<String>> {
     let items = syntax.as_group().unwrap_or_default();
     match (form, items) {
         ("%open", [_, module]) if opens_lisp_notation(module) => Ok(None),
@@ -1412,7 +1731,7 @@ fn step(form: &str, syntax: &Syntax, span: Option<&Span>) -> Outcome<Option<Stri
             };
             Ok(Some(format!(
                 "type {header} = {}",
-                raw_type(existing, Position::Line)
+                raw_type(existing, Position::Line, mode)
             )))
         }
         _ => Err(unconvertible(&format!("the `{form}` line"), span)),
@@ -1437,23 +1756,57 @@ fn module_expression(module: &Syntax) -> String {
     }
 }
 
-/// A raw tree read as a type, as the right side of a type alias holds it.
-fn raw_type(syntax: &Syntax, position: Position) -> String {
+/// The parts of a raw pair type, `(a, b)`, with a pair in its last part taken apart too, as
+/// `,` is right associative.
+fn raw_pair_parts(syntax: &Syntax) -> Vec<&Syntax> {
     match syntax.as_group() {
-        Some([head, parameter, result]) if head.is_name("_→_") || head.is_name("→") => wrapped(
-            format!(
-                "{} → {}",
-                raw_type(parameter, Position::Operand(Neighbors::default())),
-                raw_type(result, Position::Line)
-            ),
-            position != Position::Line,
+        Some([head, first, rest]) if head.is_name("_,_") => {
+            std::iter::once(first).chain(raw_pair_parts(rest)).collect()
+        }
+        _ => vec![syntax],
+    }
+}
+
+/// A raw tree read as a type, as the right side of a type alias holds it.  A conversion writes
+/// the kernel's arrow, which the Lisp surface's `→` expands to, as `→` too, while formatting
+/// keeps a `%arrow` written as such, as the prelude's definition of `_→_` is.
+fn raw_type(syntax: &Syntax, position: Position, mode: Mode) -> String {
+    match syntax.as_group() {
+        // The kernel's arrow takes any number of types and nests to the right
+        Some([head, types @ .., result])
+            if (head.is_name("_→_") || head.is_name("→")) && types.len() == 1
+                || head.is_name("%arrow") && !types.is_empty() && mode == Mode::Convert =>
+        {
+            wrapped(
+                types
+                    .iter()
+                    .map(|parameter| {
+                        raw_type(parameter, Position::Operand(Neighbors::default()), mode)
+                    })
+                    .chain([raw_type(result, Position::Line, mode)])
+                    .collect::<Vec<_>>()
+                    .join(" → "),
+                position != Position::Line,
+            )
+        }
+        Some([head, _, _]) if head.is_name("_,_") => format!(
+            "({})",
+            raw_pair_parts(syntax)
+                .into_iter()
+                .map(|part| raw_type(part, Position::Delimited, mode))
+                .collect::<Vec<_>>()
+                .join(", ")
         ),
         Some([head, fields @ ..]) if head.is_name("%record") => {
             let fields = fields
                 .iter()
                 .map(|field| match field.as_group() {
                     Some([label, annotation]) => {
-                        format!("{} : {}", raw(label), raw_type(annotation, Position::Line))
+                        format!(
+                            "{} : {}",
+                            raw(label),
+                            raw_type(annotation, Position::Line, mode)
+                        )
                     }
                     _ => raw(field),
                 })
@@ -1476,6 +1829,7 @@ fn raw_type(syntax: &Syntax, position: Position) -> String {
                     } else {
                         Position::Argument
                     },
+                    mode,
                 )
             })),
             position == Position::Argument,

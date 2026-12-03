@@ -27,7 +27,8 @@ use comments::{
 use meta_lisp_diagnostics::{Diagnostic, Outcome, SourceFile, Span};
 use meta_lisp_expander::{ExpandedModule, is_macro_function};
 use meta_lisp_kernel::{
-    BindingTable, Expression, Fragment, Identifier, Pattern, Resolution, Target, TypeSyntax,
+    BindingTable, Expression, Fragment, Identifier, Literal, Pattern, Resolution, Target,
+    TypeSyntax,
 };
 use meta_lisp_tree::{MixfixElement, Symbol, Syntax, SyntaxKind, SyntaxRule, mixfix_elements};
 
@@ -184,6 +185,127 @@ pub(crate) fn local_open(fragments: &[Fragment]) -> Option<&Syntax> {
     }
 }
 
+/// Where a span is in the source, when it is in this source file.
+fn range_in(source: &SourceFile, span: Option<&Span>) -> Option<std::ops::Range<usize>> {
+    span.filter(|span| std::ptr::eq(span.source().as_ref(), source))
+        .map(|span| span.start()..span.end())
+}
+
+/// Whether a block of the standard surface was written as a local open, `M.(body)`, rather
+/// than as lines that open `M` and end in `body`.  The local open rule builds the `open` step
+/// from its template, so the step has the span of the whole rule use and covers the body; an
+/// `open` line ends before the line after it.
+pub(crate) fn written_as_local_open(
+    source: &SourceFile,
+    fragments: &[Fragment],
+    body: &Expression,
+) -> bool {
+    let step = match fragments {
+        [fragment] if local_open(fragments).is_some() => range_in(source, fragment.span()),
+        _ => None,
+    };
+    match (step, comments::start_in(source, body.span())) {
+        (Some(step), Some(body)) => step.contains(&body),
+        _ => false,
+    }
+}
+
+/// Whether a block was written as a `where`, which puts its bindings after the expression it
+/// ends with, rather than as lines that end in that expression.
+pub(crate) fn written_as_where(
+    source: &SourceFile,
+    fragments: &[Fragment],
+    body: &Expression,
+) -> bool {
+    let first = fragments
+        .first()
+        .and_then(|fragment| comments::start_in(source, fragment.span()));
+    match (comments::start_in(source, body.span()), first) {
+        (Some(body), Some(first)) => body < first,
+        _ => false,
+    }
+}
+
+/// Message of the clause that a Lisp `cond` adds after its own clauses
+const COND_FALLTHROUGH: &str = "no clause of this cond applies";
+
+/// Whether an expression is the `abort` that a Lisp `cond` falls through to when no
+/// condition holds.
+pub(crate) fn is_cond_fallthrough(expression: &Expression) -> bool {
+    match expression {
+        Expression::Apply {
+            function,
+            arguments,
+            ..
+        } => {
+            matches!(&**function, Expression::Name(name) if &*name.name == "abort")
+                && matches!(
+                    &arguments[..],
+                    [Expression::Literal(Literal::Text(text), _)] if &**text == COND_FALLTHROUGH
+                )
+        }
+        _ => false,
+    }
+}
+
+/// What a Lisp `cond` holds: a condition and a result for each of its clauses, and the
+/// expression it falls through to when no condition holds.
+pub(crate) struct Cond<'term> {
+    pub(crate) clauses: Vec<(&'term Expression, &'term Expression)>,
+    pub(crate) fallthrough: &'term Expression,
+}
+
+/// The `cond` that an application is the expansion of, if it is one: a lambda with a clause
+/// for each condition, guarded by it, and a last clause that aborts, applied to the empty
+/// record.  The `cond` rule builds the lambda and the last clause from its template, so both
+/// have the span of the whole application, which a lambda written out as `match-lambda` does
+/// not.
+pub(crate) fn cond<'term>(
+    source: &SourceFile,
+    function: &'term Expression,
+    arguments: &[Expression],
+    span: Option<&Span>,
+) -> Option<Cond<'term>> {
+    let Expression::Lambda {
+        clauses,
+        span: lambda_span,
+    } = function
+    else {
+        return None;
+    };
+    let whole = range_in(source, span)?;
+    let built = |part: Option<&Span>| range_in(source, part) == Some(whole.clone());
+    let applied_to_empty_record =
+        matches!(arguments, [Expression::Record { fields, .. }] if fields.is_empty());
+    let (last, guarded) = clauses.split_last()?;
+    let aborts = matches!(
+        (&last.patterns[..], &last.guard),
+        ([Pattern::Wildcard(_)], None)
+    ) && is_cond_fallthrough(&last.body);
+    let clauses = guarded
+        .iter()
+        .map(|clause| match (&clause.patterns[..], &clause.guard) {
+            ([Pattern::Wildcard(_)], Some(guard))
+                if matches!(&guard.pattern, Pattern::Name(name) if &*name.name == "True") =>
+            {
+                Some((&guard.expression, &clause.body))
+            }
+            _ => None,
+        })
+        .collect::<Option<Vec<_>>>()
+        .filter(|clauses| {
+            !clauses.is_empty()
+                && applied_to_empty_record
+                && aborts
+                && built(lambda_span.as_ref())
+                && built(last.span.as_ref())
+        })?;
+    Some(Cond {
+        clauses,
+        fallthrough: &last.body,
+    })
+}
+
 /// Whether a type is the function type `a -> b`, however the surface spelled the arrow.
 pub(crate) fn is_arrow(head: &TypeSyntax) -> bool {
     matches!(head, TypeSyntax::Name(name) if matches!(&*name.name, "_→_" | "→" | "%arrow"))
@@ -200,6 +322,16 @@ pub(crate) fn target(bindings: &BindingTable, identifier: &Identifier) -> Option
             Some(binding.target.clone())
         }
         _ => None,
+    }
+}
+
+/// How the printers spell a name.  Formatting prints a name where the source has it, in the
+/// same surface, so the spelling it was written with means the same thing there and is kept.
+/// A conversion spells it by `canonical`.
+pub(crate) fn spelling(bindings: &BindingTable, identifier: &Identifier, mode: Mode) -> Symbol {
+    match mode {
+        Mode::Format => identifier.name.clone(),
+        Mode::Convert => canonical(bindings, identifier),
     }
 }
 

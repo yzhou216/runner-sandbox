@@ -1216,6 +1216,136 @@ fn data_declarations_keep_their_lines() {
     assert_eq!(assert_formats(Surface::Standard, flat), flat);
 }
 
+/// A `where` and a local open stay as written instead of becoming blocks, and a `where` that
+/// the source puts on the line of its expression stays there.
+#[test]
+fn where_and_local_opens_keep_their_form() {
+    let program = "sumOfSquares a b = square a + square b
+  where square x = x * x
+
+short a = double a where double x = x + x
+
+cost order = subtotal + shipping -- the total
+  where
+    subtotal = foldLeft _+_ 0 order.prices
+    -- Free above 100
+    shipping = if subtotal > 100 then 0 else 10
+
+longer someArgument anotherArgument =
+  someArgument + anotherArgument + helperFunction someArgument
+    where helperFunction x = x * x * x * x
+
+circleArea radius = Float.(pi * radius * radius)
+
+main = (sumOfSquares 3 4, short 2, cost { prices = [60, 50] }, longer 1 2, circleArea 1.0)
+";
+    assert_eq!(assert_formats(Surface::Standard, program), program);
+    assert_eq!(
+        assert_formats(
+            Surface::Standard,
+            "single x = y\n  where\n    y = x\nmain = single 1\n"
+        ),
+        "single x = y\n  where y = x\nmain = single 1\n"
+    );
+    assert_round_trip(Surface::Standard, program);
+    let lisp = converted(
+        &compiled_in(
+            Surface::Lisp,
+            "(define (circleArea radius) Float.(* pi radius radius))\n(define (single x) (let ((y x)) y))\n(define main (pair (circleArea 1.0) (single 1)))\n",
+        ),
+        Surface::Standard,
+    );
+    assert_eq!(
+        lisp,
+        "circleArea radius = Float.(pi * radius * radius)\nsingle x =\n  y = x\n  y\nmain = (circleArea 1.0, single 1)\n"
+    );
+}
+
+/// A Lisp `cond` formats as written, `otherwise` included, and converts to the standard
+/// surface as the `if` chain it means, which converts back to the `cond`.
+#[test]
+fn lisp_cond_formats_as_written_and_converts_to_an_if_chain() {
+    let program = "(define (sign n) (cond ((< n 0) (negate 1)) ((== n 0) 0) (otherwise 1)))
+(define (grade score)
+  (cond
+    ((< score 50) \"fail\")
+    ((< score 90) \"pass with a grade of good or better, but not quite excellent yet\")))
+(define main (pair (map sign (list (negate 5) 0 5)) (grade 70)))
+";
+    assert_eq!(assert_formats(Surface::Lisp, program), program);
+    let standard = converted(&compiled_in(Surface::Lisp, program), Surface::Standard);
+    assert_eq!(
+        standard,
+        "sign n = if n < 0 then - 1 else if n == 0 then 0 else 1
+grade score =
+  if score < 50 then \"fail\"
+  else if score < 90 then \"pass with a grade of good or better, but not quite excellent yet\"
+  else abort \"no clause of this cond applies\"
+main = (map sign [- 5, 0, 5], grade 70)
+"
+    );
+    // An `if` chain of several conditions converts to the Lisp surface as a `cond`
+    assert_eq!(
+        converted(&compiled_in(Surface::Standard, &standard), Surface::Lisp),
+        program
+    );
+    assert_round_trip(Surface::Lisp, program);
+}
+
+/// Formatting keeps each name as written, since the aliases it was written with are in scope
+/// where it is printed again, while a conversion spells a name by what it refers to.
+#[test]
+fn formatting_keeps_aliases_as_written() {
+    let program = "alias Yes True\nalias plus _+_\nmain = (Yes, plus 1 2)\n";
+    assert_eq!(assert_formats(Surface::Standard, program), program);
+    assert_eq!(
+        converted(&compiled_in(Surface::Standard, program), Surface::Lisp),
+        "(alias Yes True)\n(alias plus _+_)\n(define main (pair True (_+_ 1 2)))\n"
+    );
+}
+
+/// Parentheses around one pattern only group it, so a conversion to the Lisp surface leaves
+/// out those of a parameter that the standard surface writes as `(then)`.
+#[test]
+fn a_parenthesized_parameter_converts_to_lisp_without_its_parentheses() {
+    let lisp = "(define (choose flag then) (if flag then 0))\n(define main (choose True 1))\n";
+    let standard = converted(&compiled_in(Surface::Lisp, lisp), Surface::Standard);
+    assert_eq!(
+        standard,
+        "choose flag (then) = if flag then (then) else 0\nmain = choose True 1\n"
+    );
+    assert_eq!(
+        converted(&compiled_in(Surface::Standard, &standard), Surface::Lisp),
+        lisp
+    );
+}
+
+/// The pair type and the function types of a type alias are written in each surface's own
+/// spelling.
+#[test]
+fn type_aliases_keep_their_spelling() {
+    let standard = "type Table key value = List (key, value)
+type Triple a = (a, a, a)
+type Binary a = a → a → a
+main = 1
+";
+    assert_eq!(assert_formats(Surface::Standard, standard), standard);
+    let lisp = "(type-alias (Binary a) (→ a a a))\n(type-alias (Nested a) (→ a (→ a a)))\n(define main 1)\n";
+    assert_eq!(assert_formats(Surface::Lisp, lisp), lisp);
+    assert_eq!(
+        converted(&compiled_in(Surface::Lisp, lisp), Surface::Standard),
+        "type Binary a = a → a → a\ntype Nested a = a → a → a\nmain = 1\n"
+    );
+    assert_eq!(
+        converted(&compiled_in(Surface::Standard, standard), Surface::Lisp),
+        "(type-alias (Table key value) (List (_,_ key value)))
+(type-alias (Triple a) (_,_ a (_,_ a a)))
+(type-alias (Binary a) (→ a a a))
+(define main 1)
+"
+    );
+}
+
 #[test]
 fn lisp_arithmetic_and_logic_are_variadic() {
     assert_eq!(

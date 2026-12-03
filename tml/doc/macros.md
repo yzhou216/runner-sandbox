@@ -68,20 +68,20 @@ module share a name, as `Float` does.
 
 | Function | Type | Result |
 |---|---|---|
-| `Syntax.name` | `String -> Syntax` | A name, the same as the `Name` constructor |
-| `Syntax.integer` | `Integer -> Syntax` | An integer literal |
-| `Syntax.float` | `Float -> Syntax` | A float literal |
-| `Syntax.text` | `String -> Syntax` | A string literal |
-| `Syntax.group` | `List Syntax -> Syntax` | A group |
-| `Syntax.children` | `Syntax -> List Syntax` | The elements of a group, or `[]` for an atom |
-| `Syntax.withChildren` | `List Syntax -> Syntax -> Syntax` | The same group with new elements, keeping its span |
-| `Syntax.render` | `Syntax -> String` | Source text for the tree |
-| `Syntax.location` | `Syntax -> String` | `"path:line:column"` of the tree's span |
-| `Syntax.reject` | `Syntax -> String -> a` | Stops expansion with an error at the tree |
-| `Syntax.introduceAtUseSite` | `Context -> Syntax -> Syntax` | The tree, with names that resolve at the macro call |
+| `Syntax.name` | `String → Syntax` | A name, the same as the `Name` constructor |
+| `Syntax.integer` | `Integer → Syntax` | An integer literal |
+| `Syntax.float` | `Float → Syntax` | A float literal |
+| `Syntax.text` | `String → Syntax` | A string literal |
+| `Syntax.group` | `List Syntax → Syntax` | A group |
+| `Syntax.children` | `Syntax → List Syntax` | The elements of a group, or `[]` for an atom |
+| `Syntax.withChildren` | `List Syntax → Syntax → Syntax` | The same group with new elements, keeping its span |
+| `Syntax.render` | `Syntax → String` | Source text for the tree |
+| `Syntax.location` | `Syntax → String` | `"path:line:column"` of the tree's span |
+| `Syntax.reject` | `Syntax → String → a` | Stops expansion with an error at the tree |
+| `Syntax.introduceAtUseSite` | `Context → Syntax → Syntax` | The tree, with names that resolve at the macro call |
 
 The lowercase constructor functions read well in pipelines
-(`... |> Syntax.text`).  A tree built with a constructor or a constructor
+(`... ▷ Syntax.text`).  A tree built with a constructor or a constructor
 function has the span of the expression that built it, plus the expansion record
 of the current call, and its names carry the scopes of the macro's definition
 site.  `Syntax.name "show"` therefore means whatever `show` means in the module
@@ -151,6 +151,7 @@ operand against its annotation, the same bidirectional checking that elaborates
 In the Lisp surface the same three names work, and `Lisp.Notation` adds short
 spellings:
 
+<!-- example: skip -->
 ```scheme
 (quote (_+_ x 1))
 '(_+_ x 1)                 ; Same tree
@@ -179,7 +180,7 @@ turning code into text.
 
 | | Template `syntax` rule | Procedural macro |
 |---|---|---|
-| Written as | Pattern and template | Function `Syntax -> Syntax` |
+| Written as | Pattern and template | Function `Syntax → Syntax` |
 | Usable | On the next line of the same block | Only from modules that import it |
 | Runs | In the notation parser | In the expander, on the evaluator |
 | Printing and conversion | Invertible, so each surface derives a printer | Call printed unexpanded |
@@ -195,6 +196,7 @@ Prefer a template whenever one can express the transformation.
 The `macro` binding form has three parameter shapes, recognized by their written
 annotations:
 
+<!-- example: skip -->
 ```haskell
 macro name (parameter : Syntax) ... : Syntax = body
 macro name (context : Context) (parameter : Syntax) ... : Syntax = body
@@ -207,16 +209,17 @@ remaining arguments.  Each parameter is a pattern, so `(Group parts : Syntax)`
 is allowed.
 
 The kernel form is `%macro name transformer`.  The transformer has type
-`Syntax -> Syntax` or `Context -> Syntax -> Syntax` and receives the entire
-call, `Group (head :: arguments)`, in every surface.  The `macro` form builds a
+`Syntax → Syntax` or `Context → Syntax → Syntax` and receives the entire
+call, `Group (head ∷ arguments)`, in every surface.  The `macro` form builds a
 transformer that matches the call against its parameters and reports an arity
 error at the call when the count is wrong.
 `macro debug (expression : Syntax) : Syntax = body` becomes:
 
+<!-- example: skip -->
 ```scheme
 (%macro debug
   (%lambda
-    (%clause ((Group (_::_ _ (_::_ expression Nil)))) body)
+    (%clause ((Group (_∷_ _ (_∷_ expression Nil)))) body)
     (%clause (call) (Syntax.reject call "debug expects one argument"))))
 ```
 
@@ -225,6 +228,7 @@ Passing the whole call keeps one convention for every surface and keeps
 
 In the Lisp surface, every parameter is a `Syntax` unless it is wrapped:
 
+<!-- example: skip -->
 ```scheme
 (macro (debug expression) body)
 (macro (deriveShow (context callSite) declaration) body)
@@ -236,12 +240,14 @@ receives every argument of that application, so `debug x y` is an arity error;
 `(debug x) y` applies the expansion to `y`.  A macro is not a value, and a macro
 name anywhere other than the head of an application is an error.
 
+<!-- example: file debugging.mlisp -->
 ```haskell
 -- debugging.mlisp
 macro debug (expression : Syntax) : Syntax =
-  quote (unquote (Syntax.render expression |> Syntax.text) ++ " = " ++ show (unquote expression))
+  quote (unquote (Syntax.render expression ▷ Syntax.text) ⧺ " = " ⧺ show (unquote expression))
 ```
 
+<!-- example: value "1 + 2 = 3" -->
 ```haskell
 -- main.mlisp
 open (import "debugging")
@@ -314,9 +320,10 @@ in Meta Lisp, so the expander needs only binding scopes and introduction scopes.
 ### A capture that hygiene prevents
 
 This macro returns its first argument when it is `True` and otherwise its
-second.  The prelude's `||` does the same job with a `Lazy` parameter; the macro
+second.  The prelude's `∨` does the same job with a `Lazy` parameter; the macro
 is the textbook illustration of capture.
 
+<!-- example: file logic.mlisp -->
 ```haskell
 -- logic.mlisp
 macro or (first : Syntax) (second : Syntax) : Syntax =
@@ -368,7 +375,7 @@ its type.
 -- Binds `it` in the body, for example `withValue (lookup key table) (it + 1) 0`
 macro withValue (context : Context) (option : Syntax) (body : Syntax) (default : Syntax) : Syntax =
   it = Syntax.introduceAtUseSite context (Syntax.name "it")
-  quote (match (unquote option) | Some (unquote it) => unquote body | None => unquote default)
+  quote (match (unquote option) | Some (unquote it) ⇒ unquote body | None ⇒ unquote default)
 ```
 
 Without the call to `Syntax.introduceAtUseSite`, the pattern `it` would carry
@@ -389,8 +396,8 @@ this before reading the next line:
 
 1. It compiles `debugging.mlisp` completely: reading, expansion with the macros
    that module imports, resolution, type checking and lowering.  Type checking
-   verifies that every `%macro` transformer has type `Syntax -> Syntax` or
-   `Context -> Syntax -> Syntax`.
+   verifies that every `%macro` transformer has type `Syntax → Syntax` or
+   `Context → Syntax → Syntax`.
 2. It evaluates the module's record.  Transformers and the helper functions they
    call are ordinary closures in the evaluator.
 3. It continues reading `main.mlisp`.  When the expander reaches
@@ -423,11 +430,11 @@ scope at the call.
 
 | Function | Type | Result |
 |---|---|---|
-| `Context.isBound` | `Context -> Syntax -> Boolean` | Whether the name resolves at the call site |
-| `Context.isConstructor` | `Context -> Syntax -> Boolean` | Whether the name resolves to a constructor |
-| `Context.sameBinding` | `Context -> Syntax -> Syntax -> Boolean` | Whether two names resolve to the same binding |
-| `Context.nameSupply` | `Context -> NameSupply` | The deterministic name supply for this call |
-| `NameSupply.fresh` | `String -> NameSupply -> Pair Syntax NameSupply` | A fresh name and the rest of the supply |
+| `Context.isBound` | `Context → Syntax → Boolean` | Whether the name resolves at the call site |
+| `Context.isConstructor` | `Context → Syntax → Boolean` | Whether the name resolves to a constructor |
+| `Context.sameBinding` | `Context → Syntax → Syntax → Boolean` | Whether two names resolve to the same binding |
+| `Context.nameSupply` | `Context → NameSupply` | The deterministic name supply for this call |
+| `NameSupply.fresh` | `String → NameSupply → Pair Syntax NameSupply` | A fresh name and the rest of the supply |
 
 `Context.sameBinding` is how a macro recognizes a form reliably.  A pattern on
 `Name "type"` matches any name spelled `type`, including a user's own;
@@ -449,6 +456,7 @@ spelling does have to be unique when it falls outside hygiene, such as a record
 field label or a module field, since labels are strings and carry no scopes.
 For that case the macro threads the supply explicitly:
 
+<!-- example: skip -->
 ```haskell
 (label, supply) = NameSupply.fresh "cache" (Context.nameSupply context)
 (index, _) = NameSupply.fresh "index" supply
@@ -469,7 +477,7 @@ impurity is closed by a specific rule.
 
 | Leak | How Meta Lisp closes it |
 |---|---|
-| Input and output: files, the clock, environment variables, the network | A transformer's type is exactly `Syntax -> Syntax` or `Context -> Syntax -> Syntax`, and no kernel primitive has an effect.  File inclusion goes through `import`, which the build tracks. |
+| Input and output: files, the clock, environment variables, the network | A transformer's type is exactly `Syntax → Syntax` or `Context → Syntax → Syntax`, and no kernel primitive has an effect.  File inclusion goes through `import`, which the build tracks. |
 | Name generation with a global counter (`gensym`) | Hygiene removes the need.  The rare unique spelling comes from the explicit `NameSupply`, derived from the call's identity. |
 | Order-dependent expansion | Transformers share no state, each call sees only its own call tree and `Context`, and `Context` answers from source positions. |
 | Machine-dependent data in spans | Spans hold project-relative paths and positions, with no timestamps or absolute paths. |
@@ -523,7 +531,7 @@ points at the call and names the place in the macro's source.
 ```text
 compare-functions
 
-  error: show cannot print a function; the value has type Integer -> Integer
+  error: show cannot print a function; the value has type Integer → Integer
    ╭─[source/main.mlisp:4:8]
  3 │
  4 │ main = debug increment
@@ -562,19 +570,19 @@ changes are visible.
 ```haskell
 -- debugging.mlisp
 macro debug (expression : Syntax) : Syntax =
-  quote (unquote (Syntax.render expression |> Syntax.text) ++ " = " ++ show (unquote expression))
+  quote (unquote (Syntax.render expression ▷ Syntax.text) ⧺ " = " ⧺ show (unquote expression))
 ```
 
-`debug (1 + 2)` expands to `"1 + 2" ++ " = " ++ show (1 + 2)`.  The string
-literal was computed at expansion time, and `++` and `show` resolve in
+`debug (1 + 2)` expands to `"1 + 2" ⧺ " = " ⧺ show (1 + 2)`.  The string
+literal was computed at expansion time, and `⧺` and `show` resolve in
 `debugging.mlisp` whatever the caller has bound to those names.  The same macro
 written in the Lisp surface uses the short quote spellings and the variadic
-`++`, whose own call is expanded after `debug` returns:
+`⧺`, whose own call is expanded after `debug` returns:
 
 ```scheme
 ; debugging.mlisp, with prelude = "lisp"
 (macro (debug expression)
-  '(++ ,(Syntax.text (Syntax.render expression)) " = " (show ,expression)))
+  '(⧺ ,(Syntax.text (Syntax.render expression)) " = " (show ,expression)))
 ```
 
 Called from a Lisp-surface module, `(debug (+ 1 2))` evaluates to
@@ -592,10 +600,11 @@ surface, since the Lisp surface does not exist yet while it is compiled.
 macro + (context : Context) (arguments : List Syntax) : Syntax =
   plus = Syntax.introduceAtUseSite context (Syntax.name "_+_")
   match arguments
-    | [] => Syntax.integer 0
-    | first :: others => foldLeft (sum next => Syntax.group [plus, sum, next]) first others
+    | [] ⇒ Syntax.integer 0
+    | first ∷ others ⇒ foldLeft (sum next ⇒ Syntax.group [plus, sum, next]) first others
 ```
 
+<!-- example: skip -->
 ```scheme
 (+ price tax shipping)       ; (_+_ (_+_ price tax) shipping)
 (+)                          ; 0
@@ -605,7 +614,7 @@ The macro breaks hygiene for `_+_` on purpose.  In the standard surface, `a + b`
 uses whatever `_+_` is bound at the call, including a local redefinition, and
 `(+ a b)` must mean the same thing.  `*`, `and` and `or` are the same macro with
 another operator and another result for no arguments: `1`, `True` and `False`.
-`(++)` with no arguments is rejected with `Syntax.reject`, since the empty value
+`(⧺)` with no arguments is rejected with `Syntax.reject`, since the empty value
 depends on the type.
 
 ### Assert with source text
@@ -613,10 +622,11 @@ depends on the type.
 There are no statements, so `assert` takes the value to return when the
 condition holds.
 
+<!-- example: file checking.mlisp -->
 ```haskell
 -- checking.mlisp
 macro assert (condition : Syntax) (value : Syntax) : Syntax =
-  message = "assertion failed at " ++ Syntax.location condition ++ ": " ++ Syntax.render condition
+  message = "assertion failed at " ⧺ Syntax.location condition ⧺ ": " ⧺ Syntax.render condition
   quote (if unquote condition then unquote value else abort (unquote (Syntax.text message)))
 ```
 
@@ -642,16 +652,17 @@ with a show function for the type.  It uses the declaration's shape in the
 shared tree, which matches the Lisp form
 `(type (Tree a) Leaf (Node (Tree a) a (Tree a)))`.
 
+<!-- example: file deriving.mlisp -->
 ```haskell
 -- deriving.mlisp
 macro deriveShow (context : Context) (declaration : Syntax) : Syntax = match declaration
-  | Group (head :: header :: constructors) when Context.sameBinding context head (Syntax.name "type") =>
+  | Group (head ∷ header ∷ constructors) when Context.sameBinding context head (Syntax.name "type") ⇒
       showDeclaration context declaration header constructors
-  | _ => Syntax.reject declaration "deriveShow expects a type declaration"
+  | _ ⇒ Syntax.reject declaration "deriveShow expects a type declaration"
 
 showDeclaration context declaration header constructors =
   typeName = Syntax.render (constructorName header)
-  function = Syntax.introduceAtUseSite context (Syntax.name ("show" ++ typeName))
+  function = Syntax.introduceAtUseSite context (Syntax.name ("show" ⧺ typeName))
   quote
     unquote declaration
     unquoteSplice (map (showClause function) constructors)
@@ -660,31 +671,32 @@ showDeclaration context declaration header constructors =
 showClause function constructor =
   name = constructorName constructor
   fields = fieldNames 1 (constructorFields constructor)
-  pattern = if fields == [] then name else Syntax.group (name :: fields)
+  pattern = if fields == [] then name else Syntax.group (name ∷ fields)
   quote (unquote function (unquote pattern) = unquote (showBody (Syntax.render name) fields))
 
--- Body of a clause: "Red", or "(Node " ++ show field1 ++ ... ++ ")"
+-- Body of a clause: "Red", or "(Node " ⧺ show field1 ⧺ ... ⧺ ")"
 showBody label fields = match fields
-  | [] => Syntax.text label
-  | _ => quote (unquote (foldLeft addField (Syntax.text ("(" ++ label)) fields) ++ ")")
+  | [] ⇒ Syntax.text label
+  | _ ⇒ quote (unquote (foldLeft addField (Syntax.text ("(" ⧺ label)) fields) ⧺ ")")
 
-addField text field = quote (unquote text ++ " " ++ show (unquote field))
+addField text field = quote (unquote text ⧺ " " ⧺ show (unquote field))
 
 -- Constructor or type name, written as `Red` or as `(Node ...)`
 constructorName tree = match tree
-  | Group (name :: _) => name
-  | name => name
+  | Group (name ∷ _) ⇒ name
+  | name ⇒ name
 
 constructorFields tree = match tree
-  | Group (_ :: fields) => fields
-  | _ => []
+  | Group (_ ∷ fields) ⇒ fields
+  | _ ⇒ []
 
 -- Pattern variables field1, field2, and so on, one for each field
 fieldNames count fields = match fields
-  | [] => []
-  | _ :: rest => Syntax.name ("field" ++ show count) :: fieldNames (count + 1) rest
+  | [] ⇒ []
+  | _ ∷ rest ⇒ Syntax.name ("field" ⧺ show count) ∷ fieldNames (count + 1) rest
 ```
 
+<!-- example: value "Green (Node Leaf 1 Leaf)" -->
 ```haskell
 -- main.mlisp
 open (import "deriving")
@@ -694,7 +706,7 @@ deriveShow
 deriveShow
   type Tree a = | Leaf | Node (Tree a) a (Tree a)
 
-main = showColor Green ++ " " ++ showTree (Node Leaf 1 Leaf)   -- "Green (Node Leaf 1 Leaf)"
+main = showColor Green ⧺ " " ⧺ showTree (Node Leaf 1 Leaf)   -- "Green (Node Leaf 1 Leaf)"
 ```
 
 A macro call can stand on a binding line when its expansion is bindings.  The
@@ -710,7 +722,7 @@ The constructor names in the patterns are the trees from the user's declaration,
 so they resolve to the user's constructors; a name rebuilt with `Syntax.name`
 would carry the macro's scopes and read as a fresh variable pattern.  `field1`
 and the other pattern variables are macro-introduced, so they need no name
-supply and cannot clash with anything the user wrote.  `show` and `++` resolve
+supply and cannot clash with anything the user wrote.  `show` and `⧺` resolve
 in `deriving.mlisp`.  The function name `showColor` is the one deliberate
 exception, introduced at the use site so that `main` can call it.
 
@@ -718,16 +730,17 @@ exception, introduced at the use site so that `main` can call it.
 
 A future `do` notation for effects will be a template `syntax` rule in the
 library, with no compiler support.  Each line `pattern <- action` becomes
-`action >>= (pattern => rest)`, where `rest` is the translation of the following
+`action >>= (pattern ⇒ rest)`, where `rest` is the translation of the following
 lines, and the last line is the result.  `<-` is a literal token of the rule,
 special only inside a `do` block, and the rule reads its indented group itself,
 since those lines are not bindings.
 
+<!-- example: skip -->
 ```haskell
 main : Effect Unit
 main = do
   name <- readLine
-  printLine ("hi " ++ name)
+  printLine ("hi " ⧺ name)
 ```
 
 As a template, `do` is invertible, so the converter prints it in every surface,

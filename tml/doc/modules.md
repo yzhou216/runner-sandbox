@@ -28,10 +28,10 @@ type Shape =
   | Circle Float
   | Rectangle Float Float
 
-area : Shape -> Float
+area : Shape → Float
 area shape = match shape
-  | Circle radius => Float.(pi * radius * radius)
-  | Rectangle width height => Float.(width * height)
+  | Circle radius ⇒ Float.(pi * radius * radius)
+  | Rectangle width height ⇒ Float.(width * height)
 
 infix 4 _largerThan_
 
@@ -43,11 +43,12 @@ constructors `Circle` and `Rectangle`, the fields `area` and `_largerThan_`, and
 the notation `infix 4 _largerThan_`.  Its type, in the notation of
 [types](types.md#version-1), is:
 
+<!-- example: skip -->
 ```haskell
 {
   type Shape = | Circle Float | Rectangle Float Float,
-  area : Shape -> Float,
-  _largerThan_ : Shape -> Shape -> Boolean
+  area : Shape → Float,
+  _largerThan_ : Shape → Shape → Boolean
 }
 ```
 
@@ -109,7 +110,7 @@ module's names and notation at once, the way OCaml's `include` does, and
 
 ```haskell
 square x = x * x
-sumOfSquares list = foldLeft (total x => total + square x) 0 list
+sumOfSquares list = foldLeft (total x ⇒ total + square x) 0 list
 hide square
 ```
 
@@ -133,12 +134,14 @@ it type checks the importing file. `import` with a computed path, or `import`
 passed as a function value, is an error.  An import can appear wherever an
 expression can, and these are the usual forms:
 
+<!-- example: skip -->
 ```haskell
 Stack = import "stack"
 open import "geometry"
 open (import "matrix") only _@_ multiply
 ```
 
+<!-- example: skip -->
 ```scheme
 (define Stack (import "stack"))
 (open (import "geometry"))
@@ -211,10 +214,11 @@ modules would both abort, the first in this order is the one that does.
 
 `.` projects a field, and it works the same on modules as on any record:
 
+<!-- example: skip -->
 ```haskell
 Stack.push 1 Stack.empty                 -- Value
-size : Geometry.Shape -> Float           -- Type
-Geometry.Circle radius => radius         -- Constructor in a pattern
+size : Geometry.Shape → Float           -- Type
+Geometry.Circle radius ⇒ radius         -- Constructor in a pattern
 Standard.List.map                        -- Nested module
 Matrix._@_ left right                    -- Operator used as a prefix function
 ```
@@ -251,10 +255,12 @@ is a record.
 
 `open M only name...` brings in only the listed names:
 
+<!-- example: skip -->
 ```haskell
 open (import "matrix") only _@_ multiply
 ```
 
+<!-- example: skip -->
 ```scheme
 (open (import "matrix") only _@_ multiply)
 ```
@@ -302,13 +308,13 @@ scope, the opened fixity wins for the rest of the block and the compiler warns:
 ```text
 open-fixity
 
-  warning: open changes the fixity of _++_
+  warning: open changes the fixity of _⧺_
    ╭─[source/report.mlisp:3:1]
  2 │
  3 │ open (import "pretty")
    · ───────────┬──────────
-   ·            ╰─┤ _++_ was infix right 5 (from Standard.Notation); the module from "pretty" declares infix left 6.
-   ·              │ From here to the end of the block, a ++ b ++ c groups as (a ++ b) ++ c.
+   ·            ╰─┤ _⧺_ was infix right 5 (from Standard.Notation); the module from "pretty" declares infix left 6.
+   ·              │ From here to the end of the block, a ⧺ b ⧺ c groups as (a ⧺ b) ⧺ c.
    ╰────
   help: open only the names you need, or write Pretty.( ... ) where its fixity is wanted.
 ```
@@ -475,9 +481,9 @@ returned, stored and chosen at run time:
 ```haskell
 ascending = { before = _<_, name = "ascending" }
 descending = { before = _>_, name = "descending" }
--- Both : Comparable a => { before : a -> a -> Boolean, name : String }
+-- Both : Comparable a ⇒ { before : a → a → Boolean, name : String }
 
-order = if newestFirst then descending else ascending
+order newestFirst = if newestFirst then descending else ascending
 ```
 
 Inside a function that receives such a record its fields are monomorphic, as for
@@ -491,6 +497,7 @@ same type), opened, projected, sealed, and nested as a field of another module.
 It cannot be passed to a function, returned from one, stored in a data
 structure, or chosen at run time:
 
+<!-- example: skip -->
 ```haskell
 Map = if fast then FastMap else TreeMap
 ```
@@ -578,26 +585,28 @@ main = "source/main.mlisp"
 `score.mlisp` defines a record type, two functions and an operator with its
 fixity:
 
+<!-- example: file source/score.mlisp -->
 ```haskell
 -- Student scores and how they compare
 
 type Score = { points : Integer, student : String }
 
-score : String -> Integer -> Score
+score : String → Integer → Score
 score student points = { student, points }
 
-bonus : Integer -> Score -> Score
+bonus : Integer → Score → Score
 bonus extra entry = { entry with points = entry.points + extra }
 
 infix 4 _beats_
 
-_beats_ : Score -> Score -> Boolean
+_beats_ : Score → Score → Boolean
 winner beats loser = winner.points > loser.points
 ```
 
 `queue.mlisp` seals its implementation and ends in an expression, so its value
 is the sealed module and the type `Queue` is abstract to every importer:
 
+<!-- example: file source/queue.mlisp -->
 ```haskell
 -- First-in, first-out queues with a hidden representation
 
@@ -605,18 +614,18 @@ type Signature =
   {
     type Queue a,
     empty : Queue a,
-    push : a -> Queue a -> Queue a,
-    pop : Queue a -> Option (a, Queue a)
+    push : a → Queue a → Queue a,
+    pop : Queue a → Option (a, Queue a)
   }
 
 implementation : Signature
 implementation =
   type Queue a = | Halves (List a) (List a)
   empty = Halves [] []
-  push item (Halves front back) = Halves front (item :: back)
+  push item (Halves front back) = Halves front (item ∷ back)
   pop (Halves [] []) = None
   pop (Halves [] back) = pop (Halves (reverse back) [])
-  pop (Halves (first :: rest) back) = Some (first, Halves rest back)
+  pop (Halves (first ∷ rest) back) = Some (first, Halves rest back)
 
 implementation
 ```
@@ -624,23 +633,25 @@ implementation
 `statistics.mlisp` switches to the Lisp surface on its first line, which is
 still read with the standard prelude's notation:
 
+<!-- example: file source/statistics.mlisp -->
+<!-- example: prelude standard -->
 ```scheme
 open Lisp.Notation
 ; Summary statistics over lists of scores
 
 (open (import "score"))
 
-(signature total (-> (List Score) Integer))
+(signature total (→ (List Score) Integer))
 (define (total scores)
   (foldLeft (lambda (sum entry) (+ sum entry.points)) 0 scores))
 
-(signature average (-> (List Score) (Option Integer)))
+(signature average (→ (List Score) (Option Integer)))
 (define (average scores)
   (match scores
     (Nil None)
     (_ (Some (/ (total scores) (length scores))))))
 
-(signature best (-> (List Score) (Option Score)))
+(signature best (→ (List Score) (Option Score)))
 (define best
   ([Nil] None)
   ([(Cons first rest)]
@@ -651,6 +662,8 @@ open Lisp.Notation
 
 `main.mlisp` uses all three:
 
+<!-- example: file source/main.mlisp -->
+<!-- example: value { adaBeatsGrace = True, average = Some 90, best = Some { points = 92, student = "Ada" }, nextStudent = "Ada", total = 270 } -->
 ```haskell
 -- Ranks a small class and summarizes the results
 
@@ -660,11 +673,11 @@ Queue = import "queue"
 
 entries = [score "Ada" 92, score "Grace" 88, bonus 5 (score "Edsger" 85)]
 
-waiting = foldLeft (queue entry => Queue.push entry.student queue) Queue.empty entries
+waiting = foldLeft (queue entry ⇒ Queue.push entry.student queue) Queue.empty entries
 
 nextStudent = match (Queue.pop waiting)
-  | None => "nobody"
-  | Some (student, _) => student
+  | None ⇒ "nobody"
+  | Some (student, _) ⇒ student
 
 main =
   {

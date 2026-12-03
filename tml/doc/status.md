@@ -47,10 +47,52 @@ kernel terms, and, on Unix, that the programs of `kernel`, `standard` and
 `build/`, so a second run of the tests loads the imported modules from it.
 `crates/driver/src/tests/cache.rs` runs every program outside `kernel` twice
 against an empty cache and checks that what each command prints, and the files
-it writes, are the same both times, and that the cache is invalidated by edits,
-a changed macro, an import path that finds another file and damaged files.
+it writes, are the same both times.  It checks that a comment, a new function
+body or a removed signature that keeps every scheme recompiles only the edited
+module, that a changed scheme, rule or macro, a change to code a macro runs, an
+import path that finds another file and damaged files recompile what depends on
+them, and that an importer loaded from the cache reports an abort where the
+edited module's new text has it.
 `nix flake check` builds the tool, runs the tests, and checks clippy, REUSE,
 formatting, and that groff draws the manual pages without a warning.
+
+The four fuzz targets of [implementation](implementation.md#testing) are under
+`fuzz/`, and `nix flake check` runs each over its seed corpus.  Nothing fuzzes
+them on a schedule, since the repository has no continuous integration, so the
+milestone's hour per reader target has not been reached: on 2026-12-03 each
+target ran for 20 minutes, about 1.46 million inputs for `read-kernel`, 1.33
+million for `read-standard`, 298,000 for `parse-standard` and 73,000 for
+`format-idempotent`, without a failure.  Fuzzing found a lexer panic on a
+fraction followed by a character of several bytes, and probing nested input
+found that each level of parentheses or brackets doubled the parser's time; both
+are fixed and tested.  Two problems remain.  About 2,000 levels of nested
+parentheses, a sum or a `∷` chain of 2,000 terms, or 2,000 nested kernel forms
+overflow the stack of the main thread, which the tool runs on.  An `else if`
+chain grows faster than linearly: 250 branches take 2 seconds to expand and
+1,000 take 27.  The benchmarks in `crates/driver/benches/front-end.rs` compile
+but have not been run, so this page records no numbers yet.
+
+The checks of the documentation and of the nothing-reserved rule in
+[implementation](implementation.md#testing) are tests of the driver crate.
+`crates/driver/tests/documentation.rs` compiles the examples of the documents:
+of 219 blocks, 179 run and 40 are fragments, and 33 of those that run are listed
+in `crates/driver/tests/documentation/known-failures.txt`.
+`crates/driver/tests/prelude_names.rs` checks that no literal of the compiler
+crates spells a name that the library exports, except those its allow list
+names with a reason.
+
+Besides the departures below, the known failures show these gaps: the prelude
+binds no `Standard`, `Lisp.Notation` or `Standard.Notation` and has no `List`
+module; a pair type cannot be written `(a, b)`; templates repeat with `%each`,
+not `...`; a nested block that ends in bindings is rejected instead of being a
+module; a fixity declaration inside `where` is accepted; the module that
+`import "kernel"` returns has no record type, so `Kernel.%integer.add` does not
+type check, and binding it at the top of a file aborts with an internal error;
+user code cannot reach kernel forms such as `%let`, so a template of a program's
+own that uses one does not resolve; `unquoteSplice` and the Lisp layer's `'` and
+`,` do not exist; and `mlisp format` moves a comment at the end of a line inside
+a Lisp form to the end of the form.  `open M only name ...` is not implemented
+either; its examples are fragments that open a module the documents do not show.
 
 ## Departures from the design
 
@@ -137,26 +179,41 @@ formatting, and that groff draws the manual pages without a warning.
 - **The interpreter tries clauses in order.** Native code matches through
   decision trees, but the interpreter tries one clause after another.
   Exhaustiveness and redundancy are checked at compile time either way.
+- **Two libraries for large integers.** The interpreter, the reader and syntax
+  trees use `malachite`, which is pure Rust and licensed LGPL 3.0, where
+  [implementation](implementation.md#evaluator) chooses `num-bigint`.  The
+  native runtime uses `num-bigint` and `num-integer`, as designed.
 - **The heap can hold cycles.** A recursive group's functions find each other
   through the group, as designed, but a non-function value of a group that holds
   a closure of the group keeps the group alive.  Such values are rare and are
   only leaked.
 - **One error per compilation.** Compilation stops at the first error.
-- **The interface cache records all of a module's code.** Every command writes
-  each module it compiles from source to `build/<path>.interface` and
+- **The interface cache cuts off at interfaces.** Every command writes each
+  module it compiles from source to `build/<path>.interface` and
   `build/<path>.code`, as
   [implementation](implementation.md#incrementality-and-caching) describes, and
   loads an imported module from them when their key still matches; the files a
-  command names always compile from source.  The interface holds the hash of the
-  whole code file rather than of the code its macros run, so any change to a
-  module's code recompiles its importers, and there is no early cutoff for an
-  edit that keeps the module's types and notation.  Variables and scopes are
-  named by the positions that bind them, so nearly every edit changes the
-  interface anyway; an edit that gives the same files, or a cache file that was
-  damaged and is compiled again, leaves the importers alone.  A module loaded
-  from the cache still runs its code when it loads, since the interpreter needs
-  its value and its macros.  The compiler is identified by its version and a
-  hash of the sources it was built from, so any change to the compiler
+  command names always compile from source.  An importer's key records the
+  interface hash of each module it was compiled against, which leaves out
+  positions, code and warnings, so a comment, a blank line, a new body for a
+  function whose scheme stays the same, or a removed signature that inference
+  agrees with recompiles only the edited module, and an importer loaded from the
+  cache runs against the module's new code.  Scopes and variables are hashes of
+  where they come from rather than the serial numbers that
+  [hygiene](implementation.md#hygiene-data-structures) describes; definitions
+  are named by their names and scope-changing lines by how many came before
+  them, so those names stay put when other lines move.  Three limits remain.
+  The interface hash includes those of the modules the key names, so a change
+  that one importer could see recompiles every module above it, whether or not
+  it uses the changed part.  A module that ran another module's macros is
+  compiled again whenever that module's code, or that of a module it imports,
+  changes in any way, including a comment, since the trees the macros built
+  keep places in the macro's file.  A procedural macro's expansion is named by
+  the position of its line in the block, so a line added before a top-level
+  macro call whose expansion defines names changes the interface.  A module
+  loaded from the cache still runs its code when it loads, since the interpreter
+  needs its value and its macros.  The compiler is identified by its version and
+  a hash of the sources it was built from, so any change to the compiler
   invalidates every file.
 
 ### Macros
@@ -208,9 +265,11 @@ sets how many.
 
 - **Kernel shapes, not source rules.** The printers recognize the shapes that
   the standard rules produce: clause definitions, `if` chains, `match`, blocks,
-  `where`, records, lists and tuples.  A form that a library rule expanded is
-  printed as its expansion, so a Lisp `cond` becomes a lambda with guarded
-  clauses applied to `{}` in the standard surface.
+  `where`, records, lists and tuples, and the Lisp `cond`.  A form that another
+  library rule expanded is printed as its expansion.  A `cond` converts to the
+  standard surface as the `if` chain it means, which ends in the `abort` that
+  the `cond` falls through to when it has no `otherwise`, and an `if` chain of
+  several conditions converts to the Lisp surface as a `cond`.
 - **The program's own macros and rules stay as written.** A line that calls a
   macro from outside the bundled library, or uses a syntax rule the program
   defines, is printed as written when formatting, and conversion refuses it,
@@ -218,8 +277,13 @@ sets how many.
   printing them would change what they mean.  The printer finds such a rule's
   names by their introduction scope, which it recomputes from each name's span.
   Where the source made a choice that kernel terms keep a trace of, the printers
-  follow it: a function written as a name bound to a lambda stays one, and an
-  `if` chain or `|` clauses written across lines stay across lines.
+  follow it: a function written as a name bound to a lambda stays one, a block
+  written as a `where` or as a local open `M.( ... )` stays one, and a `cond`
+  stays one in the Lisp surface.  The traces are spans: a `where` puts its
+  expression before its bindings, the `open` of a local open covers its body,
+  and the lambda of a `cond` has the span of the whole `cond`.  When formatting,
+  an `if` chain, `|` clauses or a `where` written across lines stay across
+  lines, and a `where` written on the line of its expression stays there.
 - **Comments come from the source, not from trivia.** The printers read the
   comments between the items they print, with the comment markers in effect at
   each point, and write them with the target surface's marker.  A comment on a
@@ -248,14 +312,18 @@ sets how many.
   In the Lisp surface, an operator is written by its first part, such as `+`,
   unless that spelling means something else where it is used; a program that
   defines its own `pair` gets `_,_` for the pair operator.
-- **Names follow their meaning.** An alias that only the source surface has,
-  such as the Lisp layer's `pair`, `negate`, `-` and `otherwise`, is printed as
-  the operator or constructor it stands for.  An operator without a fixity is
-  printed as a function, as in `_<=>_ a b`.
+- **Names follow their meaning.** In a conversion, an alias that only the
+  source surface has, such as the Lisp layer's `pair`, `negate`, `-` and
+  `otherwise`, is printed as the operator or constructor it stands for.
+  Formatting keeps each name as written, since the aliases it was written with
+  are in scope there.  An operator without a fixity is printed as a function, as
+  in `_<=>_ a b`.
 - **Line breaking is minimal.** Long `if` chains put each `else` on its own
   line, a long application that ends in `|` clauses puts each clause on its own
-  line, and long data declarations put each constructor on its own line.  Other
-  long lines stay long.
+  line, long data declarations put each constructor on its own line, a `where`
+  too long for the line of its expression goes on the next line, and a long Lisp
+  `cond` or `match-lambda` puts each clause on its own line.  Other long lines
+  stay long.
 - **One surface per output.** The output is meant for a project whose prelude
   reads the target surface.  Opening `lisp/notation` in a standard-surface file
   is dropped from the output, so a mixed file converts to one surface.
@@ -380,10 +448,12 @@ build would take minutes over ten million.
   but every build lowers and prints the IR of every module again, from the
   resolved terms in its code file, and an object is reused when the IR in the
   cache, with a first line that names the `clang` and its flags, is the IR
-  printed now.  A module's IR names other modules only through their symbols, so
-  a change to a function's body recompiles its module alone, and its importers
-  only when their own IR changes, as when a new constructor moves the others in
-  their type. `mlisp build --emit-llvm` writes the main module's IR.
+  printed now.  An importer that comes from the interface cache after an edit of
+  a module it imports is lowered against that module's new symbols.  A module's
+  IR names other modules only through their symbols, so a change to a function's
+  body recompiles its module alone, and its importers only when their own IR
+  changes, as when a new constructor moves the others in their type.
+  `mlisp build --emit-llvm` writes the main module's IR.
 - **Symbols.** A top-level definition's global is named by its package, module
   path and name, as
   [implementation](implementation.md#symbols-and-separate-compilation)
@@ -522,8 +592,10 @@ constructed values.
   erasure forgets types, the one value that a definition computes is a value of
   each instance, and a function of a group runs, at each instance, clauses that
   erase to the ones the group keeps.  The build fails if a proof uses anything
-  beyond Lean's standard axioms.  Floats as values, the functions on syntax
-  trees and modules as values of their own are not in the core yet.
+  beyond Lean's standard axioms.  Syntax trees are values of the kernel's data
+  type `%tree`, and a quotation is a term that builds one, so the core needs
+  no form of its own for them (see certificate checking below).  Floats as
+  values and modules as values of their own are not in the core yet.
 - **Records with a row variable.** A record type that ends in a row variable,
   `(%record (label type) ... rest)`, is a type of its own beside the closed
   record type, and field access and update through it see the fields it names.
@@ -579,15 +651,14 @@ constructed values.
   every lambda, the scheme of every definition, and the instantiation of every
   polymorphic use, with each binding's name made unique.
   `Model/Typed/Certificate.lean` reads it and checks it with `infer`.  Of the 57
-  modules, 40 check, the standard prelude among them; `mlisp` rejects 13, the
-  corpus's error tests; and 4 use something outside the typed core and are
-  skipped with the reason.  `model/certificates.expected` lists the modules that
-  are not checked, and the check fails when the list changes, so coverage
-  changes in review.
-  - A module that uses the functions on syntax trees or quotations, float
-    patterns, or-patterns whose alternatives bind names, or a recursive group
-    with a value that is not a function, is skipped.  The skipped modules are
-    `library/standard/syntax` and three macro tests, all for syntax trees.
+  modules, 44 check, every library module among them; `mlisp` rejects 13, the
+  corpus's error tests; and none is skipped.
+  `model/certificates.expected` lists the modules that are not checked, and the
+  check fails when the list changes, so coverage changes in review.
+  - A module that uses float patterns, a quotation of a block of bindings,
+    or-patterns whose alternatives bind names, or a recursive group with a value
+    that is not a function, is skipped with the reason.  No module of the corpus
+    does.
   - A use of a function on records with a row variable is printed with the row
     that the variable stands for there:
     `(%at birthday (%record (name %string)))` in `tests/kernel/records`, where
@@ -605,21 +676,50 @@ constructed values.
     variables admit equality.
   - Syntax trees are the data type `%tree` of the kernel's five constructors,
     and floats the data type `%float` without constructors; the reader declares
-    both, and lists, when a certificate does not.  Floats are opaque: the reader
-    reads a float literal as `%abort` at `%float` and a float primitive as a
-    function of its type that aborts, so the checker checks every float against
-    the primitives' types, and type safety holds of the module with its float
-    computations replaced by aborts.
+    both, and lists, when a certificate does not, and adds the kernel's
+    constructors that a certificate's declaration of one of them leaves out, as
+    a certificate declares only the constructors its module uses.  Floats are
+    opaque: the reader reads a float literal as `%abort` at `%float` and a float
+    primitive as a function of its type that aborts, so the checker checks every
+    float against the primitives' types, and type safety holds of the module
+    with its float computations replaced by aborts.
+  - A quotation is printed as `(%quote "template" splice ...)`, its template
+    written as a string with a placeholder `(%splice n)` for the tree of each
+    splice.  The reader reads it as the term that `Model/Typed/Quotation.lean`
+    builds: a function whose parameters receive the splices' trees, applied to
+    the splices, so that they are evaluated first, in order and once each, as in
+    the interpreter, with a body that builds the template's tree by applications
+    of the tree and list constructors.  The checker checks that term like any
+    other, so a splice that is not a tree fails, even one that no placeholder
+    refers to, and type safety covers it with no new case.  `HasType.quotation`
+    proves the typing rule this gives: where the tree and list constructors have
+    their kernel types, as the reader declares them, a quotation has the type
+    `%tree` when every splice does.
+  - The model's trees leave out the hygiene scopes that the interpreter keeps on
+    names, so a tree of the model is the interpreter's tree without its scopes.
+    `%introduce`, which only changes scopes, is read as the function that gives
+    its tree as it is, and `%render`, which writes a tree as standard-surface
+    text, is opaque like the float primitives, a function of its type that
+    aborts.  Type safety then holds of the module with its trees without scopes
+    and its renderings replaced by aborts.  The interpreter compares and shows a
+    tree by its printed text, and the model a constructed value by its
+    constructors, so `%equal`, `%compare` and `%show` on trees may give other
+    results in the model; type safety does not depend on which.  A template that
+    holds a block of bindings, which the certificate shows only by its position
+    in the source, is skipped, since the model's trees have no blocks.
   - `mlisp expand --typed` prints a field of an earlier module's record, such as
     `Stack.push`, as an assumed name, and a module's record used as a value, as
     the prelude re-exports `Syntax`, as a record of such fields, each at its
     instantiation.
   - What is taken on trust: the schemes of values and module fields from earlier
     modules are assumed, as `(%assume name scheme)`, and checked only where the
-    defining module's certificate is checked.  The prelude checks now, so the
-    schemes of its values, which most modules use, are checked where they are
-    defined; the schemes of `standard/syntax`, which the prelude re-exports, are
-    not, since that module is skipped.  Data types are declared with the
+    defining module's certificate is checked.  Every library module checks now,
+    so the schemes of the prelude's values, which most modules use, and those of
+    `standard/syntax`, which the prelude re-exports, are checked where they are
+    defined; that an assumption repeats the scheme its definition was checked
+    at is not checked, since each certificate is checked alone.  The reader,
+    which turns a quotation's template into the term that builds its tree, is
+    trusted like the rest of the reader.  Data types are declared with the
     constructors the module uses, as inference read their declarations, and are
     checked to be well formed but not against the source, so whether a data type
     admits equality is decided from the constructors the certificate declares.
@@ -637,7 +737,6 @@ constructed values.
 
 ## Not started
 
-The language server and effects.  Certificate checking covers 36 of the 53
+The language server and effects.  Certificate checking covers 44 of the 57
 modules under `tests/` and `library/`; the 13 that `mlisp` rejects are error
-tests, and widening the typed core to the functions on syntax trees would cover
-the other 4.
+tests.

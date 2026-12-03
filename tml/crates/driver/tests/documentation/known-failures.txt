@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Examples in doc/ that show what the compiler does not do yet.  Each line names an example
+# by its document, the anchor of its section and its position among the section's examples,
+# says whether it `fails` (does not compile, or does not do what the document shows) or is
+# `unformatted` (works, but mlisp format writes it differently or refuses it), and gives the
+# reason.  The test fails when a listed example starts to pass, so this list only shrinks.
+
+# Comments that the Lisp printer moves
+tour.md#the-lisp-surface-and-mixing-surfaces:1  unformatted  the Lisp printer moves a comment at the end of a line inside a form to the end of the form
+
+# Kernel and prelude
+kernel.md#the-kernel-module:1  fails  the kernel module has no record type, so Kernel.%integer.add does not type check
+prelude.md#overriding-the-prelude:1  fails  the prelude is not bound as Standard, so Standard.(x + y) cannot reach it
+prelude.md#float-arithmetic:1  fails  there is no List module; the list functions are only unqualified
+tour.md#lists-and-records:1  fails  there is no List module; the list functions are only unqualified
+types.md#signatures-and-annotations:2  fails  a pair type cannot be written (a, b); only Pair a b works
+types.md#functions-with-lazy-parameters-as-values:2  fails  the error is lazy-type-variable, where the design has type-mismatch
+
+# Syntax rules
+prelude.md#multi-clause-lambda:1  fails  templates have no ... repetition; the kernel form is %each
+prelude.md#type-declarations:1  fails  templates have no ... repetition; the kernel form is %each
+prelude.md#match-is-a-function:2  fails  there is no Form module of shared form constructors
+prelude.md#overriding-the-prelude:4  fails  there is no Form module of shared form constructors
+notation.md#examples:4  fails  user code cannot reach kernel forms, so a %let in a user's template is not bound
+notation.md#forward-only-notation-scope:1  fails  a %let, which where expands to, accepts a fixity declaration instead of rejecting it
+
+# Modules
+modules.md#files-are-modules:3  fails  a nested block that ends in bindings is rejected instead of being a module
+modules.md#a-complete-example:2  fails  record types with type members, and so signatures and sealing, are not implemented
+modules.md#a-complete-example:3  fails  the prelude does not bind Lisp.Notation; a file opens (import "lisp/notation")
+modules.md#a-complete-example:4  fails  it imports queue and statistics, which fail above
+types.md#version-1:1  fails  record types with type members, and so signatures and sealing, are not implemented
+types.md#version-1:3  fails  record types with type members, and so signatures and sealing, are not implemented
+
+# Mixing surfaces
+modules.md#local-open:1  fails  the prelude does not bind Lisp.Notation; a file opens (import "lisp/notation")
+surfaces.md#mixing-surfaces:1  fails  the prelude does not bind Lisp.Notation; a file opens (import "lisp/notation")
+surfaces.md#mixing-surfaces:2  fails  the prelude does not bind Lisp.Notation; a file opens (import "lisp/notation")
+surfaces.md#mixing-surfaces:3  fails  the prelude does not bind Lisp.Notation; a file opens (import "lisp/notation")
+surfaces.md#mixing-surfaces:4  fails  the prelude does not bind Standard.Notation
+surfaces.md#fallback:2  fails  the prelude does not bind Standard.Notation
+tour.md#the-lisp-surface-and-mixing-surfaces:2  fails  the prelude does not bind Lisp.Notation; a file opens (import "lisp/notation")
+
+# Macros
+macros.md#quote-and-unquote:1  fails  unquoteSplice is not implemented
+macros.md#debug:2  fails  the Lisp layer has no ' and , spellings of quote and unquote
+tour.md#macros-in-brief:4  fails  the Lisp layer has no ' and , spellings of quote and unquote
+macros.md#assert-with-source-text:1  fails  Syntax.location is not implemented
+macros.md#assert-with-source-text:2  fails  it imports checking, which uses Syntax.location
+macros.md#deriving-a-show-function:1  fails  unquoteSplice and Context.sameBinding are not implemented
+macros.md#deriving-a-show-function:2  fails  it imports deriving, which fails above
