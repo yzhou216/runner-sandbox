@@ -16,7 +16,7 @@ use crate::{
     back::{Change, Turn, one_line},
     front::{
         App,
-        keymap::{Action, Press},
+        keymap::{Action, Press, Reading},
         message::Spot,
         view::widget::shortened,
     },
@@ -26,17 +26,32 @@ use crate::{
 /// the keyboard, from which a pick or a close by key, and a Tab, leave it, which
 /// the stage window never does, as it holds no field
 pub(in crate::front::view::status_bar) fn in_field(app: &App) -> bool {
-    app.keyboard.held.any
-        && !app.help
+    app.typing.keyboard().held.any
+        && !app.typing.help()
         && !menu_open(app)
-        && app.search.is_none()
+        && app.typing.search().is_none()
         && !app.stage.has_keyboard()
+}
+
+/// Returns how the keyboard reads a binding where it is: one press at a time
+/// in an open menu and in a field, which also types every character key in a
+/// text field, and the keys of a sequence in the cue list
+pub(in crate::front::view::status_bar) fn reading(app: &App) -> Reading {
+    match (
+        menu_open(app),
+        in_field(app),
+        app.typing.keyboard().held.text,
+    ) {
+        (false, false, _) => Reading::Sequences,
+        (false, true, true) => Reading::Typing,
+        _ => Reading::Presses,
+    }
 }
 
 /// Returns whether standby lies past the end of the cue list on show while a
 /// later list exists, where GO fires nothing
 pub(in crate::front::view::status_bar) fn list_ended(app: &App) -> bool {
-    app.current().standby.is_none() && app.list + 1 < app.workspace.lists().len()
+    app.current().standby.is_none() && app.navigation.list() + 1 < app.workspace.lists().len()
 }
 
 /// Fewest columns of a place that stay, as the name of a cue list may be
@@ -56,7 +71,7 @@ pub(in crate::front::view::status_bar) fn place(app: &App, spot: Spot) -> String
         Spot::Outputs | Spot::Output(_) => "the outputs".to_owned(),
         Spot::List(index) => list(index),
         Spot::Cue(id) => match app.workspace.list_of(id) {
-            Some(index) if index == app.list && !app.outputs_shown => {
+            Some(index) if index == app.navigation.list() && !app.navigation.outputs_shown() => {
                 app.workspace.cue(id).map_or_else(String::new, |cue| {
                     format!("cue {}", shortened(&format::number(cue), PLACE))
                 })
@@ -76,9 +91,10 @@ pub(super) fn going(app: &App, action: Action, spot: Option<Spot>) -> Option<Hin
 /// the chooser of a file and does not leave
 pub(in crate::front::view::status_bar) fn choosing(app: &App) -> bool {
     in_field(app)
-        && app.keyboard.held.file
+        && app.typing.keyboard().held.file
         && app
-            .selected
+            .navigation
+            .selected()
             .and_then(|id| app.workspace.cue(id))
             .is_some_and(|cue| cue.file.is_empty())
 }
@@ -99,7 +115,16 @@ pub(in crate::front::view::status_bar) fn acts_here(app: &App, action: Action) -
     if app.stage.has_keyboard() {
         return !action.stays_in_main_window();
     }
-    match (app.keyboard.held.text, app.keyboard.held.any) {
+    if app.typing.help() {
+        return action.acts_over_help();
+    }
+    if menu_open(app) {
+        return action.acts_in_menu();
+    }
+    match (
+        app.typing.keyboard().held.text,
+        app.typing.keyboard().held.any,
+    ) {
         (true, _) => action.acts_in_fields(),
         (false, true) => action.acts_in_lists(),
         (false, false) => true,
@@ -111,7 +136,7 @@ pub(in crate::front::view::status_bar) fn acts_here(app: &App, action: Action) -
 /// the keys
 pub(super) fn renaming(app: &App) -> bool {
     app.editable()
-        && !app.outputs_shown
+        && !app.navigation.outputs_shown()
         && !menu_open(app)
         && matches!(
             app.workspace.latest_change(),
