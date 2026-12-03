@@ -1,0 +1,80 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Tests the fish hook of the asynchronous loading of direnv in an interactive
+# fish driven through tmux.  "patched" builds direnv/ as it is; "base" first
+# puts back the hook of the snapshot from base/shell_fish.go, which shows what
+# the patch changes.  ubuntu-24.04 has fish 3.x from apt, ubuntu-latest and
+# macos-latest have fish 4.x.
+name: direnv async fish
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  fish:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, hook: patched}
+          - {os: ubuntu-latest, hook: patched}
+          - {os: macos-latest, hook: patched}
+          - {os: ubuntu-24.04, hook: base}
+          - {os: ubuntu-latest, hook: base}
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.hook == 'base' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          cache-dependency-path: direnv/go.sum
+      - name: install fish and tmux
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get update -q
+            sudo apt-get install -y -q fish tmux
+          else
+            HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install fish tmux
+          fi
+          mkdir -p out
+          { fish --version; tmux -V; bash --version | head -n 1; uname -a; } | tee out/versions.txt
+      - name: put back the hook of the snapshot
+        if: matrix.hook == 'base'
+        run: cp base/shell_fish.go direnv/internal/cmd/shell_fish.go
+      - name: build
+        run: |
+          cd direnv
+          go build -o direnv .
+          ./direnv version
+          ./direnv hook fish > ../out/hook.fish
+      - name: interactive tests
+        run: bash tests/fish-async.sh direnv/direnv out/interactive
+      - name: upstream fish test
+        if: ${{ !cancelled() }}
+        run: cd direnv && fish ./test/direnv-test.fish 2>&1 | tee ../out/direnv-test-fish.log
+      - name: go test
+        if: ${{ !cancelled() }}
+        run: cd direnv && go test ./... 2>&1 | tee ../out/go-test.log
+      - name: summary
+        if: always()
+        run: |
+          {
+            echo "### ${{ matrix.os }} ${{ matrix.hook }}"
+            echo '```'
+            cat out/versions.txt
+            if [ -f out/interactive/results.txt ]; then sed -n '/^PASS/!p' out/interactive/results.txt; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          tar -czf out.tar.gz out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.os }}-${{ matrix.hook }}
+          path: out.tar.gz
