@@ -9,13 +9,12 @@
 //! tick forty times a second for an hour would drift by seconds in `f32`.
 
 mod clock;
-mod effect;
+pub(in crate::back::workspace) mod effect;
 mod group;
 mod levels;
 mod playing;
 
 use crate::back::{Cue, CueId, Kind, cue::widen};
-pub(in crate::back::workspace) use effect::PANIC_FADE;
 pub(super) use effect::{Effect, Fade};
 
 /// Cue that GO has fired and that has not finished yet
