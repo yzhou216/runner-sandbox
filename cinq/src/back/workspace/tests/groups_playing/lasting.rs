@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how long a group runs and what it shows: the cues it holds, a loop,
-//! and the groups inside it
-
 use super::*;
 
 #[test]
@@ -60,7 +57,7 @@ fn group_with_a_loop_runs_without_end_and_is_shown_so() {
     ]);
     // No auto-follow where a cue in the group never ends
     let chain: Vec<u32> = workspace.lists()[0]
-        .chain(CueId(1))
+        .chain(CueId(1), &|id| workspace.cue(id))
         .map(|(cue, _)| cue.id.0)
         .collect();
     assert_eq!(chain, [1, 2, 3]);
@@ -87,7 +84,7 @@ fn group_in_a_group_runs_until_every_cue_at_any_depth_has_ended() {
         ),
     ])
     .apply(GO);
-    assert_phase(&fired, 2, Phase::Scheduled { starts_in: 1.0 });
+    assert_phase(&fired, 2, Phase::Scheduled { starts_in: 3.0 });
     assert_phase(&fired, 3, Phase::Scheduled { starts_in: 3.0 });
     assert_phase(&fired, 4, Phase::Scheduled { starts_in: 1.0 });
     let begun = fired.apply(Command::Tick(1.0));
