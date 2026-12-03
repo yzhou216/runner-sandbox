@@ -32,7 +32,7 @@ use crate::{
         App, Message, Setting,
         message::reasons::rejection,
         view::{
-            SENDS, SPACING, button, char_width, faults, format, widest,
+            SENDS, SPACING, button, columns_width, faults, format, widest,
             widget::shortened_start as cut,
         },
     },
@@ -83,7 +83,6 @@ fn labels(app: &App) -> (usize, Vec<(String, Option<&Fault>)>) {
         .map(|output| one_line(&output.name))
         .collect();
     let columns = widest(&shown).min(NAME_MOST);
-    let plain: Vec<String> = shown.iter().map(|name| cut(name, columns)).collect();
     let names = outputs
         .iter()
         .zip(&shown)
@@ -92,7 +91,7 @@ fn labels(app: &App) -> (usize, Vec<(String, Option<&Fault>)>) {
             (named(name, columns, fault), fault)
         })
         .collect();
-    (widest(&plain), names)
+    (widest(shown.iter().map(|name| cut(name, columns))), names)
 }
 
 pub(super) fn view<'a>(app: &'a App, cue: &'a Cue) -> Element<'a, Message> {
@@ -101,7 +100,7 @@ pub(super) fn view<'a>(app: &'a App, cue: &'a Cue) -> Element<'a, Message> {
     // Names take the room of the longest plain one, so that the fields line up
     // and every send takes the same width in the rows that wrap, while a name
     // that carries fault words takes what it needs
-    let name_room = char_width() * room as f32;
+    let name_room = columns_width(room);
     let outputs = app
         .workspace
         .outputs()
@@ -141,7 +140,7 @@ fn send<'a>(
     let setting = Setting::Send(cue.id, output);
     let (field, shown) = typing(app, setting, "off", level.unwrap_or_default(), LEVEL_ROOM);
     let valid = rejection(app, setting, &shown).is_none();
-    let field = styled(app, field, &shown, "off", LEVEL_ROOM, valid);
+    let field = styled(app, setting, field, &shown, "off", LEVEL_ROOM, valid);
     let name = text(name)
         .width(fault.map_or(Length::Fixed(name_room), |_| Length::Shrink))
         .wrapping(Wrapping::None)

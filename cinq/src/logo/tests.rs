@@ -2,11 +2,13 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the logo
+use kurbo::{Circle, ParamCurve, Point, Shape};
 
-use kurbo::Point;
-
-use super::*;
+use super::{
+    NAME_SCALE, PEN, TOLERANCE,
+    geometry::{arch, at, scallop},
+    layer, svg,
+};
 
 fn near(point: Point, x: f64, y: f64) -> bool {
     (point.x - x).abs() < 0.01 && (point.y - y).abs() < 0.01

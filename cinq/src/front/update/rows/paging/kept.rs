@@ -13,17 +13,24 @@
 //! the list, as does the first drawing after each change that makes the
 //! measure out of date, such as a resize, so that a key finds one kept.  A
 //! key that still finds nothing kept measures the list first.
+//!
+//! The wheel and the scroll bar move the list with no message that could
+//! measure it, and measuring after each notch would rebuild the whole
+//! window twice more for it.  Such a move only marks the measure kept as
+//! moved away from, so that the next key measures the list first, as it
+//! does when nothing is kept, and no earlier answer replaces the measure.
+
+mod landing;
+mod staleness;
+#[cfg(test)]
+mod testing;
 
 use iced::{
     Task,
-    advanced::widget::operate,
     widget::operation::{self, AbsoluteOffset},
 };
 
-use super::{
-    Landing, measured,
-    viewport::{Shape, Viewport},
-};
+use super::viewport::Shape;
 use crate::front::{App, Message, update::Rows};
 
 /// What a measure found, which the answer to it brings back
@@ -42,7 +49,7 @@ pub enum Measured {
 }
 
 /// What the app keeps of the latest measures
-#[derive(Debug, Default, Clone, Copy)]
+#[derive(Debug, Default, Clone)]
 pub struct Measures {
     rows: Option<Kept>,
     /// Height of the part of the help page in view
@@ -53,19 +60,14 @@ pub struct Measures {
     /// Number of the latest measure that was asked for, which the answers
     /// to earlier ones fall short of
     serial: u64,
-}
-
-impl Measures {
-    #[cfg(test)]
-    pub(in crate::front::update) fn serial(self) -> u64 {
-        self.serial
-    }
+    /// Whether the mouse may have scrolled the rows since the measure kept
+    moved: bool,
 }
 
 /// Shape of the rows that were measured, for the rows and the number of them
 /// that they held, since other rows or a change in their number makes the
 /// measure out of date
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 struct Kept {
     rows: Rows,
     count: usize,
@@ -73,131 +75,19 @@ struct Kept {
 }
 
 impl App {
-    /// Lands as `land` tells for the rows in view: at once on the shape
-    /// kept, which then scrolls to where the landing puts it, or after
-    /// measuring the rows when nothing is kept.  `arrive` makes the message
-    /// that selects the row of the landing.  Either way the rows are measured
-    /// again after the scroll.
-    pub(in crate::front::update::rows) fn landing(
-        self,
-        arrive: impl Fn(usize) -> Message + Send + 'static,
-        land: impl Fn(Shape) -> Option<Landing> + Send + 'static,
-    ) -> (Self, Task<Message>) {
-        let id = self.scrollable();
-        let kept = self.measures.rows.filter(|kept| self.fits(*kept));
-        let app = self.remeasured();
-        let measure = app.measure_rows();
-        let Some(kept) = kept else {
-            return (app, measured(id, arrive, land).chain(measure));
-        };
-        let Some(landing) = land(kept.shape) else {
-            return (app, Task::none());
-        };
-        let shape = Shape {
-            scrolled: landing.offset,
-            ..kept.shape
-        };
-        let (app, _) = Self {
-            measures: Measures {
-                rows: Some(Kept { shape, ..kept }),
-                ..app.measures
-            },
-            ..app
-        }
-        .handled(arrive(landing.row));
-        (app, scroll(id, landing.offset).chain(measure))
-    }
-
     /// Returns whether a measure holds for the rows in view now
-    fn fits(&self, kept: Kept) -> bool {
+    fn fits(&self, kept: &Kept) -> bool {
         (kept.rows, kept.count) == (self.rows(), self.row_count())
     }
 
-    /// Returns the state with the kept measure of the rows out of date, and
-    /// the answers to the measures asked for before it too
-    pub(in crate::front::update) fn remeasured(self) -> Self {
+    fn with_measures(self, change: impl FnOnce(Measures) -> Measures) -> Self {
         Self {
-            measures: Measures {
-                rows: None,
-                serial: self.measures.serial.wrapping_add(1),
-                ..self.measures
-            },
+            measures: change(self.measures),
             ..self
-        }
-    }
-
-    /// Returns whether the rows are in view with no measure kept that fits
-    /// them, which the next drawing of the main window measures
-    pub(in crate::front::update) fn unmeasured(&self) -> bool {
-        let fits = |kept: Kept| self.fits(kept);
-        self.main.is_some() && !self.help && !self.measures.rows.is_some_and(fits)
-    }
-
-    /// Measures the rows, whose answer keeps the measure unless another
-    /// measure has been asked for since
-    pub(in crate::front::update) fn measure_rows(&self) -> Task<Message> {
-        let (serial, rows, count) = (self.measures.serial, self.rows(), self.row_count());
-        operate(Viewport::of(self.scrollable())).map(move |shape| {
-            Message::Measured(Measured::Rows {
-                serial,
-                rows,
-                count,
-                shape,
-            })
-        })
-    }
-
-    pub(in crate::front::update) fn with_measure(
-        self,
-        serial: u64,
-        rows: Rows,
-        count: usize,
-        shape: Shape,
-    ) -> Self {
-        if serial != self.measures.serial {
-            return self;
-        }
-        Self {
-            measures: Measures {
-                rows: Some(Kept { rows, count, shape }),
-                ..self.measures
-            },
-            ..self
-        }
-    }
-
-    pub(in crate::front::update) fn with_help_measure(self, view: f32) -> Self {
-        Self {
-            measures: Measures {
-                help: Some(view),
-                ..self.measures
-            },
-            ..self
-        }
-    }
-
-    /// Returns the height of the help page in view, and the height of the main
-    /// window, each as far as it is known
-    pub(in crate::front::update) fn help_heights(&self) -> (Option<f32>, Option<f32>) {
-        (self.measures.help, self.measures.window)
-    }
-
-    /// Returns the state with the height of the main window it changed to,
-    /// and no measure kept
-    pub(in crate::front::update) fn with_window_height(self, height: f32) -> Self {
-        let app = self.remeasured();
-        Self {
-            measures: Measures {
-                window: Some(height),
-                help: None,
-                ..app.measures
-            },
-            ..app
         }
     }
 }
 
-/// Scrolls the scrollable of the rows to `offset`
 pub(super) fn scroll(id: &'static str, offset: f32) -> Task<Message> {
     operation::scroll_to(
         id,

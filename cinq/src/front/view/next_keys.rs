@@ -18,11 +18,11 @@ use unicode_width::UnicodeWidthStr;
 use super::{SPACING, theme};
 use crate::front::{
     App, Message,
-    keymap::{Rows, shown},
+    keymap::{Press, Rows, shown},
 };
 
 pub(super) fn view(app: &App) -> Option<Element<'_, Message>> {
-    if app.help {
+    if app.typing.help() {
         return None;
     }
     let next = listed(app);
@@ -55,17 +55,22 @@ pub(super) fn view(app: &App) -> Option<Element<'_, Message>> {
 /// the key typed again, such as `g` after `g`, comes first, since it is the
 /// one that the doubled binding most often means.
 fn listed(app: &App) -> Vec<(String, String)> {
-    let rows = if app.outputs_shown {
+    let rows = if app.navigation.outputs_shown() {
         Rows::Outputs
     } else {
         Rows::Cues
     };
-    let count = app.config.keymap.pending_count(&app.keys);
+    let count = app.config.keymap.pending_count(app.typing.keys());
     app.config
         .keymap
-        .continuations(&app.keys)
-        // Keys that show mode or the stage window refuse are not taught, as in the status bar
-        .filter(|&(_, action, operator)| app.refusal(operator.unwrap_or(action)).is_none())
+        .continuations(app.typing.keys())
+        // Keys that show mode or the stage window refuse, and those that do
+        // nothing while the outputs show, are not taught, as in the status bar
+        .filter(|&(_, action, operator)| {
+            let action = operator.unwrap_or(action);
+            app.refusal(action).is_none()
+                && (!app.navigation.outputs_shown() || action.acts_in_outputs())
+        })
         .chunk_by(|&(_, action, operator)| (action, operator))
         .into_iter()
         .map(|((action, operator), group)| {
@@ -73,15 +78,21 @@ fn listed(app: &App) -> Vec<(String, String)> {
                 || action.description_counted(rows, count),
                 |operator| operator.over(action, rows, count),
             );
-            let group: Vec<_> = group.collect();
-            let repeats = operator.is_none()
-                && group
-                    .iter()
-                    .any(|&(keys, ..)| matches!(keys, [key] if app.keys.last() == Some(key)));
-            let keys = group.into_iter().map(|(keys, ..)| shown(keys)).join(", ");
-            (!repeats, (keys, description))
+            let keys: Vec<_> = group.map(|(keys, ..)| keys).collect();
+            let repeats = operator.is_none() && repeats_last(app.typing.keys(), &keys);
+            (
+                !repeats,
+                (keys.into_iter().map(shown).join(", "), description),
+            )
         })
         .sorted_by_key(|&(later, _)| later)
         .map(|(_, line)| line)
         .collect()
+}
+
+/// Returns whether one of the `keys` is the key typed last, typed again, such
+/// as `g` after `g`
+fn repeats_last(typed: &[Press], keys: &[&[Press]]) -> bool {
+    keys.iter()
+        .any(|keys| matches!(keys, [key] if typed.last() == Some(key)))
 }
