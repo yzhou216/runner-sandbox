@@ -30,6 +30,7 @@ var Fish Shell = fish{}
 // the prompt does not stop it.
 const fishHook = `
     function __direnv_export_eval --on-event fish_prompt;
+        set -g __direnv_at_prompt 1;
         __direnv_export;
 
         if test "$direnv_fish_mode" != "disable_arrow";
@@ -41,8 +42,6 @@ const fishHook = `
                 end;
             end;
         end;
-
-        set -g __direnv_at_prompt 1;
     end;
 
     function __direnv_export_eval_2 --on-event fish_preexec;
