@@ -36,6 +36,7 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 47010131430 | 16052e8 | Certificate checking with `mlisp expand --typed` | all four succeeded |
 | 47045227841 | 6ea9e2c | Interface cache, equality types in the model, generated programs | Windows failed: cache tests compared paths with `/` |
 | 47047138764 | 1233c62 | Cache tests compare paths by components | all four succeeded |
+| 47141199444 | 5ce8d58 | miette diagnostics, laziness fixes, open records in the model, manual pages and completions | all four succeeded |
 
 ## Notes
 
