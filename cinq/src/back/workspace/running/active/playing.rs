@@ -84,7 +84,7 @@ impl Active {
     pub(super) fn endless(&self) -> bool {
         matches!(
             self.effect,
-            Effect::Picture | Effect::Group { endless: true, .. }
+            Effect::Picture | Effect::Group { endless: true }
         ) || self.loops()
     }
 }

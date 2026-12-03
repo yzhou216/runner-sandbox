@@ -5,10 +5,7 @@
 //! Rules of the run of a group: which cues it holds, which runs start
 //! which, and when it ends
 
-use crate::back::{Active, CueId, Groups, Workspace};
-
-/// Seconds of change in the span of a group that rounding explains
-const ROUNDING: f64 = 1e-9;
+use crate::back::{Active, Advance, Cue, CueId, Groups, Kind, Workspace};
 
 impl Workspace {
     /// Returns a cue together with the cues that it holds, at any depth,
@@ -21,61 +18,40 @@ impl Workspace {
     /// Sets the span of each run of a group by the runs of the cues that
     /// the group holds, at any depth, as they are now, so that a group
     /// reads the time left of a cue in it that GO fired again, that a pause
-    /// holds, or that a devamp cue let go on.  The cues that wait for the end
-    /// of a group move with it, so that one fires only once the time left of
-    /// the group is over.
+    /// holds, or that a devamp cue let go on.  The runs that wait for the
+    /// end of a group take their clocks from the time that it has left, in
+    /// the order that GO fired the groups, since the end of one may set
+    /// when another begins.
     pub(in crate::back::workspace) fn respanned(self) -> Self {
-        let spans: Vec<(Active, f64)> = self
+        let groups: Vec<u32> = self
             .active
             .iter()
             .filter(|group| group.holds())
-            .map(|group| {
-                let members: Vec<&Active> = self
-                    .with_members(group.id)
-                    .into_iter()
-                    .skip(1)
-                    .filter_map(|member| self.active_of(member))
-                    .filter(|member| !member.holds())
-                    .collect();
-                let spanned = group.spanned_by(members);
-                (spanned, group.length - spanned.length)
-            })
+            .map(|group| group.run)
             .collect();
-        let moved: Vec<(u32, f64)> = spans
-            .iter()
-            .filter(|(group, by)| group.followed() && by.abs() > ROUNDING)
-            .flat_map(|&(group, by)| {
-                self.waiting_for_end_of(&group)
-                    .into_iter()
-                    .map(move |run| (run, by))
-            })
-            .collect();
-        self.with_each_active(|active| {
-            let spanned = spans
-                .iter()
-                .find(|(group, _)| group.run == active.run)
-                .map_or(active, |&(group, _)| group);
-            moved
-                .iter()
-                .filter(|&&(run, _)| run == spanned.run)
-                .fold(spanned, |run, &(_, by)| run.shifted(by))
-        })
+        groups.into_iter().fold(self, Self::respanned_run)
     }
 
-    /// Returns the runs that wait for the run of a group to end, directly
-    /// or through other runs that have yet to act, which are not those of
-    /// the cues that the group holds.  A tick that moves the clocks far may
-    /// have taken one past its start, which it has yet to begin.
-    fn waiting_for_end_of(&self, group: &Active) -> Vec<u32> {
-        let members = self.with_members(group.id);
-        self.followers_among(group.run, |next| !next.started)
+    fn respanned_run(self, run: u32) -> Self {
+        let Some(group) = self.active.iter().find(|group| group.run == run) else {
+            return self;
+        };
+        let members: Vec<&Active> = self
+            .with_members(group.id)
             .into_iter()
-            .filter(|&run| {
-                self.active
-                    .iter()
-                    .any(|active| active.run == run && !members.contains(&active.id))
-            })
-            .collect()
+            .skip(1)
+            .filter_map(|member| self.active_of(member))
+            .filter(|member| !member.holds())
+            .collect();
+        let spanned = group.spanned_by(members);
+        let left = spanned.left();
+        self.with_each_active(|active| {
+            if active.run == run {
+                spanned
+            } else {
+                active.waiting_out(run, left)
+            }
+        })
     }
 
     /// Drops the runs of groups whose actions have begun and whose cues
@@ -138,6 +114,30 @@ pub(super) fn started_by(groups: &Groups, chain: &[(CueId, u32)]) -> Vec<Option<
             let after = group.or(*before);
             *before = group.is_none().then_some(run).or(*before);
             Some(after)
+        })
+        .collect()
+}
+
+/// Returns the runs of a chain, each set to wait for the end of the nearest
+/// group before it that follows, no group holds, and does not hold it, since
+/// the cue after such a group fires once the group ends.  The cues that a
+/// group holds wait for the group before it in turn, as they begin along
+/// with the group.
+pub(super) fn waiting_for_ends(groups: &Groups, chain: &[(&Cue, Active)]) -> Vec<Active> {
+    chain
+        .iter()
+        .enumerate()
+        .map(|(at, &(cue, run))| {
+            chain[..at]
+                .iter()
+                .rev()
+                .find(|(before, _)| {
+                    before.kind == Kind::Group
+                        && before.advance == Advance::Follow
+                        && groups.group_of(before.id).is_none()
+                        && !groups.holds(before.id, cue.id)
+                })
+                .map_or(run, |(_, group)| run.behind(group))
         })
         .collect()
 }

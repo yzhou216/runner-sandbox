@@ -8,7 +8,10 @@ mod ticking;
 
 use std::path::PathBuf;
 
-use super::{active::Fade, group_runs::started_by};
+use super::{
+    active::Fade,
+    group_runs::{started_by, waiting_for_ends},
+};
 use crate::back::{Active, Cue, CueId, CueList, SILENCE, Workspace};
 
 /// Length in seconds of the fade-out that a panic starts
@@ -78,17 +81,20 @@ impl Workspace {
                     .collect();
                 let runs: Vec<(CueId, u32)> =
                     chain.iter().map(|&(cue, _, run)| (cue.id, run)).collect();
-                chain
+                let spanned: Vec<(&Cue, Active)> = chain
                     .into_iter()
                     .zip(started_by(&groups, &runs))
                     .map(|((cue, delay, run), after)| {
-                        Active::new(cue, run, after, delay.into())
-                            .spanning(
-                                groups.action_of(cue, &|id| self.cue(id)).into(),
-                                groups.endless(cue),
-                            )
-                            .advanced(offset)
+                        let span = Active::new(cue, run, after, delay.into()).spanning(
+                            groups.action_of(cue, &|id| self.cue(id)).into(),
+                            groups.endless(cue),
+                        );
+                        (cue, span)
                     })
+                    .collect();
+                waiting_for_ends(&groups, &spanned)
+                    .into_iter()
+                    .map(|run| run.advanced(offset))
                     .collect::<Vec<_>>()
             })
             .collect();
