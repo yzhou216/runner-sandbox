@@ -129,7 +129,7 @@ if [[ ${EMACS:-} == full ]]; then
     # macOS has no timeout
     $(command -v timeout >/dev/null && echo timeout 900) emacs --batch \
       -l "$HOME/.config/emacs/early-init.el" -l "$HOME/.config/emacs/init.el" \
-      >"$out/emacs-output.log" 2>&1
+      >"$out/emacs-output.log" 2>&1 </dev/null
     status=$?
     cat "$out/emacs-output.log"
     ! grep -E '^(Error|Warning) \(use-package\)|^Debugger entered' "$out/emacs-output.log" && return "$status"
