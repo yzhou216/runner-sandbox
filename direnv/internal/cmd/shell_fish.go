@@ -65,7 +65,7 @@ const fishHook = `
         function __direnv_sigint --on-signal SIGINT;
             functions -e __direnv_sigint;
         end;
-        "{{.SelfPath}}" export fish --async | source;
+        "{{.SelfPath}}" export fish --async=$fish_pid | source;
         functions -e __direnv_sigint;
     end;
 
