@@ -75,8 +75,9 @@ def dataEquality (data : List DataType) (name : String) : Bool :=
 mutual
   /-- Whether values of a type may be compared, as `%equal` and `%compare` do, when the type
   variables `equatable` admit equality: integers, strings, the variables, records whose fields
-  admit equality, and data types that admit equality at arguments that do.  Functions and
-  lazy values never admit it. -/
+  admit equality, and data types that admit equality at arguments that do.  A record with a row
+  variable admits it when the variable does too, which passes the condition on to the row it
+  stands for.  Functions and lazy values never admit it. -/
   def Ty.admitsEquality (data : List DataType) (equatable : List String) : Ty → Bool
     | .integer | .string => true
     | .variable name => decide (name ∈ equatable)
@@ -84,6 +85,9 @@ mutual
     | .data name arguments => dataEquality data name && arguments.admitsEquality data equatable
     | .record fields =>
       decide (fields.toList.map (·.1)).Nodup && fields.admitsEquality data equatable
+    | .openRecord fields rest =>
+      decide (fields.toList.map (·.1)).Nodup && fields.admitsEquality data equatable &&
+        decide (rest ∈ equatable)
 
   def Types.admitsEquality (data : List DataType) (equatable : List String) : Types → Bool
     | .nil => true
@@ -259,12 +263,18 @@ mutual
     | .field record label =>
       match infer context record with
       | some (.record fields) => fieldType fields.toList label
+      | some (.openRecord fields _) => fieldType fields.toList label
       | _ => none
     | .update record updates =>
       match infer context record, inferFields context updates with
       | some (.record fields), some types =>
         if types.all fun (label, type) => fieldType fields.toList label = some type then
           some (.record fields)
+        else
+          none
+      | some (.openRecord fields rest), some types =>
+        if types.all fun (label, type) => fieldType fields.toList label = some type then
+          some (.openRecord fields rest)
         else
           none
       | _, _ => none

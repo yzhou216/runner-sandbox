@@ -4,7 +4,7 @@
 
 [package]
 name = "meta-lisp-command-line"
-description = "The mlisp tool: runs, checks and expands Meta Lisp programs"
+description = "Compiler and interpreter for Meta Lisp"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -16,11 +16,27 @@ name = "mlisp"
 path = "src/main.rs"
 
 [dependencies]
-clap.workspace = true
+clap = { workspace = true, features = ["env"] }
 meta-lisp-diagnostics.workspace = true
 meta-lisp-driver.workspace = true
+# The graphical handler and terminal detection, without the backtrace that only miette's panic
+# hook uses
+miette = { workspace = true, features = ["fancy-no-backtrace"] }
+terminal_size.workspace = true
 
+# The manual page and the shell completions, rendered from the definition of the command line
+[build-dependencies]
+clap = { workspace = true, features = ["env"] }
+clap_complete.workspace = true
+clap_complete_nushell.workspace = true
+clap_mangen.workspace = true
+time.workspace = true
+
+# Tests of what the build renders beside the program's own
 [dev-dependencies]
+clap_complete.workspace = true
+clap_complete_nushell.workspace = true
+clap_mangen.workspace = true
 insta.workspace = true
 meta-lisp-generator.workspace = true
 proptest.workspace = true

@@ -366,6 +366,10 @@ fn evaluate_term(
             environment,
             continuation,
         )),
+        // Constant is its own value, as native code passes it without a thunk
+        Term::Delay(term) if term.is_constant() => {
+            Ok(evaluate((*term).clone(), environment, continuation))
+        }
         Term::Delay(term) => Ok(give(
             Value::Thunk(Arc::new(Thunk {
                 term: (*term).clone(),

@@ -61,13 +61,27 @@ pub enum Term {
         splices: Arc<[Term]>,
         span: Option<Span>,
     },
-    /// An argument passed to a lazy parameter, evaluated when it is first forced
+    /// An argument passed to a lazy parameter or field, evaluated when it is first forced,
+    /// which the type checker inserts
     Delay(Arc<Term>),
-    /// A use of a lazy parameter
+    /// A use of a lazy value where a value is needed, which the type checker inserts
     Force(Arc<Term>),
 }
 
 impl Term {
+    /// Whether the term is a literal, a constructor or a lambda, possibly under an annotation,
+    /// whose value takes no work to compute and cannot abort.  A delayed constant is passed
+    /// as its value, without a thunk, since forcing a value that is not a thunk gives the value
+    /// itself; the evaluator and native code both do so, so that a lazy field that holds one
+    /// shows its value.
+    pub fn is_constant(&self) -> bool {
+        match self {
+            Term::Literal(..) | Term::Constructor(..) | Term::Lambda(_) => true,
+            Term::Annotate { term, .. } => term.is_constant(),
+            _ => false,
+        }
+    }
+
     pub fn span(&self) -> Option<&Span> {
         match self {
             Term::Variable { span, .. }
@@ -204,6 +218,4 @@ pub struct ResolvedModule {
     pub groups: Arc<[Group]>,
     pub body: Term,
     pub bindings: BindingTable,
-    /// Lazy parameters of the module's own functions
-    pub lazy: crate::LazyTable,
 }

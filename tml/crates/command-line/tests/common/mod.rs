@@ -12,8 +12,29 @@ use std::{
     process::{Command, Output},
 };
 
+/// `mlisp` with its diagnostics drawn graphically and without color, whatever the environment
+/// of the tests asks for, so that golden output is the same everywhere.  Its standard error is
+/// never a terminal under the tests, so no line is wrapped.
 pub fn mlisp() -> Command {
-    Command::new(env!("CARGO_BIN_EXE_mlisp"))
+    let mut command = Command::new(env!("CARGO_BIN_EXE_mlisp"));
+    command
+        .env("MLISP_DIAGNOSTICS", "graphical")
+        .env("NO_COLOR", "1");
+    command
+}
+
+/// The message of an abort in what a run printed on standard error: the first line that holds
+/// `evaluation aborted:`, from those words on, without trailing spaces, which a drawn
+/// diagnostic leaves out.  `mlisp run` prints it at the head of a diagnostic, and native code
+/// and the model print it as a line of its own.
+pub fn abort_message(errors: &str) -> String {
+    errors
+        .lines()
+        .find_map(|line| {
+            line.find("evaluation aborted: ")
+                .map(|start| line[start..].trim_end().to_owned())
+        })
+        .unwrap_or_default()
 }
 
 pub fn shown(output: &Output) -> String {
