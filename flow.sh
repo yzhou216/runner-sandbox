@@ -65,6 +65,8 @@ fi
 
 # 2. The dotfiles linked into the fresh home, and the plugin managers
 export HOME=$home
+# Containers of openSUSE lack /run/tmux, where its tmux keeps sockets
+export TMUX_TMPDIR=$home
 unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_CACHE_HOME
 step make-install make install
 step make-default make
@@ -110,7 +112,8 @@ if [ -x /bin/bash ]; then
 fi
 if [[ ${EMACS:-} == full ]]; then
   emacs_init() {
-    timeout 900 emacs --batch -l "$HOME/.config/emacs/early-init.el" \
+    # macOS has no timeout
+    $(command -v timeout >/dev/null && echo timeout 900) emacs --batch -l "$HOME/.config/emacs/early-init.el" \
       -l "$HOME/.config/emacs/init.el"
   }
   step emacs-init emacs_init
