@@ -9,6 +9,7 @@ use std::iter;
 
 use futures::channel::mpsc;
 use itertools::Itertools;
+use tempfile::TempDir;
 
 use crate::back::{Command, Cue, CueId, CueList, Kind, Load, Media, Workspace, load_each};
 
@@ -100,4 +101,41 @@ pub(crate) fn load_files(loads: Vec<Load>) -> Vec<Command> {
             _ => 0,
         })
         .collect()
+}
+
+/// Returns the names of the outputs, in order
+pub(crate) fn output_names(workspace: &Workspace) -> Vec<&str> {
+    workspace
+        .outputs()
+        .iter()
+        .map(|output| output.name.as_str())
+        .collect()
+}
+
+/// Returns the IDs of the outputs, in order
+pub(crate) fn output_ids(workspace: &Workspace) -> Vec<u32> {
+    workspace
+        .outputs()
+        .iter()
+        .map(|output| output.id.0)
+        .collect()
+}
+
+/// Returns the names of the instruments of the patch, in order
+pub(crate) fn instrument_names(workspace: &Workspace) -> Vec<&str> {
+    workspace
+        .patch()
+        .iter()
+        .map(|instrument| instrument.name.as_str())
+        .collect()
+}
+
+/// Returns the number of cues of the first list
+pub(crate) fn cue_count(workspace: &Workspace) -> usize {
+    workspace.lists()[0].cues.len()
+}
+
+/// Returns a new temporary directory, which goes once the test drops it
+pub(crate) fn temporary() -> TempDir {
+    TempDir::new().expect("a temporary directory can be made")
 }
