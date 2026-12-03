@@ -67,7 +67,7 @@ fn a_burst_to_a_host_name_resolves_it_once() {
     let destination = Destination::Udp("console.local:9000".to_owned());
     (0..3).fold(None, |kept, byte| {
         let outgoing = message(destination.clone(), byte).remove(0);
-        let kept = deliver(kept, outgoing, Instant::now(), PATIENT, resolve).unwrap();
+        let kept = Some(deliver(kept, outgoing, Instant::now(), PATIENT, resolve).unwrap());
         assert_eq!(datagram(&socket), [byte; 4]);
         kept
     });
@@ -85,16 +85,17 @@ fn a_message_on_its_way_goes_out_before_the_network_is_dropped() {
     assert_eq!(datagram(&socket), [9; 4]);
 }
 
-static LOOKUPS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
-
-fn counted(address: &str) -> std::io::Result<std::net::SocketAddr> {
-    LOOKUPS.fetch_add(1, Ordering::Relaxed);
-    ipv4_address(address)
-}
-
 #[test]
 fn a_host_is_looked_up_again_for_the_first_message_after_a_quiet_spell() {
     let socket = receiving();
+    let lookups = std::sync::Arc::new(AtomicUsize::new(0));
+    let counted = {
+        let lookups = std::sync::Arc::clone(&lookups);
+        move |address: &str| {
+            lookups.fetch_add(1, Ordering::Relaxed);
+            ipv4_address(address)
+        }
+    };
     let shared = std::sync::Arc::new(crate::back::network::Shared::default());
     let patience = Patience {
         quiet: Duration::from_millis(50),
@@ -120,5 +121,5 @@ fn a_host_is_looked_up_again_for_the_first_message_after_a_quiet_spell() {
     assert_eq!(send(2), [2; 4]);
     drop(queue);
     worker.join().unwrap();
-    assert_eq!(LOOKUPS.load(Ordering::Relaxed), 2);
+    assert_eq!(lookups.load(Ordering::Relaxed), 2);
 }
