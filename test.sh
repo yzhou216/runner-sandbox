@@ -136,13 +136,25 @@ grant() {
      VALUES ('$service', '$path', 1, 2, 4, 1, 0);"
 }
 
-# Lets a program send Apple events to an app, in the user's database
+# Lets a program send Apple events to an app, in the user's database, which
+# only root can open on macOS 27 (run 47093514636)
 grant_events() {
-  local path=$1 bundle=$2
-  sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" \
-    "INSERT OR REPLACE INTO access (service, client, client_type, auth_value, auth_reason, auth_version,
+  local path=$1 bundle=$2 sql
+  sql="INSERT OR REPLACE INTO access (service, client, client_type, auth_value, auth_reason, auth_version,
        indirect_object_identifier_type, indirect_object_identifier, flags)
      VALUES ('kTCCServiceAppleEvents', '$path', 1, 2, 3, 1, 0, '$bundle', 0);"
+  sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "$sql" ||
+    sudo sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "$sql"
+}
+
+# Clicks Allow on a consent dialog of macOS, where one is up, at the spot
+# where the screenshots of run 47093514636 show it on a 1024 by 768 screen
+allow_prompt() {
+  [[ -n $("$desk" windows UserNotificationCenter) ]] || return 1
+  shot "prompt-$1"
+  record "INFO prompt $1 asked for consent, clicking Allow"
+  "$desk" click 600 365
+  sleep 2
 }
 
 case $command in
@@ -488,9 +500,10 @@ bindings)
   check screenshot-clipboard "clipboard: $clipboard" grep -q PNGf <<<"$clipboard"
   cp ~/Pictures/Screenshots/*.png out/shots/ 2>/dev/null || true
 
-  # cmd - d: Spotlight
+  # cmd - d: Spotlight, through System Events, which macOS 27 asks about
   press d cmd
   sleep 1
+  for _ in 1 2; do allow_prompt spotlight || break; done
   shot spotlight
   spotlight=$("$desk" windows Spotlight | tr '\n' ';')
   check spotlight "windows: $spotlight" test -n "$spotlight"
@@ -530,8 +543,10 @@ session)
   sleep 2
   record "INFO logout-cancel loginwindow after escape: $("$desk" windows loginwindow | tr '\n' ';')"
   shot logout-cancelled
-  # cmd + alt - l: lock the screen
+  # cmd + alt - l: lock the screen, through System Events as well
   press l cmd,alt
+  sleep 1
+  for _ in 1 2; do allow_prompt lock || break; done
   wait_for "\"\$desk\" locked | grep -q locked=1"
   check lock "$("$desk" locked)" sh -c "\"$desk\" locked | grep -q locked=1"
   shot locked

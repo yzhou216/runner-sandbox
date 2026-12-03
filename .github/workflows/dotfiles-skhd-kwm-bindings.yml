@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Whether the skhd bindings that mirror kwm do what they should with yabai
-# and the desktop shortcuts of macOS, on macOS 26 and 27
+# and the desktop shortcuts of macOS, on macOS 15, 26 and 27
 name: dotfiles skhd kwm bindings
 on: push
 concurrency:
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, xcode-27]
+        os: [macos-15, macos-26, xcode-27]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
