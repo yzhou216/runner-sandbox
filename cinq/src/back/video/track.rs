@@ -43,7 +43,7 @@ use crate::{
     warn,
 };
 use limits::accepted;
-pub(super) use limits::within_levels;
+pub(in crate::back::video) use limits::within_levels;
 use locate::{Place, places};
 use tables::timed;
 use timing::Sample;

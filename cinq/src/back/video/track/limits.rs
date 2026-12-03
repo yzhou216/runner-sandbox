@@ -46,7 +46,7 @@ pub(super) fn accepted(avc: &Avcc) -> Result<Vec<u8>, String> {
 /// declares a picture that a level allows, as one with a damaged size does
 /// not.  The decoder makes the picture as large as the set says, up to 16384
 /// pixels each way, which takes gigabytes, before it reads a sample.
-pub(super) fn within_levels(units: &[NalUnit<'_>]) -> Result<(), String> {
+pub(in crate::back::video) fn within_levels(units: &[NalUnit<'_>]) -> Result<(), String> {
     units
         .iter()
         .filter(|unit| unit.nal_unit_type == NalUnitType::Sps)
