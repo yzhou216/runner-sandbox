@@ -2,17 +2,15 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the columns that fit and of the room that they leave a name
-
 use strum::VariantArray;
 
-use super::super::{CELL_SPACE, Column, NAME_LEAST, NAME_MOST, fitting, layout::Layout};
+use super::super::{CELL_SPACE, Column, NAME_LEAST, NAME_MOST, fitting::fitting, layout::Layout};
 use crate::{
-    back::{Cue, CueId, CueList, Kind, Workspace, fresh},
+    back::{Cue, CueId, CueList, Kind, Workspace},
     front::{App, view::char_width},
+    testing::fresh,
 };
 
-/// Returns an app whose one list holds `cue` alone
 fn lone(cue: Cue) -> App {
     App {
         workspace: fresh(vec![cue]),
@@ -25,8 +23,13 @@ fn lone(cue: Cue) -> App {
 fn whole(app: &App, layout: &Layout) -> (usize, f32) {
     let widths: Vec<f32> = Column::VARIANTS
         .iter()
-        .filter(|column| column.shown(&app.workspace, &layout.groups))
-        .map(|column| column.width(&app.workspace, &layout.groups).unwrap_or(0.0) + CELL_SPACE)
+        .filter(|column| column.shown(&app.workspace, &layout.groups, layout.known()))
+        .map(|column| {
+            column
+                .width(&app.workspace, &layout.groups, layout.known())
+                .unwrap_or(0.0)
+                + CELL_SPACE
+        })
         .collect();
     (widths.len(), widths.iter().sum())
 }
@@ -36,7 +39,7 @@ fn whole(app: &App, layout: &Layout) -> (usize, f32) {
 /// `room` columns when none gives way
 fn columns_named(kind: Kind, name: &str, room: usize) -> (usize, usize) {
     let app = lone(Cue::new(CueId(1), "1", kind, name).build());
-    let layout = Layout::of(app.current());
+    let layout = Layout::of(&app.workspace, app.current());
     let (shown, taken) = whole(&app, &layout);
     let room = taken + room as f32 * char_width();
     (shown, fitting(&app, &layout, room).len())
@@ -81,7 +84,7 @@ fn target_width(length: usize, room: impl Fn(f32) -> f32) -> Option<f32> {
             .file("x".repeat(length - 4) + ".wav")
             .build(),
     );
-    let layout = Layout::of(app.current());
+    let layout = Layout::of(&app.workspace, app.current());
     let (_, taken) = whole(&app, &layout);
     fitting(&app, &layout, room(taken + NAME_MOST as f32 * char_width()))
         .into_iter()
@@ -119,7 +122,7 @@ fn name_room(room: f32) -> (f32, bool) {
             .file("x".repeat(61) + ".wav")
             .build(),
     );
-    let layout = Layout::of(app.current());
+    let layout = Layout::of(&app.workspace, app.current());
     let kept = fitting(&app, &layout, room);
     let taken: f32 = kept
         .iter()
@@ -168,7 +171,11 @@ fn a_name_or_a_message_with_line_breaks_takes_the_room_of_its_one_line() {
     .into_iter()
     .for_each(|(cue, column, text)| {
         let list = CueList::new("Main", vec![cue.clone()]);
-        let groups = Layout::of(&list).groups;
-        assert_eq!(column.text(&Workspace::default(), &groups, &cue), text);
+        let workspace = Workspace::default();
+        let layout = Layout::of(&workspace, &list);
+        assert_eq!(
+            column.text(&workspace, &layout.groups, layout.known(), &cue),
+            text
+        );
     });
 }
