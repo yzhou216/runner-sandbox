@@ -75,22 +75,26 @@ augroup extra_whitespace
   au BufWinLeave * call clearmatches()
 augroup END
 
-" packages that Neovim has built in
+" packages that Neovim has built in; silent! skips those that an older or a
+" minimal runtime lacks, such as the vim of openSUSE without vim-data
 if !has('nvim')
-  packadd! editorconfig		" apply .editorconfig files
-  packadd! comment		" toggle comments with gc and gcc
-  packadd! matchit		" jump between keywords and tags with %
+  silent! packadd! editorconfig	" apply .editorconfig files
+  silent! packadd! comment	" toggle comments with gc and gcc
+  silent! packadd! matchit	" jump between keywords and tags with %
 endif
 
-" enhancement for netrw
-packadd! netrw		" load netrw package so netrw_gitignore#Hide is available
+" enhancement for netrw, a package in Vim 9.2 and Neovim 0.11 and a plugin
+" before, with the files of .gitignore hidden where netrw has that helper
+silent! packadd! netrw
 let g:netrw_banner=0		" disable banner
 let g:netrw_liststyle=3		" enable tree view
-let g:netrw_list_hide=netrw_gitignore#Hide()
-let g:netrw_list_hide.=',\(^\|\s\s\)\zs\.\S\+'
+let g:netrw_list_hide='\(^\|\s\s\)\zs\.\S\+'	" hide dotfiles
+if !empty(globpath(&runtimepath, 'autoload/netrw_gitignore.vim'))
+  let g:netrw_list_hide=netrw_gitignore#Hide() .. ',' .. g:netrw_list_hide
+endif
 
 " enhancement for termdebug
-packadd! termdebug		" enable termdebug
+silent! packadd! termdebug	" enable termdebug
 let g:termdebug_wide=1		" split vertically
 
 " disable arrow keys insert mode

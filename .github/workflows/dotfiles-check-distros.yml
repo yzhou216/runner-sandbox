@@ -34,7 +34,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Flow
         run: |
-          docker run --rm -v "$PWD:/w" -w /w -e EMACS=${{ matrix.emacs }} \
+          docker run --rm --security-opt seccomp=unconfined -v "$PWD:/w" -w /w \
+            -e EMACS=${{ matrix.emacs }} \
             ${{ matrix.image }} sh -c './setup.sh ${{ matrix.manager }} && ./flow.sh'
       - name: Summary
         if: always()

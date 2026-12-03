@@ -71,9 +71,12 @@ step make-default make
 find "$HOME" -maxdepth 2 -type l | sort >"$out/links.txt"
 
 # 3. Each program with the plugins installed, then started again
+# Ubuntu points vim at Neovim once both are installed
+vim=vim
+command -v vim.basic >/dev/null && vim=vim.basic
 vim_flags=(-u "$HOME/.config/vim/vimrc" -N -i NONE -es)
-step vim-plug-install vim "${vim_flags[@]}" '+PlugInstall --sync' '+qa!'
-step vim-start vim "${vim_flags[@]}" --cmd "redir! > $out/vim-messages.log" '+qa!'
+step vim-plug-install "$vim" "${vim_flags[@]}" '+PlugInstall --sync' '+qa!'
+step vim-start "$vim" "${vim_flags[@]}" --cmd "redir! > $out/vim-messages.log" '+qa!'
 nvim_errmsg() {
   nvim --headless -i NONE \
     '+lua vim.fn.writefile(vim.split(vim.v.errmsg, "\n"), vim.env.HOME .. "/errmsg")' \
@@ -108,8 +111,7 @@ fi
 if [[ ${EMACS:-} == full ]]; then
   emacs_init() {
     timeout 900 emacs --batch -l "$HOME/.config/emacs/early-init.el" \
-      -l "$HOME/.config/emacs/init.el" 2>&1 | tail -n 40
-    return "${PIPESTATUS[0]}"
+      -l "$HOME/.config/emacs/init.el"
   }
   step emacs-init emacs_init
 fi
