@@ -29,6 +29,7 @@
 mod edit;
 mod parse;
 mod problem;
+mod rewriter;
 mod watch;
 
 use std::{
@@ -40,9 +41,9 @@ use std::{
 
 use super::keymap::Keymap;
 use crate::{back::READY_AHEAD, front::files::read};
-pub use edit::keep_audio_device;
 pub(super) use parse::parse;
 pub use problem::Problem;
+pub use rewriter::Rewriter;
 pub use watch::{Errors, guard, restore, watch};
 
 #[derive(Debug, Clone, Default)]
@@ -124,6 +125,17 @@ pub fn file(directory: Option<&Path>) -> Option<PathBuf> {
         .map(|directory| path::absolute(directory).unwrap_or_else(|_| directory.to_owned()))
         .or_else(|| dirs::config_dir().map(|directory| directory.join("cinq")))
         .map(|directory| directory.join("config.toml"))
+}
+
+/// Writes config.toml through `atomic::write`, which replaces a file that
+/// cannot be written, so that a file the operator made read-only is refused
+/// as a plain write would refuse it.  The temporary file needs the directory,
+/// so a file in a directory that cinq cannot write stays as it is.
+fn write(file: &Path, text: &str) -> io::Result<()> {
+    if fs::metadata(file).is_ok_and(|metadata| metadata.permissions().readonly()) {
+        File::options().write(true).open(file)?;
+    }
+    crate::atomic::write(file, text, false)
 }
 
 const MADE: &str = "# Settings of cinq, which the manual page cinq(5) describes\n";
