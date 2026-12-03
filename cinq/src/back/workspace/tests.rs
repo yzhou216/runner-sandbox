@@ -60,8 +60,8 @@ use std::path::Path;
 
 use controls::{control, fade_out, fade_under, goto_cue, pause_cue, stop_cue};
 pub(in crate::back) use controls::{devamp_cue, start_cue};
-pub(crate) use cues::*;
-pub(crate) use fixtures::*;
+pub(in crate::back) use cues::*;
+pub(in crate::back) use fixtures::*;
 
 use super::{Workspace, running::playback::PANIC_FADE};
 use crate::{
