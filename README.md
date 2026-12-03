@@ -56,3 +56,13 @@ runner; the original hook failed 15 checks on both runners.
 - A nested interactive shell inherits `DIRENV_LOADING`, claims the job, and
   the outer shell then loads again from scratch; this needs a change in the Go
   core.
+
+## Final snapshot
+
+The snapshot was then replaced by the final tree: this branch's hook patch,
+the bash and fish fixes, a prefix that is removed wherever it moved in PS1,
+and hooks that pass the shell's PID (`--async=$$`), so that only the shell
+that started a load cancels or removes it.  Run 47046190621 (commit
+`e4f9ad1`): the `work` jobs pass on ubuntu-latest, ubuntu-22.04 and
+macos-latest, including the `nested` check; the `base` jobs fail as before,
+as intended.
