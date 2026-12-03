@@ -2,8 +2,9 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of where the problems with the configuration file point in its
-//! text
+mod edges;
+mod numbers;
+mod reports;
 
 use std::path::PathBuf;
 
@@ -23,7 +24,6 @@ fn read(text: &str) -> Config {
     }
 }
 
-/// Returns what each problem says, along with the text that it lies in
 fn lying(config: &Config) -> Vec<(&str, Option<&str>)> {
     let text = config.text.as_deref().unwrap_or_default();
     config
@@ -119,82 +119,46 @@ fn keymap_that_starts_from_itself_lies_where_the_loop_closes() {
     assert_eq!(config.problems[0].span, closing);
 }
 
-#[test]
-fn sidebar_lists_each_problem_after_the_line_it_lies_on() {
-    let warnings = |text: &str| read(text).warnings().collect::<Vec<_>>();
-    assert_eq!(
-        warnings("[keys]\nfly = \"f\"\nhelp = \"g\"\n"),
-        [
-            "config.toml:2: no action is named `fly`",
-            // Binding that hides another lies in no one place
-            "config.toml: `g` comes first, so `g j` can never be typed",
-            "config.toml: `g` comes first, so `g k` can never be typed",
-            "config.toml: `g` comes first, so `g g` can never be typed",
-            "config.toml: `g` comes first, so `g t` can never be typed",
-            "config.toml: `g` comes first, so `g T` can never be typed",
-        ]
-    );
-    assert_eq!(
-        warnings("keymap = \"vi\"\n[keys\n"),
-        ["config.toml:2: is not TOML: unclosed table, expected `]`"]
-    );
-    assert_eq!(
-        warnings("# Keys\nkeymap = \"cua\"\n"),
-        ["config.toml:2: cinq no longer ships the cua keymap, so vi stands in for it"]
-    );
+/// Text of `count` keymaps that start each from the next, each with a problem
+fn chained(count: usize) -> String {
+    let keymaps: String = (0..count)
+        .map(|index| {
+            let from = if index + 1 < count {
+                format!("k{}", index + 1)
+            } else {
+                "vi".to_owned()
+            };
+            format!("[keymaps.k{index}]\nfrom = \"{from}\"\nnonesuch = [\"F5\"]\n")
+        })
+        .collect();
+    format!("keymap = \"k0\"\n{keymaps}")
+}
+
+/// Returns the shortest of a few readings of `count` chained keymaps, which
+/// a busy machine slows by a share that the shortest leaves out
+fn reading(count: usize) -> std::time::Duration {
+    let text = chained(count);
+    (0..5)
+        .map(|_| {
+            let start = std::time::Instant::now();
+            let config = read(&text);
+            let taken = start.elapsed();
+            assert_eq!(config.problems.len(), count);
+            taken
+        })
+        .min()
+        .unwrap_or_default()
 }
 
 #[test]
-fn standard_error_shows_each_problem_in_the_lines_around_it() {
-    let drawn = draw(&read(
-        "keymap = \"vi\"\n[keys]\nfly = \"f\"\nhelp = \"g\"\n",
-    ));
-    let parts = [
-        "  ! config.toml: no action is named `fly`\n",
-        "[/home/operator/.config/cinq/config.toml:3:1]",
-        " 3 | fly = \"f\"\n   : ^^^\n",
-        // Problem that lies in no one place shows no lines of the file
-        "can never be typed\n  ! config.toml: `g` comes first, so `g t`",
-    ];
-    assert!(parts.iter().all(|part| drawn.contains(part)), "{drawn}");
-    // Mark past the last character of a file without a final line break
-    let drawn = draw(&read("[keys"));
-    assert!(drawn.contains(" 1 | [keys\n   :      ^\n"), "{drawn}");
-}
-
-#[test]
-fn a_key_bound_twice_lies_in_the_entry_that_cannot_be_reached() {
-    let config = read("keymap = \"vi\"\n[keys]\ngo = [\"F9\"]\nnext = [\"F9\"]\n");
-    assert_eq!(
-        lying(&config),
-        [(
-            "`F9` is bound to both go and next, so go keeps it and next loses it",
-            Some("next")
-        )]
-    );
-    assert_eq!(
-        config.warnings().collect::<Vec<_>>(),
-        ["config.toml:4: `F9` is bound to both go and next, so go keeps it and next loses it"]
-    );
-}
-
-#[test]
-fn problems_come_in_the_order_of_the_file() {
-    let config = read("keymap = \"vi\"\n[keys]\nfly = \"f\"\ngo = [\"F9\"]\nnext = [\"F9\"]\n");
-    let lines = config
-        .warnings()
-        .map(|warning| warning.split(':').nth(1).unwrap_or_default().to_owned())
-        .collect::<Vec<_>>();
-    assert_eq!(lines, ["3", "5"]);
-}
-
-#[test]
-fn a_key_that_cuts_two_default_sequences_short_tells_it_once() {
-    // Control+y scrolls the cue list up and picks in a menu
-    let config = read("keymap = \"vi\"\n[keys]\ngo = [\"y\"]\n");
-    let said = config.warnings().filter(|said| said.contains("Control+y"));
-    assert_eq!(
-        said.collect::<Vec<_>>(),
-        ["config.toml: `y` acts at once as go, so `Control+y` can never be typed"]
+fn chained_keymaps_with_problems_read_in_time_that_grows_with_their_number() {
+    let (few, many) = (500, 4_000);
+    let (small, large) = (reading(few), reading(many));
+    // Eight times the keymaps take about eight times as long, and sixty-four
+    // times as long when each keymap copies the problems of those after it,
+    // which leaves room for a busy machine between the two
+    assert!(
+        large < small * 24,
+        "{many} keymaps took {large:?}, {few} took {small:?}"
     );
 }
