@@ -22,8 +22,6 @@ use crate::{
     back::{Heard, TICK, Watch, osc_listen, watch},
     front::{App, Message, Report, config},
 };
-#[cfg(test)]
-use events::in_window;
 use events::{clicked, drawn, focused, in_main, side_pressed, wheeled};
 
 /// Interval at which the files of the show are looked at, for a change
@@ -124,9 +122,12 @@ impl App {
     /// Returns the watch over the file of the configuration, if it has one
     fn reconfigured(&self) -> Option<Subscription<Message>> {
         self.config.source.file().map(|file| {
-            Subscription::run_with(file.to_owned(), |file| {
-                config::watch(file.clone(), config::Errors::standard())
-            })
+            Subscription::run_with(
+                (file.to_owned(), self.rewriter.clone()),
+                |(file, rewriter)| {
+                    config::watch(file.clone(), rewriter.clone(), config::Errors::standard())
+                },
+            )
             .map(|config| Message::Report(Report::Reconfigured(Box::new(config))))
         })
     }

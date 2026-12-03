@@ -135,8 +135,9 @@ Escape ends the sound then, so that neither is lost.
 A device that has just opened may take up to ten seconds for its first call for
 sound, as a Bluetooth sink that sleeps does, and until then the clocks of the
 cues on it wait at the start.
-A file in which an output has no name, two outputs share a name, or the channels
-of an output are neither one nor two, cannot be opened.
+A file in which an output has no name, two outputs share a name or differ only
+by spaces around it, or the channels of an output are neither one nor two,
+cannot be opened.
 
 ## Dante
 
@@ -724,6 +725,9 @@ holds:
   of the pre-wait of the group.
   A cue that GO skips, as a fade cue with no target or an audio cue with no
   file, counts for nothing.
+  While a cue in the group is paused, the time left of the group stands still
+  and the cue below waits as well, which counts on once the paused cue
+  resumes.
   A group never ends its action where a cue in it never ends, as a cue that
   loops, or a picture cue, never does, so that it fires nothing by *follow*.
 

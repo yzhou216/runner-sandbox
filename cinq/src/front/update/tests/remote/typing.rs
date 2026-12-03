@@ -5,17 +5,11 @@
 use super::*;
 use crate::{back::Edit, front::Setting};
 
-const CUE: CueId = CueId(1);
-
 /// Returns the interface with cue 1 selected and playing at -30 dB
 fn playing() -> App {
     playable(Some(CUE))
         .send(Command::Edit(CUE, Edit::Level(-30.0)))
         .send(Command::Start(CUE))
-}
-
-fn run_level(app: &App) -> Option<f32> {
-    app.workspace.active_of(CUE).map(|active| active.level)
 }
 
 #[test]
@@ -68,9 +62,13 @@ fn go_panic_and_playhead_apply_the_half_typed_level_at_once() {
 }
 
 #[test]
-#[ignore = "a remote start fires the cue being typed in at its old level"]
-fn start_of_the_cue_with_a_half_typed_level_fires_it_at_that_level() {
+fn start_of_the_cue_with_a_half_typed_level_fires_it_at_its_old_level_and_moves_it_on_leaving() {
+    // cinq(5) promises that a start leaves the field alone, and that a typed
+    // level applies on leaving as an edit, which moves a playing cue by the
+    // change
     let typed = typed_setting(playable(Some(CUE)), Setting::Level(CUE), "-2");
     let app = remote(typed, Remote::Start("1".into()));
-    assert_eq!(run_level(&app), Some(-2.0));
+    assert_eq!(run_level(&app), Some(0.0));
+    let left = after(app, [Message::Clicked]);
+    assert_eq!(run_level(&left), Some(-2.0));
 }

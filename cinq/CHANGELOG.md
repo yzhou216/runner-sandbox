@@ -435,6 +435,36 @@ Major changes and improvements in each release of cinq, newest first.
   pick to `g p` made the bar say `gp: pick` over a menu that reads no sequence,
   and one that bound Panic to `W` made it say `W: Panic` over a field that types
   the letter.
+- Undo and redo of a level edit leave out the part of the change that the run
+  did not follow only for that run.  A cue that fires again after the edit
+  moves by the whole change.  Before, undo left such a cue off by the dB that
+  the earlier run had held back, so that a cue at +12 dB that fired again went
+  to +6 dB and not to 0 dB when an edit from 0 dB to +12 dB was undone.
+- Pasting a cue from another show, and opening a show file, match the name of
+  an output as the outputs do, ignoring spaces around it, so that "House" and
+  "House" with a space after it are one output.  The paste keeps the send of a
+  cue copied to the output with the space in a show whose output has none, and
+  a show file whose sends name one reads against the other.  A show file with
+  two outputs that differ only by spaces around the name cannot be opened, as
+  the output list refuses them.  Before, the paste dropped the send, and the
+  file read them as two outputs.
+- A GO that moves the selection, and opening a show, take the keyboard from a
+  field of the cue that was selected, as a delete does, so that what is typed
+  next cannot edit the cue now selected.  Opening a show does so even when its
+  first cue has the same identity as the one that was selected.
+  Before, the keyboard stayed on the field of the old cue, and the keys typed
+  edited the new one.
+- A group that follows no longer waits for a cue in it that GO skips because
+  its target is gone, or because it is a devamp cue for a cue in another list
+  that does not loop, so the cue after the group fires on time.  Before, the
+  group counted the pre-wait of that cue.
+- A group that follows holds the cue after it while a cue in the group is
+  paused, and the cue fires once the group's time left runs out after the cue
+  resumes.  Before, the group showed its time left standing still, yet the cue
+  after it fired on schedule.
+- A video file whose edit list starts at the far end of time no longer ends
+  cinq in a debug build, or gives wrong times in a release build.  It now
+  plays or fails as any damaged file does.
 
 ## v0.1.8
 

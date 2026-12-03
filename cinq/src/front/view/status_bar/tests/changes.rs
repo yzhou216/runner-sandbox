@@ -10,19 +10,14 @@ mod warnings;
 use unicode_width::UnicodeWidthStr;
 
 use super::{
-    super::{
-        hints::notices::{notice, silent},
-        hints_in, name,
-    },
+    super::{hints::notices::silent, hints_in, name},
     cancel::COLUMNS,
-    clipping, opened,
+    clipping, notice, opened,
 };
 use crate::{
-    back::{
-        Command, Cue, CueId, Edit, Kind, Media, OutputEdit, OutputId, Sends, Workspace, fresh,
-        loaded,
-    },
+    back::{Command, Cue, CueId, Edit, Kind, Media, OutputEdit, OutputId, Sends, Workspace},
     front::{App, app::Notices, format},
+    testing::{fresh, loaded},
 };
 
 /// Returns a show of one cue that plays a file, which failed to load so that

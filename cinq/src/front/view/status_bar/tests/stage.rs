@@ -9,12 +9,13 @@ use super::{
     added, has_hint, hinted, opened, opened_with,
 };
 use crate::{
-    back::{Command, Cue, CueId, Kind, fresh, loaded, silent},
+    back::{Cue, CueId, Kind},
     front::{
         App,
         keymap::{Action, Keymap, desk},
         update::Stage,
     },
+    testing::{GO, fresh, loaded, silent},
 };
 
 /// Returns the state with a video cue that shows once `go` fires it, and a
@@ -24,11 +25,7 @@ fn closed(go: bool) -> App {
         .file("film.mp4")
         .build();
     let workspace = fresh(vec![cue]).apply(loaded(1, "film.mp4", silent(10.0)));
-    let workspace = if go {
-        workspace.apply(Command::Go { list: 0 })
-    } else {
-        workspace
-    };
+    let workspace = if go { workspace.apply(GO) } else { workspace };
     App {
         workspace,
         stage: Stage::closed(),
@@ -102,7 +99,7 @@ fn the_notice_of_a_change_names_no_undo_while_the_stage_window_has_the_keyboard(
         stage,
         ..opened(false, false)
     };
-    let notice = |app: &App| notices::notice(app).expect("a change was made");
+    let notice = |app: &App| notices::notice(app).expect("a change was made").joined();
     assert!(notice(&app(Stage::default())).contains("u: undo"));
     assert!(!notice(&app(Stage::holding_keyboard())).contains("undo"));
 }

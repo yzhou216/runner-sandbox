@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Runs cinq's tests natively on Darwin and Windows from the snapshot under cinq/
-name: cinq r29 audio native
+name: cinq r29 testhelpers native
 on: push
 permissions: {contents: read}
 concurrency:

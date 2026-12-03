@@ -4,12 +4,15 @@
 
 use std::{
     path::PathBuf,
-    sync::{Arc, Mutex, atomic::AtomicBool},
+    sync::{Arc, Mutex},
     time::{Duration, Instant},
 };
 
 use super::{stamped, unreadable};
-use crate::back::Stamp;
+use crate::{
+    back::{Stamp, bounded::Claims},
+    testing::temporary,
+};
 
 #[test]
 fn unreadable_file_is_told_without_its_error_number() {
@@ -20,7 +23,7 @@ fn unreadable_file_is_told_without_its_error_number() {
 
 #[test]
 fn stat_that_never_answers_gives_no_stamp_within_the_wait() {
-    static BUSY: AtomicBool = AtomicBool::new(false);
+    static BUSY: Claims<()> = Claims::new();
     let (_held, blocked) = std::sync::mpsc::channel::<()>();
     let started = Instant::now();
     let seen = stamped(
@@ -39,7 +42,7 @@ fn stat_that_never_answers_gives_no_stamp_within_the_wait() {
 
 #[test]
 fn many_files_on_a_hung_drive_wait_once_in_all() {
-    static BUSY: AtomicBool = AtomicBool::new(false);
+    static BUSY: Claims<()> = Claims::new();
     let (_held, blocked) = std::sync::mpsc::channel::<()>();
     let blocked = Arc::new(Mutex::new(blocked));
     let started = Instant::now();
@@ -60,8 +63,8 @@ fn many_files_on_a_hung_drive_wait_once_in_all() {
 
 #[test]
 fn quick_stat_keeps_its_stamp() {
-    static BUSY: AtomicBool = AtomicBool::new(false);
-    let directory = tempfile::tempdir().expect("a directory");
+    static BUSY: Claims<()> = Claims::new();
+    let directory = temporary();
     let path = directory.path().join("a.wav");
     std::fs::write(&path, b"x").expect("the file can be written");
     let stamp = Stamp::of(&path);

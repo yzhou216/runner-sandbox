@@ -10,7 +10,6 @@ use std::{
 };
 
 use futures::channel::mpsc::{self, TryRecvError, UnboundedReceiver};
-use tempfile::TempDir;
 
 use super::{findings, playing};
 use crate::{
@@ -18,8 +17,8 @@ use crate::{
         Command, Kind, Media,
         audio::tests::silence,
         load::{Load, load_each},
-        workspace::tests::fresh,
     },
+    testing::{fresh, temporary},
     waiting,
 };
 
@@ -37,7 +36,7 @@ fn next(receiver: &mut UnboundedReceiver<Vec<Command>>) -> Option<Vec<Command>> 
 
 #[test]
 fn file_that_never_reads_holds_back_only_its_own_cue() {
-    let directory = TempDir::new().expect("a temporary directory can be made");
+    let directory = temporary();
     let hung = directory.path().join("hung.wav");
     // Opening a pipe that nothing writes to waits for good
     let made = Process::new("mkfifo").arg(&hung).status();

@@ -13,7 +13,7 @@ use unicode_width::UnicodeWidthStr;
 use super::{RADIO, STATE_ROOM, TARGET_MOST, layout::Known};
 use crate::{
     back::{Cue, Groups, Workspace, one_line},
-    front::view::{char_width, format, widest},
+    front::view::{columns_width, format, widest},
 };
 pub(super) use states::{Line, Look, counted, shown_lines};
 
@@ -65,7 +65,7 @@ impl Column {
             Column::Name => one_line(&cue.name),
             Column::Target => format::target(workspace, groups, cue),
             Column::Pre => format::wait(cue.pre_wait.value().into()),
-            Column::Action => format::action(groups, cue),
+            Column::Action => format::action(workspace, groups, cue),
             // Cue in a group goes on to no cue and ignores its post-wait
             Column::Post | Column::Then if groups.group_of(cue.id).is_some() => String::new(),
             Column::Post => format::post_wait(cue),
@@ -134,13 +134,12 @@ impl Column {
         known: &Known,
     ) -> Option<f32> {
         let widest = || self.widest(workspace, groups, known);
-        let width = |columns: usize| columns as f32 * char_width();
         match self {
             Column::Name => None,
-            Column::Number => Some(width(widest()) + RADIO),
-            Column::Target => Some(width(widest().min(TARGET_MOST))),
-            Column::State => Some(width(widest().max(STATE_ROOM))),
-            _ => Some(width(widest())),
+            Column::Number => Some(columns_width(widest()) + RADIO),
+            Column::Target => Some(columns_width(widest().min(TARGET_MOST))),
+            Column::State => Some(columns_width(widest().max(STATE_ROOM))),
+            _ => Some(columns_width(widest())),
         }
     }
 }

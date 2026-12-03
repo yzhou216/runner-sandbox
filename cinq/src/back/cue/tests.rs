@@ -12,12 +12,14 @@ mod typed_text;
 mod video;
 
 use super::*;
-use crate::back::sound;
+use crate::{back::cue::clip::Loop, testing::sound};
 
 /// Returns the delay between a cue firing and it firing the next cue of a
 /// list that holds no group
 fn next_delay(cue: &Cue) -> Option<f32> {
-    cue.next_delay_in(&CueList::new("Main", Vec::new()).groups())
+    CueList::new("Main", Vec::new())
+        .groups()
+        .delay_after(cue, &|_| None)
 }
 
 fn audio(name: &str, file: &str) -> Cue {

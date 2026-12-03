@@ -6,7 +6,7 @@
 
 use std::{ffi::OsStr, path::Path};
 
-use super::{Advance, Cue, Edit, Groups, Kind, seconds::sum};
+use super::{Cue, Edit, Kind};
 
 impl Cue {
     pub(super) fn new_name(kind: Kind) -> String {
@@ -64,17 +64,6 @@ impl Cue {
                 Kind::Devamp => other.kind.plays_file(),
                 kind => kind.has_target(),
             }
-    }
-
-    /// Returns the delay between this cue firing and it firing the next cue
-    /// of the list of `groups`, or `None` when the next cue waits for GO
-    pub(super) fn next_delay_in(&self, groups: &Groups) -> Option<f32> {
-        match self.advance {
-            Advance::Manual => None,
-            Advance::Continue => Some(sum(self.pre_wait.value(), self.post_wait.value())),
-            Advance::Follow if groups.endless(self) => None,
-            Advance::Follow => Some(sum(self.pre_wait.value(), groups.action_of(self))),
-        }
     }
 }
 

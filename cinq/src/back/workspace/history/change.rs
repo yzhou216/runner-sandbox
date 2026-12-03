@@ -54,14 +54,13 @@ pub enum Change {
         after: Vec<(CueId, u8)>,
     },
     /// One setting of a cue edited, with the edit that takes it back and
-    /// the edit that makes it again.  Where the edit was of a level, `held`
-    /// is the dB of its change that the running cue did not follow, which
-    /// undo and redo leave out of the move of the run as well.
+    /// the edit that makes it again.  Where the edit was of a level and a
+    /// cue was running, `unfollowed` is what that run did not follow of it.
     Edited {
         cue: CueId,
         undo: Edit,
         redo: Edit,
-        held: f32,
+        unfollowed: Option<Unfollowed>,
     },
     /// Standby of a list moved by the operator
     Standby(Standby),
@@ -90,6 +89,45 @@ pub enum Change {
         before: Vec<Instrument>,
         after: Vec<Instrument>,
     },
+}
+
+/// Part of a level change that one run of a cue did not follow, which undo
+/// and redo leave out of the move of that run and of no other, since a run
+/// that fired later has left nothing out
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Unfollowed {
+    pub run: u32,
+    pub by: f32,
+}
+
+impl Unfollowed {
+    /// Returns the dB that undo or redo leave out of the move of `run`
+    pub fn slack(unfollowed: Option<Self>, run: u32) -> f32 {
+        unfollowed
+            .filter(|unfollowed| unfollowed.run == run)
+            .map_or(0.0, |unfollowed| unfollowed.by)
+    }
+
+    /// Returns what redo leaves out where undo leaves out `self`
+    pub fn redone(self) -> Self {
+        Self {
+            by: -self.by,
+            ..self
+        }
+    }
+
+    /// Returns what two edits in a row left out: what the second left out,
+    /// added to what the first left out of the same run.  A run that the
+    /// second edit did not find is not the run that undo will find.
+    pub fn joined(last: Option<Self>, next: Option<Self>) -> Option<Self> {
+        next.map(|next| match last {
+            Some(last) if last.run == next.run => Self {
+                by: last.by + next.by,
+                ..next
+            },
+            _ => next,
+        })
+    }
 }
 
 /// Cue lists, outputs, and light patch of a show as they were or became

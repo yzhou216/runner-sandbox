@@ -18,9 +18,13 @@ use tempfile::TempDir;
 
 use super::{file::kept_file, *};
 use crate::{
-    atomic::write,
-    back::{Command, Cue, CueId, Edit, Kind, Place, fresh},
+    atomic::{
+        Durability::{Cached, Synced},
+        write,
+    },
+    back::{Command, Cue, CueId, Edit, Kind, Place},
     front::Report,
+    testing::{fresh, temporary},
 };
 
 /// Show file of one list of one memo cue
@@ -56,11 +60,6 @@ fn saving(app: &App, file: &str) -> Saved {
         file,
         result: Ok(()),
     }
-}
-
-/// Returns a new temporary directory, which goes once the test drops it
-fn temporary() -> TempDir {
-    TempDir::new().expect("a temporary directory can be made")
 }
 
 /// Returns a keeper of unsaved changes in a new temporary directory, along
@@ -105,4 +104,23 @@ fn run(task: Task<Message>) -> Vec<Message> {
             })
             .collect(),
     )
+}
+
+impl Show {
+    /// Returns the show saved in `file`, with no changes
+    pub(in crate::front) fn in_file(file: impl Into<PathBuf>) -> Self {
+        Self {
+            file: Some(file.into()),
+            ..Self::default()
+        }
+    }
+
+    /// Returns the show as it stands once its cues are those of `workspace`,
+    /// which leaves it with unsaved changes when they differ from the file
+    pub(in crate::front) fn revised_by(self, workspace: &crate::back::Workspace) -> Self {
+        Self {
+            revision: workspace.revision(),
+            ..self
+        }
+    }
 }

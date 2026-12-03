@@ -73,13 +73,14 @@ use iced::{
 };
 
 use crate::{
-    back::{Cue, CueId, CueList, Place, Workspace, audio, fresh, loaded, sound},
+    back::{Cue, CueId, CueList, Place, Workspace},
     front::{
         App, Message, Report, Setting, Tab,
         app::{Held, Navigation},
         format,
         keymap::{Press, sequence},
     },
+    testing::{audio, fresh, loaded, sound},
 };
 
 use entering::{after, typed_into, typed_setting, typing_task};
@@ -180,5 +181,23 @@ fn with_sound(app: App) -> App {
 }
 
 fn playing() -> App {
-    after(with_sound(show(Some(CueId(1)))), [Message::Go])
+    after(with_sound(show(Some(CUE))), [Message::Go])
+}
+
+/// Cue 1, which the tests that edit and run one cue pick
+const CUE: CueId = CueId(1);
+
+/// Returns the level at which [`CUE`] runs, or none while it does not
+fn run_level(app: &App) -> Option<f32> {
+    app.workspace.active_of(CUE).map(|active| active.level)
+}
+
+impl App {
+    pub(in crate::front::update) fn can_go_back(&self) -> bool {
+        self.back_to().is_some()
+    }
+
+    pub(in crate::front::update) fn can_go_forward(&self) -> bool {
+        self.forward_to().is_some()
+    }
 }

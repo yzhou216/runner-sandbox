@@ -10,7 +10,7 @@ use std::time::Instant;
 use iced::window;
 
 use super::{
-    config::Config,
+    config::{Config, Rewriter},
     update::{Clipboard, History, Measures, Reader, Show, Stage},
 };
 use crate::back::{CueId, CueList, Kind, Workspace};
@@ -60,6 +60,8 @@ pub(super) struct App {
     /// Time of the last clock tick, or `None` while the clock is stopped
     pub(super) last_tick: Option<Instant>,
     pub(super) config: Config,
+    /// Order of the writes that threads make to the configuration file
+    pub(super) rewriter: Rewriter,
     /// What the operator has typed that no action has used yet, and the
     /// modes that take the keys
     pub(super) typing: Typing,
@@ -91,26 +93,6 @@ impl App {
     /// that holds the cue where one does
     pub(super) fn selected_row(&self) -> Option<usize> {
         self.navigation.selected_row(&self.workspace)
-    }
-
-    /// Returns the state with the navigation that `change` makes of the one
-    /// it has, which a test uses to set up where the interface looks
-    #[cfg(test)]
-    pub(super) fn navigating(self, change: impl FnOnce(Navigation) -> Navigation) -> Self {
-        Self {
-            navigation: change(self.navigation),
-            ..self
-        }
-    }
-
-    /// Returns the state with the typing that `change` makes of the one it
-    /// has, which a test uses to set up what the operator has typed
-    #[cfg(test)]
-    pub(super) fn typing_changed(self, change: impl FnOnce(Typing) -> Typing) -> Self {
-        Self {
-            typing: change(self.typing),
-            ..self
-        }
     }
 
     pub(super) fn editable(&self) -> bool {

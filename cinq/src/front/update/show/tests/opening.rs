@@ -8,6 +8,7 @@ mod problems;
 mod state;
 
 use super::*;
+use crate::testing::cue_count;
 
 #[test]
 fn opening_brings_back_kept_changes_as_one_change_that_undo_takes_back() {
@@ -70,9 +71,9 @@ fn show_read_back_holds_what_was_written_along_with_its_kept_changes() {
     let directory = temporary();
     let file = directory.path().join("storm.cinq.toml");
     let unsaved_directory = directory.path().join("unsaved");
-    write(&file, SHOW, true).expect("the show can be written");
+    write(&file, SHOW, Synced).expect("the show can be written");
     let kept = SHOW.replace("Note", "Kept");
-    write(&kept_file(&unsaved_directory, Some(&file)), &kept, false).expect("changes can be kept");
+    write(&kept_file(&unsaved_directory, Some(&file)), &kept, Cached).expect("changes can be kept");
     let keeper = Keeper::new(Some(unsaved_directory));
     let read = Read::new(Some(file), keeper.reader().as_ref());
     assert_eq!(read.text, Ok(Some(SHOW.to_owned())));
@@ -95,14 +96,14 @@ fn clipboard_outlasts_the_show_but_its_cues_lose_the_targets_of_that_show() {
         .with_selection(CueId(2))
         .with_copied(1);
     let here = copied.with_pasted(Place::After, 1);
-    assert_eq!(here.workspace.lists()[0].cues.len(), 3);
+    assert_eq!(cue_count(&here.workspace), 3);
     let at_end = here.with_pasted(|_| Place::End, 1);
     assert_eq!(target(&at_end), Some(CueId(1)));
     // Cue 1 of the other show is not the cue 1 that the fade targeted
     let elsewhere = at_end
         .opened(found(Some(CALM), Some(FADING), None))
         .with_pasted(|_| Place::End, 1);
-    assert_eq!(elsewhere.workspace.lists()[0].cues.len(), 3);
+    assert_eq!(cue_count(&elsewhere.workspace), 3);
     assert_eq!(target(&elsewhere), None);
 }
 
@@ -116,7 +117,7 @@ fn a_fade_pasted_into_another_show_with_its_target_targets_the_copy() {
         .opened(found(Some(CALM), Some(FADING), None))
         .with_pasted(|_| Place::End, 1);
     assert_eq!(
-        crate::back::targets(&elsewhere.workspace),
+        crate::testing::targets(&elsewhere.workspace),
         [(1, None), (2, Some(1)), (3, None), (4, Some(3))]
     );
 }
