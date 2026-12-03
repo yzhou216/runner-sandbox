@@ -1,0 +1,6 @@
+set completion-ignore-case
+set editing-mode vi
+
+# Switch to vi command mode on Esc at once, instead of waiting 500 ms for a
+# longer key sequence
+set keyseq-timeout 0

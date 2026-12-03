@@ -1,0 +1,83 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Whether the dotfiles load on a fresh machine of several distributions, on
+# macOS, and with the programs of Nixpkgs: make check, then make install and
+# make in a fresh home, with the plugins installed (flow.sh)
+name: dotfiles check distros
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+permissions:
+  contents: read
+jobs:
+  container:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: ubuntu-24.04, image: "ubuntu:24.04", manager: apt}
+          - {name: debian-13, image: "debian:trixie", manager: apt}
+          - {name: fedora, image: "fedora:latest", manager: dnf}
+          - {name: arch, image: "archlinux:latest", manager: pacman, emacs: full}
+          - {name: alpine, image: "alpine:latest", manager: apk}
+          - {name: opensuse, image: "opensuse/tumbleweed", manager: zypper}
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Flow
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w -e EMACS=${{ matrix.emacs }} \
+            ${{ matrix.image }} sh -c './setup.sh ${{ matrix.manager }} && ./flow.sh'
+      - name: Summary
+        if: always()
+        run: cat out/results.txt | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.name }}
+          path: out
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Flow
+        run: |
+          ./setup.sh brew
+          EMACS=full ./flow.sh
+      - name: Summary
+        if: always()
+        run: cat out/results.txt | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-macos-26
+          path: out
+  nix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Flow
+        run: |
+          EMACS=full nix shell nixpkgs#{bashInteractive,curl,git,gnumake,stow,vim,neovim,tmux,emacs-nox,shellcheck,nixfmt,biome} \
+            -c ./flow.sh
+      - name: Summary
+        if: always()
+        run: cat out/results.txt | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-nix
+          path: out

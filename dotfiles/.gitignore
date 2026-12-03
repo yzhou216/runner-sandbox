@@ -1,0 +1,51 @@
+# Vim
+.config/vim/*
+!.config/vim/vimrc
+!.config/vim/common.vim
+
+# Neovim
+.config/nvim/*
+!.config/nvim/init.lua
+
+# Emacs
+.config/emacs/*
+!.config/emacs/init.el
+!.config/emacs/early-init.el
+
+# Nyxt
+.config/nyxt/*
+!.config/nyxt/config.lisp
+
+# Librewolf
+.config/librewolf/librewolf/*
+!.config/librewolf/librewolf/librewolf.overrides.cfg
+!.config/librewolf/librewolf/profiles.ini
+!.config/librewolf/librewolf/profile.default/
+.config/librewolf/librewolf/profile.default/*
+!.config/librewolf/librewolf/profile.default/chrome/
+
+# OpenSSH
+.ssh/*
+!.ssh/config
+
+# Git (machine-local)
+.config/git/local
+
+# GTK file chooser bookmarks, written by GTK through the folded link
+.config/gtk-3.0/bookmarks
+
+# Nix
+flake.lock
+
+# direnv
+.direnv
+
+# Emacs temp files
+\#*\#
+*~
+.#*
+tramp
+
+# tmux
+.config/tmux/*
+!.config/tmux/tmux.conf

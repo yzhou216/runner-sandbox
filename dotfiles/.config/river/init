@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+mkdir -p "${XDG_RUNTIME_DIR}"
+mkfifo "${XDG_RUNTIME_DIR}"/kwm-status 2>/dev/null
+exec kwm

@@ -1,0 +1,59 @@
+set nocompatible		" use VIM settings rather than Vi settings
+
+" settings shared with Neovim
+source <sfile>:p:h/common.vim
+
+" goto definition or reference
+nnoremap gd <C-]>
+nnoremap gr :execute "cscope find s " . expand("<cword>")<CR>
+
+" keep viminfo in $XDG_STATE_HOME and packages in $XDG_DATA_HOME, where the
+" Vim runtime has xdg.vim (Vim 9.2 and later)
+runtime xdg.vim
+
+" install plugins in $XDG_DATA_HOME rather than next to the vimrc, once make
+" has installed vim-plug
+if !empty(globpath(&runtimepath, "autoload/plug.vim"))
+  call plug#begin((empty($XDG_DATA_HOME) ? "~/.local/share" : $XDG_DATA_HOME) .. "/vim/plugged")
+  Plug 'airblade/vim-gitgutter' " show git diff in gutter
+
+  Plug 'ludovicchabant/vim-gutentags' " auto generate tags file
+
+  Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+  Plug 'junegunn/fzf.vim'
+
+  Plug 'lervag/vimtex' " VimTeX
+
+  Plug 'laurelmay/riscv.vim' " RISC-V assembly syntax highlighting
+
+  Plug 'christoomey/vim-tmux-navigator' " vim tmux navigator
+  call plug#end()
+endif
+
+" hunk jumping: gitgutter
+nnoremap <Leader>gj :GitGutterNextHunk<CR>
+nnoremap <Leader>gk :GitGutterPrevHunk<CR>
+
+" source code tagging systems: ctags, cscope
+let g:gutentags_modules = ['ctags', 'cscope']
+let g:gutentags_ctags_tagfile = '.tags' " set tags file name to '.tags'
+
+" fuzzy search files: fzf
+nnoremap <Leader>fs :Files!<CR>
+
+" improve vim-gitgutter colors
+highlight clear SignColumn
+highlight GitGutterAdd ctermfg=green guifg=darkgreen
+highlight GitGutterChange ctermfg=yellow guifg=darkyellow
+highlight GitGutterDelete ctermfg=red guifg=darkred
+highlight GitGutterChangeDelete ctermfg=yellow guifg=darkyellow
+
+let g:vimtex_view_general_viewer = 'evince'
+let g:vimtex_compiler_method = 'latexmk'
+
+let g:tmux_navigator_no_mappings = 1
+noremap <silent> <C-h> :<C-U>TmuxNavigateLeft<cr>
+noremap <silent> <C-j> :<C-U>TmuxNavigateDown<cr>
+noremap <silent> <C-k> :<C-U>TmuxNavigateUp<cr>
+noremap <silent> <C-l> :<C-U>TmuxNavigateRight<cr>
+nnoremap <silent> <C-\> :<C-U>TmuxNavigatePrevious<cr>
