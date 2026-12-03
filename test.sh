@@ -449,6 +449,26 @@ bindings)
   wait_for "[[ \$(index) == 1 ]]"
   check desktop-1 "desktop $(index), want 1" test "$(index)" = 1
 
+  # A click on the space item of desktop 2 in sketchybar, and of desktop 1
+  click_space() {
+    local x y w h height
+    read -r x y w h <<<"$(sketchybar --query "space.$1" |
+      jq -r '.bounding_rects | to_entries[0].value | (.origin + .size) | map(round) | join(" ")')"
+    read -r _ height < <("$desk" screen)
+    # Bounding rects may count from the bottom of the screen
+    ((y > height / 2)) && y=$((height - y - h))
+    echo "click space.$1 at $((x + w / 2)) $((y + h / 2))"
+    "$desk" click $((x + w / 2)) $((y + h / 2))
+  }
+  sketchybar --query space.2 >out/sketchybar-space-2.json 2>&1
+  click_space 2
+  wait_for "[[ \$(index) == 2 ]]"
+  check bar-click-2 "desktop $(index), want 2" test "$(index)" = 2
+  shot bar-click-2
+  click_space 1
+  wait_for "[[ \$(index) == 1 ]]"
+  check bar-click-1 "desktop $(index), want 1" test "$(index)" = 1
+
   # cmd + alt - s: a region, saved and copied
   rm -rf ~/Pictures/Screenshots
   osascript -e 'set the clipboard to "empty"' || true
