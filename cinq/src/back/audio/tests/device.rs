@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of opening audio devices by their IDs, which need no audio
-//! device, since no host of cpal is named cinq
-
 use super::settle;
 use crate::back::{
     Audio, Channels, Command, Device, Fault, OutputEdit, OutputId, READY_AHEAD, Workspace,
@@ -18,7 +15,8 @@ fn problems(audio: &mut Audio, workspace: Workspace) -> Vec<(OutputId, Fault)> {
     audio.problems()
 }
 
-/// Returns the problem of Main whose device `name` is not there
+/// Returns the fault of a device that is not there.  These tests need no audio
+/// device, since no host of cpal is named cinq.
 fn missing(name: &str) -> [(OutputId, Fault); 1] {
     let reason = format!("there is no audio device {name}");
     [(MAIN, Fault::Missing(reason))]
@@ -58,6 +56,28 @@ fn output_on_a_named_device_goes_by_its_name_where_the_id_finds_none() {
         ));
     let mut audio = Audio::open(None);
     assert_eq!(problems(&mut audio, workspace), missing("Desk"));
+}
+
+#[test]
+fn outputs_on_one_device_fail_for_one_fault_whatever_their_channels() {
+    let desk = Device::Named {
+        id: "cinq:desk".to_owned(),
+        name: "Desk".to_owned(),
+    };
+    let on_desk = |workspace: Workspace, id, channels| {
+        workspace
+            .apply(Command::EditOutput(id, OutputEdit::Device(desk.clone())))
+            .apply(Command::EditOutput(id, OutputEdit::Channels(channels)))
+    };
+    let workspace = on_desk(Workspace::default(), MAIN, Channels::Stereo(0, 1))
+        .apply(Command::add_output(1, 1));
+    let other = workspace.outputs()[1].id;
+    let found = problems(
+        &mut Audio::open(None),
+        on_desk(workspace, other, Channels::Stereo(8, 9)),
+    );
+    let fault = missing("Desk")[0].1.clone();
+    assert_eq!(found, [(MAIN, fault.clone()), (other, fault)]);
 }
 
 #[test]
