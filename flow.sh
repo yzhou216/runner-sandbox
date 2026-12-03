@@ -80,9 +80,14 @@ if "$vim" --version | grep -q '^NVIM'; then
   record "INFO vim is Neovim, so the Vim steps are left out"
 else
   vim_flags=(-u "$HOME/.config/vim/vimrc" -N -i NONE -es)
-  step vim-plug-install "$vim" "${vim_flags[@]}" --cmd "redir! > $out/vim-plug-messages.log" \
-    '+PlugInstall --sync' '+qa!'
-  ls "$HOME/.local/share/vim/plugged" >"$out/vim-plugged.txt" 2>&1
+  # Vim reads ~/.config/vim, where make puts vim-plug, from 9.1.0327 on
+  if "$vim" -N -u NONE -i NONE -es '+if has("patch-9.1.0327") | qa! | endif' '+cq'; then
+    step vim-plug-install "$vim" "${vim_flags[@]}" --cmd "redir! > $out/vim-plug-messages.log" \
+      '+PlugInstall --sync' '+qa!'
+    ls "$HOME/.local/share/vim/plugged" >"$out/vim-plugged.txt" 2>&1
+  else
+    record "INFO vim predates 9.1.0327, which reads ~/.config/vim, so its plugins are left out"
+  fi
   step vim-start "$vim" "${vim_flags[@]}" --cmd "redir! > $out/vim-messages.log" '+qa!'
 fi
 nvim_errmsg() {

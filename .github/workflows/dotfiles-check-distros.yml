@@ -72,7 +72,7 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Flow
         run: |
-          EMACS=full nix shell nixpkgs#{bashInteractive,curl,git,gnumake,stow,vim,neovim,tmux,emacs-nox,shellcheck,nixfmt,biome} \
+          nix shell nixpkgs#{bashInteractive,curl,git,gnumake,stow,vim,neovim,tmux,emacs-nox,shellcheck,nixfmt,biome,helix} \
             -c ./flow.sh
       - name: Summary
         if: always()
