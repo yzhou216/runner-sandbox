@@ -7,7 +7,7 @@
 
 mod moves;
 
-use super::Change;
+use super::{Change, Held};
 use crate::back::CueId;
 
 impl Change {
@@ -59,9 +59,19 @@ impl Change {
     /// back to before this one and makes again what `next` made
     pub(super) fn then(self, next: Self) -> Self {
         match (self, next) {
-            (Self::Edited { cue, undo, .. }, Self::Edited { redo, .. }) => {
-                Self::Edited { cue, undo, redo }
-            }
+            (
+                Self::Edited {
+                    cue, undo, held, ..
+                },
+                Self::Edited {
+                    redo, held: more, ..
+                },
+            ) => Self::Edited {
+                cue,
+                undo,
+                redo,
+                held: Held::joined(held, more),
+            },
             (
                 Self::Outputs { before, .. },
                 Self::Outputs {

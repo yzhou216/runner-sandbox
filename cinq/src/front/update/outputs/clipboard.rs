@@ -14,14 +14,24 @@ use super::editing::LIMIT;
 use crate::{
     back::{Command, Output},
     front::{
-        App,
+        App, format,
         update::{
             Clipped,
             editing::{Clipboard, EMPTY, Register},
         },
-        view::format,
     },
 };
+
+/// How outputs went into the register
+enum Taken {
+    Copied,
+    /// Cut out of the show, with the `facts` of what it did to the cues,
+    /// which `silent` says left some sending to no output
+    Cut {
+        facts: Option<String>,
+        silent: bool,
+    },
+}
 
 impl App {
     /// Copies the selected output and the outputs below it, as many as
@@ -38,7 +48,7 @@ impl App {
                     .collect()
             })
             .unwrap_or_default();
-        self.registered(outputs, "copied", false, None)
+        self.registered(outputs, Taken::Copied)
     }
 
     /// Cuts as [`App::copied_outputs`] copies, and deletes the outputs
@@ -46,26 +56,32 @@ impl App {
     pub(in crate::front::update) fn cut_outputs(self, count: usize) -> Self {
         let before = self.workspace.outputs().to_vec();
         let (app, taken) = self.taking_outputs(count, Command::CutOutputs);
-        let told = format::consequences(&app.workspace, &before, app.workspace.outputs());
-        app.registered(taken, "cut", true, told)
+        let after = app.workspace.outputs();
+        let told = format::consequences(&app.workspace, &before, after);
+        let silent = format::strands(&app.workspace, &before, after);
+        app.registered(
+            taken,
+            Taken::Cut {
+                facts: told,
+                silent,
+            },
+        )
     }
 
     /// Puts `outputs` in the register, if there are any, and tells what went
-    /// there by the `verb`, in lower case, after `facts` of what it did to the
-    /// cues
-    fn registered(
-        self,
-        outputs: Vec<Output>,
-        verb: &str,
-        cut: bool,
-        facts: Option<String>,
-    ) -> Self {
+    /// there, as `taken` says
+    fn registered(self, outputs: Vec<Output>, taken: Taken) -> Self {
         if outputs.is_empty() {
             return self;
         }
+        let (verb, cut, facts, silent) = match taken {
+            Taken::Copied => ("copied", false, None, false),
+            Taken::Cut { facts, silent } => ("cut", true, facts, silent),
+        };
         let clipped = Clipped {
             told: format::clipped_outputs(verb, &outputs, facts),
             cut,
+            silent,
         };
         Self {
             clipboard: Clipboard {
@@ -101,7 +117,7 @@ impl App {
         }
         let restore = register.cut && register.show == self.show.id();
         let at = self.insertion(above);
-        let anchor = self.output;
+        let anchor = self.navigation.output();
         let app = self.send(Command::PasteOutputs {
             at,
             outputs,
