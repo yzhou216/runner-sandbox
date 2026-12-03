@@ -2,11 +2,9 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the widths that the cue list hands out in a narrow room
-
 use super::{CELL_SPACE, fitting};
 use crate::{
-    back::{Cue, CueId, Kind, fresh},
+    back::{Cue, CueId, Kind},
     front::{
         fixtures::app_of,
         view::{
@@ -14,10 +12,9 @@ use crate::{
             cue_table::{Column, NAME_LEAST, STATE_LEAST, STATE_ROOM, layout::Layout},
         },
     },
+    testing::fresh,
 };
 
-/// Returns the width of every column that a list of short names shows in a
-/// room `room` wide, and the room that is left for the name
 fn widths(room: f32) -> (Vec<(Column, f32)>, f32) {
     let cues = ["House open", "Preshow music", "Rain"]
         .into_iter()
@@ -25,7 +22,7 @@ fn widths(room: f32) -> (Vec<(Column, f32)>, f32) {
         .map(|(name, number)| Cue::new(CueId(number), number.to_string(), Kind::Memo, name).build())
         .collect();
     let app = app_of(fresh(cues));
-    let layout = Layout::of(app.current());
+    let layout = Layout::of(&app.workspace, app.current());
     let kept: Vec<_> = fitting(&app, &layout, room)
         .into_iter()
         .map(|(column, width)| (column, width.unwrap_or(0.0)))
@@ -103,7 +100,7 @@ fn the_state_column_takes_fourteen_columns_only_while_a_row_shows_no_destination
             ..Cue::new(CueId(1), "1", kind, "Ping").build()
         };
         let app = app_of(fresh(vec![cue]));
-        let layout = Layout::of(app.current());
+        let layout = Layout::of(&app.workspace, app.current());
         fitting(&app, &layout, 1000.0)
             .into_iter()
             .find_map(|(column, width)| (column == Column::State).then_some(width))

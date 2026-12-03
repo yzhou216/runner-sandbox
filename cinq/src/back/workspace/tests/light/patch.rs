@@ -2,10 +2,8 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the patch, its undo, and the addresses and levels of its fields
-
 use super::*;
-use crate::back::{PatchEdit, parse_address, parse_percent};
+use crate::back::{Full, PatchEdit, Unlit, parse_address, parse_percent};
 
 fn names(workspace: &Workspace) -> Vec<&str> {
     workspace
@@ -112,6 +110,21 @@ fn instrument_is_not_added_after_the_last_address_of_the_last_universe() {
 }
 
 #[test]
+fn the_patch_tells_what_leaves_no_room_for_another_instrument() {
+    let moved = |address| {
+        lit(Vec::new()).apply(Command::Patch(PatchEdit::Address(
+            InstrumentId(2),
+            32_768,
+            address,
+        )))
+    };
+    assert_eq!(moved(511).full(), None);
+    assert_eq!(moved(512).full(), Some(Full::Addresses));
+    let last = lit(vec![light(1, &[(u32::MAX, 50.0)])]);
+    assert_eq!(last.full(), Some(Full::Identities));
+}
+
+#[test]
 fn a_light_cue_that_sets_no_instrument_or_names_one_the_patch_lacks_is_unlit() {
     let workspace = lit(vec![
         light(1, &[(1, 50.0)]),
@@ -141,4 +154,36 @@ fn a_light_cue_that_sets_no_instrument_or_names_one_the_patch_lacks_is_unlit() {
     assert_eq!(told(&removed).len(), 4);
     assert_eq!(removed.cue(CueId(1)).unwrap().lights.len(), 1);
     assert_eq!(told(&removed.apply(Command::Undo)).len(), 3);
+}
+
+#[test]
+fn the_unlit_check_of_one_cue_agrees_with_that_of_the_whole_show_on_a_large_patch() {
+    let instrument = |id: u32| Instrument {
+        id: InstrumentId(id),
+        name: id.to_string(),
+        universe: 1 + (id / 512) as u16,
+        address: 1 + (id % 512) as u16,
+    };
+    let cues: Vec<Cue> = (1..=60)
+        .map(|n| {
+            let levels: Vec<(u32, f32)> = (0..n % 7).map(|k| (n * 9 + k * 40, 50.0)).collect();
+            light(n, &levels)
+        })
+        .collect();
+    let workspace = workspace(cues).with_patch((0..400).map(instrument).collect());
+    let whole: Vec<(u32, Unlit)> = workspace
+        .unlit_cues()
+        .map(|(cue, unlit)| (cue.id.0, unlit))
+        .collect();
+    let single: Vec<(u32, Unlit)> = workspace
+        .cues()
+        .filter_map(|cue| workspace.unlit(cue).map(|unlit| (cue.id.0, unlit)))
+        .collect();
+    assert_eq!(whole, single);
+    assert!(whole.contains(&(7, Unlit::Empty)));
+    assert!(
+        whole
+            .iter()
+            .any(|(_, unlit)| matches!(unlit, Unlit::Unpatched(ids) if ids.len() > 1))
+    );
 }

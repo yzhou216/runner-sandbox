@@ -2,15 +2,14 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the hints that fit in the status bar, and of the room that the
-//! search line keeps from them
-
 mod adding;
 mod cancel;
 mod changes;
+mod dead_keys;
 mod fields;
 mod fixtures;
 mod hint_mode;
+mod key_forms;
 mod lists;
 mod menu;
 mod name;
@@ -25,18 +24,20 @@ mod standby;
 use super::{
     GAP, SEARCH_ROOM,
     fit::{fitted, shown},
-    hints::{hints as hinted, notices::clipped},
+    hints::hints as hinted,
     mark,
+    notice::Notice,
     order::YIELDING,
     search_columns,
 };
 use crate::{
-    back::{Command, Workspace, memo},
-    front::{App, app::Notices, keymap::Action, view::NO_MATCH},
+    back::{Command, Workspace},
+    front::{App, app::Notices, keymap::Action, texts::NO_MATCH},
+    testing::memo,
 };
 use fixtures::{
-    GO, add, added, before, clipping, covered, deleted, has_hint, held, hints, hints_fitted,
-    holding, keyed, opened, opened_with, owned, taken, texts,
+    GO, add, added, before, clipped, clipping, covered, deleted, has_hint, held, hints,
+    hints_fitted, holding, keyed, notice, opened, opened_with, owned, taken, texts,
 };
 
 #[test]
@@ -146,7 +147,16 @@ fn the_search_line_starts_with_a_slash_or_a_question_mark_for_a_search_up() {
 #[test]
 fn a_notice_that_does_not_fit_drops_the_key_that_teaches_then_gives_way_at_a_word() {
     let told = "Cut the output House L, so that cues play on House R | p: paste | u: undo";
-    let shown = |room| shown(before([GO]), Some(told.to_owned()), room, &YIELDING, &[]);
+    let shown = |room| {
+        shown(
+            before([GO]),
+            Some(Notice::stored(told)),
+            false,
+            room,
+            &YIELDING,
+            &[],
+        )
+    };
     assert_eq!(shown(85), format!("{told} | Space: GO"));
     assert_eq!(shown(73), told, "the key gives way first");
     // The key that pastes gives way before the notice does, and the key that
@@ -175,7 +185,14 @@ fn a_notice_that_does_not_fit_drops_the_key_that_teaches_then_gives_way_at_a_wor
 fn a_notice_cut_where_a_name_ended_in_an_ellipsis_gets_no_second_one() {
     let told = "Cues play on Dante Virtual S…, deleted the output Sub | u: undo";
     assert_eq!(
-        shown(before([]), Some(told.to_owned()), 45, &YIELDING, &[]),
+        shown(
+            before([]),
+            Some(Notice::stored(told)),
+            false,
+            45,
+            &YIELDING,
+            &[]
+        ),
         "Cues play on Dante Virtual S… | u: undo"
     );
 }
