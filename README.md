@@ -37,6 +37,8 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 47045227841 | 6ea9e2c | Interface cache, equality types in the model, generated programs | Windows failed: cache tests compared paths with `/` |
 | 47047138764 | 1233c62 | Cache tests compare paths by components | all four succeeded |
 | 47141199444 | 5ce8d58 | miette diagnostics, laziness fixes, open records in the model, manual pages and completions | all four succeeded |
+| 47200355493 | 84ee3e6 | Tested documentation, early cutoff, syntax trees in the model, printer fixes, fuzz targets | Windows failed: the prelude-names test named library modules with `\` |
+| 47212856946 | 809efef | Library module names joined with `/` in that test | all four succeeded |
 
 ## Notes
 
