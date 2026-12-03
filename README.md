@@ -12,7 +12,8 @@ Each commit of this branch holds a snapshot of the Meta Lisp compiler (the `tml`
 (aarch64-darwin), and `cargo test --workspace` on `windows-latest`. The flake check builds the
 `mlisp` tool, runs every test (the interpreter, the formatter and converter, native code
 through LLVM and clang, and the programs under `tests/`), runs clippy and the REUSE lint, and
-from snapshot 80f263b on builds the Lean model with Lake and compares it with the interpreter.
+from snapshot 80f263b on builds the Lean model with Lake and compares it with the interpreter
+(and, from e4dfa9b on, with native code; from 16052e8 on, it also checks certificates).
 
 ## Runs
 
@@ -30,6 +31,9 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 46821691110 | f3c1050 | More test programs, warnings, and the LGPL library | all four succeeded |
 | 46829646683 | ef707c6 | The typed kernel in Lean and its type safety proof | all four succeeded |
 | 46998020106 | e4dfa9b | Unicode symbols, and native code in the model's differential check | all four succeeded |
+| 47005984057 | b6b29a6 | Separate compilation of native code | cancelled while queued, superseded |
+| 47007529651 | a018d63 | Type safety for polymorphic programs in the model | all four succeeded |
+| 47010131430 | 16052e8 | Certificate checking with `mlisp expand --typed` | all four succeeded |
 
 ## Notes
 
