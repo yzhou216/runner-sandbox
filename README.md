@@ -44,3 +44,10 @@ the load cancels the fish event handler before it sources the result, the
 replayed messages are printed on the old prompt line (or over the command
 line), a user's `fish_mode_prompt` loses `$status` behind the wrapper, and an
 erased `fish_mode_prompt` comes back as an empty function.
+
+## Final snapshot
+
+The snapshot was then replaced by the final tree, which includes this
+branch's hook patch, the zsh and bash fixes, and hooks that pass the shell's
+PID (`--async=$fish_pid`), so that only the shell that started a load
+cancels or removes it.  Run 47046194284 (commit `c055680`) passes.
