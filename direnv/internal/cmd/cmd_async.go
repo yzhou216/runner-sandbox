@@ -48,6 +48,7 @@ func asyncLoadCommand(env Env, args []string, config *Config) error {
 }
 
 func asyncWaitCommand(env Env, args []string, config *Config) error {
+	ignoreTerminalSignals()
 	ppid := os.Getppid()
 	if job := parseAsyncJob(env[DIRENV_LOADING]); job != nil && job.status(config) == asyncRunning {
 		waitAsyncLock(job.file(config, asyncLockFile))

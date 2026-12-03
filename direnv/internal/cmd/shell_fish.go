@@ -15,9 +15,22 @@ var Fish Shell = fish{}
 // __direnv_async_watch starts a `direnv async-wait --signal` process.  When
 // the load has finished, that process sends SIGUSR1, and __direnv_async_ready
 // applies the load and redraws the prompt without waiting for the next
-// command.
+// command.  Like fish's __fish_echo, it prints the messages of the load below
+// the command line and leaves room for the prompt to be redrawn below them.
+// While a command runs, it leaves the load to the next prompt.
+//
+// Event handlers run without job control, so their jobs share the process
+// group of fish, which gets the SIGINT of a Ctrl-C at the terminal too, and
+// fish never hands the terminal to them.  While direnv waits for a load,
+// __direnv_export_source therefore defines a SIGINT handler, which keeps fish
+// from cancelling the event handler: direnv alone stops waiting and still
+// prints the job for fish to source.  The handler erases itself when it runs,
+// in case a cancelled export left it behind.  __direnv_async_watch starts the
+// waiter with job control, in a process group of its own, so that a Ctrl-C at
+// the prompt does not stop it.
 const fishHook = `
     function __direnv_export_eval --on-event fish_prompt;
+        set -g __direnv_at_prompt 1;
         __direnv_export;
 
         if test "$direnv_fish_mode" != "disable_arrow";
@@ -32,6 +45,8 @@ const fishHook = `
     end;
 
     function __direnv_export_eval_2 --on-event fish_preexec;
+        set -e __direnv_at_prompt;
+
         if set -q __direnv_export_again;
             set -e __direnv_export_again;
             __direnv_export;
@@ -42,7 +57,19 @@ const fishHook = `
     end;
 
     function __direnv_export;
-        "{{.SelfPath}}" export fish --async | source;
+        __direnv_export_source;
+        __direnv_export_update;
+    end;
+
+    function __direnv_export_source;
+        function __direnv_sigint --on-signal SIGINT;
+            functions -e __direnv_sigint;
+        end;
+        "{{.SelfPath}}" export fish --async=$fish_pid | source;
+        functions -e __direnv_sigint;
+    end;
+
+    function __direnv_export_update;
         __direnv_update_fish_complete_path;
         __direnv_loading_prompt;
         __direnv_async_watch;
@@ -58,16 +85,18 @@ const fishHook = `
                     functions -c fish_mode_prompt __direnv_fish_mode_prompt;
                 else;
                     function __direnv_fish_mode_prompt; end;
+                    set -g __direnv_no_fish_mode_prompt 1;
                 end;
                 function fish_mode_prompt;
-                    printf '%s' $__direnv_prompt_prefix;
-                    __direnv_fish_mode_prompt;
+                    printf '%s' $__direnv_prompt_prefix (__direnv_fish_mode_prompt);
                 end;
             end;
         else if functions -q __direnv_fish_mode_prompt;
             functions -e fish_mode_prompt;
-            functions -c __direnv_fish_mode_prompt fish_mode_prompt;
+            set -q __direnv_no_fish_mode_prompt;
+            or functions -c __direnv_fish_mode_prompt fish_mode_prompt;
             functions -e __direnv_fish_mode_prompt;
+            set -e __direnv_no_fish_mode_prompt;
             set -e __direnv_prompt_prefix;
         end;
     end;
@@ -77,13 +106,28 @@ const fishHook = `
             set -e __direnv_async_job;
         else if test "$DIRENV_LOADING" != "$__direnv_async_job";
             set -g __direnv_async_job $DIRENV_LOADING;
+            set -l mode interactive;
+            status is-full-job-control; and set mode full;
+            status is-no-job-control; and set mode none;
+            status job-control full;
             "{{.SelfPath}}" async-wait --signal </dev/null >/dev/null 2>&1 &
-            disown 2>/dev/null;
+            status job-control $mode;
+            disown $last_pid 2>/dev/null;
         end;
     end;
 
     function __direnv_async_ready --on-signal SIGUSR1;
-        __direnv_export;
+        set -q __direnv_at_prompt; or return;
+        set -l messages (__direnv_export_source 2>&1);
+        __direnv_export_update;
+        if set -q messages[1];
+            set -l line (commandline --line);
+            string repeat -N -n (math (commandline | count) - $line + 1) \n >&2;
+            printf '\e[J' >&2;
+            printf '%s\n' $messages >&2;
+            set -l above (math (count (fish_prompt)) + $line - 2);
+            test $above -gt 0; and string repeat -N -n $above \n >&2;
+        end;
         commandline -f repaint;
     end;
 
