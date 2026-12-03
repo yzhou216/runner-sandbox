@@ -122,6 +122,18 @@ desktops)
     fi
     osascript ui/add-desktop.applescript || true
     sleep 2
+    # Else the + at the right end of the Spaces bar, where the screenshots of
+    # run 47007958866 show it on a 1024 by 768 screen: 35 points from the
+    # right edge and 72 from the top on macOS 26, and 27 and 101 on macOS 27
+    read -r width _ < <("$space" screen)
+    for spot in "35 72" "27 101"; do
+      read -r right top <<<"$spot"
+      if (($("$space" index | sed -n 's/.*count=\([0-9]*\)/\1/p') > count)); then
+        break
+      fi
+      "$space" click $((width - right)) "$top"
+      sleep 2
+    done
     osascript -e 'tell application "System Events" to key code 53' || true
     sleep 2
   done

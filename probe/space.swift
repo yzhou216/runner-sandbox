@@ -83,6 +83,16 @@ func press(_ digit: Character, _ names: [String]) {
   }
 }
 
+func click(_ point: CGPoint) {
+  let source = CGEventSource(stateID: .hidSystemState)
+  for type in [CGEventType.mouseMoved, .leftMouseDown, .leftMouseUp] {
+    guard let event = CGEvent(mouseEventSource: source, mouseType: type, mouseCursorPosition: point, mouseButton: .left)
+    else { fatalError("cannot create the mouse event") }
+    event.post(tap: .cghidEventTap)
+    usleep(200_000)
+  }
+}
+
 let arguments = CommandLine.arguments
 switch arguments.count > 1 ? arguments[1] : "" {
 case "index":
@@ -90,7 +100,14 @@ case "index":
   print("index=\(index) count=\(count)")
 case "press" where arguments.count == 4 && arguments[2].count == 1:
   press(arguments[2].first!, arguments[3].split(separator: ",").map(String.init))
+case "screen":
+  let bounds = CGDisplayBounds(CGMainDisplayID())
+  print("\(Int(bounds.width)) \(Int(bounds.height))")
+case "click" where arguments.count == 4:
+  guard let x = Double(arguments[2]), let y = Double(arguments[3]) else { exit(2) }
+  click(CGPoint(x: x, y: y))
 default:
-  FileHandle.standardError.write("usage: space index | space press DIGIT MODS\n".data(using: .utf8)!)
+  FileHandle.standardError.write(
+    "usage: space index | space press DIGIT MODS | space screen | space click X Y\n".data(using: .utf8)!)
   exit(2)
 }
