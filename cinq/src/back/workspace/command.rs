@@ -4,6 +4,11 @@
 
 //! Requests that change a workspace
 
+mod effect;
+
+#[cfg(test)]
+pub use effect::Effect;
+
 use crate::back::{
     Cue, CueId, CueList, Edit, Instrument, Kind, Media, Output, OutputEdit, OutputId, PatchEdit,
     Stamp,
@@ -48,11 +53,14 @@ pub enum Command {
         count: usize,
     },
     /// Pastes copies of cues, in order, at a place in a list as one change,
-    /// each with an identity of its own
+    /// each with an identity of its own.  With `restore`, a cue whose
+    /// identity no cue of the show holds takes it back, so that the cues that
+    /// act on it act on it again.
     Paste {
         list: usize,
         cues: Vec<Cue>,
         at: Place,
+        restore: bool,
     },
     /// Removes cues, stopping those that are running, as one change, each
     /// group together with the cues that it holds
@@ -130,31 +138,6 @@ pub enum Command {
     },
 }
 
-impl Command {
-    /// Returns whether the command edits the show, which show mode forbids
-    pub fn edits(&self) -> bool {
-        matches!(
-            self,
-            Command::Add { .. }
-                | Command::Paste { .. }
-                | Command::Delete(_)
-                | Command::Cut(_)
-                | Command::Move { .. }
-                | Command::Indent(_)
-                | Command::Outdent(_)
-                | Command::Edit(..)
-                | Command::Patch(_)
-                | Command::Restore(..)
-                | Command::AddOutput { .. }
-                | Command::DeleteOutputs(_)
-                | Command::CutOutputs(_)
-                | Command::PasteOutputs { .. }
-                | Command::MoveOutput { .. }
-                | Command::EditOutput(..)
-        )
-    }
-}
-
 /// Where in its list a new cue goes
 #[derive(Debug, Clone, Copy)]
 pub enum Place {
@@ -163,15 +146,4 @@ pub enum Place {
     /// End of the list, which is also where a cue goes whose neighbour is
     /// not in the list
     End,
-}
-
-#[cfg(test)]
-impl Command {
-    pub fn add_output(at: usize, count: usize) -> Self {
-        Self::AddOutput {
-            at,
-            count,
-            anchor: None,
-        }
-    }
 }

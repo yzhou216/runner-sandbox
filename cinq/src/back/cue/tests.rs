@@ -2,13 +2,13 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of cues and their clips
-
 mod clips;
 mod following;
 mod levels;
 mod naming;
+mod releasing;
 mod sections;
+mod typed_text;
 mod video;
 
 use super::*;
@@ -59,6 +59,7 @@ fn sectioned() -> Clip {
             start: 3.0,
             end: 5.0,
             released: None,
+            ahead: 0.0,
         }),
     }
 }
@@ -73,6 +74,7 @@ fn looping_clip(looping: bool) -> Clip {
             start: 2.0,
             end: 5.0,
             released: None,
+            ahead: 0.0,
         }),
     }
 }
