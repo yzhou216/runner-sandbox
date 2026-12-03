@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a loop section going round its loop, and of a loop that ends with
-//! its clip
-
 use super::*;
 
 #[test]

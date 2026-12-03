@@ -2,13 +2,14 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the State column for a cue whose outputs failed
-
 use super::{
     super::columns::states::{Look, lines},
     show, told, yellows,
 };
-use crate::back::{Command, CueId, Edit, Media, OutputId, Workspace, loaded};
+use crate::{
+    back::{Command, CueId, Edit, Media, OutputId, Workspace},
+    testing::loaded,
+};
 
 #[test]
 fn a_cue_whose_outputs_all_failed_reads_in_yellow_that_the_output_failed() {

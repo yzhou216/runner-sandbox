@@ -2,26 +2,38 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of opening and saving shows, and of keeping their unsaved changes
-//! as long as they last
-
 mod collapsing;
+mod files;
 mod keeper;
 mod opening;
+mod restoring;
 mod saving;
+mod stale;
 
 use std::{fs, sync::mpsc};
 
+use iced::futures::{StreamExt, executor::block_on};
+use iced_runtime::{Action, task::into_stream};
 use tempfile::TempDir;
 
-use super::{
-    file::{kept_file, write},
-    *,
+use super::{file::kept_file, *};
+use crate::{
+    atomic::{
+        Durability::{Cached, Synced},
+        write,
+    },
+    back::{Command, Cue, CueId, Edit, Kind, Place},
+    front::{Report, notice::Notice},
+    testing::fresh,
 };
-use crate::back::{Command, CueId, Edit, Kind, Place};
 
 /// Show file of one list of one memo cue
 const SHOW: &str = "[[list]]\nname = \"Main\"\n\n[[list.cue]]\nid = 1\nnumber = \"1\"\nkind = \"memo\"\nname = \"Note\"\n";
+
+/// Returns what the latest opening or saving told, with the hint of its key
+fn noted(app: &App) -> Option<String> {
+    app.notices.told.as_ref().map(Notice::joined)
+}
 
 const STORM: &str = "/shows/storm.cinq.toml";
 
@@ -48,7 +60,8 @@ fn saving(app: &App, file: &str) -> Saved {
     let file = PathBuf::from(file);
     Saved {
         show: app.show.id,
-        text: app.workspace.show(file.parent()),
+        revision: app.workspace.revision(),
+        serial: 0,
         file,
         result: Ok(()),
     }
@@ -77,4 +90,47 @@ fn stalled(keeper: &Keeper) -> mpsc::Sender<()> {
     });
     running.recv().expect("the thread runs what is sent");
     release
+}
+
+fn text_of(app: &App) -> String {
+    app.workspace.show(app.show.directory())
+}
+
+fn kept_by(keeper: &mut Keeper, app: &App) -> Option<Keeping> {
+    keeper.keep(&app.show, &app.workspace)
+}
+
+fn run(task: Task<Message>) -> Vec<Message> {
+    let Some(stream) = into_stream(task) else {
+        return Vec::new();
+    };
+    block_on(
+        stream
+            .filter_map(|action| async move {
+                match action {
+                    Action::Output(message) => Some(message),
+                    _ => None,
+                }
+            })
+            .collect(),
+    )
+}
+
+impl Show {
+    /// Returns the show saved in `file`, with no changes
+    pub(in crate::front) fn in_file(file: impl Into<PathBuf>) -> Self {
+        Self {
+            file: Some(file.into()),
+            ..Self::default()
+        }
+    }
+
+    /// Returns the show as it stands once its cues are those of `workspace`,
+    /// which leaves it with unsaved changes when they differ from the file
+    pub(in crate::front) fn revised_by(self, workspace: &crate::back::Workspace) -> Self {
+        Self {
+            revision: workspace.revision(),
+            ..self
+        }
+    }
 }
