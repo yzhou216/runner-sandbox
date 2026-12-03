@@ -6,7 +6,7 @@
 //! keys typed so far, what the latest opening, saving, or change told, and
 //! the keys that can act now
 //!
-//! Which keys can act depends on where the keyboard is, as [`hints::acts_here`]
+//! Which keys can act depends on where the keyboard is, as [`hints::keyboard::acts_here`]
 //! tells.  While hint mode is on, the hints are the letters of a label typed
 //! so far, the key that leaves the mode, and the keys of GO and Panic.
 //!
@@ -59,8 +59,8 @@ pub(super) fn view(app: &App) -> Element<'_, Message> {
 /// status, as Vim's command line does, and the hints give way to its text.
 fn bar(app: &App, width: f32) -> Element<'_, Message> {
     let room = columns(width);
-    let (left, shown) = if let Some(search) = &app.search {
-        let taken = search_columns(&search.text, search.warned, app.outputs_shown);
+    let (left, shown) = if let Some(search) = app.typing.search() {
+        let taken = search_columns(&search.text, search.warned, app.navigation.outputs_shown());
         (
             search_line(app, search),
             hints_in(app, room.saturating_sub(taken)),
@@ -83,7 +83,7 @@ fn hints_in(app: &App, room: usize) -> String {
     let told = hints::notices::told(app);
     // A cue gone silent is what the operator cannot hear, so that its notice
     // outlasts what Enter does, which only teaches
-    let silent = told.as_deref().is_some_and(format::silences);
+    let silent = hints::notices::silent(app);
     let outlasting = order::outlasting(app)
         .into_iter()
         .filter(|action| !(silent && *action == Action::Pick))
@@ -91,6 +91,7 @@ fn hints_in(app: &App, room: usize) -> String {
     fit::shown(
         |told| hints::hints_told(app, told),
         told,
+        silent,
         room,
         order::yielding(app),
         &outlasting,
@@ -133,7 +134,7 @@ fn search_line<'a>(app: &'a App, search: &'a Search) -> Element<'a, Message> {
     let line = row![text(mark(search.backward)), field]
         .push(search.warned.then(|| {
             container(
-                text(no_match(app.outputs_shown))
+                text(no_match(app.navigation.outputs_shown()))
                     .color(theme::PALETTE.warning)
                     .wrapping(Wrapping::None),
             )
