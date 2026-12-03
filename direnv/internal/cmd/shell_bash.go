@@ -22,9 +22,6 @@ var Bash Shell = bash{}
 // does nothing lets the hook go on with what direnv prints, so the hook puts
 // one in place of any other trap while direnv runs.  A SIGINT that the shell
 // ignores stays ignored, which direnv inherits.
-//
-// The hook counts as installed if PROMPT_COMMAND, as a string or as the
-// elements of an array, already names _direnv_hook as a command.
 const bashHook = `
 _direnv_hook() {
   local previous_exit_status=$?;
@@ -32,7 +29,7 @@ _direnv_hook() {
   if [[ $previous_sigint_trap != "trap -- '' SIGINT" ]]; then
     trap -- : SIGINT;
   fi;
-  vars="$({{.BashSelfPath}} export bash --async)";
+  vars="$({{.BashSelfPath}} export bash --async=$$)";
   trap -- '' SIGINT;
   eval "$vars";
   eval "${previous_sigint_trap:-trap - SIGINT}";
@@ -52,7 +49,7 @@ _direnv_loading_prompt() {
 };
 if [[ ${BLE_VERSION-} ]] && (( _ble_version >= 400 )); then
   blehook PRECMD!="_direnv_hook"
-elif [[ ";${PROMPT_COMMAND[*]:-};" != *[$'; \t\n']_direnv_hook[$'; \t\n']* ]]; then
+elif [[ ";${PROMPT_COMMAND[*]:-};" != *";_direnv_hook;"* ]]; then
   if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
     PROMPT_COMMAND=(_direnv_hook "${PROMPT_COMMAND[@]}")
   else

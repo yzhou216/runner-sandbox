@@ -31,9 +31,12 @@ const (
 )
 
 // asyncJob describes a load that runs in the background.  It is stored in
-// DIRENV_LOADING.
+// DIRENV_LOADING, which shells started meanwhile inherit.  Owner names the
+// shell that started the job, usually by its PID: only that shell cancels the
+// job or removes it after applying it, while others may apply it too.
 type asyncJob struct {
 	ID    string `json:"id"`
+	Owner string `json:"owner,omitempty"`
 	Path  string `json:"path"`
 	Times string `json:"times"`
 	PID   int    `json:"pid"`
@@ -154,8 +157,9 @@ func (job *asyncJob) result(config *Config) (*asyncResult, error) {
 	return res, nil
 }
 
-// startAsyncJob runs a worker that loads rc on top of previousEnv
-func startAsyncJob(config *Config, rc *RC, previousEnv Env) (job *asyncJob, cmd *exec.Cmd, err error) {
+// startAsyncJob runs a worker that loads rc on top of previousEnv for the
+// shell named by owner
+func startAsyncJob(config *Config, rc *RC, previousEnv Env, owner string) (job *asyncJob, cmd *exec.Cmd, err error) {
 	base := asyncBaseDir(config)
 	if err = os.MkdirAll(base, 0o700); err != nil {
 		return
@@ -208,6 +212,7 @@ func startAsyncJob(config *Config, rc *RC, previousEnv Env) (job *asyncJob, cmd 
 
 	job = &asyncJob{
 		ID:    id,
+		Owner: owner,
 		Path:  rc.path,
 		Times: rc.times.Marshal(),
 		PID:   cmd.Process.Pid,
