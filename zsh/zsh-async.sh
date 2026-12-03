@@ -323,6 +323,26 @@ c_ctrlc() {
   asyncdir_empty || { ls -la "$cache/direnv/async"; fail "job directory left"; }
 }
 
+# A yank-pop right after the redraw still cycles through the kill ring, which
+# fails if the redraw counts as the last widget
+c_yank() {
+  run 'cd ~/proj'
+  wait_last 20 "$(pre "$LRE" 0 unset proj)" || fail "no loading prompt"
+  keys alpha
+  tm send-keys -t "$tgt" C-u
+  keys beta
+  tm send-keys -t "$tgt" C-u
+  tm send-keys -t "$tgt" C-y
+  wait_last 10 "$(pre "$LRE" 0 unset proj | sed 's/\$$//') beta$" || fail "yank"
+  wait_for 100 '^direnv: export \+SLOW$' || fail "load did not finish"
+  sleep 0.3
+  snap finished
+  tm send-keys -t "$tgt" M-y
+  wait_last 10 "$(pre '' 0 done proj | sed 's/\$$//') alpha$" || fail "yank-pop after the redraw: $(last)"
+  snap yank-pop
+  tm send-keys -t "$tgt" C-u
+}
+
 # Ctrl-C in the wait window still aborts the rest of the command line, as
 # it does without asynchronous loading, but keeps the background load
 c_ctrlc_list() {
@@ -649,7 +669,7 @@ run 'print -r -- "hook=${+functions[_direnv_async_watch]} ${ZSH_VERSION}"'
 wait_for 20 '^hook=1 ' || { snap start; echo "the async hook is not loaded"; exit 1; }
 snap start
 
-checks=${CHECKS:-fds_start load typed cancel reload ctrlc ctrlc_list prompt_var sync status opts quick fgcmd ctrlc_prompt noloop noninteractive subshell quiet nested ps2 isearch fds_end}
+checks=${CHECKS:-fds_start load typed yank cancel reload ctrlc ctrlc_list prompt_var sync status opts quick fgcmd ctrlc_prompt noloop noninteractive subshell quiet nested ps2 isearch fds_end}
 for c in $checks; do
   run_check "$c"
 done
