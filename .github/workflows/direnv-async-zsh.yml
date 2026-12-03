@@ -71,6 +71,9 @@ jobs:
         run: |
           TMPDIR=$RUNNER_TEMP TRACE=$PWD/out/trace.log \
             bash zsh/zsh-async.sh direnv/direnv "$(command -v zsh)" out/interactive
+      - name: zle redraw experiment
+        if: (success() || failure()) && matrix.hook == 'work'
+        run: bash zsh/zle-redraw.sh "$(command -v zsh)" out/zle-redraw
       - name: Archive
         if: always()
         run: tar -czf out.tgz out

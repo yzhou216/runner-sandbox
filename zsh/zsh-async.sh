@@ -170,11 +170,12 @@ LRE='\(direnv: loading\) '
 pre() { printf '^%s\\[%s\\] %s %s %%$' "${1:-}" "$2" "$3" "$4"; }
 prompt() { printf '%s[%s] %s %s %%' "${1:-}" "$2" "$3" "$4"; }
 
-# Brings the pane back to an idle prompt in / with nothing loaded
+# Brings the pane back to an idle prompt in / with nothing loaded, also after
+# a check that failed half-way
 reset_pane() {
   tm send-keys -t "$tgt" C-c
   sleep 0.3
-  run 'cd /'
+  run 'unset DIRENV_LOADING_PROMPT DIRENV_LOG_FORMAT; cd /'
   wait_last 100 "$(pre '' '[0-9]+' unset /)" || fail "reset: no idle prompt in /"
   sleep 0.3
   tm send-keys -t "$tgt" C-l
@@ -627,7 +628,7 @@ run_check() {
   tgt=t
   if (
     case $check in
-      noninteractive | noloop | fds_*) ;;
+      noninteractive | noloop) ;;
       *) reset_pane ;;
     esac
     "c_$check"
