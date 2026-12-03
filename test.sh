@@ -250,7 +250,9 @@ bindings)
   check terminal "$before->$(terminals | wc -l) windows" test "$(terminals | wc -l)" -gt "$before"
   sleep 2
   shot terminal
-  mapfile -t ids < <(terminals)
+  # bash 3.2 of macOS has no mapfile
+  ids=()
+  while read -r id; do ids+=("$id"); done < <(terminals)
   echo "windows: ${ids[*]}, largest $(largest)"
 
   # cmd - j and cmd - k: next and previous, wrapping around
