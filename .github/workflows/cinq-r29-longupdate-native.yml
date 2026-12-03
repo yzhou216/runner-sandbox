@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs cinq's tests natively on Darwin and Windows from the snapshot under cinq/
+name: cinq r29 longupdate native
+on: push
+permissions: {contents: read}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+env:
+  RUST_VERSION: '1.99.1' # That of the dev shell
+  CINQ_SHARE_DIR: '' # No manual pages, which need scdoc
+  CARGO_PROFILE_DEV_DEBUG: '0'
+jobs:
+  test:
+    name: cinq tested on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update && rustup default "$RUST_VERSION"
+      - run: cargo test --locked --no-fail-fast 2>&1 | tee ../tests.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-${{ matrix.os }}
+          path: tests.log
