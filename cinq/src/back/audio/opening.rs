@@ -20,7 +20,10 @@ use crate::back::audio::{
     Audio, Fault,
     devices::fault::RETRY,
     patch::{Key, Need, Patch},
-    sound::{mixer::channels_of, opener::Answer},
+    sound::{
+        mixer::{Mixer, channels_of},
+        opener::Answer,
+    },
 };
 
 impl Audio {
@@ -59,31 +62,41 @@ impl Audio {
             .answers()
             .into_iter()
             .for_each(|answer| match answer {
-                Answer::Opened { key, result } => {
-                    // Next try of the devices that failed waits from now
-                    self.tried = Instant::now();
-                    // Device that the outputs no longer need goes at once
-                    if needs.iter().any(|need| need.key == key) {
-                        if let Ok(mixer) = &result {
-                            self.probes.opened(key.clone(), mixer.channels());
-                        }
-                        self.mixers.insert(key, result);
-                    }
-                }
-                Answer::Offered { key, offered } => {
-                    self.probes.offered(&key, offered);
-                    let grown = channels_of(&self.mixers, &key)
-                        .zip(offered)
-                        .is_some_and(|(have, offered)| offered > have);
-                    let need = needs.iter().find(|need| need.key == key);
-                    if let Some(need) = need.filter(|_| grown) {
-                        self.reopened(vec![need.clone()], &[]);
-                    }
-                }
+                Answer::Opened { key, result } => self.opened(&needs, key, result),
+                Answer::Offered { key, offered } => self.offered(&needs, &key, offered),
             });
         // After the answers, since a device that was let go while it opened
         // is idle only once they have come
         self.opener.retain(&needs);
+        self.tried
+            .retain(|key, _| needs.iter().any(|need| need.key == *key));
+    }
+
+    /// Takes in the device of `key` that a thread opened, or why it could
+    /// not, unless `needs` leave it out, as a device that the outputs no
+    /// longer need goes at once
+    fn opened(&mut self, needs: &[Need], key: Key, result: Result<Mixer, Fault>) {
+        if needs.iter().all(|need| need.key != key) {
+            return;
+        }
+        // Next try of this device waits from now
+        self.tried.insert(key.clone(), Instant::now());
+        if let Ok(mixer) = &result {
+            self.probes.opened(key.clone(), mixer.channels());
+        }
+        self.mixers.insert(key, result);
+    }
+
+    /// Takes in how many channels the device of `key` offers, and opens it
+    /// again if its outputs in `needs` can use more than it opened with
+    fn offered(&mut self, needs: &[Need], key: &Key, offered: Option<u16>) {
+        self.probes.offered(key, offered);
+        let grown = channels_of(&self.mixers, key)
+            .zip(offered)
+            .is_some_and(|(have, offered)| offered > have);
+        if let Some(need) = needs.iter().find(|need| grown && need.key == *key) {
+            self.reopened(vec![need.clone()], &[]);
+        }
     }
 
     /// Opens again each device that is absent or has stopped, once every
@@ -95,7 +108,6 @@ impl Audio {
     /// next part of the sync starts them, and so do those that come to play
     /// on a device that opens at last.
     pub(super) fn revived(&mut self) {
-        let due = self.tried.elapsed() >= RETRY;
         let (failed, rest): (Vec<Need>, Vec<Need>) = self
             .patch
             .needs()
@@ -109,18 +121,33 @@ impl Audio {
         // Dante Virtual Soundcard offers more channels once they are raised
         let short: Vec<Need> = rest
             .into_iter()
-            .filter(|need| {
-                channels_of(&self.mixers, &need.key).is_some_and(|have| have < need.channels)
-            })
+            .filter(|need| self.short(need))
             .filter(|need| self.probes.due(&need.key))
             .collect();
         short.iter().for_each(|need| {
             self.probes.asked(&need.key);
             self.opener.probe(need);
         });
-        if due {
-            self.reopened(failed, &[]);
-        }
+        let due = failed
+            .into_iter()
+            .filter(|need| self.due(&need.key))
+            .collect();
+        self.reopened(due, &[]);
+    }
+
+    /// Returns whether [`RETRY`] has passed since the device last answered,
+    /// which a device that has not answered yet, or that was lost track of,
+    /// has done at once
+    fn due(&self, key: &Key) -> bool {
+        self.tried
+            .get(key)
+            .is_none_or(|answered| answered.elapsed() >= RETRY)
+    }
+
+    /// Returns whether the device of `need` is open with fewer channels
+    /// than its outputs need
+    pub(super) fn short(&self, need: &Need) -> bool {
+        channels_of(&self.mixers, &need.key).is_some_and(|have| have < need.channels)
     }
 
     /// Opens the devices of `needs` anew and closes those of the keys in

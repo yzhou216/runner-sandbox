@@ -35,18 +35,19 @@
 //! [`Action::CloseMenu`]: crate::front::keymap::Action::CloseMenu
 
 mod menu;
-mod shorten;
 mod state;
+#[cfg(test)]
+mod testing;
 mod widget;
 
 use iced::{Color, Element, Padding, widget::button};
 
+pub(in crate::front::view) use crate::front::shorten::{ELLIPSIS, shortened, shortened_start};
 use crate::front::{
     Message,
     keymap::Keymap,
-    view::{char_width, widest},
+    view::{char_width, columns_width, widest},
 };
-pub(in crate::front::view) use shorten::{ELLIPSIS, shortened, shortened_start};
 
 /// Padding of the list and of each option of its menu, as iced's pick list
 /// pads them
@@ -54,9 +55,7 @@ const PADDING: Padding = button::DEFAULT_PADDING;
 
 pub struct Dropdown<'a> {
     names: Vec<String>,
-    /// Index of the selected option
     chosen: Option<usize>,
-    /// Makes the message of the option at an index, if there is one
     pick: Box<dyn Fn(usize) -> Option<Message> + 'a>,
     /// Message that each opening of the menu sends, such as one that asks
     /// for the options afresh
@@ -140,7 +139,7 @@ impl<'a> Dropdown<'a> {
             .iter()
             .map(String::as_str)
             .chain(self.placeholder.as_deref());
-        widest(texts) as f32 * char_width()
+        columns_width(widest(texts))
     }
 }
 
