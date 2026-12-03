@@ -2,21 +2,14 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of looking again at the files that cues have read, which reads only
-//! those whose size or modification time has changed, or that have gone
-
 use std::fs;
 
 use tempfile::TempDir;
 
 use super::{findings, playing};
-use crate::back::{
-    CueId, Kind, Media, Workspace,
-    audio::tests::silence,
-    failure::unplayable,
-    load::{Load, load_files},
-    loaded,
-    workspace::tests::fresh,
+use crate::{
+    back::{CueId, Kind, Media, Workspace, audio::tests::silence, failure::unplayable, load::Load},
+    testing::{fresh, load_files, loaded},
 };
 
 /// Returns a directory holding `good.wav`, which plays for a second, and

@@ -10,7 +10,7 @@
 //! where they play, which the notice of the change tells.
 
 use crate::{
-    back::{Command, Output, OutputId},
+    back::{Command, CueId, Edit, Output, OutputId, Sends},
     front::App,
 };
 
@@ -29,7 +29,7 @@ impl App {
         }
         let at = self.insertion(above);
         let count = count.clamp(1, LIMIT);
-        let anchor = self.output;
+        let anchor = self.navigation.output();
         let app = self.send(Command::AddOutput { at, count, anchor });
         let last = app.workspace.outputs().len().saturating_sub(1);
         app.selecting(Some(at.saturating_add(count - 1).min(last)))
@@ -43,7 +43,10 @@ impl App {
     }
 
     pub(super) fn with_output_moved(self, by: isize) -> Self {
-        let moved = self.output.map(|output| Command::MoveOutput { output, by });
+        let moved = self
+            .navigation
+            .output()
+            .map(|output| Command::MoveOutput { output, by });
         self.send_all(moved)
     }
 
@@ -83,5 +86,32 @@ impl App {
         let app = self.send(remove(ids));
         let last = app.workspace.outputs().len().saturating_sub(1);
         (app.selecting(Some(first.min(last))), taken)
+    }
+}
+
+impl App {
+    /// Returns the command that sets the send of `cue` to `output` at `level`,
+    /// or clears it for none, starting from the sends as the cue holds them,
+    /// which keep the sends to outputs that have gone for an undo to bring
+    /// back.  Where none is left to an output that the show has, those are
+    /// dropped too, since a cue that was cleared on purpose plays nowhere by
+    /// choice, where one with only sends to gone outputs reads as stranded.
+    pub(super) fn sent(&self, cue: CueId, output: OutputId, level: Option<f32>) -> Option<Command> {
+        let cue = self.workspace.cue(cue)?;
+        let sends: Sends = cue
+            .sends
+            .clone()
+            .unwrap_or_else(|| self.workspace.sends(cue))
+            .into_iter()
+            .filter(|(id, _)| *id != output)
+            .chain(level.map(|level| (output, level)))
+            .collect();
+        let kept = sends
+            .iter()
+            .any(|(id, _)| self.workspace.output(*id).is_some());
+        Some(Command::Edit(
+            cue.id,
+            Edit::Sends(Some(sends.into_iter().filter(|_| kept).collect())),
+        ))
     }
 }

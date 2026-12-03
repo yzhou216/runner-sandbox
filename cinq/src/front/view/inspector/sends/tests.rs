@@ -2,13 +2,11 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of which outputs that cannot play the Levels tab counts, and of how
-//! it names them
-
 use super::{cut, labels, named, silent, widest};
 use crate::{
-    back::{Command, Cue, CueId, Fault, Kind, OutputEdit, OutputId, Sends, fresh},
+    back::{Command, Cue, CueId, Fault, Kind, OutputEdit, OutputId, Sends},
     front::{App, Problems, fixtures::app_of},
+    testing::fresh,
 };
 
 #[test]
