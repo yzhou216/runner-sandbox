@@ -147,13 +147,13 @@ grant_events() {
     sudo sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "$sql"
 }
 
-# Clicks Allow on a consent dialog of macOS, where one is up, at the spot
-# where the screenshots of run 47093514636 show it on a 1024 by 768 screen
+# Clicks Allow on a consent dialog of macOS, where one is up, such as the
+# one for Apple events (run 47093514636) or for the screen capture of skhd
+# (run 47097503203)
 allow_prompt() {
   [[ -n $("$desk" windows UserNotificationCenter) ]] || return 1
   shot "prompt-$1"
-  record "INFO prompt $1 asked for consent, clicking Allow"
-  "$desk" click 600 365
+  record "INFO prompt $1 asked for consent: $("$desk" allow || echo "no Allow found")"
   sleep 2
 }
 
@@ -499,6 +499,7 @@ bindings)
   check screenshot "$files files, clipboard: $clipboard" test "$files" -eq 1
   check screenshot-clipboard "clipboard: $clipboard" grep -q PNGf <<<"$clipboard"
   cp ~/Pictures/Screenshots/*.png out/shots/ 2>/dev/null || true
+  for _ in 1 2; do allow_prompt screenshot || break; done
 
   # cmd - d: Spotlight, through System Events, which macOS 27 asks about
   press d cmd

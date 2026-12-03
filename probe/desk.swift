@@ -14,9 +14,15 @@
 //   desk locked                prints "locked=1" while the screen is locked
 //   desk windows OWNER         prints the on-screen windows of OWNER, one per
 //                              line, as "layer name"
+//   desk allow                 clicks the Allow button of a consent dialog,
+//                              found by its text, which Vision reads from a
+//                              screenshot (ui.swift of branch
+//                              cinq/2026-11-11-darwin-pkg)
 
 import CoreGraphics
 import Foundation
+import ImageIO
+import Vision
 
 let skylight = dlopen("/System/Library/PrivateFrameworks/SkyLight.framework/SkyLight", RTLD_NOW)
 
@@ -130,6 +136,46 @@ func drag(_ from: CGPoint, _ to: CGPoint) {
   mouse(.leftMouseUp, to)
 }
 
+// Center of the lowest "Allow" on the screen: a line that is just the word,
+// else the last "Allow" of a line, since Vision reads buttons side by side as
+// one line, such as "Don't AllowAllow", and gives part of a line the box of
+// the whole line, so the share of characters places it then
+func allowButton() -> CGPoint? {
+  let path = NSTemporaryDirectory() + "desk-screen.png"
+  let capture = Process()
+  capture.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+  capture.arguments = ["-x", path]
+  try? capture.run()
+  capture.waitUntilExit()
+  guard
+    let image = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil)
+      .flatMap({ CGImageSourceCreateImageAtIndex($0, 0, nil) })
+  else { return nil }
+  let request = VNRecognizeTextRequest()
+  request.recognitionLevel = .accurate
+  request.usesLanguageCorrection = false
+  try? VNImageRequestHandler(cgImage: image).perform([request])
+  let screen = CGDisplayBounds(CGMainDisplayID())
+  let boxes = (request.results ?? []).compactMap { observation -> (exact: Bool, box: CGRect)? in
+    guard let text = observation.topCandidates(1).first,
+      let range = text.string.range(of: "Allow", options: .backwards)
+    else { return nil }
+    let string = text.string
+    let share = { (index: String.Index) in
+      CGFloat(string.distance(from: string.startIndex, to: index)) / CGFloat(max(string.count, 1))
+    }
+    let line = observation.boundingBox
+    let box = CGRect(
+      x: line.minX + line.width * share(range.lowerBound), y: line.minY,
+      width: line.width * (share(range.upperBound) - share(range.lowerBound)), height: line.height)
+    return (string.trimmingCharacters(in: .whitespaces) == "Allow", box)
+  }
+  let exact = boxes.filter(\.exact)
+  guard let box = (exact.isEmpty ? boxes : exact).min(by: { $0.box.minY < $1.box.minY })?.box
+  else { return nil }
+  return CGPoint(x: screen.width * box.midX, y: screen.height * (1 - box.midY))
+}
+
 func numbers(_ strings: ArraySlice<String>) -> [Double] {
   strings.map { string in
     guard let value = Double(string) else { exit(2) }
@@ -156,6 +202,10 @@ case "drag" where arguments.count == 6:
 case "locked":
   let session = CGSessionCopyCurrentDictionary() as? [String: Any] ?? [:]
   print("locked=\((session["CGSSessionScreenIsLocked"] as? Bool ?? false) ? 1 : 0)")
+case "allow":
+  guard let point = allowButton() else { exit(1) }
+  print("allow at \(Int(point.x)) \(Int(point.y))")
+  click(point)
 case "windows" where arguments.count == 3:
   let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
   for window in list where window[kCGWindowOwnerName as String] as? String == arguments[2] {
@@ -165,7 +215,7 @@ default:
   FileHandle.standardError.write(
     """
     usage: desk index | desk press KEY MODS | desk screen | desk click X Y |
-           desk drag X1 Y1 X2 Y2 | desk locked | desk windows OWNER
+           desk drag X1 Y1 X2 Y2 | desk locked | desk windows OWNER | desk allow
 
     """.data(using: .utf8)!)
   exit(2)
