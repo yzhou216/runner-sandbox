@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how a typed level or send level reads
-
 use super::*;
 
 #[test]
