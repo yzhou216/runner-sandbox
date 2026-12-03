@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the outputs and sends in show files, and of the problems that a
-//! file with a bad output shows
-
 use super::*;
 use crate::back::Device;
 
@@ -39,6 +36,10 @@ fn show_file_with_outputs_that_cannot_play_cannot_be_read() {
             output("House", "1-2") + &output("House", "3"),
             "more than one output has the name House",
         ),
+        (
+            output("House", "1-2") + &output(" House", "3"),
+            "more than one output has the name House",
+        ),
         (output("  ", "1-2"), "an output has no name"),
         (
             output("House", "1-3"),
@@ -61,6 +62,15 @@ fn show_file_with_outputs_that_cannot_play_cannot_be_read() {
             "{text}"
         );
     });
+}
+
+#[test]
+fn a_send_in_a_show_file_finds_the_output_whose_name_has_spaces_around_it() {
+    let text = "[[output]]\nname = \"House \"\nchannels = \"1-2\"\n\
+                [[list]]\nname = \"Main\"\n\
+                [[list.cue]]\nid = 1\nkind = \"audio\"\n[list.cue.sends]\nHouse = -3.0\n";
+    let read = Workspace::from_show(text, "/").expect("the show reads");
+    assert_eq!(sends_of_cue(&read), sends(&[(1, -3.0)]));
 }
 
 #[test]
