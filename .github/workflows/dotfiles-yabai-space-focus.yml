@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Whether cmd+1 to cmd+6 switch desktops with the user's skhd and yabai on
+# macOS 26 and 27, and whether the Switch to Desktop shortcuts of macOS do
+# instead
+name: dotfiles yabai space focus
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+permissions:
+  contents: read
+jobs:
+  desktops:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, xcode-27]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Environment
+        run: |
+          mkdir -p out
+          {
+            sw_vers
+            uname -m
+            csrutil status
+            echo "boot-args: $(sysctl -n kern.bootargs)"
+            id
+            echo "launchctl managername: $(launchctl managername)"
+            system_profiler SPDisplaysDataType | grep -E 'Resolution|Display Type' || true
+          } | tee out/environment.txt
+          swiftc -O probe/space.swift -o "$RUNNER_TEMP/space"
+          "$RUNNER_TEMP/space" index | tee out/desktops-at-start.txt
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Throwaway flake
+        run: |
+          flake=$RUNNER_TEMP/darwin
+          cp -R darwin "$flake"
+          echo "FLAKE=$flake" >>"$GITHUB_ENV"
+          nix flake lock "$flake"
+          cp "$flake/flake.lock" out/darwin-flake.lock
+      - name: Switch with the dotfiles as they are
+        run: |
+          bash -x test.sh dotfiles before
+          bash -x test.sh switch before
+      - name: Four desktops
+        run: bash -x test.sh desktops 4
+      - name: Before the fix
+        run: |
+          bash -x test.sh press before
+          bash -x test.sh yabai before
+          bash -x test.sh window before || true
+      - name: After the fix, right after the switch
+        run: |
+          bash -x test.sh dotfiles after
+          bash -x test.sh switch after
+          bash -x test.sh press after
+      - name: After the fix, with the settings applied in the activation
+        run: |
+          bash -x test.sh switch after-activate
+          bash -x test.sh press after-activate
+      - name: After the fix, with the settings applied by hand
+        run: |
+          /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+          bash -x test.sh press manual
+      - name: Verdict
+        if: always()
+        run: |
+          cat out/results.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          fixed() {
+            test "$(grep -c "^$1 cmd+[0-9] switched" out/results.txt)" = 3
+          }
+          # The symptom: cmd+2 leaves the desktop alone on macOS 27
+          if [[ ${{ matrix.os }} == xcode-27 ]]; then
+            grep -q '^before cmd+2 stayed' out/results.txt
+          fi
+          # The fix works at the first stage that applies it
+          fixed after || fixed after-activate || fixed manual
+      - name: Logs
+        if: always()
+        run: |
+          cp /tmp/yabai.log /tmp/skhd.log out/ || true
+          log show --last 30m --style compact --predicate 'process == "Dock" AND eventMessage CONTAINS[c] "yabai"' >out/dock-yabai.log 2>&1 || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.os }}
+          path: out
