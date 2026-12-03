@@ -42,11 +42,11 @@ pub(super) fn read(files: Vec<OutputFile>) -> Result<Vec<Output>, String> {
     if files.iter().any(|file| file.name.trim().is_empty()) {
         return Err("an output has no name".to_owned());
     }
-    if let Some((name, _)) = files
+    if let Some([name, _]) = files
         .iter()
         .map(|file| file.name.as_str())
-        .tuple_combinations()
-        .find(|&(a, b)| same_name(a, b))
+        .array_combinations()
+        .find(|&[a, b]| same_name(a, b))
     {
         return Err(format!("more than one output has the name {}", name.trim()));
     }
