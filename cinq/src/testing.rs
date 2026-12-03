@@ -139,3 +139,26 @@ pub(crate) fn cue_count(workspace: &Workspace) -> usize {
 pub(crate) fn temporary() -> TempDir {
     TempDir::new().expect("a temporary directory can be made")
 }
+
+/// Command that fires the standby cue of the first list
+pub(crate) const GO: Command = Command::Go { list: 0 };
+
+/// Returns a cue of `kind` that acts on the cue `target`
+pub(crate) fn control(id: u32, kind: Kind, target: u32) -> Cue {
+    Cue::new(CueId(id), id.to_string(), kind, "Control")
+        .target(CueId(target))
+        .build()
+}
+
+/// Returns a start cue that starts the cue `target`
+pub(crate) fn start_cue(id: u32, target: u32) -> Cue {
+    control(id, Kind::Start, target)
+}
+
+/// Returns a fade cue that fades cue 1 out over four seconds and stops it
+pub(crate) fn fade_out(id: u32) -> Cue {
+    Cue::new(CueId(id), id.to_string(), Kind::Fade, "Fade")
+        .target(CueId(1))
+        .duration(4.0)
+        .build()
+}

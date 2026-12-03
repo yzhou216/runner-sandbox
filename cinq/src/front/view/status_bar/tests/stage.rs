@@ -15,7 +15,7 @@ use crate::{
         keymap::{Action, Keymap, desk},
         update::Stage,
     },
-    testing::{fresh, loaded, silent},
+    testing::{GO, fresh, loaded, silent},
 };
 
 /// Returns the state with a video cue that shows once `go` fires it, and a
@@ -25,11 +25,7 @@ fn closed(go: bool) -> App {
         .file("film.mp4")
         .build();
     let workspace = fresh(vec![cue]).apply(loaded(1, "film.mp4", silent(10.0)));
-    let workspace = if go {
-        workspace.apply(Command::Go { list: 0 })
-    } else {
-        workspace
-    };
+    let workspace = if go { workspace.apply(GO) } else { workspace };
     App {
         workspace,
         stage: Stage::closed(),
