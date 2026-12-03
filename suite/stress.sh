@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Runs direnv's bash and zsh suites, as they are, again and again, first on
-# an idle runner and then while busy loops take every core, as the flake's
-# dist check does when it builds next to the shell tests:
+# an idle runner and then while `make dist` builds over and over, as the
+# flake's dist check does when it builds next to the shell tests:
 #
 #   suite/stress.sh SOURCE_DIR OUT_DIR [RUNS]
 #
@@ -34,19 +34,28 @@ for i in 1 2 3; do
   for shell in bash zsh; do suite idle "$shell" "$i"; done
 done
 
-hogs=()
-for _ in $(seq $((cores * 2))); do
-  (while :; do :; done) &
-  hogs+=($!)
-done
+# The load: the release cross builds of `make dist`, in a copy of the source
+# and with an empty build cache each time, as in the flake's dist check
+copy=$(mktemp -d)
+cp -R "$src/." "$copy/"
+(
+  while :; do
+    go clean -cache
+    make -C "$copy" -j"$cores" dist DISTDIR="$copy/dist-out" > /dev/null 2>&1
+    echo "dist build done at $(date +%T)" >> "$out/load.log"
+  done
+) &
+load=$!
+sleep 20
 for i in $(seq "$runs"); do
   for shell in bash zsh; do suite busy "$shell" "$i"; done
 done
-kill "${hogs[@]}"
+pkill -P "$load"
+kill "$load"
 
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   {
-    echo "### $src: runs that failed, of $((3 * 2)) idle and $((runs * 2)) busy, with $((cores * 2)) busy loops"
+    echo "### $src: runs that failed, of $((3 * 2)) idle and $((runs * 2)) next to make dist"
     echo '```'
     grep FAIL "$out/summary.tsv" || echo none
     echo '```'

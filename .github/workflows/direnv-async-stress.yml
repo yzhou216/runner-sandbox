@@ -46,7 +46,7 @@ jobs:
           go-version: '1.26'
           cache-dependency-path: ${{ env.SRC_DIR }}/go.sum
       - run: sudo apt-get update -q && sudo apt-get install -y -q zsh
-      - run: suite/stress.sh "$SRC_DIR" out 10
+      - run: suite/stress.sh "$SRC_DIR" out 20
       - if: always()
         run: tar -cf stress.tar out
       - if: always()
