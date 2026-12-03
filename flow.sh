@@ -73,12 +73,16 @@ step make-default make
 find "$HOME" -maxdepth 2 -type l | sort >"$out/links.txt"
 
 # 3. Each program with the plugins installed, then started again
-# Ubuntu points vim at Neovim once both are installed
+# Ubuntu points vim at Neovim once both are installed, and may lack vim.basic
 vim=vim
 command -v vim.basic >/dev/null && vim=vim.basic
-vim_flags=(-u "$HOME/.config/vim/vimrc" -N -i NONE -es)
-step vim-plug-install "$vim" "${vim_flags[@]}" '+PlugInstall --sync' '+qa!'
-step vim-start "$vim" "${vim_flags[@]}" --cmd "redir! > $out/vim-messages.log" '+qa!'
+if "$vim" --version | grep -q '^NVIM'; then
+  record "INFO vim is Neovim, so the Vim steps are left out"
+else
+  vim_flags=(-u "$HOME/.config/vim/vimrc" -N -i NONE -es)
+  step vim-plug-install "$vim" "${vim_flags[@]}" '+PlugInstall --sync' '+qa!'
+  step vim-start "$vim" "${vim_flags[@]}" --cmd "redir! > $out/vim-messages.log" '+qa!'
+fi
 nvim_errmsg() {
   nvim --headless -i NONE \
     '+lua vim.fn.writefile(vim.split(vim.v.errmsg, "\n"), vim.env.HOME .. "/errmsg")' \
