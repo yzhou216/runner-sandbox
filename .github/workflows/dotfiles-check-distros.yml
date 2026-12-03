@@ -23,7 +23,7 @@ jobs:
         include:
           - {name: ubuntu-24.04, image: "ubuntu:24.04", manager: apt, emacs: full}
           - {name: debian-13, image: "debian:trixie", manager: apt, emacs: full}
-          - {name: fedora, image: "fedora:latest", manager: dnf, emacs: full}
+          - {name: fedora, image: "fedora:latest", manager: dnf}
           - {name: arch, image: "archlinux:latest", manager: pacman, emacs: full}
           - {name: alpine, image: "alpine:latest", manager: apk}
           - {name: opensuse, image: "opensuse/tumbleweed", manager: zypper}

@@ -408,8 +408,8 @@
 The checkout of a VC package, such as cflat-ts-mode, may hold an .envrc
 for its own development, about which buffer-env would ask while the
 package is installed and compiled."
-  (unless (and buffer-file-name
-	       (file-in-directory-p buffer-file-name package-user-dir))
+  (unless (file-in-directory-p (or buffer-file-name default-directory)
+			       package-user-dir)
     (buffer-env-update)))
 
 (use-package buffer-env
