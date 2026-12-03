@@ -4,44 +4,54 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# yabai cannot focus desktops on macOS 27; macOS's own cmd+N shortcuts can
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+The dotfiles bind `cmd - 1` to `cmd - 6` in skhd to
+`yabai -m space --focus N || yabai -m space --focus recent`.  On a Mac that
+was set up fresh on macOS 27, those keys stopped switching desktops while the
+other skhd hotkeys kept working.  This session runs the user's skhdrc and
+yabairc with yabai 7.1.25 and skhd 0.3.9 from the same Nixpkgs and nix-darwin
+revisions that the user's flake locks (`darwin/flake.nix`), presses the keys
+as a keyboard would (`probe/space.swift`), and reads the active desktop from
+the window server.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Runners
 
-## Setup
+`macos-26` (macOS 26.7.2, arm64) and `xcode-27` (macOS 27.0.1, arm64, a beta
+image).  SIP is disabled on both, but the boot argument `-arm64e_preview_abi`
+is missing and a runner cannot reboot, so yabai runs without its scripting
+addition.
 
-Fork this repository, then clone it into the agent's skills directory:
+## Outcome
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+Run [47012418711](https://github.com/yzhou216/runner-sandbox/actions/runs/47012418711),
+both jobs green:
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+| Stage | macOS 26.7.2 | macOS 27.0.1 |
+|---|---|---|
+| skhd and yabai as configured | cmd+2, cmd+3, cmd+1 switch | cmd+2 stays; `yabai -m space --focus 2` exits 0 and stays |
+| Switch to Desktop 1-6 bound to cmd+1-6 by nix-darwin's `CustomUserPreferences`, skhd binds removed | stays | stays |
+| The same, with `activateSettings -u` in the activation | switch | switch |
+| `activateSettings -u` by hand | switch | switch |
 
-## Contributing
+So the symptom reproduces on macOS 27 only, and the fix is the symbolic hot
+keys 118 to 123 of `com.apple.symbolichotkeys`, applied with `activateSettings
+-u` during activation, since macOS otherwise reads them at the next login.
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
+## Notes for later sessions
 
-## License
+- A fresh runner has one desktop.  Mission Control adds more: on macOS 26,
+  System Events clicks `button whose description is "add desktop"` of
+  `group 2 of group 1 of group 1` of process "Dock"; on macOS 27 the Dock
+  exposes no such button, and a click on the + at 27 by 101 points from the
+  top right adds one desktop, after which the bar collapses (`test.sh
+  desktops`).
+- The job's PATH lacks `/run/current-system/sw/bin` after a nix-darwin switch
+  with `programs.bash.enable = false` (run 47004088034).
+- `SLSGetActiveSpace` and `SLSCopyManagedDisplaySpaces`, loaded with `dlsym`
+  from SkyLight, read the active desktop without yabai.
+- Moving windows with `cmd + alt - N` (`yabai -m window --space N`) was not
+  measured: the `window` step recorded nothing.
 
-Licensed under `0BSD OR CC0-1.0`
+Earlier runs: 47004088034 (yabai not on PATH), 47007958866 (no desktops
+added), 47009944703 (one desktop added on macOS 27).
