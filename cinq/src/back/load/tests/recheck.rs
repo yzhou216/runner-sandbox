@@ -2,20 +2,13 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of looking again at the files that cues have read, which reads only
-//! those whose size or modification time has changed, or that have gone
-
 use std::fs;
 
 use tempfile::TempDir;
 
-use super::{findings, playing};
+use super::{findings, load_files, playing};
 use crate::back::{
-    CueId, Kind, Media, Workspace,
-    audio::tests::silence,
-    failure::unplayable,
-    load::{Load, load_files},
-    loaded,
+    CueId, Kind, Media, Workspace, audio::tests::silence, failure::unplayable, load::Load, loaded,
     workspace::tests::fresh,
 };
 
