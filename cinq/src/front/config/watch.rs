@@ -68,7 +68,7 @@ pub fn watch(file: PathBuf, rewriter: Rewriter, errors: Errors) -> impl Stream<I
     let warnings = warner(errors);
     stream::channel(1, async move |mut output| {
         if let Err(error) = follow(&file, &rewriter, &mut output).await
-            && let Some(config) = loaded(&file, None).await
+            && let Some(config) = loaded(&file).await
         {
             let problem = format!("is not watched, so changes apply after a restart: {error}");
             let problems = [config.problems, vec![Problem::new(problem)]].concat();
@@ -81,25 +81,36 @@ pub fn watch(file: PathBuf, rewriter: Rewriter, errors: Errors) -> impl Stream<I
     })
 }
 
-/// Reads the file on a thread of its own, after formatting it when it
-/// changed, which is when there is a `rewriter`
-async fn loaded(file: &Path, rewriter: Option<Rewriter>) -> Option<Config> {
+/// Runs `work` on a thread of its own, since each step asks the file system,
+/// which can wait on a mount that stalls.  Nothing comes back once the watch
+/// has gone.
+async fn off_executor<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'static) -> Option<T> {
     let (sender, receiver) = oneshot::channel();
-    let file = file.to_owned();
     thread::spawn(move || {
-        if let Some(rewriter) = rewriter {
-            format::reformat(&rewriter, &file);
-        }
         // Receiver has gone only when the watch has
-        let _ = sender.send(load(Some(&file)));
+        let _ = sender.send(work());
     });
     receiver.await.ok()
 }
 
-/// Puts the watch in place on a thread of its own, since each step asks the
-/// file system, which can wait on a mount that stalls, and hands the
-/// watcher back with the directories now watched and the names that changes
-/// to `file` come by.  Nothing comes back once the watch has gone.
+/// Reads the file as it is, which the start of the watch leaves alone
+async fn loaded(file: &Path) -> Option<Config> {
+    let file = file.to_owned();
+    off_executor(move || load(Some(&file))).await
+}
+
+/// Formats the file, as a change calls for, and reads it
+async fn reloaded(file: &Path, rewriter: &Rewriter) -> Option<Config> {
+    let (file, rewriter) = (file.to_owned(), rewriter.clone());
+    off_executor(move || {
+        format::reformat(&rewriter, &file);
+        load(Some(&file))
+    })
+    .await
+}
+
+/// Puts the watch in place off the executor and hands the watcher back with
+/// the directories now watched and the names that changes to `file` come by.
 async fn prepared(
     mut watcher: RecommendedWatcher,
     watched: Vec<PathBuf>,
@@ -108,16 +119,14 @@ async fn prepared(
     RecommendedWatcher,
     notify::Result<(Vec<PathBuf>, Vec<PathBuf>)>,
 )> {
-    let (sender, receiver) = oneshot::channel();
-    thread::spawn(move || {
+    off_executor(move || {
         let ready = rewatch(&mut watcher, &watched, &file).map(|watched| {
             let names = names(&file, &watched);
             (watched, names)
         });
-        // Receiver has gone only when the watch has
-        let _ = sender.send((watcher, ready));
-    });
-    receiver.await.ok()
+        (watcher, ready)
+    })
+    .await
 }
 
 async fn follow(
@@ -143,7 +152,12 @@ async fn follow(
         watcher = back;
         let names;
         (watched, names) = ready?;
-        if let Some(config) = loaded(file, changed.then(|| rewriter.clone())).await {
+        let reading = if changed {
+            reloaded(file, rewriter).await
+        } else {
+            loaded(file).await
+        };
+        if let Some(config) = reading {
             let _ = output.send(config).await;
         }
         let touched = (&mut events)
