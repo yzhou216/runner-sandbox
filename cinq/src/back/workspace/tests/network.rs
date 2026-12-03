@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of network cues, which send their message once each time that
-//! they start, and cannot play without a destination and a message
-
 use super::*;
 use crate::back::{Destination, Outgoing, osc_packet};
 
