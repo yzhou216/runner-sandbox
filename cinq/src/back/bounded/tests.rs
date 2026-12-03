@@ -29,3 +29,20 @@ fn ask_that_panicked_leaves_the_key_free_for_the_next() {
     });
     assert_eq!(later, "again");
 }
+
+#[test]
+fn key_whose_ask_is_still_going_is_not_asked_again_and_stays_claimed() {
+    static CLAIMS: Claims<u8> = Claims::new();
+    let (_held, blocked) = std::sync::mpsc::channel::<()>();
+    let first = CLAIMS.answered(1, Duration::from_millis(20), "ask", move || {
+        // Waits until the test ends, as a stat on a dead mount does
+        let _ = blocked.recv();
+    });
+    let again = CLAIMS.answered(1, WAIT, "ask", || ());
+    let once_more = CLAIMS.answered(1, WAIT, "ask", || ());
+    let other = CLAIMS.answered(2, WAIT, "ask", || ());
+    assert_eq!(
+        (first, again, once_more, other),
+        (None, None, None, Some(()))
+    );
+}

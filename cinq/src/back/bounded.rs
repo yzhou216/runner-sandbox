@@ -71,7 +71,7 @@ impl<K: Ord + Clone + 'static> Claim<K> {
     fn of(claims: &'static Claims<K>, key: K) -> Option<Self> {
         lock(&claims.0)
             .insert(key.clone())
-            .then_some(Self(claims, key))
+            .then(|| Self(claims, key))
     }
 }
 
