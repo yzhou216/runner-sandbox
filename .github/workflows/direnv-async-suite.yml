@@ -9,6 +9,8 @@
 # - every check of the flake with Nix on x86_64-linux and aarch64-darwin
 # - go vet and go build with CGO_ENABLED=0 for targets the flake leaves out
 # - go test -race with zsh and fish installed
+# - the bash, zsh, and fish suites with every export forced to --async and a
+#   long async_timeout, which must pass as they do without it
 #
 # To test a newer snapshot, replace direnv/ (suite/update-snapshot.sh) and
 # push.  The base job finds the upstream commit by comparing trees; set
@@ -155,3 +157,41 @@ jobs:
         with:
           name: race-${{ matrix.src }}
           path: race.tar
+
+  forced:
+    name: forced --async ${{ matrix.src }} ${{ matrix.os }}
+    needs: base
+    strategy:
+      fail-fast: false
+      matrix:
+        src: [snapshot, upstream]
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      SRC_DIR: ${{ matrix.src == 'snapshot' && 'direnv' || 'upstream' }}
+    steps:
+      - uses: actions/checkout@v7
+      - if: matrix.src == 'upstream'
+        uses: actions/checkout@v7
+        with:
+          repository: direnv/direnv
+          ref: ${{ needs.base.outputs.sha }}
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          cache-dependency-path: ${{ env.SRC_DIR }}/go.sum
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q zsh fish
+      - if: runner.os == 'macOS'
+        run: HOMEBREW_NO_AUTO_UPDATE=1 brew install fish
+      - run: suite/forced-async.sh "$SRC_DIR" out
+      - if: always()
+        run: tar -cf forced.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: forced-${{ matrix.src }}-${{ matrix.os }}
+          path: forced.tar
