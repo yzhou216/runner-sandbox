@@ -1,0 +1,130 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Tests two fixes for direnv, each one commit on top of master in the fork:
+# the bash hook that adds itself to an array PROMPT_COMMAND again on every
+# evaluation, and the process-fork test that fails on a busy machine.
+name: direnv hook and fork fixes
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  FORK: yzhou216/direnv
+  MASTER_SHA: 3d0b4ae1ed83064a10ada052949596e7463a8768
+  BASH_FIX_SHA: a1a8ea99247db831c9ba572cc9f004393581eecb
+  FORK_FIX_SHA: 1052aea81e128d901256e4d8e719db3c73ade247
+jobs:
+  bash-hook:
+    name: bash hook, ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: ubuntu bash 5, os: ubuntu-latest, bash: /usr/bin/bash}
+          - {name: macos bash 3.2, os: macos-latest, bash: /bin/bash}
+          - {name: macos brew bash 5, os: macos-latest, bash: brew}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.FORK }}
+          ref: ${{ env.BASH_FIX_SHA }}
+          path: src
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          cache-dependency-path: src/go.sum
+      - name: Pick the bash under test
+        env:
+          WANT: ${{ matrix.bash }}
+        run: |
+          if [ "$WANT" = brew ]; then
+            brew list bash > /dev/null 2>&1 || brew install bash
+            WANT=$(brew --prefix)/bin/bash
+          fi
+          echo "BASH_UNDER_TEST=$WANT" >> "$GITHUB_ENV"
+      - run: fixes/bash-hook.sh src "$BASH_UNDER_TEST" out
+      - if: always()
+        run: tar -cf out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bash-hook-${{ strategy.job-index }}
+          path: out.tar
+
+  fork-stress:
+    name: process-fork next to make dist, ${{ matrix.src }}
+    strategy:
+      fail-fast: false
+      matrix:
+        src: [master, fix]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.FORK }}
+          ref: ${{ matrix.src == 'fix' && env.FORK_FIX_SHA || env.MASTER_SHA }}
+          path: src
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          cache-dependency-path: src/go.sum
+      - run: sudo apt-get update -q && sudo apt-get install -y -q zsh
+      # Master is expected to fail now and then; its result is the baseline
+      - run: fixes/stress.sh src out 20
+        continue-on-error: ${{ matrix.src == 'master' }}
+      - if: always()
+        run: tar -cf out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: stress-${{ matrix.src }}
+          path: out.tar
+
+  fork-suites:
+    name: process-fork suites, ${{ matrix.os }} ${{ matrix.mode }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, mode: ''}
+          - {os: macos-latest, mode: ''}
+          - {os: ubuntu-latest, mode: mutant}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.FORK }}
+          ref: ${{ env.FORK_FIX_SHA }}
+          path: src
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          cache-dependency-path: src/go.sum
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q zsh
+      - run: fixes/fork-suites.sh src out ${{ matrix.mode }}
+      - if: always()
+        run: tar -cf out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: suites-${{ strategy.job-index }}
+          path: out.tar
