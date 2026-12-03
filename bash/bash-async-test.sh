@@ -491,6 +491,9 @@ EOF
   else
     log "note: [ps1] readline garbles the long line even without the prefix"
   fi
+  # Same with a line that is 18 characters longer, the width of the prefix
+  long_line control-wider '^[^ ]+@[^ ]+ ~ sub2 \$ echo ' "$XS$(printf 'y%.0s' $(seq 1 18))"
+  WIDER_OK=$LONG_OK
   step ps1-before 'printf "%s" "$PS1" > "$T_OUT/ps1-fancy.before"' "$P_FANCY"
   step ps1-cd 'cd ~/proj' '^\(direnv: loading\) [^ ]+@[^ ]+ ~/proj sub2 \$$'
   expect "ps1: prefix in front of the rendered prompt" eval '[[ $PROMPT =~ ^\(direnv:\ loading\)\ [^\ ]+@[^\ ]+\ ~/proj\ sub2\ \$$ ]]'
@@ -499,25 +502,29 @@ EOF
   for i in 1 2 3; do step "ps1-enter$i" '' "$P_FANCY"; done
   expect "ps1: one prefix after repeated prompts" eval '[ "$(printf "%s\n" "$PROMPT" | grep -o "(direnv: loading)" | wc -l | tr -d " ")" = 1 ]'
   long_line loading '^\(direnv: loading\) [^ ]+@[^ ]+ ~/proj sub2 \$ echo '
-  if [ "$CONTROL_OK" = 1 ]; then
-    expect "ps1: long line redraws in place with the prefix" [ "$LONG_OK" = 1 ]
-  else
-    log "note: [ps1] with the prefix, the long line redraws in place: $LONG_OK"
-  fi
+  LOADING_OK=$LONG_OK
   expect "ps1: worker finishes" wait_workers 15
   step ps1-apply '' '^[^( ]+@[^ ]+ ~/proj sub2 \$$'
   expect "ps1: export line" has '^direnv: export \+SLOW$'
   step ps1-after 'printf "%s" "$PS1" > "$T_OUT/ps1-fancy.after"' "$P_FANCY"
   expect "ps1: PS1 restored exactly" cmp -s "$OUT/ps1-fancy.before" "$OUT/ps1-fancy.after"
+  # Second control: the same PS1 with the same text in front, set by hand
+  # while nothing loads, which shows what readline makes of that prompt
+  step ps1-manual 'PS1="(direnv: loading) $PS1"' '^\(direnv: loading\) [^ ]+@[^ ]+ ~/proj sub2 \$$'
+  long_line manual '^\(direnv: loading\) [^ ]+@[^ ]+ ~/proj sub2 \$ echo '
+  MANUAL_OK=$LONG_OK
+  step ps1-unmanual 'PS1=${PS1#"(direnv: loading) "}' "$P_FANCY"
+  log "note: [ps1] long line redraws in place: without prefix $CONTROL_OK, without prefix but 18 more characters $WIDER_OK, loading $LOADING_OK, same PS1 by hand $MANUAL_OK"
+  expect "ps1: long line redraws as with the same PS1 set by hand" [ "$LOADING_OK" = "$MANUAL_OK" ]
   stop
 }
-# long_line NAME REGEX: types 150 characters, goes back with C-a, inserts
-# "echo ", and runs the line.  It sets LONG_OK to 1 if the line on screen
-# matches REGEX followed by the characters, and checks that the line runs.
+# long_line NAME REGEX [CHARS]: types CHARS (default XS), goes back with
+# C-a, inserts "echo ", and runs the line.  It sets LONG_OK to 1 if the line on
+# screen matches REGEX followed by CHARS, and checks that the line runs.
 long_line() {
-  local m typed
+  local m typed xs=${3:-$XS}
   m=$(abs)
-  "${TM[@]}" send-keys -t "$S" -l "$XS"
+  "${TM[@]}" send-keys -t "$S" -l "$xs"
   sleep 0.3
   "${TM[@]}" send-keys -t "$S" C-a
   sleep 0.3
@@ -525,10 +532,10 @@ long_line() {
   sleep 0.5
   save "long-$1-typed"
   typed=$(since_joined "$m" | head -n 1)
-  if [[ $typed =~ $2$XS$ ]]; then LONG_OK=1; else LONG_OK=0; fi
+  if [[ $typed =~ $2$xs$ ]]; then LONG_OK=1; else LONG_OK=0; fi
   step "long-$1" '' "$P_FANCY"
   OUTPUT=$(since_joined "$m")
-  expect "ps1: $1: long line runs whole" has "^$XS\$"
+  expect "ps1: $1: long line runs whole" has "^$xs\$"
 }
 
 # Prompt framework that rewrites PS1 after direnv's hook
