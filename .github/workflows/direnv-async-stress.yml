@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Whether direnv's process-fork test fails on a busy runner for the upstream
+# commit as well as for the snapshot, which tells a flaky test from a new
+# failure.  It runs only when its own files change.
+name: direnv async stress
+on:
+  push:
+    paths:
+      - suite/stress.sh
+      - .github/workflows/direnv-async-stress.yml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  stress:
+    name: stress ${{ matrix.src }}
+    strategy:
+      fail-fast: false
+      matrix:
+        src: [snapshot, upstream]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SRC_DIR: ${{ matrix.src == 'snapshot' && 'direnv' || 'upstream' }}
+      # The base that the main workflow found for this snapshot
+      UPSTREAM_SHA: 3d0b4ae1ed83064a10ada052949596e7463a8768
+    steps:
+      - uses: actions/checkout@v7
+      - if: matrix.src == 'upstream'
+        uses: actions/checkout@v7
+        with:
+          repository: direnv/direnv
+          ref: ${{ env.UPSTREAM_SHA }}
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          cache-dependency-path: ${{ env.SRC_DIR }}/go.sum
+      - run: sudo apt-get update -q && sudo apt-get install -y -q zsh
+      - run: suite/stress.sh "$SRC_DIR" out 10
+      - if: always()
+        run: tar -cf stress.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: stress-${{ matrix.src }}
+          path: stress.tar

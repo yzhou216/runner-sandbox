@@ -17,7 +17,12 @@
 # push.  The base job finds the upstream commit by comparing trees; set
 # UPSTREAM_SHA to pin one instead.
 name: direnv async suite
-on: push
+on:
+  push:
+    paths-ignore:
+      - README.md
+      - suite/stress.sh
+      - .github/workflows/direnv-async-stress.yml
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
