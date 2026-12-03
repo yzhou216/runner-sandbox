@@ -68,3 +68,22 @@ scripts/follow.sh
 `test/config/direnv/direnvrc`, which direnv's own `.gitignore` would leave
 out.  The base job finds the upstream commit again, also after a rebase;
 set `UPSTREAM_SHA` in the workflow to pin one.
+
+## Final snapshot
+
+The snapshot was then replaced by the final tree, which adds async tests to
+the bash, zsh and fish suites and makes the hooks pass the shell's PID
+(`--async=$$`, `--async=$fish_pid`), so that only the shell that started a
+load cancels or removes it.  The probes now pass owners the same way.
+
+- Run 47047676199 (commit `b5123e0`): every Nix check, `go test -race`, the
+  extra cross builds, and the probes (including both inherited-shell cases)
+  pass for the snapshot on ubuntu-latest and macos-latest.
+- The forced `--async` job now fails for the snapshot, as expected: the new
+  async test checks that an export without `--async` loads in the
+  foreground, which the harness turns into `--async`.  The failed bash run
+  then leaves `test/config/direnv/direnv.toml` with `async_timeout = "0s"`,
+  which the fish run on ubuntu picks up.  The suites test async natively now,
+  so this job has served its purpose.
+- Run 47046186553 (commit `0989cf5`): same, except that the probes still
+  called `--async` without an owner.
