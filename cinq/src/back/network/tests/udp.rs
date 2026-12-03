@@ -123,3 +123,38 @@ fn a_host_is_looked_up_again_for_the_first_message_after_a_quiet_spell() {
     worker.join().unwrap();
     assert_eq!(lookups.load(Ordering::Relaxed), 2);
 }
+
+#[test]
+fn quiet_spell_is_judged_by_the_time_of_the_message() {
+    let patience = Patience {
+        quiet: Duration::from_millis(50),
+        ..PATIENT
+    };
+    let used = Instant::now();
+    let handed = |millis| used + Duration::from_millis(millis);
+    assert!(!patience.outlasted(used, handed(50)));
+    assert!(patience.outlasted(used, handed(51)));
+    let earlier = used.checked_sub(Duration::from_secs(5)).unwrap();
+    assert!(
+        !patience.outlasted(used, earlier),
+        "a message handed over while the last one was delivered finds the link fresh"
+    );
+}
+
+#[test]
+fn quiet_spell_decision_repeated_on_a_loaded_machine() {
+    let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let busy: Vec<_> = (0..thread::available_parallelism().map_or(4, |n| 3 * n.get()))
+        .map(|_| {
+            let stop = std::sync::Arc::clone(&stop);
+            thread::spawn(move || {
+                while !stop.load(Ordering::Relaxed) {
+                    std::hint::spin_loop();
+                }
+            })
+        })
+        .collect();
+    (0..60).for_each(|_| a_host_is_looked_up_again_for_the_first_message_after_a_quiet_spell());
+    stop.store(true, Ordering::Relaxed);
+    busy.into_iter().for_each(|thread| thread.join().unwrap());
+}

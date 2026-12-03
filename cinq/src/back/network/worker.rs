@@ -31,8 +31,10 @@ pub(super) enum Link {
 /// Delivers the messages to `destination` in order until its queue ends,
 /// which closes the connection, with `resolve` finding the address of a UDP
 /// host.  A burst ends when no message comes for [`Patience::quiet`], and
-/// the link goes with it.  A message whose delivery panics fails like one
-/// that cannot be sent, and the worker goes on to the next.
+/// the link goes with it, or when a message was handed over after that
+/// long a quiet since the link was last used.  A message whose delivery
+/// panics fails like one that cannot be sent, and the worker goes on to the
+/// next.
 pub(super) fn work(
     destination: &str,
     messages: &mpsc::Receiver<(Instant, Outgoing)>,
@@ -46,17 +48,22 @@ pub(super) fn work(
             Err(RecvTimeoutError::Timeout) => Some(None),
             Err(RecvTimeoutError::Disconnected) => None,
         })
-        .fold(None, |link, message| {
+        .fold(None, |kept: Option<(Instant, Link)>, message| {
             // Nothing came within the quiet spell, which ends the burst
             let (handed, outgoing) = message?;
+            // A wait that ended late on a busy machine cannot hide a quiet spell,
+            // since the message is judged by its own time
+            let link = kept
+                .filter(|(used, _)| !patience.outlasted(*used, handed))
+                .map(|(_, link)| link);
             let delivered = survive::survived("network output", || {
                 deliver(link, outgoing, handed, patience, &resolve)
             })
             .unwrap_or_else(|reason| Err(io::Error::other(format!("internal error: {reason}"))));
-            let link = match delivered {
+            let kept = match delivered {
                 Ok(link) => {
                     drop(lock(&shared.problems).remove(destination));
-                    Some(link)
+                    Some((Instant::now(), link))
                 }
                 Err(error) => {
                     warn::once(&format!("network cue to {destination}: {error}"));
@@ -65,7 +72,7 @@ pub(super) fn work(
                 }
             };
             shared.pending.done(1);
-            link
+            kept
         });
 }
 
