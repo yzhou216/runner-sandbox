@@ -8,7 +8,7 @@
 use iced::Element;
 
 use crate::{
-    back::Device,
+    back::{Device, Fault},
     front::{
         App, Message,
         view::{
@@ -18,17 +18,17 @@ use crate::{
     },
 };
 
-/// Returns whether an output on the default device cannot play, while the
-/// list shows a device that it does not find
+/// Returns whether an output on the default device finds its device not there,
+/// as against there but refused, stopped, or too narrow
 pub(super) fn missing(app: &App) -> bool {
-    app.workspace
-        .outputs()
-        .iter()
-        .any(|output| output.device == Device::Default && faults::fault(app, output.id).is_some())
+    app.workspace.outputs().iter().any(|output| {
+        output.device == Device::Default
+            && matches!(faults::fault(app, output.id), Some(Fault::Missing(_)))
+    })
 }
 
 pub(super) fn view(app: &App) -> Element<'_, Message> {
-    let options = choices(&app.audio_devices, "System default");
+    let options = choices(app.devices.listed(), "System default");
     let chosen = app.config.sound.device.as_deref();
     let selected = options
         .iter()
@@ -51,7 +51,7 @@ pub(super) fn view(app: &App) -> Element<'_, Message> {
     // Outputs on the default device play on the device that this list
     // chooses, which the Device list of an output tells in blue while its
     // highlight rests on the default
-    .lit(app.keyboard.menu && app.keyboard.default_highlighted);
+    .lit(app.typing.keyboard().menu && app.typing.keyboard().default_highlighted);
     keep_keys(
         list.placeholder_color(lost.then_some(theme::PALETTE.warning)),
         keymap,
