@@ -10,6 +10,9 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
+- A video file whose edit list starts at the far end of time no longer ends
+  cinq in a debug build, or gives wrong times in a release build.  It now
+  plays or fails as any damaged file does.
 - cinq ends within a few seconds when a terminal paused with Control+s shows the
   problems of `config.toml`, on closing the window or on Control+c.  Before,
   it waited until the terminal was resumed.
