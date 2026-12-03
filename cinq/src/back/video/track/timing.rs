@@ -11,7 +11,9 @@
 //! it, and refer to the group before it, so that decoding them has to start
 //! at an earlier sync sample.
 
-use std::iter;
+use std::{collections::BTreeSet, iter, num::NonZeroU32};
+
+use crate::back::edit::{Cut, seconds};
 
 #[derive(Debug, PartialEq)]
 pub(in crate::back::video) struct Sample {
@@ -28,16 +30,48 @@ pub(in crate::back::video) struct Sample {
 /// decodes, which are none past the end of the offsets, in units of which
 /// `timescale` make a second.  Decoding can start at the samples whose
 /// numbers, counted from one, `syncs` lists, or at every sample without the
-/// list.
+/// list.  A `cut` of the track makes the picture start and end where it
+/// does, so that pictures that it cuts from the start show before zero.
 pub(super) fn timeline(
     deltas: impl Iterator<Item = u32>,
     offsets: impl Iterator<Item = i32>,
     syncs: Option<&[u32]>,
-    timescale: u32,
+    timescale: NonZeroU32,
+    cut: Option<Cut>,
 ) -> (Vec<Sample>, f64) {
-    // Time at which each sample shows and then stops showing, in units of
-    // the timescale
-    let shown: Vec<(i64, i64)> = deltas
+    let shown = shown_times(deltas, offsets);
+    let shown_first = shown.iter().map(|&(shows, _)| shows).min().unwrap_or(0);
+    let shown_end = shown.iter().map(|&(_, ends)| ends).max().unwrap_or(0);
+    let first = cut.map_or(shown_first, |cut| {
+        i64::try_from(cut.start).unwrap_or(i64::MAX)
+    });
+    let end = cut.map_or(shown_end, |cut| {
+        shown_end.min(first.saturating_add(i64::try_from(cut.length).unwrap_or(i64::MAX)))
+    });
+    let at = |time: i64| seconds(time.saturating_sub(first), timescale);
+    // A crafted file can list the sync samples out of order, which a binary
+    // search would lose
+    let syncs: Option<BTreeSet<u32>> = syncs.map(|syncs| syncs.iter().copied().collect());
+    let sync = |number: u32| syncs.as_ref().is_none_or(|syncs| syncs.contains(&number));
+    let samples = shown
+        .iter()
+        .zip(1..)
+        .map(|(&(shows, _), number)| Sample {
+            shows: at(shows),
+            sync: sync(number),
+        })
+        .collect();
+    (samples, at(end))
+}
+
+/// Returns the time at which each sample shows and then stops showing, in
+/// units of the timescale, where each sample takes the time of its delta to
+/// decode and shows its offset after it decodes
+fn shown_times(
+    deltas: impl Iterator<Item = u32>,
+    offsets: impl Iterator<Item = i32>,
+) -> Vec<(i64, i64)> {
+    deltas
         .scan(0_i64, |decoded, delta| {
             let at = *decoded;
             *decoded += i64::from(delta);
@@ -48,29 +82,27 @@ pub(super) fn timeline(
             let shows = decoded + i64::from(offset);
             (shows, shows + delta)
         })
-        .collect();
-    let first = shown.iter().map(|&(shows, _)| shows).min().unwrap_or(0);
-    let end = shown.iter().map(|&(_, ends)| ends).max().unwrap_or(0);
-    let seconds = |time: i64| (time - first) as f64 / f64::from(timescale.max(1));
-    let sync = |number: u32| syncs.is_none_or(|syncs| syncs.binary_search(&number).is_ok());
-    let samples = shown
-        .iter()
-        .zip(1..)
-        .map(|(&(shows, _), number)| Sample {
-            shows: seconds(shows),
-            sync: sync(number),
-        })
-        .collect();
-    (samples, seconds(end))
+        .collect()
+}
+
+/// Samples that decoding a part of the picture reads
+#[derive(Debug, PartialEq)]
+pub(in crate::back::video) struct Span {
+    /// Index in the order of decoding of the sample at which decoding starts
+    pub(in crate::back::video) from: usize,
+    /// Index of the last sample that shows within the part
+    pub(in crate::back::video) to: usize,
+    /// Seconds at which the first picture of the part shows
+    pub(in crate::back::video) shows: f64,
 }
 
 /// Returns the samples that decoding the picture from `start` to `end`
 /// seconds reads, by their indices in the order of decoding: from the last
 /// sync sample before the picture that shows at `start` that shows no later
 /// than that picture, which decoding has to start at, to the last sample
-/// that shows before `end`.  Along with them comes the time at which the
-/// picture that shows at `start` shows, which is the first of the part.
-pub(super) fn span(samples: &[Sample], start: f64, end: f64) -> Option<(usize, usize, f64)> {
+/// that shows before `end`.  The span holds the time at which the
+/// picture that shows at `start` shows, which is the first of the part, as well.
+pub(super) fn span(samples: &[Sample], start: f64, end: f64) -> Option<Span> {
     let by_time = |a: &(usize, &Sample), b: &(usize, &Sample)| a.1.shows.total_cmp(&b.1.shows);
     let indexed = || samples.iter().enumerate();
     let (first, shown) = indexed()
@@ -85,5 +117,9 @@ pub(super) fn span(samples: &[Sample], start: f64, end: f64) -> Option<(usize, u
         .iter()
         .rposition(|sample| sample.shows < end)
         .unwrap_or(first);
-    Some((from, to.max(first), shown.shows))
+    Some(Span {
+        from,
+        to: to.max(first),
+        shows: shown.shows,
+    })
 }
