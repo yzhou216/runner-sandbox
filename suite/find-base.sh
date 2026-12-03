@@ -9,9 +9,10 @@
 #
 # SNAPSHOT_DIR is a directory committed in this repository.  Its tree is
 # compared, file by file, with each of the last 300 commits of
-# direnv/direnv, and the commit with the fewest differing files wins (the
-# newest one on a tie).  A non-empty PINNED_SHA skips the search.  The result
-# goes to OUT_DIR/base.txt, and to GITHUB_OUTPUT as sha=<full sha>.
+# direnv/direnv, and the commit with the fewest differing files wins.  Among
+# commits that tie, the one with the fewest differing lines in those files
+# wins, and then the newest.  A non-empty PINNED_SHA skips the search.  The
+# result goes to OUT_DIR/base.txt, and to GITHUB_OUTPUT as sha=<full sha>.
 set -euo pipefail
 src=$1 out=$2 pin=${3:-}
 upstream=${UPSTREAM_URL:-https://github.com/direnv/direnv}
@@ -31,7 +32,7 @@ if [ -n "$pin" ]; then
   how="pinned"
 else
   how="closest of the last 300 commits"
-  best= least=
+  best='' least=''
   while read -r commit; do
     n=$(differing "$commit" | wc -l)
     printf '%s %s\n' "$n" "$commit" >> "$work/scores"
@@ -39,6 +40,27 @@ else
       best=$commit least=$n
     fi
   done < <(git -C "$work/up.git" rev-list -n 300 HEAD)
+
+  # Break a tie by the lines that differ, newest first
+  ties=$(awk -v n="$least" '$1 == n {print $2}' "$work/scores")
+  if [ "$(wc -l <<< "$ties")" -gt 1 ]; then
+    how+=", tie broken by differing lines"
+    fewest=''
+    while read -r commit; do
+      lines=0
+      while read -r path; do
+        old=$(git -C "$work/up.git" show "$commit:$path" 2> /dev/null || true)
+        new=$(cat "$src/$path" 2> /dev/null || true)
+        # diff exits 1 on a difference, and grep -c on no match
+        n=$({ diff <(printf '%s\n' "$old") <(printf '%s\n' "$new") || true; } | grep -c '^[<>]' || true)
+        lines=$((lines + n))
+      done < <(differing "$commit")
+      printf '%s %s %s lines\n' "$least" "$commit" "$lines" >> "$work/ties"
+      if [ -z "$fewest" ] || [ "$lines" -lt "$fewest" ]; then
+        best=$commit fewest=$lines
+      fi
+    done <<< "$ties"
+  fi
 fi
 
 {
@@ -60,6 +82,11 @@ fi
     echo
     echo "closest candidates (differing files, commit):"
     sort -n -k1,1 -s "$work/scores" | head -n 5 | sed 's/^/  /'
+  fi
+  if [ -s "$work/ties" ]; then
+    echo
+    echo "tied candidates (differing files, commit, differing lines):"
+    sed 's/^/  /' "$work/ties"
   fi
 } | tee "$out/base.txt"
 
