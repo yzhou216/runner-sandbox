@@ -2,12 +2,8 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of collapsed groups, which hide the cues that they hold in the cue
-//! list
-
 use super::*;
 
-/// Returns a group, two levels of cues in it, and a cue below it
 fn nested() -> Workspace {
     workspace(vec![
         group(1),
