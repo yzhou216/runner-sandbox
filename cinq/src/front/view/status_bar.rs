@@ -20,6 +20,7 @@
 mod fit;
 mod hints;
 mod name;
+mod notice;
 mod order;
 #[cfg(test)]
 mod tests;

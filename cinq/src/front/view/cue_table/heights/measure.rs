@@ -45,13 +45,14 @@ static MARK: LazyLock<f32> =
 
 /// Returns the lines that `text` takes in `width` pixels, where each line
 /// that the text breaks at begins another
-pub(super) fn lines(text: &str, width: f32, bold: bool, wrapping: Wrapping) -> usize {
-    let weight = if bold { Weight::Bold } else { Weight::Normal };
+pub(super) fn lines(text: &str, width: f32, weight: Weight, wrapping: Wrapping) -> usize {
     text.split('\n')
         .map(|part| {
             // A fit of a pixel to spare needs no engine, whatever its rounding.  The
             // columns of a text that is not ASCII, or is bold, are not those of the font
-            let fits = !bold && part.is_ascii() && columns_width(part.width()) <= width - 1.0;
+            let fits = weight == Weight::Normal
+                && part.is_ascii()
+                && columns_width(part.width()) <= width - 1.0;
             if fits {
                 1
             } else {

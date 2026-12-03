@@ -35,7 +35,7 @@ use crate::{
 };
 use fixtures::{
     GO, add, added, before, clipping, covered, deleted, has_hint, held, hints, hints_fitted,
-    holding, keyed, opened, opened_with, owned, taken, texts,
+    holding, keyed, notice, opened, opened_with, owned, taken, texts,
 };
 
 #[test]
