@@ -280,7 +280,7 @@ direnv: export +SLOW
   expect "10: fish_mode_prompt restored" same_function fmp-before.txt fmp-after.txt
   expect "job control mode restored" has_output "$c" '^JC=interactive$'
   expect "jobs lists the user's sleep 100 and nothing else" \
-    test "$(tail_after "$c" | sed '$d' | grep -v '^JC=' | grep -v '^Job' | awk -F '\t' '{ print $NF }')" = 'sleep 100 &'
+    eval 'tail_after "$c" | sed "\$d" | grep -v "^JC=" | grep -v "^Job" | awk "END { exit !(NR == 1 && /sleep 100 &\$/) }"'
   expect "no waiter or worker left" eval 'no_proc wait && no_proc load'
   expect "no job directory left" async_dir_empty
 }
