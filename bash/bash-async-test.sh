@@ -480,7 +480,17 @@ PS1='\[\e[1;32m\]\u@\h\[\e[0m\] \w $(echo "sub$((1 + 1))") \[\e[33m\]\$\[\e[0m\]
 eval "$(direnv hook bash)"
 EOF
   P_FANCY='^(\(direnv: loading\) )?[^ ]+@[^ ]+ [^ ]+ sub2 \$( .*)?$'
+  XS=$(printf 'x%.0s' $(seq 1 150))
   start ps1 "$T/rc-ps1" "$P_FANCY"
+  # Control without the prefix: a long line that readline redraws across the
+  # wrap after C-a shows whether readline knows the width of the prompt
+  long_line control '^[^ ]+@[^ ]+ ~ sub2 \$ echo '
+  CONTROL_OK=$LONG_OK
+  if [ "$CONTROL_OK" = 1 ]; then
+    pass "ps1: control: long line redraws in place without the prefix"
+  else
+    log "note: [ps1] readline garbles the long line even without the prefix"
+  fi
   step ps1-before 'printf "%s" "$PS1" > "$T_OUT/ps1-fancy.before"' "$P_FANCY"
   step ps1-cd 'cd ~/proj' '^\(direnv: loading\) [^ ]+@[^ ]+ ~/proj sub2 \$$'
   expect "ps1: prefix in front of the rendered prompt" eval '[[ $PROMPT =~ ^\(direnv:\ loading\)\ [^\ ]+@[^\ ]+\ ~/proj\ sub2\ \$$ ]]'
@@ -488,26 +498,37 @@ EOF
   expect "ps1: PS1 is prefix plus original" file_is "$OUT/ps1-fancy.during" "(direnv: loading) $(cat "$OUT/ps1-fancy.before")"
   for i in 1 2 3; do step "ps1-enter$i" '' "$P_FANCY"; done
   expect "ps1: one prefix after repeated prompts" eval '[ "$(printf "%s\n" "$PROMPT" | grep -o "(direnv: loading)" | wc -l | tr -d " ")" = 1 ]'
-  # A long line that readline redraws across the wrap after C-a shows
-  # whether readline knows the width of the prompt
-  XS=$(printf 'x%.0s' $(seq 1 150))
-  m=$(abs)
-  "${TM[@]}" send-keys -t "$S" -l "$XS"
-  "${TM[@]}" send-keys -t "$S" C-a
-  "${TM[@]}" send-keys -t "$S" -l 'echo '
-  sleep 0.5
-  save ps1-long-typed
-  TYPED=$(since_joined "$m" | head -n 1)
-  expect "ps1: long line redraws in place" eval '[[ $TYPED =~ ^\(direnv:\ loading\)\ [^\ ]+@[^\ ]+\ ~/proj\ sub2\ \$\ echo\ $XS$ ]]'
-  step ps1-long '' "$P_FANCY"
-  OUTPUT=$(since_joined "$m")
-  expect "ps1: long line runs whole" has "^$XS\$"
+  long_line loading '^\(direnv: loading\) [^ ]+@[^ ]+ ~/proj sub2 \$ echo '
+  if [ "$CONTROL_OK" = 1 ]; then
+    expect "ps1: long line redraws in place with the prefix" [ "$LONG_OK" = 1 ]
+  else
+    log "note: [ps1] with the prefix, the long line redraws in place: $LONG_OK"
+  fi
   expect "ps1: worker finishes" wait_workers 15
   step ps1-apply '' '^[^( ]+@[^ ]+ ~/proj sub2 \$$'
   expect "ps1: export line" has '^direnv: export \+SLOW$'
   step ps1-after 'printf "%s" "$PS1" > "$T_OUT/ps1-fancy.after"' "$P_FANCY"
   expect "ps1: PS1 restored exactly" cmp -s "$OUT/ps1-fancy.before" "$OUT/ps1-fancy.after"
   stop
+}
+# long_line NAME REGEX: types 150 characters, goes back with C-a, inserts
+# "echo ", and runs the line.  It sets LONG_OK to 1 if the line on screen
+# matches REGEX followed by the characters, and checks that the line runs.
+long_line() {
+  local m typed
+  m=$(abs)
+  "${TM[@]}" send-keys -t "$S" -l "$XS"
+  sleep 0.3
+  "${TM[@]}" send-keys -t "$S" C-a
+  sleep 0.3
+  "${TM[@]}" send-keys -t "$S" -l 'echo '
+  sleep 0.5
+  save "long-$1-typed"
+  typed=$(since_joined "$m" | head -n 1)
+  if [[ $typed =~ $2$XS$ ]]; then LONG_OK=1; else LONG_OK=0; fi
+  step "long-$1" '' "$P_FANCY"
+  OUTPUT=$(since_joined "$m")
+  expect "ps1: $1: long line runs whole" has "^$XS\$"
 }
 
 # Prompt framework that rewrites PS1 after direnv's hook
@@ -622,38 +643,46 @@ EOF
 # A SIGINT trap of the user's own, and Ctrl-C in the wait window
 #
 s_trap() {
+  ctrl_c_case trap "trap 'echo USERTRAP' INT"
+}
+s_trapign() {
+  ctrl_c_case trapign "trap '' INT"
+}
+# ctrl_c_case SESSION TRAP: presses Ctrl-C in the wait window of a shell
+# whose rc file sets TRAP for SIGINT
+ctrl_c_case() {
   config 300ms
-  cat > "$T/rc-trap" << 'EOF'
-PS1='[$?] \w \$ '
-trap 'echo USERTRAP' INT
-eval "$(direnv hook bash)"
-EOF
+  {
+    echo "PS1='[\$?] \\w \\\$ '"
+    echo "$2"
+    echo 'eval "$(direnv hook bash)"'
+  } > "$T/rc-$1"
   config 5s
-  start trap "$T/rc-trap"
-  step trap-before 'trap -p INT > "$T_OUT/trap.before"' "$P_PLAIN"
+  start "$1" "$T/rc-$1"
+  step trap-before 'trap -p INT > "$T_OUT/'"$1"'.before"' "$P_PLAIN"
   m=$(abs)
   "${TM[@]}" send-keys -t "$S" -l 'cd ~/proj'
   "${TM[@]}" send-keys -t "$S" Enter
   sleep 1
   t0=$(now)
   "${TM[@]}" send-keys -t "$S" C-c
-  if wait_prompt "$m" "$P_ANY" 15; then :; else fail "trap: no prompt after C-c"; fi
+  if wait_prompt "$m" "$P_ANY" 15; then :; else fail "$1: no prompt after C-c"; fi
   ELAPSED=$(($(now) - t0))
   sleep 0.5
   OUTPUT=$(since "$m")
   PROMPT=$(curline)
-  echo "[$S] trap-ctrl-c: ${ELAPSED}ms" >> "$OUT/timings.txt"
-  save trap-ctrl-c
-  expect "trap: prompt back at once after C-c (${ELAPSED}ms)" faster 1500
-  expect "trap: prefix after C-c" prompt_is '(direnv: loading) [0] ~/proj $'
-  expect "trap: one job" eval '[ "$(jobs_left)" = 1 ]'
-  expect "trap: no bash warning" hasnt 'warning|bad value|bash: '
-  if has '^USERTRAP$'; then log "note: [trap] user's INT trap ran during the wait"; else log "note: [trap] user's INT trap did not run during the wait"; fi
-  step trap-after 'trap -p INT > "$T_OUT/trap.after"' "$P_ANY"
-  expect "trap: user's trap restored" cmp -s "$OUT/trap.before" "$OUT/trap.after"
-  expect "trap: worker finishes" wait_workers 15
+  echo "[$S] $1-ctrl-c: ${ELAPSED}ms" >> "$OUT/timings.txt"
+  save ctrl-c
+  expect "$1: prompt back at once after C-c (${ELAPSED}ms)" faster 1500
+  expect "$1: prefix after C-c" prompt_is '(direnv: loading) [0] ~/proj $'
+  expect "$1: one job" eval '[ "$(jobs_left)" = 1 ]'
+  expect "$1: no bash warning" hasnt 'warning|bad value|bash: '
+  if has '^USERTRAP$'; then log "note: [$1] user's INT trap ran during the wait"; else log "note: [$1] no user INT trap ran during the wait"; fi
+  step trap-after 'trap -p INT > "$T_OUT/'"$1"'.after"' "$P_ANY"
+  expect "$1: SIGINT trap restored" cmp -s "$OUT/$1.before" "$OUT/$1.after"
+  expect "$1: worker finishes" wait_workers 15
   step trap-apply '' "$P_PLAIN"
-  expect "trap: load completes" has '^direnv: export \+SLOW$'
+  expect "$1: load completes" has '^direnv: export \+SLOW$'
   stop
 }
 
@@ -706,7 +735,7 @@ s_nested() {
   stop
 }
 
-SECTIONS=${SECTIONS:-main pcstr pcarr ps1 fwafter fwbefore venv nounset trap sync nested}
+SECTIONS=${SECTIONS:-main pcstr pcarr ps1 fwafter fwbefore venv nounset trap trapign sync nested}
 for section in $SECTIONS; do
   "s_$section"
 done

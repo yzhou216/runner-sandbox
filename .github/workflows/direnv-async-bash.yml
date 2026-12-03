@@ -91,7 +91,7 @@ jobs:
         if: success() || failure()
         continue-on-error: true
         run: |
-          TMPDIR=$RUNNER_TEMP SECTIONS="main pcarr venv sync" \
+          TMPDIR=$RUNNER_TEMP SECTIONS="main pcarr venv sync trap trapign" \
             "$DRIVER_BASH" bash/bash-async-test.sh "$BASH_UT" base-src/direnv out/base 2>&1 \
             | tee out/base.log
       - name: Upstream bash test
@@ -109,6 +109,8 @@ jobs:
         run: |
           cd direnv
           PATH=$BASHBIN:$PATH go test ./... 2>&1 | tee ../out/go-test.log
+          PATH=$BASHBIN:$PATH go test -count=1 -v -run "TestHookPreservesSIGINT|TestBashHook" ./internal/cmd/ 2>&1 \
+            | tee ../out/go-test-hook.log
       - name: Archive
         if: always()
         run: tar -czf out.tgz out
