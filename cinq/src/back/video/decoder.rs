@@ -42,8 +42,8 @@ use rust_h264::{
     nal::NalUnit,
 };
 
-use super::track::{TOO_LARGE, Track, oversized};
-use crate::back::Pass;
+use super::track::{Span, Track, within_levels};
+use crate::{back::Pass, survive};
 pub(super) use color::Declared;
 pub use color::Picture;
 use color::rgba;
@@ -80,7 +80,7 @@ pub(super) enum Sent {
 }
 
 /// Why decoding stops before the end of the pass
-enum Stop {
+pub(super) enum Stop {
     /// Player of the run has gone, along with the way to it
     Gone,
     Failed(String),
@@ -93,16 +93,24 @@ enum Stop {
 pub(super) fn start(path: PathBuf, pass: Pass, player: Weak<()>) -> Receiver<Sent> {
     let (sender, pictures) = mpsc::sync_channel(AHEAD);
     thread::spawn(move || {
-        let end = match decoded(&path, pass, &sender, &player) {
-            Ok(0) => Sent::Failed(UNDECODABLE.to_owned()),
-            Ok(_) => Sent::Ended,
-            Err(Stop::Failed(reason)) => Sent::Failed(reason),
-            Err(Stop::Gone) => return,
-        };
-        // Player that would hear of it may have gone since
-        let _ = sender.send(end);
+        if let Some(end) = concluded(|| decoded(&path, pass, &sender, &player)) {
+            // Player that would hear of it may have gone since
+            let _ = sender.send(end);
+        }
     });
     pictures
+}
+
+/// Returns how a pass ends that `work` decodes, or nothing when the player
+/// has gone.  A panic in the decoder fails the pass like a damaged file
+/// rather than leaving the player to wait for pictures that never come.
+pub(super) fn concluded(work: impl FnOnce() -> Result<usize, Stop>) -> Option<Sent> {
+    match survive::survived("video decoder", work) {
+        Ok(Ok(0)) | Err(_) => Some(Sent::Failed(UNDECODABLE.to_owned())),
+        Ok(Ok(_)) => Some(Sent::Ended),
+        Ok(Err(Stop::Failed(reason))) => Some(Sent::Failed(reason)),
+        Ok(Err(Stop::Gone)) => None,
+    }
 }
 
 /// Returns how many pictures of the pass went to `sender`
@@ -113,7 +121,12 @@ fn decoded(
     player: &Weak<()>,
 ) -> Result<usize, Stop> {
     let mut track = Track::open(path).map_err(Stop::Failed)?;
-    let Some((from, to, first)) = track.span(pass.from, pass.to) else {
+    let Some(Span {
+        from,
+        to,
+        shows: first,
+    }) = track.span(pass.from, pass.to)
+    else {
         return Ok(0);
     };
     let (turn, colors) = (track.turn, track.colors);
@@ -147,9 +160,7 @@ fn decoded(
             let units = track.units(&sample);
             // Parameter set in a sample, as avc3 allows, which the check of the
             // description at load cannot see
-            if oversized(&units) {
-                return Err(Stop::Failed(TOO_LARGE.to_owned()));
-            }
+            within_levels(&units).map_err(Stop::Failed)?;
             let picture = picture(&mut decoder, &units);
             let (due, order) = order.decoded(index - from, picture);
             if order.waiting() > REORDER {

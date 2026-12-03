@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how a rebinding changes the operators and their motions
-
 use super::*;
 
 #[test]
@@ -13,7 +11,6 @@ fn operator_key_follows_a_rebinding_that_doubles_a_key() {
     assert_eq!(across("D j"), Some((Action::Cut, Action::Next, None)));
     assert_eq!(across("2 D G"), Some((Action::Cut, Action::Last, Some(2))));
     assert_eq!(across("d j"), None);
-    // Key of Copy stays an operator
     assert_eq!(across("y k"), Some((Action::Copy, Action::Previous, None)));
 }
 
@@ -60,7 +57,6 @@ fn box_leaves_out_a_motion_that_an_own_binding_takes() {
     let next = following(&keymap, "d");
     assert!(next.contains(&("j".to_owned(), Action::Standby, None)));
     assert!(!next.contains(&("j".to_owned(), Action::Next, Some(Action::Cut))));
-    // Another key of the motion, and the same key after a count, still reach it
     assert!(next.contains(&("ArrowDown".to_owned(), Action::Next, Some(Action::Cut))));
     let counted = following(&keymap, "d 3");
     assert!(counted.contains(&("j".to_owned(), Action::Next, Some(Action::Cut))));
