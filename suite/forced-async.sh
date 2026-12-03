@@ -41,8 +41,13 @@ if [ "${1:-}" = export ]; then
   if [ ! -f "$toml" ] && [ -f "$conf/config.toml" ]; then
     toml=$conf/config.toml
   fi
-  # A config directory that does not exist, as in the special-vars test,
-  # stays that way
+  # A DIRENV_CONFIG that does not exist, as in the special-vars test, stays
+  # that way.  The default directory is made: direnv-test.fish sets
+  # XDG_CONFIG_HOME without exporting it, so where the runner does not export
+  # it (Darwin), direnv uses ~/.config/direnv once DIRENV_CONFIG is unset.
+  if [ -z "${DIRENV_CONFIG:-}" ]; then
+    mkdir -p "$conf"
+  fi
   if [ -d "$conf" ] && ! grep -qs '^async' "$toml"; then
     {
       printf 'async = true\nasync_timeout = "%s"\n' "$DIRENV_SUITE_TIMEOUT"
@@ -73,7 +78,7 @@ for shell in bash zsh fish; do
   seconds=$(($(date +%s) - start))
   exports=$(grep -c '^export' "$DIRENV_SUITE_TRACE")
   workers=$(grep -c '^async-load' "$DIRENV_SUITE_TRACE")
-  jobs=$(find "$cache/direnv/async" -mindepth 1 -maxdepth 1 2> /dev/null | wc -l)
+  jobs=$(find "$cache/direnv/async" -mindepth 1 -maxdepth 1 2> /dev/null | wc -l | tr -d ' ')
   if $expect_async && [ "$workers" -eq 0 ]; then
     result+=",no-workers" status=1
   fi
