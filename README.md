@@ -34,6 +34,8 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 47005984057 | b6b29a6 | Separate compilation of native code | cancelled while queued, superseded |
 | 47007529651 | a018d63 | Type safety for polymorphic programs in the model | all four succeeded |
 | 47010131430 | 16052e8 | Certificate checking with `mlisp expand --typed` | all four succeeded |
+| 47045227841 | 6ea9e2c | Interface cache, equality types in the model, generated programs | Windows failed: cache tests compared paths with `/` |
+| 47047138764 | 1233c62 | Cache tests compare paths by components | all four succeeded |
 
 ## Notes
 
@@ -41,3 +43,5 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 - The Lean toolchain comes from Nixpkgs (`lean4`), so Lake builds the model offline in the
   sandbox; the model and its proofs build on all three Nix platforms.
 - The Windows job runs the interpreter half of the test programs; native code is Unix only.
+- `cargo test` on Windows stops at the first failing test binary, so a failure there can hide
+  failures in later crates; rerun after each fix.
