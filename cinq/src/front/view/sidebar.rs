@@ -12,6 +12,8 @@ mod running;
 #[cfg(test)]
 mod tests;
 
+use std::ops::Range;
+
 use iced::{
     Element, Fill,
     widget::{column, container, rule, scrollable, text},
@@ -22,10 +24,10 @@ use super::{
     CURRENT_LIST, SIDEBAR, SIDEBAR_SCROLL, SPACING, char_width,
     cue_table::{RADIO, SCROLL_BAR},
     faults, radio,
-    widget::shortened,
+    widget::{entries, shortened},
 };
 use crate::{
-    back::one_line,
+    back::{Active, Cue, IdMap, Workspace, one_line},
     front::{App, Message},
 };
 
@@ -33,6 +35,10 @@ use crate::{
 /// as `Act 1`, with its count beside the radio button, so that a narrow
 /// window does not cut the names of the lists to the same two letters
 const LEAST: f32 = 160.0;
+
+/// Running cues that the sidebar builds whole, as one column of them, where
+/// more build only those near the window
+const WHOLE: usize = 64;
 
 /// Returns the width of the sidebar in a window `window` wide, which is a
 /// quarter of it, so that a narrow window, such as one tiled beside another,
@@ -84,10 +90,13 @@ fn lists(app: &App, columns: f32) -> Element<'_, Message> {
             let entry = radio(
                 label(&one_line(&list.name), list.cues.len(), room as usize),
                 index,
-                (!app.outputs_shown).then_some(app.list),
+                (!app.navigation.outputs_shown()).then_some(app.navigation.list()),
                 Message::SwitchList,
             );
-            current(entry, !app.outputs_shown && index == app.list)
+            current(
+                entry,
+                !app.navigation.outputs_shown() && index == app.navigation.list(),
+            )
         });
     column(entries).spacing(SPACING).into()
 }
@@ -97,34 +106,70 @@ fn outputs(app: &App) -> Element<'_, Message> {
         radio(
             format!("Outputs ({})", app.workspace.outputs().len()),
             (),
-            app.outputs_shown.then_some(()),
+            app.navigation.outputs_shown().then_some(()),
             |()| Message::ShowOutputs,
         ),
-        app.outputs_shown,
+        app.navigation.outputs_shown(),
     )
 }
 
-fn active(app: &App, columns: f32) -> Option<Element<'_, Message>> {
-    let workspace = &app.workspace;
-    let failing = faults::failing(app);
-    let entries = workspace
+fn active<'a>(app: &'a App, columns: f32) -> Option<Element<'a, Message>> {
+    let running = running_cues(&app.workspace);
+    let count = running.len();
+    let build = rows(app, columns, running);
+    (count > 0).then(|| {
+        if count <= WHOLE {
+            column(build(0..count)).spacing(SPACING).into()
+        } else {
+            entries(count, SPACING, build)
+        }
+    })
+}
+
+/// Returns each running cue with its entry, the cues found in one pass, as a
+/// scan for every entry would make a long list of running cues take as many
+/// passes as it has entries
+fn running_cues(workspace: &Workspace) -> Vec<(&Active, &Cue)> {
+    let cues = workspace.cues_of(workspace.active().iter().map(|active| active.id));
+    workspace
         .active()
         .iter()
-        .filter_map(|active| {
-            workspace.cue(active.id).map(|cue| {
+        .filter_map(|active| cues.get(&active.id).map(|&cue| (active, cue)))
+        .collect()
+}
+
+/// Returns the builder of the entries of a range of `running`, which shows
+/// each with the cue it targets, found in one pass as well
+fn rows<'a>(
+    app: &'a App,
+    columns: f32,
+    running: Vec<(&'a Active, &'a Cue)>,
+) -> impl Fn(Range<usize>) -> Vec<Element<'a, Message>> {
+    let workspace = &app.workspace;
+    let failing = faults::failing(app);
+    let targets = workspace.cues_of(running.iter().filter_map(|(_, cue)| cue.target));
+    let playing: IdMap<()> = workspace
+        .active()
+        .iter()
+        .map(|active| (active.id, ()))
+        .collect();
+    move |range| {
+        running[range]
+            .iter()
+            .map(|&(active, cue)| {
+                let target = cue.target.and_then(|id| targets.get(&id).copied());
                 let silent = workspace.sends_to_failing(cue, &failing);
                 running::active_cue(
                     active,
                     cue,
-                    workspace.target(cue),
+                    target,
                     columns as usize,
                     silent,
-                    running::idle(workspace, active, cue),
+                    running::idle(active, cue, target, &playing),
                 )
             })
-        })
-        .collect::<Vec<_>>();
-    (!entries.is_empty()).then(|| column(entries).spacing(SPACING).into())
+            .collect()
+    }
 }
 
 /// Returns `entry`, marked for the sidebar to scroll to when it `shows`
