@@ -5,19 +5,23 @@
 //! The Lisp surface printer.  Kernel terms become s-expressions in the forms of
 //! `library/lisp/notation.mlisp`, laid out on one line when they fit.
 
+use std::{collections::HashMap, sync::Arc};
+
 use meta_lisp_diagnostics::{Outcome, SourceFile, Span};
 use meta_lisp_expander::ExpandedModule;
 use meta_lisp_kernel::{
-    BindingTable, Clause, ConstructorId, DataDeclaration, Expression, Fragment, Identifier,
+    BindingTable, Clause, ConstructorId, DataDeclaration, Expression, Fragment, Guard, Identifier,
     KernelConstructor, Literal, ModuleId, Pattern, Resolution, Target, TypeSyntax,
 };
 use meta_lisp_tree::{MixfixElement, Symbol, Syntax, SyntaxKind, text_literal};
 
 use crate::{
-    Mode, Surface, Unit, WIDTH, canonical,
+    MacroParameter, Mode, Surface, Unit, WIDTH, binds_own_boolean, canonical,
     comments::{Comment, rendered, start_in, with_unplaced},
-    cond, grouped, is_arrow, is_cond_fallthrough, local_open, operator, print_module, surface_step,
-    target, unconvertible, without_empty_blocks, written_as_value,
+    cond, grouped, guard_condition, is_arrow, is_comment_rule, is_cond_fallthrough, local_open,
+    macro_clause, macro_functions, macro_parameter, operator, print_module, splice_index,
+    surface_step, target, unconvertible, unquoted, with_children, without_empty_blocks,
+    written_as_value,
 };
 
 /// S-expression to lay out
@@ -194,6 +198,139 @@ fn with_comments(sexp: Sexp, comments: &[Comment]) -> (Sexp, Vec<Comment>) {
         })
 }
 
+/// Spellings that the Lisp layer gives constructors with aliases, so that a pattern variable
+/// spelled so would read as the constructor
+const CONSTRUCTOR_ALIASES: &[&str] = &["otherwise", "pair", "Cons"];
+
+/// The variables that a pattern binds: each name in it that is not a constructor.
+fn variables(bindings: &BindingTable, pattern: &Pattern) -> Vec<Identifier> {
+    match pattern {
+        Pattern::Name(name) => match target(bindings, name) {
+            Some(Target::Constructor(_)) => Vec::new(),
+            _ => vec![name.clone()],
+        },
+        Pattern::Group(items, _) | Pattern::Or(items, _) | Pattern::Constructor(_, items, _) => {
+            items
+                .iter()
+                .flat_map(|item| variables(bindings, item))
+                .collect()
+        }
+        Pattern::As(name, inner) => std::iter::once(name.clone())
+            .chain(variables(bindings, inner))
+            .collect(),
+        Pattern::Annotated(inner, _) => variables(bindings, inner),
+        Pattern::Wildcard(_) | Pattern::Literal(..) => Vec::new(),
+    }
+}
+
+/// Whether a pattern has a name of this spelling, as a variable or a constructor.
+fn has_name(pattern: &Pattern, spelling: &Symbol) -> bool {
+    match pattern {
+        Pattern::Name(name) => &name.name == spelling,
+        Pattern::Group(items, _) | Pattern::Or(items, _) | Pattern::Constructor(_, items, _) => {
+            items.iter().any(|item| has_name(item, spelling))
+        }
+        Pattern::As(name, inner) => &name.name == spelling || has_name(inner, spelling),
+        Pattern::Annotated(inner, _) => has_name(inner, spelling),
+        Pattern::Wildcard(_) | Pattern::Literal(..) => false,
+    }
+}
+
+/// A pattern with a variable spelled anew.
+fn renamed_pattern(pattern: &Pattern, variable: &Identifier, fresh: &Symbol) -> Pattern {
+    let each = |items: &[Pattern]| {
+        items
+            .iter()
+            .map(|item| renamed_pattern(item, variable, fresh))
+            .collect::<Arc<[_]>>()
+    };
+    let renamed = |name: &Identifier| {
+        if name.name == variable.name && name.scopes == variable.scopes {
+            Identifier {
+                name: fresh.clone(),
+                ..name.clone()
+            }
+        } else {
+            name.clone()
+        }
+    };
+    match pattern {
+        Pattern::Name(name) => Pattern::Name(renamed(name)),
+        Pattern::Group(items, span) => Pattern::Group(each(items), span.clone()),
+        Pattern::Or(items, span) => Pattern::Or(each(items), span.clone()),
+        Pattern::Constructor(info, items, span) => {
+            Pattern::Constructor(info.clone(), each(items), span.clone())
+        }
+        Pattern::As(name, inner) => Pattern::As(
+            renamed(name),
+            Arc::new(renamed_pattern(inner, variable, fresh)),
+        ),
+        Pattern::Annotated(inner, annotation) => Pattern::Annotated(
+            Arc::new(renamed_pattern(inner, variable, fresh)),
+            annotation.clone(),
+        ),
+        Pattern::Wildcard(_) | Pattern::Literal(..) => pattern.clone(),
+    }
+}
+
+/// An expression with each use of a variable spelled anew: each name of its spelling whose
+/// scopes include the variable's, up to a clause or a block that binds the spelling again.
+fn substituted(expression: &Expression, variable: &Identifier, fresh: &Symbol) -> Expression {
+    let rebinds = |fragments: &[Fragment]| {
+        fragments.iter().any(|fragment| {
+            matches!(fragment, Fragment::Define { name, .. } if name.name == variable.name)
+        })
+    };
+    match expression {
+        Expression::Name(name)
+            if name.name == variable.name && variable.scopes.is_subset_of(&name.scopes) =>
+        {
+            Expression::Name(Identifier {
+                name: fresh.clone(),
+                ..name.clone()
+            })
+        }
+        Expression::Lambda { clauses, span } => Expression::Lambda {
+            clauses: clauses
+                .iter()
+                .map(|clause| {
+                    if clause
+                        .patterns
+                        .iter()
+                        .any(|pattern| has_name(pattern, &variable.name))
+                    {
+                        clause.clone()
+                    } else {
+                        Clause {
+                            guard: clause.guard.as_ref().map(|guard| Guard {
+                                expression: substituted(&guard.expression, variable, fresh),
+                                pattern: guard.pattern.clone(),
+                            }),
+                            body: substituted(&clause.body, variable, fresh),
+                            ..clause.clone()
+                        }
+                    }
+                })
+                .collect(),
+            span: span.clone(),
+        },
+        Expression::Let { fragments, .. } if rebinds(fragments) => expression.clone(),
+        other => with_children(other, &|child| substituted(child, variable, fresh)),
+    }
+}
+
+/// Atoms that start a form of the Lisp layer besides those of `FORMS`, which a quoted group
+/// cannot start with either
+const QUOTED_FORMS: &[&str] = &[
+    "quote",
+    "unquote",
+    "unquoteSplice",
+    "macro",
+    "syntax",
+    "hide",
+    "type-alias",
+];
+
 /// Forms of the Lisp layer that hold only clauses after their head
 const CLAUSE_FORMS: &[&str] = &["cond", "match-lambda"];
 
@@ -291,16 +428,28 @@ struct Printer<'module> {
     /// Source of the module, where its spans point
     source: &'module SourceFile,
     mode: Mode,
+    /// The function of each macro that the module defines, by its hidden name
+    macros: &'module HashMap<Symbol, Expression>,
+    /// Whether the program binds `True` or `False` itself
+    own_boolean: bool,
+    /// Whether a conversion prints a module that starts in the kernel's scope, where a function
+    /// can only be written as a name bound to a lambda, so that each is written clause by
+    /// clause
+    in_kernel: bool,
 }
 
 /// Prints a module.  A comment at the end of a line inside a top-level item stays after the item
 /// it follows.  The other comments inside the item go just before it, except a single comment
 /// at the end of its last line, which stays at the end of the item.
 pub(crate) fn module(module: &ExpandedModule, mode: Mode) -> Outcome<String> {
+    let macros = macro_functions(module);
     let printer = Printer {
+        macros: &macros,
         bindings: &module.exports.bindings,
         source: &module.source,
         mode,
+        own_boolean: binds_own_boolean(module),
+        in_kernel: mode == Mode::Convert && module.starts_in_kernel(),
     };
     print_module(
         module,
@@ -309,9 +458,15 @@ pub(crate) fn module(module: &ExpandedModule, mode: Mode) -> Outcome<String> {
         printer,
         |printer, _| printer.clone(),
         |printer, unit, comments| {
-            let sexp = match unit {
-                Unit::Fragment(fragment) => printer.fragment(fragment)?,
-                Unit::Body(body) => Some(printer.expression(body)?),
+            let sexp = match (unit, printer.mode) {
+                (Unit::Fragment(fragment), Mode::Format) => printer.fragment(fragment)?,
+                (Unit::Fragment(fragment), Mode::Convert) => {
+                    printer.fragment(&printer.fragment_with_free_variables(fragment))?
+                }
+                (Unit::Body(body), Mode::Format) => Some(printer.expression(body)?),
+                (Unit::Body(body), Mode::Convert) => {
+                    Some(printer.expression(&printer.with_free_variables(body))?)
+                }
             };
             Ok(match sexp {
                 Some(sexp) => {
@@ -451,19 +606,99 @@ impl Printer<'_> {
                     self.expression(&guard.expression)?,
                 ])))
             }
-            Some(_) => Err(unconvertible(
-                "a guard that matches a pattern other than True",
-                clause.span.as_ref(),
-            )),
+            Some(guard) => match guard_condition(self.bindings, self.own_boolean, guard) {
+                Some(condition) => Ok(Some(list([atom("when"), self.expression(&condition)?]))),
+                None => Err(unconvertible(
+                    "a guard that matches a pattern which binds a name",
+                    clause.span.as_ref(),
+                )),
+            },
         }
     }
 
+    /// The patterns of a clause.  A conversion groups each constructor with the patterns of
+    /// its fields, as in `(Circle radius)`, which reads as the same clause.
     fn patterns(&self, clause: &Clause) -> Outcome<Vec<Sexp>> {
-        clause
-            .patterns
+        let grouped = (self.mode == Mode::Convert)
+            .then(|| grouped(self.bindings, &clause.patterns))
+            .flatten()
+            .unwrap_or_else(|| clause.patterns.to_vec());
+        grouped
             .iter()
             .map(|pattern| self.pattern(pattern))
             .collect()
+    }
+
+    /// A binding with each pattern variable that the Lisp surface would read as a constructor
+    /// renamed, as `with_free_variables` does for an expression.
+    fn fragment_with_free_variables(&self, fragment: &Fragment) -> Fragment {
+        match fragment {
+            Fragment::Define { name, value, span } => Fragment::Define {
+                name: name.clone(),
+                value: self.with_free_variables(value),
+                span: span.clone(),
+            },
+            other => other.clone(),
+        }
+    }
+
+    /// An expression with each pattern variable spelled as one of the Lisp layer's aliases of
+    /// a constructor, such as `otherwise`, renamed together with its uses, since the Lisp
+    /// surface would read it as the constructor.  The new name adds the smallest number that
+    /// no name of the module has, as in `otherwise1`, which is how the surfaces document
+    /// renames clashing locals.
+    fn with_free_variables(&self, expression: &Expression) -> Expression {
+        let renamed = match expression {
+            Expression::Lambda { clauses, span } => Expression::Lambda {
+                clauses: clauses
+                    .iter()
+                    .map(|clause| self.clause_with_free_variables(clause))
+                    .collect(),
+                span: span.clone(),
+            },
+            other => other.clone(),
+        };
+        with_children(&renamed, &|child| self.with_free_variables(child))
+    }
+
+    fn clause_with_free_variables(&self, clause: &Clause) -> Clause {
+        let clashing = clause
+            .patterns
+            .iter()
+            .flat_map(|pattern| variables(self.bindings, pattern))
+            .filter(|variable| CONSTRUCTOR_ALIASES.contains(&&*variable.name))
+            .collect::<Vec<_>>();
+        clashing
+            .into_iter()
+            .fold(clause.clone(), |clause, variable| {
+                let fresh = self.fresh(&variable.name);
+                Clause {
+                    patterns: clause
+                        .patterns
+                        .iter()
+                        .map(|pattern| renamed_pattern(pattern, &variable, &fresh))
+                        .collect(),
+                    guard: clause.guard.as_ref().map(|guard| Guard {
+                        expression: substituted(&guard.expression, &variable, &fresh),
+                        pattern: guard.pattern.clone(),
+                    }),
+                    body: substituted(&clause.body, &variable, &fresh),
+                    ..clause
+                }
+            })
+    }
+
+    /// A spelling followed by the smallest number that gives a name the module does not use.
+    fn fresh(&self, spelling: &str) -> Symbol {
+        let used = |candidate: &str| {
+            self.source.text().contains(candidate)
+                || self.bindings.value_names().any(|name| &**name == candidate)
+        };
+        (1..)
+            .map(|number| format!("{spelling}{number}"))
+            .find(|candidate| !used(candidate))
+            .map(Symbol::from)
+            .expect("some number gives a free name")
     }
 
     /// A top-level binding, or nothing for a step that only the source surface needs.
@@ -486,12 +721,97 @@ impl Printer<'_> {
                 list([atom("import"), atom(text_literal(path))]),
             ]))),
             Fragment::Step {
+                form, syntax, span, ..
+            } if &**form == "%macro" && self.mode == Mode::Convert => {
+                self.macro_definition(syntax, span.as_ref()).map(Some)
+            }
+            Fragment::Step {
                 form,
                 syntax,
                 module,
                 span,
                 ..
             } => step(form, syntax, module.as_ref(), span.as_ref(), self.mode),
+        }
+    }
+
+    /// A macro definition, `(macro (name tree (context site) (rest trees)) body)`, from the
+    /// function that the expander binds to a hidden name.
+    fn macro_definition(&self, syntax: &Syntax, span: Option<&Span>) -> Outcome<Sexp> {
+        let (name, clause) = macro_clause(self.macros, syntax, span)?;
+        let parameters = clause
+            .patterns
+            .iter()
+            .map(|pattern| match macro_parameter(pattern) {
+                Some(MacroParameter::Tree(parameter)) => Ok(atom(&*parameter.name)),
+                Some(MacroParameter::Context(parameter)) => {
+                    Ok(list([atom("context"), atom(&*parameter.name)]))
+                }
+                Some(MacroParameter::Rest(parameter)) => {
+                    Ok(list([atom("rest"), atom(&*parameter.name)]))
+                }
+                None => Err(unconvertible("a macro parameter that is not a name", span)),
+            })
+            .collect::<Outcome<Vec<_>>>()?;
+        Ok(list([
+            atom("macro"),
+            list(std::iter::once(atom(&*name)).chain(parameters)),
+            self.expression(&self.with_free_variables(&clause.body))?,
+        ]))
+    }
+
+    /// A quoted tree, written so that the Lisp surface reads the same tree, with each
+    /// placeholder as `unquote` or `unquoteSplice` of the expression whose value fills it.  A
+    /// name that the Lisp surface reads as several tokens, a group that it reads as one of its
+    /// forms, and a kernel form that a rule of the source surface built, which the target's
+    /// scope does not bind, are refused.
+    fn quoted(&self, tree: &Syntax, splices: &[Expression], span: Option<&Span>) -> Outcome<Sexp> {
+        if let Some(spliced) = splice_index(tree).and_then(|index| splices.get(index)) {
+            let (expression, spliced_list) = unquoted(spliced);
+            return Ok(list([
+                atom(if spliced_list {
+                    "unquoteSplice"
+                } else {
+                    "unquote"
+                }),
+                self.expression(expression)?,
+            ]));
+        }
+        let refused = |what: &str| Err(unconvertible(what, span));
+        match &tree.kind {
+            SyntaxKind::Name(name) if name.starts_with('%') => {
+                refused("a quoted kernel form, which a rule of the source surface wrote")
+            }
+            SyntaxKind::Name(name)
+                if name.chars().any(|character| {
+                    character.is_whitespace() || "'\",.;()[]".contains(character)
+                }) =>
+            {
+                refused(&format!(
+                    "the quoted name `{name}`, which the Lisp surface reads as several tokens"
+                ))
+            }
+            SyntaxKind::Name(name) => Ok(atom(&**name)),
+            SyntaxKind::Integer(_) | SyntaxKind::Float(_) | SyntaxKind::Text(_) => {
+                Ok(atom(tree.to_string()))
+            }
+            SyntaxKind::Group(_) => {
+                let items = tree.as_group().unwrap_or_default();
+                match items.first().and_then(Syntax::as_name) {
+                    Some(head) if FORMS.contains(&&**head) || QUOTED_FORMS.contains(&&**head) => {
+                        refused(&format!(
+                            "a quoted group led by `{head}`, which the Lisp surface reads as its form"
+                        ))
+                    }
+                    _ => Ok(list(
+                        items
+                            .iter()
+                            .map(|item| self.quoted(item, splices, span))
+                            .collect::<Outcome<Vec<_>>>()?,
+                    )),
+                }
+            }
+            SyntaxKind::Block(_) => refused("a quoted block"),
         }
     }
 
@@ -504,6 +824,7 @@ impl Printer<'_> {
         let spelled = self.located(name.span.as_ref(), atom(&*name.name));
         let value = without_empty_blocks(value);
         let as_value = matches!(value, Expression::Lambda { .. })
+            && !self.in_kernel
             && written_as_value(self.source, start, value);
         match value {
             // A lambda without an expression form, as one of several clauses and several
@@ -699,6 +1020,14 @@ impl Printer<'_> {
                 ConstructorId::Kernel(KernelConstructor::Cons) => "Cons".to_owned(),
                 _ => info.name.to_string(),
             })),
+            Expression::Quote {
+                template,
+                splices,
+                span,
+            } if self.mode == Mode::Convert => Ok(list([
+                atom("quote"),
+                self.quoted(template, splices, span.as_ref())?,
+            ])),
             Expression::Quote { span, .. } => Err(unconvertible("a quotation", span.as_ref())),
         }
     }
@@ -975,9 +1304,19 @@ fn step(
     {
         return outcome.map(|()| None);
     }
+    if mode == Mode::Convert && is_comment_rule(form, syntax) {
+        return Ok(None);
+    }
     let items = syntax.as_group().unwrap_or_default();
     match (form, items) {
         ("%open", [_, module]) => Ok(Some(list([atom("open"), module_expression(module)]))),
+        ("%hide", [_, names @ ..])
+            if !names.is_empty() && names.iter().all(|name| name.as_name().is_some()) =>
+        {
+            Ok(Some(list(
+                std::iter::once(atom("hide")).chain(names.iter().map(raw)),
+            )))
+        }
         ("%fixity", [_, associativity, level, names @ ..]) => {
             let words = match associativity.as_name().map(|name| &**name) {
                 Some("left") => vec!["infix", "left"],

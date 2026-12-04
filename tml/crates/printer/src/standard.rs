@@ -10,7 +10,10 @@
 //! steps, and leaves out parentheses only where the parser would read the same tree without
 //! them.  An operator without a fixity is written as a function, as in `_<=>_ a b`.
 
-use std::{collections::HashSet, sync::Arc};
+use std::{
+    collections::{HashMap, HashSet},
+    sync::Arc,
+};
 
 use meta_lisp_diagnostics::{Outcome, SourceFile, Span};
 use meta_lisp_expander::ExpandedModule;
@@ -24,14 +27,15 @@ use meta_lisp_tree::{
 };
 
 use crate::{
-    Mode, Surface, Unit, WIDTH,
+    MacroParameter, Mode, Surface, Unit, WIDTH, binds_own_boolean,
     comments::{
         Comment, Origin, after_leading, blank_line_before, leading_lines, place, rendered,
         start_in, with_unplaced,
     },
-    cond, grouped, hole_count, is_arrow, is_bindings_record, local_open, operator, print_module,
-    spelling, surface_step, target, type_spelling, unconvertible, without_empty_blocks,
-    written_as_local_open, written_as_value, written_as_where,
+    cond, grouped, guard_condition, hole_count, is_arrow, is_bindings_record, is_comment_rule,
+    local_open, macro_clause, macro_functions, macro_parameter, operator, print_module, spelling,
+    splice_index, surface_step, target, type_spelling, unconvertible, unquoted,
+    without_empty_blocks, written_as_local_open, written_as_value, written_as_where,
 };
 
 /// Marker of the standard surface's line comments
@@ -270,6 +274,66 @@ fn list_patterns(pattern: &Pattern) -> Option<Vec<&Pattern>> {
     }
 }
 
+/// The patterns that a pattern stands for once each or-pattern inside it is replaced by one of
+/// its alternatives, in the order that matching tries them.
+fn alternatives(pattern: &Pattern) -> Vec<Pattern> {
+    match pattern {
+        Pattern::Or(choices, _) => choices.iter().flat_map(alternatives).collect(),
+        Pattern::Group(items, span) => combinations(items)
+            .into_iter()
+            .map(|items| Pattern::Group(items.into(), span.clone()))
+            .collect(),
+        Pattern::Constructor(info, items, span) => combinations(items)
+            .into_iter()
+            .map(|items| Pattern::Constructor(info.clone(), items.into(), span.clone()))
+            .collect(),
+        Pattern::As(name, inner) => alternatives(inner)
+            .into_iter()
+            .map(|inner| Pattern::As(name.clone(), Arc::new(inner)))
+            .collect(),
+        Pattern::Annotated(inner, annotation) => alternatives(inner)
+            .into_iter()
+            .map(|inner| Pattern::Annotated(Arc::new(inner), annotation.clone()))
+            .collect(),
+        Pattern::Name(_) | Pattern::Wildcard(_) | Pattern::Literal(..) => vec![pattern.clone()],
+    }
+}
+
+/// Every choice of an alternative for each of several patterns, in the order that matching
+/// tries them, the first pattern's alternatives varying slowest.
+fn combinations(patterns: &[Pattern]) -> Vec<Vec<Pattern>> {
+    patterns.iter().fold(vec![Vec::new()], |chosen, pattern| {
+        let choices = alternatives(pattern);
+        chosen
+            .iter()
+            .flat_map(|before| {
+                choices
+                    .iter()
+                    .map(|choice| before.iter().cloned().chain([choice.clone()]).collect())
+            })
+            .collect()
+    })
+}
+
+/// A clause as clauses without or-patterns, which match what it matches in the same order.
+/// Each has the clause's guard and body; the first keeps its place in the source, for the
+/// comments around it.
+fn without_or_patterns(clause: &Clause) -> Vec<Clause> {
+    combinations(&clause.patterns)
+        .into_iter()
+        .enumerate()
+        .map(|(index, patterns)| Clause {
+            patterns: patterns.into(),
+            span: if index == 0 {
+                clause.span.clone()
+            } else {
+                None
+            },
+            ..clause.clone()
+        })
+        .collect()
+}
+
 /// Whether a lambda is written with `|` clauses, which can end a line without parentheses.
 fn has_clauses(expression: &Expression) -> bool {
     matches!(
@@ -298,6 +362,14 @@ struct Printer<'module> {
     source: &'module SourceFile,
     /// Whether the module stays in its own surface, where the source's line breaks are kept
     mode: Mode,
+    /// The function of each macro that the module defines, by its hidden name
+    macros: &'module HashMap<Symbol, Expression>,
+    /// Whether the program binds `True` or `False` itself
+    own_boolean: bool,
+    /// Whether a conversion prints a module that starts in the kernel's scope, where a function
+    /// can only be written as a name bound to a lambda, so that each is written clause by
+    /// clause
+    in_kernel: bool,
 }
 
 pub(crate) fn module(module: &ExpandedModule, mode: Mode) -> Outcome<String> {
@@ -315,12 +387,16 @@ pub(crate) fn module(module: &ExpandedModule, mode: Mode) -> Outcome<String> {
         .map(|keyword| Symbol::from(*keyword))
         .chain(parts_of_operators)
         .collect::<HashSet<_>>();
+    let macros = macro_functions(module);
     let printer = Printer {
         bindings,
         reserved: &reserved,
+        macros: &macros,
         notation: module.notation.clone(),
         source: &module.source,
         mode,
+        own_boolean: binds_own_boolean(module),
+        in_kernel: mode == Mode::Convert && module.starts_in_kernel(),
     };
     print_module(
         module,
@@ -383,12 +459,12 @@ impl Printer<'_> {
         match (unit, self.mode) {
             (Unit::Fragment(fragment), Mode::Format) => self.fragment(fragment, 0, comments),
             (Unit::Fragment(fragment), Mode::Convert) => {
-                self.fragment(&self.fragment_with_if_chains(fragment), 0, comments)
+                self.fragment(&self.fragment_in_standard_forms(fragment), 0, comments)
             }
             (Unit::Body(body), mode) => {
                 let body = match mode {
                     Mode::Format => body.clone(),
-                    Mode::Convert => self.with_if_chains(body),
+                    Mode::Convert => self.in_standard_forms(body),
                 };
                 let (lines, unplaced) = self.lines(&body, 0, comments)?;
                 Ok(Some(with_unplaced(lines.join("\n"), &unplaced, 0, MARKER)))
@@ -396,12 +472,13 @@ impl Printer<'_> {
         }
     }
 
-    /// A binding with each Lisp `cond` in its value written as an `if` chain.
-    fn fragment_with_if_chains(&self, fragment: &Fragment) -> Fragment {
+    /// A binding with its value in the forms that the standard surface writes, as
+    /// `in_standard_forms` gives them.
+    fn fragment_in_standard_forms(&self, fragment: &Fragment) -> Fragment {
         match fragment {
             Fragment::Define { name, value, span } => Fragment::Define {
                 name: name.clone(),
-                value: self.with_if_chains(value),
+                value: self.in_standard_forms(value),
                 span: span.clone(),
             },
             other => other.clone(),
@@ -411,19 +488,21 @@ impl Printer<'_> {
     /// An expression with each Lisp `cond` inside it written as the `if` chain it means: a
     /// branch for each condition in order, and after them the result of a last condition
     /// that always holds, as `otherwise` does, or else the `abort` that the `cond` falls
-    /// through to.  The chain and the `cond` are different kernel terms of the same meaning,
+    /// through to.  A clause with or-patterns, which the standard surface does not have,
+    /// becomes a clause for each choice of their alternatives, in the order that matching
+    /// tries them.  Each rewritten form is made of different kernel terms of the same meaning,
     /// so only a conversion prints one for the other.
-    fn with_if_chains(&self, expression: &Expression) -> Expression {
+    fn in_standard_forms(&self, expression: &Expression) -> Expression {
         let each = |expressions: &[Expression]| {
             expressions
                 .iter()
-                .map(|expression| self.with_if_chains(expression))
+                .map(|expression| self.in_standard_forms(expression))
                 .collect::<Arc<[_]>>()
         };
         let fields = |fields: &[(Identifier, Expression)]| {
             fields
                 .iter()
-                .map(|(label, value)| (label.clone(), self.with_if_chains(value)))
+                .map(|(label, value)| (label.clone(), self.in_standard_forms(value)))
                 .collect::<Arc<[_]>>()
         };
         match expression {
@@ -434,19 +513,20 @@ impl Printer<'_> {
             } => self
                 .if_chain_of_cond(function, arguments, span.as_ref())
                 .unwrap_or_else(|| Expression::Apply {
-                    function: Arc::new(self.with_if_chains(function)),
+                    function: Arc::new(self.in_standard_forms(function)),
                     arguments: each(arguments),
                     span: span.clone(),
                 }),
             Expression::Lambda { clauses, span } => Expression::Lambda {
                 clauses: clauses
                     .iter()
+                    .flat_map(without_or_patterns)
                     .map(|clause| Clause {
                         guard: clause.guard.as_ref().map(|guard| Guard {
-                            expression: self.with_if_chains(&guard.expression),
+                            expression: self.in_standard_forms(&guard.expression),
                             pattern: guard.pattern.clone(),
                         }),
-                        body: self.with_if_chains(&clause.body),
+                        body: self.in_standard_forms(&clause.body),
                         ..clause.clone()
                     })
                     .collect(),
@@ -459,9 +539,9 @@ impl Printer<'_> {
             } => Expression::Let {
                 fragments: fragments
                     .iter()
-                    .map(|fragment| self.fragment_with_if_chains(fragment))
+                    .map(|fragment| self.fragment_in_standard_forms(fragment))
                     .collect(),
-                body: Arc::new(self.with_if_chains(body)),
+                body: Arc::new(self.in_standard_forms(body)),
                 span: span.clone(),
             },
             Expression::Record {
@@ -476,7 +556,7 @@ impl Printer<'_> {
                 fields: updated,
                 span,
             } => Expression::Update {
-                record: Arc::new(self.with_if_chains(record)),
+                record: Arc::new(self.in_standard_forms(record)),
                 fields: fields(updated),
                 span: span.clone(),
             },
@@ -485,7 +565,7 @@ impl Printer<'_> {
                 label,
                 span,
             } => Expression::Field {
-                record: Arc::new(self.with_if_chains(record)),
+                record: Arc::new(self.in_standard_forms(record)),
                 label: label.clone(),
                 span: span.clone(),
             },
@@ -494,7 +574,7 @@ impl Printer<'_> {
                 annotation,
                 span,
             } => Expression::Annotate {
-                expression: Arc::new(self.with_if_chains(inner)),
+                expression: Arc::new(self.in_standard_forms(inner)),
                 annotation: annotation.clone(),
                 span: span.clone(),
             },
@@ -523,9 +603,9 @@ impl Printer<'_> {
         };
         let (branches, otherwise) = match cond.clauses.split_last() {
             Some(((condition, result), before)) if always(condition) && !before.is_empty() => {
-                (before, self.with_if_chains(result))
+                (before, self.in_standard_forms(result))
             }
-            _ => (&cond.clauses[..], self.with_if_chains(cond.fallthrough)),
+            _ => (&cond.clauses[..], self.in_standard_forms(cond.fallthrough)),
         };
         let head = Arc::new(Expression::Name(Identifier::new(
             IF,
@@ -539,8 +619,8 @@ impl Printer<'_> {
                 .fold(otherwise, |rest, (condition, result)| Expression::Apply {
                     function: head.clone(),
                     arguments: Arc::from([
-                        self.with_if_chains(condition),
-                        self.with_if_chains(result),
+                        self.in_standard_forms(condition),
+                        self.in_standard_forms(result),
                         rest,
                     ]),
                     span: span.cloned(),
@@ -581,6 +661,13 @@ impl Printer<'_> {
                 Some(format!("{} = import {}", name.name, text_literal(path)))
             }
             Fragment::Step {
+                form, syntax, span, ..
+            } if &**form == "%macro" && self.mode == Mode::Convert => {
+                return self
+                    .macro_definition(syntax, span.as_ref(), indent, comments)
+                    .map(Some);
+            }
+            Fragment::Step {
                 form,
                 syntax,
                 module,
@@ -593,6 +680,103 @@ impl Printer<'_> {
             None if comments.is_empty() => None,
             None => Some(comment_lines(comments).join(&format!("\n{}", indentation(indent)))),
         })
+    }
+
+    /// A macro definition, `macro name (tree : Syntax) : Syntax = body`, from the function that
+    /// the expander binds to a hidden name.
+    fn macro_definition(
+        &self,
+        syntax: &Syntax,
+        span: Option<&Span>,
+        indent: usize,
+        comments: &[Comment],
+    ) -> Outcome<String> {
+        let (name, clause) = macro_clause(self.macros, syntax, span)?;
+        let parameters = clause
+            .patterns
+            .iter()
+            .map(|pattern| match macro_parameter(pattern) {
+                Some(MacroParameter::Tree(parameter)) => {
+                    Ok(format!("({} : Syntax)", parameter.name))
+                }
+                Some(MacroParameter::Context(parameter)) => {
+                    Ok(format!("({} : Context)", parameter.name))
+                }
+                Some(MacroParameter::Rest(parameter)) => {
+                    Ok(format!("({} : List Syntax)", parameter.name))
+                }
+                None => Err(unconvertible("a macro parameter that is not a name", span)),
+            })
+            .collect::<Outcome<Vec<_>>>()?;
+        if parameters.is_empty() {
+            return Err(unconvertible("a macro without parameters", span));
+        }
+        let header = format!("macro {name} {} : Syntax =", parameters.join(" "));
+        let body = self.in_standard_forms(&clause.body);
+        let (right, unplaced) = self.right_side(&body, indent, header.len(), comments)?;
+        Ok(with_unplaced(
+            format!("{header}{right}"),
+            &unplaced,
+            indent,
+            MARKER,
+        ))
+    }
+
+    /// A quoted tree, written so that the standard surface reads the same tree: a group of
+    /// several items in parentheses, and a placeholder as `unquote` or `unquoteSplice` of the
+    /// expression whose value fills it.  A tree that the standard surface reads otherwise, such
+    /// as a group of one item or a part of an operator, is refused.  So is a kernel form that a
+    /// rule of the source surface built, which the target's scope does not bind.
+    fn quoted(
+        &self,
+        tree: &Syntax,
+        splices: &[Expression],
+        span: Option<&Span>,
+        indent: usize,
+    ) -> Outcome<String> {
+        if let Some(spliced) = splice_index(tree).and_then(|index| splices.get(index)) {
+            let (expression, list) = unquoted(spliced);
+            return Ok(format!(
+                "({} {})",
+                if list { "unquoteSplice" } else { "unquote" },
+                self.expression(expression, Position::Argument, indent)?
+            ));
+        }
+        let refused = |what: &str| Err(unconvertible(what, span));
+        match &tree.kind {
+            SyntaxKind::Name(name) if name.starts_with('%') => {
+                refused("a quoted kernel form, which a rule of the source surface wrote")
+            }
+            SyntaxKind::Name(name) if self.reserved.contains(name) => refused(&format!(
+                "the quoted name `{name}`, which the standard surface reads as part of a rule"
+            )),
+            SyntaxKind::Name(name) => Ok(name.to_string()),
+            SyntaxKind::Integer(_) | SyntaxKind::Float(_) | SyntaxKind::Text(_) => {
+                let literal = tree.to_string();
+                if literal.starts_with('-') {
+                    refused(
+                        "a quoted negative number, which the standard surface reads as a negation",
+                    )
+                } else {
+                    Ok(literal)
+                }
+            }
+            SyntaxKind::Group(_) => match tree.as_group().unwrap_or_default() {
+                items @ [_, _, ..] => Ok(format!(
+                    "({})",
+                    items
+                        .iter()
+                        .map(|item| self.quoted(item, splices, span, indent))
+                        .collect::<Outcome<Vec<_>>>()?
+                        .join(" ")
+                )),
+                _ => refused(
+                    "a quoted group of fewer than two items, which the standard surface reads as \
+                     its item",
+                ),
+            },
+            SyntaxKind::Block(_) => refused("a quoted block"),
+        }
     }
 
     /// The start of an item in the source, for the blank lines around its comments.
@@ -610,7 +794,9 @@ impl Printer<'_> {
     ) -> Outcome<String> {
         let value = without_empty_blocks(value);
         match value {
-            Expression::Lambda { clauses, .. } if !written_as_value(self.source, start, value) => {
+            Expression::Lambda { clauses, .. }
+                if self.in_kernel || !written_as_value(self.source, start, value) =>
+            {
                 let origins = clauses
                     .iter()
                     .map(|clause| Origin::of_clause(self.source, clause))
@@ -661,10 +847,15 @@ impl Printer<'_> {
         indent: usize,
         comments: &[Comment],
     ) -> Outcome<String> {
-        let left = match self.fixity(&name.name, clause.patterns.len()) {
+        // A conversion groups each constructor with the patterns of its fields, as in
+        // `area (Circle radius)`, which reads as the same clause
+        let patterns = (self.mode == Mode::Convert)
+            .then(|| grouped(self.bindings, &clause.patterns))
+            .flatten()
+            .unwrap_or_else(|| clause.patterns.to_vec());
+        let left = match self.fixity(&name.name, patterns.len()) {
             Some((fixity, elements)) => {
-                let operands = clause
-                    .patterns
+                let operands = patterns
                     .iter()
                     .zip(hole_positions(
                         &elements,
@@ -679,8 +870,7 @@ impl Printer<'_> {
             None => spaced(
                 std::iter::once(Ok(name.name.to_string()))
                     .chain(
-                        clause
-                            .patterns
+                        patterns
                             .iter()
                             .map(|pattern| self.pattern(pattern, Position::Argument)),
                     )
@@ -706,10 +896,16 @@ impl Printer<'_> {
                     self.expression(&guard.expression, Position::Delimited, indent)?
                 ))
             }
-            Some(_) => Err(unconvertible(
-                "a guard that matches a pattern other than True",
-                clause.span.as_ref(),
-            )),
+            Some(guard) => match guard_condition(self.bindings, self.own_boolean, guard) {
+                Some(condition) => Ok(format!(
+                    " when {}",
+                    self.expression(&condition, Position::Delimited, indent)?
+                )),
+                None => Err(unconvertible(
+                    "a guard that matches a pattern which binds a name",
+                    clause.span.as_ref(),
+                )),
+            },
         }
     }
 
@@ -1352,6 +1548,17 @@ impl Printer<'_> {
                 ConstructorId::Kernel(KernelConstructor::Cons) => "_∷_".to_owned(),
                 _ => info.name.to_string(),
             }),
+            Expression::Quote {
+                template,
+                splices,
+                span,
+            } if self.mode == Mode::Convert => Ok(wrapped(
+                format!(
+                    "quote {}",
+                    self.quoted(template, splices, span.as_ref(), indent)?
+                ),
+                position == Position::Argument,
+            )),
             Expression::Quote { span, .. } => Err(unconvertible("a quotation", span.as_ref())),
         }
     }
@@ -1792,9 +1999,19 @@ fn step(
     {
         return outcome.map(|()| None);
     }
+    if mode == Mode::Convert && is_comment_rule(form, syntax) {
+        return Ok(None);
+    }
     let items = syntax.as_group().unwrap_or_default();
     match (form, items) {
         ("%open", [_, module]) => Ok(Some(format!("open {}", module_expression(module)))),
+        ("%hide", [_, names @ ..])
+            if !names.is_empty() && names.iter().all(|name| name.as_name().is_some()) =>
+        {
+            Ok(Some(spaced(
+                std::iter::once("hide".to_owned()).chain(names.iter().map(raw)),
+            )))
+        }
         ("%fixity", [_, associativity, level, names @ ..]) => {
             let declaration = match associativity.as_name().map(|name| &**name) {
                 Some("left") => "infix left",

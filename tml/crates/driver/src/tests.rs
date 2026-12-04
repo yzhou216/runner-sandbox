@@ -1230,14 +1230,28 @@ fn constructs_without_a_spelling_are_reported() {
         ),
         "unconvertible"
     );
+    // The quoted line is a definition, which the standard rules build of the kernel's %define
     assert_eq!(
-        unconvertible(Surface::Standard, "main = show (quote (x + 1))"),
+        unconvertible(Surface::Lisp, "main = show (quote (f x = 1))"),
         "unconvertible"
     );
     assert_eq!(
         unconvertible(Surface::Lisp, "list x = [x]\nmain = list 1"),
         "unconvertible"
     );
+}
+
+/// A quotation converts when the other surface reads its tree as the same tree, so that every
+/// version shows the same tree.
+#[test]
+fn quotations_convert_as_the_same_trees() {
+    assert_round_trip(Surface::Standard, "main = show (quote (x + f (g y) 1))");
+    assert_round_trip(Surface::Lisp, "(define main (show '(f (g x) \"text\")))");
+    let lisp = converted(
+        &compiled_in(Surface::Standard, "main = show (quote (x + 1))"),
+        Surface::Lisp,
+    );
+    assert_eq!(lisp, "(define main (show (quote (_+_ x 1))))\n");
 }
 
 #[test]
@@ -1389,11 +1403,12 @@ main = statistics [1, 2, 3] -- the answer
     });
 }
 
+/// Every module of the bundled library is formatted, and formatting it again changes nothing.
 #[test]
 fn the_library_formats() {
     let memory = Memory::default();
     let session = Session::new("/project", Manifest::default(), &memory);
-    [
+    let modules = [
         ("standard/boolean", Surface::Standard),
         ("standard/notation", Surface::Standard),
         ("standard/prelude", Surface::Standard),
@@ -1401,12 +1416,18 @@ fn the_library_formats() {
         ("standard/float", Surface::Standard),
         ("standard/syntax", Surface::Standard),
         ("standard/form", Surface::Standard),
+        ("standard/symbols", Surface::Standard),
         ("lisp/variadic", Surface::Standard),
         ("lisp/notation", Surface::Lisp),
         ("lisp/lisp", Surface::Lisp),
-    ]
-    .iter()
-    .for_each(|(name, surface)| {
+    ];
+    let missing = BUNDLED
+        .iter()
+        .filter(|(bundled, _)| !modules.iter().any(|(name, _)| name == bundled))
+        .map(|(bundled, _)| *bundled)
+        .collect::<Vec<_>>();
+    assert!(missing.is_empty(), "the test does not format {missing:?}");
+    modules.iter().for_each(|(name, surface)| {
         let id = Symbol::from(*name);
         let origin = Origin::Bundled(name);
         let once = session
