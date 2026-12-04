@@ -15,22 +15,39 @@ use std::{
     collections::BTreeSet,
     io::{Cursor, Read, Seek, SeekFrom},
     iter,
+    num::NonZeroU32,
     ops::Range,
 };
 
-use mp4_atom::{
-    Atom, Avcc, Codec, DecodeAtom, Error, FourCC, Hdlr, Header, Mdia, Moov, ReadFrom, Trak,
-};
+use mp4_atom::{Atom, Avcc, Codec, FourCC, Hdlr, Header, Mdia, Moov, Mvhd, ReadFrom, Trak};
+
+use crate::back::edit::decoded;
 
 /// Handler of the tracks that hold sound
 const SOUND: FourCC = FourCC::new(b"soun");
 
+/// Box of a movie whose samples lie in fragments after the moov box
+const MVEX: FourCC = FourCC::new(b"mvex");
+
+/// Most bytes that a moov box may hold, far above that of any real file,
+/// whose index of an hours-long video takes a few megabytes
+const LIMIT: u64 = 256 << 20;
+
+#[cfg(test)]
+mod tests;
+
 /// What cinq reads of the moov box of a file
 #[derive(Default)]
 pub(super) struct Movie {
-    /// H.264 track with the lowest identity, with its configuration
+    /// H.264 track that is enabled, else any, with the lowest identity of
+    /// them, with its configuration
     pub(super) video: Option<(Trak, Avcc)>,
     pub(super) sound: bool,
+    /// Whether the samples lie in fragments, which the tables here do not list
+    pub(super) fragmented: bool,
+    /// Units of time a second that the lengths of the edits of its tracks
+    /// count, or none where the movie header cannot be read or counts none
+    pub(super) timescale: Option<NonZeroU32>,
     /// Whether a track that cannot be read may have held the picture
     pub(super) lost: bool,
     /// What was skipped because it cannot be read, as the words that say so
@@ -40,19 +57,32 @@ pub(super) struct Movie {
 /// Reads the moov box of the MP4 file in `file`, which is `length` bytes
 /// long, or returns none when the file holds none that fits in it.
 pub(super) fn read<R: Read + Seek>(file: &mut R, length: u64) -> Option<Movie> {
-    let (_, body) = boxes(file, 0, length).find(|(kind, _)| *kind == Moov::KIND)?;
+    let (_, body) = boxes(&mut *file, 0, length).find(|(kind, _)| *kind == Moov::KIND)?;
+    // A box past the limit is damaged or crafted, and reading it whole would
+    // allocate as much as the file holds
+    (body.end - body.start <= LIMIT).then_some(())?;
     file.seek(SeekFrom::Start(body.start)).ok()?;
     let mut bytes = Vec::new();
     file.by_ref()
         .take(body.end - body.start)
         .read_to_end(&mut bytes)
         .ok()?;
-    Some(
-        boxes(&mut Cursor::new(&bytes[..]), 0, bytes.len() as u64)
-            .filter(|(kind, _)| *kind == Trak::KIND)
-            .map(|(_, body)| within(&bytes, body))
-            .fold(Movie::default(), Movie::with),
-    )
+    let timescale = inside(&bytes, Mvhd::KIND)
+        .and_then(|body| decoded::<Mvhd>(body).ok())
+        .and_then(|movie| NonZeroU32::new(movie.timescale));
+    let movie = children(&bytes)
+        .filter(|(kind, _)| *kind == Trak::KIND)
+        .fold(
+            Movie {
+                timescale,
+                ..Movie::default()
+            },
+            |movie, (_, trak)| movie.with(trak),
+        );
+    Some(Movie {
+        fragmented: inside(&bytes, MVEX).is_some(),
+        ..movie
+    })
 }
 
 /// Returns the configuration of H.264 that the description of `trak` holds,
@@ -88,7 +118,7 @@ impl Movie {
                     .video
                     .into_iter()
                     .chain(avcc(&trak).cloned().map(|avc| (trak, avc)))
-                    .min_by_key(|(trak, _)| trak.tkhd.track_id),
+                    .min_by_key(|(trak, _)| (!trak.tkhd.enabled, trak.tkhd.track_id)),
                 ..self
             },
             Err(error) => Self {
@@ -104,15 +134,6 @@ impl Movie {
     }
 }
 
-/// Decodes the box of type `T` whose bytes after its header are `bytes`
-fn decoded<T: Atom>(bytes: &[u8]) -> Result<T, Error> {
-    let header = Header {
-        kind: T::KIND,
-        size: Some(bytes.len()),
-    };
-    T::decode_atom(&header, &mut &bytes[..])
-}
-
 /// Returns the handler of the track whose bytes after its header are
 /// `trak`, which names its kind of media, found without decoding the rest
 /// of the track
@@ -125,14 +146,22 @@ fn handler(trak: &[u8]) -> Option<FourCC> {
 
 /// Returns the bytes after the header of the first box of `kind` in `bytes`
 fn inside(bytes: &[u8], kind: FourCC) -> Option<&[u8]> {
-    boxes(&mut Cursor::new(bytes), 0, bytes.len() as u64)
+    children(bytes)
         .find(|(found, _)| *found == kind)
-        .map(|(_, body)| within(bytes, body))
+        .map(|(_, body)| body)
 }
 
-/// Returns the bytes of `body`, which a walk of `bytes` found
-fn within(bytes: &[u8], body: Range<u64>) -> &[u8] {
-    &bytes[body.start as usize..body.end as usize]
+/// Returns the type and the bytes after the header of each box that lies one
+/// after another in `bytes`, walked as [`boxes`] does
+fn children(bytes: &[u8]) -> impl Iterator<Item = (FourCC, &[u8])> {
+    let end = u64::try_from(bytes.len()).unwrap_or(u64::MAX);
+    boxes(Cursor::new(bytes), 0, end).filter_map(move |(kind, body)| {
+        let (start, last) = (
+            usize::try_from(body.start).ok()?,
+            usize::try_from(body.end).ok()?,
+        );
+        Some((kind, bytes.get(start..last)?))
+    })
 }
 
 /// Returns the type and the body, after its header, of each box that lies
@@ -141,19 +170,20 @@ fn within(bytes: &[u8], body: Range<u64>) -> &[u8] {
 /// past `end`, so that no body lies outside, and every box starts after the
 /// one before it, so that a file whose boxes lead in circles ends too.
 fn boxes<R: Read + Seek>(
-    file: &mut R,
+    mut file: R,
     from: u64,
     end: u64,
-) -> impl Iterator<Item = (FourCC, Range<u64>)> + '_ {
+) -> impl Iterator<Item = (FourCC, Range<u64>)> {
     let mut next = from;
     iter::from_fn(move || {
         file.seek(SeekFrom::Start(next)).ok()?;
-        let header = Option::<Header>::read_from(file).ok()??;
+        let header = Option::<Header>::read_from(&mut file).ok()??;
         let start = file.stream_position().ok()?;
-        let last = header
-            .size
-            .map_or(Some(end), |size| start.checked_add(size as u64))
-            .filter(|last| (start..=end).contains(last))?;
+        let last = match header.size {
+            Some(size) => start.checked_add(u64::try_from(size).ok()?)?,
+            None => end,
+        };
+        (start..=end).contains(&last).then_some(())?;
         next = last;
         Some((header.kind, start..last))
     })

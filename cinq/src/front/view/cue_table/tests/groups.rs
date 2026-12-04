@@ -2,14 +2,13 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the columns of a group and of the cues that it holds
-
 use super::{
     super::{Column, columns::states::state},
     texts,
 };
-use crate::back::{
-    Advance, Command, Cue, CueId, Edit, Kind, Workspace, fresh, group, loaded, sound,
+use crate::{
+    back::{Advance, Command, Cue, CueId, Edit, Kind, Workspace},
+    testing::{fresh, group, loaded, sound},
 };
 
 /// Returns a list of a looping audio cue, a group that holds an audio cue of

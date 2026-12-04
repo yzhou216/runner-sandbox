@@ -2,24 +2,15 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the outputs of a show, of the sends of its cues to them, and of
-//! both in show files
 mod files;
 mod lifecycle;
+mod names;
 mod silencing;
 
 use super::*;
 use crate::back::{Channels, OutputEdit, OutputId, Sends};
 
 const MAIN: OutputId = OutputId(1);
-
-pub(super) fn names(workspace: &Workspace) -> Vec<&str> {
-    workspace
-        .outputs()
-        .iter()
-        .map(|output| output.name.as_str())
-        .collect()
-}
 
 pub(super) fn edit_output(id: u32, edit: OutputEdit) -> Command {
     Command::EditOutput(OutputId(id), edit)
@@ -51,12 +42,10 @@ fn house_and_sub() -> Workspace {
         .apply(edit_output(2, OutputEdit::NewCues(Some(-6.0))))
 }
 
-/// Returns the command that makes cue 1 send at the levels of `pairs`
 pub(super) fn send_on(pairs: &[(u32, f32)]) -> Command {
     edit(1, Edit::Sends(Some(sends(pairs))))
 }
 
-/// Returns where cue 1 sends, by output
 pub(super) fn sends_of_cue(workspace: &Workspace) -> Sends {
     workspace.sends(workspace.cue(CueId(1)).expect("the cue is there"))
 }

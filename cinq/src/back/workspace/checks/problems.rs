@@ -5,61 +5,57 @@
 //! Why cues cannot play, and the files of cues that have yet to load or
 //! that could not be played
 
-use crate::back::{Cue, Destination, Kind, Media, Problem, Workspace, osc};
+use std::{cell::LazyCell, collections::HashMap};
+
+use crate::back::{Cue, CueId, Groups, IdMap, Media, Problem, Workspace};
 
 impl Workspace {
     pub fn problem<'a>(&self, cue: &'a Cue) -> Option<Problem<'a>> {
-        match cue.kind {
-            Kind::Audio | Kind::Video | Kind::Picture => cue.file_problem(),
-            Kind::Fade | Kind::Start | Kind::Stop | Kind::Pause | Kind::Devamp | Kind::GoTo => {
-                match self.target(cue) {
-                    Some(target) if !cue.can_target(target) => {
-                        Some(if cue.kind == Kind::Devamp && target.id != cue.id {
-                            Problem::NotAudioOrVideo
-                        } else {
-                            Problem::WrongTarget
-                        })
-                    }
-                    Some(target) if cue.kind == Kind::Start && self.within(cue, target) => {
-                        Some(Problem::InTarget)
-                    }
-                    Some(target) if cue.kind == Kind::Devamp && !target.loops() => {
-                        Some(Problem::NotLooping)
-                    }
-                    Some(_) => None,
-                    None => Some(Problem::NoTarget),
-                }
-            }
-            Kind::Network if Destination::parse(&cue.destination).is_none() => {
-                Some(if Destination::port_is_bad(&cue.destination) {
-                    Problem::BadPort
-                } else {
-                    Problem::NoDestination
-                })
-            }
-            Kind::Network if osc::packet(&cue.message).is_none() => {
-                Some(if osc::has_open_quote(&cue.message) {
-                    Problem::OpenQuote
-                } else {
-                    Problem::NoMessage
-                })
-            }
-            Kind::Light | Kind::Network | Kind::Group | Kind::Wait | Kind::Memo => None,
+        match self.list_holding(cue.id) {
+            Some(list) => list.groups().problem(cue, |id| self.cue(id)),
+            // A cue that no list holds lies in no group
+            None => cue.problem_with(|id| self.cue(id), |_| false),
         }
     }
 
-    /// Returns whether `cue` lies in `target`, a group, at any depth.  A
-    /// start cue that does cannot play, since the group would fire it again.
-    fn within(&self, cue: &Cue, target: &Cue) -> bool {
-        target.kind == Kind::Group
-            && self
-                .list_holding(cue.id)
-                .is_some_and(|list| list.groups().holds(target.id, cue.id))
+    /// Returns why `cue` cannot play, as `problem` tells, where `groups` are
+    /// those of the list that holds `cue`.  They find a target of that list,
+    /// and the group that holds `cue`, without a scan of every cue, which a
+    /// view of a long list needs for each of its cues.
+    pub fn problem_in<'a>(&self, groups: &Groups, cue: &'a Cue) -> Option<Problem<'a>> {
+        groups.problem(cue, |id| groups.cue(id).or_else(|| self.cue(id)))
     }
 
+    /// Returns the cues that cannot play, each with why, as `problem` tells,
+    /// but not those whose file only waits to load, which is no fault.  The
+    /// cues that cues target and the groups of each list are worked out once,
+    /// and only when a cue needs them, rather than once for each cue.
     pub fn problems(&self) -> impl Iterator<Item = (&Cue, Problem<'_>)> {
-        self.cues()
-            .filter_map(|cue| self.problem(cue).map(|problem| (cue, problem)))
+        // Where several cues share an identity, the first is the one found
+        let by_id = LazyCell::new(|| {
+            self.lists
+                .iter()
+                .rev()
+                .flat_map(|list| list.cues.iter().rev())
+                .map(|cue| (cue.id, cue))
+                .collect::<HashMap<CueId, &Cue>>()
+        });
+        self.lists
+            .iter()
+            .flat_map(|list| {
+                let groups = LazyCell::new(|| list.groups());
+                list.cues
+                    .iter()
+                    .filter_map(|cue| {
+                        groups
+                            .problem(cue, |id| by_id.get(&id).copied())
+                            .filter(|problem| *problem != Problem::NotLoaded)
+                            .map(|problem| (cue, problem))
+                    })
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>()
+            .into_iter()
     }
 
     pub fn unloaded(&self) -> impl Iterator<Item = &Cue> {
@@ -72,8 +68,11 @@ impl Workspace {
     /// from the file that it opened, and the next look finds what became of
     /// it.
     pub fn to_recheck(&self) -> impl Iterator<Item = &Cue> {
+        // Looked up in a set, as a scan of the runs for each cue would make a
+        // show of thousands of cues take as many passes
+        let running: IdMap<()> = self.active.iter().map(|active| (active.id, ())).collect();
         self.files_where(|media| *media != Media::Unloaded)
-            .filter(|cue| self.active_of(cue.id).is_none())
+            .filter(move |cue| !running.contains_key(&cue.id))
     }
 
     fn files_where(&self, test: fn(&Media) -> bool) -> impl Iterator<Item = &Cue> {
