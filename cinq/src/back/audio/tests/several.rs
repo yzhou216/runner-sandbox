@@ -8,6 +8,7 @@ use super::{
     counted::Files,
     fakes::{MAIN, SUB, named, sounds},
     routing::{after_a_frame, on_both, readied, sent_to, started},
+    settle,
 };
 use crate::{
     back::{
@@ -91,6 +92,9 @@ fn a_device_that_comes_back_joins_where_the_run_is_and_starts_with_the_next_go()
     let workspace = started(&mut audio, workspace, 1);
     files.decoders.filled();
     let led = rendered_past(&audio, &mut [&mut mix_a], 0.3);
+    // The device that is not there is tried again on its thread, whose answer
+    // would take the place of the mixer that comes back
+    settle(&mut audio);
     let (back, mut mix_b) = Mixer::bench(2, 2, 8000, 16);
     audio.mixers.insert(Some("b".to_owned()), Ok(back));
     let workspace = started(&mut audio, workspace, 2);
