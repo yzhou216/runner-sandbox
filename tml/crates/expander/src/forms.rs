@@ -64,11 +64,12 @@ fn macro_shape(function: &Syntax) -> Option<MacroShape> {
     if !lambda.is_name("%lambda") || !head.is_name("%clause") {
         return None;
     }
-    let kinds = parameters
-        .as_group()?
-        .iter()
-        .map(macro_parameter)
-        .collect::<Vec<_>>();
+    // Parentheses around one pattern only group it, so `((%annotate rest (List Syntax)))`
+    // reads as the one annotated pattern
+    let kinds = match parameters.as_group()? {
+        [head, ..] if head.is_name("%annotate") => vec![macro_parameter(parameters)],
+        items => items.iter().map(macro_parameter).collect::<Vec<_>>(),
+    };
     let last = kinds.len().saturating_sub(1);
     let placed = kinds.iter().enumerate().all(|(index, kind)| match kind {
         MacroParameter::Context => index == 0,
@@ -452,11 +453,38 @@ impl Module<'_> {
             if self.is_program_macro(&line.syntax, &state) {
                 state = state.with_macro_call(line.syntax.span.as_ref().or(line.span.as_ref()));
             }
+            if uses_program_rule(&line.syntax, &state) {
+                state = state.with_rule_use(line.span.as_ref().or(line.syntax.span.as_ref()));
+            }
+            let calls_macro = self.head_macro(&line.syntax, &state).is_some();
+            let call_span = line.syntax.span.clone().or_else(|| line.span.clone());
             let line = NextLine {
                 syntax: self.expand_macros(line.syntax, &state, line_path, &[])?,
                 span: line.span,
                 rest: Vec::new(),
             };
+            // A macro that expands to a block of bindings on a binding line puts the block's
+            // lines into this block, in place of its call, and each line is located at the call
+            let ends_file = is_last && kind == BlockKind::File;
+            if calls_macro
+                && (!is_last || ends_file)
+                && let Some(lines) = self.block_of_bindings(&line.syntax, &state, is_last)
+            {
+                sources = pushed(
+                    sources,
+                    Source::Syntax {
+                        items: lines
+                            .into_iter()
+                            .map(|line| Syntax {
+                                span: call_span.clone(),
+                                ..line
+                            })
+                            .collect(),
+                        index: 0,
+                    },
+                );
+                continue;
+            }
             match self.fragment_form(&line.syntax, &state) {
                 Some(form) => {
                     let line_span = line.span.as_ref().or(line.syntax.span.as_ref());
@@ -520,8 +548,6 @@ impl Module<'_> {
                         naming = naming.after("value", std::mem::take(&mut group_names));
                         scope_steps += 1;
                         added = added.with(step_scope);
-                        // A macro definition also defines its hidden function
-                        fragments.extend(outcome.fragment);
                         fragments.push(Fragment::Step {
                             form: Symbol::from(form.name()),
                             syntax: line.syntax.clone(),
@@ -529,6 +555,9 @@ impl Module<'_> {
                             module: outcome.opened,
                             span: line.span.clone(),
                         });
+                        // A macro definition also defines its hidden function, which starts
+                        // the recursive group after the step
+                        fragments.extend(outcome.fragment);
                     }
                     if is_last && matches!(kind, BlockKind::Let { .. }) {
                         return Err(error(
@@ -566,12 +595,49 @@ impl Module<'_> {
     }
 
     fn resolve_form(&self, syntax: &Syntax, state: &State) -> Option<KernelForm> {
-        let name = identifier(syntax)?;
-        match state.bindings.resolve(&name) {
-            Resolution::Found(Binding {
-                target: Target::Form(form),
-                ..
-            }) => Some(*form),
+        match self.head_target(syntax, state)? {
+            Target::Form(form) => Some(form),
+            _ => None,
+        }
+    }
+
+    /// What the head of a group refers to: a name's binding, or the field of a module known at
+    /// compile time that a qualified name such as `Form.clause` projects, since a form or a
+    /// macro can be a field of a module as well as a name.
+    fn head_target(&self, syntax: &Syntax, state: &State) -> Option<Target> {
+        match (identifier(syntax), syntax.as_group()) {
+            (Some(name), _) => match state.bindings.resolve(&name) {
+                Resolution::Found(binding) => Some(binding.target.clone()),
+                _ => None,
+            },
+            (None, Some([field, module, label])) => {
+                let is_field = matches!(
+                    identifier(field).map(|field| state.bindings.resolve(&field)),
+                    Some(Resolution::Found(Binding {
+                        target: Target::Form(KernelForm::Field),
+                        ..
+                    }))
+                );
+                let module = match state.bindings.resolve(&identifier(module)?) {
+                    Resolution::Found(Binding {
+                        target: Target::Module(id),
+                        ..
+                    }) if is_field => id.clone(),
+                    _ => return None,
+                };
+                let label = label.as_name()?;
+                let exports = self
+                    .loader
+                    .load(&module, &self.id, syntax.span.clone())
+                    .ok()?;
+                exports
+                    .values
+                    .iter()
+                    .rev()
+                    .find(|(name, _)| name == label)
+                    .map(|(_, target)| target.clone())
+                    .filter(|target| matches!(target, Target::Form(_) | Target::Macro { .. }))
+            }
             _ => None,
         }
     }
@@ -668,7 +734,7 @@ impl Module<'_> {
                     )),
                 }
             }
-            KernelForm::Macro => self.macro_definition(&items, span, state, path, naming),
+            KernelForm::Macro => self.macro_definition(&items, span, state, step, path, naming),
             other => Err(error(
                 "internal",
                 format!("`{}` is not a binding fragment", other.name()),
@@ -678,12 +744,16 @@ impl Module<'_> {
     }
 
     /// `(%macro name function)`: the function becomes a hidden definition, and the name a
-    /// macro that importing modules can call.
+    /// macro that importing modules can call.  The function is a value of the recursive group
+    /// after the macro's line, read with the scope of that group, so it can use the helpers
+    /// defined below it.
+    #[allow(clippy::too_many_arguments)]
     fn macro_definition(
         &self,
         items: &[Syntax],
         span: Option<&Span>,
         state: State,
+        step: Scope,
         path: Path,
         naming: &Naming,
     ) -> Outcome<FragmentOutcome> {
@@ -710,7 +780,8 @@ impl Module<'_> {
             name.scopes.with(named.scope("macro")),
             name.span.clone(),
         );
-        let (value, state) = self.expression(function, state, path.child("function"))?;
+        let (value, state) =
+            self.expression(&function.with_scope(step), state, path.child("function"))?;
         let id = named.variable();
         let state = self.bind_value(state, &hidden, Target::Variable(id));
         let state = self.bind_value(
@@ -739,17 +810,12 @@ impl Module<'_> {
         syntax: &Syntax,
         state: &State,
     ) -> Option<(ModuleId, meta_lisp_kernel::VariableId, MacroShape)> {
-        let head = identifier(syntax.as_group()?.first()?)?;
-        match state.bindings.resolve(&head) {
-            Resolution::Found(Binding {
-                target:
-                    Target::Macro {
-                        module,
-                        function,
-                        shape,
-                    },
-                ..
-            }) => Some((module.clone(), *function, *shape)),
+        match self.head_target(syntax.as_group()?.first()?, state)? {
+            Target::Macro {
+                module,
+                function,
+                shape,
+            } => Some((module, function, shape)),
             _ => None,
         }
     }
@@ -776,7 +842,7 @@ impl Module<'_> {
             match self.head_macro(&syntax, state) {
                 None => ControlFlow::Break(Ok(syntax)),
                 Some((module, function, shape)) => {
-                    match self.expand_call(&syntax, &module, function, shape, path, &chain) {
+                    match self.expand_call(&syntax, &module, function, shape, path, &chain, state) {
                         Ok(result) => {
                             let name = syntax
                                 .head_name()
@@ -797,6 +863,7 @@ impl Module<'_> {
     /// One expansion of a macro call.  The macro runs on its arguments with a fresh
     /// introduction scope, which is flipped on its result: names the macro introduces get the
     /// scope, and names from the call lose it, so neither can capture the other.
+    #[allow(clippy::too_many_arguments)]
     fn expand_call(
         &self,
         syntax: &Syntax,
@@ -805,6 +872,7 @@ impl Module<'_> {
         shape: MacroShape,
         path: Path,
         chain: &Vector<Symbol>,
+        state: &State,
     ) -> Outcome<Syntax> {
         if *module == self.id {
             let head = syntax
@@ -850,12 +918,21 @@ impl Module<'_> {
             .map_hint("raise or turn off `depth-limit` in the `[expansion]` table of mlisp.toml"));
         }
         let introduction = path.child(("macro", depth)).scope("introduction");
+        // An indented group after the call is one argument, the tree of its line, or the block
+        // form of its lines; a group of bindings that a rule's `bindings` hole read stays a
+        // block, which the macro can put where bindings go
         let items = syntax
             .as_group()
             .expect("a macro call is a group")
             .iter()
-            .map(|item| item.with_scope(introduction))
-            .collect::<Vec<_>>();
+            .map(|item| match &item.kind {
+                SyntaxKind::Block(block) if !block.bindings_only => {
+                    self.quoted_block(block, &item.scopes, &kernel_scopes(state), state)
+                }
+                _ => Ok(item.clone()),
+            })
+            .map(|item| item.map(|item| item.with_scope(introduction)))
+            .collect::<Outcome<Vec<_>>>()?;
         let (head, arguments) = items.split_first().expect("a macro call has a head");
         let fits = if shape.rest {
             arguments.len() >= shape.fixed
@@ -880,6 +957,7 @@ impl Module<'_> {
             context: shape.context.then(|| head.clone()),
             fixed: arguments[..shape.fixed].to_vec(),
             rest: shape.rest.then(|| arguments[shape.fixed..].to_vec()),
+            bindings: state.bindings.clone(),
         };
         Ok(self
             .loader
@@ -1285,7 +1363,7 @@ impl Module<'_> {
                 ));
             }
         };
-        let category = require_name(category, "a category")?.name;
+        let category = require_name(category, "a category")?;
         let level = match level {
             None => Level::Number(0),
             Some(level) => match &level.kind {
@@ -1317,11 +1395,13 @@ impl Module<'_> {
             ));
         }
         let template = self.template(template, &state)?;
+        // The template was read with the scopes of the rule's line, which its category carries
+        // too; a name that another rule's template put in it has other scopes
         let rule = SyntaxRule {
-            category,
+            category: category.name,
             level,
             pieces: pieces.into(),
-            definition_scopes: template_scopes(&template),
+            definition_scopes: category.scopes,
             template,
             origin: span.cloned(),
         };
@@ -2018,8 +2098,12 @@ impl Module<'_> {
                 ))
             }
             (KernelForm::Quote, [head, item]) => {
-                let (template, unquoted) =
-                    self.unquotes(item, &head.scopes, &state, 0, Vec::new())?;
+                // Qualified heads such as `Form.quote` have no scopes of their own
+                let kernel = match head.as_name() {
+                    Some(_) => head.scopes.clone(),
+                    None => kernel_scopes(&state),
+                };
+                let (template, unquoted) = self.unquotes(item, &kernel, &state, 0, Vec::new())?;
                 let (splices, state) = unquoted.iter().enumerate().try_fold(
                     (Vec::new(), state),
                     |(splices, state), (index, expression)| {
@@ -2162,6 +2246,7 @@ impl Module<'_> {
             scope: notation.clone(),
             scopes: scopes.clone(),
             source: block.source.clone(),
+            macros: None,
         };
         parse_expression(Arc::from([item]), block.end, &context)
     }
@@ -2197,6 +2282,29 @@ impl Module<'_> {
                 None,
             )),
             None => Err(error("malformed-quote", "a quoted block is empty", None)),
+        }
+    }
+
+    /// The lines of a block form `(%let (line ...) line ...)`, as a quoted block of several
+    /// lines builds, where they can stand as lines of the enclosing block: in its middle, or at
+    /// the end of a file when the last of them is a binding.
+    fn block_of_bindings(&self, syntax: &Syntax, state: &State, last: bool) -> Option<Vec<Syntax>> {
+        match (self.head_form(syntax, state), syntax.as_group()) {
+            (Some(KernelForm::Let), Some([_, earlier, later @ ..])) if !later.is_empty() => {
+                // One fragment of a let stands without a group around it
+                let earlier = match self.fragment_form(earlier, state) {
+                    Some(_) => vec![earlier.clone()],
+                    None => group_items(earlier),
+                };
+                let lines: Vec<Syntax> = earlier.into_iter().chain(later.iter().cloned()).collect();
+                let fits = !last
+                    || lines.last().is_some_and(|line| {
+                        self.fragment_form(line, state).is_some()
+                            || self.head_macro(line, state).is_some()
+                    });
+                fits.then_some(lines)
+            }
+            _ => None,
         }
     }
 
@@ -2255,6 +2363,8 @@ impl Module<'_> {
 
     /// `(%clause (pattern ...) [(%when expression pattern)] body)`.
     fn clause(&self, syntax: &Syntax, state: State, path: Path) -> Outcome<(Clause, State)> {
+        // Clauses can be macro calls, as `Form.clause` is
+        let syntax = &self.expand_macros(syntax.clone(), &state, path.child("clause"), &[])?;
         let items = group_items(syntax);
         if self.head_form(syntax, &state) != Some(KernelForm::Clause) {
             return Err(error(
@@ -2497,27 +2607,41 @@ impl Module<'_> {
 }
 
 /// The scopes on the first name of a tree, which `open` gives the names it brings in.
-fn first_name_scopes(syntax: &Syntax) -> ScopeSet {
+/// Whether a syntax rule of the program built part of a line, as the introduction scope of one
+/// of its uses on a name of the line shows.  The printers find such a rule by its introduced
+/// names in the kernel terms too, but a rule whose template builds shared forms, such as
+/// `Form.lambda`, leaves none there.
+fn uses_program_rule(syntax: &Syntax, state: &State) -> bool {
     match &syntax.kind {
-        SyntaxKind::Group(items) => items.first().map(first_name_scopes).unwrap_or_default(),
-        _ => syntax.scopes.clone(),
+        SyntaxKind::Name(_) => syntax.span.as_ref().is_some_and(|span| {
+            state
+                .notation
+                .rules
+                .iter()
+                .filter(|rule| !rule.is_bundled())
+                .any(|rule| syntax.scopes.contains(rule.introduction(span)))
+        }),
+        SyntaxKind::Group(items) => items.iter().any(|item| uses_program_rule(item, state)),
+        _ => false,
     }
 }
 
-/// The scopes that names written directly in a template carry, which mark hole references.
-fn template_scopes(template: &Syntax) -> ScopeSet {
-    name_scopes(template)
-        .into_iter()
+/// The scopes where the kernel's forms are bound, as the block form of a macro's block
+/// argument needs for its `%let`.
+fn kernel_scopes(state: &State) -> ScopeSet {
+    state
+        .bindings
+        .value_bindings(&Symbol::from(KernelForm::Let.name()))
+        .filter(|binding| binding.target == Target::Form(KernelForm::Let))
+        .map(|binding| binding.scopes.clone())
         .min_by_key(ScopeSet::len)
         .unwrap_or_default()
 }
 
-/// The scopes of every name and block in a tree.
-fn name_scopes(syntax: &Syntax) -> Vec<ScopeSet> {
+fn first_name_scopes(syntax: &Syntax) -> ScopeSet {
     match &syntax.kind {
-        SyntaxKind::Name(_) | SyntaxKind::Block(_) => vec![syntax.scopes.clone()],
-        SyntaxKind::Group(items) => items.iter().flat_map(name_scopes).collect(),
-        _ => Vec::new(),
+        SyntaxKind::Group(items) => items.first().map(first_name_scopes).unwrap_or_default(),
+        _ => syntax.scopes.clone(),
     }
 }
 

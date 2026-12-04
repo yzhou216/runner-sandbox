@@ -12,11 +12,11 @@
 //! Every function takes a cursor and returns a new one, so trying a rule and falling back to
 //! another is a matter of keeping the old cursor.
 
-use std::{cell::RefCell, cmp::Reverse, collections::HashMap, sync::Arc};
+use std::{cell::RefCell, cmp::Reverse, collections::HashMap, fmt, sync::Arc};
 
 use imbl::HashSet;
 use meta_lisp_diagnostics::{Diagnostic, Outcome, SourceFile, Span};
-use meta_lisp_reader::{Item, Token, TokenKind};
+use meta_lisp_reader::{Item, NestedGroup, Token, TokenKind};
 use meta_lisp_tree::{
     Associativity, BlockReference, Fixity, Level, MixfixElement, NotationScope, Piece, Repeat,
     ScopeSet, Symbol, Syntax, SyntaxKind, SyntaxRule, rule_continuation_index,
@@ -28,12 +28,20 @@ use crate::{
 };
 
 /// What the parser needs from the place it reads: the notation in scope, the scopes that names
-/// read from tokens get, and the source file.
+/// read from tokens get, the source file, and which names are macros there.
 #[derive(Clone, Debug)]
 pub struct Context {
     pub scope: Arc<NotationScope>,
     pub scopes: ScopeSet,
     pub source: Arc<SourceFile>,
+    pub macros: Option<Arc<dyn Macros>>,
+}
+
+/// Which names are bound to procedural macros where a line is read.  An indented group after
+/// a call of a macro is one argument, read as a block, rather than more of the line, which is
+/// how a macro call on a binding line takes a declaration.
+pub trait Macros: fmt::Debug {
+    fn is_macro(&self, name: &Syntax) -> bool;
 }
 
 /// How tightly an expression binds.  Atoms and applications bind tighter than every level.
@@ -411,7 +419,10 @@ impl<'context> Parser<'context> {
     // Expressions
 
     /// An expression of at least `min` strength.  `cover` is set when the expression starts
-    /// where a hole or group starts, which is where a rule such as `=>` may reinterpret it.
+    /// where a hole or group starts, which is where a rule such as `=>` may reinterpret it.  At
+    /// the strength of an atom, as the last hole of a prefix rule at `level application` reads,
+    /// the expression is one argument of an application: an atom and the rules at `level
+    /// application` after it, such as projection.
     fn expression(
         &self,
         cursor: Cursor,
@@ -426,7 +437,7 @@ impl<'context> Parser<'context> {
             let (left, cursor) = self.postfix_application(left, cursor, mode)?;
             // With mixfix off, as in the Lisp surface, juxtaposition applies only to the
             // contents of a group, so an expression is one item
-            if self.scope().mixfix {
+            if self.scope().mixfix && min != ATOM {
                 self.application(left, cursor, stops, mode)?
             } else {
                 (left, cursor)
@@ -671,7 +682,8 @@ impl<'context> Parser<'context> {
     }
 
     /// Arguments applied to a term by juxtaposition.  A rule that starts with a literal may be
-    /// the last argument, since its last hole takes everything to its right.
+    /// the last argument, since its last hole takes everything to its right, unless it binds
+    /// as tightly as an atom, as a closed rule or a prefix rule at `level application` does.
     fn application(
         &self,
         function: Term,
@@ -681,8 +693,18 @@ impl<'context> Parser<'context> {
     ) -> Parsed<Term> {
         let mut position = cursor;
         let mut arguments: Vec<Syntax> = Vec::new();
+        let calls_macro = self
+            .context
+            .macros
+            .as_ref()
+            .is_some_and(|macros| macros.is_macro(&function.syntax));
         loop {
             match position.peek() {
+                Some(Item::Nested(nested)) if calls_macro => {
+                    arguments.push(self.block(nested, false));
+                    position = position.advance();
+                    break;
+                }
                 Some(Item::Nested(_)) => position = self.continued(&position)?,
                 Some(item) if self.can_start_atom(item, stops, mode) => {
                     let (argument, after) = self.atom(position.clone(), mode)?;
@@ -696,9 +718,17 @@ impl<'context> Parser<'context> {
                         && !self.continues_expression(token, mode) =>
                 {
                     let (argument, after) = self.prefix(position.clone(), stops, mode)?;
+                    let (argument, after) = if argument.strength == ATOM {
+                        self.postfix_application(argument, after, mode)?
+                    } else {
+                        (argument, after)
+                    };
+                    let last = argument.strength != ATOM;
                     arguments.push(argument.syntax);
                     position = after;
-                    break;
+                    if last {
+                        break;
+                    }
                 }
                 _ => break,
             }
@@ -1347,6 +1377,26 @@ impl<'context> Parser<'context> {
         }
     }
 
+    /// An indented group as a block that the expander reads when it reaches it, with the
+    /// notation in scope here.
+    fn block(&self, nested: &NestedGroup, bindings_only: bool) -> Syntax {
+        let block = BlockReference {
+            source: nested.source.clone(),
+            start: nested.start,
+            end: nested.end,
+            column: nested.column,
+            notation: self.context.scope.clone(),
+            bindings_only,
+            group: false,
+        };
+        let span = Span::new(nested.source.clone(), nested.start, nested.end);
+        Syntax::new(
+            SyntaxKind::Block(Arc::new(block)),
+            Some(span),
+            self.context.scopes.clone(),
+        )
+    }
+
     /// One match of a hole of a category.
     fn hole_one(
         &self,
@@ -1357,25 +1407,9 @@ impl<'context> Parser<'context> {
     ) -> Parsed<Syntax> {
         match &**category {
             "block" | "bindings" if cursor.peek_nested().is_some() => {
-                let nested = cursor.peek_nested().expect("checked above").clone();
-                let block = BlockReference {
-                    source: nested.source.clone(),
-                    start: nested.start,
-                    end: nested.end,
-                    column: nested.column,
-                    notation: self.context.scope.clone(),
-                    bindings_only: &**category == "bindings",
-                    group: false,
-                };
-                let span = Span::new(nested.source.clone(), nested.start, nested.end);
-                Ok((
-                    Syntax::new(
-                        SyntaxKind::Block(Arc::new(block)),
-                        Some(span),
-                        self.context.scopes.clone(),
-                    ),
-                    cursor.advance(),
-                ))
+                let nested = cursor.peek_nested().expect("checked above");
+                let block = self.block(nested, &**category == "bindings");
+                Ok((block, cursor.advance()))
             }
             "bindings" | "binding" => self.binding(cursor, stops),
             "name" => {
@@ -1439,9 +1473,10 @@ impl<'context> Parser<'context> {
                     _ => self.fail(&cursor, "expected a parenthesized group"),
                 }
             }
+            // One argument, which no rule such as `=>` reinterprets
             other => match Mode::of(other) {
                 Some(mode) => self
-                    .expression(cursor, min, stops, true, mode)
+                    .expression(cursor, min, stops, min != ATOM, mode)
                     .map(|(term, after)| (term.syntax, after)),
                 None => self.created(category, cursor, stops),
             },

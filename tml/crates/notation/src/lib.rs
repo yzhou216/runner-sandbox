@@ -17,7 +17,7 @@ use meta_lisp_diagnostics::Outcome;
 use meta_lisp_reader::Item;
 use meta_lisp_tree::Syntax;
 
-pub use parser::Context;
+pub use parser::{Context, Macros};
 pub use pieces::parse_pieces;
 pub use template::{Bindings, Matched, instantiate};
 
@@ -100,6 +100,7 @@ mod tests {
             scope: Arc::new(scope.clone()),
             scopes: ScopeSet::empty(),
             source: source.clone(),
+            macros: None,
         };
         let lines = block_lines(&source, 0, BlockShape::file(&source), &scope.tokens)
             .expect("template reads");
@@ -185,6 +186,7 @@ mod tests {
             scope: Arc::new(scope.clone()),
             scopes: ScopeSet::empty(),
             source: source.clone(),
+            macros: None,
         };
         let lines = block_lines(&source, 0, BlockShape::file(&source), &scope.tokens)?;
         parse_line(lines[0].items.clone(), lines[0].end, &context).map(|syntax| syntax.to_string())
@@ -288,6 +290,52 @@ mod tests {
             ),
             "(%define (area s) (match s (%lambda (%clause (Circle r) (_*_ r r)) (%clause (Square w) w))))"
         );
+    }
+
+    #[test]
+    fn an_ellipsis_repeats_the_item_before_it() {
+        let scope = standard().apply(&NotationBinding::Token(TokenRule::Delimiter("...".into())));
+        let cases = rule(
+            &scope,
+            "expression",
+            vec![
+                literal("cases"),
+                Piece::Group {
+                    name: Some("clauses".into()),
+                    alternatives: Arc::from([Arc::from([
+                        literal("|"),
+                        hole("patterns", "pattern", Repeat::OneOrMore),
+                        Piece::Group {
+                            name: None,
+                            alternatives: Arc::from([Arc::from([
+                                literal("when"),
+                                hole("guard", "expression", Repeat::One),
+                            ])]),
+                            repeat: Repeat::Optional,
+                        },
+                        literal("=>"),
+                        hole("body", "block", Repeat::One),
+                    ])]),
+                    repeat: Repeat::OneOrMore,
+                },
+            ],
+            "%lambda (%clause (patterns ...) guard body) ...",
+        );
+        let scope = scope.apply(&cases);
+        assert_eq!(
+            shows(&scope, "cases | x y => x | 0 n when n == 0 => n"),
+            "(%lambda (%clause (x y) x) (%clause (0 n) (_==_ n 0) n))"
+        );
+        let nothing_repeated = rule(
+            &scope,
+            "expression",
+            vec![
+                literal("both"),
+                hole("items", "expression", Repeat::OneOrMore),
+            ],
+            "f ... items",
+        );
+        assert!(parse(&scope.apply(&nothing_repeated), "both 1").is_err());
     }
 
     /// Found while fuzzing: a rule that reads a whole group and then fails, as an annotation

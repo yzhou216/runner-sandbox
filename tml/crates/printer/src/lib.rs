@@ -640,10 +640,30 @@ pub(crate) fn print_module<P: Clone>(
         .map(Unit::Fragment)
         .chain(body.iter().map(Unit::Body))
         .collect::<Vec<_>>();
-    let origins = units
+    // The items that one macro call expands to, as a call on a line of its own can expand to
+    // several, are that call: the first stands at the call, and the others leave nothing
+    let call_at = |origin: &Origin| {
+        module.macro_calls.iter().find(|call| {
+            call.source().path() == source.path()
+                && (call.start()..call.end().max(call.start() + 1)).contains(&origin.start)
+        })
+    };
+    let (origins, repeated): (Vec<Option<Origin>>, Vec<bool>) = units
         .iter()
-        .map(|unit| unit.origin(source))
-        .collect::<Vec<_>>();
+        .scan(None::<usize>, |previous_call, unit| {
+            let origin = unit.origin(source);
+            let call = origin.as_ref().and_then(call_at).map(Span::start);
+            let repeated = call.is_some() && call == *previous_call;
+            *previous_call = call;
+            Some(match (origin, call) {
+                _ if repeated => (None, true),
+                (Some(origin), Some(start)) if start < origin.start => {
+                    (Some(Origin::new(source, start, start)), false)
+                }
+                (origin, _) => (origin, false),
+            })
+        })
+        .unzip();
     let placed = place(&module_comments(module, &fragments)?, &origins);
     let as_written =
         |index: usize| verbatim(source, &origins, &placed.leading, &placed.trailing, index);
@@ -681,6 +701,12 @@ pub(crate) fn print_module<P: Clone>(
         Unit::Body(body) => introducing_rule(body, &rules),
         Unit::Fragment(_) => None,
     };
+    // A line that uses a syntax rule of the program, which a rule that builds shared forms
+    // shows only by the names of its use before expansion
+    let rule_use = |index: usize| {
+        extent(index)?;
+        module.rule_uses.iter().find(|line| within(index, line))
+    };
     // An item follows a blank line where the source has one before it or its comments
     let separated = |index: usize, first: Option<usize>| {
         first
@@ -698,8 +724,11 @@ pub(crate) fn print_module<P: Clone>(
         initial,
         |(printer, switched, items), (index, unit)| -> Outcome<_> {
             let switched = switched || (mode == Mode::Format && switches_surface(unit));
-            // The hidden function of a macro is printed as the macro's own line
-            if matches!(unit, Unit::Fragment(Fragment::Define { name, .. }) if is_macro_function(&name.name)) {
+            // The hidden function of a macro is printed as the macro's own line, and the items
+            // after the first that a macro call expands to as the call
+            if repeated[index]
+                || matches!(unit, Unit::Fragment(Fragment::Define { name, .. }) if is_macro_function(&name.name))
+            {
                 return Ok((printer, switched, items));
             }
             // Text kept as written already holds the comments before it
@@ -708,7 +737,8 @@ pub(crate) fn print_module<P: Clone>(
                     if switched
                         || is_raw(index)
                         || macro_call(index).is_some()
-                        || rule_name(index).is_some() =>
+                        || rule_name(index).is_some()
+                        || rule_use(index).is_some() =>
                 {
                     (as_written(index), true)
                 }
@@ -741,6 +771,16 @@ pub(crate) fn print_module<P: Clone>(
                             .at_optional(origins[index].map(|origin| {
                                 Span::new(module.source.clone(), origin.start, origin.start)
                             })),
+                        ));
+                    }
+                    (None, None) if rule_use(index).is_some() => {
+                        return Err(Box::new(
+                            Diagnostic::error(
+                                "convert-rule",
+                                "conversion cannot print what a syntax rule of the program builds \
+                                 in another surface yet",
+                            )
+                            .at_optional(rule_use(index).cloned()),
                         ));
                     }
                     (None, None) => (print(&printer, *unit, &placed.inner[index])?, false),

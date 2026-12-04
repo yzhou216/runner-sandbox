@@ -26,7 +26,7 @@ target, and the entries below say what the code does today.
 | Types | Hindley-Milner with levels, rows for records, equality types, rigid signature variables and polymorphic recursion through a signature, and `Lazy` elaborated during checking as [types](types.md#elaboration) describes: lazy parameters, which nested lambdas may take, lazy constructor fields, and partial applications that keep the lazy parameters they leave, so a call of one delays those arguments |
 | Patterns | Exhaustiveness and redundancy checks, with a missing case named in the error and a hint for a misspelled constructor |
 | Modules | `import`, `open`, notation export, cycle detection, parallel compilation of independent files, and a cache of interfaces and code under `build/` that later commands load imported modules from |
-| Macros | `macro` definitions with `Context`, `Syntax` and `List Syntax` parameters, `quote` and `unquote`, syntax trees as values that keep their scopes, `Syntax.introduceAtUseSite` |
+| Macros | `macro` definitions with `Context`, `Syntax` and `List Syntax` parameters, qualified calls such as `Debugging.debug`, an indented block as an argument and an expansion of several lines, `quote`, `unquote` and `unquoteSplice`, syntax trees as values that keep their scopes, `Syntax.location`, `Syntax.introduceAtUseSite`, `Context.isBound`, `isConstructor` and `sameBinding`, `...` in templates and the `Form` module for programs' rules |
 | Evaluation | A CEK-style machine with proper tail calls, arbitrary-precision integers through malachite, memoized thunks |
 | Conversion | `mlisp convert --to standard` and `--to lisp`, with comments, and with parentheses only where the fixities in scope need them |
 | Formatting | `mlisp format`, which prints, rewrites with `--write` or checks with `--check`, and refuses any result that expands to different kernel terms; the files in `library/` are formatted |
@@ -58,49 +58,79 @@ formatting, and that groff draws the manual pages without a warning.
 
 The four fuzz targets of [implementation](implementation.md#testing) are under
 `fuzz/`, and `nix flake check` runs each over its seed corpus.  Nothing fuzzes
-them on a schedule, since the repository has no continuous integration, so the
-milestone's hour per reader target has not been reached: on 2026-12-03 each
-target ran for 20 minutes, about 1.46 million inputs for `read-kernel`, 1.33
-million for `read-standard`, 298,000 for `parse-standard` and 73,000 for
-`format-idempotent`, without a failure.  Fuzzing found a lexer panic on a
-fraction followed by a character of several bytes, and probing nested input
-found that each level of parentheses or brackets doubled the parser's time; both
-are fixed and tested.  About 2,000 levels of nested parentheses, a sum or a `∷`
-chain of 2,000 terms, or 2,000 nested kernel forms overflowed the stack of the
-main thread, so the tool now runs its command on a thread with a 1 GiB stack,
-which has held 50,000 levels;
-`crates/command-line/tests/nesting.rs` runs 10,000.  Some of these programs take
-time that grows faster than their length.  An `else if` chain of 250 branches
-takes 2 seconds to expand and one of 1,000 takes 27, a sum of 50,000 terms takes
-13 seconds to compile, and 5,000 nested Lisp `(+ 1 ...)` forms take 16 seconds
-and 3.4 GB.  The benchmarks in `crates/driver/benches/front-end.rs` compile but
-have not been run, so this page records no numbers yet.
+them on a schedule, since the repository has no continuous integration.  On
+2026-12-03 each target ran for 20 minutes on the development machine, and on
+2026-12-04 for an hour on a GitHub-hosted `ubuntu-latest` runner, which meets
+the milestone's hour per reader target: 7.59 million inputs for `read-kernel`,
+5.83 million for `read-standard`, 284,000 for `parse-standard` and 616,000 for
+`format-idempotent`, without a failure.  The first hour of `parse-standard`
+ended in a segmentation fault without a saved input, most likely a stack
+overflow, since the target expanded its input on libFuzzer's thread; every check
+now runs on a thread with the stack that `mlisp` gives the compiler, and the
+hour after that change passed.  Fuzzing found a lexer panic on a fraction
+followed by a character of several bytes, and probing nested input found that
+each level of parentheses or brackets doubled the parser's time; both are fixed
+and tested.  About 2,000 levels of nested parentheses, a sum or a `∷` chain of
+2,000 terms, or 2,000 nested kernel forms overflowed the stack of the main
+thread, so the tool now runs its command on a thread with a 1 GiB stack, which
+has held 50,000 levels; `crates/command-line/tests/nesting.rs` runs 10,000.
+Some of these programs take time that grows faster than their length.  An
+`else if` chain of 250 branches takes 2 seconds to expand and one of 1,000 takes
+27, a sum of 50,000 terms takes 13 seconds to compile, and 5,000 nested Lisp
+`(+ 1 ...)` forms take 16 seconds and 3.4 GB.  The benchmarks in
+`crates/driver/benches/front-end.rs` compile but have not been run, so this page
+records no numbers yet.
 
 The checks of the documentation and of the nothing-reserved rule in
 [implementation](implementation.md#testing) are tests of the driver crate.
 `crates/driver/tests/documentation.rs` compiles the examples of the documents:
-of 219 blocks, 179 run and 40 are fragments, and 18 of those that run are listed
+of 219 blocks, 179 run and 40 are fragments, and 6 of those that run are listed
 in `crates/driver/tests/documentation/known-failures.txt`.
 `crates/driver/tests/prelude_names.rs` checks that no literal of the compiler
 crates spells a name that the library exports, except those its allow list
 names with a reason.
 
-Besides the departures below, the known failures show these gaps: templates
-repeat with `%each`, not `...`; user code cannot reach kernel forms such as
-`%let`, so a template of a program's own that uses one does not resolve;
-`unquoteSplice` and the Lisp layer's `'` and `,` do not exist; and
-`mlisp format` moves a comment at the end of a line inside a Lisp form to the
-end of the form.  `open M only name ...` is not implemented either; its examples
-are fragments that open a module the documents do not show.
+Besides the departures below, the known failures show these gaps: the `where`
+example of [notation](notation.md#examples) uses the kernel's `%let` in a
+program's own template, where kernel forms are bound only in the prelude's
+starting scope and by `import "kernel"`.
+`open M only name ...` is not implemented either; its examples are fragments
+that open a module the documents do not show.
 
 ## Departures from the design
 
 ### Kernel
 
-- **Templates produce kernel terms.** The shared form tree and the `Form` module
-  from [surfaces](surfaces.md#the-shared-form-tree) do not exist yet.  Templates
-  build kernel forms directly, so surface conversion and formatting work on
-  kernel terms and the source around them (see below).
+- **Templates produce kernel terms.** The shared form tree of
+  [surfaces](surfaces.md#the-shared-form-tree) does not exist yet.  The
+  prelude's templates build kernel forms directly, so surface conversion and
+  formatting work on kernel terms and the source around them (see below).  The
+  one named form is
+  `type`, which the prelude binds to `%data` with `%alias`: a data declaration
+  in either surface is `(type (Name parameter ...) constructor ...)`, so a macro
+  can recognize it by its head with `Context.sameBinding`.  The header is a
+  group even without parameters, `(type (Color) Red Green)`, where the table in
+  [macros](macros.md#the-syntax-type) shows `(type Color Red Green)`, since
+  `%data` reads a name followed by a group as a name and its parameters.
+- **A `Form` module for programs' rules.** The standard notation binds
+  `Form = %import "standard/form"`, which both surfaces see and a program's
+  templates use, as
+  `Form.lambda (Form.clause patterns body)` does.  The forms with the shapes of
+  kernel forms are aliases of them: `lambda`, `signature`, `annotate`,
+  `record`, `field`, `update`, `list`, `open`, `hide`, `alias`, `fixity`,
+  `import`, `syntax`, `quote` and `unquote`.  `clause`, `define`, `block`,
+  `where`, `localOpen`, `type`, `constructor` and `typeAlias` are macros that
+  expand to kernel forms.  A template splices what a repeated hole matched, as
+  [notation](notation.md#templates) says, so a form takes the parts of a
+  repetition in sequence, as `(Form.clause pattern ... body)` does, and
+  `Form.clause` takes no guard, since a guard and a pattern cannot be told apart
+  in sequence.  `destructure` and `macro` do not exist.  The expander resolves
+  a qualified head such as `Form.clause` to the form or macro that the module
+  exports, and expands a macro call where `%lambda` expects a clause.  A line
+  that uses a program's rule is kept as written when formatting, which the
+  expander records by the rule's introduction scope on the line's names before
+  expansion, since a rule that builds shared forms leaves none of its names in
+  the kernel terms.
 - **`%list` is a form.** `(%list a b c)` builds a list in expressions and
   patterns.  The design has `Form.list`.
 - **`%define` has a function shape.**
@@ -114,7 +144,12 @@ are fragments that open a module the documents do not show.
   syntax rule or every token rule.  Both surfaces' notation layers start with
   both, so opening one replaces the other's notation.
 - **Quote placeholders.** The expander replaces each `(%unquote e)` with
-  `(%splice n)` and evaluates the splices when the quote is evaluated.
+  `(%splice n)` and evaluates the splices when the quote is evaluated.  The type
+  checker writes the placeholder of a splice whose type is a list as
+  `(%spliceList n)`, which the evaluator replaces by the list's trees among the
+  items of the group around it, as [macros](macros.md#quote-and-unquote) has
+  `%unquote` splice by its operand's type; such a splice that is not inside a
+  group is the error `misplaced-splice`.
 - **Steps keep their notation.** Each step in the expanded module records the
   notation in effect after it, and the module records the notation it starts in,
   so that conversion knows the fixities and comment markers at every point.
@@ -141,6 +176,16 @@ are fragments that open a module the documents do not show.
 
 ### Notation
 
+- **`...` is read by the compiler.** An item of a template's group followed by
+  `...` is repeated once per match, as
+  [prelude](prelude.md#syntax-rules) describes, next to the kernel's `%each`.
+  A hole that a repeated hole or an unnamed repeated group bound to a sequence
+  is repeated item by item; otherwise the repetition is the innermost named
+  group that holds every grouped hole the item uses.  One `...` repeats one
+  level.  Both preludes declare `...` a delimiter, so it is one token, and the
+  kernel recognizes it by position inside a template, as it does `%each`;
+  [kernel](kernel.md#what-the-kernel-fixes) lists `%each` among the words it
+  fixes, but not `...`.
 - **A repeated group's nodes are located at the group.** What a template builds
   for one match of a repeated group, such as one clause of a `|` lambda, has the
   span of that match.  The rest of an expansion has the span of the whole rule
@@ -154,6 +199,19 @@ are fragments that open a module the documents do not show.
   mixfix name whose first part it is in every scope, and the resolver does it,
   not the parser.  The trees of `(- a b)` and `a - b` therefore differ until
   resolution.
+- **Prefix rules at `level application`.** A rule that starts with a literal
+  and ends with a hole may have `level application`, which
+  [notation](notation.md#levels) gives only to postfix rules.  Its last hole
+  then reads one argument of an application, an atom with the rules at
+  `level application` after it, and the rule's result is an argument too, so
+  more arguments may follow it.  The prelude's `quote`, `unquote` and
+  `unquoteSplice` use this to take one operand, so `unquote f unquote x` applies
+  one unquoted tree to another.  A closed rule that starts with a literal is an
+  argument in the same way.
+- **Quoted binding lines.** `quote (f x = 1)` quotes a definition: a second
+  `quote` rule reads a binding line in parentheses, and is tried before the
+  expression reading, in which `=` would be a name.  A quoted `(x : T)` is
+  therefore a signature, not an annotation.
 - **Literal-led rules cannot be shadowed by values.** A value named `if` does
   not hide the `if_then_else_` operator.
 - **The open warning is shorter.** An `open` that changes a spelling's fixity
@@ -255,13 +313,37 @@ are fragments that open a module the documents do not show.
   the whole call.  A group led by a macro is a call even without arguments, so
   `(+)` calls `+`.
 - **A `Context` is the call's head.** `type Context = Syntax`, and the value is
-  the head of the call with the call site's scopes. `Syntax.introduceAtUseSite`
-  is the one thing it supports; `Context.isBound`, `Context.sameBinding` and the
-  name supply are not implemented.
+  the head of the call with the call site's scopes.  `Context` is also a record
+  of the prelude with `isBound`, `isConstructor` and `sameBinding`, on the
+  kernel primitives `%isBound`, `%isConstructor` and `%sameBinding`, which ask
+  the binding table at the call while the macro runs and abort at any other
+  time.  A name that a macro builds from text resolves where the macro is
+  defined.  Two names are the same binding when they resolve to bindings with
+  the same target, so an alias is the same binding as what it names, and two
+  unbound names are when they are spelled alike.  Native code aborts on these
+  primitives.  The name supply is not implemented.
+- **Block arguments.** An indented group after a macro call is one argument:
+  the parser reads it as a block when the name before it resolves to a macro,
+  and the macro receives the tree of its one line, or the block form
+  `(%let (line ...) last)` of several lines.  A call on a binding line whose
+  expansion is such a block form puts the block's lines into the enclosing
+  block, as lines of its recursive group, each located at the call.
+- **A macro's function sees the group after it.** The function of
+  `macro name ... = body` is a value of the recursive group that starts after
+  the macro's line, so it can call the helpers defined below it, as the deriving
+  example of [macros](macros.md#deriving-a-show-function) does.
+  [Kernel](kernel.md#recursive-groups) makes `%macro` a step of its own, whose
+  scope is what follows it, and says nothing of what its function can see.
 - **A small `Syntax` module.** `Syntax.name`, `integer`, `float`, `text`,
-  `group`, `children`, `render`, `introduceAtUseSite` and `reject` exist;
-  `withChildren` and `location` do not. `reject` reports its message at the
-  call, not at the tree it is given.
+  `group`, `children`, `render`, `location`, `introduceAtUseSite` and `reject`
+  exist; `withChildren` does not. `reject` reports its message at the call, not
+  at the tree it is given.
+- **Trees that a macro builds have no place.** `Syntax.location`, the kernel
+  primitive `%location`, gives where a tree read from source starts, with the
+  path relative to the project root.  A tree that a macro builds with a
+  constructor has no span, so `location` aborts on it, and `mlisp convert` does
+  not list the macro calls that use `location`.  Native code aborts on
+  `%location` as on the other primitives on trees.
 - **`Syntax.render` does not read fixities.** It writes an operator in an open
   first or last hole of another operator in parentheses, so `(1 + 2) * 3 :: [4]`
   renders as `((1 + 2) * 3) :: [4]`; the text reads back as the same tree under
@@ -300,7 +382,8 @@ sets how many.
   several conditions converts to the Lisp surface as a `cond`.
 - **The program's own macros and rules stay as written.** A line that calls a
   macro from outside the bundled library, or uses a syntax rule the program
-  defines, is printed as written when formatting, and conversion refuses it,
+  defines, is printed as written when formatting, once for all the items that a
+  call expands to, and conversion refuses it,
   since its expansion's names resolve where the macro or rule is defined and
   printing them would change what they mean.  The printer finds such a rule's
   names by their introduction scope, which it recomputes from each name's span.
@@ -318,9 +401,11 @@ sets how many.
   line of its own goes with the item after it, unless it is indented under the
   item before it; a comment after code goes with that code's item.  The standard
   printer places comments among the clauses of a definition, the lines of a
-  block and the `|` clauses of a lambda; the Lisp printer places them before the
-  top-level item they are in.  A single comment at the end of a line stays at
-  the end of its item.
+  block and the `|` clauses of a lambda.  The Lisp printer places a comment at
+  the end of a line inside a top-level item after the part of the item it
+  follows, and ends the printed line there; it places the other comments inside
+  an item before the item.  A single comment at the end of an item's last line
+  stays at the end of its item.
 - **Blank lines are kept between lines, not inside them.** A blank line between
   top-level items or between the lines of a block stays; layout inside one
   expression is the printer's own.
@@ -402,9 +487,10 @@ The layer has every form of [surfaces](surfaces.md#the-lisp-surface) except
 token aliases, which it settles with ordinary aliases (below): `define`,
 `signature`, `lambda`, `match`, `match-lambda`, `cond`, `let`, `list`, `record`,
 `update`, `annotate`, `as` and `or` patterns, `type`, `type-alias`, `open`,
-`hide`, `alias`, `fixity`, `syntax`, `quote`, `unquote`, `macro` with
-`(context name)` and `(rest name)` parameters, `infix`, `prefix` and `postfix`,
-local open, `Cons`, and a variadic `->`.
+`hide`, `alias`, `fixity`, `syntax`, `quote`, `unquote`, `unquoteSplice` and
+their short spellings `'`, `,` and `,@`, `macro` with `(context name)` and
+`(rest name)` parameters, `infix`, `prefix` and `postfix`, local open, `Cons`,
+and a variadic `->`.
 
 - **`cond` aborts when no clause applies.** `otherwise` is another name for
   `True`, and a `cond` without it aborts if every condition is false.
@@ -421,6 +507,12 @@ local open, `Cons`, and a variadic `->`.
   as one call.
 - **Spelling settlements.** `-` means `_-_`, `negate` means `-_`, and `pair`
   means `_,_`.
+- **Short quotation spellings.** `'`, `,` and `,@` are delimiters and token
+  aliases of `quote`, `unquote` and `unquoteSplice`, and rules at
+  `level application` read each name with one datum after it, as
+  [macros](macros.md#quote-and-unquote) describes.  A standard-surface name that
+  holds `'` or `,` cannot be read in the Lisp surface, and the converter does
+  not rename it.
 
 ### Manifest
 
@@ -714,8 +806,8 @@ constructed values.
   after `Lazy` elaboration and inference: the parameter and result types of
   every lambda, the scheme of every definition, and the instantiation of every
   polymorphic use, with each binding's name made unique.
-  `Model/Typed/Certificate.lean` reads it and checks it with `infer`.  Of the 61
-  modules, 48 check, every library module among them; `mlisp` rejects 13, the
+  `Model/Typed/Certificate.lean` reads it and checks it with `infer`.  Of the 66
+  modules, 53 check, every library module among them; `mlisp` rejects 13, the
   corpus's error tests; and none is skipped.
   `model/certificates.expected` lists the modules that are not checked, and the
   check fails when the list changes, so coverage changes in review.
@@ -749,7 +841,8 @@ constructed values.
     with its float computations replaced by aborts.
   - A quotation is printed as `(%quote "template" splice ...)`, its template
     written as a string with a placeholder `(%splice n)` for the tree of each
-    splice.  The reader reads it as the term that `Model/Typed/Quotation.lean`
+    splice, and `(%spliceList n)` for a list of trees spliced among the items of
+    a group.  The reader reads it as the term that `Model/Typed/Quotation.lean`
     builds: a function whose parameters receive the splices' trees, applied to
     the splices, so that they are evaluated first, in order and once each, as in
     the interpreter, with a body that builds the template's tree by applications
@@ -757,20 +850,27 @@ constructed values.
     other, so a splice that is not a tree fails, even one that no placeholder
     refers to, and type safety covers it with no new case.  `HasType.quotation`
     proves the typing rule this gives: where the tree and list constructors have
-    their kernel types, as the reader declares them, a quotation has the type
-    `%tree` when every splice does.
+    their kernel types, as the reader declares them, a quotation whose splices
+    are trees has the type `%tree` when every splice does.  A splice of a list
+    is a parameter of the type of lists of trees, and putting its trees among
+    other items needs the lists appended, which takes recursion that the
+    template's term does not have, so the model does not compute it: like
+    `%render`, the group aborts.  The checker still checks the splice against
+    the type of lists of trees.
   - The model's trees leave out the hygiene scopes that the interpreter keeps on
     names, so a tree of the model is the interpreter's tree without its scopes.
     `%introduce`, which only changes scopes, is read as the function that gives
-    its tree as it is, and `%render`, which writes a tree as standard-surface
-    text, is opaque like the float primitives, a function of its type that
-    aborts.  Type safety then holds of the module with its trees without scopes
-    and its renderings replaced by aborts.  The interpreter compares and shows a
-    tree by its printed text, and the model a constructed value by its
-    constructors, so `%equal`, `%compare` and `%show` on trees may give other
-    results in the model; type safety does not depend on which.  A template that
-    holds a block of bindings, which the certificate shows only by its position
-    in the source, is skipped, since the model's trees have no blocks.
+    its tree as it is.  `%render`, which writes a tree as standard-surface text,
+    and `%location`, which gives where a tree starts in the source, are opaque
+    like the float primitives, functions of their types that abort, since the
+    model's trees hold no places.  Type safety then holds of the module with its
+    trees without scopes and its renderings and locations replaced by aborts.
+    The interpreter compares and shows a tree by its printed text, and the model
+    a constructed value by its constructors, so `%equal`, `%compare` and `%show`
+    on trees may give other results in the model; type safety does not depend on
+    which.  A template that holds a block of bindings, which the certificate
+    shows only by its position in the source, is skipped, since the model's
+    trees have no blocks.
   - `mlisp expand --typed` prints a field of an earlier module's record, such as
     `Stack.push`, as an assumed name, and a module's record used as a value, as
     the prelude re-exports `Syntax`, as a record of such fields, each at its

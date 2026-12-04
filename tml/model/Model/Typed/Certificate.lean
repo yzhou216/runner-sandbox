@@ -58,9 +58,11 @@ is read as the term of `Model.Typed.Quotation` that builds the template's tree f
 trees, and the checker checks it as it checks any term.  The model's trees leave out the hygiene
 scopes that the interpreter's trees carry, so `%introduce`, which gives a tree the scopes of a
 macro call, is read as the function that gives its tree as it is.  `%render`, which writes a
-tree as standard-surface text, is opaque like the float primitives, a function of its type that
-aborts.  A template that holds a block of bindings, which the certificate shows only by its
-position in the source, stays outside the core.
+tree as standard-surface text, and `%location`, which gives the place in the source where a
+tree starts, are opaque like the float primitives, functions of their types that abort, and so
+are `%isBound`, `%isConstructor` and `%sameBinding`, which answer from the scope at a macro call.
+A template that holds a block of bindings, which the certificate shows only by its position in the
+source, stays outside the core.
 
 A module's body, the record of what it exports, uses its polymorphic values at type variables
 that no scheme generalizes.  The module is checked where these variables admit equality, as a
@@ -252,27 +254,44 @@ describes.  The model's trees have no scopes, so it gives its tree as it is. -/
 def introduce : Term :=
   .lambda [treeType, treeType] treeType [.plain [.wildcard, .variable "tree"] (.variable "tree" [])]
 
-/-- The primitives on syntax trees: `%introduce`, and `%render`, which the model does not
-compute. -/
+/-- The primitives on syntax trees: `%introduce`, and `%render` and `%location`, which the
+model does not compute, since its trees hold no places in the source, and `%isBound`,
+`%isConstructor` and `%sameBinding`, which answer from the scope at a macro call, which the model
+does not have. -/
 def treePrimitive : String → Option Term
   | "%introduce" => some introduce
   | "%render" => some (opaquePrimitive "%render" [treeType] .string)
+  | "%location" => some (opaquePrimitive "%location" [treeType] .string)
+  | "%isBound" => some (opaquePrimitive "%isBound" [treeType, treeType] .integer)
+  | "%isConstructor" => some (opaquePrimitive "%isConstructor" [treeType, treeType] .integer)
+  | "%sameBinding" =>
+    some (opaquePrimitive "%sameBinding" [treeType, treeType, treeType] .integer)
   | _ => none
 
-/-- The template of a quotation with `count` splices, from the tree that its string holds.  A
-placeholder `(%splice n)` refers to the splice at position `n`; one without such a splice stays
-in the tree, as in the interpreter.  A block of bindings, which the string shows only by its
-position in the source, is outside the core. -/
-partial def template (count : Nat) : Sexp → Reading Template
-  | .atom spelling => .ok (.name spelling)
-  | .integer value => .ok (.integer value)
-  | .float spelling => .ok (.float spelling)
-  | .text value => .ok (.text value)
-  | .group [.atom "%splice", .integer index] =>
-    if index < count then .ok (.splice index.toNat)
-    else .ok (.group [.name "%splice", .integer index])
-  | .group (.atom "%block" :: _) => unsupported "quotations of blocks of bindings"
-  | .group items => do .ok (.group (← items.mapM (template count)))
+mutual
+  /-- The template of a quotation with `count` splices, from the tree that its string holds.  A
+  placeholder `(%splice n)` refers to the splice at position `n`, and `(%spliceList n)` among
+  the items of a group to the list that the splice at position `n` gives; one without such a
+  splice stays in the tree, as in the interpreter.  A block of bindings, which the string shows
+  only by its position in the source, is outside the core. -/
+  partial def template (count : Nat) : Sexp → Reading Template
+    | .atom spelling => .ok (.name spelling)
+    | .integer value => .ok (.integer value)
+    | .float spelling => .ok (.float spelling)
+    | .text value => .ok (.text value)
+    | .group [.atom "%splice", .integer index] =>
+      if index < count then .ok (.splice index.toNat)
+      else .ok (.group [.one (.name "%splice"), .one (.integer index)])
+    | .group (.atom "%block" :: _) => unsupported "quotations of blocks of bindings"
+    | .group items => do .ok (.group (← items.mapM (templateItem count)))
+
+  /-- An item of a group in a template. -/
+  partial def templateItem (count : Nat) : Sexp → Reading Item
+    | .group [.atom "%spliceList", .integer index] =>
+      if index < count then .ok (.spliced index.toNat)
+      else .ok (.one (.group [.one (.name "%spliceList"), .one (.integer index)]))
+    | item => do .ok (.one (← template count item))
+end
 
 /-- A name, with the types its scheme's variables stand for: a constructor, a primitive or a
 variable. -/
@@ -326,7 +345,8 @@ mutual
       let tree ← match Sexp.read text with
         | .ok tree => .ok tree
         | .error message => malformed s!"the template of a quotation is not a tree: {message}"
-      .ok (quotation (← template splices.length tree) (← splices.mapM (term tables)))
+      let template ← template splices.length tree
+      .ok (quotation template (template.spliceTypes splices.length) (← splices.mapM (term tables)))
     | .group (.atom "%quote" :: _) =>
       malformed "a quotation is `(%quote template splice ...)`, with its template as a string"
     | .group [_] => malformed "an application needs arguments"
@@ -703,6 +723,18 @@ def evaluate (text : String) : String :=
 #guard fails "(%let () (%render \"text\"))"
 #guard fails "(%let () (%introduce (%name \"context\") \"it\"))"
 #guard fails "(%let () (%integer.add (%render (%name \"x\")) 1))"
+#guard checks "(%let () (%string.append (%location (%name \"x\")) \"!\"))"
+#guard fails "(%let () (%location \"text\"))"
+#guard checks "(%let () (%integer.add (%sameBinding (%name \"c\") (%name \"x\") (%name \"y\"))
+  (%isBound (%name \"c\") (%name \"x\"))))"
+#guard fails "(%let () (%isConstructor (%name \"c\") \"x\"))"
+
+-- A splice of a list of trees checks against the type of lists of trees, and only that
+#guard checks "(%let () (%quote \"(f (%spliceList 0) x)\" ((%at %cons %tree) (%name \"a\") (%at %nil %tree))))"
+#guard fails "(%let () (%quote \"(f (%spliceList 0))\" (%name \"a\")))"
+#guard fails "(%let () (%quote \"(f (%splice 0))\" ((%at %cons %tree) (%name \"a\") (%at %nil %tree))))"
+#guard evaluate "(%let () (%quote \"(f (%spliceList 0))\" (%at %nil %tree)))" ==
+  "aborted: the model does not compute the splice of a list of trees"
 
 -- A quotation's erasure builds the tree with the splice's tree in place of its placeholder,
 -- `%introduce` gives its tree as it is, since the model keeps no scopes, and `%render` aborts

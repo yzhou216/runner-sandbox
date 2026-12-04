@@ -61,9 +61,15 @@ const ALLOWED: &[Allowed] = &[
         reason: "the piece notation of %syntax, which the kernel reads with a fixed grammar",
     },
     Allowed {
-        literals: &["type", "name", "integer", "group"],
+        literals: &["type", "name", "integer", "group", "block"],
         place: Some("notation"),
         reason: "categories of the holes of %syntax, which the kernel defines",
+    },
+    Allowed {
+        literals: &["..."],
+        place: Some("notation"),
+        reason: "the repetition of templates, which the kernel reads by position inside a \
+                 template as it reads %each, and which the preludes make one token",
     },
     Allowed {
         literals: &["left", "right", "prefix", "postfix"],
@@ -71,7 +77,15 @@ const ALLOWED: &[Allowed] = &[
         reason: "the associativities that %fixity takes",
     },
     Allowed {
-        literals: &["alias", "let", "macro", "type"],
+        literals: &[
+            "alias",
+            "clause",
+            "constructor",
+            "field",
+            "let",
+            "macro",
+            "type",
+        ],
         place: Some("expander"),
         reason: "the alias kind of %token, and labels of the paths that name scopes, which \
                  never meet a program's names",
@@ -192,9 +206,10 @@ const ALLOWED: &[Allowed] = &[
         reason: "show writes a pair as a tuple, and a float with a point",
     },
     Allowed {
-        literals: &["_,_", ",", "."],
+        literals: &["_,_", ",", ".", "..."],
         place: Some("tree"),
-        reason: "Syntax.render writes a pair as a tuple, and a float with a point",
+        reason: "Syntax.render writes a pair as a tuple, a float with a point, and a block \
+                 without source text as dots",
     },
     Allowed {
         literals: &["abort"],
@@ -202,11 +217,11 @@ const ALLOWED: &[Allowed] = &[
         reason: "the code of the diagnostic for an abort, which sets the exit status",
     },
     Allowed {
-        literals: &["[", "]", "|", ",", ".", ";", ":", "--"],
+        literals: &["[", "]", "|", ",", ".", "...", ";", ":", "--"],
         place: Some("command-line"),
-        reason: "the brackets and bars of a usage line, the punctuation that ends a word, the \
-                 dashes of an option, and the point of a roff request or a page's section, in the \
-                 manual pages",
+        reason: "the brackets, bars and dots of a usage line, the punctuation that ends a word, \
+                 the dashes of an option, and the point of a roff request or a page's section, in \
+                 the manual pages",
     },
     Allowed {
         literals: &["abort", "+", ".", "/"],
@@ -216,7 +231,16 @@ const ALLOWED: &[Allowed] = &[
     },
     // Names in generated code
     Allowed {
-        literals: &["pair", "integer", "float", "text", "record", "match"],
+        literals: &[
+            "pair",
+            "integer",
+            "float",
+            "text",
+            "record",
+            "match",
+            "constructor",
+            "field",
+        ],
         place: Some("code-generation"),
         reason: "names of LLVM values and labels",
     },

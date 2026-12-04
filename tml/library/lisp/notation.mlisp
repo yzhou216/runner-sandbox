@@ -10,7 +10,7 @@
 ; surface's token rules and syntax rules wherever this layer is opened, and mixfix is off, so
 ; operators are written first, as in (+ 1 2), and reach their mixfix names by their first part.
 
-(%token delimiter ".")
+(%token delimiter "." "...")
 (%token bracket "[" "]")
 (%mixfix off)
 
@@ -72,10 +72,13 @@
 (%syntax pattern ("(" "list" elements:pattern* ")") (%list elements))
 
 ; Types
-(%syntax binding ("(" "type" name:name constructors:group+ ")") (%data name () constructors))
+; A data type is the form `type`, as in the standard surface, so a macro sees the same tree in
+; both; the standard notation's `type` is not in scope here, so the layer names it too
+(%alias type %data)
+(%syntax binding ("(" "type" name:name constructors:group+ ")") (type (name) constructors))
 (%syntax binding
   ("(" "type" "(" name:name parameters:name* ")" constructors:group+ ")")
-  (%data name (parameters) constructors))
+  (type (name parameters) constructors))
 (%syntax binding ("(" "type-alias" header:group aliased:type ")") (%alias header aliased))
 
 ; A function type takes any number of types and nests to the right: (→ a b c) is a → b → c
@@ -106,7 +109,23 @@
 ; Quotation and procedural macros.  A macro's parameters are trees, except that
 ; (context name) receives the call site and (rest name) the remaining arguments.
 (%syntax expression ("(" "quote" body:expression ")") (%quote body))
-(%syntax expression ("(" "unquote" body:expression ")") (%unquote body))
+(%syntax expression ("(" "unquote" body:expression ")") (%unquote (%annotate body Syntax)))
+(%syntax expression
+  ("(" "unquoteSplice" body:expression ")")
+  (%unquote (%annotate body (List Syntax))))
+
+; The short spellings: '(f x) quotes, ,x unquotes and ,@x unquotes and splices.  Each is a
+; delimiter that reads as its name, and a rule reads the name and one datum after it as one
+; expression, so (f 'x) passes f one argument.
+(%token delimiter "'" "," ",@")
+(%token alias "'" "quote")
+(%token alias "," "unquote")
+(%token alias ",@" "unquoteSplice")
+(%syntax expression application ("quote" body:expression) (%quote body))
+(%syntax expression application ("unquote" body:expression) (%unquote (%annotate body Syntax)))
+(%syntax expression application
+  ("unquoteSplice" body:expression)
+  (%unquote (%annotate body (List Syntax))))
 (%syntax pattern ("(" "context" name:name ")") (%annotate name Context))
 (%syntax pattern ("(" "rest" name:name ")") (%annotate name (List Syntax)))
 (%syntax binding

@@ -194,10 +194,20 @@ pub enum Primitive {
     Introduce,
     /// `%render tree`: the tree as standard-surface text
     Render,
+    /// `%location tree`: `"path:line:column"` of where the tree starts in the source
+    Location,
+    /// `%isBound context name`: 1 when the name resolves at the macro call, 0 otherwise
+    IsBound,
+    /// `%isConstructor context name`: 1 when the name resolves to a constructor at the macro
+    /// call, 0 otherwise
+    IsConstructor,
+    /// `%sameBinding context first second`: 1 when both names resolve to the same binding at
+    /// the macro call, 0 otherwise
+    SameBinding,
 }
 
 impl Primitive {
-    pub const ALL: [Primitive; 23] = [
+    pub const ALL: [Primitive; 27] = [
         Primitive::IntegerAdd,
         Primitive::IntegerSubtract,
         Primitive::IntegerMultiply,
@@ -221,6 +231,10 @@ impl Primitive {
         Primitive::Abort,
         Primitive::Introduce,
         Primitive::Render,
+        Primitive::Location,
+        Primitive::IsBound,
+        Primitive::IsConstructor,
+        Primitive::SameBinding,
     ];
 
     /// The record a primitive belongs to and its field name in it, if it belongs to one.
@@ -248,7 +262,11 @@ impl Primitive {
             | Primitive::Show
             | Primitive::Abort
             | Primitive::Introduce
-            | Primitive::Render => None,
+            | Primitive::Render
+            | Primitive::Location
+            | Primitive::IsBound
+            | Primitive::IsConstructor
+            | Primitive::SameBinding => None,
         }
     }
 
@@ -260,6 +278,10 @@ impl Primitive {
             (None, Primitive::Show) => "%show".to_owned(),
             (None, Primitive::Introduce) => "%introduce".to_owned(),
             (None, Primitive::Render) => "%render".to_owned(),
+            (None, Primitive::Location) => "%location".to_owned(),
+            (None, Primitive::IsBound) => "%isBound".to_owned(),
+            (None, Primitive::IsConstructor) => "%isConstructor".to_owned(),
+            (None, Primitive::SameBinding) => "%sameBinding".to_owned(),
             (None, _) => "%abort".to_owned(),
         }
     }
@@ -274,8 +296,9 @@ impl Primitive {
             | Primitive::StringLength
             | Primitive::Show
             | Primitive::Abort
-            | Primitive::Render => 1,
-            Primitive::StringSlice => 3,
+            | Primitive::Render
+            | Primitive::Location => 1,
+            Primitive::StringSlice | Primitive::SameBinding => 3,
             _ => 2,
         }
     }

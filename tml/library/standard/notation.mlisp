@@ -14,7 +14,7 @@
 -- to the standard surface from any other, as `Standard.Notation.( ... )` does in a file of the
 -- Lisp surface.
 
-(%token delimiter "," ".")
+(%token delimiter "," "." "...")
 (%token bracket "[" "]")
 (%token bracket "{" "}")
 
@@ -89,16 +89,31 @@ syntax pattern "[" elements:separated(pattern, ",") "]" = %list elements
 -- Bindings after the expression that uses them
 syntax expression body:expression "where" definitions:bindings = %let (definitions) body
 
--- Type declarations: an alias, or an algebraic data type when the right side starts with `|`
+-- Type declarations: an alias, or an algebraic data type when the right side starts with `|`.
+-- A data type is the form `type`, the kernel's `%data` with its name and parameters in one
+-- group, as in `(type (Tree a) Leaf (Node (Tree a) a (Tree a)))`, which is the tree a macro
+-- sees in either surface and can recognize by its head.
+(%alias type %data)
 syntax binding "type" typeName:name parameters:name* "=" aliased:type =
   %alias (typeName parameters) aliased
 syntax binding "type" typeName:name parameters:name* "=" constructors:("|" constructor:type)+ =
-  %data typeName (parameters) (%each constructors constructor)
+  type (typeName parameters) (%each constructors constructor)
 
--- Quotation and procedural macros.  A macro is a function from syntax trees to a syntax tree
--- that runs at compile time; it can be used in the modules that import the one defining it.
-syntax expression "quote" body:block = %quote body
-syntax expression level 11 "unquote" body:expression = %unquote body
+-- Quotation.  `quote`, `unquote` and `unquoteSplice` each take one operand, as one argument of
+-- an application does, and `quote` also takes an indented block.  A binding line can be quoted
+-- in parentheses; the rule for it comes later and is tried first, so `quote (f x = 1)` is a
+-- definition, and `quote (x : Syntax)` is a signature rather than an annotation.
+syntax expression level application "quote" body:block = %quote body
+syntax expression level application "quote" "(" line:binding ")" = %quote line
+
+-- The kernel's `%unquote` puts the trees of a list among the items of the group around it when
+-- its operand is a list, which the annotations settle
+syntax expression level application "unquote" body:expression = %unquote (body : %tree)
+syntax expression level application "unquoteSplice" body:expression =
+  %unquote (body : %list %tree)
+
+-- Procedural macros.  A macro is a function from syntax trees to a syntax tree that runs at
+-- compile time; it can be used in the modules that import the one defining it.
 syntax binding "macro" macroName:name parameters:pattern+ ":" result:type "=" body:block =
   %macro macroName (%lambda (%clause (parameters) body))
 
@@ -106,3 +121,7 @@ syntax binding "macro" macroName:name parameters:pattern+ ":" result:type "=" bo
 syntax binding "open" module:expression = %open module
 syntax binding "hide" targets:group+ = %hide targets
 syntax binding "alias" newName:name existingName:name = %alias newName existingName
+
+-- The shared forms, which a template of a program's own rule can build, as the templates of the
+-- rules above build kernel forms.  `import` is the prelude's, so this line is a kernel form.
+(%define Form (%import "standard/form"))
