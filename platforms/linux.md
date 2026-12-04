@@ -65,6 +65,10 @@ timeout -s INT 5 wf-recorder -D -f video.mp4 || [ $? -eq 124 ]
 - `wlrctl` exits before a program can use the virtual pointer it creates; a
   small helper that holds the pointer open can click and scroll, such as
   `keys/vptr.c` on branch `cinq/2026-11-15-vim-keys`.
+- river, another wlroots compositor, starts headless with the same
+  variables (`river -no-xwayland -c <init>`).  Keep `XDG_RUNTIME_DIR`
+  short, as `mktemp -d` makes it: compositors put their sockets there, and
+  a socket's path is limited to 108 bytes.
 
 ## Sound
 
@@ -99,8 +103,17 @@ parecord -d out.monitor --file-format=wav sound.wav &
 
 ## Containers
 
-Container images of Ubuntu and Arch Linux leave out manual pages, and sway in
-Fedora and Arch Linux images needs `docker run --cap-add=SYS_NICE`.
+- Container images of Ubuntu and Arch Linux leave out manual pages, and
+  sway in Fedora and Arch Linux images needs `docker run --cap-add=SYS_NICE`.
+- Alpine's `tar` is BusyBox's, which lacks `--null`.
+- openSUSE images lack `/run/tmux`, where their tmux puts its sockets, so
+  set `TMUX_TMPDIR`.  ShellCheck there prints
+  `get_mempolicy: Operation not permitted` unless docker runs with
+  `--security-opt seccomp=unconfined`.
+- In Ubuntu 24.04, installing `neovim` points the `vim` and `vi`
+  alternatives at Neovim, which Debian 13 does not do; run `vim.basic` for
+  Vim.  That Vim, 9.1.0016, predates 9.1.0327, from which Vim reads
+  `~/.config/vim`.
 
 ## NixOS VM tests
 
