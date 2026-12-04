@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the State column for a cue that plays, waits, or fails to load
+use std::collections::HashSet;
 
 use iced::widget::text;
 
@@ -11,8 +11,9 @@ use super::{
     show, told, yellow,
 };
 use crate::{
-    back::{Command, Cue, CueId, InstrumentId, Kind, OutputId, Sends, Workspace, fresh},
-    front::view::theme,
+    back::{Command, Cue, CueId, Edit, InstrumentId, Kind, OutputId, PatchEdit, Sends, Workspace},
+    front::view::{cue_table::layout::Layout, theme},
+    testing::{GO, fresh},
 };
 
 fn shown(workspace: &Workspace) -> (String, bool) {
@@ -53,9 +54,7 @@ fn a_standby_cue_reads_next_and_then_its_problem_if_it_has_one() {
 #[test]
 fn a_cue_that_a_panic_is_fading_reads_fading_in_the_color_of_a_running_cue() {
     let read = |workspace: &Workspace| state(workspace, &workspace.lists()[0].cues[0], None, false);
-    let running = show(None)
-        .apply(Command::Go { list: 0 })
-        .apply(Command::Tick(1.0));
+    let running = show(None).apply(GO).apply(Command::Tick(1.0));
     assert!(read(&running).0.ends_with("left"));
     let panicked = running.apply(Command::Panic).apply(Command::Tick(0.1));
     let (text_of, style) = read(&panicked);
@@ -82,10 +81,60 @@ fn a_light_cue_that_sets_no_instrument_or_names_one_the_patch_lacks_reads_it_in_
 
 #[test]
 fn a_standby_cue_that_runs_keeps_next_above_its_state() {
-    let running = show(None)
-        .apply(Command::Go { list: 0 })
-        .apply(Command::Tick(1.0));
+    let running = show(None).apply(GO).apply(Command::Tick(1.0));
     let lines = standby_lines(&running);
     assert_eq!((lines.len(), lines[0].as_str()), (2, "NEXT"));
     assert!(lines[1].ends_with("left"), "{lines:?}");
+}
+
+#[test]
+fn a_view_checks_its_light_cues_against_the_patch_as_the_show_does() {
+    let cues = (1..=5)
+        .map(|id| Cue::new(CueId(id), id.to_string(), Kind::Light, "Light").build())
+        .collect();
+    // Seven instruments are added to an empty patch, and 2, 4, 5, and 6 removed
+    let added = (0..7).fold(fresh(cues), |workspace, _| {
+        workspace.apply(Command::Patch(PatchEdit::Add))
+    });
+    let patched = [2, 4, 5, 6].into_iter().fold(added, |workspace, id| {
+        workspace.apply(Command::Patch(PatchEdit::Remove(InstrumentId(id))))
+    });
+    // Cue 2 sets no level, and the others name instruments both inside and outside the gaps
+    let levels = [(1, 1), (3, 3), (3, 4), (4, 2), (4, 7), (5, 5)];
+    let workspace = levels
+        .into_iter()
+        .fold(patched, |workspace, (cue, instrument)| {
+            let edit = Edit::Light(InstrumentId(instrument), Some(50.0));
+            workspace.apply(Command::Edit(CueId(cue), edit))
+        });
+    let list = &workspace.lists()[0];
+    let layout = Layout::of(&workspace, list);
+    assert_eq!(
+        &layout.known().patched,
+        &HashSet::from([InstrumentId(1), InstrumentId(3), InstrumentId(7)])
+    );
+    let in_view: Vec<String> = list
+        .cues
+        .iter()
+        .map(|cue| {
+            let look = Look::default().with_patched(&layout.known().patched);
+            told(lines(&workspace, cue, look)).join(" ")
+        })
+        .collect();
+    let in_show: Vec<String> = list
+        .cues
+        .iter()
+        .map(|cue| told(lines(&workspace, cue, Look::default())).join(" "))
+        .collect();
+    assert_eq!(in_view, in_show);
+    assert_eq!(
+        in_view,
+        ["", "NO LEVELS", "UNPATCHED", "UNPATCHED", "UNPATCHED"]
+    );
+    list.cues.iter().for_each(|cue| {
+        assert_eq!(
+            workspace.unlit(cue),
+            workspace.unlit_with(cue, &layout.known().patched)
+        );
+    });
 }
