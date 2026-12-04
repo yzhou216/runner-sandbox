@@ -16,7 +16,7 @@ use meta_lisp_diagnostics::{Outcome, SourceFile, Span};
 use meta_lisp_expander::ExpandedModule;
 use meta_lisp_kernel::{
     BindingTable, Clause, ConstructorId, DataDeclaration, Expression, Fragment, Guard, Identifier,
-    KernelConstructor, Pattern, Target, TypeSyntax,
+    KernelConstructor, ModuleId, Pattern, Target, TypeSyntax,
 };
 use meta_lisp_tree::{
     Associativity, Fixity, MixfixElement, NotationScope, ScopeSet, Symbol, Syntax, SyntaxKind,
@@ -29,9 +29,9 @@ use crate::{
         Comment, Origin, after_leading, blank_line_before, leading_lines, place, rendered,
         start_in, with_unplaced,
     },
-    cond, grouped, hole_count, is_arrow, local_open, opens_lisp_notation, operator, print_module,
-    spelling, target, unconvertible, without_empty_blocks, written_as_local_open, written_as_value,
-    written_as_where,
+    cond, grouped, hole_count, is_arrow, is_bindings_record, local_open, operator, print_module,
+    spelling, surface_step, target, type_spelling, unconvertible, without_empty_blocks,
+    written_as_local_open, written_as_value, written_as_where,
 };
 
 /// Marker of the standard surface's line comments
@@ -356,6 +356,10 @@ impl Printer<'_> {
         spelling(self.bindings, identifier, self.mode)
     }
 
+    fn type_spelling(&self, identifier: &Identifier) -> Symbol {
+        type_spelling(self.bindings, identifier, self.mode)
+    }
+
     /// A name as an expression or a pattern, in parentheses when its spelling is also a
     /// literal, as `(then)` is.
     fn name(&self, identifier: &Identifier) -> String {
@@ -577,8 +581,12 @@ impl Printer<'_> {
                 Some(format!("{} = import {}", name.name, text_literal(path)))
             }
             Fragment::Step {
-                form, syntax, span, ..
-            } => step(form, syntax, span.as_ref(), self.mode)?,
+                form,
+                syntax,
+                module,
+                span,
+                ..
+            } => step(form, syntax, module.as_ref(), span.as_ref(), self.mode)?,
         };
         Ok(match printed {
             Some(text) => Some(with_unplaced(text, comments, indent, MARKER)),
@@ -945,6 +953,20 @@ impl Printer<'_> {
         indent: usize,
         comments: &[Comment],
     ) -> Outcome<Vec<String>> {
+        // A block that ends in a binding is a nested module, whose record no line wrote
+        if is_bindings_record(body) {
+            let origins = fragments
+                .iter()
+                .map(|fragment| Origin::of_fragment(self.source, fragment))
+                .collect::<Vec<_>>();
+            let placed = place(comments, &origins);
+            let (_, lines) =
+                self.binding_lines(fragments, &origins, &placed.leading, &placed.inner, indent)?;
+            return Ok(lines
+                .into_iter()
+                .chain(comment_lines(&placed.trailing))
+                .collect());
+        }
         let origins = fragments
             .iter()
             .map(|fragment| Origin::of_fragment(self.source, fragment))
@@ -1653,7 +1675,7 @@ impl Printer<'_> {
 
     fn type_syntax(&self, syntax: &TypeSyntax, position: Position) -> Outcome<String> {
         match syntax {
-            TypeSyntax::Name(name) => Ok(name.name.to_string()),
+            TypeSyntax::Name(name) => Ok(self.type_spelling(name).to_string()),
             TypeSyntax::Apply(head, arguments, _) => match &arguments[..] {
                 [parameter, result] if is_arrow(head) => Ok(wrapped(
                     format!(
@@ -1663,6 +1685,9 @@ impl Printer<'_> {
                     ),
                     position != Position::Line,
                 )),
+                _ if self.type_operator(head, arguments.len()).is_some() => {
+                    self.operator_type(head, arguments, position)
+                }
                 _ => {
                     let words = std::iter::once(self.type_syntax(head, Position::Argument))
                         .chain(
@@ -1697,14 +1722,78 @@ impl Printer<'_> {
             }
         }
     }
+
+    /// The spelling and fixity of a type operator applied to as many types as it has holes,
+    /// such as the pair type `_,_`.
+    fn type_operator(
+        &self,
+        head: &TypeSyntax,
+        operands: usize,
+    ) -> Option<(Symbol, &Fixity, Vec<MixfixElement>)> {
+        match head {
+            TypeSyntax::Name(name) => {
+                let spelling = self.type_spelling(name);
+                self.fixity(&spelling, operands)
+                    .map(|(fixity, elements)| (spelling.clone(), fixity, elements))
+            }
+            _ => None,
+        }
+    }
+
+    /// A type operator applied in its mixfix form, as `(a, List a)` is, with parentheses
+    /// where its neighbors need them and always around a pair.
+    fn operator_type(
+        &self,
+        head: &TypeSyntax,
+        arguments: &[TypeSyntax],
+        position: Position,
+    ) -> Outcome<String> {
+        let (spelling, fixity, elements) = self
+            .type_operator(head, arguments.len())
+            .ok_or_else(|| unconvertible("this type", None))?;
+        let is_pair = &*spelling == "_,_";
+        let strength = Strength::of(fixity);
+        let neighbors = match position {
+            Position::Operand(neighbors) => neighbors,
+            _ => Neighbors::default(),
+        };
+        let needs = match position {
+            Position::Line | Position::Delimited | Position::Clause => is_pair,
+            Position::Argument => true,
+            Position::Operand(neighbors) => {
+                (is_pair && !neighbors.in_tuple) || !fits(&elements, strength, neighbors)
+            }
+        };
+        let inside = if needs {
+            Neighbors::default()
+        } else {
+            neighbors
+        };
+        let operands = arguments
+            .iter()
+            .zip(hole_positions(&elements, strength, &spelling, inside))
+            .map(|(argument, position)| self.type_syntax(argument, position))
+            .collect::<Outcome<Vec<_>>>()?;
+        Ok(wrapped(mixfix(&elements, operands), needs))
+    }
 }
 
 /// A step in the standard surface's spelling.  Opening the Lisp notation is left out, since
 /// the rest of the file is now written in this surface.
-fn step(form: &str, syntax: &Syntax, span: Option<&Span>, mode: Mode) -> Outcome<Option<String>> {
+fn step(
+    form: &str,
+    syntax: &Syntax,
+    opened: Option<&ModuleId>,
+    span: Option<&Span>,
+    mode: Mode,
+) -> Outcome<Option<String>> {
+    if form == "%open"
+        && let Some(outcome) = surface_step(Surface::Standard, opened, mode, span)
+    {
+        return outcome.map(|()| None);
+    }
     let items = syntax.as_group().unwrap_or_default();
     match (form, items) {
-        ("%open", [_, module]) if opens_lisp_notation(module) => Ok(None),
         ("%open", [_, module]) => Ok(Some(format!("open {}", module_expression(module)))),
         ("%fixity", [_, associativity, level, names @ ..]) => {
             let declaration = match associativity.as_name().map(|name| &**name) {
@@ -1752,6 +1841,9 @@ fn raw(syntax: &Syntax) -> String {
 fn module_expression(module: &Syntax) -> String {
     match module.as_group() {
         Some([head, path]) if head.is_name("%import") => format!("(import {})", raw(path)),
+        Some([head, record, label]) if head.is_name("%field") => {
+            format!("{}.{}", module_expression(record), raw(label))
+        }
         _ => raw(module),
     }
 }

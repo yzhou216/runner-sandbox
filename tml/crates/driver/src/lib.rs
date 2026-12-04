@@ -53,7 +53,7 @@ use crate::{
 };
 
 /// The module that kernel names come from, which a module may import but which has no code.
-const KERNEL: &str = "kernel";
+const KERNEL: &str = meta_lisp_kernel::KERNEL_MODULE;
 
 /// Where source text comes from.
 pub trait Sources: Sync {
@@ -63,8 +63,20 @@ pub trait Sources: Sync {
 /// Library modules that ship inside the tool.
 const BUNDLED: &[(&str, &str)] = &[
     (
+        "standard/boolean",
+        include_str!("../../../library/standard/boolean.mlisp"),
+    ),
+    (
+        "standard/notation",
+        include_str!("../../../library/standard/notation.mlisp"),
+    ),
+    (
         "standard/prelude",
         include_str!("../../../library/standard/prelude.mlisp"),
+    ),
+    (
+        "standard/packages",
+        include_str!("../../../library/standard/packages.mlisp"),
     ),
     (
         "standard/float",
@@ -86,28 +98,71 @@ const BUNDLED: &[(&str, &str)] = &[
         "lisp/notation",
         include_str!("../../../library/lisp/notation.mlisp"),
     ),
+    (
+        "lisp/lisp",
+        include_str!("../../../library/lisp/lisp.mlisp"),
+    ),
 ];
 
-/// The stack of the thread that lowers a program and generates its code.
-const NATIVE_STACK: usize = 1 << 30;
+/// The stack that compiling a program needs room for.  Reading, expansion, checking, lowering
+/// and code generation walk a program's trees recursively, so each level of nesting in the
+/// source takes a few kilobytes of stack, and the few megabytes of a main thread hold only
+/// about 2,000 levels.  The memory is reserved, not used, until the nesting needs it.
+pub const STACK: usize = 1 << 30;
+
+/// Runs `work` on a thread with a stack of [`STACK`] bytes and returns its result, or the error
+/// of a system that cannot start such a thread.  A panic in `work` continues in the caller.
+///
+/// # Errors
+///
+/// The error says why the thread could not start.
+pub fn with_large_stack<T: Send>(work: impl FnOnce() -> T + Send) -> std::io::Result<T> {
+    std::thread::scope(|scope| {
+        std::thread::Builder::new()
+            .stack_size(STACK)
+            .spawn_scoped(scope, work)
+            .map(|thread| {
+                thread
+                    .join()
+                    .unwrap_or_else(|panic| std::panic::resume_unwind(panic))
+            })
+    })
+}
 
 /// The starting scope of a project with `prelude = "lisp"`: the standard prelude's values with
-/// the Lisp layer's notation.  It is not a module of its own.
+/// the Lisp layer's notation, and the bundled packages by name.  It is not a module of its own.
 const LISP_PRELUDE: &str = "lisp/prelude";
 
 /// The starting scope of the Lisp layer itself: the kernel and the standard prelude's values.
 const LISP_STARTING: &str = "lisp/starting";
 
-/// The starting scope of a project with `prelude = "standard"`: the standard prelude with the
-/// shorthand spellings of its symbols.
+/// The starting scope of a project with `prelude = "standard"`: the standard prelude's values
+/// and notation, with the shorthand spellings of its symbols and the bundled packages by name.
 const STANDARD_STARTING: &str = "standard/starting";
+
+/// The starting scope of a module of the bundled library written in the standard surface, such
+/// as the Lisp layer's variadic operators: the standard starting scope without the packages,
+/// which import the Lisp layer and so cannot be in scope while it is compiled.
+const LIBRARY_STARTING: &str = "standard/library-starting";
 
 /// The modules a combined starting scope is made of, or `None` for a module.
 fn combined_parts(id: &str) -> Option<&'static [&'static str]> {
     match id {
-        LISP_PRELUDE => Some(&["standard/prelude", "lisp/notation", "standard/symbols"]),
+        LISP_PRELUDE => Some(&[
+            "standard/prelude",
+            "standard/notation",
+            "lisp/notation",
+            "standard/symbols",
+            "standard/packages",
+        ]),
         LISP_STARTING => Some(&["standard/prelude"]),
-        STANDARD_STARTING => Some(&["standard/prelude", "standard/symbols"]),
+        LIBRARY_STARTING => Some(&["standard/prelude", "standard/notation", "standard/symbols"]),
+        STANDARD_STARTING => Some(&[
+            "standard/prelude",
+            "standard/notation",
+            "standard/symbols",
+            "standard/packages",
+        ]),
         _ => None,
     }
 }
@@ -575,16 +630,27 @@ impl<'sources> Session<'sources> {
     /// The exports of a starting scope made of several modules, by its name.
     fn combined_starting(&self, id: &str) -> Outcome<Arc<ModuleExports>> {
         match id {
-            STANDARD_STARTING => {
+            STANDARD_STARTING | LIBRARY_STARTING => {
                 let standard = self.bundled_module("standard/prelude")?;
+                let notation = self.bundled_module("standard/notation")?;
                 let symbols = self.bundled_module("standard/symbols")?;
+                let packages = match id {
+                    STANDARD_STARTING => Some(self.bundled_module("standard/packages")?),
+                    _ => None,
+                };
+                let parts = [standard.exports(), notation.exports(), symbols.exports()]
+                    .into_iter()
+                    .chain(packages.as_ref().map(|packages| packages.exports()))
+                    .map(AsRef::as_ref)
+                    .collect::<Vec<_>>();
                 Ok(Arc::new(combined(
-                    STANDARD_STARTING,
-                    &[standard.exports(), symbols.exports()],
-                    standard
+                    id,
+                    &parts,
+                    notation
                         .exports()
                         .notation
                         .iter()
+                        .chain(&standard.exports().notation)
                         .cloned()
                         .chain(symbol_aliases(symbols.exports()))
                         .collect(),
@@ -592,18 +658,27 @@ impl<'sources> Session<'sources> {
             }
             LISP_PRELUDE => {
                 let standard = self.bundled_module("standard/prelude")?;
+                let notation = self.bundled_module("standard/notation")?;
                 let lisp = self.bundled_module("lisp/notation")?;
                 let symbols = self.bundled_module("standard/symbols")?;
+                let packages = self.bundled_module("standard/packages")?;
                 // The standard notation comes first, as when a standard-surface file opens
                 // the Lisp layer: the layer hides its tokens and rules, and its fixities stay
                 // with their spellings for surface conversion
                 Ok(Arc::new(combined(
                     LISP_PRELUDE,
-                    &[standard.exports(), lisp.exports(), symbols.exports()],
-                    standard
+                    &[
+                        standard.exports(),
+                        notation.exports(),
+                        lisp.exports(),
+                        symbols.exports(),
+                        packages.exports(),
+                    ],
+                    notation
                         .exports()
                         .notation
                         .iter()
+                        .chain(&standard.exports().notation)
                         .chain(&lisp.exports().notation)
                         .cloned()
                         .chain(symbol_aliases(symbols.exports()))
@@ -667,7 +742,9 @@ impl<'sources> Session<'sources> {
                 self.combined_starting(LISP_STARTING).map(Starting::Prelude)
             }
             // The variadic operators are written in the standard surface
-            Origin::Bundled("lisp/variadic") => self.standard_starting(),
+            Origin::Bundled("lisp/variadic") => self
+                .combined_starting(LIBRARY_STARTING)
+                .map(Starting::Prelude),
             Origin::Bundled(_) => Ok(Starting::Kernel),
             Origin::File(_) if is_prelude => Ok(Starting::Kernel),
             Origin::File(_) => self.user_starting(),

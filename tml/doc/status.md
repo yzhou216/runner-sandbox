@@ -21,8 +21,8 @@ target, and the entries below say what the code does today.
 | Reader | Scoped token rules that change mid-file, string and number literals, layout with lazily read indented blocks |
 | Notation | `syntax` rules with every piece kind, mixfix operators with levels and associativity, the cover grammar for `=>` and definitions, scoped and exported fixity, token rules and aliases |
 | Hygiene | Sets of scopes, for templates and for procedural macros |
-| Standard prelude | `library/standard/prelude.mlisp`, built from raw kernel forms one rule at a time, with `if`, `∧` and `∨` as functions with `Lazy` parameters, and Unicode main spellings for its symbols with ASCII shorthands from `library/standard/symbols.mlisp` |
-| Lisp surface | `library/lisp/notation.mlisp`, selected with `prelude = "lisp"` or by opening it in a standard-surface file |
+| Standard prelude | `library/standard/notation.mlisp`, the standard surface's notation, built from raw kernel forms one rule at a time, and `library/standard/prelude.mlisp`, the values every surface shares, written in it, with `if`, `∧` and `∨` as functions with `Lazy` parameters, and Unicode main spellings for its symbols with ASCII shorthands from `library/standard/symbols.mlisp` |
+| Lisp surface | `library/lisp/notation.mlisp`, selected with `prelude = "lisp"`, or with `open Lisp.Notation` or `Lisp.Notation.( ... )` in a standard-surface file, which `Standard.Notation` undoes |
 | Types | Hindley-Milner with levels, rows for records, equality types, rigid signature variables and polymorphic recursion through a signature, and `Lazy` elaborated during checking as [types](types.md#elaboration) describes: lazy parameters, which nested lambdas may take, lazy constructor fields, and partial applications that keep the lazy parameters they leave, so a call of one delays those arguments |
 | Patterns | Exhaustiveness and redundancy checks, with a missing case named in the error and a hint for a misspelled constructor |
 | Modules | `import`, `open`, notation export, cycle detection, parallel compilation of independent files, and a cache of interfaces and code under `build/` that later commands load imported modules from |
@@ -79,24 +79,19 @@ have not been run, so this page records no numbers yet.
 The checks of the documentation and of the nothing-reserved rule in
 [implementation](implementation.md#testing) are tests of the driver crate.
 `crates/driver/tests/documentation.rs` compiles the examples of the documents:
-of 219 blocks, 179 run and 40 are fragments, and 33 of those that run are listed
+of 219 blocks, 179 run and 40 are fragments, and 18 of those that run are listed
 in `crates/driver/tests/documentation/known-failures.txt`.
 `crates/driver/tests/prelude_names.rs` checks that no literal of the compiler
 crates spells a name that the library exports, except those its allow list
 names with a reason.
 
-Besides the departures below, the known failures show these gaps: the prelude
-binds no `Standard`, `Lisp.Notation` or `Standard.Notation` and has no `List`
-module; a pair type cannot be written `(a, b)`; templates repeat with `%each`,
-not `...`; a nested block that ends in bindings is rejected instead of being a
-module; a fixity declaration inside `where` is accepted; the module that
-`import "kernel"` returns has no record type, so `Kernel.%integer.add` does not
-type check, and binding it at the top of a file aborts with an internal error;
-user code cannot reach kernel forms such as `%let`, so a template of a program's
-own that uses one does not resolve; `unquoteSplice` and the Lisp layer's `'` and
-`,` do not exist; and `mlisp format` moves a comment at the end of a line inside
-a Lisp form to the end of the form.  `open M only name ...` is not implemented
-either; its examples are fragments that open a module the documents do not show.
+Besides the departures below, the known failures show these gaps: templates
+repeat with `%each`, not `...`; user code cannot reach kernel forms such as
+`%let`, so a template of a program's own that uses one does not resolve;
+`unquoteSplice` and the Lisp layer's `'` and `,` do not exist; and
+`mlisp format` moves a comment at the end of a line inside a Lisp form to the
+end of the form.  `open M only name ...` is not implemented either; its examples
+are fragments that open a module the documents do not show.
 
 ## Departures from the design
 
@@ -116,13 +111,26 @@ either; its examples are fragments that open a module the documents do not show.
   `(%data (Name parameter ...) constructor ...)` is accepted next to the
   separate form, for the Lisp surface.
 - **Hiding a whole layer.** `(%hide %syntax)` and `(%hide %token)` remove every
-  syntax rule or every token rule.  The Lisp layer starts with both, so opening
-  it replaces the standard surface's notation.
+  syntax rule or every token rule.  Both surfaces' notation layers start with
+  both, so opening one replaces the other's notation.
 - **Quote placeholders.** The expander replaces each `(%unquote e)` with
   `(%splice n)` and evaluates the splices when the quote is evaluated.
 - **Steps keep their notation.** Each step in the expanded module records the
   notation in effect after it, and the module records the notation it starts in,
   so that conversion knows the fixities and comment markers at every point.
+- **A nested block that ends in a binding is a module.** As
+  [modules](modules.md#files-are-modules) describes, an indented block whose
+  last line is a binding evaluates to the record of the values it still binds at
+  its end, as a file does, where [kernel](kernel.md#the-block-rule) calls such a
+  block an error.  A data type it declares is not a type member, since record
+  types have none yet: its constructors are fields, but no importer can name the
+  type.
+- **The kernel module's record.** The kernel module has no code, so the
+  resolver builds its record where it is used, from the kernel names that have a
+  value: the primitives, the records `%integer`, `%float` and `%string`, and the
+  constructors.  A primitive such as `%integer.add` is a field of its record,
+  not of the module, and forms are not fields, as a file's record leaves them
+  out.  A projection such as `Kernel.%integer` is the kernel's value itself.
 - **A block that binds nothing is its expression.** A right side on lines of its
   own expands to the expression, not to a `%let` with no bindings.
 - **`%let` takes one fragment directly.** `(%let (%open Float) body)` is a let
@@ -151,11 +159,27 @@ either; its examples are fragments that open a module the documents do not show.
 - **The open warning is shorter.** An `open` that changes a spelling's fixity
   warns with the old and new fixity, but does not name the module the old one
   came from or show how an expression now groups.
-- **A local open brings in names, not notation.** `Float.(pi * r * r)` and the
-  Lisp `Float.(* pi r r)` expand to `%let (%open Float) body`, so the module's
-  names are in scope inside the parentheses.  The parentheses are read before
-  the open, in the notation around them, so a local open of another surface's
-  notation, as in `Standard.Notation.( ... )`, does not switch surfaces.
+- **A local open's group is a `deferred` hole.**
+  [Prelude](prelude.md#projection-and-local-open) writes the local open rule
+  with a `group` hole and a shared form that reads the group.  Here a `group`
+  hole gives the raw tree that the bootstrap's rules take apart, so the local
+  open rules of both surfaces use a hole of category `deferred`, which takes one
+  parenthesized group and leaves it unread, as an indented block is left.  The
+  rules expand to `%let (%open module) body`, and the expander reads the group
+  as one expression when it reaches it, after the open, with the notation then
+  in scope.  So `Lisp.Notation.( ... )` and `Standard.Notation.( ... )` switch
+  surfaces, and a module's fixities apply inside its local open.  The line
+  around the group was read before, with the notation outside it, so the group
+  must close at the same parenthesis in both readings, or the error is
+  `local-open-group`, as when only one of the notations reads a comment there.
+  A local open inside a quotation is read with the notation of the quotation.
+- **Steps after the body of a `%let`.** A step, such as a fixity declaration or
+  an `open`, whose line comes after the body of its `%let` in the source is the
+  `misplaced-form` error that
+  [notation](notation.md#forward-only-notation-scope) gives for one inside
+  `where`.  The compiler knows the kernel form, not the rule, so the message
+  names the step's first word and says that it comes after the expression it
+  would apply to, without naming `where`.
 - **Missing forms.** Destructuring bindings such as `(low, high) = bounds` are
   not implemented.  There are no record patterns, which matches the kernel.
 
@@ -301,8 +325,9 @@ sets how many.
   top-level items or between the lines of a block stays; layout inside one
   expression is the printer's own.
 - **Formatting keeps what it cannot print.** A raw kernel form, an item the
-  printer cannot write, and the rest of a standard-surface file after it opens
-  the Lisp notation stay as written. `mlisp format` expands its result again and
+  printer cannot write, an item with a block or local open that switches to the
+  other surface, and the rest of a file after it opens the other surface's
+  notation stay as written. `mlisp format` expands its result again and
   refuses it if the kernel terms differ, which is the round-trip check that
   [surfaces](surfaces.md#the-round-trip-check) describes.
 - **No fallback.** A construct the target surface cannot write is reported with
@@ -329,12 +354,47 @@ sets how many.
   `cond` or `match-lambda` puts each clause on its own line.  Other long lines
   stay long.
 - **One surface per output.** The output is meant for a project whose prelude
-  reads the target surface.  Opening `lisp/notation` in a standard-surface file
-  is dropped from the output, so a mixed file converts to one surface.
+  reads the target surface.  Opening either surface's notation, whether for the
+  rest of a file, a block or one local open, is dropped from the output, so a
+  mixed file converts to one surface.  The printers know such an open by the
+  module it opens, whichever expression names it.
 - **No checking.** `mlisp convert` and `mlisp expand` only expand the file, so
   they do not run it, and they convert a program with a type error as it is.
   `mlisp expand --typed` resolves and type checks the file, but does not run it
   either.
+
+### Standard prelude
+
+- **Three files, not ten.** [Prelude](prelude.md#two-layers) spreads the value
+  layer over `standard.mlisp` and eight files it re-exports, and starts the
+  syntax layer with `bootstrap.mlisp`.  Here `library/standard/notation.mlisp`
+  is the syntax layer, bootstrap included, and `library/standard/prelude.mlisp`
+  the value layer, which opens it on its first line and binds it to `Notation`.
+  `Boolean` is declared in `library/standard/boolean.mlisp`, which the notation
+  opens, since the guards of its clause rules compare with `True`, and which
+  the prelude passes on with aliases.  Since the prelude binds `Notation`, a
+  file sees `Notation` unqualified, as it sees `Float` and `Syntax`.
+- **The packages are bound by a file of their own.** `Standard` and `Lisp` are
+  bound by `library/standard/packages.mlisp`, which both starting scopes
+  include, and `Lisp` is `library/lisp/lisp.mlisp`, whose one field `Notation`
+  is the Lisp layer.  The prelude cannot bind itself, so these names are not
+  fields of `Standard`.  Every program therefore compiles the Lisp layer, and
+  the Lisp layer's variadic operators, which are written in the standard
+  surface, start in the standard starting scope without the two names, since the
+  packages import them.
+- **The standard notation replaces what is in scope.** `Standard.Notation`
+  starts with `(%hide %token)`, `(%hide %syntax)` and `(%mixfix on)`, as the
+  Lisp layer starts by hiding, so that opening either one switches surfaces.
+  Opening one of them therefore also drops the shorthand spellings of
+  `library/standard/symbols.mlisp`, which the starting scopes add after the
+  notation, and any token or syntax rule of the program's own.
+- **`List` is a record.** The list functions are defined once, unqualified, and
+  `List` is the record of them, so `List.map` and `map` are the same function.
+  The record is a value rather than a module known at compile time, so it
+  cannot be opened, and it has only the list functions the prelude defines: of
+  those [prelude](prelude.md#value-layer) lists, `flatMap`, `first`, `rest`,
+  `last`, `take`, `drop`, `find`, `contains`, `zip`, `unzip`, `product`, `sort`
+  and `sortBy` are missing.
 
 ### Lisp surface
 
@@ -654,8 +714,8 @@ constructed values.
   after `Lazy` elaboration and inference: the parameter and result types of
   every lambda, the scheme of every definition, and the instantiation of every
   polymorphic use, with each binding's name made unique.
-  `Model/Typed/Certificate.lean` reads it and checks it with `infer`.  Of the 57
-  modules, 44 check, every library module among them; `mlisp` rejects 13, the
+  `Model/Typed/Certificate.lean` reads it and checks it with `infer`.  Of the 61
+  modules, 48 check, every library module among them; `mlisp` rejects 13, the
   corpus's error tests; and none is skipped.
   `model/certificates.expected` lists the modules that are not checked, and the
   check fails when the list changes, so coverage changes in review.
@@ -741,6 +801,6 @@ constructed values.
 
 ## Not started
 
-The language server and effects.  Certificate checking covers 44 of the 57
+The language server and effects.  Certificate checking covers 48 of the 61
 modules under `tests/` and `library/`; the 13 that `mlisp` rejects are error
 tests.

@@ -201,6 +201,45 @@ fn imports_between_files() {
 }
 
 #[test]
+fn a_module_reached_through_a_field_opens() {
+    let memory = Memory(HashMap::from([
+        (
+            PathBuf::from("/project/main.mlisp"),
+            "Outer = import \"./outer\"\nopen Outer.Inner\nmain = (1 plus 2 plus 3, Outer.Inner.(triple 3))"
+                .to_owned(),
+        ),
+        (
+            PathBuf::from("/project/outer.mlisp"),
+            "Inner = import \"./inner\"\nvalue = 1".to_owned(),
+        ),
+        (
+            PathBuf::from("/project/inner.mlisp"),
+            "infix left 6 _plus_\nx plus y = x + y\ntriple x = 3 * x".to_owned(),
+        ),
+    ]));
+    let session = Session::new("/project", Manifest::default(), &memory);
+    let compiled = session
+        .compile_file(Path::new("main.mlisp"))
+        .unwrap_or_else(|error| panic!("{}", error.render()));
+    assert_eq!(main_value(&compiled.value).to_string(), "(6, 9)");
+    let not_module = Memory(HashMap::from([
+        (
+            PathBuf::from("/project/main.mlisp"),
+            "Outer = import \"./outer\"\nopen Outer.value\nmain = 1".to_owned(),
+        ),
+        (
+            PathBuf::from("/project/outer.mlisp"),
+            "value = 1".to_owned(),
+        ),
+    ]));
+    let session = Session::new("/project", Manifest::default(), &not_module);
+    let error = session
+        .compile_file(Path::new("main.mlisp"))
+        .expect_err("a value is not a module");
+    assert_eq!(error.code, "not-a-module");
+}
+
+#[test]
 fn import_cycles_are_errors() {
     let memory = Memory(HashMap::from([
         (
@@ -338,6 +377,69 @@ average numbers = total / size
 
 main = (sumOfSquares 3 4, average [2, 4, 9])";
     assert_eq!(standard(program), "(25, 5)");
+}
+
+#[test]
+fn a_block_that_ends_in_a_binding_is_a_nested_module() {
+    let program = "Counting =
+  type Count = | Zero | Next Count
+  size Zero = 0
+  size (Next count) = 1 + size count
+  twice count = Next (Next count)
+  helper = 7
+  hide helper
+
+main = (Counting.size (Counting.twice (Counting.Next Counting.Zero)), Counting.helper)";
+    // A hidden name is not a field
+    assert_eq!(standard_error(program), "record-fields");
+    let program = "Counting =
+  type Count = | Zero | Next Count
+  size Zero = 0
+  size (Next count) = 1 + size count
+  twice count = Next (Next count)
+
+main = Counting.size (Counting.twice (Counting.Next Counting.Zero))";
+    assert_eq!(standard(program), "3");
+}
+
+#[test]
+fn the_kernel_module_is_a_record() {
+    let program = "Kernel = import \"kernel\"
+three = Kernel.%integer.add 1 2
+shown = (Kernel.%show (Kernel.%cons 1 Kernel.%nil) : String)
+
+main = (three, shown, (import \"kernel\").%integer.multiply 2 3)";
+    assert_eq!(standard(program), "(3, (\"[1]\", 6))");
+    // The module as a value, as a block that opens it would pass it on
+    let program = "Kernel = import \"kernel\"
+add = Kernel.%integer.add
+kernel = Kernel
+
+main = (add 1 2, kernel.%string.length \"four\")";
+    assert_eq!(standard(program), "(3, 4)");
+}
+
+#[test]
+fn where_takes_no_notation_or_other_steps() {
+    // Notation applies to the text after it, and the body of `where` comes before it
+    let fixity = "weighted a b c = a + b * c
+  where infix left 7 _+_
+
+main = weighted 1 2 3";
+    assert_eq!(standard_error(fixity), "misplaced-form");
+    let open = "area r = pi * r * r
+  where
+    pi = 3.0
+    open Float
+
+main = area 2.0";
+    assert_eq!(standard_error(open), "misplaced-form");
+    // A local open in a `where` binding is a `%let` of its own, whose open comes first
+    let local = "area r = Float.(pi * square)
+  where square = Float.(r * r)
+
+main = area 2.0";
+    assert_eq!(standard(local), "12.566370614359172");
 }
 
 #[test]
@@ -838,6 +940,7 @@ fn standard_programs_convert_to_lisp_and_back() {
         "main = foldLeft (total item => total + item.price) 0 [{ price = 3 }, { price = 4 }]",
         "main = foldLeft _+_ 0 [1, 2, 3]",
         "then = 3\nready = True\nmain = if ready then (then) else 0",
+        "swap : (a, b) → (b, a)\nswap (x, y) = (y, x)\nmain = swap (1, True)",
     ]
     .iter()
     .for_each(|program| assert_round_trip(Surface::Standard, program));
@@ -942,6 +1045,7 @@ fn lisp_programs_convert_to_standard_and_back() {
         "(define describe (match-lambda (0 \"none\") (n (when (< n 0)) \"negative\") (_ \"many\")))\n(define main (map describe (list 0 (negate 3) 7)))",
         "(define (first list) (match list ((:: x _) x) (Nil 0)))\n(define main (first (list 4 5)))",
         "(define (swap (pair x y)) (pair y x))\n(define main (swap (pair 1 (foldLeft _+_ 0 (list 1 2)))))",
+        "(signature swap (→ (pair a b) (pair b a)))\n(define (swap (pair x y)) (pair y x))\n(define main (swap (pair 1 True)))",
     ]
     .iter()
     .for_each(|program| assert_round_trip(Surface::Lisp, program));
@@ -1171,11 +1275,15 @@ fn the_library_formats() {
     let memory = Memory::default();
     let session = Session::new("/project", Manifest::default(), &memory);
     [
+        ("standard/boolean", Surface::Standard),
+        ("standard/notation", Surface::Standard),
         ("standard/prelude", Surface::Standard),
+        ("standard/packages", Surface::Standard),
         ("standard/float", Surface::Standard),
         ("standard/syntax", Surface::Standard),
         ("lisp/variadic", Surface::Standard),
         ("lisp/notation", Surface::Lisp),
+        ("lisp/lisp", Surface::Lisp),
     ]
     .iter()
     .for_each(|(name, surface)| {
@@ -1397,6 +1505,53 @@ fn macro_parameters_follow_their_annotations() {
     );
     let error = with_macros("open (import \"./macros\")\nmain = twice 1 2").unwrap_err();
     assert!(error.starts_with("macro-arity"), "{error}");
+}
+
+#[test]
+fn a_local_open_reads_its_group_with_the_module_notation() {
+    let standard_text = "row = Lisp.Notation.((list 1 2 3))
+rates = Lisp.Notation.(
+  list
+    (pair \"low\" 0.5)
+    (pair \"high\" 2.0))
+
+main = (row, rates)";
+    assert_eq!(
+        standard(standard_text),
+        "([1, 2, 3], [(\"low\", 0.5), (\"high\", 2.0)])"
+    );
+    let lisp_text = "(define (scaled values) Standard.Notation.(map (x ⇒ x * 10) values))
+(define (sumOfSquares a b) Standard.Notation.(square a + square b where square x = x * x))
+(define main (pair (scaled (list 1 2)) (sumOfSquares 3 4)))";
+    assert_eq!(lisp(lisp_text), "([10, 20], 25)");
+    // The module's fixities apply inside the group too
+    let memory = Memory(HashMap::from([
+        (
+            PathBuf::from("/project/main.mlisp"),
+            "Tight = import \"./tight\"\nmain = (1 + 2 * 3, Tight.(1 + 2 * 3))".to_owned(),
+        ),
+        (
+            PathBuf::from("/project/tight.mlisp"),
+            "infix left 8 _+_\nx + y = Standard.(x + y)".to_owned(),
+        ),
+    ]));
+    let session = Session::new("/project", Manifest::default(), &memory);
+    let compiled = session
+        .compile_file(Path::new("main.mlisp"))
+        .unwrap_or_else(|error| panic!("{}", error.render()));
+    assert_eq!(main_value(&compiled.value).to_string(), "(7, 9)");
+}
+
+#[test]
+fn a_local_open_group_must_end_where_its_line_ended() {
+    // The Lisp line closes the group at the first parenthesis, and the standard notation reads
+    // that parenthesis as part of a comment
+    let program = "(define x
+  (list Standard.Notation.(1 -- )
+  2))
+(define main x)";
+    let error = lisp_program(program).expect_err("the readings differ");
+    assert!(error.starts_with("local-open-group"), "{error}");
 }
 
 #[test]

@@ -27,10 +27,10 @@ use comments::{
 use meta_lisp_diagnostics::{Diagnostic, Outcome, SourceFile, Span};
 use meta_lisp_expander::{ExpandedModule, is_macro_function};
 use meta_lisp_kernel::{
-    BindingTable, Expression, Fragment, Identifier, Literal, Pattern, Resolution, Target,
-    TypeSyntax,
+    BindingTable, Expression, Fragment, Identifier, Literal, ModuleId, Pattern, Resolution, Target,
+    TypeSyntax, TypeTarget,
 };
-use meta_lisp_tree::{MixfixElement, Symbol, Syntax, SyntaxKind, SyntaxRule, mixfix_elements};
+use meta_lisp_tree::{MixfixElement, Symbol, Syntax, SyntaxRule, mixfix_elements};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Surface {
@@ -43,6 +43,9 @@ pub(crate) const WIDTH: usize = 96;
 
 /// Bundled module that holds the Lisp surface's notation
 pub(crate) const LISP_NOTATION: &str = "lisp/notation";
+
+/// Bundled module that holds the standard surface's notation
+const STANDARD_NOTATION: &str = "standard/notation";
 
 /// What the printers are asked for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -78,6 +81,12 @@ pub(crate) fn parts(module: &ExpandedModule) -> (Vec<Fragment>, Option<Expressio
     }
 }
 
+/// Whether an expression is the record that a block ending in a binding has as its value,
+/// which the expander builds without a span, so that no line of the block wrote it.
+pub(crate) fn is_bindings_record(expression: &Expression) -> bool {
+    matches!(expression, Expression::Record { span: None, .. })
+}
+
 /// The holes and parts of a mixfix operator name, when the name is one.
 pub(crate) fn operator(name: &str) -> Option<Vec<MixfixElement>> {
     mixfix_elements(name).map(|elements| elements.to_vec())
@@ -101,15 +110,34 @@ pub(crate) fn without_empty_blocks(expression: &Expression) -> &Expression {
     }
 }
 
-/// Whether a module expression opens the bundled Lisp notation, as a standard-surface file
-/// does to continue in the Lisp surface.
-pub(crate) fn opens_lisp_notation(module: &Syntax) -> bool {
-    match module.as_group() {
-        Some([head, path]) => {
-            (head.is_name("%import") || head.is_name("import"))
-                && matches!(&path.kind, SyntaxKind::Text(text) if &**text == LISP_NOTATION)
-        }
-        _ => false,
+/// The surface whose notation a step opens, when it opens one of the bundled surfaces'
+/// notation, as a standard-surface file does with `open Lisp.Notation` to continue in the Lisp
+/// surface, whichever expression names the module.
+pub(crate) fn opened_surface(opened: Option<&ModuleId>) -> Option<Surface> {
+    match opened.map(|module| &**module) {
+        Some(LISP_NOTATION) => Some(Surface::Lisp),
+        Some(STANDARD_NOTATION) => Some(Surface::Standard),
+        _ => None,
+    }
+}
+
+/// What a printer of `surface` does with a step that opens the notation of a surface: a
+/// conversion leaves it out, since the whole output is in one surface, and formatting keeps
+/// an open of the other surface's notation inside a block as written, since the lines after
+/// it are in that surface.  `None` means that the step is printed as any other open.
+pub(crate) fn surface_step(
+    surface: Surface,
+    opened: Option<&ModuleId>,
+    mode: Mode,
+    span: Option<&Span>,
+) -> Option<Outcome<()>> {
+    match (opened_surface(opened), mode) {
+        (Some(_), Mode::Convert) => Some(Ok(())),
+        (Some(other), Mode::Format) if other != surface => Some(Err(unconvertible(
+            "a block that switches to another surface",
+            span,
+        ))),
+        _ => None,
     }
 }
 
@@ -177,8 +205,15 @@ pub(crate) fn written_as_value(
 /// The module of a local open, `M.(body)`: a block whose only line opens `M`.
 pub(crate) fn local_open(fragments: &[Fragment]) -> Option<&Syntax> {
     match fragments {
-        [Fragment::Step { form, syntax, .. }] if &**form == "%open" => match syntax.as_group() {
-            Some([_, module]) if !opens_lisp_notation(module) => Some(module),
+        [
+            Fragment::Step {
+                form,
+                syntax,
+                module: opened,
+                ..
+            },
+        ] if &**form == "%open" => match syntax.as_group() {
+            Some([_, module]) if opened_surface(opened.as_ref()).is_none() => Some(module),
             _ => None,
         },
         _ => None,
@@ -364,6 +399,48 @@ pub(crate) fn canonical(bindings: &BindingTable, identifier: &Identifier) -> Sym
         {
             info.name.clone()
         }
+        _ => identifier.name.clone(),
+    }
+}
+
+/// How the printers spell a type name: as written when formatting, and by `canonical_type`
+/// in a conversion.
+pub(crate) fn type_spelling(
+    bindings: &BindingTable,
+    identifier: &Identifier,
+    mode: Mode,
+) -> Symbol {
+    match mode {
+        Mode::Format => identifier.name.clone(),
+        Mode::Convert => canonical_type(bindings, identifier),
+    }
+}
+
+/// How a type name is spelled where the aliases of the surface it was written in may be
+/// missing.  A name that stands for a type operator, as the Lisp layer's `pair` stands for
+/// `_,_`, is spelled by that operator when exactly one operator refers to the same type at the
+/// same place.  Any other name is spelled as written.
+pub(crate) fn canonical_type(bindings: &BindingTable, identifier: &Identifier) -> Symbol {
+    let meaning = |name: &Symbol| {
+        let candidate = Identifier::new(name.clone(), identifier.scopes.clone(), None);
+        match bindings.resolve_type(&candidate) {
+            Resolution::Found(binding) if binding.target != TypeTarget::Hidden => {
+                Some(binding.target.clone())
+            }
+            _ => None,
+        }
+    };
+    let operators = meaning(&identifier.name)
+        .filter(|_| operator(&identifier.name).is_none())
+        .map(|target| {
+            bindings
+                .type_names()
+                .filter(|name| operator(name).is_some() && meaning(name).as_ref() == Some(&target))
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
+    match operators.as_slice() {
+        [only] => (*only).clone(),
         _ => identifier.name.clone(),
     }
 }
@@ -610,13 +687,11 @@ pub(crate) fn print_module<P: Clone>(
             .or(origins[index].map(|origin| origin.start))
             .is_none_or(|first| blank_line_before(source, first))
     };
-    // Formatting a standard-surface file that goes on in the Lisp surface keeps the rest of
-    // it as written
+    // Formatting a file that goes on in the other surface keeps the rest of it as written
     let switches_surface = |unit: &Unit| {
-        surface == Surface::Standard
-            && matches!(unit, Unit::Fragment(Fragment::Step { form, syntax, .. })
-                if &**form == "%open"
-                    && syntax.as_group().is_some_and(|items| items.get(1).is_some_and(opens_lisp_notation)))
+        matches!(unit, Unit::Fragment(Fragment::Step { form, module, .. })
+            if &**form == "%open"
+                && opened_surface(module.as_ref()).is_some_and(|opened| opened != surface))
     };
     let initial = (printer, false, Vec::<(bool, String)>::new());
     let (_, switched, items) = units.iter().enumerate().try_fold(
