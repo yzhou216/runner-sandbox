@@ -45,6 +45,7 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 47346467728 | cfd124b | Linear time for long sums, nested macro calls and nested parentheses, faster `else if` chains, and timed tests of them | all four succeeded |
 | 47350408461 | 3f4596b | The language server | Windows failed: a test of file URIs used a Unix path |
 | 47353029770 | 625695d | That test with a native absolute path, and every Windows test binary run | all four succeeded |
+| 47367223596 | d5560b9 | Linear calls of recursive groups, quick warm projects | Windows failed: a cache test matched module names with `/` |
 
 ## Notes
 
