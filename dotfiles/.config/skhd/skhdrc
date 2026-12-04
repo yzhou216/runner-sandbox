@@ -1,0 +1,117 @@
+# Key bindings of yabai, laid out like those of kwm (.config/kwm/config.zon),
+# with cmd in place of Super.  A binding of kwm is left out where macOS or
+# its apps give the same keys an everyday use, such as cmd - c, cmd - s,
+# cmd - w, cmd - t, cmd - q, cmd - tab, cmd - space, cmd - 0, cmd - minus,
+# cmd - equal and cmd with the arrows.  cmd - h and cmd - l still resize
+# the master as they do in kwm, which takes them from Hide of macOS and
+# from the address bar of browsers.  The grammar is in
+# https://github.com/koekeishiya/skhd, and key codes such as 0x2B are the
+# kVK_ANSI_ constants of macOS.
+
+# Modes, which also color the border of the focused window
+:: default : ~/.config/borders/bordersrc
+:: floating : borders active_color=0xFF00AB41
+:: passthrough : borders active_color=0xFF0830E6
+
+# Reload skhd and restart yabai, which runs yabairc again
+cmd + alt - r : skhd --reload; \
+                launchctl kickstart -k "gui/$(id -u)/org.nixos.yabai" 2>/dev/null || \
+                yabai --restart-service
+
+# Passthrough mode, which leaves every key to the apps
+cmd - f11 ; passthrough
+passthrough < cmd - f11 ; default
+
+# Floating mode: move, resize and snap the focused floating window
+cmd + ctrl - f ; floating
+floating < cmd + ctrl - f ; default
+floating < escape ; default
+floating < cmd - h : yabai -m window --move rel:-20:0
+floating < cmd - j : yabai -m window --move rel:0:20
+floating < cmd - k : yabai -m window --move rel:0:-20
+floating < cmd - l : yabai -m window --move rel:20:0
+floating < cmd + ctrl - h : yabai -m window --resize right:-20:0
+floating < cmd + ctrl - j : yabai -m window --resize bottom:0:20
+floating < cmd + ctrl - k : yabai -m window --resize bottom:0:-20
+floating < cmd + ctrl - l : yabai -m window --resize right:20:0
+floating < cmd + alt - h : ~/.config/skhd/snap left
+floating < cmd + alt - j : ~/.config/skhd/snap bottom
+floating < cmd + alt - k : ~/.config/skhd/snap top
+floating < cmd + alt - l : ~/.config/skhd/snap right
+
+# Log out, after macOS asks
+cmd + alt - q : osascript -e 'tell application "loginwindow" to «event aevtlogo»'
+
+# Terminal, and swap with the largest window, which stands in for the master
+cmd - return : alacritty
+cmd + alt - return : ~/.config/skhd/master swap
+
+# Focus the next or previous window, wrapping around
+cmd - j : yabai -m window --focus next || yabai -m window --focus first
+cmd - k : yabai -m window --focus prev || yabai -m window --focus last
+cmd + ctrl - h : ~/.config/skhd/master focus
+
+# Swap the focused window with the next or previous, wrapping around
+cmd + alt - j : yabai -m window --swap next || yabai -m window --swap first
+cmd + alt - k : yabai -m window --swap prev || yabai -m window --swap last
+
+# Send the focused window to the next or previous display (period and comma)
+cmd + alt - 0x2F : yabai -m window --display next || yabai -m window --display first
+cmd + alt - 0x2B : yabai -m window --display prev || yabai -m window --display last
+
+# Fullscreen over the padding and the bar, and maximize inside them
+cmd - f : yabai -m window --toggle windowed-fullscreen
+cmd + ctrl - m : yabai -m window --toggle zoom-fullscreen
+
+# Toggle the bar
+cmd - b : ~/.config/skhd/bar
+
+# Layouts: monocle is the stack layout of yabai, and grid flips to a rotation
+cmd - m : ~/.config/skhd/layout stack
+cmd + alt - f : ~/.config/skhd/layout float
+cmd + alt - g : yabai -m space --rotate 90
+
+# Float the focused window, or tile it again
+cmd + alt - space : yabai -m window --toggle float
+
+# Sticky, which shows the window on every space, and needs the scripting
+# addition of yabai
+cmd + ctrl - s : yabai -m window --toggle sticky
+cmd + alt - 0 : yabai -m window --toggle sticky
+
+# Spaces: cmd - 1 to cmd - 6, and cmd - semicolon and cmd - quote for the
+# previous and next space, are the desktop shortcuts of macOS, which the
+# nix-darwin flake binds, since yabai cannot focus spaces on macOS 27
+
+# Send the focused window to a space, or the next or previous one (quote and
+# semicolon)
+cmd + alt - 1 : yabai -m window --space 1
+cmd + alt - 2 : yabai -m window --space 2
+cmd + alt - 3 : yabai -m window --space 3
+cmd + alt - 4 : yabai -m window --space 4
+cmd + alt - 5 : yabai -m window --space 5
+cmd + alt - 6 : yabai -m window --space 6
+cmd + alt - 0x27 : yabai -m window --space next
+cmd + alt - 0x29 : yabai -m window --space prev
+
+# Master ratio: move the split beside the largest window left or right by
+# 0.05, as the master ratio of kwm with its master on the left.  The keys
+# keep their direction when the largest window is on the right, since it
+# stops being the largest once it shrinks past its neighbor.
+cmd - h : yabai -m window largest --ratio rel:-0.05
+cmd - l : yabai -m window largest --ratio rel:0.05
+
+# Gaps (equal and minus)
+cmd + alt - 0x18 : yabai -m space --gap rel:1
+cmd + alt - 0x1B : yabai -m space --gap rel:-1
+
+# Launcher: Spotlight
+cmd - d : osascript -e 'tell application "System Events" to keystroke space using {command down}'
+
+# Region screenshots: cmd + alt - s saves one to ~/Pictures/Screenshots and
+# cmd + ctrl + alt - s copies one to the clipboard, as the screenshot
+# shortcuts of macOS, which the nix-darwin flake binds, since macOS asks
+# before it lets skhd capture the screen
+
+# Lock the screen with the shortcut of macOS
+cmd + alt - l : osascript -e 'tell application "System Events" to keystroke "q" using {control down, command down}'

@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Whether the skhd bindings that mirror kwm, with the master ratio and the
+# float toggle, and the desktop and screenshot shortcuts of macOS do what
+# they should with yabai, on macOS 15, 26 and 27
+name: dotfiles skhd float screenshot
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+permissions:
+  contents: read
+jobs:
+  bindings:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26, xcode-27]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Environment
+        run: |
+          mkdir -p out
+          {
+            sw_vers
+            uname -m
+            csrutil status
+            echo "boot-args: $(sysctl -n kern.bootargs)"
+            system_profiler SPDisplaysDataType | grep -E 'Resolution|Display Type' || true
+          } | tee out/environment.txt
+          swiftc -O probe/desk.swift -o "$RUNNER_TEMP/desk"
+          "$RUNNER_TEMP/desk" index | tee out/desktops-at-start.txt
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Throwaway flake
+        run: |
+          flake=$RUNNER_TEMP/darwin
+          cp -R darwin "$flake"
+          echo "FLAKE=$flake" >>"$GITHUB_ENV"
+          # The defaults of universalaccess need a write that a job may lack
+          if defaults write com.apple.universalaccess reduceMotion -bool true; then
+            echo "CONFIG=desk" >>"$GITHUB_ENV"
+          else
+            echo "CONFIG=desk-no-universalaccess" >>"$GITHUB_ENV"
+          fi
+      - name: Dotfiles and switch
+        run: |
+          bash -x test.sh dotfiles
+          bash -x test.sh switch "$CONFIG"
+      - name: Desktops
+        run: bash -x test.sh desktops 3 2
+      - name: Windows
+        run: bash -x test.sh windows
+      - name: Bindings
+        run: bash -x test.sh bindings
+      - name: Logs
+        if: always()
+        run: |
+          cp /tmp/yabai.log /tmp/skhd.log /tmp/sketchybar.log out/ || true
+          yabai -m query --windows >out/windows-end.json 2>&1 || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.os }}
+          path: out
+      # Last, since it ends the session's use of the screen
+      - name: Log out dialog and lock
+        run: bash -x test.sh session
+      - name: Verdict
+        if: always()
+        run: |
+          cat out/results.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          ! grep -q '^FAIL' out/results.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.os }}-session
+          path: out
