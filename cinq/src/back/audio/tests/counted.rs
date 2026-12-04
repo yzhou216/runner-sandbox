@@ -89,8 +89,10 @@ impl Counted {
                 .expect("the file of a test is far shorter than usize holds")
                 / (2 * channels),
             samples: wav[44..]
-                .chunks_exact(2)
-                .map(|sample| f32::from(i16::from_le_bytes([sample[0], sample[1]])) / 32768.0)
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|sample| f32::from(i16::from_le_bytes(*sample)) / 32768.0)
                 .collect(),
             next: 0,
             record: Arc::clone(&record),
