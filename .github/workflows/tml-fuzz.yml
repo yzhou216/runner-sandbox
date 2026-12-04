@@ -18,7 +18,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [read-kernel, read-standard, parse-standard, format-idempotent]
+        # The other targets ran for an hour on snapshot da54dfd in run 47294535102
+        target: [parse-standard]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
