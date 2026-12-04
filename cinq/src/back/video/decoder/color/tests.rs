@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the colors that pictures take, as their stream declares them or
-//! as their size implies
-
 use rust_h264::decoder::{ChromaFormat, Frame};
 
 use yuv::YuvStandardMatrix;
