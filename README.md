@@ -22,11 +22,12 @@ Each job uploads the log, any crash inputs and the grown corpus.
 
 ## Notes
 
-- The `parse-standard` failure was a stack overflow: the target expanded its
-  input on libFuzzer's thread, whose 8 MB stack holds about 2,000 levels of
-  nesting, which an input of 7,892 bytes can reach.  libFuzzer's signal handler
-  then ran on the overflowed stack, so it saved no input.  Snapshot e92c078 runs
-  every check on a thread with the 1 GiB stack that `mlisp` gives the compiler,
-  and the rerun on a snapshot after it passed.
+- The `parse-standard` failure was most likely a stack overflow, though no
+  input was saved to confirm it: the target expanded its input on libFuzzer's
+  thread, whose 8 MB stack holds about 2,000 levels of nesting, which an input
+  of 7,892 bytes can reach, and a handler running on an overflowed stack cannot
+  save the input.  Snapshot e92c078 runs every check on a thread with the 1 GiB
+  stack that `mlisp` gives the compiler; the fixed binaries handle 3,900 levels
+  locally, and the rerun on a later snapshot passed.
 - Inputs grew to libFuzzer's default limit of about 7.9 KB; the corpora started
   from the 276 seeds that the project's seed script makes.
