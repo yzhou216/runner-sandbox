@@ -26,7 +26,7 @@ const ONE_LINE: f32 = 84.0;
 
 pub(super) fn view(app: &App, window: f32) -> Element<'_, Message> {
     keep_keys(
-        if app.outputs_shown {
+        if app.navigation.outputs_shown() {
             outputs(app, window)
         } else {
             cues(app, window)
@@ -48,7 +48,7 @@ fn outputs(app: &App, window: f32) -> Element<'_, Message> {
                 .into(),
             button("Delete output")
                 .on_press_maybe(
-                    (app.editable() && several && app.output.is_some())
+                    (app.editable() && several && app.navigation.output().is_some())
                         .then_some(Message::Delete(1)),
                 )
                 .into(),
@@ -60,8 +60,30 @@ fn outputs(app: &App, window: f32) -> Element<'_, Message> {
 fn cues(app: &App, window: f32) -> Element<'_, Message> {
     let selected_here = app.selected_here().is_some();
     // Selected cue on standby already leaves nothing to put there
-    let movable = selected_here && app.current().standby != app.selected;
-    let new_cue = row![
+    let movable = selected_here && app.current().standby != app.navigation.selected();
+    tools(
+        vec![
+            button("Standby selected")
+                .on_press_maybe(movable.then_some(Message::StandbySelected))
+                .into(),
+        ],
+        vec![
+            show_mode(app),
+            new_cue(app),
+            button("Add cue")
+                .on_press_maybe(app.editable().then_some(Message::Add(Place::After, 1)))
+                .into(),
+            button("Delete cue")
+                .on_press_maybe((app.editable() && selected_here).then_some(Message::Delete(1)))
+                .into(),
+        ],
+        window,
+    )
+}
+
+/// Returns the list of the kind that Add cue makes, with its name
+fn new_cue(app: &App) -> Element<'_, Message> {
+    row![
         // Names the list for a newcomer, who took it for the kind of the
         // selected cue, which it only sets for the cue that Add cue makes
         text("New cue:"),
@@ -73,25 +95,8 @@ fn cues(app: &App, window: f32) -> Element<'_, Message> {
         ),
     ]
     .spacing(SPACING)
-    .align_y(Center);
-    tools(
-        vec![
-            button("Standby selected")
-                .on_press_maybe(movable.then_some(Message::StandbySelected))
-                .into(),
-        ],
-        vec![
-            show_mode(app),
-            new_cue.into(),
-            button("Add cue")
-                .on_press_maybe(app.editable().then_some(Message::Add(Place::After, 1)))
-                .into(),
-            button("Delete cue")
-                .on_press_maybe((app.editable() && selected_here).then_some(Message::Delete(1)))
-                .into(),
-        ],
-        window,
-    )
+    .align_y(Center)
+    .into()
 }
 
 /// Returns the `left` controls and the `right` ones in a row, with the

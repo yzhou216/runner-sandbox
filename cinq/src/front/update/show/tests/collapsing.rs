@@ -2,17 +2,16 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the collapsed groups of a saved show, which opening keeps
-//! collapsed and a cancelled search leaves as they were
-
 use super::*;
 use crate::{
-    back::{Cue, fresh},
-    front::{Message, message::Fold},
+    back::Cue,
+    front::{
+        Message,
+        message::{Direction, Fold},
+    },
+    testing::fresh,
 };
 
-/// Returns the text of a show of a collapsed group of two cues, with a cue
-/// below it
 fn closed() -> String {
     let cue = |id: u32, depth: u8, kind: Kind, name: &str| Cue {
         depth,
@@ -39,24 +38,24 @@ fn a_show_opens_with_its_groups_collapsed_and_saved() {
         Some(&closed()),
         None,
     ))));
-    assert_eq!(app.selected, Some(CueId(1)));
+    assert_eq!(app.navigation.selected(), Some(CueId(1)));
     assert!(app.workspace.cue(CueId(1)).is_some_and(|cue| cue.collapsed));
     assert!(!app.show.unsaved());
 }
 
 /// Returns the opened show with a search for rain typed, which opens the group
 fn searching_rain() -> App {
-    let (app, _) = opened_closed().handled(Message::Search { backward: false });
+    let (app, _) = opened_closed().handled(Message::Search(Direction::Forward));
     app.handled(Message::Searching("rain".to_owned())).0
 }
 
 #[test]
 fn a_cancelled_search_leaves_the_show_as_saved() {
     let found = searching_rain();
-    assert_eq!(found.selected, Some(CueId(3)));
+    assert_eq!(found.navigation.selected(), Some(CueId(3)));
     assert!(found.show.unsaved());
     let (cancelled, _) = found.handled(Message::Cancel);
-    assert_eq!(cancelled.selected, Some(CueId(1)));
+    assert_eq!(cancelled.navigation.selected(), Some(CueId(1)));
     assert!(!cancelled.show.unsaved());
 }
 

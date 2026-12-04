@@ -15,7 +15,7 @@ impl Action {
 
     /// Returns whether a key of the action acts while a menu is open, where
     /// every other key is kept from acting
-    pub(in crate::front::keymap) fn acts_in_menu(self) -> bool {
+    pub fn acts_in_menu(self) -> bool {
         self.acts_at_once()
             || matches!(
                 self,
@@ -69,6 +69,12 @@ impl Action {
                     | Action::Save
                     | Action::SaveAs
             )
+    }
+
+    /// Returns whether a key of the action does anything while the outputs
+    /// show in place of the cue list, as the message that it sends does
+    pub fn acts_in_outputs(self) -> bool {
+        self.message(None).acts_in_outputs()
     }
 
     /// Returns whether a key of the action acts while the help page is

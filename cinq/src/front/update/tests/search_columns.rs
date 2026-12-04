@@ -2,16 +2,11 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of a search matching the text of every column that the list shows
-//! of a row, as Vim matches the whole line, but for the state, in the cue
-//! list and in the outputs
-
 use super::{after, one_list, output_editing::on, output_rows::at, search::searched};
 use crate::{
-    back::{
-        Advance, Channels, Command, Cue, CueId, Device, Kind, OutputEdit, OutputId, loaded, sound,
-    },
-    front::{App, Message},
+    back::{Advance, Channels, Command, Cue, CueId, Device, Kind, OutputEdit, OutputId},
+    front::{App, Direction, Message},
+    testing::{loaded, sound},
 };
 
 /// Returns the app with the cue list on screen, the first of five cues
@@ -42,12 +37,15 @@ fn listed() -> App {
             .apply(loaded(1, "storm/rumble.ogg", sound(12.0))),
         ..app
     }
-    .handled(Message::Search { backward: false })
+    .handled(Message::Search(Direction::Forward))
     .0
 }
 
 fn found(text: &str) -> Option<u32> {
-    searched(listed(), text).selected.map(|id| id.0)
+    searched(listed(), text)
+        .navigation
+        .selected()
+        .map(|id| id.0)
 }
 
 #[test]
@@ -91,7 +89,7 @@ fn outputs() -> App {
         ));
     after(
         App { workspace, ..app },
-        [Message::Search { backward: false }],
+        [Message::Search(Direction::Forward)],
     )
 }
 

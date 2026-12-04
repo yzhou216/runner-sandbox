@@ -4,7 +4,7 @@
 
 //! Messages that act on the rows of the list in the main window
 
-use super::Message;
+use super::{Message, Report};
 
 impl Message {
     /// Returns whether the message moves the selection through the rows of
@@ -16,12 +16,12 @@ impl Message {
             Message::Step(_)
                 | Message::Row(_)
                 | Message::Page(..)
-                | Message::Landed { .. }
+                | Message::Report(Report::Landed { .. })
                 | Message::Scroll(_)
                 | Message::InView(..)
-                | Message::Reached { .. }
+                | Message::Report(Report::Reached { .. })
                 | Message::Place(..)
-                | Message::Search { .. }
+                | Message::Search(_)
                 | Message::Searching(_)
                 | Message::SearchKey(_)
                 | Message::SearchAccepted
@@ -47,6 +47,27 @@ impl Message {
                     | Message::Outdent(_)
                     | Message::Fold(_)
                     | Message::FlipGroup(_)
+                    | Message::Copy(_)
+                    | Message::Cut(_)
+                    | Message::Paste(..)
+                    | Message::Delete(_)
+                    | Message::Across(..)
+                    | Message::Undo(_)
+                    | Message::Redo(_)
+            )
+    }
+
+    /// Returns whether the message does anything while the outputs show: those
+    /// that move through rows, those that the outputs act on by code of their
+    /// own, and those that no row concerns.  Standby, the tabs of the cue
+    /// inspector, groups, and folds name cues, which outputs are not.
+    pub fn acts_in_outputs(&self) -> bool {
+        !self.acts_on_rows()
+            || self.moves_through_rows()
+            || matches!(
+                self,
+                Message::Add(..)
+                    | Message::Move(_)
                     | Message::Copy(_)
                     | Message::Cut(_)
                     | Message::Paste(..)
