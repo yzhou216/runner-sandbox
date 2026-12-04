@@ -80,7 +80,10 @@ pub(super) fn readied(audio: &mut Audio, workspace: Workspace) -> Workspace {
 /// returns the workspace
 pub(super) fn started(audio: &mut Audio, workspace: Workspace, devices: usize) -> Workspace {
     let mut workspace = workspace;
-    waiting::until("the sound starting", || {
+    let mut polls = 0_usize;
+    let began = std::time::Instant::now();
+    let done = waiting::within(waiting::LIMIT, || {
+        polls += 1;
         workspace = audio.sync(std::mem::take(&mut workspace), READY_AHEAD);
         audio
             .voices
@@ -88,7 +91,13 @@ pub(super) fn started(audio: &mut Audio, workspace: Workspace, devices: usize) -
             .is_some_and(|voice| voice.keys().len() == devices)
             .then_some(())
     });
+    if done.is_none() {
+        let keys = audio.voices.get(&CueId(1)).map(|voice| voice.keys().len());
+        eprintln!("DIAG started wanted {devices} devices, has {keys:?}, {polls} polls in {:?}, hurrying {}, checks {:?}", began.elapsed(), audio.preloader.hurrying(), audio.checks());
+    }
+    done.expect("the sound starting");
     workspace
+}
 }
 
 /// Main moving to channels that its device was not opened for, so that the

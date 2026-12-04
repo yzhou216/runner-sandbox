@@ -30,7 +30,7 @@ jobs:
         run: |
           cores=$(nproc 2> /dev/null || sysctl -n hw.ncpu)
           for _ in $(seq $((cores * 3))); do (while :; do :; done) & done
-          ../loop.sh 8 "back::audio::tests::" loaded-all
+          ../loop.sh 16 "back::audio::tests::" loaded-all
       - if: always()
         uses: actions/upload-artifact@v4
         with:
