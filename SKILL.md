@@ -294,8 +294,8 @@ platform's notes show how to capture its desktop.
 Read the notes for each platform a session uses:
 
 - [GNU/Linux](platforms/linux.md): X11, Wayland, sound, and containers
-- [Darwin](platforms/darwin.md): SIP, privacy permissions, prompts, driving
-  the GUI, and recording
+- [Darwin](platforms/darwin.md): SIP, Bash 3.2, privacy permissions,
+  prompts, driving the GUI, desktops and shortcuts, and recording
 - [Windows](platforms/windows.md): line endings, Git Bash, prompts, drawing
   without a GPU, and recording
 - [FreeBSD](platforms/freebsd.md): virtual machines, damaged copies, and jails

@@ -12,6 +12,10 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
   GUI session, so launchd agents and event taps work.  Check SIP with
   `csrutil status`; load an agent with
   `launchctl bootstrap gui/$(id -u) <plist>`.
+- The arm64 images (`macos-15`, `macos-26`, and `xcode-27`) boot without
+  boot arguments (`sysctl -n kern.bootargs` prints nothing), and a job
+  cannot reboot, so what needs `-arm64e_preview_abi`, such as the scripting
+  addition of yabai, cannot load.
 - Grant a privacy permission, here Accessibility, by writing the system TCC
   database:
 
@@ -27,6 +31,24 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
   job's shell is the runner, so start the program as a launchd agent for TCC
   to check the program itself.  Restart it after the grant: a running process
   keeps its earlier answer.
+- Permission to send Apple events to an app, such as System Events, lives in
+  the user's TCC database instead, with the app's bundle identifier:
+
+  ```sh
+  sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "
+    INSERT OR REPLACE INTO access (service, client, client_type,
+      auth_value, auth_reason, auth_version,
+      indirect_object_identifier_type, indirect_object_identifier, flags)
+    VALUES ('kTCCServiceAppleEvents', '/usr/local/bin/program', 1,
+      2, 3, 1, 0, 'com.apple.systemevents', 0);"
+  ```
+
+  On `xcode-27`, a beta of macOS 27, a job cannot open that database, not
+  even with `sudo` ("unable to open database file"), so the program asks on
+  first use instead (see [Prompts](#prompts)).
+- Steps with `shell: bash` and scripts that start with `#!/usr/bin/env bash`
+  run `/bin/bash`, which is Bash 3.2, so features of Bash 4 such as
+  `mapfile` and `shopt -s autocd` fail.  macOS has no `timeout` either.
 - `swiftc` is available for small helpers, such as posting or watching input
   events with CoreGraphics.
 - Linkers sign aarch64 binaries ad hoc but not amd64 ones, for which
@@ -52,6 +74,23 @@ that Vision reads from a screenshot, as `ui.swift` on branch
 buttons into one string, such as `CancelAllow`, and gives part of a string
 the whole string's box, so place a click by the share of characters.
 
+Programs that a job drives meet two more prompts:
+
+- The Automation prompt ("... wants access to control System Events.app")
+  appears the first time a program sends Apple events to System Events
+  without a grant, as on `xcode-27`, where a job cannot write one.
+- On macOS 15 and later, a launchd agent that captures the screen, such as
+  skhd running `screencapture -i`, makes macOS ask whether it may "bypass
+  the system private window picker", even with Screen Recording granted in
+  the TCC database.
+
+Such prompts are windows of `UserNotificationCenter`, which
+`CGWindowListCopyWindowInfo` lists while one is up.  `desk allow` of
+`probe/desk.swift` on branch `dotfiles/2026-12-03-skhd-kwm-bindings` clicks
+Allow by its text as above, which worked on macOS 15 and 26.  On `xcode-27`,
+Vision found no `Allow` although a screenshot taken just before shows the
+prompt, so the prompts stayed up there.
+
 ## Driving the GUI
 
 - System Events `keystroke` and `key code` type into the front window, and
@@ -64,6 +103,36 @@ the whole string's box, so place a click by the share of characters.
   `AXFullScreen` attribute instead.
 - `open -a Terminal` opens a Terminal window that System Events can type
   into without an Automation permission.
+- To press keys as a keyboard does, for hotkey daemons such as skhd and for
+  the shortcuts of macOS, post CGEvents from a `.hidSystemState` source to
+  `.cghidEventTap`: each modifier first as a `flagsChanged` event with the
+  flags held so far, then the key with those flags, plus `.maskSecondaryFn`
+  on function and arrow keys, as a keyboard sets it and skhd expects.
+  `desk press` of `probe/desk.swift` on branch
+  `dotfiles/2026-12-03-skhd-kwm-bindings` does this, and `desk index` reads
+  the desktops from SkyLight (`SLSCopyManagedDisplaySpaces`) without a
+  window manager.
+- A fresh runner has one desktop.  To add more, open Mission Control with
+  `open -a "Mission Control"` and click its add desktop button.  On macOS 15
+  and 26, System Events clicks `button whose description is "add desktop"`
+  of `group 2 of group 1 of group 1` of process "Dock".  On macOS 27 the
+  Dock exposes no such button, and a click at the + adds one desktop, after
+  which the Spaces bar collapses and later clicks miss.  The button sits at
+  the end of the bar away from the Dock: 27 by 101 points from the top
+  right with the Dock at the bottom, and 26 by 101 from the top left with
+  the Dock on the right.
+- Shortcuts of macOS live in `AppleSymbolicHotKeys` of
+  `com.apple.symbolichotkeys`, such as 118 to 123 for switching to desktops
+  1 to 6 and 79 and 81 for the desktop on the left and right.  Each value's
+  `parameters` hold the character, the virtual key code, and the modifier
+  mask (1048576 for cmd).  macOS reads them at login, so after writing them
+  with `defaults`, apply them at once by running
+  `/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u`
+  as the `runner` user.
+- jq prints a rounded -0.0 as `-0`, so round window frames with
+  `map(round + 0)` before comparing them as text.
+- On `xcode-27`, a window that a program had just opened was once gone a
+  moment later, which the job's rerun did not repeat.
 
 ## Screenshots and videos
 
