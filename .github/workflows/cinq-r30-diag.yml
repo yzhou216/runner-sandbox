@@ -16,6 +16,11 @@ env:
   CARGO_PROFILE_DEV_DEBUG: '0'
 jobs:
   loop:
+    name: diag ${{ matrix.n }}
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4]
     runs-on: windows-latest
     timeout-minutes: 120
     defaults:
@@ -34,5 +39,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: logs
+          name: logs-${{ matrix.n }}
           path: cinq/*.log
