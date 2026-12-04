@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest]
+        os: [macos-latest, windows-latest]
         module: [voice, cutting, late, several, retry, joining, lifecycle, leaving, devamping]
     steps:
       - uses: actions/checkout@v5
@@ -38,6 +38,12 @@ jobs:
           cores=$(nproc 2> /dev/null || sysctl -n hw.ncpu)
           for _ in $(seq $((cores * 3))); do (while :; do :; done) & done
           ../loop.sh 20 "back::audio::tests::${{ matrix.module }}" "loaded-${{ matrix.module }}"
+      - name: loaded, all the tests of the audio tests together
+        if: matrix.module == 'voice'
+        run: |
+          cores=$(nproc 2> /dev/null || sysctl -n hw.ncpu)
+          for _ in $(seq $((cores * 3))); do (while :; do :; done) & done
+          ../loop.sh 5 "back::audio::tests::" loaded-all
       - if: always()
         uses: actions/upload-artifact@v4
         with:

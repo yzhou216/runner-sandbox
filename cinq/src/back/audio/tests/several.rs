@@ -49,10 +49,14 @@ fn together(positions: &[f64], count: usize, apart: f64) -> bool {
             .all(|two| (two[0] - two[1]).abs() < apart)
 }
 
-/// Renders `mix` until its sound has played past `seconds`, as a device does
-fn rendered_past(audio: &Audio, mix: &mut Mix, seconds: f64) -> f64 {
+/// Renders `mixes` until the first sound of the run has played past
+/// `seconds`, as devices do.  Threads open the files of the devices in any
+/// order, so the first sound may be on any of them.
+fn rendered_past(audio: &Audio, mixes: &mut [&mut Mix], seconds: f64) -> f64 {
     waiting::until("the sound playing on", || {
-        mix.render(&mut [0.0_f32; 800]);
+        mixes
+            .iter_mut()
+            .for_each(|mix| mix.render(&mut [0.0_f32; 800]));
         audio.voices[&CueId(1)]
             .positions()
             .first()
@@ -86,7 +90,7 @@ fn a_device_that_comes_back_joins_where_the_run_is_and_starts_with_the_next_go()
     audio.mixers.insert(Some("b".to_owned()), Err(missing));
     let workspace = started(&mut audio, workspace, 1);
     files.decoders.filled();
-    let led = rendered_past(&audio, &mut mix_a, 0.3);
+    let led = rendered_past(&audio, &mut [&mut mix_a], 0.3);
     let (back, mut mix_b) = Mixer::bench(2, 2, 8000, 16);
     audio.mixers.insert(Some("b".to_owned()), Ok(back));
     let workspace = started(&mut audio, workspace, 2);
@@ -110,7 +114,7 @@ fn an_output_moved_to_another_device_joins_there_and_the_next_go_starts_both_tog
     audio.preloader = Preloader::with(files.decoders.opener());
     let workspace = started(&mut audio, sent_to(workspace, &[MAIN, SUB]), 2);
     files.decoders.filled();
-    let led = rendered_past(&audio, &mut mix_a, 0.3);
+    let led = rendered_past(&audio, &mut [&mut mix_a, &mut mix_b], 0.3);
     let moved = workspace.apply(Command::EditOutput(SUB, OutputEdit::Device(named("c"))));
     waiting::until("the sound joining on the new device", || {
         audio.sync(moved.clone(), READY_AHEAD);
