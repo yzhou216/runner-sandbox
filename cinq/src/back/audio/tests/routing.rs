@@ -98,7 +98,6 @@ pub(super) fn started(audio: &mut Audio, workspace: Workspace, devices: usize) -
     done.expect("the sound starting");
     workspace
 }
-}
 
 /// Main moving to channels that its device was not opened for, so that the
 /// device opens again
