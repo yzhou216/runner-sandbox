@@ -6,19 +6,21 @@
 //! settings of the sound output, along with the problems that leave parts
 //! of it unused, each in the part of the text that it lies in
 
+mod bind;
 mod line;
 mod settings;
 
-use std::{net::SocketAddr, ops::Range, slice, sync::LazyLock};
+use std::{net::SocketAddr, ops::Range};
 
 use itertools::Itertools;
 use toml::{
     Spanned,
-    de::{DeString, DeTable, DeValue},
+    de::{DeTable, DeValue},
 };
 
-use super::{Problem, Sound};
-use crate::front::keymap::{Action, Keymap, binding, vi};
+use super::{Problem, Sound, problem};
+use crate::front::keymap::{Keymap, vi};
+use bind::bind_keys;
 use line::{audit, build};
 use settings::{audio_device, osc_listen, ready_ahead};
 
@@ -40,7 +42,8 @@ pub(in crate::front) fn parse(text: &str) -> (Keymap, Sound, Option<SocketAddr>,
         }
     };
     let unknown = unknown_settings(&table);
-    let (keymaps, malformed) = keymaps_table(&table);
+    let none = DeTable::new();
+    let (keymaps, malformed) = keymaps_table(&table, &none);
     let shadowed = shadowed_keymaps(keymaps);
     let (name, named_at, unnamed) = keymap_name(&table);
     let (chosen, built) =
@@ -72,7 +75,7 @@ pub(in crate::front) fn parse(text: &str) -> (Keymap, Sound, Option<SocketAddr>,
             ready_ahead,
         },
         osc_listen,
-        in_file_order(problems),
+        in_file_order(text, problems),
     )
 }
 
@@ -84,14 +87,16 @@ fn unknown_settings(table: &DeTable) -> Vec<Problem> {
         .collect()
 }
 
-/// Returns the `[keymaps]` table, or an empty one where there is none, with
-/// the problem of one that is not a table
-fn keymaps_table<'a>(table: &'a DeTable<'a>) -> (&'a DeTable<'a>, Vec<Problem>) {
-    static NONE: LazyLock<DeTable<'static>> = LazyLock::new(DeTable::new);
+/// Returns the `[keymaps]` table, or `none` where there is none, with the
+/// problem of one that is not a table
+fn keymaps_table<'a>(
+    table: &'a DeTable<'a>,
+    none: &'a DeTable<'a>,
+) -> (&'a DeTable<'a>, Vec<Problem>) {
     match table.get("keymaps").map(spanned) {
         Some((DeValue::Table(keymaps), _)) => (keymaps, Vec::new()),
-        Some((_, span)) => (&NONE, vec![Problem::at(span, "keymaps should be a table")]),
-        None => (&NONE, Vec::new()),
+        Some((_, span)) => (none, vec![Problem::at(span, "keymaps should be a table")]),
+        None => (none, Vec::new()),
     }
 }
 
@@ -104,16 +109,6 @@ fn shadowed_keymaps(keymaps: &DeTable) -> Vec<Problem> {
             Problem::at(name.span(), unused)
         })
         .collect()
-}
-
-/// Binds the entries of `[keys]` over `keymap`, with the problem of a `keys`
-/// that is not a table
-fn bind_keys(keymap: Keymap, table: &DeTable) -> (Keymap, Vec<Problem>) {
-    match table.get("keys").map(spanned) {
-        Some((DeValue::Table(keys), _)) => bind(keymap, keys, ""),
-        Some((_, span)) => (keymap, vec![Problem::at(span, "keys should be a table")]),
-        None => (keymap, Vec::new()),
-    }
 }
 
 /// Name of the keymap to build and where the file names it, with the
@@ -147,81 +142,17 @@ fn clashes(keymap: &Keymap, keys_table: Option<&DeTable>) -> Vec<Problem> {
 }
 
 /// Problems in the order of the file, so that a terminal and the sidebar
-/// read top down, by the end of a place so that an array follows the
-/// elements that it holds, and those in no place last
-fn in_file_order(problems: impl Iterator<Item = Problem>) -> Vec<Problem> {
+/// read top down, by the line that a place starts on and then by its end, so
+/// that an array follows the elements that it holds on its line, and those in
+/// no place last
+fn in_file_order(text: &str, problems: impl Iterator<Item = Problem>) -> Vec<Problem> {
     problems
         .sorted_by_key(|problem| {
-            problem
-                .span
-                .as_ref()
-                .map_or((true, 0), |span| (false, span.end))
+            problem.span.as_ref().map_or((true, 0, 0), |span| {
+                (false, problem::line_start(text, span), span.end)
+            })
         })
         .collect()
-}
-
-fn bind<'a>(
-    keymap: Keymap,
-    entries: impl IntoIterator<Item = (&'a Spanned<DeString<'a>>, &'a Spanned<DeValue<'a>>)>,
-    place: &str,
-) -> (Keymap, Vec<Problem>) {
-    entries
-        .into_iter()
-        .fold((keymap, Vec::new()), |(keymap, problems), (name, value)| {
-            let (keymap, more) = entry(keymap, name, value);
-            let more = more.into_iter().map(|problem| Problem {
-                message: format!("{place}{}", problem.message),
-                ..problem
-            });
-            (keymap, problems.into_iter().chain(more).collect())
-        })
-}
-
-/// Returns what to say of a setting added below a table, which lands in it,
-/// where only the cause helps
-fn below_a_table(name: &str) -> Option<String> {
-    SETTINGS
-        .contains(&name)
-        .then(|| format!("`{name}` is a setting, which belongs above the first table"))
-}
-
-fn entry(
-    keymap: Keymap,
-    name: &Spanned<DeString>,
-    value: &Spanned<DeValue>,
-) -> (Keymap, Vec<Problem>) {
-    let Ok(action) = name.get_ref().parse::<Action>() else {
-        let unknown =
-            below_a_table(name.get_ref()).unwrap_or_else(|| format!("no action is named `{name}`"));
-        return (keymap, vec![Problem::at(name.span(), unknown)]);
-    };
-    let values = match value.get_ref() {
-        DeValue::Array(values) => &values[..],
-        _ => slice::from_ref(value),
-    };
-    let (sequences, problems): (Vec<_>, Vec<_>) = values
-        .iter()
-        .map(|value| {
-            let keys = match value.get_ref() {
-                DeValue::String(text) => {
-                    binding(text).map_err(|problem| format!("{name}: {problem}"))
-                }
-                _ => Err(format!("{name} should be keys or a list of keys")),
-            };
-            keys.map_err(|problem| Problem::at(value.span(), problem))
-        })
-        .partition_result();
-    let sequences: Vec<_> = sequences.into_iter().unique().collect();
-    // Entry of which no key can be read keeps the keys of the action, so that
-    // a slip leaves GO and Panic bound, but an empty list unbinds on purpose
-    if sequences.is_empty() && !problems.is_empty() && keymap.key(action).is_some() {
-        let kept = Problem::at(
-            value.span(),
-            format!("{name} keeps {}", keymap.listed(action)),
-        );
-        return (keymap, [problems, vec![kept]].concat());
-    }
-    (keymap.with(action, sequences), problems)
 }
 
 fn spanned<T>(value: &Spanned<T>) -> (&T, Range<usize>) {
