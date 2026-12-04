@@ -47,6 +47,7 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 47353029770 | 625695d | That test with a native absolute path, and every Windows test binary run | all four succeeded |
 | 47367223596 | d5560b9 | Linear calls of recursive groups, quick warm projects | Windows failed: a cache test matched module names with `/` |
 | 47391448925 | f598dc7 | Module names joined with `/` in the cache tests | Windows failed: the same test built a module id with `/` |
+| 47394893659 | a10b1fb | The chain test's modules found by name, and the language server's highlighting, outline and completion | all four succeeded |
 
 ## Notes
 
