@@ -8,6 +8,8 @@
 //! sound starves, or reads a command late, as the machine happens to schedule
 //! the thread.  A test waits on the count instead of on the clock.
 
+mod files;
+
 use std::{
     fs, io,
     path::Path,
@@ -22,8 +24,6 @@ use kira::{
     },
 };
 
-use tempfile::TempDir;
-
 use crate::{
     back::audio::{
         reason,
@@ -32,6 +32,8 @@ use crate::{
     lock::lock,
     waiting,
 };
+
+pub(super) use files::Files;
 
 /// Frames that kira's buffer between the decoder and the sound holds, the
 /// first of which is the one that the sound has played last
@@ -181,26 +183,5 @@ impl Decoders {
                 })
                 .then_some(())
         });
-    }
-}
-
-/// Directory of the files of a show, and the decoders that play them.  A
-/// directory goes when it drops, so that a test holds it in a binding such
-/// as `_files`, and never in `_`.
-pub(super) struct Files {
-    directory: TempDir,
-    pub(super) decoders: Decoders,
-}
-
-impl Files {
-    pub(super) fn new(directory: TempDir) -> Self {
-        Self {
-            directory,
-            decoders: Decoders::default(),
-        }
-    }
-
-    pub(super) fn path(&self) -> &Path {
-        self.directory.path()
     }
 }
