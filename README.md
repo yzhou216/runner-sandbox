@@ -43,6 +43,7 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 47306308341 | fdcef2b | `Standard`, `Lisp.Notation` and `List` bound by the preludes, the kernel module as a record, pair types, the fuzz checks on the large stack, wrapped help | all four succeeded |
 | 47339753625 | ddc4c32 | `unquoteSplice`, the Lisp `'` and `,`, `Syntax.location`, `Context.sameBinding`, `...` in templates, the `Form` module | all four succeeded |
 | 47346467728 | cfd124b | Linear time for long sums, nested macro calls and nested parentheses, faster `else if` chains, and timed tests of them | all four succeeded |
+| 47350408461 | 3f4596b | The language server | Windows failed: a test of file URIs used a Unix path |
 
 ## Notes
 
@@ -50,5 +51,5 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 - The Lean toolchain comes from Nixpkgs (`lean4`), so Lake builds the model offline in the
   sandbox; the model and its proofs build on all three Nix platforms.
 - The Windows job runs the interpreter half of the test programs; native code is Unix only.
-- `cargo test` on Windows stops at the first failing test binary, so a failure there can hide
-  failures in later crates; rerun after each fix.
+- `cargo test` on Windows stopped at the first failing test binary, so a failure there could hide
+  failures in later crates; since snapshot 625695d the job passes `--no-fail-fast`.

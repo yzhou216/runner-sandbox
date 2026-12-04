@@ -58,7 +58,7 @@ jobs:
       - uses: actions/checkout@v7
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: mkdir -p out && rustc --version | tee out/rustc.txt
-      - run: cd tml && cargo test --workspace 2>&1 | tee ../out/cargo-test.log
+      - run: cd tml && cargo test --workspace --no-fail-fast 2>&1 | tee ../out/cargo-test.log
       - if: always()
         uses: actions/upload-artifact@v7
         with:
