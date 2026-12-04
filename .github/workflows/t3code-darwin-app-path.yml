@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Installs the t3code app bundle of nixpkgs the way nix-darwin does, opens
+# it, and reads the PATH of the running app.
+name: t3code darwin app path
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest]
+        src:
+          - NixOS/nixpkgs/0239e8531fa85b5e6c75eb4bac462c20a9aae230
+    name: ${{ matrix.os }} ${{ matrix.src }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install and open the app
+        env:
+          OUT: ${{ github.workspace }}/out
+        run: bash -x t3code-darwin-app/check.sh "${{ matrix.src }}"
+      - name: Show the summary
+        if: always()
+        run: |
+          [ -f out/summary ] && tee -a "$GITHUB_STEP_SUMMARY" <out/summary
+          tar -cf out.tar out
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: out-${{ matrix.os }}-${{ strategy.job-index }}
+          path: out.tar
