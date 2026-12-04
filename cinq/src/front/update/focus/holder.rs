@@ -20,15 +20,15 @@ use iced::{
     },
 };
 
-use crate::front::{Message, app::Held, view};
+use crate::front::{Message, Report, app::Held, layout};
 
 /// Asks the widgets which of them has the keyboard, and tells
-/// [`Message::Held`] the answer.  Chain it after a task that may move the
+/// [`Report::Held`] the answer.  Chain it after a task that may move the
 /// keyboard: a move by Tab takes two operations, so that a question asked
 /// beside it would be answered between them, for the field that had the
 /// keyboard before.
 pub(in crate::front::update) fn held() -> Task<Message> {
-    operate(Holding::default()).map(Message::Held)
+    operate(Holding::default()).map(|held| Message::Report(Report::Held(held)))
 }
 
 #[derive(Default)]
@@ -53,10 +53,10 @@ impl Operation<Held> for Holding {
         let named = |field: &'static str| focused && id == Some(&Id::new(field));
         self.held = Held {
             any: self.held.any || focused,
-            file: self.held.file || named(view::FILE),
-            check: self.held.check || named(view::CHECK),
-            button: self.held.button || named(view::BUTTON),
-            address: self.held.address || named(view::ADDRESS),
+            file: self.held.file || named(layout::FILE),
+            check: self.held.check || named(layout::CHECK),
+            button: self.held.button || named(layout::BUTTON),
+            address: self.held.address || named(layout::ADDRESS),
             text: self.held.text || (focused && self.text),
         };
         self.text = false;
