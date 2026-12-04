@@ -531,6 +531,33 @@ main = 1";
 }
 
 #[test]
+fn a_starting_scope_made_of_several_modules_is_made_once() {
+    let memory = Memory::default();
+    let session = Session::new("/project", Manifest::default(), &memory);
+    let made = |id| {
+        session
+            .combined_starting(id)
+            .unwrap_or_else(|error| panic!("{}", error.render()))
+    };
+    [
+        STANDARD_STARTING,
+        LISP_PRELUDE,
+        LISP_STARTING,
+        LIBRARY_STARTING,
+    ]
+    .into_iter()
+    .for_each(|id| assert!(Arc::ptr_eq(&made(id), &made(id)), "{id} is made again"));
+}
+
+#[test]
+fn a_function_sees_the_values_of_its_block_computed_before_the_call() {
+    let early = "after x = (| _ => later)\nearly = after 0\nlater = 5\nmain = early {}";
+    assert_eq!(standard_error(early), "abort");
+    let late = "after x = (| _ => later)\nlater = 5\nlate = after 0\nmain = late {}";
+    assert_eq!(standard(late), "5");
+}
+
+#[test]
 fn a_lambda_takes_the_lazy_parameters_that_its_expected_type_gives() {
     let nested = "choose : Boolean -> Lazy String -> Lazy String -> String
 choose = condition => whenTrue => whenFalse => if condition then whenTrue else whenFalse
