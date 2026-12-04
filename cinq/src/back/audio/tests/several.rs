@@ -4,16 +4,18 @@
 
 //! Cues on two or three devices, as devices fail, come back, and change
 
-use tempfile::TempDir;
-
 use super::{
+    counted::Files,
     fakes::{MAIN, SUB, named, sounds},
     routing::{after_a_frame, on_both, readied, sent_to, started},
 };
 use crate::{
     back::{
         Audio, Command, CueId, Fault, OutputEdit, OutputId, READY_AHEAD, Workspace,
-        audio::sound::mixer::{Mix, Mixer},
+        audio::sound::{
+            mixer::{Mix, Mixer},
+            preload::Preloader,
+        },
         workspace::tests::GO,
     },
     waiting,
@@ -23,8 +25,8 @@ const THIRD: OutputId = OutputId(3);
 
 /// Returns what [`on_both`] does, with a third output on the device `c`,
 /// which has its mixer open too, and the cue sending to all three
-fn on_three() -> (Audio, Workspace, [Mix; 3], TempDir) {
-    let (mut audio, workspace, mix_a, mix_b, directory) = on_both();
+fn on_three() -> (Audio, Workspace, [Mix; 3], Files) {
+    let (mut audio, workspace, mix_a, mix_b, files) = on_both();
     let workspace = workspace
         .apply(Command::add_output(2, 1))
         .apply(Command::EditOutput(THIRD, OutputEdit::Device(named("c"))));
@@ -34,7 +36,7 @@ fn on_three() -> (Audio, Workspace, [Mix; 3], TempDir) {
         audio,
         sent_to(workspace, &[MAIN, SUB, THIRD]),
         [mix_a, mix_b, mix_c],
-        directory,
+        files,
     )
 }
 
@@ -61,7 +63,7 @@ fn rendered_past(audio: &Audio, mix: &mut Mix, seconds: f64) -> f64 {
 
 #[test]
 fn a_cue_made_ready_on_three_devices_starts_all_in_the_first_sync_at_one_position() {
-    let (mut audio, workspace, _mixes, _directory) = on_three();
+    let (mut audio, workspace, _mixes, _files) = on_three();
     let workspace = started(&mut audio, workspace, 3);
     let workspace = readied(&mut audio, workspace);
     audio.sync(workspace.apply(GO), READY_AHEAD);
@@ -78,10 +80,12 @@ fn a_cue_made_ready_on_three_devices_starts_all_in_the_first_sync_at_one_positio
 
 #[test]
 fn a_device_that_comes_back_joins_where_the_run_is_and_starts_with_the_next_go() {
-    let (mut audio, workspace, mut mix_a, _mix_b, _directory) = on_both();
+    let (mut audio, workspace, mut mix_a, _mix_b, files) = on_both();
+    audio.preloader = Preloader::with(files.decoders.opener());
     let missing = Fault::Missing("there is no audio device".to_owned());
     audio.mixers.insert(Some("b".to_owned()), Err(missing));
     let workspace = started(&mut audio, workspace, 1);
+    files.decoders.filled();
     let led = rendered_past(&audio, &mut mix_a, 0.3);
     let (back, mut mix_b) = Mixer::bench(2, 2, 8000, 16);
     audio.mixers.insert(Some("b".to_owned()), Ok(back));
@@ -102,8 +106,10 @@ fn a_device_that_comes_back_joins_where_the_run_is_and_starts_with_the_next_go()
 
 #[test]
 fn an_output_moved_to_another_device_joins_there_and_the_next_go_starts_both_together() {
-    let (mut audio, workspace, [mut mix_a, mut mix_b, mut mix_c], _directory) = on_three();
+    let (mut audio, workspace, [mut mix_a, mut mix_b, mut mix_c], files) = on_three();
+    audio.preloader = Preloader::with(files.decoders.opener());
     let workspace = started(&mut audio, sent_to(workspace, &[MAIN, SUB]), 2);
+    files.decoders.filled();
     let led = rendered_past(&audio, &mut mix_a, 0.3);
     let moved = workspace.apply(Command::EditOutput(SUB, OutputEdit::Device(named("c"))));
     waiting::until("the sound joining on the new device", || {
