@@ -4,28 +4,28 @@
 
 //! Menu as an iced overlay
 
+mod reveal;
+#[cfg(test)]
+mod tests;
+
 use iced::{
-    Element, Event, Point, Rectangle, Renderer, Size, Theme, Vector,
+    Element, Event, Point, Rectangle, Renderer, Size, Theme,
     advanced::{
         Clipboard, Overlay, Shell,
         layout::{self, Layout},
         mouse, renderer,
-        widget::{
-            Id, Tree,
-            operation::{self, Operation},
-        },
+        widget::Tree,
     },
     overlay,
-    widget::{container, operation::AbsoluteOffset, scrollable},
+    widget::{container, scrollable},
 };
 
 use super::{Choice, rows::rows};
 use crate::front::{
     Message,
     keymap::KeyPress,
-    stepping::reveal,
     view::{
-        char_width, line_height,
+        columns_in, line_height,
         widget::{dropdown::PADDING, key_pressed, pressed},
     },
 };
@@ -64,7 +64,7 @@ pub(super) fn width(list: f32, widest: f32, window: f32) -> f32 {
 }
 
 pub(super) fn columns(width: f32) -> usize {
-    ((width - PADDING.x()) / char_width()).max(0.0) as usize
+    columns_in(width - PADDING.x())
 }
 
 /// Returns the box of the rows of the menu, whose names keep to `columns`
@@ -143,12 +143,11 @@ impl Overlay<Message, Theme, Renderer> for Menu<'_> {
         clipboard: &mut dyn Clipboard,
         shell: &mut Shell<'_, Message>,
     ) {
-        let shared = self.choice.shared;
-        if !shared.is_open() {
+        if !self.choice.shared.is_open() {
             return;
         }
         match key_pressed(event) {
-            Some(KeyPress { key, press, .. }) => self.choice.press(key, press, shell),
+            Some(KeyPress { key, press, repeat }) => self.choice.press(key, press, repeat, shell),
             None if pressed(event) && !cursor.is_over(layout.bounds()) => {
                 self.choice.click_beside(cursor.is_over(self.target), shell);
             }
@@ -159,20 +158,7 @@ impl Overlay<Message, Theme, Renderer> for Menu<'_> {
                 );
             }
         }
-        if shared.reveal.replace(false)
-            && let Some(row) = self.choice.highlighted()
-        {
-            let height = line_height() + PADDING.y();
-            let top = height * row as f32;
-            let reveal = &mut Reveal {
-                top,
-                bottom: top + height,
-            };
-            self.content
-                .as_widget_mut()
-                .operate(self.tree, layout, renderer, reveal);
-            shell.request_redraw();
-        }
+        self.reveal_highlight(layout, renderer, shell);
     }
 
     fn mouse_interaction(
@@ -188,34 +174,5 @@ impl Overlay<Message, Theme, Renderer> for Menu<'_> {
             &layout.bounds(),
             renderer,
         )
-    }
-}
-
-/// Operation that scrolls the menu as little as it takes to show the span
-/// from `top` to `bottom`, in pixels below the top of the first option
-struct Reveal {
-    top: f32,
-    bottom: f32,
-}
-
-impl Operation for Reveal {
-    fn traverse(&mut self, operate: &mut dyn FnMut(&mut dyn Operation)) {
-        operate(self);
-    }
-
-    fn scrollable(
-        &mut self,
-        _id: Option<&Id>,
-        bounds: Rectangle,
-        _content_bounds: Rectangle,
-        translation: Vector,
-        state: &mut dyn operation::Scrollable,
-    ) {
-        if let Some(offset) = reveal(self.top, self.bottom, translation.y, bounds.height) {
-            state.scroll_to(AbsoluteOffset {
-                x: None,
-                y: Some(offset),
-            });
-        }
     }
 }

@@ -21,10 +21,13 @@ use iced::{
 };
 
 use super::{
-    super::{Dropdown, PADDING, shorten::shortened, state::State},
+    super::{Dropdown, PADDING, state::State},
     ARROW,
 };
-use crate::front::view::{FONT, TEXT_SIZE, char_width, line_height, theme};
+use crate::front::{
+    shorten::shortened,
+    view::{FONT, TEXT_SIZE, columns_in, line_height, theme},
+};
 
 /// Returns a label on one line in the default font and size.  It goes by
 /// its top left corner, where iced's own pick list goes by its middle,
@@ -86,7 +89,7 @@ impl Dropdown<'_> {
         }
     }
 
-    fn look(&self, theme: &Theme, status: Status) -> pick_list::Style {
+    pub(super) fn look(&self, theme: &Theme, status: Status) -> pick_list::Style {
         let look = pick_list::default(theme, status);
         // List that an option of another menu depends on wears the colors of
         // the highlight of a menu, as that option does
@@ -106,7 +109,11 @@ impl Dropdown<'_> {
 
     /// Chosen name, or the placeholder, shortened to its room, with where
     /// it starts and its color
-    fn name(&self, look: &pick_list::Style, bounds: Rectangle) -> (Text<String>, Point, Color) {
+    pub(super) fn name(
+        &self,
+        look: &pick_list::Style,
+        bounds: Rectangle,
+    ) -> (Text<String>, Point, Color) {
         let (name, color) = match self.chosen {
             Some(row) => (self.names[row].as_str(), look.text_color),
             None => (
@@ -115,7 +122,7 @@ impl Dropdown<'_> {
             ),
         };
         let room = bounds.width - PADDING.x() - ARROW;
-        let name = label(shortened(name, (room / char_width()) as usize), room);
+        let name = label(shortened(name, columns_in(room)), room);
         let start = Point::new(
             bounds.x + PADDING.left,
             bounds.center_y() - line_height() / 2.0,
@@ -140,7 +147,7 @@ fn arrow(bounds: Rectangle) -> (Text<String>, Point) {
 }
 
 /// Border of a focused list is that of a focused text field
-fn focused_border(
+pub(super) fn focused_border(
     look: &pick_list::Style,
     theme: &Theme,
     focused: bool,
