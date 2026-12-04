@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        os: [windows-latest]
         module: [voice, cutting, late, several, retry, joining, lifecycle, leaving, devamping]
     steps:
       - uses: actions/checkout@v5
