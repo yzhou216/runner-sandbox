@@ -136,6 +136,7 @@ theorem call_succ {fuel : Nat} (smaller : SafeAt fuel) :
   generalize shape : arrows parameters result = type at typed
   cases typed with
   | integer => simp [Model.Value.arity] at arity
+  | float => simp [Model.Value.arity] at arity
   | text => simp [Model.Value.arity] at arity
   | constructed => simp [Model.Value.arity] at arity
   | record => simp [Model.Value.arity] at arity
@@ -339,6 +340,9 @@ theorem eval_succ {fuel : Nat} (smaller : ∀ less, less ≤ fuel → SafeAt les
   | integer =>
     simp only [Term.erase, Model.eval]
     exact Holds.pure .integer
+  | float =>
+    simp only [Term.erase, Model.eval]
+    exact Holds.pure .float
   | text =>
     simp only [Term.erase, Model.eval]
     exact Holds.pure .text
@@ -524,6 +528,10 @@ theorem type_safety : TypeSafety :=
 /-- info: 'Model.Typed.infer_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms infer_sound
+
+/-- info: 'Model.Typed.infer_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms infer_iff
 
 /-- info: 'Model.Typed.HasType.substitute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

@@ -249,9 +249,9 @@ fn instance(group: &Group, environment: Environment) -> Arc<GroupInstance> {
         group
             .functions
             .iter()
-            .map(|definition| match &definition.value {
-                Term::Lambda(lambda) => (definition.id, lambda.clone()),
-                _ => unreachable!("the resolver puts only lambdas among a group's functions"),
+            .map(|definition| match definition.value.lambda() {
+                Some(lambda) => (definition.id, lambda.clone()),
+                None => unreachable!("the resolver puts only lambdas among a group's functions"),
             })
             .collect(),
         group
@@ -317,8 +317,10 @@ fn evaluate_term(
             .get(&id)
             .or_else(|| context.globals.get(&id))
             .map(|value| give(value, continuation.clone()))
+            // The resolver computes each value of a group after every value that it can reach,
+            // so no well-formed program reads a value before it is computed
             .ok_or_else(|| {
-                abort(
+                internal(
                     format!("`{name}` is used before its value is computed"),
                     span.as_ref(),
                 )
