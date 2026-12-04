@@ -2,10 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys that edit cues editing the outputs while they show: the
-//! register of outputs, the identity that a cut output takes back, the
-//! notices, undo and redo, and the keys that enter the name
-
 mod cutting;
 mod notices;
 mod registers;
@@ -16,7 +12,10 @@ use super::{
     paging::letter,
     press,
 };
-use crate::front::{App, Message};
+use crate::{
+    front::{App, Message},
+    testing::output_names,
+};
 
 /// Types the keys one after the other, each a character without modifiers
 pub(super) fn typed(app: App, keys: &str) -> App {
@@ -26,11 +25,7 @@ pub(super) fn typed(app: App, keys: &str) -> App {
 }
 
 pub(super) fn names(app: &App) -> Vec<&str> {
-    app.workspace
-        .outputs()
-        .iter()
-        .map(|output| output.name.as_str())
-        .collect()
+    output_names(&app.workspace)
 }
 
 /// Returns the app with the outputs showing and the row counted from one
