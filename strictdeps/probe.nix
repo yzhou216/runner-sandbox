@@ -84,7 +84,8 @@ let
       '';
 in
 {
-  probes = lib.genAttrs attrs cmp;
+  # A list, since nix-build skips attribute names that contain dots
+  probes = map cmp attrs;
   info = lib.genAttrs attrs (a: {
     strict = (strictOf a).drvPath;
     cmp = (cmp a).drvPath;
