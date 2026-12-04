@@ -10,10 +10,11 @@ use std::path::{Path, PathBuf};
 
 use iced::{Element, Subscription, Task, window};
 
-use super::{Keeper, device, dispatch::passive, focus::held, hints::Above, show};
+use super::{Keeper, Settler, device, dispatch::passive, focus::held, hints::Above, show};
 use crate::{
-    back::{Audio, Lights, Network, Video},
-    front::{App, Cinq, MAIN_SIZE, Message, Problems, config, view, window_settings},
+    back::{Audio, LightReports, Lights, Network, Video},
+    front::{App, Cinq, MAIN_SIZE, Message, Problems, Report, config, view, window_settings},
+    survive,
 };
 
 impl Cinq {
@@ -22,11 +23,13 @@ impl Cinq {
     pub(in crate::front) fn new(
         config: Option<&Path>,
         show: Option<PathBuf>,
+        settler: &Settler,
     ) -> (Self, Task<Message>) {
         let config = config::load(config);
         let audio = Audio::open(config.sound.device.as_deref());
         let (lights, light_reports) = Lights::open();
         let keeper = Keeper::new(show::unsaved_directory());
+        settler.watch(&keeper);
         let reader = keeper.reader();
         let (main, opened) = window::open(window_settings(MAIN_SIZE));
         let cinq = Self {
@@ -60,15 +63,20 @@ impl Cinq {
     pub(in crate::front) fn update(&mut self, message: Message) -> Task<Message> {
         let routed = matches!(
             message,
-            Message::Reconfigured(_) | Message::ChooseAudioDevice(_)
+            Message::Report(Report::Reconfigured(_)) | Message::ChooseAudioDevice(_)
         );
         // Whatever the operator does can move the keyboard between fields,
         // which only the widgets know
         let asking = !passive(&message);
-        if let Message::LightTold(problem) = &message {
+        if let Message::Report(Report::LightTold(problem)) = &message {
             self.lights.told(problem.clone());
         }
-        let above = self.app.hints.is_some().then(|| self.app.above_places());
+        let above = self
+            .app
+            .typing
+            .hints()
+            .is_some()
+            .then(|| self.app.above_places());
         let (app, task) = std::mem::take(&mut self.app).next(message);
         let (app, load) = self.synced(app, routed, above.as_ref()).load();
         let (app, stage) = app.staged();
@@ -93,20 +101,22 @@ impl Cinq {
         self.lights.sync(&workspace);
         let (workspace, messages) = workspace.drained();
         self.network.send(messages);
-        let kept = self.keeper.keep(&app.show);
+        let kept = self.keeper.keep(&app.show, &workspace);
         App {
             stage: app.stage.with_pictures(&workspace, pictures).with_due(due),
             // Checks first: once they stop, the problems read after them are
             // final
-            network_checks: self
-                .network
-                .checks()
-                .into_iter()
-                .chain(self.audio.checks())
-                .min(),
+            devices: app.devices.with_checks(
+                self.network
+                    .checks()
+                    .into_iter()
+                    .chain(self.audio.checks())
+                    .min(),
+            ),
             problems: Problems {
                 audio: self.audio.problems(),
                 light: self.lights.problem().map(str::to_owned),
+                crashed: survive::failed(),
                 network: self.network.problems(&workspace.destinations()),
                 network_failed: self.network.failed(&workspace.destinations()),
                 ..app.problems
@@ -139,7 +149,9 @@ impl Cinq {
     pub(in crate::front) fn subscription(&self) -> Subscription<Message> {
         Subscription::batch([
             self.app.subscription(),
-            self.light_reports.subscription().map(Message::LightTold),
+            // Stays the same for as long as the output lasts, by the hash of the reports
+            Subscription::run_with(self.light_reports.clone(), LightReports::stream)
+                .map(|told| Message::Report(Report::LightTold(told))),
         ])
     }
 }

@@ -2,18 +2,15 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the keys of Vim's command line in the search line: recalling the
-//! searches accepted earlier
-
 use iced::keyboard::{Key, Modifiers, key::Named};
 
 use super::{
     chord,
-    search::{searched, show, typed},
+    search::{searched, stormy, typed},
 };
 use crate::{
     back::CueId,
-    front::{App, Message, message::LineKey, update::Searched},
+    front::{App, Direction, Message, message::LineKey, update::Searched},
 };
 
 fn keyed(app: App, keys: &[LineKey]) -> App {
@@ -22,15 +19,15 @@ fn keyed(app: App, keys: &[LineKey]) -> App {
 }
 
 fn text(app: &App) -> Option<&str> {
-    app.search.as_ref().map(|search| search.text.as_str())
+    app.typing.search().map(|search| search.text.as_str())
 }
 
 /// Accepts each of `words` as a search in turn, then opens the line again
 fn after_searching(words: &[&str]) -> App {
-    let open = |app: App| app.handled(Message::Search { backward: false }).0;
-    let app = words
-        .iter()
-        .fold(show(Some(CueId(2))), |app, word| searched(open(app), word));
+    let open = |app: App| app.handled(Message::Search(Direction::Forward)).0;
+    let app = words.iter().fold(stormy(Some(CueId(2))), |app, word| {
+        searched(open(app), word)
+    });
     open(app)
 }
 
@@ -60,7 +57,6 @@ fn arrow_up_and_down_recall_the_searches_that_start_with_the_text_typed() {
     // Nothing older that starts with it, so it stays
     let third = keyed(second, &[LineKey::Older]);
     assert_eq!(text(&third), Some("storm"));
-    // Back through the newer, and then the text typed
     let back = keyed(third, &[LineKey::Newer]);
     assert_eq!(text(&back), Some("stor"));
     let typed_again = keyed(back, &[LineKey::Newer]);
@@ -81,7 +77,7 @@ fn typing_after_a_recall_starts_the_recall_afresh() {
 #[test]
 fn history_keeps_each_search_once_the_newest_last_and_at_most_fifty() {
     let many = (0..60).fold(Searched::default(), |searched, number| {
-        searched.accepting(format!("cue{number}"), false)
+        searched.accepting(format!("cue{number}"), Direction::Forward)
     });
     let history = &many.history;
     assert_eq!(history.len(), 50);
@@ -89,14 +85,14 @@ fn history_keeps_each_search_once_the_newest_last_and_at_most_fifty() {
     assert_eq!(history.last().map(String::as_str), Some("cue59"));
     // Search accepted again moves to the end, and is kept once
     let again = after_searching(&["wind", "rain", "wind"]);
-    assert_eq!(again.searched.history, ["rain", "wind"]);
+    assert_eq!(again.typing.searched().history, ["rain", "wind"]);
 }
 
 #[test]
 fn the_keys_do_nothing_without_the_search_line() {
-    let closed = show(Some(CueId(2)));
+    let closed = stormy(Some(CueId(2)));
     let (after, task) = closed.handled(Message::SearchKey(LineKey::Older));
-    assert!(after.search.is_none());
+    assert!(after.typing.search().is_none());
     assert_eq!(task.units(), 0);
 }
 

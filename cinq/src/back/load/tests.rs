@@ -2,24 +2,24 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of loading the files of audio and video cues, which read each file
-//! as the kind of its cue plays it
-
+#[cfg(unix)]
+mod hung;
 mod recheck;
 mod watch;
 
 use std::{fs, path::Path};
 
-use super::{Load, load_files, video_sound_reason};
-use crate::back::{
-    Command, Cue, CueId, Kind, Media,
-    audio::{
-        NOT_SOUND,
-        tests::{silence, silence_at},
+use super::{Load, readers, video_sound_reason};
+use crate::{
+    back::{
+        Command, Cue, CueId, Kind, Media,
+        audio::{
+            NOT_SOUND,
+            tests::{silence, silence_at},
+        },
+        video::tests::movie::movie,
     },
-    silent,
-    video::tests::movie::movie,
-    workspace::tests::fresh,
+    testing::{fresh, load_files, silent, temporary},
 };
 
 fn playing(id: u32, kind: Kind, file: &str) -> Cue {
@@ -28,8 +28,6 @@ fn playing(id: u32, kind: Kind, file: &str) -> Cue {
         .build()
 }
 
-/// Returns what the loaded commands found, with the number of the cue that
-/// each finding belongs to
 fn findings(commands: Vec<Command>) -> Vec<(u32, Media)> {
     commands
         .into_iter()
@@ -79,7 +77,7 @@ fn file_that_panics_the_reader_fails_instead_of_ending_the_load() {
 
 #[test]
 fn sound_file_that_panics_the_decoder_fails_alone_and_the_others_load() {
-    let directory = tempfile::tempdir().expect("a directory can be made");
+    let directory = temporary();
     // Header of a sound that plays at no frames a second
     fs::write(directory.path().join("rateless.wav"), silence_at(0.1, 0))
         .expect("the file can be written");
@@ -103,4 +101,15 @@ fn sound_track_of_a_video_that_no_decoder_reads_is_blamed_on_its_format() {
         video_sound_reason("file not found"),
         "its sound cannot play: file not found"
     );
+}
+
+#[test]
+fn pool_has_a_thread_for_each_file_up_to_its_cap() {
+    let threads = |files| readers(files).map(|pool| pool.current_num_threads());
+    assert_eq!(threads(0), Some(1));
+    assert_eq!(threads(1), Some(1));
+    assert_eq!(threads(2).map(|count| count <= 2), Some(true));
+    let cap = threads(usize::MAX).expect("a pool can be made");
+    assert_eq!(threads(cap + 1), Some(cap));
+    assert!(cap >= 4);
 }
