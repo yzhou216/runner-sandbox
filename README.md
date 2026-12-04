@@ -4,44 +4,29 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# tml: each Meta Lisp fuzz target fuzzed for an hour on ubuntu-latest
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+The Meta Lisp snapshot in `tml/` is fuzzed with its flake's fuzz app,
+`nix run .#fuzz -- <target> -max_total_time=3600`, one job per target on
+`ubuntu-latest`.  The app works from the top of its git repository, so each job
+copies the snapshot to a directory of its own and makes it a repository first.
+Each job uploads the log, any crash inputs and the grown corpus.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+| Run | Snapshot | Target | Inputs in an hour | Peak memory | Result |
+|---|---|---|---|---|---|
+| 47294535102 | da54dfd | read-kernel | 7,590,074 | 42 MB | no failure |
+| 47294535102 | da54dfd | read-standard | 5,831,419 | 54 MB | no failure |
+| 47294535102 | da54dfd | format-idempotent | 616,201 | 160 MB | no failure |
+| 47294535102 | da54dfd | parse-standard | | | SIGSEGV after a few minutes, no crash input saved |
+| 47304170155 | 2bf3286 | parse-standard | 284,399 | 72 MB | no failure |
 
-## Setup
+## Notes
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- The `parse-standard` failure was a stack overflow: the target expanded its
+  input on libFuzzer's thread, whose 8 MB stack holds about 2,000 levels of
+  nesting, which an input of 7,892 bytes can reach.  libFuzzer's signal handler
+  then ran on the overflowed stack, so it saved no input.  Snapshot e92c078 runs
+  every check on a thread with the 1 GiB stack that `mlisp` gives the compiler,
+  and the rerun on a snapshot after it passed.
+- Inputs grew to libFuzzer's default limit of about 7.9 KB; the corpora started
+  from the 276 seeds that the project's seed script makes.
