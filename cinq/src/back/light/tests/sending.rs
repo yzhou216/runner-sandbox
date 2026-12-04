@@ -116,7 +116,7 @@ fn a_round_that_panics_costs_that_round_and_not_the_thread() {
         let read = || {
             reads.set(reads.get() + 1);
             assert!(reads.get() > 1, "the interface list failed");
-            Vec::new()
+            Ok(Vec::new())
         };
         let bind = || UdpSocket::bind(("127.0.0.1", 0));
         let retry = Duration::from_millis(20);
