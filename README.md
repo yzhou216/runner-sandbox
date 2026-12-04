@@ -40,6 +40,7 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 47200355493 | 84ee3e6 | Tested documentation, early cutoff, syntax trees in the model, printer fixes, fuzz targets | Windows failed: the prelude-names test named library modules with `\` |
 | 47212856946 | 809efef | Library module names joined with `/` in that test | all four succeeded |
 | 47294352689 | da54dfd | The tool on a thread with a 1 GiB stack, and a test of 10,000 levels of nesting | all four succeeded |
+| 47306308341 | fdcef2b | `Standard`, `Lisp.Notation` and `List` bound by the preludes, the kernel module as a record, pair types, the fuzz checks on the large stack, wrapped help | all four succeeded |
 
 ## Notes
 
