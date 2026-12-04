@@ -5,17 +5,16 @@
 //! What the status bar tells before its keys: a remark, a field left
 //! unapplied, the latest copy or cut, and the latest change to the show
 
-use std::iter;
-
 use itertools::Itertools;
 
-use super::{
-    super::{LINE, format},
-    acts_here, menu_open,
-};
+use super::{super::format, keys::Keys, menu_open};
 use crate::{
     back::{Change, CueId, Turn},
-    front::{App, keymap::Action, view::answered},
+    front::{
+        App,
+        keymap::Action,
+        notice::{Notice, Words},
+    },
 };
 
 /// Tells what a key remarked, why a field was left unapplied, or the latest
@@ -23,7 +22,7 @@ use crate::{
 /// latest, and nothing while a menu is open, whose keys of picking and closing
 /// come before any notice, since a notice outlasts every key when the bar is
 /// short
-pub(in crate::front::view::status_bar) fn told(app: &App) -> Option<String> {
+pub(in crate::front::view::status_bar) fn told(app: &App) -> Option<Notice> {
     asked(app)
         .or_else(|| notice(app))
         .filter(|_| !menu_open(app))
@@ -31,29 +30,26 @@ pub(in crate::front::view::status_bar) fn told(app: &App) -> Option<String> {
 
 /// Tells what the operator asked for or what went wrong, which comes before
 /// the latest change to the show
-pub(super) fn asked(app: &App) -> Option<String> {
+pub(super) fn asked(app: &App) -> Option<Notice> {
     clipped(app)
-        .or_else(|| app.notices.remark.map(str::to_owned))
-        .or_else(|| app.notices.unapplied.clone())
+        .or_else(|| app.notices.remark.map(Notice::plain))
+        .or_else(|| app.notices.unapplied.as_deref().map(Notice::plain))
         .or_else(|| app.notices.told.clone())
 }
 
 /// Tells what the latest copy or cut took, with the key that pastes it and,
 /// for a cut, the key that takes it back
-pub(in crate::front::view::status_bar) fn clipped(app: &App) -> Option<String> {
-    let keymap = &app.config.keymap;
+pub(in crate::front::view::status_bar) fn clipped(app: &App) -> Option<Notice> {
     let clipped = app.notices.clipped.as_ref()?;
-    let paste = keymap
-        .hint(Action::PasteBelow, "paste")
-        .filter(|_| app.editable() && acts_here(app, Action::PasteBelow));
-    let undo = keymap.hint(Action::Undo, Action::Undo.name()).filter(|_| {
-        clipped.cut && app.workspace.undoable().is_some() && acts_here(app, Action::Undo)
-    });
+    let paste = Keys(app)
+        .here(Action::PasteBelow, "paste")
+        .filter(|_| app.editable());
+    let undo = Keys(app)
+        .here(Action::Undo, Action::Undo.name())
+        .filter(|_| clipped.cut && app.workspace.undoable().is_some());
     Some(
-        iter::once(clipped.told.clone())
-            .chain(paste)
-            .chain(undo)
-            .join(LINE),
+        Notice::plain(clipped.told.as_str())
+            .answered(paste.into_iter().chain(undo).map(|(_, hint)| hint)),
     )
 }
 
@@ -62,11 +58,9 @@ pub(in crate::front::view::status_bar) fn clipped(app: &App) -> Option<String> {
 /// outputs show, only a change to the outputs is told, since a notice about
 /// cues that are out of sight would take the room of the keys of the outputs,
 /// which notices outrank when the bar is short.
-pub(in crate::front::view::status_bar) fn notice(app: &App) -> Option<String> {
+pub(in crate::front::view::status_bar) fn notice(app: &App) -> Option<Notice> {
     let workspace = &app.workspace;
-    let (turn, change) = workspace
-        .latest_change()
-        .filter(|(_, change)| !app.outputs_shown || matches!(change, Change::Outputs { .. }))?;
+    let (turn, change) = told_change(app)?;
     let told = format::change(workspace, change);
     let told = match (turn, change) {
         (Turn::Done, Change::Edited { cue, .. }) => stopping(app, told, &[*cue]),
@@ -78,39 +72,63 @@ pub(in crate::front::view::status_bar) fn notice(app: &App) -> Option<String> {
         _ => told,
     };
     let facts = format::consequences_of(workspace, change);
+    let turns = app.notices.turns;
     let (told, action, next) = match turn {
         Turn::Done => (told, Action::Undo, workspace.undoable()),
         Turn::Undone => (
-            format::turned("undid", app.notices.turns, &told),
+            told.map_lead(|lead| format::turned("undid", turns, lead)),
             Action::Redo,
             workspace.redoable(),
         ),
         Turn::Redone => (
-            format::turned("redid", app.notices.turns, &told),
+            told.map_lead(|lead| format::turned("redid", turns, lead)),
             Action::Undo,
             workspace.undoable(),
         ),
     };
-    let told = format::leading(facts, &told);
+    let told = told.map_lead(|lead| format::leading(facts, lead));
     // A text field keeps every key, so that no key takes the change back
     // there, while a closed list lets the keys of undo and redo act
-    next.map(|_| {
-        if acts_here(app, action) {
-            answered(told, &app.config.keymap, action)
-        } else {
-            told
-        }
+    next.map(|_| match Keys(app).here(action, action.name()) {
+        Some((_, hint)) => Notice::new(told).answered([hint]),
+        None => Notice::new(told),
     })
 }
 
 /// Tells after `told`, the notice of a change to `cues`, which of them the
 /// change stopped
-fn stopping(app: &App, told: String, cues: &[CueId]) -> String {
+fn stopping(app: &App, told: Words, cues: &[CueId]) -> Words {
     let stopped = app
         .notices
         .stopped
         .iter()
         .filter(|cue| cues.contains(cue))
         .count();
-    format::stopping(told, cues.len(), stopped)
+    told.then(format::stopping(cues.len(), stopped))
+}
+
+/// Returns the latest change to the show that the bar tells, which is only a
+/// change to the outputs while the outputs show
+fn told_change(app: &App) -> Option<(Turn, &Change)> {
+    app.workspace.latest_change().filter(|(_, change)| {
+        !app.navigation.outputs_shown() || matches!(change, Change::Outputs { .. })
+    })
+}
+
+/// Returns whether what [`told`] tells is of a cue gone silent, which the
+/// operator cannot hear, so that it outlasts what Enter does.  A notice that
+/// an undo took back is not, as it brings the sound back.  This reads what the
+/// notice is of, never its words, which hold the names of cues and outputs.
+pub(in crate::front::view::status_bar) fn silent(app: &App) -> bool {
+    let asked = app.notices.clipped.as_ref().map(|clipped| clipped.silent);
+    let other = (app.notices.remark.is_some()
+        || app.notices.unapplied.is_some()
+        || app.notices.told.is_some())
+    .then_some(false);
+    !menu_open(app)
+        && asked.or(other).unwrap_or_else(|| {
+            told_change(app).is_some_and(|(turn, change)| {
+                turn != Turn::Undone && format::silences(&app.workspace, change)
+            })
+        })
 }
