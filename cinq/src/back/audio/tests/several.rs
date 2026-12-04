@@ -99,8 +99,11 @@ fn a_device_that_comes_back_joins_where_the_run_is_and_starts_with_the_next_go()
     assert_eq!(after_a_frame(&mut mix_b), 1);
     // The next GO finds a sound made ready on the device that came back
     let workspace = readied(&mut audio, workspace);
+    let (ka, kb) = (Some("a".to_owned()), Some("b".to_owned()));
+    let before = (audio.preloader.ready_on(CueId(1), &ka), audio.preloader.ready_on(CueId(1), &kb), audio.preloader.failed(CueId(1)), audio.preloader.hurrying());
     audio.sync(workspace.apply(GO), READY_AHEAD);
     let at = audio.voices[&CueId(1)].positions();
+    eprintln!("DIAG before GO (ready a, ready b, failed, hurrying) {before:?}; after: a {} b {} failed {} hurrying {} at {at:?}", audio.preloader.ready_on(CueId(1), &ka), audio.preloader.ready_on(CueId(1), &kb), audio.preloader.failed(CueId(1)), audio.preloader.hurrying());
     assert!(
         together(&at, 2, 1e-6) && at[0] < 0.05,
         "both start together: {at:?}"

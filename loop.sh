@@ -11,7 +11,7 @@ n=$1 filter=$2 name=$3 fails=0
 for i in $(seq "$n"); do
   cargo test --locked "$filter" > "run.out" 2>&1 || {
     fails=$((fails + 1))
-    { echo "== run $i"; grep -E -A3 "^test .*FAILED|panicked" run.out; } >> "$name.log"
+    { echo "== run $i"; grep -E -A6 "^test .*FAILED|panicked|DIAG" run.out; } >> "$name.log"
   }
 done
 echo "$name: $fails failures of $n runs"
