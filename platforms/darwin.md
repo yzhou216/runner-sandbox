@@ -112,6 +112,16 @@ prompt, so the prompts stayed up there.
   `dotfiles/2026-12-03-skhd-kwm-bindings` does this, and `desk index` reads
   the desktops from SkyLight (`SLSCopyManagedDisplaySpaces`) without a
   window manager.
+- The event tap of skhd sees keys before the shortcuts of macOS do, so a
+  key that skhd binds never reaches them.  To show that a shortcut of macOS
+  is still live, press it while skhd is stopped or in a mode without
+  bindings.
+- `CGWindowListCopyWindowInfo` always lists a window of Finder at layer
+  -2147483603, the desktop, so count windows of layer 0 only.
+- On macOS 26 and 27, `osascript -e 'clipboard info'` prints an
+  `IOServiceMatching failed` line about `AppleM2ScalerParavirtDriver` before
+  its answer, so match the class sought, such as `PNGf`, anywhere in the
+  output.
 - A fresh runner has one desktop.  To add more, open Mission Control with
   `open -a "Mission Control"` and click its add desktop button.  On macOS 15
   and 26, System Events clicks `button whose description is "add desktop"`
@@ -123,16 +133,20 @@ prompt, so the prompts stayed up there.
   the Dock on the right.
 - Shortcuts of macOS live in `AppleSymbolicHotKeys` of
   `com.apple.symbolichotkeys`, such as 118 to 123 for switching to desktops
-  1 to 6 and 79 and 81 for the desktop on the left and right.  Each value's
-  `parameters` hold the character, the virtual key code, and the modifier
-  mask (1048576 for cmd).  macOS reads them at login, so after writing them
+  1 to 6, 79 and 81 for the desktop on the left and right, and 30 and 31 for
+  saving and copying a picture of a selected area.  Each value's
+  `parameters` hold the character, the virtual key code, and the sum of the
+  modifier masks (1048576 for cmd, 524288 for alt, 262144 for ctrl, and
+  131072 for shift).  macOS reads them at login, so after writing them
   with `defaults`, apply them at once by running
   `/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u`
   as the `runner` user.
 - jq prints a rounded -0.0 as `-0`, so round window frames with
   `map(round + 0)` before comparing them as text.
-- On `xcode-27`, a window that a program had just opened was once gone a
-  moment later, which the job's rerun did not repeat.
+- On `macos-15` and `xcode-27`, a window that a program had just opened was
+  once gone a moment later, which the job's rerun did not repeat.  On
+  `macos-15`, an Alacritty window from `open -n` first came up as a process
+  named `alacritty` that yabai left untiled.
 
 ## Screenshots and videos
 
@@ -143,6 +157,14 @@ system TCC database grants Screen Recording to the runner:
 screencapture -x screenshot.png
 screencapture -x -V 5 video.mov
 ```
+
+The region screenshot of macOS, by the shortcut of hot key 30 (or 31 for
+the clipboard), takes a drag posted as CGEvents, such as `desk drag` of
+`probe/desk.swift` on branch `dotfiles/2026-12-04-skhd-float-screenshot`,
+but writes the file only once its floating thumbnail is gone, about five
+seconds later, so wait up to 20 seconds.  It saves to `location` of
+`com.apple.screencapture`, which may start with `~`; if that directory is
+missing, it saves to the desktop instead of creating it.
 
 `screencapture -V` writes frames only when the screen changes, with
 timestamps out of order, so decode its video in order before picking a
