@@ -2,17 +2,15 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the stage window as GO fires a picture or video cue through a
-//! start cue
-
 use std::net::{IpAddr, Ipv4Addr};
 
 use iced::window;
 
 use super::closing;
 use crate::{
-    back::{Advance, Cue, CueId, Kind, Remote, fresh, loaded, memo, silent, video},
+    back::{Advance, Cue, Remote},
     front::{App, Message},
+    testing::{fresh, loaded, memo, silent, start_cue, video},
 };
 
 /// Returns the state of the interface with `cues`, the video cue among them
@@ -26,15 +24,9 @@ fn show(cues: Vec<Cue>) -> App {
     }
 }
 
-fn start(id: u32, target: u32) -> Cue {
-    Cue::new(CueId(id), id.to_string(), Kind::Start, "Start")
-        .target(CueId(target))
-        .build()
-}
-
 #[test]
 fn closed_stage_window_opens_again_as_a_start_cue_fires_a_video_cue() {
-    let (open, _) = show(vec![start(1, 3), video(3)]).staged();
+    let (open, _) = show(vec![start_cue(1, 3), video(3)]).staged();
     let (gone, _) = closing(open).handled(Message::Go);
     let (reopened, opening) = gone.staged();
     assert!(reopened.stage.window().is_some());
@@ -45,9 +37,9 @@ fn closed_stage_window_opens_again_as_a_start_cue_fires_a_video_cue() {
 fn start_cues_that_start_each_other_still_find_the_video_cue_they_fire() {
     let second = Cue {
         advance: Advance::Continue,
-        ..start(2, 1)
+        ..start_cue(2, 1)
     };
-    let (open, _) = show(vec![start(1, 2), second, video(3)]).staged();
+    let (open, _) = show(vec![start_cue(1, 2), second, video(3)]).staged();
     let (gone, _) = open.handled(Message::Go);
     let (_, raising) = gone.staged();
     assert_eq!(raising.units(), 2);
@@ -55,7 +47,7 @@ fn start_cues_that_start_each_other_still_find_the_video_cue_they_fire() {
 
 #[test]
 fn stage_window_stays_as_it_is_when_a_start_cue_fires_no_picture_or_video_cue() {
-    let (open, _) = show(vec![start(1, 2), memo(2), video(3)]).staged();
+    let (open, _) = show(vec![start_cue(1, 2), memo(2), video(3)]).staged();
     let (gone, _) = open.handled(Message::Go);
     let (_, raising) = gone.staged();
     assert_eq!(raising.units(), 0);
@@ -63,7 +55,7 @@ fn stage_window_stays_as_it_is_when_a_start_cue_fires_no_picture_or_video_cue() 
 
 #[test]
 fn stage_window_stays_as_it_is_when_a_start_cue_only_resumes_a_video_cue() {
-    let (open, _) = show(vec![video(3), start(1, 3)]).staged();
+    let (open, _) = show(vec![video(3), start_cue(1, 3)]).staged();
     let (gone, _) = open.handled(Message::Go);
     let (shown, _) = gone.staged();
     let (paused, _) = shown.handled(Message::PauseAll);
@@ -82,7 +74,6 @@ fn paused(closed: bool) -> App {
     if closed { closing(paused) } else { paused }
 }
 
-/// Returns the state once OSC starts the video cue
 fn osc_started(app: App) -> App {
     let from = IpAddr::V4(Ipv4Addr::LOCALHOST);
     app.handled(Message::Remote(from, Remote::Start("3".to_owned())))
@@ -98,4 +89,14 @@ fn stage_window_stays_as_it_is_when_osc_only_resumes_a_paused_video_cue() {
         let window = resumed.stage.window().is_some();
         assert_eq!((window, raising.units()), (!closed, 0), "closed: {closed}");
     });
+}
+
+#[test]
+fn osc_go_opens_the_stage_window_that_the_operator_closed_as_the_key_does() {
+    let (open, _) = show(vec![video(3)]).staged();
+    let from = IpAddr::V4(Ipv4Addr::LOCALHOST);
+    let (gone, _) = closing(open).handled(Message::Remote(from, Remote::Go));
+    let (reopened, opening) = gone.staged();
+    assert!(reopened.stage.window().is_some());
+    assert_eq!(opening.units(), 1);
 }
