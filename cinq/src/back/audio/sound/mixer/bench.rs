@@ -5,9 +5,12 @@
 //! Mixer without a device, for tests that play through a mix that they
 //! render
 
+use std::{collections::VecDeque, sync::atomic::Ordering};
+
 use rtrb::RingBuffer;
 
 use super::{COMMANDS, Mix, Mixer, Tells};
+use crate::lock::lock;
 
 impl Mixer {
     /// Returns a mixer without a device, whose ring of commands holds
@@ -30,7 +33,17 @@ impl Mixer {
             asked,
             tells: Tells::new(),
             next: 0,
+            waiting: VecDeque::new(),
         };
         (mixer, mix)
+    }
+}
+
+impl Mixer {
+    /// Makes the stream of the mixer tell that it was lost for `reason`, as
+    /// a device that goes away while it plays does
+    pub(in crate::back::audio) fn lose(&self, reason: &str) {
+        *lock(&self.tells.error) = Some(reason.to_owned());
+        self.tells.lost.store(true, Ordering::Relaxed);
     }
 }

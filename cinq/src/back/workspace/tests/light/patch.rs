@@ -2,18 +2,11 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the patch, its undo, and the addresses and levels of its fields
-
 use super::*;
-use crate::back::{PatchEdit, parse_address, parse_percent};
-
-fn names(workspace: &Workspace) -> Vec<&str> {
-    workspace
-        .patch()
-        .iter()
-        .map(|instrument| instrument.name.as_str())
-        .collect()
-}
+use crate::{
+    back::{Full, PatchEdit, Unlit, parse_address, parse_percent},
+    testing::instrument_names,
+};
 
 #[test]
 fn added_instruments_follow_the_last_and_take_no_identity_that_a_cue_names() {
@@ -30,12 +23,12 @@ fn added_instruments_follow_the_last_and_take_no_identity_that_a_cue_names() {
 fn edits_of_one_setting_of_the_patch_in_a_row_undo_as_one_change() {
     let rename = |name: &str| Command::Patch(PatchEdit::Name(InstrumentId(1), name.to_owned()));
     let renamed = lit(Vec::new()).apply(rename("F")).apply(rename("Front"));
-    assert_eq!(names(&renamed), ["Front", "2"]);
+    assert_eq!(instrument_names(&renamed), ["Front", "2"]);
     let undone = renamed.apply(Command::Undo);
-    assert_eq!(names(&undone), ["1", "2"]);
+    assert_eq!(instrument_names(&undone), ["1", "2"]);
     let removed = undone.apply(Command::Patch(PatchEdit::Remove(InstrumentId(1))));
-    assert_eq!(names(&removed), ["2"]);
-    assert_eq!(names(&removed.apply(Command::Undo)), ["1", "2"]);
+    assert_eq!(instrument_names(&removed), ["2"]);
+    assert_eq!(instrument_names(&removed.apply(Command::Undo)), ["1", "2"]);
 }
 
 #[test]
@@ -61,7 +54,7 @@ fn bringing_back_kept_changes_brings_back_the_patch() {
         Vec::new(),
         kept.patch().to_vec(),
     ));
-    assert_eq!(names(&restored), ["1", "2"]);
+    assert_eq!(instrument_names(&restored), ["1", "2"]);
     assert!(restored.apply(Command::Undo).patch().is_empty());
 }
 
@@ -107,8 +100,23 @@ fn instrument_is_not_added_after_the_last_address_of_the_last_universe() {
             .apply(Command::Patch(edit))
             .apply(Command::Patch(PatchEdit::Add))
     };
-    assert_eq!(names(&added(512)), ["1", "2"]);
+    assert_eq!(instrument_names(&added(512)), ["1", "2"]);
     assert_eq!(added(511).patch()[2].address_text(), "32768/512");
+}
+
+#[test]
+fn the_patch_tells_what_leaves_no_room_for_another_instrument() {
+    let moved = |address| {
+        lit(Vec::new()).apply(Command::Patch(PatchEdit::Address(
+            InstrumentId(2),
+            32_768,
+            address,
+        )))
+    };
+    assert_eq!(moved(511).full(), None);
+    assert_eq!(moved(512).full(), Some(Full::Addresses));
+    let last = lit(vec![light(1, &[(u32::MAX, 50.0)])]);
+    assert_eq!(last.full(), Some(Full::Identities));
 }
 
 #[test]
@@ -141,4 +149,36 @@ fn a_light_cue_that_sets_no_instrument_or_names_one_the_patch_lacks_is_unlit() {
     assert_eq!(told(&removed).len(), 4);
     assert_eq!(removed.cue(CueId(1)).unwrap().lights.len(), 1);
     assert_eq!(told(&removed.apply(Command::Undo)).len(), 3);
+}
+
+#[test]
+fn the_unlit_check_of_one_cue_agrees_with_that_of_the_whole_show_on_a_large_patch() {
+    let instrument = |id: u32| Instrument {
+        id: InstrumentId(id),
+        name: id.to_string(),
+        universe: 1 + (id / 512) as u16,
+        address: 1 + (id % 512) as u16,
+    };
+    let cues: Vec<Cue> = (1..=60)
+        .map(|n| {
+            let levels: Vec<(u32, f32)> = (0..n % 7).map(|k| (n * 9 + k * 40, 50.0)).collect();
+            light(n, &levels)
+        })
+        .collect();
+    let workspace = workspace(cues).with_patch((0..400).map(instrument).collect());
+    let whole: Vec<(u32, Unlit)> = workspace
+        .unlit_cues()
+        .map(|(cue, unlit)| (cue.id.0, unlit))
+        .collect();
+    let single: Vec<(u32, Unlit)> = workspace
+        .cues()
+        .filter_map(|cue| workspace.unlit(cue).map(|unlit| (cue.id.0, unlit)))
+        .collect();
+    assert_eq!(whole, single);
+    assert!(whole.contains(&(7, Unlit::Empty)));
+    assert!(
+        whole
+            .iter()
+            .any(|(_, unlit)| matches!(unlit, Unlit::Unpatched(ids) if ids.len() > 1))
+    );
 }
