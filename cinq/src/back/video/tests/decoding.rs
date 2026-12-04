@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of decoding the pictures of a clip, each due at its time
-
 use std::sync::Arc;
 
 use mp4_atom::{Ctts, CttsEntry, Matrix, Stbl, Tkhd, Trak};
