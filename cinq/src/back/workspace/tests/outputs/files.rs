@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the outputs and sends in show files, and of the problems that a
-//! file with a bad output shows
-
 use super::*;
 use crate::back::Device;
 
@@ -39,6 +36,10 @@ fn show_file_with_outputs_that_cannot_play_cannot_be_read() {
             output("House", "1-2") + &output("House", "3"),
             "more than one output has the name House",
         ),
+        (
+            output("House", "1-2") + &output(" House", "3"),
+            "more than one output has the name House",
+        ),
         (output("  ", "1-2"), "an output has no name"),
         (
             output("House", "1-3"),
@@ -61,6 +62,15 @@ fn show_file_with_outputs_that_cannot_play_cannot_be_read() {
             "{text}"
         );
     });
+}
+
+#[test]
+fn a_send_in_a_show_file_finds_the_output_whose_name_has_spaces_around_it() {
+    let text = "[[output]]\nname = \"House \"\nchannels = \"1-2\"\n\
+                [[list]]\nname = \"Main\"\n\
+                [[list.cue]]\nid = 1\nkind = \"audio\"\n[list.cue.sends]\nHouse = -3.0\n";
+    let read = Workspace::from_show(text, "/").expect("the show reads");
+    assert_eq!(sends_of_cue(&read), sends(&[(1, -3.0)]));
 }
 
 #[test]
@@ -88,5 +98,17 @@ fn an_output_after_one_whose_head_has_a_comment_is_named_by_its_place() {
     assert_eq!(
         Workspace::from_show(text, "/").err().as_deref(),
         Some("line 5, column 1: output 2: missing field `channels`")
+    );
+}
+
+#[test]
+fn a_cue_that_sends_twice_to_one_output_by_names_with_spaces_cannot_be_read() {
+    let text = "[[output]]\nname = \"House\"\nchannels = \"1-2\"\n\
+                [[list]]\nname = \"Main\"\n\
+                [[list.cue]]\nid = 1\nkind = \"audio\"\n\
+                [list.cue.sends]\nHouse = -3.0\n\"House \" = -6.0\n";
+    assert_eq!(
+        Workspace::from_show(text, "/").err().as_deref(),
+        Some("the cue with the id 1 sends to the output House more than once")
     );
 }
