@@ -4,8 +4,6 @@
 
 mod clock;
 
-use std::time::Duration;
-
 use kira::{AudioManager, backend::mock::MockBackend};
 use tempfile::TempDir;
 
@@ -21,11 +19,6 @@ use crate::{
     },
     testing::{fresh, loaded},
 };
-
-/// Longest that a test lets the thread of a sound decode it, which takes
-/// far less.  The tests sleep for it because the symphonia decoder of kira is
-/// `pub(crate)` and cannot be wrapped to count its reads.
-pub(super) const DECODING: Duration = Duration::from_millis(300);
 
 /// Time that the sound moves on each time a test lets the backend play
 const BUFFER: f64 = 0.01;
@@ -151,7 +144,10 @@ pub(super) fn opened(devices: Vec<(&str, &mut Mixer)>) -> Result<Voice, String> 
         .into_iter()
         .map(|(key, mixer)| target(key, mixer))
         .collect();
-    Voice::open(targets, &file, active, clip)
+    let decoders = Decoders::default();
+    let voice = Voice::open_by(targets, &file, |file| decoders.open(file), active, clip);
+    decoders.filled();
+    voice
 }
 
 #[test]

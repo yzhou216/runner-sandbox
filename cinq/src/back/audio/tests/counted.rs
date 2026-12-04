@@ -22,8 +22,13 @@ use kira::{
     },
 };
 
+use tempfile::TempDir;
+
 use crate::{
-    back::audio::{reason, sound::preload::Opened},
+    back::audio::{
+        reason,
+        sound::preload::{Opened, Wanted},
+    },
     lock::lock,
     waiting,
 };
@@ -149,6 +154,15 @@ impl Decoders {
         Ok(StreamingSoundData::from_decoder(decoder))
     }
 
+    /// Returns what opens the file of each sound that a preloader makes, in
+    /// place of its decoder of files
+    pub(super) fn opener(
+        &self,
+    ) -> impl Fn(&Wanted) -> Result<Opened, String> + Send + Sync + 'static {
+        let decoders = self.clone();
+        move |wanted| decoders.open(&wanted.path)
+    }
+
     /// Waits until every sound that plays has its buffer full, or its file
     /// read to the end, so that a test which plays less than a buffer never
     /// waits on a thread that the machine has not scheduled
@@ -163,5 +177,26 @@ impl Decoders {
                 })
                 .then_some(())
         });
+    }
+}
+
+/// Directory of the files of a show, and the decoders that play them.  A
+/// directory goes when it drops, so that a test holds it in a binding such
+/// as `_files`, and never in `_`.
+pub(super) struct Files {
+    directory: TempDir,
+    pub(super) decoders: Decoders,
+}
+
+impl Files {
+    pub(super) fn new(directory: TempDir) -> Self {
+        Self {
+            directory,
+            decoders: Decoders::default(),
+        }
+    }
+
+    pub(super) fn path(&self) -> &Path {
+        self.directory.path()
     }
 }
