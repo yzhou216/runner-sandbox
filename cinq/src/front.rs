@@ -14,26 +14,33 @@
 
 mod app;
 mod config;
+mod ending;
+mod faults;
 mod files;
 #[cfg(test)]
 mod fixtures;
+mod format;
 mod keymap;
+mod layout;
 mod message;
+mod notice;
+#[cfg(test)]
+mod setup;
+mod shorten;
 mod stepping;
+mod texts;
 mod update;
 mod view;
+mod warnings;
 
-use std::{
-    env,
-    path::{self, PathBuf},
-};
+use std::{env, path::PathBuf};
 
 use iced::{Size, window};
 
 use crate::back::{Audio, LightReports, Lights, Network, Video};
 use app::{App, Notices, Problems};
-use message::{Caret, Focus, Message, Setting, Spot, Tab};
-use update::{History, Keeper, Search};
+use message::{Caret, Direction, Focus, Message, Report, Setting, Spot, Tab};
+use update::{History, Keeper, Search, Settler};
 
 /// Opens the main window with the show in `show`, or a new show without
 /// one, and runs the interface until the main window closes.  The key
@@ -46,18 +53,19 @@ pub fn run(config_dir: Option<PathBuf>, show: Option<PathBuf>) -> iced::Result {
         return Err(missing);
     }
     let config = config::file(config_dir.as_deref());
-    let show = show.map(|show| path::absolute(&show).unwrap_or(show));
     config::guard();
+    let settler = Settler::default();
+    ending::handle(settler.clone());
     let ran = iced::daemon(
-        move || Cinq::new(config.as_deref(), show.clone()),
+        move || Cinq::new(config.as_deref(), show.clone(), &settler),
         Cinq::update,
         Cinq::view,
     )
     .title(Cinq::title)
     .theme(view::theme::modus_vivendi())
     .settings(iced::Settings {
-        default_font: view::FONT,
-        default_text_size: view::TEXT_SIZE,
+        default_font: layout::FONT,
+        default_text_size: layout::TEXT_SIZE,
         ..iced::Settings::default()
     })
     .subscription(Cinq::subscription)

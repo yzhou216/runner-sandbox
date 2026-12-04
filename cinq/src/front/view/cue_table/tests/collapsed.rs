@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the State column of a collapsed group that hides a problem or a
-//! cue that runs
-
 use super::{
     super::{
         Column,
@@ -16,8 +13,9 @@ use super::{
     texts, told, yellows,
 };
 use crate::{
-    back::{Command, Cue, CueId, Edit, Kind, Workspace, fresh},
+    back::{Command, Cue, CueId, Edit, Kind, Workspace},
     front::view::theme,
+    testing::{GO, fresh},
 };
 
 fn group(collapsed: bool) -> Cue {
@@ -61,7 +59,6 @@ fn a_collapsed_group_reads_the_first_problem_of_the_cues_it_hides_as_they_do() {
     let target = Command::Edit(CueId(3), Edit::File("rain.ogg".to_owned()));
     let loaded = troubled(true).apply(target);
     assert_eq!(group_state(&loaded).0, "loading");
-    // An expanded group reads no problem of the cues it holds
     assert_eq!(group_state(&troubled(false)), (String::new(), false));
 }
 
@@ -87,9 +84,7 @@ fn a_running_group_gives_its_own_state_before_the_problem_of_a_hidden_cue() {
         .build();
     let workspace = troubled(true);
     let cues = workspace.lists()[0].cues.iter().cloned().chain([hold]);
-    let running = fresh(cues.collect())
-        .apply(Command::Go { list: 0 })
-        .apply(Command::Tick(1.0));
+    let running = fresh(cues.collect()).apply(GO).apply(Command::Tick(1.0));
     let (state, _) = group_state(&running);
     assert!(state.contains("left"), "{state}");
 }

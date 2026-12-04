@@ -84,6 +84,15 @@ pub(super) fn addressable(universe: u16, address: u16) -> bool {
     UNIVERSES.contains(&universe) && ADDRESSES.contains(&address)
 }
 
+/// What leaves no room for another instrument in the patch
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Full {
+    /// A light cue or the patch holds the last identity that exists
+    Identities,
+    /// The last instrument holds the last address of the last universe
+    Addresses,
+}
+
 impl PatchEdit {
     pub(super) fn same_setting(&self, next: &PatchEdit) -> bool {
         match (self, next) {
@@ -91,6 +100,26 @@ impl PatchEdit {
             | (Self::Address(id, ..), Self::Address(next, ..)) => id == next,
             _ => false,
         }
+    }
+
+    /// Returns the instrument that adding one to `patch` makes, with the
+    /// identity after the highest of `taken` and the address after the
+    /// last instrument, or what leaves no room for another
+    pub(super) fn added(
+        patch: &[Instrument],
+        taken: impl Iterator<Item = InstrumentId>,
+    ) -> Result<Instrument, Full> {
+        let id = next_identity(taken).ok_or(Full::Identities)?;
+        let (universe, address) = patch
+            .last()
+            .map_or(Some((first(), 1)), after)
+            .ok_or(Full::Addresses)?;
+        Ok(Instrument {
+            id: InstrumentId(id),
+            name: id.to_string(),
+            universe,
+            address,
+        })
     }
 
     /// An instrument added takes the identity after the highest of `taken`.
@@ -103,23 +132,11 @@ impl PatchEdit {
         taken: impl Iterator<Item = InstrumentId>,
     ) -> Vec<Instrument> {
         match self {
-            Self::Add => {
-                let next = taken.map(|id| u64::from(id.0) + 1).max().unwrap_or(1);
-                let Ok(id) = u32::try_from(next) else {
-                    return patch;
-                };
-                let Some((universe, address)) = patch.last().map_or(Some((first(), 1)), after)
-                else {
-                    return patch;
-                };
-                let added = Instrument {
-                    id: InstrumentId(id),
-                    name: id.to_string(),
-                    universe,
-                    address,
-                };
-                patch.into_iter().chain([added]).collect()
-            }
+            Self::Add => match Self::added(&patch, taken) {
+                Ok(added) => patch.into_iter().chain([added]).collect(),
+                // The front end tells the operator why, from `Workspace::full`
+                Err(_) => patch,
+            },
             Self::Remove(id) => patch
                 .into_iter()
                 .filter(|instrument| instrument.id != id)
@@ -143,6 +160,12 @@ impl PatchEdit {
             Self::Address(..) => patch,
         }
     }
+}
+
+/// Returns the identity after the highest of `taken`, or none once it is the
+/// last that exists
+fn next_identity(taken: impl Iterator<Item = InstrumentId>) -> Option<u32> {
+    u32::try_from(taken.map(|id| u64::from(id.0) + 1).max().unwrap_or(1)).ok()
 }
 
 /// Returns the address after that of `last`, which rolls over into the next

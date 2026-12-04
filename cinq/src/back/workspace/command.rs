@@ -4,6 +4,8 @@
 
 //! Requests that change a workspace
 
+pub(super) mod effect;
+
 use crate::back::{
     Cue, CueId, CueList, Edit, Instrument, Kind, Media, Output, OutputEdit, OutputId, PatchEdit,
     Stamp,
@@ -48,11 +50,14 @@ pub enum Command {
         count: usize,
     },
     /// Pastes copies of cues, in order, at a place in a list as one change,
-    /// each with an identity of its own
+    /// each with an identity of its own.  With [`Identity::Restored`], a
+    /// cue whose identity no cue of the show holds takes it back, so that
+    /// the cues that act on it act on it again.
     Paste {
         list: usize,
         cues: Vec<Cue>,
         at: Place,
+        identity: Identity,
     },
     /// Removes cues, stopping those that are running, as one change, each
     /// group together with the cues that it holds
@@ -96,13 +101,14 @@ pub enum Command {
     /// cut
     CutOutputs(Vec<OutputId>),
     /// Pastes outputs in a row at a place among the outputs as one change.
-    /// With `restore`, an output whose identity is free takes it back, so that
-    /// the cues that sent to it send to it again.  The `anchor` is the output
-    /// that was selected, as for [`Command::AddOutput`].
+    /// With [`Identity::Restored`], an output whose identity is free takes
+    /// it back, so that the cues that sent to it send to it again.  The
+    /// `anchor` is the output that was selected, as for
+    /// [`Command::AddOutput`].
     PasteOutputs {
         at: usize,
         outputs: Vec<Output>,
-        restore: bool,
+        identity: Identity,
         anchor: Option<OutputId>,
     },
     /// Moves an output by a number of places, downwards when positive
@@ -130,31 +136,6 @@ pub enum Command {
     },
 }
 
-impl Command {
-    /// Returns whether the command edits the show, which show mode forbids
-    pub fn edits(&self) -> bool {
-        matches!(
-            self,
-            Command::Add { .. }
-                | Command::Paste { .. }
-                | Command::Delete(_)
-                | Command::Cut(_)
-                | Command::Move { .. }
-                | Command::Indent(_)
-                | Command::Outdent(_)
-                | Command::Edit(..)
-                | Command::Patch(_)
-                | Command::Restore(..)
-                | Command::AddOutput { .. }
-                | Command::DeleteOutputs(_)
-                | Command::CutOutputs(_)
-                | Command::PasteOutputs { .. }
-                | Command::MoveOutput { .. }
-                | Command::EditOutput(..)
-        )
-    }
-}
-
 /// Where in its list a new cue goes
 #[derive(Debug, Clone, Copy)]
 pub enum Place {
@@ -165,13 +146,12 @@ pub enum Place {
     End,
 }
 
-#[cfg(test)]
-impl Command {
-    pub fn add_output(at: usize, count: usize) -> Self {
-        Self::AddOutput {
-            at,
-            count,
-            anchor: None,
-        }
-    }
+/// Identity that a pasted cue or output takes
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Identity {
+    /// One that the show has not issued, as a copy takes
+    Fresh,
+    /// The one it had, where nothing of the show holds it, as a cut that is
+    /// pasted back takes it, so that whatever points at it points at it again
+    Restored,
 }
