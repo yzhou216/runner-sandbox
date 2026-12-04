@@ -10,6 +10,9 @@ Major changes and improvements in each release of cinq, newest first.
 
 ## Unreleased
 
+- cinq says on standard error when it cannot catch the signals that end it, as
+  Control+c.  Before, it said nothing, and such a signal ended cinq at once,
+  without waiting for its files or leaving the problems screen.
 - cinq ends within a few seconds when a terminal paused with Control+s shows the
   problems of `config.toml`, on closing the window or on Control+c.  Before,
   it waited until the terminal was resumed.
