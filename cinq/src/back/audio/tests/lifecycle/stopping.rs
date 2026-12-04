@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use std::time::{Duration, Instant};
-
 use super::{
     super::{
         fakes::{Gate, sounds},
@@ -52,17 +50,11 @@ fn panic_while_the_file_opens_starts_no_sound() {
     let (_directory, workspace) = fired_promising(audio(), 2.0, 2.0);
     let (gate, done) = (Gate::closed(), Opens::default());
     let (mut audio, mut mix) = hung(&gate, &done, &workspace);
-    let began = Instant::now();
     let workspace = audio.sync(workspace, READY_AHEAD);
-    let first = began.elapsed();
     gate.holds(1);
     let panicked = workspace.apply(Command::Panic).apply(Command::Tick(0.25));
-    let began = Instant::now();
     let panicked = audio.sync(panicked, READY_AHEAD);
-    assert!(
-        first + began.elapsed() < Duration::from_secs(2),
-        "a sync waited"
-    );
+    assert!(!gate.held_here(), "a sync waited for the file");
     gate.release();
     opens(&done, 1);
     let (silent, _) = stayed_silent(&mut audio, panicked);

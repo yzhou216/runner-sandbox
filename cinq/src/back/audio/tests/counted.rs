@@ -35,7 +35,7 @@ use crate::{
 
 /// Frames that kira's buffer between the decoder and the sound holds, the
 /// first of which is the one that the sound has played last
-pub(super) const BUFFER: usize = 16_384;
+const BUFFER: usize = 16_384;
 
 /// What the thread of a decoder has done
 #[derive(Default)]
@@ -85,7 +85,9 @@ impl Counted {
         let decoder = Self {
             rate: u32::from_le_bytes([wav[24], wav[25], wav[26], wav[27]]),
             channels,
-            promised: usize::try_from(data).expect("the length fits") / (2 * channels),
+            promised: usize::try_from(data)
+                .expect("the file of a test is far shorter than usize holds")
+                / (2 * channels),
             samples: wav[44..]
                 .chunks_exact(2)
                 .map(|sample| f32::from(i16::from_le_bytes([sample[0], sample[1]])) / 32768.0)
