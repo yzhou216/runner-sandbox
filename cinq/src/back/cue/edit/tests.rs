@@ -2,10 +2,8 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of the edits that change one setting of a cue and that take it back
-
 use super::{Advance, Cue, CueId, Edit};
-use crate::back::{Kind, sound};
+use crate::{back::Kind, testing::sound};
 
 /// Returns a cue whose every setting differs from what the edits below set
 fn cue() -> Cue {

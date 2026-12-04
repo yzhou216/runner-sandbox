@@ -74,7 +74,8 @@ impl Lights {
     pub fn sync(&mut self, workspace: &Workspace) {
         let universes = workspace.universes();
         if universes != self.sent {
-            // Thread has gone only after a panic there
+            // Thread has gone only after a panic outside its rounds, which
+            // survive theirs
             let _ = self.sender.send(universes.clone());
             self.sent = universes;
         }
@@ -98,6 +99,10 @@ struct Interface {
     address: Ipv4Addr,
     broadcast: Option<Ipv4Addr>,
     loopback: bool,
+    /// Ports that Art-Net and sACN nodes listen on, which tests move so that
+    /// they can hear the packets on sockets of their own
+    artnet_port: u16,
+    sacn_port: u16,
 }
 
 impl Interface {
@@ -110,7 +115,7 @@ impl Interface {
         sacn: &[u8],
     ) -> Vec<io::Result<usize>> {
         let (artnet_to, sacn_to) = if self.loopback {
-            let to = SocketAddr::from((self.address, sacn::PORT));
+            let to = SocketAddr::from((self.address, self.sacn_port));
             (Some(self.address), Some(to))
         } else {
             (self.broadcast, sacn::group(universe))
@@ -120,22 +125,27 @@ impl Interface {
         let sacn_sent = sacn_to.map(|to| socket.send_to(sacn, to));
         let artnet_sent = artnet
             .zip(artnet_to)
-            .map(|(packet, to)| socket.send_to(packet, (to, artnet::PORT)));
+            .map(|(packet, to)| socket.send_to(packet, (to, self.artnet_port)));
         sacn_sent.into_iter().chain(artnet_sent).collect()
     }
 }
 
-fn interfaces() -> Vec<Interface> {
-    if_addrs::get_if_addrs()
-        .unwrap_or_default()
-        .into_iter()
-        .filter_map(|interface| match interface.addr {
-            IfAddr::V4(ref address) => Some(Interface {
-                address: address.ip,
-                broadcast: address.broadcast,
-                loopback: interface.is_loopback(),
-            }),
-            IfAddr::V6(_) => None,
-        })
-        .collect()
+/// Returns the IPv4 interfaces of the computer, or why the system gave no
+/// list
+fn interfaces() -> io::Result<Vec<Interface>> {
+    if_addrs::get_if_addrs().map(|found| {
+        found
+            .into_iter()
+            .filter_map(|interface| match interface.addr {
+                IfAddr::V4(ref address) => Some(Interface {
+                    address: address.ip,
+                    broadcast: address.broadcast,
+                    loopback: interface.is_loopback(),
+                    artnet_port: artnet::PORT,
+                    sacn_port: sacn::PORT,
+                }),
+                IfAddr::V6(_) => None,
+            })
+            .collect()
+    })
 }

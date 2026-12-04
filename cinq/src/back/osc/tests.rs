@@ -2,11 +2,8 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of how OSC reads and what goes out
-
 use super::{Destination, framed, packet};
 
-/// Returns a bundle of `elements`, each with its size, after a time tag
 pub(super) fn bundle(elements: &[&[u8]]) -> Vec<u8> {
     let sized = elements
         .iter()
@@ -120,4 +117,17 @@ fn host_with_a_null_is_not_a_destination() {
     assert_eq!(Destination::parse("con\0sole:3037"), None);
     assert_eq!(Destination::parse("udp://\0:9000"), None);
     assert!(!Destination::port_is_bad("con\0sole:0"));
+}
+
+#[test]
+fn integer_beyond_thirty_two_bits_is_not_rounded_on_its_way() {
+    use super::incoming::{self, Argument};
+    let sent = incoming::packet(&packet("/x 123456789012").unwrap()).unwrap();
+    let arguments = &sent[0].as_ref().unwrap().arguments;
+    assert!(matches!(arguments[..], [Argument::Other]), "{arguments:?}");
+}
+
+#[test]
+fn empty_quotes_are_an_empty_string_argument() {
+    assert_eq!(packet(r#"/x """#).unwrap()[4..], *b",s\0\0\0\0\0\0");
 }
