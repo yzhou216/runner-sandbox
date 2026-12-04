@@ -4,8 +4,8 @@
 
 //! Messages that send a command to the show, or take a setting typed
 
-use super::super::{App, Message};
-use crate::back::{Command, OutputEdit, PatchEdit};
+use super::super::{App, Message, keys::LOCKED};
+use crate::back::{Command, Full, OutputEdit, PatchEdit};
 
 impl App {
     /// Applies a message that sends a command to the show, or takes the text
@@ -19,7 +19,7 @@ impl App {
             // Nothing without a selected cue, as the toolbar's button does
             Message::StandbySelected => {
                 let standby = self.selected_here().map(|cue| Command::Standby {
-                    list: self.list,
+                    list: self.navigation.list(),
                     cue: Some(cue),
                 });
                 self.send_all(standby)
@@ -33,11 +33,8 @@ impl App {
             }
             Message::Edit(id, edit) => self.send(Command::Edit(id, edit)),
             Message::Patch(PatchEdit::Add) => {
-                let held = self.workspace.patch().len();
+                let remark = self.no_instrument();
                 let app = self.send(Command::Patch(PatchEdit::Add));
-                // The last instrument holds the last address of the last universe
-                let remark = (app.workspace.patch().len() == held)
-                    .then_some("The light patch has no address left for another instrument");
                 Self {
                     notices: app.notices.with_remark(remark),
                     ..app
@@ -46,5 +43,18 @@ impl App {
             Message::Patch(edit) => self.send(Command::Patch(edit)),
             message => self.paneled_by(&message),
         }
+    }
+
+    /// Returns why an instrument added changes nothing, if it does not:
+    /// show mode, or else no identity left, or else the last instrument
+    /// holding the last address of the last universe
+    fn no_instrument(&self) -> Option<&'static str> {
+        if !self.editable() {
+            return Some(LOCKED);
+        }
+        self.workspace.full().map(|full| match full {
+            Full::Identities => "The light patch has no identity left for another instrument",
+            Full::Addresses => "The light patch has no address left for another instrument",
+        })
     }
 }

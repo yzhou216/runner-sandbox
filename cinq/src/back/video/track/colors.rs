@@ -39,31 +39,48 @@ pub(super) fn declared(trak: &Trak, sets: &[NalUnit<'_>]) -> Declared {
 }
 
 fn resolved(colr: &[Colr], sps: Option<SpsInfo>) -> Declared {
+    // Matrix and range of the box, though the nclc box of QuickTime holds no
+    // range, which then comes from the set
     let file = colr.iter().find_map(|colr| match *colr {
         Colr::Nclx {
             matrix_coefficients,
             full_range_flag,
             ..
-        } => Some((matrix_coefficients, full_range_flag)),
+        } => Some((matrix_coefficients, Some(full_range_flag))),
+        Colr::Nclc {
+            matrix_coefficients,
+            ..
+        } => Some((matrix_coefficients, None)),
         _ => None,
     });
     Declared {
         matrix: file
             .and_then(|(matrix, _)| standard(matrix))
             .or_else(|| sps.and_then(|sps| standard(sps.matrix.into()))),
-        full_range: file.map_or_else(|| sps.is_some_and(|sps| sps.full_range), |(_, full)| full),
+        full_range: file
+            .and_then(|(_, full)| full)
+            .unwrap_or_else(|| sps.is_some_and(|sps| sps.full_range)),
     }
 }
+
+/// Codes of matrix coefficients as H.273 numbers them, of which the standards
+/// that name a matrix of YCbCr are
+const BT709: u16 = 1;
+const FCC: u16 = 4;
+const BT470BG: u16 = 5;
+const SMPTE170M: u16 = 6;
+const SMPTE240M: u16 = 7;
+const BT2020: u16 = 9;
 
 /// Returns the matrix that a code of matrix coefficients names, none for the
 /// codes that name no matrix of YCbCr, or that leave it unspecified
 fn standard(code: u16) -> Option<YuvStandardMatrix> {
     match code {
-        1 => Some(YuvStandardMatrix::Bt709),
-        4 => Some(YuvStandardMatrix::Fcc),
-        5 | 6 => Some(YuvStandardMatrix::Bt601),
-        7 => Some(YuvStandardMatrix::Smpte240),
-        9 => Some(YuvStandardMatrix::Bt2020),
+        BT709 => Some(YuvStandardMatrix::Bt709),
+        FCC => Some(YuvStandardMatrix::Fcc),
+        BT470BG | SMPTE170M => Some(YuvStandardMatrix::Bt601),
+        SMPTE240M => Some(YuvStandardMatrix::Smpte240),
+        BT2020 => Some(YuvStandardMatrix::Bt2020),
         _ => None,
     }
 }
