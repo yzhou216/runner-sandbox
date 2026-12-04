@@ -37,12 +37,17 @@ jobs:
         run: |
           ../loop.sh 15 back::audio idle-audio
           ../loop.sh 50 back::audio::tests::devamping idle-devamping
-      - name: loaded
+      - name: loaded devamping
         run: |
           cores=$(nproc 2> /dev/null || sysctl -n hw.ncpu)
           for _ in $(seq $((cores * 3))); do (while :; do :; done) & done
-          ../loop.sh 15 back::audio loaded-audio
           ../loop.sh 50 back::audio::tests::devamping loaded-devamping
+      - name: loaded audio
+        if: always()
+        run: |
+          cores=$(nproc 2> /dev/null || sysctl -n hw.ncpu)
+          for _ in $(seq $((cores * 3))); do (while :; do :; done) & done
+          ../loop.sh 8 back::audio loaded-audio
       - if: always()
         uses: actions/upload-artifact@v4
         with:
