@@ -41,6 +41,7 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 47212856946 | 809efef | Library module names joined with `/` in that test | all four succeeded |
 | 47294352689 | da54dfd | The tool on a thread with a 1 GiB stack, and a test of 10,000 levels of nesting | all four succeeded |
 | 47306308341 | fdcef2b | `Standard`, `Lisp.Notation` and `List` bound by the preludes, the kernel module as a record, pair types, the fuzz checks on the large stack, wrapped help | all four succeeded |
+| 47339753625 | ddc4c32 | `unquoteSplice`, the Lisp `'` and `,`, `Syntax.location`, `Context.sameBinding`, `...` in templates, the `Form` module | all four succeeded |
 
 ## Notes
 
