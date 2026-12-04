@@ -29,7 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update && rustup default "$RUST_VERSION"
-      - run: cargo test --locked front:: 2>&1 | tee ../tests.log
+      - run: |
+          cargo test --locked front:: 2>&1 | tee ../tests.log
       - if: always()
         uses: actions/upload-artifact@v4
         with:
