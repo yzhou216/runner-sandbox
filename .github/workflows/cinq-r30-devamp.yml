@@ -11,10 +11,6 @@ permissions: {contents: read}
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-defaults:
-  run:
-    shell: bash
-    working-directory: ${{ matrix.tree }}
 env:
   RUST_VERSION: '1.99.1' # That of the dev shell
   CINQ_SHARE_DIR: '' # No manual pages, which need scdoc
@@ -24,6 +20,10 @@ jobs:
     name: ${{ matrix.tree }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ matrix.tree }}
     strategy:
       fail-fast: false
       matrix:
