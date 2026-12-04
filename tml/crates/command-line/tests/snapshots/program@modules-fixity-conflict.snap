@@ -1,0 +1,20 @@
+---
+source: crates/command-line/tests/corpus.rs
+expression: "golden(&ran.run, ran.types.as_ref())"
+input_file: tests/modules/fixity-conflict/main.mlisp
+---
+status: Some(0)
+stdout:
+"abc"
+stderr:
+open-fixity
+
+  warning: open changes the fixity of _⧺_
+   ╭─[main.mlisp:7:1]
+ 6 │ -- on, and the compiler warns.
+ 7 │ open (import "pretty")
+   · ───────────┬──────────
+   ·            ╰── _⧺_ was infix right 5, and the opened module declares infix left 6, which holds from here to the end of the block
+ 8 │
+   ╰────
+  help: open only the names you need, or open the module in one expression, as in `Module.( ... )`, where its fixity is wanted

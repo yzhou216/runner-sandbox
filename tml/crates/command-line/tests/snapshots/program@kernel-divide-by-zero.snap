@@ -1,0 +1,16 @@
+---
+source: crates/command-line/tests/corpus.rs
+expression: "golden(&ran.run, ran.types.as_ref())"
+input_file: tests/kernel/divide-by-zero.mlisp
+---
+status: Some(2)
+stderr:
+abort
+
+  error: evaluation aborted: division by zero
+   ╭─[divide-by-zero.mlisp:7:41]
+ 6 │ ; Division by zero aborts the program with exit status 2.
+ 7 │ (%define ratio (%lambda (%clause (a b) (%integer.divide a b))))
+   ·                                         ───────────────────
+ 8 │
+   ╰────

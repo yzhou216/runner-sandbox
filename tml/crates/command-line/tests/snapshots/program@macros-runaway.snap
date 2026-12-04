@@ -1,0 +1,17 @@
+---
+source: crates/command-line/tests/corpus.rs
+expression: "golden(&ran.run, ran.types.as_ref())"
+input_file: tests/macros/runaway/main.mlisp
+---
+status: Some(1)
+stderr:
+expansion-limit
+
+  error: macro expansion went 8 levels deep without finishing
+   ╭─[loops.mlisp:6:55]
+ 5 │ -- A macro whose expansion calls it again, forever.
+ 6 │ macro forever (expression : Syntax) : Syntax = quote (forever (unquote expression))
+   ·                                                       ─────────────┬─────────────
+   ·                                                                    ╰── the last expansions were `forever`, from `forever`, from `forever`, from `forever`, from `forever`
+   ╰────
+  help: raise or turn off `depth-limit` in the `[expansion]` table of mlisp.toml

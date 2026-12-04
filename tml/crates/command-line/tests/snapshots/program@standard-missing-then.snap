@@ -1,0 +1,15 @@
+---
+source: crates/command-line/tests/corpus.rs
+expression: "golden(&ran.run, ran.types.as_ref())"
+input_file: tests/standard/missing-then.mlisp
+---
+status: Some(1)
+stderr:
+parse
+
+  error: the operator `if_then_else_` expected `then` here
+   ╭─[missing-then.mlisp:6:24]
+ 5 │ -- An `if` without `then` names what it expected.
+ 6 │ main = if True 1 else 2
+   ·                        ▲
+   ╰────

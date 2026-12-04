@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The modules under tests/ and library/ whose certificates model/certificates.sh does not
+# check, with the reason: `mlisp` rejects the module, as the corpus's error tests intend, or the
+# module uses something outside the model's typed core.  Every other module must check.  The
+# script fails when this list and what it finds differ, so a change in coverage is a change to
+# this file.
+
+tests/macros/runaway-steps/main.mlisp: rejected by mlisp
+tests/macros/runaway/main.mlisp: rejected by mlisp
+tests/macros/same-module.mlisp: rejected by mlisp
+tests/modules/cycle/lexer.mlisp: rejected by mlisp
+tests/modules/cycle/main.mlisp: rejected by mlisp
+tests/modules/cycle/parser.mlisp: rejected by mlisp
+tests/patterns/constructor-typo.mlisp: rejected by mlisp
+tests/patterns/non-exhaustive.mlisp: rejected by mlisp
+tests/standard/chained-equality.mlisp: rejected by mlisp
+tests/standard/missing-then.mlisp: rejected by mlisp
+tests/standard/mixed-associativity.mlisp: rejected by mlisp
+tests/types/equality-on-functions.mlisp: rejected by mlisp
+tests/types/recursive-value.mlisp: rejected by mlisp

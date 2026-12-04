@@ -1,0 +1,17 @@
+---
+source: crates/command-line/tests/corpus.rs
+expression: "golden(&ran.run, ran.types.as_ref())"
+input_file: tests/macros/same-module.mlisp
+---
+status: Some(1)
+stderr:
+macro-phase
+
+  error: the macro `twice` is defined in this module, so it cannot be called here
+   ╭─[same-module.mlisp:9:8]
+ 8 │
+ 9 │ main = twice 21
+   ·        ────┬───
+   ·            ╰── a macro runs while its callers are read, so its module must be compiled first
+   ╰────
+  help: move the macro to a module of its own, and import that module here

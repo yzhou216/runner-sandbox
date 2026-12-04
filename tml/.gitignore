@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+/.direnv
+
+/target
+/result
+/model/.lake
+
+# The cache that `mlisp build` keeps next to a manifest, such as the corpus tests make
+build/

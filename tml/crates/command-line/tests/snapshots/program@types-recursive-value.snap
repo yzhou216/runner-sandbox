@@ -1,0 +1,17 @@
+---
+source: crates/command-line/tests/corpus.rs
+expression: "golden(&ran.run, ran.types.as_ref())"
+input_file: tests/types/recursive-value.mlisp
+---
+status: Some(1)
+stderr:
+recursive-value
+
+  error: `ones` needs its own value to be computed, so it has none
+   ╭─[recursive-value.mlisp:7:1]
+ 6 │ -- own value before it has one.
+ 7 │ ones = 1 ∷ ones
+   · ───────┬───────
+   ·        ╰── a value can refer to itself only from inside a function, as in `stream = Cons 1 (_ => stream)`
+ 8 │
+   ╰────

@@ -1,0 +1,16 @@
+---
+source: crates/command-line/tests/corpus.rs
+expression: "golden(&ran.run, ran.types.as_ref())"
+input_file: tests/types/equality-on-functions.mlisp
+---
+status: Some(1)
+stderr:
+compare-functions
+
+  error: values of type Integer → Integer cannot be compared or shown
+   ╭─[equality-on-functions.mlisp:7:9]
+ 6 │ -- error.
+ 7 │ main = (x ⇒ x + 1) == (x ⇒ x + 1)
+   ·         ────┬────
+   ·             ╰── functions have no structural equality
+   ╰────

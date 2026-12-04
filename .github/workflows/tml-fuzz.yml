@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fuzzes each target of the Meta Lisp snapshot in tml/ for an hour with the
+# flake's fuzz app, and keeps what it finds and the grown corpus.
+name: tml fuzz
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  fuzz:
+    name: fuzz ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [read-kernel, read-standard, parse-standard, format-idempotent]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      # The fuzz app works from the top of its git repository, so the snapshot
+      # gets a repository of its own
+      - name: Make the snapshot a repository
+        run: |
+          cp -r tml "$RUNNER_TEMP/tml"
+          cd "$RUNNER_TEMP/tml"
+          git init -q
+          git add -A
+          mkdir -p "$GITHUB_WORKSPACE/out"
+      - name: Fuzz for an hour
+        run: |
+          cd "$RUNNER_TEMP/tml"
+          nix run .#fuzz -- ${{ matrix.target }} -max_total_time=3600 \
+            -print_final_stats=1 2>&1 | tail -c 1000000 > "$GITHUB_WORKSPACE/out/fuzz.log"
+      - if: always()
+        name: Gather the findings and the corpus
+        run: |
+          cd "$RUNNER_TEMP/tml"
+          tail -40 "$GITHUB_WORKSPACE/out/fuzz.log" || true
+          tar -czf "$GITHUB_WORKSPACE/out/artifacts.tar.gz" fuzz/artifacts 2>/dev/null || true
+          tar -czf "$GITHUB_WORKSPACE/out/corpus.tar.gz" "fuzz/corpus/${{ matrix.target }}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fuzz-${{ matrix.target }}
+          path: out

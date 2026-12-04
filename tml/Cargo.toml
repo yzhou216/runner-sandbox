@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# The fuzz targets, a workspace of their own that cargo-fuzz builds with nightly Rust
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"                               # Rust that malachite 0.15 asks for
+license = "GPL-3.0-or-later"
+repository = "https://github.com/yzhou216/meta-lisp"
+
+[workspace.dependencies]
+blake3 = "1.8"
+clap = { version = "4.6", features = ["derive"] }
+clap_complete = "4.6"
+clap_complete_nushell = "4.6"
+clap_mangen = { version = "0.3", features = [
+  "env",
+] } # Options that an environment variable sets
+criterion = { version = "0.8", default-features = false, features = [
+  "cargo_bench_support",
+] } # Without plotters and the HTML reports
+imbl = { version = "7.0", features = ["serde"] }
+insta = "1.49"
+malachite = "0.15"
+miette = { version = "7.6", default-features = false }
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+postcard = { version = "1.1", default-features = false, features = ["use-std"] }
+proc-macro2 = { version = "1.0", default-features = false, features = [
+  "span-locations",
+] }
+proptest = "1.12"
+pulldown-cmark = { version = "0.13", default-features = false }
+rayon = "1.12"
+serde = { version = "1.0", features = ["derive", "rc"] }
+syn = { version = "3.0", default-features = false, features = [
+  "full",
+  "parsing",
+  "visit",
+] }
+terminal_size = "0.4"
+time = { version = "0.3", default-features = false, features = ["std"] }
+toml = "1.2"
+
+meta-lisp-code-generation = { path = "crates/code-generation" }
+meta-lisp-diagnostics = { path = "crates/diagnostics" }
+meta-lisp-driver = { path = "crates/driver" }
+meta-lisp-evaluator = { path = "crates/evaluator" }
+meta-lisp-expander = { path = "crates/expander" }
+meta-lisp-generator = { path = "crates/generator" }
+meta-lisp-kernel = { path = "crates/kernel" }
+meta-lisp-lowering = { path = "crates/lowering" }
+meta-lisp-notation = { path = "crates/notation" }
+meta-lisp-patterns = { path = "crates/patterns" }
+meta-lisp-printer = { path = "crates/printer" }
+meta-lisp-reader = { path = "crates/reader" }
+meta-lisp-resolver = { path = "crates/resolver" }
+meta-lisp-tree = { path = "crates/tree" }
+meta-lisp-types = { path = "crates/types" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# Contained loops and mutable state are allowed where an API needs them,
+# but the code base prefers iterators, so these stay warnings
+needless_range_loop = "warn"
+explicit_iter_loop = "warn"
+
+# Dependencies such as malachite and imbl are optimized even in development builds, which keeps
+# the test suite fast while the workspace's own code stays quick to compile
+[profile.dev.package."*"]
+opt-level = 2
