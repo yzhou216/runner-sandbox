@@ -95,9 +95,10 @@ cmd + alt - 0x27 : yabai -m window --space next
 cmd + alt - 0x29 : yabai -m window --space prev
 
 # Master ratio: move the split beside the largest window left or right by
-# 0.05, as the master ratio of kwm with its master on the left.  The keys
-# keep their direction when the largest window is on the right, since it
-# stops being the largest once it shrinks past its neighbor.
+# 0.05, which shrinks or grows it on the left, as in kwm.  On the right,
+# the split still moves the way of the key: a window stops being the
+# largest once it shrinks past its neighbor, so growing whichever window is
+# the largest would undo the last press.
 cmd - h : yabai -m window largest --ratio rel:-0.05
 cmd - l : yabai -m window largest --ratio rel:0.05
 

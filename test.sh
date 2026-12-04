@@ -190,7 +190,9 @@ switch)
   defaults read com.apple.symbolichotkeys AppleSymbolicHotKeys >"out/symbolichotkeys-$name.txt" 2>&1 || true
   defaults read com.apple.universalaccess >"out/universalaccess-$name.txt" 2>&1 || true
   defaults read com.apple.screencapture >"out/screencapture-$name.txt" 2>&1 || true
-  record "INFO screenshot-directory after the switch: $(ls -ld ~/Pictures/Screenshots 2>&1)"
+  # The directory of screenshots, which the activation makes
+  check screenshot-directory "$(ls -ld ~/Pictures/Screenshots 2>&1)" \
+    test -d ~/Pictures/Screenshots -a -O ~/Pictures/Screenshots
   ;;
 dotfiles)
   set -e
@@ -440,20 +442,35 @@ bindings)
 
   # cmd + alt - space: float the focused window, and tile it again, unless
   # macOS takes the keys for its Finder search window (symbolic hot key 65)
+  # Finder windows of the normal layer, not its desktop
+  finder_windows() {
+    "$desk" windows Finder | grep '^0 ' | tr '\n' ';'
+  }
   yabai -m window --focus "$little"
   press space cmd,alt
-  finder=$("$desk" windows Finder | tr '\n' ';')
+  finder=$(finder_windows)
   shot float-toggle
-  check float-toggle "is-floating $(window "$little" is-floating), Finder windows: $finder" \
+  check float-toggle "is-floating $(window "$little" is-floating), Finder windows: [$finder]" \
     test "$(window "$little" is-floating)" = true
   press space cmd,alt
-  finder=$finder/$("$desk" windows Finder | tr '\n' ';')
-  check float-toggle-back "is-floating $(window "$little" is-floating), Finder windows: $finder" \
+  finder=$finder$(finder_windows)
+  check float-toggle-back "is-floating $(window "$little" is-floating), Finder windows: [$finder]" \
     test "$(window "$little" is-floating)" = false
-  if [[ $finder != / ]]; then
+  check float-toggle-no-finder "Finder windows: [$finder]" test -z "$finder"
+  # The same keys in the passthrough mode reach macOS, which shows its Finder
+  # search window where hot key 65 is on, as it is by default
+  press f11 cmd
+  press space cmd,alt
+  sleep 2
+  shot hot-key-65
+  record "INFO hot-key-65 cmd + alt - space in the passthrough mode: Finder windows [$(finder_windows)]"
+  press escape -
+  press f11 cmd
+  if [[ -n $(finder_windows) ]]; then
     killall Finder || true
     sleep 2
   fi
+  yabai -m query --windows --space | jq -c '.[] | {id, app, frame, "is-floating"}' >out/windows-after-65.txt
 
   # cmd + ctrl - f: floating mode, on a window floated and centered first
   yabai -m window --focus "$little"
@@ -561,19 +578,7 @@ bindings)
     find ~/Pictures/Screenshots ~/Pictures ~/Desktop -maxdepth 1 -name '*.png' 2>/dev/null
   }
   record "INFO screenshot-location $(defaults read com.apple.screencapture location 2>&1)"
-  # First without the directory, to learn where macOS puts the file then
-  rm -rf ~/Pictures/Screenshots
   pngs | while IFS= read -r file; do rm -f "$file"; done
-  press s cmd,alt
-  shot screenshot-no-directory-crosshair
-  "$desk" drag 200 200 500 400
-  wait_for "[[ -n \$(pngs) ]]" 20
-  sleep 1
-  shot screenshot-no-directory-after
-  record "INFO screenshot-no-directory saved [$(pngs | tr '\n' ';')], directory now: $(ls -ld ~/Pictures/Screenshots 2>&1)"
-  pngs | while IFS= read -r file; do cp "$file" "out/shots/no-directory-${file##*/}"; rm -f "$file"; done
-  # Then with it
-  mkdir -p ~/Pictures/Screenshots
   osascript -e 'set the clipboard to "empty"' || true
   press s cmd,alt
   shot screenshot-crosshair
@@ -598,6 +603,16 @@ bindings)
   shot screenshot-done
   check screenshot-no-prompt "UserNotificationCenter: [$prompt]" test -z "$prompt"
   for _ in 1 2; do allow_prompt screenshot || break; done
+  # Without the directory, which macOS does not make (run 47244711690)
+  cp ~/Pictures/Screenshots/*.png out/shots/ 2>/dev/null || true
+  rm -rf ~/Pictures/Screenshots
+  pngs | while IFS= read -r file; do rm -f "$file"; done
+  press s cmd,alt
+  "$desk" drag 200 200 500 400
+  wait_for "[[ -n \$(pngs) ]]" 20
+  record "INFO screenshot-no-directory saved [$(pngs | tr '\n' ';')], directory now: $(ls -ld ~/Pictures/Screenshots 2>&1)"
+  pngs | while IFS= read -r file; do cp "$file" "out/shots/no-directory-${file##*/}"; rm -f "$file"; done
+  mkdir -p ~/Pictures/Screenshots
 
   # cmd - d: Spotlight, through System Events, which macOS 27 asks about
   press d cmd
