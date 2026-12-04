@@ -50,6 +50,7 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 47394893659 | a10b1fb | The chain test's modules found by name, and the language server's highlighting, outline and completion | all four succeeded |
 | 47403202104 | eaa83ea | Recursive values follow the design, abort messages agree, floats in the Lean model, milestone L2 | all four succeeded |
 | 47409439279 | c8fdf56 | Float literal patterns rejected, the status page and README checked against the code | all four succeeded |
+| 47416905265 | 5910c64 | Generated programs that compute with floats | all four succeeded |
 
 ## Notes
 
