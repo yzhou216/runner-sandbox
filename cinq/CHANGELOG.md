@@ -465,6 +465,10 @@ Major changes and improvements in each release of cinq, newest first.
 - A video file whose edit list starts at the far end of time no longer ends
   cinq in a debug build, or gives wrong times in a release build.  It now
   plays or fails as any damaged file does.
+- A show file whose cue sends to one output by two names that differ only by
+  the spaces around them, such as `House` and `"House "`, no longer opens, and
+  the warning names the cue and the output.  Before, the file opened and the
+  two sends folded into one, so that one level was dropped without a word.
 
 ## v0.1.8
 
