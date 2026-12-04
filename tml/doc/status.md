@@ -9,10 +9,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
 The compiler and interpreter in `crates/` implement milestones M0 to M3 of
 [implementation](implementation.md#milestones), the Lisp surface, mixing,
 surface conversion and the formatter from M4, the procedural macros of M5 with
-the limits listed below, the native code of M6, and the Lean model's first
-milestone, L1.  This page lists what works and every place where the code
-departs from the design documents.  Where it departs, the documents describe the
-target, and the entries below say what the code does today.
+the limits listed below, the native code of M6, and the Lean model's milestones
+L1 and L3, with L2 in progress.  This page lists what works and every place
+where the code departs from the design documents.  Where it departs, the
+documents describe the target, and the entries below say what the code does
+today.
 
 ## What works
 
@@ -73,13 +74,71 @@ each level of parentheses or brackets doubled the parser's time; both are fixed
 and tested.  About 2,000 levels of nested parentheses, a sum or a `∷` chain of
 2,000 terms, or 2,000 nested kernel forms overflowed the stack of the main
 thread, so the tool now runs its command on a thread with a 1 GiB stack, which
-has held 50,000 levels; `crates/command-line/tests/nesting.rs` runs 10,000.
-Some of these programs take time that grows faster than their length.  An
-`else if` chain of 250 branches takes 2 seconds to expand and one of 1,000 takes
-27, a sum of 50,000 terms takes 13 seconds to compile, and 5,000 nested Lisp
-`(+ 1 ...)` forms take 16 seconds and 3.4 GB.  The benchmarks in
-`crates/driver/benches/front-end.rs` compile but have not been run, so this page
-records no numbers yet.
+has held 50,000 levels; `crates/command-line/tests/nesting.rs` runs 10,000, in
+both surfaces.
+
+Some of these programs took time or memory that grew faster than their length.
+Each macro call changed the scopes of its arguments and of its result by copying
+them, so a call nested in another call's argument was copied once for each call
+around it.  The resolver and the type checker built the list of variables a term
+uses anew at each level of the term.  For each token the parser went through
+every rule and operator in scope; it made every alternative of a choice even
+after one had succeeded, read nested parentheses through a dozen stack frames
+per level, and kept every reading of a line that later lines joined.  A change
+to the scopes of a tree is now recorded on its groups and made on their items
+when they are read, the lists are built once, and the parser looks rules and
+operators up by spelling.  On 2026-12-04, with a release build and an empty
+cache, `mlisp run` took this user time and peak memory before and after these
+changes:
+
+| Program | Before | After |
+|---|---|---|
+| `else if` chain of 250 branches | 0.46 s, 68 MB | 0.20 s, 34 MB |
+| `else if` chain of 1,000 branches | 8.4 s, 616 MB | 2.0 s, 46 MB |
+| Sum of 50,000 terms | 8.5 s, 513 MB | 0.32 s, 511 MB |
+| `∷` list of 50,000 terms | 1.33 s, 555 MB | 0.60 s, 556 MB |
+| 50,000 nested parentheses | 0.20 s, 416 MB | 0.14 s, 58 MB |
+| 5,000 nested Lisp `(+ 1 ...)` forms | 11.8 s, 3.4 GB | 0.46 s, 93 MB |
+
+The `else if` chain is still read once for each of its lines, so its time still
+grows with the square of its length, as the entry on continuation lines under
+[notation](#notation) explains.  The other programs take time and memory in
+proportion to their length.  A deeply nested tree takes about 10 KB of stack for
+each level in a release build, most of it in the expander and the type checker,
+so the sum and the list of 50,000 terms peak above 500 MB, and a sum of 100,000
+terms at 980 MB, close to the 1 GiB of the tool's thread.  `nesting.rs` checks
+that 5,000 nested Lisp macro calls, a sum of 60,000 terms and an `else if` chain
+of 1,200 branches each run within 8 seconds, where the code before took about 12
+seconds for each; debug builds, which run ten times slower, leave these three
+tests out.
+
+The benchmarks in `crates/driver/benches/front-end.rs` ran with
+`cargo bench --package meta-lisp-driver` on 2026-12-04, on a laptop with an
+Intel Core i7-13700H of 20 threads shared with other work, at a load average of
+about 2, so their numbers vary by about a tenth between runs.  Their medians
+before and after the changes above:
+
+| Benchmark | Before | After |
+|---|---|---|
+| Read and expand 10,000 lines of the standard surface | 0.88 s | 0.77 s |
+| Read and expand 10,000 lines of the Lisp surface | 1.35 s | 1.29 s |
+| Check 100 modules with an empty cache | 2.80 s | 2.79 s |
+| Check 100 modules with a warm interface cache | 2.56 s | 3.03 s |
+| Compile a sum of 10,000 terms | 494 ms | 95 ms |
+| Compile a `∷` list of 10,000 elements | 238 ms | 161 ms |
+| Compile 10,000 nested parentheses | 38 ms | 19 ms |
+| Compile an `else if` chain of 250 branches | 622 ms | 193 ms |
+| Compile 1,000 nested Lisp macro calls | 528 ms | 139 ms |
+
+The check with a warm cache varied most: eight runs of `mlisp check` on the same
+project, alternating the two builds, took at best 2.43 seconds before and 2.42
+after.  A check against a warm cache takes nearly as long as one against an
+empty cache.  Checking one large module also takes time that grows with the
+square of its size: the benchmarks' generated file of 2,500 lines takes 1.5
+seconds to check, of 5,000 lines 7 and of 10,000 lines 26, where reading and
+expanding the largest takes under a second.  Most of that time goes to the
+environments of the evaluator, which makes a recursive group's environment
+again, with every member, at each call of a member.
 
 The checks of the documentation and of the nothing-reserved rule in
 [implementation](implementation.md#testing) are tests of the driver crate.
@@ -194,7 +253,15 @@ that open a module the documents do not show.
   above it when that line is not a complete binding and the new line starts with
   a literal that only something already read can expect, such as `else` or a
   repeated `|`.  The design's layout rule treats such a line as a sibling; the
-  docs' own examples need this rule.
+  docs' own examples need this rule.  Whether the joined line has become a
+  complete binding is checked by reading it again after each line it takes, so
+  a chain of n such lines is read n times and takes time that grows with the
+  square of n: an `else if` chain of 1,000 branches takes 2 to 3 seconds.
+- **No rule tries.** The design merges the rules of a scope that share a key
+  into tries, built once per scope change.  The parser instead makes, for each
+  line it reads, a lookup of the scope's rules and operators by the spellings
+  that start or continue them, and tries the rules under a spelling one after
+  another, stopping at the first that reads the input.
 - **Mixfix fallback in the resolver.** An unbound name resolves to the unique
   mixfix name whose first part it is in every scope, and the resolver does it,
   not the parser.  The trees of `(- a b)` and `a - b` therefore differ until
