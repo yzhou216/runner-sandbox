@@ -2,9 +2,9 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Runs the audio tests of cinq module by module many times on Darwin and
-# Windows under CPU load, to find which still wait on the clock or on a
-# thread that the machine may starve
+# Runs the audio tests of cinq module by module, and all together, many times
+# on Darwin and Windows under CPU load, to find which still wait on the clock
+# or on a thread that the machine may starve
 name: cinq r30 steady loop
 on: push
 permissions: {contents: read}
@@ -19,7 +19,7 @@ jobs:
   loop:
     name: ${{ matrix.module }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 120
+    timeout-minutes: 150
     defaults:
       run:
         shell: bash
@@ -28,22 +28,23 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-latest, windows-latest]
-        module: [voice, cutting, late, several, retry, joining, lifecycle, leaving, devamping]
+        module: [voice, cutting, late, several, retry, joining, lifecycle, leaving, devamping, all1, all2, all3]
     steps:
       - uses: actions/checkout@v5
       - run: rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update && rustup default "$RUST_VERSION"
       - run: cargo test --locked --no-run
-      - name: loaded
+      - name: loaded, one module
+        if: ${{ !startsWith(matrix.module, 'all') }}
         run: |
           cores=$(nproc 2> /dev/null || sysctl -n hw.ncpu)
           for _ in $(seq $((cores * 3))); do (while :; do :; done) & done
           ../loop.sh 20 "back::audio::tests::${{ matrix.module }}" "loaded-${{ matrix.module }}"
-      - name: loaded, all the tests of the audio tests together
-        if: matrix.module == 'voice'
+      - name: loaded, all the audio tests together
+        if: ${{ startsWith(matrix.module, 'all') }}
         run: |
           cores=$(nproc 2> /dev/null || sysctl -n hw.ncpu)
           for _ in $(seq $((cores * 3))); do (while :; do :; done) & done
-          ../loop.sh 5 "back::audio::tests::" loaded-all
+          ../loop.sh 8 "back::audio::tests::" "loaded-${{ matrix.module }}"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
