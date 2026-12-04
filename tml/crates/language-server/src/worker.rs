@@ -41,6 +41,9 @@ pub(crate) enum Job {
         path: PathBuf,
         version: i32,
         documents: OpenDocuments,
+        /// The latest analysis of the document, of whichever version, which a version that
+        /// does not check keeps what it can of
+        before: Option<Arc<Analysis>>,
     },
     Format {
         request: RequestId,
@@ -54,7 +57,7 @@ pub(crate) enum Finished {
     Checked {
         uri: Uri,
         version: i32,
-        analysis: Analysis,
+        analysis: Box<Analysis>,
     },
     /// The edits that format a document, which are none when the formatter refuses it
     Formatted {
@@ -151,12 +154,13 @@ fn outcome(job: &Job, remembered: &Remembered) -> (Finished, Vec<CacheFile>) {
             path,
             version,
             documents,
+            before,
         } => {
-            let (analysis, files) = check(uri, path, documents, remembered);
+            let (analysis, files) = check(uri, path, documents, before.as_deref(), remembered);
             let checked = Finished::Checked {
                 uri: uri.clone(),
                 version: *version,
-                analysis,
+                analysis: Box::new(analysis),
             };
             (checked, files)
         }
@@ -186,13 +190,16 @@ fn fault(job: &Job, panic: &(dyn std::any::Any + Send)) -> (Finished, Vec<CacheF
             let document = Document {
                 uri,
                 name: "",
+                text: &Arc::from(""),
                 lines: &Lines::new(""),
                 files: &|_| None,
             };
             Finished::Checked {
                 uri: uri.clone(),
                 version: *version,
-                analysis: Analysis::failed(vec![analysis::diagnostic(&document, &fault)]),
+                analysis: Box::new(Analysis::failed(vec![analysis::diagnostic(
+                    &document, &fault,
+                )])),
             }
         }
         Job::Format { request, .. } => Finished::Formatted {
@@ -226,11 +233,13 @@ fn project(sources: &dyn Sources, file: &Path) -> (PathBuf, Outcome<Manifest>) {
 }
 
 /// Checks a document: its diagnostics, and when it checks, what hover, go to definition and
-/// semantic tokens need, with the cache files its session produced.
+/// semantic tokens need, with the cache files its session produced.  When it does not check,
+/// what the analysis before found is kept where the change allows.
 fn check(
     uri: &Uri,
     path: &Path,
     documents: &OpenDocuments,
+    before: Option<&Analysis>,
     remembered: &Remembered,
 ) -> (Analysis, Vec<CacheFile>) {
     let workspace = Workspace(documents);
@@ -242,11 +251,14 @@ fn check(
             let document = Document {
                 uri,
                 name: "",
+                text: &text,
                 lines: &Lines::new(&text),
                 files: &in_root,
             };
+            let diagnostics = vec![analysis::diagnostic(&document, &problem)];
+            let name = path.to_string_lossy();
             (
-                Analysis::failed(vec![analysis::diagnostic(&document, &problem)]),
+                Analysis::unchecked(diagnostics, &name, &text, before, || None),
                 Vec::new(),
             )
         }
@@ -258,6 +270,7 @@ fn check(
             let document = Document {
                 uri,
                 name: &name,
+                text: &text,
                 lines: &lines,
                 files: &files,
             };
@@ -265,7 +278,13 @@ fn check(
             let warnings = session.warnings();
             let analysis = match &checked {
                 Ok(checked) => analysis::checked(&document, checked, &warnings),
-                Err(error) => Analysis::failed(vec![analysis::diagnostic(&document, error)]),
+                Err(error) => Analysis::unchecked(
+                    vec![analysis::diagnostic(&document, error)],
+                    &name,
+                    &text,
+                    before,
+                    || session.starting_notation(path).ok(),
+                ),
             };
             (analysis, session.cache_files())
         }
