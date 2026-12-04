@@ -1,0 +1,105 @@
+// SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+mod kept;
+mod keys;
+mod shapes;
+mod wheel;
+
+use iced::keyboard::Key;
+
+use super::typing_task;
+use crate::front::{
+    App,
+    layout::Tops,
+    message::Page,
+    update::rows::paging::{landing, viewport::Shape},
+};
+
+pub(super) fn letter(key: &str) -> Key {
+    Key::Character(key.into())
+}
+
+/// Types a key with Control held in a state of the interface, which the
+/// tests give twelve cues, and returns it with the number of tasks that it
+/// started
+pub(super) fn typed(app: App, key: &str, count: &[&str]) -> (App, usize) {
+    let (app, task) = typing_task(app, &format!("{} Control+{key}", count.join(" ")));
+    (app, task.units())
+}
+
+#[test]
+fn rows_that_fit_come_from_the_heights_of_the_rows() {
+    let fitting = |view, content, rows| {
+        Shape {
+            view,
+            content,
+            scrolled: 0.0,
+            tops: Tops::default(),
+        }
+        .fitting(rows)
+    };
+    assert_eq!(fitting(500.0, 1200.0, 30), 12);
+    // Without tops, two rows that wrap make the others count for less
+    assert_eq!(fitting(100.0, 500.0, 10), 2);
+    assert_eq!(fitting(100.0, 0.0, 0), 0);
+}
+
+/// Returns the shape of a list of 60 rows of 20 pixels in a view of 400,
+/// which shows 20 rows, scrolled by `rows` rows
+pub(super) fn shaped(rows: f32) -> Shape {
+    Shape {
+        view: 400.0,
+        content: 1200.0,
+        scrolled: rows * 20.0,
+        tops: Tops::default(),
+    }
+}
+
+/// Returns the offset in rows and the row that a page lands on, in the list
+/// of [`shaped`]
+fn landed(page: Page, count: Option<usize>, scrolled: f32, current: usize) -> (f32, usize) {
+    let landing = landing(page, count, None, shaped(scrolled), 60, Some(current));
+    let landing = landing.expect("rows to land on");
+    (landing.offset / 20.0, landing.row)
+}
+
+#[test]
+fn half_a_page_scrolls_by_the_rows_that_the_selection_moves() {
+    // Selection keeps its row on the screen, here the first
+    assert_eq!(landed(Page::HalfDown, None, 0.0, 0), (10.0, 10));
+    assert_eq!(landed(Page::HalfDown, None, 10.0, 10), (20.0, 20));
+    assert_eq!(landed(Page::HalfUp, None, 20.0, 25), (10.0, 15));
+    assert_eq!(landed(Page::HalfDown, None, 35.0, 45), (40.0, 55));
+    assert_eq!(landed(Page::HalfDown, None, 40.0, 55), (40.0, 59));
+    let huge = landing(
+        Page::HalfDown,
+        None,
+        Some(usize::MAX),
+        shaped(0.0),
+        60,
+        Some(3),
+    );
+    assert_eq!(
+        huge.map(|landing| (landing.offset, landing.row)),
+        Some((800.0, 59))
+    );
+    assert_eq!(landed(Page::HalfUp, None, 5.0, 12), (0.0, 2));
+    assert_eq!(landed(Page::HalfUp, None, 0.0, 2), (0.0, 0));
+}
+
+#[test]
+fn a_page_scrolls_by_a_page_less_two_rows_and_selects_the_row_in_view() {
+    // Eighteen rows, with the first in view as the first row down
+    assert_eq!(landed(Page::WholeDown, None, 0.0, 3), (18.0, 18));
+    assert_eq!(landed(Page::WholeDown, Some(2), 0.0, 3), (36.0, 36));
+    // Selection never goes back for a page down
+    assert_eq!(landed(Page::WholeDown, None, 0.0, 30), (18.0, 30));
+    assert_eq!(landed(Page::WholeUp, None, 30.0, 49), (12.0, 31));
+    assert_eq!(landed(Page::WholeUp, None, 30.0, 20), (12.0, 20));
+    // View stops at either end, and the selection goes to the last or first cue
+    assert_eq!(landed(Page::WholeDown, None, 30.0, 40), (40.0, 59));
+    assert_eq!(landed(Page::WholeUp, None, 10.0, 15), (0.0, 0));
+    assert!(landing(Page::WholeDown, None, None, shaped(0.0), 0, None).is_none());
+}

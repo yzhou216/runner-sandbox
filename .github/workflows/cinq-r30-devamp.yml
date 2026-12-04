@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs the audio tests of cinq many times on Darwin and Windows, idle and
+# under CPU load, for the snapshot with the fixed devamp tests (cinq) and the
+# one before (cinq-old)
+name: cinq r30 devamp loop
+on: push
+permissions: {contents: read}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+    working-directory: ${{ matrix.tree }}
+env:
+  RUST_VERSION: '1.99.1' # That of the dev shell
+  CINQ_SHARE_DIR: '' # No manual pages, which need scdoc
+  CARGO_PROFILE_DEV_DEBUG: '0'
+jobs:
+  loop:
+    name: ${{ matrix.tree }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+        tree: [cinq, cinq-old]
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update && rustup default "$RUST_VERSION"
+      - run: cargo test --locked --no-run
+      - name: idle
+        run: |
+          ../loop.sh 15 back::audio idle-audio
+          ../loop.sh 50 back::audio::tests::devamping idle-devamping
+      - name: loaded
+        run: |
+          cores=$(nproc 2> /dev/null || sysctl -n hw.ncpu)
+          for _ in $(seq $((cores * 3))); do (while :; do :; done) & done
+          ../loop.sh 15 back::audio loaded-audio
+          ../loop.sh 50 back::audio::tests::devamping loaded-devamping
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.os }}-${{ matrix.tree }}
+          path: ${{ matrix.tree }}/*.log
