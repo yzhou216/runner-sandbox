@@ -26,4 +26,9 @@ still holds the outcome of the second round.
 
 ## Runs
 
-Pending.
+- 47511162931, the probe: all 40 jobs succeeded.  1236 same, 172 diff,
+  157 fail.
+- Verification of the fixes (yzhou216/nixpkgs commit ae16c4d3f15b, and
+  ee6fdd794d20 with the round 2 qt hook changes for the 20 packages that need
+  them) with `strictdeps/verify.sh`, on three systems; it also compares the
+  shebangs of executables.

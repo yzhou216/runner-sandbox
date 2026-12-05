@@ -5,12 +5,15 @@
 # Builds every attribute listed in verify/<batch>.txt from the nixpkgs fork
 # commit treeRev, which holds the strictDeps fixes, and compares each result
 # with the cached build of the nixpkgs-unstable commit chanRev the fixes
-# start from, as probe.nix does.  Attributes that do not evaluate on this
-# system are left out.
+# start from, as probe.nix does, and also compares the shebang lines of
+# executable files, which a wrapper that keeps the bash reference can hide.
+# Attributes that do not evaluate on this system are left out.
 {
   batch,
   treeRev,
   chanRev,
+  # Build with overrideAttrs { strictDeps = true; }, for packages without a fix
+  override ? false,
   system ? builtins.currentSystem,
 }:
 let
@@ -39,7 +42,7 @@ let
     a:
     let
       lax = get chan a;
-      strict = get fixed a;
+      strict = if override then (get fixed a).overrideAttrs { strictDeps = true; } else get fixed a;
     in
     chan.runCommand "strictdeps-cmp-${lib.replaceStrings [ "." ] [ "-" ] a}"
       {
@@ -63,6 +66,11 @@ let
              | .[$g][] | select(.path as $p | $paths | index($p))
              | .references[]' "$NIX_ATTRS_JSON_FILE" | norm | sort -u
         }
+        # First line of every executable file that starts with #!
+        shebangs() {
+          (cd "$1" && find . -type f -perm -u=x -print0 | sort -z |
+            xargs -0 -r awk 'FNR == 1 { if (/^#!/) print FILENAME ": " substr($0, 1, 150); nextfile }') | norm
+        }
         refs laxGraph laxOuts > lax-refs
         refs strictGraph strictOuts > strict-refs
         {
@@ -78,6 +86,10 @@ let
             (cd "$s" && find . -printf '%y %P\n' | sort) > strict-files
             echo "== $attrName files of output $o (lax vs strict)"
             diff lax-files strict-files | head -n 60 || true
+            shebangs "$l" > lax-shebangs
+            shebangs "$s" > strict-shebangs
+            echo "== $attrName shebangs of executables in output $o (lax vs strict)"
+            diff lax-shebangs strict-shebangs | head -n 60 || true
           done
         } > report
         if grep -q '^[<>]' report; then
@@ -93,7 +105,7 @@ in
   # A list, since nix-build skips attribute names that contain dots
   probes = map cmp attrs;
   info = lib.genAttrs attrs (a: {
-    strict = (get fixed a).drvPath;
+    strict = (if override then (get fixed a).overrideAttrs { strictDeps = true; } else get fixed a).drvPath;
     cmp = (cmp a).drvPath;
     cmpOut = (cmp a).outPath;
   });

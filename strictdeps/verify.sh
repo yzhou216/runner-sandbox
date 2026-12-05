@@ -10,7 +10,7 @@
 set -uo pipefail
 batch=$1 treeRev=$2
 rev=$(cat strictdeps/rev)
-args=(strictdeps/verify.nix --argstr batch "$batch" --argstr treeRev "$treeRev" --argstr chanRev "$rev")
+args=(strictdeps/verify.nix --argstr batch "$batch" --argstr treeRev "$treeRev" --argstr chanRev "$rev" --arg override "${OVERRIDE:-false}")
 mkdir -p results/reports results/logs
 if ! command -v timeout > /dev/null; then
   # macOS has no timeout; alarm survives exec
