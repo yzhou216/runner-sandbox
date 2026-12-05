@@ -2,15 +2,10 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Tests of telling a sound that stops before the end of its file, as one
-//! does whose file is cut short, on the mock backend of kira, which plays
-//! ten milliseconds of sound each time a test lets it.  The decoder of a
-//! file whose data lies short of its header fails at once, so that its sound
-//! stops as it starts.
-
-use std::thread;
-
-use super::voice::{DECODING, audio, fired_promising, sounding, target, video};
+use super::{
+    counted::Decoders,
+    voice::{audio, fired_promising, sounding, target, video},
+};
 use crate::back::{
     Active, Cue, CueId,
     audio::{
@@ -20,9 +15,11 @@ use crate::back::{
     workspace::tests::looped,
 };
 
-/// Plays `buffers` buffers of the sound of `cue` from a file that holds
-/// `seconds` of sound where its header promises `promised`, and returns
-/// whether the voice then tells that the sound stopped early
+/// Plays `buffers` buffers of ten milliseconds of the sound of `cue` from a
+/// file that holds `seconds` of sound where its header promises `promised`,
+/// and returns whether the voice then tells that the sound stopped early.
+/// The decoder fails at once on data short of its header, so such a sound
+/// stops as it starts.
 fn cut(cue: Cue, seconds: f32, promised: f32, buffers: usize) -> bool {
     let (directory, workspace) = fired_promising(cue, seconds, promised);
     let (mut manager, voice) = sounding(&directory, &workspace);
@@ -72,9 +69,10 @@ fn sound_on_a_device_that_does_not_play_is_not() {
         .expect("the cue has sound");
     let (mut mixer, mut mix) = Mixer::bench(2, 2, 8000, 16);
     let targets = vec![target("a", &mut mixer)];
-    let voice = Voice::open(targets, &directory.path().join("silence.wav"), active, clip)
+    let (file, decoders) = (directory.path().join("silence.wav"), Decoders::default());
+    let voice = Voice::open_by(targets, &file, |file| decoders.open(file), active, clip)
         .expect("the device takes the sound");
-    thread::sleep(DECODING);
+    decoders.filled();
     (0..3).for_each(|_| mix.render(&mut [0.0_f32; 512]));
     let on = |key: &Key| key.as_deref() == Some("a");
     assert!(voice.cut_short(clip, ends, on));
