@@ -18,6 +18,7 @@ defaults:
 env:
   TREE_A: afccbb13f6192aed05cce69e46a7c6cf49bd29ca
   TREE_B: dab066709683503e7e6143011413fa15056533e8
+  TREE_D: bf3c51b8a614a8d086f318e6923a9fd982e0767c
 jobs:
   verify:
     if: ${{ !contains(github.event.head_commit.message, '[no-verify]') }}
@@ -26,36 +27,9 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - { batch: x86_64-linux-plain-1, runner: ubuntu-latest, tree: A }
-          - { batch: x86_64-linux-plain-2, runner: ubuntu-latest, tree: A }
-          - { batch: x86_64-linux-plain-3, runner: ubuntu-latest, tree: A }
-          - { batch: x86_64-linux-plain-4, runner: ubuntu-latest, tree: A }
-          - { batch: x86_64-linux-plain-5, runner: ubuntu-latest, tree: A }
-          - { batch: x86_64-linux-plain-6, runner: ubuntu-latest, tree: A }
-          - { batch: x86_64-linux-plain-7, runner: ubuntu-latest, tree: A }
-          - { batch: x86_64-linux-qt5-1, runner: ubuntu-latest, tree: A }
-          - { batch: x86_64-linux-qt5-2, runner: ubuntu-latest, tree: A }
-          - { batch: x86_64-linux-qt5-3, runner: ubuntu-latest, tree: A }
-          - { batch: x86_64-linux-qt6-1, runner: ubuntu-latest, tree: B }
-          - { batch: aarch64-linux-plain-1, runner: ubuntu-24.04-arm, tree: A }
-          - { batch: aarch64-linux-plain-2, runner: ubuntu-24.04-arm, tree: A }
-          - { batch: aarch64-linux-plain-3, runner: ubuntu-24.04-arm, tree: A }
-          - { batch: aarch64-linux-plain-4, runner: ubuntu-24.04-arm, tree: A }
-          - { batch: aarch64-linux-plain-5, runner: ubuntu-24.04-arm, tree: A }
-          - { batch: aarch64-linux-plain-6, runner: ubuntu-24.04-arm, tree: A }
-          - { batch: aarch64-linux-plain-7, runner: ubuntu-24.04-arm, tree: A }
-          - { batch: aarch64-linux-qt5-1, runner: ubuntu-24.04-arm, tree: A }
-          - { batch: aarch64-linux-qt5-2, runner: ubuntu-24.04-arm, tree: A }
-          - { batch: aarch64-linux-qt5-3, runner: ubuntu-24.04-arm, tree: A }
-          - { batch: aarch64-linux-qt6-1, runner: ubuntu-24.04-arm, tree: B }
-          - { batch: aarch64-darwin-plain-1, runner: macos-latest, tree: A }
-          - { batch: aarch64-darwin-plain-2, runner: macos-latest, tree: A }
-          - { batch: aarch64-darwin-plain-3, runner: macos-latest, tree: A }
-          - { batch: aarch64-darwin-plain-4, runner: macos-latest, tree: A }
-          - { batch: aarch64-darwin-qt5-1, runner: macos-latest, tree: A }
-          - { batch: aarch64-darwin-qt5-2, runner: macos-latest, tree: A }
-          - { batch: aarch64-darwin-qt5-3, runner: macos-latest, tree: A }
-          - { batch: aarch64-darwin-qt6-1, runner: macos-latest, tree: B }
+          - { batch: x86_64-linux-recheck-1, runner: ubuntu-latest, tree: D }
+          - { batch: aarch64-linux-recheck-1, runner: ubuntu-24.04-arm, tree: D }
+          - { batch: aarch64-darwin-recheck-1, runner: macos-latest, tree: D }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
@@ -65,10 +39,12 @@ jobs:
       - uses: cachix/install-nix-action@master
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          # Like Hydra, so builds cannot see Homebrew or the Command Line Tools
+          extra_nix_config: ${{ runner.os == 'macOS' && 'sandbox = true' || '' }}
       - name: Verify the batch
         env:
           BATCH: ${{ matrix.batch }}
-          TREE: ${{ matrix.tree == 'B' && env.TREE_B || env.TREE_A }}
+          TREE: ${{ matrix.tree == 'B' && env.TREE_B || matrix.tree == 'D' && env.TREE_D || env.TREE_A }}
           BUILD_MINUTES: "320"
         run: strictdeps/verify.sh "$BATCH" "$TREE"
       - name: Pack the results
