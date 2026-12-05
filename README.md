@@ -57,6 +57,7 @@ from snapshot 80f263b on builds the Lean model with Lake and compares it with th
 | 47461330363 | 277dee8 | Macro calls and program rules converted unexpanded, expansions that read back | all four succeeded |
 | 47482670605 | 71945c1 | Row variables named `rest`, property tests of every syntax rule, five printer fixes | all four succeeded |
 | 47504689345 | a99fdaf | The design documents and their examples brought in line with the code | all four succeeded |
+| 47527236773 | 3ae7d30 | Unicode main spellings for `×`, `÷`, `−`, `≡` and `…` | all four succeeded |
 
 ## Notes
 
