@@ -418,7 +418,7 @@ in the style of Standard ML equality types. `Equatable a` says values of type
 
 <!-- example: skip -->
 ```haskell
-_==_ : Equatable a ⇒ a → a → Boolean
+_≡_ : Equatable a ⇒ a → a → Boolean
 _≠_ : Equatable a ⇒ a → a → Boolean
 _<_ : Equatable a ⇒ a → a → Boolean
 ```
@@ -458,7 +458,7 @@ Constraints appear in inferred types before a `⇒`:
 ```haskell
 member x list = match list
   | [] ⇒ False
-  | first ∷ rest ⇒ first == x ∨ member x rest
+  | first ∷ rest ⇒ first ≡ x ∨ member x rest
 -- member : Equatable a ⇒ a → List a → Boolean
 
 largest first second = if first < second then second else first
@@ -473,7 +473,7 @@ constraint on a concrete type is checked as soon as the type is known.  A
 constraint on a type variable stays with the variable, is generalized with it,
 and is checked again at each instantiation.  A constraint on a row variable
 means every field of that row admits it.  A constraint on a variable that occurs
-nowhere else in the type is dropped: `[] == []` is `True` for every element
+nowhere else in the type is dropped: `[] ≡ []` is `True` for every element
 type, and the comparison needs no evidence at run time, so nothing depends on
 which type it is.  A signature has to state the constraints its definition
 needs; for `contains : a → List a → Boolean` defined as
@@ -486,7 +486,7 @@ Comparing functions is a type error, never a run-time error:
 ```haskell
 increment x = x + 1
 successor x = 1 + x
-same = increment == successor
+same = increment ≡ successor
 ```
 
 ```text
@@ -495,12 +495,12 @@ compare-functions
   error: values of type Integer → Integer cannot be compared
    ╭─[source/example.mlisp:3:8]
  2 │ successor x = 1 + x
- 3 │ same = increment == successor
-   ·        ───────────┬──────────
-   ·                   ╰─┤ The operator _==_ (from Standard, written a == b) needs a type that admits equality.
-   ·                     │ Integer → Integer is a function type, and function types never admit equality.
+ 3 │ same = increment ≡ successor
+   ·        ──────────┬──────────
+   ·                  ╰─┤ The operator _≡_ (from Standard, written a ≡ b) needs a type that admits equality.
+   ·                    │ Integer → Integer is a function type, and function types never admit equality.
    ╰────
-  help: compare their results, for example increment 0 == successor 0.
+  help: compare their results, for example increment 0 ≡ successor 0.
 ```
 
 When the function is nested, the message names where it is, as in "the elements
@@ -590,11 +590,11 @@ expected to have type `a`, so rule 2 forces `t`.  At a call, rule 1 delays both
 branches, and neither function below can abort with a division by zero:
 
 ```haskell
-safeRatio x = if x == 0 then 0 else 100 / x
--- Elaborates to if_then_else_ (x == 0) (delay 0) (delay (100 / x))
+safeRatio x = if x ≡ 0 then 0 else 100 ÷ x
+-- Elaborates to if_then_else_ (x ≡ 0) (delay 0) (delay (100 ÷ x))
 
-positiveRatio x = x ≠ 0 ∧ 100 / x > 1
--- Elaborates to _∧_ (x ≠ 0) (delay (100 / x > 1))
+positiveRatio x = x ≠ 0 ∧ 100 ÷ x > 1
+-- Elaborates to _∧_ (x ≠ 0) (delay (100 ÷ x > 1))
 ```
 
 A user-defined conditional shows why the signature is required.  With it,
@@ -607,7 +607,7 @@ infix right 1 _?_:_
 _?_:_ : Boolean → Lazy a → Lazy a → a
 condition ? yes : no = if condition then yes else no
 
-ratio x = x == 0 ? 0 : 100 / x
+ratio x = x ≡ 0 ? 0 : 100 ÷ x
 -- ratio 0 is 0
 ```
 
@@ -649,7 +649,7 @@ countFrom n = More n (countFrom (n + 1))
 
 take 0 _ = []
 take _ End = []
-take n (More first rest) = first ∷ take (n - 1) rest
+take n (More first rest) = first ∷ take (n − 1) rest
 -- take : Integer → Stream a → List a
 ```
 
@@ -725,9 +725,9 @@ Functions in one recursive group may call each other in any order:
 
 ```haskell
 isEven 0 = True
-isEven n = isOdd (n - 1)
+isEven n = isOdd (n − 1)
 isOdd 0 = False
-isOdd n = isEven (n - 1)
+isOdd n = isEven (n − 1)
 -- isEven : Integer → Boolean
 -- isOdd : Integer → Boolean
 ```
@@ -850,7 +850,7 @@ with the type of the value being matched, and checks the field patterns against
 the field types.  A literal pattern has its literal's type.  Every alternative
 of an `or` pattern must bind the same names at the same types.  A name may be
 bound only once in a pattern, including across the patterns of a multi-argument
-clause, so `same x x = True` is an error and a guard such as `when x == y`
+clause, so `same x x = True` is an error and a guard such as `when x ≡ y`
 expresses the intent.  A guard must have type `Boolean`.
 
 ### Exhaustiveness and redundancy
@@ -927,7 +927,7 @@ when unguarded clauses above it cover its patterns.
 ```haskell
 sign n = match n
   | x when x > 0 ⇒ 1
-  | x when x < 0 ⇒ - 1
+  | x when x < 0 ⇒ − 1
   | 0 ⇒ 0
 ```
 
@@ -1108,7 +1108,7 @@ notation.
 ## Overloading
 
 Overloading is deferred, and two interim mechanisms cover the common cases.  The
-`Equatable` constraint gives `_==_` and `_<_` one polymorphic type each over all
+`Equatable` constraint gives `_≡_` and `_<_` one polymorphic type each over all
 function-free types.  Arithmetic on floats uses separate operators from the
 module `Float`, which a program brings in with `open Float` in a block or
 `Float.(...)` for one expression.  That is shadowing in a scope, so `_+_` means

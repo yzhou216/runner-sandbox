@@ -10,7 +10,7 @@ compare-functions
   error: values of type Integer → Integer cannot be compared or shown
    ╭─[equality-on-functions.mlisp:7:9]
  6 │ -- error.
- 7 │ main = (x ⇒ x + 1) == (x ⇒ x + 1)
+ 7 │ main = (x ⇒ x + 1) ≡ (x ⇒ x + 1)
    ·         ────┬────
    ·             ╰── functions have no structural equality
    ╰────

@@ -4,4 +4,4 @@
 
 (open (import "quoting"))
 
-(define main (pair (debug (- 10 3)) (pair (swapped - 1 10) (Syntax.render 'x))))
+(define main (pair (debug (− 10 3)) (pair (swapped − 1 10) (Syntax.render 'x))))

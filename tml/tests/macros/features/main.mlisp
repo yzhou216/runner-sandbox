@@ -7,6 +7,6 @@ open (import "forms")
 counted
   type Direction = | North | East | South | West
 
-subtract a b = a - b
+subtract a b = a − b
 
 main = (backwards subtract 1 10, place (1 + 2), countDirection)

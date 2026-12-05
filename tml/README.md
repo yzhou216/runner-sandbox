@@ -19,8 +19,8 @@ type Shape =
   | Rectangle Integer Integer
 
 area : Shape → Integer
-area (Circle radius) = 3 * radius * radius
-area (Rectangle width height) = width * height
+area (Circle radius) = 3 × radius × radius
+area (Rectangle width height) = width × height
 
 main = [Circle 2, Rectangle 3 4] ▷ map area ▷ foldLeft _+_ 0
 ```
@@ -34,8 +34,8 @@ The same program in the Lisp surface, which a project chooses with
 
 (signature area (→ Shape Integer))
 (define area
-  ([(Circle radius)] (* 3 radius radius))
-  ([(Rectangle width height)] (* width height)))
+  ([(Circle radius)] (× 3 radius radius))
+  ([(Rectangle width height)] (× width height)))
 
 (define main (foldLeft _+_ 0 (map area (list (Circle 2) (Rectangle 3 4)))))
 ```
@@ -54,9 +54,10 @@ $ mlisp run shapes.mlisp
 - **Notation is a library.**  Operators, their fixities, `if`, `match` and the
   block syntax are defined in the prelude by syntax rules, which a program can
   extend, hide or replace for its own modules.
-- **Unicode with ASCII shorthands.**  Symbols are spelled in Unicode, such as
-  `→`, `⇒`, `≤` and `▷`.  ASCII shorthands such as `->` read the same, and the
-  formatter writes the Unicode spellings unless a project turns that off.
+- **Unicode with ASCII shorthands.**  Operators and symbols are spelled in
+  Unicode, such as `→`, `⇒`, `×`, `≤` and `▷`.  ASCII shorthands such as `->`
+  and `*` read the same, and the formatter writes the Unicode spellings unless a
+  project turns that off.
 - **Hygienic macros.**  Templates and procedural macros work on syntax trees,
   with scope sets keeping the names a macro introduces apart from the names of
   the program.

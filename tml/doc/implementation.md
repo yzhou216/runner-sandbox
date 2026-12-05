@@ -216,8 +216,8 @@ rule:
 <!-- example: skip -->
 ```haskell
 area shape = match shape
-  | Square side ⇒ side * side
-  | Rectangle width height ⇒ width * height
+  | Square side ⇒ side × side
+  | Rectangle width height ⇒ width × height
 ```
 
 A `where` group works the same way: the expression before `where` continues into
@@ -392,7 +392,7 @@ the rule's level, adjusted by its associativity, so the last hole of
 `if_then_else_` accepts another `if` and `else if` needs no special case.  When
 the loop meets an operator at the level of the operator that built its left
 operand, it continues only if both are left-associative.  A non-associative
-operator there (`a == b == c`), or a mix of left and right associativity at one
+operator there (`a ≡ b ≡ c`), or a mix of left and right associativity at one
 level, is a parse error that names both operators and their fixity declarations.
 
 Levels are compared through `Precedence::compare`, which returns an
@@ -471,20 +471,20 @@ and level, and gives both locations:
 ```text
 parse
 
-  error: _==_ cannot be chained without parentheses
-   ╭─[source/compare.mlisp:4:15]
+  error: _≡_ cannot be chained without parentheses
+   ╭─[source/compare.mlisp:4:14]
  3 │
- 4 │ same = a == b == c
-   ·               ─┬
-   ·                ╰── _==_ is non-associative (infix 4). It is declared in Standard.Notation at library/standard/syntax.mlisp, line 61, and is in scope through the prelude.
+ 4 │ same = a ≡ b ≡ c
+   ·              ┬
+   ·              ╰── _≡_ is non-associative (infix 4). It is declared in Standard.Notation at library/standard/syntax.mlisp, line 61, and is in scope through the prelude.
    ╰────
-  help: write (a == b) == c or a == (b == c).
+  help: write (a ≡ b) ≡ c or a ≡ (b ≡ c).
 ```
 
 ## Reading interleaved with name resolution
 
-Parsing depends on scope.  The tree for `a + b * c` depends on the fixities of
-`_+_` and `_*_`, `then = 3` is a binding because no `if` rule is in progress,
+Parsing depends on scope.  The tree for `a + b × c` depends on the fixities of
+`_+_` and `_×_`, `then = 3` is a binding because no `if` rule is in progress,
 `Lisp.Notation.( ... )` turns mixfix parsing off and changes the comment marker,
 and an imported module can add a rule that changes how `[1, 2]` reads.  All of
 these come from bindings, so the driver feeds each binding line's effect back
@@ -739,8 +739,8 @@ The resolver turns kernel terms into a `ResolvedModule` in which every name is a
   a constructor of arity k takes the next k patterns, so `Circle radius` is one
   pattern and `x y` is two.
 - In a scope read with mixfix off, an unbound name `n` resolves to the unique
-  mixfix name in scope whose first part that is not a hole is `n`, so `*`
-  becomes `_*_`.  Two candidates are an error unless the layer settles them with
+  mixfix name in scope whose first part that is not a hole is `n`, so `×`
+  becomes `_×_`.  Two candidates are an error unless the layer settles them with
   an alias.
 - Consecutive `%define` fragments of one name whose expressions are `%lambda`
   forms merge into one lambda with their clauses in order, and every clause must
@@ -1393,7 +1393,7 @@ the interface cache keeps the warnings about a module with the module.
 When the primary location was introduced by a template or a macro, the
 diagnostic points at the outermost source span (usually the call site), and a
 note names each step of the expansion, as in "in the expansion of `match`,
-defined in Standard.Notation at ...".  Notations are named by spelling (`_==_`,
+defined in Standard.Notation at ...".  Notations are named by spelling (`_≡_`,
 `if_then_else_`) with their category, level and the place they entered scope.
 Messages use whole words ("expected an expression after `then`", "this argument
 has type String, but `_+_` expects Integer"), and types, patterns and witnesses
@@ -1758,7 +1758,7 @@ standard syntax layer, with a first form of `Lazy` elaboration that uses
 declared signatures only, since inference arrives in M2.  It is done when:
 
 - `library/standard/` reads, starting from its raw kernel bootstrap lines,
-- `tests/standard/precedence.mlisp` evaluates `1 + 2 * 3 == 7`, `- 1 + 2`,
+- `tests/standard/precedence.mlisp` evaluates `1 + 2 × 3 ≡ 7`, `− 1 + 2`,
   `x ▷ f` and the right-associative `∷` and `⧺` as the operator table says,
 - `tests/standard/if-chains.mlisp` runs `else if` chains, and an `abort` in a
   branch not taken never runs,
@@ -1767,7 +1767,7 @@ declared signatures only, since inference arrives in M2.  It is done when:
 - `tests/standard/template-hygiene.mlisp` shadows a name that the template of
   the `| ... ⇒` clause rule uses, and `match` still works,
 - `tests/standard/size.mlisp`, the `size` example from [goals](goals.md), runs,
-- golden diagnostics cover `a == b == c`, mixed associativity at one level and a
+- golden diagnostics cover `a ≡ b ≡ c`, mixed associativity at one level and a
   missing `then`.
 
 M2 adds types, data types, pattern compilation and exhaustiveness.  It is done
@@ -1793,7 +1793,7 @@ M3 adds modules, `import`, `open` and notation export.  It is done when:
   `open Stack` that brings in a fixity and a syntax rule,
 - `tests/modules/cycle/` reports the cycle with each import line,
 - `tests/modules/fixity-conflict/` produces the warning,
-- `tests/modules/local-open.mlisp` evaluates `Float.(a * b)`,
+- `tests/modules/local-open.mlisp` evaluates `Float.(a × b)`,
 - `tests/modules/hidden-helper/` uses an imported rule whose template refers to
   a hidden name,
 - a second `mlisp check` of an unchanged project compiles no module, and editing
@@ -1804,7 +1804,7 @@ M4 adds the Lisp surface, mixing, conversion and the formatter.  It is done
 when:
 
 - `library/lisp/` is complete, and every `scheme` example in
-  [surfaces](surfaces.md) runs; until M5 the variadic `+`, `*`, `⧺`, `and` and
+  [surfaces](surfaces.md) runs; until M5 the variadic `+`, `×`, `⧺`, `and` and
   `or` are recursive template rules, and M5 replaces them with the procedural
   macros that [macros](macros.md) describes,
 - `tests/surfaces/area/` holds standard and Lisp versions of one program, and

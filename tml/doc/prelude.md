@@ -118,8 +118,9 @@ surfaces produce, and each one has a fixed expansion into kernel terms;
 [implementation](implementation.md) describes the expansion pass.  A repeated
 hole, such as `patterns` in `patterns:pattern+`, splices its items into the
 template in sequence ([notation](notation.md#templates)).  A hole name that
-belongs to a repeated group stands for the whole repetition, and `...` after a
-sub-template repeats it once per match, in the style of Scheme's `syntax-rules`.
+belongs to a repeated group stands for the whole repetition, and `…` after a
+sub-template repeats it once per match, in the style of Scheme's `syntax-rules`,
+whose `...` is its shorthand.
 
 Literal tokens in these rules and the inner parts of mixfix names are
 contextual. `where`, `with`, `when`, `type` and the `then` of `if_then_else_`
@@ -142,14 +143,14 @@ hole, and the body extends as far right as an expression can, so a lambda used
 as an argument needs parentheses.
 
 ```haskell
-double = x ⇒ x * 2
+double = x ⇒ x × 2
 add = x y ⇒ x + y
 first = (a, _) ⇒ a
 total items = foldLeft (sum item ⇒ sum + item.price) 0 items
 ```
 
-`x ⇒ x * 2` becomes the shared form `(Form.lambda (Form.clause x (_*_ x 2)))`
-and the kernel term `(%lambda (%clause (x) (_*_ x 2)))`.  `Form.clause` takes
+`x ⇒ x × 2` becomes the shared form `(Form.lambda (Form.clause x (_×_ x 2)))`
+and the kernel term `(%lambda (%clause (x) (_×_ x 2)))`.  `Form.clause` takes
 the patterns in sequence and the body last, and the kernel's `%clause` holds the
 patterns in one group.  A lambda with two patterns is one function of two
 arguments, curried in the usual ML sense.
@@ -215,8 +216,8 @@ type Shape = | Circle Float | Rectangle Float Float
 limit = 100
 
 area shape = match shape
-  | Circle radius ⇒ Float.(pi * radius * radius)
-  | Rectangle width height ⇒ Float.(width * height)
+  | Circle radius ⇒ Float.(pi × radius × radius)
+  | Rectangle width height ⇒ Float.(width × height)
 
 greet person =
   title = if person.formal then "Dr. " else ""
@@ -309,7 +310,7 @@ appear with their holes in a signature, since the signature is about the value.
 ```haskell
 syntax binding "type" typeName:name parameters:name* "="
   constructors:("|" constructor:name fields:type*)+ =
-  Form.type typeName parameters (Form.constructor constructor fields) ...
+  Form.type typeName parameters (Form.constructor constructor fields) …
 
 syntax binding "type" typeName:name parameters:name* "=" aliased:type =
   Form.typeAlias typeName parameters aliased
@@ -389,11 +390,11 @@ possible because the group begins at a point the reader has already reached
 <!-- example: skip -->
 ```haskell
 oldest = people ▷ List.sortBy (a b ⇒ compare b.age a.age) ▷ List.first
-hypotenuse a b = Float.(squareRoot (a * a + b * b))
+hypotenuse a b = Float.(squareRoot (a × a + b × b))
 ```
 
-`Float.(a * b)` becomes `(%let ((%open Float)) (_*_ a b))`, where `_*_` now
-resolves to `Float._*_`.  Kernel terms for projection use `%field`:
+`Float.(a × b)` becomes `(%let ((%open Float)) (_×_ a b))`, where `_×_` now
+resolves to `Float._×_`.  Kernel terms for projection use `%field`:
 `person.name` is `(%field person name)`.
 
 ### Lists and pairs
@@ -520,7 +521,7 @@ infix left 6 _<+>_
 v <+> w = { x = Float.(v.x + w.x), y = Float.(v.y + w.y) }
 
 postfix 11 _!
-n ! = if n == 0 then 1 else n * (n - 1) !
+n ! = if n ≡ 0 then 1 else n × (n − 1) !
 ```
 
 `infix left 6 _<+>_` becomes `(%fixity left 6 _<+>_)`.  The general rules for
@@ -558,7 +559,7 @@ macro twice (expression : Syntax) : Syntax =
 | Record | `{ name = "Ada" }` | `record` | `%record` |
 | Record update | `{ ada with age = 37 }` | `update` | `%update` |
 | Projection | `ada.name` | `field` | `%field` |
-| Local open | `Float.(a * b)` | `localOpen` | `%let` with `%open` |
+| Local open | `Float.(a × b)` | `localOpen` | `%let` with `%open` |
 | List | `[1, 2]` | `list` | `_∷_` applications ending in `Nil` |
 | Where | `x where x = 1` | `where` | `%let` |
 | Annotation | `(x : Integer)` | `annotate` | `%annotate` |
@@ -598,14 +599,14 @@ with a single rule:
 syntax expression "lambda" patterns:pattern+ "⇒" body:block =
   Form.lambda (Form.clause patterns body)
 
-square = lambda x ⇒ x * x
+square = lambda x ⇒ x × x
 ```
 
-The hole `patterns` splices its patterns, so `lambda x ⇒ x * x` builds
-`(Form.lambda (Form.clause x (_*_ x x)))`, the same shared form as `x ⇒ x * x`,
+The hole `patterns` splices its patterns, so `lambda x ⇒ x × x` builds
+`(Form.lambda (Form.clause x (_×_ x x)))`, the same shared form as `x ⇒ x × x`,
 and the two spellings are interchangeable and the surface converter prints
 either one.  With the optional
-`Unicode` module, `%token alias "λ" "lambda"` makes `λ x ⇒ x * x` read the same
+`Unicode` module, `%token alias "λ" "lambda"` makes `λ x ⇒ x × x` read the same
 way.
 
 ## Operators
@@ -616,30 +617,31 @@ tighter, and application binds tighter than every level.
 
 | Level | Associativity | Operators | Bound to | Note |
 |---|---|---|---|---|
-| 0 | right | `_,_` | Constructor of `Pair` | Lowest, so `(x + 1, y * 2)` needs no inner parentheses |
+| 0 | right | `_,_` | Constructor of `Pair` | Lowest, so `(x + 1, y × 2)` needs no inner parentheses |
 | 0 | prefix | `if_then_else_` | Function with two `Lazy` branches | The last hole is open at level 0, so `else if` chains and `else b + 1` takes the whole sum |
 | 1 | left | `_▷_` | `x ▷ f = f x` | Pipelines sit below logic and comparison: `items ▷ map price ▷ sum` |
 | 2 | right | `_∨_` | Function with a `Lazy` right operand | Evaluates the right side only when the left is `False` |
 | 3 | right | `_∧_` | Function with a `Lazy` right operand | Binds tighter than `∨`, as in most languages |
-| 4 | none | `_==_ _≠_ _<_ _≤_ _>_ _≥_` | Built on `%equal` and `%compare` | Non-associative, so `a == b == c` is a parse error |
+| 4 | none | `_≡_ _≠_ _<_ _≤_ _>_ _≥_` | Built on `%equal` and `%compare` | Non-associative, so `a ≡ b ≡ c` is a parse error |
 | 5 | right | `_∷_` | Constructor of `List` | `x ∷ y ∷ rest` is `x ∷ (y ∷ rest)` |
 | 5 | right | `_⧺_` | `%string.append` | String concatenation; lists use `List.append` |
-| 6 | left | `_+_ _-_` | `%integer.add`, `%integer.subtract` | Integer only; floats use `Float` |
-| 7 | left | `_*_ _/_` | `%integer.multiply`, `%integer.divide` | `_/_` aborts on a zero divisor |
+| 6 | left | `_+_ _−_` | `%integer.add`, `%integer.subtract` | Integer only; floats use `Float` |
+| 7 | left | `_×_ _÷_` | `%integer.multiply`, `%integer.divide` | `_÷_` aborts on a zero divisor |
 | 9 | right | `_⨾_ _∘_` | `f ⨾ g = x ⇒ g (f x)`, `f ∘ g = x ⇒ f (g x)` | Composition: `map (show ∘ double) items` |
-| 10 | prefix | `-_` | `negate` | Negation, tighter than every infix operator: `- x * y` is `(- x) * y` |
+| 10 | prefix | `−_` | `negate` | Negation, tighter than every infix operator: `− x × y` is `(− x) × y` |
 
 Level 8 is unused, which leaves room for a user's power operator between
 multiplication and composition.  At the type level, `_→_` is `infix right 1`,
 and `_,_` at level 0 builds pair types, so `(Integer, String) → Integer` is
 `Pair Integer String → Integer`.
 
-Each operator above has its main spelling, and the ones written with more than
-one ASCII character in other languages have an ASCII shorthand: `->`, `=>`,
-`<=`, `>=`, `!=`, `&&`, `||`, `::`, `++`, `|>`, `<<` and `>>`, as
-[notation](notation.md#main-spellings-and-shorthands) lists.  The examples in
-these documents use the main spellings, as `mlisp format` writes them, and a
-program may write the shorthands instead.
+Each operator above has its main spelling, in Unicode wherever Unicode has a
+symbol for it, and an ASCII shorthand for each such symbol: `->`, `=>`, `*`,
+`/`, `-`, `==`, `<=`, `>=`, `!=`, `&&`, `||`, `::`, `++`, `|>`, `<<` and `>>`,
+as [notation](notation.md#main-spellings-and-shorthands) lists.  `+`, `<` and
+`>` have no other spelling.  The examples in these documents use the main
+spellings, as `mlisp format` writes them, and a program may write the
+shorthands instead.
 
 `_⧺_` works on strings only, because there is no overloading yet and the most
 common use of `⧺` in examples is building text.  Once overloading is settled
@@ -715,7 +717,7 @@ own:
 ```haskell
 sign n =
   if n > 0 then 1
-  else if n < 0 then - 1
+  else if n < 0 then − 1
   else 0
 ```
 
@@ -725,7 +727,7 @@ The value layer below is a sketch.  The names and argument orders are the
 intended ones, and the final library may add functions.  List functions are
 available unqualified and as `List.name`.  The other modules' functions are
 qualified, because without overloading `length` can only have one type. `negate`
-is also unqualified, since `-_` is bound to it.
+is also unqualified, since `−_` is bound to it.
 
 <!-- example: skip -->
 ```haskell
@@ -810,8 +812,8 @@ Pair.second : (a, b) → b
 Pair.swap : (a, b) → (b, a)
 
 -- Float
-Float._+_, Float._-_, Float._*_, Float._/_ : Float → Float → Float
-Float.-_ : Float → Float
+Float._+_, Float._−_, Float._×_, Float._÷_ : Float → Float → Float
+Float.−_ : Float → Float
 Float.squareRoot : Float → Float
 Float.power : Float → Float → Float
 Float.exponential : Float → Float
@@ -848,12 +850,12 @@ operators under the same spellings, and a program opens it where it needs them:
 -- Whole block
 distance a b =
   open Float
-  dx = b.x - a.x
-  dy = b.y - a.y
-  squareRoot (dx * dx + dy * dy)
+  dx = b.x − a.x
+  dy = b.y − a.y
+  squareRoot (dx × dx + dy × dy)
 
 -- One expression
-average values = Float.(total / fromInteger (List.length values))
+average values = Float.(total ÷ fromInteger (List.length values))
   where total = foldLeft Float._+_ 0.0 values
 ```
 
@@ -866,7 +868,7 @@ not abort.
 
 ### Equality and ordering
 
-`_==_` and `_≠_` compare any two values of the same type structurally. `_<_`,
+`_≡_` and `_≠_` compare any two values of the same type structurally. `_<_`,
 `_≤_`, `_>_`, `_≥_` and `compare` order them structurally: numbers
 numerically, strings by code point, and data types by constructor order and then
 field by field, so `False < True` and `None < Some 0`.  Types that contain
@@ -874,7 +876,7 @@ functions are rejected at compile time.
 
 <!-- example: skip -->
 ```haskell
-x == y = match (%equal x y)
+x ≡ y = match (%equal x y)
   | 1 ⇒ True
   | _ ⇒ False
 
@@ -883,22 +885,22 @@ compare x y = match (%compare x y)
   | 1 ⇒ Greater
   | _ ⇒ Less
 
-x < y = compare x y == Less
+x < y = compare x y ≡ Less
 ```
 
 The kernel primitives return integers (`%equal` gives `1` or `0`, `%compare`
-gives `- 1`, `0` or `1`), so the kernel needs no `Boolean` type of its own.  On
-floats, both primitives use the IEEE 754 total order, which keeps `_==_`
+gives `− 1`, `0` or `1`), so the kernel needs no `Boolean` type of its own.  On
+floats, both primitives use the IEEE 754 total order, which keeps `_≡_`
 reflexive and the order total; `Float.isNotANumber` tests for NaN.
 
 ### Negative numbers and division
 
 A number literal starts with a digit, so `-1` is a name, and an unbound one.
-Negative numbers are written with the prefix operator: `- 1`.  The compiler's
-message for an unbound name such as `-1` suggests `- 1`.  Whether the kernel
+Negative numbers are written with the prefix operator: `− 1`.  The compiler's
+message for an unbound name such as `-1` suggests `− 1`.  Whether the kernel
 should lex `-1` as a literal is an [open question](open-questions.md).
 
-`_/_` on integers is `%integer.divide`, and `Integer.remainder` is
+`_÷_` on integers is `%integer.divide`, and `Integer.remainder` is
 `%integer.remainder`.  Dividing by zero aborts the program.  Aborts cannot be
 caught, and a program that wants to avoid one checks the divisor first.
 
@@ -920,11 +922,11 @@ mixColors a b =
 
 To re-rank an operator, declare its fixity again.  The value is unchanged, and
 the new precedence applies to the rest of the block.  A module that uses
-pipelines inside comparisons can lift `▷` above `==`:
+pipelines inside comparisons can lift `▷` above `≡`:
 
 ```haskell
 infix left 5 _▷_
-hasThree items = items ▷ length == 3 -- (items ▷ length) == 3
+hasThree items = items ▷ length ≡ 3 -- (items ▷ length) ≡ 3
 ```
 
 To hide a name or a rule, use `hide`.  Hidden names are unbound for the rest of
@@ -967,16 +969,16 @@ prelude for teaching integer arithmetic fits in a few lines of kernel forms:
 (%data Boolean () False True)
 
 (%define _+_ %integer.add)
-(%define _-_ %integer.subtract)
-(%define _*_ %integer.multiply)
-(%define _==_
+(%define _−_ %integer.subtract)
+(%define _×_ %integer.multiply)
+(%define _≡_
   (%lambda (%clause (x y) ((%lambda (%clause (1) True) (%clause (_) False)) (%equal x y)))))
 (%signature if_then_else_ (%arrow Boolean (%arrow (%lazy a) (%arrow (%lazy a) a))))
 (%define if_then_else_ (%lambda (%clause (True t _) t) (%clause (False _ e) e)))
 
-(%fixity left 6 _+_ _-_)
-(%fixity left 7 _*_)
-(%fixity none 4 _==_)
+(%fixity left 6 _+_ _−_)
+(%fixity left 7 _×_)
+(%fixity none 4 _≡_)
 (%fixity prefix 0 if_then_else_)
 
 (%syntax binding (subject:name "=" body:block) (%define subject body))
@@ -997,8 +999,8 @@ With it, a student writes:
 <!-- example: value 1 -->
 ```haskell
 ; Squares and a check
-square x = x * x
-main = if square 3 == 9 then 1 else 0
+square x = x × x
+main = if square 3 ≡ 9 then 1 else 0
 ```
 
 and nothing else is bound: no lists, no `match`, no `type`, no `syntax`.  The

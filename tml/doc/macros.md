@@ -39,7 +39,7 @@ Every node also carries two pieces of hidden data that patterns cannot match:
 - a scope set, which hygiene uses to decide what a name refers to (see
   [hygiene](#hygiene))
 
-The pattern `Name spelling` matches any name and ignores both.  `_==_` on
+The pattern `Name spelling` matches any name and ignores both.  `_≡_` on
 `Syntax` compares the visible tree: two trees are equal when they have the same
 constructors, spellings and literals, wherever they came from.
 
@@ -109,7 +109,7 @@ Lisp-surface `(_+_ 1 2)` renders as `1 + 2` too.  The Lisp-surface `(+ 1 2)`
 renders as `+ 1 2`, since its tree is a call of the macro `+`, which the
 standard surface writes as an application.  The text does not depend on the
 fixities in scope: an operator in the first or last hole of another operator is
-written in parentheses, so the tree of `1 + 2 * 3` renders as `1 + (2 * 3)`, and
+written in parentheses, so the tree of `1 + 2 × 3` renders as `1 + (2 × 3)`, and
 the text reads back as the same tree under any fixities.  `Syntax.renderLisp`
 prints the Lisp surface.  Neither depends on the surface the source was written
 in, only on the tree, so a program means the same thing in every surface, as
@@ -647,7 +647,7 @@ macro + (context : Context) (arguments : List Syntax) : Syntax =
 
 The macro breaks hygiene for `_+_` on purpose.  In the standard surface, `a + b`
 uses whatever `_+_` is bound at the call, including a local redefinition, and
-`(+ a b)` must mean the same thing.  `*`, `and` and `or` are the same macro with
+`(+ a b)` must mean the same thing.  `×`, `and` and `or` are the same macro with
 another operator and another result for no arguments: `1`, `True` and `False`.
 `(⧺)` with no arguments is rejected with `Syntax.reject`, since the empty value
 depends on the type.
@@ -672,12 +672,12 @@ open (import "checking")
 average numbers =
   total = sum numbers
   count = length numbers
-  assert (count > 0) (total / count)
+  assert (count > 0) (total ÷ count)
 ```
 
 `average []` aborts with `assertion failed at statistics.mlisp:7:11: count > 0`.
 The message is a string literal in the expanded code, built once at expansion
-time.  `if_then_else_` takes its branches as `Lazy`, so `total / count` is
+time.  `if_then_else_` takes its branches as `Lazy`, so `total ÷ count` is
 evaluated only when the condition holds and the abort only when it fails.
 
 ### Deriving a show function
@@ -706,7 +706,7 @@ showDeclaration context declaration header constructors =
 showClause function constructor =
   name = constructorName constructor
   fields = fieldNames 1 (constructorFields constructor)
-  pattern = if fields == [] then name else Syntax.group (name ∷ fields)
+  pattern = if fields ≡ [] then name else Syntax.group (name ∷ fields)
   quote (unquote function (unquote pattern) = unquote (showBody (Syntax.render name) fields))
 
 -- Body of a clause: "Red", or "(Node " ⧺ show field1 ⧺ ... ⧺ ")"

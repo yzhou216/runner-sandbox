@@ -7,6 +7,6 @@ infix left 6 _<+>_
 infix right 6 _<->_
 
 a <+> b = a + b
-a <-> b = a - b
+a <-> b = a − b
 
 main = 1 <+> 2 <-> 3

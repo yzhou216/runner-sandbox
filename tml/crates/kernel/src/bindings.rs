@@ -169,7 +169,7 @@ pub struct BindingTable {
     first_parts: OnceLock<Arc<FirstParts>>,
 }
 
-/// Mixfix names by their first part, such as `if_then_else_` under `if` and `_*_` under `*`.
+/// Mixfix names by their first part, such as `if_then_else_` under `if` and `_×_` under `×`.
 type NamesByFirstPart = std::collections::HashMap<Symbol, Vec<Symbol>>;
 
 /// The mixfix names of each namespace of a table, by their first part.
@@ -250,7 +250,7 @@ impl BindingTable {
     }
 
     /// The binding of the unique mixfix name whose first part is the identifier's name, as an
-    /// unbound `*` means `_*_` and an unbound `if` means `if_then_else_`.  This is how the
+    /// unbound `×` means `_×_` and an unbound `if` means `if_then_else_`.  This is how the
     /// Lisp surface, which writes operators in prefix position, reaches them.
     pub fn resolve_by_first_part(&self, identifier: &Identifier) -> Resolution<'_, Target> {
         first_part_in(&self.values, &self.first_parts().values, identifier)

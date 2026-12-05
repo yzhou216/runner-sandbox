@@ -10,8 +10,8 @@ non-exhaustive-match
   error: this function does not cover every case
     ╭─[non-exhaustive.mlisp:12:3]
  11 │     area =
- 12 │ ╭─▶   | Circle radius ⇒ 3 * radius * radius
- 13 │ ├─▶   | Square side ⇒ side * side
+ 12 │ ╭─▶   | Circle radius ⇒ 3 × radius × radius
+ 13 │ ├─▶   | Square side ⇒ side × side
     · ╰──── for example, no clause matches `Triangle _ _ _`
  14 │
     ╰────

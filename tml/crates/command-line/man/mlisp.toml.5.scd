@@ -109,7 +109,8 @@ more than one way.
 
 *unicode-symbols* = _boolean_
 	Whether *mlisp format* writes the main Unicode spelling of a symbol that is
-	written with an ASCII shorthand, such as *≤* for *<=* and *→* for *->*.
+	written with an ASCII shorthand, such as *≤* for *<=*, *≡* for *==* and *→*
+	for *->*.
 	The default is *true*, and *false* keeps the shorthands as they are
 	written.
 

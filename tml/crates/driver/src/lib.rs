@@ -760,7 +760,7 @@ impl<'sources> Session<'sources> {
                         .iter()
                         .chain(&standard.exports().notation)
                         .cloned()
-                        .chain(symbol_aliases(symbols.exports()))
+                        .chain(symbol_shorthands(symbols.exports()))
                         .collect(),
                 )))
             }
@@ -789,7 +789,7 @@ impl<'sources> Session<'sources> {
                         .chain(&standard.exports().notation)
                         .chain(&lisp.exports().notation)
                         .cloned()
-                        .chain(symbol_aliases(symbols.exports()))
+                        .chain(symbol_shorthands(symbols.exports()))
                         .collect(),
                 )))
             }
@@ -1308,21 +1308,22 @@ impl CallSite for CallBindings {
     }
 }
 
-/// Several modules' values, types and bindings as one, with the given notation, as the
-/// starting scope of a surface that sits on another library's values.
-/// The shorthand spellings that the symbols module declares, without the comment marker it
-/// uses for its own text.
-fn symbol_aliases(
+/// The shorthand spellings that the symbols module declares, with the delimiter that makes
+/// `...` one token, without the comment marker it uses for its own text.
+fn symbol_shorthands(
     symbols: &ModuleExports,
 ) -> impl Iterator<Item = meta_lisp_tree::NotationBinding> + '_ {
     symbols.notation.iter().filter_map(|binding| match binding {
-        meta_lisp_tree::NotationBinding::Token(rule @ meta_lisp_tree::TokenRule::Alias(..)) => {
-            Some(meta_lisp_tree::NotationBinding::Token(rule.clone()))
-        }
+        meta_lisp_tree::NotationBinding::Token(
+            rule
+            @ (meta_lisp_tree::TokenRule::Alias(..) | meta_lisp_tree::TokenRule::Delimiter(..)),
+        ) => Some(meta_lisp_tree::NotationBinding::Token(rule.clone())),
         _ => None,
     })
 }
 
+/// Several modules' values, types and bindings as one, with the given notation, as the
+/// starting scope of a surface that sits on another library's values.
 fn combined(
     id: &str,
     parts: &[&ModuleExports],

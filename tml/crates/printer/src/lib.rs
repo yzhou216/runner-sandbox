@@ -20,7 +20,10 @@ mod lisp;
 mod opaque;
 mod standard;
 
-use std::{collections::HashMap, sync::Arc};
+use std::{
+    collections::{BTreeMap, BTreeSet, HashMap},
+    sync::Arc,
+};
 
 use comments::{
     Comment, Origin, after_leading, blank_line_before, module_comments, place, rendered,
@@ -351,9 +354,9 @@ pub(crate) fn is_arrow(head: &TypeSyntax) -> bool {
 }
 
 /// Names that only the Lisp layer binds, each in the scope that a module starts in, to what
-/// the mixfix name or constructor it stands for means there: `-` and `negate` for the
-/// prelude's `_-_` and `-_`, `pair` and `Cons` for `_,_` and `_∷_`, and `otherwise` for `True`.
-pub(crate) const LISP_LAYER_ALIASES: &[&str] = &["-", "negate", "pair", "Cons", "otherwise"];
+/// the mixfix name or constructor it stands for means there: `−` and `negate` for the
+/// prelude's `_−_` and `−_`, `pair` and `Cons` for `_,_` and `_∷_`, and `otherwise` for `True`.
+pub(crate) const LISP_LAYER_ALIASES: &[&str] = &["−", "negate", "pair", "Cons", "otherwise"];
 
 /// What a name means in the scope that its module starts in: the first of its bindings that
 /// is visible where the identifier is.  A table holds each name's bindings in the order they
@@ -761,10 +764,155 @@ fn line_start(text: &str, offset: usize) -> usize {
     text[..offset].rfind('\n').map_or(0, |newline| newline + 1)
 }
 
+/// The fragments of the lets inside an expression, at any depth.
+fn nested_fragments(expression: &Expression) -> Vec<&Fragment> {
+    let own = match expression {
+        Expression::Let { fragments, .. } => fragments.iter().collect(),
+        _ => Vec::new(),
+    };
+    own.into_iter()
+        .chain(children(expression).into_iter().flat_map(nested_fragments))
+        .collect()
+}
+
+/// Where each name in the pieces of a syntax rule that a step adds starts.  The kernel reads
+/// pieces by their spelling, so no token alias may respell them.
+fn piece_starts(fragment: &Fragment, source: &SourceFile) -> Vec<usize> {
+    fn name_starts(syntax: &Syntax, source: &SourceFile) -> Vec<usize> {
+        match &syntax.kind {
+            SyntaxKind::Name(_) => syntax
+                .span
+                .iter()
+                .filter(|span| span.source().path() == source.path())
+                .map(Span::start)
+                .collect(),
+            SyntaxKind::Group(items) => items
+                .iter()
+                .flat_map(|item| name_starts(item, source))
+                .collect(),
+            _ => Vec::new(),
+        }
+    }
+    match fragment {
+        Fragment::Step { form, syntax, .. } if &**form == "%syntax" => {
+            match syntax.as_group().unwrap_or_default() {
+                [_, _, pieces, _] | [_, _, _, pieces, _] => name_starts(pieces, source),
+                _ => Vec::new(),
+            }
+        }
+        _ => Vec::new(),
+    }
+}
+
+/// The pieces of a syntax rule with each name as the source spelled it.  The kernel reads
+/// pieces by their spelling, and a token alias may have read one as another name, as the
+/// preludes read the shorthand `*` as `×`, which after a group of pieces is a repetition.
+pub(crate) fn written_pieces(pieces: &Syntax) -> Syntax {
+    match &pieces.kind {
+        SyntaxKind::Name(_) => pieces
+            .span
+            .as_ref()
+            .map(Span::text)
+            .filter(|text| !text.is_empty() && !text.contains(char::is_whitespace))
+            .map_or_else(
+                || pieces.clone(),
+                |text| Syntax {
+                    kind: SyntaxKind::Name(Symbol::from(text)),
+                    ..pieces.clone()
+                },
+            ),
+        SyntaxKind::Group(items) => Syntax {
+            kind: SyntaxKind::Group(items.iter().map(written_pieces).collect()),
+            ..pieces.clone()
+        },
+        _ => pieces.clone(),
+    }
+}
+
+/// Where a token, by the offset where it starts, ends and how it reads.
+type Respellings = BTreeMap<usize, (usize, Symbol)>;
+
+/// Whether a spelling, read alone, is one token of a kind, so that it can stand for a token of
+/// that kind without joining it to the text around it or splitting it.  The Lisp layer reads
+/// the delimiter `'` as the name `quote`, which could not stand in its place in `'x`.
+fn reads_alone_as(
+    spelling: &str,
+    kind: &meta_lisp_reader::TokenKind,
+    rules: &meta_lisp_tree::TokenRules,
+) -> bool {
+    let text = SourceFile::new("", spelling);
+    meta_lisp_reader::tokens(&text, 0, spelling.len(), rules).is_ok_and(|tokens| {
+        matches!(&tokens[..], [token] if token.kind == *kind && token.span.text() == spelling)
+    })
+}
+
+/// The names and delimiters of a module's text that a token alias read as another spelling,
+/// each with the spelling it reads as, which is its main spelling.  Each token is read with
+/// the notation of the innermost stretch of text around it that the reader read, as the
+/// expander read it, and the names in the pieces of the module's syntax rules, those of
+/// blocks included, are left out.
+fn main_spellings(
+    module: &ExpandedModule,
+    fragments: &[Fragment],
+    body: Option<&Expression>,
+) -> Respellings {
+    let source = &*module.source;
+    let nested = fragments
+        .iter()
+        .filter_map(|fragment| match fragment {
+            Fragment::Define { value, .. } => Some(value),
+            _ => None,
+        })
+        .chain(body)
+        .flat_map(nested_fragments);
+    let pieces = fragments
+        .iter()
+        .chain(nested)
+        .flat_map(|fragment| piece_starts(fragment, source))
+        .collect::<BTreeSet<_>>();
+    let stretches = {
+        let mut stretches = module
+            .readings
+            .iter()
+            .filter(|reading| reading.span.source().path() == source.path())
+            .collect::<Vec<_>>();
+        // The wider stretches first, so that a stretch inside one reads its own text again
+        stretches
+            .sort_by_key(|reading| std::cmp::Reverse(reading.span.end() - reading.span.start()));
+        stretches
+    };
+    let read = stretches.iter().fold(Respellings::new(), |read, reading| {
+        let (start, end) = (reading.span.start(), reading.span.end());
+        let rules = &reading.notation.tokens;
+        let tokens = meta_lisp_reader::tokens(&module.source, start, end, rules)
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|token| {
+                matches!(
+                    token.kind,
+                    meta_lisp_reader::TokenKind::Name | meta_lisp_reader::TokenKind::Delimiter
+                ) && reads_alone_as(&token.text, &token.kind, rules)
+            })
+            .map(|token| (token.span.start(), (token.span.end(), token.text)));
+        let mut before = read;
+        let mut inside = before.split_off(&start);
+        let after = inside.split_off(&end);
+        before.into_iter().chain(after).chain(tokens).collect()
+    });
+    read.into_iter()
+        .filter(|(start, (end, spelling))| {
+            source.text()[*start..*end] != **spelling && !pieces.contains(start)
+        })
+        .collect()
+}
+
 /// The source of a top-level item as written, with the comments before it: from the start of
-/// its first line to the comments before the next item, without trailing whitespace.
+/// its first line to the comments before the next item, without trailing whitespace.  Each
+/// token that a token alias read as another spelling is written in that spelling, as the
+/// printers write every token.
 fn verbatim(
     source: &SourceFile,
+    respellings: &Respellings,
     origins: &[Option<Origin>],
     leading: &[Vec<Comment>],
     trailing: &[Comment],
@@ -788,8 +936,21 @@ fn verbatim(
         })
         .or_else(|| trailing.first().map(|comment| comment.start))
         .map_or(text.len(), |end| line_start(text, end));
+    let (rest, respelled) = respellings
+        .range(start..end)
+        .filter(|(_, (stop, _))| *stop <= end)
+        .fold(
+            (start, String::new()),
+            |(from, respelled), (offset, (stop, spelling))| {
+                (*stop, respelled + &text[from..*offset] + spelling)
+            },
+        );
     // The printers write LF line endings, so text kept as written does too
-    Some(text[start..end].trim_end().replace("\r\n", "\n"))
+    Some(
+        (respelled + &text[rest..end])
+            .trim_end()
+            .replace("\r\n", "\n"),
+    )
 }
 
 /// The top-level loop that both printers share.  It places the module's comments among its
@@ -862,8 +1023,17 @@ pub(crate) fn print_module<P: Clone>(
         })
         .unzip();
     let placed = place(&module_comments(module, &fragments)?, &origins);
-    let as_written =
-        |index: usize| verbatim(source, &origins, &placed.leading, &placed.trailing, index);
+    let respellings = main_spellings(module, &fragments, body.as_ref());
+    let as_written = |index: usize| {
+        verbatim(
+            source,
+            &respellings,
+            &origins,
+            &placed.leading,
+            &placed.trailing,
+            index,
+        )
+    };
     let is_raw = |index: usize| {
         origins[index].is_some_and(|origin| {
             source.text()[line_start(source.text(), origin.start)..]
@@ -1353,8 +1523,8 @@ impl FormatOptions {
     }
 }
 
-/// The printed text with each token aliased to another spelling written as the source wrote
-/// it.  The printers write every token in its main spelling, so for each main spelling the
+/// The printed text with each name or delimiter aliased to another spelling written as the
+/// source wrote it.  The printers write every token in its main spelling, so for each main spelling the
 /// tokens of the source and of the text that read as it are matched in order; when they are
 /// not equally many, that spelling is left alone.  A spelling and its aliases read the same,
 /// so a mismatch could only change how the text looks, never what it means.
@@ -1365,7 +1535,12 @@ fn source_spellings(module: &ExpandedModule, text: &str) -> String {
         meta_lisp_reader::tokens(source, 0, source.text().len(), rules).map(|tokens| {
             tokens
                 .into_iter()
-                .filter(|token| token.kind == meta_lisp_reader::TokenKind::Name)
+                .filter(|token| {
+                    matches!(
+                        token.kind,
+                        meta_lisp_reader::TokenKind::Name | meta_lisp_reader::TokenKind::Delimiter
+                    )
+                })
                 .map(|token| (token.text.clone(), token.span.text().to_owned(), token.span))
                 .collect::<Vec<_>>()
         })

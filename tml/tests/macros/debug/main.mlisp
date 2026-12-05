@@ -4,4 +4,4 @@
 
 open (import "debugging")
 
-main = (debug (1 + 2), debug (length [1, 2, 3] * 2), debug (Some (2 - 3)))
+main = (debug (1 + 2), debug (length [1, 2, 3] × 2), debug (Some (2 − 3)))

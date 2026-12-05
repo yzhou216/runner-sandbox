@@ -78,20 +78,20 @@ False ∨ right = right
 
 -- Equality and ordering, structural on every type without functions
 
-x == y = match (%equal x y)
+x ≡ y = match (%equal x y)
   | 1 ⇒ True
   | _ ⇒ False
 
-x ≠ y = not (x == y)
+x ≠ y = not (x ≡ y)
 
 -- What a macro that takes a `Context` can ask about the scope at its call: whether a name is
 -- bound there, whether it is bound to a constructor, and whether two names are bound to the
 -- same thing, as a head is to a form
 Context = { isBound, isConstructor, sameBinding }
   where
-    isBound context name = %isBound context name == 1
-    isConstructor context name = %isConstructor context name == 1
-    sameBinding context first second = %sameBinding context first second == 1
+    isBound context name = %isBound context name ≡ 1
+    isConstructor context name = %isConstructor context name ≡ 1
+    sameBinding context first second = %sameBinding context first second ≡ 1
 
 compare x y = match (%compare x y)
   | 0 ⇒ Equal
@@ -112,11 +112,11 @@ maximum x y = if x < y then y else x
 -- Integers
 
 _+_ = %integer.add
-_-_ = %integer.subtract
-_*_ = %integer.multiply
-_/_ = %integer.divide
+_−_ = %integer.subtract
+_×_ = %integer.multiply
+_÷_ = %integer.divide
 remainder = %integer.remainder
-- x = 0 - x
+− x = 0 − x
 
 -- Floats live in their own module, which `open Float` brings in
 Float = import "standard/float"

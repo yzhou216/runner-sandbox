@@ -2,5 +2,5 @@
 --
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
--- `==` does not associate, so a chain of comparisons needs parentheses.
-main = 1 == 2 == 3
+-- `≡` does not associate, so a chain of comparisons needs parentheses.
+main = 1 ≡ 2 ≡ 3

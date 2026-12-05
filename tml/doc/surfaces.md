@@ -42,8 +42,8 @@ type Shape = | Circle Float | Rectangle Float Float
 
 area : Shape → Float
 area shape = match shape
-  | Circle radius ⇒ Float.(pi * radius * radius)
-  | Rectangle width height ⇒ Float.(width * height)
+  | Circle radius ⇒ Float.(pi × radius × radius)
+  | Rectangle width height ⇒ Float.(width × height)
 ```
 
 ## The Lisp surface
@@ -59,8 +59,8 @@ area shape = match shape
 (signature area (→ Shape Float))
 (define (area shape)
   (match shape
-    ((Circle radius) Float.(* pi radius radius))
-    ((Rectangle width height) Float.(* width height))))
+    ((Circle radius) Float.(× pi radius radius))
+    ((Rectangle width height) Float.(× width height))))
 ```
 
 ### Tokens and comments
@@ -106,30 +106,30 @@ is `n`.
 | `∷` | `_∷_` | Its first part is `∷` |
 | `if` | `if_then_else_` | Its first part is `if` |
 | `▷` | `_▷_` | Its first part is `▷` |
-| `-` | `_-_` | Settled by a token alias in `Lisp.Notation` |
-| `negate` | `-_` | Settled by a token alias in `Lisp.Notation` |
+| `−` | `_−_` | Settled by a token alias in `Lisp.Notation` |
+| `negate` | `−_` | Settled by a token alias in `Lisp.Notation` |
 
 `(if (< x 0) (negate x) x)` is therefore `if_then_else_` applied to three
-arguments, which is exactly what `if x < 0 then - x else x` is in the standard
+arguments, which is exactly what `if x < 0 then − x else x` is in the standard
 surface.  The notation parser applies the rule while it builds the shared tree,
 so both spellings produce the same tree before any later stage runs.  A bound
 name always wins over resolution, so a local `if` shadows `if_then_else_`.
 
 If two mixfix names in scope share their first part, using that part is an
 ambiguity error that names both candidates.  The only such pair in `Standard` is
-`_-_` and `-_`, and `Lisp.Notation` settles it explicitly:
+`_−_` and `−_`, and `Lisp.Notation` settles it explicitly:
 
 <!-- example: skip -->
 ```scheme
-(%token alias "-" "_-_")          ; Binary subtraction
-(%token alias "negate" "-_")      ; Prefix minus
+(%token alias "−" "_−_")          ; Binary subtraction
+(%token alias "negate" "−_")      ; Prefix minus
 (alias Cons _∷_)                 ; List constructor
 (alias pair _,_)                  ; Pair constructor, since "," reads badly in prefix position
 ```
 
-The two settlements are token aliases, so the reader turns `-` into `_-_` before
+The two settlements are token aliases, so the reader turns `−` into `_−_` before
 resolution and the name resolves at the use site: inside `Float.( ... )`,
-`(- a b)` is float subtraction.  A binding alias would copy the integer operator
+`(− a b)` is float subtraction.  A binding alias would copy the integer operator
 once and keep it. `Cons` and `pair` name constructors that no module redefines,
 so ordinary aliases are enough for them.
 
@@ -145,18 +145,18 @@ code that opens the module parses `<+>` with that precedence.
 
 ### Variadic arithmetic and logic
 
-`+`, `*`, `⧺`, `and` and `or` are variadic forms that fold left over the binary
+`+`, `×`, `⧺`, `and` and `or` are variadic forms that fold left over the binary
 operators:
 
 | Form | Means |
 |---|---|
 | `(+ a b c)` | `(_+_ (_+_ a b) c)` |
-| `(* a b)` | `(_*_ a b)` |
+| `(× a b)` | `(_×_ a b)` |
 | `(⧺ "a" "b" "c")` | `(_⧺_ (_⧺_ "a" "b") "c")` |
 | `(and p q r)` | `(_∧_ (_∧_ p q) r)` |
 | `(or p q)` | `(_∨_ p q)` |
 | `(+ a)` | `a` |
-| `(+)`, `(*)`, `(and)`, `(or)` | `0`, `1`, `True`, `False` |
+| `(+)`, `(×)`, `(and)`, `(or)` | `0`, `1`, `True`, `False` |
 
 `(⧺)` is an error, since the empty value depends on the type.  The five forms
 are procedural macros of `library/lisp/variadic.mlisp`, which `Lisp.Notation`
@@ -165,22 +165,22 @@ opens and passes on
 cannot be inverted, but the converter knows these five, so it prints `a + b + c`
 as `(+ a b c)` and `(+ a b c)` as `a + b + c`.  Each macro introduces its
 operator at the call, so the operator resolves at the use site:
-`Float.(* pi radius radius)` multiplies floats. `and` and `or` expand to `_∧_`
+`Float.(× pi radius radius)` multiplies floats. `and` and `or` expand to `_∧_`
 and `_∨_`, which keep their `Lazy` right operand, so
-`(and (> n 0) (< (/ 100 n) 5))` never divides by zero.  A macro receives its
+`(and (> n 0) (< (÷ 100 n) 5))` never divides by zero.  A macro receives its
 arguments before they are expanded, so a macro given `(+ 1 2)` sees a call of
 `+`, not the tree of `1 + 2` ([macros](macros.md#the-syntax-type)).  Every other
-operator is binary: `(- a b)`, `(/ a b)`, `(== a b)`.
+operator is binary: `(− a b)`, `(÷ a b)`, `(≡ a b)`.
 
 ### Definitions
 
 ```scheme
 (define limit 100)
-(define (square x) (* x x))
+(define (square x) (× x x))
 (define (distance a b)
-  (let ((dx (- b.x a.x))
-        (dy (- b.y a.y)))
-    (+ (* dx dx) (* dy dy))))
+  (let ((dx (− b.x a.x))
+        (dy (− b.y a.y)))
+    (+ (× dx dx) (× dy dy))))
 ```
 
 `(define name expression)` defines a value. `(define (name parameter...) body)`
@@ -220,11 +220,11 @@ pair type is `(Pair a b)`.
 
 <!-- example: skip -->
 ```scheme
-(lambda (x) (* x 2))
+(lambda (x) (× x 2))
 (lambda (total item) (+ total item.price))
 (match shape
-  ((Circle radius) Float.(* pi radius radius))
-  ((Rectangle width height) Float.(* width height)))
+  ((Circle radius) Float.(× pi radius radius))
+  ((Rectangle width height) Float.(× width height)))
 (match-lambda
   (None 0)
   ((Some value) value))
@@ -336,9 +336,9 @@ with one constructor called `Float`.  Record types are written
   ((> item value) (Node left value (insert item right)))
   (otherwise (Node left value right)))
 
-(let ((dx (- b.x a.x))
-      (dy (- b.y a.y)))
-  (+ (* dx dx) (* dy dy)))
+(let ((dx (− b.x a.x))
+      (dy (− b.y a.y)))
+  (+ (× dx dx) (× dy dy)))
 ```
 
 `cond` is a template rule that expands to nested `if_then_else_` applications,
@@ -366,7 +366,7 @@ group, and destructuring patterns are allowed, as in
 (record)                                    ; {}
 ada.name                                    ; Projection
 Stack.push                                  ; Qualified name
-Float.(* pi radius radius)                  ; Local open
+Float.(× pi radius radius)                  ; Local open
 ```
 
 Projection and local open are the same rules as in the standard surface, kept in
@@ -405,11 +405,11 @@ standard surface writes as `(expression : type)`:
 |---|---|---|
 | Comment | `-- note` | `; note` |
 | Value | `limit = 100` | `(define limit 100)` |
-| Function | `square x = x * x` | `(define (square x) (* x x))` |
+| Function | `square x = x × x` | `(define (square x) (× x x))` |
 | Clauses | `size Leaf = 0` on consecutive lines | `(define size ([Leaf] 0) ...)` |
 | Guard | `f n when n > 0 = n` | `([n] (when (> n 0)) n)` |
 | Signature | `square : Integer → Integer` | `(signature square (→ Integer Integer))` |
-| Lambda | `x ⇒ x * 2` | `(lambda (x) (* x 2))` |
+| Lambda | `x ⇒ x × 2` | `(lambda (x) (× x 2))` |
 | Multi-clause lambda | `\| None ⇒ 0 \| Some v ⇒ v` | `(match-lambda (None 0) ((Some v) v))` |
 | Match | `match t \| Leaf ⇒ 0 \| _ ⇒ 1` | `(match t (Leaf 0) (_ 1))` |
 | Data type | `type Option a = \| None \| Some a` | `(type (Option a) None (Some a))` |
@@ -423,9 +423,9 @@ standard surface writes as `(expression : type)`:
 | Record | `{ name = "Ada", age }` | `(record (name "Ada") age)` |
 | Update | `{ ada with age = 37 }` | `(update ada (age 37))` |
 | Projection | `ada.name` | `ada.name` |
-| Local open | `Float.(a * b)` | `Float.(* a b)` |
+| Local open | `Float.(a × b)` | `Float.(× a b)` |
 | Arithmetic | `a + b + c` | `(+ a b c)` |
-| Negation | `- x` | `(negate x)` |
+| Negation | `− x` | `(negate x)` |
 | Pipeline | `items ▷ map f` | `(▷ items (map f))` |
 | Operator as value | `foldLeft _+_ 0 items` | `(foldLeft _+_ 0 items)` |
 | Mixfix definition | `x ▷ f = f x` | `(define (_▷_ x f) (f x))` |
@@ -433,7 +433,7 @@ standard surface writes as `(expression : type)`:
 | Open | `open Float` | `(open Float)` |
 | Hide | `hide _⨾_` | `(hide _⨾_)` |
 | Alias | `alias Cons _∷_` | `(alias Cons _∷_)` |
-| Where | `x * x where x = 3` | No form; `(let ((x 3)) (* x x))` means the same |
+| Where | `x × x where x = 3` | No form; `(let ((x 3)) (× x x))` means the same |
 | Annotation | `(items : List Integer)` | `(annotate items (List Integer))` |
 | Syntax rule | `syntax expression "unless" ...` | `(syntax expression ("unless" ...) ...)` |
 | Macro | `macro twice (e : Syntax) : Syntax = ...` | `(macro (twice e) ...)` |
@@ -605,8 +605,8 @@ is an ordinary binding:
 ```scheme
 open Lisp.Notation
 ; From this line on, the file is in the Lisp surface
-(define (square x) (* x x))
-(define (cube x) (* x x x))
+(define (square x) (× x x))
+(define (cube x) (× x x x))
 ```
 
 The first line is still read with the standard surface, since the switch takes
@@ -634,7 +634,7 @@ rates = Lisp.Notation.(
 ```
 
 ```scheme
-(define (scaled values) Standard.Notation.(map (x ⇒ x * 10) values))
+(define (scaled values) Standard.Notation.(map (x ⇒ x × 10) values))
 ```
 
 Four properties of the reader and the libraries make this work:
@@ -713,11 +713,11 @@ another form with the same meaning, the converter prints that form.  The Lisp
 surface has no `where`, so a `where` becomes a `let`:
 
 ```haskell
-sumOfSquares a b = square a + square b where square x = x * x
+sumOfSquares a b = square a + square b where square x = x × x
 ```
 
 ```scheme
-(define (sumOfSquares a b) (let ((square (lambda (x) (* x x)))) (+ (square a) (square b))))
+(define (sumOfSquares a b) (let ((square (lambda (x) (× x x)))) (+ (square a) (square b))))
 ```
 
 A node that the target surface cannot write at all stays in its source surface

@@ -8,7 +8,7 @@
 //! Everything the template introduces is placed at the use, so an expansion points into the
 //! file that uses the rule and never into the file that defines it.
 //!
-//! An item of a group followed by `...` is repeated once per match of the repetition whose
+//! An item of a group followed by `…` is repeated once per match of the repetition whose
 //! holes it uses, in the style of Scheme's `syntax-rules`, as the kernel's `%each` repeats a
 //! template once per match of a named group.
 
@@ -126,11 +126,11 @@ impl Instantiation<'_> {
                     .find(|pair| is_ellipsis(&pair[1]) && is_ellipsis(&pair[0]))
                 {
                     Some(pair) => Err(malformed_repetition(
-                        "`...` repeats the item before it, which here is another `...`",
+                        "`…` repeats the item before it, which here is another `…`",
                         &pair[1],
                     )),
                     None if items.first().is_some_and(is_ellipsis) => Err(malformed_repetition(
-                        "`...` repeats the item before it, but it starts the group",
+                        "`…` repeats the item before it, but it starts the group",
                         &items[0],
                     )),
                     None => Ok(vec![Syntax::group(
@@ -150,7 +150,7 @@ impl Instantiation<'_> {
         }
     }
 
-    /// `template ...`: the template once for each match of the repetition whose holes it uses.
+    /// `template …`: the template once for each match of the repetition whose holes it uses.
     /// The holes that a repeated hole or an unnamed repeated group bound to sequences here are
     /// repeated together, the template taking one item of each every time.  Otherwise the
     /// repetition is the innermost named repeated or optional group of the rule that holds
@@ -186,7 +186,7 @@ impl Instantiation<'_> {
                 let count = first.len();
                 if sequences.iter().any(|(_, items)| items.len() != count) {
                     return Err(malformed_repetition(
-                        "the repeated holes that one `...` repeats matched different numbers of times",
+                        "the repeated holes that one `…` repeats matched different numbers of times",
                         ellipsis,
                     ));
                 }
@@ -213,7 +213,7 @@ impl Instantiation<'_> {
             }
             (None, Some(Some(Matched::Absent) | None)) => Ok(Vec::new()),
             (None, _) => Err(malformed_repetition(
-                "`...` follows a template that uses no repeated hole",
+                "`…` follows a template that uses no repeated hole",
                 ellipsis,
             )),
         }
@@ -286,9 +286,9 @@ impl Instantiation<'_> {
     }
 }
 
-/// Whether a template item is `...`, which repeats the item before it.
+/// Whether a template item is `…`, which repeats the item before it.
 fn is_ellipsis(syntax: &Syntax) -> bool {
-    syntax.is_name("...")
+    syntax.is_name("…")
 }
 
 fn malformed_repetition(message: &str, at: &Syntax) -> Box<Diagnostic> {

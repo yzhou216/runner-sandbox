@@ -31,7 +31,7 @@ layer grows large.  It does not block M0 to M5.
 
 Fixity uses numeric levels.  Third-party operators then have to fit between
 fixed integers.  The proposal is relative declarations as sugar,
-`infix left above _+_ below _*_ _@_`, resolving to the same ordering.  Not
+`infix left above _+_ below _×_ _@_`, resolving to the same ordering.  Not
 blocking.
 
 ### Conflicting fixity on `open`
@@ -69,9 +69,10 @@ native, but every library function would have two names.
 
 ### Negative number literals
 
-Negative numbers are written `- 1`, using prefix `-_`.  The kernel could lex
-`-1` as a literal instead, which reads better but makes `f -1` mean `f (-1)`,
-while `f - 1` means subtraction.
+Negative numbers are written `− 1`, using prefix `−_`.  The kernel could lex
+`−1` as a literal instead, which reads better but makes `f −1` mean `f (−1)`,
+while `f − 1` means subtraction.  The ASCII `-1` would then be a literal too, as
+`-` is the shorthand of `−`.
 
 ### Literal forms
 
@@ -187,6 +188,6 @@ deserves a second look:
 | `open` does not re-export the names it brings in | [Modules](modules.md) |
 | Hygiene can be broken only through `Syntax.introduceAtUseSite`, which needs a `Context` | [Macros](macros.md#hygiene) |
 | Expansion limits live in the manifest's `[expansion]` table and count work, never time | [Macros](macros.md#purity), [modules](modules.md#the-manifest) |
-| Float `==` and `<` use the IEEE 754 total order, and float division by zero gives an infinity or NaN | [Prelude](prelude.md#numbers) |
-| The Lisp surface has `annotate`, `type-alias` and variadic `+ * ⧺ and or`; `cond` must end with `otherwise` | [Surfaces](surfaces.md#the-lisp-surface) |
+| Float `≡` and `<` use the IEEE 754 total order, and float division by zero gives an infinity or NaN | [Prelude](prelude.md#numbers) |
+| The Lisp surface has `annotate`, `type-alias` and variadic `+ × ⧺ and or`; `cond` must end with `otherwise` | [Surfaces](surfaces.md#the-lisp-surface) |
 | The converter renames a clashing local by appending a number (`then1`) | [Surfaces](surfaces.md#renaming-clashing-locals) |

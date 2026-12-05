@@ -12,6 +12,6 @@ macro or (first : Syntax) (second : Syntax) : Syntax =
 
 macro withValue (context : Context) (option : Syntax) (body : Syntax) (default : Syntax) : Syntax =
   it = Syntax.introduceAtUseSite context (Syntax.name "it")
-  quote (match (unquote option) | Some (unquote it) => unquote body | None => unquote default)
+  quote (match (unquote option) | Some (unquote it) ⇒ unquote body | None ⇒ unquote default)
 
 macro shown (expression : Syntax) : Syntax = quote (show (unquote expression))

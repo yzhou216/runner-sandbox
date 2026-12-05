@@ -6,7 +6,7 @@ score:
 @game.score.Points$descriptor = linkonce_odr constant
 @game.score.Nothing$descriptor = linkonce_odr constant
 @game.score$module = global i64 0
-@metalisp.standard.prelude._5f__2a__5f_ = external global i64
+@metalisp.standard.prelude._5f__d7__5f_ = external global i64
 @metalisp.standard.prelude._5f__2b__5f_ = external global i64
 @game.score.double = internal global i64 0
 @game.score.total = global i64 0
@@ -18,7 +18,7 @@ define void @game.score$release()
 
 twice:
 @game.twice$module = global i64 0
-@metalisp.standard.prelude._5f__2a__5f_ = external global i64
+@metalisp.standard.prelude._5f__d7__5f_ = external global i64
 @game.twice.double = global i64 0
 define internal tailcc i64 @function.0(i64 %self, i64 %p.0, i64 %p.1, i64 %p.2, i64 %p.3, i64 %p.4, i64 %p.5)
 define void @game.twice$initialize()

@@ -34,12 +34,12 @@ target, and the entries below say what the code does today.
 | Reader | Scoped token rules that change mid-file, string and number literals, layout with lazily read indented blocks |
 | Notation | `syntax` rules with every piece kind, mixfix operators with levels and associativity, the cover grammar for `=>` and definitions, scoped and exported fixity, token rules and aliases |
 | Hygiene | Sets of scopes, for templates and for procedural macros |
-| Standard prelude | `library/standard/notation.mlisp`, the standard surface's notation, built from raw kernel forms one rule at a time, and `library/standard/prelude.mlisp`, the values every surface shares, written in it, with `if`, `∧` and `∨` as functions with `Lazy` parameters, and Unicode main spellings for its symbols with ASCII shorthands from `library/standard/symbols.mlisp` |
+| Standard prelude | `library/standard/notation.mlisp`, the standard surface's notation, built from raw kernel forms one rule at a time, and `library/standard/prelude.mlisp`, the values every surface shares, written in it, with `if`, `∧` and `∨` as functions with `Lazy` parameters, and Unicode main spellings for its operators and symbols, `×`, `÷`, `−`, `≡` and the template repetition `…` among them, with ASCII shorthands from `library/standard/symbols.mlisp` |
 | Lisp surface | `library/lisp/notation.mlisp`, selected with `prelude = "lisp"`, or with `open Lisp.Notation` or `Lisp.Notation.( ... )` in a standard-surface file, which `Standard.Notation` undoes |
 | Types | Hindley-Milner with levels, rows for records, equality types, rigid signature variables and polymorphic recursion through a signature, the definitions of a recursive group typed one strongly connected component at a time, so that independent definitions generalize separately, and `Lazy` elaborated during checking as [types](types.md#elaboration) describes: lazy parameters, which nested lambdas may take, lazy constructor fields, and partial applications that keep the lazy parameters they leave, so a call of one delays those arguments |
 | Patterns | Exhaustiveness and redundancy checks, with a missing case named in the error and a hint for a misspelled constructor; there are no record patterns, as the kernel has none |
 | Modules | `import`, `open`, notation export, cycle detection, compilation in parallel of the files that `mlisp check` is given, and a cache of interfaces and code under `build/` that later commands load imported modules from |
-| Macros | `macro` definitions with `Context`, `Syntax` and `List Syntax` parameters, qualified calls such as `Debugging.debug`, an indented block as an argument and an expansion of several lines, `quote`, `unquote` and `unquoteSplice`, syntax trees as values that keep their scopes, `Syntax.location`, `Syntax.introduceAtUseSite`, `Context.isBound`, `isConstructor` and `sameBinding`, `...` in templates and the `Form` module for programs' rules |
+| Macros | `macro` definitions with `Context`, `Syntax` and `List Syntax` parameters, qualified calls such as `Debugging.debug`, an indented block as an argument and an expansion of several lines, `quote`, `unquote` and `unquoteSplice`, syntax trees as values that keep their scopes, `Syntax.location`, `Syntax.introduceAtUseSite`, `Context.isBound`, `isConstructor` and `sameBinding`, `…` in templates and the `Form` module for programs' rules |
 | Evaluation | A CEK-style machine with proper tail calls, arbitrary-precision integers through malachite, memoized thunks |
 | Conversion | `mlisp convert --to standard` and `--to lisp`, with comments, and with parentheses only where the fixities in scope need them, of every file under `tests/` that expands, programs in raw kernel forms, macro definitions, calls of a program's macros, printed unexpanded, and a program's syntax rules and their uses among them, but the 3 that `crates/driver/tests/conversion/refusals.txt` lists as refused |
 | Formatting | `mlisp format`, which prints, rewrites with `--write` or checks with `--check`, and refuses any result that expands to different kernel terms; the files in `library/` are formatted |
@@ -96,7 +96,7 @@ on AArch64.
 around each of 54 rules, written in either layer, and converts each to the other
 surface, back and to the other surface again, as
 [surface conversion](#surface-conversion-and-formatting) describes.  The rules
-are the operators of the operator table, the Lisp layer's variadic `+`, `*`,
+are the operators of the operator table, the Lisp layer's variadic `+`, `×`,
 `⧺`, `and` and `or`, `if` and `cond`, local bindings of one name and of several,
 lambdas of one parameter and of several, pairs, lists and `∷`, records, record
 updates and punned fields, guarded clauses, `match` of integers with
@@ -457,7 +457,7 @@ does not know values.  So arithmetic on two expressions and the square root of
 an expression pass their result through a helper that gives zero for a NaN,
 which it tells by the text that `%float.toString` gives; arithmetic with a
 finite constant other than zero on one side gives no NaN and stays as it is.
-NaNs come, from those operations and from `0.0 / 0.0` and its kind, only as an
+NaNs come, from those operations and from `0.0 ÷ 0.0` and its kind, only as an
 operand of `%float.toString`, `%float.truncate`, `%equal` and `%show` of a list
 of floats, where their sign does not show.  Without aborts, the operand of
 `%float.truncate` passes through a helper that gives zero for an infinity or a
@@ -781,8 +781,8 @@ corpus test compares the abort messages of the native programs too.
 
 ### Notation
 
-- **`...` is read by the compiler.** An item of a template's group followed by
-  `...` is repeated once per match, as [prelude](prelude.md#syntax-rules) and
+- **`…` is read by the compiler.** An item of a template's group followed by
+  `…` is repeated once per match, as [prelude](prelude.md#syntax-rules) and
   [kernel](kernel.md#binding-fragments) describe, next to the kernel's `%each`,
   where [notation](notation.md#templates) gives only `%each`.
 - **A repeated group's nodes are located at the group.** What a template builds
@@ -887,7 +887,7 @@ corpus test compares the abort messages of the native programs too.
   Exhaustiveness and redundancy are checked at compile time either way.
 - **A NaN's sign is the processor's.** The interpreter and native code compute
   floats with the processor's instructions, and an operation without a result,
-  such as `0.0 / 0.0`, gives the processor's default NaN.  Its sign bit is set
+  such as `0.0 ÷ 0.0`, gives the processor's default NaN.  Its sign bit is set
   on x86-64 and not on AArch64, so `%show` writes a NaN that is a constructor's
   field in parentheses, as it writes a negative float, and `%compare` orders it
   before every other float on x86-64 and after them on AArch64.
@@ -1099,7 +1099,11 @@ converts smaller programs the same way, and the property tests of
 - **Formatting keeps what it cannot print.** A raw kernel form, an item the
   printer cannot write, an item with a block or local open that switches to the
   other surface, and the rest of a file after it opens the other surface's
-  notation stay as written. `mlisp format` expands its result again and
+  notation stay as written, but for the spellings of symbols: each shorthand in
+  that text, read with the token rules of the stretch it is in, gets its main
+  spelling, unless it is a name in the pieces of a syntax rule or the main
+  spelling would read as another kind of token, as the Lisp layer's `quote` for
+  `'` would.  `mlisp format` expands its result again and
   refuses it if the kernel terms differ, which is the round-trip check that
   [surfaces](surfaces.md#the-round-trip-check) describes.
 - **A fallback for one-line macro calls only.**
@@ -1124,11 +1128,11 @@ converts smaller programs the same way, and the property tests of
   parameters in the Lisp surface.  The table of patterns in
   [surfaces](surfaces.md#patterns) has no annotated pattern, though the standard
   surface has one.  It covers as well a name of the Lisp layer's that the
-  standard surface does not bind, such as `-` for the prelude's `_-_`, where
-  what the name stands for has another meaning, as the integers' `-` has inside
-  `Float.( ... )`.  The Lisp printer writes `-`, `negate`, `pair` and `Cons`
+  standard surface does not bind, such as `−` for the prelude's `_−_`, where
+  what the name stands for has another meaning, as the integers' `−` has inside
+  `Float.( ... )`.  The Lisp printer writes `−`, `negate`, `pair` and `Cons`
   only where the operator or constructor means what the layer binds them to,
-  and its mixfix name, such as `_-_`, elsewhere.
+  and its mixfix name, such as `_−_`, elsewhere.
 - **`otherwise` is renamed in Lisp patterns too.** `otherwise` is another name
   for `True` here (see [Lisp surface](#lisp-surface)), so a pattern variable
   spelled `otherwise` would read as the constructor in the Lisp surface, and a
@@ -1137,7 +1141,7 @@ converts smaller programs the same way, and the property tests of
   `otherwise1`.  In the Lisp surface, an operator is written by its first part,
   such as `+`, unless that spelling means something else where it is used.
 - **Names follow their meaning.** In a conversion, an alias that only the
-  source surface has, such as the Lisp layer's `pair`, `negate`, `-` and
+  source surface has, such as the Lisp layer's `pair`, `negate`, `−` and
   `otherwise`, is printed as the operator or constructor it stands for.
   Formatting keeps each name as written, since the aliases it was written with
   are in scope there.  An operator without a fixity is printed as a function, as
@@ -1189,7 +1193,11 @@ converts smaller programs the same way, and the property tests of
   Lisp layer starts by hiding, so that opening either one switches surfaces.
   Opening one of them therefore also drops the shorthand spellings of
   `library/standard/symbols.mlisp`, which the starting scopes add after the
-  notation, and any token or syntax rule of the program's own.
+  notation, and any token or syntax rule of the program's own.  Text after such
+  an open, or inside `Standard.Notation.( ... )` in a Lisp file or
+  `Lisp.Notation.( ... )` in a standard one, writes every symbol in its main
+  spelling: `x × 2` and `(× x 2)`, not `x * 2` or `(* x 2)`, and `…` in a
+  template, not `...`, which reads as three points there.
 - **`List` is a record.** The list functions are defined once, unqualified, and
   `List` is the record of them, so `List.map` and `map` are the same function.
   The record is a value rather than a module known at compile time, so it
@@ -1215,11 +1223,11 @@ and a variadic `->`.
   prelude's fixities are part of the starting notation, as when a
   standard-surface file opens the Lisp layer.  Mixfix is off, so they do not
   change how Lisp text is read; conversion uses them.
-- **Spelling settlements are ordinary aliases.** `-` means `_-_`, `negate`
-  means `-_`, and `pair` means `_,_`, bound with `%alias` where
-  [surfaces](surfaces.md#operators-and-mixfix-names) settles `-` and `negate`
-  with token aliases, so `-` keeps the integer operator inside `Float.( ... )`,
-  and `Float.(- 2.5 1.0)` is a type error.
+- **Spelling settlements are ordinary aliases.** `−` means `_−_`, `negate`
+  means `−_`, and `pair` means `_,_`, bound with `%alias` where
+  [surfaces](surfaces.md#operators-and-mixfix-names) settles `−` and `negate`
+  with token aliases, so `−` keeps the integer operator inside `Float.( ... )`,
+  and `Float.(− 2.5 1.0)` is a type error.
 - **Short quotation spellings.** `'`, `,` and `,@` are delimiters and token
   aliases of `quote`, `unquote` and `unquoteSplice`, and rules at
   `level application` read each name with one datum after it, as

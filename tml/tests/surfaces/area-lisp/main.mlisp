@@ -8,7 +8,7 @@
 
 (define (area shape)
   (match shape
-    ((Circle radius) (* 3 radius radius))
-    ((Rectangle width height) (* width height))))
+    ((Circle radius) (× 3 radius radius))
+    ((Rectangle width height) (× width height))))
 
 (define main (map area (list (Circle 1) (Rectangle 2 3))))

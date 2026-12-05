@@ -92,7 +92,7 @@ else is the error "malformed number literal".
 An integer literal denotes an arbitrary precision `%integer`.  A float literal
 denotes the nearest IEEE 754 binary64 value, rounding ties to even; a literal
 whose value overflows to infinity is an error.  There is no negative literal:
-`- 1` applies the prelude's prefix `-_` to `1`.  Whether the kernel should lex
+`− 1` applies the prelude's prefix `−_` to `1`.  Whether the kernel should lex
 `-1` as one literal is an [open question](open-questions.md), as are hexadecimal
 literals and digit separators.  The error for `0x1F` and `1_000` keeps those
 spellings free for a later decision.
@@ -252,8 +252,8 @@ zero:
 <!-- example: skip -->
 ```haskell
 area shape = match shape
-  | Circle radius ⇒ pi * radius * radius
-  | Rectangle width height ⇒ width * height
+  | Circle radius ⇒ pi × radius × radius
+  | Rectangle width height ⇒ width × height
 unit = area (Circle 1.0)
 ```
 
@@ -261,8 +261,8 @@ unit = area (Circle 1.0)
 file
   line  area shape = match shape
     indented
-      line  | Circle radius ⇒ pi * radius * radius
-      line  | Rectangle width height ⇒ width * height
+      line  | Circle radius ⇒ pi × radius × radius
+      line  | Rectangle width height ⇒ width × height
   line  unit = area (Circle 1.0)
 ```
 
@@ -367,7 +367,7 @@ expression-before-end
  4 │   a + b
    ·   ──┬──
    ·     ╰── a block is a chain of bindings followed by one value; bind this value to a name or move it to the end of the block
- 5 │   a * b
+ 5 │   a × b
    ╰────
 ```
 
@@ -390,8 +390,8 @@ the function can call the functions defined on the lines below the macro, up to
 the next step.
 
 ```haskell
-isEven n = if n == 0 then True else isOdd (n - 1)
-isOdd n = if n == 0 then False else isEven (n - 1)
+isEven n = if n ≡ 0 then True else isOdd (n − 1)
+isOdd n = if n ≡ 0 then False else isEven (n − 1)
 infix left 6 _<+>_
 x <+> y = x + y + 1
 ```
@@ -623,17 +623,17 @@ from their spelling with that fixed grammar, so the token rules in scope do not
 change what a piece means.  The template is a tree in which hole names stand for
 the matched text; `(%each name template)` repeats `template` once for each match
 of a repeated or optional group named `name`.  An item of a group in the
-template that is followed by `...` is repeated too, once per match, in the style
+template that is followed by `…` is repeated too, once per match, in the style
 of Scheme's `syntax-rules`.  When the item uses holes that a repeated category
 or an unnamed repeated group bound to sequences, it repeats once per item of
 those sequences, taking one item of each every time.  Otherwise it repeats once
 per match of the innermost named repeated or optional group that holds every
-hole of a named group that the item uses.  One `...` repeats one level.
+hole of a named group that the item uses.  One `…` repeats one level.
 
 `%fixity` declares the fixity of each listed mixfix spelling.  The associativity
 is one of `left`, `right`, `none`, `prefix` and `postfix`, and the level is a
 non-negative integer literal; higher levels bind tighter.
-`(%fixity left 6 _+_ _-_)` is the kernel form of `infix left 6 _+_ _-_`.
+`(%fixity left 6 _+_ _−_)` is the kernel form of `infix left 6 _+_ _−_`.
 [Notation](notation.md) gives the parsing rules.
 
 `%alias` copies a binding as it stands at that point.  The new name gets the
@@ -960,17 +960,20 @@ The row for kernel primitives includes the shapes of their operands.  Those
 shapes use a few fixed words and marks that are read by position inside a form
 and bound in no scope: `_` as the wildcard in kernel patterns and as the hole
 marker in the mixfix names given to `%fixity`; the category names, the word
-`application` and the piece notation inside `%syntax`; `%each` and `...` inside
+`application` and the piece notation inside `%syntax`; `%each` and `…` inside
 templates; `left`, `right`, `none`, `prefix` and `postfix` inside `%fixity`;
 `comment`, `delimiter`, `bracket` and `alias` inside `%token`; `off` and `on`
 inside `%mixfix`; and the path `"kernel"` for `%import`.  It also includes
 application, the reading of a group whose first item is not a form.  A program
-can still use every one of these words as an ordinary name.  `...` needs no `%`
+can still use every one of these words as an ordinary name.  `…` needs no `%`
 for the same reason as `left` inside `%fixity`: it is bound in no scope and
 means something only after an item of a template, so it takes no name from
-programs.  It keeps the spelling of Scheme's `syntax-rules`, which the templates
-of [prelude](prelude.md#syntax-rules) are written in, and both preludes declare
-it a delimiter, so that it is one token.
+programs.  It is the repetition of Scheme's `syntax-rules`, which the templates
+of [prelude](prelude.md#syntax-rules) are written in, with the Unicode ellipsis
+as its main spelling, as every symbol has
+([notation](notation.md#main-spellings-and-shorthands)).  Both preludes declare
+it a delimiter, so that it ends a name as `.` does, and read Scheme's `...` as
+it with a token alias, so that a template can be written either way.
 
 Everything else is a library binding that any scope can shadow, hide or replace:
 comment markers, `,`, `.`, `[`, `{`, `=`, `→`, `|`, `:`, `⇒`, every operator

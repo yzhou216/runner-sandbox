@@ -2,7 +2,7 @@
 --
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
--- `greet` is inferred as `{ formal : Boolean, name : String | rest } -> String`, so it takes
+-- `greet` is inferred as `{ formal : Boolean, name : String | rest } → String`, so it takes
 -- any record with those two fields.
 greet person =
   title = if person.formal then "Dr. " else ""
@@ -10,7 +10,7 @@ greet person =
 
 -- `distance` reads a field of each of two records, so the records have a row variable each, and
 -- the scheme names them `rest` and `rest2`.
-distance start finish = finish.x - start.x
+distance start finish = finish.x − start.x
 
 greetings =
   (greet { formal = True, name = "Hopper" }, greet { formal = False, name = "Ada", born = 1815 })

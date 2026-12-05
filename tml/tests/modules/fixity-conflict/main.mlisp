@@ -2,7 +2,7 @@
 --
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
--- Opening a module that declares another fixity for `++` changes how `++` reads from there
+-- Opening a module that declares another fixity for `⧺` changes how `⧺` reads from there
 -- on, and the compiler warns.
 open (import "pretty")
 

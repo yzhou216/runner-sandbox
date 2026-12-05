@@ -66,7 +66,7 @@ const ALLOWED: &[Allowed] = &[
         reason: "categories of the holes of %syntax, which the kernel defines",
     },
     Allowed {
-        literals: &["..."],
+        literals: &["…"],
         place: Some("notation"),
         reason: "the repetition of templates, which the kernel reads by position inside a \
                  template as it reads %each, and which the preludes make one token",
@@ -112,25 +112,25 @@ const ALLOWED: &[Allowed] = &[
     },
     Allowed {
         literals: &[
-            "*",
             "+",
             ",",
-            "-",
             "--",
-            "-_",
             ":",
             ";",
             "=",
-            "_*_",
             "_+_",
             "_,_",
-            "_-_",
+            "_×_",
+            "_−_",
             "_→_",
             "_∧_",
             "_∨_",
             "_∷_",
             "_⧺_",
             "|",
+            "×",
+            "−",
+            "−_",
             "→",
             "⇒",
             "⧺",
@@ -194,6 +194,12 @@ const ALLOWED: &[Allowed] = &[
         place: Some("types"),
         reason: "how mlisp types and type errors write the kernel's types and pair types, \
                  with the standard prelude's names",
+    },
+    Allowed {
+        literals: &["-"],
+        place: Some("printer"),
+        reason: "the sign that a tree writes before a negative number, which the standard \
+                 surface would read as a negation",
     },
     Allowed {
         literals: &["rest"],

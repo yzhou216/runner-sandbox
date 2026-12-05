@@ -21,8 +21,8 @@ folded context spelling empty arguments =
 macro + (context : Context) (arguments : List Syntax) : Syntax =
   folded context "_+_" (IntegerLiteral 0) arguments
 
-macro * (context : Context) (arguments : List Syntax) : Syntax =
-  folded context "_*_" (IntegerLiteral 1) arguments
+macro × (context : Context) (arguments : List Syntax) : Syntax =
+  folded context "_×_" (IntegerLiteral 1) arguments
 
 -- The empty string would fix the type, so `(⧺)` is rejected
 macro ⧺ (context : Context) (arguments : List Syntax) : Syntax = match arguments

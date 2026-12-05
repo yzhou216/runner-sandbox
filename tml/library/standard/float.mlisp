@@ -7,10 +7,10 @@
 -- the operators below shadow the integer ones; their fixity is the spelling's, so it stays.
 
 (%define _+_ %float.add)
-(%define _-_ %float.subtract)
-(%define _*_ %float.multiply)
-(%define _/_ %float.divide)
-(%define -_ (%lambda (%clause (x) (%float.subtract 0.0 x))))
+(%define _−_ %float.subtract)
+(%define _×_ %float.multiply)
+(%define _÷_ %float.divide)
+(%define −_ (%lambda (%clause (x) (%float.subtract 0.0 x))))
 (%define squareRoot %float.squareRoot)
 (%define fromInteger %float.fromInteger)
 (%define truncate %float.truncate)

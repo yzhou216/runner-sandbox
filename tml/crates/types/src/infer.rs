@@ -968,7 +968,7 @@ impl Checker<'_> {
                 Diagnostic::error("float-pattern", "a float literal cannot be a pattern")
                     .at_optional(span.clone())
                     .with_hint(
-                        "match a name and compare it in a guard, as in `x when x == 0.0`, \
+                        "match a name and compare it in a guard, as in `x when x ≡ 0.0`, \
                          which says whether negative zero and NaN count",
                     ),
             )),

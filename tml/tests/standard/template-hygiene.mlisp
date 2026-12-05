@@ -2,7 +2,7 @@
 --
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
--- The template of the `| ... =>` clause rule refers to the prelude's `True` for a clause
+-- The template of the `| ... ⇒` clause rule refers to the prelude's `True` for a clause
 -- without a guard.  This module defines a `True` of its own, and `match` still works, since a
 -- template's names mean what they meant where the rule was defined.
 type Light =
@@ -14,4 +14,4 @@ classify n = match n
   | k when k > 0 ⇒ "positive"
   | _ ⇒ "negative"
 
-main = (map classify [0, 5, - 5], [True, Off])
+main = (map classify [0, 5, − 5], [True, Off])

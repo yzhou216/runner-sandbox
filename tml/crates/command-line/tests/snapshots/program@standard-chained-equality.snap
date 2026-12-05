@@ -7,9 +7,9 @@ status: Some(1)
 stderr:
 parse
 
-  error: `==` cannot be chained, since `_==_` is non-associative at level 4; add parentheses
-   ╭─[chained-equality.mlisp:6:15]
- 5 │ -- `==` does not associate, so a chain of comparisons needs parentheses.
- 6 │ main = 1 == 2 == 3
-   ·               ▲
+  error: `≡` cannot be chained, since `_≡_` is non-associative at level 4; add parentheses
+   ╭─[chained-equality.mlisp:6:16]
+ 5 │ -- `≡` does not associate, so a chain of comparisons needs parentheses.
+ 6 │ main = 1 ≡ 2 ≡ 3
+   ·              ▲
    ╰────

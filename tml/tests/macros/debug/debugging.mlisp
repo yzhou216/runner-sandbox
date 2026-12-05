@@ -5,4 +5,4 @@
 -- The `debug` macro from the macros document: it prints an expression as written, then its
 -- value.
 macro debug (expression : Syntax) : Syntax =
-  quote (unquote (Syntax.render expression |> Syntax.text) ++ " = " ++ show (unquote expression))
+  quote (unquote (Syntax.render expression ▷ Syntax.text) ⧺ " = " ⧺ show (unquote expression))

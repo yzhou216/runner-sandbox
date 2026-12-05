@@ -443,7 +443,7 @@ fn rooted(rule: Rule) -> BoxedStrategy<Program> {
         Rule::Macro => macro_program(),
         Rule::Syntax => syntax_rule(),
         Rule::Alias => (
-            select(vec!["maximum", "minimum", "_+_", "_-_", "_*_"]),
+            select(vec!["maximum", "minimum", "_+_", "_−_", "_×_"]),
             pair(),
         )
             .prop_map(|(existing, (x, y))| Program {

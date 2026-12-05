@@ -14,7 +14,7 @@ countFrom n = More n (countFrom (n + 1))
 
 take 0 _ = []
 take _ End = []
-take n (More first rest) = first ∷ take (n - 1) rest
+take n (More first rest) = first ∷ take (n − 1) rest
 
 type Later a = | Later (Lazy a)
 

@@ -25,7 +25,7 @@ use crate::{
         replaced, use_pieces, within_rule_use,
     },
     operator, print_module, splice_index, starting_target, surface_step, target, unconvertible,
-    unquoted, with_children, without_empty_blocks, written_as_value,
+    unquoted, with_children, without_empty_blocks, written_as_value, written_pieces,
 };
 
 /// S-expression to lay out
@@ -348,13 +348,13 @@ const CLAUSE_FORMS: &[&str] = &["cond", "match-lambda"];
 
 /// Names that the Lisp layer binds with an alias, because its first-part rule cannot settle
 /// the operators and constructors they stand for
-const LAYER_ALIASES: &[&str] = &["-", "negate", "pair", "Cons"];
+const LAYER_ALIASES: &[&str] = &["−", "negate", "pair", "Cons"];
 
 /// The operators the Lisp layer writes as variadic macros, and the macros' names.  A call of
 /// one folds left, so `(+ a b c)` is `(_+_ (_+_ a b) c)`.
 const VARIADIC: &[(&str, &str)] = &[
     ("_+_", "+"),
-    ("_*_", "*"),
+    ("_×_", "×"),
     ("_⧺_", "⧺"),
     ("_∧_", "and"),
     ("_∨_", "or"),
@@ -408,8 +408,8 @@ fn layer_alias_means(
 /// first-part rule reads it, except the names the layer settles with an alias.
 fn lisp_spelling(spelling: &str) -> String {
     match spelling {
-        "-_" => "negate".to_owned(),
-        "_-_" => "-".to_owned(),
+        "−_" => "negate".to_owned(),
+        "_−_" => "−".to_owned(),
         "_,_" => "pair".to_owned(),
         "_∷_" => "Cons".to_owned(),
         _ => operator(spelling)
@@ -537,7 +537,7 @@ impl Printer<'_> {
     /// such as `+` for `_+_`, is kept only where it cannot mean anything else: where it is
     /// bound to the operator itself, or unbound and settled by the first-part rule or by one of
     /// the Lisp layer's aliases.  Elsewhere, as where a program defines its own `pair`, or
-    /// `Float`'s `_-_` is open where the layer's `-` names the integers' one, the operator keeps
+    /// `Float`'s `_−_` is open where the layer's `−` names the integers' one, the operator keeps
     /// its mixfix name.  Formatting keeps each name as written, since the aliases of the
     /// surface it was written in, such as `otherwise`, are in scope there.
     fn name(&self, identifier: &Identifier) -> Sexp {
@@ -976,7 +976,7 @@ impl Printer<'_> {
         Ok(list([
             atom("syntax"),
             raw(category),
-            raw(pieces),
+            raw(&written_pieces(pieces)),
             self.tree(&template, &[], span)?,
         ]))
     }

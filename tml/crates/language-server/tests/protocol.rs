@@ -345,7 +345,7 @@ fn diagnostics_follow_edits_and_count_utf16_code_units() {
     editor.open(
         &uri,
         1,
-        "double x = x * 2\n\ngreeting = \"→ 𝔸\" ⧺ missing\n",
+        "double x = x × 2\n\ngreeting = \"→ 𝔸\" ⧺ missing\n",
     );
     let diagnostics = editor.diagnostics(&uri, 1);
     assert_eq!(diagnostics.len(), 1, "{diagnostics:#?}");
@@ -360,7 +360,7 @@ fn diagnostics_follow_edits_and_count_utf16_code_units() {
         "{error}"
     );
     assert_eq!(range(error), [json!(2), json!(20), json!(2), json!(27)]);
-    editor.change(&uri, 2, "double x = x * 2\n\ngreeting = \"→ 𝔸\" ⧺ \"!\"\n");
+    editor.change(&uri, 2, "double x = x × 2\n\ngreeting = \"→ 𝔸\" ⧺ \"!\"\n");
     assert_eq!(editor.diagnostics(&uri, 2), Vec::<Value>::new());
     editor.shut_down().expect("the server exits cleanly");
 }
@@ -450,7 +450,7 @@ fn hover_shows_the_type_of_a_definition() {
     let mut editor = Editor::start();
     editor.initialize();
     let uri = document("hover", "main.mlisp");
-    editor.open(&uri, 1, "double x = x * 2\n\nmain = double 21\n");
+    editor.open(&uri, 1, "double x = x × 2\n\nmain = double 21\n");
     assert_eq!(editor.diagnostics(&uri, 1), Vec::<Value>::new());
     let on_definition = editor.at("textDocument/hover", &uri, 0, 3);
     let shown = on_definition["contents"]["value"]
@@ -494,7 +494,7 @@ fn formatting_rewrites_the_document_as_mlisp_format_does() {
     let mut editor = Editor::start();
     editor.initialize();
     let uri = document("formatting", "main.mlisp");
-    editor.open(&uri, 1, "double   x =   x * 2\n");
+    editor.open(&uri, 1, "double   x =   x × 2\n");
     let edits = editor.request(
         "textDocument/formatting",
         json!({
@@ -509,11 +509,11 @@ fn formatting_rewrites_the_document_as_mlisp_format_does() {
                 "start": {"line": 0, "character": 0},
                 "end": {"line": 1, "character": 0},
             },
-            "newText": "double x = x * 2\n",
+            "newText": "double x = x × 2\n",
         }])
     );
     // A document that does not read is left alone
-    editor.change(&uri, 2, "double x = (x *\n");
+    editor.change(&uri, 2, "double x = (x ×\n");
     let edits = editor.request(
         "textDocument/formatting",
         json!({
@@ -582,7 +582,7 @@ fn tokens_legend() -> Value {
 
 const SHAPES: &str = "-- 𝔸 heading\n\
     double : Integer → Integer\n\
-    double x = x * 2\n\
+    double x = x × 2\n\
     \n\
     type Shape =\n  \
       | Circle Integer\n  \
@@ -590,8 +590,8 @@ const SHAPES: &str = "-- 𝔸 heading\n\
     \n\
     greeting = \"→ 𝔸\" ⧺ \"!\" -- after\n\
     area =\n  \
-      | Circle r ⇒ r * r\n  \
-      | Square s ⇒ s * s\n";
+      | Circle r ⇒ r × r\n  \
+      | Square s ⇒ s × s\n";
 
 #[test]
 fn semantic_tokens_classify_every_token() {
@@ -617,7 +617,7 @@ fn semantic_tokens_classify_every_token() {
             ("x", "parameter", "declaration"),
             ("=", "keyword", ""),
             ("x", "parameter", ""),
-            ("*", "operator", "defaultLibrary"),
+            ("×", "operator", "defaultLibrary"),
             ("2", "number", ""),
             ("type", "keyword", ""),
             ("Shape", "type", "declaration"),
@@ -641,14 +641,14 @@ fn semantic_tokens_classify_every_token() {
             ("r", "parameter", "declaration"),
             ("⇒", "keyword", ""),
             ("r", "parameter", ""),
-            ("*", "operator", "defaultLibrary"),
+            ("×", "operator", "defaultLibrary"),
             ("r", "parameter", ""),
             ("|", "keyword", ""),
             ("Square", "enumMember", ""),
             ("s", "parameter", "declaration"),
             ("⇒", "keyword", ""),
             ("s", "parameter", ""),
-            ("*", "operator", "defaultLibrary"),
+            ("×", "operator", "defaultLibrary"),
             ("s", "parameter", ""),
         ])
     );
@@ -679,7 +679,7 @@ fn semantic_tokens_follow_the_notation_of_each_line() {
     // The standard surface opens the Lisp notation for one group, and a block switches to it
     // for its last line, so comments start with `;` there and with `--` elsewhere
     let text = "-- standard\n\
-        product = Lisp.Notation.(* 6 7) -- standard\n\
+        product = Lisp.Notation.(× 6 7) -- standard\n\
         sum x =\n  \
           open Lisp.Notation\n  \
           (+ x 1) ; Lisp\n\
@@ -710,8 +710,8 @@ fn semantic_tokens_of_the_lisp_surface() {
     let directory = project("lisp", &[("mlisp.toml", "prelude = \"lisp\"\n")]);
     let text = "; Größe\n\
         (signature double (-> Integer Integer))\n\
-        (define (double x) (* x 2))\n\
-        (define main (if (== (double 2) 4) \"ja → 𝔸\" \"nein\"))\n";
+        (define (double x) (× x 2))\n\
+        (define main (if (≡ (double 2) 4) \"ja → 𝔸\" \"nein\"))\n";
     let mut editor = Editor::start();
     let legend = editor.initialize()["capabilities"]["semanticTokensProvider"]["legend"].clone();
     let uri = uri_in(&directory, "main.mlisp");
@@ -733,13 +733,13 @@ fn semantic_tokens_of_the_lisp_surface() {
             ("define", "keyword", ""),
             ("double", "function", "declaration"),
             ("x", "parameter", "declaration"),
-            ("*", "macro", ""),
+            ("×", "macro", ""),
             ("x", "parameter", ""),
             ("2", "number", ""),
             ("define", "keyword", ""),
             ("main", "variable", "declaration"),
             ("if", "function", "defaultLibrary"),
-            ("==", "function", "defaultLibrary"),
+            ("≡", "function", "defaultLibrary"),
             ("double", "function", ""),
             ("2", "number", ""),
             ("4", "number", ""),
@@ -776,7 +776,7 @@ fn semantic_tokens_of_a_document_with_an_error() {
     // tokens, and the changed line has only what the reader classifies
     editor.change(&uri, 2, SHAPES);
     assert_eq!(editor.diagnostics(&uri, 2), Vec::<Value>::new());
-    let edited = SHAPES.replace("x = x * 2", "x = x * \"two\" ⧺ y");
+    let edited = SHAPES.replace("x = x × 2", "x = x × \"two\" ⧺ y");
     editor.change(&uri, 3, &edited);
     assert_eq!(editor.diagnostics(&uri, 3).len(), 1);
     let found = editor.request(
@@ -869,7 +869,7 @@ fn outline(symbols: &Value) -> Vec<Value> {
 }
 
 const OUTLINED: &str = "double : Integer → Integer\n\
-    double x = x * 2\n\
+    double x = x × 2\n\
     \n\
     type Größe =\n  \
       | Klein\n  \
@@ -878,7 +878,7 @@ const OUTLINED: &str = "double : Integer → Integer\n\
     type Point = { x : Integer, y : Integer }\n\
     \n\
     area (Klein) = 0\n\
-    area (Groß s) = s * s\n\
+    area (Groß s) = s × s\n\
     \n\
     macro twice (expression : Syntax) : Syntax =\n  \
       quote (unquote expression)\n\
@@ -984,7 +984,7 @@ fn document_symbols_outline_the_top_level() {
     // A version that does not check keeps the outline, with the entry around the change grown
     // over it, and each later version that does not check keeps what the one before kept,
     // without an entry whose name the change touched
-    let broken = OUTLINED.replace("s * s", "s * missing");
+    let broken = OUTLINED.replace("s × s", "s × missing");
     editor.change(&uri, 2, &broken);
     assert_eq!(editor.diagnostics(&uri, 2).len(), 1);
     let symbols = outline(&editor.request(
@@ -1028,7 +1028,7 @@ fn document_symbols_of_the_lisp_surface() {
     let directory = project("lisp-symbols", &[("mlisp.toml", "prelude = \"lisp\"\n")]);
     let text = "; Größe\n\
         (signature double (-> Integer Integer))\n\
-        (define (double x) (* x 2))\n\
+        (define (double x) (× x 2))\n\
         (type (Tree a) (Leaf) (Node (Tree a) a (Tree a)))\n";
     let mut editor = Editor::start();
     editor.initialize();
@@ -1111,7 +1111,7 @@ fn item<'items>(
 const SCALED: &str = "Other = import \"./other\"\n\
     point = { größe = 1, y = 2 }\n\
     scale factor =\n  \
-      doubled = factor * 2\n  \
+      doubled = factor × 2\n  \
       doubled + point.größe -- 𝔸 note\n\
     main = scale 2\n";
 
@@ -1221,14 +1221,14 @@ fn completion_offers_the_fields_of_modules_and_records() {
 fn completion_in_the_lisp_surface() {
     let directory = project("lisp-completion", &[("mlisp.toml", "prelude = \"lisp\"\n")]);
     let text = "; Größe 𝔸\n\
-        (define (double größe) (* größe 2))\n\
+        (define (double größe) (× größe 2))\n\
         (define main (double 21))\n";
     let mut editor = Editor::start();
     editor.initialize();
     let uri = uri_in(&directory, "main.mlisp");
     editor.open(&uri, 1, text);
     assert_eq!(editor.diagnostics(&uri, 1), Vec::<Value>::new());
-    // Inside the body of `double`, after `(* `
+    // Inside the body of `double`, after `(× `
     let items = offered(&editor.at("textDocument/completion", &uri, 1, 26));
     assert_eq!(
         item(&items, "größe"),

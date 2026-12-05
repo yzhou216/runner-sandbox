@@ -8,9 +8,9 @@ stderr:
 abort
 
   error: evaluation aborted: division by zero
-    ╭─[lazy-without-signature.mlisp:12:31]
+    ╭─[lazy-without-signature.mlisp:12:32]
  11 │
- 12 │ safeDivide x y = y == 0 ? 0 : x / y
-    ·                               ─────
+ 12 │ safeDivide x y = y ≡ 0 ? 0 : x ÷ y
+    ·                              ─────
  13 │
     ╰────

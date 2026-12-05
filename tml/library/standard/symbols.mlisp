@@ -14,7 +14,18 @@
 (%token alias "_->_" "_→_")
 (%token alias "=>" "⇒")
 
+; Arithmetic.  `-` stands for both subtraction and negation, as `−` does.
+(%token alias "*" "×")
+(%token alias "_*_" "_×_")
+(%token alias "/" "÷")
+(%token alias "_/_" "_÷_")
+(%token alias "-" "−")
+(%token alias "_-_" "_−_")
+(%token alias "-_" "−_")
+
 ; Comparison and logic
+(%token alias "==" "≡")
+(%token alias "_==_" "_≡_")
 (%token alias "<=" "≤")
 (%token alias "_<=_" "_≤_")
 (%token alias ">=" "≥")
@@ -39,3 +50,8 @@
 (%token alias "_<<_" "_∘_")
 (%token alias ">>" "⨾")
 (%token alias "_>>_" "_⨾_")
+
+; The repetition of templates.  Both surfaces make `.` a delimiter, so the shorthand is a
+; delimiter too, and is read as one token rather than three points.
+(%token delimiter "...")
+(%token alias "..." "…")

@@ -10,6 +10,6 @@ _?_:_ : Boolean → Lazy a → Lazy a → a
 True ? whenTrue : _ = whenTrue
 False ? _ : whenFalse = whenFalse
 
-safeDivide x y = y == 0 ? 0 : x / y
+safeDivide x y = y ≡ 0 ? 0 : x ÷ y
 
 main = (safeDivide 10 2, safeDivide 1 0)

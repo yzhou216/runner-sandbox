@@ -50,7 +50,7 @@ pub(super) enum Number {
     /// `(sum (Cons x (list ...)))`, which the Lisp layer writes with its alias `Cons` when the
     /// flag is set and with the operator's first part `∷` otherwise
     Cons(bool, Box<Number>, Vec<Number>),
-    /// The Lisp layer's variadic `+` or `*` with any number of operands, and a chain of the
+    /// The Lisp layer's variadic `+` or `×` with any number of operands, and a chain of the
     /// operator in the standard surface
     Chain(Arithmetic, Vec<Number>),
     /// `(record (l x) (m y)).m`
@@ -344,7 +344,7 @@ pub(super) fn mixfix(fixity: Fixity, name: &str) -> String {
 
 /// The template of a syntax rule, which a conversion writes as a tree that the other surface
 /// reads the same, so it is made of applications of names: the integer operators by their
-/// mixfix names in the Lisp surface, since the Lisp layer's `+`, `-` and `negate` are names
+/// mixfix names in the Lisp surface, since the Lisp layer's `+`, `−` and `negate` are names
 /// that the standard surface cannot write in a tree, and functions of the prelude.
 #[derive(Clone, Debug)]
 pub(super) enum Template {
@@ -365,7 +365,7 @@ impl Template {
             Template::Operator(name, x, y) | Template::Call(name, x, y) => {
                 format!("({name} {} {})", x.lisp(), y.lisp())
             }
-            Template::Negate(x) => format!("(-_ {})", x.lisp()),
+            Template::Negate(x) => format!("(−_ {})", x.lisp()),
         }
     }
 
@@ -389,7 +389,7 @@ impl Template {
                 name.trim_matches('_'),
                 y.standard()
             ),
-            Template::Negate(x) => format!("(- {})", x.standard()),
+            Template::Negate(x) => format!("(− {})", x.standard()),
             Template::Call(name, x, y) => format!("({name} {} {})", x.standard(), y.standard()),
         }
     }
@@ -561,9 +561,9 @@ impl Number {
             Number::Literal(value) => value.to_string(),
             Number::Variable(name) => (*name).to_owned(),
             Number::Add(x, y) => format!("(+ {} {})", x.lisp(), y.lisp()),
-            Number::Subtract(x, y) => format!("(- {} {})", x.lisp(), y.lisp()),
-            Number::Multiply(x, y) => format!("(* {} {})", x.lisp(), y.lisp()),
-            Number::Divide(x, y) => format!("(/ {} (+ (* {} {}) 1))", x.lisp(), y.lisp(), y.lisp()),
+            Number::Subtract(x, y) => format!("(− {} {})", x.lisp(), y.lisp()),
+            Number::Multiply(x, y) => format!("(× {} {})", x.lisp(), y.lisp()),
+            Number::Divide(x, y) => format!("(÷ {} (+ (× {} {}) 1))", x.lisp(), y.lisp(), y.lisp()),
             Number::Negate(x) => format!("(negate {})", x.lisp()),
             Number::If(condition, x, y) => {
                 format!("(if {} {} {})", condition.lisp(), x.lisp(), y.lisp())
@@ -612,7 +612,7 @@ impl Number {
                 "({}{})",
                 match operator {
                     Arithmetic::Add => "+",
-                    Arithmetic::Multiply => "*",
+                    Arithmetic::Multiply => "×",
                 },
                 spaced(operands, Number::lisp)
             ),
@@ -683,15 +683,15 @@ impl Number {
             Number::Literal(value) => value.to_string(),
             Number::Variable(name) => (*name).to_owned(),
             Number::Add(x, y) => format!("({} + {})", x.standard(), y.standard()),
-            Number::Subtract(x, y) => format!("({} - {})", x.standard(), y.standard()),
-            Number::Multiply(x, y) => format!("({} * {})", x.standard(), y.standard()),
+            Number::Subtract(x, y) => format!("({} − {})", x.standard(), y.standard()),
+            Number::Multiply(x, y) => format!("({} × {})", x.standard(), y.standard()),
             Number::Divide(x, y) => format!(
-                "({} / (({} * {}) + 1))",
+                "({} ÷ (({} × {}) + 1))",
                 x.standard(),
                 y.standard(),
                 y.standard()
             ),
-            Number::Negate(x) => format!("(- {})", x.standard()),
+            Number::Negate(x) => format!("(− {})", x.standard()),
             Number::If(condition, x, y) => format!(
                 "(if {} then {} else {})",
                 condition.standard(),
@@ -740,7 +740,7 @@ impl Number {
             Number::Chain(operator, operands) => {
                 let (spelling, unit) = match operator {
                     Arithmetic::Add => ("+", "0"),
-                    Arithmetic::Multiply => ("*", "1"),
+                    Arithmetic::Multiply => ("×", "1"),
                 };
                 match operands.split_first() {
                     None => unit.to_owned(),
@@ -848,7 +848,7 @@ impl Truth {
             Truth::Constant(true) => "True".to_owned(),
             Truth::Constant(false) => "False".to_owned(),
             Truth::Less(x, y) => format!("(< {} {})", x.lisp(), y.lisp()),
-            Truth::Equal(x, y) => format!("(== {} {})", x.lisp(), y.lisp()),
+            Truth::Equal(x, y) => format!("(≡ {} {})", x.lisp(), y.lisp()),
             Truth::NotEqual(x, y) => format!("(≠ {} {})", x.lisp(), y.lisp()),
             Truth::LessOrEqual(x, y) => format!("(≤ {} {})", x.lisp(), y.lisp()),
             Truth::Greater(x, y) => format!("(> {} {})", x.lisp(), y.lisp()),
@@ -861,9 +861,9 @@ impl Truth {
                 if *conjunction { "and" } else { "or" },
                 spaced(operands, Truth::lisp)
             ),
-            Truth::SameText(x, y) => format!("(== {} {})", x.lisp(), y.lisp()),
+            Truth::SameText(x, y) => format!("(≡ {} {})", x.lisp(), y.lisp()),
             Truth::SameTree(x, y, long) => {
-                format!("(== {} {})", x.quoted_lisp(*long), y.quoted_lisp(*long))
+                format!("(≡ {} {})", x.quoted_lisp(*long), y.quoted_lisp(*long))
             }
         }
     }
@@ -873,7 +873,7 @@ impl Truth {
             Truth::Constant(true) => "True".to_owned(),
             Truth::Constant(false) => "False".to_owned(),
             Truth::Less(x, y) => format!("({} < {})", x.standard(), y.standard()),
-            Truth::Equal(x, y) => format!("({} == {})", x.standard(), y.standard()),
+            Truth::Equal(x, y) => format!("({} ≡ {})", x.standard(), y.standard()),
             Truth::NotEqual(x, y) => format!("({} ≠ {})", x.standard(), y.standard()),
             Truth::LessOrEqual(x, y) => format!("({} ≤ {})", x.standard(), y.standard()),
             Truth::Greater(x, y) => format!("({} > {})", x.standard(), y.standard()),
@@ -894,9 +894,9 @@ impl Truth {
                     }),
                 }
             }
-            Truth::SameText(x, y) => format!("({} == {})", x.standard(), y.standard()),
+            Truth::SameText(x, y) => format!("({} ≡ {})", x.standard(), y.standard()),
             Truth::SameTree(x, y, _) => {
-                format!("((quote {}) == (quote {}))", x.standard(), y.standard())
+                format!("((quote {}) ≡ (quote {}))", x.standard(), y.standard())
             }
         }
     }
@@ -988,7 +988,7 @@ impl Real {
         }
     }
 
-    /// The expression in the Lisp surface.  The Lisp layer's `-` names the integers' `_-_`
+    /// The expression in the Lisp surface.  The Lisp layer's `−` names the integers' `_−_`
     /// wherever it is used, so subtraction and negation name `Float`'s by their mixfix names.
     pub(super) fn lisp(&self) -> String {
         match self {
@@ -1000,9 +1000,9 @@ impl Real {
             Real::FromInteger(x) => format!("(fromInteger {})", x.lisp()),
             Real::Pi => "pi".to_owned(),
             Real::Add(x, y) => format!("(+ {} {})", x.lisp(), y.lisp()),
-            Real::Subtract(x, y) => format!("(_-_ {} {})", x.lisp(), y.lisp()),
-            Real::Multiply(x, y) => format!("(* {} {})", x.lisp(), y.lisp()),
-            Real::Negate(x) => format!("(-_ {})", x.lisp()),
+            Real::Subtract(x, y) => format!("(_−_ {} {})", x.lisp(), y.lisp()),
+            Real::Multiply(x, y) => format!("(× {} {})", x.lisp(), y.lisp()),
+            Real::Negate(x) => format!("(−_ {})", x.lisp()),
         }
     }
 
@@ -1016,9 +1016,9 @@ impl Real {
             Real::FromInteger(x) => format!("(fromInteger {})", x.standard()),
             Real::Pi => "pi".to_owned(),
             Real::Add(x, y) => format!("({} + {})", x.standard(), y.standard()),
-            Real::Subtract(x, y) => format!("({} - {})", x.standard(), y.standard()),
-            Real::Multiply(x, y) => format!("({} * {})", x.standard(), y.standard()),
-            Real::Negate(x) => format!("(- {})", x.standard()),
+            Real::Subtract(x, y) => format!("({} − {})", x.standard(), y.standard()),
+            Real::Multiply(x, y) => format!("({} × {})", x.standard(), y.standard()),
+            Real::Negate(x) => format!("(− {})", x.standard()),
         }
     }
 }

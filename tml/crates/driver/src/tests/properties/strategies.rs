@@ -724,7 +724,7 @@ pub(super) fn template(parameters: &'static [Name]) -> BoxedStrategy<Template> {
     leaf.prop_recursive(3, 12, 2, move |inner| {
         let pair = || (inner.clone(), inner.clone());
         prop_oneof![
-            (select(vec!["_+_", "_-_", "_*_"]), pair())
+            (select(vec!["_+_", "_−_", "_×_"]), pair())
                 .prop_map(move |(name, (x, y))| Template::Operator(name, boxed(x), boxed(y))),
             inner.clone().prop_map(move |x| Template::Negate(boxed(x))),
             (select(vec!["maximum", "minimum"]), pair())

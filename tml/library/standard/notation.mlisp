@@ -14,7 +14,7 @@
 -- to the standard surface from any other, as `Standard.Notation.( ... )` does in a file of the
 -- Lisp surface.
 
-(%token delimiter "," "." "...")
+(%token delimiter "," "." "…")
 (%token bracket "[" "]")
 (%token bracket "{" "}")
 
@@ -38,12 +38,12 @@ infix left 1 _▷_
 infix right 1 _→_
 infix right 2 _∨_
 infix right 3 _∧_
-infix 4 _==_ _≠_ _<_ _≤_ _>_ _≥_
+infix 4 _≡_ _≠_ _<_ _≤_ _>_ _≥_
 infix right 5 _∷_ _⧺_
-infix left 6 _+_ _-_
-infix left 7 _*_ _/_
+infix left 6 _+_ _−_
+infix left 7 _×_ _÷_
 infix right 9 _⨾_ _∘_
-prefix 10 -_
+prefix 10 −_
 prefix 0 if_then_else_
 
 -- Definitions: the left side of `=` is read as an expression and reinterpreted, so that
@@ -63,7 +63,7 @@ syntax expression clauses:("|" patterns:pattern+ guard:("when" condition:express
 syntax expression level application record:expression "." field:name = %field record field
 
 -- A local open: the module's names and notation are in scope inside the parentheses, as in
--- `Float.(a * b)`.  The group is read when the module is open, so `Lisp.Notation.( ... )` reads
+-- `Float.(a × b)`.  The group is read when the module is open, so `Lisp.Notation.( ... )` reads
 -- Lisp.
 syntax expression level application module:expression "." body:deferred = %let (%open module) body
 

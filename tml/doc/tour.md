@@ -31,7 +31,7 @@ $ mlisp run hello.mlisp
 There is no input or output yet, so a program computes one value.  Literals are
 integers (`42`, arbitrary precision), floats (`3.14`, `6.02e23`), strings
 (`"line\n"`) and the constructors `True` and `False`.  A negative number is
-written with prefix minus, `- 1`.  Comments start with `--`.
+written with prefix minus, `− 1`.  Comments start with `--`.
 
 A project has a manifest, `mlisp.toml`, which chooses the prelude that supplies
 the syntax:
@@ -56,11 +56,11 @@ boxVolume =
   width = 3
   height = 4
   depth = 5
-  width * height * depth
+  width × height × depth
 ```
 
 A block is nested lets.  `boxVolume` is
-`%let width ... (%let height ... (%let depth ... (width * height * depth)))` in
+`%let width ... (%let height ... (%let depth ... (width × height × depth)))` in
 kernel terms, so there are no statements anywhere.  Consecutive definitions in a
 block form one recursive group and may refer to each other in any order.
 Defining the same name twice in one group is an error, and a nested block may
@@ -70,7 +70,7 @@ shadow an outer name.
 
 ```haskell
 sumOfSquares a b = square a + square b
-  where square x = x * x
+  where square x = x × x
 ```
 
 A file is a block too.  When it ends in bindings, as `hello.mlisp` does, its
@@ -80,7 +80,7 @@ value is a record of those bindings, and that record is the module
 ```scheme
 (define boxVolume
   (let ((width 3) (height 4) (depth 5))
-    (* width height depth)))
+    (× width height depth)))
 ```
 
 ## Functions
@@ -90,7 +90,7 @@ signature is optional.
 
 ```haskell
 double : Integer → Integer
-double x = x * 2
+double x = x × 2
 
 add x y = x + y
 increment = add 1 -- Currying: add takes one argument at a time
@@ -100,8 +100,8 @@ A lambda lists its patterns before `⇒`.  A lambda with several clauses starts
 each clause with `|`, like OCaml's `function`:
 
 ```haskell
-triple = x ⇒ x * 3
-midpoint = x y ⇒ (x + y) / 2
+triple = x ⇒ x × 3
+midpoint = x y ⇒ (x + y) ÷ 2
 valueOrZero = | None ⇒ 0 | Some value ⇒ value
 ```
 
@@ -110,7 +110,7 @@ clauses on consecutive lines, which merge into one multi-clause function:
 
 ```haskell
 factorial 0 = 1
-factorial n = n * factorial (n - 1)
+factorial n = n × factorial (n − 1)
 ```
 
 An operator's name is a value, so `_+_` can be passed like any function, and
@@ -125,14 +125,14 @@ The language has proper tail calls, and recursion is its only way to loop.
 
 ```scheme
 (signature double (→ Integer Integer))
-(define (double x) (* x 2))
+(define (double x) (× x 2))
 (define (add x y) (+ x y))
 (define increment (add 1))
-(define triple (lambda (x) (* x 3)))
+(define triple (lambda (x) (× x 3)))
 (define valueOrZero (match-lambda (None 0) ((Some value) value)))
 (define factorial
   ([0] 1)
-  ([n] (* n (factorial (- n 1)))))
+  ([n] (× n (factorial (− n 1)))))
 ```
 
 ## Data types and match
@@ -145,8 +145,8 @@ type Shape =
   | Rectangle Integer Integer
 
 area shape = match shape
-  | Square side ⇒ side * side
-  | Rectangle width height ⇒ width * height
+  | Square side ⇒ side × side
+  | Rectangle width height ⇒ width × height
 ```
 
 `match` is an ordinary function: `match subject clauses = clauses subject`.  Its
@@ -180,8 +180,8 @@ system.
 
 (define (area shape)
   (match shape
-    ((Square side) (* side side))
-    ((Rectangle width height) (* width height))))
+    ((Square side) (× side side))
+    ((Rectangle width height) (× width height))))
 ```
 
 ## Lists and records
@@ -233,7 +233,7 @@ comes from one line:
 <!-- example: skip -->
 ```haskell
 _+_ = %integer.add
-infix left 6 _+_ _-_
+infix left 6 _+_ _−_
 ```
 
 Higher levels bind tighter, and application binds tighter than every operator.
@@ -246,12 +246,12 @@ The standard prelude declares these levels:
 | 1 | `_▷_` | left |
 | 2 | `_∨_` | right |
 | 3 | `_∧_` | right |
-| 4 | `_==_` `_≠_` `_<_` `_≤_` `_>_` `_≥_` | none |
+| 4 | `_≡_` `_≠_` `_<_` `_≤_` `_>_` `_≥_` | none |
 | 5 | `_∷_` `_⧺_` | right |
-| 6 | `_+_` `_-_` | left |
-| 7 | `_*_` `_/_` | left |
+| 6 | `_+_` `_−_` | left |
+| 7 | `_×_` `_÷_` | left |
 | 9 | `_⨾_` `_∘_` | right |
-| 10 | `-_` | prefix |
+| 10 | `−_` | prefix |
 
 [Notation](notation.md) covers fixity declarations in full.  A new operator is a
 fixity line and a definition with a mixfix left-hand side:
@@ -271,24 +271,24 @@ greeting =
   "Hello, " + "world" -- "Hello, world"
 
 regrouped =
-  infix left 8 _+_ -- Local _+_ binds tighter than _*_
-  1 + 2 * 3 -- (1 + 2) * 3, which is 9
+  infix left 8 _+_ -- Local _+_ binds tighter than _×_
+  1 + 2 × 3 -- (1 + 2) × 3, which is 9
 ```
 
 Outside those blocks, `+` is the prelude's addition again.  `hide` removes a
 name or a rule from the rest of a block, and `alias plus _+_` copies a value
 together with its fixity.  Chaining a non-associative operator, as in
-`a == b == c`, is a parse error.
+`a ≡ b ≡ c`, is a parse error.
 
 The Lisp surface turns mixfix parsing off, so operators are plain prefix names
 there and fixity has no effect.  An unbound name such as `<` means the mixfix
-name it starts, `_<_`.  `+`, `*`, `⧺`, `and` and `or` are macros that take any
+name it starts, `_<_`.  `+`, `×`, `⧺`, `and` and `or` are macros that take any
 number of arguments, and they use whatever `_+_` and the others mean at the
 call:
 
 <!-- example: skip -->
 ```scheme
-(* (+ 1 2) 3)                         ; 9
+(× (+ 1 2) 3)                         ; 9
 (let ((_+_ (lambda (x y) (⧺ x y))))
   (+ "Hello, " "world"))              ; "Hello, world"
 ```
@@ -309,7 +309,7 @@ if False then _ else e = e
 special case:
 
 ```haskell
-sign n = if n < 0 then - 1 else if n == 0 then 0 else 1
+sign n = if n < 0 then − 1 else if n ≡ 0 then 0 else 1
 ```
 
 `∧` and `∨` are functions with a `Lazy` second parameter in the same way.
@@ -322,11 +322,11 @@ infix right 1 _?_:_
 _?_:_ : Boolean → Lazy a → Lazy a → a
 condition ? yes : no = if condition then yes else no
 
-average list = count == 0 ? 0 : sum list / count
+average list = count ≡ 0 ? 0 : sum list ÷ count
   where count = length list
 ```
 
-Level 2 places `?` below `∧` and the comparisons, so `count == 0` needs no
+Level 2 places `?` below `∧` and the comparisons, so `count ≡ 0` needs no
 parentheses.  It shares the level with `∨`, which is also right associative.
 
 A thunk is evaluated at most once and its value is remembered, which is safe
@@ -336,7 +336,7 @@ because nothing can observe the difference.
 (define (sign n)
   (cond
     ((< n 0) (negate 1))
-    ((== n 0) 0)
+    ((≡ n 0) 0)
     (otherwise 1)))
 ```
 
@@ -373,7 +373,7 @@ fromList items =
   open Stack
   foldLeft (stack item ⇒ push item stack) empty items
 
-circleArea radius = Float.(pi * radius * radius)
+circleArea radius = Float.(pi × radius × radius)
 ```
 
 Integer arithmetic is the default, and float arithmetic lives in the `Float`
@@ -388,7 +388,7 @@ conflicting fixity.
 (define oneTwo (Stack.push 2 (Stack.push 1 Stack.empty)))
 
 (open Float)                          ; Float operators for the rest of the file
-(define (circleArea radius) (* pi radius radius))
+(define (circleArea radius) (× pi radius radius))
 ```
 
 ## The Lisp surface and mixing surfaces
@@ -483,7 +483,7 @@ main = do
 
 Overloading is undecided.  Until it is settled, `+` and the other arithmetic
 operators work on `Integer`, float arithmetic needs `Float.( ... )` or
-`open Float`, and `==` and `<` are built in for every type that contains no
+`open Float`, and `≡` and `<` are built in for every type that contains no
 functions.  Comparing two functions is a type error.
 
 First-class modules with type members come later.  The tools are further along:

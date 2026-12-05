@@ -30,8 +30,8 @@ type Shape =
 
 area : Shape → Float
 area shape = match shape
-  | Circle radius ⇒ Float.(pi * radius * radius)
-  | Rectangle width height ⇒ Float.(width * height)
+  | Circle radius ⇒ Float.(pi × radius × radius)
+  | Rectangle width height ⇒ Float.(width × height)
 
 infix 4 _largerThan_
 
@@ -57,8 +57,8 @@ definition whose body is an indented block of bindings defines a nested module:
 
 ```haskell
 Temperature =
-  toFahrenheit degrees = Float.(degrees * 1.8 + 32.0)
-  toCelsius degrees = Float.((degrees - 32.0) / 1.8)
+  toFahrenheit degrees = Float.(degrees × 1.8 + 32.0)
+  toCelsius degrees = Float.((degrees − 32.0) ÷ 1.8)
 ```
 
 `Temperature.toFahrenheit 100.0` is `212.0`.  A file or block that ends in an
@@ -109,7 +109,7 @@ module's names and notation at once, the way OCaml's `include` does, and
 `hide` at the top level keeps helpers private:
 
 ```haskell
-square x = x * x
+square x = x × x
 sumOfSquares list = foldLeft (total x ⇒ total + square x) 0 list
 hide square
 ```
@@ -241,7 +241,7 @@ block:
 ```haskell
 hypotenuse a b =
   open Float
-  squareRoot (a * a + b * b)
+  squareRoot (a × a + b × b)
 ```
 
 The operand of `open` must be a static module expression, such as a module name,
@@ -279,7 +279,7 @@ value with the same fixity.
 `M.( ... )` opens `M` for one parenthesized group:
 
 ```haskell
-distance x y = Float.(squareRoot (x * x + y * y))
+distance x y = Float.(squareRoot (x × x + y × y))
 row = Lisp.Notation.((list 1 2 3))
 ```
 
@@ -649,7 +649,7 @@ open Lisp.Notation
 (define (average scores)
   (match scores
     (Nil None)
-    (_ (Some (/ (total scores) (length scores))))))
+    (_ (Some (÷ (total scores) (length scores))))))
 
 (signature best (→ (List Score) (Option Score)))
 (define best
@@ -712,7 +712,7 @@ The example exercises these parts of the module system:
   both importers.
 - `Queue.Queue String` is abstract in `main.mlisp`.  Writing
   `Queue.Halves [] []` there is an error saying the module has no field
-  `Halves`, and `waiting == Queue.empty` is an error saying the abstract type
+  `Halves`, and `waiting ≡ Queue.empty` is an error saying the abstract type
   `Queue.Queue String` does not admit equality.
 - The type `Signature` is not exported, because `queue.mlisp` ends in an
   expression.  A program that wants to name the signature puts it in a file of

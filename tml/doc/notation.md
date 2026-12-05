@@ -64,7 +64,7 @@ A `group` hole reads its item as a raw tree of tokens and groups, with the token
 rules in scope where the rule is used.  A `deferred` hole leaves its group as
 text instead, so the group can be read with other notation.  The prelude's local
 open rule `module:expression "." body:deferred` uses it, so the expander reads
-the group of `Float.(a * b)` after it opens `Float`, with the notation of
+the group of `Float.(a × b)` after it opens `Float`, with the notation of
 `Float` in scope.  The projection rule `record:expression "." field:name` reads
 `Float.pi`, since `pi` is not a parenthesized group.
 
@@ -304,7 +304,7 @@ and `size = 3` defines `size` with no patterns.
 ## Mixfix names
 
 A mixfix name consists of parts and holes, where each `_` is a hole: `_+_` has
-one part and two holes, `if_then_else_` has three parts and three holes, `-_` is
+one part and two holes, `if_then_else_` has three parts and three holes, `−_` is
 prefix, `_!` is postfix, and `_?_:_` has two parts.  To the reader a mixfix name
 is an ordinary name token.  It gets an operator form only from a fixity
 declaration, and the declaration's kind must fit its shape: `infix` needs holes
@@ -320,12 +320,12 @@ numbers = [1, 2, 3]
 ready = True
 
 total = foldLeft _+_ 0 numbers
-negated = map -_ numbers
+negated = map −_ numbers
 choose = if_then_else_ ready
 ```
 
 `_+_ 1` is the function `x ⇒ 1 + x`.  There are no operator sections as in
-Haskell; a function that subtracts 1 is written `x ⇒ x - 1`.
+Haskell; a function that subtracts 1 is written `x ⇒ x − 1`.
 
 Definitions may use the operator form on the left side, through the cover
 grammar:
@@ -380,9 +380,9 @@ application:
 | Text | Meaning |
 |---|---|
 | `f x + g y` | `(f x) + (g y)` |
-| `- f x` | `- (f x)` |
+| `− f x` | `− (f x)` |
 | `f record.field` | `f (record.field)` |
-| `f - x` | `_-_ f x`; write `f (- x)` to negate the argument |
+| `f − x` | `_−_ f x`; write `f (− x)` to negate the argument |
 | `if a then b else if c then d else e` | The last hole of `if_then_else_` is open at level 0, so `else if` nests |
 
 ### Fixity belongs to the spelling
@@ -401,8 +401,8 @@ compiler warns.  Whether this should be an error instead is an
 
 ### Errors
 
-Chaining a non-associative operator is a parse error: with `infix 4 _==_`,
-`a == b == c` is rejected.  Mixing a left-associative and a right-associative
+Chaining a non-associative operator is a parse error: with `infix 4 _≡_`,
+`a ≡ b ≡ c` is rejected.  Mixing a left-associative and a right-associative
 operator at one level without parentheses is a parse error, and so is applying a
 prefix and a postfix operator of the same level to one operand.  These errors
 can only come from operators at the same level, so parentheses always fix them.
@@ -418,11 +418,11 @@ Shadowing an operator in one block keeps its precedence:
 ```haskell
 dot (x1, y1) (x2, y2) =
   _+_ = Float._+_
-  _*_ = Float._*_
-  x1 * x2 + y1 * y2
+  _×_ = Float._×_
+  x1 × x2 + y1 × y2
 ```
 
-The last line still reads as `(x1 * x2) + (y1 * y2)` because the fixity of `_*_`
+The last line still reads as `(x1 × x2) + (y1 × y2)` because the fixity of `_×_`
 and `_+_` did not change; only the values did.
 
 Changing a precedence in one block keeps the meaning:
@@ -430,11 +430,11 @@ Changing a precedence in one block keeps the meaning:
 ```haskell
 leftToRight a b c =
   infix left 7 _+_
-  a + b * c
+  a + b × c
 ```
 
-`_+_` and `_*_` are now both left-associative at level 7, so the body is
-`(a + b) * c`, still with integer addition.  Outside the block, `+` is back at
+`_+_` and `_×_` are now both left-associative at level 7, so the body is
+`(a + b) × c`, still with integer addition.  Outside the block, `+` is back at
 level 6.
 
 A new mixfix operator needs a fixity, and here also a signature:
@@ -445,13 +445,13 @@ _?_:_ : Boolean → Lazy a → Lazy a → a
 True ? whenTrue : _ = whenTrue
 False ? _ : whenFalse = whenFalse
 
-safeDivide x y = y == 0 ? 0 : x / y
+safeDivide x y = y ≡ 0 ? 0 : x ÷ y
 ```
 
-`==` is at level 4, so the condition is `y == 0`, and right associativity lets
+`≡` is at level 4, so the condition is `y ≡ 0`, and right associativity lets
 `a ? b : c ? d : e` nest to the right.  The signature is required: `Lazy`
 parameters are never inferred, so without it both branches would be evaluated
-before the call, and `safeDivide 1 0` would abort on `1 / 0`
+before the call, and `safeDivide 1 0` would abort on `1 ÷ 0`
 ([types](types.md)).  Level 1 is shared with `infix left 1 _▷_`, so
 `ready ? f : g ▷ h` is an error until parentheses are added.
 
@@ -464,9 +464,9 @@ own rule does, and the two definitions after it use it:
 syntax expression body:expression "where" definitions:bindings = Form.where body definitions
 
 sumOfSquares a b = square a + square b
-  where square x = x * x
+  where square x = x × x
 
-average numbers = total / size
+average numbers = total ÷ size
   where
     total = sum numbers
     size = length numbers
@@ -493,7 +493,7 @@ the declaration above the body:
 <!-- example: error misplaced-form -->
 ```haskell
 -- Rejected: the declaration would apply to text that was already read
-weighted a b c = a + b * c
+weighted a b c = a + b × c
   where infix left 7 _+_
 ```
 
@@ -501,7 +501,7 @@ weighted a b c = a + b * c
 -- Accepted
 weighted a b c =
   infix left 7 _+_
-  a + b * c
+  a + b × c
 ```
 
 ### The sequential reader
@@ -567,31 +567,50 @@ spellings and affects nothing else.
 
 ### Main spellings and shorthands
 
-The language encourages Unicode symbols without requiring them.  Every symbol of
-the standard library has one main spelling, which is Unicode, and may have ASCII
-shorthands, which are token aliases of it: the reader reads `<=` as `≤`, so a
-program written either way compiles to the same terms, and `_<=_` names `_≤_` as
-well.  The prelude defines the operators under their main spellings, and both
-bundled preludes start with the shorthands, which the bundled module
-`standard/symbols` declares:
+Every operator and symbol of the standard library has one main spelling, which
+is Unicode wherever Unicode has a symbol for it, and may have ASCII shorthands,
+which are token aliases of it: the reader reads `<=` as `≤` and `*` as `×`, so
+a program written either way compiles to the same terms, and `_<=_` names `_≤_`
+as well.  The language encourages the Unicode symbols without requiring them.
+The prelude defines the operators under their main spellings, and both bundled
+preludes start with the shorthands, which the bundled module `standard/symbols`
+declares:
 
 | Main spelling | Shorthand | Main spelling | Shorthand |
 |---|---|---|---|
 | `→` | `->` | `⇒` | `=>` |
+| `×` | `*` | `÷` | `/` |
+| `−` | `-` | `≡` | `==` |
 | `≤` | `<=` | `≥` | `>=` |
 | `≠` | `!=` | `∧` | `&&` |
 | `∨` | `\|\|` | `∷` | `::` |
 | `⧺` | `++` | `▷` | `\|>` |
 | `∘` | `<<` | `⨾` | `>>` |
+| `…` | `...` | | |
 
-Symbols that ASCII already writes in one character, such as `+`, `<` and `=`,
-have no other spelling, and neither does `==`.
+`−` is the minus sign, U+2212, for both subtraction and negation, so `-` is the
+shorthand of `_−_` and of `−_`.  `≡` pairs with `≠`, as in Haskell's
+`base-unicode-symbols`.  `…` is the repetition of templates, which the kernel
+reads by position ([kernel](kernel.md#what-the-kernel-fixes)); since `.` is a
+delimiter, `standard/symbols` declares `...` a delimiter as well, so that it is
+one token.  Symbols for which Unicode has no distinct symbol keep their ASCII
+spelling and have no other: `+`, `<`, `>`, `=`, `|`, `.`, `,`, `_` and the Lisp
+layer's quotation marks.  Words such as `lambda`, `not`, `and` and `or` are
+names, not symbols.
+
+The main spellings concern programs, not values.  `show`, `%integer.toString`
+and `%float.toString` write a negative number with the ASCII hyphen-minus, as in
+`-1`, since that text is data that other programs read.
 
 The formatter writes the main spelling of every symbol, so `mlisp format` turns
-`x <= y` into `x ≤ y`.  Setting `unicode-symbols = false` in the `[format]`
-table of the manifest turns that off: the formatter then keeps each symbol as
-the source spelled it, shorthand or not.  The printers, `mlisp types` and
-diagnostics always use the main spellings.
+`x <= y` into `x ≤ y` and `x * y` into `x × y`.  It does so in the text it keeps
+as written as well, such as a syntax rule or a use of one, except the pieces of
+a syntax rule, which the kernel reads by their spelling: the `*` after a group
+of pieces is the repetition, not the operator.  Setting `unicode-symbols =
+false` in the `[format]` table of the manifest turns that off: the formatter
+then keeps each symbol as the source spelled it, shorthand or not.  The
+printers, `mlisp types`, `Syntax.render` and diagnostics always use the main
+spellings.
 
 ## Token rules
 
@@ -621,13 +640,13 @@ names in prefix position, so `(< a b)` is an application of `<`.  `syntax` rules
 still apply, so projection and qualified names keep working.
 
 In a scope with mixfix off, a name that is not bound resolves to the unique
-mixfix name in scope whose first part is that name: `*` to `_*_`, `if` to
+mixfix name in scope whose first part is that name: `×` to `_×_`, `if` to
 `if_then_else_`, `∷` to `_∷_`.  Bound names come first, so a scope settles a
 collision by binding the short name.  When two mixfix names share the first
-part, as `_-_` and `-_` do, an unbound `-` is an error that names both; the Lisp
-layer binds `-` to `_-_` and `negate` to `-_`.  The rule applies in patterns as
+part, as `_−_` and `−_` do, an unbound `−` is an error that names both; the Lisp
+layer binds `−` to `_−_` and `negate` to `−_`.  The rule applies in patterns as
 well, so `(∷ head tail)` is a pattern for `_∷_`.  The parser applies the rule
-while it builds the shared tree, so `(- a b)` and `a - b` produce the same tree.
+while it builds the shared tree, so `(− a b)` and `a − b` produce the same tree.
 [Surfaces](surfaces.md) covers the Lisp surface.
 
 ## Diagnostics
@@ -638,14 +657,14 @@ came from.  They use whole words, like the rest of the language.
 ```text
 parse
 
-  error: `==` cannot be chained
+  error: `≡` cannot be chained
    ╭─[statistics.mlisp:8:11]
  7 │
- 8 │   valid = a == b == c
-   ·           ─────┬─────
-   ·                ╰── `_==_` is declared `infix 4` (non-associative) in Standard.Notation, opened by the prelude
+ 8 │   valid = a ≡ b ≡ c
+   ·           ────┬────
+   ·               ╰── `_≡_` is declared `infix 4` (non-associative) in Standard.Notation, opened by the prelude
    ╰────
-  help: write `a == b ∧ b == c`, or add parentheses
+  help: write `a ≡ b ∧ b ≡ c`, or add parentheses
 ```
 
 ```text
@@ -716,13 +735,13 @@ not-a-pattern
 ```text
 open-fixity
 
-  warning: `open Vector.Syntax` changes the fixity of `_*_`
+  warning: `open Vector.Syntax` changes the fixity of `_×_`
    ╭─[main.mlisp:7:3]
  6 │
  7 │   open Vector.Syntax
    ·   ─────────┬────────
-   ·            ╰─┤ before, `infix left 7 _*_`, from Standard.Notation
-   ·              │ after, `infix right 8 _*_`, from Vector.Syntax, until the end of this block
+   ·            ╰─┤ before, `infix left 7 _×_`, from Standard.Notation
+   ·              │ after, `infix right 8 _×_`, from Vector.Syntax, until the end of this block
    ╰────
 ```
 

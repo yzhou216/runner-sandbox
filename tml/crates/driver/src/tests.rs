@@ -1314,7 +1314,7 @@ macro swapped (function : Syntax) (first : Syntax) (second : Syntax) : Syntax =
 both
   type Color = | Red | Green (List Integer)
 
-main = (debug (length [1, 2] * 2), swapped _-_ 1 10, declared, debug ((x ⇒ x) 3))
+main = (debug (length [1, 2] × 2), swapped _−_ 1 10, declared, debug ((x ⇒ x) 3))
 ";
     let project = |surface: Surface, main: &str| {
         let manifest = Manifest {
@@ -1347,8 +1347,8 @@ main = (debug (length [1, 2] * 2), swapped _-_ 1 10, declared, debug ((x ⇒ x) 
         .unwrap_or_else(|diagnostic| panic!("{}", diagnostic.render()));
     assert!(
         lisp.contains("(both (type (Color) Red (Green (List Integer))))")
-            && lisp.contains("(debug (_*_ (length (list 1 2)) 2))")
-            && lisp.contains("(swapped _-_ 1 10)")
+            && lisp.contains("(debug (_×_ (length (list 1 2)) 2))")
+            && lisp.contains("(swapped _−_ 1 10)")
             && lisp.contains("Standard.Notation.(debug ((x ⇒ x) 3))"),
         "{lisp}"
     );
@@ -1358,7 +1358,7 @@ main = (debug (length [1, 2] * 2), swapped _-_ 1 10, declared, debug ((x ⇒ x) 
         .unwrap_or_else(|diagnostic| panic!("{}", diagnostic.render()));
     assert!(
         standard.contains("both\n  type Color = | Red | Green (List Integer)")
-            && standard.contains("debug ((length [1, 2]) * 2)")
+            && standard.contains("debug ((length [1, 2]) × 2)")
             && standard.contains(", (debug ((x ⇒ x) 3)))"),
         "{standard}"
     );
@@ -1453,13 +1453,13 @@ fn operators_are_parenthesized_where_precedence_needs_it() {
             .to_owned()
     };
     [
-        ("(define main (* (+ 1 2) 3))", "main = (1 + 2) * 3"),
-        ("(define main (+ 1 (* 2 3)))", "main = 1 + 2 * 3"),
-        ("(define main (- 10 (- 3 2)))", "main = 10 - (3 - 2)"),
-        ("(define main (- (- 10 3) 2))", "main = 10 - 3 - 2"),
+        ("(define main (× (+ 1 2) 3))", "main = (1 + 2) × 3"),
+        ("(define main (+ 1 (× 2 3)))", "main = 1 + 2 × 3"),
+        ("(define main (− 10 (− 3 2)))", "main = 10 − (3 − 2)"),
+        ("(define main (− (− 10 3) 2))", "main = 10 − 3 − 2"),
         ("(define main (:: 1 (:: 2 (list 3))))", "main = 1 ∷ 2 ∷ [3]"),
-        ("(define main (+ (negate 1) 2))", "main = - 1 + 2"),
-        ("(define main (negate (+ 1 2)))", "main = - (1 + 2)"),
+        ("(define main (+ (negate 1) 2))", "main = − 1 + 2"),
+        ("(define main (negate (+ 1 2)))", "main = − (1 + 2)"),
         (
             "(define main (+ 1 (if True 1 2)))",
             "main = 1 + if True then 1 else 2",
@@ -1473,11 +1473,8 @@ fn operators_are_parenthesized_where_precedence_needs_it() {
             "main = ((if True then 1 else 2), 3, 4)",
         ),
         ("(define main (pair (pair 1 2) 3))", "main = ((1, 2), 3)"),
-        ("(define main (== (+ 1 1) 2))", "main = 1 + 1 == 2"),
-        (
-            "(define main (== (== 1 1) True))",
-            "main = (1 == 1) == True",
-        ),
+        ("(define main (≡ (+ 1 1) 2))", "main = 1 + 1 ≡ 2"),
+        ("(define main (≡ (≡ 1 1) True))", "main = (1 ≡ 1) ≡ True"),
         (
             "(define main (map (lambda (x) (+ x 1)) (list 1)))",
             "main = map (x ⇒ x + 1) [1]",
@@ -1496,11 +1493,11 @@ fn operators_are_parenthesized_where_precedence_needs_it() {
 
 #[test]
 fn comments_follow_the_code_into_the_other_surface() {
-    let program = "-- Squares\nsquare x = x * x -- the square\n\n-- The answer\nmain = square 3\n";
+    let program = "-- Squares\nsquare x = x × x -- the square\n\n-- The answer\nmain = square 3\n";
     let lisp = converted(&compiled_in(Surface::Standard, program), Surface::Lisp);
     assert_eq!(
         lisp,
-        "; Squares\n(define (square x) (* x x)) ; the square\n\n; The answer\n(define main (square 3))\n"
+        "; Squares\n(define (square x) (× x x)) ; the square\n\n; The answer\n(define main (square 3))\n"
     );
     assert_eq!(
         converted(&compiled_in(Surface::Lisp, &lisp), Surface::Standard),
@@ -1558,7 +1555,7 @@ statistics numbers =
   size = length numbers -- never zero here
 
   -- Then the record
-  { total, size, mean = total / size }
+  { total, size, mean = total ÷ size }
   -- end of statistics
 
 main = statistics [1, 2, 3] -- the answer
@@ -1577,7 +1574,7 @@ main = statistics [1, 2, 3] -- the answer
     [
         "syntax expression \"twice\" body:expression = body + body\nmain = twice 2",
         "main = show (quote (x + 1))",
-        "circleArea radius =\n  open Float\n  pi * radius * radius\nmain = circleArea 2.0",
+        "circleArea radius =\n  open Float\n  pi × radius × radius\nmain = circleArea 2.0",
         "open (import \"lisp/notation\")\n; Lisp from here on\n(define main (+ 1 2))",
     ]
     .iter()
@@ -1585,7 +1582,7 @@ main = statistics [1, 2, 3] -- the answer
         assert_formats(Surface::Standard, program);
     });
     [
-        "; A comment\n(define (square x) (* x x))\n\n(define main (square 3)) ; nine",
+        "; A comment\n(define (square x) (× x x))\n\n(define main (square 3)) ; nine",
         "(define describe (match-lambda (0 \"none\") (n (when (< n 0)) \"negative\") (_ \"many\")))\n(define main (map describe (list 0 (negate 3) 7)))",
     ]
     .iter()
@@ -1653,11 +1650,11 @@ fn the_library_formats() {
 
 #[test]
 fn formatting_writes_lf_line_endings() {
-    let program = "-- Squares\r\nsquare x =\r\n  x * x -- the square\r\n\r\nmain = square 3\r\n";
+    let program = "-- Squares\r\nsquare x =\r\n  x × x -- the square\r\n\r\nmain = square 3\r\n";
     let formatted = assert_formats(Surface::Standard, program);
     assert_eq!(
         formatted,
-        "-- Squares\nsquare x = x * x -- the square\n\nmain = square 3\n"
+        "-- Squares\nsquare x = x × x -- the square\n\nmain = square 3\n"
     );
 }
 
@@ -1674,7 +1671,7 @@ fn data_declarations_keep_their_lines() {
 #[test]
 fn where_and_local_opens_keep_their_form() {
     let program = "sumOfSquares a b = square a + square b
-  where square x = x * x
+  where square x = x × x
 
 short a = double a where double x = x + x
 
@@ -1686,9 +1683,9 @@ cost order = subtotal + shipping -- the total
 
 longer someArgument anotherArgument =
   someArgument + anotherArgument + helperFunction someArgument
-    where helperFunction x = x * x * x * x
+    where helperFunction x = x × x × x × x
 
-circleArea radius = Float.(pi * radius * radius)
+circleArea radius = Float.(pi × radius × radius)
 
 main = (sumOfSquares 3 4, short 2, cost { prices = [60, 50] }, longer 1 2, circleArea 1.0)
 ";
@@ -1704,13 +1701,13 @@ main = (sumOfSquares 3 4, short 2, cost { prices = [60, 50] }, longer 1 2, circl
     let lisp = converted(
         &compiled_in(
             Surface::Lisp,
-            "(define (circleArea radius) Float.(* pi radius radius))\n(define (single x) (let ((y x)) y))\n(define main (pair (circleArea 1.0) (single 1)))\n",
+            "(define (circleArea radius) Float.(× pi radius radius))\n(define (single x) (let ((y x)) y))\n(define main (pair (circleArea 1.0) (single 1)))\n",
         ),
         Surface::Standard,
     );
     assert_eq!(
         lisp,
-        "circleArea radius = Float.(pi * radius * radius)\nsingle x =\n  y = x\n  y\nmain = (circleArea 1.0, single 1)\n"
+        "circleArea radius = Float.(pi × radius × radius)\nsingle x =\n  y = x\n  y\nmain = (circleArea 1.0, single 1)\n"
     );
 }
 
@@ -1718,7 +1715,7 @@ main = (sumOfSquares 3 4, short 2, cost { prices = [60, 50] }, longer 1 2, circl
 /// surface as the `if` chain it means, which converts back to the `cond`.
 #[test]
 fn lisp_cond_formats_as_written_and_converts_to_an_if_chain() {
-    let program = "(define (sign n) (cond ((< n 0) (negate 1)) ((== n 0) 0) (otherwise 1)))
+    let program = "(define (sign n) (cond ((< n 0) (negate 1)) ((≡ n 0) 0) (otherwise 1)))
 (define (grade score)
   (cond
     ((< score 50) \"fail\")
@@ -1729,12 +1726,12 @@ fn lisp_cond_formats_as_written_and_converts_to_an_if_chain() {
     let standard = converted(&compiled_in(Surface::Lisp, program), Surface::Standard);
     assert_eq!(
         standard,
-        "sign n = if n < 0 then - 1 else if n == 0 then 0 else 1
+        "sign n = if n < 0 then − 1 else if n ≡ 0 then 0 else 1
 grade score =
   if score < 50 then \"fail\"
   else if score < 90 then \"pass with a grade of good or better, but not quite excellent yet\"
   else abort \"no clause of this cond applies\"
-main = (map sign [- 5, 0, 5], grade 70)
+main = (map sign [− 5, 0, 5], grade 70)
 "
     );
     // An `if` chain of several conditions converts to the Lisp surface as a `cond`
@@ -1823,11 +1820,11 @@ fn lisp_arithmetic_and_logic_are_variadic() {
 
 #[test]
 fn variadic_calls_convert_both_ways() {
-    let program = "(define (total a b c) (+ a b c))\n(define main (pair (total 1 2 3) (foldLeft _+_ 0 (list (* 2 3) ((_+_ 1) 2)))))\n";
+    let program = "(define (total a b c) (+ a b c))\n(define main (pair (total 1 2 3) (foldLeft _+_ 0 (list (× 2 3) ((_+_ 1) 2)))))\n";
     let standard = converted(&compiled_in(Surface::Lisp, program), Surface::Standard);
     assert_eq!(
         standard,
-        "total a b c = a + b + c\nmain = (total 1 2 3, foldLeft _+_ 0 [2 * 3, (_+_ 1) 2])\n"
+        "total a b c = a + b + c\nmain = (total 1 2 3, foldLeft _+_ 0 [2 × 3, (_+_ 1) 2])\n"
     );
     assert_eq!(
         converted(&compiled_in(Surface::Standard, &standard), Surface::Lisp),
@@ -1873,15 +1870,15 @@ main = (row, rates)";
         standard(standard_text),
         "([1, 2, 3], [(\"low\", 0.5), (\"high\", 2.0)])"
     );
-    let lisp_text = "(define (scaled values) Standard.Notation.(map (x ⇒ x * 10) values))
-(define (sumOfSquares a b) Standard.Notation.(square a + square b where square x = x * x))
+    let lisp_text = "(define (scaled values) Standard.Notation.(map (x ⇒ x × 10) values))
+(define (sumOfSquares a b) Standard.Notation.(square a + square b where square x = x × x))
 (define main (pair (scaled (list 1 2)) (sumOfSquares 3 4)))";
     assert_eq!(lisp(lisp_text), "([10, 20], 25)");
     // The module's fixities apply inside the group too
     let memory = Memory(HashMap::from([
         (
             PathBuf::from("/project/main.mlisp"),
-            "Tight = import \"./tight\"\nmain = (1 + 2 * 3, Tight.(1 + 2 * 3))".to_owned(),
+            "Tight = import \"./tight\"\nmain = (1 + 2 × 3, Tight.(1 + 2 × 3))".to_owned(),
         ),
         (
             PathBuf::from("/project/tight.mlisp"),
@@ -1910,11 +1907,11 @@ fn a_local_open_group_must_end_where_its_line_ended() {
 #[test]
 fn local_open_brings_a_module_into_one_expression() {
     assert_eq!(
-        standard("area r = Float.(pi * r * r)\nmain = (area 2.0, 1 + 2)"),
+        standard("area r = Float.(pi × r × r)\nmain = (area 2.0, 1 + 2)"),
         "(12.566370614359172, 3)"
     );
     assert_eq!(
-        lisp("(define (area r) Float.(* pi r r))\n(define main (pair (area 2.0) (+ 1 2)))"),
+        lisp("(define (area r) Float.(× pi r r))\n(define main (pair (area 2.0) (+ 1 2)))"),
         "(12.566370614359172, 3)"
     );
     // Outside the parentheses the integer operators are back
@@ -1922,17 +1919,17 @@ fn local_open_brings_a_module_into_one_expression() {
     let lisp_text = converted(
         &compiled_in(
             Surface::Standard,
-            "area r = Float.(2.0 * pi * r)\nmain = area 1.0\n",
+            "area r = Float.(2.0 × pi × r)\nmain = area 1.0\n",
         ),
         Surface::Lisp,
     );
     assert_eq!(
         lisp_text,
-        "(define (area r) Float.(* 2.0 pi r))\n(define main (area 1.0))\n"
+        "(define (area r) Float.(× 2.0 pi r))\n(define main (area 1.0))\n"
     );
     assert_round_trip(
         Surface::Standard,
-        "area r = Float.(pi * r * r)\nmain = area 2.0",
+        "area r = Float.(pi × r × r)\nmain = area 2.0",
     );
 }
 
@@ -2010,9 +2007,10 @@ fn the_debug_macro_shows_its_source_text() {
         value("open (import \"./macros\")\nmain = debug (1 + 2)"),
         "\"1 + 2 = 3\""
     );
+    // `Syntax.render` writes the main spellings of the shorthands the source wrote
     assert_eq!(
         value("open (import \"./macros\")\nmain = debug ((1 + 2) * 3 :: [4])"),
-        "\"((1 + 2) * 3) ∷ [4] = [9, 4]\""
+        "\"((1 + 2) × 3) ∷ [4] = [9, 4]\""
     );
 }
 
@@ -2081,27 +2079,117 @@ fn ascii_shorthands_read_as_the_main_unicode_spellings() {
     );
 }
 
-/// The formatter writes the main Unicode spelling of each symbol, unless the manifest turns
-/// that off, and then it keeps each spelling as the source wrote it.
+/// The shorthands of arithmetic and equality read as `×`, `÷`, `−` and `≡`, both as operators
+/// and in their mixfix names, and `...` in a template repeats as `…` does, in both surfaces.
 #[test]
-fn formatting_writes_unicode_symbols_unless_told_not_to() {
-    let program = "main = (1 <= 2, \"<= in a string\", 0 :: [1], (x ⇒ x) 3)\n";
+fn arithmetic_equality_and_repetition_shorthands_read_as_the_main_spellings() {
+    let shown = standard("main = show (quote (x * y, x / y, x - y, - x, x == y))");
     assert_eq!(
-        formatted_in(Surface::Standard, program),
-        "main = (1 ≤ 2, \"<= in a string\", 0 ∷ [1], (x ⇒ x) 3)\n"
+        shown,
+        standard("main = show (quote (x × y, x ÷ y, x − y, − x, x ≡ y))")
     );
+    ["_×_", "_÷_", "_−_", "−_", "_≡_"]
+        .into_iter()
+        .for_each(|name| assert!(shown.contains(name), "{name} in {shown}"));
+    assert_eq!(
+        standard("main = (foldLeft _*_ 1 [2, 3, 4], map -_ [1], _/_ 7 2, _-_ 7 2, _==_ 1 1)"),
+        "(24, ([-1], (3, (5, True))))"
+    );
+    let pairs = |ellipsis: &str| {
+        standard(&format!(
+            "syntax expression \"pairsOf\" \"{{\" items:separated(expression, \",\") \"}}\" =\n  \
+             Form.list (items, items) {ellipsis}\nmain = pairsOf {{ 1, 2 }}"
+        ))
+    };
+    assert_eq!(pairs("..."), "[(1, 1), (2, 2)]");
+    assert_eq!(pairs("…"), "[(1, 1), (2, 2)]");
+    let lisp_program = |times: &str, divide: &str, minus: &str, equal: &str, ellipsis: &str| {
+        lisp(&format!(
+            "(syntax expression (\"twice\" items:expression+) (list items {ellipsis} items {ellipsis}))\n\
+             (define main (pair (list ({times} 2 3 4) ({divide} 7 2) ({minus} 7 2) (negate 1)) \
+             (pair ({equal} 1 1) (twice 1 2))))"
+        ))
+    };
+    assert_eq!(
+        lisp_program("*", "/", "-", "==", "..."),
+        "([24, 3, 5, -1], (True, [1, 2, 1, 2]))"
+    );
+    assert_eq!(
+        lisp_program("×", "÷", "−", "≡", "…"),
+        lisp_program("*", "/", "-", "==", "...")
+    );
+}
+
+/// A program formatted with a manifest that turns off the main Unicode spellings of symbols.
+fn formatted_keeping_shorthands(surface: Surface, program: &str) -> String {
+    let prelude = match surface {
+        Surface::Standard => PreludeChoice::Standard,
+        Surface::Lisp => PreludeChoice::Lisp,
+    };
     let memory = Memory(HashMap::from([(
         PathBuf::from("/project/main.mlisp"),
         program.to_owned(),
     )]));
     let manifest = Manifest {
+        prelude,
         format: Manifest::default().format.unicode_symbols(false),
         ..Manifest::default()
     };
-    let kept = Session::new("/project", manifest, &memory)
+    Session::new("/project", manifest, &memory)
         .format_file(Path::new("main.mlisp"))
-        .unwrap_or_else(|diagnostic| panic!("{}", diagnostic.render()));
-    assert_eq!(kept, program);
+        .unwrap_or_else(|diagnostic| panic!("{}", diagnostic.render()))
+}
+
+/// The formatter writes the main Unicode spelling of each symbol, unless the manifest turns
+/// that off, and then it keeps each spelling as the source wrote it.  A line that it keeps as
+/// written, such as a syntax rule and a use of one, gets the main spellings as well, except the
+/// `*` that repeats a group of pieces, which is not the operator.
+#[test]
+fn formatting_writes_unicode_symbols_unless_told_not_to() {
+    [
+        (
+            Surface::Standard,
+            "main = (1 <= 2, \"<= in a string\", 0 :: [1], (x ⇒ x) 3)\n",
+            "main = (1 ≤ 2, \"<= in a string\", 0 ∷ [1], (x ⇒ x) 3)\n",
+        ),
+        (
+            Surface::Standard,
+            "main = (6 * 7, 7 / 2, 10 - 3, - 4, 1 == 1, map -_ [1])\n",
+            "main = (6 × 7, 7 ÷ 2, 10 − 3, − 4, 1 ≡ 1, map −_ [1])\n",
+        ),
+        (
+            Surface::Standard,
+            "syntax expression \"listOf\" \"[\" items:(\"item\" item:expression \";\")* \"]\" = \
+             Form.list item ...\n\nmain = listOf [ item 6 * 7 ; item - 1 ; ]\n",
+            "syntax expression \"listOf\" \"[\" items:(\"item\" item:expression \";\")* \"]\" = \
+             Form.list item …\n\nmain = listOf [ item 6 × 7 ; item − 1 ; ]\n",
+        ),
+        // A rule of a block, whose line the formatter keeps with the block's
+        (
+            Surface::Standard,
+            "values x =\n  syntax expression \"listOf\" \"[\" items:(\"item\" item:expression \";\")* \
+             \"]\" = Form.list item ...\n  listOf [ item x * 2 ; item - x ; ]\n\nmain = values 3\n",
+            "values x =\n  syntax expression \"listOf\" \"[\" items:(\"item\" item:expression \";\")* \
+             \"]\" = Form.list item …\n  listOf [ item x × 2 ; item − x ; ]\n\nmain = values 3\n",
+        ),
+        (
+            Surface::Lisp,
+            "(define main (list (* 6 7) (/ 7 2) (- 10 3) (negate 4)))\n(define same (== 1 1))\n",
+            "(define main (list (× 6 7) (÷ 7 2) (− 10 3) (negate 4)))\n(define same (≡ 1 1))\n",
+        ),
+        (
+            Surface::Lisp,
+            "(syntax expression (\"twice\" items:(\"item\" item:expression)*) (list item ... item ...))\n\
+             (define main (twice item 1 item (- 2)))\n",
+            "(syntax expression (\"twice\" items:(\"item\" item:expression)*) (list item … item …))\n\
+             (define main (twice item 1 item (− 2)))\n",
+        ),
+    ]
+    .into_iter()
+    .for_each(|(surface, program, main)| {
+        assert_eq!(formatted_in(surface, program), main);
+        assert_eq!(formatted_keeping_shorthands(surface, program), program);
+    });
 }
 
 /// An operator that a Lisp file writes by its first part stays that operator when formatted,

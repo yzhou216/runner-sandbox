@@ -40,7 +40,7 @@ use crate::{
     },
     operator, print_module, spelling, splice_index, starting_target, surface_step, target,
     type_spelling, unconvertible, unquoted, without_empty_blocks, written_as_local_open,
-    written_as_value, written_as_where,
+    written_as_value, written_as_where, written_pieces,
 };
 
 /// Marker of the standard surface's line comments
@@ -444,7 +444,7 @@ impl Printer<'_> {
     }
 
     /// How a conversion spells a name, or the error for one of the Lisp layer's aliases, such
-    /// as `-` for the prelude's `_-_`, that keeps its own spelling because what it stands for
+    /// as `−` for the prelude's `_−_`, that keeps its own spelling because what it stands for
     /// is not visible under that name, as inside `Float.( ... )`.  The standard surface binds
     /// none of those aliases, so it has no way to write the name there.
     fn written_spelling(&self, identifier: &Identifier) -> Outcome<Symbol> {
@@ -896,7 +896,13 @@ impl Printer<'_> {
             level
                 .map(|level| format!(" level {}", raw(level)))
                 .unwrap_or_default(),
-            spaced(pieces.as_group().unwrap_or_default().iter().map(raw)),
+            spaced(
+                written_pieces(pieces)
+                    .as_group()
+                    .unwrap_or_default()
+                    .iter()
+                    .map(raw)
+            ),
             self.tree(&template, &[], span, Position::Line, 0)?
         ))
     }

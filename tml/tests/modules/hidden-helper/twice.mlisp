@@ -4,7 +4,7 @@
 
 -- A syntax rule whose template calls a helper that the module hides.  Templates resolve names
 -- where they are defined, so the rule works in importers that cannot name the helper.
-double x = x * 2
+double x = x × 2
 
 syntax expression "twice" body:expression = double body
 

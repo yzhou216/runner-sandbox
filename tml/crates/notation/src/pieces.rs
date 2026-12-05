@@ -22,13 +22,20 @@ fn error(message: impl Into<String>, at: &Syntax) -> Box<Diagnostic> {
     Box::new(Diagnostic::error("malformed-piece", message).at_optional(at.span.clone()))
 }
 
+/// The repetition that a suffix spells.  A name counts as the suffix that it was written as as
+/// well as the one it reads as, since a token alias in scope, such as the shorthand `*` of
+/// `×`, may have read the written suffix as another name.
 fn suffix_of(item: Option<&Syntax>) -> Option<Repeat> {
-    match item.and_then(Syntax::as_name).map(|name| &**name) {
-        Some("+") => Some(Repeat::OneOrMore),
-        Some("*") => Some(Repeat::ZeroOrMore),
-        Some("?") => Some(Repeat::Optional),
+    let spelled = |spelling: &str| match spelling {
+        "+" => Some(Repeat::OneOrMore),
+        "*" => Some(Repeat::ZeroOrMore),
+        "?" => Some(Repeat::Optional),
         _ => None,
-    }
+    };
+    let item = item.filter(|item| item.as_name().is_some())?;
+    item.as_name()
+        .and_then(|name| spelled(name))
+        .or_else(|| item.span.as_ref().and_then(|span| spelled(span.text())))
 }
 
 /// A category spelling with an optional suffix, such as `pattern+`.
@@ -162,6 +169,7 @@ fn alternatives(items: &[Syntax]) -> Outcome<Arc<[Arc<[Piece]>]>> {
 
 #[cfg(test)]
 mod tests {
+    use meta_lisp_diagnostics::{SourceFile, Span};
     use meta_lisp_tree::ScopeSet;
 
     use super::*;
@@ -233,5 +241,33 @@ mod tests {
         ));
         assert!(matches!(&pieces[1], Piece::Group { alternatives, .. } if alternatives.len() == 2));
         assert!(matches!(&pieces[2], Piece::Separated { separator, .. } if &**separator == ","));
+    }
+
+    /// The standard prelude reads `*` as `×`, and a group followed by a `*` written that way
+    /// still repeats zero or more times, while one followed by a written `×` does not.
+    #[test]
+    fn a_suffix_counts_as_it_was_written() {
+        let source = SourceFile::new("rule.mlisp", "*");
+        let aliased = Syntax::name("×", Some(Span::new(source, 0, 1)), ScopeSet::empty());
+        let group = || Syntax::group([name("item:expression")], None);
+        let pieces = parse_pieces(&[name("items:"), group(), aliased]).expect("pieces read");
+        assert!(matches!(
+            &pieces[..],
+            [Piece::Group {
+                repeat: Repeat::ZeroOrMore,
+                ..
+            }]
+        ));
+        let pieces = parse_pieces(&[group(), name("×")]).expect("pieces read");
+        assert!(matches!(
+            &pieces[..],
+            [
+                Piece::Group {
+                    repeat: Repeat::One,
+                    ..
+                },
+                Piece::Hole { .. }
+            ]
+        ));
     }
 }
