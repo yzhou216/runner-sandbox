@@ -5,7 +5,8 @@
 # Builds each package of strictdeps/batches/<batch>.txt with strictDeps = true
 # at the nixpkgs revision in strictdeps/rev, and compares it with the cached
 # build without strictDeps.  results-<batch> holds status.tsv, the comparison
-# reports, and the logs of failed builds.
+# reports, and the logs of failed builds.  A commit message with [no-probe]
+# skips it.
 name: nixpkgs strictdeps probe
 on: push
 concurrency:
@@ -16,6 +17,7 @@ defaults:
     shell: bash
 jobs:
   probe:
+    if: ${{ !contains(github.event.head_commit.message, '[no-probe]') }}
     strategy:
       fail-fast: false
       max-parallel: 16

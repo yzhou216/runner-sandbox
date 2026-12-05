@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds each package of strictdeps/verify/<batch>.txt from a nixpkgs fork
+# commit with the strictDeps fixes (TREE_A, or TREE_B, which adds the qt6
+# qmake path hook) on the batch's system, and compares it with the cached
+# build of the nixpkgs-unstable commit in strictdeps/rev.  A commit message
+# with [no-verify] skips it.
+name: nixpkgs strictdeps verify
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  TREE_A: afccbb13f6192aed05cce69e46a7c6cf49bd29ca
+  TREE_B: dab066709683503e7e6143011413fa15056533e8
+jobs:
+  verify:
+    if: ${{ !contains(github.event.head_commit.message, '[no-verify]') }}
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - { batch: x86_64-linux-plain-1, runner: ubuntu-latest, tree: A }
+          - { batch: x86_64-linux-plain-2, runner: ubuntu-latest, tree: A }
+          - { batch: x86_64-linux-plain-3, runner: ubuntu-latest, tree: A }
+          - { batch: x86_64-linux-plain-4, runner: ubuntu-latest, tree: A }
+          - { batch: x86_64-linux-plain-5, runner: ubuntu-latest, tree: A }
+          - { batch: x86_64-linux-plain-6, runner: ubuntu-latest, tree: A }
+          - { batch: x86_64-linux-plain-7, runner: ubuntu-latest, tree: A }
+          - { batch: x86_64-linux-qt5-1, runner: ubuntu-latest, tree: A }
+          - { batch: x86_64-linux-qt5-2, runner: ubuntu-latest, tree: A }
+          - { batch: x86_64-linux-qt5-3, runner: ubuntu-latest, tree: A }
+          - { batch: x86_64-linux-qt6-1, runner: ubuntu-latest, tree: B }
+          - { batch: aarch64-linux-plain-1, runner: ubuntu-24.04-arm, tree: A }
+          - { batch: aarch64-linux-plain-2, runner: ubuntu-24.04-arm, tree: A }
+          - { batch: aarch64-linux-plain-3, runner: ubuntu-24.04-arm, tree: A }
+          - { batch: aarch64-linux-plain-4, runner: ubuntu-24.04-arm, tree: A }
+          - { batch: aarch64-linux-plain-5, runner: ubuntu-24.04-arm, tree: A }
+          - { batch: aarch64-linux-plain-6, runner: ubuntu-24.04-arm, tree: A }
+          - { batch: aarch64-linux-plain-7, runner: ubuntu-24.04-arm, tree: A }
+          - { batch: aarch64-linux-qt5-1, runner: ubuntu-24.04-arm, tree: A }
+          - { batch: aarch64-linux-qt5-2, runner: ubuntu-24.04-arm, tree: A }
+          - { batch: aarch64-linux-qt5-3, runner: ubuntu-24.04-arm, tree: A }
+          - { batch: aarch64-linux-qt6-1, runner: ubuntu-24.04-arm, tree: B }
+          - { batch: aarch64-darwin-plain-1, runner: macos-latest, tree: A }
+          - { batch: aarch64-darwin-plain-2, runner: macos-latest, tree: A }
+          - { batch: aarch64-darwin-plain-3, runner: macos-latest, tree: A }
+          - { batch: aarch64-darwin-plain-4, runner: macos-latest, tree: A }
+          - { batch: aarch64-darwin-qt5-1, runner: macos-latest, tree: A }
+          - { batch: aarch64-darwin-qt5-2, runner: macos-latest, tree: A }
+          - { batch: aarch64-darwin-qt5-3, runner: macos-latest, tree: A }
+          - { batch: aarch64-darwin-qt6-1, runner: macos-latest, tree: B }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - if: runner.os == 'Linux'
+        uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify the batch
+        env:
+          BATCH: ${{ matrix.batch }}
+          TREE: ${{ matrix.tree == 'B' && env.TREE_B || env.TREE_A }}
+          BUILD_MINUTES: "320"
+        run: strictdeps/verify.sh "$BATCH" "$TREE"
+      - name: Pack the results
+        if: always()
+        run: tar -cf results.tar results
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.batch }}
+          path: results.tar
