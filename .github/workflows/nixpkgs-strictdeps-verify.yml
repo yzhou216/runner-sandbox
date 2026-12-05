@@ -2,11 +2,10 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Builds each package of strictdeps/verify/<batch>.txt from a nixpkgs fork
-# commit with the strictDeps fixes (TREE_A, or TREE_B, which adds the qt6
-# qmake path hook) on the batch's system, and compares it with the cached
-# build of the nixpkgs-unstable commit in strictdeps/rev.  A commit message
-# with [no-verify] skips it.
+# Builds each package of strictdeps/verify/<batch>.txt from the nixpkgs fork
+# commit with the strictDeps fixes given by the matrix entry, on the batch's
+# system, and compares it with the cached build of the nixpkgs-unstable
+# commit in strictdeps/rev.  A commit message with [no-verify] skips it.
 name: nixpkgs strictdeps verify
 on: push
 concurrency:
@@ -15,10 +14,6 @@ concurrency:
 defaults:
   run:
     shell: bash
-env:
-  TREE_A: afccbb13f6192aed05cce69e46a7c6cf49bd29ca
-  TREE_B: dab066709683503e7e6143011413fa15056533e8
-  TREE_D: bf3c51b8a614a8d086f318e6923a9fd982e0767c
 jobs:
   verify:
     if: ${{ !contains(github.event.head_commit.message, '[no-verify]') }}
@@ -27,9 +22,8 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - { batch: x86_64-linux-recheck-1, runner: ubuntu-latest, tree: D }
-          - { batch: aarch64-linux-recheck-1, runner: ubuntu-24.04-arm, tree: D }
-          - { batch: aarch64-darwin-recheck-1, runner: macos-latest, tree: D }
+          - { batch: x86_64-linux-qtwl-1, runner: ubuntu-latest, tree: 8bec7e70a880dff3bc130eb89acb30d97092330d }
+          - { batch: aarch64-linux-qtwl-1, runner: ubuntu-24.04-arm, tree: 8bec7e70a880dff3bc130eb89acb30d97092330d }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
@@ -44,7 +38,7 @@ jobs:
       - name: Verify the batch
         env:
           BATCH: ${{ matrix.batch }}
-          TREE: ${{ matrix.tree == 'B' && env.TREE_B || matrix.tree == 'D' && env.TREE_D || env.TREE_A }}
+          TREE: ${{ matrix.tree }}
           BUILD_MINUTES: "320"
         run: strictdeps/verify.sh "$BATCH" "$TREE"
       - name: Pack the results
