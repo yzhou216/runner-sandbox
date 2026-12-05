@@ -17,4 +17,12 @@ cached build of nixpkgs-unstable 478c8314389e.
 
 ## Runs
 
-Pending.
+- 47513566422: the qt5 wrapQtAppsHook qtwayland fix (commit 8bec7e70a880),
+  with strictDeps re-enabled in lomiri-ui-toolkit and lazarus, on x86_64-linux
+  and aarch64-linux.  lazarus-qt5 matches; lomiri-ui-toolkit,
+  lomiri-clock-app and lomiri-calculator-app only lose `qttools-5.15.19-bin`,
+  the Designer plugin directory of a build tool.
+- Shebang audit: 44 packages whose probe matched but whose cached build has
+  bash shebangs while bash is not a direct host input, built again with
+  `overrideAttrs { strictDeps = true; }` (`override: "true"`) to compare the
+  shebang lines that the reference comparison cannot see.
