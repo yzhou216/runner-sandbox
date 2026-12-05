@@ -267,6 +267,9 @@ struct FragmentOutcome {
     notation: Vec<NotationBinding>,
     /// The module an `%open` opened
     opened: Option<ModuleId>,
+    /// The step as a kernel form that the kernel's starting scope reads as the same step, when
+    /// the form as written does not
+    kernel: Option<Syntax>,
 }
 
 impl FragmentOutcome {
@@ -277,6 +280,7 @@ impl FragmentOutcome {
             defined: Vec::new(),
             notation: Vec::new(),
             opened: None,
+            kernel: None,
         }
     }
 }
@@ -450,20 +454,29 @@ impl Module<'_> {
             state = state.with_reading(line.read);
             let line_path = path.child(index);
             index += 1;
-            if self.is_program_macro(&line.syntax, &state) {
-                state = state.with_macro_call(line.syntax.span.as_ref().or(line.span.as_ref()));
-            }
-            if uses_program_rule(&line.syntax, &state) {
-                state = state.with_rule_use(line.span.as_ref().or(line.syntax.span.as_ref()));
+            let uses = program_rule_uses(&line.syntax, &state);
+            if !uses.is_empty() {
+                state =
+                    state.with_rule_uses(line.span.as_ref().or(line.syntax.span.as_ref()), uses);
             }
             let calls_macro = self.head_macro(&line.syntax, &state).is_some();
+            let program_call = self.is_program_macro(&line.syntax, &state);
             let call_span = line.syntax.span.clone().or_else(|| line.span.clone());
-            let expanded = self.expand_macros(line.syntax.clone(), &state, line_path, &[])?;
-            if calls_macro {
-                state = state.with_expansion(&line.syntax, &expanded);
+            let (expanded, received) =
+                self.expand_macros(line.syntax.clone(), &state, line_path, &[])?;
+            if let Some(received) = &received {
+                state = state.with_expansion(&line.syntax, received, &expanded, !program_call);
             }
+            // The expansion of a call of the program's own macro is located at the call
             let line = NextLine {
-                syntax: expanded,
+                syntax: if program_call {
+                    Syntax {
+                        span: call_span.clone(),
+                        ..expanded
+                    }
+                } else {
+                    expanded
+                },
                 span: line.span,
                 read: None,
                 rest: Vec::new(),
@@ -556,6 +569,7 @@ impl Module<'_> {
                         fragments.push(Fragment::Step {
                             form: Symbol::from(form.name()),
                             syntax: line.syntax.clone(),
+                            kernel: outcome.kernel,
                             notation: state.notation.clone(),
                             module: outcome.opened,
                             span: line.span.clone(),
@@ -583,7 +597,10 @@ impl Module<'_> {
                     }
                     let (expression, after) = self.expression(&line.syntax, state, line_path)?;
                     state = after;
-                    body = Some(expression);
+                    body = Some(match (program_call, &call_span) {
+                        (true, Some(call)) => located(expression, call),
+                        _ => expression,
+                    });
                 }
             }
         }
@@ -695,7 +712,18 @@ impl Module<'_> {
             },
             KernelForm::Data => self.data(&items, span, state, naming),
             KernelForm::Open => match items.as_slice() {
-                [_, module] => {
+                [head, module] => {
+                    let kernel = Syntax::group(
+                        [
+                            Syntax::name(
+                                KernelForm::Open.name(),
+                                head.span.clone(),
+                                head.scopes.clone(),
+                            ),
+                            self.kernel_module(module, &state),
+                        ],
+                        span.cloned(),
+                    );
                     let (exports, state) = self.static_module(module, state)?;
                     let scopes = self.module_scopes(module, &state).with(step);
                     let bindings = bind_exports(&state.bindings, &exports, &scopes, span.cloned());
@@ -708,6 +736,7 @@ impl Module<'_> {
                     };
                     Ok(FragmentOutcome {
                         opened: Some(exports.id.clone()),
+                        kernel: Some(kernel),
                         ..FragmentOutcome::of(
                             State {
                                 bindings,
@@ -831,8 +860,9 @@ impl Module<'_> {
             .is_some_and(|(module, _, _)| !self.loader.is_bundled(&module))
     }
 
-    /// The tree with calls of macros at its head expanded, until its head names no macro.
-    /// Each expansion is one step of a loop rather than a nested call, so a long chain of
+    /// The tree with calls of macros at its head expanded, until its head names no macro, and
+    /// the first call as its macro received it, its head and its arguments, when the tree is a
+    /// call.  Each expansion is one step of a loop rather than a nested call, so a long chain of
     /// expansions needs no deep stack.  `chain` names the macros already expanded on the way
     /// to this tree, outermost first.
     fn expand_macros(
@@ -841,33 +871,45 @@ impl Module<'_> {
         state: &State,
         path: Path,
         chain: &[Symbol],
-    ) -> Outcome<Syntax> {
-        let start = (syntax, chain.iter().cloned().collect::<Vector<Symbol>>());
-        let finished = std::iter::repeat(()).try_fold(start, |(syntax, chain), ()| {
-            match self.head_macro(&syntax, state) {
-                None => ControlFlow::Break(Ok(syntax)),
-                Some((module, function, shape)) => {
-                    match self.expand_call(&syntax, &module, function, shape, path, &chain, state) {
-                        Ok(result) => {
-                            let name = syntax
-                                .head_name()
-                                .cloned()
-                                .unwrap_or_else(|| Symbol::from("a macro"));
-                            ControlFlow::Continue((result, chain + Vector::unit(name)))
+    ) -> Outcome<(Syntax, Option<Vec<Syntax>>)> {
+        let start = (
+            syntax,
+            chain.iter().cloned().collect::<Vector<Symbol>>(),
+            None,
+        );
+        let finished =
+            std::iter::repeat(()).try_fold(start, |(syntax, chain, first), ()| {
+                match self.head_macro(&syntax, state) {
+                    None => ControlFlow::Break(Ok((syntax, first))),
+                    Some((module, function, shape)) => {
+                        match self
+                            .expand_call(&syntax, &module, function, shape, path, &chain, state)
+                        {
+                            Ok((received, result)) => {
+                                let name = syntax
+                                    .head_name()
+                                    .cloned()
+                                    .unwrap_or_else(|| Symbol::from("a macro"));
+                                ControlFlow::Continue((
+                                    result,
+                                    chain + Vector::unit(name),
+                                    first.or(Some(received)),
+                                ))
+                            }
+                            Err(error) => ControlFlow::Break(Err(error)),
                         }
-                        Err(error) => ControlFlow::Break(Err(error)),
                     }
                 }
-            }
-        });
+            });
         finished
             .break_value()
             .expect("an endless fold only stops by breaking")
     }
 
-    /// One expansion of a macro call.  The macro runs on its arguments with a fresh
-    /// introduction scope, which is flipped on its result: names the macro introduces get the
-    /// scope, and names from the call lose it, so neither can capture the other.
+    /// One expansion of a macro call, and the call as the macro received it, before the
+    /// introduction scope.  The macro runs on its arguments with a fresh introduction scope,
+    /// which is flipped on its result: names the macro introduces get the scope, and names from
+    /// the call lose it, so neither can capture the other.
     #[allow(clippy::too_many_arguments)]
     fn expand_call(
         &self,
@@ -878,7 +920,7 @@ impl Module<'_> {
         path: Path,
         chain: &Vector<Symbol>,
         state: &State,
-    ) -> Outcome<Syntax> {
+    ) -> Outcome<(Vec<Syntax>, Syntax)> {
         if *module == self.id {
             let head = syntax
                 .as_group()
@@ -926,7 +968,7 @@ impl Module<'_> {
         // An indented group after the call is one argument, the tree of its line, or the block
         // form of its lines; a group of bindings that a rule's `bindings` hole read stays a
         // block, which the macro can put where bindings go
-        let items = syntax
+        let received = syntax
             .as_group()
             .expect("a macro call is a group")
             .iter()
@@ -936,8 +978,11 @@ impl Module<'_> {
                 }
                 _ => Ok(item.clone()),
             })
-            .map(|item| item.map(|item| item.with_scope(introduction)))
             .collect::<Outcome<Vec<_>>>()?;
+        let items = received
+            .iter()
+            .map(|item| item.with_scope(introduction))
+            .collect::<Vec<_>>();
         let (head, arguments) = items.split_first().expect("a macro call has a head");
         let fits = if shape.rest {
             arguments.len() >= shape.fixed
@@ -964,10 +1009,11 @@ impl Module<'_> {
             rest: shape.rest.then(|| arguments[shape.fixed..].to_vec()),
             bindings: state.bindings.clone(),
         };
-        Ok(self
+        let result = self
             .loader
             .run_macro(&self.id, module, function, call, syntax.span.clone())?
-            .flip_scope(introduction))
+            .flip_scope(introduction);
+        Ok((received, result))
     }
 
     fn with_notation(&self, state: State, binding: NotationBinding) -> FragmentOutcome {
@@ -1336,6 +1382,48 @@ impl Module<'_> {
                     )),
                 }
             }
+        }
+    }
+
+    /// A module expression in kernel terms, which the kernel's starting scope reads as the same
+    /// module, as `mlisp expand` prints it: `%import` and `%field` by their kernel names, a name
+    /// that the module's starting scope binds, such as the prelude's `Float`, as an import of
+    /// the module it names, and any other name as written, since the module binds it itself.
+    fn kernel_module(&self, syntax: &Syntax, state: &State) -> Syntax {
+        let named = |form: KernelForm, head: &Syntax| {
+            Syntax::name(form.name(), head.span.clone(), head.scopes.clone())
+        };
+        match (self.head_form(syntax, state), syntax.as_group()) {
+            (Some(KernelForm::Import), Some([head, path])) => Syntax::group(
+                [named(KernelForm::Import, head), path.clone()],
+                syntax.span.clone(),
+            ),
+            (Some(KernelForm::Field), Some([head, record, label])) => Syntax::group(
+                [
+                    named(KernelForm::Field, head),
+                    self.kernel_module(record, state),
+                    label.clone(),
+                ],
+                syntax.span.clone(),
+            ),
+            _ => match identifier(syntax).map(|name| state.bindings.resolve(&name)) {
+                Some(Resolution::Found(Binding {
+                    target: Target::Module(id),
+                    span: None,
+                    ..
+                })) => Syntax::group(
+                    [
+                        Syntax::name(KernelForm::Import.name(), None, ScopeSet::empty()),
+                        Syntax::new(
+                            SyntaxKind::Text(Arc::from(&*self.loader.import_path(id, &self.id))),
+                            None,
+                            ScopeSet::empty(),
+                        ),
+                    ],
+                    syntax.span.clone(),
+                ),
+                _ => syntax.clone(),
+            },
         }
     }
 
@@ -1896,11 +1984,11 @@ impl Module<'_> {
             )),
             SyntaxKind::Block(block) if block.group => {
                 let read = self.read_group(block, &syntax.scopes, &state.notation)?;
-                let state = state.with_reading(Some(Span::new(
-                    block.source.clone(),
-                    block.start,
-                    block.end,
-                )));
+                let stretch = Span::new(block.source.clone(), block.start, block.end);
+                let uses = program_rule_uses(&read, &state);
+                let state = state
+                    .with_reading(Some(stretch.clone()))
+                    .with_rule_uses(Some(&stretch), uses);
                 self.expression(&read, state, path)
             }
             SyntaxKind::Block(block) => {
@@ -1954,16 +2042,24 @@ impl Module<'_> {
                     "an empty group has no value",
                     span.as_ref(),
                 )),
-                // A group led by a macro is a call, even with no arguments, as `(+)` is
+                // A group led by a macro is a call, even with no arguments, as `(+)` is.  The
+                // expansion of a call of the program's own macro is located at the call.
                 _ if self.head_macro(syntax, &state).is_some() => {
-                    let expanded = self.expand_macros(syntax.clone(), &state, path, &[])?;
-                    let state = if self.is_program_macro(syntax, &state) {
-                        state.with_macro_call(syntax.span.as_ref())
-                    } else {
-                        state
-                    }
-                    .with_expansion(syntax, &expanded);
-                    self.expression(&expanded, state, path.child("expanded"))
+                    let program_call = self.is_program_macro(syntax, &state);
+                    let (expanded, received) =
+                        self.expand_macros(syntax.clone(), &state, path, &[])?;
+                    let state = match &received {
+                        Some(received) => {
+                            state.with_expansion(syntax, received, &expanded, !program_call)
+                        }
+                        None => state,
+                    };
+                    let (expression, state) =
+                        self.expression(&expanded, state, path.child("expanded"))?;
+                    Ok(match (program_call, &span) {
+                        (true, Some(call)) => (located(expression, call), state),
+                        _ => (expression, state),
+                    })
                 }
                 [single] if self.head_form(syntax, &state).is_none() => {
                     self.expression(single, state, path)
@@ -2375,7 +2471,7 @@ impl Module<'_> {
     /// `(%clause (pattern ...) [(%when expression pattern)] body)`.
     fn clause(&self, syntax: &Syntax, state: State, path: Path) -> Outcome<(Clause, State)> {
         // Clauses can be macro calls, as `Form.clause` is
-        let syntax = &self.expand_macros(syntax.clone(), &state, path.child("clause"), &[])?;
+        let (syntax, _) = &self.expand_macros(syntax.clone(), &state, path.child("clause"), &[])?;
         let items = group_items(syntax);
         if self.head_form(syntax, &state) != Some(KernelForm::Clause) {
             return Err(error(
@@ -2617,23 +2713,100 @@ impl Module<'_> {
     }
 }
 
-/// The scopes on the first name of a tree, which `open` gives the names it brings in.
-/// Whether a syntax rule of the program built part of a line, as the introduction scope of one
-/// of its uses on a name of the line shows.  The printers find such a rule by its introduced
-/// names in the kernel terms too, but a rule whose template builds shared forms, such as
-/// `Form.lambda`, leaves none there.
-fn uses_program_rule(syntax: &Syntax, state: &State) -> bool {
-    match &syntax.kind {
-        SyntaxKind::Name(_) => syntax.span.as_ref().is_some_and(|span| {
-            state
-                .notation
-                .rules
+/// The uses of the program's own syntax rules that built part of a line, each with its span
+/// and its rule, in the order of the line, as the introduction scope of a use on the names that
+/// the use's template wrote shows.  A template gives what it builds the span of the whole use,
+/// so the introduction scope that a name with that span carries names the use.  A rule whose
+/// template builds shared forms, such as `Form.lambda`, leaves no name in the kernel terms,
+/// which is why the uses are found before expansion.
+fn program_rule_uses(syntax: &Syntax, state: &State) -> Vec<(Span, Arc<SyntaxRule>)> {
+    fn found(syntax: &Syntax, rules: &[&Arc<SyntaxRule>]) -> Vec<(Span, Arc<SyntaxRule>)> {
+        match &syntax.kind {
+            SyntaxKind::Name(_) => syntax
+                .span
                 .iter()
-                .filter(|rule| !rule.is_bundled())
-                .any(|rule| syntax.scopes.contains(rule.introduction(span)))
-        }),
-        SyntaxKind::Group(items) => items.iter().any(|item| uses_program_rule(item, state)),
-        _ => false,
+                .flat_map(|span| {
+                    rules
+                        .iter()
+                        .filter(|rule| syntax.scopes.contains(rule.introduction(span)))
+                        .map(|rule| (span.clone(), Arc::clone(rule)))
+                })
+                .collect(),
+            SyntaxKind::Group(items) => items.iter().flat_map(|item| found(item, rules)).collect(),
+            _ => Vec::new(),
+        }
+    }
+    let rules = state
+        .notation
+        .rules
+        .iter()
+        .filter(|rule| !rule.is_bundled())
+        .collect::<Vec<_>>();
+    found(syntax, &rules)
+        .into_iter()
+        .fold(Vec::new(), |uses, (span, rule)| {
+            if uses.iter().any(|(seen, other): &(Span, Arc<SyntaxRule>)| {
+                *seen == span && Arc::ptr_eq(other, &rule)
+            }) {
+                uses
+            } else {
+                uses.into_iter().chain([(span, rule)]).collect()
+            }
+        })
+}
+
+/// An expression located at another place: the term itself, not the terms inside it.
+fn located(expression: Expression, place: &Span) -> Expression {
+    let span = Some(place.clone());
+    match expression {
+        Expression::Name(name) => Expression::Name(Identifier { span, ..name }),
+        Expression::Literal(literal, _) => Expression::Literal(literal, span),
+        Expression::Apply {
+            function,
+            arguments,
+            ..
+        } => Expression::Apply {
+            function,
+            arguments,
+            span,
+        },
+        Expression::Lambda { clauses, .. } => Expression::Lambda { clauses, span },
+        Expression::Let {
+            fragments, body, ..
+        } => Expression::Let {
+            fragments,
+            body,
+            span,
+        },
+        Expression::Record { fields, .. } => Expression::Record { fields, span },
+        Expression::Field { record, label, .. } => Expression::Field {
+            record,
+            label,
+            span,
+        },
+        Expression::Update { record, fields, .. } => Expression::Update {
+            record,
+            fields,
+            span,
+        },
+        Expression::Annotate {
+            expression,
+            annotation,
+            ..
+        } => Expression::Annotate {
+            expression,
+            annotation,
+            span,
+        },
+        Expression::Quote {
+            template, splices, ..
+        } => Expression::Quote {
+            template,
+            splices,
+            span,
+        },
+        Expression::Import { module, path, .. } => Expression::Import { module, path, span },
+        Expression::Constructor(info, _) => Expression::Constructor(info, span),
     }
 }
 
@@ -2649,6 +2822,7 @@ fn kernel_scopes(state: &State) -> ScopeSet {
         .unwrap_or_default()
 }
 
+/// The scopes on the first name of a tree, which `open` gives the names it brings in.
 fn first_name_scopes(syntax: &Syntax) -> ScopeSet {
     match &syntax.kind {
         SyntaxKind::Group(items) => items.first().map(first_name_scopes).unwrap_or_default(),
