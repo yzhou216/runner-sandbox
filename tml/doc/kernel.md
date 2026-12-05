@@ -371,9 +371,10 @@ expression-before-end
    ╰────
 ```
 
-If the last line is a binding, the block must be a file (see
-[the file rule](#the-file-rule)).  A nested block that ends in a binding is an
-error.
+If the last line is a binding, the block's value is the record of its bindings,
+as [the file rule](#the-file-rule) describes for a file.  A block of lines `L1`
+to `Ln` then reads as `(%let (L1 ... Ln) (%record ...))`, so a nested block that
+ends in a binding is a nested module ([modules](modules.md#files-are-modules)).
 
 ### Recursive groups
 
@@ -383,7 +384,10 @@ name the group defines is in scope in every fragment of the group and in
 everything after it.  Each other fragment (`%open`, `%syntax`, `%fixity`,
 `%token`, `%alias`, `%hide`, `%macro` and `%mixfix`) is a step of its own, and
 its scope is the steps after it and the body.  Blank lines and comment lines do
-not end a run.
+not end a run.  A `%macro` step binds the macro's name in this way, but its
+function is a value of the recursive group that starts right after the step, so
+the function can call the functions defined on the lines below the macro, up to
+the next step.
 
 ```haskell
 isEven n = if n == 0 then True else isOdd (n - 1)
@@ -398,11 +402,17 @@ Data types belong to groups in the same way, so mutually recursive types go on
 consecutive lines, and a function in the group can use constructors declared
 after it.
 
-Functions in a group may be mutually recursive.  A non-function value may use
-any function of its group, but a value that refers to itself without passing
-through a `%lambda`, such as `ones = 1 ∷ ones`, is rejected
-([types](types.md)).  The non-function values of a group are evaluated in
-dependency order.
+Functions in a group may be mutually recursive, but a value that is not a
+function may not need itself, directly or through other definitions.  The rule
+is stated on the strongly connected components of the group's references,
+counting references inside a `%lambda` too.  In a component with a cycle, which
+is more than one definition or one definition that refers to itself, every
+definition must be a function: a `%define` whose expression is a `%lambda`,
+possibly inside `%annotate`.  So `ones = 1 ∷ ones` is rejected, and so is a
+value that calls a function of its group that refers back to the value
+([types](types.md#recursive-values)).  The functions of a group are created
+first, and its other values are then evaluated in dependency order, and in text
+order where they are independent.
 
 ### Clause merging
 
@@ -501,6 +511,11 @@ Form names are resolved by scope like any other name, so a scope that binds its
 own `%define` has shadowed the form.  The names of forms other than the
 primitives cannot be used as values; `f = %lambda` is an error.
 
+While mixfix is on, as it is in the prelude's starting scope, parentheses around
+a single item that is itself a group only group it: `((f x))` reads as the tree
+`(f x)`.  Parentheses around a lone name or literal make a group of one, so
+`(x)` stays a group.  With mixfix off, every pair of parentheses makes a group.
+
 Each form receives its operands as trees and reads them according to its shape:
 as expressions, patterns, types or names.  The patterns of a `%clause` are read
 as patterns even when a surface first parsed them as an expression.
@@ -519,6 +534,16 @@ primitives.  [Types](types.md) gives the typing rule for every form below.
 (%clause (pattern ...) body)
 (%clause (pattern ...) (%when expression pattern) body)
 ```
+
+The group after `%clause` is a list of patterns, which the kernel splits by
+constructor arity as [patterns](#patterns) describes, so
+`(%clause (More head tail) body)` has the one pattern `More head tail` when
+`More` is a constructor with two fields, and
+`(%clause ((More head tail) count) body)` has two patterns.  By the rule for
+parentheses above, `(%clause ((More head tail)) body)` reads as the first of
+these, and `mlisp expand` prints a clause whose one pattern is a constructor
+with fields that way.  A list led by `%as`, `%or` or `%annotate` is that one
+pattern.
 
 A `%lambda` has one or more clauses, and every clause has the same number of
 patterns, at least one.  That number is the function's arity, and the function
@@ -597,7 +622,13 @@ application.  The pieces use the piece notation of [notation](notation.md)
 from their spelling with that fixed grammar, so the token rules in scope do not
 change what a piece means.  The template is a tree in which hole names stand for
 the matched text; `(%each name template)` repeats `template` once for each match
-of a repeated or optional group named `name`.
+of a repeated or optional group named `name`.  An item of a group in the
+template that is followed by `...` is repeated too, once per match, in the style
+of Scheme's `syntax-rules`.  When the item uses holes that a repeated category
+or an unnamed repeated group bound to sequences, it repeats once per item of
+those sequences, taking one item of each every time.  Otherwise it repeats once
+per match of the innermost named repeated or optional group that holds every
+hole of a named group that the item uses.  One `...` repeats one level.
 
 `%fixity` declares the fixity of each listed mixfix spelling.  The associativity
 is one of `left`, `right`, `none`, `prefix` and `postfix`, and the level is a
@@ -680,7 +711,9 @@ must have type `%tree → %tree`, or take a read-only scope description as an
 extra first argument ([macros](macros.md)).  A group or line headed by the
 macro's name is expanded at compile time.  A macro can be used only in modules
 that import the module defining it, because the compiler must type check and
-compile that module first.
+compile that module first.  The expression belongs to the recursive group after
+the `%macro` line ([recursive groups](#recursive-groups)), so it can call helper
+functions defined below the macro.
 
 ### Token rules
 
@@ -716,17 +749,27 @@ that name. `syntax` rules still apply.  The Lisp surface uses this
 |---|---|---|
 | Variable | `x` | Any value, and binds `x` |
 | Wildcard | `_` | Any value, and binds nothing |
-| Literal | `42`, `3.5`, `"text"` | An equal value |
+| Literal | `42`, `"text"` | An equal value |
 | Constructor | `Leaf`, `(Node left value right)`, `(_∷_ head tail)` | That constructor, with field patterns |
 | As | `(%as name pattern)` | What `pattern` matches, and binds the whole value to `name` |
 | Or | `(%or pattern ...)` | What any alternative matches |
+| Annotated | `(%annotate pattern type)` | What `pattern` matches, which must have the type |
 
 A name is a constructor pattern when it resolves to a constructor in scope,
 including an alias of one, and a variable otherwise; capitalization plays no
 part.  A constructor pattern has exactly as many field patterns as the
 constructor has fields.  A variable may appear only once in the patterns and
 guard of one clause.  Every alternative of a `%or` binds the same variables at
-the same types.
+the same types.  A float literal is not a pattern, because IEEE 754 equality is
+not reflexive and has two zeros; the type checker rejects it with the error
+`float-pattern` ([types](types.md#constructors-variables-and-pattern-types)).
+
+A list of patterns, such as the patterns of a clause, is split by constructor
+arity: a name that resolves to a constructor with `n` fields takes the `n`
+patterns after it as its fields, and every other item is one pattern.  A group
+inside a pattern is split the same way and must give exactly one pattern, so
+`(Node left value right)` is one constructor pattern, while
+`(Node left value right extra)` is the error `not-a-pattern`.
 
 ### Types
 
@@ -865,12 +908,12 @@ integers from 1 to 10, using integer division:
 (%define sum
   (%lambda
     (%clause (Done) 0)
-    (%clause ((More head tail)) (%integer.add head (sum tail)))))
+    (%clause (More head tail) (%integer.add head (sum tail)))))
 
 (%define count
   (%lambda
     (%clause (Done) 0)
-    (%clause ((More _ tail)) (%integer.add 1 (count tail)))))
+    (%clause (More _ tail) (%integer.add 1 (count tail)))))
 
 ; The integers from low to high, inclusive.
 (%define range
@@ -917,12 +960,17 @@ The row for kernel primitives includes the shapes of their operands.  Those
 shapes use a few fixed words and marks that are read by position inside a form
 and bound in no scope: `_` as the wildcard in kernel patterns and as the hole
 marker in the mixfix names given to `%fixity`; the category names, the word
-`application` and the piece notation inside `%syntax`; `%each` inside templates;
-`left`, `right`, `none`, `prefix` and `postfix` inside `%fixity`; `comment`,
-`delimiter`, `bracket` and `alias` inside `%token`; `off` and `on` inside
-`%mixfix`; and the path `"kernel"` for `%import`.  It also includes application,
-the reading of a group whose first item is not a form.  A program can still use
-every one of these words as an ordinary name.
+`application` and the piece notation inside `%syntax`; `%each` and `...` inside
+templates; `left`, `right`, `none`, `prefix` and `postfix` inside `%fixity`;
+`comment`, `delimiter`, `bracket` and `alias` inside `%token`; `off` and `on`
+inside `%mixfix`; and the path `"kernel"` for `%import`.  It also includes
+application, the reading of a group whose first item is not a form.  A program
+can still use every one of these words as an ordinary name.  `...` needs no `%`
+for the same reason as `left` inside `%fixity`: it is bound in no scope and
+means something only after an item of a template, so it takes no name from
+programs.  It keeps the spelling of Scheme's `syntax-rules`, which the templates
+of [prelude](prelude.md#syntax-rules) are written in, and both preludes declare
+it a delimiter, so that it is one token.
 
 Everything else is a library binding that any scope can shadow, hide or replace:
 comment markers, `,`, `.`, `[`, `{`, `=`, `→`, `|`, `:`, `⇒`, every operator

@@ -52,14 +52,23 @@ operators appear under their mixfix names.
 | `f x "a"` | `(f x "a")` | `Group [Name "f", Name "x", TextLiteral "a"]` |
 | `1 + 2` | `(_+_ 1 2)` | `Group [Name "_+_", IntegerLiteral 1, IntegerLiteral 2]` |
 | `if ready then 1 else 0` | `(if ready 1 0)` | `Group [Name "if_then_else_", Name "ready", IntegerLiteral 1, IntegerLiteral 0]` |
-| `type Color = \| Red \| Green` | `(type Color Red Green)` | `Group [Name "type", Name "Color", Name "Red", Name "Green"]` |
+| `type Color = \| Red \| Green` | `(type (Color) Red Green)` | `Group [Name "type", Group [Name "Color"], Name "Red", Name "Green"]` |
 
 In the Lisp surface `(+ 1 2)` is a call of the variadic `+` macro, which expands
-to the tree in the second row.  Named forms such as `type`, `define` and
-`lambda` are groups headed by a name that resolves to the prelude's form, and
-each has the same shape as its Lisp-surface spelling.  [Surfaces](surfaces.md)
-lists the forms.  Parentheses that only group, as in `debug (1 + 2)`, leave no
-node of their own; the printer adds them back where precedence needs them.
+to the tree in the second row.  A macro receives its arguments before they are
+expanded, so a macro given `(+ 1 2)` sees a group led by the name `+`, not that
+tree, and a Lisp program that wants a macro to see the tree of `1 + 2` writes
+`(_+_ 1 2)`.  Named forms such as `type`, `define` and `lambda` are groups
+headed by a name that resolves to the prelude's form, and each has the same
+shape as its Lisp-surface spelling.  [Surfaces](surfaces.md) lists the forms.  A
+`type` form holds the name and parameters of the type in one group, even when
+there are no parameters, since `%data` reads the item after the name as the
+parameter list.  A Lisp binding line may write `(type Color Red Green)`, which
+the Lisp layer's `type` rule reads as the tree in the last row, but in the Lisp
+surface a macro's argument is read as an expression, where that rule does not
+apply, so a Lisp call passes `(type (Color) Red Green)`.  Parentheses that only
+group, as in `debug (1 + 2)`, leave no node of their own; the printer adds them
+back where precedence needs them.
 
 ### Helper functions
 
@@ -96,9 +105,15 @@ without losing its span.
 
 `Syntax.render` always prints a tree in the standard surface, with normalized
 spacing and without comments, so `1  +  2  -- sum` renders as `1 + 2`, and the
-Lisp-surface `(+ 1 2)` renders as `1 + 2` too.  `Syntax.renderLisp` prints the
-Lisp surface.  Neither depends on the surface the source was written in, so a
-program means the same thing in every surface, as [goals](goals.md) requires.
+Lisp-surface `(_+_ 1 2)` renders as `1 + 2` too.  The Lisp-surface `(+ 1 2)`
+renders as `+ 1 2`, since its tree is a call of the macro `+`, which the
+standard surface writes as an application.  The text does not depend on the
+fixities in scope: an operator in the first or last hole of another operator is
+written in parentheses, so the tree of `1 + 2 * 3` renders as `1 + (2 * 3)`, and
+the text reads back as the same tree under any fixities.  `Syntax.renderLisp`
+prints the Lisp surface.  Neither depends on the surface the source was written
+in, only on the tree, so a program means the same thing in every surface, as
+[goals](goals.md) requires.
 `Syntax.location` uses paths relative to the project root, so its result is the
 same on every machine that builds the project.
 
@@ -239,6 +254,15 @@ A call is an application whose head resolves to a macro binding.  The macro
 receives every argument of that application, so `debug x y` is an arity error;
 `(debug x) y` applies the expansion to `y`.  A macro is not a value, and a macro
 name anywhere other than the head of an application is an error.
+
+A `macro` line is a step of its block, as `%macro` is
+([kernel](kernel.md#recursive-groups)), but the macro's function also sees the
+recursive group that starts on the next line: the value bindings after the
+macro, up to the next step.  The function can therefore call helpers defined
+below it, as `deriveShow` calls `showDeclaration` in the
+[worked example](#deriving-a-show-function).  Another `macro` line is a step
+that ends the group, so helpers that several macros share are defined above the
+first of them.
 
 <!-- example: file debugging.mlisp -->
 ```haskell
@@ -548,16 +572,22 @@ note names one level, innermost first.
 
 ## Surface conversion
 
-The surface converter prints a procedural macro call unexpanded, with its
-arguments printed in the target surface, because a transformer cannot be
-inverted.  `main = debug (1 + 2)` converts to `(define main (debug ...))` with
-the argument in Lisp spelling ([surfaces](surfaces.md)).  A call whose macro has
-no spelling in the target surface stays in its source surface through a local
-open, so Lisp `(+ a b c)` converts to `Lisp.Notation.((+ a b c))` in a
-standard-surface file.
+The surface converter prints a call of a program's procedural macro unexpanded,
+because a transformer cannot be inverted.  It writes each argument so that the
+target surface reads it as the same tree, so `main = debug (1 + 2)` converts to
+`(define main (debug (_+_ 1 2)))`, since the Lisp `(+ 1 2)` would hand `debug` a
+call of the variadic `+`.  A call whose arguments the target surface cannot
+write as the same trees stays in its source surface through a local open, so the
+Lisp `(define main (debug (+ 1 2)))` converts to
+`main = Lisp.Notation.(debug (+ 1 2))` in the standard surface
+([surfaces](surfaces.md#fallback)).  The Lisp layer's variadic macros are the
+exception to printing calls unexpanded: the converter knows their expansions, so
+the Lisp `(+ a b c)` converts to `a + b + c`, and `a + b + c` converts back to
+`(+ a b c)`.
 
-Conversion keeps every tree the same, so `Syntax.render` gives the same text
-before and after: the converted `debug` call still prints `1 + 2 = 3`.
+Conversion keeps every tree that a macro receives the same, so `Syntax.render`
+gives the same text before and after: the converted `debug` call still evaluates
+to `"1 + 2 = 3"`.
 `Syntax.location` is the one helper that looks at how the source is laid out, so
 conversion and `mlisp format` can change the line and column it reports.
 `mlisp convert` lists every macro call that uses `Syntax.location`, so those
@@ -585,8 +615,13 @@ written in the Lisp surface uses the short quote spellings and the variadic
   '(⧺ ,(Syntax.text (Syntax.render expression)) " = " (show ,expression)))
 ```
 
-Called from a Lisp-surface module, `(debug (+ 1 2))` evaluates to
-`"(+ 1 2) = 3"`.
+Called from a Lisp-surface module, `(debug (_+_ 1 2))` evaluates to
+`"1 + 2 = 3"`, as the standard-surface call does.  `(debug (+ 1 2))` evaluates
+to `"+ 1 2 = 3"`: its argument is a call of the variadic `+`, which `debug`
+receives unexpanded, and `Syntax.render` writes it in the standard surface as an
+application of `+`.  `mlisp convert` refuses this module, because the standard
+surface reads the name `⧺` in a quoted tree as a part of the operator `_⧺_`; a
+Lisp macro that should convert quotes `_⧺_` instead.
 
 ### Variadic arithmetic in the Lisp surface
 

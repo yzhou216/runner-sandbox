@@ -22,7 +22,7 @@ informally that each feature keeps it.  The parts are:
 - Hindley-Milner inference with let-polymorphism and no value restriction
 - algebraic data types with parameters, mixfix constructors and aliases
 - structural records with row polymorphism, using Leijen's scoped labels
-- built-in equality and ordering constraints in the style of Standard ML
+- a built-in constraint for equality and ordering in the style of Standard ML
   equality types
 - `Lazy` parameters, elaborated by bidirectional checking against known types
 - exhaustiveness and redundancy checking for every match
@@ -335,18 +335,19 @@ Under scoped labels, row variables have one kind, `Row`, and carry no side
 conditions.  Rémy's system tracks which labels a row variable lacks, through
 presence and absence flags or kinds indexed by label sets.  With scoped labels
 an inferred type lists exactly the fields a function uses and one row variable,
-and error messages have nothing extra to explain.  Type-changing update needs no
-extra machinery, and neither would record extension if a later version adds it,
-since extension is total under scoped labels and needs evidence of absence under
-Rémy's rows.  The system also has published soundness and principality results,
-and its algorithm is the ordinary unifier plus the step above.
+and error messages have nothing extra to explain.  Record extension, if a later
+version adds it, would need no extra machinery, since extension is total under
+scoped labels and needs evidence of absence under Rémy's rows.  The system also
+has published soundness and principality results, and its algorithm is the
+ordinary unifier plus the step above.
 
 In return the theory allows a row that contains a label twice, such as
 `{ x : Integer, x : String }`, where the first `x` shadows the second the way a
 later binding shadows an earlier one.  Version 1 has no construct that produces
 such a record: a literal or a written record type that repeats a label is an
-error, and update keeps a record's set of labels.  Programs never meet duplicate
-labels, and their meaning is already defined if extension is added later.
+error, and update keeps a record's labels and their types.  Programs never meet
+duplicate labels, and their meaning is already defined if extension is added
+later.
 
 ### Literals, projection and update
 
@@ -357,12 +358,13 @@ point), so equal types always print the same way.  Punning writes
 
 Projection `record.field` requires the record's type to unify with
 `{ field : a | rest }` and has type `a`.  Update `{ record with field = value }`
-requires every listed field to exist and may change a field's type: it has type
-`{ field : b | rest }` when `record` has type `{ field : a | rest }` and `value`
-has type `b`.  One update may list several fields, each once, and update fields
-can be punned.  Field names can be any names, including mixfix names such as
-`_+_`, which is how modules export operators (`Float._+_`).  The kernel has no
-record patterns, so programs take records apart by projection.
+requires every listed field to exist and keeps its type, as the kernel's
+`%update` does: when `record` has type `{ field : a | rest }`, `value` must have
+type `a`, and the update has the record's type.  One update may list several
+fields, each once, and update fields can be punned.  Field names can be any
+names, including mixfix names such as `_+_`, which is how modules export
+operators (`Float._+_`).  The kernel has no record patterns, so programs take
+records apart by projection.
 
 ```haskell
 horizontal point = point.x
@@ -372,7 +374,7 @@ moveRight distance point = { point with x = point.x + distance }
 -- moveRight : Integer → { x : Integer | rest } → { x : Integer | rest }
 
 relabel label item = { item with label }
--- relabel : a → { label : b | rest } → { label : a | rest }
+-- relabel : a → { label : a | rest } → { label : a | rest }
 
 summary list =
   count = length list
@@ -410,30 +412,29 @@ writes the same operations as `(record (name "Ada") (age 36))` and
 
 ## Equality and ordering
 
-Until overloading is decided, equality and ordering use two built-in constraints
+Until overloading is decided, equality and ordering use one built-in constraint
 in the style of Standard ML equality types. `Equatable a` says values of type
-`a` can be compared for equality, and `Comparable a` says they can be ordered.
+`a` can be compared, both for equality and for order.
 
 <!-- example: skip -->
 ```haskell
 _==_ : Equatable a ⇒ a → a → Boolean
 _≠_ : Equatable a ⇒ a → a → Boolean
-_<_  : Comparable a ⇒ a → a → Boolean
+_<_ : Equatable a ⇒ a → a → Boolean
 ```
 
 `_≤_`, `_>_` and `_≥_` have the type of `_<_`.  The prelude defines them with
 the kernel's structural `%equal` and `%compare` (see [kernel](kernel.md)), whose
-types carry the constraints, and binds `Equatable` and `Comparable` to the
-kernel's two built-in constraints.  In version 1 both constraints admit the same
-types:
+types carry the constraint, and binds `Equatable` to the kernel's built-in
+constraint.  These types admit it:
 
-| Type | Admits `Equatable` and `Comparable` |
+| Type | Admits `Equatable` |
 |---|---|
 | `Integer`, `Float`, `String`, `{}` | Always |
 | Data type, such as `List a` or `Tree a` | When every constructor field does, given that its parameters do |
 | Record type | When every field does; an open row passes the constraint to its row variable |
 | Function type | Never |
-| Constructor field of type `Lazy t` | When `t` does; comparison forces the thunk |
+| Constructor field of type `Lazy t` | Never, as for a function, since comparing it would run its code |
 | Abstract type from a signature | Never |
 | `Syntax` | Always; comparison ignores source spans and hygiene scopes |
 | Type variable | When the constraint is part of its type scheme |
@@ -441,7 +442,7 @@ types:
 Admission for a recursive data type is a fixed point over its definition, so
 `List (Integer → Integer)` does not admit equality and `List String` does.  A
 phantom parameter does not matter: `type Tagged tag = | Tagged Integer` always
-admits both.  An abstract type never admits either constraint, because
+admits it.  An abstract type never admits the constraint, because
 structural comparison would expose its representation: two sets built in
 different orders could hold the same elements in trees of different shapes.  A
 module that wants its abstract type compared exports a function such as `equal`.
@@ -461,18 +462,21 @@ member x list = match list
 -- member : Equatable a ⇒ a → List a → Boolean
 
 largest first second = if first < second then second else first
--- largest : Comparable a ⇒ a → a → a
+-- largest : Equatable a ⇒ a → a → a
 ```
 
-`Comparable a` implies `Equatable a`, so a type that needs both prints only
-`Comparable`.  A constraint on a concrete type is checked as soon as the type is
-known.  A constraint on a type variable stays with the variable, is generalized
-with it, and is checked again at each instantiation.  A constraint on a row
-variable means every field of that row admits it.  A constraint on a variable
-that occurs nowhere else in the type is dropped: `[] == []` is `True` for every
-element type, and the comparison needs no evidence at run time, so nothing
-depends on which type it is.  A signature has to state the constraints its
-definition needs; for `contains : a → List a → Boolean` defined as
+Ordering admits exactly the types that equality admits, so a variable whose
+values are ordered carries the same constraint as one whose values are only
+compared for equality.  A scheme with several constrained variables names them
+after one `Equatable`, as in `Equatable a b ⇒ a → a → b → b → Boolean`.  A
+constraint on a concrete type is checked as soon as the type is known.  A
+constraint on a type variable stays with the variable, is generalized with it,
+and is checked again at each instantiation.  A constraint on a row variable
+means every field of that row admits it.  A constraint on a variable that occurs
+nowhere else in the type is dropped: `[] == []` is `True` for every element
+type, and the comparison needs no evidence at run time, so nothing depends on
+which type it is.  A signature has to state the constraints its definition
+needs; for `contains : a → List a → Boolean` defined as
 `contains x list = member x list`, the error says that `contains` compares
 values of type `a` and suggests
 `contains : Equatable a ⇒ a → List a → Boolean`.
@@ -694,18 +698,24 @@ all list = foldRight _∧_ True list
 ```
 
 ```text
-type-mismatch
+lazy-type-variable
 
-  error: _∧_ takes its second argument lazily and cannot be used as an ordinary function here
+  error: a type variable cannot stand for the lazy type Lazy Boolean
    ╭─[source/example.mlisp:1:22]
  1 │ all list = foldRight _∧_ True list
    ·                      ─┬─
-   ·                       ╰─┤ foldRight expects a function of type a → b → b.
-   ·                         │ _∧_ has type Boolean → Lazy Boolean → Boolean, and b cannot stand for Lazy Boolean.
+   ·                       ╰── a function with lazy parameters cannot stand for one without them, nor the other way around
    ╰────
-  help: pass a lambda, which receives both arguments evaluated:
-          foldRight (left right ⇒ left ∧ right) True list
+  help: pass a lambda that calls the function, since a lambda takes its parameters as the type expected of it gives them; a function that its own recursive group calls before its type is known needs a signature to take lazy parameters
 ```
+
+`foldRight` expects a function of type `a → b → b`, and `_∧_` has the type
+`Boolean → Lazy Boolean → Boolean`, so `b` would have to stand for
+`Lazy Boolean`.  No type variable may stand for a `Lazy` type
+([elaboration](#elaboration)), since polymorphic code would then receive a thunk
+where it expects a value.  A lambda passed instead, as in
+`foldRight (left right ⇒ left ∧ right) True list`, receives both arguments
+evaluated.
 
 ## Recursion
 
@@ -772,17 +782,42 @@ itself, every definition must be a function, meaning its right-hand side expands
 to a `%lambda`, possibly under an annotation.  Clause-style definitions are
 functions.  A partial application such as `f = compose f g` is not.
 
+```haskell
+ones = 1 ∷ ones
+```
+
 ```text
 recursive-value
 
-  error: ones is defined in terms of itself, but it is not a function
+  error: `ones` needs its own value to be computed, so it has none
    ╭─[source/example.mlisp:1:1]
  1 │ ones = 1 ∷ ones
    · ───────┬───────
-   ·        ╰─┤ Evaluation is strict, so ones would be needed before it exists.
-   ·          │ Only functions may refer to themselves or to each other in a cycle.
+   ·        ╰── evaluation is strict, so only functions may refer to themselves or to each other in a cycle
    ╰────
-  help: build the value with a function that takes the length as an argument.
+```
+
+A value that calls a function of its group is in a cycle when the function
+refers back to it, and the note names the cycle:
+
+```haskell
+total = sum [1, 2]
+sum list = match list
+  | [] ⇒ total
+  | first ∷ rest ⇒ first + sum rest
+```
+
+```text
+recursive-value
+
+  error: `total` needs its own value to be computed, so it has none
+   ╭─[source/example.mlisp:1:1]
+ 1 │ total = sum [1, 2]
+   · ─────────┬────────
+   ·          ╰─┤ `total` refers to `sum`, which refers to `total`
+   ·            │ evaluation is strict, so only functions may refer to themselves or to each other in a cycle
+ 2 │ sum list = match list
+   ╰────
 ```
 
 The rule applies to lazy constructor fields too, so `ones = More 1 ones` is
@@ -1073,16 +1108,16 @@ notation.
 ## Overloading
 
 Overloading is deferred, and two interim mechanisms cover the common cases.  The
-`Equatable` and `Comparable` constraints give `_==_` and `_<_` one polymorphic
-type over all function-free types.  Arithmetic on floats uses separate operators
-from the module `Float`, which a program brings in with `open Float` in a block
-or `Float.(...)` for one expression.  That is shadowing in a scope, so `_+_`
-means integer addition outside it and float addition inside.  Literals have
-fixed types, `42` is an `Integer` and `3.14` is a `Float`, and programs convert
+`Equatable` constraint gives `_==_` and `_<_` one polymorphic type each over all
+function-free types.  Arithmetic on floats uses separate operators from the
+module `Float`, which a program brings in with `open Float` in a block or
+`Float.(...)` for one expression.  That is shadowing in a scope, so `_+_` means
+integer addition outside it and float addition inside.  Literals have fixed
+types, `42` is an `Integer` and `3.14` is a `Float`, and programs convert
 between them with explicit functions from `Float`.
 
-Type classes, as in Haskell, would make `Equatable` and `Comparable` classes
-with instances derived for function-free types, and would let `_+_` have a type
+Type classes, as in Haskell, would make equality and ordering classes with
+instances derived for function-free types, and would let `_+_` have a type
 like `Number a ⇒ a → a → a`.  Abstract types could provide their own
 instances, so a set could be compared as a set.  The costs are global instances
 in a language where every other binding is scoped and overridable, the coherence
@@ -1102,8 +1137,8 @@ behind them than type classes.
 Either choice needs new kernel forms for declaring and resolving constraints,
 and growing the kernel list counts as changing the [goals](goals.md).  Whatever
 is chosen must keep every version 1 program meaning what it meant: code written
-against `Equatable` and `Comparable` keeps its types, and `open Float` keeps
-working because it is only shadowing.
+against `Equatable` keeps its types, and `open Float` keeps working because it
+is only shadowing.
 
 ## Type error messages
 
@@ -1159,9 +1194,9 @@ keep both properties:
   finds its field, because the record's type must contain the field for the
   program to check.
 - `%equal` and `%compare` are defined on every value of every type that admits
-  the constraints.  The constraints exclude function types, the only values on
-  which structural comparison is undefined, and they exclude abstract types to
-  protect abstraction.
+  the constraint.  The constraint excludes function types and lazy fields, the
+  only values on which structural comparison is undefined, and it excludes
+  abstract types to protect abstraction.
 - The `Lazy` elaboration keeps an invariant: at run time a value of type
   `Lazy t` is always a thunk of a `t`, and a value of any other type is never a
   thunk.  The checker inserts a delay exactly where a `Lazy` type is expected

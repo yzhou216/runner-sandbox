@@ -10,9 +10,9 @@ The compiler and interpreter in `crates/` and the Lean model in `model/` meet
 every criterion of milestones M1, M3, M6, L1, L2 and L3 of
 [implementation](implementation.md#milestones), and every criterion of M0, M2,
 M4 and M5 but those that the table below names.  Every milestone also asks that
-its tests pass in continuous integration, which the repository does not have,
-though `nix flake check` runs on x86-64 and AArch64 runners outside it (see
-[testing](#testing)).  This page lists what works and every place where the code
+its tests pass under `nix flake check` on x86-64 and AArch64 GNU/Linux and on
+AArch64 Darwin, which they did on 2026-12-04 (see [tests](#tests)).  This page
+lists what works and every place where the code
 departs from the design documents.  Where it departs, the documents describe the
 target, and the entries below say what the code does today.
 
@@ -20,10 +20,10 @@ target, and the entries below say what the code does today.
 |---|---|
 | M0 | What `mlisp expand` prints for 2 of the 55 files under `tests/` that expand does not read back to the same kernel terms in the kernel's starting scope: `macros/features/forms.mlisp` and `macros/hygiene/logic.mlisp`, which quote a block of two lines, whose tree holds a group of one item that is itself a group, which no kernel text gives back (see [tests](#tests)) |
 | M1 | None |
-| M2 | Two examples of [types](types.md#version-1) do not type check, since type members are [not started](#not-started), and one of [types](types.md#functions-with-lazy-parameters-as-values) fails with another error than the one it shows (see [types and evaluation](#types-and-evaluation)) |
+| M2 | Two examples of [types](types.md#version-1) do not type check, since type members are [not started](#not-started) |
 | M3 | None |
-| M4 | `mlisp convert` refuses 3 of the 55 files under `tests/` that expand, which `crates/driver/tests/conversion/refusals.txt` lists: the 2 that define macros which quote a block, which the Lisp surface cannot write as the same tree and the fallback cannot hold, and `macros/lisp-quotes/quoting.mlisp`, whose quotation names the Lisp layer's variadic `⧺`, which the standard surface can neither write nor bind.  It converts the 3 files that call those macros, but their programs cannot be checked without the refused files (see [surface conversion](#surface-conversion-and-formatting)).  The property tests convert programs of every rule of both layers but the 8 whose forms the other surface cannot write, which they check are refused instead (see [testing](#testing)) |
-| M5 | `crates/driver/tests/documentation/known-failures.txt` lists 6 examples, which [tests](#tests) accounts for |
+| M4 | `mlisp convert` refuses 3 of the 55 files under `tests/` that expand, which `crates/driver/tests/conversion/refusals.txt` lists: the 2 that define macros which quote a block, which the Lisp surface cannot write as the same tree and the fallback cannot hold, and `macros/lisp-quotes/quoting.mlisp`, whose quotation names the Lisp layer's variadic `⧺`, which the standard surface can neither write nor bind.  It converts the 3 files that call those macros, but their programs cannot be checked without the refused files (see [surface conversion](#surface-conversion-and-formatting)).  The property tests convert programs of every rule of both layers but the 8 whose forms the other surface cannot write, which they check are refused instead (see [tests](#tests)) |
+| M5 | `crates/driver/tests/documentation/known-failures.txt` lists 4 examples, which [tests](#tests) accounts for |
 | M6 | None |
 | L1, L2, L3 | None |
 
@@ -81,7 +81,46 @@ check, with a document of 10,000 nested parentheses among them, and
 a child process.
 `nix flake check` builds the tool, runs the tests, the model's checks and each
 fuzz target over its seed corpus, and checks clippy, REUSE, formatting, and that
-groff and mandoc read the manual pages without a warning.
+groff and mandoc read the manual pages without a warning.  The project owner
+runs it on the development machine, an x86-64 GNU/Linux one, and on
+GitHub-hosted runners for x86-64 GNU/Linux (`ubuntu-latest`), AArch64 GNU/Linux
+(`ubuntu-24.04-arm`) and AArch64 Darwin (`macos-latest`), from a repository
+outside this one that keeps the results of its runs, and runs
+`cargo test --workspace` on a Windows runner (`windows-latest`), which leaves
+out the tests of native code.  On 2026-12-04 all four passed.  The check builds
+with optimizations and runs the native tests, so `even-odd.mlisp` makes its ten
+million tail calls natively, and a hundred million in `native.rs`, on x86-64 and
+on AArch64.
+
+`crates/driver/src/tests/properties.rs` generates random well-typed programs
+around each of 54 rules, written in either layer, and converts each to the other
+surface, back and to the other surface again, as
+[surface conversion](#surface-conversion-and-formatting) describes.  The rules
+are the operators of the operator table, the Lisp layer's variadic `+`, `*`,
+`⧺`, `and` and `or`, `if` and `cond`, local bindings of one name and of several,
+lambdas of one parameter and of several, pairs, lists and `∷`, records, record
+updates and punned fields, guarded clauses, `match` of integers with
+or-patterns, of pairs, of lists with list and cons patterns and of options, `▷`,
+`∘` and `⨾`, annotations with function, pair, list and alias types, floats in a
+local open, strings with escapes, quotations with `unquote` and `unquoteSplice`
+in both spellings of the Lisp layer, definitions by clauses with guards,
+signatures, data types, type aliases, operators of each of the five fixities at
+levels 0 to 10, macros with a context and remaining arguments, syntax rules of
+one and two holes and their uses, and `alias`, `hide` and `open`.  A rule that
+one layer lacks is written there as the forms it means, as `cond` is written as
+an `if` chain.  A rule's template is made of applications of names, since a
+conversion writes it as a quoted tree, and uses each hole, since the printers
+read a use back from where its holes are.  For the 8 rules whose forms the other
+surface cannot write, as
+[surface conversion](#surface-conversion-and-formatting) lists them, the test
+checks that conversion is refused with `unconvertible`: token rules, syntax
+rules with a level, annotated patterns, record types, anonymous functions of
+several clauses and several parameters, and quoted binding lines in the standard
+layer, and as-patterns and quoted parts of operators in the Lisp layer.
+`PROPTEST_CASES` sets the number of programs for each rule and layer, 16 by
+default.  On 2026-12-04 an optimized build on the development machine ran 10,000
+for each rule and layer, 1,080,000 programs, and 10,000 for each refused rule,
+in 55 minutes on 10 threads and at most 1.5 GB, without a failure.
 
 `tests/kernel/even-odd.mlisp` makes a chain of ten million mutually recursive
 tail calls.  The interpreter's continuation is a list of frames on the heap that
@@ -119,23 +158,17 @@ as printed.
 The checks of the documentation and of the nothing-reserved rule in
 [implementation](implementation.md#testing) are tests of the driver crate.
 `crates/driver/tests/documentation.rs` compiles the examples of the documents:
-of 219 blocks, 179 run and 40 are fragments, and 6 of those that run are listed
+of 224 blocks, 184 run and 40 are fragments, and 4 of those that run are listed
 in `crates/driver/tests/documentation/known-failures.txt`.
 `crates/driver/tests/prelude_names.rs` checks that no literal of the compiler
 crates spells a name that the library exports, except those its allow list
 names with a reason.
 
-The six known failures are departures that this page lists.  Four examples of
-[types](types.md#version-1) and [modules](modules.md#a-complete-example) need
-type members, which are [not started](#not-started), and one example of
-[types](types.md#functions-with-lazy-parameters-as-values) fails with the
-shorter error that [types and evaluation](#types-and-evaluation) describes.  The
-sixth, the `where` example of [notation](notation.md#examples), uses the
-kernel's `%let` in a program's own template, where
-[kernel](kernel.md#the-preludes-starting-scope) binds kernel forms only in the
-prelude's starting scope and through `import "kernel"`, as the code does.  The
-examples of `open M only name ...` are fragments, since they open a module that
-the documents do not show, and the form is not implemented (see
+The four known failures are examples of [types](types.md#version-1) and
+[modules](modules.md#a-complete-example) that need type members, which are
+[not started](#not-started).  The examples of
+`open M only name ...` are fragments, since they open a module that the
+documents do not show, and the form is not implemented (see
 [modules](#modules)).
 
 The four fuzz targets of [implementation](implementation.md#testing) are under
@@ -677,11 +710,9 @@ corpus test compares the abort messages of the native programs too.
   formatting work on kernel terms and the source around them (see below).  The
   one named form that the prelude's rules produce is `type`, which the prelude
   binds to `%data` with `%alias`: a data declaration in either surface is
-  `(type (Name parameter ...) constructor ...)`, so a macro can recognize it by
-  its head with `Context.sameBinding`.  The header is a group even without
-  parameters, `(type (Color) Red Green)`, where the table in
-  [macros](macros.md#the-syntax-type) shows `(type Color Red Green)`, since
-  `%data` reads a name followed by a group as a name and its parameters.
+  `(type (Name parameter ...) constructor ...)`, as
+  [macros](macros.md#the-syntax-type) shows, so a macro can recognize it by its
+  head with `Context.sameBinding`.
 - **A `Form` module for programs' rules.** The standard notation binds
   `Form = %import "standard/form"`, which both surfaces see and a program's
   templates use, as
@@ -690,11 +721,10 @@ corpus test compares the abort messages of the native programs too.
   `record`, `field`, `update`, `list`, `open`, `hide`, `alias`, `fixity`,
   `import`, `syntax`, `quote` and `unquote`.  `clause`, `define`, `block`,
   `where`, `localOpen`, `type`, `constructor` and `typeAlias` are macros that
-  expand to kernel forms.  A template splices what a repeated hole matched, as
-  [notation](notation.md#templates) says, so a form takes the parts of a
-  repetition in sequence, as `(Form.clause pattern ... body)` does, and
-  `Form.clause` takes no guard, since a guard and a pattern cannot be told apart
-  in sequence.  `destructure` and `macro` do not exist.  The expander resolves
+  expand to kernel forms.  `destructure` and `macro` do not exist, and
+  `Form.define` always builds a `%lambda`, so the clause without patterns that
+  the definition rule of [prelude](prelude.md#definitions) gives it for a plain
+  value is the error `malformed-clause`.  The expander resolves
   a qualified head such as `Form.clause` to the form or macro that the module
   exports, and expands a macro call where `%lambda` expects a clause.  A line
   that uses a program's rule is kept as written when formatting, which the
@@ -723,13 +753,14 @@ corpus test compares the abort messages of the native programs too.
 - **Steps keep their notation.** Each step in the expanded module records the
   notation in effect after it, and the module records the notation it starts in,
   so that conversion knows the fixities and comment markers at every point.
-- **A nested block that ends in a binding is a module.** As
-  [modules](modules.md#files-are-modules) describes, an indented block whose
-  last line is a binding evaluates to the record of the values it still binds at
-  its end, as a file does, where [kernel](kernel.md#the-block-rule) calls such a
-  block an error.  A data type it declares is not a type member, since record
-  types have none yet: its constructors are fields, but no importer can name the
-  type.
+- **A nested module holds only values.** An indented block whose last line is
+  a binding evaluates to the record of the values it still binds at its end, as
+  [kernel](kernel.md#the-block-rule) and
+  [modules](modules.md#files-are-modules) describe, but the compiler does not
+  know it as a module: `open` of a name bound to one is the error
+  `not-a-module`, so its notation does not travel with it.  A data type it
+  declares is not a type member, since record types have none yet: its
+  constructors are fields, but no importer can name the type.
 - **The kernel module's record.** The kernel module has no code, so the
   resolver builds its record where it is used, from the kernel names that have a
   value: the primitives, the records `%integer`, `%float` and `%string`, and the
@@ -738,6 +769,10 @@ corpus test compares the abort messages of the native programs too.
   out.  A projection such as `Kernel.%integer` is the kernel's value itself.
 - **A block that binds nothing is its expression.** A right side on lines of its
   own expands to the expression, not to a `%let` with no bindings.
+- **No warning for shadowing in a block.** A definition in a later recursive
+  group of a block that hides one of an earlier group, as `x = 2` after
+  `x = 1` and a fixity line does, compiles without a warning, where
+  [kernel](kernel.md#duplicate-definitions-and-shadowing) has the compiler warn.
 - **`%let` takes one fragment directly.** `(%let (%open Float) body)` is a let
   of one fragment, since a template in the standard surface cannot write the two
   pairs of parentheses around it; parentheses there only group.
@@ -747,15 +782,9 @@ corpus test compares the abort messages of the native programs too.
 ### Notation
 
 - **`...` is read by the compiler.** An item of a template's group followed by
-  `...` is repeated once per match, as
-  [prelude](prelude.md#syntax-rules) describes, next to the kernel's `%each`.
-  A hole that a repeated hole or an unnamed repeated group bound to a sequence
-  is repeated item by item; otherwise the repetition is the innermost named
-  group that holds every grouped hole the item uses.  One `...` repeats one
-  level.  Both preludes declare `...` a delimiter, so it is one token, and the
-  kernel recognizes it by position inside a template, as it does `%each`;
-  [kernel](kernel.md#what-the-kernel-fixes) lists `%each` among the words it
-  fixes, but not `...`.
+  `...` is repeated once per match, as [prelude](prelude.md#syntax-rules) and
+  [kernel](kernel.md#binding-fragments) describe, next to the kernel's `%each`,
+  where [notation](notation.md#templates) gives only `%each`.
 - **A repeated group's nodes are located at the group.** What a template builds
   for one match of a repeated group, such as one clause of a `|` lambda, has the
   span of that match.  The rest of an expansion has the span of the whole rule
@@ -776,17 +805,15 @@ corpus test compares the abort messages of the native programs too.
   another, stopping at the first that reads the input.
 - **Mixfix fallback in the resolver.** An unbound name resolves to the unique
   mixfix name whose first part it is in every scope, and the resolver does it,
-  not the parser.  The trees of `(- a b)` and `a - b` therefore differ until
-  resolution.
-- **Prefix rules at `level application`.** A rule that starts with a literal
-  and ends with a hole may have `level application`, which
-  [notation](notation.md#levels) gives only to postfix rules.  Its last hole
-  then reads one argument of an application, an atom with the rules at
-  `level application` after it, and the rule's result is an argument too, so
-  more arguments may follow it.  The prelude's `quote`, `unquote` and
-  `unquoteSplice` use this to take one operand, so `unquote f unquote x` applies
-  one unquoted tree to another.  A closed rule that starts with a literal is an
-  argument in the same way.
+  not the parser.  The trees of `(< a b)` and `a < b` therefore differ until
+  resolution, so a macro given `(< 1 2)` receives a group led by `<`, and
+  `Syntax.render` writes it `< 1 2`.  A conversion writes a macro's argument
+  with whole mixfix names, as in `(debug (_<_ 1 2))`, so that the macro sees the
+  same tree.
+- **Closed rules are arguments.** A closed rule that starts with a literal is
+  one argument of an application, as a prefix rule at `level application` is
+  ([notation](notation.md#levels)), which
+  [notation](notation.md#one-table-of-rules) does not say.
 - **Quoted binding lines.** `quote (f x = 1)` quotes a definition: a second
   `quote` rule reads a binding line in parentheses, and is tried before the
   expression reading, in which `=` would be a name.  A quoted `(x : T)` is
@@ -796,20 +823,14 @@ corpus test compares the abort messages of the native programs too.
 - **The open warning is shorter.** An `open` that changes a spelling's fixity
   warns with the old and new fixity, but does not name the module the old one
   came from or show how an expression now groups.
-- **A local open's group is a `deferred` hole.**
-  [Prelude](prelude.md#projection-and-local-open) writes the local open rule
-  with a `group` hole and a shared form that reads the group.  Here a `group`
-  hole gives the raw tree that the bootstrap's rules take apart, so the local
-  open rules of both surfaces use a hole of category `deferred`, which takes one
-  parenthesized group and leaves it unread, as an indented block is left.  The
-  rules expand to `%let (%open module) body`, and the expander reads the group
-  as one expression when it reaches it, after the open, with the notation then
-  in scope.  So `Lisp.Notation.( ... )` and `Standard.Notation.( ... )` switch
-  surfaces, and a module's fixities apply inside its local open.  The line
-  around the group was read before, with the notation outside it, so the group
-  must close at the same parenthesis in both readings, or the error is
-  `local-open-group`, as when only one of the notations reads a comment there.
-  A local open inside a quotation is read with the notation of the quotation.
+- **A local open's group is read twice.** The local open rules of both surfaces
+  leave their group unread with a `deferred` hole, as
+  [notation](notation.md#categories) describes, and the expander reads it after
+  the open.  The line around the group was read before, with the notation
+  outside it, so the group must close at the same parenthesis in both readings,
+  or the error is `local-open-group`, as when only one of the notations reads a
+  comment there.  A local open inside a quotation is read with the notation of
+  the quotation.
 - **Steps after the body of a `%let`.** A step, such as a fixity declaration or
   an `open`, whose line comes after the body of its `%let` in the source is the
   `misplaced-form` error that
@@ -826,52 +847,41 @@ corpus test compares the abort messages of the native programs too.
 - **Rows without duplicate labels.** Records use Rémy-style rows.
   [Types](types.md#records) chooses Leijen's scoped labels, which only matters
   once records can be extended.
-- **Lazy fields never admit equality.** A data type with a field of type
-  `Lazy t` cannot be compared or shown, where
-  [types](types.md#equality-and-ordering) lets it admit equality when `t` does
-  and has the comparison force the thunk.
-- **Another error for laziness used as an ordinary function.** Passing `_∧_`
-  where a function that takes its arguments evaluated is expected, or the other
-  way around, is reported by the rule it breaks.  Where a type variable of the
-  expected type would stand for the lazy type, as `b` of `foldRight` would for
-  `Lazy Boolean` in `foldRight _∧_ True list`, the error is
-  `lazy-type-variable`, "a type variable cannot stand for the lazy type Lazy
-  Boolean".  Where the expected type has another type there, it is
-  `type-mismatch`, "this has type Lazy Boolean, but Boolean was expected".  Both
-  come with the same note and hint, and point at the function passed.  Which
-  one a mistake gets depends on the order in which unification meets the types,
-  so a fold that takes its initial value before its function gives
-  `type-mismatch` for the same `_∧_`.
+- **Laziness used as an ordinary function gets one of two errors.**
   [Types](types.md#functions-with-lazy-parameters-as-values) shows
-  `type-mismatch`, with a message that names the function and the argument it
-  takes lazily, the type expected and the type variable, and a help that writes
-  the lambda with the call's own arguments.
+  `lazy-type-variable` for `foldRight _∧_ True list`, where `b` of `foldRight`
+  would stand for `Lazy Boolean`.  Which error a mistake gets depends on the
+  order in which unification meets the types, so a fold that takes its initial
+  value before its function has already fixed `b` to `Boolean` when it meets
+  `_∧_`, and gives `type-mismatch`, "this has type Lazy Boolean, but Boolean was
+  expected", with the same note and help, where the rule broken is the same.
 - **Record updates keep the types of fields.** An update
   `{ record with field = value }` needs `value` to have the type of the field,
-  as [kernel](kernel.md#records) says of `%update`, where
-  [types](types.md#literals-projection-and-update) and
-  [implementation](implementation.md#rows) let an update change it.  So
-  `relabel label item = { item with label }` is inferred as
-  `a → { label : a | rest } → { label : a | rest }`, not as the
-  `a → { label : b | rest } → { label : a | rest }` that types shows.
-- **One constraint for equality and ordering.** A scheme writes `Equatable` for
-  a variable whose values are compared, for equality or for order, so
-  `largest first second = if first < second then second else first` is
-  `Equatable a ⇒ a → a → a`, where [types](types.md#equality-and-ordering)
-  writes `Comparable a ⇒ a → a → a`.  Both constraints admit the same types in
-  version 1, and [implementation](implementation.md#equality-constraints) keeps
-  one flag for both, so the checker does not know which one a variable needs.
+  as [kernel](kernel.md#records) and
+  [types](types.md#literals-projection-and-update) say, where
+  [implementation](implementation.md#rows) lets an update change it.
+- **Signatures cannot write constraints.** No library binds `Equatable` in the
+  type namespace, so a written type cannot state a constraint, and
+  `contains : Equatable a ⇒ a → List a → Boolean` is the error `unbound-type`,
+  where [types](types.md#writing-types) lists the constrained type among the
+  constructs a program writes.  The checker instead adds the constraint to each
+  variable of a signature that the definition compares, so the signature
+  `contains : a → List a → Boolean` is accepted for a definition that compares
+  values of type `a`, and `mlisp types` prints
+  `contains : Equatable a ⇒ a → List a → Boolean`, where
+  [types](types.md#equality-and-ordering) has the signature state the
+  constraint and reports its absence as an error.
+- **Local types can leave their blocks.** The type of a block's value may name
+  a data type that the block declares, so `value` defined by an indented block
+  that declares `type Local = | Only` and ends in `Only` has the type `Local`,
+  where [types](types.md#algebraic-data-types) reports that the type would
+  leave its scope.  Two such types of one name stay distinct, so a list of the
+  values of two blocks that each declare a `Box` is a `type-mismatch` whose
+  message, "this has type Box, but Box was expected", names `Box` twice.
 - **Types print in the notation of the standard surface.** `mlisp types`,
   diagnostics and hover write `Integer → Boolean` in a file of the Lisp surface
   too, where [types](types.md#type-error-messages) writes `(→ Integer Boolean)`
   there.
-- **Recursive values are reported in other words.** A value that needs its own
-  value, such as `ones = 1 ∷ ones`, is "`ones` needs its own value to be
-  computed, so it has none", with a note that names the cycle when it passes
-  through other definitions, such as "`total` refers to `sum`, which refers to
-  `total`", where [types](types.md#recursive-values) says that `ones` is defined
-  in terms of itself but is not a function, and suggests a function of the
-  length.
 - **The interpreter tries clauses in order.** Native code matches through
   decision trees, but the interpreter tries one clause after another.
   Exhaustiveness and redundancy are checked at compile time either way.
@@ -895,11 +905,6 @@ corpus test compares the abort messages of the native programs too.
 
 - **No selective open.** `open M only name ...`, which
   [modules](modules.md#selective-open) describes, is not implemented.
-- **Files given together compile in parallel.**
-  [Implementation](implementation.md#driver-and-the-mlisp-tool) has version 1
-  compile modules one at a time, and lists parallel compilation as later work.
-  `mlisp check` compiles the prelude, then the files it is given in parallel;
-  the modules that a file imports compile as its reader finds them.
 - **The interface cache cuts off at interfaces.** Every command but
   `mlisp language-server` writes each module it compiles from source to
   `build/<path>.interface` and `build/<path>.code`, as
@@ -955,12 +960,6 @@ corpus test compares the abort messages of the native programs too.
   `(%let (line ...) last)` of several lines.  A call on a binding line whose
   expansion is such a block form puts the block's lines into the enclosing
   block, as lines of its recursive group, each located at the call.
-- **A macro's function sees the group after it.** The function of
-  `macro name ... = body` is a value of the recursive group that starts after
-  the macro's line, so it can call the helpers defined below it, as the deriving
-  example of [macros](macros.md#deriving-a-show-function) does.
-  [Kernel](kernel.md#recursive-groups) makes `%macro` a step of its own, whose
-  scope is what follows it, and says nothing of what its function can see.
 - **A small `Syntax` module.** `Syntax.name`, `integer`, `float`, `text`,
   `group`, `children`, `render`, `location`, `introduceAtUseSite` and `reject`
   exist; `withChildren` does not. `reject` reports its message at the call, not
@@ -971,11 +970,9 @@ corpus test compares the abort messages of the native programs too.
   constructor has no span, so `location` aborts on it, and `mlisp convert` does
   not list the macro calls that use `location`.  Native code aborts on
   `%location` as on the other primitives on trees.
-- **`Syntax.render` does not read fixities.** It writes an operator in an open
-  first or last hole of another operator in parentheses, so `(1 + 2) * 3 :: [4]`
-  renders as `((1 + 2) * 3) :: [4]`; the text reads back as the same tree under
-  any fixities. `show` of a tree still prints its kernel form, for example
-  `(_+_ x 1)`, and `Syntax.renderLisp` does not exist.
+- **No `Syntax.renderLisp`.** [Macros](macros.md#helper-functions) describes a
+  `Syntax.renderLisp` that writes the Lisp surface, which does not exist.
+  `show` of a tree prints its kernel form, for example `(_+_ x 1)`.
 - **Quoted blocks.** `quote` takes a block.  Its lines are read when the quote
   is expanded, so that the unquotes in them can be found, and every line is read
   with the notation at the start of the block.
@@ -1019,7 +1016,7 @@ lists these 6 in `crates/driver/tests/conversion/refusals.txt`, which may only
 shrink.  The same test formats every file under `tests/` that the formatter
 accepts and checks that formatting the result changes nothing.  The test suite
 converts smaller programs the same way, and the property tests of
-[testing](#testing) do so for random well-typed programs.
+[tests](#tests) do so for random well-typed programs.
 
 - **Kernel shapes, not source rules.** The printers recognize the shapes that
   the standard rules produce: clause definitions, `if` chains, `match`, blocks,
@@ -1028,19 +1025,6 @@ converts smaller programs the same way, and the property tests of
   standard surface as the `if` chain it means, which ends in the `abort` that
   the `cond` falls through to when it has no `otherwise`, and an `if` chain of
   several conditions converts to the Lisp surface as a `cond`.
-- **Kernel programs are written with the kernel module.** A program of a
-  project with `prelude = "none"` names the kernel's forms and primitives
-  without importing them, and neither surface's prelude binds them, so its
-  conversion opens `import "kernel"` on its first line and names each primitive
-  as the kernel does, as in `%integer.add 1 n`.  It writes each function clause
-  by clause, since the kernel binds a name to a lambda to write any function,
-  spells `%cons` and `%nil` as `∷` and `Nil`, and leaves out the
-  `%token comment` rules and their `%hide`, since every comment is written with
-  the target surface's marker.  The kernel's starting scope has no fixities, so
-  the first conversion writes every operator as a function, as in `_∷_ x rest`,
-  and the conversion after it writes `x ∷ rest`.
-  [Surfaces](surfaces.md#converting-between-surfaces) does not say what
-  converting a program without a surface means.
 - **Guards and or-patterns are rewritten.** Neither surface's guard matches a
   pattern, as the kernel's `%when` does, so a guard that matches a pattern which
   binds no name is written as the condition it means, as in
@@ -1118,20 +1102,20 @@ converts smaller programs the same way, and the property tests of
   notation stay as written. `mlisp format` expands its result again and
   refuses it if the kernel terms differ, which is the round-trip check that
   [surfaces](surfaces.md#the-round-trip-check) describes.
-- **A fallback for macro calls only.** A call of a program's macro with a tree
-  that the target cannot write stays in the surface that read it, inside a local
-  open of that surface's notation, as in
-  `Standard.Notation.(debug ((x ⇒ x) 3))`, or is written as it is when the
-  target surface read it, as it does inside such a local open, when its text is
-  one line without comments.  [Surfaces](surfaces.md#fallback) keeps any node in
-  its source surface this way.  A local open is a parenthesized group, inside
-  which newlines are whitespace, so it cannot hold text with an indented block,
-  such as a quoted block or a block argument.  The other surface's notation
-  hides the program's syntax rules, so a use of one has no fallback, and the
-  names that a macro's quotation builds resolve against its module's top-level
-  bindings (see [macros](#macros)), so a local open around a quotation inside a
-  macro would not keep what they mean.  Every other construct that the target
-  surface cannot write is reported with the `unconvertible` error.  This covers
+- **A fallback for one-line macro calls only.**
+  [Surfaces](surfaces.md#fallback) aims at a total conversion, in which any node
+  that the target surface cannot write stays in its source surface inside a
+  local open of the source surface's notation, and lists three ways in which the
+  converter falls short of it.  Only a call of a program's macro uses the
+  fallback: a call with a tree that the target cannot write stays in the surface
+  that read it, as in `Standard.Notation.(debug ((x ⇒ x) 3))`, or is written as
+  it is when the target surface read it, as it does inside such a local open,
+  when its text is one line without comments.  A quotation never uses it, since
+  the names that a macro's quotation builds resolve against its module's
+  top-level bindings (see [macros](#macros)), so a local open around a quotation
+  inside a macro would not keep what they mean.  Every other construct that the
+  target surface cannot write is reported with the `unconvertible` error.  This
+  covers
   syntax rules with a level in the Lisp surface, uses of rules that the printer
   cannot read backward, token rules other than those of comments, the quotations
   above, as-patterns in the standard surface, steps such as `open` inside a
@@ -1145,17 +1129,13 @@ converts smaller programs the same way, and the property tests of
   `Float.( ... )`.  The Lisp printer writes `-`, `negate`, `pair` and `Cons`
   only where the operator or constructor means what the layer binds them to,
   and its mixfix name, such as `_-_`, elsewhere.
-- **Clashing names are parenthesized, and renamed only in Lisp patterns.** A
-  name spelled like a literal of the standard rules or a part of an operator is
-  written `(then)`.  A pattern variable spelled like one of the Lisp layer's
-  aliases of constructors, `otherwise`, `pair` or `Cons`, would read as the
-  constructor in the Lisp surface, so a conversion to it renames the variable
-  and its uses with the smallest number that no name of the module has, as in
-  `otherwise1`, whether or not the round-trip check would fail, where
-  [surfaces](surfaces.md#renaming-clashing-locals) renames any local that fails
-  it.  In the Lisp surface, an operator is written by its first part, such as
-  `+`, unless that spelling means something else where it is used; a program
-  that defines its own `pair` gets `_,_` for the pair operator.
+- **`otherwise` is renamed in Lisp patterns too.** `otherwise` is another name
+  for `True` here (see [Lisp surface](#lisp-surface)), so a pattern variable
+  spelled `otherwise` would read as the constructor in the Lisp surface, and a
+  conversion to it renames the variable as it renames one spelled `pair` or
+  `Cons` ([surfaces](surfaces.md#renaming-clashing-locals)), as in
+  `otherwise1`.  In the Lisp surface, an operator is written by its first part,
+  such as `+`, unless that spelling means something else where it is used.
 - **Names follow their meaning.** In a conversion, an alias that only the
   source surface has, such as the Lisp layer's `pair`, `negate`, `-` and
   `otherwise`, is printed as the operator or constructor it stands for.
@@ -1176,7 +1156,9 @@ converts smaller programs the same way, and the property tests of
 - **No checking.** `mlisp convert` and `mlisp expand` only expand the file, so
   they do not run it, and they convert a program with a type error as it is.
   `mlisp expand --typed` resolves and type checks the file, but does not run it
-  either.
+  either.  `mlisp convert` does not read its result back, so the round-trip
+  check that [surfaces](surfaces.md#the-round-trip-check) has the converter run
+  on every file runs only when formatting, as above, and in the test suite.
 
 ### Standard prelude
 
@@ -1233,15 +1215,11 @@ and a variadic `->`.
   prelude's fixities are part of the starting notation, as when a
   standard-surface file opens the Lisp layer.  Mixfix is off, so they do not
   change how Lisp text is read; conversion uses them.
-- **Variadic operators are macros.** `+`, `*`, `⧺`, `and` and `or` are the
-  macros of `library/lisp/variadic.mlisp`, which the layer opens and passes on
-  with aliases; they fold left and introduce the operator at the call, as
-  [macros](macros.md#variadic-arithmetic-in-the-lisp-surface) describes.  As in
-  the design, they have no value, so `(foldLeft _+_ 0 numbers)` names the
-  operator.  The converter writes a left-nested chain of one of these operators
-  as one call.
-- **Spelling settlements.** `-` means `_-_`, `negate` means `-_`, and `pair`
-  means `_,_`.
+- **Spelling settlements are ordinary aliases.** `-` means `_-_`, `negate`
+  means `-_`, and `pair` means `_,_`, bound with `%alias` where
+  [surfaces](surfaces.md#operators-and-mixfix-names) settles `-` and `negate`
+  with token aliases, so `-` keeps the integer operator inside `Float.( ... )`,
+  and `Float.(- 2.5 1.0)` is a type error.
 - **Short quotation spellings.** `'`, `,` and `,@` are delimiters and token
   aliases of `quote`, `unquote` and `unquoteSplice`, and rules at
   `level application` read each name with one datum after it, as
@@ -1264,35 +1242,6 @@ and a variadic `->`.
   A `prelude` key at the top level is read as well, and wins over the one in
   `[package]`.
 
-### Command line
-
-[Implementation](implementation.md#driver-and-the-mlisp-tool) lists the commands
-of `mlisp` in a table, which the tool follows with these differences.
-
-- **More commands.** `mlisp types` prints the type scheme of each field of a
-  file's record, and `mlisp language-server` serves an editor (see
-  [language server](#language-server)); the table has neither.
-- **Files are required.** `mlisp build` takes a file, where the table has
-  `mlisp build [file]`, and `mlisp check` and `mlisp format` take at least one,
-  where the table has `[files]`.  Only `mlisp run` falls back on the manifest's
-  `main`.
-- **Fewer options.** `mlisp expand` has no `--scopes`, which
-  [risks and mitigations](implementation.md#risks-and-mitigations) also names
-  for debugging hygiene.  `mlisp convert` takes `--to lisp` or
-  `--to standard`, not the path of a prelude, and prints to standard output,
-  without `--output`.
-- **Formatting prints by default.** `mlisp format` prints each file formatted,
-  rewrites the files with `--write`, and with `--check` reports each file that
-  is not formatted as an error.  The table has it rewrite the files, and
-  `--check` only list the files that would change.
-- **The manifest is found from the files.** A command looks for `mlisp.toml`
-  from the directory of the first file it is given, and from the current
-  directory only when it is given none, where the design searches upward from
-  the current directory.
-- **Exit status 2 for a bad command line.** The tool ends with status 2 when it
-  cannot parse its command line, as programs built with clap do, where the
-  design gives that status only to an aborted evaluation.
-
 ### Diagnostics
 
 - **One span per diagnostic.** A diagnostic has at most one span, which the
@@ -1305,8 +1254,10 @@ of `mlisp` in a table, which the tool follows with these differences.
 ### Language server
 
 `crates/language-server` wraps what the driver does, as
-[open questions](open-questions.md#language-server) leaves room for: it keeps no
-query framework and parses nothing incrementally.
+[implementation](implementation.md#driver-and-the-mlisp-tool) describes.  It
+keeps no query framework and parses nothing incrementally, which
+[open questions](open-questions.md#language-server) asks about.  The entries
+below say what it does in more detail than the design.
 
 - **Whole documents.** The editor sends a document's whole text on every change,
   and the server checks it from the start through a session of its own, which
@@ -1418,18 +1369,14 @@ query framework and parses nothing incrementally.
   intrinsics that report overflow, and so are `%equal` of two words without
   objects and `%compare` of two small integers; anything else, overflow
   included, calls the runtime.
-- **Direct calls of known functions.** A call of a function that a recursive
+- **Direct calls only within a group.** A call of a function that a recursive
   group of the same module defines, with as many arguments as the function
-  takes, calls the function's code directly.  A member of a group calls the
-  group's other members with its own closure, since they share one environment,
-  so such a call allocates nothing.  Any other call goes through a generated
-  `ml_apply.N` function, which checks what it was given, handles partial and
-  excess application, and tail calls the callee, so tail calls take no stack
-  whether the callee is known or not.  A call of another module's function is
-  such a call, since a module's functions have internal linkage and only its
-  globals have symbols.  [Implementation](implementation.md#calls) calls every
-  known function at its arity directly, and has the runtime's `apply1` to
-  `apply4` for the other calls.
+  takes, calls the function's code directly.  Any other call goes through
+  `ml_apply.N`, where [implementation](implementation.md#calls) calls every
+  known function at its arity directly.  A call of another module's function is
+  such a call, as
+  [symbols](implementation.md#symbols-and-separate-compilation) has it, since a
+  module's functions have internal linkage and only its globals have symbols.
 - **Decision trees.** A match compiles to a decision tree in the manner of
   Maranget, so each constructor and literal is tested once.  A constructor test
   is one `switch` on the constructor's position in its type, a test of small
@@ -1450,24 +1397,9 @@ query framework and parses nothing incrementally.
 - **No syntax trees at run time.** Quotations and the primitives on trees abort
   with a message if a native program runs them; macros still run in the
   interpreter while compiling.
-- **The runtime library and `clang` are found when a program is built.**
-  [Implementation](implementation.md#runtime-library) has the driver embed the
-  compiled runtime archive, so that `mlisp build` needs only `clang`, and lets
-  the manifest or a flag name the `clang` to use.  `mlisp build` finds the
-  runtime library next to `mlisp`, in the `lib` directory beside it, or where
-  `MLISP_RUNTIME` says, and uses `clang` from the path unless `MLISP_CLANG`
-  names another; the Nix package installs the library in its `lib` directory
-  and sets `MLISP_CLANG`.  It links with `clang -lm -lpthread -ldl`, for the
-  GNU/Linux and macOS targets that
-  [implementation](implementation.md#symbols-and-separate-compilation) names.
-  The native tests run on AArch64 GNU/Linux and AArch64 Darwin as well as on
-  x86-64 GNU/Linux, and nothing records a run on x86-64 Darwin (see
-  [testing](#testing)).
 
 ### Kernel model
 
-- **No `cargo xtask model`.** The flake check and the script take its place, and
-  there is no `xtask` crate.
 - **Laziness that the generator leaves out.** The generator's types cannot say
   that a function value takes a lazy parameter, so a function with lazy
   parameters is never passed as an argument or stored in a record, and a call of
@@ -1514,60 +1446,12 @@ query framework and parses nothing incrementally.
 
 ### Testing
 
-- **Golden files by program, not by stage.**
-  [Implementation](implementation.md#testing) gives each stage of the compiler a
-  directory of golden tests under `tests/golden/`, one snapshot per input file.
-  There is no such directory.  `insta` snapshots hold the output, diagnostics
-  and schemes of the programs under `tests/`, the decision trees of a few
-  matches in `crates/lowering`, and the IR and the typed terms of a few small
-  programs in `crates/driver`.
-- **Property tests of every rule.** The design generates shared forms from the
-  pieces of every syntax rule of both layers and reads them back, and M4 asks
-  for 10,000 cases per rule.  `crates/driver/src/tests/properties.rs` generates
-  random well-typed programs around each of 54 rules, written in either layer,
-  and converts each to the other surface, back and to the other surface again,
-  as [surface conversion](#surface-conversion-and-formatting) describes.  The
-  rules are the operators of the operator table, the Lisp layer's variadic `+`,
-  `*`, `⧺`, `and` and `or`, `if` and `cond`, local bindings of one name and of
-  several, lambdas of one parameter and of several, pairs, lists and `∷`,
-  records, record updates and punned fields, guarded clauses, `match` of
-  integers with or-patterns, of pairs, of lists with list and cons patterns and
-  of options, `▷`, `∘` and `⨾`, annotations with function, pair, list and alias
-  types, floats in a local open, strings with escapes, quotations with `unquote`
-  and `unquoteSplice` in both spellings of the Lisp layer, definitions by
-  clauses with guards, signatures, data types, type aliases, operators of each
-  of the five fixities at levels 0 to 10, macros with a context and remaining
-  arguments, syntax rules of one and two holes and their uses, and `alias`,
-  `hide` and `open`.  A rule that one layer lacks is written there as the forms
-  it means, as `cond` is written as an `if` chain.  A rule's template is made of
-  applications of names, since a conversion writes it as a quoted tree, and uses
-  each hole, since the printers read a use back from where its holes are.  For
-  the 8 rules whose forms the other surface cannot write, as
-  [surface conversion](#surface-conversion-and-formatting) lists them, the test
-  checks that conversion is refused with `unconvertible`: token rules, syntax
-  rules with a level, annotated patterns, record types, anonymous functions of
-  several clauses and several parameters, and quoted binding lines in the
-  standard layer, and as-patterns and quoted parts of operators in the Lisp
-  layer.  `PROPTEST_CASES` sets the number of programs for each rule and layer,
-  16 by default.  On 2026-12-04 an optimized build on the development machine
-  ran 10,000 for each rule and layer, 1,080,000 programs, and 10,000 for each
-  refused rule, in 55 minutes on 10 threads and at most 1.5 GB, without a
-  failure.  That reading any text gives it back from its tokens is checked by
-  the fuzz targets instead, and on every file under `tests/` that expands by
-  `expansions.rs` (see [tests](#tests)).
-- **No continuous integration.** The milestones, and
-  [implementation](implementation.md#calls) for native tail calls on every
-  target, assume continuous integration, which the repository does not have.
-  `nix flake check` runs the tests when someone runs it: on the development
-  machine, an x86-64 GNU/Linux one, and on GitHub-hosted runners for AArch64
-  GNU/Linux (`ubuntu-24.04-arm`) and AArch64 Darwin (`macos-latest`), in a
-  runner sandbox that the project owner keeps outside this repository, with the
-  results of its runs.  The check builds with optimizations and runs the native
-  tests, so `even-odd.mlisp` makes its ten million tail calls natively, and a
-  hundred million in `native.rs`, on x86-64 and on AArch64.  No runner builds
-  for x86-64 Darwin, the fourth of the targets that
-  [implementation](implementation.md#symbols-and-separate-compilation) names.
-  Long fuzzing runs on a runner of its own.
+- **No runner for x86-64 Darwin.**
+  [Implementation](implementation.md#calls) runs the native test of tail calls
+  on every supported target, and
+  [symbols](implementation.md#symbols-and-separate-compilation) names x86-64
+  Darwin among them, but no runner builds for it, so nothing records a run of
+  the native tests there (see [tests](#tests)).
 
 ## Not started
 
@@ -1578,8 +1462,11 @@ query framework and parses nothing incrementally.
   queue.
 - Dependencies between packages: the `library` key and the `[dependencies]`
   table of [modules](modules.md#the-manifest), and the Git dependencies that
-  [implementation](implementation.md#driver-and-the-mlisp-tool) checks out under
-  `build/dependencies/` (see [manifest](#manifest)).
+  [implementation](implementation.md#driver-and-the-mlisp-tool) plans to check
+  out under `build/dependencies/` (see [manifest](#manifest)).
+- `mlisp expand --scopes`, which
+  [implementation](implementation.md#driver-and-the-mlisp-tool) plans for
+  debugging hygiene.
 - A language server that reads and checks only what an edit changes, which
   [open questions](open-questions.md#language-server) asks about (see
   [language server](#language-server)).

@@ -117,9 +117,9 @@ the same way it learns it from user code.
 This goal rules out reserved words, reserved symbols, pragmas, hard-coded
 precedence, and compiler shortcuts keyed on library names.
 
-Two checks enforce it.  Continuous integration rejects prelude names inside
-compiler crates, and a kernel-only test suite runs every core feature with
-`prelude = "none"`.
+Two checks enforce it.  A test rejects every literal in the compiler crates that
+spells a name the library exports, unless an allow list gives the reason, and a
+kernel-only test suite runs every core feature with `prelude = "none"`.
 
 ### 4. Spelled-out names
 
@@ -213,15 +213,21 @@ compiler.
 - First-class continuations (`call/cc`) and dynamic typing.
 - Runtime `eval` and redefining code while it runs.
 - Dependent types and totality checking.
-- Performance comparable to native-code compilers in early versions.  The first
-  evaluator is an interpreter.
+- Performance comparable to mature optimizing compilers in early versions.
+  `mlisp run` interprets a program, and the native code of `mlisp build` still
+  calls its runtime library for most operations.
 
 ## Deferred
 
 These are wanted, but not yet: effects and monads, overloading (type classes or
-modular implicits), first-class modules with type members, native code through
-LLVM, and a language server.  Each one has an entry in
+modular implicits), first-class modules with type members, and a language server
+that reads and checks only what an edit changes.  Each one has an entry in
 [open questions](open-questions.md).
+
+Native code and a first language server exist.  `mlisp build` compiles a program
+to a native executable through LLVM, and `mlisp language-server` serves an
+editor by checking every open document again after each change
+([implementation](implementation.md#driver-and-the-mlisp-tool)).
 
 ## Judging a proposal
 

@@ -27,7 +27,7 @@ even though the meaning of each token depends on the lines before it.
 
 | Stage | Crate | Consumes | Produces |
 |---|---|---|---|
-| Load | `command-line` | Project directory | `ProjectSnapshot` |
+| Load | `command-line` | Project directory | `Manifest`, and source text and cache files through the `Sources` and `Cache` traits |
 | Read | `reader` | `SourceText`, `TokenRules` | Tokens with trivia, layout events |
 | Parse notation | `notation` | Tokens, `NotationScope` | `ConcreteTree`, `Syntax` shared forms |
 | Expand | `expander` | `Syntax`, `BindingTable` | Kernel `Expression` and `BindingFragment` values |
@@ -38,7 +38,7 @@ even though the meaning of each token depends on the lines before it.
 | Evaluate | `evaluator` | `LoweredModule` | `Value` or `Abort` |
 | Generate code | `code-generation` | `LoweredModule` | LLVM IR text, one `.ll` file per module |
 | Link | `command-line` | `.ll` files, runtime library | Native executable, through `clang` |
-| Save | `command-line` | `Outcome` | Cache files, formatted files, standard output |
+| Save | `command-line` | What a `Session` produced | Cache files, formatted files, objects and executables, standard output |
 
 Reading, parsing and expansion run one line at a time.  After each binding line
 the driver computes the notation scope for the next line, because that scope
@@ -46,13 +46,14 @@ decides how the next line is lexed and parsed
 ([reading interleaved with name resolution](#reading-interleaved-with-name-resolution)
 has the details).  From the resolver on, each stage works on a whole module.
 Every stage is a function from immutable inputs to an immutable output and a
-list of diagnostics, and only the `command-line` crate touches files.
+list of diagnostics.  The `command-line` and `language-server` crates read
+files, and only `command-line` writes them.
 
 ```text
  mlisp.toml, .mlisp sources, cached interfaces
-   |  ProjectSnapshot::load (the only reads)
+   |  Sources and Cache, read when a command or an import names a file
    v
- ProjectSnapshot
+ Session
    |  driver: prelude first, then each module when an import names it
    v
  SourceText  <--------------------------------------------+
@@ -79,7 +80,7 @@ list of diagnostics, and only the `command-line` crate touches files.
    |  tail calls (macros, mlisp run)            |  (mlisp build)
    v                                            v
  Value or Abort                               .ll files
-   |  Outcome::save (the only writes)           |  Outcome::save runs clang with
+   |  command-line (the only writes)            |  command-line runs clang with
    v                                            v  the runtime library
  Standard output, cache files,                Native executable
  formatted files
@@ -91,10 +92,11 @@ list of diagnostics, and only the `command-line` crate touches files.
 Cargo.toml     workspace manifest and shared lint settings
 crates/        one directory per crate below, named without the meta-lisp- prefix
 library/       standard/, lisp/ and unicode/ prelude sources
-tests/         Meta Lisp test programs and golden outputs
+tests/         Meta Lisp programs that the milestones name
 fuzz/          cargo-fuzz targets
 model/         Lean 4 model of the kernel, a Lake project
-xtask/         repository tasks that continuous integration runs
+flake.nix      Nix flake: the package, the checks, fuzzing and a development shell
+flake/         modules of the flake
 doc/           language and implementation documents
 ```
 
@@ -114,14 +116,15 @@ doc/           language and implementation documents
 | `code-generation` | LLVM IR printing: value layout, calls, decision trees, reference counting operations, symbols | `diagnostics`, `lowering` |
 | `runtime` | Static library linked into native programs: allocation, reference counting, bignums, strings, thunks, generic application, printing, aborts | None; built as a `staticlib` |
 | `printer` | Document algebra, derived printers, formatter, surface converter | `diagnostics`, `tree`, `notation` |
-| `driver` | Manifest, `ProjectSnapshot`, module graph, interface cache, `CompilerOptions`, the trait implementations | Every crate above |
+| `driver` | Manifest, `Session`, module graph, interface cache, native programs, the trait implementations | Every crate above |
 | `command-line` | Argument parsing, the file system boundary, exit status; builds the binary `mlisp` | `driver`, `diagnostics`, `language-server` |
+| `generator` | Random well-typed kernel programs, as a `proptest` strategy and the `generate-kernel-programs` binary, for differential tests | None |
 | `language-server` | The Language Server Protocol over two streams: diagnostics, formatting, hover, definitions, semantic tokens, document symbols and completion for open documents | `driver`, `diagnostics`, `reader`, `expander`, `kernel`, `resolver`, `tree`, `types` |
 
 Package names carry a `meta-lisp-` prefix so they stay unambiguous on crates.io.
 The binary crate is `command-line`, because `cli` would be an abbreviation.
-`xtask` keeps the name the Cargo community uses for repository automation and is
-never a dependency of the compiler.
+Repository tasks, such as the checks, fuzzing and updating the lock files, are
+outputs of the Nix flake rather than a Cargo crate.
 
 Three traits break what would otherwise be cycles.  The parser needs the effect
 of each binding line on notation, which needs the expander and the module graph,
@@ -139,9 +142,9 @@ spelling suggestions, and `clap` for arguments.  Tests add `insta`, `proptest`,
 `library/standard/` holds the `Standard` value layer and the `Standard.Notation`
 layer, `library/lisp/` holds `Lisp.Notation`, and `library/unicode/` holds the
 optional `Unicode` module; [prelude](prelude.md) decides how each directory
-splits into files.  The driver embeds `library/` in the binary through a build
-script that generates `include_str!` entries, so `mlisp` needs no installed
-library. `prelude = "<path>"` in the manifest reads one from disk.
+splits into files.  The driver embeds `library/` in the binary through a table
+of `include_str!` entries, so `mlisp` needs no installed library.
+`prelude = "<path>"` in the manifest reads one from disk.
 
 ## Reader
 
@@ -613,7 +616,7 @@ module-level part of its binding table, hidden names included, and an importer's
 table is the union of the tables it loads, so a name introduced by an imported
 template resolves in the defining module, even to a helper that module hides.
 
-`CompilerOptions` carries the expansion limits from the manifest: the depth of
+The manifest's `ExpansionLimits` carry the expansion limits: the depth of
 one expansion chain (default 1,000) and the evaluator steps of one transformer
 run (default 100,000,000), as [macros](macros.md) defines them under the
 manifest's `[expansion]` table.  Both count work, never time, and exceeding one
@@ -1012,9 +1015,10 @@ LLVM's optimizer, its code generator and the system linker in one step.
 Printing text keeps LLVM out of the compiler's own build: there is no C++
 toolchain to install, no binding crate tied to one LLVM release, and golden
 tests compare IR directly.  The IR uses only opaque pointers, so it needs LLVM
-17 or later, and the manifest or a flag can name the `clang` to use.  If compile
-time becomes a problem, or if macros should run as native code, `inkwell` can
-replace the printer behind the same interface.
+17 or later.  `mlisp build` runs the `clang` on the path, or the compiler that
+the environment variable `MLISP_CLANG` names.  If compile time becomes a
+problem, or if macros should run as native code, `inkwell` can replace the
+printer behind the same interface.
 
 ### Values
 
@@ -1047,17 +1051,24 @@ Every Meta Lisp function uses LLVM's `tailcc` calling convention, which
 guarantees that a call in tail position is compiled as a jump.  Lowering has
 already marked those calls, and the code generator emits them as
 `tail call tailcc`.  The C calling convention appears only at the boundary with
-the runtime library.  A continuous-integration test runs `even-odd.mlisp`
-natively on every supported target and checks that the stack stays constant.
+the runtime library.  A native test, which `nix flake check` runs, makes a
+chain of a hundred million mutually recursive tail calls with `even-odd.mlisp`,
+more than the stack could hold if each call kept a frame, on every supported
+target.
 
 Curried functions use the eval/apply model from Marlow and Peyton Jones, "Making
 a Fast Curry: Push/Enter vs. Eval/Apply for Higher-order Languages".  A call to
-a known function with exactly its arity is a direct call.  Any other call goes
-through runtime entry points `apply1` to `apply4`, which handle partial and
-over-saturated application, so `add 1 2` allocates nothing.  A function value is
-a heap object with a code pointer, an arity and its captured values.  The
-members of a recursive group share one environment object, as in the
-interpreter, and each member's code receives a pointer to it.
+a known function with exactly its arity is a direct call, so `add 1 2`
+allocates nothing.  Any other call goes through a helper `ml_apply.N` for N
+arguments, which checks what it was given, handles partial and over-saturated
+application, and tail calls the callee.  The helpers are generated LLVM IR that
+uses `tailcc` throughout, rather than functions of the runtime library, so a
+call in tail position is a jump however many applications it passes through.
+Each module emits the helpers it uses with `linkonce_odr` linkage.  A function
+value is a heap object with a code pointer, an arity and its captured values.
+The members of a recursive group share one environment object, as in the
+interpreter, and each member's code receives a pointer to it, so a member calls
+the others with its own closure.
 
 ### Pattern matching, thunks and aborts
 
@@ -1081,15 +1092,20 @@ native milestone.
 
 The `runtime` crate is a Rust `staticlib` linked into every native program.  It
 exports C-ABI functions for allocation and freeing, bignum arithmetic (with
-`num-bigint`, as in the interpreter), strings, thunk forcing, generic
-application, `%equal`, `%compare` and `%show` over the object layout, and
-`abort`.  Freeing uses an explicit work list, so dropping a long list does not
-recurse.  The runtime also provides the program's entry point, which runs the
-module initializers in import order and prints `main` in the main module's
-surface, as `mlisp run` does.  The driver embeds the compiled runtime archive
-the way it embeds `library/`, so `mlisp build` needs only `clang` on the
-machine.  `runtime` is the one crate allowed to use `unsafe`, and each `unsafe`
-block has a comment that says why it is sound.
+`num-bigint`), strings, thunk forcing, the parts of application that inspect a
+function value or build a partial application, `%equal`, `%compare` and `%show`
+over the object layout, and `abort`.  Freeing uses an explicit work list, so
+dropping a long list does not recurse.  The runtime also provides the program's
+entry point, which runs the module initializers in import order and prints
+`main` in the main module's surface, as `mlisp run` does.  `mlisp build` finds
+the archive, `libmeta_lisp_runtime.a`, where the environment variable
+`MLISP_RUNTIME` says, or else next to the `mlisp` executable or in the `lib`
+directory beside the directory that holds it.  The Nix package installs the
+archive in its `lib` directory, and its wrapper sets `MLISP_CLANG` to the
+`clang` it was tested with unless the environment names another.  The objects
+and the archive are linked with `clang -lm -lpthread -ldl`.  `runtime` is the
+one crate allowed to use `unsafe`, and each `unsafe` block has a comment that
+says why it is sound.
 
 ### Symbols and separate compilation
 
@@ -1237,47 +1253,81 @@ cannot be written, as in a read-only source tree, is skipped without an error.
 
 | Command | Does | Writes |
 |---|---|---|
-| `mlisp run [file]` | Checks the program, evaluates the module, prints `main` | Cache, standard output |
-| `mlisp build [file]` | Checks the program and compiles it through LLVM into a native executable | Cache, `.ll` and object files under `build/`, the executable |
-| `mlisp check [files]` | Reads, expands, resolves, infers and checks patterns in every module | Cache, diagnostics |
-| `mlisp expand <file>` | Prints kernel terms as raw kernel s-expressions; `--scopes` adds scope sets; `--typed` prints the explicitly typed terms that inference produces, for certificate checking; `--library <name>` expands a module of the bundled library instead of a file | Standard output |
-| `mlisp format [files]` | Reprints files in their own surface; `--check` only lists files that would change | Source files |
-| `mlisp convert --to <surface> <file>` | Prints a file in another surface (`lisp`, `standard` or a path) | Standard output, or `--output` |
+| `mlisp run [file]` | Compiles the program, evaluates it and prints its `main` field, or its whole value when it has no such field | Cache, standard output |
+| `mlisp check <file>...` | Compiles and evaluates each file as `run` does, in parallel, and prints only errors and warnings | Cache |
+| `mlisp types <file>` | Compiles the file as `run` does and prints each field of its record with its type scheme | Cache, standard output |
+| `mlisp expand <file>` | Prints kernel terms as raw kernel s-expressions; `--typed` prints the explicitly typed terms that inference produces, for certificate checking; `--library <module>` expands a module of the bundled library instead of a file; `--scopes`, which is not built yet, is to add scope sets | Cache, standard output |
+| `mlisp convert --to <surface> <file>` | Prints a file in the other surface, `standard` or `lisp` | Cache, standard output |
+| `mlisp format <file>...` | Prints files formatted in the surface of their package's prelude; `--write` rewrites each file that is not formatted, and `--check` reports each one as an error | Cache, standard output, or the files with `--write` |
+| `mlisp build <file>` | Compiles the program through LLVM into a native executable; `--output` names the executable, and `--emit-llvm` writes the main module's IR instead | Cache, `.ll` and object files under `build/`, the executable |
+| `mlisp language-server` | Serves an editor through the Language Server Protocol on standard input and output | Messages on standard output |
 
-`mlisp run` without a file runs the manifest's `package.main`.  The tool finds
-`mlisp.toml` by searching upward from the current directory and uses
-`prelude = "standard"` when there is none.  The exit status is 0 on success, 1
-when there are errors (or `format --check` finds changes), 2 when evaluation
-aborts, and 3 when the tool itself fails, for example on an unreadable file.
+Only `mlisp run` falls back on the manifest: without a file it runs the file
+that the manifest's `main` names.  A command finds `mlisp.toml` by searching
+upward from the directory of the first file it is given, or from the current
+directory when it is given none, and the language server does so for each
+document.  Without a manifest it uses `prelude = "standard"`.  Every command but
+`language-server` draws its diagnostics on standard error, graphically or
+narrated in plain sentences, as `--diagnostics` or `MLISP_DIAGNOSTICS` chooses.
+The exit status is 0 on success, 1 when there are errors (or `format --check`
+finds a file that is not formatted), 2 when evaluation aborts or the command
+line cannot be parsed, and 3 when the tool itself fails, for example on an
+unreadable file.  `mlisp check` ends with the status of the first file, in the
+order given, that has an error.
 
-The driver works on a `ProjectSnapshot`: the parsed manifest, the text of every
-`.mlisp` file in the package's source directories and in its dependencies, the
-embedded library, and the files under `build`.  Git dependencies are checked out
-under `build/dependencies/` at their pinned commits, and fetching a missing one
-is part of loading.  Import paths resolve inside the snapshot as
-[modules](modules.md) specifies.  Compilation is a pure function from the
-snapshot and `CompilerOptions` to an `Outcome`, which holds diagnostics, text
-for standard output, cache files to write and files to reformat.  Reads happen
-in `ProjectSnapshot::load` and every write happens in `Outcome::save`, and only
-the `command-line` crate calls them:
+The driver works through a `Session`, which holds the project's root, its parsed
+manifest and every module compiled so far.  It reads source text through the
+`Sources` trait and the files under `build/` through the `Cache` trait, each
+when a command or an import names it, and it collects the cache files it would
+write instead of writing them.  The `command-line` crate implements both traits
+over the file system, the language server reads open documents from memory and
+other files from disk, and tests compile programs held in memory.  Import paths
+resolve as [modules](modules.md) specifies.  Git dependencies are to be checked
+out under `build/dependencies/` at their pinned commits, with fetching a missing
+one part of loading, but neither is built yet.  Only the `command-line` crate
+writes files: the cache files that a session produced, formatted files, and the
+objects and executable of `mlisp build`.
 
 ```rust
-/// Runs one command.  Loading the project and saving the outcome are the only side effects,
-/// and both happen here.
-fn execute(arguments: &Arguments) -> std::io::Result<ExitCode> {
-    let root = arguments.project_root();
-    let snapshot = ProjectSnapshot::load(&root)?;
-    let outcome = CompilerOptions::from_manifest(&snapshot.manifest)
-        .warnings_as_errors(arguments.warnings_as_errors)
-        .compiler()
-        .execute(&arguments.command, &snapshot);
-    outcome.save(&root)?;
-    Ok(outcome.exit_status())
+/// A session over the file system that keeps the cache of compiled modules under `build/`.
+fn session(root: PathBuf, manifest: Manifest) -> Session<'static> {
+    Session::new(root, manifest, &FileSystem).with_cache(&FileSystem)
+}
+
+/// Writes the cache files of every module a session compiled from source.  The cache only
+/// saves work, so a file that cannot be written, as in a read-only source tree, is left out
+/// without an error, and the next command compiles that module from source again.
+fn keep_cache(session: &Session) {
+    session.cache_files().iter().for_each(|file| {
+        let _ = build::write_into_place(&file.path, &file.bytes);
+    });
 }
 ```
 
-Version 1 compiles modules one at a time, in the order the reader discovers
-imports.
+`mlisp check` compiles the prelude first and then the files it is given in
+parallel, on a pool of threads.  A module's imports compile when its reader
+finds them, on the thread that reads it, so the modules that one file imports
+compile one after another.  A thread that needs a module another thread is
+compiling waits for it, and a wait that would close a cycle is reported as an
+import cycle rather than a deadlock.  Within a module, the pattern checker
+checks every lambda in parallel.
+
+`mlisp language-server` wraps the driver in four threads.  One reads messages
+and one writes them, the protocol thread keeps the open documents and answers
+requests, and the compiling thread checks and formats documents, each job on a
+thread with the driver's large stack.  After each change it checks every open
+document as `mlisp check` does, but without evaluating it, through a session
+whose `Sources` give the open documents' text, and publishes their errors and
+warnings; when checks queue up, only the latest of each document runs.  The
+modules that a session compiles from source are kept in memory for the next
+session, in front of the cache under `build/`, which the server reads but never
+writes.  It formats a document as `mlisp format` does, and from the latest check
+it shows the type scheme of a name and the expansion of a macro call on hover,
+finds where a name was bound, classifies every token for highlighting by the
+notation that read it and what each name refers to, lists a document's top-level
+declarations, and completes the names in scope and the fields of a module or
+record.  [Open questions](open-questions.md#language-server) asks how much of a
+check can be made incremental.
 
 ## Formatter and surface converter
 
@@ -1304,7 +1354,7 @@ strict formulation of Lindig's "Strictly Pretty", which suits a strict host
 language: text, line breaks that may flatten, hard line breaks, nesting and
 groups, as immutable `Rc` documents.  Blocks print with hard line breaks at the
 block's indentation, so the reader's layout rules recover the same structure.
-The default width is 100 columns, set by `--width`.
+The width is 96 columns, and no option changes it.
 
 Comments print where they are attached, with the comment marker of the target
 scope at that point, so `-- note` becomes `; note` in the Lisp surface.  Runs of
@@ -1421,17 +1471,57 @@ differential checks compare the text from `evaluation aborted:` on.
 
 ## Testing
 
-Golden tests cover each stage and run with `insta`'s `glob!`, one snapshot per
-input file.  Each stage has a directory under `tests/golden/`: tokens with
-trivia, layout events, concrete trees and shared forms, kernel terms, resolved
-bindings, inferred schemes, decision trees, lowered code, values and rendered
-diagnostics. `cargo insta review` accepts changes.
+The repository has no continuous integration of its own, and `nix flake check`
+is the gate.  It builds `mlisp` with optimizations, runs the tests of every
+crate, the model's checks and each fuzz target over its seed corpus, and checks
+clippy, REUSE, formatting and the manual pages.  The project owner runs it on
+GitHub-hosted runners for x86-64 and AArch64 GNU/Linux and for AArch64 Darwin,
+and runs `cargo test --workspace` on a Windows runner, where Nix does not run;
+the tests that build native code are left out there.
 
-Round-trip property tests use `proptest`.  Reading any text and concatenating
-the concrete tree must give the text back.  For every syntax rule in the
-standard and Lisp layers, a strategy built from the rule's pieces generates
-shared forms of bounded depth, and the test checks that reading the printed form
-gives the same tree.  Formatting must be idempotent.
+The programs under `tests/` are the ones the milestones name, in the suites
+`kernel`, `standard`, `types`, `patterns`, `modules`, `surfaces` and `macros`; a
+program is a file, or a directory with a `main.mlisp` and the modules it
+imports.  `crates/command-line/tests/corpus.rs` runs each under `mlisp run` and
+compares its exit status, its output and any diagnostic with an `insta`
+snapshot, one per program in `crates/command-line/tests/snapshots/`, which for
+`tests/types/` also holds the schemes that `mlisp types` prints.  On Unix it
+builds the programs of `kernel`, `standard` and `types` with `mlisp build` and
+checks that each prints the same output, exits with the same status and leaves
+no object alive, and everywhere it checks that every program that reads is
+formatted.  Smaller snapshots hold the decision trees of a few matches in
+`crates/lowering`, and the LLVM IR and the explicitly typed terms of a few small
+programs in `crates/driver`.  `cargo insta review` accepts changes.
+
+Two tests read the files under `tests/` back.
+`crates/driver/src/tests/expansions.rs` checks, for every file that expands,
+that the tokens and comments that the lexer finds in each stretch of text, with
+that stretch's token rules, give the stretch back, and that what `mlisp expand`
+prints reads back, as a module that starts in the kernel's scope, to the same
+kernel terms, but for the files it lists with the reason.
+`crates/driver/tests/conversion.rs` converts every such file to the other
+surface, back, and to the other surface again: each version must compute the
+original's value, apart from the places in files that `Syntax.location` gives,
+or fail with the same error, and keep its comments, and the third conversion
+must give the text of the first.  It also checks that formatting each file that
+the formatter accepts gives text that formats to itself.  The files that the
+printer refuses to convert are listed in
+`crates/driver/tests/conversion/refusals.txt`, which may only shrink.
+
+Property tests use `proptest`.  `crates/driver/src/tests/properties.rs`
+generates random well-typed programs around each syntax rule of the standard and
+Lisp layers, from the operators of the operator table to definitions, data
+types, macros, syntax rules and `open`, written in either layer.  It converts
+each to the other surface, back, and to the other surface again, and checks that
+every version computes the same value, that the third conversion gives the text
+of the first, and that formatting what conversion wrote changes nothing.  A rule
+whose forms the other surface cannot write is checked to be refused with
+`unconvertible` instead.  `PROPTEST_CASES` sets the number of programs for each
+rule and layer, 16 by default.  `crates/command-line/tests/generated.rs` runs
+the random kernel programs of the `generator` crate under `mlisp run` and as
+native executables, and checks that both print the same output, exit with the
+same status and leave no object alive, which the
+[model's](#kernel-model-in-lean) differential check extends to its evaluator.
 
 The kernel-only suite under `tests/kernel/` has a manifest with
 `prelude = "none"` and exercises every kernel form and primitive in raw kernel
@@ -1506,11 +1596,11 @@ from the programs under `tests/` and `library/` and the `haskell` and `scheme`
 blocks of the documents, and `fuzz/meta-lisp.dict` gives libFuzzer the kernel
 forms and the words and symbols of both layers.  `nix run .#fuzz -- <target>`
 fuzzes one target with the nightly Rust that the flake pins, without a
-sanitizer, since the crates forbid unsafe code, and with debug assertions.  The
-repository has no continuous integration of its own, so nothing fuzzes every
-night; long runs go to the runner sandbox.  `nix flake check` builds the targets
-with stable Rust and runs each over the seed corpus.  An input that a fuzzer
-finds becomes a test of the crate it fails in, so `cargo test` keeps it.
+sanitizer, since the crates forbid unsafe code, and with debug assertions.
+Nothing fuzzes on a schedule; long runs go to a GitHub-hosted runner.
+`nix flake check` builds the targets with stable Rust and runs each over the
+seed corpus.  An input that a fuzzer finds becomes a test of the crate it fails
+in, so `cargo test` keeps it.
 
 `criterion` benchmarks in `crates/driver/benches/front-end.rs` expand a
 generated 10,000-line file in each surface, with the prelude compiled before the
@@ -1550,8 +1640,8 @@ Two checks connect the model to the Rust implementation:
 
 - Certificate checking. `mlisp expand --typed` prints a module's elaborated,
   explicitly typed kernel terms as s-expressions, and the model's checker type
-  checks them independently.  Continuous integration runs it on every module
-  under `tests/` and `library/`.  A Rust inference bug that produces an
+  checks them independently.  `nix flake check` runs it on every module under
+  `tests/` and `library/`.  A Rust inference bug that produces an
   ill-typed elaboration fails the build, without any proof about inference.  A
   module that uses something the model does not cover yet is reported as skipped
   with the reason, never as checked, and a list of the modules that are not
@@ -1563,7 +1653,11 @@ Two checks connect the model to the Rust implementation:
 
 `model/lean-toolchain` pins the Lean version.  Lean releases about once a month
 and often changes its library, so upgrades are deliberate commits.
-`cargo xtask model` builds the model with Lake and runs both checks.
+`nix flake check` builds the model with Lake and runs both checks, through
+`model/differential.sh` and `model/certificates.sh`; the differential check runs
+the programs under `tests/kernel/` and 40 generated programs, the same on every
+run, and `crates/command-line/tests/generated.rs` also runs the model on its
+generated programs when `MLISP_MODEL` names the model's executable.
 
 ## Rust style
 
@@ -1573,10 +1667,11 @@ Bindings are immutable, and a method that produces a changed value returns a new
 `Self` built with struct update syntax.  A local `let mut` is acceptable inside
 a contained expression when an API requires it (the `ena` table, the machine
 loop), and no public function takes `&mut self`.  Each stage returns its
-diagnostics as values next to its result, and side effects happen only in
-`ProjectSnapshot::load` and `Outcome::save`.  Configuration types use
-hand-written builders whose setters take `self` and return `Self` and that end
-in a method producing the configured thing.  Names are spelled out
+diagnostics as values next to its result, and side effects happen only in the
+`command-line` crate, which writes every file, and in the readers of source text
+and cache files that it and the language server give the driver.  Types that are
+built up step by step, such as `Diagnostic` and `Session`, use hand-written
+setters that take `self` and return `Self`.  Names are spelled out
 (`Expression`, `Environment`, `Identifier`, `Configuration`).  Short label
 comments omit the leading article, start with a capital and have no final
 period; doc comments are full sentences with two spaces after each full stop.
@@ -1584,49 +1679,38 @@ Code and comments use no dashes other than hyphens and no emojis.  Every crate
 except `runtime` sets `unsafe_code = "forbid"` through the workspace lint table.
 
 ```rust
-/// Settings that choose the prelude and bound the work one compilation may do.  The
-/// command-line crate builds them from the manifest and the flags, and tests build them
-/// directly.
-#[derive(Clone, Debug)]
-pub struct CompilerOptions {
-    prelude: PreludeChoice,
-    expansion_depth_limit: usize,
-    warnings_as_errors: bool,
-}
-
-impl CompilerOptions {
-    pub fn new() -> Self {
+impl Diagnostic {
+    pub fn at(self, span: Span) -> Self {
         Self {
-            prelude: PreludeChoice::Standard,
-            expansion_depth_limit: 1000,
-            warnings_as_errors: false,
+            span: Some(span),
+            ..self
         }
     }
 
-    pub fn prelude(self, prelude: PreludeChoice) -> Self {
-        Self { prelude, ..self }
+    pub fn with_note(self, note: impl Into<String>) -> Self {
+        Self {
+            notes: self.notes.into_iter().chain([note.into()]).collect(),
+            ..self
+        }
     }
 
-    pub fn expansion_depth_limit(self, expansion_depth_limit: usize) -> Self {
-        Self { expansion_depth_limit, ..self }
-    }
-
-    pub fn warnings_as_errors(self, warnings_as_errors: bool) -> Self {
-        Self { warnings_as_errors, ..self }
-    }
-
-    /// Finishes the configuration and returns a compiler that uses it.
-    pub fn compiler(self) -> Compiler {
-        Compiler::new(self)
+    pub fn with_hint(self, hint: impl Into<String>) -> Self {
+        Self {
+            hint: Some(hint.into()),
+            ..self
+        }
     }
 }
 
-// Kernel-only test setup
-let outcome = CompilerOptions::new()
-    .prelude(PreludeChoice::None)
-    .expansion_depth_limit(64)
-    .compiler()
-    .check(&snapshot);
+// Error of `mlisp run` without a file when the manifest names no `main`
+Diagnostic::error(
+    "missing-main",
+    "no file was given and the manifest names no `main`",
+)
+.with_hint(
+    "give the program's file, or name it with `main` in the \
+     `[package]` table of mlisp.toml",
+)
 ```
 
 Iterator chains carry most of the logic in the checking stages, as in the
@@ -1647,8 +1731,9 @@ fn unreachable_clauses(matrix: &PatternMatrix) -> Vec<Diagnostic> {
 
 ## Milestones
 
-A milestone ends when its listed tests pass in continuous integration together
-with the tests of every earlier milestone.
+A milestone ends when its listed tests pass, together with the tests of every
+earlier milestone, under `nix flake check` on x86-64 and AArch64 GNU/Linux and
+on AArch64 Darwin ([testing](#testing) says where it runs).
 
 M0 covers the reader, layout, raw kernel forms and an untyped interpreter: the
 concrete tree, expansion of kernel forms, enough of the resolver for scopes,
@@ -1768,7 +1853,8 @@ Later work: overloading (type classes or modular implicits), first-class modules
 with type members through 1ML-style elaboration into System F-omega, effects
 through the `Effect` type (kept out of macros), Perceus-style reuse analysis,
 hidden field-offset parameters for records, native macros through LLVM's ORC
-JIT, debug information, parallel compilation, and the language server.
+JIT, debug information, compiling the modules that one file imports in parallel,
+and a language server that reads and checks only what an edit changes.
 
 ## Risks and mitigations
 
@@ -1776,11 +1862,11 @@ JIT, debug information, parallel compilation, and the language server.
 |---|---|
 | Parsing with scoped notation is slow, since every binding line can change the rule tables | Persistent `imbl` maps make a new scope cost a few allocations; rule tries are built once per scope change; tokens are never lexed twice; `criterion` benchmarks of reading and checking |
 | Mixfix parse errors are hard to explain, as Agda's experience shows | Errors name the rule, its fixity and where it entered scope; expected-token sets come from the rule trie; recovery stays inside one line or group; golden tests cover the messages |
-| Hygiene is subtle, especially for recursive blocks and imported templates | Implement Flatt's model as published before optimizing; port applicable cases from Racket's hygiene tests; `mlisp expand --scopes` shows scope sets for debugging |
+| Hygiene is subtle, especially for recursive blocks and imported templates | Implement Flatt's model as published before optimizing; port applicable cases from Racket's hygiene tests; a planned `mlisp expand --scopes` is to show scope sets for debugging |
 | Rows, levels and equality flags interact inside one unifier | Keep row rewriting in one module with its own property tests; compare inferred schemes with annotated variants to check principality; equality flags touch rows only by propagation |
 | Formatting and conversion need the full front end, because notation and constructor arity depend on imports | The interface cache makes imports cheap; macros are pure, so running them while formatting is safe; a file whose imports fail is left unchanged, with a diagnostic |
 | Imports are found during reading, which limits parallel compilation | The cache records each module's imports; a later build compiles stale modules from that record in parallel and falls back to discovery for changed files |
-| LLVM's textual IR changes between releases | A minimum LLVM version is pinned, and continuous integration builds the IR golden tests with that version and with the newest release |
+| LLVM's textual IR changes between releases | A minimum LLVM version is pinned, and `nix flake check` is to build the IR golden tests with that version and with the newest release |
 | Guaranteed tail calls depend on target support | Supported targets are listed explicitly, and the native `even-odd.mlisp` test runs on each one |
 | The interpreter and native code drift apart | Both consume the same `LoweredModule`, and differential tests compare them on every test program |
 | Lean toolchain changes break the model | The toolchain is pinned, the model is off the critical path, and upgrades are deliberate |

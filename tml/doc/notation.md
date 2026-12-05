@@ -49,6 +49,7 @@ A category names a kind of tree, and a hole of that category reads one of them.
 | `name` | One name token, including a mixfix name such as `_+_` |
 | `integer` | One integer literal |
 | `group` | One item, unread: a token, or a parenthesized or bracketed group |
+| `deferred` | One parenthesized group, left as text until the expander reaches it, which reads it with the notation in scope there |
 | Any other name | A category that rules create, such as the prelude's `field` |
 
 A rule whose category is not in this list creates that category in its scope.  A
@@ -57,10 +58,15 @@ other reading.  The standard prelude creates `field` for record literals, with
 one rule for `name = expression` and one for a punned `name`.
 
 `group` is a fallback.  When the same text matches a rule through a `group` hole
-and another rule through a more specific hole, the more specific rule wins.  The
-prelude's projection rule `record:expression "." field:name` and its local open
-rule `module:expression "." body:group` therefore read `Float.pi` as a
-projection and `Float.(a * b)` as a local open.
+and another rule through a more specific hole, the more specific rule wins.
+
+A `group` hole reads its item as a raw tree of tokens and groups, with the token
+rules in scope where the rule is used.  A `deferred` hole leaves its group as
+text instead, so the group can be read with other notation.  The prelude's local
+open rule `module:expression "." body:deferred` uses it, so the expander reads
+the group of `Float.(a * b)` after it opens `Float`, with the notation of
+`Float` in scope.  The projection rule `record:expression "." field:name` reads
+`Float.pi`, since `pi` is not a parenthesized group.
 
 ### Pieces
 
@@ -132,6 +138,13 @@ then accepts only an atom or the result of another rule at that level.  The
 prelude's projection rule uses it, so `f record.field` means `f (record.field)`
 and `a.b.c` means `(a.b).c`.
 
+A prefix rule at `level application` is one argument of an application.  Its
+last hole reads one argument, an atom with the rules at `level application`
+after it, and more arguments may follow the rule.  The prelude's `quote`,
+`unquote` and `unquoteSplice` rules use it to take one operand each, so
+`quote (unquote function unquote argument)` applies one unquoted tree to
+another ([macros](macros.md#quote-and-unquote)).
+
 ### Templates
 
 A template is written in the surface in scope at the rule's line and is parsed
@@ -176,17 +189,19 @@ the rule was written.
 Binders that a template introduces are fresh for each expansion, so they never
 capture names from the use site:
 
-<!-- example: skip -->
+<!-- example: value (1, 2) -->
 ```haskell
 syntax expression "withDefault" option:expression "or" fallback:expression
   = match option
       | Some value ⇒ value
       | None ⇒ fallback
 
-lookup value table = withDefault (find value table) or value
+orElse option value = withDefault option or value
+
+main = (orElse (Some 1) 0, orElse None 2)
 ```
 
-The template's `value` and the parameter `value` in `lookup` are different
+The template's `value` and the parameter `value` in `orElse` are different
 variables: the fallback is the parameter.  The kernel implements this with sets
 of scopes
 ([macros](macros.md)).
@@ -440,12 +455,13 @@ before the call, and `safeDivide 1 0` would abort on `1 / 0`
 ([types](types.md)).  Level 1 is shared with `infix left 1 _▷_`, so
 `ready ? f : g ▷ h` is an error until parentheses are added.
 
-A `where` rule puts bindings after the expression that uses them.  The prelude
-defines it in one line, with a template that uses the kernel's `%let`, and the
-two definitions after it use it:
+A `where` rule puts bindings after the expression that uses them.  It takes one
+line, with a template that builds the shared form `Form.where`, as the prelude's
+own rule does, and the two definitions after it use it:
 
+<!-- example: value (25, 2) -->
 ```haskell
-syntax expression body:expression "where" definitions:bindings = %let (definitions) body
+syntax expression body:expression "where" definitions:bindings = Form.where body definitions
 
 sumOfSquares a b = square a + square b
   where square x = x * x
@@ -454,6 +470,8 @@ average numbers = total / size
   where
     total = sum numbers
     size = length numbers
+
+main = (sumOfSquares 3 4, average [1, 2, 3])
 ```
 
 The rule is postfix at level 0, so its first hole takes the whole expression

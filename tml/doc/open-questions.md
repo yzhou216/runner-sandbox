@@ -27,15 +27,6 @@ implicits fit "modules are records" better, but they are less proven.  Either
 choice decides how the prelude is written, so it should be made before the value
 layer grows large.  It does not block M0 to M5.
 
-### How far procedural macros go
-
-Template `syntax` rules cover most notation and are simple to explain in error
-messages.  Procedural macros (`Syntax → Syntax` functions) are what make Meta
-Lisp a Lisp in practice, and they bring compile-time evaluation and phase
-separation with them.  The current plan is to include them, in M5.  Choosing
-templates only would remove the phase rules in
-[macros](macros.md#phase-separation) and weaken goal 6.
-
 ### Numeric or relative fixity
 
 Fixity uses numeric levels.  Third-party operators then have to fit between
@@ -163,11 +154,17 @@ Whether and when to do this is open, and it is not part of milestones M0 to M6.
 
 ### Language server
 
-Parsing depends on scope, so a language server has to run the reader, notation
-parser and expander to highlight a file.  The open question is how much of the
-pipeline can be made incremental for interactive use, and whether a query-based
-design (for example salsa) is needed then, after version 1's simpler per-module
-cache.
+`mlisp language-server` exists.  After each change it checks every open
+document again, and it reuses the modules that the module cache says are still
+valid, which it keeps in memory beside the cache under `build/`
+([implementation](implementation.md#incrementality-and-caching)).  Parsing
+depends on scope, so the edited module itself goes through the reader, notation
+parser, expander and type checker again from its first line, even for a change
+of one character.  The open question is how much of that can be made incremental
+for interactive use: whether reading can resume at the first changed line from
+the notation scope recorded before it, whether checking can be limited to the
+definitions an edit reaches, and whether a query-based design (for example
+salsa) is needed for that, beyond the per-module cache.
 
 ## Provisional decisions to confirm
 

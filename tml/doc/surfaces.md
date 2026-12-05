@@ -156,15 +156,21 @@ operators:
 | `(and p q r)` | `(_∧_ (_∧_ p q) r)` |
 | `(or p q)` | `(_∨_ p q)` |
 | `(+ a)` | `a` |
-| `(+)`, `(*)`, `(⧺)`, `(and)`, `(or)` | `0`, `1`, `""`, `True`, `False` |
+| `(+)`, `(*)`, `(and)`, `(or)` | `0`, `1`, `True`, `False` |
 
-They are recursive template rules, so they are invertible and the converter can
-print `a + b + c` as `(+ a b c)`.  The `+`, `*` and `⧺` rules take the operator
-from the call itself, so it resolves at the use site:
+`(⧺)` is an error, since the empty value depends on the type.  The five forms
+are procedural macros of `library/lisp/variadic.mlisp`, which `Lisp.Notation`
+opens and passes on
+([macros](macros.md#variadic-arithmetic-in-the-lisp-surface)).  A transformer
+cannot be inverted, but the converter knows these five, so it prints `a + b + c`
+as `(+ a b c)` and `(+ a b c)` as `a + b + c`.  Each macro introduces its
+operator at the call, so the operator resolves at the use site:
 `Float.(* pi radius radius)` multiplies floats. `and` and `or` expand to `_∧_`
 and `_∨_`, which keep their `Lazy` right operand, so
-`(and (> n 0) (< (/ 100 n) 5))` never divides by zero.  Every other operator is
-binary: `(- a b)`, `(/ a b)`, `(== a b)`.
+`(and (> n 0) (< (/ 100 n) 5))` never divides by zero.  A macro receives its
+arguments before they are expanded, so a macro given `(+ 1 2)` sees a call of
+`+`, not the tree of `1 + 2` ([macros](macros.md#the-syntax-type)).  Every other
+operator is binary: `(- a b)`, `(/ a b)`, `(== a b)`.
 
 ### Definitions
 
@@ -311,8 +317,11 @@ constructor in the last clause, where no later clause would become unreachable.
 ```
 
 `(type name constructor...)` declares an algebraic data type.  A parameterized
-type is written as a group, `(Option a)`.  Each constructor is either a bare
-name or a group of the constructor name and its field types.
+type is written as a group, `(Option a)`.  The shared tree always holds the name
+and parameters in one group, so `(type Boolean False True)` reads as
+`(type (Boolean) False True)`, the tree of `type Boolean = | False | True` in
+the standard surface ([macros](macros.md#the-syntax-type)).  Each constructor is
+either a bare name or a group of the constructor name and its field types.
 `(type-alias name type)` declares an alias; it needs its own form because
 `(type Meters Float)` would otherwise be ambiguous between an alias and a type
 with one constructor called `Float`.  Record types are written
@@ -424,8 +433,8 @@ standard surface writes as `(expression : type)`:
 | Open | `open Float` | `(open Float)` |
 | Hide | `hide _⨾_` | `(hide _⨾_)` |
 | Alias | `alias Cons _∷_` | `(alias Cons _∷_)` |
-| Where | `x * x where x = 3` | No form; see [fallback](#fallback) |
-| Annotation | `(items : List Integer)` | No form; see [fallback](#fallback) |
+| Where | `x * x where x = 3` | No form; `(let ((x 3)) (* x x))` means the same |
+| Annotation | `(items : List Integer)` | `(annotate items (List Integer))` |
 | Syntax rule | `syntax expression "unless" ...` | `(syntax expression ("unless" ...) ...)` |
 | Macro | `macro twice (e : Syntax) : Syntax = ...` | `(macro (twice e) ...)` |
 
@@ -517,20 +526,24 @@ size tree = match tree
     ((Node left _ right) (+ (size left) 1 (size right)))))
 ```
 
-Both read into this shared form tree. `a + b + c` is left-associative and
-`(+ a b c)` folds to the left, so both give the same nesting:
+The standard version reads into this shared form tree.  The Lisp version reads
+into the same tree except for its sum, which is a call of the variadic macro
+`+`, `(+ (size left) 1 (size right))`.  `a + b + c` is left-associative and
+`(+ a b c)` folds to the left, so the macro's expansion has the same nesting:
 
 <!-- example: skip -->
 ```scheme
 (Form.define size
-  (Form.clause (tree)
+  (Form.clause tree
     (match tree
       (Form.lambda
-        (Form.clause (Leaf) 0)
-        (Form.clause ((Node left _ right)) (_+_ (_+_ (size left) 1) (size right)))))))
+        (Form.clause Leaf 0)
+        (Form.clause (Node left _ right) (_+_ (_+_ (size left) 1) (size right)))))))
 ```
 
-The expander turns it into kernel terms:
+`Form.clause` takes its patterns in sequence and its body last
+([prelude](prelude.md#lambda)).  The expander turns the tree into kernel terms,
+where `%clause` holds the patterns in one group:
 
 <!-- example: skip -->
 ```scheme
@@ -680,43 +693,103 @@ it is defined.  When several rules can print the same form, the printer uses the
 rule recorded in the trivia if it belongs to the target surface, and otherwise
 the most specific rule.
 
-Procedural macro calls are printed unexpanded, as ordinary applications in the
-target surface: `debug (1 + 2)` becomes `(debug (+ 1 2))`.  A procedural macro
-receives its argument as a shared form tree, which is the same whichever surface
-wrote it, so the conversion cannot change what the macro sees. `Syntax.render`
-prints the standard surface by default, so `debug` produces `"1 + 2 = 3"` from
-both spellings ([macros](macros.md)).
+Calls of a program's procedural macros are printed unexpanded, as ordinary
+applications in the target surface, with each argument written so that the
+target surface reads it as the same tree.  A procedural macro receives its
+arguments as shared form trees, which are the same whichever surface wrote them,
+except where the Lisp surface calls a variadic macro: `(+ 1 2)` is a call of
+`+`, which the macro receives unexpanded, while `1 + 2` is `(_+_ 1 2)`.  So
+`debug (1 + 2)` becomes `(debug (_+_ 1 2))`, and the conversion does not change
+what the macro sees.  `Syntax.render` always prints the standard surface, so
+`debug` produces `"1 + 2 = 3"` from both spellings
+([macros](macros.md#surface-conversion)).  The variadic macros themselves are
+printed as the operators they fold, as [variadic arithmetic and
+logic](#variadic-arithmetic-and-logic) describes.
 
 ### Fallback
 
-Some nodes have no rule in the target surface: a user's standard-surface rule
-with no Lisp counterpart, or a `where`, which the Lisp surface does not have.
-Such a node stays in its source surface inside a local open of the source syntax
-layer:
+Some nodes have no rule in the target surface.  When the target surface has
+another form with the same meaning, the converter prints that form.  The Lisp
+surface has no `where`, so a `where` becomes a `let`:
 
 ```haskell
 sumOfSquares a b = square a + square b where square x = x * x
 ```
 
 ```scheme
-(define (sumOfSquares a b)
-  Standard.Notation.(square a + square b where square x = x * x))
+(define (sumOfSquares a b) (let ((square (lambda (x) (* x x)))) (+ (square a) (square b))))
+```
+
+A node that the target surface cannot write at all stays in its source surface
+inside a local open of the source syntax layer.  A call of a program's macro is
+such a node when the target surface cannot write its arguments as the trees that
+the macro receives.  The Lisp `(define main (debug (+ 1 2)))` passes `debug` a
+call of the variadic `+`, which the standard surface has no way to write, so it
+converts to this:
+
+<!-- example: skip -->
+```haskell
+main = Lisp.Notation.(debug (+ 1 2))
 ```
 
 Everything inside the fallback group is printed in the source surface, so
-fallbacks never nest, and every node can be printed this way, so conversion is
-total.
+fallbacks never nest.  The goal is that every node can be printed this way, so
+that conversion is total.  The converter falls short of it in three ways, and
+reports each node it cannot print with the error `unconvertible`:
+
+- A local open is a parenthesized group, inside which newlines are whitespace,
+  so the fallback holds only text of one line without comments, and not a block
+  argument of a macro or a quoted block.
+- Opening the other surface's notation hides the program's own syntax rules, so
+  a use of one that the target surface cannot print has no fallback.
+- A quotation never uses the fallback, so the converter refuses a quoted tree
+  that the target surface would read as another tree: a quoted block, whose
+  lines the standard rules build of kernel forms that name the kernel only in
+  the scope of those rules, or the Lisp layer's `⧺` in a quoted tree, which the
+  standard surface reads as a part of the operator `_⧺_`.
 
 ### Renaming clashing locals
 
-A bound local can clash with the target surface's notation.  A Lisp parameter
-called `then` is fine in Lisp, but in the standard surface
-`if flag then then else ...` does not parse, because `then` is a part of
-`if_then_else_`.  The converter renames such a local by appending the smallest
-number that makes it free (`then1`), and only when the round-trip check fails
-with the original name.  Exported names are never renamed.  If an exported name
-clashes, the converter prints that use through the fallback and reports a
-warning.
+A name can clash with the target surface's notation.  A Lisp parameter called
+`then` is fine in Lisp, but in the standard surface `if flag then then else ...`
+does not parse, because `then` is a part of `if_then_else_`.  The converter
+writes such a name in parentheses, `(then)`, where the literals of the enclosing
+rule do not apply ([notation](notation.md#contextual-literal-tokens)), so the
+name stays the same, whether it is a local or exported.
+
+In the Lisp surface, `pair` and `Cons` name the constructors `_,_` and `_∷_` in
+every pattern, so a pattern variable spelled like one of them would read as the
+constructor.  A conversion to the Lisp surface renames such a variable and its
+uses by appending the smallest number that no name of the module has, as in
+`pair1`.  A definition of the module called `pair` keeps its name, and the
+converter then writes the pair constructor as `_,_`.
+
+### Programs without a surface
+
+A program of a project with `prelude = "none"` is written in raw kernel forms,
+which no surface's prelude binds.  The converter writes it in the target surface
+with the kernel's own names: the result opens `import "kernel"` on its first
+line and keeps each `%` name that the surface has no form for.  This
+kernel-only program:
+
+<!-- example: value 42 -->
+```scheme
+(%define double (%lambda (%clause (n) (%integer.add n n))))
+(%define main (double 21))
+```
+
+converts to the standard surface as this:
+
+<!-- example: value 42 -->
+```haskell
+open (import "kernel")
+double n = %integer.add n n
+main = double 21
+```
+
+The kernel's starting scope has no fixities, so the first conversion of a
+kernel-only program writes every operator as a function, as in `_∷_ x rest`, and
+converting the result again writes `x ∷ rest`.
 
 ### The round-trip check
 
@@ -740,7 +813,7 @@ canonical layout, keeping comments and blank lines.
 `mlisp convert --to lisp file.mlisp` and
 `mlisp convert --to standard file.mlisp` print the file in the other surface.
 
-Because conversion is total and checked, an editor can show any file in its
+Once conversion is total and checked, an editor can show any file in its
 reader's preferred surface: convert on open, edit the converted text, and
 convert back on save.  The file on disk keeps its own surface, and unchanged
 nodes keep their original trivia.
@@ -764,10 +837,10 @@ A Lisp source file:
 ```haskell
 -- Classify a reading.  Readings above the limit are reported.
 classify : Integer → Integer → Option String → Option String
-classify reading limit then1 =
+classify reading limit (then) =
   if reading > limit then Some ("high: " ⧺ show reading)
   else if reading < 0 then Some "negative"
-  else then1 -- Parameter then holds the default answer
+  else (then) -- Parameter then holds the default answer
 ```
 
 The steps are:
@@ -778,18 +851,20 @@ The steps are:
    arrow, printed with the type-level `_→_`.
 3. `(define (classify reading limit then) ...)` is a `define` with one clause of
    three patterns, which the standard printer writes as a definition line.
-4. The parameter `then` fails the round-trip check, because the printed branch
-   `else then` does not parse.  It is a local, so it becomes `then1` everywhere
-   it is bound or used. `classify` is exported and keeps its name.
+4. The parameter `then` would not read back, because the branch `else then`
+   does not parse.  The printer writes it `(then)` everywhere it is bound or
+   used, where the literal `then` of `if_then_else_` does not apply, and the
+   parameter keeps its name.
 5. `cond` expands to nested `if_then_else_` applications.  The standard surface
    has no `cond` rule, and the shared tree is the `if` chain, so the printer
    writes `if ... else if ... else`.
-6. `(> reading limit)` resolved to `_>_` and `(⧺ "high: " (show reading))` to
-   `_⧺_` when the Lisp file was read, and the standard printer writes them
-   infix, adding parentheses only where precedence requires them.
+6. `(> reading limit)` resolved to `_>_` when the Lisp file was read, and the
+   variadic `(⧺ "high: " (show reading))` expands to `_⧺_`.  The standard
+   printer writes both infix, adding parentheses only where precedence requires
+   them.
 
 Converting the result back with `mlisp convert --to lisp` gives the original
-file, except for the parameter name `then1`.  The `if` chain now carries trivia
-from a standard-surface read, which names no Lisp rule, so the Lisp printer
-falls back to its most specific rule for an `if` whose else branch is another
-`if`, which is `cond`.
+file, apart from the spaces before the last comment.  The `if` chain now carries
+trivia from a standard-surface read, which names no Lisp rule, so the Lisp
+printer falls back to its most specific rule for an `if` whose else branch is
+another `if`, which is `cond`.
