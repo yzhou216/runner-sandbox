@@ -1060,6 +1060,7 @@ fn standard_programs_convert_to_lisp_and_back() {
         "main = foldLeft _+_ 0 [1, 2, 3]",
         "then = 3\nready = True\nmain = if ready then (then) else 0",
         "swap : (a, b) → (b, a)\nswap (x, y) = (y, x)\nmain = swap (1, True)",
+        "size = | [] ⇒ 0 | [_] ⇒ 1 | [x, 0] ⇒ x | _ ⇒ 9\nmain = size [4, 0]",
     ]
     .iter()
     .for_each(|program| assert_round_trip(Surface::Standard, program));
@@ -1165,6 +1166,7 @@ fn lisp_programs_convert_to_standard_and_back() {
         "(define (first list) (match list ((:: x _) x) (Nil 0)))\n(define main (first (list 4 5)))",
         "(define (swap (pair x y)) (pair y x))\n(define main (swap (pair 1 (foldLeft _+_ 0 (list 1 2)))))",
         "(signature swap (→ (pair a b) (pair b a)))\n(define (swap (pair x y)) (pair y x))\n(define main (swap (pair 1 True)))",
+        "(define (size l) (match l ((list) 0) ((list _) 1) ((list x 0) x) (_ 9)))\n(define main (size (list 4 0)))",
     ]
     .iter()
     .for_each(|program| assert_round_trip(Surface::Lisp, program));
@@ -1396,12 +1398,46 @@ fn macro_calls_in_macro_definitions_convert_unexpanded() {
     );
 }
 
+/// The Lisp layer's `-` and `negate` name the prelude's `_-_` and `-_`, so a conversion writes
+/// them only where the operators mean the prelude's, and not for a program's own `_-_` or for
+/// `Float`'s inside a local open.
+#[test]
+fn the_lisp_layers_aliases_are_written_only_for_what_they_name() {
+    assert_round_trip(Surface::Standard, "x - y = x + y\nmain = (3 - 1, - 2)");
+    assert_round_trip(
+        Surface::Standard,
+        "main = Float.(truncate (2.5 - 1.0 + - 0.5))",
+    );
+    assert_round_trip(
+        Surface::Lisp,
+        "(define main Float.(truncate (+ (_-_ 2.5 1.0) (-_ 0.5))))",
+    );
+    // The standard surface binds neither alias, so it has no way to name the integers' `_-_`
+    // where `Float`'s is open
+    let module = compiled_in(
+        Surface::Lisp,
+        "(define main Float.(truncate (fromInteger (- 3 (negate 1)))))",
+    );
+    assert_eq!(
+        convert(&module.expanded, Surface::Standard)
+            .map(|text| panic!("expected an error, got {text}"))
+            .unwrap_or_else(|diagnostic| diagnostic.code),
+        "unconvertible"
+    );
+}
+
 /// A quotation converts when the other surface reads its tree as the same tree, so that every
 /// version shows the same tree.
 #[test]
 fn quotations_convert_as_the_same_trees() {
     assert_round_trip(Surface::Standard, "main = show (quote (x + f (g y) 1))");
     assert_round_trip(Surface::Lisp, "(define main (show '(f (g x) \"text\")))");
+    // The names of a quoted tree are not references, so a `let` of several bindings that
+    // quotes the name of a later one is written as `where` lines
+    assert_round_trip(
+        Surface::Lisp,
+        "(define main (let ((tree '(f count ,(quote g))) (count 2)) (if (== tree '(f count g)) count 0)))",
+    );
     let lisp = converted(
         &compiled_in(Surface::Standard, "main = show (quote (x + 1))"),
         Surface::Lisp,
@@ -1558,6 +1594,19 @@ main = statistics [1, 2, 3] -- the answer
     });
 }
 
+/// The patterns of a `|` clause are read in a row and grouped by the constructor that leads
+/// them, so formatting writes an operator pattern of an operator pattern in mixfix form, and
+/// keeps a pattern written in parentheses in them.
+#[test]
+fn clause_patterns_format_as_written() {
+    let program = "nested = | x ∷ y ∷ rest ⇒ x + y | _ ⇒ 0
+literal = | 0 ∷ 0 ∷ Nil ⇒ 1 | Some (x ∷ y ∷ z) ⇒ 2 | _ ⇒ 3
+grouped = | (x ∷ rest) ⇒ x | _ ⇒ 0
+main = (nested [1, 2], grouped [3])
+";
+    assert_eq!(assert_formats(Surface::Standard, program), program);
+}
+
 /// Every module of the bundled library is formatted, and formatting it again changes nothing.
 #[test]
 fn the_library_formats() {
@@ -1704,7 +1753,7 @@ fn formatting_keeps_aliases_as_written() {
     assert_eq!(assert_formats(Surface::Standard, program), program);
     assert_eq!(
         converted(&compiled_in(Surface::Standard, program), Surface::Lisp),
-        "(alias Yes True)\n(alias plus _+_)\n(define main (pair True (_+_ 1 2)))\n"
+        "(alias Yes True)\n(alias plus _+_)\n(define main (pair True (+ 1 2)))\n"
     );
 }
 
@@ -1785,6 +1834,14 @@ fn variadic_calls_convert_both_ways() {
         program
     );
     assert_round_trip(Surface::Lisp, program);
+    // A conversion spells an alias of an operator by the operator, which the Lisp layer writes
+    // as the macro
+    let aliased = "alias plus _+_\nmain = plus (plus 1 2) 3\n";
+    assert_eq!(
+        converted(&compiled_in(Surface::Standard, aliased), Surface::Lisp),
+        "(alias plus _+_)\n(define main (+ 1 2 3))\n"
+    );
+    assert_round_trip(Surface::Standard, aliased);
 }
 
 #[test]

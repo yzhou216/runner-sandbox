@@ -19,7 +19,7 @@ use meta_lisp_diagnostics::{Diagnostic, Outcome, SourceFile, Span};
 use meta_lisp_expander::{ExpandedModule, Expansion};
 use meta_lisp_kernel::{
     BindingTable, Clause, ConstructorId, DataDeclaration, Expression, Fragment, Guard, Identifier,
-    KernelConstructor, ModuleId, Pattern, Target, TypeSyntax,
+    KernelConstructor, ModuleId, Pattern, Resolution, Target, TypeSyntax,
 };
 use meta_lisp_tree::{
     Associativity, Fixity, MixfixElement, NotationScope, ScopeSet, Symbol, Syntax, SyntaxKind,
@@ -27,20 +27,20 @@ use meta_lisp_tree::{
 };
 
 use crate::{
-    MacroParameter, Mode, Surface, Unit, WIDTH, binds_own_boolean,
+    LISP_LAYER_ALIASES, MacroParameter, Mode, Surface, Unit, WIDTH, binds_own_boolean,
     comments::{
         Comment, Origin, after_leading, blank_line_before, leading_lines, place, rendered,
         start_in, with_unplaced,
     },
     cond, defined_rule, grouped, guard_condition, hole_count, is_arrow, is_bindings_record,
-    is_comment_rule, local_open, macro_clause, macro_functions, macro_parameter,
+    is_comment_rule, list_patterns, local_open, macro_clause, macro_functions, macro_parameter,
     opaque::{
         Opaque, UsePiece, Written, fallback_text, notation_module, opaque_nodes, placeholder,
         replaced, use_pieces, within_rule_use,
     },
-    operator, print_module, spelling, splice_index, surface_step, target, type_spelling,
-    unconvertible, unquoted, without_empty_blocks, written_as_local_open, written_as_value,
-    written_as_where,
+    operator, print_module, spelling, splice_index, starting_target, surface_step, target,
+    type_spelling, unconvertible, unquoted, without_empty_blocks, written_as_local_open,
+    written_as_value, written_as_where,
 };
 
 /// Marker of the standard surface's line comments
@@ -197,7 +197,8 @@ fn indentation(indent: usize) -> String {
 }
 
 /// Whether an expression can refer to a name, judged by spelling alone and so erring towards
-/// yes.
+/// yes.  A quotation refers to names only through the expressions it unquotes, since the
+/// names of its tree are data.
 fn mentions(expression: &Expression, name: &Symbol) -> bool {
     match expression {
         Expression::Name(identifier) => &identifier.name == name,
@@ -229,7 +230,7 @@ fn mentions(expression: &Expression, name: &Symbol) -> bool {
             mentions(record, name) || fields.iter().any(|(_, value)| mentions(value, name))
         }
         Expression::Annotate { expression, .. } => mentions(expression, name),
-        Expression::Quote { .. } => true,
+        Expression::Quote { splices, .. } => splices.iter().any(|splice| mentions(splice, name)),
     }
 }
 
@@ -253,28 +254,6 @@ fn list_elements(expression: &Expression) -> Option<Vec<&Expression>> {
             }
             _ => None,
         },
-        _ => None,
-    }
-}
-
-/// The elements of a list pattern that a chain of `%cons` ending in `%nil` matches.
-fn list_patterns(pattern: &Pattern) -> Option<Vec<&Pattern>> {
-    match pattern {
-        Pattern::Constructor(info, _, _)
-            if info.id == ConstructorId::Kernel(KernelConstructor::Nil) =>
-        {
-            Some(Vec::new())
-        }
-        Pattern::Constructor(info, arguments, _)
-            if info.id == ConstructorId::Kernel(KernelConstructor::Cons) =>
-        {
-            match &arguments[..] {
-                [head, tail] => {
-                    list_patterns(tail).map(|rest| std::iter::once(head).chain(rest).collect())
-                }
-                _ => None,
-            }
-        }
         _ => None,
     }
 }
@@ -456,9 +435,38 @@ impl Printer<'_> {
 
     /// A name as an expression or a pattern, in parentheses when its spelling is also a
     /// literal, as `(then)` is.
-    fn name(&self, identifier: &Identifier) -> String {
+    fn name(&self, identifier: &Identifier) -> Outcome<String> {
+        let spelling = self.written_spelling(identifier)?;
+        Ok(wrapped(
+            spelling.to_string(),
+            self.reserved.contains(&spelling),
+        ))
+    }
+
+    /// How a conversion spells a name, or the error for one of the Lisp layer's aliases, such
+    /// as `-` for the prelude's `_-_`, that keeps its own spelling because what it stands for
+    /// is not visible under that name, as inside `Float.( ... )`.  The standard surface binds
+    /// none of those aliases, so it has no way to write the name there.
+    fn written_spelling(&self, identifier: &Identifier) -> Outcome<Symbol> {
         let spelling = self.spelling(identifier);
-        wrapped(spelling.to_string(), self.reserved.contains(&spelling))
+        let layer_alias = self.mode == Mode::Convert
+            && LISP_LAYER_ALIASES.contains(&&*spelling)
+            && match self.bindings.resolve(identifier) {
+                Resolution::Found(binding) => {
+                    starting_target(self.bindings, identifier).as_ref() == Some(&binding.target)
+                }
+                _ => false,
+            };
+        if layer_alias {
+            Err(unconvertible(
+                &format!(
+                    "the Lisp layer's `{spelling}` where what it stands for has another meaning"
+                ),
+                identifier.span.as_ref(),
+            ))
+        } else {
+            Ok(spelling)
+        }
     }
 
     /// The fixity an operator name has here, with its elements, when it can be written in
@@ -1741,7 +1749,7 @@ impl Printer<'_> {
         match without_empty_blocks(expression) {
             Expression::Name(name) => match placeholder(name, self.opaque) {
                 Some(node) => self.written(node, position, indent),
-                None => Ok(self.name(name)),
+                None => self.name(name),
             },
             Expression::Literal(literal, _) => Ok(literal.to_string()),
             Expression::Apply {
@@ -1961,11 +1969,12 @@ impl Printer<'_> {
         if patterns.is_empty() {
             return Err(unconvertible("a function of no parameters", span));
         }
-        let flat = !patterns
-            .iter()
-            .any(|pattern| matches!(pattern, Pattern::Group(..)));
+        // A clause written with its patterns in a row, as `| Circle radius ⇒` and
+        // `| x ∷ y ∷ rest ⇒` are, holds them in a row until they are grouped, while one written
+        // in parentheses, as `| (Circle radius) ⇒` is, holds a group, which formatting keeps
+        let in_a_row = !matches!(patterns.first(), Some(Pattern::Group(..)));
         match grouped(self.bindings, patterns).as_deref() {
-            Some([single @ Pattern::Group(..)]) if flat || self.mode == Mode::Convert => {
+            Some([single @ Pattern::Group(..)]) if in_a_row || self.mode == Mode::Convert => {
                 self.pattern(single, Position::Delimited)
             }
             _ => Ok(spaced(
@@ -2087,13 +2096,13 @@ impl Printer<'_> {
             return Ok(format!("[{}]", elements.join(", ")));
         }
         match pattern {
-            Pattern::Name(name) => Ok(self.name(name)),
+            Pattern::Name(name) => self.name(name),
             Pattern::Wildcard(_) => Ok("_".to_owned()),
             Pattern::Literal(literal, _) => Ok(literal.to_string()),
             Pattern::Group(items, span) => match items.split_first() {
-                Some((Pattern::Name(head), [])) => Ok(self.name(head)),
+                Some((Pattern::Name(head), [])) => self.name(head),
                 Some((Pattern::Name(head), arguments)) => {
-                    self.constructor_pattern(&self.spelling(head), arguments, position)
+                    self.constructor_pattern(&self.written_spelling(head)?, arguments, position)
                 }
                 Some((single, [])) => self.pattern(single, position),
                 _ => Err(unconvertible("this pattern group", span.as_ref())),
