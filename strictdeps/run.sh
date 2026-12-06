@@ -16,7 +16,7 @@ mkdir -p results/reports results/logs
 nix-instantiate --eval --strict --json "${args[@]}" -A info > results/info.json || exit 1
 start=$(date +%s)
 timeout "${BUILD_MINUTES:-320}m" nix-build "${args[@]}" -A probes --keep-going --no-out-link -Q \
-  --max-jobs 3 --cores 2 --timeout "${DRV_SECONDS:-2400}" > results/build.log 2>&1
+  --max-jobs "${MAX_JOBS:-3}" --cores "${CORES:-2}" --timeout "${DRV_SECONDS:-2400}" > results/build.log 2>&1
 echo "nix-build exit $? after $(( ($(date +%s) - start) / 60 )) minutes" | tee results/build-exit
 jq -r 'to_entries[] | [.key, .value.strict, .value.cmpOut] | @tsv' results/info.json |
   while IFS=$'\t' read -r attr strict cmpOut; do

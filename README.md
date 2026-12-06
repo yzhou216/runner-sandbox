@@ -26,4 +26,8 @@ build that runs longer than 40 minutes counts as `timeout`.
 
 ## Runs
 
-Pending.
+- 47527172614, the probe: all 60 jobs succeeded.  1264 same, 493 diff, 617
+  fail, 1 cmp-fail.  About 40 of the failures were the 40 minute limit, which
+  the status script missed (the "timed out" line names no derivation).
+- Re-probe of the 30 remaining timeouts with one build per runner on four
+  cores and no per-build limit below the job limit.
