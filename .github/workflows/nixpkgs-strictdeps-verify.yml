@@ -22,16 +22,33 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: aarch64-darwin-r3-1, runner: macos-latest, tree: 4b76c933601a5decaf93951676b75d55c6b0094c }
-          - { batch: aarch64-darwin-r3-2, runner: macos-latest, tree: 4b76c933601a5decaf93951676b75d55c6b0094c }
-          - { batch: aarch64-darwin-r3-3, runner: macos-latest, tree: 4b76c933601a5decaf93951676b75d55c6b0094c }
-          - { batch: aarch64-darwin-r3-4, runner: macos-latest, tree: 4b76c933601a5decaf93951676b75d55c6b0094c }
-          - { batch: aarch64-darwin-r3-5, runner: macos-latest, tree: 4b76c933601a5decaf93951676b75d55c6b0094c }
-          - { batch: aarch64-linux-r3-7, runner: ubuntu-24.04-arm, tree: ae16c4d3f15b6862da28fdee1b52056f5dff70d7 }
-          - { batch: x86_64-linux-shaudit2-1, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true" }
-          - { batch: x86_64-linux-shaudit2-2, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true" }
-          - { batch: x86_64-linux-shaudit2-3, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true" }
-          - { batch: x86_64-linux-shaudit2-4, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true" }
+          - { batch: x86_64-linux-r3v2-1, runner: ubuntu-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: x86_64-linux-r3v2-2, runner: ubuntu-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: x86_64-linux-r3v2-3, runner: ubuntu-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: x86_64-linux-r3v2-4, runner: ubuntu-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: x86_64-linux-r3v2-5, runner: ubuntu-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: x86_64-linux-r3v2-6, runner: ubuntu-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: x86_64-linux-r3v2-7, runner: ubuntu-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: x86_64-linux-r3v2-8, runner: ubuntu-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: x86_64-linux-r3v2-9, runner: ubuntu-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: x86_64-linux-r3v2-10, runner: ubuntu-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-linux-r3v2-1, runner: ubuntu-24.04-arm, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-linux-r3v2-2, runner: ubuntu-24.04-arm, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-linux-r3v2-3, runner: ubuntu-24.04-arm, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-linux-r3v2-4, runner: ubuntu-24.04-arm, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-linux-r3v2-5, runner: ubuntu-24.04-arm, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-linux-r3v2-6, runner: ubuntu-24.04-arm, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-linux-r3v2-7, runner: ubuntu-24.04-arm, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-linux-r3v2-8, runner: ubuntu-24.04-arm, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-linux-r3v2-9, runner: ubuntu-24.04-arm, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-linux-r3v2-10, runner: ubuntu-24.04-arm, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-darwin-r3v2-1, runner: macos-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-darwin-r3v2-2, runner: macos-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-darwin-r3v2-3, runner: macos-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-darwin-r3v2-4, runner: macos-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: aarch64-darwin-r3v2-5, runner: macos-latest, tree: 50efd07d09999d74e861f4eee48ebc64e19d5877 }
+          - { batch: x86_64-linux-r3v2qt-1, runner: ubuntu-latest, tree: 96db8cca142e90a9e42abac381896e6bdd336a23 }
+          - { batch: aarch64-linux-r3v2qt-1, runner: ubuntu-24.04-arm, tree: 96db8cca142e90a9e42abac381896e6bdd336a23 }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
@@ -41,8 +58,9 @@ jobs:
       - uses: cachix/install-nix-action@master
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-          # Like Hydra, so builds cannot see Homebrew or the Command Line Tools
-          extra_nix_config: ${{ runner.os == 'macOS' && 'sandbox = true' || '' }}
+          # Sandboxed, so builds cannot see Homebrew or the Command Line Tools;
+          # relaxed, so derivations that declare a sandbox profile still build
+          extra_nix_config: ${{ runner.os == 'macOS' && 'sandbox = relaxed' || '' }}
       - name: Verify the batch
         env:
           BATCH: ${{ matrix.batch }}
