@@ -22,7 +22,9 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - { batch: x86_64-linux-shaudit-1, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true" }
+          - { batch: x86_64-linux-r2sb-1, runner: ubuntu-latest, tree: d4b4ed0a60a9e53ef02eaae541b57fd188da2437 }
+          - { batch: x86_64-linux-r2sb-2, runner: ubuntu-latest, tree: d4b4ed0a60a9e53ef02eaae541b57fd188da2437 }
+          - { batch: x86_64-linux-r2sb-3, runner: ubuntu-latest, tree: d4b4ed0a60a9e53ef02eaae541b57fd188da2437 }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:

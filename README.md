@@ -26,3 +26,7 @@ cached build of nixpkgs-unstable 478c8314389e.
   bash shebangs while bash is not a direct host input, built again with
   `overrideAttrs { strictDeps = true; }` (`override: "true"`) to compare the
   shebang lines that the reference comparison cannot see.
+- 47557189622: 24 of the 44 have unpatched shebangs under strictDeps (fixed in
+  round 4 by an agent).
+- Shebang recheck of 45 round 2 fixes picked for the first pull requests, on
+  commit d4b4ed0a60a9 (round 2 fixes and variants).
