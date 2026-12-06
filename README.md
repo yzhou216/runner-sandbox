@@ -32,3 +32,9 @@ still holds the outcome of the second round.
   ee6fdd794d20 with the round 2 qt hook changes for the 20 packages that need
   them) with `strictdeps/verify.sh`, on three systems; it also compares the
   shebangs of executables.
+- 47557694342: x86_64-linux 283 same, 34 diff, 5 fail, 3 cmp-fail, 6 unbuilt;
+  aarch64-linux 228 same, 31 diff, 4 fail (batch 7 lost its runner);
+  aarch64-darwin all unbuilt, since the unifdef fix rebuilds the Darwin stdenv
+  bootstrap (939 derivations).
+- Recheck: Darwin on 4b76c933601a (the fixes without unifdef), the lost
+  aarch64-linux batch, and a shebang audit of 88 more probed packages.
