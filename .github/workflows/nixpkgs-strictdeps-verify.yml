@@ -19,12 +19,20 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, '[no-verify]') }}
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 24
       matrix:
         include:
-          - { batch: x86_64-linux-r2sb-1, runner: ubuntu-latest, tree: d4b4ed0a60a9e53ef02eaae541b57fd188da2437 }
-          - { batch: x86_64-linux-r2sb-2, runner: ubuntu-latest, tree: d4b4ed0a60a9e53ef02eaae541b57fd188da2437 }
-          - { batch: x86_64-linux-r2sb-3, runner: ubuntu-latest, tree: d4b4ed0a60a9e53ef02eaae541b57fd188da2437 }
+          - { batch: x86_64-linux-sa-1, runner: ubuntu-latest, tree: 3256ee39ac828eb6571a87555941b0409188d44b, structured: "true" }
+          - { batch: x86_64-linux-sa-2, runner: ubuntu-latest, tree: 3256ee39ac828eb6571a87555941b0409188d44b, structured: "true" }
+          - { batch: x86_64-linux-sa-3, runner: ubuntu-latest, tree: 3256ee39ac828eb6571a87555941b0409188d44b, structured: "true" }
+          - { batch: x86_64-linux-sa-4, runner: ubuntu-latest, tree: 3256ee39ac828eb6571a87555941b0409188d44b, structured: "true" }
+          - { batch: aarch64-linux-sa-1, runner: ubuntu-24.04-arm, tree: 3256ee39ac828eb6571a87555941b0409188d44b, structured: "true" }
+          - { batch: aarch64-linux-sa-2, runner: ubuntu-24.04-arm, tree: 3256ee39ac828eb6571a87555941b0409188d44b, structured: "true" }
+          - { batch: aarch64-linux-sa-3, runner: ubuntu-24.04-arm, tree: 3256ee39ac828eb6571a87555941b0409188d44b, structured: "true" }
+          - { batch: aarch64-linux-sa-4, runner: ubuntu-24.04-arm, tree: 3256ee39ac828eb6571a87555941b0409188d44b, structured: "true" }
+          - { batch: aarch64-darwin-sa-1, runner: macos-latest, tree: 3256ee39ac828eb6571a87555941b0409188d44b, structured: "true" }
+          - { batch: aarch64-darwin-sa-2, runner: macos-latest, tree: 3256ee39ac828eb6571a87555941b0409188d44b, structured: "true" }
+          - { batch: aarch64-darwin-sa-3, runner: macos-latest, tree: 3256ee39ac828eb6571a87555941b0409188d44b, structured: "true" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
@@ -34,13 +42,15 @@ jobs:
       - uses: cachix/install-nix-action@master
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-          # Like Hydra, so builds cannot see Homebrew or the Command Line Tools
-          extra_nix_config: ${{ runner.os == 'macOS' && 'sandbox = true' || '' }}
+          # Sandboxed, so builds cannot see Homebrew or the Command Line Tools;
+          # relaxed, so derivations that declare a sandbox profile still build
+          extra_nix_config: ${{ runner.os == 'macOS' && 'sandbox = relaxed' || '' }}
       - name: Verify the batch
         env:
           BATCH: ${{ matrix.batch }}
           TREE: ${{ matrix.tree }}
           OVERRIDE: ${{ matrix.override || 'false' }}
+          STRUCTURED: ${{ matrix.structured || 'false' }}
           BUILD_MINUTES: "320"
         run: strictdeps/verify.sh "$BATCH" "$TREE"
       - name: Pack the results

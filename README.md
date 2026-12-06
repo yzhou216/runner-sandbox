@@ -30,3 +30,9 @@ cached build of nixpkgs-unstable 478c8314389e.
   round 4 by an agent).
 - Shebang recheck of 45 round 2 fixes picked for the first pull requests, on
   commit d4b4ed0a60a9 (round 2 fixes and variants).
+- 47611770553: no shebang differences in any built package; 13 expected
+  diffs, 5 unbuilt (one batch hit its time limit).
+- structuredAttrs check: the 66 packages of the 21 open pull requests, built
+  with `__structuredAttrs = true` on top of their strictDeps fixes
+  (commit 3256ee39ac82, `structured: "true"`), on three systems; macOS uses
+  `sandbox = relaxed`.
