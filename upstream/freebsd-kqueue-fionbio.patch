@@ -1,0 +1,18 @@
+--- a/sys/kern/kern_event.c
++++ b/sys/kern/kern_event.c
+@@ -2342,6 +2342,15 @@
+ 	}
+ #endif
+ 
++	/*
++	 * kevent(2) blocks according to its timeout and never looks at
++	 * O_NONBLOCK, so there is nothing to do here.  Accepting FIONBIO lets
++	 * fcntl(F_SETFL) and ioctl(FIONBIO) set O_NONBLOCK on a kqueue, as on
++	 * eventfd, inotify and pipe descriptors.
++	 */
++	if (cmd == FIONBIO)
++		return (0);
++
+ 	return (ENOTTY);
+ }
+ 

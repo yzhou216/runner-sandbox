@@ -2,9 +2,9 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Whether a kqueue descriptor takes O_NONBLOCK on FreeBSD 15.0 and 15.1
-# (upstream/kqueue-nonblock.c).  libuv's test poll_nested_kqueue needs it, and
-# it failed in the sandboxed Nixpkgs build on 15.1 (run 47799212935).  Each
+# Whether libuv can set O_NONBLOCK on a kqueue descriptor on FreeBSD 15.0 and
+# 15.1 (upstream/kqueue-nonblock.c).  libuv's test poll_nested_kqueue needs it,
+# and it failed in the sandboxed Nixpkgs build on 15.1 (run 47799212935).  Each
 # job fails unless the program reports what its release is expected to do.
 name: ghc-bootstrap freebsd kqueue
 on:
@@ -33,9 +33,9 @@ jobs:
       matrix:
         include:
           - release: '15.0'
-            expected: set
+            expected: "uv_poll_init sequence: ok, O_NONBLOCK set"
           - release: '15.1'
-            expected: clear
+            expected: "uv_poll_init sequence: Inappropriate ioctl for device, O_NONBLOCK clear"
     name: FreeBSD ${{ matrix.release }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -50,6 +50,6 @@ jobs:
             freebsd-version -ku
             cc -Wall -Werror -o kqueue-nonblock upstream/kqueue-nonblock.c
             ./kqueue-nonblock | tee kqueue.log || true
-            grep -qx "O_NONBLOCK at the end: $EXPECTED" kqueue.log
+            grep -qxF "$EXPECTED" kqueue.log
         env:
           EXPECTED: ${{ matrix.expected }}

@@ -5,9 +5,11 @@
  */
 
 /*
- * Sets O_NONBLOCK on a kqueue descriptor the way libuv's uv_poll_init() does:
- * ioctl(FIONBIO) first, then fcntl(F_GETFL) and fcntl(F_SETFL).  It prints
- * each result and exits 0 if the flag is set at the end, else 1.
+ * Sets O_NONBLOCK on kqueue descriptors and prints what each call did: with
+ * ioctl(FIONBIO), with fcntl(F_SETFL), and in the sequence of libuv's
+ * uv_poll_init(), which tries ioctl(FIONBIO) and, on ENOTTY, reads the flags
+ * with fcntl(F_GETFL) and calls fcntl(F_SETFL) only if O_NONBLOCK is clear.
+ * It exits 0 if libuv's sequence succeeds, else 1.
  */
 #include <sys/types.h>
 #include <sys/event.h>
@@ -19,35 +21,73 @@
 #include <stdio.h>
 #include <string.h>
 
-static const char *
-nonblock(int fd)
+static int
+newkqueue(void)
+{
+	int kq;
+
+	if ((kq = kqueue()) == -1)
+		err(2, "kqueue");
+	return (kq);
+}
+
+static int
+getfl(int fd)
 {
 	int flags;
 
 	if ((flags = fcntl(fd, F_GETFL)) == -1)
 		err(2, "fcntl(F_GETFL)");
-	return ((flags & O_NONBLOCK) != 0 ? "set" : "clear");
+	return (flags);
+}
+
+static const char *
+nonblock(int fd)
+{
+	return ((getfl(fd) & O_NONBLOCK) != 0 ? "set" : "clear");
+}
+
+/* uv__nonblock_ioctl() and uv__nonblock_fcntl() of libuv 1.53.0 */
+static int
+uvnonblock(int fd)
+{
+	int flags, on;
+
+	on = 1;
+	if (ioctl(fd, FIONBIO, &on) == 0)
+		return (0);
+	if (errno != ENOTTY)
+		return (errno);
+	flags = getfl(fd);
+	if ((flags & O_NONBLOCK) != 0)
+		return (0);
+	if (fcntl(fd, F_SETFL, flags | O_NONBLOCK) == -1)
+		return (errno);
+	return (0);
 }
 
 int
 main(void)
 {
-	int flags, kq, on;
+	const char *result;
+	int error, kq, on;
 
-	if ((kq = kqueue()) == -1)
-		err(2, "kqueue");
-
+	kq = newkqueue();
 	on = 1;
-	printf("ioctl(FIONBIO): %s\n",
-	    ioctl(kq, FIONBIO, &on) == -1 ? strerror(errno) : "ok");
-	printf("O_NONBLOCK after ioctl: %s\n", nonblock(kq));
+	result = ioctl(kq, FIONBIO, &on) == -1 ? strerror(errno) : "ok";
+	printf("ioctl(FIONBIO): %s, O_NONBLOCK %s\n", result, nonblock(kq));
 
-	if ((flags = fcntl(kq, F_GETFL)) == -1)
-		err(2, "fcntl(F_GETFL)");
-	printf("fcntl(F_SETFL, O_NONBLOCK): %s\n",
-	    fcntl(kq, F_SETFL, flags | O_NONBLOCK) == -1 ?
-	    strerror(errno) : "ok");
-	printf("O_NONBLOCK at the end: %s\n", nonblock(kq));
+	kq = newkqueue();
+	result = fcntl(kq, F_SETFL, getfl(kq) | O_NONBLOCK) == -1 ?
+	    strerror(errno) : "ok";
+	printf("fcntl(F_SETFL, O_NONBLOCK): %s, O_NONBLOCK %s\n", result,
+	    nonblock(kq));
 
-	return (strcmp(nonblock(kq), "set") == 0 ? 0 : 1);
+	kq = newkqueue();
+	error = uvnonblock(kq);
+	result = error != 0 ? strerror(error) : "ok";
+	printf("uv_poll_init sequence: %s, O_NONBLOCK %s\n", result,
+	    nonblock(kq));
+
+	return (error != 0 ? 1 : 0);
 }
