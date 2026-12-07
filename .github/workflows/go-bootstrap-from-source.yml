@@ -18,7 +18,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        include:
+          - os: ubuntu-24.04
+            compare: go_1_26 go_1_27 pkgsCross.aarch64-multiplatform.go
+          - os: ubuntu-24.04-arm
+            compare: go_1_26 go_1_27
     runs-on: ${{ matrix.os }}
     timeout-minutes: 240
     steps:
@@ -47,7 +51,12 @@ jobs:
         run: bash -x go-bootstrap/build.sh
 
       - name: compare
-        run: bash -x go-bootstrap/compare.sh
+        env:
+          COMPARE: ${{ matrix.compare }}
+        run: |
+          # Word splitting gives one attribute per argument
+          # shellcheck disable=SC2086
+          bash -x go-bootstrap/compare.sh $COMPARE
 
       - name: upload the logs
         if: always()

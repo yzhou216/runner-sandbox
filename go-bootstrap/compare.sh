@@ -3,20 +3,22 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Compares go_1_26 and go_1_27 built from source in ./new with those built
-# from the binary bootstrap in ./old.  Content-addressing both rewrites their
-# self-references, so equal content-addressed paths mean the outputs differ
-# only in their own store paths.
+# Compares Go built from source in ./new with Go built from the binary
+# bootstrap in ./old, for each attribute given (default go_1_26 go_1_27).
+# Content-addressing both rewrites their self-references, so equal
+# content-addressed paths mean the outputs differ only in their own store
+# paths.
+#
+# Usage: compare.sh [attribute...]
 set -euo pipefail
 mkdir -p logs
 status=0
+[ "$#" -gt 0 ] || set -- go_1_26 go_1_27
 
-for attr in go_1_26 go_1_27; do
+for attr; do
   new=$(nix-build ./new -A "$attr" --no-out-link)
   old=$(nix-build ./old -A "$attr" --no-out-link)
   echo "$attr: old $old, new $new"
-  "$old/bin/go" version
-  "$new/bin/go" version
   diff -r --no-dereference "$old" "$new" > "logs/$attr-diff.txt" || true
   echo "$attr: $(wc -l < "logs/$attr-diff.txt") lines of diff -r"
   head -20 "logs/$attr-diff.txt"
