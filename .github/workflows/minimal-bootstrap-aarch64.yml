@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REV: 8ddf3cec099580788aa448c8ccf3f54115554baf
+  REV: 9001a94e655d12628da915499361fa8cf5bc679d
   BASE: 09a32ca73feeb148758995f6617770490bb7b48a
   ATTRS: >-
     minimal-bootstrap.mes.compiler
@@ -41,6 +41,8 @@ env:
     minimal-bootstrap.tinycc-bootstrappable.libs
     minimal-bootstrap.tinycc-mes.compiler
     minimal-bootstrap.tinycc-mes.libs
+    minimal-bootstrap.tinycc-musl.compiler
+    minimal-bootstrap.tinycc-musl.libs
   # Stop building in time to upload the cache before this moment
   DEADLINE: '2026-12-07T16:20:00Z'
   FROM_AARCH64: ''
