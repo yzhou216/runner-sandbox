@@ -4,41 +4,35 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Looks into how a cross-compiled Go from ./old (binary bootstrap) differs
-# from the one from ./new (built from source): the build information and ELF
-# notes of gofmt, the bytes that differ, and whether rebuilding the old one
-# with --check gives the same output again.
+# from the one from ./new (built from source).  Run 47935061510 showed that
+# each rebuilds identically with --check and that their stripped gofmt
+# differs only in the content ID of its Go build ID, which the linker hashes
+# before stripping.  This builds both without stripping and compares the
+# sections and the DWARF producers of gofmt.
 #
 # Usage: cross-diff.sh <attribute>
 set -euo pipefail
 attr=$1
 mkdir -p logs
 
-new=$(nix-build ./new -A "$attr" --no-out-link)
-old=$(nix-build ./old -A "$attr" --no-out-link)
-go=$(nix-build ./old -A go --no-out-link)/bin/go
 readelf=$(nix-build ./old -A binutils-unwrapped --no-out-link)/bin/readelf
 
 for t in old new; do
-  bin=${!t}/share/go/bin/gofmt
-  "$go" version -m "$bin" > "logs/cross-$t-buildinfo.txt"
-  "$readelf" -n -S "$bin" > "logs/cross-$t-readelf.txt"
+  out=$(nix-build --no-out-link -E \
+    "(import ./$t { }).$attr.overrideAttrs { dontStrip = true; }" 2>&1 |
+    tee "logs/cross-$t-unstripped.log" | tail -1)
+  echo "$t unstripped: $out"
+  bin=$out/share/go/bin/gofmt
+  "$readelf" -S -W "$bin" | sed -E 's/^ *\[ *[0-9]+\] *//' > "logs/cross-$t-sections.txt"
+  "$readelf" -z --debug-dump=info "$bin" 2> /dev/null |
+    grep -A1 DW_AT_producer > "logs/cross-$t-producers.txt" || true
+  "$readelf" -z -p .debug_str "$bin" > "logs/cross-$t-debug_str.txt" 2> /dev/null || true
+  declare "$t=$bin"
 done
-diff logs/cross-old-buildinfo.txt logs/cross-new-buildinfo.txt || true
-diff logs/cross-old-readelf.txt logs/cross-new-readelf.txt || true
-cmp -l "$old/share/go/bin/gofmt" "$new/share/go/bin/gofmt" > logs/cross-cmp.txt || true
-echo "gofmt: $(wc -l < logs/cross-cmp.txt) bytes differ"
-head -40 logs/cross-cmp.txt
 
-# Exit status of nix-build, not of tee
-for t in old new; do
-  if nix-build "./$t" -A "$attr" --check -K 2>&1 | tee "logs/cross-$t-check.log" | tail -5; then
-    echo "$attr from $t: rebuilt identically"
-  else
-    echo "$attr from $t: not reproducible"
-    check=$(ls -d "${!t}.check" 2>/dev/null || true)
-    if [ -n "$check" ]; then
-      cmp -l "${!t}/share/go/bin/gofmt" "$check/share/go/bin/gofmt" > "logs/cross-$t-check-cmp.txt" || true
-      echo "gofmt: $(wc -l < "logs/cross-$t-check-cmp.txt") bytes differ between two builds from $t"
-    fi
-  fi
-done
+cmp -l "$old" "$new" > logs/cross-unstripped-cmp.txt || true
+echo "unstripped gofmt: $(wc -l < logs/cross-unstripped-cmp.txt) bytes differ"
+diff logs/cross-old-sections.txt logs/cross-new-sections.txt || true
+diff logs/cross-old-producers.txt logs/cross-new-producers.txt | head -40 || true
+diff logs/cross-old-debug_str.txt logs/cross-new-debug_str.txt | head -40 || true
+grep -o 'frandom-seed=[^ ]*' logs/cross-old-producers.txt logs/cross-new-producers.txt | sort -u || true
