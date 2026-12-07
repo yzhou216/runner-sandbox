@@ -30,57 +30,23 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REV: 0587fb14e20e42ffa239e4da4f617fb7dc44ba56
+  REV: 2490144ffae75ea877ff9fc873f28e93df7629fb
   BASE: ec17a7780675d2a6897c41d41b9913d8d6f1b621
   ATTRS: >-
-    minimal-bootstrap.mes.compiler
-    minimal-bootstrap.mes.libs
-    minimal-bootstrap.mes-libc
-    minimal-bootstrap.ln-boot
-    minimal-bootstrap.tinycc-bootstrappable.compiler
-    minimal-bootstrap.tinycc-bootstrappable.libs
-    minimal-bootstrap.tinycc-mes.compiler
-    minimal-bootstrap.tinycc-mes.libs
-    minimal-bootstrap.tinycc-musl.compiler
-    minimal-bootstrap.tinycc-musl.libs
-    minimal-bootstrap.tinycc-mes.compiler.tests.chain
-    minimal-bootstrap.tinycc-musl.compiler.tests.hello-world
-    minimal-bootstrap.gnumake
-    minimal-bootstrap.gnupatch
-    minimal-bootstrap.coreutils
-    minimal-bootstrap.heirloom
-    minimal-bootstrap.bash_2_05
-    minimal-bootstrap.gnused-mes
-    minimal-bootstrap.gnugrep
-    minimal-bootstrap.gawk-mes
-    minimal-bootstrap.gnutar
-    minimal-bootstrap.gzip
-    minimal-bootstrap.musl-tcc
-    minimal-bootstrap.bash
-    minimal-bootstrap.coreutils-musl
-    minimal-bootstrap.gnutar-musl
-    minimal-bootstrap.gnused
-    minimal-bootstrap.gawk
-    minimal-bootstrap.diffutils
-    minimal-bootstrap.findutils
-    minimal-bootstrap.binutils
-    minimal-bootstrap.gnumake-musl
-    minimal-bootstrap.gcc4
-    minimal-bootstrap.gcc4.tests.get-version
-    minimal-bootstrap.musl
-    minimal-bootstrap.gcc4-cxx
-    minimal-bootstrap.gcc4-cxx.tests.hello-world
-    minimal-bootstrap.gcc10
-    minimal-bootstrap.gnum4
-    minimal-bootstrap.xz
-    minimal-bootstrap.gnutar-latest
-    minimal-bootstrap.linux-headers
-    minimal-bootstrap.gcc-latest
     minimal-bootstrap.glibc
     minimal-bootstrap.gcc-glibc
+    minimal-bootstrap.gcc-glibc.tests.hello-world
+    minimal-bootstrap.test
+    stdenv
+    hello
+    jq
+    ninja
+    python3Minimal
+    pkgsMusl.stdenv
+    pkgsMusl.hello
   # Stop building in time to upload the cache before this moment
   DEADLINE: '2026-12-07T23:00:00Z'
-  FROM_AARCH64: '47861399038'
+  FROM_AARCH64: '47863847638'
 
 jobs:
   aarch64:
@@ -214,7 +180,7 @@ jobs:
       - name: compare derivations
         run: |
           for system in x86_64-linux i686-linux; do
-            for attr in stdenv minimal-bootstrap.test; do
+            for attr in stdenv minimal-bootstrap.test hello pkgsMusl.stdenv; do
               a=$(nix-instantiate --quiet --argstr system "$system" -A "$attr" master)
               b=$(nix-instantiate --quiet --argstr system "$system" -A "$attr" branch)
               echo "$system $attr master $a"
@@ -226,7 +192,7 @@ jobs:
       - name: realise from the cache
         run: |
           for system in x86_64-linux i686-linux; do
-            for attr in stdenv minimal-bootstrap.test; do
+            for attr in stdenv minimal-bootstrap.test hello pkgsMusl.stdenv; do
               echo "::group::$system $attr"
               nix-build --no-out-link --argstr system "$system" -A "$attr" branch --dry-run 2>&1 | tail -n 20
               echo "::endgroup::"
