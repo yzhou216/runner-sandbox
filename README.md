@@ -55,7 +55,7 @@ run reuses the steps already built through `FROM`.
 - mrustc-bootstrap's rustc and cargo 1.90.0 build rustc 1.91.1 with the
   Nixpkgs recipe, without changes: 42 minutes of `x.py` on 4 vCPUs (run
   47868507956).  The chain's 1.91.1 builds 1.92.0 in 42 minutes too (run
-  47878954466), and each release after takes about 47 minutes of a job.
+  47878954466), and the releases after it 30 to 45 minutes (run 47890093359).
   Upstream's binaries, which are optimized with PGO and link their own LLVM,
   build the same recipes in 26 to 40 minutes (run 47875998134).
 - An unwrapped toolchain as stage 0 breaks `generate-copyright` in
@@ -89,5 +89,5 @@ run reuses the steps already built through `FROM`.
 | 47878356787 | chain | cancelled by the next push |
 | 47878954466 | chain | `rust_1_91` reused, `rust_1_92` built from the chain's 1.91.1; cancelled by a push after it |
 | 47888891711 | chain | `rust_1_92` failed to find the closure of `rust_1_91` |
-| 47890093359 | chain | `rust_1_91` and `rust_1_92` reused, `rust_1_93` built from the chain's 1.92.0 (45 minutes), then CHAIN_STATUS |
+| 47890093359 | chain | `rust_1_91` and `rust_1_92` reused, `rust_1_93` to `rust_1_97` built, each from the chain's release before (45, 43, 30, 30 and 32 minutes); left running at 21:35 UTC in `rust_1_98`, to go on to `rust_1_100`, `rustc_1_100_source`, `compare` and `cargo_1_100_source` |
 | 47891401325 | ddc | rustc 1.92.0 built with upstream's 1.91.1 (39 minutes) identical to the chain's in all three outputs, `out`, `doc` and `man`, after rewriting the hash parts |
