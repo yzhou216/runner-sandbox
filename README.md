@@ -31,3 +31,7 @@ build that runs longer than 40 minutes counts as `timeout`.
   the status script missed (the "timed out" line names no derivation).
 - Re-probe of the 30 remaining timeouts with one build per runner on four
   cores and no per-build limit below the job limit.
+- Verification of the round 4 fixes with structuredAttrs (`structured:
+  "true"`): 930 packages on yzhou216/nixpkgs commit ff51698761b8, 170 that
+  need the round 2 qt hook changes on 096511bad916, and 88 shebang fixes of
+  packages with dependents on 4f372b977cd4, on three systems.
