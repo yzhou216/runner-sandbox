@@ -1,0 +1,52 @@
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Subject: [PATCH] riscv64-asm: accept fscsr, fsrm and fsflags without rd
+
+GNU as takes "fscsr rs", "fsrm rs" and "fsflags rs" for "csrrw zero, csr,
+rs", next to the forms with a destination register.  tcc only took the
+two-operand forms, and did not know fsflags at all, though riscv64-tok.h
+defines it.  musl's src/fenv/riscv64/fenv.S has "fscsr t1", which tcc
+rejected with "',' expected".
+
+The encodings match those of GNU as 2.46 for all six forms.
+
+Against tinycc mob cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341.
+---
+diff --git a/riscv64-asm.c b/riscv64-asm.c
+--- a/riscv64-asm.c
++++ b/riscv64-asm.c
+@@ -498,7 +498,15 @@ static void asm_binary_opcode(TCCState* s1, int token)
+     int32_t lo;
+     uint32_t hi;
+ 
+-    parse_operands(s1, &ops[0], 2);
++    parse_operand(s1, &ops[0]);
++    if (tok == ',' || (token != TOK_ASM_fscsr && token != TOK_ASM_fsrm && token != TOK_ASM_fsflags)) {
++        skip(',');
++        parse_operand(s1, &ops[1]);
++    } else {
++        /* "fscsr rs" is short for "fscsr zero, rs" */
++        ops[1] = ops[0];
++        ops[0] = zero;
++    }
+     switch (token) {
+     case TOK_ASM_lui:
+         asm_emit_u(token, (0xD << 2) | 3, &ops[0], &ops[1]);
+@@ -728,6 +736,10 @@ static void asm_binary_opcode(TCCState* s1, int token)
+         /* csrrw rd, fcsr, rs */
+         asm_emit_opcode(0x73 | (1 << 12) | (3 << 20) | ENCODE_RD(ops[0].reg) | ENCODE_RS1(ops[1].reg));
+         return;
++    case TOK_ASM_fsflags:
++        /* csrrw rd, fflags, rs */
++        asm_emit_opcode(0x73 | (1 << 12) | (1 << 20) | ENCODE_RD(ops[0].reg) | ENCODE_RS1(ops[1].reg));
++        return;
+     default:
+         expect("binary instruction");
+     }
+@@ -1614,6 +1626,7 @@ ST_FUNC void asm_opcode(TCCState *s1, int token)
+     case TOK_ASM_csrs:
+     case TOK_ASM_fsrm:
+     case TOK_ASM_fscsr:
++    case TOK_ASM_fsflags:
+         asm_binary_opcode(s1, token);
+         return;
+ 

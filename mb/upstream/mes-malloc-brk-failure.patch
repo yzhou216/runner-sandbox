@@ -1,0 +1,34 @@
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Subject: [PATCH] lib: malloc: Detect a break that does not move.
+
+The brk system call of Linux returns the new break on success and the
+old one on failure, never -1, so malloc took a failed brk for success
+and handed out memory beyond the break.  Under QEMU user emulation with
+the guest at address 0, whose heap ends where a QEMU that is not
+position independent is mapped, at 0x400000, tcc then crashed compiling
+lib/libc.c.
+
+* lib/linux/malloc.c (malloc): Fail unless brk returns the requested
+break.
+
+Against GNU Mes 0.27.1; master has the same code.
+---
+diff --git a/lib/linux/malloc.c b/lib/linux/malloc.c
+--- a/lib/linux/malloc.c
++++ b/lib/linux/malloc.c
+@@ -36,9 +36,12 @@ malloc (size_t size)
+   __brk = (char*) (((uintptr_t) __brk
+                     + sizeof (max_align_t) - 1) & -sizeof (max_align_t));
+ #endif
+-  if (brk (__brk + size) == -1)
+-    return 0;
+   char *p = __brk;
+-  __brk = __brk + size;
++  char *next = __brk + size;
++  /* The brk system call does not return -1 on failure: it returns the
++     old break when it cannot move the break.  */
++  if (cast_long_to_charp (brk (next)) != next)
++    return 0;
++  __brk = next;
+   return p;
+ }
