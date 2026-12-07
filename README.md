@@ -8,14 +8,15 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 This session builds the full-source bootstrap chain of Nixpkgs
 (`pkgs/os-specific/linux/minimal-bootstrap`) for riscv64-linux from the fork
-branch `minimal-bootstrap-riscv64` of yzhou216/nixpkgs, and checks that the
-x86 chains still build with the same changes.
+branch `minimal-bootstrap-riscv64` of yzhou216/nixpkgs, on to the stdenv, and
+checks that the x86 chains still build with the same changes.
 
 ## Runners
 
-- `ubuntu-24.04-riscv` (RISE): native riscv64 builds, the job `native`.
+- `ubuntu-24.04-riscv` (RISE): native riscv64 builds, the jobs `native-<n>`.
+  RISE loses the jobs it runs every day at about 03:10 to 03:30 UTC.
 - `ubuntu-24.04` with QEMU user emulation registered through binfmt_misc with
-  the flag F: the job `qemu`.  QEMU is the dynamically linked, position
+  the flag F: the jobs `qemu-<n>`.  QEMU is the dynamically linked, position
   independent `qemu-user` of nixos-unstable.  The static one is not position
   independent and sits at 0x400000, where the heap of a guest program linked
   at 0x10000 runs into it.
@@ -23,14 +24,54 @@ x86 chains still build with the same changes.
 
 ## Layout
 
-- `mb/build.sh`: builds attributes with a time budget and prints the end of
-  each failed log.
-- `mb/checkpoint.sh`: copies new store paths to a file binary cache, which
-  each milestone uploads as the artifact `nix-cache-<job>`.
-- `mb/gen-workflow.sh`, `mb/milestones-riscv64.txt`: generate the workflows
-  with one step per milestone.  `FROM_NATIVE` and `FROM_QEMU` name a run whose
-  cache a new run starts from.
+- `mb/milestones-riscv64.txt`: the milestones, one per line, as
+  `<name>: <attribute>`, from mes to the stdenv and hello.
+- `mb/gen-chain.sh`: writes a workflow that builds the milestones, one step
+  each, in a chain of jobs.  Each job builds for at most 330 minutes and sets
+  its output `state` to `more`, `done` or `failed`; the next job of the chain
+  runs only on `more`.  A native job stops building by 02:50 UTC, and the
+  next one waits in a `native-wait-<n>` job on an amd64 runner until 03:40,
+  past the daily RISE outage.
+- `mb/prune.sh`: drops from the file binary cache every path that the build
+  closure of the milestones of the current revision does not produce.
+- `mb/increment.sh`: after each milestone, adds the new store paths to the
+  cache and packs the files that earlier artifacts lack.
+- `mb/build.sh`, `mb/checkpoint.sh`, `mb/gen-workflow.sh`: the one-job
+  workflows of the earlier runs.
 - `mb/upstream/`: patches and drafts for upstream projects, not sent.
+
+The cache travels as artifacts `nix-cache-<job>-<n>-<milestone>`.  The first
+job of a chain downloads every `nix-cache-<job>*` artifact of the run that
+`FROM_NATIVE` or `FROM_QEMU` names (as `RUN`, or `RUN:native` to start a QEMU
+chain from the native cache), prunes it, and uploads the rest as
+`nix-cache-<job>-1-base`, so that every run holds a complete cache.  Each job
+also uploads its build logs as `logs-<job>-<n>`.
+
+## Checking and resuming a chain
+
+```sh
+repo=yzhou216/runner-sandbox
+gh run view <run> -R "$repo"
+gh run download <run> -R "$repo" -n logs-native-1 -D logs
+```
+
+`logs-<job>-<n>` holds `build-<milestone>.log` for each milestone the job
+reached, and `logs.tar` with the Nix build logs.  To continue a chain that
+stopped, or to build a new Nixpkgs revision from its cache, write the
+workflow again and push it:
+
+```sh
+rev=$(git -C <nixpkgs> rev-parse <commit>)
+JOBS=native FROM_NATIVE=<run> SEGMENTS=8 bash mb/gen-chain.sh \
+  .github/workflows/minimal-bootstrap-riscv64-native.yml \
+  minimal-bootstrap-riscv64-native "$rev" mb/milestones-riscv64.txt
+JOBS=qemu FROM_QEMU=<run>:native SEGMENTS=6 bash mb/gen-chain.sh \
+  .github/workflows/minimal-bootstrap-riscv64-segments.yml \
+  minimal-bootstrap-riscv64-segments "$rev" mb/milestones-riscv64.txt
+nix run nixpkgs#actionlint
+```
+
+Each workflow runs only when a push changes its own file.
 
 ## Runs
 
@@ -52,30 +93,52 @@ RISE riscv64 runner, "qemu" is QEMU user emulation on ubuntu-24.04.
 | 47831530636 | qemu | 34a6234 | through tinycc-musl; musl-tools fails: coreutils, "strtold defined twice" |
 | 47833110062 | x86_64, i686 | 34a6234 | cancelled, superseded |
 | 47835412203 | x86_64, i686 | af818d9 | pass |
-| 47835412222 | native | af818d9 | through tinycc-musl; still in musl-tools after 2 hours when this README was written |
-| 47835412232 | qemu | af818d9 | through tinycc-musl; still in musl-tools after 2 hours when this README was written |
+| 47835412222 | native | af818d9 | through tinycc-musl; musl-tools loops in the `sigsetjmp` check of bash 5.3's configure; cancelled |
+| 47835412232 | qemu | af818d9 | the same |
 | 47847602379 | x86_64, i686 | 02ccc7f | pass |
+| 47868919070 | native | 4a8ec25 | mes-tools fails: coreutils 5.0 regenerates `src/false.c` with sed |
+| 47868919070 | qemu | 4a8ec25 | through gcc46-cxx; gcc10 fails in the configure of `gcc/`: "cannot compute sizeof (long long)" |
+| 47868957391 | x86_64, i686 | 4a8ec25 | cancelled, superseded |
+| 47871649553 | native | ec8580b | through gcc46-cxx; cancelled in gcc10, superseded |
+| 47871699888 | x86_64, i686 | ec8580b | pass |
+| 47887103385 | native | 2fc9837 | through gcc46-cxx, from the cache of 47871649553; gcc10 fails as in 47868919070 |
+| 47896647665 | native | 2836ef8 | cancelled, superseded |
+| 47896647690 | qemu | 2836ef8 | cancelled, superseded |
+| 47898118907 | native | 610d491 | through gcc46-cxx; gcc10 gets past configure, then fails to link `lto-wrapper`: `.gcc_except_table.*` of `libstdc++.a(locale_init.o)` refers to a discarded section |
+| 47898118820 | qemu | 610d491 | through gcc46-cxx; cancelled in gcc10, superseded |
+| 47923059199 | native | 0bfa217 | through gcc46-cxx (gcc46 7 min, musl 5, gcc46-cxx 33); building gcc10 since 22:21 when this README was written |
+| 47923059146 | qemu | 0bfa217 | through musl; building gcc46-cxx since 22:00 when this README was written |
+
+The x86_64-linux and i686-linux derivations of `minimal-bootstrap.test` are
+the same at ec8580b, 2fc9837, 2836ef8, 610d491 and 0bfa217, so 47871699888
+covers them all.
 
 ## Outcome
 
-On riscv64-linux, the chain builds from hex0 through mes, tinycc-mes,
-mes-tools (gnumake, gnused, gnutar, gawk, bash 2.05b, coreutils 5.0, grep,
-patch, gzip, heirloom), musl built with tcc, and tinycc-musl, natively on RISE
-and under QEMU, at af818d9 in runs 47835412222 and 47835412232.
+On riscv64-linux, the chain builds from hex0 natively on RISE through mes,
+tinycc-mes, mes-tools, tinycc-musl, musl-tools (bash 5.3, coreutils 9.11,
+gawk 5.4.1 and the rest), binutils, gcc46 with Ekaitz Zarraga's backport of
+the RISC-V port, musl built with gcc46, and gcc46-cxx: at 2fc9837 in
+47887103385 and at 610d491 in 47898118907.  QEMU user emulation reached the
+same point at 4a8ec25 in 47868919070.
 
-musl-tools (bash 5.3, coreutils 9.11, gawk 5.4.1 and the rest, built with
-tinycc-musl) failed in earlier runs on gawk, gnused and coreutils, whose
-causes af818d9 fixes.  Both runs were still building it after two hours when
-this README was written, so whether it now passes is open.  binutils, gcc46
-(with Ekaitz Zarraga's backport of the RISC-V port), musl, gcc46-cxx and gcc10
-were not reached.
+gcc10 is the furthest milestone reached.  It failed natively first in the
+configure of `gcc/` (fixed at 2836ef8) and then when linking `lto-wrapper`
+against `libstdc++.a` (fixed at 0bfa217).  At 0bfa217, 47923059199 builds
+gcc10 natively and 47923059146 is one step behind under QEMU; both were
+still running when this README was written, so gcc10 and the milestones
+after it are not verified on riscv64 yet.  In the gcc46-cxx of 47923059199,
+the EH table of a COMDAT function in `libstdc++.a` sits in its group.
+
+The stdenv of riscv64-linux evaluates from minimal-bootstrap, without
+bootstrap-tools, from 2fc9837 on.
 
 x86_64-linux and i686-linux build `minimal-bootstrap.test`, the gcc-glibc
-stage included, with every change: runs 47835412203 (af818d9) and 47847602379
-(02ccc7f) pass.
+stage included, at ec8580b (47871699888), and their derivations are the same
+at every later commit.
 
-Fixes on the fork branch.  All but the last two fix the cause of a failure in
-these runs; the last two are needed on riscv64 by reading, built on x86 only:
+Fixes on the fork branch, each for the cause of a failure in these runs
+unless it says otherwise:
 
 - `minimal-bootstrap.mes`, `minimal-bootstrap.tinycc-*`: riscv64 support.
   tinycc-bootstrappable follows janneke's mes-0.27 branch, which has a
@@ -95,14 +158,52 @@ these runs; the last two are needed on riscv64 by reading, built on x86 only:
 - `minimal-bootstrap.linux-headers`: build for the host architecture, as
   Gskartwii's cross-compilation work does.
 - `minimal-bootstrap.gcc-glibc`: find the RISC-V dynamic linker, as
-  bintools-wrapper does.
+  bintools-wrapper does.  Not reached in a run yet.
+- `minimal-bootstrap.tinycc-{mes,musl}`: link the return address in the
+  `call` pseudo-instruction.  tcc assembled it with a `jalr` that links
+  nothing, so `call setjmp` in musl's `sigsetjmp` lost its return address,
+  and bash 5.3's configure looped (47835412222, 47835412232).
+- `minimal-bootstrap.coreutils`: write `src/false.c` again after unpacking,
+  so that it is newer than `src/true.c` and make does not regenerate it with
+  sed, which mes-tools lacks (47868919070).
+- `minimal-bootstrap.gcc46{,-cxx}`: empty `STARTFILE_PREFIX_SPEC` on riscv64,
+  as Nixpkgs' gcc does for current GCC.  It dropped the driver's own `lib`
+  directory, so g++ did not find `libstdc++.a`, every C++ link test of gcc10's
+  `gcc/configure` failed, and all type sizes came out as 0 (47868919070,
+  47887103385).
+- `minimal-bootstrap.gcc46{,-cxx}`: register the EH frames from `.init_array`
+  on riscv64.  The port and musl leave `crti.o` and `crtn.o` empty, but GCC
+  4.6 put the call of `frame_dummy` into `.init`, which nothing ran, so every
+  C++ exception ended in `std::terminate`.  Found under qemu-riscv64 while
+  checking the previous fix; checked under qemu-riscv64 with the gcc46-cxx
+  that 47898118907 built natively.
+- `minimal-bootstrap.gcc46{,-cxx}`: put the EH table of a function into its
+  COMDAT group on riscv64, a backport of the GCC 4.8 change of 2012-08-07 to
+  `switch_to_exception_section`.  On RISC-V the table refers to the code
+  through relocations, since the assembler leaves label differences to the
+  linker, so the table of a dropped duplicate inline function in
+  `libstdc++.a` referred to a discarded section, and gcc10 failed to link
+  (47898118907).  Reproduced with riscv64 binutils 2.46 and two objects
+  holding the same COMDAT function.
+- `stdenv`: bootstrap riscv64-linux from minimal-bootstrap
+  (`minbootSupportedSystems` in `pkgs/stdenv/linux/stage0.nix`,
+  `supportedSystems` in `minimal-bootstrap/default.nix`).  The stdenv of
+  riscv64-linux then evaluates without bootstrap-tools.
 
 Left for later:
 
-- Build binutils through gcc-glibc on RISE.  gcc46 may need more than one
-  6 hour job there, which needs a checkpoint inside the derivation.
-- Add riscv64-linux to `supportedSystems` in `minimal-bootstrap/default.nix`
-  and to `minbootSupportedSystems` in `pkgs/stdenv/linux/stage0.nix` once the
-  whole chain builds, and build the stdenv from it.
+- Follow 47923059199 and 47923059146 through gcc10, gcc-latest, glibc,
+  gcc-glibc, `minimal-bootstrap.test`, the stdenv and hello, and fix what
+  fails there.
+- A chain checkpoints only between derivations.  A derivation that needs
+  more than the 330 minutes of one job starts again in every job of the
+  chain and never finishes; gcc-latest or the GCC of the stdenv may need
+  that on RISE, which then calls for a split build or a larger budget.
+- Guix's gcc-boot-4.6.4 on riscv64 likely has the EH table problem too, but
+  whether its later stages link C++ against its `libstdc++.a` is unchecked,
+  so there is no draft for it.
 - tinycc-mes has the same libc and libtcc1 order as tinycc-musl had; nothing
-  in the chain has failed from it yet.
+  in the chain has failed from it yet, and fixing it rebuilds everything from
+  tinycc-mes.
+- A cross-built tcc emits x87 long double constants; the chain builds tcc
+  natively, so it does not meet this.
