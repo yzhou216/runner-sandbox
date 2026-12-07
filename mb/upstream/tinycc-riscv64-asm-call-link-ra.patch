@@ -1,0 +1,34 @@
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Subject: [PATCH] riscv64-asm: link the return address in call
+
+GNU as expands "call sym" to "auipc ra, %pcrel_hi(sym)" and
+"jalr ra, %pcrel_lo(sym)(ra)".  tcc emitted the jalr with rd = zero, so
+the call jumped without saving the return address, and the callee
+returned to wherever auipc had pointed ra.
+
+musl's src/signal/riscv64/sigsetjmp.s has "call setjmp".  With tcc
+assembling it, setjmp saved a bogus return address: a program that called
+sigsetjmp with a nonzero savemask and then siglongjmp crashed, and the
+configure check of bash 5.3 for POSIX sigsetjmp looped forever.
+
+With the change, the instructions tcc emits for all twelve riscv64
+assembly files of musl 1.2.6 match those of GNU as 2.46, apart from li
+sequences and branch targets that are left to relocations.
+
+Against tinycc mob cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341; mob
+79ba990875c3 is unchanged.
+---
+diff --git a/riscv64-asm.c b/riscv64-asm.c
+--- a/riscv64-asm.c
++++ b/riscv64-asm.c
+@@ -416,8 +416,8 @@
+         /* auipc ra, 0 */
+         greloca(cur_text_section, op.e.sym, ind, R_RISCV_CALL, 0);
+         asm_emit_opcode(3 | (5 << 2) | ENCODE_RD(1));
+-        /* jalr zero, 0(ra) */
+-        asm_emit_opcode(0x67 | (0 << 12) | ENCODE_RS1(1));
++        /* jalr ra, 0(ra) */
++        asm_emit_opcode(0x67 | (0 << 12) | ENCODE_RD(1) | ENCODE_RS1(1));
+         return;
+     case TOK_ASM_tail:
+         /* auipc x6, 0 */

@@ -23,9 +23,11 @@ Nothing here has been sent anywhere.
   while GNU as also takes `fscsr rs` for `csrrw zero, fcsr, rs`.  musl's
   `src/fenv/riscv64/fenv.S` has `fscsr t1`, which failed with "',' expected".
   Nixpkgs carries the `fscsr` and `fsrm` part with `replace`.  The encodings
-  of all six forms match GNU as 2.46, and all twelve riscv64 assembly files of
-  musl 1.2.6 assemble to the same instructions as with GNU as, apart from
-  `li` sequences and relocations.  Against TinyCC mob `cb41cbfe`.
+  of all six forms match GNU as 2.46.  The twelve riscv64 assembly files of
+  musl 1.2.6 then assemble to the same instructions as with GNU as, apart from
+  `li` sequences, relocations, and the `jalr` of `call`, which
+  `tinycc-riscv64-asm-call-link-ra.patch` fixes.  Against TinyCC mob
+  `cb41cbfe`.
 - `mes-malloc-brk-failure.patch`: Mes' `malloc` takes a failed `brk` for
   success, since Linux returns the old break rather than -1.  Under a QEMU
   that is not position independent, the guest heap meets QEMU at 0x400000,
@@ -39,3 +41,13 @@ Nothing here has been sent anywhere.
   supplied its own, which clashed with musl's.  Nixpkgs carries it as
   `tinycc/libc-after-libtcc1.patch` for tinycc-musl.  Against TinyCC mob
   `cb41cbfe`; mob `79ba990` is unchanged.
+- `tinycc-riscv64-asm-call-link-ra.patch`: TinyCC assembles the `call`
+  pseudo-instruction as `auipc ra` and a `jalr` with `rd = zero`, so the call
+  loses its return address.  musl's `src/signal/riscv64/sigsetjmp.s` has
+  `call setjmp`; with it, `sigsetjmp` with a nonzero savemask followed by
+  `siglongjmp` crashed, and the configure check of bash 5.3 for POSIX
+  `sigsetjmp` looped until the job ran out of time (runs 47835412222 and
+  47835412232).  Reproduced and checked under qemu-riscv64 with the
+  tinycc-musl of run 47835412232.  Nixpkgs carries it with `replace` in
+  `tinycc/mes.nix` and `tinycc/musl.nix`.  Against TinyCC mob `cb41cbfe`; mob
+  `79ba990` is unchanged.
