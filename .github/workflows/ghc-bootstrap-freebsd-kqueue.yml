@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Whether a kqueue descriptor takes O_NONBLOCK on FreeBSD 15.0 and 15.1
+# (upstream/kqueue-nonblock.c).  libuv's test poll_nested_kqueue needs it, and
+# it failed in the sandboxed Nixpkgs build on 15.1 (run 47799212935).  Each
+# job fails unless the program reports what its release is expected to do.
+name: ghc-bootstrap freebsd kqueue
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-freebsd-kqueue.yml
+      - upstream/kqueue-nonblock.c
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kqueue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - release: '15.0'
+            expected: set
+          - release: '15.1'
+            expected: clear
+    name: FreeBSD ${{ matrix.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: ${{ matrix.release }}
+          envs: EXPECTED
+          run: |
+            freebsd-version -ku
+            cc -Wall -Werror -o kqueue-nonblock upstream/kqueue-nonblock.c
+            ./kqueue-nonblock | tee kqueue.log || true
+            grep -qx "O_NONBLOCK at the end: $EXPECTED" kqueue.log
+        env:
+          EXPECTED: ${{ matrix.expected }}
