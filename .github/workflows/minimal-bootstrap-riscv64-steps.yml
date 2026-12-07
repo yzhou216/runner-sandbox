@@ -122,7 +122,7 @@ jobs:
         id: b_mes
         working-directory: nixpkgs
         run: |
-          BUDGET=$((START + MINUTES * 60 - $(date +%s)))
+          export BUDGET=$((START + MINUTES * 60 - $(date +%s)))
           [ "$BUDGET" -gt 60 ] || { echo "::warning::no time left for mes"; exit 1; }
           LOG=build-mes.log bash ../sandbox/mb/build.sh minimal-bootstrap.mes.compiler minimal-bootstrap.mes.libs minimal-bootstrap.mes-libc minimal-bootstrap.ln-boot
 
@@ -144,7 +144,7 @@ jobs:
         id: b_tinycc_mes
         working-directory: nixpkgs
         run: |
-          BUDGET=$((START + MINUTES * 60 - $(date +%s)))
+          export BUDGET=$((START + MINUTES * 60 - $(date +%s)))
           [ "$BUDGET" -gt 60 ] || { echo "::warning::no time left for tinycc-mes"; exit 1; }
           LOG=build-tinycc-mes.log bash ../sandbox/mb/build.sh minimal-bootstrap.tinycc-bootstrappable.compiler minimal-bootstrap.tinycc-bootstrappable.libs minimal-bootstrap.tinycc-mes.compiler minimal-bootstrap.tinycc-mes.libs
 
@@ -166,7 +166,7 @@ jobs:
         id: b_mes_tools
         working-directory: nixpkgs
         run: |
-          BUDGET=$((START + MINUTES * 60 - $(date +%s)))
+          export BUDGET=$((START + MINUTES * 60 - $(date +%s)))
           [ "$BUDGET" -gt 60 ] || { echo "::warning::no time left for mes-tools"; exit 1; }
           LOG=build-mes-tools.log bash ../sandbox/mb/build.sh minimal-bootstrap.gnumake minimal-bootstrap.gnused-mes minimal-bootstrap.gnutar minimal-bootstrap.gawk-mes minimal-bootstrap.bash_2_05 minimal-bootstrap.coreutils minimal-bootstrap.gnugrep minimal-bootstrap.gnupatch minimal-bootstrap.gzip minimal-bootstrap.heirloom
 
@@ -188,7 +188,7 @@ jobs:
         id: b_tinycc_musl
         working-directory: nixpkgs
         run: |
-          BUDGET=$((START + MINUTES * 60 - $(date +%s)))
+          export BUDGET=$((START + MINUTES * 60 - $(date +%s)))
           [ "$BUDGET" -gt 60 ] || { echo "::warning::no time left for tinycc-musl"; exit 1; }
           LOG=build-tinycc-musl.log bash ../sandbox/mb/build.sh minimal-bootstrap.musl-tcc-intermediate minimal-bootstrap.tinycc-musl-intermediate.compiler minimal-bootstrap.musl-tcc minimal-bootstrap.tinycc-musl.compiler minimal-bootstrap.tinycc-musl.libs
 
@@ -210,7 +210,7 @@ jobs:
         id: b_musl_tools
         working-directory: nixpkgs
         run: |
-          BUDGET=$((START + MINUTES * 60 - $(date +%s)))
+          export BUDGET=$((START + MINUTES * 60 - $(date +%s)))
           [ "$BUDGET" -gt 60 ] || { echo "::warning::no time left for musl-tools"; exit 1; }
           LOG=build-musl-tools.log bash ../sandbox/mb/build.sh minimal-bootstrap.bash minimal-bootstrap.gnumake-musl minimal-bootstrap.gnutar-musl minimal-bootstrap.coreutils-musl minimal-bootstrap.gawk minimal-bootstrap.gnused minimal-bootstrap.diffutils minimal-bootstrap.findutils minimal-bootstrap.xz minimal-bootstrap.bzip2
 
@@ -232,7 +232,7 @@ jobs:
         id: b_binutils
         working-directory: nixpkgs
         run: |
-          BUDGET=$((START + MINUTES * 60 - $(date +%s)))
+          export BUDGET=$((START + MINUTES * 60 - $(date +%s)))
           [ "$BUDGET" -gt 60 ] || { echo "::warning::no time left for binutils"; exit 1; }
           LOG=build-binutils.log bash ../sandbox/mb/build.sh minimal-bootstrap.binutils
 
@@ -254,7 +254,7 @@ jobs:
         id: b_gcc46
         working-directory: nixpkgs
         run: |
-          BUDGET=$((START + MINUTES * 60 - $(date +%s)))
+          export BUDGET=$((START + MINUTES * 60 - $(date +%s)))
           [ "$BUDGET" -gt 60 ] || { echo "::warning::no time left for gcc46"; exit 1; }
           LOG=build-gcc46.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc46
 
@@ -276,7 +276,7 @@ jobs:
         id: b_musl
         working-directory: nixpkgs
         run: |
-          BUDGET=$((START + MINUTES * 60 - $(date +%s)))
+          export BUDGET=$((START + MINUTES * 60 - $(date +%s)))
           [ "$BUDGET" -gt 60 ] || { echo "::warning::no time left for musl"; exit 1; }
           LOG=build-musl.log bash ../sandbox/mb/build.sh minimal-bootstrap.musl
 
@@ -298,7 +298,7 @@ jobs:
         id: b_gcc46_cxx
         working-directory: nixpkgs
         run: |
-          BUDGET=$((START + MINUTES * 60 - $(date +%s)))
+          export BUDGET=$((START + MINUTES * 60 - $(date +%s)))
           [ "$BUDGET" -gt 60 ] || { echo "::warning::no time left for gcc46-cxx"; exit 1; }
           LOG=build-gcc46-cxx.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc46-cxx
 
@@ -320,7 +320,7 @@ jobs:
         id: b_gcc10
         working-directory: nixpkgs
         run: |
-          BUDGET=$((START + MINUTES * 60 - $(date +%s)))
+          export BUDGET=$((START + MINUTES * 60 - $(date +%s)))
           [ "$BUDGET" -gt 60 ] || { echo "::warning::no time left for gcc10"; exit 1; }
           LOG=build-gcc10.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc10
 

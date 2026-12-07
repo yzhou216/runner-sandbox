@@ -142,7 +142,7 @@ while IFS= read -r line; do
         id: b_${m//-/_}
         working-directory: nixpkgs
         run: |
-          BUDGET=\$((START + MINUTES * 60 - \$(date +%s)))
+          export BUDGET=\$((START + MINUTES * 60 - \$(date +%s)))
           [ "\$BUDGET" -gt 60 ] || { echo "::warning::no time left for $m"; exit 1; }
           LOG=build-$m.log bash ../sandbox/mb/build.sh $attrs
 
