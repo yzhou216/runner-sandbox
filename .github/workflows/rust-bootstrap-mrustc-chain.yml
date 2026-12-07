@@ -101,4 +101,18 @@ jobs:
     with:
       attr: rustc_1_100_source
       previous: rust_1_100
+
+  compare:
+    needs: rustc_1_100_source
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rustc_1_100_source
+      previous: rustc_1_100_source
       compare: rustc_1_100_binary
+
+  cargo_1_100_source:
+    needs: rustc_1_100_source
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: cargo_1_100_source
+      previous: '{rust_1_100,rustc_1_100_source}'

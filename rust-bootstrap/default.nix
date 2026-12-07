@@ -28,6 +28,8 @@ chain
   rustc_1_100_binary = rustc-unwrapped.override {
     inherit (binary) rustc cargo;
   };
+  # cargo 1.100.0 of the branch, built with the chain's 1.100.0
+  cargo_1_100_source = pkgs.rust_1_100.packages.stable.cargo;
   rustc_1_100_source = rustc-unwrapped.override {
     rustc = pkgs.wrapRustc chain.rust_1_100;
     cargo = chain.rust_1_100;
