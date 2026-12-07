@@ -1,0 +1,49 @@
+SPDX-FileCopyrightText: 2026 figsoda <figsoda@pm.me>
+SPDX-License-Identifier: LGPL-2.1-or-later
+
+From: figsoda <figsoda@pm.me>
+Subject: [PATCH] libutil: fix freebsd getmntinfo segfault
+
+NixOS/nix#16543 (d1f84d9f1d6d), backported to 2.35.6, where bytesFreed is
+reset before the FreeBSD block.
+
+diff --git a/src/libutil/unix/file-system.cc b/src/libutil/unix/file-system.cc
+index ed15780..4df7d70 100644
+--- a/src/libutil/unix/file-system.cc
++++ b/src/libutil/unix/file-system.cc
+@@ -9,6 +9,7 @@
+ #include <unistd.h>
+ 
+ #ifdef __FreeBSD__
++#  include <mutex>
+ #  include <sys/param.h>
+ #  include <sys/mount.h>
+ #endif
+@@ -285,15 +286,20 @@ void deletePath(const std::filesystem::path & path, uint64_t & bytesFreed)
+ {
+     bytesFreed = 0;
+ #ifdef __FreeBSD__
++    // getmntinfo uses non thread safe static state
++    static std::mutex getmntinfoMutex;
+     std::set<std::filesystem::path> mountedPaths;
+-    struct statfs * mntbuf;
+-    int count;
+-    if ((count = getmntinfo(&mntbuf, MNT_WAIT)) < 0) {
+-        throw SysError("getmntinfo");
+-    }
++    {
++        std::lock_guard<std::mutex> guard(getmntinfoMutex);
++        struct statfs * mntbuf;
++        int count;
++        if ((count = getmntinfo(&mntbuf, MNT_WAIT)) < 0) {
++            throw SysError("getmntinfo");
++        }
+ 
+-    for (int i = 0; i < count; i++) {
+-        mountedPaths.emplace(mntbuf[i].f_mntonname);
++        for (int i = 0; i < count; i++) {
++            mountedPaths.emplace(mntbuf[i].f_mntonname);
++        }
+     }
+ #endif
+     _deletePath(path, bytesFreed MOUNTEDPATHS_ARG);

@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Nix 2.35.6's x86_64-freebsd installer tarball with the getmntinfo fix of
+# NixOS/nix#16543 (nix/getmntinfo-2.35.6.patch), cross-compiled on
+# x86_64-linux by the job of Nix's flake that made the official tarball.
+# FreeBSD's getmntinfo() reuses a static buffer that it reallocates when the
+# number of mounts grows, and Nix's deletePath() calls it from several threads
+# at once, as when substituting paths in parallel while sandboxed builds mount
+# and unmount their inputs.  Unpatched, the daemon died that way in step 2 of
+# run 47816865904.  The job first fetches the unpatched tarball from
+# cache.nixos.org and checks that it is the released one.
+name: ghc-bootstrap freebsd nix
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-freebsd-nix.yml
+      - nix/getmntinfo-2.35.6.patch
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Tag 2.35.6 and the SHA-256 of its released x86_64-freebsd tarball
+  NIX_REV: 4c9c2490ff10c6fc30f9675273af989569cf37da
+  NIX_TARBALL_SHA256: ff7e023f958382507bf98896fdcc61dd73481db9a5d384fa114338705a1d4d98
+  JOB: hydraJobs.binaryTarballCross.x86_64-linux.x86_64-unknown-freebsd
+
+jobs:
+  tarball:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v32
+
+      - name: source
+        run: |
+          git init -q nix-src
+          git -C nix-src fetch -q --depth 1 https://github.com/NixOS/nix "$NIX_REV"
+          git -C nix-src checkout -q FETCH_HEAD
+          [ "$(git -C nix-src rev-parse HEAD)" = "$NIX_REV" ]
+
+      - name: the released tarball
+        run: |
+          nix build -L --no-link --print-out-paths "./nix-src#$JOB" > released.txt
+          tarball=$(find "$(cat released.txt)" -name '*.tar.xz')
+          echo "$tarball"
+          echo "$NIX_TARBALL_SHA256  $tarball" | sha256sum -c
+
+      - name: the patched tarball
+        run: |
+          git -C nix-src apply "$GITHUB_WORKSPACE/nix/getmntinfo-2.35.6.patch"
+          git -C nix-src diff --stat
+          nix build -L --print-out-paths "./nix-src#$JOB" -o patched > patched.txt
+          [ "$(cat patched.txt)" != "$(cat released.txt)" ]
+          mkdir out
+          cp "$(find -L patched -name '*.tar.xz')" out/
+          cd out && sha256sum ./*.tar.xz | tee SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-freebsd-tarball
+          path: out
+          compression-level: 0
+          retention-days: 30
