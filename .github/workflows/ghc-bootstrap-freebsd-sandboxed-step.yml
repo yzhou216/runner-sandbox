@@ -36,6 +36,10 @@ env:
   ANYVM_VERSION: 0.7.7
   ANYVM_SHA256: 36b6f1e6ce978f22c1614725ad22b33b0df3476ee5496f993ac7b0960e561c79
   BUILDER_VERSION: 2.2.9
+  # The release that Nixpkgs's FreeBSD package set has (release/15.0.0).  On
+  # 15.1, fcntl(F_SETFL, O_NONBLOCK) fails on kqueue descriptors, which
+  # libuv's test poll_nested_kqueue needs (run 47799212935, upstream/).
+  FREEBSD_RELEASE: '15.0'
   # The guest's CPU on Intel hosts, where Nix works under Broadwell-v4,
   # Skylake-Client-v4 and Nehalem alike (run 47769721480)
   INTEL_CPU_TYPE: Skylake-Client-v4,+hypervisor,+invtsc
@@ -110,9 +114,9 @@ jobs:
           if lscpu | grep -q '^Vendor ID: *GenuineIntel'; then
             cpu=(--cpu-type "$INTEL_CPU_TYPE")
           fi
-          python3 "$RUNNER_TEMP/anyvm.py" --os freebsd --release 15.1 --builder "$BUILDER_VERSION" \
+          python3 "$RUNNER_TEMP/anyvm.py" --os freebsd --release "$FREEBSD_RELEASE" --builder "$BUILDER_VERSION" \
             --mem 14336 "${cpu[@]}" --snapshot --vnc off --ssh-name freebsd -d
-          ssh freebsd 'sysctl hw.model hw.ncpu hw.physmem && df -h /'
+          ssh freebsd 'freebsd-version -ku && sysctl hw.model hw.ncpu hw.physmem && df -h /'
 
       - name: build in FreeBSD
         run: |
