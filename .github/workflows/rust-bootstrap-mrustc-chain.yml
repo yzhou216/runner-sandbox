@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# rustc bootstrapped from source in Nixpkgs (yzhou216/nixpkgs branch
+# rust-bootstrap-mrustc): mrustc-bootstrap's rustc 1.90.0 builds 1.91.1, which
+# builds 1.92.0, and so on up to 1.100.0 (rustBootstrapChain).  Then the
+# chain's 1.100.0 builds Nixpkgs' rustc 1.100.0, which is compared with the
+# same rustc built with upstream's binary 1.100.0, as Nixpkgs builds it.  One
+# job per release, each resuming from the closure of the one before
+# (rust-bootstrap-mrustc-step.yml).  rust-bootstrap/target.env names the
+# Nixpkgs commit and earlier runs to reuse.
+name: rust-bootstrap mrustc chain
+on:
+  push:
+    paths:
+      - .github/workflows/rust-bootstrap-mrustc-chain.yml
+      - .github/workflows/rust-bootstrap-mrustc-step.yml
+      - rust-bootstrap/**
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust_1_91:
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rust_1_91
+
+  rust_1_92:
+    needs: rust_1_91
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rust_1_92
+      previous: rust_1_91
+
+  rust_1_93:
+    needs: rust_1_92
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rust_1_93
+      previous: rust_1_92
+
+  rust_1_94:
+    needs: rust_1_93
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rust_1_94
+      previous: rust_1_93
+
+  rust_1_95:
+    needs: rust_1_94
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rust_1_95
+      previous: rust_1_94
+
+  rust_1_96:
+    needs: rust_1_95
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rust_1_96
+      previous: rust_1_95
+
+  rust_1_97:
+    needs: rust_1_96
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rust_1_97
+      previous: rust_1_96
+
+  rust_1_98:
+    needs: rust_1_97
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rust_1_98
+      previous: rust_1_97
+
+  rust_1_99:
+    needs: rust_1_98
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rust_1_99
+      previous: rust_1_98
+
+  rust_1_100:
+    needs: rust_1_99
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rust_1_100
+      previous: rust_1_99
+
+  rustc_1_100_source:
+    needs: rust_1_100
+    uses: ./.github/workflows/rust-bootstrap-mrustc-step.yml
+    with:
+      attr: rustc_1_100_source
+      previous: rust_1_100
+      compare: rustc_1_100_binary
