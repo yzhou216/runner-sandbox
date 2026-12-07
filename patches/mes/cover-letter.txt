@@ -1,0 +1,42 @@
+Subject: [PATCH 0/3] Fixes found bootstrapping aarch64-linux
+
+Draft, not sent.  For bug-mes@gnu.org or a pull request on
+https://codeberg.org/mes/mes.  Based on master 746a8209.
+
+These came up while building the full-source bootstrap of Nixpkgs on
+aarch64-linux: Mes 0.27.1 with the AArch64 port of wip-aarch64, then
+TinyCC, musl and GCC.  All three apply to master.
+
+1/3 mescc: Release the register of a switch expression.
+
+  The register of a switch expression stays allocated after the switch,
+  and into the next function, since fctn-defn->info keeps the
+  allocation.  With four registers on aarch64 this spills every later
+  expression, and the TinyCC that MesCC compiles from the AArch64 branch
+  of tinycc-bootstrappable (Aleksi Hannula) works around it with early
+  returns after its switch statements.  With the patch, the TinyCC
+  output with and without those returns differs only where a default
+  label moved.  A variant that also gave each case label the
+  registers of the switch expression changed 48 functions of TinyCC and
+  broke the result (boot0 segfaulted); I did not find out why, so the
+  patch keeps to the end of the switch.  It changes the output on every
+  architecture.
+
+2/3 lib: stat, lstat: Swap the flags of newfstatat.
+
+  Without SYS_stat and SYS_lstat (aarch64, riscv64), stat passes
+  AT_SYMLINK_NOFOLLOW and lstat passes 0.  rm -f then keeps a dangling
+  symbolic link, and the next ln -s fails with EEXIST, which broke
+  many configure checks of coreutils built with tools linked against
+  the Mes C library.
+
+3/3 include: sys/types.h: Use the wchar_t of the compiler.
+
+  wchar_t was always int.  TinyCC on aarch64 now has the unsigned int
+  wchar_t of the AAPCS64 (see the TinyCC series), and its stddef.h then
+  failed with "incompatible redefinition of 'wchar_t'" in the C
+  library.  GCC on aarch64 has the same unsigned wchar_t.
+
+Tested natively on GitHub's ubuntu-24.04-arm runners in
+https://github.com/yzhou216/runner-sandbox/tree/minimal-bootstrap/2026-12-07-aarch64
+(run IDs in README.md there).

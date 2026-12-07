@@ -1,0 +1,58 @@
+From ea33762d85af9c3c7eeb35ca0930a75cea04c953 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 7 Dec 2026 04:35:30 -0800
+Subject: [PATCH 3/3] arm64: make wchar_t unsigned int on Linux
+
+The AAPCS64 makes wchar_t unsigned int, as GCC and musl do, but TinyCC
+gave wide character constants and strings the type int and defined
+__WCHAR_TYPE__ as int.  musl derives WCHAR_MIN and WCHAR_MAX from the
+sign of L'\0', so they did not match its wchar_t, and the stdint.h
+check of gnulib failed.  In #if, an unsigned type acts as uintmax_t, so
+give wide character constants that type there.
+---
+ include/tccdefs.h | 3 +++
+ tccgen.c          | 7 +++++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/include/tccdefs.h b/include/tccdefs.h
+index d7596ac6..5e82e215 100644
+--- a/include/tccdefs.h
++++ b/include/tccdefs.h
+@@ -60,6 +60,9 @@
+ #if defined _WIN32
+     #define __WCHAR_TYPE__ unsigned short
+     #define __WINT_TYPE__ unsigned short
++#elif defined __linux__ && defined __aarch64__
++    #define __WCHAR_TYPE__ unsigned int
++    #define __WINT_TYPE__ unsigned int
+ #elif defined __linux__
+     #define __WCHAR_TYPE__ int
+     #define __WINT_TYPE__ unsigned int
+diff --git a/tccgen.c b/tccgen.c
+index 50802edf..b232cdbf 100644
+--- a/tccgen.c
++++ b/tccgen.c
+@@ -5600,6 +5600,11 @@ ST_FUNC void unary(void)
+ #ifdef TCC_TARGET_PE
+         t = VT_SHORT|VT_UNSIGNED;
+         goto push_tokc;
++#elif defined TCC_TARGET_ARM64 && TARGETOS_Linux
++        /* wchar_t is unsigned int in the AAPCS64, and an unsigned type
++           acts as uintmax_t in #if */
++        t = pp_expr ? VT_LLONG|VT_UNSIGNED : VT_INT|VT_UNSIGNED;
++        goto push_tokc;
+ #endif
+     case TOK_CINT:
+     case TOK_CCHAR: 
+@@ -5651,6 +5656,8 @@ ST_FUNC void unary(void)
+     case TOK_LSTR:
+ #ifdef TCC_TARGET_PE
+         t = VT_SHORT | VT_UNSIGNED;
++#elif defined TCC_TARGET_ARM64 && TARGETOS_Linux
++        t = VT_INT | VT_UNSIGNED;
+ #else
+         t = VT_INT;
+ #endif
+-- 
+2.56.1
+

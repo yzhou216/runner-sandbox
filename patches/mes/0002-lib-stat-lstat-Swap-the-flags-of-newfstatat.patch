@@ -1,0 +1,46 @@
+From 6350a09143657912bae9f58c3669b5d1f8f9c593 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 7 Dec 2026 04:35:20 -0800
+Subject: [PATCH 2/3] lib: stat, lstat: Swap the flags of newfstatat.
+
+Without the stat and lstat system calls, as on aarch64 and riscv64, stat
+passed AT_SYMLINK_NOFOLLOW to newfstatat and lstat passed 0, so lstat
+followed symbolic links and stat did not.  rm -f then left a dangling
+symbolic link in place, and ln -s failed on it with EEXIST.
+
+* lib/linux/stat.c (stat): Follow symbolic links.
+* lib/linux/lstat.c (lstat): Do not follow symbolic links.
+---
+ lib/linux/lstat.c | 2 +-
+ lib/linux/stat.c  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/linux/lstat.c b/lib/linux/lstat.c
+index 0cdaa037..c27855cd 100644
+--- a/lib/linux/lstat.c
++++ b/lib/linux/lstat.c
+@@ -30,7 +30,7 @@ lstat (char const *file_name, struct stat *statbuf)
+ #if defined (SYS_lstat)
+   return _sys_call2 (SYS_lstat, (long) file_name, (long) statbuf);
+ #elif defined (SYS_newfstatat)
+-  return _sys_call4 (SYS_newfstatat, AT_FDCWD, (long) file_name, (long) statbuf, 0);
++  return _sys_call4 (SYS_newfstatat, AT_FDCWD, (long) file_name, (long) statbuf, AT_SYMLINK_NOFOLLOW);
+ #else
+ #error No usable stat syscall
+ #endif
+diff --git a/lib/linux/stat.c b/lib/linux/stat.c
+index 565d40f9..fd814276 100644
+--- a/lib/linux/stat.c
++++ b/lib/linux/stat.c
+@@ -30,7 +30,7 @@ stat (char const *file_name, struct stat *statbuf)
+ #if defined (SYS_stat)
+   return _sys_call2 (SYS_stat, (long) file_name, (long) statbuf);
+ #elif defined (SYS_newfstatat)
+-  return _sys_call4 (SYS_newfstatat, AT_FDCWD, (long) file_name, (long) statbuf, AT_SYMLINK_NOFOLLOW);
++  return _sys_call4 (SYS_newfstatat, AT_FDCWD, (long) file_name, (long) statbuf, 0);
+ #else
+ #error No usable stat syscall
+ #endif
+-- 
+2.56.1
+

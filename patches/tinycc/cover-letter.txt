@@ -1,0 +1,40 @@
+Subject: [PATCH 0/3] AArch64 fixes for static musl and Mes C library links
+
+Draft, not sent.  1/3 is for the arm64 assembler branch of Aleksi
+Hannula (https://codeberg.org/aleksi/tinycc, based on 29ff4ffc).  2/3
+and 3/3 also apply to mob (79ba9908) and fix bugs that are there too,
+so they can go to tinycc-devel as well.
+
+Found while building musl, coreutils, bash and GCC with TinyCC on
+aarch64-linux in the full-source bootstrap of Nixpkgs.
+
+1/3 arm64-asm: pad code to an alignment with NOPs
+
+  .p2align in code filled with zeros, which are undefined
+  instructions on AArch64.  musl's memcpy and memset fall through
+  such padding.  Fill executable sections with NOPs instead.
+
+2/3 tccelf: search libc again after libtcc1 in static links
+
+  lib-arm64.c uses memset and memmove (TinyCC emits them for the
+  u128_t aggregates), but a static link searches libc only before
+  libtcc1.  A program that needs strtod, strtold or frexpl and nothing
+  else that pulls in memmove fails with "undefined symbol 'memmove'".
+  Autoconf function checks are such programs, so configure scripts got
+  strtod, strtold, frexpl, ldexpl, isnanl and signbit wrong on aarch64.
+  The patch searches libc once more after libtcc1, as GCC links libgcc
+  and libc as a group.  Commit 8c61b91d ("Remove libc dependency from
+  lib-arm64") removed the explicit memcpy calls but not the ones TinyCC
+  itself emits.
+
+3/3 arm64: make wchar_t unsigned int on Linux
+
+  The AAPCS64, GCC and musl have an unsigned wchar_t, but TinyCC typed
+  L'x' and L"..." as int and defined __WCHAR_TYPE__ as int.  musl's
+  WCHAR_MIN and WCHAR_MAX depend on the sign of L'\0' in #if, so they
+  did not match its wchar_t, gnulib replaced stdint.h, and the extra
+  include_next levels of the replacement headers ran TinyCC out of
+  #if nesting ("memory full (ifdef)") in coreutils.  In #if, an
+  unsigned type acts as uintmax_t, so wide character constants get
+  that type there.  32-bit ARM Linux has the same unsigned wchar_t and
+  may want the same change; I could not test it.

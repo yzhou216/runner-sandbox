@@ -1,0 +1,30 @@
+From d5232326b4ca90e7810a80d92e1ef9e808fe3710 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 7 Dec 2026 03:29:35 -0800
+Subject: [PATCH] hex2: Use word mode for AArch64
+
+The AArch64 backend of GNU Mes encodes register and immediate fields
+as words that hex2 merges into the instruction, as on RISC-V.  M2-Planet
+does not use these words on AArch64, and its output links the same in
+word mode: mes-m2 and the MesCC-compiled TinyCC run on aarch64-linux
+when linked this way.
+---
+ hex2.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/hex2.c b/hex2.c
+index 0e3c85a..3a232a8 100644
+--- a/hex2.c
++++ b/hex2.c
+@@ -147,7 +147,7 @@ int main(int argc, char **argv)
+ 		}
+ 	}
+ 
+-	if((Architecture == RISCV32) || (Architecture == RISCV64))
++	if((Architecture == AARM64) || (Architecture == RISCV32) || (Architecture == RISCV64))
+ 	{
+ 		/* Forcing me to use words instead of just byting into the problem */
+ 		InsaneArchitecture = TRUE;
+-- 
+2.56.1
+

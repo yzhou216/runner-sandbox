@@ -1,0 +1,13 @@
+Subject: [PATCH] hex2: Use word mode for AArch64
+
+Draft, not sent.  For https://github.com/oriansj/mescc-tools (or the
+Savannah mirror).
+
+MesCC's AArch64 backend (wip-aarch64 of GNU Mes) emits register and
+immediate fields as words that hex2 merges into the instruction word,
+as on RISC-V, so hex2 needs InsaneArchitecture for AArch64 too.  The
+AArch64 output of M2-Planet does not use these words and links the
+same in word mode.  On aarch64-linux, mes-m2 and the TinyCC compiled
+by MesCC run when linked this way, and the whole chain up to the
+TinyCC stages builds natively (runs in the runner-sandbox branch named
+in mes/cover-letter.txt).
