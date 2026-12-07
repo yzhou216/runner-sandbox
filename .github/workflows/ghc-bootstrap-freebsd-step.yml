@@ -77,7 +77,7 @@ jobs:
           release: '15.1'
           mem: 14336
           envs: REV ATTRS DEADLINE
-          prepare: pkg install -y nix bash
+          prepare: pkg install -y nix bash ca_root_nss
           run: bash freebsd/build.sh
 
       - name: result

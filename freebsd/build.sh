@@ -16,7 +16,10 @@ mkdir -p "$workspace/logs"
 echo failed > "$workspace/result.txt"
 
 # The port's Nix does not read /usr/local/etc/nix unless told to.  Single-user
-# Nix as root, without the sandbox, which Nix lacks on FreeBSD.
+# Nix as root, without the sandbox, which Nix lacks on FreeBSD.  builtin:fetchurl
+# hands curl the contents of ssl-cert-file, which must be a single bundle, and
+# the base system keeps its certificates in a hashed directory, so the bundle
+# comes from ca_root_nss.
 export NIX_CONF_DIR=/usr/local/etc/nix
 mkdir -p "$NIX_CONF_DIR"
 substituters=https://cache.nixos.org
@@ -29,11 +32,13 @@ sandbox = false
 experimental-features = nix-command
 substituters = $substituters
 trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+ssl-cert-file = /usr/local/share/certs/ca-root-nss.crt
 max-jobs = 2
 cores = 4
 log-lines = 80
 EOF
-nix config show | grep -E '^(sandbox|substituters|build-users-group|system|max-jobs|cores) '
+nix config show | grep -E '^(sandbox|substituters|build-users-group|system|max-jobs|cores|ssl-cert-file) '
+ls -l /usr/local/share/certs/ca-root-nss.crt
 
 # Memory, disk and load every ten minutes
 (
