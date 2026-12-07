@@ -36,3 +36,8 @@ cached build of nixpkgs-unstable 478c8314389e.
   with `__structuredAttrs = true` on top of their strictDeps fixes
   (commit 3256ee39ac82, `structured: "true"`), on three systems; macOS uses
   `sandbox = relaxed`.
+- 47694558783: no new differences from structuredAttrs (the remaining ones
+  are accepted strictDeps leaks; unbuilt or failed only where a batch hit its
+  time limit, all matching on the other systems).
+- Config scripts of libraries patched with `patchShebangs --build` instead of
+  bash in buildInputs (review on NixOS/nixpkgs#598341), commit 5ebb46461ebf.
