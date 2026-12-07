@@ -1,0 +1,119 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# One step of ghc-bootstrap-freebsd.yml: a FreeBSD virtual machine resumes the
+# native build from the binary cache of the step before and builds until 4 h
+# 40 min into the job (freebsd/build.sh).  Every store path then goes into the
+# artifact nix-cache-<step>, also after a failed build, so that a later run can
+# resume from it (FROM_RUN and FROM_ARTIFACT in freebsd/target.env).
+name: ghc-bootstrap freebsd step
+on:
+  workflow_call:
+    inputs:
+      step:
+        type: string
+        required: true
+      previous:
+        description: Artifact of this run to resume from, else target.env's
+        type: string
+        default: ''
+    outputs:
+      more:
+        description: Whether the build ran into the deadline
+        value: ${{ jobs.build.outputs.more }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    outputs:
+      more: ${{ steps.result.outputs.more }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: target
+        id: target
+        env:
+          PREVIOUS: ${{ inputs.previous }}
+        run: |
+          echo "DEADLINE=$(($(date +%s) + 280 * 60))" >> "$GITHUB_ENV"
+          . freebsd/target.env
+          { echo "REV=$REV"; echo "ATTRS=$ATTRS"; } >> "$GITHUB_ENV"
+          if [ -n "$PREVIOUS" ]; then
+            { echo "run-id=$GITHUB_RUN_ID"; echo "artifact=$PREVIOUS"; } >> "$GITHUB_OUTPUT"
+          elif [ -n "$FROM_RUN" ]; then
+            { echo "run-id=$FROM_RUN"; echo "artifact=$FROM_ARTIFACT"; } >> "$GITHUB_OUTPUT"
+          fi
+          echo "rev $REV, resuming from ${PREVIOUS:-${FROM_ARTIFACT:-nothing}}"
+
+      - name: download the binary cache
+        if: steps.target.outputs.artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ steps.target.outputs.artifact }}
+          path: ${{ runner.temp }}/download
+          run-id: ${{ steps.target.outputs.run-id }}
+          github-token: ${{ github.token }}
+
+      - name: unpack the binary cache
+        if: steps.target.outputs.artifact != ''
+        run: |
+          tar -C "$GITHUB_WORKSPACE" -xf "$RUNNER_TEMP/download/nix-cache.tar"
+          rm -r "$RUNNER_TEMP/download"
+          mv cache-out cache-in
+          echo "$(find cache-in -name '*.narinfo' | wc -l) paths, $(du -sh cache-in | cut -f1)"
+          df -h /
+
+      - name: build in FreeBSD
+        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
+        with:
+          release: '15.1'
+          mem: 14336
+          envs: REV ATTRS DEADLINE
+          prepare: pkg install -y nix bash
+          run: bash freebsd/build.sh
+
+      - name: result
+        id: result
+        if: always()
+        run: |
+          result=$(cat result.txt 2> /dev/null || echo failed)
+          echo "result: $result"
+          echo "RESULT=$result" >> "$GITHUB_ENV"
+          echo "more=$([ "$result" = more ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: pack the binary cache
+        id: pack
+        if: always() && hashFiles('cache-out/nix-cache-info') != ''
+        run: |
+          rm -rf cache-in
+          tar -C "$GITHUB_WORKSPACE" -cf "$RUNNER_TEMP/nix-cache.tar" cache-out
+          ls -lh "$RUNNER_TEMP/nix-cache.tar"
+
+      - name: upload the binary cache
+        if: always() && steps.pack.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-${{ inputs.step }}
+          path: ${{ runner.temp }}/nix-cache.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: upload the build logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ inputs.step }}
+          path: logs
+          if-no-files-found: ignore
+
+      - name: outcome
+        if: always()
+        run: '[ "$RESULT" != failed ]'

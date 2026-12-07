@@ -1,0 +1,89 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The GHC 6.2.2 chain of nixpkgs#591060 built natively on x86_64-freebsd, in a
+# FreeBSD virtual machine on hosted runners.  Nothing for FreeBSD is in a
+# binary cache, so the stdenv builds from Nixpkgs's FreeBSD bootstrap tools
+# first.  The build runs in steps of under six hours, each resuming from the
+# store of the one before (ghc-bootstrap-freebsd-step.yml), until it finishes
+# or fails.  freebsd/target.env names the commit, the attributes and the run
+# to resume from.  A push queues behind a running build rather than cancel it.
+name: ghc-bootstrap freebsd
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-freebsd.yml
+      - .github/workflows/ghc-bootstrap-freebsd-step.yml
+      - freebsd/build.sh
+      - freebsd/target.env
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  step1:
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-step.yml
+    with:
+      step: '1'
+
+  step2:
+    needs: step1
+    if: needs.step1.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-step.yml
+    with:
+      step: '2'
+      previous: nix-cache-1
+
+  step3:
+    needs: step2
+    if: needs.step2.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-step.yml
+    with:
+      step: '3'
+      previous: nix-cache-2
+
+  step4:
+    needs: step3
+    if: needs.step3.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-step.yml
+    with:
+      step: '4'
+      previous: nix-cache-3
+
+  step5:
+    needs: step4
+    if: needs.step4.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-step.yml
+    with:
+      step: '5'
+      previous: nix-cache-4
+
+  step6:
+    needs: step5
+    if: needs.step5.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-step.yml
+    with:
+      step: '6'
+      previous: nix-cache-5
+
+  step7:
+    needs: step6
+    if: needs.step6.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-step.yml
+    with:
+      step: '7'
+      previous: nix-cache-6
+
+  step8:
+    needs: step7
+    if: needs.step7.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-step.yml
+    with:
+      step: '8'
+      previous: nix-cache-7

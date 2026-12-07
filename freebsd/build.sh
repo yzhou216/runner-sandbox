@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# One step of the native x86_64-freebsd build, run as root in the FreeBSD
+# virtual machine from the workspace.  It builds $ATTRS of yzhou216/nixpkgs at
+# $REV until $DEADLINE (seconds since the epoch), with the store paths of the
+# step before (cache-in, if any) and cache.nixos.org's sources as substitutes.
+# Then it copies every store path into the binary cache cache-out and writes
+# the outcome to result.txt: done, more (cut off at the deadline) or failed.
+set -euo pipefail
+
+workspace=$PWD
+mkdir -p "$workspace/logs"
+echo failed > "$workspace/result.txt"
+
+# The port's Nix does not read /usr/local/etc/nix unless told to.  Single-user
+# Nix as root, without the sandbox, which Nix lacks on FreeBSD.
+export NIX_CONF_DIR=/usr/local/etc/nix
+mkdir -p "$NIX_CONF_DIR"
+substituters=https://cache.nixos.org
+if [ -d "$workspace/cache-in" ]; then
+  substituters="file://$workspace/cache-in?trusted=true&priority=10 $substituters"
+fi
+cat > "$NIX_CONF_DIR/nix.conf" <<EOF
+build-users-group =
+sandbox = false
+experimental-features = nix-command
+substituters = $substituters
+trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+max-jobs = 2
+cores = 4
+log-lines = 80
+EOF
+nix config show | grep -E '^(sandbox|substituters|build-users-group|system|max-jobs|cores) '
+
+# Memory, disk and load every ten minutes
+(
+  while sleep 600; do
+    pagesize=$(sysctl -n hw.pagesize)
+    free=$(($(sysctl -n vm.stats.vm.v_free_count) * pagesize / 1048576))
+    echo "[res] $(date -u +%T) free ${free}M, disk $(df -h / | awk 'NR == 2 { print $3 " used, " $4 " free" }'), load $(sysctl -n vm.loadavg)"
+  done
+) &
+reslog=$!
+trap 'kill "$reslog" 2> /dev/null || true' EXIT
+
+fetch -q -o /tmp/nixpkgs.tar.gz "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz"
+mkdir /tmp/nixpkgs
+tar -xzf /tmp/nixpkgs.tar.gz -C /tmp/nixpkgs --strip-components 1
+cd /tmp/nixpkgs
+export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+
+args=()
+for attr in $ATTRS; do args+=(-A "$attr"); done
+nix-build --dry-run "${args[@]}" 2>&1 | grep -E 'will be (built|fetched)' || true
+
+left=$((DEADLINE - $(date +%s)))
+[ "$left" -gt 60 ] || left=60
+echo "building for at most $((left / 60)) minutes"
+rc=0
+timeout "$left" nix-build -Q --keep-going --no-out-link "${args[@]}" || rc=$?
+case $rc in
+  0) result=done ;;
+  124) result=more ;;
+  *) result=failed ;;
+esac
+echo "nix-build exited with $rc: $result"
+kill "$reslog" 2> /dev/null || true
+
+# The build logs, and every store path for the next step
+cp -R /nix/var/log/nix/drvs "$workspace/logs/" 2> /dev/null || true
+start=$(date +%s)
+nix copy --all --to "file://$workspace/cache-out?compression=zstd"
+echo "cache-out: $(find "$workspace/cache-out" -name '*.narinfo' | wc -l) paths, $(du -sh "$workspace/cache-out" | cut -f1), in $((($(date +%s) - start) / 60)) minutes"
+df -h /
+echo "$result" > "$workspace/result.txt"
