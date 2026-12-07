@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REV: 3d03c7f90b622ba4192d6b8e149f4f439ac7776e
+  REV: 0587fb14e20e42ffa239e4da4f617fb7dc44ba56
   BASE: ec17a7780675d2a6897c41d41b9913d8d6f1b621
   ATTRS: >-
     minimal-bootstrap.mes.compiler
@@ -79,8 +79,8 @@ env:
     minimal-bootstrap.glibc
     minimal-bootstrap.gcc-glibc
   # Stop building in time to upload the cache before this moment
-  DEADLINE: '2026-12-07T23:00:00Z'
-  FROM_AARCH64: '47842989426'
+  DEADLINE: '2026-12-07T16:34:00Z'
+  FROM_AARCH64: '47861399038'
 
 jobs:
   aarch64:
