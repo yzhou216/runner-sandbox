@@ -41,6 +41,11 @@ cores = 4
 log-lines = 80
 EOC
 
+# Core dumps go to /var/cores, for the backtraces after the build.  In step 2
+# of run 47816865904 the daemon died while substituting from cache-in.
+mkdir -p /var/cores
+sysctl kern.corefile=/var/cores/%N.%P.core > /dev/null
+
 tarball=nix-$nix_version-x86_64-freebsd.tar.xz
 fetch -q -o "/tmp/$tarball" "https://releases.nixos.org/nix/nix-$nix_version/$tarball"
 [ "$(sha256 -q "/tmp/$tarball")" = "$nix_sha256" ]
@@ -94,6 +99,20 @@ case $rc in
 esac
 echo "nix-build exited with $rc: $result"
 kill "$reslog" 2> /dev/null || true
+
+# What the kernel says about processes killed by signals, and a backtrace of
+# every thread of each core dump
+dmesg | grep -E 'exited on signal|out of swap|killed' | tail -n 20 || true
+for core in /var/cores/*.core; do
+  [ -e "$core" ] || continue
+  name=$(basename "$core")
+  exe=$(realpath "/nix/var/nix/profiles/default/bin/${name%%.*}" 2> /dev/null) || exe=
+  target=()
+  [ -z "$exe" ] || target=("$exe")
+  echo "core dump $core of ${exe:-an unknown program}"
+  timeout -k 10 300 lldb --batch "${target[@]}" -c "$core" -o 'thread backtrace all' 2>&1 |
+    grep -vE '^\(lldb\)' | head -n 300 || true
+done
 
 # The build logs, and every store path for the next step.  cache-out starts
 # as cache-in, so that the paths of the steps before that no build of this
