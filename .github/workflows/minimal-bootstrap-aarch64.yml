@@ -79,7 +79,7 @@ env:
     minimal-bootstrap.glibc
     minimal-bootstrap.gcc-glibc
   # Stop building in time to upload the cache before this moment
-  DEADLINE: '2026-12-07T16:34:00Z'
+  DEADLINE: '2026-12-07T23:00:00Z'
   FROM_AARCH64: '47861399038'
 
 jobs:
