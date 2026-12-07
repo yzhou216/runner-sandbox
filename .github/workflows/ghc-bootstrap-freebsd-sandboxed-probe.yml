@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# One short step of ghc-bootstrap-freebsd-sandboxed.yml beside the running
+# build, to try a new Nix without waiting for the current step to end.  It
+# installs the Nix of freebsd/target.env, substitutes from the caches named
+# there, and builds until 40 minutes after the job started.
+name: ghc-bootstrap freebsd sandboxed probe
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-freebsd-sandboxed-probe.yml
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-sandboxed-step.yml
+    with:
+      step: probe
+      minutes: '40'
