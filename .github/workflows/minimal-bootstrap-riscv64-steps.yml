@@ -28,9 +28,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REV: b2fc648fa6d4be01e364c1336b58865d43248a09
-  FROM_NATIVE: '47805291291'
-  FROM_QEMU: '47805291291'
+  REV: 34a62343c005958d04994176d0eee0303973e8e9
+  FROM_NATIVE: '47826027124'
+  FROM_QEMU: ''
   # Stops the job before this many minutes, leaving time for the uploads
   MINUTES: 330
 
@@ -45,8 +45,6 @@ jobs:
         include:
           - job: native
             runner: ubuntu-24.04-riscv
-          - job: qemu
-            runner: ubuntu-24.04
     steps:
       - name: machine
         run: |
@@ -93,13 +91,19 @@ jobs:
             log-lines = 200
 
       # QEMU from Nixpkgs, since Ubuntu's 8.2 hands a program started with
-      # stdin closed its own ELF as stdin (QEMU issue 2448).  Registered with
-      # the flag F, so builds in the sandbox reach it.
+      # stdin closed its own ELF as stdin (QEMU issue 2448).  The dynamically
+      # linked build, as the static one is not position independent: it sits
+      # at 0x400000, so the heap of a guest program linked at 0x10000 cannot
+      # grow past it, and tinycc-boot0 crashed on mes-libc's libc.c.
+      # Registered with the flag F, and with its closure in the sandbox, so
+      # builds reach it.
       - name: install qemu
         if: matrix.job == 'qemu'
         run: |
-          out=$(nix build --no-link --print-out-paths github:NixOS/nixpkgs/nixos-unstable#pkgsStatic.qemu-user)
+          out=$(nix build --no-link --print-out-paths github:NixOS/nixpkgs/nixos-unstable#qemu-user)
           "$out/bin/qemu-riscv64" --version
+          echo "extra-sandbox-paths = $(nix path-info -r "$out" | tr '\n' ' ')" | sudo tee -a /etc/nix/nix.conf
+          sudo systemctl restart nix-daemon
           [ ! -e /proc/sys/fs/binfmt_misc/qemu-riscv64 ] ||
             echo -1 | sudo tee /proc/sys/fs/binfmt_misc/qemu-riscv64 > /dev/null
           magic='\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\xf3\x00'

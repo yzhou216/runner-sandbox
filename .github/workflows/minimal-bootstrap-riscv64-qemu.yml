@@ -28,9 +28,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REV: b2fc648fa6d4be01e364c1336b58865d43248a09
+  REV: 34a62343c005958d04994176d0eee0303973e8e9
   FROM_NATIVE: ''
-  FROM_QEMU: '47805291291'
+  FROM_QEMU: '47827182307'
   # Stops the job before this many minutes, leaving time for the uploads
   MINUTES: 330
 

@@ -23,7 +23,7 @@ status=0
 wait "$pid" || status=$?
 echo "nix build exited with $status"
 
-grep -o "builder for '/nix/store/[^']*\.drv' failed" "$log" | cut -d "'" -f 2 | sort -u |
+grep -oE "(builder for|Cannot build) '/nix/store/[^']*\.drv'" "$log" | cut -d "'" -f 2 | sort -u |
   while read -r drv; do
     echo "::group::log of $drv"
     nix log "$drv" 2> /dev/null | tail -n 150
