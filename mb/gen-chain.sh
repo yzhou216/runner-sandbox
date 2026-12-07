@@ -7,7 +7,8 @@
 # Nixpkgs commit $3 for riscv64-linux in milestones, one step each, from the
 # milestone file $4 (lines "<name>: <attribute>...").  Each of the jobs named
 # in JOBS (native, qemu) runs as a chain of SEGMENTS jobs of at most MINUTES
-# minutes of building: a job that runs out of time leaves its state as "more",
+# minutes of building (native jobs stop by 02:50 UTC, before the daily RISE
+# outage): a job that runs out of time leaves its state as "more",
 # and the next job of the chain carries on from its binary cache.
 #
 # The binary cache travels as artifacts named nix-cache-<job>-<segment>-<step>,
@@ -70,11 +71,41 @@ for job in $jobs; do
     if [ "$k" -eq 1 ]; then
       deps=""
       dl_run=$from
+    elif [ "$job" = native ]; then
+      # RISE loses the jobs it runs every day at about 03:10 to 03:30 UTC, so
+      # a native job stops building by 02:50, and the next one waits on an
+      # amd64 runner until 03:40 before it takes a RISE runner
+      cat >> "$out" <<EOF
+
+  $job-wait-$((k - 1)):
+    name: $job wait $((k - 1))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    needs: $job-$((k - 1))
+    if: needs.$job-$((k - 1)).outputs.state == 'more'
+    steps:
+      - name: wait for the daily RISE outage to pass
+        run: |
+          now=\$(date +%s) day=\$(date -u +%F)
+          from=\$(date -u -d "\$day 02:40" +%s) to=\$(date -u -d "\$day 03:40" +%s)
+          if [ "\$now" -ge "\$from" ] && [ "\$now" -lt "\$to" ]; then sleep \$((to - now)); fi
+EOF
+      deps="    needs: $job-wait-$((k - 1))
+"
+      dl_run=""
     else
       deps="    needs: $job-$((k - 1))
     if: needs.$job-$((k - 1)).outputs.state == 'more'
 "
       dl_run=""
+    fi
+    if [ "$job" = native ]; then
+      end='end=$((START + MINUTES * 60))
+          drop=$(date -u -d "$(date -u +%F) 02:50" +%s)
+          [ "$drop" -gt "$START" ] || drop=$((drop + 86400))
+          [ "$end" -lt "$drop" ] || end=$drop'
+    else
+      end='end=$((START + MINUTES * 60))'
     fi
     cat >> "$out" <<EOF
 
@@ -87,7 +118,11 @@ $deps    outputs:
     steps:
       - name: machine
         run: |
-          echo "START=\$(date +%s)" >> "\$GITHUB_ENV"
+          START=\$(date +%s)
+          $end
+          echo "START=\$START" >> "\$GITHUB_ENV"
+          echo "END=\$end" >> "\$GITHUB_ENV"
+          echo "building until \$(date -u -d "@\$end")"
           echo "CACHE=\$RUNNER_TEMP/nix-cache" >> "\$GITHUB_ENV"
           mkdir -p "\$RUNNER_TEMP/nix-cache/nar"
           uname -a
@@ -213,7 +248,7 @@ EOF
         if: env.STOP == ''
         working-directory: nixpkgs
         run: |
-          export BUDGET=\$((START + MINUTES * 60 - \$(date +%s)))
+          export BUDGET=\$((END - \$(date +%s)))
           if [ "\$BUDGET" -le 300 ]; then echo "STOP=more" >> "\$GITHUB_ENV"; exit 0; fi
           status=0
           LOG=build-$m.log bash ../sandbox/mb/build.sh $attrs || status=\$?

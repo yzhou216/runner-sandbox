@@ -13,3 +13,5 @@ static-tools: minimal-bootstrap.tests.static-tools
 glibc: minimal-bootstrap.glibc
 gcc-glibc: minimal-bootstrap.gcc-glibc
 test: minimal-bootstrap.test
+stdenv: stdenv
+hello: hello
