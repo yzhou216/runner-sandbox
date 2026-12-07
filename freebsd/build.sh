@@ -4,20 +4,21 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # One step of the native x86_64-freebsd build, run as root in the FreeBSD
-# virtual machine from the workspace.  It installs Nix from the official
-# x86_64-freebsd binary tarball as a multi-user installation with the sandbox
-# on: Nixpkgs supports FreeBSD builds only in the sandbox (nixpkgs#547080),
-# which needs Nix 2.35, and FreeBSD's port is 2.32.  A test build
-# (sandbox-test.nix) must show the jail before anything else builds.  Then it
-# builds $ATTRS of yzhou216/nixpkgs at $REV until $DEADLINE (seconds since the
-# epoch), with the store paths of the step before (cache-in, if any) and
-# cache.nixos.org's sources as substitutes.  Last, it copies every store path
-# into the binary cache cache-out and writes the outcome to result.txt: done,
-# more (cut off at the deadline) or failed.
+# virtual machine from the workspace.  It installs Nix 2.35.6 with the
+# getmntinfo fix of NixOS/nix#16543, from the x86_64-freebsd installer tarball
+# that ghc-bootstrap-freebsd-nix.yml built (nix-tarball, $NIX_TARBALL_SHA256),
+# as a multi-user installation with the sandbox on: Nixpkgs supports FreeBSD
+# builds only in the sandbox (nixpkgs#547080), which needs Nix 2.35, and
+# FreeBSD's port is 2.32.  A test build (sandbox-test.nix) must show the jail
+# before anything else builds.  Then it builds $ATTRS of yzhou216/nixpkgs at
+# $REV until $DEADLINE (seconds since the epoch), with the store paths of the
+# steps before (cache-in, if any) and cache.nixos.org's sources as
+# substitutes.  Last, it copies every store path into the binary cache
+# cache-out and writes the outcome to result.txt: done, more (cut off at the
+# deadline) or failed.
 set -euo pipefail
 
 nix_version=2.35.6
-nix_sha256=ff7e023f958382507bf98896fdcc61dd73481db9a5d384fa114338705a1d4d98
 
 workspace=$PWD
 mkdir -p "$workspace/logs"
@@ -46,10 +47,9 @@ EOC
 mkdir -p /var/cores
 sysctl kern.corefile=/var/cores/%N.%P.core > /dev/null
 
-tarball=nix-$nix_version-x86_64-freebsd.tar.xz
-fetch -q -o "/tmp/$tarball" "https://releases.nixos.org/nix/nix-$nix_version/$tarball"
-[ "$(sha256 -q "/tmp/$tarball")" = "$nix_sha256" ]
-tar -xJf "/tmp/$tarball" -C /tmp
+tarball=$workspace/nix-tarball/nix-$nix_version-x86_64-freebsd.tar.xz
+[ "$(sha256 -q "$tarball")" = "$NIX_TARBALL_SHA256" ]
+tar -xJf "$tarball" -C /tmp
 (
   cd "/tmp/nix-$nix_version-x86_64-freebsd"
   ./install --daemon --yes --no-channel-add --no-modify-profile --daemon-user-count 8 \

@@ -63,10 +63,18 @@ jobs:
         run: |
           echo "DEADLINE=$(($(date +%s) + MINUTES * 60))" >> "$GITHUB_ENV"
           . freebsd/target.env
-          { echo "REV=$REV"; echo "ATTRS=$ATTRS"; } >> "$GITHUB_ENV"
+          { echo "REV=$REV"; echo "ATTRS=$ATTRS"; echo "NIX_TARBALL_SHA256=$NIX_TARBALL_SHA256"; } >> "$GITHUB_ENV"
           [ -z "$PREVIOUS" ] || FROM=
-          echo "from=$FROM" >> "$GITHUB_OUTPUT"
+          { echo "from=$FROM"; echo "nix-run=$NIX_RUN"; } >> "$GITHUB_OUTPUT"
           echo "rev $REV, resuming from ${PREVIOUS:-${FROM:-nothing}}"
+
+      - name: download Nix
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nix-freebsd-tarball
+          path: nix-tarball
+          run-id: ${{ steps.target.outputs.nix-run }}
+          github-token: ${{ github.token }}
 
       - name: download the binary cache of the step before
         if: inputs.previous != ''
@@ -139,7 +147,7 @@ jobs:
           rsync -a --exclude .git --rsync-path=/usr/local/bin/rsync "$GITHUB_WORKSPACE/" freebsd:/work/
           rc=0
           # shellcheck disable=SC2029 # The variables are meant to expand here
-          ssh freebsd "cd /work && REV=$REV DEADLINE=$DEADLINE ATTRS='$ATTRS' bash freebsd/build.sh" || rc=$?
+          ssh freebsd "cd /work && REV=$REV DEADLINE=$DEADLINE ATTRS='$ATTRS' NIX_TARBALL_SHA256=$NIX_TARBALL_SHA256 bash freebsd/build.sh" || rc=$?
           echo "build.sh exited with $rc"
           rsync -a --rsync-path=/usr/local/bin/rsync \
             freebsd:/work/cache-out freebsd:/work/logs freebsd:/work/result.txt "$GITHUB_WORKSPACE/" || true
