@@ -5,10 +5,9 @@
 
 # Builds the attributes given as arguments for SYSTEM (default riscv64-linux)
 # from the Nixpkgs checkout in the current directory, for at most BUDGET
-# seconds.  The full
-# output goes to $RUNNER_TEMP/build.log; the console gets the lines that name
-# derivations or errors, with a time stamp, and then the end of the log of
-# each failed derivation.
+# seconds.  The full output goes to $RUNNER_TEMP/build.log; the console gets
+# the lines that name derivations or errors, with a time stamp, and then the
+# end of the log of each failed derivation.
 set -uo pipefail
 
 log=$RUNNER_TEMP/${LOG:-build.log}
@@ -18,7 +17,7 @@ timeout --signal=INT --kill-after=5m "$BUDGET" \
   > "$log" 2>&1 &
 pid=$!
 tail -n +1 -F --pid="$pid" "$log" 2> /dev/null |
-  { grep --line-buffered -E "^(building|error|copying path|these|  /nix/store)|^[^ >]+> .*(error|Error|ERROR|Segmentation|Killed)" || true; } |
+  { grep --line-buffered -E "^(building|error|copying path|these|  /nix/store)|^[^ >]+> .*(error:|Error [0-9]|ERROR|Segmentation fault|Killed)" || true; } |
   while IFS= read -r l; do printf '%(%T)T %s\n' -1 "$l"; done
 status=0
 wait "$pid" || status=$?
