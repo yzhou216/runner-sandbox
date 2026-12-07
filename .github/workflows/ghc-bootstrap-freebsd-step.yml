@@ -32,8 +32,9 @@ env:
   ANYVM_VERSION: 0.7.7
   ANYVM_SHA256: 36b6f1e6ce978f22c1614725ad22b33b0df3476ee5496f993ac7b0960e561c79
   BUILDER_VERSION: 2.2.9
-  # anyvm's own model under KVM, without the AVX-512 family
-  CPU_TYPE: host,kvm=on,l3-cache=on,+hypervisor,migratable=no,+invtsc,-avx512f,-avx512dq,-avx512ifma,-avx512cd,-avx512bw,-avx512vl,-avx512vbmi,-avx512vbmi2,-avx512vnni,-avx512bitalg,-avx512-vpopcntdq,-avx512-bf16,-avx512-fp16,-avx512-vp2intersect
+  # The guest's CPU on Intel hosts, where Nix works under Broadwell-v4,
+  # Skylake-Client-v4 and Nehalem alike (run 47769721480)
+  INTEL_CPU_TYPE: Skylake-Client-v4,+hypervisor,+invtsc
 
 jobs:
   build:
@@ -79,10 +80,12 @@ jobs:
           echo "$(find cache-in -name '*.narinfo' | wc -l) paths, $(du -sh cache-in | cut -f1)"
           df -h /
 
-      # anyvm, which vmactions/freebsd-vm runs, hides AVX-512 from the guest only
-      # on nested AMD hosts.  On the Intel Xeon 6975P-C runners Nix segfaulted
-      # or hung in the guest (runs 47748692059 and 47751205703), so the
-      # virtual machine is started here with AVX-512 hidden on every host.
+      # On the Intel runners anyvm, which vmactions/freebsd-vm runs, passes the
+      # host's CPU to the guest, and Nix segfaulted or hung there, also with
+      # AVX-512 hidden (runs 47748692059, 47751205703 and 47767435652).
+      # vmactions/freebsd-vm cannot set the CPU model, so anyvm is run here
+      # directly, with an older model on Intel hosts.  AMD hosts keep anyvm's
+      # choice, under which Nix works (runs 47732932351 and 47759983926).
       - name: host
         run: |
           lscpu | grep -E '^(Vendor ID|Model name|Hypervisor vendor)'
@@ -98,8 +101,12 @@ jobs:
           echo "$ANYVM_SHA256  $RUNNER_TEMP/anyvm.py" | sha256sum -c
           mkdir -p ~/.ssh
           printf 'Host *\n  StrictHostKeyChecking no\n  ServerAliveInterval 60\n  ServerAliveCountMax 10\n' >> ~/.ssh/config
+          cpu=()
+          if lscpu | grep -q '^Vendor ID: *GenuineIntel'; then
+            cpu=(--cpu-type "$INTEL_CPU_TYPE")
+          fi
           python3 "$RUNNER_TEMP/anyvm.py" --os freebsd --release 15.1 --builder "$BUILDER_VERSION" \
-            --mem 14336 --cpu-type "$CPU_TYPE" --snapshot --vnc off --ssh-name freebsd -d
+            --mem 14336 "${cpu[@]}" --snapshot --vnc off --ssh-name freebsd -d
           ssh freebsd 'sysctl hw.model hw.ncpu hw.physmem && df -h /'
 
       - name: build in FreeBSD
