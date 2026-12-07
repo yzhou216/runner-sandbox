@@ -1,0 +1,164 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# One step of ghc-bootstrap-freebsd-sandboxed.yml: a FreeBSD virtual machine
+# resumes the native build from the binary cache of the step before and builds
+# for the given minutes (freebsd/build.sh).  Every store path then goes into the
+# artifact nix-cache-<step>, also after a failed build, so that a later run can
+# resume from it (FROM_RUN and FROM_ARTIFACT in freebsd/target.env).
+name: ghc-bootstrap freebsd sandboxed step
+on:
+  workflow_call:
+    inputs:
+      step:
+        type: string
+        required: true
+      minutes:
+        description: How long to build before saving the store, at most 280
+        type: string
+        default: '280'
+      previous:
+        description: Artifact of this run to resume from, else target.env's
+        type: string
+        default: ''
+    outputs:
+      more:
+        description: Whether the build ran into the deadline
+        value: ${{ jobs.build.outputs.more }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # The versions vmactions/freebsd-vm v1.6.0 pins
+  ANYVM_VERSION: 0.7.7
+  ANYVM_SHA256: 36b6f1e6ce978f22c1614725ad22b33b0df3476ee5496f993ac7b0960e561c79
+  BUILDER_VERSION: 2.2.9
+  # The guest's CPU on Intel hosts, where Nix works under Broadwell-v4,
+  # Skylake-Client-v4 and Nehalem alike (run 47769721480)
+  INTEL_CPU_TYPE: Skylake-Client-v4,+hypervisor,+invtsc
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    outputs:
+      more: ${{ steps.result.outputs.more }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: target
+        id: target
+        env:
+          PREVIOUS: ${{ inputs.previous }}
+          MINUTES: ${{ inputs.minutes }}
+        run: |
+          echo "DEADLINE=$(($(date +%s) + MINUTES * 60))" >> "$GITHUB_ENV"
+          . freebsd/target.env
+          { echo "REV=$REV"; echo "ATTRS=$ATTRS"; } >> "$GITHUB_ENV"
+          if [ -n "$PREVIOUS" ]; then
+            { echo "run-id=$GITHUB_RUN_ID"; echo "artifact=$PREVIOUS"; } >> "$GITHUB_OUTPUT"
+          elif [ -n "$FROM_RUN" ]; then
+            { echo "run-id=$FROM_RUN"; echo "artifact=$FROM_ARTIFACT"; } >> "$GITHUB_OUTPUT"
+          fi
+          echo "rev $REV, resuming from ${PREVIOUS:-${FROM_ARTIFACT:-nothing}}"
+
+      - name: download the binary cache
+        if: steps.target.outputs.artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ steps.target.outputs.artifact }}
+          path: ${{ runner.temp }}/download
+          run-id: ${{ steps.target.outputs.run-id }}
+          github-token: ${{ github.token }}
+
+      - name: unpack the binary cache
+        if: steps.target.outputs.artifact != ''
+        run: |
+          tar -C "$GITHUB_WORKSPACE" -xf "$RUNNER_TEMP/download/nix-cache.tar"
+          rm -r "$RUNNER_TEMP/download"
+          mv cache-out cache-in
+          echo "$(find cache-in -name '*.narinfo' | wc -l) paths, $(du -sh cache-in | cut -f1)"
+          df -h /
+
+      # On the Intel runners anyvm, which vmactions/freebsd-vm runs, passes the
+      # host's CPU to the guest, and Nix segfaulted or hung there, also with
+      # AVX-512 hidden (runs 47748692059, 47751205703 and 47767435652).
+      # vmactions/freebsd-vm cannot set the CPU model, so anyvm is run here
+      # directly, with an older model on Intel hosts.  AMD hosts keep anyvm's
+      # choice, under which Nix works (runs 47732932351 and 47759983926).
+      - name: host
+        run: |
+          lscpu | grep -E '^(Vendor ID|Model name|Hypervisor vendor)'
+          df -h / /tmp
+
+      - name: virtual machine
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-utils qemu-system-x86 ovmf
+          sudo chmod 666 /dev/kvm
+          curl -fsSL -o "$RUNNER_TEMP/anyvm.py" \
+            "https://github.com/anyvm-org/anyvm/releases/download/v$ANYVM_VERSION/anyvm.py"
+          echo "$ANYVM_SHA256  $RUNNER_TEMP/anyvm.py" | sha256sum -c
+          mkdir -p ~/.ssh
+          printf 'Host *\n  StrictHostKeyChecking no\n  ServerAliveInterval 60\n  ServerAliveCountMax 10\n' >> ~/.ssh/config
+          cpu=()
+          if lscpu | grep -q '^Vendor ID: *GenuineIntel'; then
+            cpu=(--cpu-type "$INTEL_CPU_TYPE")
+          fi
+          python3 "$RUNNER_TEMP/anyvm.py" --os freebsd --release 15.1 --builder "$BUILDER_VERSION" \
+            --mem 14336 "${cpu[@]}" --snapshot --vnc off --ssh-name freebsd -d
+          ssh freebsd 'sysctl hw.model hw.ncpu hw.physmem && df -h /'
+
+      - name: build in FreeBSD
+        run: |
+          ssh freebsd 'mkdir -p /work && pkg install -y bash > /dev/null'
+          rsync -a --exclude .git --rsync-path=/usr/local/bin/rsync "$GITHUB_WORKSPACE/" freebsd:/work/
+          rc=0
+          # shellcheck disable=SC2029 # The variables are meant to expand here
+          ssh freebsd "cd /work && REV=$REV DEADLINE=$DEADLINE ATTRS='$ATTRS' bash freebsd/build.sh" || rc=$?
+          echo "build.sh exited with $rc"
+          rsync -a --rsync-path=/usr/local/bin/rsync \
+            freebsd:/work/cache-out freebsd:/work/logs freebsd:/work/result.txt "$GITHUB_WORKSPACE/" || true
+
+      - name: result
+        id: result
+        if: always()
+        run: |
+          result=$(cat result.txt 2> /dev/null || echo failed)
+          echo "result: $result"
+          echo "RESULT=$result" >> "$GITHUB_ENV"
+          echo "more=$([ "$result" = more ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: pack the binary cache
+        id: pack
+        if: always() && hashFiles('cache-out/nix-cache-info') != ''
+        run: |
+          rm -rf cache-in
+          tar -C "$GITHUB_WORKSPACE" -cf "$RUNNER_TEMP/nix-cache.tar" cache-out
+          ls -lh "$RUNNER_TEMP/nix-cache.tar"
+
+      - name: upload the binary cache
+        if: always() && steps.pack.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-${{ inputs.step }}
+          path: ${{ runner.temp }}/nix-cache.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: upload the build logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ inputs.step }}
+          path: logs
+          if-no-files-found: ignore
+
+      - name: outcome
+        if: always()
+        run: '[ "$RESULT" != failed ]'
