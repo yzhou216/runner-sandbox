@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REV: 2836ef8b4e308d754784decdffea0602bcf90878
+  REV: 610d491dbc4641a577eeff95ff8a317aedf71a9b
   # Stops building after this many minutes, leaving time for the uploads
   MINUTES: 330
   # The attributes whose build closure the binary cache keeps
