@@ -1,0 +1,192 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Nixpkgs' minimal-bootstrap chain (hex0 seed -> stage0-posix -> GNU Mes ->
+# TinyCC -> ... -> GCC) built natively on aarch64-linux, from the fork branch
+# minimal-bootstrap-aarch64.  The job `aarch64` builds on an arm64 runner and
+# uploads every store path it built or fetched as the artifact
+# nix-cache-aarch64; a run with FROM_AARCH64 set starts from that artifact of
+# the given run.  The job `x86` checks that the branch leaves the x86_64-linux
+# and i686-linux derivations of master unchanged and realises them.
+name: minimal-bootstrap-aarch64
+on:
+  push:
+    paths:
+      - .github/workflows/minimal-bootstrap-aarch64.yml
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+# One group per commit: experiments run side by side, superseded runs are
+# cancelled by hand
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+env:
+  REV: 8ddf3cec099580788aa448c8ccf3f54115554baf
+  BASE: 09a32ca73feeb148758995f6617770490bb7b48a
+  ATTRS: >-
+    minimal-bootstrap.test
+  # Stop building in time to upload the cache before this moment
+  DEADLINE: '2026-12-07T16:20:00Z'
+  FROM_AARCH64: ''
+
+jobs:
+  aarch64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 355
+    env:
+      SYSTEM: aarch64-linux
+    steps:
+      - name: machine
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          echo "CACHE=$RUNNER_TEMP/nix-cache" >> "$GITHUB_ENV"
+          uname -a
+          grep -m 1 -iE 'model name|CPU part' /proc/cpuinfo || true
+          nproc
+          free -m
+          df -h /
+
+      - name: checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          sparse-checkout: mb
+          persist-credentials: false
+
+      - name: download the binary cache
+        if: env.FROM_AARCH64 != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nix-cache-aarch64
+          path: ${{ runner.temp }}/download
+          run-id: ${{ env.FROM_AARCH64 }}
+          github-token: ${{ github.token }}
+
+      - name: prepare the binary cache
+        run: |
+          [ ! -f "$RUNNER_TEMP/download/nix-cache.tar" ] || tar -C "$RUNNER_TEMP" -xf "$RUNNER_TEMP/download/nix-cache.tar"
+          rm -rf "$RUNNER_TEMP/download"
+          mkdir -p "$CACHE/nar"
+          [ -f "$CACHE/nix-cache-info" ] ||
+            printf 'StoreDir: /nix/store\nWantMassQuery: 1\nPriority: 10\n' > "$CACHE/nix-cache-info"
+          echo "$(find "$CACHE" -name '*.narinfo' | wc -l) paths, $(du -sh "$CACHE" | cut -f1)"
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 4
+            cores = 4
+            extra-substituters = file://${{ env.CACHE }}?trusted=true
+            log-lines = 200
+
+      - name: checkout nixpkgs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.REV }}
+          path: nixpkgs
+          persist-credentials: false
+
+      - name: build
+        working-directory: nixpkgs
+        run: |
+          ls /nix/store > "$RUNNER_TEMP/before.txt"
+          read -ra attrs <<< "$ATTRS"
+          budget=$((START + 320 * 60 - $(date +%s)))
+          left=$(($(date -d "$DEADLINE" +%s) - $(date +%s)))
+          [ "$left" -lt "$budget" ] && budget=$left
+          echo "budget: $((budget / 60)) minutes"
+          BUDGET=$budget bash ../sandbox/mb/build.sh "${attrs[@]}"
+
+      - name: fill the binary cache
+        if: always()
+        run: |
+          ls /nix/store > "$RUNNER_TEMP/after.txt"
+          comm -13 "$RUNNER_TEMP/before.txt" "$RUNNER_TEMP/after.txt" | grep -v '\.drv$' | sed 's|^|/nix/store/|' |
+            while read -r p; do nix-store --check-validity "$p" 2> /dev/null && echo "$p"; done > "$RUNNER_TEMP/new.txt" || true
+          echo "$(wc -l < "$RUNNER_TEMP/new.txt") new paths"
+          xargs -r nix copy --to "file://$CACHE?compression=zstd" < "$RUNNER_TEMP/new.txt"
+          echo "$(find "$CACHE" -name '*.narinfo' | wc -l) paths, $(du -sh "$CACHE" | cut -f1)"
+          tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/nix-cache.tar" nix-cache
+          sudo tar -C /nix/var/log/nix -cf "$RUNNER_TEMP/logs.tar" drvs || true
+          sudo chown "$(id -u)" "$RUNNER_TEMP/logs.tar" || true
+
+      - name: upload the binary cache
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-aarch64
+          path: ${{ runner.temp }}/nix-cache.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-aarch64
+          path: |
+            ${{ runner.temp }}/logs.tar
+            ${{ runner.temp }}/build.log
+          retention-days: 14
+
+  x86:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            extra-platforms = i686-linux
+
+      - name: checkout the branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.REV }}
+          path: branch
+          persist-credentials: false
+
+      - name: checkout master
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: NixOS/nixpkgs
+          ref: ${{ env.BASE }}
+          path: master
+          persist-credentials: false
+
+      - name: compare derivations
+        run: |
+          for system in x86_64-linux i686-linux; do
+            for attr in stdenv minimal-bootstrap.test; do
+              a=$(nix-instantiate --quiet --argstr system "$system" -A "$attr" master)
+              b=$(nix-instantiate --quiet --argstr system "$system" -A "$attr" branch)
+              echo "$system $attr master $a"
+              echo "$system $attr branch $b"
+              [ "$a" = "$b" ] || { echo "::error::$system $attr differs"; exit 1; }
+            done
+          done
+
+      - name: realise from the cache
+        run: |
+          for system in x86_64-linux i686-linux; do
+            for attr in stdenv minimal-bootstrap.test; do
+              echo "::group::$system $attr"
+              nix-build --no-out-link --argstr system "$system" -A "$attr" branch --dry-run 2>&1 | tail -n 20
+              echo "::endgroup::"
+            done
+          done
+          nix-build --no-out-link --argstr system x86_64-linux -A minimal-bootstrap.test branch
+          nix-build --no-out-link --argstr system x86_64-linux -A stdenv branch
+          nix-build --no-out-link --argstr system i686-linux -A stdenv branch
