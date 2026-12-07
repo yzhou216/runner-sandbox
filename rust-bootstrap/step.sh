@@ -15,10 +15,14 @@ set -euo pipefail
 attr=$1
 mkdir -p logs
 
+# A binary cache has the closures of the outputs that *.outputs lists.
+# Copying those paths copies their closures in order, which --all does not.
 for cache in "${CACHES_IN:-/nonexistent}"/*/cache-out; do
   [ -d "$cache" ] || continue
-  echo "importing $(find "$cache" -name '*.narinfo' | wc -l) paths from $cache"
-  nix copy --no-check-sigs --from "file://$cache" --all
+  mapfile -t paths < <(cat "$cache"/*.outputs)
+  echo "importing from $cache:"
+  printf '  %s\n' "${paths[@]}"
+  nix copy --no-check-sigs --from "file://$cache" "${paths[@]}"
 done
 
 drv=$(nix-instantiate rust-bootstrap --arg nixpkgs ./nixpkgs -A "$attr")
