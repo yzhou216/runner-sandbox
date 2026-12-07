@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REV: 812d50e1cd8c81c6f318abef2c229ef9e9191e68
+  REV: e40d3f412844a5310c3cddc28535703c66be87b2
   BASE: 09a32ca73feeb148758995f6617770490bb7b48a
   ATTRS: >-
     minimal-bootstrap.mes.compiler
@@ -65,6 +65,19 @@ env:
     minimal-bootstrap.findutils
     minimal-bootstrap.binutils
     minimal-bootstrap.gnumake-musl
+    minimal-bootstrap.gcc4
+    minimal-bootstrap.gcc4.tests.get-version
+    minimal-bootstrap.musl
+    minimal-bootstrap.gcc4-cxx
+    minimal-bootstrap.gcc4-cxx.tests.hello-world
+    minimal-bootstrap.gcc10
+    minimal-bootstrap.gnum4
+    minimal-bootstrap.xz
+    minimal-bootstrap.gnutar-latest
+    minimal-bootstrap.linux-headers
+    minimal-bootstrap.gcc-latest
+    minimal-bootstrap.glibc
+    minimal-bootstrap.gcc-glibc
   # Stop building in time to upload the cache before this moment
   DEADLINE: '2026-12-07T16:20:00Z'
   FROM_AARCH64: ''
