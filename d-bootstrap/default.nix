@@ -42,9 +42,9 @@ in
     dtools
     ;
   inherit ldc-binary;
-  # gdc-bootstrap's compiler, under the name its first build had
-  gdc-bootstrap-gcc13 = pkgs.gdc-bootstrap.cc;
-  gdc-bootstrap-gcc15 = pkgs.gdc-bootstrap.cc.override { stdenv = pkgs.gcc15Stdenv; };
+  # gdc-bootstrap built with GCC 13, and its own compiler (built with GCC 15)
+  gdc-bootstrap-gcc13 = pkgs.gdc-bootstrap.cc.override { stdenv = pkgs.gcc13Stdenv; };
+  gdc-bootstrap-gcc15 = pkgs.gdc-bootstrap.cc;
   ldc-stage1 = pkgs.ldc.ldcBootstrap;
   ldc-check = pkgs.ldc.overrideAttrs { doCheck = true; };
   ldc-test-no-references = pkgs.ldc.tests.no-references-to-compiler;

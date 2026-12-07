@@ -25,22 +25,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  gdc-bootstrap-gcc13:
-    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
-    with:
-      attr: gdc-bootstrap-gcc13
-
   gdc-bootstrap-gcc15:
     uses: ./.github/workflows/d-bootstrap-gdc-step.yml
     with:
       attr: gdc-bootstrap-gcc15
 
   gdc-bootstrap:
-    needs: gdc-bootstrap-gcc13
+    needs: gdc-bootstrap-gcc15
     uses: ./.github/workflows/d-bootstrap-gdc-step.yml
     with:
       attr: gdc-bootstrap
-      previous: gdc-bootstrap-gcc13
+      previous: gdc-bootstrap-gcc15
 
   hello-gdc-bootstrap:
     needs: gdc-bootstrap
