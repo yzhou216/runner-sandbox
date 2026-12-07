@@ -20,8 +20,10 @@ aarch64-linux in the full-source bootstrap of Nixpkgs.
   u128_t aggregates), but a static link searches libc only before
   libtcc1.  A program that needs strtod, strtold or frexpl and nothing
   else that pulls in memmove fails with "undefined symbol 'memmove'".
-  Autoconf function checks are such programs, so configure scripts got
-  strtod, strtold, frexpl, ldexpl, isnanl and signbit wrong on aarch64.
+  Autoconf link checks are such programs, so configure scripts can
+  wrongly decide that such functions are missing; the gnulib checks of
+  coreutils then replaced headers up to the 64-entry #if stack of
+  TinyCC ("memory full (ifdef)").
   The patch searches libc once more after libtcc1, as GCC links libgcc
   and libc as a group.  Commit 8c61b91d ("Remove libc dependency from
   lib-arm64") removed the explicit memcpy calls but not the ones TinyCC
