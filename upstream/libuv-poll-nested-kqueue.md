@@ -24,8 +24,8 @@ not ok 217 - poll_nested_kqueue
 # Assertion failed in test/test-poll.c on line 719: `uv_poll_init(uv_default_loop(), &poll_handle, fd)` okay (error: -25)
 ```
 
-This is libuv 1.53.0, built and tested in a FreeBSD 15.1-RELEASE virtual
-machine.  The same build passes the test on 15.0-RELEASE.
+This is libuv 1.53.0, built and tested by Nixpkgs in a FreeBSD 15.1-RELEASE
+virtual machine.  The same build passes the test on 15.0-RELEASE.
 
 `uv_poll_init()` calls `ioctl(FIONBIO)` and, on ENOTTY, falls back to
 `fcntl(F_GETFL)` and `fcntl(F_SETFL)`.  FreeBSD's `kqueue_ioctl()` rejects
@@ -38,6 +38,10 @@ when the ioctl succeeds (FreeBSD 45fa340b10cd), so the fallback now fails.
 The fix belongs in the FreeBSD kernel, where kqueue_ioctl() should accept
 FIONBIO as eventfd and pipe descriptors do: FREEBSD_BUG_URL.  Until a release
 has it, nested kqueue polling does not work on 15.1.
+
+A standalone program that follows `uv__nonblock_ioctl()` and
+`uv__nonblock_fcntl()` shows the difference between the two releases:
+https://github.com/yzhou216/runner-sandbox/actions/runs/47811884817
 
 The FreeBSD CI job only builds libuv, so the test suite does not run there.
 

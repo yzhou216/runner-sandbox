@@ -16,10 +16,10 @@ FIONBIO)
 
 ## Description
 
-Since 15.1, `fcntl(fd, F_SETFL, O_NONBLOCK)` and `ioctl(fd, FIONBIO, &on)`
-fail with ENOTTY on a kqueue descriptor and leave O_NONBLOCK clear.  On 15.0
-and earlier, both calls also returned ENOTTY, but the flag stayed set, so
-callers that check the flag afterwards worked.
+Since 15.1, `ioctl(fd, FIONBIO, &on)` and `fcntl(fd, F_SETFL, O_NONBLOCK)`
+fail with ENOTTY on a kqueue descriptor and leave O_NONBLOCK clear, so a
+kqueue cannot be made non-blocking.  On 15.0 the ioctl also returned ENOTTY,
+but left the flag set, so callers that check the flag afterwards worked.
 
 The change in behaviour comes from 45fa340b10cd ("filedesc: Close race between
 fcntl(F_SETFL) and ioctl(FIONBIO/FIOASYNC)", D52721, cherry-picked from
@@ -37,8 +37,10 @@ loops): it tries `ioctl(FIONBIO)`, falls back to `fcntl(F_GETFL)` and
 
 ## How to reproduce
 
-kqueue-nonblock.c, next to this file, sets O_NONBLOCK the way libuv does and
-prints each result:
+kqueue-nonblock.c, next to this file, sets O_NONBLOCK on fresh kqueues with
+ioctl(FIONBIO), with fcntl(F_SETFL), and in the sequence of libuv's
+uv_poll_init(), which calls fcntl(F_SETFL) only if fcntl(F_GETFL) shows the
+flag clear after a failed ioctl:
 
 ```sh
 cc -o kqueue-nonblock kqueue-nonblock.c && ./kqueue-nonblock
@@ -47,23 +49,22 @@ cc -o kqueue-nonblock kqueue-nonblock.c && ./kqueue-nonblock
 15.0-RELEASE:
 
 ```
-ioctl(FIONBIO): Inappropriate ioctl for device
-O_NONBLOCK after ioctl: set
-fcntl(F_SETFL, O_NONBLOCK): Inappropriate ioctl for device
-O_NONBLOCK at the end: set
+ioctl(FIONBIO): Inappropriate ioctl for device, O_NONBLOCK set
+fcntl(F_SETFL, O_NONBLOCK): Inappropriate ioctl for device, O_NONBLOCK clear
+uv_poll_init sequence: ok, O_NONBLOCK set
 ```
 
-15.1-RELEASE:
+15.1-RELEASE-p6:
 
 ```
-ioctl(FIONBIO): Inappropriate ioctl for device
-O_NONBLOCK after ioctl: clear
-fcntl(F_SETFL, O_NONBLOCK): Inappropriate ioctl for device
-O_NONBLOCK at the end: clear
+ioctl(FIONBIO): Inappropriate ioctl for device, O_NONBLOCK clear
+fcntl(F_SETFL, O_NONBLOCK): Inappropriate ioctl for device, O_NONBLOCK clear
+uv_poll_init sequence: Inappropriate ioctl for device, O_NONBLOCK clear
 ```
 
-Both outputs come from GitHub Actions run RUN_ID_KQUEUE in
-yzhou216/runner-sandbox, branch ghc-bootstrap/2026-12-07-freebsd-sandboxed.
+Both come from GitHub Actions run 47811884817 of yzhou216/runner-sandbox
+(branch ghc-bootstrap/2026-12-07-freebsd-sandboxed), on amd64 virtual
+machines.
 
 ## Proposed fix
 
