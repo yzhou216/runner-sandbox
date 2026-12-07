@@ -5,7 +5,7 @@
 
 # Usage: strictdeps/verify.sh <batch> <tree rev>
 # Runs the verification of one batch and writes results/status.tsv (attribute and
-# same, diff, fail, cmp-fail, or unbuilt), results/reports/<attr>.txt for each
+# same, diff, fail, timeout, cmp-fail, or unbuilt), results/reports/<attr>.txt for each
 # comparison, and results/logs/<attr>.log for each failed strict build.
 set -uo pipefail
 batch=$1 treeRev=$2
@@ -23,7 +23,7 @@ fi
 nix-instantiate --eval --strict --json "${args[@]}" -A info > results/info.json || exit 1
 start=$(date +%s)
 timeout "${BUILD_MINUTES:-320}m" nix-build "${args[@]}" -A probes --keep-going --no-out-link -Q \
-  --max-jobs 3 --cores 2 > results/build.log 2>&1
+  --max-jobs 3 --cores 2 --timeout "${DRV_SECONDS:-0}" > results/build.log 2>&1
 echo "nix-build exit $? after $(( ($(date +%s) - start) / 60 )) minutes" | tee results/build-exit
 jq -r 'to_entries[] | [.key, .value.strict, .value.cmpOut] | @tsv' results/info.json |
   while IFS=$'\t' read -r attr strict cmpOut; do
@@ -32,6 +32,8 @@ jq -r 'to_entries[] | [.key, .value.strict, .value.cmpOut] | @tsv' results/info.
       if grep -q '^[<>]' "$cmpOut/report"; then status=diff; else status=same; fi
     elif nix-store -q --outputs "$strict" 2> /dev/null | xargs -r nix-store --check-validity 2> /dev/null; then
       status=cmp-fail
+    elif grep -a -F "${strict#/nix/store/}" results/build.log | grep -a -q "timed out"; then
+      status=timeout
     elif nix log "$strict" > "results/logs/$attr.log" 2> /dev/null && [ -s "results/logs/$attr.log" ]; then
       status=fail
     else
