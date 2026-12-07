@@ -106,6 +106,11 @@ esac
 echo "nix-build exited with $rc: $result"
 stop_reslog
 
+# base's renamed execvpe under the patched Hugs, once a step has built it
+if hugs=$(nix-build --no-out-link --max-jobs 0 -A hugs 2> /dev/null); then
+  echo "hugs executeFile with an environment printed: $("$hugs/bin/runhugs" "$workspace/hugs/exec-env.hs" 2>&1)"
+fi
+
 # What the kernel says about processes killed by signals, and a backtrace of
 # every thread of each core dump
 dmesg | grep -E 'exited on signal|out of swap|killed' | tail -n 20 || true

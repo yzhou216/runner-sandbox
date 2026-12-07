@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The fixes that the FreeBSD build needed change the chain's derivations on
+# GNU/Linux too (hugs, GMP 6.1.2 and the configured GHC tree), so this builds
+# the same commit and attributes as ghc-bootstrap-freebsd-sandboxed.yml on
+# x86_64-linux, with cache.nixos.org for everything outside the chain.  It
+# also runs System.Posix.Process.executeFile with an environment under the
+# patched Hugs, which calls base's renamed execvpe.
+name: ghc-bootstrap linux check
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-linux-check.yml
+      - freebsd/target.env
+      - hugs/exec-env.hs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 2
+            cores = 2
+            log-lines = 80
+
+      - name: nixpkgs
+        run: |
+          . freebsd/target.env
+          echo "ATTRS=$ATTRS" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/nixpkgs"
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C "$RUNNER_TEMP/nixpkgs" --strip-components 1
+          echo "rev $REV"
+          df -h /
+
+      - name: hugs
+        run: |
+          cd "$RUNNER_TEMP/nixpkgs"
+          hugs=$(nix-build --no-out-link -A hugs)
+          # X comes only from the environment that executeFile passes
+          out=$("$hugs/bin/runhugs" "$GITHUB_WORKSPACE/hugs/exec-env.hs")
+          echo "executeFile printed: $out"
+          [ "$out" = "exec-env ok" ]
+
+      - name: build
+        run: |
+          cd "$RUNNER_TEMP/nixpkgs"
+          args=()
+          for attr in $ATTRS; do args+=(-A "$attr"); done
+          nix-build --dry-run "${args[@]}" 2>&1 | grep -E 'will be (built|fetched)' || true
+          nix-build -Q --keep-going --no-out-link "${args[@]}"
+
+      - name: disk
+        if: always()
+        run: df -h /
