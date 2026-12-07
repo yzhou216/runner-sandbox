@@ -1,0 +1,42 @@
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Subject: [PATCH] gcc-boot-4.6.4: register EH frames from .init_array on riscv64
+
+The RISC-V port leaves crti.S and crtn.S empty, since RISC-V uses only
+.init_array and .fini_array, and musl's riscv64 crti.o and crtn.o are
+empty too.  GCC 4.6 still put the calls of frame_dummy and
+__do_global_dtors_aux into .init and .fini, whose code no _init or _fini
+runs.  The EH frames of a program then stayed unregistered, and every C++
+exception thrown in a program built with g++ 4.6.4 ended in
+std::terminate.  Global constructors still ran, since the linker moves
+.ctors into .init_array.
+
+As initfini-array.h does from GCC 4.7 on, and as config/arm/bpabi.h does
+in 4.6, put nothing into .init and .fini.  crtstuff.c then calls
+frame_dummy from .init_array.
+
+Found with the minimal-bootstrap chain of Nixpkgs on riscv64-linux, which
+carries this as pkgs/os-specific/linux/minimal-bootstrap/gcc/
+riscv-init-array.patch.  A program that throws and catches an int, and one
+that throws std::runtime_error, ended in SIGABRT under qemu-riscv64 and
+returned 0 once frame_dummy ran from .init_array.
+
+Against GCC 4.6.4 with gnu/packages/patches/
+gcc-boot-4.6.4-riscv64-support.patch of Guix commit
+5fc42861048f03df2dc61fd74f3dd231346eab1d applied.
+---
+--- a/gcc/config/riscv/riscv.h
++++ b/gcc/config/riscv/riscv.h
+@@ -966,4 +966,13 @@
+ #define CLASS_MAX_NREGS(CLASS, MODE) riscv_class_max_nregs (CLASS, MODE)
+ #define LEGITIMATE_CONSTANT_P(X) (riscv_const_insns (X) > 0)
+ 
++/* RISC-V uses only .init_array and .fini_array, so crti.S and crtn.S are
++   empty and nothing runs the .init and .fini sections.  As initfini-array.h
++   does from GCC 4.7 on, put nothing into them, so that crtstuff.c registers
++   the EH frames from .init_array.  */
++#undef INIT_SECTION_ASM_OP
++#undef FINI_SECTION_ASM_OP
++#define INIT_ARRAY_SECTION_ASM_OP
++#define FINI_ARRAY_SECTION_ASM_OP
++
+ #endif /* ! GCC_RISCV_H */

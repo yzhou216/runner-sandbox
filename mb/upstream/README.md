@@ -51,3 +51,14 @@ Nothing here has been sent anywhere.
   tinycc-musl of run 47835412232.  Nixpkgs carries it with `replace` in
   `tinycc/mes.nix` and `tinycc/musl.nix`.  Against TinyCC mob `cb41cbfe`; mob
   `79ba990` is unchanged.
+- `guix-gcc-boot-4.6.4-riscv64-init-array.patch`: for the GCC 4.6.4 RISC-V
+  backport that Guix carries as `gcc-boot-4.6.4-riscv64-support.patch`.  Its
+  `crti.S` and `crtn.S` are empty, as musl's are on riscv64, but GCC 4.6
+  still put the call of `frame_dummy` into `.init`, which nothing runs, so
+  every C++ exception ended in `std::terminate`.  Checked under qemu-riscv64
+  with the gcc46-cxx of run 47887103385 and a `crtbegin.o` whose
+  `frame_dummy` was called from `.init_array`.  Nixpkgs carries it as
+  `gcc/riscv-init-array.patch`, next to `gcc/no-sys-dirs-riscv.patch`, which
+  stays in Nixpkgs: Guix's `LIBRARY_PATH` hides the missing library
+  directory there.  Against GCC 4.6.4 with the backport of Guix commit
+  `5fc42861` applied.
