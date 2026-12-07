@@ -43,6 +43,28 @@ env:
     minimal-bootstrap.tinycc-mes.libs
     minimal-bootstrap.tinycc-musl.compiler
     minimal-bootstrap.tinycc-musl.libs
+    minimal-bootstrap.tinycc-mes.compiler.tests.chain
+    minimal-bootstrap.tinycc-musl.compiler.tests.hello-world
+    minimal-bootstrap.gnumake
+    minimal-bootstrap.gnupatch
+    minimal-bootstrap.coreutils
+    minimal-bootstrap.heirloom
+    minimal-bootstrap.bash_2_05
+    minimal-bootstrap.gnused-mes
+    minimal-bootstrap.gnugrep
+    minimal-bootstrap.gawk-mes
+    minimal-bootstrap.gnutar
+    minimal-bootstrap.gzip
+    minimal-bootstrap.musl-tcc
+    minimal-bootstrap.bash
+    minimal-bootstrap.coreutils-musl
+    minimal-bootstrap.gnutar-musl
+    minimal-bootstrap.gnused
+    minimal-bootstrap.gawk
+    minimal-bootstrap.diffutils
+    minimal-bootstrap.findutils
+    minimal-bootstrap.binutils
+    minimal-bootstrap.gnumake-musl
   # Stop building in time to upload the cache before this moment
   DEADLINE: '2026-12-07T16:20:00Z'
   FROM_AARCH64: ''
