@@ -14,6 +14,8 @@
   chanRev,
   # Build with overrideAttrs { strictDeps = true; }, for packages without a fix
   override ? false,
+  # Also build with __structuredAttrs = true
+  structured ? false,
   system ? builtins.currentSystem,
 }:
 let
@@ -38,11 +40,17 @@ let
 
   outs = d: map (o: d.${o}) d.outputs;
 
+  variant =
+    a:
+    (get fixed a).overrideAttrs (
+      lib.optionalAttrs override { strictDeps = true; } // lib.optionalAttrs structured { __structuredAttrs = true; }
+    );
+
   cmp =
     a:
     let
       lax = get chan a;
-      strict = if override then (get fixed a).overrideAttrs { strictDeps = true; } else get fixed a;
+      strict = variant a;
     in
     chan.runCommand "strictdeps-cmp-${lib.replaceStrings [ "." ] [ "-" ] a}"
       {
@@ -105,7 +113,7 @@ in
   # A list, since nix-build skips attribute names that contain dots
   probes = map cmp attrs;
   info = lib.genAttrs attrs (a: {
-    strict = (if override then (get fixed a).overrideAttrs { strictDeps = true; } else get fixed a).drvPath;
+    strict = (variant a).drvPath;
     cmp = (cmp a).drvPath;
     cmpOut = (cmp a).outPath;
   });
