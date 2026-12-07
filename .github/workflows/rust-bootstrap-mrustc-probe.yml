@@ -5,8 +5,9 @@
 # Tries the recipe of every toolchain of rustBootstrapChain after the first at
 # once: each release is built with upstream's binary of the release before
 # (rust-bootstrap-probe/probe.nix), at the Nixpkgs commit of
-# rust-bootstrap/target.env.  Separate from the chain, so that pushing it does
-# not cancel a running chain.
+# rust-bootstrap-probe/target.env.  Separate from the chain, so that pushing
+# it does not cancel a running chain.  Stage 0 is the wrapped binary, as in
+# Nixpkgs.
 name: rust-bootstrap mrustc probe
 on:
   push:
@@ -47,7 +48,7 @@ jobs:
 
       - name: Nixpkgs
         run: |
-          . rust-bootstrap/target.env
+          . rust-bootstrap-probe/target.env
           sudo mkdir -p /nix/var/nix/builds
           mkdir nixpkgs
           curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |

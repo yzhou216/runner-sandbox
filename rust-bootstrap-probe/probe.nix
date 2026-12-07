@@ -32,6 +32,6 @@ let
   };
 in
 pkgs.rustBootstrapChain.${attr}.override {
-  rustc = binary.rustc-unwrapped;
+  inherit (binary) rustc;
   inherit (binary) cargo;
 }
