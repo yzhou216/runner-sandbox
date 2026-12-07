@@ -1,0 +1,29 @@
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Subject: [PATCH] tccelf: search libc again after libtcc1 in static links
+
+libtcc1.a calls memcpy, memmove and memset, for example in the long
+double routines of lib-arm64.c that riscv64 and arm64 use.  tcc adds
+libc before libtcc1, so a static link resolves those only if the
+program pulled them from libc already.  With musl on riscv64,
+"int main(void) { return strtold(0, 0); }" failed with "undefined
+symbol 'memmove'", and configure scripts then took strtold and other
+long double functions for missing.  Search libc again after libtcc1,
+as GCC's driver groups -lgcc and -lc.
+
+Against tinycc mob cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341; mob
+79ba990 has the same code.
+---
+diff --git a/tccelf.c b/tccelf.c
+--- a/tccelf.c
++++ b/tccelf.c
+@@ -1822,6 +1822,10 @@ ST_FUNC void tcc_add_runtime(TCCState *s1)
+ #endif
+         if (TCC_LIBTCC1[0])
+             tcc_add_support(s1, TCC_LIBTCC1);
++        /* libtcc1.a calls memcpy, memmove and memset, which a static link
++           finds only if it searches libc.a again */
++        if (s1->static_link)
++            tcc_add_library(s1, "c");
+ #ifndef TCC_TARGET_MACHO
+         if (s1->output_type != TCC_OUTPUT_MEMORY)
+             tccelf_add_crtend(s1);

@@ -32,3 +32,10 @@ Nothing here has been sent anywhere.
   and tinycc-boot0 crashed on `lib/libc.c` instead of failing cleanly.  The
   sandbox now uses a position independent QEMU, so Nixpkgs does not need the
   fix.  Against GNU Mes 0.27.1; master is unchanged.
+- `tinycc-static-libc-after-libtcc1.patch`: in a static link, tcc searches
+  libc.a before libtcc1.a, whose long double routines on riscv64 call
+  `memcpy` and `memmove`.  A program that calls only `strtold` failed to link,
+  and gnulib's configure in coreutils then took `strtold` for missing and
+  supplied its own, which clashed with musl's.  Nixpkgs carries it as
+  `tinycc/libc-after-libtcc1.patch` for tinycc-musl.  Against TinyCC mob
+  `cb41cbfe`; mob `79ba990` is unchanged.
