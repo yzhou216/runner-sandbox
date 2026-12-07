@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REV: 2fc9837a44adf0c76b86e9d6497cba254133fa7f
+  REV: 2836ef8b4e308d754784decdffea0602bcf90878
   # Stops building after this many minutes, leaving time for the uploads
   MINUTES: 330
   # The attributes whose build closure the binary cache keeps
@@ -65,13 +65,13 @@ jobs:
           sparse-checkout: mb
           persist-credentials: false
 
-      - name: download the binary cache of run 47871649553
+      - name: download the binary cache of run 47887103385 (native)
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: nix-cache-native*
           merge-multiple: true
           path: ${{ runner.temp }}/download
-          run-id: 47871649553
+          run-id: 47887103385
           github-token: ${{ github.token }}
 
       - name: unpack the binary cache
@@ -3730,6 +3730,1240 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: logs-native-6
+          path: |
+            ${{ runner.temp }}/logs.tar
+            ${{ runner.temp }}/build-*.log
+          retention-days: 14
+
+  native-wait-6:
+    name: native wait 6
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    needs: native-6
+    if: needs.native-6.outputs.state == 'more'
+    steps:
+      - name: wait for the daily RISE outage to pass
+        run: |
+          now=$(date +%s) day=$(date -u +%F)
+          from=$(date -u -d "$day 02:40" +%s) to=$(date -u -d "$day 03:40" +%s)
+          if [ "$now" -ge "$from" ] && [ "$now" -lt "$to" ]; then sleep $((to - now)); fi
+
+  native-7:
+    name: native 7
+    runs-on: ubuntu-24.04-riscv
+    timeout-minutes: 355
+    needs: native-wait-6
+    outputs:
+      state: ${{ steps.state.outputs.state }}
+    steps:
+      - name: machine
+        run: |
+          START=$(date +%s)
+          end=$((START + MINUTES * 60))
+          drop=$(date -u -d "$(date -u +%F) 02:50" +%s)
+          [ "$drop" -gt "$START" ] || drop=$((drop + 86400))
+          [ "$end" -lt "$drop" ] || end=$drop
+          echo "START=$START" >> "$GITHUB_ENV"
+          echo "END=$end" >> "$GITHUB_ENV"
+          echo "building until $(date -u -d "@$end")"
+          echo "CACHE=$RUNNER_TEMP/nix-cache" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/nix-cache/nar"
+          uname -a
+          nproc
+          free -m
+          df -h /
+
+      - name: checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          sparse-checkout: mb
+          persist-credentials: false
+
+      - name: download the binary cache of this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: nix-cache-native-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/download
+
+      - name: unpack the binary cache
+        run: |
+          shopt -s nullglob
+          for t in "$RUNNER_TEMP"/download/*.tar; do tar -C "$RUNNER_TEMP" -xf "$t"; done
+          rm -rf "$RUNNER_TEMP/download"
+          [ -f "$CACHE/nix-cache-info" ] ||
+            printf 'StoreDir: /nix/store\nWantMassQuery: 1\nPriority: 10\n' > "$CACHE/nix-cache-info"
+          echo "$(find "$CACHE" -name '*.narinfo' | wc -l) paths, $(du -sh "$CACHE" | cut -f1)"
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            extra-platforms = riscv64-linux
+            max-jobs = 4
+            cores = 4
+            extra-substituters = file://${{ runner.temp }}/nix-cache?trusted=true
+            log-lines = 200
+
+      - name: checkout nixpkgs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.REV }}
+          path: nixpkgs
+          persist-credentials: false
+
+      - name: keep only this revision's paths
+        working-directory: nixpkgs
+        run: |
+          read -ra keep <<< "$KEEP"
+          bash ../sandbox/mb/prune.sh "${keep[@]}"
+          (cd "$RUNNER_TEMP" && find nix-cache -type f | sort) > "$RUNNER_TEMP/uploaded.txt"
+          ls /nix/store > "$RUNNER_TEMP/before.txt"
+
+      - name: build mes
+        id: b_mes
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-mes.log bash ../sandbox/mb/build.sh minimal-bootstrap.mes.compiler minimal-bootstrap.mes.libs minimal-bootstrap.mes-libc minimal-bootstrap.ln-boot || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in mes"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint mes
+        id: c_mes
+        if: always() && steps.b_mes.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-mes
+
+      - name: upload the binary cache (mes)
+        if: always() && steps.c_mes.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-mes
+          path: ${{ runner.temp }}/up/nix-cache-native-7-mes.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build tinycc-mes
+        id: b_tinycc_mes
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-tinycc-mes.log bash ../sandbox/mb/build.sh minimal-bootstrap.tinycc-bootstrappable.compiler minimal-bootstrap.tinycc-bootstrappable.libs minimal-bootstrap.tinycc-mes.compiler minimal-bootstrap.tinycc-mes.libs || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in tinycc-mes"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint tinycc-mes
+        id: c_tinycc_mes
+        if: always() && steps.b_tinycc_mes.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-tinycc-mes
+
+      - name: upload the binary cache (tinycc-mes)
+        if: always() && steps.c_tinycc_mes.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-tinycc-mes
+          path: ${{ runner.temp }}/up/nix-cache-native-7-tinycc-mes.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build mes-tools
+        id: b_mes_tools
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-mes-tools.log bash ../sandbox/mb/build.sh minimal-bootstrap.gnumake minimal-bootstrap.gnused-mes minimal-bootstrap.gnutar minimal-bootstrap.gawk-mes minimal-bootstrap.bash_2_05 minimal-bootstrap.coreutils minimal-bootstrap.gnugrep minimal-bootstrap.gnupatch minimal-bootstrap.gzip minimal-bootstrap.heirloom || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in mes-tools"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint mes-tools
+        id: c_mes_tools
+        if: always() && steps.b_mes_tools.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-mes-tools
+
+      - name: upload the binary cache (mes-tools)
+        if: always() && steps.c_mes_tools.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-mes-tools
+          path: ${{ runner.temp }}/up/nix-cache-native-7-mes-tools.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build tinycc-musl
+        id: b_tinycc_musl
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-tinycc-musl.log bash ../sandbox/mb/build.sh minimal-bootstrap.musl-tcc-intermediate minimal-bootstrap.tinycc-musl-intermediate.compiler minimal-bootstrap.musl-tcc minimal-bootstrap.tinycc-musl.compiler minimal-bootstrap.tinycc-musl.libs || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in tinycc-musl"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint tinycc-musl
+        id: c_tinycc_musl
+        if: always() && steps.b_tinycc_musl.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-tinycc-musl
+
+      - name: upload the binary cache (tinycc-musl)
+        if: always() && steps.c_tinycc_musl.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-tinycc-musl
+          path: ${{ runner.temp }}/up/nix-cache-native-7-tinycc-musl.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build musl-tools
+        id: b_musl_tools
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-musl-tools.log bash ../sandbox/mb/build.sh minimal-bootstrap.bash minimal-bootstrap.gnumake-musl minimal-bootstrap.gnutar-musl minimal-bootstrap.coreutils-musl minimal-bootstrap.gawk minimal-bootstrap.gnused minimal-bootstrap.diffutils minimal-bootstrap.findutils minimal-bootstrap.xz minimal-bootstrap.bzip2 || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in musl-tools"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint musl-tools
+        id: c_musl_tools
+        if: always() && steps.b_musl_tools.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-musl-tools
+
+      - name: upload the binary cache (musl-tools)
+        if: always() && steps.c_musl_tools.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-musl-tools
+          path: ${{ runner.temp }}/up/nix-cache-native-7-musl-tools.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build binutils
+        id: b_binutils
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-binutils.log bash ../sandbox/mb/build.sh minimal-bootstrap.binutils || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in binutils"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint binutils
+        id: c_binutils
+        if: always() && steps.b_binutils.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-binutils
+
+      - name: upload the binary cache (binutils)
+        if: always() && steps.c_binutils.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-binutils
+          path: ${{ runner.temp }}/up/nix-cache-native-7-binutils.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build gcc46
+        id: b_gcc46
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-gcc46.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc46 || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in gcc46"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint gcc46
+        id: c_gcc46
+        if: always() && steps.b_gcc46.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-gcc46
+
+      - name: upload the binary cache (gcc46)
+        if: always() && steps.c_gcc46.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-gcc46
+          path: ${{ runner.temp }}/up/nix-cache-native-7-gcc46.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build musl
+        id: b_musl
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-musl.log bash ../sandbox/mb/build.sh minimal-bootstrap.musl || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in musl"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint musl
+        id: c_musl
+        if: always() && steps.b_musl.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-musl
+
+      - name: upload the binary cache (musl)
+        if: always() && steps.c_musl.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-musl
+          path: ${{ runner.temp }}/up/nix-cache-native-7-musl.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build gcc46-cxx
+        id: b_gcc46_cxx
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-gcc46-cxx.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc46-cxx || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in gcc46-cxx"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint gcc46-cxx
+        id: c_gcc46_cxx
+        if: always() && steps.b_gcc46_cxx.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-gcc46-cxx
+
+      - name: upload the binary cache (gcc46-cxx)
+        if: always() && steps.c_gcc46_cxx.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-gcc46-cxx
+          path: ${{ runner.temp }}/up/nix-cache-native-7-gcc46-cxx.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build gcc10
+        id: b_gcc10
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-gcc10.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc10 || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in gcc10"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint gcc10
+        id: c_gcc10
+        if: always() && steps.b_gcc10.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-gcc10
+
+      - name: upload the binary cache (gcc10)
+        if: always() && steps.c_gcc10.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-gcc10
+          path: ${{ runner.temp }}/up/nix-cache-native-7-gcc10.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build gcc-latest
+        id: b_gcc_latest
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-gcc-latest.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc-latest || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in gcc-latest"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint gcc-latest
+        id: c_gcc_latest
+        if: always() && steps.b_gcc_latest.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-gcc-latest
+
+      - name: upload the binary cache (gcc-latest)
+        if: always() && steps.c_gcc_latest.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-gcc-latest
+          path: ${{ runner.temp }}/up/nix-cache-native-7-gcc-latest.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build static-tools
+        id: b_static_tools
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-static-tools.log bash ../sandbox/mb/build.sh minimal-bootstrap.tests.static-tools || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in static-tools"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint static-tools
+        id: c_static_tools
+        if: always() && steps.b_static_tools.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-static-tools
+
+      - name: upload the binary cache (static-tools)
+        if: always() && steps.c_static_tools.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-static-tools
+          path: ${{ runner.temp }}/up/nix-cache-native-7-static-tools.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build glibc
+        id: b_glibc
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-glibc.log bash ../sandbox/mb/build.sh minimal-bootstrap.glibc || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in glibc"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint glibc
+        id: c_glibc
+        if: always() && steps.b_glibc.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-glibc
+
+      - name: upload the binary cache (glibc)
+        if: always() && steps.c_glibc.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-glibc
+          path: ${{ runner.temp }}/up/nix-cache-native-7-glibc.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build gcc-glibc
+        id: b_gcc_glibc
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-gcc-glibc.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc-glibc || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in gcc-glibc"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint gcc-glibc
+        id: c_gcc_glibc
+        if: always() && steps.b_gcc_glibc.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-gcc-glibc
+
+      - name: upload the binary cache (gcc-glibc)
+        if: always() && steps.c_gcc_glibc.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-gcc-glibc
+          path: ${{ runner.temp }}/up/nix-cache-native-7-gcc-glibc.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build test
+        id: b_test
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-test.log bash ../sandbox/mb/build.sh minimal-bootstrap.test || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in test"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint test
+        id: c_test
+        if: always() && steps.b_test.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-test
+
+      - name: upload the binary cache (test)
+        if: always() && steps.c_test.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-test
+          path: ${{ runner.temp }}/up/nix-cache-native-7-test.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build stdenv
+        id: b_stdenv
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-stdenv.log bash ../sandbox/mb/build.sh stdenv || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in stdenv"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint stdenv
+        id: c_stdenv
+        if: always() && steps.b_stdenv.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-stdenv
+
+      - name: upload the binary cache (stdenv)
+        if: always() && steps.c_stdenv.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-stdenv
+          path: ${{ runner.temp }}/up/nix-cache-native-7-stdenv.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build hello
+        id: b_hello
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-hello.log bash ../sandbox/mb/build.sh hello || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in hello"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint hello
+        id: c_hello
+        if: always() && steps.b_hello.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-7-hello
+
+      - name: upload the binary cache (hello)
+        if: always() && steps.c_hello.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-7-hello
+          path: ${{ runner.temp }}/up/nix-cache-native-7-hello.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: state
+        id: state
+        if: always()
+        run: |
+          if [ "${{ job.status }}" != success ]; then state='failed'
+          elif [ "${STOP:-}" = more ]; then state='more'
+          else state='done'; fi
+          echo "state=$state"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-native-7
+          path: |
+            ${{ runner.temp }}/logs.tar
+            ${{ runner.temp }}/build-*.log
+          retention-days: 14
+
+  native-wait-7:
+    name: native wait 7
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    needs: native-7
+    if: needs.native-7.outputs.state == 'more'
+    steps:
+      - name: wait for the daily RISE outage to pass
+        run: |
+          now=$(date +%s) day=$(date -u +%F)
+          from=$(date -u -d "$day 02:40" +%s) to=$(date -u -d "$day 03:40" +%s)
+          if [ "$now" -ge "$from" ] && [ "$now" -lt "$to" ]; then sleep $((to - now)); fi
+
+  native-8:
+    name: native 8
+    runs-on: ubuntu-24.04-riscv
+    timeout-minutes: 355
+    needs: native-wait-7
+    outputs:
+      state: ${{ steps.state.outputs.state }}
+    steps:
+      - name: machine
+        run: |
+          START=$(date +%s)
+          end=$((START + MINUTES * 60))
+          drop=$(date -u -d "$(date -u +%F) 02:50" +%s)
+          [ "$drop" -gt "$START" ] || drop=$((drop + 86400))
+          [ "$end" -lt "$drop" ] || end=$drop
+          echo "START=$START" >> "$GITHUB_ENV"
+          echo "END=$end" >> "$GITHUB_ENV"
+          echo "building until $(date -u -d "@$end")"
+          echo "CACHE=$RUNNER_TEMP/nix-cache" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/nix-cache/nar"
+          uname -a
+          nproc
+          free -m
+          df -h /
+
+      - name: checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          sparse-checkout: mb
+          persist-credentials: false
+
+      - name: download the binary cache of this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: nix-cache-native-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/download
+
+      - name: unpack the binary cache
+        run: |
+          shopt -s nullglob
+          for t in "$RUNNER_TEMP"/download/*.tar; do tar -C "$RUNNER_TEMP" -xf "$t"; done
+          rm -rf "$RUNNER_TEMP/download"
+          [ -f "$CACHE/nix-cache-info" ] ||
+            printf 'StoreDir: /nix/store\nWantMassQuery: 1\nPriority: 10\n' > "$CACHE/nix-cache-info"
+          echo "$(find "$CACHE" -name '*.narinfo' | wc -l) paths, $(du -sh "$CACHE" | cut -f1)"
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            extra-platforms = riscv64-linux
+            max-jobs = 4
+            cores = 4
+            extra-substituters = file://${{ runner.temp }}/nix-cache?trusted=true
+            log-lines = 200
+
+      - name: checkout nixpkgs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.REV }}
+          path: nixpkgs
+          persist-credentials: false
+
+      - name: keep only this revision's paths
+        working-directory: nixpkgs
+        run: |
+          read -ra keep <<< "$KEEP"
+          bash ../sandbox/mb/prune.sh "${keep[@]}"
+          (cd "$RUNNER_TEMP" && find nix-cache -type f | sort) > "$RUNNER_TEMP/uploaded.txt"
+          ls /nix/store > "$RUNNER_TEMP/before.txt"
+
+      - name: build mes
+        id: b_mes
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-mes.log bash ../sandbox/mb/build.sh minimal-bootstrap.mes.compiler minimal-bootstrap.mes.libs minimal-bootstrap.mes-libc minimal-bootstrap.ln-boot || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in mes"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint mes
+        id: c_mes
+        if: always() && steps.b_mes.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-mes
+
+      - name: upload the binary cache (mes)
+        if: always() && steps.c_mes.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-mes
+          path: ${{ runner.temp }}/up/nix-cache-native-8-mes.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build tinycc-mes
+        id: b_tinycc_mes
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-tinycc-mes.log bash ../sandbox/mb/build.sh minimal-bootstrap.tinycc-bootstrappable.compiler minimal-bootstrap.tinycc-bootstrappable.libs minimal-bootstrap.tinycc-mes.compiler minimal-bootstrap.tinycc-mes.libs || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in tinycc-mes"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint tinycc-mes
+        id: c_tinycc_mes
+        if: always() && steps.b_tinycc_mes.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-tinycc-mes
+
+      - name: upload the binary cache (tinycc-mes)
+        if: always() && steps.c_tinycc_mes.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-tinycc-mes
+          path: ${{ runner.temp }}/up/nix-cache-native-8-tinycc-mes.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build mes-tools
+        id: b_mes_tools
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-mes-tools.log bash ../sandbox/mb/build.sh minimal-bootstrap.gnumake minimal-bootstrap.gnused-mes minimal-bootstrap.gnutar minimal-bootstrap.gawk-mes minimal-bootstrap.bash_2_05 minimal-bootstrap.coreutils minimal-bootstrap.gnugrep minimal-bootstrap.gnupatch minimal-bootstrap.gzip minimal-bootstrap.heirloom || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in mes-tools"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint mes-tools
+        id: c_mes_tools
+        if: always() && steps.b_mes_tools.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-mes-tools
+
+      - name: upload the binary cache (mes-tools)
+        if: always() && steps.c_mes_tools.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-mes-tools
+          path: ${{ runner.temp }}/up/nix-cache-native-8-mes-tools.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build tinycc-musl
+        id: b_tinycc_musl
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-tinycc-musl.log bash ../sandbox/mb/build.sh minimal-bootstrap.musl-tcc-intermediate minimal-bootstrap.tinycc-musl-intermediate.compiler minimal-bootstrap.musl-tcc minimal-bootstrap.tinycc-musl.compiler minimal-bootstrap.tinycc-musl.libs || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in tinycc-musl"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint tinycc-musl
+        id: c_tinycc_musl
+        if: always() && steps.b_tinycc_musl.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-tinycc-musl
+
+      - name: upload the binary cache (tinycc-musl)
+        if: always() && steps.c_tinycc_musl.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-tinycc-musl
+          path: ${{ runner.temp }}/up/nix-cache-native-8-tinycc-musl.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build musl-tools
+        id: b_musl_tools
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-musl-tools.log bash ../sandbox/mb/build.sh minimal-bootstrap.bash minimal-bootstrap.gnumake-musl minimal-bootstrap.gnutar-musl minimal-bootstrap.coreutils-musl minimal-bootstrap.gawk minimal-bootstrap.gnused minimal-bootstrap.diffutils minimal-bootstrap.findutils minimal-bootstrap.xz minimal-bootstrap.bzip2 || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in musl-tools"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint musl-tools
+        id: c_musl_tools
+        if: always() && steps.b_musl_tools.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-musl-tools
+
+      - name: upload the binary cache (musl-tools)
+        if: always() && steps.c_musl_tools.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-musl-tools
+          path: ${{ runner.temp }}/up/nix-cache-native-8-musl-tools.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build binutils
+        id: b_binutils
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-binutils.log bash ../sandbox/mb/build.sh minimal-bootstrap.binutils || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in binutils"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint binutils
+        id: c_binutils
+        if: always() && steps.b_binutils.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-binutils
+
+      - name: upload the binary cache (binutils)
+        if: always() && steps.c_binutils.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-binutils
+          path: ${{ runner.temp }}/up/nix-cache-native-8-binutils.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build gcc46
+        id: b_gcc46
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-gcc46.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc46 || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in gcc46"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint gcc46
+        id: c_gcc46
+        if: always() && steps.b_gcc46.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-gcc46
+
+      - name: upload the binary cache (gcc46)
+        if: always() && steps.c_gcc46.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-gcc46
+          path: ${{ runner.temp }}/up/nix-cache-native-8-gcc46.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build musl
+        id: b_musl
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-musl.log bash ../sandbox/mb/build.sh minimal-bootstrap.musl || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in musl"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint musl
+        id: c_musl
+        if: always() && steps.b_musl.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-musl
+
+      - name: upload the binary cache (musl)
+        if: always() && steps.c_musl.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-musl
+          path: ${{ runner.temp }}/up/nix-cache-native-8-musl.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build gcc46-cxx
+        id: b_gcc46_cxx
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-gcc46-cxx.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc46-cxx || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in gcc46-cxx"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint gcc46-cxx
+        id: c_gcc46_cxx
+        if: always() && steps.b_gcc46_cxx.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-gcc46-cxx
+
+      - name: upload the binary cache (gcc46-cxx)
+        if: always() && steps.c_gcc46_cxx.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-gcc46-cxx
+          path: ${{ runner.temp }}/up/nix-cache-native-8-gcc46-cxx.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build gcc10
+        id: b_gcc10
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-gcc10.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc10 || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in gcc10"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint gcc10
+        id: c_gcc10
+        if: always() && steps.b_gcc10.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-gcc10
+
+      - name: upload the binary cache (gcc10)
+        if: always() && steps.c_gcc10.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-gcc10
+          path: ${{ runner.temp }}/up/nix-cache-native-8-gcc10.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build gcc-latest
+        id: b_gcc_latest
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-gcc-latest.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc-latest || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in gcc-latest"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint gcc-latest
+        id: c_gcc_latest
+        if: always() && steps.b_gcc_latest.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-gcc-latest
+
+      - name: upload the binary cache (gcc-latest)
+        if: always() && steps.c_gcc_latest.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-gcc-latest
+          path: ${{ runner.temp }}/up/nix-cache-native-8-gcc-latest.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build static-tools
+        id: b_static_tools
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-static-tools.log bash ../sandbox/mb/build.sh minimal-bootstrap.tests.static-tools || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in static-tools"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint static-tools
+        id: c_static_tools
+        if: always() && steps.b_static_tools.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-static-tools
+
+      - name: upload the binary cache (static-tools)
+        if: always() && steps.c_static_tools.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-static-tools
+          path: ${{ runner.temp }}/up/nix-cache-native-8-static-tools.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build glibc
+        id: b_glibc
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-glibc.log bash ../sandbox/mb/build.sh minimal-bootstrap.glibc || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in glibc"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint glibc
+        id: c_glibc
+        if: always() && steps.b_glibc.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-glibc
+
+      - name: upload the binary cache (glibc)
+        if: always() && steps.c_glibc.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-glibc
+          path: ${{ runner.temp }}/up/nix-cache-native-8-glibc.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build gcc-glibc
+        id: b_gcc_glibc
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-gcc-glibc.log bash ../sandbox/mb/build.sh minimal-bootstrap.gcc-glibc || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in gcc-glibc"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint gcc-glibc
+        id: c_gcc_glibc
+        if: always() && steps.b_gcc_glibc.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-gcc-glibc
+
+      - name: upload the binary cache (gcc-glibc)
+        if: always() && steps.c_gcc_glibc.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-gcc-glibc
+          path: ${{ runner.temp }}/up/nix-cache-native-8-gcc-glibc.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build test
+        id: b_test
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-test.log bash ../sandbox/mb/build.sh minimal-bootstrap.test || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in test"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint test
+        id: c_test
+        if: always() && steps.b_test.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-test
+
+      - name: upload the binary cache (test)
+        if: always() && steps.c_test.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-test
+          path: ${{ runner.temp }}/up/nix-cache-native-8-test.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build stdenv
+        id: b_stdenv
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-stdenv.log bash ../sandbox/mb/build.sh stdenv || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in stdenv"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint stdenv
+        id: c_stdenv
+        if: always() && steps.b_stdenv.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-stdenv
+
+      - name: upload the binary cache (stdenv)
+        if: always() && steps.c_stdenv.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-stdenv
+          path: ${{ runner.temp }}/up/nix-cache-native-8-stdenv.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: build hello
+        id: b_hello
+        if: env.STOP == ''
+        working-directory: nixpkgs
+        run: |
+          export BUDGET=$((END - $(date +%s)))
+          if [ "$BUDGET" -le 300 ]; then echo "STOP=more" >> "$GITHUB_ENV"; exit 0; fi
+          status=0
+          LOG=build-hello.log bash ../sandbox/mb/build.sh hello || status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::warning::out of time in hello"
+            echo "STOP=more" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: checkpoint hello
+        id: c_hello
+        if: always() && steps.b_hello.outcome != 'skipped'
+        run: bash sandbox/mb/increment.sh nix-cache-native-8-hello
+
+      - name: upload the binary cache (hello)
+        if: always() && steps.c_hello.outputs.new == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-native-8-hello
+          path: ${{ runner.temp }}/up/nix-cache-native-8-hello.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: state
+        id: state
+        if: always()
+        run: |
+          if [ "${{ job.status }}" != success ]; then state='failed'
+          elif [ "${STOP:-}" = more ]; then state='more'
+          else state='done'; fi
+          echo "state=$state"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-native-8
           path: |
             ${{ runner.temp }}/logs.tar
             ${{ runner.temp }}/build-*.log

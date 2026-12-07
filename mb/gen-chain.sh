@@ -14,7 +14,8 @@
 # The binary cache travels as artifacts named nix-cache-<job>-<segment>-<step>,
 # each holding only the files that the earlier ones lack.  The first job of a
 # chain starts from all nix-cache-<job>* artifacts of the run FROM_<JOB>, if
-# set, keeps only the paths of the current revision, and uploads those as
+# set (as RUN, or as RUN:JOB for those of another job of that run), keeps
+# only the paths of the current revision, and uploads those as
 # nix-cache-<job>-1-base, so that every run holds a complete cache.
 set -euo pipefail
 out=$1 name=$2 rev=$3 milestones=$4
@@ -67,6 +68,8 @@ for job in $jobs; do
     qemu) runner=ubuntu-24.04 from=${FROM_QEMU:-} ;;
     *) echo "unknown job $job" >&2; exit 1 ;;
   esac
+  from_job=$job
+  case $from in *:*) from_job=${from#*:} from=${from%%:*} ;; esac
   for ((k = 1; k <= segments; k++)); do
     if [ "$k" -eq 1 ]; then
       deps=""
@@ -140,10 +143,10 @@ EOF
     if [ -n "$dl_run" ]; then
       cat >> "$out" <<EOF
 
-      - name: download the binary cache of run $dl_run
+      - name: download the binary cache of run $dl_run ($from_job)
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: nix-cache-$job*
+          pattern: nix-cache-$from_job*
           merge-multiple: true
           path: \${{ runner.temp }}/download
           run-id: $dl_run
