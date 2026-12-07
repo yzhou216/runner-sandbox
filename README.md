@@ -32,6 +32,7 @@ jobs:
 
 `patches/` holds upstream-ready patches and cover letters for Mes,
 mescc-tools and TinyCC.  They are drafts and were not sent anywhere.
+They keep the licenses of their projects, as `REUSE.toml` records.
 
 ## Runs
 
