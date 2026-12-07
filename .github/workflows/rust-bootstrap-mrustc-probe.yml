@@ -65,8 +65,9 @@ jobs:
             exit 1
           fi
           echo "$ATTR: built in $(( ($(date +%s) - start) / 60 )) minutes"
-          nix path-info -Sh $(nix-store -q --outputs "$drv")
-          ls -l $(nix-store -q --outputs "$drv" | grep -v -e -doc -e -man)/bin
+          mapfile -t outputs < <(nix-store -q --outputs "$drv")
+          nix path-info -Sh "${outputs[@]}"
+          ls -l "${outputs[-1]}/bin"
 
       - name: upload the logs
         if: always()
