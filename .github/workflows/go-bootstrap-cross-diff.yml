@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Looks into why a cross-compiled Go built from source differs from one built
+# from the binary bootstrap (go-bootstrap/cross-diff.sh).
+name: go-bootstrap cross diff
+on:
+  push:
+    paths:
+      - .github/workflows/go-bootstrap-cross-diff.yml
+      - go-bootstrap/cross-diff.sh
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  cross:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command
+
+      - name: Nixpkgs
+        run: |
+          . go-bootstrap/target.env
+          mkdir new old
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C new --strip-components 1
+          curl -fsSL "https://github.com/NixOS/nixpkgs/archive/$BASE.tar.gz" |
+            tar -xz -C old --strip-components 1
+
+      - name: cross diff
+        run: bash -x go-bootstrap/cross-diff.sh pkgsCross.aarch64-multiplatform.go
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-cross-diff
+          path: logs
+          if-no-files-found: ignore
+          retention-days: 30

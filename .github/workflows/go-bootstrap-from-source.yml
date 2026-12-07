@@ -6,7 +6,13 @@
 # Nixpkgs commits), builds test packages with it, and compares it with Go
 # built from the binary bootstrap.
 name: go-bootstrap from source
-on: push
+on:
+  push:
+    paths:
+      - .github/workflows/go-bootstrap-from-source.yml
+      - go-bootstrap/target.env
+      - go-bootstrap/build.sh
+      - go-bootstrap/compare.sh
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -20,7 +26,7 @@ jobs:
       matrix:
         include:
           - os: ubuntu-24.04
-            compare: go_1_26 go_1_27 pkgsCross.aarch64-multiplatform.go
+            compare: go_1_26 go_1_27
           - os: ubuntu-24.04-arm
             compare: go_1_26 go_1_27
     runs-on: ${{ matrix.os }}
