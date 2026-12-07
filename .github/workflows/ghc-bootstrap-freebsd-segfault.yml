@@ -2,14 +2,17 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Whether Nix's segfaults and hangs in the FreeBSD virtual machine follow
-# ssl-cert-file (freebsd/segfault.sh), on several runners at once
+# Which QEMU CPU model keeps Nix in the FreeBSD virtual machine from
+# segfaulting on the Intel Xeon 6975P-C runners (freebsd/segfault-vm.sh), on
+# several runners at once.  vmactions/freebsd-vm cannot set the model, so this
+# runs anyvm, which it uses, directly.
 name: ghc-bootstrap freebsd segfault
 on:
   push:
     paths:
       - .github/workflows/ghc-bootstrap-freebsd-segfault.yml
       - freebsd/segfault.sh
+      - freebsd/segfault-vm.sh
 
 defaults:
   run:
@@ -22,30 +25,41 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # The versions vmactions/freebsd-vm v1.6.0 pins
+  ANYVM_VERSION: 0.7.7
+  ANYVM_SHA256: 36b6f1e6ce978f22c1614725ad22b33b0df3476ee5496f993ac7b0960e561c79
+  BUILDER_VERSION: 2.2.9
+  MODELS: >-
+    Broadwell-v4,+hypervisor,+invtsc
+    Skylake-Client-v4,+hypervisor,+invtsc
+    Nehalem,+hypervisor,+invtsc
+
 jobs:
   segfault:
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        runner: [1, 2]
+        runner: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: host
+      - name: anyvm
         run: |
-          lscpu | grep -E '^(Vendor ID|Model name|Hypervisor vendor)'
           . freebsd/target.env
           { echo "REV=$REV"; echo "ATTRS=$ATTRS"; } >> "$GITHUB_ENV"
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-utils qemu-system-x86 ovmf
+          sudo chmod 666 /dev/kvm
+          curl -fsSL -o "$RUNNER_TEMP/anyvm.py" \
+            "https://github.com/anyvm-org/anyvm/releases/download/v$ANYVM_VERSION/anyvm.py"
+          echo "$ANYVM_SHA256  $RUNNER_TEMP/anyvm.py" | sha256sum -c
+          mkdir -p ~/.ssh
+          printf 'Host *\n  StrictHostKeyChecking no\n  UserKnownHostsFile /dev/null\n  ServerAliveInterval 60\n' >> ~/.ssh/config
 
-      - name: segfault
-        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
-        with:
-          release: '15.1'
-          mem: 14336
-          envs: REV ATTRS
-          prepare: pkg install -y nix bash
-          run: bash freebsd/segfault.sh
+      - name: CPU models
+        run: bash freebsd/segfault-vm.sh
