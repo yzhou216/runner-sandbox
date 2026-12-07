@@ -1,0 +1,96 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Diverse double compilation at the first step of the chain that both
+# lineages reach: rustc 1.92.0 of rustBootstrapChain built with upstream's
+# binary 1.91.1, compared with the chain's 1.92.0, whose 1.91.1
+# mrustc-bootstrap built (rust-bootstrap-ddc/default.nix).  The chain's
+# closure comes from an artifact of a chain run; rust-bootstrap/compare.sh
+# compares the two.  Separate from the chain, so that pushing it does not
+# cancel a running chain.
+name: rust-bootstrap mrustc ddc
+on:
+  push:
+    paths:
+      - .github/workflows/rust-bootstrap-mrustc-ddc.yml
+      - rust-bootstrap-ddc/**
+
+permissions:
+  contents: read
+  actions: read # Download the chain run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ddc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: wimpysworld/nothing-but-nix@b2574ec1cf1462bee0a34de0fb6ff11ad3c43cb2 # v12
+        with:
+          hatchet-protocol: rampage
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: |
+            system-features = nixos-test benchmark big-parallel kvm
+            build-dir = /nix/var/nix/builds
+
+      - name: Nixpkgs
+        run: |
+          . rust-bootstrap-ddc/target.env
+          echo "CHAIN_RUN=$CHAIN_RUN" >> "$GITHUB_ENV"
+          sudo mkdir -p /nix/var/nix/builds /nix/ci
+          sudo chown "$USER" /nix/ci
+          mkdir nixpkgs
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C nixpkgs --strip-components 1
+
+      - name: import the chain's rustc 1.92.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$CHAIN_RUN" -R "$GITHUB_REPOSITORY" -n nix-rust_1_92 -D /nix/ci/download
+          tar -C /nix/ci -xf /nix/ci/download/nix-cache.tar
+          rm /nix/ci/download/nix-cache.tar
+          mapfile -t paths < <(cat /nix/ci/cache-out/*.outputs)
+          nix copy --no-check-sigs --from file:///nix/ci/cache-out "${paths[@]}"
+          rm -r /nix/ci/cache-out
+
+      # compare.sh takes attributes of ./rust-bootstrap, so it runs in a
+      # directory where that is rust-bootstrap-ddc
+      - name: build and compare
+        run: |
+          mkdir ddc
+          ln -s "$PWD/rust-bootstrap-ddc" ddc/rust-bootstrap
+          ln -s "$PWD/nixpkgs" ddc/nixpkgs
+          cd ddc
+          mkdir logs
+          drv=$(nix-instantiate rust-bootstrap --arg nixpkgs ./nixpkgs -A rust_1_92_binary)
+          start=$(date +%s)
+          if ! nix-store --realise "$drv" 2>&1 | tee logs/rust_1_92_binary.log; then
+            nix-store -l "$drv" > logs/rust_1_92_binary-drv.log 2>&1 || true
+            exit 1
+          fi
+          echo "rust_1_92_binary: built in $(( ($(date +%s) - start) / 60 )) minutes"
+          ../rust-bootstrap/compare.sh rust_1_92_binary rust_1_92_chain
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-ddc-rust_1_92
+          path: ddc/logs
+          if-no-files-found: ignore
+          retention-days: 30
