@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# D compilers bootstrapped from source in Nixpkgs (yzhou216/nixpkgs branch
+# d-bootstrap-gdc): GCC 11's GDC, whose front end is C++, builds the GDC of
+# the default GCC, which builds LDC and DMD.  One job per attribute of
+# d-bootstrap/default.nix, each resuming from the closures of the jobs before
+# (d-bootstrap-gdc-step.yml).  d-bootstrap/target.env names the Nixpkgs
+# commit and earlier runs to reuse.
+name: d-bootstrap gdc chain
+on:
+  push:
+    paths:
+      - .github/workflows/d-bootstrap-gdc-chain.yml
+      - .github/workflows/d-bootstrap-gdc-step.yml
+      - d-bootstrap/**
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gdc-bootstrap:
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: gdc-bootstrap
+
+  gdc-bootstrap-gcc13:
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: gdc-bootstrap-gcc13
+
+  hello-gdc-bootstrap:
+    needs: gdc-bootstrap
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: hello-gdc-bootstrap
+      previous: gdc-bootstrap
+
+  gdc:
+    needs: gdc-bootstrap
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: gdc
+      previous: gdc-bootstrap
+
+  hello-gdc:
+    needs: gdc
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: hello-gdc
+      previous: gdc
+
+  hello-gdmd:
+    needs: gdc
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: hello-gdmd
+      previous: gdc
