@@ -8,3 +8,8 @@ gcc46: minimal-bootstrap.gcc46
 musl: minimal-bootstrap.musl
 gcc46-cxx: minimal-bootstrap.gcc46-cxx
 gcc10: minimal-bootstrap.gcc10
+gcc-latest: minimal-bootstrap.gcc-latest
+static-tools: minimal-bootstrap.tests.static-tools
+glibc: minimal-bootstrap.glibc
+gcc-glibc: minimal-bootstrap.gcc-glibc
+test: minimal-bootstrap.test
