@@ -25,15 +25,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  gdc-bootstrap:
-    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
-    with:
-      attr: gdc-bootstrap
-
   gdc-bootstrap-gcc13:
     uses: ./.github/workflows/d-bootstrap-gdc-step.yml
     with:
       attr: gdc-bootstrap-gcc13
+
+  gdc-bootstrap-gcc15:
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: gdc-bootstrap-gcc15
+
+  gdc-bootstrap:
+    needs: gdc-bootstrap-gcc13
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: gdc-bootstrap
+      previous: gdc-bootstrap-gcc13
 
   hello-gdc-bootstrap:
     needs: gdc-bootstrap
@@ -62,3 +69,73 @@ jobs:
     with:
       attr: hello-gdmd
       previous: gdc
+
+  ldc-stage1:
+    needs: gdc
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: ldc-stage1
+      previous: gdc
+
+  ldc:
+    needs: ldc-stage1
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: ldc
+      previous: ldc-stage1
+
+  ldc-check:
+    needs: ldc-stage1
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: ldc-check
+      previous: ldc-stage1
+
+  ldc-test-no-references:
+    needs: ldc
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: ldc-test-no-references
+      previous: ldc
+
+  hello-ldc:
+    needs: ldc
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: hello-ldc
+      previous: ldc
+
+  ldc-compare:
+    needs: ldc
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: ldc-compare
+      previous: ldc
+
+  dub:
+    needs: ldc
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: dub
+      previous: ldc
+
+  dtools:
+    needs: ldc
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: dtools
+      previous: ldc
+
+  dmd:
+    needs: ldc
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: dmd
+      previous: ldc
+
+  hello-dmd:
+    needs: dmd
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: hello-dmd
+      previous: dmd
