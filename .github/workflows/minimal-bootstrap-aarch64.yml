@@ -46,7 +46,7 @@ env:
     pkgsMusl.hello
   # Stop building in time to upload the cache before this moment
   DEADLINE: '2026-12-07T23:00:00Z'
-  FROM_AARCH64: '47863847638'
+  FROM_AARCH64: '47870158585'
 
 jobs:
   aarch64:
@@ -118,6 +118,21 @@ jobs:
           [ "$left" -lt "$budget" ] && budget=$left
           echo "budget: $((budget / 60)) minutes"
           BUDGET=$budget bash ../sandbox/mb/build.sh "${attrs[@]}"
+
+      - name: run the packages
+        working-directory: nixpkgs
+        run: |
+          set -x
+          b() { nix-build --no-out-link --argstr system "$SYSTEM" -A "$1" .; }
+          "$(b hello)/bin/hello"
+          "$(b pkgsMusl.hello)/bin/hello"
+          file -L "$(b hello)/bin/hello" "$(b pkgsMusl.hello)/bin/hello"
+          echo '{"a": [1, 2]}' | "$(b jq)/bin/jq" -c '.a | add'
+          "$(b ninja)/bin/ninja" --version
+          "$(b python3Minimal)/bin/python3" -c 'import sys; print(sys.version)'
+          # The stdenv keeps no reference to minimal-bootstrap
+          nix-store -qR "$(b hello)" "$(b stdenv)"
+          ! nix-store -qR "$(b hello)" "$(b stdenv)" | grep -E 'minimal-bootstrap|tinycc|mes-|stage0|bootstrap-tools'
 
       - name: fill the binary cache
         if: always()
