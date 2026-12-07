@@ -22,9 +22,12 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: x86_64-linux-cfg-1, runner: ubuntu-latest, tree: 5ebb46461ebf3641a30a78d9ce07f72b70794c71, structured: "true" }
-          - { batch: aarch64-linux-cfg-1, runner: ubuntu-24.04-arm, tree: 5ebb46461ebf3641a30a78d9ce07f72b70794c71, structured: "true" }
-          - { batch: aarch64-darwin-cfg-1, runner: macos-latest, tree: 5ebb46461ebf3641a30a78d9ce07f72b70794c71, structured: "true" }
+          - { batch: x86_64-linux-cfg2-1, runner: ubuntu-latest, tree: 228fc7fc294edcf51e5179f5b89671d80909d342, structured: "true" }
+          - { batch: x86_64-linux-cfg2-2, runner: ubuntu-latest, tree: 228fc7fc294edcf51e5179f5b89671d80909d342, structured: "true" }
+          - { batch: aarch64-linux-cfg2-1, runner: ubuntu-24.04-arm, tree: 228fc7fc294edcf51e5179f5b89671d80909d342, structured: "true" }
+          - { batch: aarch64-linux-cfg2-2, runner: ubuntu-24.04-arm, tree: 228fc7fc294edcf51e5179f5b89671d80909d342, structured: "true" }
+          - { batch: aarch64-darwin-cfg2-1, runner: macos-latest, tree: 228fc7fc294edcf51e5179f5b89671d80909d342, structured: "true" }
+          - { batch: aarch64-darwin-cfg2-2, runner: macos-latest, tree: 228fc7fc294edcf51e5179f5b89671d80909d342, structured: "true" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
