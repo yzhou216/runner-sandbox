@@ -76,7 +76,13 @@ nix-build --no-out-link --argstr nonce "$(date +%s)" "$workspace/freebsd/sandbox
   done
 ) &
 reslog=$!
-trap 'kill "$reslog" 2> /dev/null || true' EXIT
+# Its sleep keeps open the output that ssh waits on, so the sleep is killed
+# first, which also ends the loop.
+stop_reslog() {
+  pkill -P "$reslog" 2> /dev/null || true
+  kill "$reslog" 2> /dev/null || true
+}
+trap stop_reslog EXIT
 
 fetch -q -o /tmp/nixpkgs.tar.gz "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz"
 mkdir /tmp/nixpkgs
@@ -98,7 +104,7 @@ case $rc in
   *) result="failed" ;;
 esac
 echo "nix-build exited with $rc: $result"
-kill "$reslog" 2> /dev/null || true
+stop_reslog
 
 # What the kernel says about processes killed by signals, and a backtrace of
 # every thread of each core dump
