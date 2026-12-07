@@ -22,66 +22,44 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: x86_64-linux-p5-01, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-02, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-03, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-04, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-05, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-06, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-07, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-08, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-09, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-10, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-11, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-12, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-13, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-14, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-15, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-16, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-17, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-18, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-19, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-20, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-21, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-22, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-23, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-24, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-25, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-26, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-27, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-28, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-29, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-30, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-31, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-32, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-33, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-34, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-35, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-36, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-37, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-38, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-39, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-40, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-41, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-42, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-43, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-44, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-45, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-46, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-47, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-48, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-49, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-50, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-51, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-52, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-53, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-54, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-55, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-56, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-57, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-58, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-59, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p5-60, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
+          - { batch: aarch64-darwin-r6-1, runner: macos-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-darwin-r6-2, runner: macos-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-darwin-r6-3, runner: macos-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-darwin-r6-4, runner: macos-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-darwin-r6-5, runner: macos-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-darwin-r6-6, runner: macos-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-10, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-11, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-12, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-13, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-1, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-2, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-3, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-4, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-5, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-6, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-7, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-8, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-linux-r6-9, runner: ubuntu-24.04-arm, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-10, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-11, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-12, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-13, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-1, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-2, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-3, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-4, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-5, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-6, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-7, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-8, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: x86_64-linux-r6-9, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
+          - { batch: aarch64-darwin-r6qt-1, runner: macos-latest, tree: 4f0d645be15665b870fe149b8dd238c943f7d13e, structured: "true" }
+          - { batch: aarch64-linux-r6qt-1, runner: ubuntu-24.04-arm, tree: 4f0d645be15665b870fe149b8dd238c943f7d13e, structured: "true" }
+          - { batch: aarch64-linux-r6qt-2, runner: ubuntu-24.04-arm, tree: 4f0d645be15665b870fe149b8dd238c943f7d13e, structured: "true" }
+          - { batch: x86_64-linux-r6qt-1, runner: ubuntu-latest, tree: 4f0d645be15665b870fe149b8dd238c943f7d13e, structured: "true" }
+          - { batch: x86_64-linux-r6qt-2, runner: ubuntu-latest, tree: 4f0d645be15665b870fe149b8dd238c943f7d13e, structured: "true" }
+          - { batch: x86_64-linux-r6big-1, runner: ubuntu-latest, tree: 3e96db5d0e624e3c566057c94c120854eb1332e1, structured: "true" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
