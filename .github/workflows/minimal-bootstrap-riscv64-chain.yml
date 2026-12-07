@@ -1,0 +1,174 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Nixpkgs' minimal-bootstrap chain (hex0 seed -> stage0-posix -> GNU Mes ->
+# TinyCC -> ...) for riscv64-linux, from the fork branch
+# minimal-bootstrap-riscv64, as far as GCC.  The job `native` builds on a RISE riscv64
+# board, the job `qemu` on an amd64 runner with QEMU user emulation.  Each
+# job uploads every store path it built or fetched as the artifact
+# nix-cache-<job>, and a run with FROM_<JOB> set starts from that artifact of
+# the given run.
+name: minimal-bootstrap-riscv64-chain
+on:
+  push:
+    paths:
+      - .github/workflows/minimal-bootstrap-riscv64-chain.yml
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REV: 6504bfbfeb5af39953749a1c3b2509d1f13544ba
+  ATTRS: >-
+    minimal-bootstrap.tinycc-musl.compiler
+    minimal-bootstrap.tinycc-musl.libs
+    minimal-bootstrap.ln-boot
+    minimal-bootstrap.bash
+    minimal-bootstrap.binutils
+    minimal-bootstrap.bzip2
+    minimal-bootstrap.coreutils-musl
+    minimal-bootstrap.diffutils
+    minimal-bootstrap.findutils
+    minimal-bootstrap.gawk
+    minimal-bootstrap.gnugrep
+    minimal-bootstrap.gnumake-musl
+    minimal-bootstrap.gnupatch
+    minimal-bootstrap.gnused
+    minimal-bootstrap.gnutar-musl
+    minimal-bootstrap.gzip
+    minimal-bootstrap.heirloom
+    minimal-bootstrap.xz
+    minimal-bootstrap.gcc46
+  FROM_NATIVE: ''
+  FROM_QEMU: ''
+
+jobs:
+  build:
+    name: ${{ matrix.job }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: native
+            runner: ubuntu-24.04-riscv
+          - job: qemu
+            runner: ubuntu-24.04
+    steps:
+      - name: machine
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          echo "CACHE=$RUNNER_TEMP/nix-cache" >> "$GITHUB_ENV"
+          uname -a
+          grep -m 1 -E 'model name|uarch|isa' /proc/cpuinfo || true
+          nproc
+          free -m
+          df -h /
+
+      - name: checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          sparse-checkout: mb
+          persist-credentials: false
+
+      - name: download the binary cache
+        if: (matrix.job == 'native' && env.FROM_NATIVE != '') || (matrix.job == 'qemu' && env.FROM_QEMU != '')
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nix-cache-${{ matrix.job }}
+          path: ${{ runner.temp }}/download
+          run-id: ${{ matrix.job == 'native' && env.FROM_NATIVE || env.FROM_QEMU }}
+          github-token: ${{ github.token }}
+
+      - name: prepare the binary cache
+        run: |
+          [ ! -f "$RUNNER_TEMP/download/nix-cache.tar" ] || tar -C "$RUNNER_TEMP" -xf "$RUNNER_TEMP/download/nix-cache.tar"
+          rm -rf "$RUNNER_TEMP/download"
+          mkdir -p "$CACHE/nar"
+          [ -f "$CACHE/nix-cache-info" ] ||
+            printf 'StoreDir: /nix/store\nWantMassQuery: 1\nPriority: 10\n' > "$CACHE/nix-cache-info"
+          echo "$(find "$CACHE" -name '*.narinfo' | wc -l) paths, $(du -sh "$CACHE" | cut -f1)"
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            extra-platforms = riscv64-linux
+            max-jobs = 4
+            cores = 4
+            extra-substituters = file://${{ env.CACHE }}?trusted=true
+            log-lines = 200
+
+      # QEMU from Nixpkgs, since Ubuntu's 8.2 hands a program started with
+      # stdin closed its own ELF as stdin (QEMU issue 2448).  Registered with
+      # the flag F, so builds in the sandbox reach it.
+      - name: install qemu
+        if: matrix.job == 'qemu'
+        run: |
+          out=$(nix build --no-link --print-out-paths github:NixOS/nixpkgs/nixos-unstable#pkgsStatic.qemu-user)
+          "$out/bin/qemu-riscv64" --version
+          [ ! -e /proc/sys/fs/binfmt_misc/qemu-riscv64 ] ||
+            echo -1 | sudo tee /proc/sys/fs/binfmt_misc/qemu-riscv64 > /dev/null
+          magic='\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\xf3\x00'
+          mask='\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'
+          echo ":qemu-riscv64:M::$magic:$mask:$out/bin/qemu-riscv64:F" | sudo tee /proc/sys/fs/binfmt_misc/register > /dev/null
+          cat /proc/sys/fs/binfmt_misc/qemu-riscv64
+
+      - name: checkout nixpkgs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.REV }}
+          path: nixpkgs
+          persist-credentials: false
+
+      - name: build
+        working-directory: nixpkgs
+        run: |
+          ls /nix/store > "$RUNNER_TEMP/before.txt"
+          read -ra attrs <<< "$ATTRS"
+          BUDGET=$((START + 320 * 60 - $(date +%s))) bash ../sandbox/mb/build.sh "${attrs[@]}"
+
+      - name: fill the binary cache
+        if: always()
+        run: |
+          ls /nix/store > "$RUNNER_TEMP/after.txt"
+          comm -13 "$RUNNER_TEMP/before.txt" "$RUNNER_TEMP/after.txt" | grep -v '\.drv$' | sed 's|^|/nix/store/|' |
+            while read -r p; do nix-store --check-validity "$p" 2> /dev/null && echo "$p"; done > "$RUNNER_TEMP/new.txt" || true
+          echo "$(wc -l < "$RUNNER_TEMP/new.txt") new paths"
+          xargs -r nix copy --to "file://$CACHE?compression=zstd" < "$RUNNER_TEMP/new.txt"
+          echo "$(find "$CACHE" -name '*.narinfo' | wc -l) paths, $(du -sh "$CACHE" | cut -f1)"
+          tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/nix-cache.tar" nix-cache
+          sudo tar -C /nix/var/log/nix -cf "$RUNNER_TEMP/logs.tar" drvs || true
+          sudo chown "$(id -u)" "$RUNNER_TEMP/logs.tar" || true
+
+      - name: upload the binary cache
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nix-cache-${{ matrix.job }}
+          path: ${{ runner.temp }}/nix-cache.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ matrix.job }}
+          path: |
+            ${{ runner.temp }}/logs.tar
+            ${{ runner.temp }}/build.log
+          retention-days: 14
