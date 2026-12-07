@@ -41,15 +41,70 @@ mescc-tools and TinyCC.  They are drafts and were not sent anywhere.
 | 47812928408 | d456346 | end-only switch fix: up to tinycc-musl, gawk, diffutils, gnumake-musl and xz built; coreutils-musl failed with "memory full (ifdef)"; x86 job passed |
 | 47821568229 | 58f3d42 | cancelled, superseded |
 | 47822169275 | c0f8250 | tinycc-mes-boot failed: "incompatible redefinition of 'wchar_t'" in the Mes C library |
-| 47826738482 | 580ab6c | RUN9 |
+| 47826738482 | 580ab6c | hung for three hours fetching the GCC 4.7 tarballs, so nothing past the fetch; interrupted at the deadline; x86 job passed |
 | 47842989426 | a3dcd95 | everything up to binutils and gnumake-musl built, including coreutils-musl and bash; gcc4 failed at once (`tar --strip-components` in its prepare step); x86 job passed |
-| 47861399038 | 9d24ff1 | RUNA |
-| 47861464978 | e72c776 | RUNB |
+| 47861399038 | 9d24ff1 | from the cache of 47842989426: gcc4 (GCC 4.7, C), its test, musl built with gcc4 and gnutar-latest built; gcc4-cxx failed in libstdc++ ("No rule to make target .../debug/safe_unordered_container.tcc"), because GNU tar 1.12 ignores the ustar prefix field; x86 job passed |
+| 47861464978 | e72c776 | same tree as 47861399038 with a longer deadline: same failure |
+| 47863847638 | a7fd163 | from the cache of 47861399038: gcc4-cxx and its hello-world test, gcc10, gcc-latest (GCC 16.2.0 with libgcc and libstdc++) and its wrapper built with no failure; stopped by the deadline while building bash-static, binutils-static, gnugrep-static and linux-headers; x86 job passed |
+| 47863939622 | 78fcd3f | same tree as 47863847638 with the full five hours: in progress when this README was written |
 
 Runs up to 47842989426 build commits of the WIP history of the fork
 branch, kept as the branch `minimal-bootstrap-aarch64-wip` (its head
-113ea038 for runs 47826738482 and 47842989426).  Runs 47861399038 and
-47861464978 build the clean series on the branch `minimal-bootstrap-aarch64`
-(3d03c7f9, on master ec17a778), starting from the cache of run
-47842989426.  The clean series and the WIP head give the same aarch64
-derivations, apart from the gcc4 fix.
+113ea038 for runs 47826738482 and 47842989426).  Later runs build the
+clean series on the branch `minimal-bootstrap-aarch64` on master ec17a778:
+3d03c7f9 for 47861399038 and 47861464978, and 0587fb14 for 47863847638
+and 47863939622.  They start from the cache of an earlier run, so they
+build only what changed.  The clean series and the WIP head give the
+same aarch64 derivations, apart from the two tar fixes of gcc4 and
+gcc4-cxx.
+
+## Results
+
+- The chain builds natively on aarch64-linux from the hex0 seed through
+  stage0-posix, Mes 0.27.1 with the AArch64 port of MesCC, the TinyCC
+  stages, the TinyCC-built tools (bash, coreutils, binutils, make, sed,
+  gawk, tar, xz and others), musl, GCC 4.7 (C) and musl built with it.
+  Then gcc4-cxx (GCC 4.7, C++), gcc10 and gcc-latest (GCC 16.2.0) built
+  with no failure.  glibc and gcc-glibc were not reached before the deadline;
+  run 47863939622 continues from there.
+- The x86 job passed in every run that got that far: the x86_64-linux and
+  i686-linux `stdenv` and `minimal-bootstrap.test` derivations of the
+  branch are those of master, so the i686 glibc breakage of the earlier
+  draft does not arise.
+- "Blocked on MesCC support" meant that no release of Mes has the AArch64
+  backend of MesCC.  It lives on the branch wip-aarch64, behind
+  unfinished commits, and the tarballs that the earlier draft fetched
+  from a personal fork are gone.  The branch uses Mes 0.27.1 with the port
+  files of wip-aarch64, links with the word mode of hex2, and fixes a
+  register leak of MesCC in switch statements, which made the early
+  returns in the AArch64 TinyCC unnecessary.
+
+## Root-cause fixes
+
+- hex2 links AArch64 output of MesCC in word mode (`patches/mescc-tools`)
+- MesCC releases the register of a switch expression after the switch
+  (`patches/mes/0001`)
+- Mes C library: stat and lstat pass the right newfstatat flags without
+  SYS_stat (`patches/mes/0002`)
+- Mes C library: wchar_t follows the compiler (`patches/mes/0003`)
+- TinyCC arm64 assembler pads code with NOPs, not zeros
+  (`patches/tinycc/0001`), which replaces removing .p2align from musl
+- TinyCC searches libc again after libtcc1 in static links
+  (`patches/tinycc/0002`), which replaces the strtod and strtold overrides
+- TinyCC wchar_t is unsigned int on aarch64-linux (`patches/tinycc/0003`)
+- GMP 4.3.2 and MPFR 2.4.2 get the config.guess and config.sub of GCC 4.7
+- gcc4 extracts gengtype-lex.c without --strip-components, which tar 1.12
+  lacks
+- gcc4-cxx extracts with GNU tar 1.35, since tar 1.12 ignores the ustar
+  prefix field of the git archive of GCC
+- linux-headers takes ARCH from the host platform, and gcc-glibc the
+  name of the AArch64 dynamic linker
+
+## Left to do
+
+- glibc and gcc-glibc on aarch64-linux are untested; run 47863939622
+  builds them from the cache of 47861399038.
+- Hooking the chain into the stdenv (adding aarch64-linux to
+  `minbootSupportedSystems` in `pkgs/stdenv/linux/stage0.nix`) waits for
+  gcc-glibc to build.
+- The patches in `patches/` are drafts, not sent upstream.
