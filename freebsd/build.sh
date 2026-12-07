@@ -95,9 +95,14 @@ esac
 echo "nix-build exited with $rc: $result"
 kill "$reslog" 2> /dev/null || true
 
-# The build logs, and every store path for the next step
+# The build logs, and every store path for the next step.  cache-out starts
+# as cache-in, so that the paths of the steps before that no build of this
+# step fetched are kept too.
 cp -R /nix/var/log/nix/drvs "$workspace/logs/" 2> /dev/null || true
 start=$(date +%s)
+if [ -d "$workspace/cache-in" ]; then
+  mv "$workspace/cache-in" "$workspace/cache-out"
+fi
 nix copy --all --to "file://$workspace/cache-out?compression=zstd"
 echo "cache-out: $(find "$workspace/cache-out" -name '*.narinfo' | wc -l) paths, $(du -sh "$workspace/cache-out" | cut -f1), in $((($(date +%s) - start) / 60)) minutes"
 df -h /

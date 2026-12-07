@@ -34,7 +34,7 @@ jobs:
     uses: ./.github/workflows/ghc-bootstrap-freebsd-sandboxed-step.yml
     with:
       step: '1'
-      minutes: '40'
+      minutes: '50'
 
   step2:
     needs: step1
@@ -42,7 +42,7 @@ jobs:
     uses: ./.github/workflows/ghc-bootstrap-freebsd-sandboxed-step.yml
     with:
       step: '2'
-      minutes: '120'
+      minutes: '170'
       previous: nix-cache-1
 
   step3:
@@ -51,7 +51,7 @@ jobs:
     uses: ./.github/workflows/ghc-bootstrap-freebsd-sandboxed-step.yml
     with:
       step: '3'
-      minutes: '100'
+      minutes: '280'
       previous: nix-cache-2
 
   step4:

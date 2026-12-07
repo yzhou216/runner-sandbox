@@ -6,7 +6,7 @@
 # resumes the native build from the binary cache of the step before and builds
 # for the given minutes (freebsd/build.sh).  Every store path then goes into the
 # artifact nix-cache-<step>, also after a failed build, so that a later run can
-# resume from it (FROM_RUN and FROM_ARTIFACT in freebsd/target.env).
+# resume from it (FROM in freebsd/target.env).
 name: ghc-bootstrap freebsd sandboxed step
 on:
   workflow_call:
@@ -19,7 +19,7 @@ on:
         type: string
         default: '280'
       previous:
-        description: Artifact of this run to resume from, else target.env's
+        description: Artifact of this run to resume from, else target.env's FROM
         type: string
         default: ''
     outputs:
@@ -64,29 +64,44 @@ jobs:
           echo "DEADLINE=$(($(date +%s) + MINUTES * 60))" >> "$GITHUB_ENV"
           . freebsd/target.env
           { echo "REV=$REV"; echo "ATTRS=$ATTRS"; } >> "$GITHUB_ENV"
-          if [ -n "$PREVIOUS" ]; then
-            { echo "run-id=$GITHUB_RUN_ID"; echo "artifact=$PREVIOUS"; } >> "$GITHUB_OUTPUT"
-          elif [ -n "$FROM_RUN" ]; then
-            { echo "run-id=$FROM_RUN"; echo "artifact=$FROM_ARTIFACT"; } >> "$GITHUB_OUTPUT"
-          fi
-          echo "rev $REV, resuming from ${PREVIOUS:-${FROM_ARTIFACT:-nothing}}"
+          [ -z "$PREVIOUS" ] || FROM=
+          echo "from=$FROM" >> "$GITHUB_OUTPUT"
+          echo "rev $REV, resuming from ${PREVIOUS:-${FROM:-nothing}}"
 
-      - name: download the binary cache
-        if: steps.target.outputs.artifact != ''
+      - name: download the binary cache of the step before
+        if: inputs.previous != ''
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: ${{ steps.target.outputs.artifact }}
-          path: ${{ runner.temp }}/download
-          run-id: ${{ steps.target.outputs.run-id }}
+          name: ${{ inputs.previous }}
+          path: ${{ runner.temp }}/download/previous
           github-token: ${{ github.token }}
 
-      - name: unpack the binary cache
-        if: steps.target.outputs.artifact != ''
+      - name: download the binary caches of earlier runs
+        if: steps.target.outputs.from != ''
+        env:
+          FROM: ${{ steps.target.outputs.from }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          tar -C "$GITHUB_WORKSPACE" -xf "$RUNNER_TEMP/download/nix-cache.tar"
-          rm -r "$RUNNER_TEMP/download"
-          mv cache-out cache-in
-          echo "$(find cache-in -name '*.narinfo' | wc -l) paths, $(du -sh cache-in | cut -f1)"
+          for from in $FROM; do
+            gh run download "${from%%:*}" -R "$GITHUB_REPOSITORY" -n "${from#*:}" \
+              -D "$RUNNER_TEMP/download/${from/:/-}"
+          done
+
+      # Every step's cache holds the caches it resumed from as well, so that
+      # paths no build of the step needed still reach the steps after it
+      - name: unpack the binary caches
+        if: inputs.previous != '' || steps.target.outputs.from != ''
+        run: |
+          mkdir cache-in
+          for tar in "$RUNNER_TEMP"/download/*/nix-cache.tar; do
+            dir=$(dirname "$tar")
+            tar -C "$dir" -xf "$tar"
+            rm "$tar"
+            echo "$dir: $(find "$dir/cache-out" -name '*.narinfo' | wc -l) paths"
+            rsync -a --ignore-existing "$dir/cache-out/" cache-in/
+            rm -r "$dir"
+          done
+          echo "cache-in: $(find cache-in -name '*.narinfo' | wc -l) paths, $(du -sh cache-in | cut -f1)"
           df -h /
 
       # On the Intel runners anyvm, which vmactions/freebsd-vm runs, passes the
