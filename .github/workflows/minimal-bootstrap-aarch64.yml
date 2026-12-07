@@ -33,7 +33,14 @@ env:
   REV: 8ddf3cec099580788aa448c8ccf3f54115554baf
   BASE: 09a32ca73feeb148758995f6617770490bb7b48a
   ATTRS: >-
-    minimal-bootstrap.test
+    minimal-bootstrap.mes.compiler
+    minimal-bootstrap.mes.libs
+    minimal-bootstrap.mes-libc
+    minimal-bootstrap.ln-boot
+    minimal-bootstrap.tinycc-bootstrappable.compiler
+    minimal-bootstrap.tinycc-bootstrappable.libs
+    minimal-bootstrap.tinycc-mes.compiler
+    minimal-bootstrap.tinycc-mes.libs
   # Stop building in time to upload the cache before this moment
   DEADLINE: '2026-12-07T16:20:00Z'
   FROM_AARCH64: ''
