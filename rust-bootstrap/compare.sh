@@ -13,8 +13,10 @@
 # Usage: compare.sh <attribute> <attribute>
 set -euo pipefail
 
+# Output paths sorted by name, such as rustc-1.100.0-doc
 outputs_of() {
-  nix-store -q --outputs "$(nix-instantiate rust-bootstrap --arg nixpkgs ./nixpkgs -A "$1")"
+  nix-store -q --outputs "$(nix-instantiate rust-bootstrap --arg nixpkgs ./nixpkgs -A "$1")" |
+    while read -r path; do echo "${path#/nix/store/*-} $path"; done | sort | cut -d' ' -f2
 }
 mapfile -t a < <(outputs_of "$1")
 mapfile -t b < <(outputs_of "$2")
