@@ -4,41 +4,52 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # One step of the native x86_64-freebsd build, run as root in the FreeBSD
-# virtual machine from the workspace.  It builds $ATTRS of yzhou216/nixpkgs at
-# $REV until $DEADLINE (seconds since the epoch), with the store paths of the
-# step before (cache-in, if any) and cache.nixos.org's sources as substitutes.
-# Then it copies every store path into the binary cache cache-out and writes
-# the outcome to result.txt: done, more (cut off at the deadline) or failed.
+# virtual machine from the workspace.  It installs Nix from the official
+# x86_64-freebsd binary tarball as a multi-user installation with the sandbox
+# on: Nixpkgs supports FreeBSD builds only in the sandbox (nixpkgs#547080),
+# which needs Nix 2.35, and FreeBSD's port is 2.32.  Then it builds $ATTRS of
+# yzhou216/nixpkgs at $REV until $DEADLINE (seconds since the epoch), with the
+# store paths of the step before (cache-in, if any) and cache.nixos.org's
+# sources as substitutes.  Last, it copies every store path into the binary
+# cache cache-out and writes the outcome to result.txt: done, more (cut off at
+# the deadline) or failed.
 set -euo pipefail
+
+nix_version=2.35.6
+nix_sha256=ff7e023f958382507bf98896fdcc61dd73481db9a5d384fa114338705a1d4d98
 
 workspace=$PWD
 mkdir -p "$workspace/logs"
 echo failed > "$workspace/result.txt"
 
-# The port's Nix does not read /usr/local/etc/nix unless told to.  Single-user
-# Nix as root, without the sandbox, which Nix lacks on FreeBSD.  builtin:fetchurl
-# hands curl the contents of ssl-cert-file, which must be a single bundle, and
-# the base system keeps its certificates in a hashed directory, so the bundle
-# comes from ca_root_nss.
-export NIX_CONF_DIR=/usr/local/etc/nix
-mkdir -p "$NIX_CONF_DIR"
+# Prepended to /etc/nix/nix.conf by the installer, which adds the build users
 substituters=https://cache.nixos.org
 if [ -d "$workspace/cache-in" ]; then
   substituters="file://$workspace/cache-in?trusted=true&priority=10 $substituters"
 fi
-cat > "$NIX_CONF_DIR/nix.conf" <<EOF
-build-users-group =
-sandbox = false
+cat > /tmp/nix-extra.conf <<EOF
+sandbox = true
 experimental-features = nix-command
 substituters = $substituters
 trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-ssl-cert-file = /usr/local/share/certs/ca-root-nss.crt
 max-jobs = 2
 cores = 4
 log-lines = 80
 EOF
-nix config show | grep -E '^(sandbox|substituters|build-users-group|system|max-jobs|cores|ssl-cert-file) '
-ls -l /usr/local/share/certs/ca-root-nss.crt
+
+tarball=nix-$nix_version-x86_64-freebsd.tar.xz
+fetch -q -o "/tmp/$tarball" "https://releases.nixos.org/nix/nix-$nix_version/$tarball"
+[ "$(sha256 -q "/tmp/$tarball")" = "$nix_sha256" ]
+tar -xJf "/tmp/$tarball" -C /tmp
+(
+  cd "/tmp/nix-$nix_version-x86_64-freebsd"
+  ./install --daemon --yes --no-channel-add --no-modify-profile --daemon-user-count 8 \
+    --nix-extra-conf-file /tmp/nix-extra.conf > "$workspace/logs/install.log" 2>&1
+) || { tail -n 40 "$workspace/logs/install.log"; exit 1; }
+export PATH=/nix/var/nix/profiles/default/bin:$PATH
+export NIX_REMOTE=daemon
+nix --version
+nix config show | grep -E '^(sandbox|sandbox-paths|substituters|build-users-group|system|max-jobs|cores|ssl-cert-file) '
 
 # Memory, disk and load every ten minutes
 (

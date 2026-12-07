@@ -111,7 +111,7 @@ jobs:
 
       - name: build in FreeBSD
         run: |
-          ssh freebsd 'mkdir -p /work && pkg install -y nix bash ca_root_nss > /dev/null'
+          ssh freebsd 'mkdir -p /work && pkg install -y bash > /dev/null'
           rsync -a --exclude .git --rsync-path=/usr/local/bin/rsync "$GITHUB_WORKSPACE/" freebsd:/work/
           rc=0
           ssh freebsd "cd /work && REV=$REV DEADLINE=$DEADLINE ATTRS='$ATTRS' bash freebsd/build.sh" || rc=$?
