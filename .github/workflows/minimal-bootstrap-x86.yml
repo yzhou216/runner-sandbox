@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The full minimal-bootstrap test on x86_64-linux and i686-linux, natively on
+# amd64 runners, from the fork branch minimal-bootstrap-riscv64: its fixes to
+# Mes and TinyCC apply to every platform, so these must keep building.
+name: minimal-bootstrap-x86
+on:
+  push:
+    paths:
+      - .github/workflows/minimal-bootstrap-x86.yml
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REV: 4769c0b88d470d6a223ae8ab100c00130209d6eb
+  ATTRS: minimal-bootstrap.test
+
+jobs:
+  build:
+    name: ${{ matrix.system }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [x86_64-linux, i686-linux]
+    steps:
+      - name: machine
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          nproc
+          free -m
+          df -h /
+
+      - name: checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          sparse-checkout: mb
+          persist-credentials: false
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            extra-platforms = i686-linux
+            max-jobs = 4
+            cores = 4
+            log-lines = 200
+
+      - name: checkout nixpkgs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.REV }}
+          path: nixpkgs
+          persist-credentials: false
+
+      - name: build
+        working-directory: nixpkgs
+        env:
+          SYSTEM: ${{ matrix.system }}
+        run: |
+          read -ra attrs <<< "$ATTRS"
+          BUDGET=$((START + 340 * 60 - $(date +%s))) bash ../sandbox/mb/build.sh "${attrs[@]}"
+
+      - name: collect the logs
+        if: always()
+        run: |
+          sudo tar -C /nix/var/log/nix -cf "$RUNNER_TEMP/logs.tar" drvs || true
+          sudo chown "$(id -u)" "$RUNNER_TEMP/logs.tar" || true
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ matrix.system }}
+          path: |
+            ${{ runner.temp }}/logs.tar
+            ${{ runner.temp }}/build.log
+          retention-days: 14

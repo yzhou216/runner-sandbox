@@ -3,8 +3,9 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Builds the riscv64-linux attributes given as arguments from the Nixpkgs
-# checkout in the current directory, for at most BUDGET seconds.  The full
+# Builds the attributes given as arguments for SYSTEM (default riscv64-linux)
+# from the Nixpkgs checkout in the current directory, for at most BUDGET
+# seconds.  The full
 # output goes to $RUNNER_TEMP/build.log; the console gets the lines that name
 # derivations or errors, with a time stamp, and then the end of the log of
 # each failed derivation.
@@ -13,7 +14,7 @@ set -uo pipefail
 log=$RUNNER_TEMP/build.log
 : > "$log"
 timeout --signal=INT --kill-after=5m "$BUDGET" \
-  nix build --keep-going --no-link -L --argstr system riscv64-linux -f . "$@" \
+  nix build --keep-going --no-link -L --argstr system "${SYSTEM:-riscv64-linux}" -f . "$@" \
   > "$log" 2>&1 &
 pid=$!
 tail -n +1 -F --pid="$pid" "$log" 2> /dev/null |

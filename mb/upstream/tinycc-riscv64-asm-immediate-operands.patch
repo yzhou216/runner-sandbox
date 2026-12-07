@@ -1,0 +1,39 @@
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Subject: [PATCH] riscv64-asm: accept immediates in R-type instructions
+
+GNU as assembles an R-type arithmetic, logical or shift instruction whose
+second source operand is an immediate as its I-type form, for example
+"add sp,sp,-16" as "addi sp,sp,-16".  musl 1.2.5 and later rely on this in
+src/ldso/riscv64/tlsdesc.s, which tcc rejected with "'add': Expected second
+source operand that is a register or immediate".
+
+Against tinycc mob cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341.
+---
+--- a/riscv64-asm.c
++++ b/riscv64-asm.c
+@@ -1014,6 +1014,25 @@
+ {
+     Operand ops[3];
+     parse_operands(s1, &ops[0], 3);
++    /* Like GNU as, take an R-type instruction whose second source operand is
++       an immediate for its I-type form, as in "add sp,sp,-16" */
++    if (ops[2].type != OP_REG) {
++        switch (token) {
++        case TOK_ASM_add: token = TOK_ASM_addi; break;
++        case TOK_ASM_addw: token = TOK_ASM_addiw; break;
++        case TOK_ASM_and: token = TOK_ASM_andi; break;
++        case TOK_ASM_or: token = TOK_ASM_ori; break;
++        case TOK_ASM_xor: token = TOK_ASM_xori; break;
++        case TOK_ASM_slt: token = TOK_ASM_slti; break;
++        case TOK_ASM_sltu: token = TOK_ASM_sltiu; break;
++        case TOK_ASM_sll: token = TOK_ASM_slli; break;
++        case TOK_ASM_sllw: token = TOK_ASM_slliw; break;
++        case TOK_ASM_srl: token = TOK_ASM_srli; break;
++        case TOK_ASM_srlw: token = TOK_ASM_srliw; break;
++        case TOK_ASM_sra: token = TOK_ASM_srai; break;
++        case TOK_ASM_sraw: token = TOK_ASM_sraiw; break;
++        }
++    }
+ 
+     switch (token) {
+     case TOK_ASM_sll:

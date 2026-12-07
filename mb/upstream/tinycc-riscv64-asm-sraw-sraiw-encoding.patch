@@ -1,0 +1,24 @@
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Subject: [PATCH] riscv64-asm: fix the encodings of sraw and sraiw
+
+Both lacked funct7 0100000, so tcc assembled sraw as srlw and sraiw as
+srliw, a logical instead of an arithmetic shift.  sra and srai already set
+the bit.
+
+Against tinycc mob cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341.
+---
+--- a/riscv64-asm.c
++++ b/riscv64-asm.c
+@@ -1047,10 +1047,10 @@
+         asm_emit_i(token, (0x6 << 2) | 3 | (5 << 12), &ops[0], &ops[1], &ops[2]);
+         return;
+     case TOK_ASM_sraw:
+-        asm_emit_r(token, (0xE << 2) | 3 | (5 << 12), &ops[0], &ops[1], &ops[2]);
++        asm_emit_r(token, (0xE << 2) | 3 | (5 << 12) | (32 << 25), &ops[0], &ops[1], &ops[2]);
+         return;
+     case TOK_ASM_sraiw:
+-        asm_emit_i(token, (0x6 << 2) | 3 | (5 << 12), &ops[0], &ops[1], &ops[2]);
++        asm_emit_i(token, (0x6 << 2) | 3 | (5 << 12) | (32 << 25), &ops[0], &ops[1], &ops[2]);
+         return;
+ 
+     // Arithmetic (RD,RS1,(RS2|IMM)); R-format, I-format or U-format
