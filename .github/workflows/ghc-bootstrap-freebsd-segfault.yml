@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Whether Nix's segfaults in the FreeBSD virtual machine follow the runner's
+# CPU or ssl-cert-file (freebsd/segfault.sh), on several runners at once
+name: ghc-bootstrap freebsd segfault
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-freebsd-segfault.yml
+      - freebsd/segfault.sh
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  segfault:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: host
+        run: |
+          lscpu | grep -E '^(Vendor ID|Model name|Hypervisor vendor|Virtualization)'
+          grep -m1 '^flags' /proc/cpuinfo | tr ' ' '\n' \
+            | grep -xE 'hypervisor|avx2|avx512f|avx512vl|vaes|vpclmulqdq|sha_ni' | tr '\n' ' '
+          echo
+          . freebsd/target.env
+          { echo "REV=$REV"; echo "ATTRS=$ATTRS"; } >> "$GITHUB_ENV"
+
+      - name: segfault
+        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
+        with:
+          release: '15.1'
+          mem: 14336
+          envs: REV ATTRS
+          prepare: pkg install -y nix bash ca_root_nss
+          run: bash freebsd/segfault.sh
