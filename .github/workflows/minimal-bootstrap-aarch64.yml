@@ -132,6 +132,7 @@ jobs:
             cores = 4
             extra-substituters = file://${{ env.CACHE }}?trusted=true
             log-lines = 200
+            max-silent-time = 1200
 
       - name: checkout nixpkgs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
