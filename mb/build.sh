@@ -11,7 +11,7 @@
 # each failed derivation.
 set -uo pipefail
 
-log=$RUNNER_TEMP/build.log
+log=$RUNNER_TEMP/${LOG:-build.log}
 : > "$log"
 timeout --signal=INT --kill-after=5m "$BUDGET" \
   nix build --keep-going --no-link -L --argstr system "${SYSTEM:-riscv64-linux}" -f . "$@" \
