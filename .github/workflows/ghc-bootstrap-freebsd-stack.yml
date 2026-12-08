@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The stack size limits of FreeBSD 15.0, where the chain's builders run
+# `ulimit -s unlimited` as an unprivileged build user.  Bash, as root and as
+# nobody, prints the soft and hard limits and tries the raises the builders
+# could make.
+name: ghc-bootstrap freebsd stack
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-freebsd-stack.yml
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  stack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.0'
+          prepare: pkg install -y bash
+          run: |
+            freebsd-version -ku
+            sysctl kern.maxssiz kern.dflssiz
+            probe='echo "soft $(ulimit -Ss), hard $(ulimit -Hs)"
+              for limit in unlimited hard; do
+                (ulimit -s "$limit" && echo "ulimit -s $limit: ok, now $(ulimit -s)") ||
+                  echo "ulimit -s $limit: failed"
+              done'
+            echo "root:"
+            bash -c "$probe" 2>&1
+            echo "nobody:"
+            su -m nobody -c "bash -c '$probe'" 2>&1
