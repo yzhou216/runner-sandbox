@@ -1,0 +1,93 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Tests the requirement checks of scripts/darwin_setup.sh of the flake of
+# yiyuz, which stop the setup before it changes anything, and whether it
+# asks for the password once through the install of Nix.
+name: flake darwin setup prompts
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+permissions:
+  contents: read
+jobs:
+  requirements:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@main
+      - run: sw_vers
+      - run: darwin-setup/requirements.sh "$RUNNER_TEMP/out"
+      - if: always()
+        run: tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/requirements.tar" out
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: requirements
+          path: ${{ runner.temp }}/requirements.tar
+
+  password:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@main
+      - run: sw_vers
+      - name: Admin user with a password and a sudo cache of 2 minutes
+        run: |
+          password=$(openssl rand -hex 12)
+          echo "::add-mask::$password"
+          printf '%s' "$password" >"$RUNNER_TEMP/password"
+          sudo sysadminctl -addUser tester -fullName Tester \
+            -password "$password" -admin -home /Users/tester
+          sudo createhomedir -c -u tester || true
+          echo 'Defaults:tester timestamp_timeout=2' |
+            sudo tee /etc/sudoers.d/tester
+          sudo visudo -cf /etc/sudoers.d/tester
+          sudo -l -U tester
+      - name: Full Disk Access for Terminal
+        run: |
+          tcc='/Library/Application Support/com.apple.TCC/TCC.db'
+          sudo sqlite3 "$tcc" "insert or replace into access (service,
+              client, client_type, auth_value, auth_reason, auth_version,
+              flags)
+            values ('kTCCServiceSystemPolicyAllFiles', 'com.apple.Terminal',
+              0, 2, 4, 1, 0)"
+          cp darwin-setup/darwin_setup.sh /tmp/darwin_setup.sh
+          if ! sudo -u tester sqlite3 "$tcc" 'select 1' 2>&1; then
+            echo 'tester cannot read the TCC database; skipping its check'
+            sed -i '' 's/^if ! full_disk_access; then$/if false; then/' \
+              /tmp/darwin_setup.sh
+          fi
+          chmod 755 /tmp/darwin_setup.sh
+          csrutil status
+      - name: Control, the cache expires without a refresh
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          expect -f darwin-setup/password.exp tester \
+            "$(cat "$RUNNER_TEMP/password")" '(EXPIRED|CACHED)' \
+            /bin/bash -c 'sudo -v && sleep 150;
+              if sudo -n true 2>/dev/null; then echo CACHED; else echo EXPIRED; fi' |
+            tee "$RUNNER_TEMP/out/control.log"
+          grep -q EXPIRED "$RUNNER_TEMP/out/control.log"
+      - name: darwin_setup.sh asks for the password once
+        run: |
+          expect -f darwin-setup/password.exp tester \
+            "$(cat "$RUNNER_TEMP/password")" 'Cloning into' \
+            /bin/bash -c 'cd && exec /bin/bash /tmp/darwin_setup.sh galapagos' |
+            tee "$RUNNER_TEMP/out/setup.log"
+      - if: always()
+        run: |
+          nvram boot-args || true
+          ls -l /nix/var/nix/profiles/default/etc/profile.d/ || true
+          pgrep -fl darwin_setup || echo 'darwin_setup.sh is gone'
+          tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/password.tar" out
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: password
+          path: ${{ runner.temp }}/password.tar
