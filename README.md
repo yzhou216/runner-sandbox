@@ -19,13 +19,45 @@ resumes from it (`.github/workflows/ghc-bootstrap-freebsd-sandboxed*.yml`,
 
 ## Status
 
-As of 16:15 UTC on 2026-12-07, the chain itself has not started.  Nixpkgs'
-FreeBSD stdenv bootstrap builds LLVM and Clang 21.1.8 three times each, and
-on 4 vCPUs the first `llvm-21.1.8` took 100 minutes.  Everything the build
-reached so far built in the sandbox: the packages that saw the host's
-`/usr/include` before (gnum4, gettext, bison), libuv on 15.0, cmake, ninja,
-the first `llvm`, `lld` and the bintools of stage 1.  Nothing failed on 15.0.
-Run 47847580445 continues from the first `clang-21.1.8`.
+As of 02:30 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
+47847580445, at 21:01 UTC on 2026-12-07), and with the fixes below the chain
+builds in the sandbox up to GHC 6.2.2's stage 1: Hugs, MicroHs and cpphs,
+happy, GMP 6.1.2 with its tests, the configured GHC tree with its generated
+sources, and the runtime.  Run 47970184181 continues from stage 1.
+
+The fixes are on yzhou216/nixpkgs branch
+`ghc-bootstrap-503150-freebsd-fixes`, which is `ghc-bootstrap-503150-freebsd`
+(ed369379) with one commit per problem:
+
+- bc12dfb6 `hugs: fix the library build on FreeBSD`: base's own `execvpe` is
+  renamed `__hscore_execvpe`, since FreeBSD 14.1's `unistd.h` declares
+  `execvpe` with another type.  Also on branch `hugs-freebsd-execvpe` from
+  master (9beb5db1).
+- a7284466 `pass the build platform to GMP's configure`: GMP 6.1.2's
+  `config.guess` runs `/usr/bin/uname` on FreeBSD, which the sandbox lacks,
+  and probes the CPU.  On GNU/Linux the stdenv replaces `config.guess` with
+  gnu-config's (`updateAutotoolsGnuConfigScriptsHook`); the FreeBSD stdenv
+  has no such hook.
+- 3f17aead `compile the constant generators as gnu89`: under C99 inline
+  semantics, Stg.h's `extern inline` functions (`deRefStablePtr`, GMP's) get
+  external definitions that need the runtime and GMP.  The chain linked the
+  generators with unresolved symbols ignored, which GNU ld resolves to 0 and
+  FreeBSD's `ld-elf.so.1` refuses.  With `-std=gnu89`, as the rest of the
+  chain uses, no symbol is unresolved, and on GNU/Linux the generated
+  headers are bit for bit the same as before.
+- 426eab2d `haskell.compiler.microhs: find the path of mhs on FreeBSD`:
+  MicroHs's `get_executable_path()` knew only Linux and macOS, so on FreeBSD
+  `mhs` fell back to `argv[0]` and looked for its libraries next to the
+  `bin/mhs` symlink.  The patch reads `AT_EXECPATH` with `elf_aux_info()`.
+  Also on branch `microhs-freebsd-executable-path` from master (ff86ed9b).
+- ee2a696b `fix GMP's t-sqrlo test under clang`: GMP 6.1.2's test reads
+  uninitialised guard limbs, which GMP 6.3.0's test fills.  A clang 21 build
+  of GMP 6.1.2 on GNU/Linux fails the test the same way, and passes it with
+  the patch.
+- b0e778c7 `raise the stack limit only to the hard limit`: `ulimit -s
+  unlimited` fails for the build user on FreeBSD, whose hard limit is
+  `kern.maxssiz` (512 MB); `ulimit -s hard` gives the most it may have.  On
+  GNU/Linux, where a builder's hard limit is unlimited, nothing changes.
 
 ## Nix with the sandbox
 
@@ -67,7 +99,12 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
 | 47830886556 | 15.0 | Resumed from step 2 of 47816865904 with the same released Nix.  Step 1 (Intel Xeon 6975P-C host, 143 minutes of building) substituted its paths without a crash, built the first `llvm-21.1.8` in 100 minutes, then `lld`, `llvm-binutils` and `freebsd-boot-1-bintools`, and was 42 minutes into the first `clang-21.1.8` at the deadline; it saved 2368 paths.  dmesg lists 15 `opt` and 5 `IslTests` processes ended by SIGABRT in one jail, most likely LLVM's crash and death tests (`not --crash`, gtest death tests) in its check phase; the `llvm` build succeeded.  Cancelled in step 2 for the patched Nix. |
 | 47834856004 | | `ghc-bootstrap-freebsd-nix.yml`: the flake job reproduced the released tarball and built the patched one. |
 | 47837293839 | 15.0 | `ghc-bootstrap-freebsd-sandboxed-probe.yml`: one 40-minute step with the patched Nix, from the same cache as 47830886556.  On an Intel Xeon Platinum 8573C host, the patched Nix passed the sandbox test, substituted all 256 paths from the cache without a crash, and built the first `llvm-21.1.8` until the deadline.  The job then sat idle for 7 minutes: killing the resource log left its `sleep 600` holding ssh's output open (fixed in 65f48e6). |
-| 47847580445 | 15.0 | The chain with the patched Nix, resuming from step 1 of 47830886556 (2368 paths).  Started at 16:07 UTC on 2026-12-07; its steps of up to 280 minutes, nine in all, run on their own until the build finishes or fails. |
+| 47847580445 | 15.0 | The chain with the patched Nix, resuming from step 1 of 47830886556 (2368 paths).  Step 1 (16:07 to 18:38 UTC) and step 2 finished the stdenv: the first `llvm-21.1.8` again (about 85 minutes), `lld`, `clang-21.1.8` (50 minutes), `compiler-rt` and `stdenv-freebsd` at 21:01.  The chain then failed at once in three places: GMP 6.1.2's `config.guess` runs `/usr/bin/uname`; Hugs's `HsBase.h` declares `execvpe`, which FreeBSD's `unistd.h` declares differently since 14.1; and the configured tree's constant generators, linked with unresolved symbols ignored, did not start (`ld-elf.so.1: Undefined symbol "stable_ptr_table"`). |
+| 47935805085 | 15.0 | At yzhou216/nixpkgs 3f17aead (fixes for those three), from step 2 of 47847580445.  Step 1 (14 minutes) built the patched Hugs, whose `executeFile` with an environment works (`hugs/exec-env.hs`), the configured tree and the patched GMP, which then failed its `t-sqrlo` test; and MicroHs, whose `mhs`, started through its `bin/mhs` symlink, found no Prelude. |
+| 47967287635 | 15.0 | At ee2a696b (MicroHs and GMP test fixes), from step 1 of 47935805085.  Step 1 (20 minutes) built GMP 6.1.2 with its tests, MicroHs, cpphs, happy, genprimopcode, the GHC tree and runtime; stage 1 then failed on `ulimit -s unlimited` ("Operation not permitted"). |
+| 47967651841 | 15.0 | `ghc-bootstrap-freebsd-stack.yml`: `kern.maxssiz` is 512 MB, the hard stack limit; `nobody` cannot run `ulimit -s unlimited` but can run `ulimit -s hard`, and root's `unlimited` is cut to 512 MB. |
+| 47970184181 | 15.0 | At b0e778c7 (`ulimit -s hard`), from step 1 of 47967287635.  Started at 02:23 UTC on 2026-12-08. |
+| 47935805082, 47967287530, 47968740620 | x86_64-linux | `ghc-bootstrap-linux-check.yml`: the same attributes at the fixed commits on GNU/Linux, whose derivations the fixes change too.  The first two were cancelled for newer commits after the patched Hugs passed `hugs/exec-env.hs`; 47968740620 builds b0e778c7. |
 
 ## Findings
 
@@ -127,3 +164,12 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
   draft FreeBSD report and patch, not filed
 - `upstream/libuv-poll-nested-kqueue.md`: draft libuv issue, not filed
 - `upstream/kqueue-nonblock.c`: the reproducer
+- `.github/workflows/ghc-bootstrap-linux-check.yml`, `linux/target.env`: the
+  same attributes on x86_64-linux at the commit of `linux/target.env`
+- `hugs/exec-env.hs`: `executeFile` with an environment under Hugs, which
+  `build.sh` and the GNU/Linux check run once Hugs is built
+- `.github/workflows/ghc-bootstrap-freebsd-stack.yml`: the stack size limits
+  of FreeBSD 15.0
+- `upstream/hugs-execvpe.md`: draft Hugs pull request, not filed
+- `upstream/microhs-freebsd-executable-path.md`: draft MicroHs pull request,
+  not filed
