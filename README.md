@@ -83,8 +83,16 @@ runtime modules in one process with one TargetMachine
 (`COMPILE_ALL_D_FILES_AT_ONCE`), so a new global allocated at the address of
 an earlier module's `__moduleRef` gets retained.  The output depends on the
 heap layout of ldc2, not on the bootstrap.  A few objects (exception.o,
-semaphore.o, switch_.o) also have one more or one fewer section.  The stage-3
-diverse double-compiling comparison (ldc-ddc) is in run 48005926214.
+semaphore.o, switch_.o) also have one more or one fewer section.
+
+Stage-3 diverse double-compiling (run 48005926214, logs-ldc-ddc): LDC built
+by each of the two is not bit-identical either.  ldmd2 and the shared Phobos
+libraries match; ldc2, the other tools and about 25 druntime objects differ,
+most by one byte (retain flags), some by much more (gc.o 146 KB, io.o,
+switch_.o, dwarf.o).  Not analysed further: the retain leak also hits the
+compiler, whose D sources compile in one process too, and `--gc-sections`
+then keeps different code.  Checking that needs LLVM with `Used` cleared per
+module, or LDC built with its modules compiled separately.
 
 ## Pitfalls
 
@@ -107,10 +115,11 @@ diverse double-compiling comparison (ldc-ddc) is in run 48005926214.
 
 ## Next steps
 
-1. Read 48005926214 (ldc-ddc: are the two stage-3 LDCs identical apart from
-   the retain flags?) and 48005926153 (`compare` job: same failed tests for
-   both builds?).
+1. Read 48005926153 (`compare` job: same failed tests for both builds?).
 2. If both are clean, move `d-bootstrap-gdc` to `d-bootstrap-gdc-squashed`
    (same tree; lease from `git rev-parse`), and consider sending the ldc
    `D_EXTRA_FLAGS` commit as its own PR.
-3. Optionally report the LLVM `Used` set leak upstream (not posted).
+3. Explain the stage-3 differences: rebuild both with LLVM patched to clear
+   `Used` in `getModuleMetadata` (or `COMPILE_ALL_D_FILES_AT_ONCE=OFF` and
+   separate compiler modules) and compare again.
+4. Optionally report the LLVM `Used` set leak upstream (not posted).
