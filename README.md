@@ -106,12 +106,23 @@ RISE riscv64 runner, "qemu" is QEMU user emulation on ubuntu-24.04.
 | 47896647690 | qemu | 2836ef8 | cancelled, superseded |
 | 47898118907 | native | 610d491 | through gcc46-cxx; gcc10 gets past configure, then fails to link `lto-wrapper`: `.gcc_except_table.*` of `libstdc++.a(locale_init.o)` refers to a discarded section |
 | 47898118820 | qemu | 610d491 | through gcc46-cxx; cancelled in gcc10, superseded |
-| 47923059199 | native | 0bfa217 | through gcc46-cxx (gcc46 7 min, musl 5, gcc46-cxx 33); building gcc10 since 22:21 when this README was written |
-| 47923059146 | qemu | 0bfa217 | through musl; building gcc46-cxx since 22:00 when this README was written |
+| 47923059199 | native | 0bfa217 | through gcc10 (53 min, so the COMDAT fix works); gcc-latest building since 23:14 |
+| 47923059146 | qemu | 0bfa217 | cancelled in gcc46-cxx, superseded by the native runs |
+| 47936834358 | native (`-native2`) | 9573d6f | through tinycc-musl; musl-tools fails: gnutar-musl regenerates `getdate.c` and `doc/Makefile.in`, as `touch` of coreutils 5.0 changes no times (`utime` is a stub in mes-libc) |
+| 47966333187 | native (`-native2`) | e45d868 | running since 01:53 |
 
 The x86_64-linux and i686-linux derivations of `minimal-bootstrap.test` are
 the same at ec8580b, 2fc9837, 2836ef8, 610d491 and 0bfa217, so 47871699888
 covers them all.
+
+From 9573d6f on, the riscv64 changes apply only on riscv64, so the
+x86_64-linux and i686-linux derivations of `stdenv`, `minimal-bootstrap.test`
+and `hello` are the same as on master at the merge base 09a32ca, as
+`nix-instantiate` shows.  The riscv64 derivations of mes,
+tinycc-bootstrappable and tinycc-mes stayed the same, so the chain kept their
+cache; the split of `static-link.patch` rebuilds tinycc-musl and what follows.
+The workflow `minimal-bootstrap-riscv64-native2.yml` builds these revisions,
+so that 47923059199 could carry on with 0bfa217.
 
 ## Outcome
 
