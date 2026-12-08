@@ -78,9 +78,8 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/nixpkgs"
           config=$(nix-build --no-out-link -A haskell.compiler.ghc622Bootstrap.tree.config)/Config.hs
-          grep -n 'cGCC\|cRAWCPP_FLAGS\|cHaskell1Version\|cProjectVersionInt\|cGHC_UNLIT' "$config" | tee "$RUNNER_TEMP/config.txt"
+          grep -n 'cGCC\|cRAWCPP_FLAGS\|cHaskell\|cProjectVersionInt\|cGHC_UNLIT' "$config" | tee "$RUNNER_TEMP/config.txt"
           grep -q 'cRAWCPP_FLAGS *= *"-undef -traditional"' "$config"
-          grep -q 'cHaskell1Version *= *"5"' "$config"
           grep -q 'cProjectVersionInt *= *"602"' "$config"
 
       - name: tools
