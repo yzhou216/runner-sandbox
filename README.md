@@ -19,15 +19,16 @@ resumes from it (`.github/workflows/ghc-bootstrap-freebsd-sandboxed*.yml`,
 
 ## Status
 
-As of 07:15 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
+As of 08:05 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
 47847580445, at 21:01 UTC on 2026-12-07), and with the fixes below the chain
 builds in the sandbox up to and including GHC 6.2.2's libraries: Hugs,
 MicroHs and cpphs, happy, GMP 6.1.2 with its tests, the configured GHC tree
 with its generated sources, the runtime, stage 1 (8 minutes), base (23
-minutes) and haskell98 (2 minutes), all in run 47977791397.  Run 48006867182
-continues with stage 2, which takes about two hours on GNU/Linux.  On
-GNU/Linux the fixes keep the chain working: run 47977791392 built every
-attribute with gcc at 03291308.
+minutes) and haskell98 (2 minutes), first in run 47977791397.  Run
+48015432541 (at fe9619fe) continues with stage 2, which takes about two
+hours on GNU/Linux, and run 48015432591 builds the same commit with clang on
+GNU/Linux.  On GNU/Linux the fixes keep the chain working: run 47977791392
+built every attribute with gcc at 03291308.
 
 The fixes are on yzhou216/nixpkgs branch
 `ghc-bootstrap-503150-freebsd-fixes`, which is `ghc-bootstrap-503150-freebsd`
@@ -86,6 +87,12 @@ The fixes are on yzhou216/nixpkgs branch
   moves left, and stage 2 failed to parse UniqFM.lhs (run 47977791397).  The
   three lines of code this affects (UniqFM, Simplify, SetLevels) are now
   indented with spaces, to the same column.
+- fe9619fe `apply the clang patch to the stage 2 source`: stages 2 to 5
+  compile the pristine tarball (`stage2-src` in `stage2.nix`), not the
+  patched tree that stage 1 compiles, so they missed `clang-cpp.patch`, and
+  stage 2 failed on UniqFM.lhs again (run 48006867182, and job `clang` of
+  48006867100).  `cpp/compare.sh` on the pristine sources with the patch
+  and the chain's Ctype fixup gives the same result as on the tree.
 
 ## Nix with the sandbox
 
@@ -134,10 +141,12 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
 | 47970184181 | 15.0 | At b0e778c7 (`ulimit -s hard`), from step 1 of 47967287635.  Step 1 built stage 1 (02:25 to 02:32 UTC); base then failed at once: `base-order.py` found no `gcc` (`FileNotFoundError`). |
 | 47972579982 | 15.0 | At bb87dab1 (the C compiler as `cc`), from step 1 of 47970184181, with a 280-minute step 1.  Stage 1 was built again (its `cGCC` changed); base then failed at once on clang's preprocessing of `GHC/Base.lhs` ("invalid preprocessing directive" at each `  #-}`). |
 | 47977791397 | 15.0 | At 03291308 (clang preprocessing Haskell as GNU cpp), from step 1 of 47972579982.  Stage 1 (8 minutes), base (23 minutes) and haskell98 (2 minutes) built; stage2-hc then failed to parse `utils/UniqFM.lhs` line 337, which clang's cpp had indented by its column in bytes. |
-| 48006867182 | 15.0 | At 750b4c7a (the layout kept), from step 1 of 47977791397.  Started at 07:00 UTC on 2026-12-08. |
+| 48006867182 | 15.0 | At 750b4c7a (the layout kept), from step 1 of 47977791397.  Stage 1, base and haskell98 built again (the tree changed); stage2-hc failed on `UniqFM.lhs` line 337 again, because stage 2 compiles the pristine tarball without the patch. |
+| 48015432541 | 15.0 | At fe9619fe (the patch in the stage 2 source), from step 1 of 48006867182.  Started at 08:00 UTC on 2026-12-08. |
 | 47935805082, 47967287530, 47968740620, 47972579838 | x86_64-linux | `ghc-bootstrap-linux-check.yml`: the same attributes at the fixed commits on GNU/Linux, whose derivations the fixes change too.  All four were cancelled for newer commits, after the patched Hugs passed `hugs/exec-env.hs`. |
 | 47977791392 | x86_64-linux | At 03291308: job `build` (gcc) built all the attributes, the fixpoint, hello, fork and compact tests included, in 3 h 17 min.  Job `clang`, the same attributes with `clangStdenv` for the chain (`linux/clang-chain.nix`), failed in stage2-hc on `UniqFM.lhs` line 337 as FreeBSD did. |
-| 48006867100 | x86_64-linux | At 750b4c7a: jobs `build` and `clang`.  Started at 07:00 UTC on 2026-12-08. |
+| 48006867100 | x86_64-linux | At 750b4c7a: job `clang` failed on `UniqFM.lhs` as FreeBSD did; job `build` (gcc) started at 07:00 UTC on 2026-12-08. |
+| 48015432591 | x86_64-linux | `ghc-bootstrap-linux-clang.yml`, the clang job on its own at the commit of `linux/clang.env`, so that it does not cancel the gcc job: fe9619fe.  Started at 08:00 UTC on 2026-12-08. |
 
 ## Findings
 
@@ -245,6 +254,8 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
   (andreabedini/ghc-bootstrap), not filed
 - `upstream/ghc-bootstrap-clang-cpp.md`: draft pull request for the chain's
   source with `clang-cpp.patch`, not filed
+- `.github/workflows/ghc-bootstrap-linux-clang.yml`, `linux/clang.env`: the
+  clang job alone, at its own commit
 - `linux/clang-chain.nix`: the chain on `clangStdenv`, for job `clang` of
   the GNU/Linux check
 - `cpp/compare.sh`, `cpp/cppnorm.sh`, `cpp/layoutnorm.sh`: the comparison of

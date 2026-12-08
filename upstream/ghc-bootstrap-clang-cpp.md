@@ -12,8 +12,9 @@ patch in `ghc622/patches/` with the content of yzhou216/nixpkgs branch
 (`pkgs/development/compilers/ghc/bootstrap/6.2.2/clang-cpp.patch`, at
 750b4c7a).  Nixpkgs applies it to the tarball before the chain's patches,
 which still apply after it; as a chain patch it would need its line numbers
-checked against the patched tree.  It goes with
-`upstream/ghc-bootstrap-cc.md`.
+checked against the patched tree.  Stage 2 compiles the pristine tarball,
+so the patch has to reach its source as well (Nixpkgs fe9619fe).  It goes
+with `upstream/ghc-bootstrap-cc.md`.
 
 ## Title
 
