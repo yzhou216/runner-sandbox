@@ -14,6 +14,7 @@ on:
       - chez-bootstrap/build.sh
       - chez-bootstrap/compare.sh
       - chez-bootstrap/pb.nix
+      - chez-bootstrap/fasl-equal.ss
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true

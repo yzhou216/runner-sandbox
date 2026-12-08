@@ -21,7 +21,9 @@ cp "$tree/src/bc/src/startup.inc" logs/startup.inc.shipped
 cd "$tree/src/expander"
 
 start=$(date +%s)
-"$racket" -l- raco make -v bootstrap-run.rkt 2>&1 | tee "$top/logs/expander-make.log"
+# Minimal Racket has no `raco make`, so call its library directly
+"$racket" -l racket/base -l compiler/cm \
+  -e '(managed-compile-zo "bootstrap-run.rkt")' 2>&1 | tee "$top/logs/expander-make.log"
 read=$PWD/read
 "$racket" bootstrap-run.rkt \
   -t main.rkt -c "$top/work/cache-src" --depends "$top/work/startup-inc-dep.rktd" \
