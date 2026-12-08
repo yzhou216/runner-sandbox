@@ -29,7 +29,7 @@ and LLVM stdenv drvs are identical to master (local `nix-instantiate`).
 Still running unattended when the session stopped:
 
 - 48005926214 (chain, a2cc46d): reuses every closure of 47973077210; ldc-compare
-  and ldc-ddc with the fixed comparison (binutils for `ar`).  Its ldc-check and
+  and ldc-ddc with the fixed comparison already done (see below).  Its ldc-check and
   ldc-binary-check jobs re-run the plain Nixpkgs checkPhase and fail at
   `dshell/test6952.d` as before; ignore them.
 - 48005926153 (ldc check, a2cc46d): the full LDC test suites of both builds
@@ -116,7 +116,7 @@ module, or LDC built with its modules compiled separately.
 ## Next steps
 
 1. Read 48005926153 (`compare` job: same failed tests for both builds?).
-2. If both are clean, move `d-bootstrap-gdc` to `d-bootstrap-gdc-squashed`
+2. If the check is clean, move `d-bootstrap-gdc` to `d-bootstrap-gdc-squashed`
    (same tree; lease from `git rev-parse`), and consider sending the ldc
    `D_EXTRA_FLAGS` commit as its own PR.
 3. Explain the stage-3 differences: rebuild both with LLVM patched to clear
