@@ -180,7 +180,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/tree.tar.gz" -C "$RUNNER_TEMP/tree"
           name=${EXTRA:-nodebug}; name=${name#-D}
           rc=0
-          bash cpp/compare-driver.sh "$RUNNER_TEMP/tree" "$RUNNER_TEMP/work" > "out/full-$name.log" 2>&1 || rc=$?
+          DIFFLINES=400 DIFFDIR="$PWD/out/diffs-$name" bash cpp/compare-driver.sh "$RUNNER_TEMP/tree" "$RUNNER_TEMP/work" > "out/full-$name.log" 2>&1 || rc=$?
           echo "exit status $rc for extra flags '${EXTRA:-none}'" | tee -a "out/full-$name.log"
           { echo "### every module, extra flags ${EXTRA:-none}"; echo '```'; grep -h '^compared\|^exit' "out/full-$name.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           [ "$rc" = 0 ] || [ "$rc" = 4 ]

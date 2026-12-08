@@ -15,6 +15,7 @@
 #   MODULES   dir:path pairs, such as ghc/compiler:prelude/PrimOp.lhs; all
 #             modules of the build when none is given
 #   EXTRA     extra cpp flags in the environment, such as -DDEBUG
+#   DIFFDIR   when set, receives the inputs and outputs of the modules that differ
 #   GCC, CLANG  the compilers, default gcc and clang
 #   bash compare-driver.sh TREE OUTDIR [MODULES...]
 set -u
@@ -62,6 +63,10 @@ for m in "${mods[@]}"; do
   else
     echo "== DIFFERENT: $m"
     diff -U1 "$o/g.l" "$o/c.l" | grep '^[-+@]' | cut -c1-200 | head -"${DIFFLINES:-40}"
+    if [ -n "${DIFFDIR:-}" ]; then
+      mkdir -p "$DIFFDIR"; base=$(realpath -m "$DIFFDIR")/$(echo "$d/$f" | tr / _)
+      cp "$o/g" "$base.gcc.i"; cp "$o/c" "$base.clang.i"; cp "$o/g.l" "$base.gcc.l"; cp "$o/c.l" "$base.clang.l"; cp "$src" "$base.in"
+    fi
   fi
   if [ "$keep" = 1 ]; then
     base=$o/$(echo "$f" | tr / _)
