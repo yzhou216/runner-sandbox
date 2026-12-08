@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Like sbcl-bootstrap-armv7l.yml, but builds SBCL for armv7l-linux from ECL
+# with the (expt 2 29) fix for 32-bit platforms (ARMV7L32 in
+# sbcl-bootstrap/target.env), which unpatched ECL lacks on i686-linux.
+name: sbcl-bootstrap armv7l ecl32
+on:
+  push:
+    paths:
+      - .github/workflows/sbcl-bootstrap-armv7l-ecl32.yml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  armv7l:
+    name: armv7l ecl32 sbcl
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 355
+    env:
+      TREE: new
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command
+            extra-platforms = armv7l-linux
+            # Nixpkgs makes armv7l-linux derivations require this feature
+            extra-system-features = gccarch-armv7-a
+
+      - name: Nixpkgs
+        run: |
+          . sbcl-bootstrap/target.env
+          echo "$TREE: $ARMV7L32"
+          mkdir "$TREE"
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$ARMV7L32.tar.gz" |
+            tar -xz -C "$TREE" --strip-components 1
+          nix config show | grep -E '^(system|extra-platforms|sandbox|max-jobs|cores) '
+
+      - name: check
+        run: bash -x sbcl-bootstrap/armv7l.sh "$TREE" check
+      - name: stdenv
+        run: bash -x sbcl-bootstrap/armv7l.sh "$TREE" stdenv
+      - name: deps
+        run: bash -x sbcl-bootstrap/armv7l.sh "$TREE" deps
+      - name: sbcl
+        run: bash -x sbcl-bootstrap/armv7l.sh "$TREE" sbcl
+      - name: run
+        run: bash -x sbcl-bootstrap/armv7l.sh "$TREE" run
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-armv7l-ecl32
+          path: logs
+          if-no-files-found: ignore
+          retention-days: 30

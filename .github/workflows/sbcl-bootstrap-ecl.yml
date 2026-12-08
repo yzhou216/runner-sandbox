@@ -2,9 +2,9 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Builds SBCL for i686-linux bootstrapped from ECL (sbcl-bootstrap/target.env
-# names the Nixpkgs commits), with the SBCL binary bootstrap as a baseline,
-# and checks whether the aarch64 runner can run AArch32 code.
+# Builds SBCL for i686-linux bootstrapped from ECL with its 32-bit fix (REV32
+# in sbcl-bootstrap/target.env), with the SBCL binary bootstrap (OLD) as a
+# baseline, and checks whether the aarch64 runner can run AArch32 code.
 name: sbcl-bootstrap ecl
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
         run: |
           . sbcl-bootstrap/target.env
           if [[ $TREE == new ]]; then
-            url=https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz
+            url=https://github.com/yzhou216/nixpkgs/archive/$REV32.tar.gz
           else
             url=https://github.com/yzhou216/nixpkgs/archive/$OLD.tar.gz
           fi

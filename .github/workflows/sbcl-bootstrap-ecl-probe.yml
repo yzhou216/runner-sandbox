@@ -2,9 +2,10 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Runs sbcl-bootstrap/ecl-probe.lisp in Nixpkgs' ECL on i686-linux and
-# x86_64-linux, to find why SBCL's genesis sees a negative dynamic space end
-# when ECL hosts the build on i686-linux (run 47968688928).
+# Runs sbcl-bootstrap/ecl-probe.lisp in Nixpkgs' ECL on i686-linux, with
+# (REV32) and without (OLD) the (expt 2 29) fix, and on x86_64-linux, to show
+# why SBCL's genesis sees a negative dynamic space end when ECL hosts the
+# build on i686-linux (run 47968688928).
 name: sbcl-bootstrap ecl probe
 on:
   push:
@@ -23,8 +24,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        attr: [pkgsi686Linux.ecl, ecl]
-    name: probe ${{ matrix.attr }}
+        include:
+          - tree: OLD
+            attr: pkgsi686Linux.ecl
+          - tree: REV32
+            attr: pkgsi686Linux.ecl
+          - tree: REV32
+            attr: ecl
+    name: probe ${{ matrix.tree }} ${{ matrix.attr }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -38,10 +45,12 @@ jobs:
             experimental-features = nix-command
 
       - name: Nixpkgs
+        env:
+          TREE: ${{ matrix.tree }}
         run: |
           . sbcl-bootstrap/target.env
           mkdir new
-          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/${!TREE}.tar.gz" |
             tar -xz -C new --strip-components 1
 
       - name: build ECL
@@ -61,7 +70,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: logs-probe-${{ matrix.attr }}
+          name: logs-probe-${{ matrix.tree }}-${{ matrix.attr }}
           path: logs
           if-no-files-found: ignore
           retention-days: 30
