@@ -19,22 +19,26 @@ resumes from it (`.github/workflows/ghc-bootstrap-freebsd-sandboxed*.yml`,
 
 ## Status
 
-As of 12:10 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
-47847580445, at 21:01 UTC on 2026-12-07), and with the fixes below the whole
-chain builds in the sandbox, up to and including the fixed-point check, in
-run 48018367255 at 46791378: Hugs, MicroHs and cpphs, happy, GMP 6.1.2 with
-its tests, the configured GHC tree with its generated sources, the runtime,
-stage 1, base (24 minutes), haskell98, stage 2 (2 hours 6 minutes for its
-C), stages 3 to 5 (3 minutes each), the boot package database and
-`tests.fixpoint`.  The installed compiler (`inst.nix`) then failed on
-`glafp-utils/lndir/lndir.c`, which clang rejects, as job `clang` of run
-48015432591 did on GNU/Linux.  Run 48055928591 builds d4111423, with lndir
-fixed, from the cache of 48018367255, and run 48055928243 builds the same
-commit with gcc and with clang on GNU/Linux.  On GNU/Linux the fixes keep the
-chain working: job `build` of run 48006867100 built every attribute with gcc
-at 750b4c7a, and a helper session (run 48028508841, branch
-`ghc-bootstrap/2026-12-08-gcc-identical`) found base and haskell98 byte for
-byte the same with gcc at ed369379 and 46791378.
+As of 12:40 UTC on 2026-12-08, the whole chain builds natively on
+x86_64-freebsd in Nix's jail sandbox, with the fixes below: every attribute
+of `freebsd/target.env`, `haskell.compiler.ghc622Bootstrap` and its tests
+`fixpoint`, `hello`, `fork` and `compact`, from Nixpkgs' FreeBSD bootstrap
+tools up.  The FreeBSD stdenv took steps 1 and 2 of run 47847580445 (done at
+21:01 UTC on 2026-12-07).  Run 48018367255 at 46791378 built Hugs, MicroHs
+and cpphs, happy, GMP 6.1.2 with its tests, the configured GHC tree with its
+generated sources, the runtime, stage 1, base (24 minutes), haskell98, stage
+2 (2 hours 6 minutes for its C), stages 3 to 5 (3 minutes each), the boot
+package database and `tests.fixpoint`, and failed in the installed compiler
+(`inst.nix`) on `glafp-utils/lndir/lndir.c`, which clang rejects, as job
+`clang` of run 48015432591 did on GNU/Linux.  Run 48055928591 at d4111423,
+with lndir fixed, resumed from its cache and built the installed compiler
+(15 minutes) and the three program tests, from 12:13 to 12:28 UTC.
+
+On GNU/Linux the fixes keep the chain working: job `build` of run
+48006867100 built every attribute with gcc at 750b4c7a, and a helper session
+(run 48028508841, branch `ghc-bootstrap/2026-12-08-gcc-identical`) found
+base and haskell98 byte for byte the same with gcc at ed369379 and 46791378.
+Run 48055928243 builds d4111423 on GNU/Linux with gcc and with clang.
 
 Stage 2's compiler is the first program of the chain with GHC 6.2.2's
 runtime, and on FreeBSD that runtime stopped at once without 46791378, as
@@ -177,7 +181,7 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
 | 47977791392 | x86_64-linux | At 03291308: job `build` (gcc) built all the attributes, the fixpoint, hello, fork and compact tests included, in 3 h 17 min.  Job `clang`, the same attributes with `clangStdenv` for the chain (`linux/clang-chain.nix`), failed in stage2-hc on `UniqFM.lhs` line 337 as FreeBSD did. |
 | 48006867100 | x86_64-linux | At 750b4c7a: job `clang` failed on `UniqFM.lhs` as FreeBSD did; job `build` (gcc) built every attribute, the tests included, in 3 h 20 min. |
 | 48015432591 | x86_64-linux | `ghc-bootstrap-linux-clang.yml`, the clang job on its own at the commit of `linux/clang.env`, so that it does not cancel the gcc job: fe9619fe.  Built every stage and the fixpoint check with clang; the installed compiler failed on `lndir.c` as on FreeBSD. |
-| 48055928591 | 15.0 | At d4111423 (lndir's prototypes), from step 1 of 48018367255.  Started at 12:04 UTC on 2026-12-08. |
+| 48055928591 | 15.0 | At d4111423 (lndir's prototypes), from step 1 of 48018367255.  Started at 12:04 UTC on 2026-12-08.  Built the installed compiler (12:13 to 12:28) and `tests.hello`, `fork` and `compact`; with the paths of the cache, every attribute is built.  Success. |
 | 48055928243 | x86_64-linux | At d4111423: jobs `build` (gcc) and `clang`.  Started at 12:04 UTC on 2026-12-08. |
 
 ## Findings
@@ -251,7 +255,14 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
   of the files, so none of them could stand in for GNU cpp; nor could gcc,
   which no Nixpkgs FreeBSD build has made and which would take longer than a
   step.  `linux/clang-chain.nix` builds the chain with `clangStdenv` on
-  GNU/Linux, which failed in UniqFM as FreeBSD did.
+  GNU/Linux, which failed in UniqFM as FreeBSD did.  A helper session (run
+  48058204766, branch `ghc-bootstrap/2026-12-08-cpp-skipped-modules`)
+  repeated the comparison on stage 2's source at 46791378 through the
+  driver's own steps, with unlit and the `#include`d primop tables: the same
+  5 of 431 modules differ, and CoreUtils.lhs and PrimOp.lhs, which the first
+  comparison skipped, do not.  With `-DDEBUG`, which the chain never
+  defines, 7 more keep multi-line `ASSERT` calls on several lines, with the
+  same tokens and layout.
 - GHC 6.2.2's runtime gets its heap in megablocks of 1 MB, aligned to 1
   MB, from `mmap` at an address it picks, and the chain's
   `rts/patches/0003-mblock-map-window.patch` makes that 0x500000000 and
