@@ -6,8 +6,9 @@
 # Instantiate haskell.compiler.ghc622Bootstrap of yzhou216/nixpkgs at one
 # commit, find the derivations of GHC 6.2.2's stage1 compiler and its base and
 # haskell98 libraries in the closure, build them with gcc as the chain's C
-# compiler, and pack their outputs as a tarball that keeps the nix/store paths
-# so that another job can compare them after normalising the hashes.
+# compiler, and pack each one's output as a tarball that keeps its nix/store
+# path, so that another job can compare them after normalising the hashes.
+# Packing after each build keeps the earlier tarballs when a later one fails.
 #   bash build.sh REV NAME
 set -euo pipefail
 rev=$1 name=$2
@@ -25,32 +26,24 @@ cd "$nixpkgs"
 
 drv=$(nix-instantiate -A haskell.compiler.ghc622Bootstrap 2>> "$log")
 echo "drv ghc622Bootstrap $drv" | tee -a "$log"
-closure=$(nix-store -qR "$drv" | tee -a "$log")
+nix-store -qR "$drv" > "$out/$name.closure"
+echo "closure $(wc -l < "$out/$name.closure") store paths" | tee -a "$log"
 
-drvs=()
-paths=()
-for pkg in base haskell98 stage1; do
-  d=$(printf '%s\n' "$closure" | grep -E "/ghc-6\.2\.2-$pkg-6\.2\.2\.drv$") || {
+for pkg in stage1 base haskell98; do
+  d=$(grep -E "ghc-6\.2\.2-$pkg-6\.2\.2\.drv$" "$out/$name.closure") || {
     echo "no derivation of $pkg in the closure of $drv" | tee -a "$log" >&2
     exit 1
   }
   echo "drv $pkg $d" | tee -a "$log"
-  drvs+=("$d")
+  time nix-store --realise "$d" 2>&1 | tee -a "$log"
+
+  mapfile -t paths < <(nix-store -q --outputs "$d")
+  [ "${#paths[@]}" -eq 1 ] || {
+    echo "expected one output of $d, got ${#paths[@]}" | tee -a "$log" >&2
+    exit 1
+  }
+  echo "out $pkg ${paths[0]}" | tee -a "$log"
+  tar -czf "$out/$name-$pkg.tar.gz" -C / "${paths[0]#/}"
 done
 
-time nix-store --realise "${drvs[@]}" 2>&1 | tee -a "$log"
-
-for pkg in base haskell98 stage1; do
-  d=$(printf '%s\n' "$closure" | grep -E "/ghc-6\.2\.2-$pkg-6\.2\.2\.drv$")
-  for p in $(nix-store -q --outputs "$d"); do
-    echo "out $pkg $p" | tee -a "$log"
-    paths+=("${p#/}")
-  done
-done
-[ "${#paths[@]}" -eq 3 ] || {
-  echo "expected three outputs, got ${#paths[@]}" | tee -a "$log" >&2
-  exit 1
-}
-
-tar -czf "$out/$name.tar.gz" -C / "${paths[@]}"
 ls -l "$out" | tee -a "$log"

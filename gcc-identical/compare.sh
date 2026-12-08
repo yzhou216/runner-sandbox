@@ -24,8 +24,15 @@ mkdir -p "$work/old" "$work/new" "$out" "$reports"
 say() { printf '%s\n' "$*" | tee -a "$report"; }
 
 for v in old new; do
-  tar -xzf "$out/$v.tar.gz" -C "$work/$v" || {
-    say "cannot unpack $out/$v.tar.gz"
+  for a in "$out/$v"-*.tar.gz; do
+    [ -f "$a" ] || continue
+    tar -xzf "$a" -C "$work/$v" || {
+      say "cannot unpack $a"
+      exit 1
+    }
+  done
+  find "$work/$v/nix/store" -maxdepth 1 -mindepth 1 > /dev/null 2>&1 || {
+    say "nothing unpacked for $v"
     exit 1
   }
 done
