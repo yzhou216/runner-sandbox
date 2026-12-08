@@ -31,12 +31,14 @@ jobs:
           run: |
             freebsd-version -ku
             sysctl kern.maxssiz kern.dflssiz
-            probe='echo "soft $(ulimit -Ss), hard $(ulimit -Hs)"
-              for limit in unlimited hard; do
-                (ulimit -s "$limit" && echo "ulimit -s $limit: ok, now $(ulimit -s)") ||
-                  echo "ulimit -s $limit: failed"
-              done'
+            cat > /tmp/probe.sh <<'PROBE'
+            echo "soft $(ulimit -Ss), hard $(ulimit -Hs)"
+            for limit in unlimited hard; do
+              (ulimit -s "$limit" && echo "ulimit -s $limit: ok, now $(ulimit -s)") ||
+                echo "ulimit -s $limit: failed"
+            done
+            PROBE
             echo "root:"
-            bash -c "$probe" 2>&1
+            bash /tmp/probe.sh 2>&1
             echo "nobody:"
-            su -m nobody -c "bash -c '$probe'" 2>&1
+            su -m nobody -c 'bash /tmp/probe.sh' 2>&1
