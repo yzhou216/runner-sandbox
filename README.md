@@ -19,7 +19,7 @@ resumes from it (`.github/workflows/ghc-bootstrap-freebsd-sandboxed*.yml`,
 
 ## Status
 
-As of 12:40 UTC on 2026-12-08, the whole chain builds natively on
+As of 17:00 UTC on 2026-12-08, the whole chain builds natively on
 x86_64-freebsd in Nix's jail sandbox, with the fixes below: every attribute
 of `freebsd/target.env`, `haskell.compiler.ghc622Bootstrap` and its tests
 `fixpoint`, `hello`, `fork` and `compact`, from Nixpkgs' FreeBSD bootstrap
@@ -38,7 +38,13 @@ On GNU/Linux the fixes keep the chain working: job `build` of run
 48006867100 built every attribute with gcc at 750b4c7a, and a helper session
 (run 48028508841, branch `ghc-bootstrap/2026-12-08-gcc-identical`) found
 base and haskell98 byte for byte the same with gcc at ed369379 and 46791378.
-Run 48055928243 builds d4111423 on GNU/Linux with gcc and with clang.
+At d4111423, the final commit, run 48055928243 built every attribute on
+GNU/Linux both with gcc and with clang for the chain
+(`linux/clang-chain.nix`).  A helper session (run 48028542210, branch
+`ghc-bootstrap/2026-12-08-aarch64-check`) built every attribute on
+aarch64-linux at 46791378; d4111423 adds `lndir-varargs.patch`, which
+`inst.nix` applies there too, so aarch64-linux needs another check at
+d4111423.
 
 Stage 2's compiler is the first program of the chain with GHC 6.2.2's
 runtime, and on FreeBSD that runtime stopped at once without 46791378, as
@@ -182,7 +188,7 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
 | 48006867100 | x86_64-linux | At 750b4c7a: job `clang` failed on `UniqFM.lhs` as FreeBSD did; job `build` (gcc) built every attribute, the tests included, in 3 h 20 min. |
 | 48015432591 | x86_64-linux | `ghc-bootstrap-linux-clang.yml`, the clang job on its own at the commit of `linux/clang.env`, so that it does not cancel the gcc job: fe9619fe.  Built every stage and the fixpoint check with clang; the installed compiler failed on `lndir.c` as on FreeBSD. |
 | 48055928591 | 15.0 | At d4111423 (lndir's prototypes), from step 1 of 48018367255.  Started at 12:04 UTC on 2026-12-08.  Built the installed compiler (12:13 to 12:28) and `tests.hello`, `fork` and `compact`; with the paths of the cache, every attribute is built.  Success. |
-| 48055928243 | x86_64-linux | At d4111423: jobs `build` (gcc) and `clang`.  Started at 12:04 UTC on 2026-12-08. |
+| 48055928243 | x86_64-linux | At d4111423: jobs `build` (gcc) and `clang`.  Started at 12:04 UTC on 2026-12-08.  Both built every attribute, the tests included: `clang` by 15:03, `build` by 16:19. |
 
 ## Findings
 
@@ -226,7 +232,11 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
   the GNU/Linux and Darwin stdenvs do, so every autotools package runs its own
   `config.guess`.  Old ones run `/usr/bin/uname`, which the sandbox lacks, or
   probe the CPU; GMP 6.1.2 failed this way.  a7284466 fixes GMP alone; the
-  stdenv itself would be the place for a general fix.
+  stdenv itself would be the place for a general fix.  A helper session added the hook to the FreeBSD stdenv on fork branch
+  `stdenv-freebsd-gnu-config` (fc884fae, from master 378988ac), with which
+  GMP 6.1.2 builds without a7284466 on FreeBSD 15.0 (runs 48029234676 and
+  48061597779); it rebuilds every FreeBSD package, so it belongs in staging.
+  Once it lands, a7284466 can go.
 - clang's traditional preprocessor is not GNU cpp's for Haskell source.
   Compared on the 448 modules of base, haskell98 and the compiler that a
   configured 6.2.2 tree preprocesses without generated includes, with the
