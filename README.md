@@ -106,10 +106,11 @@ RISE riscv64 runner, "qemu" is QEMU user emulation on ubuntu-24.04.
 | 47896647690 | qemu | 2836ef8 | cancelled, superseded |
 | 47898118907 | native | 610d491 | through gcc46-cxx; gcc10 gets past configure, then fails to link `lto-wrapper`: `.gcc_except_table.*` of `libstdc++.a(locale_init.o)` refers to a discarded section |
 | 47898118820 | qemu | 610d491 | through gcc46-cxx; cancelled in gcc10, superseded |
-| 47923059199 | native | 0bfa217 | through gcc10 (53 min, so the COMDAT fix works); gcc-latest building since 23:14 |
+| 47923059199 | native | 0bfa217 | through gcc10 (53 min, so the COMDAT fix works), gcc-latest (3 h 10 min), static-tools (31 min) and glibc (1 h 32 min); gcc-glibc building since 05:58 on Dec 8; left running |
 | 47923059146 | qemu | 0bfa217 | cancelled in gcc46-cxx, superseded by the native runs |
 | 47936834358 | native (`-native2`) | 9573d6f | through tinycc-musl; musl-tools fails: gnutar-musl regenerates `getdate.c` and `doc/Makefile.in`, as `touch` of coreutils 5.0 changes no times (`utime` is a stub in mes-libc) |
-| 47966333187 | native (`-native2`) | e45d868 | running since 01:53 |
+| 47966333187 | native (`-native2`) | e45d868 | through tinycc-musl; musl-tools fails in gnumake-musl: with a working `touch`, its touches make `configure` newer than `doc/stamp-vti`, and make wants makeinfo |
+| 47969271052 | native (`-native2`) | 8473971 | through musl, gcc46-cxx (32 min) and gcc10 (54 min); gcc-latest building since 05:19 on Dec 8; left running |
 
 The x86_64-linux and i686-linux derivations of `minimal-bootstrap.test` are
 the same at ec8580b, 2fc9837, 2836ef8, 610d491 and 0bfa217, so 47871699888
@@ -122,7 +123,28 @@ and `hello` are the same as on master at the merge base 09a32ca, as
 tinycc-bootstrappable and tinycc-mes stayed the same, so the chain kept their
 cache; the split of `static-link.patch` rebuilds tinycc-musl and what follows.
 The workflow `minimal-bootstrap-riscv64-native2.yml` builds these revisions,
-so that 47923059199 could carry on with 0bfa217.
+so that 47923059199 could carry on with 0bfa217.  The derivations are checked
+again at the last fork head, a31a81a, against master at 09a32ca.
+
+## Still running
+
+When this session stopped (07:15 UTC on Dec 8), two chains were left
+running unattended:
+
+- 47923059199 (0bfa217, `minimal-bootstrap-riscv64-native.yml`): gcc-glibc,
+  then `minimal-bootstrap.test`, the stdenv and hello.
+- 47969271052 (8473971, `minimal-bootstrap-riscv64-native2.yml`):
+  gcc-latest, then static-tools, glibc, gcc-glibc, `minimal-bootstrap.test`,
+  the stdenv and hello.  8473971 has the same riscv64 derivations as the
+  fork head a31a81a, which only changes a comment.
+
+Check them with `gh run view <run> -R yzhou216/runner-sandbox`.  Each job
+uploads `logs-native-<n>` when it ends.  To carry on after a chain stops,
+regenerate `minimal-bootstrap-riscv64-native2.yml` with `FROM_NATIVE=<run>`
+as shown above.  The riscv64 stdenv builds GCC 16.2.0 twice (`xgcc` and the
+final `gcc`) with `--disable-bootstrap`, since `profiledCompiler` is set only
+on x86, so each build should take about as long as gcc-latest and fit in one
+job.
 
 ## Outcome
 
@@ -133,13 +155,14 @@ the RISC-V port, musl built with gcc46, and gcc46-cxx: at 2fc9837 in
 47887103385 and at 610d491 in 47898118907.  QEMU user emulation reached the
 same point at 4a8ec25 in 47868919070.
 
-gcc10 is the furthest milestone reached.  It failed natively first in the
-configure of `gcc/` (fixed at 2836ef8) and then when linking `lto-wrapper`
-against `libstdc++.a` (fixed at 0bfa217).  At 0bfa217, 47923059199 builds
-gcc10 natively and 47923059146 is one step behind under QEMU; both were
-still running when this README was written, so gcc10 and the milestones
-after it are not verified on riscv64 yet.  In the gcc46-cxx of 47923059199,
-the EH table of a COMDAT function in `libstdc++.a` sits in its group.
+gcc10 failed natively first in the configure of `gcc/` (fixed at 2836ef8)
+and then when linking `lto-wrapper` against `libstdc++.a` (fixed at
+0bfa217).  At 0bfa217, 47923059199 built natively gcc10, gcc-latest (GCC
+16.2.0), static-tools and glibc, the furthest milestone reached; gcc-glibc,
+the test, the stdenv and hello were still building or queued when this
+session stopped.  At 8473971, 47969271052 built natively through gcc10 and
+was building gcc-latest.  So the stdenv and hello are not verified on
+riscv64 yet.
 
 The stdenv of riscv64-linux evaluates from minimal-bootstrap, without
 bootstrap-tools, from 2fc9837 on.
@@ -162,8 +185,22 @@ unless it says otherwise:
   destination register, as GNU as does, for musl's riscv64 assembly.
 - `minimal-bootstrap.gnutar-{mes,musl}`: give every unpacked file one mtime,
   since `untar` drops mtimes and the slow board regenerated `getdate.c`.
-- `minimal-bootstrap.gnused`: unpack with gnutar-musl, since gnutar-mes
-  cannot restore mtimes (`utime` is a stub in mes-libc).
+- `minimal-bootstrap.gnused`: unpack with gnutar-musl, which keeps the
+  times of the tarball.
+- `minimal-bootstrap.coreutils`: set times with `utimensat` in `touch`
+  (`coreutils/touch-utimensat.patch`).  `utime` is a stub in mes-libc, so
+  `touch` changed no times and every touch in the chain did nothing; on RISE,
+  gnutar-musl then regenerated `getdate.c` and `doc/Makefile.in`
+  (47936834358).  The fix in Mes itself is the draft
+  `mb/upstream/mes-utime.patch`.
+- `minimal-bootstrap.{gnumake-musl,gnused}`: skip master's touches of the
+  unpacked tree on riscv64.  gnutar-musl keeps the times of the tarball, and
+  with a working `touch` the touches made `configure` newer than
+  `doc/stamp-vti`, so make wanted makeinfo (47966333187).
+- From 9573d6f on, every riscv64 change is gated on riscv64, with the
+  linux-headers `ARCH` and the gcc-glibc `dynamicLinkerGlob` line in the
+  form of the aarch64 branch `minimal-bootstrap-aarch64`, so the x86
+  derivations are those of master.
 - `minimal-bootstrap.tinycc-musl`: do not link shared objects statically, and
   search libc again after libtcc1 in static links.
 - `minimal-bootstrap.linux-headers`: build for the host architecture, as
@@ -203,9 +240,12 @@ unless it says otherwise:
 
 Left for later:
 
-- Follow 47923059199 and 47923059146 through gcc10, gcc-latest, glibc,
-  gcc-glibc, `minimal-bootstrap.test`, the stdenv and hello, and fix what
-  fails there.
+- Follow 47923059199 and 47969271052 through gcc-glibc,
+  `minimal-bootstrap.test`, the stdenv and hello, and fix what fails there
+  on the fork branch, keeping the x86 derivations those of master.  hello
+  also builds curl, openssl and krb5 for its `fetchurl`.
+- Reconcile with the aarch64 branch, which also adds a system to
+  `minbootSupportedSystems`, before a PR; coordinate with Gskartwii.
 - A chain checkpoints only between derivations.  A derivation that needs
   more than the 330 minutes of one job starts again in every job of the
   chain and never finishes; gcc-latest or the GCC of the stdenv may need
