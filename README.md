@@ -19,12 +19,15 @@ resumes from it (`.github/workflows/ghc-bootstrap-freebsd-sandboxed*.yml`,
 
 ## Status
 
-As of 02:45 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
+As of 07:15 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
 47847580445, at 21:01 UTC on 2026-12-07), and with the fixes below the chain
-builds in the sandbox up to and including GHC 6.2.2's stage 1: Hugs, MicroHs
-and cpphs, happy, GMP 6.1.2 with its tests, the configured GHC tree with its
-generated sources, the runtime, and stage 1 (7 minutes).  Run 47972579982
-continues from stage 1 with base.
+builds in the sandbox up to and including GHC 6.2.2's libraries: Hugs,
+MicroHs and cpphs, happy, GMP 6.1.2 with its tests, the configured GHC tree
+with its generated sources, the runtime, stage 1 (8 minutes), base (23
+minutes) and haskell98 (2 minutes), all in run 47977791397.  Run 48006867182
+continues with stage 2, which takes about two hours on GNU/Linux.  On
+GNU/Linux the fixes keep the chain working: run 47977791392 built every
+attribute with gcc at 03291308.
 
 The fixes are on yzhou216/nixpkgs branch
 `ghc-bootstrap-503150-freebsd-fixes`, which is `ghc-bootstrap-503150-freebsd`
@@ -63,7 +66,26 @@ The fixes are on yzhou216/nixpkgs branch
   -E` to order the modules of base, and its `config-hs.mk` names `gcc` as the
   stage compilers' C compiler and preprocessor (`cGCC`); the FreeBSD stdenv
   has clang and no `gcc`.  The patch to the pinned chain source
-  (`applyPatches`) names `cc`, which every stdenv has.
+  (`applyPatches`) names `cc`, which every stdenv has.  3ab30e5c corrects
+  the patch's description.
+- 03291308 `preprocess Haskell source with clang as with GNU cpp`: GHC 6.2.2
+  runs the C compiler's preprocessor in traditional mode on Haskell source,
+  as C (`-x c`), and its sources rely on two ways in which GNU cpp differs
+  from clang there.  clang takes a `#` after leading whitespace for a
+  directive, so the closing `  #-}` of a `RULES` pragma stops it ("invalid
+  preprocessing directive", base in run 47972579982), and it expands a
+  function-like macro only when the `(` follows the name directly, so
+  `ASSERT (e)` stays in the source.  The patch (`6.2.2/clang-cpp.patch`,
+  applied by `tree.nix` and `inst.nix`) makes the driver preprocess Haskell
+  source as `assembler-with-cpp`, as later GHCs do, and drops the space in
+  the ten such macro calls of the modules this build compiles.  See
+  Findings for how it was checked.
+- 750b4c7a `keep the layout of Haskell source under clang`: after a macro
+  call over several lines, or a line ending in a backslash, clang's cpp
+  indents the next line by its column in bytes, so a line indented with tabs
+  moves left, and stage 2 failed to parse UniqFM.lhs (run 47977791397).  The
+  three lines of code this affects (UniqFM, Simplify, SetLevels) are now
+  indented with spaces, to the same column.
 
 ## Nix with the sandbox
 
@@ -110,8 +132,12 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
 | 47967287635 | 15.0 | At ee2a696b (MicroHs and GMP test fixes), from step 1 of 47935805085.  Step 1 (20 minutes) built GMP 6.1.2 with its tests, MicroHs, cpphs, happy, genprimopcode, the GHC tree and runtime; stage 1 then failed on `ulimit -s unlimited` ("Operation not permitted"). |
 | 47967651841 | 15.0 | `ghc-bootstrap-freebsd-stack.yml`: `kern.maxssiz` is 512 MB, the hard stack limit; `nobody` cannot run `ulimit -s unlimited` but can run `ulimit -s hard`, and root's `unlimited` is cut to 512 MB. |
 | 47970184181 | 15.0 | At b0e778c7 (`ulimit -s hard`), from step 1 of 47967287635.  Step 1 built stage 1 (02:25 to 02:32 UTC); base then failed at once: `base-order.py` found no `gcc` (`FileNotFoundError`). |
-| 47972579982 | 15.0 | At bb87dab1 (the C compiler as `cc`), from step 1 of 47970184181, with a 280-minute step 1.  Started at 02:40 UTC on 2026-12-08. |
-| 47935805082, 47967287530, 47968740620, 47972579838 | x86_64-linux | `ghc-bootstrap-linux-check.yml`: the same attributes at the fixed commits on GNU/Linux, whose derivations the fixes change too.  The first three were cancelled for newer commits after the patched Hugs passed `hugs/exec-env.hs`; 47972579838 builds bb87dab1. |
+| 47972579982 | 15.0 | At bb87dab1 (the C compiler as `cc`), from step 1 of 47970184181, with a 280-minute step 1.  Stage 1 was built again (its `cGCC` changed); base then failed at once on clang's preprocessing of `GHC/Base.lhs` ("invalid preprocessing directive" at each `  #-}`). |
+| 47977791397 | 15.0 | At 03291308 (clang preprocessing Haskell as GNU cpp), from step 1 of 47972579982.  Stage 1 (8 minutes), base (23 minutes) and haskell98 (2 minutes) built; stage2-hc then failed to parse `utils/UniqFM.lhs` line 337, which clang's cpp had indented by its column in bytes. |
+| 48006867182 | 15.0 | At 750b4c7a (the layout kept), from step 1 of 47977791397.  Started at 07:00 UTC on 2026-12-08. |
+| 47935805082, 47967287530, 47968740620, 47972579838 | x86_64-linux | `ghc-bootstrap-linux-check.yml`: the same attributes at the fixed commits on GNU/Linux, whose derivations the fixes change too.  All four were cancelled for newer commits, after the patched Hugs passed `hugs/exec-env.hs`. |
+| 47977791392 | x86_64-linux | At 03291308: job `build` (gcc) built all the attributes, the fixpoint, hello, fork and compact tests included, in 3 h 17 min.  Job `clang`, the same attributes with `clangStdenv` for the chain (`linux/clang-chain.nix`), failed in stage2-hc on `UniqFM.lhs` line 337 as FreeBSD did. |
+| 48006867100 | x86_64-linux | At 750b4c7a: jobs `build` and `clang`.  Started at 07:00 UTC on 2026-12-08. |
 
 ## Findings
 
@@ -156,6 +182,35 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
   `config.guess`.  Old ones run `/usr/bin/uname`, which the sandbox lacks, or
   probe the CPU; GMP 6.1.2 failed this way.  a7284466 fixes GMP alone; the
   stdenv itself would be the place for a general fix.
+- clang's traditional preprocessor is not GNU cpp's for Haskell source.
+  Compared on the 448 modules of base, haskell98 and the compiler that a
+  configured 6.2.2 tree preprocesses without generated includes, with the
+  driver's flags (gcc 16.2 and clang 21.1 on GNU/Linux, outputs aligned by
+  their line markers): clang `-x c` fails on 17 of them (`#-}`); clang
+  `-x assembler-with-cpp` fails on none, but left `ASSERT (e)`, `ASSERT2`,
+  `WARN` and `FSLIT` calls unexpanded in eight modules.  The first check
+  after 03291308 squeezed all whitespace after a line's number, which hid a
+  third difference: after a macro call over several lines, or a line ending
+  in a backslash, clang indents the next line by its column in bytes, which
+  counts a tab as one (UniqFM.lhs line 337 in stage 2 of run 47977791397).
+  `cpp/compare.sh` now compares each line's layout column, with Haskell's tab
+  stops, and its tokens.  With `clang-cpp.patch` (750b4c7a) and the chain's
+  patches applied, clang's output has the layout and tokens of gcc's in 423
+  of the 428 modules the build compiles; the other five differ only in
+  comments and in a line break within an explicit `{ }` block of
+  `Foreign/Storable.hs`.  gcc's output is byte for byte the same with `-x c`
+  and `-x assembler-with-cpp` for every module, and with the patch for every
+  module but `DriverPipeline.hs` and the three re-indented ones, whose layout
+  is the same.  Of the other 776 Haskell files of the tree outside OpenGL and
+  GLUT, only a Parsec example and hslibs/object-io (a Windows GUI) differ,
+  neither of which is built, and the 28 `package.conf.in` files that
+  `inst.nix`'s make preprocesses come out the same.  cpphs (`--cpp`)
+  differed from gcc in 54 modules (it leaves macros in comments unexpanded,
+  among others), tradcpp writes no line information, and mcpp failed on half
+  of the files, so none of them could stand in for GNU cpp; nor could gcc,
+  which no Nixpkgs FreeBSD build has made and which would take longer than a
+  step.  `linux/clang-chain.nix` builds the chain with `clangStdenv` on
+  GNU/Linux, which failed in UniqFM as FreeBSD did.
 - `gh run download` of the two step 1 caches (3.7 GB) took 8 minutes;
   `actions/download-artifact` within a run is faster.
 - Nix 2.35.6 worked on AMD EPYC hosts with anyvm's CPU model and on an Intel
@@ -188,3 +243,7 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
   not filed
 - `upstream/ghc-bootstrap-cc.md`: draft pull request for the chain's source
   (andreabedini/ghc-bootstrap), not filed
+- `linux/clang-chain.nix`: the chain on `clangStdenv`, for job `clang` of
+  the GNU/Linux check
+- `cpp/compare.sh`, `cpp/cppnorm.sh`, `cpp/layoutnorm.sh`: the comparison of
+  gcc's and clang's preprocessing of GHC 6.2.2's Haskell source
