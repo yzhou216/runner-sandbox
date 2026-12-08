@@ -1,0 +1,110 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Whether the FreeBSD fixes of the GHC 6.2.2 bootstrap chain change what gcc
+# builds on x86_64-linux.  Job old and job new instantiate
+# haskell.compiler.ghc622Bootstrap at gcc-identical/target.env's two commits,
+# take the derivations of the chain's stage1 compiler and of its base and
+# haskell98 libraries from the closure and build them with gcc, with
+# cache.nixos.org for everything outside the chain.  The compare job unpacks
+# both builds, normalises their store hashes to eeee... and compares the file
+# lists and every file.  6.2.2/clang-cpp.patch changes how the driver runs the
+# C preprocessor on Haskell source, which with gcc should change nothing.
+name: ghc-bootstrap gcc identical
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-gcc-identical.yml
+      - gcc-identical/**
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: old
+            rev: ed369379e7ab4368c43ebfd2fb5bce7534969c1a
+          - name: new
+            rev: 467913785cdace16f0d435350ea45d7f72e80a92
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 4
+            cores = 2
+            log-lines = 80
+            sandbox = true
+
+      - name: disk
+        run: df -h /
+
+      - name: build
+        env:
+          REV: ${{ matrix.rev }}
+          NAME: ${{ matrix.name }}
+        run: bash gcc-identical/build.sh "$REV" "$NAME"
+
+      - name: disk after
+        if: always()
+        run: df -h /
+
+      - name: upload the outputs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: out-${{ matrix.name }}
+          path: gcc-identical/out
+          if-no-files-found: error
+
+  compare:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: download the old outputs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: out-old
+          path: gcc-identical/out
+
+      - name: download the new outputs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: out-new
+          path: gcc-identical/out
+
+      - name: compare
+        run: bash gcc-identical/compare.sh
+
+      - name: upload the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report
+          path: gcc-identical/report
+          if-no-files-found: warn
