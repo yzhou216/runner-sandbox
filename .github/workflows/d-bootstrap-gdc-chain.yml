@@ -101,11 +101,43 @@ jobs:
       previous: ldc
 
   ldc-compare:
-    needs: ldc
+    needs: [ldc, ldc-binary]
     uses: ./.github/workflows/d-bootstrap-gdc-step.yml
     with:
       attr: ldc-compare
+      previous: "{ldc,ldc-binary}"
+
+  # LDC with the upstream binary release as bootstrap, as on Nixpkgs master
+  ldc-binary:
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: ldc-binary
+
+  ldc-binary-check:
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: ldc-binary-check
+
+  ldc-stage3:
+    needs: ldc
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: ldc-stage3
       previous: ldc
+
+  ldc-binary-stage3:
+    needs: ldc-binary
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: ldc-binary-stage3
+      previous: ldc-binary
+
+  ldc-ddc:
+    needs: [ldc-stage3, ldc-binary-stage3]
+    uses: ./.github/workflows/d-bootstrap-gdc-step.yml
+    with:
+      attr: ldc-ddc
+      previous: "{ldc-stage3,ldc-binary-stage3}"
 
   dub:
     needs: ldc

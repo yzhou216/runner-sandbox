@@ -8,6 +8,7 @@
 
 let
   pkgs = import nixpkgs { };
+  inherit (pkgs) lib;
   hello = pkgs.writeText "hello.d" ''
     import std.stdio;
     import std.zlib : crc32;
@@ -30,6 +31,48 @@ let
   ldc-binary = pkgs.ldc.override {
     ldcBootstrap = pkgs.callPackage (nixpkgs + "/pkgs/by-name/ld/ldc/bootstrap.nix") { };
   };
+  # LDC built by the given LDC
+  ldcFrom = ldc: pkgs.ldc.override { ldcBootstrap = ldc; };
+  # Files that differ between two builds of LDC, with the store paths of the
+  # builds themselves replaced, and for static libraries, the differing
+  # members and their section headers
+  compareLdc =
+    name: a: b:
+    pkgs.runCommand name { nativeBuildInputs = [ pkgs.perl ]; } ''
+      hashes='${lib.concatMapStringsSep "|" (p: builtins.substring 11 32 p.outPath) (a.all ++ b.all)}'
+      mkdir a b
+      cp -r ${a} a/out
+      cp -r ${a.include} a/include
+      cp -r ${b} b/out
+      cp -r ${b.include} b/include
+      chmod -R u+w a b
+      find a b -type f -print0 |
+        xargs -0 perl -0777 -pi -e "s/(?:$hashes)/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/g"
+
+      report() {
+        echo "== ${a} vs ${b}"
+        echo "files: $(find a -type f | wc -l) vs $(find b -type f | wc -l)"
+        diff -rq --no-dereference a b || true
+        for f in $(cd a && find . -name '*.a'); do
+          cmp -s a/$f b/$f && continue
+          echo "== members of $f that differ"
+          mkdir -p ar/a ar/b
+          ar t a/$f | sort | uniq -c | while read -r count member; do
+            for i in $(seq "$count"); do
+              (cd ar/a && ar xN "$i" ../../a/$f "$member" && mv "$member" "$i-$member")
+              (cd ar/b && ar xN "$i" ../../b/$f "$member" && mv "$member" "$i-$member")
+              if ! cmp -s "ar/a/$i-$member" "ar/b/$i-$member"; then
+                echo "-- $member ($i): $(cmp -l "ar/a/$i-$member" "ar/b/$i-$member" 2>&1 | wc -l) bytes differ"
+                diff <(readelf -SW "ar/a/$i-$member" | sed -n 's/^ *\[ *[0-9]*\] //p') \
+                  <(readelf -SW "ar/b/$i-$member" | sed -n 's/^ *\[ *[0-9]*\] //p') | head -n 8 || true
+              fi
+            done
+          done
+          rm -r ar
+        done
+      }
+      report | tee $out
+    '';
 in
 {
   inherit (pkgs)
@@ -47,31 +90,18 @@ in
   gdc-bootstrap-gcc15 = pkgs.gdc-bootstrap.cc;
   ldc-stage1 = pkgs.ldc.ldcBootstrap;
   ldc-check = pkgs.ldc.overrideAttrs { doCheck = true; };
+  ldc-binary-check = ldc-binary.overrideAttrs { doCheck = true; };
   ldc-test-no-references = pkgs.ldc.tests.no-references-to-compiler;
   hello-gdc-bootstrap = helloWith "gdc-bootstrap" pkgs.gdc-bootstrap "gdc -o hello hello.d";
   hello-gdc = helloWith "gdc" pkgs.gdc "gdc -o hello hello.d";
   hello-gdmd = helloWith "gdmd" pkgs.gdmd "gdmd -ofhello hello.d";
   hello-ldc = helloWith "ldc" pkgs.ldc "ldc2 -of=hello hello.d";
   hello-dmd = helloWith "dmd" pkgs.dmd "dmd -ofhello hello.d";
-  # Files that differ between LDC built from GDC and LDC built from the binary
-  ldc-compare = pkgs.runCommand "ldc-compare" { } ''
-    report() {
-      for output in out include; do
-        a=${pkgs.ldc}
-        b=${ldc-binary}
-        [ $output = out ] || { a=${pkgs.ldc.include}; b=${ldc-binary.include}; }
-        echo "== $output: $a vs $b"
-        (cd $a && find . -type f | sort) > a.list
-        (cd $b && find . -type f | sort) > b.list
-        diff a.list b.list || true
-        while read -r f; do
-          if [ -f "$b/$f" ] && ! cmp -s "$a/$f" "$b/$f"; then
-            echo "differs: $f ($(stat -c %s "$a/$f") vs $(stat -c %s "$b/$f") bytes)"
-          fi
-        done < a.list
-        echo "files: $(wc -l < a.list), differing: see above"
-      done
-    }
-    report | tee $out
-  '';
+  # LDC built from GDC against LDC built from the binary release
+  ldc-compare = compareLdc "ldc-compare" pkgs.ldc ldc-binary;
+  # Diverse double-compiling: LDC built by each of the two, which should be
+  # identical if both are correct builds of the same source
+  ldc-stage3 = ldcFrom pkgs.ldc;
+  ldc-binary-stage3 = ldcFrom ldc-binary;
+  ldc-ddc = compareLdc "ldc-ddc" (ldcFrom pkgs.ldc) (ldcFrom ldc-binary);
 }
