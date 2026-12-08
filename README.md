@@ -243,6 +243,8 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
   not filed
 - `upstream/ghc-bootstrap-cc.md`: draft pull request for the chain's source
   (andreabedini/ghc-bootstrap), not filed
+- `upstream/ghc-bootstrap-clang-cpp.md`: draft pull request for the chain's
+  source with `clang-cpp.patch`, not filed
 - `linux/clang-chain.nix`: the chain on `clangStdenv`, for job `clang` of
   the GNU/Linux check
 - `cpp/compare.sh`, `cpp/cppnorm.sh`, `cpp/layoutnorm.sh`: the comparison of
