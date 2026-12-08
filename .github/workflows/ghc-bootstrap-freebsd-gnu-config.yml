@@ -1,0 +1,121 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The FreeBSD stdenv with updateAutotoolsGnuConfigScriptsHook (yzhou216/nixpkgs
+# branch stdenv-freebsd-gnu-config), built natively on x86_64-freebsd in a
+# FreeBSD virtual machine on hosted runners, with Nix 2.35's jail sandbox,
+# then GMP 6.1.2 with its old config.guess and common autotools packages
+# (gnu-config/targets.nix).  The build runs in steps of under six hours, each
+# resuming from the store of the one before
+# (ghc-bootstrap-freebsd-gnu-config-step.yml), until it finishes or fails.
+# The first step resumes from a cache that holds the stdenv of the parent
+# commit, whose first stage the change leaves alone.  Job base builds GMP
+# 6.1.2 with that stdenv, where its config.guess must fail on the missing
+# /usr/bin/uname.  freebsd/target.env names the commits, the attributes and
+# the run to resume from.  A push queues behind a running build rather than
+# cancel it.
+name: ghc-bootstrap freebsd gnu-config
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-freebsd-gnu-config.yml
+      - .github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
+      - freebsd/build.sh
+      - freebsd/sandbox-test.nix
+      - freebsd/target.env
+      - gnu-config/*.nix
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  base:
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
+    with:
+      step: base
+      base: true
+      minutes: '120'
+
+  step1:
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
+    with:
+      step: '1'
+      minutes: '280'
+
+  step2:
+    needs: step1
+    if: needs.step1.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
+    with:
+      step: '2'
+      minutes: '280'
+      previous: nix-cache-1
+
+  step3:
+    needs: step2
+    if: needs.step2.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
+    with:
+      step: '3'
+      minutes: '280'
+      previous: nix-cache-2
+
+  step4:
+    needs: step3
+    if: needs.step3.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
+    with:
+      step: '4'
+      minutes: '280'
+      previous: nix-cache-3
+
+  step5:
+    needs: step4
+    if: needs.step4.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
+    with:
+      step: '5'
+      minutes: '280'
+      previous: nix-cache-4
+
+  step6:
+    needs: step5
+    if: needs.step5.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
+    with:
+      step: '6'
+      minutes: '280'
+      previous: nix-cache-5
+
+  step7:
+    needs: step6
+    if: needs.step6.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
+    with:
+      step: '7'
+      minutes: '280'
+      previous: nix-cache-6
+
+  step8:
+    needs: step7
+    if: needs.step7.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
+    with:
+      step: '8'
+      minutes: '280'
+      previous: nix-cache-7
+
+  step9:
+    needs: step8
+    if: needs.step8.outputs.more == 'true'
+    uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
+    with:
+      step: '9'
+      minutes: '280'
+      previous: nix-cache-8
