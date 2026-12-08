@@ -19,7 +19,7 @@ resumes from it (`.github/workflows/ghc-bootstrap-freebsd-sandboxed*.yml`,
 
 ## Status
 
-As of 08:05 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
+As of 08:40 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
 47847580445, at 21:01 UTC on 2026-12-07), and with the fixes below the chain
 builds in the sandbox up to and including GHC 6.2.2's libraries: Hugs,
 MicroHs and cpphs, happy, GMP 6.1.2 with its tests, the configured GHC tree
@@ -29,6 +29,14 @@ minutes) and haskell98 (2 minutes), first in run 47977791397.  Run
 hours on GNU/Linux, and run 48015432591 builds the same commit with clang on
 GNU/Linux.  On GNU/Linux the fixes keep the chain working: run 47977791392
 built every attribute with gcc at 03291308.
+
+Stage 2's compiler is the first program of the chain with GHC 6.2.2's
+runtime, and on FreeBSD that runtime would stop at once: FreeBSD does not
+keep its heap address (see Findings, run 48015916143).  46791378 maps the
+heap there, which the probe of run 48017553397 confirmed, so run 48015432541
+can only show that stage 2 compiles.  Run 48018367255 builds 46791378, from
+the same cache, in `ghc-bootstrap-freebsd-sandboxed-b.yml`, a copy of the
+workflow that runs beside 48015432541 instead of queueing behind it.
 
 The fixes are on yzhou216/nixpkgs branch
 `ghc-bootstrap-503150-freebsd-fixes`, which is `ghc-bootstrap-503150-freebsd`
@@ -93,6 +101,14 @@ The fixes are on yzhou216/nixpkgs branch
   stage 2 failed on UniqFM.lhs again (run 48006867182, and job `clang` of
   48006867100).  `cpp/compare.sh` on the pristine sources with the patch
   and the chain's Ctype fixup gives the same result as on the tree.
+- 46791378 `map the heap at its address on FreeBSD`: the runtime asks
+  `mmap` for its heap at 0x500000000 (the chain's
+  `rts/patches/0003-mblock-map-window.patch`), which FreeBSD takes only as a
+  hint and moves (see Findings).  `6.2.2/rts-mmap-exact-freebsd.patch`,
+  applied by `rts.nix` and `inst.nix` on FreeBSD, asks for the address
+  itself with `MAP_FIXED | MAP_EXCL`, and for any address, as on Darwin, if
+  something is mapped there already.  On GNU/Linux the derivations stay the
+  same.
 
 ## Nix with the sandbox
 
@@ -142,7 +158,10 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
 | 47972579982 | 15.0 | At bb87dab1 (the C compiler as `cc`), from step 1 of 47970184181, with a 280-minute step 1.  Stage 1 was built again (its `cGCC` changed); base then failed at once on clang's preprocessing of `GHC/Base.lhs` ("invalid preprocessing directive" at each `  #-}`). |
 | 47977791397 | 15.0 | At 03291308 (clang preprocessing Haskell as GNU cpp), from step 1 of 47972579982.  Stage 1 (8 minutes), base (23 minutes) and haskell98 (2 minutes) built; stage2-hc then failed to parse `utils/UniqFM.lhs` line 337, which clang's cpp had indented by its column in bytes. |
 | 48006867182 | 15.0 | At 750b4c7a (the layout kept), from step 1 of 47977791397.  Stage 1, base and haskell98 built again (the tree changed); stage2-hc failed on `UniqFM.lhs` line 337 again, because stage 2 compiles the pristine tarball without the patch. |
-| 48015432541 | 15.0 | At fe9619fe (the patch in the stage 2 source), from step 1 of 48006867182.  Started at 08:00 UTC on 2026-12-08. |
+| 48015432541 | 15.0 | At fe9619fe (the patch in the stage 2 source), from step 1 of 48006867182.  Started at 08:00 UTC on 2026-12-08.  Its stage 2 compiler would stop on the heap address (run 48015916143), so it can only show that stage 2 compiles. |
+| 48015916143 | 15.0 | `ghc-bootstrap-freebsd-mblock.yml`: `rts/mblock-probe.c` allocates 201 megablocks as the runtime does, 20 times as root and 20 times as `nobody`.  In every process 199 to 201 came back misaligned and 200 or 201 landed outside the window, from 0x823300000 to 0x3e69c8900000.  Failed, as it should with the runtime as it was. |
+| 48017553397 | 15.0 | The same probe with the first address `mmap` returned, and a variant with `MAP_FIXED \| MAP_EXCL` (`-DEXACT`).  As the runtime was, the hint 0x500000000 came back as a random page from 0x820eff000 to 0x82350b000.  With the exact mapping, all 40 processes got their 201 megablocks at 0x500000000 to 0x51f100000, none misaligned or outside.  `procstat -v` puts the stack (0x800b8e000) and the shared libraries (0x822b77000 on) just above the C heap's 32 GB. |
+| 48018367255 | 15.0 | `ghc-bootstrap-freebsd-sandboxed-b.yml` at 46791378 (the heap address), from step 1 of 48006867182.  Started at 08:18 UTC on 2026-12-08.  Run 48018367202, which the same push queued behind 48015432541 for the same commit, was cancelled. |
 | 47935805082, 47967287530, 47968740620, 47972579838 | x86_64-linux | `ghc-bootstrap-linux-check.yml`: the same attributes at the fixed commits on GNU/Linux, whose derivations the fixes change too.  All four were cancelled for newer commits, after the patched Hugs passed `hugs/exec-env.hs`. |
 | 47977791392 | x86_64-linux | At 03291308: job `build` (gcc) built all the attributes, the fixpoint, hello, fork and compact tests included, in 3 h 17 min.  Job `clang`, the same attributes with `clangStdenv` for the chain (`linux/clang-chain.nix`), failed in stage2-hc on `UniqFM.lhs` line 337 as FreeBSD did. |
 | 48006867100 | x86_64-linux | At 750b4c7a: job `clang` failed on `UniqFM.lhs` as FreeBSD did; job `build` (gcc) started at 07:00 UTC on 2026-12-08. |
@@ -220,6 +239,23 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
   which no Nixpkgs FreeBSD build has made and which would take longer than a
   step.  `linux/clang-chain.nix` builds the chain with `clangStdenv` on
   GNU/Linux, which failed in UniqFM as FreeBSD did.
+- GHC 6.2.2's runtime gets its heap in megablocks of 1 MB, aligned to 1
+  MB, from `mmap` at an address it picks, and the chain's
+  `rts/patches/0003-mblock-map-window.patch` makes that 0x500000000 and
+  refuses any megablock outside the 64 GB from there, which its map of the
+  heap covers.  When `mmap` returns another address, `getMBlocks` gives it
+  back and maps a larger block anywhere.  GNU/Linux keeps a free address
+  hint, but FreeBSD moves a hint that falls where the C heap may grow, up
+  to `kern.maxdsiz` (32 GB) above the data segment, to the end of that area,
+  and with ASLR (on by default in 15.0) to a random page above it.  So the
+  first megablock comes back misaligned, every later one does too, and the
+  runtime stops at its first allocation (runs 48015916143 and 48017553397).
+  `MAP_FIXED | MAP_EXCL` asks for the address itself and fails, without
+  replacing anything, if something is mapped there.  Shared libraries and
+  the stack sit just above the C heap's area, which leaves the heap 12 GB.
+  Later GHCs take the heap wherever `mmap` puts it, with a map of the heap
+  that covers any address, or a reserved range wherever it lies, which the
+  chain's fixed window does not allow.
 - `gh run download` of the two step 1 caches (3.7 GB) took 8 minutes;
   `actions/download-artifact` within a run is faster.
 - Nix 2.35.6 worked on AMD EPYC hosts with anyvm's CPU model and on an Intel
@@ -232,7 +268,11 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
 - `freebsd/build.sh`, `freebsd/sandbox-test.nix`, `freebsd/target.env`: one
   step in the virtual machine
 - `.github/workflows/ghc-bootstrap-freebsd-sandboxed.yml` and `-step.yml`:
-  the chain of steps; `-probe.yml`: one short step beside it
+  the chain of steps; `-probe.yml`: one short step beside it; `-b.yml`: the
+  chain of steps in another concurrency group, started by a change to it
+- `.github/workflows/ghc-bootstrap-freebsd-mblock.yml`, `rts/mblock-probe.c`:
+  where the runtime's megablocks land on FreeBSD 15.0, as the runtime was
+  and with `MAP_FIXED | MAP_EXCL`
 - `.github/workflows/ghc-bootstrap-freebsd-nix.yml`,
   `nix/getmntinfo-2.35.6.patch`: the patched Nix installer tarball
 - `.github/workflows/ghc-bootstrap-freebsd-kqueue.yml`: the reproducer on
@@ -254,6 +294,8 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
   (andreabedini/ghc-bootstrap), not filed
 - `upstream/ghc-bootstrap-clang-cpp.md`: draft pull request for the chain's
   source with `clang-cpp.patch`, not filed
+- `upstream/ghc-bootstrap-mmap-exact-freebsd.md`: draft pull request for the
+  chain's runtime patches with `rts-mmap-exact-freebsd.patch`, not filed
 - `.github/workflows/ghc-bootstrap-linux-clang.yml`, `linux/clang.env`: the
   clang job alone, at its own commit
 - `linux/clang-chain.nix`: the chain on `clangStdenv`, for job `clang` of
