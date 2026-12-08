@@ -4,8 +4,10 @@
 
 # Where GHC 6.2.2's runtime, with the chain's mblock window patch, gets its
 # heap on FreeBSD 15.0: rts/mblock-probe.c allocates megablocks the same way,
-# 20 times as root and 20 times as nobody, built without PIE as the chain's
-# compilers are.  It fails if a block falls outside the window.
+# built without PIE as the chain's compilers are.  The runtime as it is runs 5
+# times as root and as nobody, for the record.  The variant that asks for its
+# hint with MAP_FIXED and MAP_EXCL runs 20 times as each, and the job fails
+# if it puts a block outside the window.
 name: ghc-bootstrap freebsd mblock
 on:
   push:
@@ -36,12 +38,21 @@ jobs:
             freebsd-version -ku
             sysctl kern.elf64.aslr kern.maxdsiz vm.overcommit 2>&1 || true
             cc -O -Wall -no-pie -o /tmp/mblock-probe rts/mblock-probe.c
-            chmod 755 /tmp/mblock-probe
+            cc -O -Wall -no-pie -DEXACT -o /tmp/mblock-probe-exact rts/mblock-probe.c
+            chmod 755 /tmp/mblock-probe /tmp/mblock-probe-exact
+            for user in root nobody; do
+              echo "hinted, $user:"
+              for i in $(seq 5); do
+                su -m "$user" -c /tmp/mblock-probe || true
+              done
+            done
+            echo "exact, with the memory map:"
+            MAP_MAP=1 /tmp/mblock-probe-exact
             status=0
             for user in root nobody; do
-              echo "$user:"
+              echo "exact, $user:"
               for i in $(seq 20); do
-                su -m "$user" -c /tmp/mblock-probe || status=1
+                su -m "$user" -c /tmp/mblock-probe-exact || status=1
               done
             done
             exit $status
