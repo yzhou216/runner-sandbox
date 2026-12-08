@@ -7,8 +7,9 @@
 # PrimOp.lhs, which #include the primop-*.hs-incl tables that only the chain's
 # ghc-6.2.2-tree derivation generates.  Job tree builds that derivation at the
 # commit of cpp/target.env and compares the two modules with and without
-# -DDEBUG; job full compares every module of the build, with and without
-# -DDEBUG, in the tree job's tree.
+# -DDEBUG, in the source of stage 2 (the compiler preprocesses that one with
+# the C compiler); job full compares every module of the build, with and without
+# -DDEBUG, in the same source.
 name: ghc-bootstrap cpp skipped modules
 on:
   push:
@@ -74,6 +75,18 @@ jobs:
           ls "$tree/ghc/compiler/prelude/"primop-*.hs-incl
           df -h /
 
+      # Stages 2 to 5 compile this source, not the tree: the pristine tarball
+      # with clang-cpp.patch, the generated parsers, primop tables (in
+      # ghc/compiler, where -I. finds them), Config.hs and includes of the
+      # tree.  Only a GHC driver preprocesses it, with the C compiler; stage 1
+      # compiles the tree with MicroHs, which has its own preprocessor.
+      - name: build the source of stage 2
+        run: |
+          cd "$RUNNER_TEMP/nixpkgs"
+          nix-build -Q --no-out-link -A haskell.compiler.ghc622Bootstrap.stage2.src | tee "$RUNNER_TEMP/src-path"
+          src=$(cat "$RUNNER_TEMP/src-path")
+          ls "$src/ghc/compiler/"primop-*.hs-incl
+
       - name: the driver's settings
         run: |
           cd "$RUNNER_TEMP/nixpkgs"
@@ -95,7 +108,7 @@ jobs:
       - name: the two modules
         run: |
           mkdir out
-          tree=$(cat "$RUNNER_TEMP/tree-path")
+          tree=$(cat "$RUNNER_TEMP/src-path")
           # shellcheck disable=SC2086 # MODULES holds words
           for extra in "" -DDEBUG; do
             name=${extra:-nodebug}; name=${name#-D}
@@ -108,7 +121,7 @@ jobs:
           { echo '### the two modules'; echo '```'; cat out/status.log; grep -h '^compared\|^==\|^same' out/*.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: tree tarball
-        run: tar -C "$(cat "$RUNNER_TEMP/tree-path")" -czf "$RUNNER_TEMP/tree.tar.gz" .
+        run: tar -C "$(cat "$RUNNER_TEMP/src-path")" -czf "$RUNNER_TEMP/tree.tar.gz" .
 
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
