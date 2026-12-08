@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The test suites of d-bootstrap-check/default.nix.  LDC built from GDC
+# needs the first LDC, which it takes from the artifact of a chain run.
+name: d-bootstrap ldc check
+on:
+  push:
+    paths:
+      - .github/workflows/d-bootstrap-ldc-check.yml
+      - d-bootstrap-check/**
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Chain run that built the first LDC of d-bootstrap/target.env
+  CHAIN_RUN: 47973077210
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - attr: ldc-check
+            closure: nix-ldc-stage1
+          - attr: ldc-binary-check
+            closure: ''
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: wimpysworld/nothing-but-nix@b2574ec1cf1462bee0a34de0fb6ff11ad3c43cb2 # v12
+        with:
+          hatchet-protocol: rampage
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: |
+            system-features = nixos-test benchmark big-parallel kvm
+            build-dir = /nix/var/nix/builds
+
+      - name: Nixpkgs
+        run: |
+          . d-bootstrap/target.env
+          sudo mkdir -p /nix/var/nix/builds
+          mkdir nixpkgs logs
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C nixpkgs --strip-components 1
+
+      - name: import the closure of the chain run
+        if: matrix.closure != ''
+        env:
+          CLOSURE: ${{ matrix.closure }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$CHAIN_RUN" -R "$GITHUB_REPOSITORY" -n "$CLOSURE" -D closure
+          tar -C closure -xf closure/nix-cache.tar
+          mapfile -t paths < <(cat closure/cache-out/*.outputs)
+          nix copy --no-check-sigs --from "file://$PWD/closure/cache-out" "${paths[@]}"
+
+      - name: build
+        env:
+          ATTR: ${{ matrix.attr }}
+        run: |
+          drv=$(nix-instantiate d-bootstrap-check --arg nixpkgs ./nixpkgs -A "$ATTR")
+          echo "$drv"
+          if ! nix-store --realise "$drv" > "logs/$ATTR.log" 2>&1; then
+            nix-store -l "$drv" > "logs/$ATTR-drv.log" 2>&1 || true
+            grep -E 'Test +#|tests passed|tests failed|TARGET FAILED|^[[:space:]]+[0-9]+ - ' "logs/$ATTR-drv.log" || true
+            tail -n 60 "logs/$ATTR-drv.log"
+            exit 1
+          fi
+          nix-store -l "$drv" > "logs/$ATTR-drv.log" 2>&1 || true
+          grep -E 'Test +#|tests passed|tests failed' "logs/$ATTR-drv.log" || true
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ matrix.attr }}
+          path: logs
+          if-no-files-found: ignore
+          retention-days: 30
