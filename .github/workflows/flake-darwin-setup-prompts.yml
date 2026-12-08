@@ -45,10 +45,18 @@ jobs:
           sudo sysadminctl -addUser tester -fullName Tester \
             -password "$password" -admin -home /Users/tester
           sudo createhomedir -c -u tester || true
-          echo 'Defaults:tester timestamp_timeout=2' |
-            sudo tee /etc/sudoers.d/tester
-          sudo visudo -cf /etc/sudoers.d/tester
+          # The runner lets everyone run sudo without a password, so a rule
+          # that sudo matches after it asks tester for one
+          sudo grep -rn NOPASSWD /etc/sudoers /etc/sudoers.d || true
+          printf '%s\n' 'Defaults:tester timestamp_timeout=2' \
+            'tester ALL=(ALL) PASSWD: ALL' |
+            sudo tee /etc/sudoers.d/zz-tester
+          sudo visudo -cf /etc/sudoers.d/zz-tester
           sudo -l -U tester
+          if sudo -u tester sudo -n true; then
+            echo 'tester runs sudo without a password' >&2
+            exit 1
+          fi
       - name: Full Disk Access for Terminal
         run: |
           tcc='/Library/Application Support/com.apple.TCC/TCC.db'
@@ -73,7 +81,7 @@ jobs:
             /bin/bash -c 'sudo -v && sleep 150;
               if sudo -n true 2>/dev/null; then echo CACHED; else echo EXPIRED; fi' |
             tee "$RUNNER_TEMP/out/control.log"
-          grep -q EXPIRED "$RUNNER_TEMP/out/control.log"
+          grep -q '^EXPIRED' "$RUNNER_TEMP/out/control.log"
       - name: darwin_setup.sh asks for the password once
         run: |
           expect -f darwin-setup/password.exp tester \
