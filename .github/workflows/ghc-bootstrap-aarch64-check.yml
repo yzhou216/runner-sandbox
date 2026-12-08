@@ -75,8 +75,9 @@ jobs:
           end=$(date +%s)
           echo "build status $status after $((end - start)) s"
           echo "$((end - start)) s" > "$GITHUB_WORKSPACE/logs/duration.txt"
-          grep -oE '/nix/store/[a-z0-9]+-[^'"'"']+\.drv' \
-            "$GITHUB_WORKSPACE/logs/build.log" | sort -u \
+          grep -E "error: (build of|builder for) '" \
+            "$GITHUB_WORKSPACE/logs/build.log" |
+            grep -oE '/nix/store/[a-z0-9]+-[^'"'"']+\.drv' | sort -u \
             > "$GITHUB_WORKSPACE/logs/failed-drvs.txt" || true
           while read -r drv; do
             nix log "$drv" > "$GITHUB_WORKSPACE/logs/$(basename "$drv" .drv).log" 2>&1 || true
