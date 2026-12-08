@@ -22,22 +22,19 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: aarch64-darwin-r12-1, runner: macos-latest, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: aarch64-darwin-r12-2, runner: macos-latest, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: aarch64-darwin-r12-3, runner: macos-latest, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: aarch64-linux-r12-1, runner: ubuntu-24.04-arm, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: aarch64-linux-r12-2, runner: ubuntu-24.04-arm, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: aarch64-linux-r12-3, runner: ubuntu-24.04-arm, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: aarch64-linux-r12-4, runner: ubuntu-24.04-arm, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: aarch64-linux-r12-5, runner: ubuntu-24.04-arm, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: x86_64-linux-r12-1, runner: ubuntu-latest, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: x86_64-linux-r12-2, runner: ubuntu-latest, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: x86_64-linux-r12-3, runner: ubuntu-latest, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: x86_64-linux-r12-4, runner: ubuntu-latest, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: x86_64-linux-r12-5, runner: ubuntu-latest, tree: dfa9f9be5058cf6458142d412d9ad8d385767fcb, structured: "true" }
-          - { batch: aarch64-darwin-r12qt-1, runner: macos-latest, tree: 36e34320ce1bc2b862e10d804326cd1a2acf7757, structured: "true" }
-          - { batch: aarch64-linux-r12qt-1, runner: ubuntu-24.04-arm, tree: 36e34320ce1bc2b862e10d804326cd1a2acf7757, structured: "true" }
-          - { batch: x86_64-linux-r12qt-1, runner: ubuntu-latest, tree: 36e34320ce1bc2b862e10d804326cd1a2acf7757, structured: "true" }
+          - { batch: x86_64-linux-r13-1, runner: ubuntu-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
+          - { batch: x86_64-linux-r13-2, runner: ubuntu-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
+          - { batch: x86_64-linux-r13-3, runner: ubuntu-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
+          - { batch: x86_64-linux-r13-4, runner: ubuntu-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
+          - { batch: aarch64-linux-r13-1, runner: ubuntu-24.04-arm, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
+          - { batch: aarch64-linux-r13-2, runner: ubuntu-24.04-arm, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
+          - { batch: aarch64-linux-r13-3, runner: ubuntu-24.04-arm, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
+          - { batch: aarch64-darwin-r13-1, runner: macos-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
+          - { batch: aarch64-darwin-r13-2, runner: macos-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
+          - { batch: aarch64-darwin-r13-3, runner: macos-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
+          - { batch: x86_64-linux-r13qt-1, runner: ubuntu-latest, tree: 21e8b3093bf3ac8639e012fb2376e4267127ace2, structured: "true" }
+          - { batch: aarch64-linux-r13qt-1, runner: ubuntu-24.04-arm, tree: 21e8b3093bf3ac8639e012fb2376e4267127ace2, structured: "true" }
+          - { batch: aarch64-darwin-r13qt-1, runner: macos-latest, tree: 21e8b3093bf3ac8639e012fb2376e4267127ace2, structured: "true" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
