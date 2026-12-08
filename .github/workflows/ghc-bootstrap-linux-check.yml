@@ -9,7 +9,8 @@
 # x86_64-linux, with cache.nixos.org for everything outside the chain.  It
 # also runs System.Posix.Process.executeFile with an environment under the
 # patched Hugs, which calls base's renamed execvpe, and shows the stack limits
-# a builder starts with, which `ulimit -s hard` raises it to.
+# a builder starts with, which `ulimit -s hard` raises it to.  Job clang
+# builds the same with clang as the chain's C compiler.
 name: ghc-bootstrap linux check
 on:
   push:
@@ -17,6 +18,7 @@ on:
       - .github/workflows/ghc-bootstrap-linux-check.yml
       - linux/target.env
       - hugs/exec-env.hs
+      - linux/clang-chain.nix
 
 permissions:
   contents: read
@@ -84,6 +86,43 @@ jobs:
           for attr in $ATTRS; do args+=(-A "$attr"); done
           nix-build --dry-run "${args[@]}" 2>&1 | grep -E 'will be (built|fetched)' || true
           nix-build -Q --keep-going --no-out-link "${args[@]}"
+
+      - name: disk
+        if: always()
+        run: df -h /
+
+  # The same with clang as the chain's C compiler (linux/clang-chain.nix),
+  # which finds what FreeBSD's toolchain breaks hours before the FreeBSD
+  # build gets there
+  clang:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 2
+            cores = 2
+            log-lines = 80
+
+      - name: nixpkgs
+        run: |
+          . linux/target.env
+          mkdir "$RUNNER_TEMP/nixpkgs"
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C "$RUNNER_TEMP/nixpkgs" --strip-components 1
+          echo "rev $REV"
+
+      - name: build
+        run: |
+          nix-build --dry-run linux/clang-chain.nix --arg nixpkgs "$RUNNER_TEMP/nixpkgs" 2>&1 |
+            grep -E 'will be (built|fetched)' || true
+          nix-build -Q --keep-going --no-out-link linux/clang-chain.nix --arg nixpkgs "$RUNNER_TEMP/nixpkgs"
 
       - name: disk
         if: always()
