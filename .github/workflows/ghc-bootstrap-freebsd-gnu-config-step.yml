@@ -6,9 +6,11 @@
 # resumes the native build from the binary cache of the step before and builds
 # for the given minutes (freebsd/build.sh).  Every store path then goes into the
 # artifact nix-cache-<step>, also after a failed build, so that a later run can
-# resume from it (FROM in freebsd/target.env).  With base, it builds
+# resume from it (FROM in freebsd/target.env).  The variant base builds
 # BASE_ATTRS at BASE_REV instead, saves nothing, and succeeds only if GMP
-# 6.1.2's own config.guess fails on the missing /usr/bin/uname.
+# 6.1.2's own config.guess fails on the missing /usr/bin/uname.  The variant
+# no-override builds NO_OVERRIDE_ATTRS at NO_OVERRIDE_REV, saves nothing, and
+# succeeds only if a closure then holds the bootstrap tools.
 name: ghc-bootstrap freebsd gnu-config step
 on:
   workflow_call:
@@ -16,10 +18,10 @@ on:
       step:
         type: string
         required: true
-      base:
-        description: Build BASE_ATTRS at BASE_REV and expect the uname failure
-        type: boolean
-        default: false
+      variant:
+        description: Empty, base or no-override (see above)
+        type: string
+        default: ''
       minutes:
         description: How long to build before saving the store, at most 280
         type: string
@@ -66,11 +68,15 @@ jobs:
         env:
           PREVIOUS: ${{ inputs.previous }}
           MINUTES: ${{ inputs.minutes }}
-          BASE: ${{ inputs.base }}
+          VARIANT: ${{ inputs.variant }}
         run: |
           echo "DEADLINE=$(($(date +%s) + MINUTES * 60))" >> "$GITHUB_ENV"
           . freebsd/target.env
-          if [ "$BASE" = true ]; then REV=$BASE_REV; ATTRS=$BASE_ATTRS; SAVE=false; else SAVE=true; fi
+          case $VARIANT in
+            base) REV=$BASE_REV; ATTRS=$BASE_ATTRS; SAVE=false ;;
+            no-override) REV=$NO_OVERRIDE_REV; ATTRS=$NO_OVERRIDE_ATTRS; SAVE=false ;;
+            *) SAVE=true ;;
+          esac
           { echo "REV=$REV"; echo "ATTRS=$ATTRS"; echo "SAVE=$SAVE"; echo "NIX_TARBALL_SHA256=$NIX_TARBALL_SHA256"; } >> "$GITHUB_ENV"
           [ -z "$PREVIOUS" ] || FROM=
           { echo "from=$FROM"; echo "nix-run=$NIX_RUN"; } >> "$GITHUB_OUTPUT"
@@ -171,7 +177,7 @@ jobs:
 
       - name: pack the binary cache
         id: pack
-        if: always() && hashFiles('cache-out/nix-cache-info') != '' && !inputs.base
+        if: always() && hashFiles('cache-out/nix-cache-info') != '' && inputs.variant == ''
         run: |
           rm -rf cache-in
           tar -C "$GITHUB_WORKSPACE" -cf "$RUNNER_TEMP/nix-cache.tar" cache-out
@@ -190,18 +196,25 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: logs-${{ inputs.base && 'base' || inputs.step }}
+          name: logs-${{ inputs.step }}
           path: logs
           if-no-files-found: ignore
 
       - name: outcome
         if: always()
         env:
-          BASE: ${{ inputs.base }}
+          VARIANT: ${{ inputs.variant }}
         run: |
-          if [ "$BASE" = true ]; then
-            [ "$RESULT" = failed ]
-            grep -F '/usr/bin/uname: No such file or directory' logs/nix-build.log
-          else
-            [ "$RESULT" != failed ]
-          fi
+          case $VARIANT in
+            base)
+              [ "$RESULT" = failed ]
+              grep -F '/usr/bin/uname: No such file or directory' logs/nix-build.log
+              ;;
+            no-override)
+              [ "$RESULT" = "done" ]
+              grep -E '^  closure: +[0-9]+ paths, [1-9][0-9]* of them bootstrap-archive' logs/checks.txt
+              ;;
+            *)
+              [ "$RESULT" != failed ]
+              ;;
+          esac
