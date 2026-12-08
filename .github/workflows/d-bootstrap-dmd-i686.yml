@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# pkgsi686Linux.dmd, which still bootstraps from the upstream binary release,
+# at the Nixpkgs commit of d-bootstrap/target.env and at the master commit
+# that the branch d-bootstrap-gdc starts from.  The branch replaces rdmd with
+# `dmd -run` there too.
+name: d-bootstrap dmd i686
+on:
+  push:
+    paths:
+      - .github/workflows/d-bootstrap-dmd-i686.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        nixpkgs: [target, base]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      - name: Nixpkgs
+        env:
+          NIXPKGS: ${{ matrix.nixpkgs }}
+          BASE: 18d85817f5f2d82f1bdee9d01fe67d70008298b1
+        run: |
+          . d-bootstrap/target.env
+          [ "$NIXPKGS" = target ] || REV=$BASE
+          echo "Nixpkgs $REV"
+          mkdir nixpkgs logs
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C nixpkgs --strip-components 1
+
+      - name: build
+        run: |
+          drv=$(nix-instantiate nixpkgs -A pkgsi686Linux.dmd)
+          echo "$drv"
+          nix-store --realise "$drv" 2>&1 | tee logs/dmd-i686.log
+          out=$(nix-store -q --outputs "$drv" | head -n 1)
+          file "$out/bin/dmd"
+          printf 'import std.stdio; void main() { writeln("Hello, world!"); }\n' > hello.d
+          "$out/bin/dmd" -ofhello hello.d
+          ./hello | grep -q 'Hello, world!'
+
+      - name: build log
+        if: failure()
+        run: |
+          drv=$(nix-instantiate nixpkgs -A pkgsi686Linux.dmd)
+          nix-store -l "$drv" > logs/dmd-i686-drv.log 2>&1 || true
+          tail -n 150 logs/dmd-i686-drv.log
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-dmd-i686-${{ matrix.nixpkgs }}
+          path: logs
+          if-no-files-found: ignore
+          retention-days: 30
