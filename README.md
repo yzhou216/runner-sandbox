@@ -19,24 +19,28 @@ resumes from it (`.github/workflows/ghc-bootstrap-freebsd-sandboxed*.yml`,
 
 ## Status
 
-As of 08:40 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
-47847580445, at 21:01 UTC on 2026-12-07), and with the fixes below the chain
-builds in the sandbox up to and including GHC 6.2.2's libraries: Hugs,
-MicroHs and cpphs, happy, GMP 6.1.2 with its tests, the configured GHC tree
-with its generated sources, the runtime, stage 1 (8 minutes), base (23
-minutes) and haskell98 (2 minutes), first in run 47977791397.  Run
-48015432541 (at fe9619fe) continues with stage 2, which takes about two
-hours on GNU/Linux, and run 48015432591 builds the same commit with clang on
-GNU/Linux.  On GNU/Linux the fixes keep the chain working: run 47977791392
-built every attribute with gcc at 03291308.
+As of 12:10 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
+47847580445, at 21:01 UTC on 2026-12-07), and with the fixes below the whole
+chain builds in the sandbox, up to and including the fixed-point check, in
+run 48018367255 at 46791378: Hugs, MicroHs and cpphs, happy, GMP 6.1.2 with
+its tests, the configured GHC tree with its generated sources, the runtime,
+stage 1, base (24 minutes), haskell98, stage 2 (2 hours 6 minutes for its
+C), stages 3 to 5 (3 minutes each), the boot package database and
+`tests.fixpoint`.  The installed compiler (`inst.nix`) then failed on
+`glafp-utils/lndir/lndir.c`, which clang rejects, as job `clang` of run
+48015432591 did on GNU/Linux.  Run 48055928591 builds d4111423, with lndir
+fixed, from the cache of 48018367255, and run 48055928243 builds the same
+commit with gcc and with clang on GNU/Linux.  On GNU/Linux the fixes keep the
+chain working: job `build` of run 48006867100 built every attribute with gcc
+at 750b4c7a, and a helper session (run 48028508841, branch
+`ghc-bootstrap/2026-12-08-gcc-identical`) found base and haskell98 byte for
+byte the same with gcc at ed369379 and 46791378.
 
 Stage 2's compiler is the first program of the chain with GHC 6.2.2's
-runtime, and on FreeBSD that runtime would stop at once: FreeBSD does not
-keep its heap address (see Findings, run 48015916143).  46791378 maps the
-heap there, which the probe of run 48017553397 confirmed, so run 48015432541
-can only show that stage 2 compiles.  Run 48018367255 builds 46791378, from
-the same cache, in `ghc-bootstrap-freebsd-sandboxed-b.yml`, a copy of the
-workflow that runs beside 48015432541 instead of queueing behind it.
+runtime, and on FreeBSD that runtime stopped at once without 46791378, as
+the megablock probe predicted (see Findings): stage3-hc of run 48015432541
+failed with `getMBlocks: 1 megablock(s) at 0x28e8f9b00000 lie outside the
+mblock map window at 0x500000000`.
 
 The fixes are on yzhou216/nixpkgs branch
 `ghc-bootstrap-503150-freebsd-fixes`, which is `ghc-bootstrap-503150-freebsd`
@@ -109,6 +113,13 @@ The fixes are on yzhou216/nixpkgs branch
   itself with `MAP_FIXED | MAP_EXCL`, and for any address, as on Darwin, if
   something is mapped there already.  On GNU/Linux the derivations stay the
   same.
+- d4111423 `give lndir's message functions prototypes`: GHC's copy of
+  X11's `lndir.c` lacks the `Xfuncproto.h` that defines
+  `NeedVarargsPrototypes`, so its `msg()` and `quit()` take `int` arguments
+  in K&R style, and clang rejects the calls that pass them strings
+  (`-Wint-conversion`, an error by default since clang 15; gcc accepts them
+  under `-fpermissive`).  `6.2.2/lndir-varargs.patch`, applied by `inst.nix`,
+  defines it as `Xfuncproto.h` does for an ANSI C compiler.
 
 ## Nix with the sandbox
 
@@ -158,14 +169,16 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
 | 47972579982 | 15.0 | At bb87dab1 (the C compiler as `cc`), from step 1 of 47970184181, with a 280-minute step 1.  Stage 1 was built again (its `cGCC` changed); base then failed at once on clang's preprocessing of `GHC/Base.lhs` ("invalid preprocessing directive" at each `  #-}`). |
 | 47977791397 | 15.0 | At 03291308 (clang preprocessing Haskell as GNU cpp), from step 1 of 47972579982.  Stage 1 (8 minutes), base (23 minutes) and haskell98 (2 minutes) built; stage2-hc then failed to parse `utils/UniqFM.lhs` line 337, which clang's cpp had indented by its column in bytes. |
 | 48006867182 | 15.0 | At 750b4c7a (the layout kept), from step 1 of 47977791397.  Stage 1, base and haskell98 built again (the tree changed); stage2-hc failed on `UniqFM.lhs` line 337 again, because stage 2 compiles the pristine tarball without the patch. |
-| 48015432541 | 15.0 | At fe9619fe (the patch in the stage 2 source), from step 1 of 48006867182.  Started at 08:00 UTC on 2026-12-08.  Its stage 2 compiler would stop on the heap address (run 48015916143), so it can only show that stage 2 compiles. |
+| 48015432541 | 15.0 | At fe9619fe (the patch in the stage 2 source), from step 1 of 48006867182.  Started at 08:00 UTC on 2026-12-08.  Stage 2 built (its C in 2 hours 5 minutes); stage3-hc then failed at 10:16, when stage 2's compiler first ran: `getMBlocks: 1 megablock(s) at 0x28e8f9b00000 lie outside the mblock map window at 0x500000000`, as run 48015916143 predicted. |
 | 48015916143 | 15.0 | `ghc-bootstrap-freebsd-mblock.yml`: `rts/mblock-probe.c` allocates 201 megablocks as the runtime does, 20 times as root and 20 times as `nobody`.  In every process 199 to 201 came back misaligned and 200 or 201 landed outside the window, from 0x823300000 to 0x3e69c8900000.  Failed, as it should with the runtime as it was. |
 | 48017553397 | 15.0 | The same probe with the first address `mmap` returned, and a variant with `MAP_FIXED \| MAP_EXCL` (`-DEXACT`).  As the runtime was, the hint 0x500000000 came back as a random page from 0x820eff000 to 0x82350b000.  With the exact mapping, all 40 processes got their 201 megablocks at 0x500000000 to 0x51f100000, none misaligned or outside.  `procstat -v` puts the stack (0x800b8e000) and the shared libraries (0x822b77000 on) just above the C heap's 32 GB. |
-| 48018367255 | 15.0 | `ghc-bootstrap-freebsd-sandboxed-b.yml` at 46791378 (the heap address), from step 1 of 48006867182.  Started at 08:18 UTC on 2026-12-08.  Run 48018367202, which the same push queued behind 48015432541 for the same commit, was cancelled. |
+| 48018367255 | 15.0 | `ghc-bootstrap-freebsd-sandboxed-b.yml` at 46791378 (the heap address), from step 1 of 48006867182.  Started at 08:18 UTC on 2026-12-08.  Run 48018367202, which the same push queued behind 48015432541 for the same commit, was cancelled.  Built the runtime, base, haskell98, stage 2 (08:50 to 10:56), stages 3 to 5, the boot package database and `tests.fixpoint` (passed at 11:11).  The installed compiler failed at 11:04 on `glafp-utils/lndir/lndir.c` (`-Wint-conversion` errors under clang 21), so `tests.hello`, `fork` and `compact` did not run. |
 | 47935805082, 47967287530, 47968740620, 47972579838 | x86_64-linux | `ghc-bootstrap-linux-check.yml`: the same attributes at the fixed commits on GNU/Linux, whose derivations the fixes change too.  All four were cancelled for newer commits, after the patched Hugs passed `hugs/exec-env.hs`. |
 | 47977791392 | x86_64-linux | At 03291308: job `build` (gcc) built all the attributes, the fixpoint, hello, fork and compact tests included, in 3 h 17 min.  Job `clang`, the same attributes with `clangStdenv` for the chain (`linux/clang-chain.nix`), failed in stage2-hc on `UniqFM.lhs` line 337 as FreeBSD did. |
-| 48006867100 | x86_64-linux | At 750b4c7a: job `clang` failed on `UniqFM.lhs` as FreeBSD did; job `build` (gcc) started at 07:00 UTC on 2026-12-08. |
-| 48015432591 | x86_64-linux | `ghc-bootstrap-linux-clang.yml`, the clang job on its own at the commit of `linux/clang.env`, so that it does not cancel the gcc job: fe9619fe.  Started at 08:00 UTC on 2026-12-08. |
+| 48006867100 | x86_64-linux | At 750b4c7a: job `clang` failed on `UniqFM.lhs` as FreeBSD did; job `build` (gcc) built every attribute, the tests included, in 3 h 20 min. |
+| 48015432591 | x86_64-linux | `ghc-bootstrap-linux-clang.yml`, the clang job on its own at the commit of `linux/clang.env`, so that it does not cancel the gcc job: fe9619fe.  Built every stage and the fixpoint check with clang; the installed compiler failed on `lndir.c` as on FreeBSD. |
+| 48055928591 | 15.0 | At d4111423 (lndir's prototypes), from step 1 of 48018367255.  Started at 12:04 UTC on 2026-12-08. |
+| 48055928243 | x86_64-linux | At d4111423: jobs `build` (gcc) and `clang`.  Started at 12:04 UTC on 2026-12-08. |
 
 ## Findings
 
