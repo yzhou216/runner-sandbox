@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Where GHC 6.2.2's runtime, with the chain's mblock window patch, gets its
+# heap on FreeBSD 15.0: rts/mblock-probe.c allocates megablocks the same way,
+# 20 times as root and 20 times as nobody, built without PIE as the chain's
+# compilers are.  It fails if a block falls outside the window.
+name: ghc-bootstrap freebsd mblock
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-freebsd-mblock.yml
+      - rts/mblock-probe.c
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  mblock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.0'
+          run: |
+            freebsd-version -ku
+            sysctl kern.elf64.aslr kern.maxdsiz vm.overcommit 2>&1 || true
+            cc -O -Wall -no-pie -o /tmp/mblock-probe rts/mblock-probe.c
+            chmod 755 /tmp/mblock-probe
+            status=0
+            for user in root nobody; do
+              echo "$user:"
+              for i in $(seq 20); do
+                su -m "$user" -c /tmp/mblock-probe || status=1
+              done
+            done
+            exit $status
