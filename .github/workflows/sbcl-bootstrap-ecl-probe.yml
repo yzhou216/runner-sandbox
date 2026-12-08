@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs sbcl-bootstrap/ecl-probe.lisp in Nixpkgs' ECL on i686-linux and
+# x86_64-linux, to find why SBCL's genesis sees a negative dynamic space end
+# when ECL hosts the build on i686-linux (run 47968688928).
+name: sbcl-bootstrap ecl probe
+on:
+  push:
+    paths:
+      - .github/workflows/sbcl-bootstrap-ecl-probe.yml
+      - sbcl-bootstrap/ecl-probe.lisp
+      - sbcl-bootstrap/ecl-probe-file.lisp
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        attr: [pkgsi686Linux.ecl, ecl]
+    name: probe ${{ matrix.attr }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command
+
+      - name: Nixpkgs
+        run: |
+          . sbcl-bootstrap/target.env
+          mkdir new
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C new --strip-components 1
+
+      - name: build ECL
+        env:
+          ATTR: ${{ matrix.attr }}
+        run: |
+          mkdir -p logs
+          nix-build ./new -A "$ATTR" -o ecl 2>&1 | tee logs/ecl.log
+          file -L ecl/bin/ecl | tee logs/file.txt
+
+      - name: probe
+        run: |
+          ecl/bin/ecl --norc --load sbcl-bootstrap/ecl-probe.lisp 2>&1 |
+            tee logs/probe.txt
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-probe-${{ matrix.attr }}
+          path: logs
+          if-no-files-found: ignore
+          retention-days: 30
