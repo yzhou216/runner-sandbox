@@ -19,11 +19,12 @@ resumes from it (`.github/workflows/ghc-bootstrap-freebsd-sandboxed*.yml`,
 
 ## Status
 
-As of 02:30 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
+As of 02:45 UTC on 2026-12-08, the FreeBSD stdenv is built (step 2 of run
 47847580445, at 21:01 UTC on 2026-12-07), and with the fixes below the chain
-builds in the sandbox up to GHC 6.2.2's stage 1: Hugs, MicroHs and cpphs,
-happy, GMP 6.1.2 with its tests, the configured GHC tree with its generated
-sources, and the runtime.  Run 47970184181 continues from stage 1.
+builds in the sandbox up to and including GHC 6.2.2's stage 1: Hugs, MicroHs
+and cpphs, happy, GMP 6.1.2 with its tests, the configured GHC tree with its
+generated sources, the runtime, and stage 1 (7 minutes).  Run 47972579982
+continues from stage 1 with base.
 
 The fixes are on yzhou216/nixpkgs branch
 `ghc-bootstrap-503150-freebsd-fixes`, which is `ghc-bootstrap-503150-freebsd`
@@ -58,6 +59,11 @@ The fixes are on yzhou216/nixpkgs branch
   unlimited` fails for the build user on FreeBSD, whose hard limit is
   `kern.maxssiz` (512 MB); `ulimit -s hard` gives the most it may have.  On
   GNU/Linux, where a builder's hard limit is unlimited, nothing changes.
+- bb87dab1 `run the C compiler as cc`: the chain's `base-order.py` runs `gcc
+  -E` to order the modules of base, and its `config-hs.mk` names `gcc` as the
+  stage compilers' C compiler and preprocessor (`cGCC`); the FreeBSD stdenv
+  has clang and no `gcc`.  The patch to the pinned chain source
+  (`applyPatches`) names `cc`, which every stdenv has.
 
 ## Nix with the sandbox
 
@@ -103,8 +109,9 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
 | 47935805085 | 15.0 | At yzhou216/nixpkgs 3f17aead (fixes for those three), from step 2 of 47847580445.  Step 1 (14 minutes) built the patched Hugs, whose `executeFile` with an environment works (`hugs/exec-env.hs`), the configured tree and the patched GMP, which then failed its `t-sqrlo` test; and MicroHs, whose `mhs`, started through its `bin/mhs` symlink, found no Prelude. |
 | 47967287635 | 15.0 | At ee2a696b (MicroHs and GMP test fixes), from step 1 of 47935805085.  Step 1 (20 minutes) built GMP 6.1.2 with its tests, MicroHs, cpphs, happy, genprimopcode, the GHC tree and runtime; stage 1 then failed on `ulimit -s unlimited` ("Operation not permitted"). |
 | 47967651841 | 15.0 | `ghc-bootstrap-freebsd-stack.yml`: `kern.maxssiz` is 512 MB, the hard stack limit; `nobody` cannot run `ulimit -s unlimited` but can run `ulimit -s hard`, and root's `unlimited` is cut to 512 MB. |
-| 47970184181 | 15.0 | At b0e778c7 (`ulimit -s hard`), from step 1 of 47967287635.  Started at 02:23 UTC on 2026-12-08. |
-| 47935805082, 47967287530, 47968740620 | x86_64-linux | `ghc-bootstrap-linux-check.yml`: the same attributes at the fixed commits on GNU/Linux, whose derivations the fixes change too.  The first two were cancelled for newer commits after the patched Hugs passed `hugs/exec-env.hs`; 47968740620 builds b0e778c7. |
+| 47970184181 | 15.0 | At b0e778c7 (`ulimit -s hard`), from step 1 of 47967287635.  Step 1 built stage 1 (02:25 to 02:32 UTC); base then failed at once: `base-order.py` found no `gcc` (`FileNotFoundError`). |
+| 47972579982 | 15.0 | At bb87dab1 (the C compiler as `cc`), from step 1 of 47970184181, with a 280-minute step 1.  Started at 02:40 UTC on 2026-12-08. |
+| 47935805082, 47967287530, 47968740620, 47972579838 | x86_64-linux | `ghc-bootstrap-linux-check.yml`: the same attributes at the fixed commits on GNU/Linux, whose derivations the fixes change too.  The first three were cancelled for newer commits after the patched Hugs passed `hugs/exec-env.hs`; 47972579838 builds bb87dab1. |
 
 ## Findings
 
@@ -143,6 +150,12 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
   280 minutes waste less.  Stopping new builds at a soft deadline and
   letting running ones finish before the job's limit would waste less still,
   but `nix-build` has no such option, so `build.sh` stops everything.
+- The FreeBSD stdenv (`pkgs/stdenv/freebsd`) does not put
+  `updateAutotoolsGnuConfigScriptsHook` among its default build inputs, as
+  the GNU/Linux and Darwin stdenvs do, so every autotools package runs its own
+  `config.guess`.  Old ones run `/usr/bin/uname`, which the sandbox lacks, or
+  probe the CPU; GMP 6.1.2 failed this way.  a7284466 fixes GMP alone; the
+  stdenv itself would be the place for a general fix.
 - `gh run download` of the two step 1 caches (3.7 GB) took 8 minutes;
   `actions/download-artifact` within a run is faster.
 - Nix 2.35.6 worked on AMD EPYC hosts with anyvm's CPU model and on an Intel
@@ -173,3 +186,5 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
 - `upstream/hugs-execvpe.md`: draft Hugs pull request, not filed
 - `upstream/microhs-freebsd-executable-path.md`: draft MicroHs pull request,
   not filed
+- `upstream/ghc-bootstrap-cc.md`: draft pull request for the chain's source
+  (andreabedini/ghc-bootstrap), not filed
