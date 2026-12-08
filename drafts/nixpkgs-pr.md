@@ -6,9 +6,14 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Draft pull request for NixOS/nixpkgs, not opened
 
-Head: yzhou216/nixpkgs `stdenv-freebsd-gnu-config` (one commit on master).
+Head: yzhou216/nixpkgs `stdenv-freebsd-gnu-config` (fc884fae, one commit on
+master 378988ac).
 Base: `staging` (it rebuilds every x86_64-freebsd package; nothing else
-changes).  Rebase onto staging before opening.
+changes).  Rebase onto staging before opening.  The body is the template
+with boxes ticked; the `x86_64-freebsd` line is an added entry, for the native
+build of the stdenv and the attributes in README.md (runs 48029234676 and
+48061597779).  `Follows the automation/AI policy` is ticked; whether the
+commit needs an `Assisted-by:` trailer is left to the author.
 
 Title:
 
@@ -51,6 +56,7 @@ Please keep the section headings and do not remove the template as a whole, even
   - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
+  - [x] x86_64-freebsd
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
