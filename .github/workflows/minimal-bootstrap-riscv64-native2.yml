@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REV: 9573d6fb77708504324baec1bad217a526118ac6
+  REV: e45d8683d8a6be6eb548fa405299bb426264e7de
   # Stops building after this many minutes, leaving time for the uploads
   MINUTES: 330
   # The attributes whose build closure the binary cache keeps
@@ -65,13 +65,13 @@ jobs:
           sparse-checkout: mb
           persist-credentials: false
 
-      - name: download the binary cache of run 47923059199 (native)
+      - name: download the binary cache of run 47936834358 (native)
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: nix-cache-native*
           merge-multiple: true
           path: ${{ runner.temp }}/download
-          run-id: 47923059199
+          run-id: 47936834358
           github-token: ${{ github.token }}
 
       - name: unpack the binary cache
