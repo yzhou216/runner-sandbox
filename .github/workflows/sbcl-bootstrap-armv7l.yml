@@ -38,6 +38,8 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command
             extra-platforms = armv7l-linux
+            # Nixpkgs makes armv7l-linux derivations require this feature
+            extra-system-features = gccarch-armv7-a
 
       - name: Nixpkgs
         run: |
