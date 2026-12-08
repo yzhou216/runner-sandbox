@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds Racket CS with Chez Scheme boot files from racket-bc
+# (chez-bootstrap/racket.env names the Nixpkgs commits) and its tests
+name: chez-bootstrap racket
+on:
+  push:
+    paths:
+      - .github/workflows/chez-bootstrap-racket.yml
+      - chez-bootstrap/racket.env
+      - chez-bootstrap/racket.sh
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            extra: -A racket -A racket.tests
+          - os: ubuntu-24.04-arm
+            extra: ""
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command
+
+      - name: Nixpkgs
+        run: |
+          . chez-bootstrap/racket.env
+          mkdir new
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C new --strip-components 1
+          nproc
+          df -h /
+
+      - name: build
+        env:
+          EXTRA: ${{ matrix.extra }}
+        run: |
+          # Word splitting gives one argument per word
+          # shellcheck disable=SC2086
+          bash -x chez-bootstrap/racket.sh $EXTRA
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-racket-${{ matrix.os }}
+          path: logs
+          if-no-files-found: ignore
+          retention-days: 30
