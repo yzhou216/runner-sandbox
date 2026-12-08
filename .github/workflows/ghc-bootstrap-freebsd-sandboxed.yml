@@ -7,8 +7,10 @@
 # Nothing for FreeBSD is in a binary cache, so the stdenv builds from
 # Nixpkgs's FreeBSD bootstrap tools first.  The build runs in steps of under
 # six hours, each resuming from the store of the one before
-# (ghc-bootstrap-freebsd-sandboxed-step.yml), until it finishes or fails.  The
-# first step is shorter, so that its log shows sooner how the build goes.
+# (ghc-bootstrap-freebsd-sandboxed-step.yml), until it finishes or fails.  A
+# failure ends a step as soon as nothing else can build, and the deadline
+# restarts a build in progress from the beginning, so every step builds for
+# as long as a job may run: stage2-hc alone takes two hours.
 # freebsd/target.env names the commit, the attributes and the run to resume
 # from.  A push queues behind a running build rather than cancel it.
 name: ghc-bootstrap freebsd sandboxed
@@ -34,7 +36,7 @@ jobs:
     uses: ./.github/workflows/ghc-bootstrap-freebsd-sandboxed-step.yml
     with:
       step: '1'
-      minutes: '150'
+      minutes: '280'
 
   step2:
     needs: step1
