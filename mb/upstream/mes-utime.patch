@@ -1,0 +1,133 @@
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Subject: [PATCH] lib: Implement utime with utimensat on Linux.
+
+utime was a stub that changed nothing and returned success.  Programs
+built with Mes' libc, such as the touch of coreutils 5.0 in the
+bootstrap of live-bootstrap and Nixpkgs, then took the stub for a
+working call, and the times of files stayed as they were.
+
+* lib/linux/utime.c: New file.
+* include/utime.h: New file.
+* build-aux/configure-lib.sh (libc_gnu_SOURCES): Use lib/linux/utime.c
+on Linux, lib/stub/utime.c elsewhere.
+
+Against GNU Mes 0.27.1; master still has the stub.  Not built in this
+form: Nixpkgs instead patches touch of coreutils 5.0 to call utimensat,
+since a change to the sources of Mes would change the stdenv of
+i686-linux and x86_64-linux.
+---
+diff --git a/build-aux/configure-lib.sh b/build-aux/configure-lib.sh
+index 8d9dbcf..eaa0915 100644
+--- a/build-aux/configure-lib.sh
++++ b/build-aux/configure-lib.sh
+@@ -429,7 +429,6 @@ lib/stub/sys_siglist.c
+ lib/stub/system.c
+ lib/stub/times.c
+ lib/stub/ttyname.c
+-lib/stub/utime.c
+ "
+ 
+ if test $mes_kernel = linux; then
+@@ -448,6 +447,11 @@ lib/linux/settimer.c
+ lib/linux/setuid.c
+ lib/linux/signal.c
+ lib/linux/sigprogmask.c
++lib/linux/utime.c
++"
++else
++    libc_gnu_SOURCES="$libc_gnu_SOURCES
++lib/stub/utime.c
+ "
+ fi
+ 
+diff --git a/include/utime.h b/include/utime.h
+new file mode 100644
+index 0000000..c75583d
+--- /dev/null
++++ b/include/utime.h
+@@ -0,0 +1,41 @@
++/* -*-comment-start: "//";comment-end:""-*-
++ * GNU Mes --- Maxwell Equations of Software
++ * Copyright © 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
++ *
++ * This file is part of GNU Mes.
++ *
++ * GNU Mes is free software; you can redistribute it and/or modify it
++ * under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 3 of the License, or (at
++ * your option) any later version.
++ *
++ * GNU Mes is distributed in the hope that it will be useful, but
++ * WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with GNU Mes.  If not, see <http://www.gnu.org/licenses/>.
++ */
++#ifndef __MES_UTIME_H
++#define __MES_UTIME_H 1
++
++#if SYSTEM_LIBC
++#undef __MES_UTIME_H
++#include_next <utime.h>
++
++#else // ! SYSTEM_LIBC
++
++#include <time.h>
++
++struct utimbuf
++{
++  time_t actime;
++  time_t modtime;
++};
++
++int utime (char const *file_name, struct utimbuf const *times);
++
++#endif // ! SYSTEM_LIBC
++
++#endif // __MES_UTIME_H
+diff --git a/lib/linux/utime.c b/lib/linux/utime.c
+new file mode 100644
+index 0000000..7446337
+--- /dev/null
++++ b/lib/linux/utime.c
+@@ -0,0 +1,38 @@
++/* -*-comment-start: "//";comment-end:""-*-
++ * GNU Mes --- Maxwell Equations of Software
++ * Copyright © 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
++ *
++ * This file is part of GNU Mes.
++ *
++ * GNU Mes is free software; you can redistribute it and/or modify it
++ * under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 3 of the License, or (at
++ * your option) any later version.
++ *
++ * GNU Mes is distributed in the hope that it will be useful, but
++ * WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with GNU Mes.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <fcntl.h>
++#include <sys/stat.h>
++#include <time.h>
++#include <utime.h>
++
++int
++utime (char const *file_name, struct utimbuf const *times)
++{
++  struct timespec ts[2];
++
++  if (!times)
++    return utimensat (AT_FDCWD, file_name, 0, 0);
++  ts[0].tv_sec = times->actime;
++  ts[0].tv_nsec = 0;
++  ts[1].tv_sec = times->modtime;
++  ts[1].tv_nsec = 0;
++  return utimensat (AT_FDCWD, file_name, ts, 0);
++}

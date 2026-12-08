@@ -62,3 +62,12 @@ Nothing here has been sent anywhere.
   stays in Nixpkgs: Guix's `LIBRARY_PATH` hides the missing library
   directory there.  Against GCC 4.6.4 with the backport of Guix commit
   `5fc42861` applied.
+- `mes-utime.patch`: `utime` in Mes' libc is a stub that returns success
+  and changes nothing, so the `touch` of coreutils 5.0, built with it, changed
+  no times.  The touches in the gnutar, gnused and gnumake builds that keep
+  make from regenerating files then did nothing, and on the slow RISE runners
+  gnutar-musl regenerated `lib/getdate.c` without yacc (run 47936834358).
+  The draft implements `utime` with `utimensat` on Linux.  It is not built:
+  Nixpkgs carries `coreutils/touch-utimensat.patch` instead, since a change to
+  the sources of Mes would change the stdenv of i686-linux and x86_64-linux.
+  Against GNU Mes 0.27.1; master still has the stub.
