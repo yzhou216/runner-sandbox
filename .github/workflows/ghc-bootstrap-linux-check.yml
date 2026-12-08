@@ -3,17 +3,19 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # The fixes that the FreeBSD build needed change the chain's derivations on
-# GNU/Linux too (hugs, GMP 6.1.2 and the configured GHC tree), so this builds
-# the same commit and attributes as ghc-bootstrap-freebsd-sandboxed.yml on
+# GNU/Linux too (hugs, MicroHs, GMP 6.1.2, the configured GHC tree and the
+# stack limits), so this builds the attributes of
+# ghc-bootstrap-freebsd-sandboxed.yml at the commit of linux/target.env on
 # x86_64-linux, with cache.nixos.org for everything outside the chain.  It
 # also runs System.Posix.Process.executeFile with an environment under the
-# patched Hugs, which calls base's renamed execvpe.
+# patched Hugs, which calls base's renamed execvpe, and shows the stack limits
+# a builder starts with, which `ulimit -s hard` raises it to.
 name: ghc-bootstrap linux check
 on:
   push:
     paths:
       - .github/workflows/ghc-bootstrap-linux-check.yml
-      - freebsd/target.env
+      - linux/target.env
       - hugs/exec-env.hs
 
 permissions:
@@ -47,12 +49,24 @@ jobs:
       - name: nixpkgs
         run: |
           . freebsd/target.env
+          . linux/target.env
           echo "ATTRS=$ATTRS" >> "$GITHUB_ENV"
           mkdir "$RUNNER_TEMP/nixpkgs"
           curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
             tar -xz -C "$RUNNER_TEMP/nixpkgs" --strip-components 1
           echo "rev $REV"
           df -h /
+
+      - name: stack limits of a builder
+        run: |
+          # shellcheck disable=SC2016 # The builder expands them
+          nix-build --no-out-link --argstr nonce "$(date +%s)" -E '{ nonce }: derivation {
+            name = "stack-limits";
+            system = builtins.currentSystem;
+            builder = "/bin/sh";
+            inherit nonce;
+            args = [ "-c" "echo \"builder stack limits: soft $(ulimit -Ss), hard $(ulimit -Hs)\"; echo > $out" ];
+          }'
 
       - name: hugs
         run: |
