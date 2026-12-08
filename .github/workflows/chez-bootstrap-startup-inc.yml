@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Regenerates the flattened expander "startup.inc" of Racket BC with
+# racket-bc and compares it with the shipped one
+name: chez-bootstrap startup.inc
+on:
+  push:
+    paths:
+      - .github/workflows/chez-bootstrap-startup-inc.yml
+      - chez-bootstrap/startup-inc.sh
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  startup-inc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command
+
+      - name: Nixpkgs
+        run: |
+          . chez-bootstrap/darwin.env
+          mkdir new
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C new --strip-components 1
+
+      - name: startup.inc
+        run: bash -x chez-bootstrap/startup-inc.sh
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-startup-inc
+          path: logs
+          if-no-files-found: ignore
+          retention-days: 30
