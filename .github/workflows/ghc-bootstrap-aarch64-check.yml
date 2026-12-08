@@ -1,0 +1,96 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The FreeBSD fixes of yzhou216/nixpkgs ghc-bootstrap-503150-freebsd-fixes
+# (46791378) change the chain's derivations on every platform, so this builds
+# haskell.compiler.ghc622Bootstrap and its four tests at that commit natively
+# on aarch64-linux, which passed the chain at 619fb88b before the fixes.  A
+# failed build keeps the log of every failed derivation as the artifact
+# `logs`.
+name: ghc-bootstrap aarch64 check
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-aarch64-check.yml
+      - aarch64/target.env
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 2
+            cores = 2
+            log-lines = 80
+            sandbox = true
+            sandbox-fallback = false
+
+      - name: nixpkgs
+        run: |
+          . aarch64/target.env
+          echo "ATTRS=$ATTRS" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/nixpkgs"
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C "$RUNNER_TEMP/nixpkgs" --strip-components 1
+          echo "rev $REV"
+          uname -m
+          nix --version
+          nix config show | grep -E '^(sandbox|sandbox-fallback|substituters|system) ' || true
+          df -h /
+
+      - name: build
+        run: |
+          cd "$RUNNER_TEMP/nixpkgs"
+          mkdir -p "$GITHUB_WORKSPACE/logs"
+          args=()
+          for attr in $ATTRS; do args+=(-A "$attr"); done
+          nix-build --dry-run "${args[@]}" 2>&1 |
+            grep -E 'will be (built|fetched)' || true
+          start=$(date +%s)
+          set +e
+          nix-build -Q --keep-going --no-out-link "${args[@]}" 2>&1 |
+            tee "$GITHUB_WORKSPACE/logs/build.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          end=$(date +%s)
+          echo "build status $status after $((end - start)) s"
+          echo "$((end - start)) s" > "$GITHUB_WORKSPACE/logs/duration.txt"
+          grep -oE '/nix/store/[a-z0-9]+-[^'"'"']+\.drv' \
+            "$GITHUB_WORKSPACE/logs/build.log" | sort -u \
+            > "$GITHUB_WORKSPACE/logs/failed-drvs.txt" || true
+          while read -r drv; do
+            nix log "$drv" > "$GITHUB_WORKSPACE/logs/$(basename "$drv" .drv).log" 2>&1 || true
+          done < "$GITHUB_WORKSPACE/logs/failed-drvs.txt"
+          cat "$GITHUB_WORKSPACE/logs/failed-drvs.txt"
+          exit "$status"
+
+      - name: disk
+        if: always()
+        run: df -h /
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: logs
+          path: logs/
+          retention-days: 14
