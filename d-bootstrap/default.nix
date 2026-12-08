@@ -38,41 +38,53 @@ let
   # members and their section headers
   compareLdc =
     name: a: b:
-    pkgs.runCommand name { nativeBuildInputs = [ pkgs.perl ]; } ''
-      hashes='${lib.concatMapStringsSep "|" (p: builtins.substring 11 32 p.outPath) (a.all ++ b.all)}'
-      mkdir a b
-      cp -r ${a} a/out
-      cp -r ${a.include} a/include
-      cp -r ${b} b/out
-      cp -r ${b.include} b/include
-      chmod -R u+w a b
-      find a b -type f -print0 |
-        xargs -0 perl -0777 -pi -e "s/(?:$hashes)/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/g"
-
-      report() {
-        echo "== ${a} vs ${b}"
-        echo "files: $(find a -type f | wc -l) vs $(find b -type f | wc -l)"
-        diff -rq --no-dereference a b || true
-        for f in $(cd a && find . -name '*.a'); do
-          cmp -s a/$f b/$f && continue
-          echo "== members of $f that differ"
-          mkdir -p ar/a ar/b
-          ar t a/$f | sort | uniq -c | while read -r count member; do
-            for i in $(seq "$count"); do
-              (cd ar/a && ar xN "$i" ../../a/$f "$member" && mv "$member" "$i-$member")
-              (cd ar/b && ar xN "$i" ../../b/$f "$member" && mv "$member" "$i-$member")
-              if ! cmp -s "ar/a/$i-$member" "ar/b/$i-$member"; then
-                echo "-- $member ($i): $(cmp -l "ar/a/$i-$member" "ar/b/$i-$member" 2>&1 | wc -l) bytes differ"
-                diff <(readelf -SW "ar/a/$i-$member" | sed -n 's/^ *\[ *[0-9]*\] //p') \
-                  <(readelf -SW "ar/b/$i-$member" | sed -n 's/^ *\[ *[0-9]*\] //p') | head -n 8 || true
-              fi
-            done
-          done
-          rm -r ar
-        done
+    pkgs.runCommand name
+      {
+        nativeBuildInputs = [
+          pkgs.perl
+          pkgs.binutils-unwrapped
+        ];
       }
-      report | tee $out
-    '';
+      ''
+        hashes='${lib.concatMapStringsSep "|" (p: builtins.substring 11 32 p.outPath) (a.all ++ b.all)}'
+        mkdir a b
+        cp -r ${a} a/out
+        cp -r ${a.include} a/include
+        cp -r ${b} b/out
+        cp -r ${b.include} b/include
+        chmod -R u+w a b
+        find a b -type f -print0 |
+          xargs -0 perl -0777 -pi -e "s/(?:$hashes)/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/g"
+
+        report() {
+          echo "== ${a} vs ${b}"
+          echo "files: $(find a -type f | wc -l) vs $(find b -type f | wc -l)"
+          if diff -rq --no-dereference a b > differ; then
+            echo "identical apart from their own store paths"
+          else
+            echo "differing files: $(wc -l < differ)"
+            cat differ
+          fi
+          for f in $(cd a && find . -name '*.a'); do
+            cmp -s a/$f b/$f && continue
+            echo "== members of $f that differ"
+            mkdir -p ar/a ar/b
+            ar t a/$f | sort | uniq -c | while read -r count member; do
+              for i in $(seq "$count"); do
+                (cd ar/a && ar xN "$i" ../../a/$f "$member" && mv "$member" "$i-$member")
+                (cd ar/b && ar xN "$i" ../../b/$f "$member" && mv "$member" "$i-$member")
+                if ! cmp -s "ar/a/$i-$member" "ar/b/$i-$member"; then
+                  echo "-- $member ($i): $(cmp -l "ar/a/$i-$member" "ar/b/$i-$member" 2>&1 | wc -l) bytes differ"
+                  diff <(readelf -SW "ar/a/$i-$member" | sed -n 's/^ *\[ *[0-9]*\] //p') \
+                    <(readelf -SW "ar/b/$i-$member" | sed -n 's/^ *\[ *[0-9]*\] //p') | head -n 8 || true
+                fi
+              done
+            done
+            rm -r ar
+          done
+        }
+        report | tee $out
+      '';
 in
 {
   inherit (pkgs)
