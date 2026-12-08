@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs the Chez Scheme test suite on the chez built from rktboot boot files
+# (new) and on the one built from boot/pb (old), to compare the results
+name: chez-bootstrap mats
+on:
+  push:
+    paths:
+      - .github/workflows/chez-bootstrap-mats.yml
+      - chez-bootstrap/mats.nix
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  mats:
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [new, old]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command
+
+      - name: Nixpkgs
+        env:
+          TREE: ${{ matrix.tree }}
+        run: |
+          . chez-bootstrap/target.env
+          if [ "$TREE" = new ]; then
+            url=https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz
+          else
+            url=https://github.com/NixOS/nixpkgs/archive/$BASE.tar.gz
+          fi
+          mkdir "$TREE"
+          curl -fsSL "$url" | tar -xz -C "$TREE" --strip-components 1
+
+      - name: mats
+        env:
+          TREE: ${{ matrix.tree }}
+        run: |
+          mkdir -p logs
+          start=$(date +%s)
+          nix-build chez-bootstrap/mats.nix --arg nixpkgs "./$TREE" -o result 2>&1 |
+            tee logs/mats.log
+          echo "built and tested in $((($(date +%s) - start) / 60)) minutes" | tee logs/times.txt
+          cp -r result/. logs/
+          echo "make status $(cat result/status)"
+          cat result/summary
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-mats-${{ matrix.tree }}
+          path: logs
+          if-no-files-found: ignore
+          retention-days: 30
