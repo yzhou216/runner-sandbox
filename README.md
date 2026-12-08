@@ -232,7 +232,8 @@ sandbox test: uid 30001, host localhost, PWD /build, /bin/sh is 5.3.9(1)-release
   the GNU/Linux and Darwin stdenvs do, so every autotools package runs its own
   `config.guess`.  Old ones run `/usr/bin/uname`, which the sandbox lacks, or
   probe the CPU; GMP 6.1.2 failed this way.  a7284466 fixes GMP alone; the
-  stdenv itself would be the place for a general fix.  A helper session added the hook to the FreeBSD stdenv on fork branch
+  stdenv itself would be the place for a general fix.  A helper session
+  added the hook to the FreeBSD stdenv on fork branch
   `stdenv-freebsd-gnu-config` (fc884fae, from master 378988ac), with which
   GMP 6.1.2 builds without a7284466 on FreeBSD 15.0 (runs 48029234676 and
   48061597779); it rebuilds every FreeBSD package, so it belongs in staging.
