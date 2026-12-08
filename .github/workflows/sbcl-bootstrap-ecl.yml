@@ -1,0 +1,115 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds SBCL for i686-linux bootstrapped from ECL (sbcl-bootstrap/target.env
+# names the Nixpkgs commits), with the SBCL binary bootstrap as a baseline,
+# and checks whether the aarch64 runner can run AArch32 code.
+name: sbcl-bootstrap ecl
+on:
+  push:
+    paths:
+      - .github/workflows/sbcl-bootstrap-ecl.yml
+      - sbcl-bootstrap/target.env
+      - sbcl-bootstrap/build.sh
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  i686:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tree: new
+            attr: sbcl
+            extra: packages
+          - tree: old
+            attr: sbcl
+            extra: ""
+          - tree: new
+            attr: sbcl_2_4_6
+            extra: ""
+          - tree: new
+            attr: sbcl_2_6_8
+            extra: ""
+    name: i686 ${{ matrix.tree }} ${{ matrix.attr }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command
+
+      - name: Nixpkgs
+        env:
+          TREE: ${{ matrix.tree }}
+        run: |
+          . sbcl-bootstrap/target.env
+          if [[ $TREE == new ]]; then
+            url=https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz
+          else
+            url=https://github.com/NixOS/nixpkgs/archive/$BASE.tar.gz
+          fi
+          mkdir "$TREE"
+          curl -fsSL "$url" | tar -xz -C "$TREE" --strip-components 1
+          nix config show | grep -E '^(system|extra-platforms|sandbox|max-jobs|cores) '
+          nproc
+          free -g
+          df -h /
+
+      - name: build
+        env:
+          TREE: ${{ matrix.tree }}
+          ATTR: ${{ matrix.attr }}
+          EXTRA: ${{ matrix.extra }}
+        run: bash -x sbcl-bootstrap/build.sh "$TREE" "$ATTR" "$EXTRA"
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ matrix.tree }}-${{ matrix.attr }}
+          path: logs
+          if-no-files-found: ignore
+          retention-days: 30
+
+  compare:
+    needs: i686
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: logs-*-sbcl
+      - name: compare the outputs from both bootstraps
+        run: |
+          ls -R
+          diff -u logs-old-sbcl/files.txt logs-new-sbcl/files.txt
+
+  aarch32:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - name: probe AArch32 support
+        run: |
+          uname -a
+          lscpu
+          grep -E 'CONFIG_COMPAT=|CONFIG_COMPAT_VDSO=' "/boot/config-$(uname -r)" || true
+          ls /proc/sys/fs/binfmt_misc/
+          # Without a QEMU binfmt handler, a 32-bit Arm container runs only
+          # when the processor and kernel run AArch32 code natively
+          if docker run --rm --platform linux/arm/v7 arm32v7/busybox uname -m; then
+            echo "AArch32: yes"
+          else
+            echo "AArch32: no"
+          fi
