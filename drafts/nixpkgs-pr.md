@@ -12,18 +12,20 @@ Title: ldc, dmd: bootstrap from source through gdc on x86_64-linux
 
 This bootstraps the D compilers from source on x86_64-linux instead of from upstream binary releases.  GCC 11 is the last GCC whose D front end is written in C++, so `gdc-bootstrap` builds it from a C++ compiler alone (GCC 15, as GCC 11 does not build as C++20).  It builds `gdc` from the GCC of stdenv, which brings back `gdc` and `gdmd`, dropped in #435019.  `gdmd` builds a first LDC, which builds `ldc`, which builds `dmd`.  The binary bootstraps stay for the other platforms.
 
+The first commit fixes the runtime flags of LDC on every platform: `-DD_FLAGS` replaced the defaults of LDC (`-w -de -preview=dip1000 -preview=dtorfields -preview=fieldwise`), so the runtime libraries were built without them and the Phobos unit tests do not compile; `D_EXTRA_FLAGS` adds to them.
+
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
