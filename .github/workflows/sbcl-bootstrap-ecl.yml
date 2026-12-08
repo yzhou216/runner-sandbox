@@ -57,7 +57,7 @@ jobs:
           if [[ $TREE == new ]]; then
             url=https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz
           else
-            url=https://github.com/NixOS/nixpkgs/archive/$BASE.tar.gz
+            url=https://github.com/yzhou216/nixpkgs/archive/$OLD.tar.gz
           fi
           mkdir "$TREE"
           curl -fsSL "$url" | tar -xz -C "$TREE" --strip-components 1
