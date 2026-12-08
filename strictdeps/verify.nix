@@ -16,6 +16,10 @@
   override ? false,
   # Also build with __structuredAttrs = true
   structured ? false,
+  # nixpkgs fork commit with fixed setup hooks: build each package from treeRev
+  # with those hooks swapped into its inputs, so that only the package and
+  # the hooks rebuild
+  hookRev ? "",
   system ? builtins.currentSystem,
 }:
 let
@@ -40,9 +44,58 @@ let
 
   outs = d: map (o: d.${o}) d.outputs;
 
+  hookSrc = builtins.fetchTarball "https://github.com/yzhou216/nixpkgs/archive/${hookRev}.tar.gz";
+  hookPairs =
+    let
+      f = fixed;
+      npm = f.callPackage (hookSrc + "/pkgs/build-support/node/build-npm-package/hooks") { };
+      yarn = f.callPackages (hookSrc + "/pkgs/build-support/node/fetch-yarn-deps") { };
+      octave = f.callPackage (hookSrc + "/pkgs/development/interpreters/octave/hooks") { };
+      tcl = f.makeSetupHook {
+        name = "tcl-package-hook";
+        propagatedBuildInputs = [ f.buildPackages.makeBinaryWrapper ];
+      } (hookSrc + "/pkgs/development/interpreters/tcl/tcl-package-hook.sh");
+    in
+    [
+      [ f.versionCheckHook (f.callPackage (hookSrc + "/pkgs/by-name/ve/versionCheckHook/package.nix") { }) ]
+      [ f.patchPpdFilesHook (f.callPackage (hookSrc + "/pkgs/by-name/pa/patchPpdFilesHook/package.nix") { }) ]
+      [ f.yarnBuildHook yarn.yarnBuildHook ]
+      [ f.npmHooks.npmConfigHook npm.npmConfigHook ]
+      [ f.npmHooks.npmBuildHook npm.npmBuildHook ]
+      [ f.npmHooks.npmInstallHook npm.npmInstallHook ]
+      [ f.octavePackages.writeRequiredOctavePackagesHook octave.writeRequiredOctavePackagesHook ]
+      [ f.tcl.tclPackageHook tcl ]
+      [ f.tcl-8_6.tclPackageHook tcl ]
+      [ f.meson (f.meson.overrideAttrs { setupHook = hookSrc + "/pkgs/by-name/me/meson/setup-hook.sh"; }) ]
+      [
+        f.copyPkgconfigItems
+        (f.makeSetupHook { name = "copy-pkg-config-items-hook"; } (
+          hookSrc + "/pkgs/build-support/setup-hooks/copy-pkgconfig-items.sh"
+        ))
+      ]
+    ];
+  swap =
+    x:
+    let
+      m = lib.findFirst (p: (builtins.elemAt p 0).drvPath == x.drvPath) null hookPairs;
+    in
+    if lib.isDerivation x && m != null then builtins.elemAt m 1 else x;
+  hookLists = [ "nativeBuildInputs" "buildInputs" "nativeCheckInputs" "nativeInstallCheckInputs" ];
+  swapHooks =
+    d:
+    let
+      s = d.overrideAttrs (o: lib.genAttrs (lib.filter (n: o ? ${n}) hookLists) (n: map swap o.${n}));
+    in
+    if hookRev == "" then
+      d
+    else if s.drvPath == d.drvPath then
+      throw "verify.nix: no hook swapped in ${d.name}"
+    else
+      s;
+
   variant =
     a:
-    (get fixed a).overrideAttrs (
+    (swapHooks (get fixed a)).overrideAttrs (
       lib.optionalAttrs override { strictDeps = true; } // lib.optionalAttrs structured { __structuredAttrs = true; }
     );
 

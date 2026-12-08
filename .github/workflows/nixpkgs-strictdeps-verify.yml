@@ -22,19 +22,20 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: x86_64-linux-r13-1, runner: ubuntu-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
-          - { batch: x86_64-linux-r13-2, runner: ubuntu-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
-          - { batch: x86_64-linux-r13-3, runner: ubuntu-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
-          - { batch: x86_64-linux-r13-4, runner: ubuntu-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
-          - { batch: aarch64-linux-r13-1, runner: ubuntu-24.04-arm, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
-          - { batch: aarch64-linux-r13-2, runner: ubuntu-24.04-arm, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
-          - { batch: aarch64-linux-r13-3, runner: ubuntu-24.04-arm, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
-          - { batch: aarch64-darwin-r13-1, runner: macos-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
-          - { batch: aarch64-darwin-r13-2, runner: macos-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
-          - { batch: aarch64-darwin-r13-3, runner: macos-latest, tree: a831c5bd87a554a8b0783949095278ba47df0395, structured: "true" }
-          - { batch: x86_64-linux-r13qt-1, runner: ubuntu-latest, tree: 21e8b3093bf3ac8639e012fb2376e4267127ace2, structured: "true" }
-          - { batch: aarch64-linux-r13qt-1, runner: ubuntu-24.04-arm, tree: 21e8b3093bf3ac8639e012fb2376e4267127ace2, structured: "true" }
-          - { batch: aarch64-darwin-r13qt-1, runner: macos-latest, tree: 21e8b3093bf3ac8639e012fb2376e4267127ace2, structured: "true" }
+          - { batch: x86_64-linux-r14-1, runner: ubuntu-latest, tree: 66e420c61f77f0587355e23164b49461929ac8b6, structured: "true" }
+          - { batch: x86_64-linux-r14-2, runner: ubuntu-latest, tree: 66e420c61f77f0587355e23164b49461929ac8b6, structured: "true" }
+          - { batch: x86_64-linux-r14-3, runner: ubuntu-latest, tree: 66e420c61f77f0587355e23164b49461929ac8b6, structured: "true" }
+          - { batch: aarch64-linux-r14-1, runner: ubuntu-24.04-arm, tree: 66e420c61f77f0587355e23164b49461929ac8b6, structured: "true" }
+          - { batch: aarch64-linux-r14-2, runner: ubuntu-24.04-arm, tree: 66e420c61f77f0587355e23164b49461929ac8b6, structured: "true" }
+          - { batch: aarch64-linux-r14-3, runner: ubuntu-24.04-arm, tree: 66e420c61f77f0587355e23164b49461929ac8b6, structured: "true" }
+          - { batch: aarch64-darwin-r14-1, runner: macos-latest, tree: 66e420c61f77f0587355e23164b49461929ac8b6, structured: "true" }
+          - { batch: aarch64-darwin-r14-2, runner: macos-latest, tree: 66e420c61f77f0587355e23164b49461929ac8b6, structured: "true" }
+          - { batch: x86_64-linux-r14qt-1, runner: ubuntu-latest, tree: a20598e324aa133895935980195580079c0307c2, structured: "true" }
+          - { batch: aarch64-linux-r14qt-1, runner: ubuntu-24.04-arm, tree: a20598e324aa133895935980195580079c0307c2, structured: "true" }
+          - { batch: aarch64-darwin-r14qt-1, runner: macos-latest, tree: a20598e324aa133895935980195580079c0307c2, structured: "true" }
+          - { batch: x86_64-linux-r14hk-1, runner: ubuntu-latest, tree: 66e420c61f77f0587355e23164b49461929ac8b6, structured: "true", hooks: 837b9db05d966acfee7a25e0039183c19108183a }
+          - { batch: x86_64-linux-r14hkn-1, runner: ubuntu-latest, tree: 66e420c61f77f0587355e23164b49461929ac8b6, structured: "false", hooks: 837b9db05d966acfee7a25e0039183c19108183a }
+          - { batch: aarch64-linux-r14nosa-1, runner: ubuntu-24.04-arm, tree: 66e420c61f77f0587355e23164b49461929ac8b6, structured: "false" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
@@ -53,6 +54,7 @@ jobs:
           TREE: ${{ matrix.tree }}
           OVERRIDE: ${{ matrix.override || 'false' }}
           STRUCTURED: ${{ matrix.structured || 'false' }}
+          HOOKS: ${{ matrix.hooks || '' }}
           BUILD_MINUTES: "320"
           DRV_SECONDS: "0"
         run: strictdeps/verify.sh "$BATCH" "$TREE"
