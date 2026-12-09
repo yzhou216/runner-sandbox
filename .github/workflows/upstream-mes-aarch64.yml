@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: upstream patches mes aarch64
+on:
+  push:
+    paths:
+      - .github/workflows/upstream-mes-aarch64.yml
+      - ci/mes-aarch64.sh
+      - ci/common.sh
+      - ci/pins.env
+      - patches/mes-wip-aarch64/**
+      - patches/mescc-tools/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  mes:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [base, patched]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    env:
+      VARIANT: ${{ matrix.variant }}
+      PATCHDIR: patches/mes-wip-aarch64
+    steps:
+      - uses: actions/checkout@v7
+      - name: install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc libc6-dev make git curl ca-certificates guile-3.0 guile-3.0-dev pkg-config perl
+      - name: build and check
+        run: |
+          set -a; . ci/pins.env; set +a
+          export MES_REV=$MES_WIP_AARCH64_REV
+          mkdir -p out
+          bash ci/mes-aarch64.sh 2>&1 | tee out/run.log
+          exit "${PIPESTATUS[0]}"
+      - if: always()
+        run: |
+          echo "## aarch64-wip ${{ matrix.variant }}" >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^(MAKE-CHECK|FAIL|ERROR)' out/run.log | head -40 | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mes-aarch64-wip-${{ matrix.variant }}
+          path: out
