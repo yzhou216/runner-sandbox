@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Prints when the runtime token of a job expires, on RISE with a long
+# timeout and on a GitHub-hosted runner, to see whether a native job of the
+# chain can still upload its artifacts after many hours
+name: minimal-bootstrap-riscv64-token-probe
+on:
+  push:
+    paths:
+      - .github/workflows/minimal-bootstrap-riscv64-token-probe.yml
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: probe ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 1430
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-riscv, ubuntu-24.04]
+    steps:
+      - name: lifetime of the runtime token
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const claims = JSON.parse(Buffer.from(process.env.ACTIONS_RUNTIME_TOKEN.split('.')[1], 'base64url').toString());
+            core.info(`now ${new Date().toISOString()}`);
+            core.info(`ACTIONS_RUNTIME_TOKEN issued at ${new Date(claims.iat * 1000).toISOString()}, expires at ${new Date(claims.exp * 1000).toISOString()}`);
