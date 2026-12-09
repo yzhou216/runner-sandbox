@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 
+# On a fresh Mac, run the setup straight from the flake on GitLab:
+#
+#   bash <(curl --fail --location \
+#     https://gitlab.com/yiyuz/flake/-/raw/master/scripts/darwin_setup.sh) \
+#     <system>
+
 set -euo pipefail
 
 usage() {
@@ -20,7 +26,7 @@ esac
 # fetches this script from the master branch of the flake, the branch
 # that it clones below, so that every login runs the same version.
 setup=https://gitlab.com/yiyuz/flake/-/raw/master/scripts/darwin_setup.sh
-echo "bash <(curl -fL $setup) $system" >~/.zprofile
+echo "bash <(curl --fail --location $setup) $system" >~/.zprofile
 
 # Show a message in the terminal and in a dialog
 notify() {
@@ -37,23 +43,27 @@ full_disk_access() {
   sqlite3 '/Library/Application Support/com.apple.TCC/TCC.db' \
     "select client from access
       where auth_value and service = 'kTCCServiceSystemPolicyAllFiles'" \
-    2>/dev/null | grep -F com.apple.Terminal >/dev/null
+    2>/dev/null | grep --fixed-strings com.apple.Terminal >/dev/null
 }
 
 # Requirements, checked before the setup changes anything, so that it
 # can start over once they are met
 if ! full_disk_access; then
-  notify 'Terminal needs Full Disk Access.  Turn it on for Terminal in the System Settings that open next, and choose Quit & Reopen when asked.  The setup continues when Terminal reopens.'
-  open 'x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles' || true
+  notify "Terminal needs Full Disk Access.  Turn it on for Terminal in the \
+System Settings that open next, and choose Quit & Reopen when asked.  The \
+setup continues when Terminal reopens."
+  pane=x-apple.systempreferences:com.apple.preference.security
+  open "$pane?Privacy_AllFiles" || true
   exit 1
 fi
 
 if csrutil status | grep 'status: enabled' >/dev/null; then
-  notify 'System Integrity Protection is enabled.  After the Mac shuts down, boot into recovery, open Terminal from the Utilities menu, and run
+  notify "System Integrity Protection is enabled.  After the Mac shuts down, \
+boot into recovery, open Terminal from the Utilities menu, and run
 
 csrutil enable --without fs --without debug --without nvram
 
-Then restart and open Terminal.  The setup continues there.'
+Then restart and open Terminal.  The setup continues there."
   read -rp 'Press return to shut down'
   osascript -e 'tell application "System Events" to shut down' ||
     echo 'Shut down from the Apple menu' >&2
@@ -64,8 +74,9 @@ fi
 # the loop in the background keeps the cache from expiring until the
 # setup exits, so that neither the commands below nor the Nix installer,
 # which runs sudo itself, ask for it again.
-sudo -v
-while kill -0 $$ 2>/dev/null && sudo -n -v 2>/dev/null; do
+sudo --validate
+while kill -0 $$ 2>/dev/null &&
+  sudo --non-interactive --validate 2>/dev/null; do
   sleep 60
 done &
 keepalive=$!
@@ -75,7 +86,7 @@ trap 'kill "$keepalive" 2>/dev/null || true' EXIT
 if ! command -v nix >/dev/null; then
   nix_profile=/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
   if [ ! -e "$nix_profile" ]; then
-    curl -fL https://nixos.org/nix/install | sh -s -- --yes
+    curl --fail --location https://nixos.org/nix/install | sh -s -- --yes
   fi
   # shellcheck source=/dev/null
   . "$nix_profile"
@@ -86,16 +97,16 @@ sudo nvram boot-args=-arm64e_preview_abi
 
 # dotfiles
 if [ ! -d ~/dotfiles ]; then
-  nix-shell -p git --run \
-    "git clone -b master https://gitlab.com/yiyuz/dotfiles.git ~/dotfiles"
+  nix-shell --packages git --run "git clone --branch master \
+    https://gitlab.com/yiyuz/dotfiles.git ~/dotfiles"
 fi
 cd ~/dotfiles/
-nix-shell -p gnumake stow git --run "make && make install"
+nix-shell --packages gnumake stow git --run "make && make install"
 
 # flake
 if [ ! -d ~/.config/flake ]; then
-  nix-shell -p git --run \
-    "git clone -b master https://gitlab.com/yiyuz/flake.git ~/.config/flake"
+  nix-shell --packages git --run "git clone --branch master \
+    https://gitlab.com/yiyuz/flake.git ~/.config/flake"
 fi
 cd ~/.config/flake/
 

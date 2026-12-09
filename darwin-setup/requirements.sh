@@ -62,7 +62,7 @@ check test -s "$out/fda-dialog.txt"
 check grep -q 'Terminal needs Full Disk Access' "$out/fda.log"
 check grep -q "^+ open 'x-apple.systempreferences:" "$out/fda.log"
 check pgrep -x 'System Settings'
-check grep -qx 'bash <(curl -fL https://gitlab.com/yiyuz/flake/-/raw/master/scripts/darwin_setup.sh) galapagos' "$out/fda.zprofile"
+check grep -qx 'bash <(curl --fail --location https://gitlab.com/yiyuz/flake/-/raw/master/scripts/darwin_setup.sh) galapagos' "$out/fda.zprofile"
 check sh -c "! grep -q 'sudo' '$out/fda.log'"
 pkill -x 'System Settings' || true
 
