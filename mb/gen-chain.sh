@@ -6,10 +6,15 @@
 # Writes the workflow $1 (name $2) that builds the minimal-bootstrap chain of
 # Nixpkgs commit $3 for riscv64-linux in milestones, one step each, from the
 # milestone file $4 (lines "<name>: <attribute>...").  Each of the jobs named
-# in JOBS (native, qemu) runs as a chain of SEGMENTS jobs of at most MINUTES
-# minutes of building (native jobs stop by 02:50 UTC, before the daily RISE
-# outage): a job that runs out of time leaves its state as "more",
-# and the next job of the chain carries on from its binary cache.
+# in JOBS (native, qemu) runs as a chain of SEGMENTS jobs.  A qemu job builds
+# for at most 330 minutes, within the 6 hours that GitHub gives a job on a
+# GitHub-hosted runner.  RISE runners are self-hosted runners, whose jobs may
+# run for 5 days, but RISE loses the jobs it runs every day at about 03:10 to
+# 03:30 UTC, and the GITHUB_TOKEN that uploads the artifacts lasts at most 24
+# hours, so a native job builds until 02:50 UTC and for at most 1380 minutes.
+# A job that runs out of time leaves its state as "more", and the next job of
+# the chain carries on from its binary cache.  The chain checkpoints only
+# between derivations, so one derivation must fit in one job.
 #
 # The binary cache travels as artifacts named nix-cache-<job>-<segment>-<step>,
 # each holding only the files that the earlier ones lack.  The first job of a
@@ -54,8 +59,6 @@ concurrency:
 
 env:
   REV: $rev
-  # Stops building after this many minutes, leaving time for the uploads
-  MINUTES: 330
   # The attributes whose build closure the binary cache keeps
   KEEP: minimal-bootstrap.test $attrs_all
 
@@ -64,8 +67,8 @@ EOF
 
 for job in $jobs; do
   case $job in
-    native) runner=ubuntu-24.04-riscv from=${FROM_NATIVE:-} ;;
-    qemu) runner=ubuntu-24.04 from=${FROM_QEMU:-} ;;
+    native) runner=ubuntu-24.04-riscv from=${FROM_NATIVE:-} minutes=1380 timeout=1430 ;;
+    qemu) runner=ubuntu-24.04 from=${FROM_QEMU:-} minutes=330 timeout=355 ;;
     *) echo "unknown job $job" >&2; exit 1 ;;
   esac
   from_job=$job
@@ -85,7 +88,7 @@ for job in $jobs; do
     runs-on: ubuntu-24.04
     timeout-minutes: 70
     needs: $job-$((k - 1))
-    if: needs.$job-$((k - 1)).outputs.state == 'more'
+    if: always() && needs.$job-$((k - 1)).outputs.state == 'more'
     steps:
       - name: wait for the daily RISE outage to pass
         run: |
@@ -98,24 +101,24 @@ EOF
       dl_run=""
     else
       deps="    needs: $job-$((k - 1))
-    if: needs.$job-$((k - 1)).outputs.state == 'more'
+    if: always() && needs.$job-$((k - 1)).outputs.state == 'more'
 "
       dl_run=""
     fi
     if [ "$job" = native ]; then
-      end='end=$((START + MINUTES * 60))
+      end='end=$((START + '"$minutes"' * 60))
           drop=$(date -u -d "$(date -u +%F) 02:50" +%s)
           [ "$drop" -gt "$START" ] || drop=$((drop + 86400))
           [ "$end" -lt "$drop" ] || end=$drop'
     else
-      end='end=$((START + MINUTES * 60))'
+      end='end=$((START + '"$minutes"' * 60))'
     fi
     cat >> "$out" <<EOF
 
   $job-$k:
     name: $job $k
     runs-on: $runner
-    timeout-minutes: 355
+    timeout-minutes: $timeout
 $deps    outputs:
       state: \${{ steps.state.outputs.state }}
     steps:
@@ -140,6 +143,19 @@ $deps    outputs:
           sparse-checkout: mb
           persist-credentials: false
 EOF
+    if [ "$job" = native ]; then
+      cat >> "$out" <<'EOF'
+
+      # A long native job uploads its artifacts with the runtime token of the
+      # job, so print when it expires (only that claim of it)
+      - name: lifetime of the runtime token
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const claims = JSON.parse(Buffer.from(process.env.ACTIONS_RUNTIME_TOKEN.split('.')[1], 'base64url').toString());
+            core.info(`ACTIONS_RUNTIME_TOKEN expires at ${new Date(claims.exp * 1000).toISOString()}`);
+EOF
+    fi
     if [ -n "$dl_run" ]; then
       cat >> "$out" <<EOF
 

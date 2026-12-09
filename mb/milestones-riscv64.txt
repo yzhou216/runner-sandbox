@@ -15,3 +15,5 @@ gcc-glibc: minimal-bootstrap.gcc-glibc
 test: minimal-bootstrap.test
 stdenv: stdenv
 hello: hello
+extras: jq ninja python3Minimal
+musl-stdenv: pkgsMusl.stdenv
