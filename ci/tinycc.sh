@@ -100,6 +100,27 @@ check static-frexpl bash -c "
   $tccm/tcc -B$tccm -static frexpl.c -o frexpl -lm
   ./frexpl"
 
+# Only libtcc1 needs memset here: the program has its own _start and takes
+# _exit from libc, so the libc members that were searched before libtcc1
+# do not define memset
+cat > "$work/only-libtcc1.c" <<'EOT2'
+extern void _exit(int);
+static long double square(volatile long double *p)
+{
+    return *p * *p;
+}
+void _start(void)
+{
+    volatile long double x = 3.0L;
+    _exit(square(&x) == 9.0L ? 0 : 1);
+}
+EOT2
+check static-only-libtcc1-needs-memset bash -c "
+  set -ex
+  cd $work
+  $tccm/tcc -B$tccm -static -nostartfiles only-libtcc1.c -o only-libtcc1
+  ./only-libtcc1"
+
 if [ "$cpu" = aarch64 ]; then
   # wchar_t of musl is unsigned on aarch64: L'x' must have the same type
   cat > "$work/wchar.c" <<'EOT'
