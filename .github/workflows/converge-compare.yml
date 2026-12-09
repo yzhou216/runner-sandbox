@@ -1,0 +1,99 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Compares the trees of run TREES_RUN (converge-trees) after mapping the store
+# hashes of side A to those of side B, and runs diffoscope on the files that
+# still differ.
+name: converge-compare
+on:
+  push:
+    paths:
+      - .github/workflows/converge-compare.yml
+      - converge/compare/**
+      - converge/diff.sh
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifacts
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+env:
+  REV_B: ec17a7780675d2a6897c41d41b9913d8d6f1b621
+  TREES_RUN: '48370134275'
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 240
+    steps:
+      - name: checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          sparse-checkout: converge
+          persist-credentials: false
+
+      - name: download the trees
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: trees-*
+          path: ${{ runner.temp }}/dl
+          run-id: ${{ env.TREES_RUN }}
+          github-token: ${{ github.token }}
+
+      - name: unpack the trees
+        run: |
+          for s in a b; do
+            mkdir -p "$RUNNER_TEMP/$s/store"
+            cp "$RUNNER_TEMP/dl/trees-$s/"{labels.tsv,refs.tsv,outputs.json,closure.txt} "$RUNNER_TEMP/$s/"
+            zstd -dc "$RUNNER_TEMP/dl/trees-$s/store.tar.zst" | tar -C "$RUNNER_TEMP/$s/store" -x
+          done
+          rm -rf "$RUNNER_TEMP/dl"
+          du -sh "$RUNNER_TEMP/a" "$RUNNER_TEMP/b"
+
+      - name: build the comparison tool
+        run: |
+          cd sandbox/converge/compare
+          cargo build --release 2>&1 | tail -n 5
+
+      - name: compare
+        run: |
+          sandbox/converge/compare/target/release/compare "$RUNNER_TEMP/a" "$RUNNER_TEMP/b" "$GITHUB_WORKSPACE/result" | column -t -s "$(printf '\t')"
+          echo "::group::mapping log"
+          cat result/mapping.log
+          echo "::endgroup::"
+          echo "::group::files that differ beyond paths"
+          awk -F'\t' '$3 != "path-only" && $3 != "build-id-only" && $3 != "compressed-only"' result/files.tsv | head -n 500
+          echo "::endgroup::"
+
+      - name: install diffoscope
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+
+      - name: diffoscope
+        run: |
+          nix shell "github:NixOS/nixpkgs/$REV_B#diffoscope" --command bash sandbox/converge/diff.sh result
+
+      - name: pack the result
+        if: always()
+        run: tar -C result -cf - . | zstd -T0 -3 > result.tar.zst
+
+      - name: upload the artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compare-result
+          path: |
+            result.tar.zst
+            result/summary.tsv
+            result/files.tsv
+            result/mapping.tsv
+            result/mapping.log
+          retention-days: 30

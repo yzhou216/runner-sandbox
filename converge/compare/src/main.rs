@@ -139,6 +139,7 @@ fn map_paths(a: &Side, b: &Side, log: &mut String) -> HashMap<String, String> {
 /// Rewrites the store hashes found in `data` using `table`
 fn rewrite(data: &mut [u8], table: &HashMap<[u8; 32], [u8; 32]>) -> usize {
     let mut n = 0;
+    n += rewrite_seeds(data);
     if data.len() < 33 {
         return 0;
     }
@@ -312,6 +313,19 @@ fn main() {
         kb.copy_from_slice(hash_part(pb).as_bytes());
         table.insert(ka, kb);
     }
+    let _ = TABLE.set(table.clone());
+    let _ = SEEDS.set(
+        table
+            .iter()
+            .map(|(k, v)| {
+                let mut a = [0u8; 10];
+                let mut b = [0u8; 10];
+                a.copy_from_slice(&k[..10]);
+                b.copy_from_slice(&v[..10]);
+                (a, b)
+            })
+            .collect(),
+    );
     let unmapped_a: BTreeSet<&String> = a.refs.keys().filter(|p| !map.contains_key(*p)).collect();
     let mapped_b: HashSet<&String> = map.values().collect();
     let unmapped_b: BTreeSet<&String> = b.refs.keys().filter(|p| !mapped_b.contains(p)).collect();
@@ -325,9 +339,35 @@ fn main() {
     fs::write(out.join("mapping.log"), maplog).unwrap();
 
     let mut files_tsv = String::from("label\tpath\tclass\tdetail\n");
+    let mut sigs: BTreeMap<(String, String), (usize, String)> = BTreeMap::new();
     let mut summary = String::from("label\tentries\tidentical\tpath-only\tbuild-id-only\tcompressed-only\tdiffers\tonly-a\tonly-b\tmeta\n");
 
+    // Pair the build-ids of the ELF files that exist in both trees
+    let mut id_map: HashMap<String, String> = HashMap::new();
     for (label, pa) in &a.labels {
+        let Some(pb) = b.labels.get(label) else { continue };
+        let ra = a.root.join("store").join(base_name(pa));
+        let rb = b.root.join("store").join(base_name(pb));
+        let (mut ea, mut eb) = (BTreeMap::new(), BTreeMap::new());
+        walk(&ra, "", &mut ea);
+        walk(&rb, "", &mut eb);
+        for (k, x) in &ea {
+            if let (Entry::File { path: p, .. }, Some(Entry::File { path: q, .. })) = (x, eb.get(k)) {
+                if let (Some(i), Some(j)) = (
+                    build_id(&fs::read(p).unwrap_or_default()),
+                    build_id(&fs::read(q).unwrap_or_default()),
+                ) {
+                    id_map.insert(i, j);
+                }
+            }
+        }
+    }
+
+    let only = std::env::var("ONLY").ok();
+    for (label, pa) in &a.labels {
+        if only.as_ref().is_some_and(|o| !label.contains(o.as_str())) {
+            continue;
+        }
         let Some(pb) = b.labels.get(label) else { continue };
         let ra = a.root.join("store").join(base_name(pa));
         let rb = b.root.join("store").join(base_name(pb));
@@ -336,27 +376,36 @@ fn main() {
         walk(&ra, "", &mut ea);
         walk(&rb, "", &mut eb);
 
-        // Debug files are named by build-id: key them by masked content
-        let rekey = |root: &Path, e: BTreeMap<String, Entry>, t: Option<&HashMap<[u8; 32], [u8; 32]>>| {
-            let mut m: BTreeMap<String, Entry> = BTreeMap::new();
-            for (k, v) in e {
-                if k.starts_with("lib/debug/.build-id/") && k.ends_with(".debug") {
-                    if let Entry::File { path, exec } = &v {
-                        let n = normalise(path, t, true);
-                        m.insert(
-                            format!("lib/debug/.build-id/@{:016x}.debug", digest(&n.data)),
-                            Entry::File { path: path.clone(), exec: *exec },
-                        );
-                        continue;
+        // Debug files are named by build-id: name those of A by the build-id
+        // of the counterpart in B of the ELF file they belong to
+        let rekey = |e: BTreeMap<String, Entry>, to_b: Option<&HashMap<String, String>>| {
+            e.into_iter()
+                .filter(|(k, v)| {
+                    !(matches!(v, Entry::Dir)
+                        && k.strip_prefix("lib/debug/.build-id/").is_some_and(|r| r.len() == 2))
+                })
+                .map(|(k, v)| {
+                    let v = match (v, to_b) {
+                        (Entry::Link(t), Some(m)) => Entry::Link(map_target(&t, m)),
+                        (v, _) => v,
+                    };
+                    let id = k
+                        .strip_prefix("lib/debug/.build-id/")
+                        .and_then(|r| r.rsplit_once('.').map(|(s, _)| s))
+                        .map(|r| r.replace('/', ""));
+                    match (id, to_b) {
+                        (Some(id), Some(m)) => {
+                            let id = m.get(&id).cloned().unwrap_or(id);
+                            let ext = k.rsplit_once('.').map_or("", |(_, e)| e);
+                            (format!("lib/debug/.build-id/{}/{}.{}", &id[..2], &id[2..], ext), v)
+                        }
+                        _ => (k, v),
                     }
-                }
-                m.insert(k, v);
-            }
-            let _ = root;
-            m
+                })
+                .collect::<BTreeMap<String, Entry>>()
         };
-        let ea = rekey(&ra, ea, Some(&table));
-        let eb = rekey(&rb, eb, None);
+        let ea = rekey(ea, Some(&id_map));
+        let eb = rekey(eb, None);
 
         let norm_dir = out.join("norm");
         let d = sanitize(label);
@@ -419,18 +468,31 @@ fn main() {
                         row("build-id-only", &format!("{} hashes rewritten", ma.hashes));
                         continue;
                     }
+                    let sig = structure_sig(&ma.data, &mb.data);
+                    if sig == "elf[layout-only]" {
+                        comp += 1;
+                        row("sections-equal", "");
+                        continue;
+                    }
+                    if debug_only(&sig) && dwarf_equal(&ma.data, &mb.data, &out.join("tmp"), &table) == Some(true) {
+                        comp += 1;
+                        row("dwarf-equal", &sig);
+                        continue;
+                    }
                     differs += 1;
                     let first = ma.data.iter().zip(mb.data.iter()).position(|(p, q)| p != q);
                     let ndiff = ma.data.iter().zip(mb.data.iter()).filter(|(p, q)| p != q).count();
+                    let e = sigs.entry((label.clone(), sig.clone())).or_insert((0, k.clone()));
+                    e.0 += 1;
                     row(
                         "differs",
                         &format!(
-                            "size {} {} first {} bytes {} elf {}",
+                            "size {} {} first {} bytes {} {}",
                             ma.data.len(),
                             mb.data.len(),
                             first.map_or("-".into(), |f| f.to_string()),
                             ndiff,
-                            ma.masked
+                            sig
                         ),
                     );
                     for (side, norm) in [("a", &ma), ("b", &mb)] {
@@ -455,5 +517,340 @@ fn main() {
     }
     fs::write(out.join("files.tsv"), files_tsv).unwrap();
     fs::write(out.join("summary.tsv"), &summary).unwrap();
+    let sigtxt: String = sigs
+        .iter()
+        .map(|((l, s), (c, ex))| format!("{l}\t{c}\t{s}\t{ex}\n"))
+        .collect();
+    fs::write(out.join("signatures.tsv"), format!("label\tfiles\tsignature\texample\n{sigtxt}")).unwrap();
     std::io::stdout().write_all(summary.as_bytes()).unwrap();
+}
+
+struct Section<'a> {
+    name: String,
+    kind: usize,
+    flags: usize,
+    addr: usize,
+    align: usize,
+    entsize: usize,
+    data: std::borrow::Cow<'a, [u8]>,
+}
+
+static TABLE: std::sync::OnceLock<HashMap<[u8; 32], [u8; 32]>> = std::sync::OnceLock::new();
+
+/// Runs a decompressor over `data`
+fn pipe(cmd: &str, args: &[&str], data: &[u8]) -> Option<Vec<u8>> {
+    use std::process::Stdio;
+    let mut child = Command::new(cmd).args(args).stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().ok()?;
+    let mut stdin = child.stdin.take()?;
+    let input = data.to_vec();
+    let writer = std::thread::spawn(move || {
+        let _ = stdin.write_all(&input);
+    });
+    let out = child.wait_with_output().ok()?;
+    let _ = writer.join();
+    out.status.success().then_some(out.stdout)
+}
+
+/// Decompresses the contents of an SHF_COMPRESSED section
+fn inflate(d: &[u8]) -> Option<Vec<u8>> {
+    if d.len() < 24 {
+        return None;
+    }
+    match u32le(d, 0) {
+        1 => pipe("perl", &["-MCompress::Zlib", "-0777", "-ne", "print uncompress($_)"], &d[24..]),
+        2 => pipe("zstd", &["-dc"], &d[24..]),
+        _ => None,
+    }
+}
+
+fn sections(d: &[u8], side_a: bool) -> Option<Vec<Section<'_>>> {
+    if d.len() < 64 || &d[..4] != b"\x7fELF" || d[4] != 2 || d[5] != 1 {
+        return None;
+    }
+    let shoff = u64le(d, 0x28);
+    let shentsize = u16le(d, 0x3a);
+    let shnum = u16le(d, 0x3c);
+    let shstrndx = u16le(d, 0x3e);
+    if shoff == 0 || shnum == 0 || shoff + shnum * shentsize > d.len() || shstrndx >= shnum {
+        return None;
+    }
+    let sh = |i: usize| shoff + i * shentsize;
+    let stroff = u64le(d, sh(shstrndx) + 24);
+    let mut v = Vec::new();
+    for i in 0..shnum {
+        let no = stroff + u32le(d, sh(i));
+        let end = d.get(no..)?.iter().position(|&c| c == 0).map_or(d.len(), |p| no + p);
+        let kind = u32le(d, sh(i) + 4);
+        let off = u64le(d, sh(i) + 24);
+        let size = u64le(d, sh(i) + 32);
+        let flags = u64le(d, sh(i) + 8);
+        let raw = if kind == 8 || off + size > d.len() { &d[0..0] } else { &d[off..off + size] };
+        let data = if flags & 0x800 != 0 {
+            let mut x = inflate(raw).unwrap_or_else(|| raw.to_vec());
+            if side_a {
+                if let Some(t) = TABLE.get() {
+                    rewrite(&mut x, t);
+                }
+            }
+            std::borrow::Cow::Owned(x)
+        } else {
+            std::borrow::Cow::Borrowed(raw)
+        };
+        v.push(Section {
+            name: String::from_utf8_lossy(&d[no..end]).to_string(),
+            kind,
+            flags,
+            addr: u64le(d, sh(i) + 16),
+            align: u64le(d, sh(i) + 48),
+            entsize: u64le(d, sh(i) + 56),
+            data,
+        });
+    }
+    Some(v)
+}
+
+/// Describes how two ELF files differ, section by section
+fn elf_sig(a: &[u8], b: &[u8]) -> Option<String> {
+    let (sa, sb) = (sections(a, true)?, sections(b, false)?);
+    let mut parts: Vec<String> = Vec::new();
+    for x in &sa {
+        match sb.iter().find(|y| y.name == x.name) {
+            None => parts.push(format!("{}:only-a", class_of(&x.name))),
+            Some(y) => {
+                let mut why = Vec::new();
+                if x.kind != y.kind || x.flags != y.flags || x.addr != y.addr || x.entsize != y.entsize {
+                    why.push("header");
+                }
+                if x.align != y.align {
+                    why.push("align");
+                }
+                if x.data != y.data {
+                    why.push(if x.data.len() != y.data.len() { "size" } else { "content" });
+                }
+                if !why.is_empty() {
+                    parts.push(format!("{}:{}", class_of(&x.name), why.join("+")));
+                }
+            }
+        }
+    }
+    for y in &sb {
+        if !sa.iter().any(|x| x.name == y.name) {
+            parts.push(format!("{}:only-b", class_of(&y.name)));
+        }
+    }
+    // Program headers, ignoring offsets
+    let ph = |d: &[u8]| -> Vec<(usize, usize, usize, usize, usize, usize)> {
+        let off = u64le(d, 0x20);
+        let sz = u16le(d, 0x36);
+        let n = u16le(d, 0x38);
+        (0..n)
+            .filter(|i| off + (i + 1) * sz <= d.len())
+            .map(|i| {
+                let o = off + i * sz;
+                (u32le(d, o), u32le(d, o + 4), u64le(d, o + 16), u64le(d, o + 32), u64le(d, o + 40), u64le(d, o + 48))
+            })
+            .collect()
+    };
+    if ph(a) != ph(b) {
+        parts.push("program-headers".into());
+    }
+    parts.sort();
+    parts.dedup();
+    if parts.is_empty() {
+        parts.push("layout-only".into());
+    }
+    Some(parts.join(","))
+}
+
+/// Parses a GNU ar archive into (member name, data)
+fn ar_members(d: &[u8]) -> Option<Vec<(String, &[u8])>> {
+    if d.len() < 8 || &d[..8] != b"!<arch>\n" {
+        return None;
+    }
+    let mut v = Vec::new();
+    let mut names: &[u8] = &[];
+    let mut o = 8;
+    while o + 60 <= d.len() {
+        let h = &d[o..o + 60];
+        let raw = String::from_utf8_lossy(&h[..16]).trim_end().to_string();
+        let size: usize = String::from_utf8_lossy(&h[48..58]).trim().parse().ok()?;
+        let body = d.get(o + 60..o + 60 + size)?;
+        let name = if raw == "//" {
+            names = body;
+            o += 60 + size + (size & 1);
+            continue;
+        } else if raw == "/" || raw == "/SYM64/" {
+            o += 60 + size + (size & 1);
+            continue;
+        } else if let Some(n) = raw.strip_prefix('/') {
+            let off: usize = n.trim().parse().ok()?;
+            let end = names[off..].iter().position(|&c| c == b'\n').map_or(names.len(), |p| off + p);
+            String::from_utf8_lossy(&names[off..end]).trim_end_matches('/').to_string()
+        } else {
+            raw.trim_end_matches('/').to_string()
+        };
+        v.push((name, body));
+        o += 60 + size + (size & 1);
+    }
+    Some(v)
+}
+
+/// Describes how two files differ at a level an explanation can use
+fn structure_sig(a: &[u8], b: &[u8]) -> String {
+    if let Some(s) = elf_sig(a, b) {
+        return format!("elf[{s}]");
+    }
+    if let (Some(ma), Some(mb)) = (ar_members(a), ar_members(b)) {
+        let mut sigs: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        let mut note = |s: String, n: &str| sigs.entry(s).or_default().push(n.to_string());
+        // Members of one name pair up by occurrence
+        let nth = |v: &Vec<(String, &[u8])>, i: usize| -> usize { v[..i].iter().filter(|(m, _)| *m == v[i].0).count() };
+        let find = ar_find;
+        for (i, (n, x)) in ma.iter().enumerate() {
+            match find(&mb, n, nth(&ma, i)) {
+                None => note("member-only-a".into(), n),
+                Some(y) if *x != y => note(
+                    match elf_sig(x, y) {
+                        Some(s) => format!("elf[{s}]"),
+                        None => "raw".into(),
+                    },
+                    n,
+                ),
+                _ => {}
+            }
+        }
+        for (i, (n, _)) in mb.iter().enumerate() {
+            if find(&ma, n, nth(&mb, i)).is_none() {
+                note("member-only-b".into(), n);
+            }
+        }
+        let body: Vec<String> = sigs
+            .iter()
+            .map(|(s, v)| {
+                let names = if v.len() <= 3 { format!("@{}", v.join(",")) } else { String::new() };
+                format!("{}x{s}{names}", v.len())
+            })
+            .collect();
+        return format!("ar[{}]", body.join(";"));
+    }
+    if let (Ok(ta), Ok(tb)) = (std::str::from_utf8(a), std::str::from_utf8(b)) {
+        let la: Vec<&str> = ta.lines().collect();
+        let lb: Vec<&str> = tb.lines().collect();
+        let n = la.iter().zip(lb.iter()).filter(|(p, q)| p != q).count() + la.len().abs_diff(lb.len());
+        let first = la.iter().zip(lb.iter()).find(|(p, q)| p != q);
+        return format!(
+            "text[{n} lines differ; first: {} | {}]",
+            first.map_or("-".to_string(), |(p, _)| p.chars().take(100).collect()),
+            first.map_or("-".to_string(), |(_, q)| q.chars().take(100).collect())
+        );
+    }
+    "binary".into()
+}
+
+/// Build-id of an ELF file as a hex string
+fn build_id(d: &[u8]) -> Option<String> {
+    let mut c = d.to_vec();
+    mask_elf(&mut c)
+}
+
+/// Groups the names of sections that exist once per function or object
+fn class_of(name: &str) -> String {
+    for p in [".rela.", ".text.", ".rodata.", ".data.rel.ro.", ".data.", ".bss.", ".debug_", ".init_array.", ".fini_array."] {
+        if name.starts_with(p) {
+            return format!("{p}*");
+        }
+    }
+    name.to_string()
+}
+
+/// Maps the build-id inside a link target such as `.build-id/ab/cdef.debug`
+fn map_target(t: &str, m: &HashMap<String, String>) -> String {
+    let Some(i) = t.find(".build-id/") else { return t.to_string() };
+    let head = &t[..i + ".build-id/".len()];
+    let rest = &t[i + ".build-id/".len()..];
+    let (stem, ext) = rest.rsplit_once('.').unwrap_or((rest, ""));
+    let id = stem.replace('/', "");
+    match m.get(&id) {
+        Some(b) => format!("{head}{}/{}.{ext}", &b[..2], &b[2..]),
+        None => t.to_string(),
+    }
+}
+
+/// Compares the DWARF of two ELF files by its textual dump without string
+/// offsets, which differ when the linker merges strings in another order
+fn dwarf_equal(a: &[u8], b: &[u8], tmp: &Path, table: &HashMap<[u8; 32], [u8; 32]>) -> Option<bool> {
+    let _ = fs::create_dir_all(tmp);
+    let dump = |name: &str, d: &[u8], rw: bool| -> Option<Vec<u8>> {
+        let p = tmp.join(name);
+        fs::write(&p, d).ok()?;
+        let o = Command::new("readelf")
+            .args(["--debug-dump=info,decodedline,abbrev,ranges,loc", "-W"])
+            .arg(&p)
+            .output()
+            .ok()?;
+        let _ = fs::remove_file(&p);
+        let mut t = o.stdout;
+        if rw {
+            rewrite(&mut t, table);
+        }
+        // Drop "offset: 0x..." of indirect strings
+        let mut out = Vec::with_capacity(t.len());
+        let pat = b"offset: ";
+        let mut i = 0;
+        while i < t.len() {
+            if t[i..].starts_with(pat) {
+                i += pat.len();
+                if t[i..].starts_with(b"0x") {
+                    i += 2;
+                }
+                while i < t.len() && t[i].is_ascii_hexdigit() {
+                    i += 1;
+                }
+            } else {
+                out.push(t[i]);
+                i += 1;
+            }
+        }
+        Some(out)
+    };
+    let x = dump("a.dbg", a, true)?;
+    let y = dump("b.dbg", b, false)?;
+    (!x.is_empty()).then_some(x == y)
+}
+
+/// Whether an ELF signature names only DWARF sections
+fn debug_only(sig: &str) -> bool {
+    sig.strip_prefix("elf[")
+        .and_then(|s| s.strip_suffix(']'))
+        .is_some_and(|s| s.split(',').all(|t| t.starts_with(".debug_") || t == ".ARM.attributes:align"))
+}
+
+static SEEDS: std::sync::OnceLock<HashMap<[u8; 10], [u8; 10]>> = std::sync::OnceLock::new();
+
+/// Rewrites `-frandom-seed=` values, which the compiler wrapper takes from
+/// the first ten characters of the hash of the output path
+fn rewrite_seeds(data: &mut [u8]) -> usize {
+    let (Some(seeds), pat) = (SEEDS.get(), b"-frandom-seed=") else { return 0 };
+    let mut n = 0;
+    let mut i = 0;
+    while i + pat.len() + 10 <= data.len() {
+        if data[i..].starts_with(pat) {
+            let s = i + pat.len();
+            let mut key = [0u8; 10];
+            key.copy_from_slice(&data[s..s + 10]);
+            if let Some(to) = seeds.get(&key) {
+                data[s..s + 10].copy_from_slice(to);
+                n += 1;
+            }
+            i = s + 10;
+        } else {
+            i += 1;
+        }
+    }
+    n
+}
+
+/// The `k`-th member of the name `n`
+fn ar_find<'a>(v: &Vec<(String, &'a [u8])>, n: &str, k: usize) -> Option<&'a [u8]> {
+    v.iter().filter(|(m, _)| m == n).nth(k).map(|(_, d)| *d)
 }
