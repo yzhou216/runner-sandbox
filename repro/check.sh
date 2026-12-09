@@ -42,14 +42,24 @@ echo "== $system part $part"
 root=$(nix-instantiate --quiet --argstr system "$system" -A minimal-bootstrap.test) || exit 1
 mapfile -t all < <(nix-store -qR "$root" | grep '\.drv$' | sort -u)
 echo "${#all[@]} drv paths in the closure of $root"
-nix derivation show "${all[@]}" > "$tmp/show.json" || exit 1
 
 # Fixed-output derivations only download a source, so they are not rebuilt.
-jq -r 'to_entries[] | select(.value.env.outputHash == null) | .key' \
-  "$tmp/show.json" > "$tmp/nonfixed.txt"
-jq -r 'to_entries[] | .key as $d | .value.inputDrvs | keys[] | "\($d)\t\(.)"' \
-  "$tmp/show.json" > "$tmp/edges.tsv"
+# Their .drv file names the hash of the source in the outputHash field.
+: > "$tmp/nonfixed.txt"
+for drv in "${all[@]}"; do
+  grep -q '"outputHash"' "$drv" || printf '%s\n' "$drv" >> "$tmp/nonfixed.txt"
+done
 echo "$(wc -l < "$tmp/nonfixed.txt") non-fixed-output derivations"
+
+# The references of a .drv file are its input derivations and input sources.
+: > "$tmp/edges.tsv"
+while IFS= read -r drv; do
+  for ref in $(nix-store -q --references "$drv" < /dev/null); do
+    case "$ref" in
+      *.drv) printf '%s\t%s\n' "$drv" "$ref" >> "$tmp/edges.tsv" ;;
+    esac
+  done
+done < "$tmp/nonfixed.txt"
 
 cp "$tmp/nonfixed.txt" "$out/$system-drvs.txt"
 if [ -n "$shipped" ] && [ -f "$shipped" ]; then
@@ -57,7 +67,7 @@ if [ -n "$shipped" ] && [ -f "$shipped" ]; then
     echo "the derived list matches $shipped"
   else
     echo "::warning::the derived list differs from $shipped"
-    diff <(sort "$shipped") <(sort "$tmp/nonfixed.txt") | head -40
+    diff <(sort "$shipped") <(sort "$tmp/nonfixed.txt") | head -40 || true
   fi
 fi
 
@@ -138,18 +148,17 @@ check_one() {
   echo "== $name"
 
   # The baseline: substitute the output if it is not valid, else build it.
-  nix build --no-link --keep-going "$drv^*" >> "$log" 2>&1
+  nix build --no-link --keep-going "$drv^*" >> "$log" 2>&1 < /dev/null
   if [ $? -ne 0 ]; then
-    nix log "$drv" 2> /dev/null | tail -n 100 > "$log.build" || true
+    nix log "$drv" < /dev/null 2> /dev/null | tail -n 100 > "$log.build" || true
     printf '%s\tbuild-failed\t%s\n' "$name" \
       "$(grep -m1 -i -E 'error' "$log" | cut -c1-250)" >> "$out/summary.tsv"
     return
   fi
 
-  mapfile -t outs < <(jq -r --arg d "$drv" \
-    '.[$d].outputs | to_entries[] | .value.path' "$tmp/show.json")
+  mapfile -t outs < <(nix-store -q --outputs "$drv" < /dev/null)
 
-  nix build --rebuild --keep-failed --no-link "$drv^*" > "$log.rebuild" 2>&1
+  nix build --rebuild --keep-failed --no-link "$drv^*" > "$log.rebuild" 2>&1 < /dev/null
   st=$?
   differs=0
   for p in "${outs[@]}"; do [ -e "$p.check" ] && differs=1; done
@@ -160,7 +169,7 @@ check_one() {
   fi
   if [ "$differs" -eq 0 ] &&
      ! grep -qE 'may not be deterministic|output .* differs' "$log.rebuild"; then
-    nix log "$drv" 2> /dev/null | tail -n 100 > "$log.build" || true
+    nix log "$drv" < /dev/null 2> /dev/null | tail -n 100 > "$log.build" || true
     printf '%s\tbuild-failed\t%s\n' "$name" \
       "$(grep -m1 -i -E 'error' "$log.rebuild" | cut -c1-250)" >> "$out/summary.tsv"
     return
