@@ -22,35 +22,31 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: x86_64-linux-rp3-01, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-02, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-03, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-04, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-05, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-06, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-07, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-08, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-09, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-10, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-11, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-12, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-13, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-14, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-15, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-16, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-17, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-18, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-19, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-20, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-21, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-22, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-23, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-24, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-25, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-26, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-27, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-28, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
-          - { batch: x86_64-linux-rp3-29, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-01, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-02, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-03, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-04, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-05, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-06, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-07, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-08, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-09, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-10, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-11, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-12, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-13, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-14, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-15, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-16, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-17, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-18, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-19, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-20, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-21, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-22, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-23, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-24, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
+          - { batch: x86_64-linux-rp4-25, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, relax: "true" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
