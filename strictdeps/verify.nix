@@ -129,6 +129,7 @@ let
         }
         # First line of every executable file that starts with #!
         shebangs() {
+          [ -d "$1" ] || { awk 'FNR == 1 { if (/^#!/) print ". " substr($0, 1, 150); nextfile }' "$1" | norm; return; }
           (cd "$1" && find . -type f -perm -u=x -print0 | sort -z |
             xargs -0 -r awk 'FNR == 1 { if (/^#!/) print FILENAME ": " substr($0, 1, 150); nextfile }') | norm
         }
@@ -143,8 +144,10 @@ let
             l=$(jq -r --arg o "$o" '.laxOuts[$o]' "$NIX_ATTRS_JSON_FILE")
             s=$(jq -r --arg o "$o" '.strictOuts[$o] // empty' "$NIX_ATTRS_JSON_FILE")
             [ -n "$s" ] || { echo "> missing output $o"; continue; }
-            (cd "$l" && find . -printf '%y %P\n' | sort) > lax-files
-            (cd "$s" && find . -printf '%y %P\n' | sort) > strict-files
+            # A single-file output (a source tarball, a script) has no tree to list
+            files() { if [ -d "$1" ]; then (cd "$1" && find . -printf '%y %P\n' | sort); else echo "f (single file)"; fi; }
+            files "$l" > lax-files
+            files "$s" > strict-files
             echo "== $attrName files of output $o (lax vs strict)"
             diff lax-files strict-files | head -n 60 || true
             shebangs "$l" > lax-shebangs
