@@ -53,9 +53,11 @@ musl_inc=$(dirname "$(grep "/stdlib\.h$" "$out/musl-files.txt" | head -1)")
 musl_lib=$(dirname "$(grep "/libc\.a$" "$out/musl-files.txt" | head -1)")
 musl_crt=$(dirname "$(grep "/crt1\.o$" "$out/musl-files.txt" | head -1)")
 echo "musl: $musl_inc $musl_lib $musl_crt"
-mkdir -p tccm && cd tccm
-../tinycc/configure --cc=gcc --config-musl \
-  --sysincludepaths=$musl_inc:$root/tinycc/include \
+# A copy of the tree: the in-tree build above left a config.h that shadows
+# the one of an out-of-tree build
+cp -a "$root/tinycc" "$root/tinycc-musl" && cd "$root/tinycc-musl" && make distclean > /dev/null 2>&1
+./configure --cc=gcc --config-musl \
+  --sysincludepaths=$musl_inc:$root/tinycc-musl/include \
   --libpaths=$musl_lib \
   --crtprefix=$musl_crt \
   --elfinterp=/lib/ld-musl-$musl_cpu.so.1 > "$out/configure-musl.log" 2>&1
