@@ -1,0 +1,126 @@
+From ba6ecc39eee9842bc8b398e04a446bb985b6332d Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 7 Dec 2026 04:35:20 -0800
+Subject: [PATCH 2/4] lib: stat, lstat: Swap the flags of newfstatat.
+
+Without the stat and lstat system calls, as on aarch64 and riscv64, stat
+passed AT_SYMLINK_NOFOLLOW to newfstatat and lstat passed 0, so lstat
+followed symbolic links and stat did not.  rm -f then left a dangling
+symbolic link in place, and ln -s failed on it with EEXIST.
+
+* lib/linux/stat.c (stat): Follow symbolic links.
+* lib/linux/lstat.c (lstat): Do not follow symbolic links.
+* lib/tests/io/90-lstat.c: New test.
+* build-aux/check-mescc.sh (gnu_tests): Add it.
+---
+ build-aux/check-mescc.sh |  1 +
+ lib/linux/lstat.c        |  2 +-
+ lib/linux/stat.c         |  2 +-
+ lib/tests/io/90-lstat.c  | 57 ++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 60 insertions(+), 2 deletions(-)
+ create mode 100644 lib/tests/io/90-lstat.c
+
+diff --git a/build-aux/check-mescc.sh b/build-aux/check-mescc.sh
+index 67109d2b..e89962ac 100755
+--- a/build-aux/check-mescc.sh
++++ b/build-aux/check-mescc.sh
+@@ -224,6 +224,7 @@ lib/tests/scaffold/86-comma-operator-types.c
+ 
+ gnu_tests="
+ lib/tests/dirent/90-readdir.c
++lib/tests/io/90-lstat.c
+ lib/tests/io/90-stat.c
+ lib/tests/mes/90-abtod.c
+ lib/tests/mes/90-dtoab.c
+diff --git a/lib/linux/lstat.c b/lib/linux/lstat.c
+index 0cdaa037..c27855cd 100644
+--- a/lib/linux/lstat.c
++++ b/lib/linux/lstat.c
+@@ -30,7 +30,7 @@ lstat (char const *file_name, struct stat *statbuf)
+ #if defined (SYS_lstat)
+   return _sys_call2 (SYS_lstat, (long) file_name, (long) statbuf);
+ #elif defined (SYS_newfstatat)
+-  return _sys_call4 (SYS_newfstatat, AT_FDCWD, (long) file_name, (long) statbuf, 0);
++  return _sys_call4 (SYS_newfstatat, AT_FDCWD, (long) file_name, (long) statbuf, AT_SYMLINK_NOFOLLOW);
+ #else
+ #error No usable stat syscall
+ #endif
+diff --git a/lib/linux/stat.c b/lib/linux/stat.c
+index 565d40f9..fd814276 100644
+--- a/lib/linux/stat.c
++++ b/lib/linux/stat.c
+@@ -30,7 +30,7 @@ stat (char const *file_name, struct stat *statbuf)
+ #if defined (SYS_stat)
+   return _sys_call2 (SYS_stat, (long) file_name, (long) statbuf);
+ #elif defined (SYS_newfstatat)
+-  return _sys_call4 (SYS_newfstatat, AT_FDCWD, (long) file_name, (long) statbuf, AT_SYMLINK_NOFOLLOW);
++  return _sys_call4 (SYS_newfstatat, AT_FDCWD, (long) file_name, (long) statbuf, 0);
+ #else
+ #error No usable stat syscall
+ #endif
+diff --git a/lib/tests/io/90-lstat.c b/lib/tests/io/90-lstat.c
+new file mode 100644
+index 00000000..aa3a006a
+--- /dev/null
++++ b/lib/tests/io/90-lstat.c
+@@ -0,0 +1,57 @@
++/* -*-comment-start: "//";comment-end:""-*-
++ * GNU Mes --- Maxwell Equations of Software
++ * Copyright © 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
++ *
++ * This file is part of GNU Mes.
++ *
++ * GNU Mes is free software; you can redistribute it and/or modify it
++ * under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 3 of the License, or (at
++ * your option) any later version.
++ *
++ * GNU Mes is distributed in the hope that it will be useful, but
++ * WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with GNU Mes.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <mes/lib.h>
++#include <unistd.h>
++#include <sys/stat.h>
++
++// stat follows a symbolic link and lstat does not: a dangling link
++// can be examined with lstat only.
++int
++main ()
++{
++  struct stat sbuf;
++
++  unlink ("90-lstat.link");
++  if (symlink ("90-lstat.nonexistent", "90-lstat.link") < 0)
++    return 1;
++
++  eputs ("lstat\n");
++  if (lstat ("90-lstat.link", &sbuf) < 0)
++    {
++      unlink ("90-lstat.link");
++      return 2;
++    }
++  if ((sbuf.st_mode & S_IFMT) != S_IFLNK)
++    {
++      unlink ("90-lstat.link");
++      return 3;
++    }
++
++  eputs ("stat\n");
++  if (stat ("90-lstat.link", &sbuf) >= 0)
++    {
++      unlink ("90-lstat.link");
++      return 4;
++    }
++
++  unlink ("90-lstat.link");
++  return 0;
++}
+-- 
+2.56.1
+

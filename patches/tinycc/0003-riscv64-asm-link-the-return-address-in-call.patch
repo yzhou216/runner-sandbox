@@ -1,0 +1,139 @@
+From 20c5341857608085c9ac7afeca1de802b2949f59 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Wed, 9 Dec 2026 08:55:10 -0800
+Subject: [PATCH 3/6] riscv64-asm: link the return address in call
+
+GNU as expands "call sym" to "auipc ra, %pcrel_hi(sym)" and
+"jalr ra, %pcrel_lo(sym)(ra)".  tcc emitted the jalr with rd = zero, so
+the call jumped without saving the return address, and the callee
+returned to wherever auipc had pointed ra.
+
+musl's src/signal/riscv64/sigsetjmp.s has "call setjmp".  Assembled
+by tcc, setjmp saved a bogus return address: a program that called
+sigsetjmp with a nonzero savemask and then siglongjmp crashed.
+
+Add a test, tests2/160_riscv_asm_gnu_forms, for this and the next
+three changes.
+---
+ riscv64-asm.c                               |  4 +-
+ tests/tests2/160_riscv_asm_gnu_forms.c      | 63 +++++++++++++++++++++
+ tests/tests2/160_riscv_asm_gnu_forms.expect |  1 +
+ tests/tests2/Makefile                       |  2 +
+ 4 files changed, 68 insertions(+), 2 deletions(-)
+ create mode 100644 tests/tests2/160_riscv_asm_gnu_forms.c
+ create mode 100644 tests/tests2/160_riscv_asm_gnu_forms.expect
+
+diff --git a/riscv64-asm.c b/riscv64-asm.c
+index b35615fc..49688360 100644
+--- a/riscv64-asm.c
++++ b/riscv64-asm.c
+@@ -424,8 +424,8 @@ static void asm_unary_opcode(TCCState *s1, int token)
+         /* auipc ra, 0 */
+         greloca(cur_text_section, op.e.sym, ind, R_RISCV_CALL, 0);
+         asm_emit_opcode(3 | (5 << 2) | ENCODE_RD(1));
+-        /* jalr zero, 0(ra) */
+-        asm_emit_opcode(0x67 | (0 << 12) | ENCODE_RS1(1));
++        /* jalr ra, 0(ra) */
++        asm_emit_opcode(0x67 | (0 << 12) | ENCODE_RD(1) | ENCODE_RS1(1));
+         return;
+     case TOK_ASM_tail:
+         /* auipc x6, 0 */
+diff --git a/tests/tests2/160_riscv_asm_gnu_forms.c b/tests/tests2/160_riscv_asm_gnu_forms.c
+new file mode 100644
+index 00000000..4ea4b686
+--- /dev/null
++++ b/tests/tests2/160_riscv_asm_gnu_forms.c
+@@ -0,0 +1,63 @@
++#include <stdio.h>
++
++#ifdef __riscv
++
++/* Forms that GNU as takes and the riscv64 assembler of tcc must take too,
++   as used in the assembly files of musl */
++
++int call_target_ran;
++
++void call_target(void)
++{
++    call_target_ran = 1;
++}
++
++/* "call" must link the return address, or call_target returns to the
++   caller of call_wrapper and the flag is not set */
++void call_wrapper(int *after);
++__asm__(
++    ".text\n"
++    ".globl call_wrapper\n"
++    "call_wrapper:\n"
++    "addi sp, sp, -16\n"
++    "sd ra, 8(sp)\n"
++    "sd a0, 0(sp)\n"
++    "call call_target\n"
++    "ld a0, 0(sp)\n"
++    "li t0, 1\n"
++    "sw t0, 0(a0)\n"
++    "ld ra, 8(sp)\n"
++    "addi sp, sp, 16\n"
++    "ret\n"
++);
++
++int test_call(void)
++{
++    int after = 0;
++
++    call_wrapper(&after);
++    if (!call_target_ran || !after) {
++        printf("FAIL: call\n");
++        return 0;
++    }
++    return 1;
++}
++
++int main(void)
++{
++    int ok = 1;
++
++    ok &= test_call();
++    printf("%s\n", ok ? "PASS" : "FAIL");
++    return !ok;
++}
++
++#else
++
++int main(void)
++{
++    printf("SKIP\n");
++    return 0;
++}
++
++#endif
+diff --git a/tests/tests2/160_riscv_asm_gnu_forms.expect b/tests/tests2/160_riscv_asm_gnu_forms.expect
+new file mode 100644
+index 00000000..7ef22e9a
+--- /dev/null
++++ b/tests/tests2/160_riscv_asm_gnu_forms.expect
+@@ -0,0 +1 @@
++PASS
+diff --git a/tests/tests2/Makefile b/tests/tests2/Makefile
+index 00269bbb..e61930e1 100644
+--- a/tests/tests2/Makefile
++++ b/tests/tests2/Makefile
+@@ -75,6 +75,7 @@ ifneq (-$(ARCH)-$(TARGETOS)-,-arm64-Linux-)
+ endif
+ ifneq (-$(ARCH)-,-riscv64-)
+  SKIP += 141_riscv_asm.test # riscv64 asm
++ SKIP += 160_riscv_asm_gnu_forms.test
+ endif
+ ifneq (-$(ARCH)-$(CONFIG_WIN32)-,-arm64-yes-)
+  SKIP += 145_winarm64_interlocked.test
+@@ -157,6 +158,7 @@ endif
+ 132_bound_test.test: FLAGS += -b
+ 140_arm64_extasm.test: GEN = $(GEN-TCC)
+ 141_riscv_asm.test: GEN = $(GEN-TCC)
++160_riscv_asm_gnu_forms.test: GEN = $(GEN-TCC)
+ 
+ # TLS needs executable and pthread, not -run
+ 144_tls.test: FLAGS += -pthread
+-- 
+2.56.1
+

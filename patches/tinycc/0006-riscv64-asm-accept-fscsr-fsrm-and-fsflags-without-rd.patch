@@ -1,0 +1,108 @@
+From 7d8974bcee282b29c35cf2c02b2d4e042d6c2346 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Wed, 9 Dec 2026 08:55:10 -0800
+Subject: [PATCH 6/6] riscv64-asm: accept fscsr, fsrm and fsflags without rd
+
+GNU as takes "fscsr rs", "fsrm rs" and "fsflags rs" for
+"csrrw zero, csr, rs", next to the forms with a destination register.
+tcc only took the two-operand forms, and did not know fsflags at all
+though riscv64-tok.h defines it.  musl's src/fenv/riscv64/fenv.S has
+"fscsr t1", which tcc rejected with "',' expected".
+
+The encodings match those of GNU as 2.46 for all six forms.
+---
+ riscv64-asm.c                          | 15 ++++++++++++-
+ tests/tests2/160_riscv_asm_gnu_forms.c | 30 ++++++++++++++++++++++++++
+ 2 files changed, 44 insertions(+), 1 deletion(-)
+
+diff --git a/riscv64-asm.c b/riscv64-asm.c
+index 97c963ff..4c1b169c 100644
+--- a/riscv64-asm.c
++++ b/riscv64-asm.c
+@@ -506,7 +506,15 @@ static void asm_binary_opcode(TCCState* s1, int token)
+     int32_t lo;
+     uint32_t hi;
+ 
+-    parse_operands(s1, &ops[0], 2);
++    parse_operand(s1, &ops[0]);
++    if (tok == ',' || (token != TOK_ASM_fscsr && token != TOK_ASM_fsrm && token != TOK_ASM_fsflags)) {
++        skip(',');
++        parse_operand(s1, &ops[1]);
++    } else {
++        /* "fscsr rs" is short for "fscsr zero, rs" */
++        ops[1] = ops[0];
++        ops[0] = zero;
++    }
+     switch (token) {
+     case TOK_ASM_lui:
+         asm_emit_u(token, (0xD << 2) | 3, &ops[0], &ops[1]);
+@@ -779,6 +787,10 @@ static void asm_binary_opcode(TCCState* s1, int token)
+         /* csrrci x0, csr, uimm */
+         asm_emit_opcode(0x73 | (7 << 12) | (ops[0].e.v << 20) | ENCODE_RS1(ops[1].e.v));
+         return;
++    case TOK_ASM_fsflags:
++        /* csrrw rd, fflags, rs */
++        asm_emit_opcode(0x73 | (1 << 12) | (1 << 20) | ENCODE_RD(ops[0].reg) | ENCODE_RS1(ops[1].reg));
++        return;
+     default:
+         expect("binary instruction");
+     }
+@@ -2001,6 +2013,7 @@ ST_FUNC void asm_opcode(TCCState *s1, int token)
+     case TOK_ASM_csrci:
+     case TOK_ASM_fsrm:
+     case TOK_ASM_fscsr:
++    case TOK_ASM_fsflags:
+         asm_binary_opcode(s1, token);
+         return;
+ 
+diff --git a/tests/tests2/160_riscv_asm_gnu_forms.c b/tests/tests2/160_riscv_asm_gnu_forms.c
+index 302130aa..a21cf6e9 100644
+--- a/tests/tests2/160_riscv_asm_gnu_forms.c
++++ b/tests/tests2/160_riscv_asm_gnu_forms.c
+@@ -112,6 +112,35 @@ int test_imm(void)
+     return ok;
+ }
+ 
++/* fscsr, fsrm and fsflags take a source register alone, as "fscsr t1" in
++   src/fenv/riscv64/fenv.S of musl does */
++int test_fcsr(void)
++{
++    int ok = 1;
++    long r;
++
++    asm volatile("fscsr %0" : : "r"(0x45L));
++    asm volatile("frcsr %0" : "=r"(r));
++    if (r != 0x45) {
++        printf("FAIL: fscsr %lx\n", r);
++        ok = 0;
++    }
++    asm volatile("fsrm %0" : : "r"(3L));
++    asm volatile("frcsr %0" : "=r"(r));
++    if (r != 0x65) {
++        printf("FAIL: fsrm %lx\n", r);
++        ok = 0;
++    }
++    asm volatile("fsflags %0" : : "r"(9L));
++    asm volatile("frcsr %0" : "=r"(r));
++    if (r != 0x69) {
++        printf("FAIL: fsflags %lx\n", r);
++        ok = 0;
++    }
++    asm volatile("fscsr zero, %0" : : "r"(0L));
++    return ok;
++}
++
+ int main(void)
+ {
+     int ok = 1;
+@@ -119,6 +148,7 @@ int main(void)
+     ok &= test_call();
+     ok &= test_sraw();
+     ok &= test_imm();
++    ok &= test_fcsr();
+     printf("%s\n", ok ? "PASS" : "FAIL");
+     return !ok;
+ }
+-- 
+2.56.1
+

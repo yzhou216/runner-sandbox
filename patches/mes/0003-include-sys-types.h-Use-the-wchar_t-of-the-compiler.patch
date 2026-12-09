@@ -1,0 +1,35 @@
+From dd78023ee21486ff4587cd224532d200c7034420 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 7 Dec 2026 05:05:50 -0800
+Subject: [PATCH 3/4] include: sys/types.h: Use the wchar_t of the compiler.
+
+wchar_t was always int, which conflicts with the stddef.h of a compiler
+whose wchar_t is another type, such as the unsigned int of GCC and
+TinyCC on aarch64: "incompatible redefinition of 'wchar_t'".
+
+* include/sys/types.h (wchar_t): Use __WCHAR_TYPE__ when defined.
+---
+ include/sys/types.h | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/include/sys/types.h b/include/sys/types.h
+index b9e0d553..863abdcf 100644
+--- a/include/sys/types.h
++++ b/include/sys/types.h
+@@ -165,9 +165,13 @@ typedef unsigned uid_t;
+ #ifndef __MES_WCHAR_T
+ #define __MES_WCHAR_T
+ #undef wchar_t
++#ifdef __WCHAR_TYPE__
++typedef __WCHAR_TYPE__ wchar_t;
++#else
+ typedef int wchar_t;
+ #endif
+ #endif
++#endif
+ 
+ #endif // ! SYSTEM_LIBC
+ 
+-- 
+2.56.1
+

@@ -1,0 +1,121 @@
+From d92bb2980faa41a83325a2d13ef5c2c66795446f Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 7 Dec 2026 04:35:30 -0800
+Subject: [PATCH 2/6] arm64: make wchar_t unsigned int on Linux
+
+The AAPCS64 makes wchar_t unsigned int, as GCC and musl do, but tcc
+gave wide character constants and strings the type int and defined
+__WCHAR_TYPE__ as int.  musl derives WCHAR_MIN and WCHAR_MAX from the
+sign of L'\0', so they did not match its wchar_t, and the stdint.h
+check of gnulib failed.  In #if, an unsigned type acts as uintmax_t,
+so give wide character constants that type there.
+
+32-bit ARM Linux has the same unsigned wchar_t and may want the same
+change.
+---
+ include/tccdefs.h                   |  3 +++
+ tccgen.c                            |  7 +++++++
+ tests/tests2/159_arm64_wchar.c      | 24 ++++++++++++++++++++++++
+ tests/tests2/159_arm64_wchar.expect |  5 +++++
+ tests/tests2/Makefile               |  3 +++
+ 5 files changed, 42 insertions(+)
+ create mode 100644 tests/tests2/159_arm64_wchar.c
+ create mode 100644 tests/tests2/159_arm64_wchar.expect
+
+diff --git a/include/tccdefs.h b/include/tccdefs.h
+index 2655c1dd..37d9a4f8 100644
+--- a/include/tccdefs.h
++++ b/include/tccdefs.h
+@@ -60,6 +60,9 @@
+ #if defined _WIN32
+     #define __WCHAR_TYPE__ unsigned short
+     #define __WINT_TYPE__ unsigned short
++#elif defined __linux__ && defined __aarch64__
++    #define __WCHAR_TYPE__ unsigned int
++    #define __WINT_TYPE__ unsigned int
+ #elif defined __linux__
+     #define __WCHAR_TYPE__ int
+     #define __WINT_TYPE__ unsigned int
+diff --git a/tccgen.c b/tccgen.c
+index 7ddf911a..22861107 100644
+--- a/tccgen.c
++++ b/tccgen.c
+@@ -5700,6 +5700,11 @@ ST_FUNC void unary(void)
+ #ifdef TCC_TARGET_PE
+         t = VT_SHORT|VT_UNSIGNED;
+         goto push_tokc;
++#elif defined TCC_TARGET_ARM64 && TARGETOS_Linux
++        /* wchar_t is unsigned int in the AAPCS64, and an unsigned type
++           acts as uintmax_t in #if */
++        t = pp_expr ? VT_LLONG|VT_UNSIGNED : VT_INT|VT_UNSIGNED;
++        goto push_tokc;
+ #endif
+     case TOK_CINT:
+     case TOK_CCHAR: 
+@@ -5752,6 +5757,8 @@ ST_FUNC void unary(void)
+     case TOK_LSTR:
+ #ifdef TCC_TARGET_PE
+         t = VT_SHORT | VT_UNSIGNED;
++#elif defined TCC_TARGET_ARM64 && TARGETOS_Linux
++        t = VT_INT | VT_UNSIGNED;
+ #else
+         t = VT_INT;
+ #endif
+diff --git a/tests/tests2/159_arm64_wchar.c b/tests/tests2/159_arm64_wchar.c
+new file mode 100644
+index 00000000..530dd465
+--- /dev/null
++++ b/tests/tests2/159_arm64_wchar.c
+@@ -0,0 +1,24 @@
++#include <stdio.h>
++#include <stddef.h>
++
++/* wchar_t is unsigned int on aarch64-linux, and the C library derives
++   WCHAR_MIN and WCHAR_MAX from the sign of L'\0', so wide characters
++   and wide strings must be unsigned too */
++
++#if L'\0' - 1 > 0
++# define PP "unsigned"
++#else
++# define PP "signed"
++#endif
++
++#define SIGN(x) ((x) - 1 > 0 ? "unsigned" : "signed")
++
++int main(void)
++{
++    printf("sizeof(wchar_t) = %d\n", (int)sizeof(wchar_t));
++    printf("#if L'\\0' - 1 > 0: %s\n", PP);
++    printf("L'\\0': %s\n", SIGN(L'\0'));
++    printf("L\"\"[0]: %s\n", SIGN(L""[0]));
++    printf("(wchar_t)0: %s\n", SIGN((wchar_t)0));
++    return 0;
++}
+diff --git a/tests/tests2/159_arm64_wchar.expect b/tests/tests2/159_arm64_wchar.expect
+new file mode 100644
+index 00000000..0ed754b3
+--- /dev/null
++++ b/tests/tests2/159_arm64_wchar.expect
+@@ -0,0 +1,5 @@
++sizeof(wchar_t) = 4
++#if L'\0' - 1 > 0: unsigned
++L'\0': unsigned
++L""[0]: unsigned
++(wchar_t)0: unsigned
+diff --git a/tests/tests2/Makefile b/tests/tests2/Makefile
+index 44fcc589..00269bbb 100644
+--- a/tests/tests2/Makefile
++++ b/tests/tests2/Makefile
+@@ -70,6 +70,9 @@ ifneq (-$(ARCH)-,-arm64-)
+  SKIP += 139_arm64_errors.test
+  SKIP += 140_arm64_extasm.test
+ endif
++ifneq (-$(ARCH)-$(TARGETOS)-,-arm64-Linux-)
++ SKIP += 159_arm64_wchar.test # wchar_t is unsigned on aarch64-linux only
++endif
+ ifneq (-$(ARCH)-,-riscv64-)
+  SKIP += 141_riscv_asm.test # riscv64 asm
+ endif
+-- 
+2.56.1
+

@@ -1,0 +1,47 @@
+From 10ac361da3c23d384b95c850fdb4c1697ac19692 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 7 Dec 2026 03:21:37 -0800
+Subject: [PATCH 1/4] mescc: Release the register of a switch expression.
+
+The register that holds the value of a switch expression stayed
+allocated after the switch, and also into the next function, because
+fctn-defn->info does not reset the allocation.  With the four registers
+of aarch64, a few leaked registers spill every later expression to the
+stack.
+
+* module/mescc/compile.scm (ast->info): In switch, restore the registers
+of before the switch after it.
+---
+ module/mescc/compile.scm | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/module/mescc/compile.scm b/module/mescc/compile.scm
+index 4fb45b54..cd03d628 100644
+--- a/module/mescc/compile.scm
++++ b/module/mescc/compile.scm
+@@ -1882,6 +1882,9 @@
+ 
+        (let* ((info (append-text info (ast->comment `(switch ,expr (compd-stmt (block-item-list (ellipsis)))))))
+               (statements (flatten-cases statements))
++              (allocated (.allocated info))
++              (pushed (.pushed info))
++              (registers (.registers info))
+               (here (number->string (length text)))
+               (label (string-append "_" (.function info) "_" here "_"))
+               (break-label (string-append label "break"))
+@@ -1901,7 +1904,11 @@
+               (info (append-text info (wrap-as `((#:label ,break-label))))))
+          (clone info
+                 #:locals locals
+-                #:break (cdr (.break info)))))
++                #:break (cdr (.break info))
++                ;; Release the register of EXPR.
++                #:allocated allocated
++                #:pushed pushed
++                #:registers registers)))
+ 
+       ((for ,init ,test ,step ,body)
+        (let* ((info (append-text info (ast->comment `(for ,init ,test ,step (ellipsis)))))
+-- 
+2.56.1
+

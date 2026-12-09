@@ -1,0 +1,219 @@
+From 3abf1fdc9a91560143ed5b62b3904fca38cbd212 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Wed, 9 Dec 2026 08:51:22 -0800
+Subject: [PATCH 4/4] lib: utime: Implement with utimensat on Linux.
+
+utime was a stub that changed nothing and returned success.  Programs
+built with the Mes C Library, such as the touch of coreutils 5.0 in the
+bootstraps of live-bootstrap and Nixpkgs, then took the stub for a
+working call, and the times of files stayed as they were.
+
+* lib/linux/utime.c: New file.
+* include/utime.h: New file.
+* build-aux/configure-lib.sh (libc_gnu_SOURCES): Use lib/linux/utime.c
+on Linux, lib/stub/utime.c elsewhere.
+* lib/tests/io/90-utime.c: New test.
+* build-aux/check-mescc.sh (gnu_tests): Add it.
+---
+ build-aux/check-mescc.sh   |  1 +
+ build-aux/configure-lib.sh |  6 +++-
+ include/utime.h            | 41 ++++++++++++++++++++++++++++
+ lib/linux/utime.c          | 38 ++++++++++++++++++++++++++
+ lib/tests/io/90-utime.c    | 56 ++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 141 insertions(+), 1 deletion(-)
+ create mode 100644 include/utime.h
+ create mode 100644 lib/linux/utime.c
+ create mode 100644 lib/tests/io/90-utime.c
+
+diff --git a/build-aux/check-mescc.sh b/build-aux/check-mescc.sh
+index e89962ac..658de232 100755
+--- a/build-aux/check-mescc.sh
++++ b/build-aux/check-mescc.sh
+@@ -226,6 +226,7 @@ gnu_tests="
+ lib/tests/dirent/90-readdir.c
+ lib/tests/io/90-lstat.c
+ lib/tests/io/90-stat.c
++lib/tests/io/90-utime.c
+ lib/tests/mes/90-abtod.c
+ lib/tests/mes/90-dtoab.c
+ lib/tests/posix/90-execlp.c
+diff --git a/build-aux/configure-lib.sh b/build-aux/configure-lib.sh
+index 5d75b7db..9be8b3b7 100644
+--- a/build-aux/configure-lib.sh
++++ b/build-aux/configure-lib.sh
+@@ -429,7 +429,6 @@ lib/stub/sys_siglist.c
+ lib/stub/system.c
+ lib/stub/times.c
+ lib/stub/ttyname.c
+-lib/stub/utime.c
+ "
+ 
+ if test $mes_kernel = linux; then
+@@ -448,6 +447,11 @@ lib/linux/settimer.c
+ lib/linux/setuid.c
+ lib/linux/signal.c
+ lib/linux/sigprogmask.c
++lib/linux/utime.c
++"
++else
++    libc_gnu_SOURCES="$libc_gnu_SOURCES
++lib/stub/utime.c
+ "
+ fi
+ 
+diff --git a/include/utime.h b/include/utime.h
+new file mode 100644
+index 00000000..c75583d8
+--- /dev/null
++++ b/include/utime.h
+@@ -0,0 +1,41 @@
++/* -*-comment-start: "//";comment-end:""-*-
++ * GNU Mes --- Maxwell Equations of Software
++ * Copyright © 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
++ *
++ * This file is part of GNU Mes.
++ *
++ * GNU Mes is free software; you can redistribute it and/or modify it
++ * under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 3 of the License, or (at
++ * your option) any later version.
++ *
++ * GNU Mes is distributed in the hope that it will be useful, but
++ * WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with GNU Mes.  If not, see <http://www.gnu.org/licenses/>.
++ */
++#ifndef __MES_UTIME_H
++#define __MES_UTIME_H 1
++
++#if SYSTEM_LIBC
++#undef __MES_UTIME_H
++#include_next <utime.h>
++
++#else // ! SYSTEM_LIBC
++
++#include <time.h>
++
++struct utimbuf
++{
++  time_t actime;
++  time_t modtime;
++};
++
++int utime (char const *file_name, struct utimbuf const *times);
++
++#endif // ! SYSTEM_LIBC
++
++#endif // __MES_UTIME_H
+diff --git a/lib/linux/utime.c b/lib/linux/utime.c
+new file mode 100644
+index 00000000..7446337d
+--- /dev/null
++++ b/lib/linux/utime.c
+@@ -0,0 +1,38 @@
++/* -*-comment-start: "//";comment-end:""-*-
++ * GNU Mes --- Maxwell Equations of Software
++ * Copyright © 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
++ *
++ * This file is part of GNU Mes.
++ *
++ * GNU Mes is free software; you can redistribute it and/or modify it
++ * under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 3 of the License, or (at
++ * your option) any later version.
++ *
++ * GNU Mes is distributed in the hope that it will be useful, but
++ * WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with GNU Mes.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <fcntl.h>
++#include <sys/stat.h>
++#include <time.h>
++#include <utime.h>
++
++int
++utime (char const *file_name, struct utimbuf const *times)
++{
++  struct timespec ts[2];
++
++  if (!times)
++    return utimensat (AT_FDCWD, file_name, 0, 0);
++  ts[0].tv_sec = times->actime;
++  ts[0].tv_nsec = 0;
++  ts[1].tv_sec = times->modtime;
++  ts[1].tv_nsec = 0;
++  return utimensat (AT_FDCWD, file_name, ts, 0);
++}
+diff --git a/lib/tests/io/90-utime.c b/lib/tests/io/90-utime.c
+new file mode 100644
+index 00000000..e60e5694
+--- /dev/null
++++ b/lib/tests/io/90-utime.c
+@@ -0,0 +1,56 @@
++/* -*-comment-start: "//";comment-end:""-*-
++ * GNU Mes --- Maxwell Equations of Software
++ * Copyright © 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
++ *
++ * This file is part of GNU Mes.
++ *
++ * GNU Mes is free software; you can redistribute it and/or modify it
++ * under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 3 of the License, or (at
++ * your option) any later version.
++ *
++ * GNU Mes is distributed in the hope that it will be useful, but
++ * WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with GNU Mes.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <mes/lib.h>
++#include <fcntl.h>
++#include <unistd.h>
++#include <utime.h>
++#include <sys/stat.h>
++
++int
++main ()
++{
++  struct stat sbuf;
++  struct utimbuf times;
++
++  int fd = open ("90-utime.tmp", O_WRONLY | O_CREAT, 0600);
++  if (fd < 0)
++    return 1;
++  close (fd);
++
++  times.actime = 1000000000;
++  times.modtime = 1100000000;
++  eputs ("utime\n");
++  if (utime ("90-utime.tmp", &times) < 0)
++    {
++      unlink ("90-utime.tmp");
++      return 2;
++    }
++  if (stat ("90-utime.tmp", &sbuf) < 0)
++    {
++      unlink ("90-utime.tmp");
++      return 3;
++    }
++  unlink ("90-utime.tmp");
++  if (sbuf.st_mtime != 1100000000)
++    return 4;
++
++  return 0;
++}
+-- 
+2.56.1
+

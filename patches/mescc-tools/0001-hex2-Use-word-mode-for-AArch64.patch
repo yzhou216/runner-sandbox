@@ -1,0 +1,180 @@
+From edf449f9e87bf724bb4d02b49c0bda508d24954e Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 7 Dec 2026 03:29:35 -0800
+Subject: [PATCH] hex2: Use word mode for AArch64
+
+The AArch64 backend of GNU Mes encodes the register and immediate fields
+of an instruction as words (".xxxxxxxx") that hex2 merges into the
+instruction that follows, as on RISC-V, but hex2 only enables word mode
+for RISC-V.  In byte mode the words come out as four bytes each, so the
+code is wrong.  M2-Planet does not use these words on AArch64, and its
+output links the same in word mode: mes-m2 and a TinyCC compiled by
+MesCC run on aarch64-linux when linked this way.
+
+Add test14, an exit 42 program for aarch64-linux written with such
+words.  It runs when the host is aarch64-linux.
+---
+ hex2.c                 |  2 +-
+ makefile               |  7 ++++++-
+ test/test.answers      |  1 +
+ test/test14/cleanup.sh | 18 ++++++++++++++++++
+ test/test14/hello.M1   | 30 ++++++++++++++++++++++++++++++
+ test/test14/hello.sh   | 27 +++++++++++++++++++++++++++
+ 6 files changed, 83 insertions(+), 2 deletions(-)
+ create mode 100755 test/test14/cleanup.sh
+ create mode 100644 test/test14/hello.M1
+ create mode 100755 test/test14/hello.sh
+
+diff --git a/hex2.c b/hex2.c
+index 0e3c85a..3a232a8 100644
+--- a/hex2.c
++++ b/hex2.c
+@@ -147,7 +147,7 @@ int main(int argc, char **argv)
+ 		}
+ 	}
+ 
+-	if((Architecture == RISCV32) || (Architecture == RISCV64))
++	if((Architecture == AARM64) || (Architecture == RISCV32) || (Architecture == RISCV64))
+ 	{
+ 		/* Forcing me to use words instead of just byting into the problem */
+ 		InsaneArchitecture = TRUE;
+diff --git a/makefile b/makefile
+index 33d7300..026b3f9 100644
+--- a/makefile
++++ b/makefile
+@@ -81,6 +81,7 @@ clean:
+ 	./test/test11/cleanup.sh
+ 	./test/test12/cleanup.sh
+ 	./test/test13/cleanup.sh
++	./test/test14/cleanup.sh
+ 	$(MAKE) -C Kaem clean
+ 
+ # A cleanup option we probably don't need
+@@ -110,7 +111,8 @@ test: test0-binary \
+ 	test10-binary \
+ 	test11-binary \
+ 	test12-binary \
+-	test13-binary | results
++	test13-binary \
++	test14-binary | results
+ 	./test.sh
+ 
+ test0-binary: results hex2 get_machine | results
+@@ -155,6 +157,9 @@ test12-binary: results hex2 M1 blood-elf get_machine | results
+ test13-binary: results hex2 M1 blood-elf get_machine | results
+ 	test/test13/hello.sh
+ 
++test14-binary: results hex2 M1 get_machine | results
++	test/test14/hello.sh
++
+ # Generate test answers
+ .PHONY: Generate-test-answers
+ Generate-test-answers:
+diff --git a/test/test.answers b/test/test.answers
+index 752683f..1cad95d 100644
+--- a/test/test.answers
++++ b/test/test.answers
+@@ -4,6 +4,7 @@
+ bd0fba222284869f35b1ddcc3469d579d862e844122bcacc9b5d673e8bfe2aaf  test/results/test11-binary
+ 611c702f74f931cff6f010023b0ff5da48dc262167e79e3de31eea2ea5ba20ce  test/results/test12-binary
+ 71bd38e9d077dd339046fe44f47b277981e768902491baeeb97199a86101a320  test/results/test13-binary
++ef5082c91d81798fcfe7e9336f10e66840e90a0acdf3cf810b546de4fcb46adf  test/results/test14-binary
+ 793e619fa6ec1adb99c7b65f92f0e713370d56cf503a10d967a9494ce7ef40a9  test/results/test2-binary
+ 96ade767f30e3d9037a6c597cefb103942c8ec104264a3551017f091b10646e1  test/results/test3-binary
+ 310bea3129335b2cbda70fd591b2cf079b6f7fc19b22f12061a5379ba96dbdae  test/results/test4-binary
+diff --git a/test/test14/cleanup.sh b/test/test14/cleanup.sh
+new file mode 100755
+index 0000000..c83a07c
+--- /dev/null
++++ b/test/test14/cleanup.sh
+@@ -0,0 +1,18 @@
++#! /bin/sh
++## Copyright (C) 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
++## This file is part of mescc-tools.
++##
++## mescc-tools is free software: you can redistribute it and/or modify
++## it under the terms of the GNU General Public License as published by
++## the Free Software Foundation, either version 3 of the License, or
++## (at your option) any later version.
++##
++## mescc-tools is distributed in the hope that it will be useful,
++## but WITHOUT ANY WARRANTY; without even the implied warranty of
++## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++## GNU General Public License for more details.
++##
++## You should have received a copy of the GNU General Public License
++## along with mescc-tools.  If not, see <http://www.gnu.org/licenses/>.
++rm -f test/test14/hello.hex2
++exit 0
+diff --git a/test/test14/hello.M1 b/test/test14/hello.M1
+new file mode 100644
+index 0000000..4041e9d
+--- /dev/null
++++ b/test/test14/hello.M1
+@@ -0,0 +1,30 @@
++## Copyright (C) 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
++## This file is part of mescc-tools.
++##
++## mescc-tools is free software: you can redistribute it and/or modify
++## it under the terms of the GNU General Public License as published by
++## the Free Software Foundation, either version 3 of the License, or
++## (at your option) any later version.
++##
++## mescc-tools is distributed in the hope that it will be useful,
++## but WITHOUT ANY WARRANTY; without even the implied warranty of
++## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++## GNU General Public License for more details.
++##
++## You should have received a copy of the GNU General Public License
++## along with mescc-tools.  If not, see <http://www.gnu.org/licenses/>.
++
++## The register and immediate fields of an AArch64 instruction are words
++## that hex2 merges into the instruction that follows them, as on RISC-V
++DEFINE IMM_42 .40050000
++DEFINE IMM_93 .a00b0000
++DEFINE MOVZ_X0 000080d2
++DEFINE MOVZ_X8 080080d2
++DEFINE SVC 010000d4
++
++## exit (42)
++:_start
++IMM_93 MOVZ_X8
++IMM_42 MOVZ_X0
++SVC
++:ELF_end
+diff --git a/test/test14/hello.sh b/test/test14/hello.sh
+new file mode 100755
+index 0000000..e7cf03c
+--- /dev/null
++++ b/test/test14/hello.sh
+@@ -0,0 +1,27 @@
++#! /bin/sh
++## Copyright (C) 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
++## This file is part of mescc-tools.
++##
++## mescc-tools is free software: you can redistribute it and/or modify
++## it under the terms of the GNU General Public License as published by
++## the Free Software Foundation, either version 3 of the License, or
++## (at your option) any later version.
++##
++## mescc-tools is distributed in the hope that it will be useful,
++## but WITHOUT ANY WARRANTY; without even the implied warranty of
++## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++## GNU General Public License for more details.
++##
++## You should have received a copy of the GNU General Public License
++## along with mescc-tools.  If not, see <http://www.gnu.org/licenses/>.
++
++set -x
++./bin/M1 --little-endian --architecture aarch64 -f test/test14/hello.M1 -o test/test14/hello.hex2 || exit 1
++./bin/hex2 --little-endian --architecture aarch64 --base-address 0x600000 -f M2libc/aarch64/ELF-aarch64.hex2 -f test/test14/hello.hex2 -o test/results/test14-binary || exit 2
++
++if [ "$(./bin/get_machine ${GET_MACHINE_FLAGS})" = "aarch64" ] && [ "$(./bin/get_machine ${GET_MACHINE_OS_FLAGS} --os)" = "Linux" ]
++then
++	./test/results/test14-binary
++	[ $? = 42 ] || exit 3
++fi
++exit 0
+-- 
+2.56.1
+

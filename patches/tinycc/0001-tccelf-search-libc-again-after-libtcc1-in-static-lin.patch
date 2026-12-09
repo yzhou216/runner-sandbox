@@ -1,0 +1,40 @@
+From 36ef913264750e4b892c11e3d7b97f479fc69078 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Wed, 9 Dec 2026 08:55:16 -0800
+Subject: [PATCH 1/6] tccelf: search libc again after libtcc1 in static links
+
+libtcc1 may need members of libc that the program does not, such as the
+memcpy, memmove and memset that tcc emits for aggregates and that the
+software long double routines of lib-arm64.c, which arm64 and riscv64
+use, call.  A static link searched libc before libtcc1 only, so a
+program that calls strtold or frexpl and nothing that pulls in memmove
+failed to link with "undefined symbol 'memmove'":
+
+    int main(void) { return strtold(0, 0); }
+
+Autoconf link checks are such programs, so configure scripts took the
+function for missing.  Search libc again after libtcc1, as GCC links
+libgcc and libc as a group.
+---
+ tccelf.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/tccelf.c b/tccelf.c
+index f63327a5..bd89fe95 100644
+--- a/tccelf.c
++++ b/tccelf.c
+@@ -1872,6 +1872,11 @@ ST_FUNC void tcc_add_runtime(TCCState *s1)
+ #endif
+         if (TCC_LIBTCC1[0])
+             tcc_add_support(s1, TCC_LIBTCC1);
++        /* In a static link, libtcc1 may need members of libc that the
++           program does not, such as the memset and memmove that TinyCC
++           emits for aggregates, so search libc again */
++        if (s1->static_link)
++            tcc_add_library(s1, "c");
+ #ifndef TCC_TARGET_MACHO
+         if (s1->output_type != TCC_OUTPUT_MEMORY)
+             tccelf_add_crtend(s1);
+-- 
+2.56.1
+

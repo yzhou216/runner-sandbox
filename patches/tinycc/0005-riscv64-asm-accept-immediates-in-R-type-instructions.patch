@@ -1,0 +1,117 @@
+From 288dc58f58407b011324bb5eae5e5f7fdf5174d1 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Wed, 9 Dec 2026 08:55:10 -0800
+Subject: [PATCH 5/6] riscv64-asm: accept immediates in R-type instructions
+
+GNU as assembles an R-type arithmetic, logical or shift instruction
+whose second source operand is an immediate as its I-type form, for
+example "add sp,sp,-16" as "addi sp,sp,-16".  musl 1.2.5 and later
+rely on this in src/ldso/riscv64/tlsdesc.s, which tcc rejected with
+"'add': Expected second source operand that is a register or
+immediate".
+---
+ riscv64-asm.c                          | 19 ++++++++++
+ tests/tests2/160_riscv_asm_gnu_forms.c | 51 ++++++++++++++++++++++++++
+ 2 files changed, 70 insertions(+)
+
+diff --git a/riscv64-asm.c b/riscv64-asm.c
+index 460a5dde..97c963ff 100644
+--- a/riscv64-asm.c
++++ b/riscv64-asm.c
+@@ -1065,6 +1065,25 @@ static void asm_ternary_opcode(TCCState *s1, int token)
+ {
+     Operand ops[3];
+     parse_operands(s1, &ops[0], 3);
++    /* Like GNU as, take an R-type instruction whose second source operand is
++       an immediate for its I-type form, as in "add sp,sp,-16" */
++    if (ops[2].type != OP_REG) {
++        switch (token) {
++        case TOK_ASM_add: token = TOK_ASM_addi; break;
++        case TOK_ASM_addw: token = TOK_ASM_addiw; break;
++        case TOK_ASM_and: token = TOK_ASM_andi; break;
++        case TOK_ASM_or: token = TOK_ASM_ori; break;
++        case TOK_ASM_xor: token = TOK_ASM_xori; break;
++        case TOK_ASM_slt: token = TOK_ASM_slti; break;
++        case TOK_ASM_sltu: token = TOK_ASM_sltiu; break;
++        case TOK_ASM_sll: token = TOK_ASM_slli; break;
++        case TOK_ASM_sllw: token = TOK_ASM_slliw; break;
++        case TOK_ASM_srl: token = TOK_ASM_srli; break;
++        case TOK_ASM_srlw: token = TOK_ASM_srliw; break;
++        case TOK_ASM_sra: token = TOK_ASM_srai; break;
++        case TOK_ASM_sraw: token = TOK_ASM_sraiw; break;
++        }
++    }
+ 
+     switch (token) {
+     case TOK_ASM_sll:
+diff --git a/tests/tests2/160_riscv_asm_gnu_forms.c b/tests/tests2/160_riscv_asm_gnu_forms.c
+index a1e91802..302130aa 100644
+--- a/tests/tests2/160_riscv_asm_gnu_forms.c
++++ b/tests/tests2/160_riscv_asm_gnu_forms.c
+@@ -62,12 +62,63 @@ int test_sraw(void)
+     return ok;
+ }
+ 
++/* An immediate as the second source operand of an R-type instruction
++   selects its I-type form */
++int test_imm(void)
++{
++    int ok = 1;
++    long r;
++
++    asm("add %0, %1, -16" : "=r"(r) : "r"(100L));
++    if (r != 84) {
++        printf("FAIL: add imm %ld\n", r);
++        ok = 0;
++    }
++    asm("and %0, %1, 15" : "=r"(r) : "r"(0x1234L));
++    if (r != 4) {
++        printf("FAIL: and imm %ld\n", r);
++        ok = 0;
++    }
++    asm("or %0, %1, 3" : "=r"(r) : "r"(8L));
++    if (r != 11) {
++        printf("FAIL: or imm %ld\n", r);
++        ok = 0;
++    }
++    asm("xor %0, %1, 5" : "=r"(r) : "r"(6L));
++    if (r != 3) {
++        printf("FAIL: xor imm %ld\n", r);
++        ok = 0;
++    }
++    asm("sll %0, %1, 3" : "=r"(r) : "r"(5L));
++    if (r != 40) {
++        printf("FAIL: sll imm %ld\n", r);
++        ok = 0;
++    }
++    asm("srl %0, %1, 2" : "=r"(r) : "r"(-1L));
++    if (r != (long)(~0UL >> 2)) {
++        printf("FAIL: srl imm %ld\n", r);
++        ok = 0;
++    }
++    asm("sra %0, %1, 2" : "=r"(r) : "r"(-16L));
++    if (r != -4) {
++        printf("FAIL: sra imm %ld\n", r);
++        ok = 0;
++    }
++    asm("slt %0, %1, 5" : "=r"(r) : "r"(3L));
++    if (r != 1) {
++        printf("FAIL: slt imm %ld\n", r);
++        ok = 0;
++    }
++    return ok;
++}
++
+ int main(void)
+ {
+     int ok = 1;
+ 
+     ok &= test_call();
+     ok &= test_sraw();
++    ok &= test_imm();
+     printf("%s\n", ok ? "PASS" : "FAIL");
+     return !ok;
+ }
+-- 
+2.56.1
+
