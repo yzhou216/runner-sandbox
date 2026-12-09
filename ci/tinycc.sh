@@ -75,6 +75,7 @@ int main(void)
     return strtold("1", 0) == 1.0L ? 0 : 1;
 }
 EOT
+$tccm/tcc -B$tccm -vv -E $work/strtold.c 2>&1 | head -40 > "$out/tcc-vv.log"
 check static-libc-after-libtcc1 bash -c "
   set -ex
   cd $work
@@ -139,9 +140,9 @@ else
   # The riscv64 assembly files of musl assemble with tcc
   musl_ver=1.2.6
   mkdir -p "$work/musl" && cd "$work/musl"
-  curl -fsSLO https://musl.libc.org/releases/musl-$musl_ver.tar.gz
+  curl -fsSL --retry 3 --connect-timeout 30 -o musl-$musl_ver.tar.gz https://github.com/kraj/musl/archive/refs/tags/v$musl_ver.tar.gz
   sha256sum musl-$musl_ver.tar.gz | tee "$out/musl.sha256"
-  tar xf musl-$musl_ver.tar.gz
+  mkdir musl-$musl_ver && tar xf musl-$musl_ver.tar.gz --strip-components=1 -C musl-$musl_ver
   cd musl-$musl_ver
   inc="-Iarch/riscv64 -Iarch/generic -Isrc/internal -Iinclude"
   for f in $(find src -path '*riscv64*' \( -name '*.s' -o -name '*.S' \) | sort); do
