@@ -48,7 +48,7 @@ jobs:
       - name: install packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc libc6-dev make git curl ca-certificates guile-3.0 guile-3.0-dev perl
+          sudo apt-get install -y --no-install-recommends gcc libc6-dev make git curl ca-certificates guile-3.0 guile-3.0-dev pkg-config perl
       - name: build and check
         run: |
           set -a; . ci/pins.env; set +a

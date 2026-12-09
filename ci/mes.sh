@@ -24,11 +24,18 @@ git -C mescc-tools submodule update --init --quiet
 make -C mescc-tools -j"$(nproc)" M1 hex2 blood-elf get_machine kaem > "$out/mescc-tools.log" 2>&1 || { tail -30 "$out/mescc-tools.log"; exit 1; }
 mkdir -p bin && cp mescc-tools/bin/* bin/
 
-# nyacc, a Guile library
-curl -fsSL -o nyacc.tar.gz https://download.savannah.gnu.org/releases/nyacc/nyacc-3.00.0.tar.gz
+# nyacc 1.00.2, a Guile library; Mes needs c99-len-v, which nyacc 3.00.0
+# no longer defines (3.01.0 and 2.02.4 do)
+curl -fsSL -o nyacc.tar.gz https://download.savannah.gnu.org/releases/nyacc/nyacc-1.00.2.tar.gz
 sha256sum nyacc.tar.gz | tee "$out/nyacc.sha256"
-tar xf nyacc.tar.gz
-export GUILE_LOAD_PATH=$work/nyacc-3.00.0/module
+mkdir nyacc-src && tar xf nyacc.tar.gz -C nyacc-src --strip-components=1
+(cd nyacc-src && ./configure --prefix="$work/nyacc" > "$out/nyacc-configure.log" 2>&1 &&
+	make -C module -j"$(nproc)" > "$out/nyacc-make.log" 2>&1 &&
+	make -C module install SITE_SCM_DIR="$work/nyacc/share/guile/site/3.0" \
+		SITE_SCM_GO_DIR="$work/nyacc/lib/guile/3.0/site-ccache" > "$out/nyacc-install.log" 2>&1) ||
+	{ tail -30 "$out"/nyacc-*.log; exit 1; }
+export GUILE_LOAD_PATH=$work/nyacc/share/guile/site/3.0
+export GUILE_LOAD_COMPILED_PATH=$work/nyacc/lib/guile/3.0/site-ccache
 export GUILE_AUTO_COMPILE=0
 guile --version | head -1
 guile -c '(use-modules (nyacc lalr)) (display *nyacc-version*) (newline)'
