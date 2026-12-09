@@ -58,7 +58,7 @@ echo "musl: $musl_inc $musl_lib $musl_crt"
 cp -a "$root/tinycc" "$root/tinycc-musl" && cd "$root/tinycc-musl" && make distclean > /dev/null 2>&1
 ./configure --cc=gcc --config-musl \
   --sysincludepaths=$musl_inc:$root/tinycc-musl/include \
-  --libpaths=$musl_lib \
+  --libpaths="{B}:$musl_lib" \
   --crtprefix=$musl_crt \
   --elfinterp=/lib/ld-musl-$musl_cpu.so.1 > "$out/configure-musl.log" 2>&1
 make -j"$(nproc)" tcc libtcc1.a > "$out/make-musl.log" 2>&1 || { tail -30 "$out/make-musl.log"; }
