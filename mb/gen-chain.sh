@@ -39,6 +39,7 @@ cat > "$out" <<EOF
 # milestone, in chains of jobs that each carry on where the one before ran
 # out of time.  The jobs native-<n> build on a RISE riscv64 board, the jobs
 # qemu-<n> on an amd64 runner with QEMU user emulation.
+# Native chain from run: ${FROM_NATIVE:-none}; qemu chain from run: ${FROM_QEMU:-none}.
 name: $name
 on:
   push:

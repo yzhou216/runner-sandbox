@@ -7,6 +7,7 @@
 # milestone, in chains of jobs that each carry on where the one before ran
 # out of time.  The jobs native-<n> build on a RISE riscv64 board, the jobs
 # qemu-<n> on an amd64 runner with QEMU user emulation.
+# Native chain from run: 47969271052; qemu chain from run: none.
 name: minimal-bootstrap-riscv64-stdenv
 on:
   push:

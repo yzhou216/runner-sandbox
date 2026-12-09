@@ -12,7 +12,9 @@ set -euo pipefail
 wanted=$RUNNER_TEMP/wanted.txt
 args=()
 for a in "$@"; do args+=(-A "$a"); done
-nix-instantiate --argstr system "${SYSTEM:-riscv64-linux}" "${args[@]}" > "$RUNNER_TEMP/drvs.txt"
+# An attribute whose default output is not "out", such as jq, prints as
+# <drv>!<output>
+nix-instantiate --argstr system "${SYSTEM:-riscv64-linux}" "${args[@]}" | sed "s/!.*//" > "$RUNNER_TEMP/drvs.txt"
 xargs nix-store -qR < "$RUNNER_TEMP/drvs.txt" | grep '\.drv$' | xargs nix-store -q --outputs | sort -u > "$wanted"
 echo "$(wc -l < "$wanted") paths in the build closure"
 
