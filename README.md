@@ -87,7 +87,8 @@ actionlint .github/workflows/<name>.yml
 
 | Run | Nixpkgs | Result |
 | --- | --- | --- |
-| 48353908938 | a31a81a | from the cache of 47969271052: xgcc, the stdenv, hello, extras; running |
+| 48353908938 | a31a81a | failed in `prune.sh`: `nix-instantiate` prints jq as `<drv>!bin`, which `nix-store -qR` rejects; fixed by stripping the output name |
+| 48366621315 | a31a81a | from the cache of 47969271052: xgcc, the stdenv, hello, extras; running |
 | 48354925645 | none | the runtime token of a RISE job lasts 24 hours; the GitHub-hosted half was cancelled while queued |
 
 ## Fixes
