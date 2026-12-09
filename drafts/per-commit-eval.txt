@@ -1,0 +1,32 @@
+ok c90cb3a8eafc stage0-posix.mescc-tools: link with the word mode of hex2 on aarch64-linux
+ok 227c8bee733e minimal-bootstrap.mes: support aarch64-linux
+ok bf720d919e64 minimal-bootstrap.tinycc-bootstrappable: support aarch64-linux
+ok 63101e1dabab minimal-bootstrap.tinycc-mes: support aarch64-linux
+ok 7798a28f3a6d minimal-bootstrap.tinycc-musl: support aarch64-linux
+ok f59a053c1241 minimal-bootstrap.gcc46: rename to gcc4, use GCC 4.7 on aarch64-linux
+ok a0bbd0d26730 minimal-bootstrap.linux-headers: use the architecture of the host
+ok b9280e72c631 minimal-bootstrap.gcc4-cxx: extract with GNU tar 1.35 on aarch64-linux
+ok aacf100c282d minimal-bootstrap.gcc-glibc: use the dynamic linker of aarch64-linux
+ok 3dcc26f537f8 minimal-bootstrap: support aarch64-linux
+ok 45a25bd59ec3 stdenv: bootstrap aarch64-linux from minimal-bootstrap
+ok 1a2ae898c801 stdenv: drop the aarch64-linux bootstrap-files
+ok 51501a21496a maintainers/scripts/bootstrap-files: update the examples for minimal-bootstrap
+ok 4ef55f0e2ed1 minimal-bootstrap.mes: support riscv64-linux
+ok 815f77076d50 minimal-bootstrap.tinycc-bootstrappable: support riscv64-linux
+ok c350e12ca72b minimal-bootstrap.tinycc-{mes,musl}: support riscv64-linux
+ok ccccea6c102b minimal-bootstrap.tinycc-{mes,musl}: accept immediate operands in RISC-V R-type instructions
+ok f287d371b32c minimal-bootstrap.tinycc-{mes,musl}: accept fscsr and fsrm without rd on RISC-V
+ok 71fb88650b17 minimal-bootstrap.tinycc-{mes,musl}: link the return address in RISC-V call
+ok 7a38a1d4b8b9 minimal-bootstrap.tinycc-musl: do not link shared objects statically on riscv64-linux
+ok c5b9038cdad6 minimal-bootstrap.tinycc-musl: search libc again after libtcc1 in static links on riscv64-linux
+ok 56249b5e6a55 minimal-bootstrap.gcc4: support riscv64-linux
+ok bda96b63cc37 minimal-bootstrap.gcc4: empty STARTFILE_PREFIX_SPEC on riscv64-linux
+ok 572db66d1113 minimal-bootstrap.gcc4: register EH frames from .init_array on riscv64-linux
+ok c3db74e92091 minimal-bootstrap.gcc4: put EH tables into COMDAT groups on riscv64-linux
+ok 2b890b35c005 minimal-bootstrap.gnutar-{mes,musl}: give all unpacked files one mtime on riscv64-linux
+ok 8902a74c304a minimal-bootstrap.gnused-mes: unpack with gnutar-musl on riscv64-linux
+ok a5b4f9ba4f44 minimal-bootstrap.coreutils: keep src/false.c newer than src/true.c on riscv64-linux
+ok 24c0eba7b5f8 minimal-bootstrap.coreutils: set times with utimensat in touch on riscv64-linux
+ok 5793ec029cad minimal-bootstrap.{gnumake-musl,gnused}: do not touch the unpacked tree on riscv64-linux
+ok f0bfa89832c0 minimal-bootstrap.gcc-glibc: use the dynamic linker of riscv64-linux
+ok 61d2fd3bccb7 stdenv: bootstrap riscv64-linux from minimal-bootstrap

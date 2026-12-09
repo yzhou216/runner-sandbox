@@ -1,0 +1,12 @@
+stage0-posix.mescc-tools: link with the word mode of hex2 on aarch64-linux
+minimal-bootstrap.mes: support aarch64-linux
+minimal-bootstrap.tinycc-bootstrappable: support aarch64-linux
+minimal-bootstrap.tinycc-mes: support aarch64-linux
+minimal-bootstrap.tinycc-musl: support aarch64-linux
+minimal-bootstrap.gcc46: rename to gcc4, use GCC 4.7 on aarch64-linux
+minimal-bootstrap.linux-headers: use the architecture of the host
+minimal-bootstrap.gcc4-cxx: extract with GNU tar 1.35 on aarch64-linux
+minimal-bootstrap.gcc-glibc: use the dynamic linker of aarch64-linux
+minimal-bootstrap: support aarch64-linux
+stdenv: bootstrap aarch64-linux from minimal-bootstrap
+stdenv: drop the aarch64-linux bootstrap-files
