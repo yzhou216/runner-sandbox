@@ -131,7 +131,7 @@ echo "== realisation of the test exited with $?"
 
 # diffoscope interprets the two directories of a differing derivation.
 if diffoscope_out=$(nix build --no-link --print-out-paths -f . diffoscope \
-      >> "$out/diffoscope-build.log" 2>&1); then
+      2>> "$out/diffoscope-build.log"); then
   diffoscope="$(tail -n 1 <<< "$diffoscope_out")/bin/diffoscope"
   [ -x "$diffoscope" ] || diffoscope=
 fi
@@ -205,6 +205,7 @@ while IFS= read -r drv; do
   # --keep-failed keeps the build directories of a differing derivation; they
   # are not needed once the log and the .check outputs are kept.
   rm -rf "${TMPDIR:-/tmp}"/nix-build-* 2> /dev/null
+  sudo rm -rf /nix/var/nix/builds/nix-* 2> /dev/null || true
 done < "$tmp/part.txt"
 
 echo "== results"
