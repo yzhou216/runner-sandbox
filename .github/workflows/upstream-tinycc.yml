@@ -7,7 +7,9 @@ on:
   push:
     paths:
       - .github/workflows/upstream-tinycc.yml
-      - ci/**
+      - ci/tinycc.sh
+      - ci/common.sh
+      - ci/pins.env
       - patches/tinycc/**
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -39,7 +41,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends gcc libc6-dev make git curl ca-certificates musl-tools binutils bzip2 xz-utils
       - name: build and check
         run: |
-          . ci/pins.env
+          set -a; . ci/pins.env; set +a
           mkdir -p out
           bash ci/tinycc.sh 2>&1 | tee out/run.log
           echo "## ${{ matrix.arch }} ${{ matrix.variant }}" >> "$GITHUB_STEP_SUMMARY"

@@ -7,7 +7,9 @@ on:
   push:
     paths:
       - .github/workflows/upstream-mes.yml
-      - ci/**
+      - ci/mes.sh
+      - ci/common.sh
+      - ci/pins.env
       - patches/mes/**
       - patches/mes-wip-aarch64/**
 concurrency:
@@ -49,7 +51,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends gcc libc6-dev make git curl ca-certificates guile-3.0 perl
       - name: build and check
         run: |
-          . ci/pins.env
+          set -a; . ci/pins.env; set +a
           export MES_REV=${{ matrix.rev == 'MES_REV' && '$MES_REV' || '$MES_WIP_AARCH64_REV' }}
           mkdir -p out
           bash ci/mes.sh 2>&1 | tee out/run.log

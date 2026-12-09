@@ -33,13 +33,13 @@ check() { # name, command...
 }
 
 set -x
-clone_at https://repo.or.cz/tinycc.git "$TCC_REV" tinycc "$root/patches/tinycc" |& tee "$out/clone.log"
+clone_at https://repo.or.cz/tinycc.git "$TCC_REV" tinycc "$root/patches/tinycc" |& tee "$out/clone.log" || exit 1
 cd tinycc
 git log -1 --format=%H > "$out/head.txt"
 
 # Build with the host compiler and run the test suite
-./configure --cc=gcc |& tee "$out/configure.log"
-make -j"$(nproc)" |& tee "$out/make.log"
+./configure --cc=gcc |& tee "$out/configure.log" || exit 1
+make -j"$(nproc)" |& tee "$out/make.log" || exit 1
 make test -k -j1 |& tee "$out/make-test.log"
 echo "MAKE-TEST exit ${PIPESTATUS[0]}"
 grep -E "^(\*\*\*|make.*Error|.* FAIL)" "$out/make-test.log" | head -20

@@ -15,11 +15,11 @@ mkdir -p "$out"
 cd "$root"
 
 set -x
-clone_at https://github.com/oriansj/mescc-tools.git "$MCT_REV" mescc-tools "$root/patches/mescc-tools" |& tee "$out/clone.log"
+clone_at https://github.com/oriansj/mescc-tools.git "$MCT_REV" mescc-tools "$root/patches/mescc-tools" |& tee "$out/clone.log" || exit 1
 cd mescc-tools
 git submodule update --init --quiet
 git submodule status
-make -j"$(nproc)" CC=gcc |& tee "$out/make.log"
+make -j"$(nproc)" CC=gcc |& tee "$out/make.log" || exit 1
 make test CC=gcc 2>&1 | tee "$out/make-test.log"
 echo "MAKE-TEST exit ${PIPESTATUS[0]}"
 

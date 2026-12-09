@@ -34,10 +34,10 @@ guile --version | head -1
 guile -c '(use-modules (nyacc lalr)) (display *nyacc-version*) (newline)'
 
 export PATH=$work/bin:$PATH
-clone_at "${MES_URL:-https://codeberg.org/mes/mes.git}" "$MES_REV" mes "$root/${PATCHDIR:-patches/mes}" |& tee "$out/clone.log"
+clone_at "${MES_URL:-https://codeberg.org/mes/mes.git}" "$MES_REV" mes "$root/${PATCHDIR:-patches/mes}" |& tee "$out/clone.log" || exit 1
 cd mes
-./configure --prefix="$work/prefix" CFLAGS=-fno-stack-protector |& tee "$out/configure.log"
-make -j"$(nproc)" |& tee "$out/make.log"
+./configure --prefix="$work/prefix" CFLAGS=-fno-stack-protector |& tee "$out/configure.log" || exit 1
+make -j"$(nproc)" |& tee "$out/make.log" || exit 1
 set +x
 start=$(date +%s)
 make check -j1 2>&1 | tee "$out/make-check.log"
