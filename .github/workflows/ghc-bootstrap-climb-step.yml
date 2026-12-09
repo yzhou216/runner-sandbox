@@ -6,7 +6,9 @@
 # $HOME/cache-in (the previous step's artifact, or FROM_RUN's) is a
 # substituter next to cache.nixos.org; the build stops at the step's time
 # budget with SIGINT, and every valid path that has no cache.nixos.org
-# signature goes into $HOME/cache-out, uploaded as nix-cache-<step>.  The
+# signature goes into $HOME/cache-out with its closure, uploaded as
+# nix-cache-<step>.  A binary cache takes a path only when it already holds
+# the path's references, so the signed references go in as well.  The
 # output `more` is true when the build ran out of time and the next step
 # should carry on.
 name: ghc-bootstrap climb step
@@ -41,7 +43,7 @@ jobs:
       - name: start
         run: |
           echo "DEADLINE=$(( $(date +%s) + ${{ inputs.minutes }} * 60 ))" >> "$GITHUB_ENV"
-          mkdir -p "$HOME/cache-in" "$GITHUB_WORKSPACE/logs"
+          mkdir -p "$HOME/cache-in"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -106,6 +108,8 @@ jobs:
       - name: build
         id: build
         run: |
+          # After the checkout, which empties the workspace
+          mkdir -p "$GITHUB_WORKSPACE/logs"
           args=()
           for attr in $ATTRS; do args+=(-A "$attr"); done
           file=(climb/build.nix --arg nixpkgs "$RUNNER_TEMP/nixpkgs")
@@ -148,7 +152,7 @@ jobs:
           nix path-info --all --sigs |
             awk '$1 !~ /\.drv$/ && $0 !~ /cache\.nixos\.org-1:/ { print $1 }' > "$RUNNER_TEMP/paths"
           echo "$(wc -l < "$RUNNER_TEMP/paths") paths without a cache.nixos.org signature"
-          xargs -a "$RUNNER_TEMP/paths" nix copy --no-recursive \
+          xargs -a "$RUNNER_TEMP/paths" nix copy \
             --to "file://$HOME/cache-out?compression=zstd"
           echo "cache-out: $(find "$HOME/cache-out" -name '*.narinfo' | wc -l) paths, $(du -sh "$HOME/cache-out" | cut -f1)"
           tar -cf "$RUNNER_TEMP/nix-cache.tar" -C "$HOME/cache-out" .
