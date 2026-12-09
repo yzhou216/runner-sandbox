@@ -14,6 +14,10 @@
   chanRev,
   # Build with overrideAttrs { strictDeps = true; }, for packages without a fix
   override ? false,
+  # Reverse probe: build with overrideAttrs { strictDeps = false; }, for packages
+  # that are strict on chanRev; the left side of each diff is then the cached
+  # strict build and the right side the lax variant
+  relax ? false,
   # Also build with __structuredAttrs = true
   structured ? false,
   # nixpkgs fork commit with fixed setup hooks: build each package from treeRev
@@ -96,7 +100,9 @@ let
   variant =
     a:
     (swapHooks (get fixed a)).overrideAttrs (
-      lib.optionalAttrs override { strictDeps = true; } // lib.optionalAttrs structured { __structuredAttrs = true; }
+      lib.optionalAttrs override { strictDeps = true; }
+      // lib.optionalAttrs relax { strictDeps = false; }
+      // lib.optionalAttrs structured { __structuredAttrs = true; }
     );
 
   cmp =
