@@ -12,7 +12,7 @@ let
   chain = pkgs.callPackage (nixpkgs + "/pkgs/development/compilers/ghc/bootstrap") {
     inherit (pkgs.pkgsBuildBuild.haskell.compiler) microhs;
   };
-  src = chain.ghc-bootstrap-climb-src;
+  src = chain.ghc-bootstrap-src;
 
   # Compiles and runs upstream's test programs with a link of the chain, in
   # the environment the chain builds in (non-PIE, GMP 6.1.2 before 8.0)
