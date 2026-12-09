@@ -48,11 +48,16 @@ cd "$root"
 set +x
 
 # A tcc that targets musl, for static links
+dpkg -L musl-dev | grep -E "/(stdlib\.h|libc\.a|crt1\.o)$" | tee "$out/musl-files.txt"
+musl_inc=$(dirname "$(grep "/stdlib\.h$" "$out/musl-files.txt" | head -1)")
+musl_lib=$(dirname "$(grep "/libc\.a$" "$out/musl-files.txt" | head -1)")
+musl_crt=$(dirname "$(grep "/crt1\.o$" "$out/musl-files.txt" | head -1)")
+echo "musl: $musl_inc $musl_lib $musl_crt"
 mkdir -p tccm && cd tccm
 ../tinycc/configure --cc=gcc --config-musl \
-  --sysincludepaths=/usr/include/$triple:/usr/lib/tcc/include \
-  --libpaths=/usr/lib/$triple \
-  --crtprefix=/usr/lib/$triple \
+  --sysincludepaths=$musl_inc:$root/tinycc/include \
+  --libpaths=$musl_lib \
+  --crtprefix=$musl_crt \
   --elfinterp=/lib/ld-musl-$musl_cpu.so.1 > "$out/configure-musl.log" 2>&1
 make -j"$(nproc)" tcc libtcc1.a > "$out/make-musl.log" 2>&1 || { tail -30 "$out/make-musl.log"; }
 ls -l tcc libtcc1.a

@@ -1,6 +1,6 @@
-From 7d8974bcee282b29c35cf2c02b2d4e042d6c2346 Mon Sep 17 00:00:00 2001
+From 429602afef10b8b707e01dda758ae8352449aa8e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Wed, 9 Dec 2026 08:55:10 -0800
+Date: Wed, 9 Dec 2026 10:20:31 -0800
 Subject: [PATCH 6/6] riscv64-asm: accept fscsr, fsrm and fsflags without rd
 
 GNU as takes "fscsr rs", "fsrm rs" and "fsflags rs" for
@@ -56,10 +56,10 @@ index 97c963ff..4c1b169c 100644
          return;
  
 diff --git a/tests/tests2/160_riscv_asm_gnu_forms.c b/tests/tests2/160_riscv_asm_gnu_forms.c
-index 302130aa..a21cf6e9 100644
+index b3175b74..2a20e5d1 100644
 --- a/tests/tests2/160_riscv_asm_gnu_forms.c
 +++ b/tests/tests2/160_riscv_asm_gnu_forms.c
-@@ -112,6 +112,35 @@ int test_imm(void)
+@@ -110,6 +110,35 @@ int test_imm(void)
      return ok;
  }
  
@@ -95,7 +95,7 @@ index 302130aa..a21cf6e9 100644
  int main(void)
  {
      int ok = 1;
-@@ -119,6 +148,7 @@ int main(void)
+@@ -117,6 +146,7 @@ int main(void)
      ok &= test_call();
      ok &= test_sraw();
      ok &= test_imm();

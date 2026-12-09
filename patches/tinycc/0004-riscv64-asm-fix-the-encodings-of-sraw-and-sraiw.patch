@@ -1,6 +1,6 @@
-From b284f1f9385f2fabcddfe9cf004890d7dbbc06fa Mon Sep 17 00:00:00 2001
+From bc9e6658ccc389066cad6667c3b10a90286df4a2 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Wed, 9 Dec 2026 08:55:10 -0800
+Date: Wed, 9 Dec 2026 10:20:31 -0800
 Subject: [PATCH 4/6] riscv64-asm: fix the encodings of sraw and sraiw
 
 Both lacked funct7 0100000, so tcc assembled sraw as srlw and sraiw as
@@ -29,10 +29,10 @@ index 49688360..460a5dde 100644
  
      // Arithmetic (RD,RS1,(RS2|IMM)); R-format, I-format or U-format
 diff --git a/tests/tests2/160_riscv_asm_gnu_forms.c b/tests/tests2/160_riscv_asm_gnu_forms.c
-index 4ea4b686..a1e91802 100644
+index 6e7d67c1..42381fdd 100644
 --- a/tests/tests2/160_riscv_asm_gnu_forms.c
 +++ b/tests/tests2/160_riscv_asm_gnu_forms.c
-@@ -43,11 +43,31 @@ int test_call(void)
+@@ -41,11 +41,31 @@ int test_call(void)
      return 1;
  }
  

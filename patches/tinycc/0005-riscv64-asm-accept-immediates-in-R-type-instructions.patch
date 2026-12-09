@@ -1,6 +1,6 @@
-From 288dc58f58407b011324bb5eae5e5f7fdf5174d1 Mon Sep 17 00:00:00 2001
+From 7141f409f4f844a73c57dde59ed8a0a1c17c889f Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Wed, 9 Dec 2026 08:55:10 -0800
+Date: Wed, 9 Dec 2026 10:20:31 -0800
 Subject: [PATCH 5/6] riscv64-asm: accept immediates in R-type instructions
 
 GNU as assembles an R-type arithmetic, logical or shift instruction
@@ -45,10 +45,10 @@ index 460a5dde..97c963ff 100644
      switch (token) {
      case TOK_ASM_sll:
 diff --git a/tests/tests2/160_riscv_asm_gnu_forms.c b/tests/tests2/160_riscv_asm_gnu_forms.c
-index a1e91802..302130aa 100644
+index 42381fdd..b3175b74 100644
 --- a/tests/tests2/160_riscv_asm_gnu_forms.c
 +++ b/tests/tests2/160_riscv_asm_gnu_forms.c
-@@ -62,12 +62,63 @@ int test_sraw(void)
+@@ -60,12 +60,63 @@ int test_sraw(void)
      return ok;
  }
  
