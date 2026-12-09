@@ -22,21 +22,16 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: x86_64-linux-r20-1, runner: ubuntu-latest, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: x86_64-linux-r20-2, runner: ubuntu-latest, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: x86_64-linux-r20-3, runner: ubuntu-latest, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: x86_64-linux-r20-4, runner: ubuntu-latest, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: x86_64-linux-r20-5, runner: ubuntu-latest, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: aarch64-linux-r20-1, runner: ubuntu-24.04-arm, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: aarch64-linux-r20-2, runner: ubuntu-24.04-arm, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: aarch64-linux-r20-3, runner: ubuntu-24.04-arm, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: aarch64-linux-r20-4, runner: ubuntu-24.04-arm, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: aarch64-linux-r20-5, runner: ubuntu-24.04-arm, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: aarch64-darwin-r20-1, runner: macos-latest, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: aarch64-darwin-r20-2, runner: macos-latest, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: aarch64-darwin-r20-3, runner: macos-latest, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: aarch64-darwin-r20-4, runner: macos-latest, tree: 056b66da598da9cb14fd2a8297dc860612c3e776, structured: "true" }
-          - { batch: x86_64-linux-r20-qt, runner: ubuntu-latest, tree: 05d10b8add28e811d34fbc4c5f0a2c8629d5a4a5, structured: "true" }
+          - { batch: x86_64-linux-p12-01, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
+          - { batch: x86_64-linux-p12-02, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
+          - { batch: x86_64-linux-p12-03, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
+          - { batch: x86_64-linux-p12-04, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
+          - { batch: x86_64-linux-p12-05, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
+          - { batch: x86_64-linux-p12-06, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
+          - { batch: x86_64-linux-p12-07, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
+          - { batch: x86_64-linux-p12-08, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
+          - { batch: x86_64-linux-p12-09, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
+          - { batch: x86_64-linux-p12-10, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
@@ -57,7 +52,7 @@ jobs:
           STRUCTURED: ${{ matrix.structured || 'false' }}
           HOOKS: ${{ matrix.hooks || '' }}
           BUILD_MINUTES: "320"
-          DRV_SECONDS: "0"
+          DRV_SECONDS: "2400"
         run: strictdeps/verify.sh "$BATCH" "$TREE"
       - name: Pack the results
         if: always()
