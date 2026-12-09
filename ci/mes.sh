@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds GNU Mes at MES_REV (with the patches of PATCHDIR when VARIANT is
+# "patched") and runs "make check".  MES_URL defaults to Codeberg.  Needs
+# guile, gcc and make on the host.  Writes logs to out/.
+set -uo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(cd "$here/.." && pwd)
+. "$here/common.sh"
+out=$root/out
+mkdir -p "$out"
+work=$root/work
+mkdir -p "$work"
+cd "$work"
+
+set -x
+# mescc-tools, for M1, hex2 and blood-elf
+git clone --quiet https://github.com/oriansj/mescc-tools.git mescc-tools
+git -C mescc-tools checkout --quiet "$MCT_REV"
+git -C mescc-tools submodule update --init --quiet
+make -C mescc-tools -j"$(nproc)" M1 hex2 blood-elf get_machine kaem > "$out/mescc-tools.log" 2>&1 || { tail -30 "$out/mescc-tools.log"; exit 1; }
+mkdir -p bin && cp mescc-tools/bin/* bin/
+
+# nyacc, a Guile library
+curl -fsSL -o nyacc.tar.gz https://download.savannah.gnu.org/releases/nyacc/nyacc-3.00.0.tar.gz
+sha256sum nyacc.tar.gz | tee "$out/nyacc.sha256"
+tar xf nyacc.tar.gz
+export GUILE_LOAD_PATH=$work/nyacc-3.00.0/module
+export GUILE_AUTO_COMPILE=0
+guile --version | head -1
+guile -c '(use-modules (nyacc lalr)) (display *nyacc-version*) (newline)'
+
+export PATH=$work/bin:$PATH
+clone_at "${MES_URL:-https://codeberg.org/mes/mes.git}" "$MES_REV" mes "$root/${PATCHDIR:-patches/mes}" |& tee "$out/clone.log"
+cd mes
+./configure --prefix="$work/prefix" CFLAGS=-fno-stack-protector |& tee "$out/configure.log"
+make -j"$(nproc)" |& tee "$out/make.log"
+set +x
+start=$(date +%s)
+make check -j1 2>&1 | tee "$out/make-check.log"
+echo "MAKE-CHECK exit ${PIPESTATUS[0]} in $(($(date +%s) - start)) s"
+for f in test-suite.log tests/*.log lib/tests/*/*.log; do :; done
+find . -name '*.log' -newer "$out/make.log" -size -2000k | head -100 | tar cf "$out/test-logs.tar" -T - 2>/dev/null || true
+grep -E "^(PASS|FAIL|XFAIL|XPASS|SKIP|ERROR)" "$out/make-check.log" | sort | uniq -c | sort -rn | head -5
+grep -E "^(FAIL|ERROR)" "$out/make-check.log" | head -50
