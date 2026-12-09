@@ -1,0 +1,174 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# One step of ghc-bootstrap-climb.yml.  The binary cache in
+# $HOME/cache-in (the previous step's artifact, or FROM_RUN's) is a
+# substituter next to cache.nixos.org; the build stops at the step's time
+# budget with SIGINT, and every valid path that has no cache.nixos.org
+# signature goes into $HOME/cache-out, uploaded as nix-cache-<step>.  The
+# output `more` is true when the build ran out of time and the next step
+# should carry on.
+name: ghc-bootstrap climb step
+on:
+  workflow_call:
+    inputs:
+      step:
+        type: string
+        required: true
+      previous:
+        type: string
+        default: ''
+      minutes:
+        description: Minutes of building before the step stops
+        type: string
+        default: '300'
+    outputs:
+      more:
+        value: ${{ jobs.build.outputs.more }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.build.outputs.more }}
+    steps:
+      - name: start
+        run: |
+          echo "DEADLINE=$(( $(date +%s) + ${{ inputs.minutes }} * 60 ))" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/cache-in" "$GITHUB_WORKSPACE/logs"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: target
+        id: target
+        run: |
+          . climb/target.env
+          {
+            echo "REV=$REV"
+            echo "ATTRS=$ATTRS"
+          } >> "$GITHUB_ENV"
+          echo "from-run=$FROM_RUN" >> "$GITHUB_OUTPUT"
+          echo "from-artifact=$FROM_ARTIFACT" >> "$GITHUB_OUTPUT"
+
+      - name: cache from another run
+        if: inputs.previous == '' && steps.target.outputs.from-run != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ steps.target.outputs.from-artifact }}
+          run-id: ${{ steps.target.outputs.from-run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/artifact
+
+      - name: cache from the previous step
+        if: inputs.previous != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.previous }}
+          path: ${{ runner.temp }}/artifact
+
+      - name: unpack cache
+        run: |
+          if [ -f "$RUNNER_TEMP/artifact/nix-cache.tar" ]; then
+            tar -xf "$RUNNER_TEMP/artifact/nix-cache.tar" -C "$HOME/cache-in"
+            rm -rf "$RUNNER_TEMP/artifact"
+          fi
+          echo "cache-in: $(find "$HOME/cache-in" -name '*.narinfo' | wc -l) paths, $(du -sh "$HOME/cache-in" | cut -f1)"
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 2
+            cores = 4
+            log-lines = 80
+            sandbox = true
+            sandbox-fallback = false
+            substituters = file:///home/runner/cache-in https://cache.nixos.org
+            require-sigs = false
+
+      - name: nixpkgs
+        run: |
+          mkdir "$RUNNER_TEMP/nixpkgs"
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C "$RUNNER_TEMP/nixpkgs" --strip-components 1
+          echo "rev $REV, step ${{ inputs.step }}"
+          nix --version
+          nproc; free -g; df -h /
+
+      - name: build
+        id: build
+        run: |
+          args=()
+          for attr in $ATTRS; do args+=(-A "$attr"); done
+          file=(climb/build.nix --arg nixpkgs "$RUNNER_TEMP/nixpkgs")
+          nix-build --dry-run "${file[@]}" "${args[@]}" 2>&1 |
+            grep -E 'will be (built|fetched)' || true
+          left=$(( DEADLINE - $(date +%s) ))
+          echo "building for at most $left s"
+          set +e
+          timeout --signal=INT "$left" \
+            nix-build -Q --keep-going --no-out-link "${file[@]}" "${args[@]}" 2>&1 |
+            while IFS= read -r line; do printf '%s %s\n' "$(date -u +%H:%M:%S)" "$line"; done |
+            tee "$GITHUB_WORKSPACE/logs/build.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "build status $status"
+          if [ "$status" = 124 ]; then
+            echo "more=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "more=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "$status" > "$GITHUB_WORKSPACE/logs/status.txt"
+          grep -E "error: (build of|builder for) '" "$GITHUB_WORKSPACE/logs/build.log" |
+            grep -oE '/nix/store/[a-z0-9]+-[^'"'"']+\.drv' | sort -u \
+            > "$GITHUB_WORKSPACE/logs/failed-drvs.txt" || true
+          while read -r drv; do
+            nix log "$drv" > "$GITHUB_WORKSPACE/logs/$(basename "$drv" .drv).log" 2>&1 || true
+            echo "== $drv"
+            tail -n 60 "$GITHUB_WORKSPACE/logs/$(basename "$drv" .drv).log"
+          done < "$GITHUB_WORKSPACE/logs/failed-drvs.txt"
+          if [ "$status" = 0 ]; then
+            for attr in $ATTRS; do
+              echo "$attr: $(nix-build -Q --no-out-link "${file[@]}" -A "$attr")"
+            done | tee "$GITHUB_WORKSPACE/logs/outputs.txt"
+          fi
+
+      - name: export cache
+        if: always() && steps.build.outcome != 'skipped'
+        run: |
+          cp -a "$HOME/cache-in" "$HOME/cache-out"
+          nix path-info --all --sigs |
+            awk '$1 !~ /\.drv$/ && $0 !~ /cache\.nixos\.org-1:/ { print $1 }' > "$RUNNER_TEMP/paths"
+          echo "$(wc -l < "$RUNNER_TEMP/paths") paths without a cache.nixos.org signature"
+          xargs -a "$RUNNER_TEMP/paths" nix copy --no-recursive \
+            --to "file://$HOME/cache-out?compression=zstd"
+          echo "cache-out: $(find "$HOME/cache-out" -name '*.narinfo' | wc -l) paths, $(du -sh "$HOME/cache-out" | cut -f1)"
+          tar -cf "$RUNNER_TEMP/nix-cache.tar" -C "$HOME/cache-out" .
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.build.outcome != 'skipped'
+        with:
+          name: nix-cache-${{ inputs.step }}
+          path: ${{ runner.temp }}/nix-cache.tar
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: logs-${{ inputs.step }}
+          path: logs/
+          retention-days: 30
+
+      - name: fail on a failed build
+        run: |
+          status=$(cat logs/status.txt)
+          [ "$status" = 0 ] || [ "$status" = 124 ]
