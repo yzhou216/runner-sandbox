@@ -16,9 +16,9 @@ here=$(dirname "$(realpath "$0")")
 mkdir -p "$out"
 
 nix-instantiate --eval --json --strict --arg nixpkgs "$nixpkgs" \
-  --argstr system "$SYSTEM" "$here/outputs.nix" > "$out/outputs.json"
+  --argstr system "$SYSTEM" -A manifest "$here/outputs.nix" > "$out/outputs.json"
 jq -r 'to_entries[] | "\(.key)\t\(.value.path)"' "$out/outputs.json" > "$out/labels.tsv"
-jq -r '[.[].drv] | unique[]' "$out/outputs.json" > "$out/drvs.txt"
+nix-instantiate --arg nixpkgs "$nixpkgs" --argstr system "$SYSTEM" -A drvs "$here/outputs.nix" | sort -u > "$out/drvs.txt"
 echo "$(wc -l < "$out/labels.tsv") outputs of $(wc -l < "$out/drvs.txt") derivations"
 
 # Realise every output of every derivation, from the caches or by building

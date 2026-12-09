@@ -5,7 +5,8 @@
 # Lists the store outputs to compare between two Nixpkgs revisions: the
 # outputs of the final stdenv, and the same kinds of outputs from the stages
 # of the bootstrap that lead to them.  The result maps a label to
-# { drv, output, path }, one entry per output of each package.
+# { drv, output, path }, one entry per output of each package (`manifest`),
+# and the packages themselves (`drvs`), for nix-instantiate.
 {
   nixpkgs,
   system ? "aarch64-linux",
@@ -68,4 +69,7 @@ let
     };
   }) d.outputs;
 in
-builtins.listToAttrs (lib.concatLists (lib.mapAttrsToList perOutput entries))
+{
+  manifest = builtins.listToAttrs (lib.concatLists (lib.mapAttrsToList perOutput entries));
+  drvs = lib.attrValues entries;
+}
