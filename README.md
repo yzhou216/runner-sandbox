@@ -54,7 +54,9 @@ lets a native job build until 02:50 UTC, before the daily RISE outage, and
 for at most 1380 minutes, as the `GITHUB_TOKEN` lasts at most 24 hours
 (`timeout-minutes: 1430`).  A job that starts after the outage thus has
 about 23 hours, enough for either GCC of the stdenv.  Each native job prints
-when its `ACTIONS_RUNTIME_TOKEN`, which uploads the artifacts, expires.
+when its `ACTIONS_RUNTIME_TOKEN`, which uploads the artifacts, expires.  The
+probe `minimal-bootstrap-riscv64-token-probe.yml` (run 48354925645) showed
+on RISE that it is issued when the job starts and lasts 24 hours.
 
 Job 4 of 47969271052 also hung for 28 minutes in "Post checkout nixpkgs"
 after its last upload and hit its 355-minute timeout, so it ended
@@ -86,6 +88,7 @@ actionlint .github/workflows/<name>.yml
 | Run | Nixpkgs | Result |
 | --- | --- | --- |
 | 48353908938 | a31a81a | from the cache of 47969271052: xgcc, the stdenv, hello, extras; running |
+| 48354925645 | none | the runtime token of a RISE job lasts 24 hours; the GitHub-hosted half was cancelled while queued |
 
 ## Fixes
 
