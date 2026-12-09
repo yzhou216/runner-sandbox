@@ -1,0 +1,128 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The combined aarch64-linux and riscv64-linux series of Nixpkgs'
+# minimal-bootstrap, from the fork branch minimal-bootstrap-aarch64-riscv64.
+#
+# - `cached` builds from the cache of the earlier aarch64 session (run
+#   47919924678), which fits if the aarch64 derivations did not change.
+# - `scratch1` to `scratch3` build from nothing in chained stages, each
+#   starting from the cache artifact of the one before, until the build is done.
+# - `eval` compares the x86 derivations with master and evaluates aarch64 and
+#   riscv64 without bootstrap files.
+name: minimal-bootstrap-combined
+on:
+  push:
+    paths:
+      - .github/workflows/minimal-bootstrap-combined.yml
+      - .github/workflows/mb-combined-job.yml
+
+permissions:
+  contents: read
+  actions: read
+
+# One group per commit: experiments run side by side, superseded runs are
+# cancelled by hand
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+env:
+  REV: 61d2fd3bccb7b7c60b59c896510dc5843d5e47bf
+  BASE: 759e01e230bc4d369dbea8b25c686710e0e6ad96
+
+jobs:
+  cached:
+    uses: ./.github/workflows/mb-combined-job.yml
+    with:
+      rev: 61d2fd3bccb7b7c60b59c896510dc5843d5e47bf
+      attrs: minimal-bootstrap.test stdenv hello pkgsMusl.stdenv pkgsMusl.hello
+      from_artifact: nix-cache-aarch64
+      from_run: '47919924678'
+      final: true
+
+  scratch1:
+    uses: ./.github/workflows/mb-combined-job.yml
+    with:
+      rev: 61d2fd3bccb7b7c60b59c896510dc5843d5e47bf
+      attrs: minimal-bootstrap.test stdenv hello pkgsMusl.stdenv pkgsMusl.hello
+      out_artifact: nix-cache-scratch1
+
+  scratch2:
+    needs: scratch1
+    if: needs.scratch1.outputs.status == '124'
+    uses: ./.github/workflows/mb-combined-job.yml
+    with:
+      rev: 61d2fd3bccb7b7c60b59c896510dc5843d5e47bf
+      attrs: minimal-bootstrap.test stdenv hello pkgsMusl.stdenv pkgsMusl.hello
+      from_artifact: nix-cache-scratch1
+      out_artifact: nix-cache-scratch2
+
+  scratch3:
+    needs: scratch2
+    if: needs.scratch2.outputs.status == '124'
+    uses: ./.github/workflows/mb-combined-job.yml
+    with:
+      rev: 61d2fd3bccb7b7c60b59c896510dc5843d5e47bf
+      attrs: minimal-bootstrap.test stdenv hello pkgsMusl.stdenv pkgsMusl.hello
+      from_artifact: nix-cache-scratch2
+      out_artifact: nix-cache-scratch3
+      final: true
+
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            extra-platforms = i686-linux aarch64-linux riscv64-linux
+
+      - name: checkout the branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.REV }}
+          path: branch
+          persist-credentials: false
+
+      - name: checkout master
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: NixOS/nixpkgs
+          ref: ${{ env.BASE }}
+          path: master
+          persist-credentials: false
+
+      - name: compare the x86 derivations
+        run: |
+          for system in x86_64-linux i686-linux; do
+            for attr in stdenv minimal-bootstrap.test hello pkgsMusl.stdenv; do
+              a=$(nix-instantiate --quiet --argstr system "$system" -A "$attr" master)
+              b=$(nix-instantiate --quiet --argstr system "$system" -A "$attr" branch)
+              echo "$system $attr master $a"
+              echo "$system $attr branch $b"
+              [ "$a" = "$b" ] || { echo "::error::$system $attr differs"; exit 1; }
+            done
+          done
+
+      - name: realise the x86 derivations from cache.nixos.org
+        run: |
+          nix-build --no-out-link --argstr system x86_64-linux -A minimal-bootstrap.test branch
+          nix-build --no-out-link --argstr system x86_64-linux -A stdenv branch
+          nix-build --no-out-link --argstr system i686-linux -A stdenv branch
+
+      - name: evaluate aarch64 and riscv64 without bootstrap files
+        run: |
+          for system in aarch64-linux riscv64-linux; do
+            for attr in stdenv hello pkgsMusl.stdenv minimal-bootstrap.test; do
+              d=$(nix-instantiate --quiet --argstr system "$system" -A "$attr" branch)
+              echo "$system $attr $d"
+              if nix-store -qR "$d" | grep -E 'bootstrap-tools|bootstrap-files|busybox'; then
+                echo "::error::$system $attr refers to bootstrap files"
+                exit 1
+              fi
+            done
+          done

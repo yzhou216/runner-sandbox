@@ -1,0 +1,197 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# One stage of the native aarch64-linux build of Nixpkgs' minimal-bootstrap
+# chain.  Builds the given attributes on an arm64 runner for at most
+# `budget_minutes`, starting from the cache artifact of an earlier stage or
+# run, and uploads every new store path as the next cache artifact.  The
+# output `status` is the exit status of nix build: 0 for done, 124 when the
+# budget ran out, anything else for a failure.
+name: mb-combined-job
+on:
+  workflow_call:
+    inputs:
+      rev:
+        description: Commit of yzhou216/nixpkgs to build
+        required: true
+        type: string
+      attrs:
+        description: Space-separated attributes to build
+        required: true
+        type: string
+      from_artifact:
+        description: Cache artifact to start from, or empty
+        default: ''
+        type: string
+      from_run:
+        description: Run of the artifact, or empty for this run
+        default: ''
+        type: string
+      out_artifact:
+        description: Name of the cache artifact to upload, or empty for none
+        default: ''
+        type: string
+      budget_minutes:
+        default: 320
+        type: number
+      final:
+        description: Fail the job when the budget runs out
+        default: false
+        type: boolean
+    outputs:
+      status:
+        value: ${{ jobs.build.outputs.status }}
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 355
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    env:
+      SYSTEM: aarch64-linux
+    steps:
+      - name: machine
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          echo "CACHE=$RUNNER_TEMP/nix-cache" >> "$GITHUB_ENV"
+          uname -a
+          grep -m 1 -iE 'model name|CPU part' /proc/cpuinfo || true
+          nproc
+          free -m
+          df -h /
+
+      - name: checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          sparse-checkout: mb
+          persist-credentials: false
+
+      - name: download the binary cache of another run
+        if: inputs.from_artifact != '' && inputs.from_run != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.from_artifact }}
+          path: ${{ runner.temp }}/download
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+
+      - name: download the binary cache of this run
+        if: inputs.from_artifact != '' && inputs.from_run == ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.from_artifact }}
+          path: ${{ runner.temp }}/download
+
+      - name: prepare the binary cache
+        run: |
+          [ ! -f "$RUNNER_TEMP/download/nix-cache.tar" ] || tar -C "$RUNNER_TEMP" -xf "$RUNNER_TEMP/download/nix-cache.tar"
+          rm -rf "$RUNNER_TEMP/download"
+          mkdir -p "$CACHE/nar"
+          [ -f "$CACHE/nix-cache-info" ] ||
+            printf 'StoreDir: /nix/store\nWantMassQuery: 1\nPriority: 10\n' > "$CACHE/nix-cache-info"
+          echo "$(find "$CACHE" -name '*.narinfo' | wc -l) paths, $(du -sh "$CACHE" | cut -f1)"
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 4
+            cores = 4
+            extra-substituters = file://${{ env.CACHE }}?trusted=true
+            log-lines = 200
+            max-silent-time = 1200
+
+      - name: checkout nixpkgs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ inputs.rev }}
+          path: nixpkgs
+          persist-credentials: false
+
+      - name: build
+        id: build
+        working-directory: nixpkgs
+        env:
+          ATTRS: ${{ inputs.attrs }}
+          BUDGET_MINUTES: ${{ inputs.budget_minutes }}
+        run: |
+          ls /nix/store > "$RUNNER_TEMP/before.txt"
+          read -ra attrs <<< "$ATTRS"
+          budget=$((START + BUDGET_MINUTES * 60 - $(date +%s)))
+          echo "budget: $((budget / 60)) minutes"
+          status=0
+          BUDGET=$budget bash ../sandbox/mb/build.sh "${attrs[@]}" || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: run the packages
+        if: steps.build.outputs.status == '0'
+        working-directory: nixpkgs
+        run: |
+          set -x
+          b() { nix-build --no-out-link --argstr system "$SYSTEM" -A "$1" .; }
+          "$(b hello)/bin/hello"
+          "$(b pkgsMusl.hello)/bin/hello"
+          file -L "$(b hello)/bin/hello" "$(b pkgsMusl.hello)/bin/hello"
+          # The stdenv keeps no reference to minimal-bootstrap
+          nix-store -qR "$(b hello)" "$(b stdenv)" "$(b pkgsMusl.stdenv)"
+          ! nix-store -qR "$(b hello)" "$(b stdenv)" "$(b pkgsMusl.stdenv)" |
+            grep -E 'minimal-bootstrap|tinycc|mes-|stage0|bootstrap-tools'
+
+      - name: fill the binary cache
+        if: always() && inputs.out_artifact != ''
+        run: |
+          ls /nix/store > "$RUNNER_TEMP/after.txt"
+          comm -13 "$RUNNER_TEMP/before.txt" "$RUNNER_TEMP/after.txt" | grep -v '\.drv$' | sed 's|^|/nix/store/|' |
+            while read -r p; do nix-store --check-validity "$p" 2> /dev/null && echo "$p"; done > "$RUNNER_TEMP/new.txt" || true
+          echo "$(wc -l < "$RUNNER_TEMP/new.txt") new paths"
+          xargs -r nix copy --to "file://$CACHE?compression=zstd" < "$RUNNER_TEMP/new.txt"
+          echo "$(find "$CACHE" -name '*.narinfo' | wc -l) paths, $(du -sh "$CACHE" | cut -f1)"
+          tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/nix-cache.tar" nix-cache
+
+      - name: collect the logs
+        if: always()
+        run: |
+          sudo tar -C /nix/var/log/nix -cf "$RUNNER_TEMP/logs.tar" drvs || true
+          sudo chown "$(id -u)" "$RUNNER_TEMP/logs.tar" || true
+
+      - name: upload the binary cache
+        if: always() && inputs.out_artifact != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.out_artifact }}
+          path: ${{ runner.temp }}/nix-cache.tar
+          compression-level: 0
+          retention-days: 14
+
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ inputs.out_artifact || 'cached' }}
+          path: |
+            ${{ runner.temp }}/logs.tar
+            ${{ runner.temp }}/build.log
+          retention-days: 14
+
+      - name: check the outcome
+        env:
+          STATUS: ${{ steps.build.outputs.status }}
+          FINAL: ${{ inputs.final }}
+        run: |
+          echo "nix build exited with $STATUS"
+          [ "$STATUS" = 0 ] && exit 0
+          # 124 means that the budget ran out, which a later stage continues
+          [ "$STATUS" = 124 ] && [ "$FINAL" != true ] && exit 0
+          exit 1
