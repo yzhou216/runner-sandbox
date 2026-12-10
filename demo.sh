@@ -56,14 +56,16 @@ sleep 10
 ffmpeg -loglevel error -f x11grab -video_size 1920x1080 -i "$DISPLAY" \
   -frames:v 1 "$out/connected.png"
 
-# Send keys to one window: click its canvas for focus first
+# Send keys to one window.  Without a window manager there is no window to
+# activate, so focus the window directly and click its canvas, then type
+# through XTEST, which reaches the focused window like real key presses.
 play() {
   local window=$1
   shift
-  xdotool windowactivate --sync "$window"
   xdotool mousemove --window "$window" 475 500 click 1
+  xdotool windowfocus --sync "$window"
   for key in "$@"; do
-    xdotool key --window "$window" "$key"
+    xdotool key "$key"
     sleep 0.4
   done
 }
