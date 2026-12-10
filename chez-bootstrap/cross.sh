@@ -53,7 +53,8 @@ smoke() {
          (with-mutex m (let wait () (when (< n 4) (condition-wait done m) (wait))))
          (= n 4)))
 (check "ffi"
-       (let ([getpid (foreign-procedure "getpid" () int)]) (> (getpid) 0)))
+       (begin (load-shared-object "libc.so.6")
+              (let ([getpid (foreign-procedure "getpid" () int)]) (> (getpid) 0))))
 (check "compile-file and load"
        (begin
          (call-with-output-file "smoke-lib.ss" (lambda (p) (write '(define (smoke-square x) (* x x)) p)) 'replace)
