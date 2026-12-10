@@ -61,6 +61,7 @@ xdotool windowsize "$window" 960 1080 windowmove "$window" 0 0
 focus() {
   xdotool mousemove --window "$window" 480 560 click 1
   xdotool windowfocus --sync "$window"
+  xdotool mousemove 955 1075
 }
 
 # Wait for the client to connect, which starts its game
@@ -96,6 +97,7 @@ shot() {
 
 # Piece 1, S: spawn, rotate with Up and with Space, move right into the wall,
 # soft drop twice between gravity steps, then lock
+at 0.2; shot 00-spawn-s
 at 1.0; shot 01-spawn-s
 at 2.0; key Up
 at 2.6; shot 02-s-rotated-up
@@ -129,8 +131,9 @@ at 29.0; key space
 at 29.6; shot 15-l-rotated-4
 at 33.0; shot 16-l-falling
 at 37.0; shot 17-l-falling
-at 44.0; shot 18-l-locked-j-spawned
-at 48.0; shot 19-end
+at 38.4; shot 18-l-locked-j-spawned
+at 39.2; shot 19-j-falling
+at 48.0; shot 20-end
 
 sleep 2
 kill -INT "$recorder" || true
