@@ -80,7 +80,7 @@ now() {
 # Sleep until the given number of seconds after the connection
 at() {
   sleep "$(awk -v t0="$t0" -v off="$1" -v t="$(date +%s.%N)" \
-    'BEGIN { d = t0 + off - t; printf "%.3f", d > 0 ? d : 0 }')"
+    'BEGIN { d = t0 + off - t; printf "%.3f", (d > 0 ? d : 0) }')"
 }
 
 key() {
