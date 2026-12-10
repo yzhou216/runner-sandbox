@@ -4,15 +4,16 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Play the milestone-2 game with three browser clients against one server,
-# kill one of the browsers, and keep playing with the other two.
+# take one of the browsers away, and keep playing with the other two.
 #
 # Adapted from demo.sh on branch milestone-2/2026-12-10-server.  Expects the
 # client in milestone-2/site/, a built server, and an X display of 2880x1080.
 # Opens three Firefox windows side by side, each with its own profile, sends
-# each its own keys with xdotool, kills the middle browser, and records the
-# screen into out/multi-client.mp4, with screenshots along the way.  Fails
-# unless the server logs three connected clients and then drops the killed
-# one while keeping the other two.
+# each its own keys with xdotool, sends the middle browser the signal named
+# by SIGNAL (KILL by default, or STOP to freeze it with its socket left open),
+# and records the screen into out/multi-client.mp4, with screenshots along
+# the way.  Fails unless the server logs three connected clients and then
+# drops the middle one while keeping the other two.
 
 set -euxo pipefail
 
@@ -20,6 +21,7 @@ root=$(cd "$(dirname "$0")" && pwd)
 out=$root/out
 profiles=$(mktemp -d)
 size=2880x1080
+signal=${SIGNAL:-KILL}
 mkdir -p "$out"
 
 # Log an event with a timestamp in the server log's format
@@ -40,7 +42,8 @@ links() {
 }
 
 (cd "$root/milestone-2/server" &&
-  NO_COLOR=1 exec ./../target/debug/server --config config.json) \
+  NO_COLOR=1 RUST_LOG=info,lightyear_replication::control=trace \
+    exec ./../target/debug/server --config config.json) \
   > "$out/server.log" 2>&1 &
 (cd "$root/milestone-2/site" && exec python3 -m http.server 8000) \
   > "$out/http.log" 2>&1 &
@@ -148,7 +151,7 @@ for round in 0 1 2; do
   shot "2-round-$((round + 1))"
 done
 
-# Kill the middle browser with all its processes
+# Signal the middle browser with all its processes
 tree() {
   local pid
   for pid in "$@"; do
@@ -161,12 +164,12 @@ tree() {
 victims=$(tree $(pgrep -f "$profiles/middle") | sort -u | xargs)
 shot 3-before-kill
 event "links before the kill: $(links)"
-event "killing the middle browser: pids $victims"
+event "sending SIG$signal to the middle browser: pids $victims"
 # shellcheck disable=SC2086
-kill -KILL $victims
+kill "-$signal" $victims
 sleep 1
 event "middle browser processes left: $(pgrep -f "$profiles/middle" | xargs)"
-shot 4-killed
+shot "4-sig${signal,,}"
 
 # The other two play on while the server notices
 dropped=no
@@ -191,12 +194,14 @@ done
 
 sleep 10
 shot 7-end
+# shellcheck disable=SC2086
+[ "$signal" = KILL ] || kill -KILL $victims
 kill -INT "$recorder" || true
 wait "$recorder" || true
 
-# Keep the lines that matter: connections, disconnections, link changes, and
-# owned entity counts
-grep -E 'connected|stale|disconnect|Disconnect|new client|owned entities|ERROR|WARN|panicked' \
+# Keep the lines that matter: connections, disconnections, despawns, link
+# changes, and owned entity counts
+grep -E 'connected|stale|disconnect|Disconnect|Despawn|despawned|new client|owned entities|ERROR|WARN|panicked' \
   "$out/server.log" > "$out/server-summary.log" || true
 sed -n 's/^\([^ ]*\) .*Server { links: \(.*\) }.*/\1 links \2/p' \
   "$out/server.log" | uniq -f1 > "$out/server-links.log" || true

@@ -32,6 +32,8 @@ impl Plugin for ServerPlugin {
         app.add_systems(Startup, startup)
             .add_observer(handle_new_client)
             .add_observer(handle_connected)
+            .add_observer(crate::diag::log_disconnected)
+            .add_observer(crate::diag::log_client_despawn)
             .add_systems(
                 Update,
                 (

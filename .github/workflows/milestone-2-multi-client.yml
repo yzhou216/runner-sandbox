@@ -14,10 +14,14 @@ defaults:
 env:
   CARGO_TERM_COLOR: always
 jobs:
-  # Three browser clients playing against one server, one of them killed
-  # halfway, recorded under Xvfb
+  # Three browser clients playing against one server, recorded under Xvfb.
+  # Halfway, one browser is killed, or stopped with its socket left open.
   demo:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        signal: [KILL, STOP]
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -52,11 +56,13 @@ jobs:
         run: |
           Xvfb :99 -screen 0 2880x1080x24 &
           echo DISPLAY=:99 >> "$GITHUB_ENV"
-      - name: Play with three clients and kill one
+      - name: Play with three clients and signal one
         working-directory: .
+        env:
+          SIGNAL: ${{ matrix.signal }}
         run: ./multi-client.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: multi-client
+          name: multi-client-${{ matrix.signal }}
           path: out/
