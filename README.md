@@ -4,37 +4,41 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# milestone-2: server tests and two browser clients against one server
+# milestone-2: three browser clients against one server, one of them taken away
 
-`milestone-2/` is a `git archive` of the block-dropping game's milestone 2,
-with the server and the WebAssembly client implemented (the `client` branch
-when it was still stacked on `server`).  It keeps the license of its project.
-All jobs run on `ubuntu-24.04`.
+`milestone-2/` is the `git archive` snapshot of the block-dropping game from
+branch `milestone-2/2026-12-10-server`, under the license of its project.
+The only change is a diagnostic module, `server/src/diag.rs`, registered in
+`server/src/net.rs`: it logs the entities each client owns every 2 seconds,
+the moment lightyear marks a client `Disconnected`, and how many owned
+entities a client still has when its entity is despawned.  The game logic is
+unchanged.
 
-## Checks
-
-The `checks` job runs the course CI's commands: `cargo fmt --check`,
-`cargo clippy -- -D warnings` in `client/` (for `wasm32-unknown-unknown`) and
-in `server/`, and the server tests with `cargo nextest run --features test`.
-
-## Demo
-
-The `demo` job builds the server and the client, generates the bindings with
-`wasm-bindgen` 0.2.115, and runs `demo.sh` under Xvfb: it starts the game
-server and a web server for `site/`, opens two Firefox windows with separate
-profiles side by side, and sends each window its own keys with `xdotool`,
-recording the screen with `ffmpeg`.  Without a window manager,
-`xdotool windowactivate` fails, so the script focuses each window with
-`windowfocus` and a click, then types through XTEST.
+The `demo` job of `milestone-2-multi-client.yml` runs on `ubuntu-24.04`,
+builds the server and the client (debug) as in the earlier session, and runs
+`multi-client.sh` on a 2880x1080 Xvfb screen.  The script, adapted from that
+session's `demo.sh`, opens three Firefox windows of 950x1060 side by side,
+each with its own profile, and sends each window its own keys: the left one
+moves pieces left with soft drops, the middle one turns hard drop on and
+drops pieces at once, and the right one uses hold.  It then sends the middle
+browser's process tree the signal of the matrix entry: `KILL`, which closes
+its socket, or `STOP`, which freezes it with the socket left open.  The
+other two keep playing.  `connections.txt` maps each window to its local
+port, which the server logs as the client's remote id.
 
 ## Runs
 
-- 48648418160: fmt and both clippy runs pass; 7 of 11 server tests pass.  The
-  replays diverged because the first piece was spawned on connection, which
-  started gravity one fixed step before the instructor's recordings.
-- 48651539122: with the first piece spawned by `spawn_next_tetromino`, all
-  checks pass and all 11 server tests pass.
-- 48654565930: both clients connect and show independent games, but sending
-  keys failed on `windowactivate`.
-- 48657738290: all checks pass; both clients connect and play independent
-  games, each moved only by the keys sent to its window (`demo` artifact).
+- 48666538748: three clients connect and play independent games; after the
+  middle browser is killed, its 19 owned entities are gone 1.5 seconds
+  later, the heartbeat check drops its link 3.5 seconds later, and the
+  other two keep playing.
+- 48667929504 (artifacts `multi-client-KILL` and `multi-client-STOP`):
+  - `KILL`: 157 ms after the kill, lightyear marks the client `Disconnected`
+    and despawns its 19 entities through the `Lifetime::SessionBased`
+    handling of `ControlledBy`; 3.06 seconds after its last heartbeat, the
+    server logs `110v0 has been stale! disconnecting.` and drops the link.
+    `despawn_owned_entities` then finds nothing left.
+  - `STOP`: no `Disconnected`; 3.39 seconds after its last heartbeat, the
+    server logs `110v0 has been stale! disconnecting.`, the client entity is
+    despawned while owning 19 entities, and `despawn_owned_entities`
+    despawns them.
