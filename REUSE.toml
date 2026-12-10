@@ -6,16 +6,16 @@
 version = 1
 
 [[annotations]]
-path = ["patches/mes/*.patch", "patches/mescc-tools/*.patch"]
+path = ["patches/mes/*.patch", "patches/mes-wip-aarch64/*.patch", "patches/mescc-tools/*.patch"]
 SPDX-FileCopyrightText = "2026 Yiyu Zhou <yiyu@yiyuzhou.io>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
 [[annotations]]
-path = "patches/tinycc/*.patch"
+path = ["patches/tinycc/*.patch", "patches/tinycc-aleksi/*.patch"]
 SPDX-FileCopyrightText = "2026 Yiyu Zhou <yiyu@yiyuzhou.io>"
 SPDX-License-Identifier = "LGPL-2.1-or-later"
 
 [[annotations]]
-path = "patches/*/cover-letter.txt"
+path = "ci/aarch64-words.M1"
 SPDX-FileCopyrightText = "2026 Yiyu Zhou <yiyu@yiyuzhou.io>"
 SPDX-License-Identifier = "0BSD OR CC0-1.0"

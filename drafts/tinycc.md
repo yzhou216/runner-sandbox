@@ -111,7 +111,19 @@ riscv64 (RISE runner ubuntu-24.04-riscv), run 48437150495:
 | encodings of sraw, sraiw, R-type immediates and the fscsr family, compared with GNU as 2.42 (objdump) | FAIL | PASS |
 | tests2/160_riscv_asm_gnu_forms | not in tree | PASS |
 
-arm64 (ubuntu-24.04-arm): ARM_RESULTS
+arm64 (GitHub runner ubuntu-24.04-arm), same run 48437150495:
+
+| check | base | patched |
+|---|---|---|
+| make test | exit 0 | exit 0 |
+| static link where only libtcc1 needs memset (fake libc, link only) | FAIL | PASS |
+| static strtold and frexpl links with the Debian musl | PASS | PASS (not discriminating, as on riscv64) |
+| musl headers: L'a' and L"a" have the type wchar_t, and WCHAR_MIN agrees with its sign (three _Static_assert) | FAIL | PASS |
+| tests2/159_arm64_wchar (in-tree, added by patch 2/6) | not in tree | PASS (part of make test) |
+| NOP padding in arm64 asm (already in mob) | PASS | PASS |
+
+Run 48377045701 (head 84a502a, an earlier version of the same checks)
+had `make test` exit 0 for both variants too.
 
 ## Credits
 
