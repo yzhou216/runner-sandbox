@@ -17,6 +17,8 @@ mkdir -p "$out"
 
 nix-instantiate --eval --json --strict --arg nixpkgs "$nixpkgs" \
   --argstr system "$SYSTEM" -A manifest "$here/outputs.nix" > "$out/outputs.json"
+# Write the .drv files, which --eval does not
+nix-instantiate --arg nixpkgs "$nixpkgs" --argstr system "$SYSTEM" -A drvs "$here/outputs.nix" > /dev/null
 
 status=0
 for label in "$@"; do

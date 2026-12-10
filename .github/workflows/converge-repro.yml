@@ -2,11 +2,11 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Reproducibility of the two sides of converge-trees.  Job `a-cached` packs the
-# trees of side A from the binary cache of an earlier native build (the first
-# build is in converge-trees), to compare two full builds of the chain from
-# the hex0 seed.  Job `check` rebuilds single derivations of either side with
-# `nix-store --realise --check` and reports differences with diffoscope.
+# Reproducibility of side A of converge-trees: job `check` rebuilds single
+# derivations with `nix-store --realise --check` from the binary cache of an
+# earlier native build, and reports differences with diffoscope.  The first
+# version of this workflow also had a job `a-cached` that packed the trees of
+# side A from that cache, and checked side B; see the README for its run.
 name: converge-repro
 on:
   push:
@@ -32,65 +32,6 @@ env:
   FROM_AARCH64: '47919924678'
 
 jobs:
-  a-cached:
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 120
-    env:
-      SYSTEM: aarch64-linux
-      CACHE: ${{ github.workspace }}/nix-cache
-    steps:
-      - name: checkout the scripts
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: sandbox
-          sparse-checkout: converge
-          persist-credentials: false
-
-      - name: download the binary cache of side A
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: nix-cache-aarch64
-          path: ${{ runner.temp }}/download
-          run-id: ${{ env.FROM_AARCH64 }}
-          github-token: ${{ github.token }}
-
-      - name: prepare the binary cache
-        run: |
-          tar -C "$GITHUB_WORKSPACE" -xf "$RUNNER_TEMP/download/nix-cache.tar"
-          rm -rf "$RUNNER_TEMP/download"
-          echo "$(find "$CACHE" -name '*.narinfo' | wc -l) paths, $(du -sh "$CACHE" | cut -f1)"
-
-      - name: install nix
-        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
-        with:
-          extra_nix_config: |
-            extra-substituters = file://${{ github.workspace }}/nix-cache?trusted=true
-            max-jobs = 4
-            cores = 4
-
-      - name: checkout nixpkgs of side A
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: yzhou216/nixpkgs
-          ref: ${{ env.REV_A }}
-          path: nixpkgs
-          persist-credentials: false
-
-      - name: realise the outputs from the cache and pack the trees
-        run: |
-          bash -x sandbox/converge/trees.sh nixpkgs trees-a2
-          # Nothing may have been built
-          ! grep -E '^these [0-9]+ derivations will be built' trees-a2/build.log
-
-      - name: upload the trees
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: trees-a2
-          path: trees-a2
-          compression-level: 0
-          retention-days: 14
-
   check:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 355
@@ -101,10 +42,6 @@ jobs:
           - { side: a, target: 'stage2/glibc#out' }
           - { side: a, target: 'xgcc/gcc-unwrapped#out' }
           - { side: a, target: 'final/stdenv.cc.cc#out' }
-          - { side: b, target: 'stage2/glibc#out' }
-          - { side: b, target: 'xgcc/gcc-unwrapped#out' }
-          - { side: b, target: 'final/stdenv.cc.cc#out' }
-          - { side: b, target: 'final/coreutils#out' }
     env:
       SYSTEM: aarch64-linux
       CACHE: ${{ github.workspace }}/nix-cache
