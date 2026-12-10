@@ -32,12 +32,16 @@ and 319 derivations.  The workflow
 `.github/workflows/minimal-bootstrap-aarch64-repro.yml` runs the six parts and
 uploads one summary per part.
 
-Two runner problems shaped the result.  The default build of diffoscope on
+Two runner problems shaped the work.  The default build of diffoscope on
 aarch64 fails in the `libhwy` tests, so the first aarch64 run recorded only
 `diff -rq` lines.  The second workflow,
 `.github/workflows/minimal-bootstrap-aarch64-repro-diffs.yml`, tried to rerun
 the lost part with `diffoscope.override { enableBloat = false; }`, but the
-reduced diffoscope still spent hours in dependencies on the arm runner.
+reduced diffoscope still spent hours in dependencies on the arm runner.  The
+third workflow,
+`.github/workflows/minimal-bootstrap-aarch64-repro-part3.yml`, then finished
+the lost part without diffoscope, and describes any difference with `diff`,
+`cmp`, `file`, `readelf`, `objdump` and `nm` only.
 
 ## Runs
 
@@ -45,6 +49,8 @@ reduced diffoscope still spent hours in dependencies on the arm runner.
 | --- | --- | --- |
 | 48374509395 | minimal-bootstrap-aarch64-repro | x86 parts 1, 2 and 3 succeeded, aarch64 parts 1 and 2 succeeded; the runner of aarch64 part 3 was lost at 2 h 35 min before it uploaded its artifact |
 | 48449079320 | minimal-bootstrap-aarch64-repro-diffs | rerun of aarch64 part 3 and of the aarch64 python; the python job was cancelled by its timeout while building diffoscope, and part 3 did not reach the rebuilds |
+| 48509084243 | minimal-bootstrap-aarch64-repro-part3 | both jobs failed at once: the drv paths were not in the store, because the lists hold drv paths and nothing had instantiated them |
+| 48513642031 | minimal-bootstrap-aarch64-repro-part3 | both jobs succeeded; glibc, the GCC on glibc, their wrappers, the bison test and the test derivations all reproduced |
 
 ## Results
 
@@ -60,28 +66,26 @@ different hash from the stored output.
 
 Counts:
 
-- aarch64-linux: 307 of the 320 derivations were checked, 306 reproducible and
-  1 non-reproducible (`python-3.14.6`).  The 13 derivations of part 3 (`glibc`,
-  the GCC on glibc with its wrapper, `bison-get-version-3.8.2` and the test
-  derivations) were not checked.
+- aarch64-linux: all 320 derivations were checked, 319 reproducible and 1
+  non-reproducible (`python-3.14.6`).
 - x86_64-linux: all 319 derivations were checked, 316 reproducible and 3
   non-reproducible (`bash-5.3`, `gcc-cxx-4.6.4` and `python-3.14.6`).  The 13
   derivations of x86_64 part 3, including `glibc` and the GCC on glibc, all
-  reproduced.
+  reproduced, and so did their aarch64 counterparts in run 48513642031.
+
+The 13 aarch64 derivations that run 48374509395 lost all reproduced:
+`glibc-2.44`, `gcc-16.2.0` (the GCC on glibc), `gcc-wrapper-16.2.0`,
+`gcc-wrapper-simple-program-16.2.0`, `bison-get-version-3.8.2`, and the four
+test derivations with their builders.  The glibc rebuild took about three
+minutes and the GCC on glibc about six.
 
 ## What could not be checked
 
-- aarch64 part 3, the 13 derivations at depth 136 and above: `glibc-2.44`,
-  the GCC on glibc and its wrapper, `gcc-wrapper-simple-program-16.2.0`,
-  `bison-get-version-3.8.2`, and the four test derivations with their builders.
-  The first runner was lost before it uploaded, and the rerun spent its five
-  hour limit fetching and building the reduced diffoscope, so it never reached
-  the rebuilds.  A rerun of `repro-diff/rebuild.sh aarch64-linux 3` without the
-  diffoscope build would be the next step; the 13 names are the last 13 lines
-  of `repro/aarch64-linux-drvs.txt` in depth order.
 - diffoscope reports for aarch64: the aarch64 diffoscope does not build with
   its default optional tools, and the reduced one did not become available in
   time, so aarch64 differences have `diff -rq` lines only.
+- The detailed reports of the aarch64 part 3 derivations are not needed, since
+  all 13 reproduced.
 
 ## Artifacts
 
@@ -89,4 +93,6 @@ Counts:
   `repro-x86_64-linux-part1`, `repro-x86_64-linux-part2`,
   `repro-x86_64-linux-part3` hold `summary.tsv` and the per-derivation logs,
   plus the diffoscope reports on x86_64.
+- `repro3-aarch64-part3-heavy` and `repro3-aarch64-part3-light` hold the
+  summary and the logs of the 13 aarch64 part 3 derivations.
 - `repro2-aarch64-python` holds the log of the reduced diffoscope build.
