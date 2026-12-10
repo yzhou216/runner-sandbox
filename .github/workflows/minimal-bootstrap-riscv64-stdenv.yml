@@ -7,7 +7,7 @@
 # milestone, in chains of jobs that each carry on where the one before ran
 # out of time.  The jobs native-<n> build on a RISE riscv64 board, the jobs
 # qemu-<n> on an amd64 runner with QEMU user emulation.
-# Native chain from run: 47969271052; qemu chain from run: none.
+# Native chain from run: 48366621315; qemu chain from run: none.
 name: minimal-bootstrap-riscv64-stdenv
 on:
   push:
@@ -73,13 +73,13 @@ jobs:
             const claims = JSON.parse(Buffer.from(process.env.ACTIONS_RUNTIME_TOKEN.split('.')[1], 'base64url').toString());
             core.info(`ACTIONS_RUNTIME_TOKEN expires at ${new Date(claims.exp * 1000).toISOString()}`);
 
-      - name: download the binary cache of run 47969271052 (native)
+      - name: download the binary cache of run 48366621315 (native)
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: nix-cache-native*
           merge-multiple: true
           path: ${{ runner.temp }}/download
-          run-id: 47969271052
+          run-id: 48366621315
           github-token: ${{ github.token }}
 
       - name: unpack the binary cache
@@ -720,7 +720,7 @@ jobs:
 
   native-wait-1:
     name: native wait 1
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 70
     needs: native-1
     if: always() && needs.native-1.outputs.state == 'more'
@@ -1406,7 +1406,7 @@ jobs:
 
   native-wait-2:
     name: native wait 2
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 70
     needs: native-2
     if: always() && needs.native-2.outputs.state == 'more'
@@ -2092,7 +2092,7 @@ jobs:
 
   native-wait-3:
     name: native wait 3
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 70
     needs: native-3
     if: always() && needs.native-3.outputs.state == 'more'

@@ -80,13 +80,15 @@ for job in $jobs; do
       dl_run=$from
     elif [ "$job" = native ]; then
       # RISE loses the jobs it runs every day at about 03:10 to 03:30 UTC, so
-      # a native job stops building by 02:50, and the next one waits on an
-      # amd64 runner until 03:40 before it takes a RISE runner
+      # a native job stops building by 02:50, and the next one waits on a
+      # GitHub-hosted runner until 03:40 before it takes a RISE runner.  The
+      # arm64 one, as amd64 jobs of this repository sat queued for hours on
+      # Dec 10 while arm64 ones ran (run 48366621315)
       cat >> "$out" <<EOF
 
   $job-wait-$((k - 1)):
     name: $job wait $((k - 1))
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 70
     needs: $job-$((k - 1))
     if: always() && needs.$job-$((k - 1)).outputs.state == 'more'
