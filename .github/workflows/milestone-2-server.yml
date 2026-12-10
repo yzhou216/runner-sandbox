@@ -42,3 +42,44 @@ jobs:
         if: always()
         working-directory: milestone-2/server
         run: cargo nextest run --features test --no-fail-fast
+
+  # Two browser clients playing against one server, recorded under Xvfb
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the wasm32 target
+        run: rustup target add wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.115
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xdotool ffmpeg
+          firefox --version
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: milestone-2
+      - name: Build the server
+        working-directory: milestone-2/server
+        run: cargo build
+      - name: Build the client
+        run: |
+          (cd client && cargo build)
+          wasm-bindgen --no-typescript --target web --out-dir ./site/ \
+            --out-name client ./target/wasm32-unknown-unknown/debug/client.wasm
+          ls -la site
+      - name: Start Xvfb
+        run: |
+          Xvfb :99 -screen 0 1920x1080x24 &
+          echo DISPLAY=:99 >> "$GITHUB_ENV"
+      - name: Play with two clients
+        working-directory: .
+        run: ./demo.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo
+          path: out/
