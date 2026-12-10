@@ -9,7 +9,8 @@
 # Uses the deterministic bag (S, Z, L, ...), records the screen into
 # out/hard-drop.mp4, and takes a screenshot before and after each key.  Every
 # key press is logged in out/keys.log with its time since the recording
-# started.  Fails unless the server logs a connected client.
+# started, and the filled cells of every screenshot in out/cells.log.  Fails
+# unless the server logs a connected client.
 
 set -euxo pipefail
 
@@ -37,6 +38,8 @@ EOF
 sleep 3
 
 profile=$(mktemp -d)
+printf '%s\n' 'user_pref("datareporting.policy.firstRunURL", "");' \
+  'user_pref("browser.aboutwelcome.enabled", false);' > "$profile/user.js"
 firefox --no-remote --profile "$profile" --new-instance \
   "http://127.0.0.1:8000/" > "$out/firefox.log" 2>&1 &
 window=
@@ -54,16 +57,32 @@ ffmpeg -loglevel error -f x11grab -video_size "$size" -framerate 30 \
 recorder=$!
 start=$(date +%s.%N)
 
+# Grab one raw frame into out/raw/<name>.rgb, which is fast enough to poll
+grab() {
+  ffmpeg -loglevel error -y -f x11grab -video_size "$size" -i "$DISPLAY" \
+    -frames:v 1 -f rawvideo -pix_fmt rgb24 "$out/raw/$1.rgb"
+}
+
+# Save a raw frame as out/<name>.png and log the filled cells it shows
+save() {
+  ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -video_size "$size" \
+    -i "$out/raw/$1.rgb" "$out/$1.png"
+  echo "$1: $(python3 -I "$root/cells.py" "$out/raw/$1.rgb")" \
+    >> "$out/cells.log"
+}
+
 shot() {
-  ffmpeg -loglevel error -f x11grab -video_size "$size" -i "$DISPLAY" \
-    -frames:v 1 "$out/$1.png"
+  grab "$1"
+  save "$1"
 }
 
 # Without a window manager there is no window to activate, so focus the
-# window directly and click its canvas, then type through XTEST
+# window directly and click its canvas, then type through XTEST.  The pointer
+# then moves off the board, where it hides no tile label.
 focus() {
   xdotool mousemove --window "$window" 512 560 click 1
   xdotool windowfocus --sync "$window"
+  xdotool mousemove --window "$window" 1010 1070
 }
 
 press() {
@@ -71,6 +90,28 @@ press() {
   awk -v now="$(date +%s.%N)" -v start="$start" -v key="$1" \
     'BEGIN { printf "%.3f %s\n", now - start, key }' >> "$out/keys.log"
 }
+
+# Press Down right after gravity moves the piece, with screenshots before and
+# after, so that both fall within one gravity interval of 0.8 s
+soft_down() {
+  local before after
+  grab poll
+  before=$(python3 -I "$root/cells.py" "$out/raw/poll.rgb")
+  for _ in $(seq 40); do
+    grab poll
+    after=$(python3 -I "$root/cells.py" "$out/raw/poll.rgb")
+    [ "$after" != "$before" ] && break
+  done
+  [ "$after" != "$before" ]
+  mv "$out/raw/poll.rgb" "$out/raw/$1.rgb"
+  press Down
+  sleep 0.1
+  grab "$2"
+  save "$1"
+  save "$2"
+}
+
+mkdir -p "$out/raw"
 
 # Wait for the client to load the game and connect
 for _ in $(seq 180); do
@@ -84,38 +125,34 @@ sleep 0.5
 
 # Hard drop off: Down moves the S piece one row
 shot 01-off
-press Down
-sleep 0.1
-shot 02-off-soft-down
+soft_down 02-off-before-down 03-off-soft-down
 sleep 0.5
 
 # Hard drop on: Down lands the S piece on the floor
 press z
 sleep 0.5
-shot 03-on
+shot 04-on
 press Down
 sleep 0.3
-shot 04-on-hard-drop-s
+shot 05-on-hard-drop-s
 sleep 1.5
 
 # The Z piece spawns and lands on the S piece
-shot 05-z-spawned
+shot 06-z-spawned
 press Down
 sleep 0.3
-shot 06-on-hard-drop-z
+shot 07-on-hard-drop-z
 sleep 1.5
 
 # Hard drop off again: Down moves the L piece one row
-shot 07-l-spawned
 press z
 sleep 0.5
 shot 08-off-again
-press Down
-sleep 0.1
-shot 09-off-soft-down
+soft_down 09-off-before-down 10-off-soft-down
 sleep 3
-shot 10-end
+shot 11-end
 
 kill -INT "$recorder" || true
 wait "$recorder" || true
-cat "$out/keys.log"
+rm -r "$out/raw"
+cat "$out/keys.log" "$out/cells.log"
