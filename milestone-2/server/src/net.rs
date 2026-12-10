@@ -38,6 +38,8 @@ impl Plugin for ServerPlugin {
                     handle_input,
                     handle_heartbeat,
                     debug_server.run_if(on_timer(Duration::from_millis(1000))),
+                    crate::diag::log_owned_entities
+                        .run_if(on_timer(Duration::from_millis(2000))),
                     disconnect_unresponsive_clients.run_if(on_timer(HEARTBEAT_INTERVAL)),
                 ),
             );

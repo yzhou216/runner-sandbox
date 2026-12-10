@@ -21,6 +21,7 @@ use lightyear::prelude::{
 
 use crate::score::update_score;
 
+pub mod diag;
 pub mod game_logic;
 pub mod net;
 pub mod score;
