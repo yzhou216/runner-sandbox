@@ -4,44 +4,37 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# milestone-2: server tests and two browser clients against one server
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+`milestone-2/` is a `git archive` of the block-dropping game's milestone 2,
+with the server and the WebAssembly client implemented (the `client` branch
+when it was still stacked on `server`).  It keeps the license of its project.
+All jobs run on `ubuntu-24.04`.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Checks
 
-## Setup
+The `checks` job runs the course CI's commands: `cargo fmt --check`,
+`cargo clippy -- -D warnings` in `client/` (for `wasm32-unknown-unknown`) and
+in `server/`, and the server tests with `cargo nextest run --features test`.
 
-Fork this repository, then clone it into the agent's skills directory:
+## Demo
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+The `demo` job builds the server and the client, generates the bindings with
+`wasm-bindgen` 0.2.115, and runs `demo.sh` under Xvfb: it starts the game
+server and a web server for `site/`, opens two Firefox windows with separate
+profiles side by side, and sends each window its own keys with `xdotool`,
+recording the screen with `ffmpeg`.  Without a window manager,
+`xdotool windowactivate` fails, so the script focuses each window with
+`windowfocus` and a click, then types through XTEST.
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+## Runs
 
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- 48648418160: fmt and both clippy runs pass; 7 of 11 server tests pass.  The
+  replays diverged because the first piece was spawned on connection, which
+  started gravity one fixed step before the instructor's recordings.
+- 48651539122: with the first piece spawned by `spawn_next_tetromino`, all
+  checks pass and all 11 server tests pass.
+- 48654565930: both clients connect and show independent games, but sending
+  keys failed on `windowactivate`.
+- 48657738290: all checks pass; both clients connect and play independent
+  games, each moved only by the keys sent to its window (`demo` artifact).
