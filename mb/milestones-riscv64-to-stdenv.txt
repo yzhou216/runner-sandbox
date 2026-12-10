@@ -1,0 +1,16 @@
+mes: minimal-bootstrap.mes.compiler minimal-bootstrap.mes.libs minimal-bootstrap.mes-libc minimal-bootstrap.ln-boot
+tinycc-mes: minimal-bootstrap.tinycc-bootstrappable.compiler minimal-bootstrap.tinycc-bootstrappable.libs minimal-bootstrap.tinycc-mes.compiler minimal-bootstrap.tinycc-mes.libs
+mes-tools: minimal-bootstrap.gnumake minimal-bootstrap.gnused-mes minimal-bootstrap.gnutar minimal-bootstrap.gawk-mes minimal-bootstrap.bash_2_05 minimal-bootstrap.coreutils minimal-bootstrap.gnugrep minimal-bootstrap.gnupatch minimal-bootstrap.gzip minimal-bootstrap.heirloom
+tinycc-musl: minimal-bootstrap.musl-tcc-intermediate minimal-bootstrap.tinycc-musl-intermediate.compiler minimal-bootstrap.musl-tcc minimal-bootstrap.tinycc-musl.compiler minimal-bootstrap.tinycc-musl.libs
+musl-tools: minimal-bootstrap.bash minimal-bootstrap.gnumake-musl minimal-bootstrap.gnutar-musl minimal-bootstrap.coreutils-musl minimal-bootstrap.gawk minimal-bootstrap.gnused minimal-bootstrap.diffutils minimal-bootstrap.findutils minimal-bootstrap.xz minimal-bootstrap.bzip2
+binutils: minimal-bootstrap.binutils
+gcc46: minimal-bootstrap.gcc46
+musl: minimal-bootstrap.musl
+gcc46-cxx: minimal-bootstrap.gcc46-cxx
+gcc10: minimal-bootstrap.gcc10
+gcc-latest: minimal-bootstrap.gcc-latest
+static-tools: minimal-bootstrap.tests.static-tools
+glibc: minimal-bootstrap.glibc
+gcc-glibc: minimal-bootstrap.gcc-glibc
+test: minimal-bootstrap.test
+stdenv: stdenv

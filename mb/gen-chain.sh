@@ -53,6 +53,7 @@ defaults:
 permissions:
   contents: read
   actions: read # Download another run's artifacts
+  checks: write # The check run of mb/monitor.sh
 
 concurrency:
   group: \${{ github.workflow }}-\${{ github.ref }}
@@ -157,6 +158,24 @@ EOF
           script: |
             const claims = JSON.parse(Buffer.from(process.env.ACTIONS_RUNTIME_TOKEN.split('.')[1], 'base64url').toString());
             core.info(`ACTIONS_RUNTIME_TOKEN expires at ${new Date(claims.exp * 1000).toISOString()}`);
+EOF
+      cat >> "$out" <<EOF
+
+      # A RISE job runs in a BestEffort pod whose container cgroup has
+      # memory.oom.group set, so a build that runs the board out of memory
+      # takes the runner with it and leaves no log.  Let the kernel kill only
+      # the process it picks, and record the memory and disk use in a check
+      # run that outlives the runner.
+      - name: watch memory and disk
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          cg=/sys/fs/cgroup\$(sed -n 's/^0:://p' /proc/self/cgroup)
+          echo 0 | sudo tee "\$cg/memory.oom.group" > /dev/null || echo "cannot clear memory.oom.group"
+          echo "memory.oom.group: \$(cat "\$cg/memory.oom.group")"
+          nohup bash sandbox/mb/monitor.sh "\$GITHUB_WORKFLOW memory $job $k attempt \$GITHUB_RUN_ATTEMPT" > "\$RUNNER_TEMP/monitor.out" 2>&1 &
+          sleep 5
+          cat "\$RUNNER_TEMP/monitor.out"
 EOF
     fi
     if [ -n "$dl_run" ]; then
@@ -316,7 +335,18 @@ EOF
           path: |
             \${{ runner.temp }}/logs.tar
             \${{ runner.temp }}/build-*.log
+            \${{ runner.temp }}/monitor.log
           retention-days: 14
 EOF
+    if [ "$job" = native ]; then
+      cat >> "$out" <<EOF
+
+      - name: complete the check run of the monitor
+        if: always()
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: bash sandbox/mb/monitor.sh --finish
+EOF
+    fi
   done
 done
