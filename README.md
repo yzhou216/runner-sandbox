@@ -20,7 +20,9 @@ branch `minimal-bootstrap-riscv64-stdenv` of yzhou216/nixpkgs, cut from
 - `ubuntu-24.04-riscv` (RISE, `scaleway-em-rv1`: 4 cores, 15 GiB): the jobs
   `native-<n>`.  RISE loses the jobs it runs every day at about 03:10 to
   03:30 UTC.
-- `ubuntu-24.04`: the `native-wait-<n>` jobs that sit out that outage.
+- `ubuntu-24.04-arm`: the `native-wait-<n>` jobs that sit out that outage.
+  They ran on `ubuntu-24.04` at first, but on Dec 10 every amd64 job of the
+  repository sat queued for hours while arm64 jobs ran.
 
 ## Why the GCC of the stdenv never finished
 
@@ -90,7 +92,8 @@ actionlint .github/workflows/<name>.yml
 | Run | Nixpkgs | Result |
 | --- | --- | --- |
 | 48353908938 | a31a81a | failed in `prune.sh`: `nix-instantiate` prints jq as `<drv>!bin`, which `nix-store -qR` rejects; fixed by stripping the output name |
-| 48366621315 | a31a81a | from the cache of 47969271052; job 1: xgcc (6 h 25 min), glibc 2.44 and stage 3 and 4 tools; `native wait 1` then queued for over an hour behind other sessions on the GitHub-hosted runners; running |
+| 48366621315 | a31a81a | from the cache of 47969271052; job 1: xgcc (6 h 25 min), glibc 2.44 and stage 3 and 4 tools; `native wait 1` (ubuntu-24.04) then sat queued from 02:52 to 04:49, as did every amd64 job of the repository (some for 18 hours), while arm64 jobs ran; cancelled (force-cancel) |
+| 48472591854 | a31a81a | from the cache of 48366621315, wait jobs on ubuntu-24.04-arm: the final GCC, the stdenv, hello, extras; running |
 | 48354925645 | none | the runtime token of a RISE job lasts 24 hours; the GitHub-hosted half was cancelled while queued |
 
 ## Fixes
