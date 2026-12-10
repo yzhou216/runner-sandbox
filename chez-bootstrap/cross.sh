@@ -62,7 +62,7 @@ smoke() {
          (load "smoke-lib.so")
          (= ((eval 'smoke-square) 12) 144)))
 (check "fasl round trip"
-       (let ([data (list 1 "two" 'three #(4 5) 6.5 (expt 7 40))])
+       (let ([data (list 1 "two" 'three (vector 4 5) 6.5 (expt 7 40))])
          (call-with-port (open-file-output-port "smoke.fasl" (file-options no-fail))
            (lambda (p) (fasl-write data p)))
          (equal? data (call-with-port (open-file-input-port "smoke.fasl") fasl-read))))
