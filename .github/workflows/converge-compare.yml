@@ -70,8 +70,12 @@ jobs:
           echo "::group::mapping log"
           cat result/mapping.log
           echo "::endgroup::"
-          echo "::group::files that differ beyond paths"
-          awk -F'\t' '$3 != "path-only" && $3 != "build-id-only" && $3 != "compressed-only"' result/files.tsv | head -n 500
+          awk -F'\t' '$3 ~ /^(differs|only-a|only-b|link-differs|mode-differs|type-differs)$/' result/files.tsv > result/unexplained.tsv
+          echo "::group::files that differ: $(wc -l < result/unexplained.tsv)"
+          cut -c1-300 result/unexplained.tsv | sed -n 1,200p
+          echo "::endgroup::"
+          echo "::group::signatures"
+          cut -f1-3 result/signatures.tsv | cut -c1-300
           echo "::endgroup::"
 
       - name: install diffoscope
@@ -96,4 +100,7 @@ jobs:
             result/files.tsv
             result/mapping.tsv
             result/mapping.log
+            result/signatures.tsv
+            result/unexplained.tsv
+            result/diffoscope
           retention-days: 30
