@@ -1,0 +1,103 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: milestone-2 client cleanup
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  # The course CI's fmt and clippy checks on each snapshot, then the
+  # instrumented client in a scripted session under Xvfb
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - snapshot: baseline
+            dir: milestone-2
+          - snapshot: candidate
+            dir: milestone-2-candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/milestone-2/target
+      SNAPSHOT: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      # Before the cache brings in milestone-2/target
+      - name: Assemble the candidate
+        if: matrix.snapshot == 'candidate'
+        run: |
+          cp -a milestone-2 milestone-2-candidate
+          cp -a candidate/. milestone-2-candidate/
+          diff -ru milestone-2 milestone-2-candidate || true
+      - name: Install the wasm32 target
+        run: rustup target add wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.115
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xdotool ffmpeg
+          { firefox --version; rustc --version; nproc
+            lscpu | grep 'Model name'; } | tee runner.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target
+          key: milestone-2-ubuntu-24.04-${{ github.sha }}
+          restore-keys: milestone-2-ubuntu-24.04-
+      - name: Run fmt check
+        working-directory: ${{ matrix.dir }}
+        run: cargo fmt --check
+      - name: Run Clippy - client
+        if: ${{ !cancelled() }}
+        working-directory: ${{ matrix.dir }}/client
+        run: cargo clippy -- -D warnings
+      - name: Run Clippy - server
+        if: ${{ !cancelled() }}
+        working-directory: ${{ matrix.dir }}/server
+        run: cargo clippy -- -D warnings
+      - name: Instrument the client
+        if: ${{ !cancelled() }}
+        run: ./instrument.sh "$SNAPSHOT"
+      - name: Build the server
+        if: ${{ !cancelled() }}
+        working-directory: ${{ matrix.dir }}/server
+        run: cargo build
+      - name: Build the client
+        if: ${{ !cancelled() }}
+        working-directory: ${{ matrix.dir }}
+        run: |
+          (cd client && cargo build)
+          wasm-bindgen --no-typescript --target web --out-dir ./site/ \
+            --out-name client \
+            "$CARGO_TARGET_DIR/wasm32-unknown-unknown/debug/client.wasm"
+          ls -la site
+      - name: Start Xvfb
+        run: |
+          Xvfb :99 -screen 0 1024x1080x24 &
+          echo DISPLAY=:99 >> "$GITHUB_ENV"
+      - name: Play and measure
+        if: ${{ !cancelled() }}
+        run: bash -x ./measure.sh "$SNAPSHOT"
+      - name: Summarize
+        if: ${{ !cancelled() }}
+        run: |
+          cp runner.txt out/
+          python3 summarize.py out | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measure-${{ matrix.snapshot }}
+          path: out/
