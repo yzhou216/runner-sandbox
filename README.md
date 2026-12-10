@@ -68,6 +68,38 @@ after its last upload and hit its 355-minute timeout, so it ended
 `native-wait-<n>` jobs now run on `always() && state == 'more'`, so a job
 that times out after setting its state still hands on.
 
+## The final GCC and the memory of the board
+
+Both attempts of job 1 of 48472591854 died while they built the final GCC of
+the stdenv, the second about 6 h in, near the end of its `gcc/` directory,
+and left no log.  The probe 48582975978 shows why no log survives: a RISE
+job runs in a Kubernetes pod of the BestEffort class, without a memory limit
+or swap, and its container cgroup has `memory.oom.group` set, so when the
+kernel kills any process of the job for lack of memory, it kills the whole
+container, the runner included; the kubelet also evicts BestEffort pods
+first under memory or disk pressure.
+
+The final GCC differs from xgcc in `--enable-lto`: at the end of `gcc/` it
+links four compilers proper (cc1, cc1plus, lto1 and lto-dump), each from
+most of the compiler and with debug information, and `-j4` links them at
+once, where xgcc links two.  GCC has `--enable-link-serialization` for
+hosts with limited memory, which links them one at a time; the fork applies
+it on RISC-V hosts when LTO is on.
+
+To check this, every native job now runs `mb/monitor.sh` in the background:
+it records memory and disk use every 30 seconds into `monitor.log` (in
+`logs-native-<n>`) and copies the peaks and the last 120 lines every 5
+minutes into a check run named `<workflow> memory native <n> attempt <a>`
+on the commit, which outlives a runner that dies.  The job also clears
+`memory.oom.group`, so that the kernel kills only the process it picks and
+the runner reports the failure.  48584010571 builds the stdenv of a31a81a,
+without link serialization, next to 48584010456 with it.
+
+```sh
+gh api "repos/$repo/commits/<sha>/check-runs" \
+  -q '.check_runs[] | select(.name | test("memory")) | .name, .output.summary, .output.text'
+```
+
 ## Checking and resuming
 
 ```sh
@@ -93,10 +125,20 @@ actionlint .github/workflows/<name>.yml
 | --- | --- | --- |
 | 48353908938 | a31a81a | failed in `prune.sh`: `nix-instantiate` prints jq as `<drv>!bin`, which `nix-store -qR` rejects; fixed by stripping the output name |
 | 48366621315 | a31a81a | from the cache of 47969271052; job 1: xgcc (6 h 25 min), glibc 2.44 and stage 3 and 4 tools; `native wait 1` (ubuntu-24.04) then sat queued from 02:52 to 04:49, as did every amd64 job of the repository (some for 18 hours), while arm64 jobs ran; cancelled (force-cancel) |
-| 48472591854 | a31a81a | from the cache of 48366621315, wait jobs on ubuntu-24.04-arm; attempt 1 of job 1 died at 06:32 in the final GCC, with no logs, on a runner fault ("Fatal glibc error: pthread_mutex_lock.c:130 (___pthread_mutex_lock): assertion failed" in the runner); attempt 2 from 09:01: the final GCC, the stdenv, hello, extras; running |
+| 48472591854 | a31a81a | from the cache of 48366621315, wait jobs on ubuntu-24.04-arm; attempt 1 of job 1 died at 06:32 in the final GCC, with no logs, on a runner fault ("Fatal glibc error: pthread_mutex_lock.c:130 (___pthread_mutex_lock): assertion failed" in the runner); attempt 2 (09:01) died the same way at 15:36, about 6 h into the final GCC: "The self-hosted runner lost communication with the server", no logs |
+| 48582975978 | none | limits of a RISE job: BestEffort pod, no memory limit, no swap (`memory.swap.max` 0), `memory.oom.group` 1 on the container cgroup, 4 CPUs, 15.7 GiB, 82 GB of free disk on that node |
+| 48584010456 | b1b97cf | from the cache of 48366621315, with link serialization and the monitor: the final GCC, the stdenv, hello, extras; running |
+| 48584010571 | a31a81a | control: one job, through the stdenv, without link serialization, with the monitor; running |
 | 48354925645 | none | the runtime token of a RISE job lasts 24 hours; the GitHub-hosted half was cancelled while queued |
 
 ## Fixes
 
 Fork branch `minimal-bootstrap-riscv64-stdenv`, on `minimal-bootstrap-riscv64`
-at a31a81a.  None yet.
+at a31a81a:
+
+- b1b97cf `gcc: serialize the links of the compilers proper on RISC-V hosts
+  with LTO`: `--enable-link-serialization` when the host is RISC-V and LTO
+  is on.  See "The final GCC and the memory of the board".  xgcc, built
+  with `--disable-lto`, keeps its derivation, so the chain keeps its cache;
+  the x86_64-linux and i686-linux derivations of stdenv,
+  `minimal-bootstrap.test` and hello stay those of a31a81a.
