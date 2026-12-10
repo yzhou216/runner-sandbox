@@ -113,10 +113,30 @@ module, or LDC built with its modules compiled separately.
 - A poll on 2026-12-08 returned 3.5 hours late (03:22 to 06:50 UTC); keep
   each poll short.
 
+## LDC test suite results
+
+- 48005926153 (a2cc46d): both builds fail the same 6 runtime-unittests
+  (std.datetime.timezone x4, druntime-test-profile-debug/release) and the same
+  25 lit tests; the dmd-testsuite and ldc2-unittest groups pass.  The diff of
+  the lists is empty, so nothing comes from the GDC bootstrap.  Causes, all
+  shared with master (Nixpkgs does not run the tests):
+  - timezone: the tzdata setup hook exports `TZDIR` without a trailing slash
+    and Phobos joins it with names it lists, giving `/Africa/Abidjan`.
+  - profile: `druntime/test/profile/Makefile` sets `SHELL=/bin/bash`, absent
+    in the build sandbox (Error 127).
+  - 16 PGO, 2 XRay, 4 fuzzer, 2 MSan lit tests: Nixpkgs builds LDC without
+    the compiler-rt libraries (configure warns about the compiler-rt
+    directory).
+  - dcompute_cl_addrspaces: lit runs `llc` from the dev output of LLVM.
+- 48673970142 (272cef2): `d-bootstrap-check/default.nix` fixes the four causes
+  for the check only; both jobs pass all 1876 ctest tests, the lit tests, the
+  DMD test suite and the LDC unit tests (`compare` fails only because no test
+  failed).
+
 ## Next steps
 
-1. Read 48005926153 (`compare` job: same failed tests for both builds?).
-2. If the check is clean, move `d-bootstrap-gdc` to `d-bootstrap-gdc-squashed`
+1. Done: 48673970142 is clean.
+2. Move `d-bootstrap-gdc` to `d-bootstrap-gdc-squashed`
    (same tree; lease from `git rev-parse`), and consider sending the ldc
    `D_EXTRA_FLAGS` commit as its own PR.
 3. Explain the stage-3 differences: rebuild both with LLVM patched to clear
