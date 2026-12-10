@@ -1,0 +1,203 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Finish the aarch64 part 3 that the first run lost: glibc, the GCC on glibc
+# with its wrappers, a bison version test, and the four test derivations with
+# their builders.  The baseline outputs come from the nix-cache-aarch64
+# artifact of run 47870158585, which built 2490144f.  Differences are
+# described with diff, cmp, file, readelf, objdump and nm only, since building
+# diffoscope on aarch64 does not fit in the job.
+name: minimal-bootstrap-aarch64-repro-part3
+on:
+  push:
+    paths:
+      - .github/workflows/minimal-bootstrap-aarch64-repro-part3.yml
+      - repro3/**
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REV: 2490144ffae75ea877ff9fc873f28e93df7629fb
+  FROM_AARCH64: '47870158585'
+
+jobs:
+  heavy:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 330
+    env:
+      SYSTEM: aarch64-linux
+    steps:
+      - name: machine
+        run: |
+          uname -a
+          nproc
+          free -m
+          df -h /
+          file --version | head -1
+          readelf --version | head -1
+          objdump --version | head -1
+          nm --version | head -1
+
+      - name: checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          persist-credentials: false
+
+      - name: free disk space
+        run: |
+          sudo rm -rf /opt/hostedtoolcache /usr/local/lib/android \
+            /usr/local/.ghcup /usr/share/dotnet /opt/az \
+            /usr/local/share/boost /usr/local/share/powershell \
+            /usr/share/swift /usr/local/lib/node_modules /opt/ghc \
+            /usr/local/share/chromium /usr/lib/jvm
+          sudo docker image prune -af 2> /dev/null || true
+          sudo apt-get clean
+          df -h /
+
+      - name: download the binary cache
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nix-cache-aarch64
+          path: ${{ runner.temp }}/download
+          run-id: ${{ env.FROM_AARCH64 }}
+          github-token: ${{ github.token }}
+
+      - name: prepare the binary cache
+        run: |
+          cache=$RUNNER_TEMP/nix-cache
+          tar -C "$RUNNER_TEMP" -xf "$RUNNER_TEMP/download/nix-cache.tar"
+          rm -rf "$RUNNER_TEMP/download"
+          [ -f "$cache/nix-cache-info" ] || exit 1
+          echo "$(find "$cache" -name '*.narinfo' | wc -l) paths, $(du -sh "$cache" | cut -f1)"
+          df -h /
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 4
+            cores = 4
+            extra-substituters = file://${{ runner.temp }}/nix-cache?trusted=true
+            log-lines = 200
+            max-silent-time = 1800
+
+      - name: checkout nixpkgs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.REV }}
+          path: nixpkgs
+          persist-credentials: false
+
+      - name: rebuild-check
+        env:
+          NIXPKGS: ${{ github.workspace }}/nixpkgs
+          OUT: ${{ github.workspace }}/out
+          TMPDIR: ${{ runner.temp }}/nix-tmp
+        run: |
+          mkdir -p "$TMPDIR"
+          bash sandbox/repro3/check.sh "$SYSTEM" \
+            "$GITHUB_WORKSPACE/sandbox/repro3/aarch64-part3-heavy.txt"
+
+      - name: upload the results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repro3-aarch64-part3-heavy
+          path: ${{ github.workspace }}/out
+          retention-days: 14
+
+  light:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    env:
+      SYSTEM: aarch64-linux
+    steps:
+      - name: machine
+        run: |
+          uname -a
+          nproc
+          free -m
+          df -h /
+
+      - name: checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          persist-credentials: false
+
+      - name: free disk space
+        run: |
+          sudo rm -rf /opt/hostedtoolcache /usr/local/lib/android \
+            /usr/local/.ghcup /usr/share/dotnet /opt/az \
+            /usr/local/share/boost /usr/local/share/powershell \
+            /usr/share/swift /usr/local/lib/node_modules /opt/ghc \
+            /usr/local/share/chromium /usr/lib/jvm
+          sudo docker image prune -af 2> /dev/null || true
+          sudo apt-get clean
+          df -h /
+
+      - name: download the binary cache
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nix-cache-aarch64
+          path: ${{ runner.temp }}/download
+          run-id: ${{ env.FROM_AARCH64 }}
+          github-token: ${{ github.token }}
+
+      - name: prepare the binary cache
+        run: |
+          cache=$RUNNER_TEMP/nix-cache
+          tar -C "$RUNNER_TEMP" -xf "$RUNNER_TEMP/download/nix-cache.tar"
+          rm -rf "$RUNNER_TEMP/download"
+          [ -f "$cache/nix-cache-info" ] || exit 1
+          echo "$(find "$cache" -name '*.narinfo' | wc -l) paths, $(du -sh "$cache" | cut -f1)"
+          df -h /
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 4
+            cores = 4
+            extra-substituters = file://${{ runner.temp }}/nix-cache?trusted=true
+            log-lines = 200
+            max-silent-time = 1800
+
+      - name: checkout nixpkgs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.REV }}
+          path: nixpkgs
+          persist-credentials: false
+
+      - name: rebuild-check
+        env:
+          NIXPKGS: ${{ github.workspace }}/nixpkgs
+          OUT: ${{ github.workspace }}/out
+          TMPDIR: ${{ runner.temp }}/nix-tmp
+        run: |
+          mkdir -p "$TMPDIR"
+          bash sandbox/repro3/check.sh "$SYSTEM" \
+            "$GITHUB_WORKSPACE/sandbox/repro3/aarch64-part3-light.txt"
+
+      - name: upload the results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repro3-aarch64-part3-light
+          path: ${{ github.workspace }}/out
+          retention-days: 14
