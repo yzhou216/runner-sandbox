@@ -27,6 +27,14 @@ max_files=${MAX_FILES:-30}
 mkdir -p "$out/reports"
 cd "$nixpkgs" || exit 1
 echo "== $system $(wc -l < "$list") derivations"
+# The lists hold drv paths, which the store has only after an instantiation of
+# the test attribute.  The binary cache holds outputs, not drv files.
+nix-instantiate --quiet --argstr system "$system" -A minimal-bootstrap.test \
+  > /dev/null || exit 1
+while IFS= read -r drv; do
+  [ -n "$drv" ] || continue
+  [ -f "$drv" ] || { echo "missing drv after instantiation: $drv"; exit 1; }
+done < "$list"
 printf 'derivation\tresult\tfirst difference\n' > "$out/summary.tsv"
 
 analyze() {
