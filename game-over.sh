@@ -8,10 +8,11 @@
 #
 # Expects the client in milestone-2/site/, a built server, and an X display.
 # Uses the deterministic bag and hard drop, so the stack in the middle columns
-# reaches the top after 10 pieces.  Records the screen into out/game-over.mp4,
-# takes screenshots at each step, and keeps the server log and the browser
-# console in out/.  Fails unless the client connects three times: at the
-# start, after the game over, and after Escape.
+# reaches the top after 15 pieces, one line cleared on the way.  Records the
+# screen into out/game-over.mp4, takes screenshots at each step, and keeps the
+# server log and the browser console, each line prefixed with its Unix time,
+# in out/.  Fails unless the client connects three times: at the start, after
+# the game over, and after Escape.
 
 set -euxo pipefail
 
@@ -80,7 +81,10 @@ recorder=$!
 profile=$(mktemp -d)
 echo 'user_pref("devtools.console.stdout.content", true);' > "$profile/user.js"
 firefox --no-remote --profile "$profile" --new-instance \
-  "http://127.0.0.1:8000/" > "$out/firefox.log" 2>&1 &
+  "http://127.0.0.1:8000/" 2>&1 \
+  | while IFS= read -r line; do
+    printf '%s %s\n' "$EPOCHREALTIME" "$line"
+  done > "$out/firefox.log" &
 window=
 for _ in $(seq 60); do
   window=$(xdotool search --onlyvisible --class firefox 2>/dev/null | head -1 || true)
@@ -101,15 +105,30 @@ xdotool mousemove --window "$window" 640 520 click 1
 xdotool windowfocus --sync "$window"
 sleep 0.5
 
-# Hard drop each piece where it spawns until the game ends.  Each piece locks
-# 0.8 s after landing and the next one spawns then.  The game is over once
-# the server stops hearing from the first connection's client entity.
+# Place the first six pieces (S, Z, L, J, T, O) so that the O completes the
+# bottom row, which clears one line and raises the score, then hard drop each
+# later piece where it spawns until the stack reaches the top.  A piece locks
+# 0.8 s after it lands, so a move after a drop slides it along the floor
+# before it locks, and the next piece spawns then.  The game is over once the
+# server stops hearing from the first client entity or a second one connects.
+plans=(
+  "Up Right Right Right Right Down"
+  "Up Left Left Left Left Down"
+  "Right Right Down Right"
+  "Left Down Left"
+  "Right Right Right Down"
+  "Down"
+)
 key z
 over=
-for drop in $(seq 14); do
+for drop in $(seq 24); do
   n=$(printf %02d "$drop")
   shot "02-drop-$n-before"
-  key Down
+  # Word splitting turns a plan into its keys
+  # shellcheck disable=SC2086
+  for k in ${plans[drop - 1]:-Down}; do
+    key "$k"
+  done
   sleep 1.2
   before=$(heartbeats)
   sleep 1.6
@@ -130,13 +149,20 @@ wait_connections 2 30 || mark "no reconnection after the game over"
 sleep 5
 shot 04-new-game
 
-# Show that the new game takes input: move the piece and soft drop it
+# Show that the new game takes input: move the first piece and soft drop it,
+# then turn on hard drop and drop it and the next piece
 key Left
 key Left
 key Down
 key Down
 sleep 1
 shot 05-new-game-moved
+key z
+key Down
+sleep 1.5
+key Down
+sleep 1.5
+shot 05-new-game-before-escape
 
 key Escape
 for second in $(seq -w 1 12); do
