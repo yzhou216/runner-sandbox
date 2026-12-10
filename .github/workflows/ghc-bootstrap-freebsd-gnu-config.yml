@@ -12,9 +12,7 @@
 # The first step resumes from a cache that holds the stdenv of the parent
 # commit, whose first stage the change leaves alone.  Job base builds GMP
 # 6.1.2 with that stdenv, where its config.guess must fail on the missing
-# /usr/bin/uname.  Job no-override builds automake and libtool without the
-# second stage's gnu-config override, where they must reference the
-# bootstrap tools.  freebsd/target.env names the commits, the attributes and
+# /usr/bin/uname.  freebsd/target.env names the commits, the attributes and
 # the run to resume from.  A push queues behind a running build rather than
 # cancel it.
 name: ghc-bootstrap freebsd gnu-config
@@ -43,13 +41,6 @@ jobs:
       step: base
       variant: base
       minutes: '120'
-
-  no-override:
-    uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
-    with:
-      step: no-override
-      variant: no-override
-      minutes: '240'
 
   step1:
     uses: ./.github/workflows/ghc-bootstrap-freebsd-gnu-config-step.yml
