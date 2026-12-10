@@ -57,7 +57,7 @@ ffmpeg -loglevel error -f x11grab -video_size "$size" -framerate 30 \
 recorder=$!
 start=$(date +%s.%N)
 
-# Grab one raw frame into out/raw/<name>.rgb, which is fast enough to poll
+# Grab one raw frame into out/raw/<name>.rgb
 grab() {
   ffmpeg -loglevel error -y -f x11grab -video_size "$size" -i "$DISPLAY" \
     -frames:v 1 -f rawvideo -pix_fmt rgb24 "$out/raw/$1.rgb"
@@ -67,7 +67,7 @@ grab() {
 save() {
   ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -video_size "$size" \
     -i "$out/raw/$1.rgb" "$out/$1.png"
-  echo "$1: $(python3 -I "$root/cells.py" "$out/raw/$1.rgb")" \
+  echo "$1: $(python3 "$root/cells.py" "$out/raw/$1.rgb")" \
     >> "$out/cells.log"
 }
 
@@ -91,22 +91,14 @@ press() {
     'BEGIN { printf "%.3f %s\n", now - start, key }' >> "$out/keys.log"
 }
 
-# Press Down right after gravity moves the piece, with screenshots before and
-# after, so that both fall within one gravity interval of 0.8 s
+# Press Down right after gravity moves the piece, and save the frames after
+# both moves, which fall within one gravity interval of 0.8 s
 soft_down() {
-  local before after
-  grab poll
-  before=$(python3 -I "$root/cells.py" "$out/raw/poll.rgb")
-  for _ in $(seq 40); do
-    grab poll
-    after=$(python3 -I "$root/cells.py" "$out/raw/poll.rgb")
-    [ "$after" != "$before" ] && break
-  done
-  [ "$after" != "$before" ]
-  mv "$out/raw/poll.rgb" "$out/raw/$1.rgb"
-  press Down
-  sleep 0.1
-  grab "$2"
+  python3 "$root/cells.py" --soft-down "$out/raw/$1.rgb" "$out/raw/$2.rgb" \
+    | tee -a "$out/soft-down.log"
+  awk -v now="$(date +%s.%N)" -v start="$start" \
+    'BEGIN { printf "%.3f Down (soft, time of return)\n", now - start }' \
+    >> "$out/keys.log"
   save "$1"
   save "$2"
 }
