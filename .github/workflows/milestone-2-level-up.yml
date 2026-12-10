@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-name: milestone-2 server
+name: milestone-2 level-up
 on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -14,37 +14,9 @@ defaults:
 env:
   CARGO_TERM_COLOR: always
 jobs:
-  # The course CI's checks: fmt, clippy for the client and the server, and the
-  # server tests
-  checks:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install the wasm32 target
-        run: rustup target add wasm32-unknown-unknown
-      - uses: taiki-e/install-action@nextest
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: milestone-2
-      - name: Run fmt check
-        if: always()
-        run: cargo fmt --check
-      - name: Run Clippy - server
-        if: always()
-        working-directory: milestone-2/server
-        run: cargo clippy -- -D warnings
-      - name: Run Clippy - client
-        if: always()
-        working-directory: milestone-2/client
-        run: cargo clippy -- -D warnings
-      - name: Run server tests
-        if: always()
-        working-directory: milestone-2/server
-        run: cargo nextest run --features test --no-fail-fast
-
-  # Two browser clients playing against one server, recorded under Xvfb
-  demo:
+  # One browser client playing 28 planned pieces to level 1, recorded under
+  # Xvfb
+  level-up:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -59,9 +31,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends xvfb xdotool ffmpeg
           firefox --version
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/cache@v4
         with:
-          workspaces: milestone-2
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target
+          key: milestone-2-ubuntu-24.04-${{ github.sha }}
+          restore-keys: milestone-2-ubuntu-24.04-
       - name: Build the server
         working-directory: milestone-2/server
         run: cargo build
@@ -73,13 +50,13 @@ jobs:
           ls -la site
       - name: Start Xvfb
         run: |
-          Xvfb :99 -screen 0 1920x1080x24 &
+          Xvfb :99 -screen 0 1280x1024x24 &
           echo DISPLAY=:99 >> "$GITHUB_ENV"
-      - name: Play with two clients
+      - name: Play to level 1
         working-directory: .
-        run: ./demo.sh
+        run: ./level-up.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: demo
+          name: level-up
           path: out/
