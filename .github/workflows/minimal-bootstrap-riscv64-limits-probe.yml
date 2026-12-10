@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Prints the resource limits of a RISE job: the cgroup of the job, memory,
+# swap, disk and the kernel's view of them, to learn why native jobs died
+# while they built the final GCC of the stdenv
+name: minimal-bootstrap-riscv64-limits-probe
+on:
+  push:
+    paths:
+      - .github/workflows/minimal-bootstrap-riscv64-limits-probe.yml
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04-riscv
+    timeout-minutes: 20
+    steps:
+      - name: limits
+        run: |
+          set -x
+          uname -a
+          nproc
+          free -m
+          df -h / "$RUNNER_TEMP" /tmp /home/runner || true
+          mount | grep -E ' / | /tmp | /home|/dev/shm|cgroup' || true
+          cat /proc/self/cgroup
+          stat -fc %T /sys/fs/cgroup
+          cg=/sys/fs/cgroup$(sed -n 's/^0:://p' /proc/self/cgroup)
+          for d in /sys/fs/cgroup "$cg" "$(dirname "$cg")"; do
+            echo "== $d"
+            for f in memory.max memory.high memory.swap.max memory.current memory.peak memory.events memory.oom.group cpu.max pids.max; do
+              [ -r "$d/$f" ] && echo "$f: $(tr '\n' ' ' < "$d/$f")"
+            done
+          done
+          cat /sys/fs/cgroup/memory/memory.limit_in_bytes 2> /dev/null || true
+          grep -E 'MemTotal|MemAvailable|SwapTotal|CommitLimit|Committed_AS' /proc/meminfo
+          cat /proc/sys/vm/overcommit_memory
+          cat /proc/pressure/memory 2> /dev/null || true
+          ulimit -a
+          sudo dmesg 2> /dev/null | tail -n 40 || echo "no dmesg"
+          ps -eo pid,rss,comm --sort=-rss | head -n 15
