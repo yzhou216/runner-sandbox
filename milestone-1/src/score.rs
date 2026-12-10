@@ -40,10 +40,12 @@ fn update_score(event: On<LinesCleared>, mut state: ResMut<GameState>) {
     state.lines_cleared += lines_cleared;
     state.lines_cleared_since_last_level += lines_cleared;
 
-    // Level up after (level + 1) * 10 lines, which also speeds up gravity
-    if state.lines_cleared_since_last_level >= (state.level + 1) * 10 {
+    // Level up after (level + 1) * 10 lines, which also speeds up gravity.  The
+    // lines past that count toward the next level.
+    let lines_to_level_up = (state.level + 1) * 10;
+    if state.lines_cleared_since_last_level >= lines_to_level_up {
         state.level += 1;
-        state.lines_cleared_since_last_level = 0;
+        state.lines_cleared_since_last_level -= lines_to_level_up;
         let interval = state.drop_interval();
         state.gravity_timer.set_duration(interval);
     }
