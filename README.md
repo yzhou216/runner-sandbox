@@ -95,6 +95,15 @@ on the commit, which outlives a runner that dies.  The job also clears
 the runner reports the failure.  48584010571 builds the stdenv of a31a81a,
 without link serialization, next to 48584010456 with it.
 
+The monitor confirmed it.  In 48584010456, with link serialization, one
+`ld` at a time grew to about 2 GB and then, at the end of each link, to
+4.0 to 4.6 GB (22:01 to 22:09 UTC), with at least 10 GB still available.
+In 48584010571, without it, four `ld` ran at once from 21:59, each at
+1.7 to 2.0 GB and growing, and MemAvailable fell to 7.0 GB by 22:09; the job
+then lost its runner before the next copy at 22:14, as the earlier attempts
+did.  Four links that each peak at about 4.5 GB do not fit in 15.7 GiB.
+Clearing `memory.oom.group` did not keep the runner alive.
+
 ```sh
 gh api "repos/$repo/commits/<sha>/check-runs" \
   -q '.check_runs[] | select(.name | test("memory")) | .name, .output.summary, .output.text'
@@ -128,7 +137,7 @@ actionlint .github/workflows/<name>.yml
 | 48472591854 | a31a81a | from the cache of 48366621315, wait jobs on ubuntu-24.04-arm; attempt 1 of job 1 died at 06:32 in the final GCC, with no logs, on a runner fault ("Fatal glibc error: pthread_mutex_lock.c:130 (___pthread_mutex_lock): assertion failed" in the runner); attempt 2 (09:01) died the same way at 15:36, about 6 h into the final GCC: "The self-hosted runner lost communication with the server", no logs |
 | 48582975978 | none | limits of a RISE job: BestEffort pod, no memory limit, no swap (`memory.swap.max` 0), `memory.oom.group` 1 on the container cgroup, 4 CPUs, 15.7 GiB, 82 GB of free disk on that node |
 | 48584010456 | b1b97cf | from the cache of 48366621315, with link serialization and the monitor: the final GCC, the stdenv, hello, extras; running |
-| 48584010571 | a31a81a | control: one job, through the stdenv, without link serialization, with the monitor; running |
+| 48584010571 | a31a81a | control without link serialization: at 21:59 the final GCC ran four `ld` at once, about 1.7 GB each and growing, with 8.2 GB available; the last record, at 22:09, had them at 1.9 to 2.0 GB and 7.0 GB available, and the job then lost its runner ("lost communication", no log), as attempt 2 of 48472591854 did |
 | 48354925645 | none | the runtime token of a RISE job lasts 24 hours; the GitHub-hosted half was cancelled while queued |
 
 ## Fixes
