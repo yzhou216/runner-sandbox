@@ -15,3 +15,10 @@ The `checks` job runs the course CI's commands on `ubuntu-24.04`:
 `cargo fmt --check`,
 `cargo clippy --no-default-features --features ci -- -D warnings`, and
 `cargo nextest run --no-default-features --features ci --retries 2`.
+
+Run 48645885294: fmt and clippy pass, and 60 of 62 tests pass, including
+`level_up` and `score_deterministic` through `score_deterministic4`, which
+compare the score, level and line counts with the instructor's recordings.
+`basic_stacking` and `gravity_and_input`, which pace themselves with
+`thread::sleep`, failed all three tries, as they did on these runners before
+this change.
