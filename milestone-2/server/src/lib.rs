@@ -78,6 +78,13 @@ pub fn build_per_client_lists<'a, C: QueryData, F: QueryFilter>(
         })
 }
 
+/// Look up the list of given client in a table built by
+/// `build_per_client_lists`.  The list is empty if the client owns no items,
+/// since the table has no entry for such a client.
+pub fn list_of<T>(lists: &HashMap<Entity, Vec<T>>, client: Entity) -> &[T] {
+    lists.get(&client).map(Vec::as_slice).unwrap_or_default()
+}
+
 /// Take out the query elements controlled by given entity.
 pub fn filter_controlled_by<'a, C: QueryData, F: QueryFilter>(
     query: Query<'a, 'a, (C, &ControlledBy), F>,
@@ -113,11 +120,23 @@ pub fn replicate_to<F: QueryFilter>(client: Entity, peer_ids: &Query<&RemoteId, 
     Replicate::to_clients(NetworkTarget::Single(*peer))
 }
 
-/// Despawn the entities that a client owns when the client goes away, whether
-/// it disconnects, stops responding, or loses the game.
+/// Create the owner and replication info for an entity that belongs to given
+/// client and is replicated only to that client.
+pub fn owned_by<F: QueryFilter>(
+    client: Entity,
+    peer_ids: &Query<&RemoteId, F>,
+) -> (ControlledBy, Replicate) {
+    (controlled_by(client), replicate_to(client, peer_ids))
+}
+
+/// Despawn the entities that a client owns when the client entity is
+/// despawned, which happens when the client stops responding or loses the
+/// game.
 ///
 /// Despawning the client would otherwise only detach these entities from it,
 /// which would leave its game running on the server with no one to play it.
+/// When the client disconnects, lightyear despawns them already, since they
+/// have a session-based lifetime.
 pub fn despawn_owned_entities(
     trigger: On<Despawn, ControlledByRemote>,
     owned: Query<&ControlledByRemote>,

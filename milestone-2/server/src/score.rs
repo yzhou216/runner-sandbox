@@ -19,14 +19,17 @@ const SCORE_MULTIPLIERS: [u32; 5] = [0, 40, 100, 300, 1200];
 
 /// Update the game state when lines are cleared
 pub fn update_score(event: On<LinesCleared>, states: Query<(&mut SharedGameState, &ControlledBy)>) {
+    let lines_cleared = event.lines_cleared;
+    let Some(multiplier) = SCORE_MULTIPLIERS.get(lines_cleared as usize) else {
+        warn!("No score for clearing {lines_cleared} lines at once");
+        return;
+    };
     let Some(mut state) = take_controlled_by(states, event.target) else {
         return;
     };
-    let lines_cleared = event.lines_cleared;
-    assert!(lines_cleared <= 4);
 
     // Score with the level from before the lines were cleared
-    state.score += SCORE_MULTIPLIERS[lines_cleared as usize] * (state.level + 1);
+    state.score += multiplier * (state.level + 1);
     state.lines_cleared += lines_cleared;
     state.lines_cleared_since_last_level += lines_cleared;
 

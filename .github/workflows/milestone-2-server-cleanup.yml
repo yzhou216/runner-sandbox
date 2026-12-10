@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-name: milestone-2 server
+name: milestone-2 server-cleanup
 on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -15,18 +15,23 @@ env:
   CARGO_TERM_COLOR: always
 jobs:
   # The course CI's checks: fmt, clippy for the client and the server, and the
-  # server tests
+  # server tests; then a sandbox-only run past lightyear's tick wrap
   checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - name: Install the wasm32 target
         run: rustup target add wasm32-unknown-unknown
       - uses: taiki-e/install-action@nextest
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/cache@v4
         with:
-          workspaces: milestone-2
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target
+          key: milestone-2-ubuntu-24.04-${{ github.sha }}
+          restore-keys: milestone-2-ubuntu-24.04-
       - name: Run fmt check
         if: always()
         run: cargo fmt --check
@@ -42,6 +47,35 @@ jobs:
         if: always()
         working-directory: milestone-2/server
         run: cargo nextest run --features test --no-fail-fast
+      # 65536 ticks at 64 Hz is 1024 s of game time
+      - name: Run the server past the tick wrap
+        if: always()
+        working-directory: milestone-2/server
+        run: |
+          mkdir -p ../../out
+          cp ../../tick-wrap/wrap.rs src/tests/wrap.rs
+          echo 'mod wrap;' >> src/tests.rs
+          time cargo nextest run --features test --no-capture survives_tick_wrap \
+            > ../../out/tick-wrap-after.log 2>&1 \
+            || { tail -50 ../../out/tick-wrap-after.log; exit 1; }
+          tail -5 ../../out/tick-wrap-after.log
+      - name: Run the server past the tick wrap before the heartbeat fix
+        if: always()
+        working-directory: milestone-2/server
+        run: |
+          cp ../../tick-wrap/net-before.rs src/net.rs
+          if time cargo nextest run --features test survives_tick_wrap \
+            > ../../out/tick-wrap-before.log 2>&1; then
+            echo "The server survived the tick wrap before the fix"
+            exit 1
+          fi
+          grep -n 'panicked\|overflow' ../../out/tick-wrap-before.log
+          grep -q 'overflow when subtracting durations' ../../out/tick-wrap-before.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tick-wrap
+          path: out/
 
   # Two browser clients playing against one server, recorded under Xvfb
   demo:
@@ -59,9 +93,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends xvfb xdotool ffmpeg
           firefox --version
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/cache@v4
         with:
-          workspaces: milestone-2
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target
+          key: milestone-2-ubuntu-24.04-${{ github.sha }}
+          restore-keys: milestone-2-ubuntu-24.04-
       - name: Build the server
         working-directory: milestone-2/server
         run: cargo build
