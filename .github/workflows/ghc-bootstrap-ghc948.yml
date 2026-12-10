@@ -1,0 +1,156 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds the attributes of ghc948/test.nix at the yzhou216/nixpkgs commit
+# given in ghc948/target.env on ubuntu-24.04, with the Nix sandbox on.  The
+# binary cache artifact of an earlier run (FROM_RUN, FROM_ARTIFACT) holds
+# the chain from GHC 6.2.2 to 9.0.2 and ghc948, so they are fetched and the
+# derivations above them are built, one at a time.  The build log is
+# recorded as internal-json with a time stamp per line, and
+# logs/times.tsv lists the seconds each derivation took.
+name: ghc-bootstrap ghc948
+on:
+  push:
+    paths:
+      - .github/workflows/ghc-bootstrap-ghc948.yml
+      - ghc948/**
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: target
+        id: target
+        run: |
+          . ghc948/target.env
+          {
+            echo "REV=$REV"
+            echo "ATTRS=$ATTRS"
+          } >> "$GITHUB_ENV"
+          echo "from-run=$FROM_RUN" >> "$GITHUB_OUTPUT"
+          echo "from-artifact=$FROM_ARTIFACT" >> "$GITHUB_OUTPUT"
+
+      - name: cache from another run
+        if: steps.target.outputs.from-run != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ steps.target.outputs.from-artifact }}
+          run-id: ${{ steps.target.outputs.from-run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/artifact
+
+      - name: unpack cache
+        run: |
+          mkdir -p "$HOME/cache-in"
+          if [ -f "$RUNNER_TEMP/artifact/nix-cache.tar" ]; then
+            tar -xf "$RUNNER_TEMP/artifact/nix-cache.tar" -C "$HOME/cache-in"
+            rm -rf "$RUNNER_TEMP/artifact"
+          fi
+          echo "cache-in: $(find "$HOME/cache-in" -name '*.narinfo' | wc -l) paths, $(du -sh "$HOME/cache-in" | cut -f1)"
+
+      - name: install nix
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 1
+            cores = 4
+            sandbox = true
+            sandbox-fallback = false
+            substituters = file:///home/runner/cache-in https://cache.nixos.org
+            require-sigs = false
+
+      - name: nixpkgs
+        run: |
+          mkdir "$RUNNER_TEMP/nixpkgs"
+          curl -fsSL "https://github.com/yzhou216/nixpkgs/archive/$REV.tar.gz" |
+            tar -xz -C "$RUNNER_TEMP/nixpkgs" --strip-components 1
+          echo "rev $REV"
+          nix --version
+          nproc; free -g; df -h /
+
+      - name: plan
+        run: |
+          mkdir -p logs
+          args=()
+          for attr in $ATTRS; do args+=(-A "$attr"); done
+          file=(ghc948/test.nix --arg nixpkgs "$RUNNER_TEMP/nixpkgs")
+          echo "compiler drv: $(nix-instantiate "${file[@]}" -A compiler)"
+          nix-build --dry-run "${file[@]}" "${args[@]}" 2>&1 | tee logs/plan.log |
+            grep -vE '^  /nix/store/.*-[0-9a-z.-]+$' || true
+          echo "== derivations to build"
+          sed -n '/will be built/,/will be fetched/p' logs/plan.log | grep '^  /nix/store' | sed 's|^  /nix/store/[a-z0-9]*-||' | sort
+          # The chain and ghc948 must come from the cache, not be rebuilt
+          if sed -n '/will be built/,/will be fetched/p' logs/plan.log | grep -E -- '-ghc-(6\.|7\.|8\.|9\.0\.2|9\.4\.8)'; then
+            echo "a compiler of the chain would be built" >&2
+            exit 1
+          fi
+
+      - name: build
+        run: |
+          args=()
+          for attr in $ATTRS; do args+=(-A "$attr"); done
+          file=(ghc948/test.nix --arg nixpkgs "$RUNNER_TEMP/nixpkgs")
+          set +e
+          nix-build --keep-going --no-out-link --log-format internal-json -v \
+            "${file[@]}" "${args[@]}" 2>&1 > logs/outputs.txt |
+            perl -MTime::HiRes=time -ne 'BEGIN { $| = 1 } printf "%.3f %s", time, $_' > logs/internal.log
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "$status" > logs/status.txt
+          echo "build status $status"
+          cat logs/outputs.txt
+          exit "$status"
+
+      - name: times
+        if: always()
+        run: |
+          # Seconds from the start to the stop of each build activity (type
+          # 105), longest first
+          sed -n 's/^\([0-9.]*\) @nix \(.*\)$/\1\t\2/p' logs/internal.log |
+            jq -R -r '
+              split("\t") as [$t, $j] | ($j | fromjson? // empty) as $e
+              | if $e.action == "start" and $e.type == 105
+                then "start\t\($e.id)\t\($t)\t\($e.text)"
+                elif $e.action == "stop" then "stop\t\($e.id)\t\($t)\t"
+                else empty end' > logs/events.tsv
+          awk -F'\t' '
+            $1 == "start" { t[$2] = $3; n[$2] = $4 }
+            $1 == "stop" && ($2 in t) { printf "%.0f\t%s\n", $3 - t[$2], n[$2]; delete t[$2] }
+          ' logs/events.tsv | sort -rn | sed "s|building '/nix/store/[a-z0-9]*-||; s|\.drv'\.\.\.||" > logs/times.tsv
+          echo "seconds, derivation"
+          cat logs/times.tsv
+          awk -F'\t' '{ s += $1 } END { printf "total %d s over %d builds\n", s, NR }' logs/times.tsv
+
+      - name: failed logs
+        if: failure()
+        run: |
+          grep -oE "/nix/store/[a-z0-9]+-[^']+\.drv" logs/internal.log | sort -u |
+            while read -r d; do
+              nix log "$d" > "logs/$(basename "$d" .drv).log" 2>&1 || rm -f "logs/$(basename "$d" .drv).log"
+            done
+          ls logs
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: logs
+          path: logs/
+          retention-days: 30
