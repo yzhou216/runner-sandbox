@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Lines that the student branches add to the starter code, one range per line:
+# file, first line, last line.  From git diff -U0 origin/main against the
+# server branch (common/ and server/) and the client branch (client/).
+common/src/board.rs	73	73
+common/src/board.rs	85	85
+common/src/protocol.rs	6	6
+common/src/protocol.rs	9	11
+common/src/protocol.rs	41	65
+server/src/game_logic.rs	3	4
+server/src/game_logic.rs	7	7
+server/src/game_logic.rs	12	12
+server/src/game_logic.rs	15	62
+server/src/game_logic.rs	64	67
+server/src/game_logic.rs	69	72
+server/src/game_logic.rs	74	102
+server/src/game_logic.rs	141	143
+server/src/game_logic.rs	145	150
+server/src/game_logic.rs	152	188
+server/src/game_logic.rs	193	194
+server/src/game_logic.rs	196	201
+server/src/game_logic.rs	203	241
+server/src/game_logic.rs	251	252
+server/src/game_logic.rs	254	291
+server/src/game_logic.rs	303	310
+server/src/game_logic.rs	312	372
+server/src/game_logic.rs	377	378
+server/src/game_logic.rs	380	390
+server/src/lib.rs	13	13
+server/src/lib.rs	15	15
+server/src/lib.rs	18	20
+server/src/lib.rs	54	55
+server/src/lib.rs	61	61
+server/src/lib.rs	63	66
+server/src/lib.rs	71	71
+server/src/lib.rs	73	78
+server/src/lib.rs	83	84
+server/src/lib.rs	86	89
+server/src/lib.rs	94	95
+server/src/lib.rs	97	97
+server/src/lib.rs	101	105
+server/src/lib.rs	109	132
+server/src/net.rs	3	3
+server/src/net.rs	6	6
+server/src/net.rs	89	89
+server/src/net.rs	91	94
+server/src/net.rs	98	99
+server/src/net.rs	101	101
+server/src/net.rs	103	103
+server/src/net.rs	105	105
+server/src/net.rs	107	113
+server/src/net.rs	116	117
+server/src/net.rs	119	120
+server/src/net.rs	122	129
+server/src/score.rs	17	19
+server/src/score.rs	21	41
+client/src/board.rs	5	6
+client/src/board.rs	10	12
+client/src/board.rs	171	182
+client/src/board.rs	184	220
+client/src/board.rs	224	226
+client/src/board.rs	228	231
+client/src/board.rs	233	233
+client/src/board.rs	235	249
+client/src/board.rs	253	268

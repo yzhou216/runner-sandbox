@@ -1,0 +1,189 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Static analysis and dependency health of the snapshot in milestone-2/:
+# Clippy beyond the default lints, rustdoc, function size and complexity,
+# advisories, and outdated, unused, and duplicate dependencies.  The checks
+# only report: each logs its exit status instead of failing its step, and the
+# evidence is in each job's artifact and summary.
+name: milestone-2 lint-deps
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: milestone-2
+env:
+  CARGO_TERM_COLOR: never
+  OUT: ${{ github.workspace }}/out
+jobs:
+  lints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the toolchain components
+        run: |
+          rustup target add wasm32-unknown-unknown
+          rustup component add clippy
+          mkdir -p "$OUT"
+          { rustc -vV; cargo clippy -V; } | tee "$OUT/toolchain.txt"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target
+          key: milestone-2-ubuntu-24.04-${{ github.sha }}
+          restore-keys: milestone-2-ubuntu-24.04-
+      - name: Clippy
+        continue-on-error: true
+        run: bash ../milestone-2-lint/clippy.sh || echo "clippy.sh exited $?"
+      - name: rustdoc
+        continue-on-error: true
+        run: |
+          doc() { # name cargo-doc-arguments...
+            local name=$1 status=0
+            shift
+            cargo doc --no-deps --message-format=json "$@" \
+              > "$OUT/doc-$name.json" 2> "$OUT/doc-$name.err" || status=$?
+            echo "doc $name: exit $status" | tee -a "$OUT/status.txt"
+          }
+          doc native --workspace
+          doc wasm -p client -p common --target wasm32-unknown-unknown
+          RUSTDOCFLAGS='-W rustdoc::all' doc private-all --workspace --document-private-items
+      - name: rust-code-analysis
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rca=$RUNNER_TEMP/rca
+          mkdir -p "$rca"
+          gh release download v0.0.25 -R mozilla/rust-code-analysis \
+            -p rust-code-analysis-linux-cli-x86_64.tar.gz -D "$rca"
+          tar -xzf "$rca"/*.tar.gz -C "$rca"
+          "$rca/rust-code-analysis-cli" --version || true
+          "$rca/rust-code-analysis-cli" -m -O json -o "$OUT/rca" \
+            -p common/src -p server/src -p client/src \
+            > "$OUT/rca.log" 2>&1 || echo "rust-code-analysis exited $?"
+          find "$OUT/rca" -type f | head
+      - name: grep
+        continue-on-error: true
+        run: |
+          grep -rnE 'unsafe|\.unwrap\(\)|\.expect\(|panic!|assert(_eq|_ne)?!|todo!|unimplemented!|unreachable!' \
+            common/src server/src client/src > "$OUT/grep.txt" || echo "grep exited $?"
+      - name: Summary
+        if: always()
+        run: |
+          cat "$OUT/status.txt" || true
+          python3 -I ../milestone-2-lint/summarise.py "$OUT" ../milestone-2-lint/student-lines.tsv \
+            > "$OUT/summary.md" || echo "summarise.py exited $?"
+          head -c 900000 "$OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lints
+          path: out
+          if-no-files-found: warn
+
+  deps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the wasm32 target
+        run: rustup target add wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit,cargo-deny,cargo-outdated,cargo-machete,cargo-edit
+      - name: Dependency health
+        continue-on-error: true
+        run: bash ../milestone-2-lint/deps.sh || echo "deps.sh exited $?"
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '## Dependency health'
+            for name in status versions audit outdated upgrade machete machete-metadata tree-d-names; do
+              printf '\n### %s\n\n```\n' "$name"
+              head -c 60000 "$OUT/$name.txt"
+              printf '\n```\n'
+            done
+            printf '\n### deny (errors and totals)\n\n```\n'
+            grep -E '^(error|warning)\[|^ *(advisories|bans|licenses|sources) ' "$OUT/deny.txt" |
+              sort | uniq -c | sort -rn | head -n 200
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deps
+          path: out
+          if-no-files-found: warn
+
+  # Slow checks that compile with their own toolchains; a commit message with
+  # [no-udeps] skips them
+  udeps:
+    if: ${{ !contains(github.event.head_commit.message, '[no-udeps]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install nightly
+        run: |
+          rustup toolchain install nightly --profile minimal --target wasm32-unknown-unknown
+          mkdir -p "$OUT"
+          cargo +nightly -V | tee "$OUT/toolchain.txt"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-udeps,cargo-binstall
+      - name: cargo udeps
+        continue-on-error: true
+        run: |
+          udeps() { # name cargo-udeps-arguments...
+            local name=$1 status=0
+            shift
+            timeout 2400 cargo +nightly udeps "$@" > "$OUT/udeps-$name.txt" 2>&1 || status=$?
+            echo "udeps $name: exit $status" | tee -a "$OUT/status.txt"
+            grep -vE '^ *(Compiling|Checking|Fresh|Downloaded|Downloading) ' "$OUT/udeps-$name.txt" |
+              tail -n 40 || true
+          }
+          udeps native --workspace
+          udeps wasm -p client -p common --target wasm32-unknown-unknown
+      - name: cargo geiger
+        continue-on-error: true
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/geiger
+        run: |
+          cargo binstall --no-confirm --disable-strategies compile cargo-geiger \
+            > "$OUT/geiger-install.txt" 2>&1 || echo "no prebuilt cargo-geiger"
+          if command -v cargo-geiger; then
+            cd server
+            status=0
+            timeout 900 cargo geiger --output-format Ascii > "$OUT/geiger-server.txt" 2>&1 || status=$?
+            echo "geiger server: exit $status" | tee -a "$OUT/status.txt"
+            tail -n 40 "$OUT/geiger-server.txt"
+          fi
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '## Unused dependencies and unsafe code'
+            for name in status udeps-native udeps-wasm geiger-server; do
+              printf '\n### %s\n\n```\n' "$name"
+              grep -vE '^ *(Compiling|Checking|Fresh|Downloaded|Downloading|Building) ' "$OUT/$name.txt" |
+                tail -n 120
+              printf '\n```\n'
+            done
+          } >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: udeps
+          path: out
+          if-no-files-found: warn
