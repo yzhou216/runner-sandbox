@@ -106,7 +106,29 @@ The job status of that run reads "failure" although `make check`
 exited 0: the last line of ci/mes.sh is a grep that finds nothing to
 print.  Read the MAKE-CHECK lines.
 
-RISCV_RESULTS
+riscv64 (RISE runner ubuntu-24.04-riscv), same run 48427532839.  `make
+check` runs four suites; both jobs ran into the 6 h limit of the job
+(cancelled at 05:10 UTC) in the fourth, so the result is the first
+three suites complete and the fourth partial, in both variants:
+
+| suite | base | patched |
+|---|---|---|
+| boot (Scheme scaffold) | 80 of 80 PASS | 80 of 80 PASS |
+| mes (Mes tests) | 35 of 35 PASS | 35 of 35 PASS |
+| gcc-lib (C library tests compiled by gcc, which is where stat and utime are used natively) | 213 tests: 211 PASS, 2 XFAIL, 0 FAIL | 215 tests: 213 PASS, 2 XFAIL, 0 FAIL (the new 90-lstat and 90-utime pass) |
+| mescc-lib (compiled by MesCC) | cut at 70-stdarg, no FAIL so far | cut at 70-stdarg, no FAIL so far |
+
+The new tests do not exist in base, so that table does not show that
+they fail without the fixes.  The io run (workflow upstream-mes-io.yml,
+run 48468008849) builds the patched tree, takes the three libc files of
+the stat, lstat and utime fixes back from base ("testsonly") and runs
+only the io tests.  That run was still going when this draft was written
+(the riscv64 build of Mes alone takes well over an hour): read the jobs
+"testsonly" and "patched" of run 48468008849 before sending.  Until then
+the claim for patches 0002 and 0004 rests on the bug itself, found on
+the aarch64 and riscv64 Nixpkgs chains (dangling links left by rm -f,
+times not set by touch), and not on a measured base failure of the new
+tests.
 
 aarch64: the wip-aarch64 branch does not complete `./configure && make`
 at dc0fcdb4, base or patched: build.sh stops at the exit-42 scaffold
