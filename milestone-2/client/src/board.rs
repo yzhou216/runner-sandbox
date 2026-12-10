@@ -2,9 +2,14 @@
 
 use crate::ui::{BG_COLOR, PADDING};
 
+use std::collections::{HashMap, HashSet};
+
 use bevy::prelude::*;
 use common::board::*;
 use common::data::*;
+use common::protocol::{Input, InputChannel, Inputs};
+use lightyear::prelude::client::*;
+use lightyear::prelude::{Connected, MessageSender};
 
 // Create a logical tile to insert into a board.
 //
@@ -163,24 +168,102 @@ pub fn setup_hold_window(
     );
 }
 
+/// Keys the game reacts to and the inputs they stand for
+const KEY_BINDINGS: [(KeyCode, Input); 8] = [
+    (KeyCode::ArrowDown, Input::Down),
+    (KeyCode::ArrowLeft, Input::Left),
+    (KeyCode::ArrowRight, Input::Right),
+    (KeyCode::ArrowUp, Input::Rotate),
+    (KeyCode::Space, Input::Rotate),
+    (KeyCode::KeyZ, Input::HardDrop),
+    (KeyCode::KeyX, Input::Hold),
+    (KeyCode::Escape, Input::EndGame),
+];
+
 /// Read the keyboard input and send it to the server as a message.
-pub fn handle_user_input() {
-    todo!()
+///
+/// The keys pressed in the same frame go out together in one message, and
+/// nothing is sent in a frame without a key press or before the client is
+/// connected.
+pub fn handle_user_input(
+    keyboard: Res<ButtonInput<KeyCode>>,
+    sender: Option<Single<&mut MessageSender<Inputs>, (With<Client>, With<Connected>)>>,
+) {
+    let Some(mut sender) = sender else {
+        return;
+    };
+    let inputs: HashSet<Input> = KEY_BINDINGS
+        .iter()
+        .filter(|(key, _)| keyboard.just_pressed(*key))
+        .map(|&(_, input)| input)
+        .collect();
+    if !inputs.is_empty() {
+        sender.send::<InputChannel>(Inputs(inputs));
+    }
+}
+
+/// Give the tile the given color, unless it already has it.
+///
+/// Comparing first avoids creating a material for every tile in every frame.
+fn paint_tile(
+    commands: &mut Commands,
+    materials: &mut Assets<ColorMaterial>,
+    tile: Entity,
+    block: &mut Block,
+    color: Color,
+) {
+    if block.color != color {
+        block.color = color;
+        commands
+            .entity(tile)
+            .insert(MeshMaterial2d(materials.add(color)));
+    }
 }
 
 /// Redraw the board.
+///
+/// Each visible tile takes the color of the active tetromino or the obstacle
+/// covering it, or the background color if nothing covers it.
 pub fn redraw_board(
-    _commands: Commands,
-    _materials: ResMut<Assets<ColorMaterial>>,
-    _tetrominoes: Query<&Tetromino, With<Active>>,
-    _obstacles: Query<&Block, With<Obstacle>>,
+    mut commands: Commands,
+    mut materials: ResMut<Assets<ColorMaterial>>,
+    tetrominoes: Query<&Tetromino, With<Active>>,
+    obstacles: Query<&Block, With<Obstacle>>,
     // note: these are distinct from the obstacles
-    _board: Query<(&Block, Entity), With<MainBoard>>,
+    mut board: Query<(&mut Block, Entity), (With<MainBoard>, Without<Obstacle>)>,
 ) {
-    todo!()
+    let colors: HashMap<Cell, Color> = tetrominoes
+        .iter()
+        .flat_map(|tetromino| {
+            tetromino
+                .cells()
+                .iter()
+                .map(|&cell| (cell, tetromino.color))
+        })
+        .chain(obstacles.iter().map(|block| (block.cell, block.color)))
+        .collect();
+
+    board.iter_mut().for_each(|(mut block, tile)| {
+        let color = colors.get(&block.cell).copied().unwrap_or(BG_COLOR);
+        paint_tile(&mut commands, &mut materials, tile, &mut block, color);
+    });
 }
 
 /// Redraw the side board with the given marker component.
-pub fn redraw_side_board<Marker: Component>() {
-    todo!()
+///
+/// The tiles covered by the tetromino with the same marker take its color, and
+/// the rest are cleared.
+pub fn redraw_side_board<Marker: Component>(
+    mut commands: Commands,
+    mut materials: ResMut<Assets<ColorMaterial>>,
+    mut side_board: Query<(&mut Block, Entity), With<Marker>>,
+    tetromino: Option<Single<&Tetromino, With<Marker>>>,
+) {
+    side_board.iter_mut().for_each(|(mut block, tile)| {
+        let color = match &tetromino {
+            Some(tetromino) if tetromino.cells().contains(&block.cell) => tetromino.color,
+            _ => BG_COLOR,
+        };
+        paint_tile(&mut commands, &mut materials, tile, &mut block, color);
+    });
 }

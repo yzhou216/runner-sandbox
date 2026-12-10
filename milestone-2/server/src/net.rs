@@ -1,12 +1,10 @@
 //! The networking code, the bulk of the server.
 
-use crate::game_logic::{at_spawn_position, in_side_window};
 use crate::{controlled_by, replicate_to};
 use bevy::prelude::*;
 use bevy::time::common_conditions::on_timer;
 use common::board::{LockdownTimer, ReceivedInput};
 use common::config::GameConfig;
-use common::data::{Active, Next};
 use common::protocol::*;
 use common::*;
 use core::net::SocketAddr;
@@ -90,9 +88,10 @@ pub fn handle_new_client(trigger: On<Add, LinkOf>, mut commands: Commands, cfg: 
 
 /// When a client is fully connected, start a game for it.
 ///
-/// Each client gets its own game state, active piece and next piece, which are
-/// replicated only to that client.  The private state, which holds the bag, and
-/// the lockdown timer stay on the server.
+/// Each client gets its own game state, which is replicated only to that
+/// client.  The private state, which holds the bag, and the lockdown timer stay
+/// on the server.  The first piece and the preview are spawned by
+/// `spawn_next_tetromino` in the next fixed step, as for every later piece.
 pub fn handle_connected(
     trigger: On<Add, Connected>,
     peer_ids: Query<&RemoteId, With<ClientOf>>,
@@ -105,26 +104,10 @@ pub fn handle_connected(
         .expect("Possible networking stack bug: Client connected with no remote ID!");
     info!("Client {:?} ({:?}) connected", client, client_id);
 
-    let mut private = cfg.build_private_game_state();
-    let active = at_spawn_position(private.bag.next_tetromino());
-    let next = in_side_window(private.bag.peek());
-
     commands.spawn((
         cfg.build_shared_game_state(),
-        private,
+        cfg.build_private_game_state(),
         LockdownTimer(None),
-        controlled_by(client),
-        replicate_to(client, &peer_ids),
-    ));
-    commands.spawn((
-        active,
-        Active,
-        controlled_by(client),
-        replicate_to(client, &peer_ids),
-    ));
-    commands.spawn((
-        next,
-        Next,
         controlled_by(client),
         replicate_to(client, &peer_ids),
     ));
