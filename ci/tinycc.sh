@@ -100,26 +100,42 @@ check static-frexpl bash -c "
   $tccm/tcc -B$tccm -static frexpl.c -o frexpl -lm
   ./frexpl"
 
-# Only libtcc1 needs memset here: the program has its own _start and takes
-# _exit from libc, so the libc members that were searched before libtcc1
-# do not define memset
-cat > "$work/only-libtcc1.c" <<'EOT2'
-extern void _exit(int);
-static long double square(volatile long double *p)
+# Only libtcc1 needs memset here.  A libc with the start function and memset
+# in separate archive members: the first search of libc takes the start
+# function, and only a second search, after libtcc1, finds memset.  The
+# check links and does not run the program.
+mkdir -p "$work/fakelibc"
+cat > "$work/fakelibc/start.c" <<'EOT2'
+int __libc_start_main(int (*main_function)(void), int argc, char **argv)
 {
-    return *p * *p;
+    return main_function();
 }
-void _start(void)
+EOT2
+cat > "$work/fakelibc/memset.c" <<'EOT2'
+void *memset(void *s, int c, unsigned long n)
+{
+    unsigned char *p = s;
+    while (n--)
+        *p++ = c;
+    return s;
+}
+EOT2
+cat > "$work/only-libtcc1.c" <<'EOT2'
+int main(void)
 {
     volatile long double x = 3.0L;
-    _exit(square(&x) == 9.0L ? 0 : 1);
+    return x * x == 9.0L ? 0 : 1;
 }
 EOT2
 check static-only-libtcc1-needs-memset bash -c "
   set -ex
+  cd $work/fakelibc
+  $tccm/tcc -B$tccm -c start.c
+  $tccm/tcc -B$tccm -c memset.c
+  rm -f libc.a
+  $tccm/tcc -ar rcs libc.a start.o memset.o
   cd $work
-  $tccm/tcc -B$tccm -static -nostartfiles only-libtcc1.c -o only-libtcc1
-  ./only-libtcc1"
+  $tccm/tcc -B$tccm -static -L$work/fakelibc only-libtcc1.c -o only-libtcc1"
 
 if [ "$cpu" = aarch64 ]; then
   # wchar_t of musl is unsigned on aarch64: L'x' must have the same type
