@@ -136,8 +136,9 @@ The ladder rows of `summary.tsv` give the stage that first differs.
 - B with `nix-store --realise --check` of `stage2/glibc`, `xgcc/gcc-unwrapped`,
   `final/stdenv.cc.cc` and `final/coreutils` (run 48431601461): no
   difference, so none of the A to B differences above is nondeterminism.
-- A with `--check` of `stage2/glibc`, `xgcc/gcc-unwrapped`,
-  `final/stdenv.cc.cc`: see the runs table.
+- A with `--check` of `stage2/glibc`, `xgcc/gcc-unwrapped` and
+  `final/stdenv.cc.cc` (run 48467724463): all three succeed, so side A is
+  deterministic as well and the A to B differences are not noise.
 
 ## What this shows, and what it does not
 
@@ -182,4 +183,4 @@ It does not show the following.
 | 48431601435 | `converge-compare` | failed: the step ended on a closed pipe (exit 141), fixed in 4f6598a |
 | 48436000953 | `converge-compare` | normalised comparison and `diffoscope`, artifact `compare-result` |
 | 48431601461 | `converge-repro` | B `--check` of `stage2/glibc`, `xgcc/gcc-unwrapped`, `final/stdenv.cc.cc` and `final/coreutils`: all four succeed, that is, deterministic.  The A checks in this run failed at once because the derivations were not written (fixed in 101170d), and `a-cached` failed in its last step, the same comparison was done by hand |
-| 48467724463 | `converge-repro` | A `--check` of the same three derivations without `final/coreutils` |
+| 48467724463 | `converge-repro` | A `--check` of `stage2/glibc`, `xgcc/gcc-unwrapped` and `final/stdenv.cc.cc`: all three succeed |
