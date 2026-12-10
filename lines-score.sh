@@ -32,11 +32,11 @@ grep -q '"Deterministic"' "$config"
 sleep 3
 
 shot() {
-  ffmpeg -loglevel error -f x11grab -video_size 1280x1024 -i "$DISPLAY" \
+  ffmpeg -nostdin -loglevel error -f x11grab -video_size 1280x1024 -i "$DISPLAY" \
     -frames:v 1 "$out/$1.png"
 }
 
-ffmpeg -loglevel error -f x11grab -video_size 1280x1024 -framerate 15 \
+ffmpeg -nostdin -loglevel error -f x11grab -video_size 1280x1024 -framerate 15 \
   -i "$DISPLAY" -t 400 -pix_fmt yuv420p "$out/lines-score.mp4" &
 recorder=$!
 
@@ -71,7 +71,8 @@ sleep 0.5
 shot 00-start
 
 n=0
-while read -r piece clears keys; do
+# Read the plan from its own descriptor, so that no command in the loop eats it
+while read -r piece clears keys <&3; do
   case $piece in '' | '#'*) continue ;; esac
   n=$((n + 1))
   name=$(printf '%02d-%s' "$n" "$piece")
@@ -87,7 +88,7 @@ while read -r piece clears keys; do
   if [ "$clears" != 0 ]; then
     shot "$name-after-clear-$clears"
   fi
-done < "$root/lines-score.plan"
+done 3< "$root/lines-score.plan"
 
 sleep 3
 shot zz-end
