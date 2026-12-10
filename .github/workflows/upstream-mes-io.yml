@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: upstream patches mes io tests
+on:
+  push:
+    paths:
+      - .github/workflows/upstream-mes-io.yml
+      - ci/mes-io.sh
+      - ci/common.sh
+      - ci/pins.env
+      - patches/mes/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  mes:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [testsonly, patched]
+    runs-on: ubuntu-24.04-riscv
+    timeout-minutes: 300
+    env:
+      VARIANT: ${{ matrix.variant }}
+      PATCHDIR: patches/mes
+    steps:
+      - uses: actions/checkout@v7
+      - name: install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc libc6-dev make git curl ca-certificates guile-3.0 guile-3.0-dev pkg-config perl
+      - name: build and run the io tests
+        run: |
+          set -a; . ci/pins.env; set +a
+          mkdir -p out
+          bash ci/mes-io.sh 2>&1 | tee out/run.log
+          exit "${PIPESTATUS[0]}"
+      - if: always()
+        run: |
+          echo "## riscv64 ${{ matrix.variant }}" >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^(MAKE-CHECK|FAIL|ERROR)' out/run.log | head -40 | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mes-io-riscv64-${{ matrix.variant }}
+          path: out
