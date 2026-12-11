@@ -18,7 +18,8 @@ use bevy::prelude::*;
 use serde_json::{Map, Value, json};
 
 use super::bench::{
-    InputCosts, MicroRun, Settings, init_logging, median, meta, micros, seed, write_json,
+    InputCosts, MicroRun, Settings, check_snapshot, init_logging, median, meta, micros, seed,
+    write_json,
 };
 use crate::game_logic::{deactivate_if_stuck, delete_full_lines, gravity, spawn_next_tetromino};
 
@@ -113,6 +114,7 @@ fn summarize_profile(reps: &[Value]) -> Value {
 #[test]
 #[ignore = "benchmark; run it explicitly with --ignored"]
 fn server_profile() {
+    check_snapshot();
     init_logging();
     let settings = Settings::from_env();
     let results: Vec<Value> = settings

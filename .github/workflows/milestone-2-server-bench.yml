@@ -89,12 +89,11 @@ jobs:
         run: |
           for run in $RUNS; do milestone-2/bench/apply.sh "milestone-2/$run"; done
       - name: Build
+        working-directory: milestone-2/${{ matrix.snapshot }}/server
         run: |
           flags=(--locked --lib --features test)
           if [[ $PROFILE == release ]]; then flags+=(--release); fi
-          for run in $RUNS; do
-            (cd "milestone-2/$run/server" && cargo test "${flags[@]}" --no-run)
-          done
+          cargo test "${flags[@]}" --no-run
 
       - if: matrix.profile == 'dev' && steps.dev-cache.outputs.cache-matched-key == ''
         uses: actions/cache/save@v4
@@ -113,7 +112,12 @@ jobs:
             milestone-2/target/release
           key: milestone-2-release-ubuntu-24.04-${{ github.sha }}
 
-      - name: Run the benchmark
+      # The snapshots build their crates to the same paths in the shared
+      # target directory, and cargo decides by modification time whether they
+      # are up to date.  Touching a snapshot's files before its runs makes
+      # cargo rebuild them from that snapshot, and the tests fail if the
+      # binary comes from another one.
+      - name: Run the benchmark and, in release, the per-system profile
         run: |
           flags=(--locked --lib --features test)
           if [[ $PROFILE == release ]]; then flags+=(--release); fi
@@ -126,20 +130,18 @@ jobs:
               out+=-reference
               reference=$BENCH_SNAPSHOT
             fi
+            find "milestone-2/$run" -type f -exec touch {} +
             (
               cd "milestone-2/$run/server"
-              BENCH_SNAPSHOT=$run BENCH_REFERENCE_FOR=$reference BENCH_OUT=$out.json \
-                cargo test "${flags[@]}" -- tests::bench:: \
+              export BENCH_SNAPSHOT=$run BENCH_REFERENCE_FOR=$reference
+              BENCH_OUT=$out.json cargo test "${flags[@]}" -- tests::bench:: \
                 --ignored --nocapture --test-threads=1 2>&1 | tee "$out.log"
+              if [[ $PROFILE == release ]] && grep -q '^mod profile;' src/tests.rs; then
+                BENCH_PROFILE_OUT=$out-profile.json cargo test "${flags[@]}" -- tests::profile:: \
+                  --ignored --nocapture --test-threads=1 2>&1 | tee "$out-profile.log"
+              fi
             )
           done
-      - name: Run the per-system profile
-        if: matrix.profile == 'release'
-        working-directory: milestone-2/${{ matrix.snapshot }}/server
-        run: |
-          out=$GITHUB_WORKSPACE/results/$BENCH_SNAPSHOT-$PROFILE-profile
-          BENCH_PROFILE_OUT=$out.json cargo test --locked --lib --features test --release \
-            -- tests::profile:: --ignored --nocapture --test-threads=1 2>&1 | tee "$out.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

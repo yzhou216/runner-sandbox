@@ -9,9 +9,10 @@ Usage: compare.py <directory>
 
 The directory holds the JSON files that the bench jobs upload: one
 `<snapshot>-<profile>.json` from each job, a
-`<snapshot>-<profile>-profile.json` where the per-system profile ran, and a
-`<snapshot>-<profile>-reference.json` where the job of a snapshot other than
-the baseline also measured the baseline on the same runner.  Each timing is the
+`<snapshot>-<profile>-profile.json` where the per-system profile ran, and
+`<snapshot>-<profile>-reference.json` and
+`<snapshot>-<profile>-reference-profile.json` where the job of a snapshot other
+than the baseline also measured the baseline on the same runner.  Each timing is the
 median of the repetitions' means, followed by the range of those means in
 parentheses.  Timings are in microseconds per tick.
 """
@@ -28,13 +29,16 @@ PARTS = [("micro", "total"), ("e2e", "server"), ("e2e", "replication")]
 
 
 def load(directory):
-    """Return the bench results, the same-runner references, and the profiles."""
+    """Return the bench results and the profiles, each as a pair of the jobs'
+    own results and the same-runner references."""
     results = [json.loads(path.read_text()) for path in sorted(Path(directory).rglob("*.json"))]
-    bench = [result for result in results if result.get("kind") == "bench"]
-    profile = [result for result in results if result.get("kind") == "profile"]
-    own = [result for result in bench if not result["meta"].get("reference_for")]
-    references = [result for result in bench if result["meta"].get("reference_for")]
-    return order(own), order(references), order(profile)
+
+    def split(kind):
+        matching = [result for result in results if result.get("kind") == kind]
+        return (order([result for result in matching if not result["meta"].get("reference_for")]),
+                order([result for result in matching if result["meta"].get("reference_for")]))
+
+    return split("bench"), split("profile")
 
 
 def order(results):
@@ -43,7 +47,8 @@ def order(results):
     def key(result):
         meta = result["meta"]
         profile = PROFILES.index(meta["profile"]) if meta["profile"] in PROFILES else len(PROFILES)
-        return (profile, meta["snapshot"] != "baseline", meta["snapshot"])
+        return (profile, meta["snapshot"] != "baseline", meta["snapshot"],
+                meta.get("reference_for") or "")
 
     return sorted(results, key=key)
 
@@ -76,12 +81,12 @@ def label(meta):
     return f"{meta['snapshot']} (beside {reference_for})" if reference_for else meta["snapshot"]
 
 
-def runners(bench, references, profile):
+def runners(bench, profile):
     rows = [
         [label(meta), meta["profile"], kind, meta["cpu"], meta["threads"],
          f"{meta['reps']} x {meta['ticks']} (+{meta['warmup']})",
          meta.get("replication_ms", "n/a") if kind == "bench" else "n/a"]
-        for kind, results in (("bench", bench), ("bench", references), ("profile", profile))
+        for kind, results in (("bench", bench), ("profile", profile))
         for meta in (result["meta"] for result in results)
     ]
     return table(
@@ -96,7 +101,7 @@ def micro(bench):
     for meta, entry in rows_by_clients(bench, "micro"):
         summary = entry["summary"]
         rows.append([
-            meta["profile"], entry["clients"], meta["snapshot"], timed(summary["total"]),
+            meta["profile"], entry["clients"], label(meta), timed(summary["total"]),
             number(summary["total"]["p50"]), number(summary["total"]["p95"]),
             number(summary["fixed"]["mean"]), number(summary["inputs"]["mean"]),
             number(summary["update"]["mean"]), number(summary["input_events_per_tick"], 2),
@@ -113,7 +118,7 @@ def micro(bench):
 
 def inputs(bench):
     rows = [
-        [meta["profile"], entry["clients"], meta["snapshot"]]
+        [meta["profile"], entry["clients"], label(meta)]
         + [number(entry.get("input_us", {}).get(kind), 2) for kind in INPUTS]
         for meta, entry in rows_by_clients(bench, "micro")
     ]
@@ -126,7 +131,7 @@ def e2e(bench):
         summary = entry["summary"]
         bytes_per_s = summary["bytes_per_client_s"]
         rows.append([
-            meta["profile"], entry["clients"], meta["snapshot"], timed(summary["server"]),
+            meta["profile"], entry["clients"], label(meta), timed(summary["server"]),
             number(summary["server"]["p50"]), number(summary["server"]["p95"]),
             number(summary["fixed"]["mean"]),
             number((summary.get("replication") or {}).get("mean")),
@@ -149,7 +154,7 @@ def systems(profile):
     for meta, entry in rows_by_clients(profile, "profile"):
         summary = entry["summary"]
         rows.append(
-            [meta["profile"], entry["clients"], meta["snapshot"]]
+            [meta["profile"], entry["clients"], label(meta)]
             + [number(summary["systems"].get(name)) for name in SYSTEMS]
             + [number(summary["fixed"])]
         )
@@ -194,6 +199,30 @@ def changes(pairs, missing):
     ) if rows else missing
 
 
+def system_time(summary, name):
+    return summary.get("fixed") if name == "fixed step" else summary.get("systems", {}).get(name)
+
+
+def system_changes(pairs):
+    """Each system's time against the baseline's, as baseline -> snapshot (change)."""
+    rows = []
+    for base, other in pairs:
+        base_summaries = summaries(base, "profile")
+        for clients, summary in summaries(other, "profile").items():
+            ref = base_summaries.get(clients)
+            if ref is None:
+                continue
+            cells = []
+            for name in SYSTEMS + ["fixed step"]:
+                before, after = system_time(ref, name), system_time(summary, name)
+                change = (f" ({100 * (after / before - 1):+.1f}%)"
+                          if before and after is not None else "")
+                cells.append(f"{number(before)} -> {number(after)}{change}")
+            rows.append([other["meta"]["profile"], clients, other["meta"]["snapshot"]] + cells)
+    return table(["profile", "N", "snapshot"] + SYSTEMS + ["fixed step"], rows) if rows else (
+        "No job profiled the baseline beside another snapshot.")
+
+
 def same_runner(bench, references):
     """Pair each snapshot with the baseline that its own job measured."""
     by_key = {(result["meta"]["snapshot"], result["meta"]["profile"]): result for result in bench}
@@ -217,18 +246,22 @@ def across_jobs(bench):
 
 
 def main():
-    bench, references, profile = load(sys.argv[1])
+    (bench, references), (profile, profile_references) = load(sys.argv[1])
+    every_bench = order(bench + references)
+    every_profile = order(profile + profile_references)
     sections = [
-        ("Runners", runners(bench, references, profile)),
+        ("Runners", runners(every_bench, every_profile)),
         ("Change against the baseline on the same runner",
          changes(same_runner(bench, references), "No job measured the baseline beside another snapshot.")),
+        ("Per-system profile against the baseline on the same runner, µs per tick",
+         system_changes(same_runner(profile, profile_references))),
         ("Change against the baseline job, possibly on another CPU",
          changes(across_jobs(bench), "Only one snapshot ran, so there is nothing to compare.")),
-        ("Game-logic microbenchmark, µs per tick", micro(bench)),
-        ("Microbenchmark, µs per input event by kind", inputs(bench)),
+        ("Game-logic microbenchmark, µs per tick", micro(every_bench)),
+        ("Microbenchmark, µs per input event by kind", inputs(every_bench)),
         ("End-to-end with N crossbeam clients, server µs per tick and traffic per client",
-         e2e(bench)),
-        ("Per-system profile of the fixed step, µs per tick", systems(profile)),
+         e2e(every_bench)),
+        ("Per-system profile of the fixed step, µs per tick", systems(every_profile)),
     ]
     print("# milestone-2 server benchmark\n")
     print("Timings are the median of the repetitions' means, with the range of the means in"

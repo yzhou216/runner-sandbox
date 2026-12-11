@@ -20,11 +20,12 @@
 //! components that change.
 //!
 //! Both benchmarks start each board with about 105 obstacles in 13 partly
-//! filled rows.  Between ticks, they complete the lowest rows of any board
-//! whose stack reaches above row 13, which makes `delete_full_lines` and
-//! `update_score` run regularly and keeps the games from ending.  Only the
-//! public API that the server keeps is used: `build_app`, `ServerPlugin`, the
-//! helpers in `lib.rs`, and the types in `common`.
+//! filled rows.  Between ticks, they complete rows just below the top of any
+//! stack that reaches above row 13, as a piece that locks there would, which
+//! makes `delete_full_lines` and `update_score` run regularly and keeps the
+//! games from ending.  The rows below stay in place and the top row drops.
+//! Only the public API that the server keeps is used: `build_app`,
+//! `ServerPlugin`, the helpers in `lib.rs`, and the types in `common`.
 //!
 //! Run it with
 //!
@@ -61,9 +62,6 @@ use crate::{build_app, controlled_by, replicate_to};
 
 /// Width of the board
 const WIDTH: i32 = BOARD_WIDTH as i32;
-
-/// Rows that can hold obstacles, including the invisible ones
-const LINES: i32 = (BOARD_HEIGHT + INVISIBLE_ROWS) as i32;
 
 /// Rows filled when a game starts
 const START_ROWS: i32 = 13;
@@ -443,8 +441,9 @@ fn populate_boards(world: &mut World, rng: &mut XorShift) {
         .expect("spawning the starting boards failed");
 }
 
-/// Complete the lowest rows of every board whose stack reaches above
-/// `MAX_STACK_ROW`, skipping the rows that hold a cell of the active piece.
+/// Complete the rows just below the top row of every board whose stack
+/// reaches above `MAX_STACK_ROW`, skipping the rows that hold a cell of the
+/// active piece.
 ///
 /// `delete_full_lines` deletes the completed rows in the next fixed step.
 /// Return the number of obstacles on all boards before the completion.
@@ -474,7 +473,8 @@ fn maintain_boards(world: &mut World) -> usize {
         .flat_map(|(&client, cells)| {
             let top = cells.iter().map(|cell| cell.1).max().unwrap_or(-1);
             let blocked = active_rows.get(&client);
-            (0..LINES)
+            (0..top)
+                .rev()
                 .filter(move |row| blocked.is_none_or(|rows| !rows.contains(row)))
                 .take((top - MAX_STACK_ROW).max(0) as usize)
                 .flat_map(|row| (0..WIDTH).map(move |x| Cell(x, row)))
@@ -1060,6 +1060,21 @@ pub(crate) fn init_logging() {
         .try_init();
 }
 
+/// Fail unless the test binary was built from the snapshot that
+/// `BENCH_SNAPSHOT` names.  Snapshots that share a target directory build their
+/// crates to the same paths, so a stale binary of another snapshot could
+/// otherwise run under this name.
+pub(crate) fn check_snapshot() {
+    let manifest_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    if let Ok(snapshot) = std::env::var("BENCH_SNAPSHOT") {
+        assert!(
+            snapshot.is_empty() || manifest_dir.ends_with(format!("{snapshot}/server")),
+            "the test binary was built from {} rather than snapshot {snapshot}",
+            manifest_dir.display(),
+        );
+    }
+}
+
 /// Description of the run: the snapshot, the build profile, the machine, and
 /// the settings.  A run that measures the baseline on the same runner as
 /// another snapshot names that snapshot in `reference_for`.
@@ -1079,6 +1094,7 @@ pub(crate) fn meta(settings: &Settings) -> Value {
     json!({
         "snapshot": std::env::var("BENCH_SNAPSHOT").unwrap_or_default(),
         "reference_for": reference_for,
+        "manifest_dir": env!("CARGO_MANIFEST_DIR"),
         "profile": if cfg!(debug_assertions) { "dev" } else { "release" },
         "cpu": cpu,
         "threads": std::thread::available_parallelism().map(usize::from).unwrap_or(0),
@@ -1104,6 +1120,7 @@ pub(crate) fn write_json(variable: &str, value: &Value) {
 #[test]
 #[ignore = "benchmark; run it explicitly with --ignored"]
 fn server_bench() {
+    check_snapshot();
     init_logging();
     let settings = Settings::from_env();
     eprintln!("{settings:?}");
