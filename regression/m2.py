@@ -667,8 +667,10 @@ class Harness:
     def start(self):
         width, height = self.screen
         os.environ["DISPLAY"] = ":99"
+        # -r: no autorepeat, so that a stalled X server cannot repeat a key.
+        # Xvfb ignores `xset r off`, so it is set when the server starts.
         self.spawn("xvfb", ["Xvfb", ":99", "-screen", "0",
-                            f"{width}x{height}x24", "-nolisten", "tcp"])
+                            f"{width}x{height}x24", "-nolisten", "tcp", "-r"])
         for _ in range(100):
             if subprocess.run(["xdotool", "getdisplaygeometry"],
                               capture_output=True).returncode == 0:
@@ -676,12 +678,10 @@ class Harness:
             time.sleep(0.1)
         else:
             raise RuntimeError("Xvfb did not start")
-        # No autorepeat, so that a stalled X server cannot repeat a key
-        subprocess.run(["xset", "r", "off"], check=True)
         repeat = re.search(r"auto repeat: +(\S+)", subprocess.run(
             ["xset", "q"], check=True, capture_output=True, text=True).stdout)
         if not repeat or repeat.group(1) != "off":
-            raise RuntimeError("xset r off did not turn autorepeat off")
+            raise RuntimeError("Xvfb -r did not turn autorepeat off")
         self.log("keyboard: autorepeat off")
 
         config = json.loads((self.build / "config.json").read_text())
@@ -790,7 +790,10 @@ class Harness:
     # Server log
 
     def server_log(self):
-        return ANSI.sub("", (self.out / "server.log").read_text(errors="replace"))
+        path = self.out / "server.log"
+        if not path.exists():
+            return ""
+        return ANSI.sub("", path.read_text(errors="replace"))
 
     def connections(self):
         """Entity and remote port of every connected client, in order."""
@@ -838,7 +841,8 @@ class Harness:
         count = len(self.connections())
         self.check("server-connections", count == connections,
                    f"{count} lines with ') connected', expected {connections}")
-        http = (self.out / "http.log").read_text(errors="replace")
+        http_log = self.out / "http.log"
+        http = http_log.read_text(errors="replace") if http_log.exists() else ""
         self.check("client-served", '"GET /client_bg.wasm HTTP/1.1" 200' in http,
                    "the web server sent client_bg.wasm")
         for client in self.clients:
