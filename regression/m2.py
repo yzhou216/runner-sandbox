@@ -856,9 +856,12 @@ class Harness:
     def input_report(self):
         """Write inputs.txt: the input messages the server received per key.
 
-        The input channel is the busiest channel whose receptions all follow
-        a key within half a second.  Each reception counts for the last key
-        sent before it.  This is a diagnostic; it checks nothing.
+        The input channel is the busiest channel with at least 80 % of its
+        receptions within a second after a key.  Each
+        reception goes to the oldest key sent before it that has none yet, so
+        that a lagging client does not shift the count to the next key; a
+        reception with no such key is an extra one, put on the last key sent
+        before it.  This is a diagnostic; it checks nothing.
         """
         path = self.out / "server-recv.log"
         if not self.keys_sent or not path.exists():
@@ -868,43 +871,50 @@ class Harness:
             m = RECEIVED.match(line)
             if m:
                 stamp = datetime.fromisoformat(m.group(1)).timestamp()
-                received.append((stamp, m.group(2), int(m.group(3))))
-        times = [at for at, _, _ in self.keys_sent]
+                received.extend([(stamp, m.group(2))] * int(m.group(3)))
+        keys = sorted(self.keys_sent)
+        times = [at for at, _, _ in keys]
 
         def after_key(at):
-            return any(0 <= at - t <= 0.5 for t in times)
+            return any(0 <= at - t <= 1.0 for t in times)
 
         channels = {}
-        for at, channel, count in received:
-            channels.setdefault(channel, []).append((at, count))
-        inputs = sorted((c for c, seen in channels.items()
-                         if all(after_key(at) for at, _ in seen)),
-                        key=lambda c: -len(channels[c]))
+        for at, channel in received:
+            channels.setdefault(channel, []).append(at)
         lines = ["channels and receptions: "
                  + ", ".join(f"{c} {len(s)}" for c, s in sorted(channels.items()))]
+        inputs = sorted((len(seen), c) for c, seen in channels.items()
+                        if sum(map(after_key, seen)) >= 0.8 * len(seen))
         if not inputs:
-            lines.append("no channel has receptions only after keys")
+            lines.append("no channel has most of its receptions after keys")
             self.log(f"inputs: {lines[-1]}")
             (self.out / "inputs.txt").write_text("\n".join(lines) + "\n")
             return
-        channel = inputs[0]
-        per_key = [0] * len(self.keys_sent)
-        for at, count in channels[channel]:
-            index = max((i for i, t in enumerate(times) if t <= at),
-                        default=None)
-            if index is not None:
-                per_key[index] += count
+        channel = inputs[-1][1]
+        per_key = [0] * len(keys)
+        waiting = 0
+        for at in sorted(channels[channel]):
+            while waiting < len(keys) and per_key[waiting]:
+                waiting += 1
+            if waiting < len(keys) and times[waiting] <= at:
+                per_key[waiting] = 1
+                waiting += 1
+            else:
+                last = max((i for i, t in enumerate(times) if t <= at),
+                           default=0)
+                per_key[last] += 1
         lines.append(f"input channel {channel}")
         lines.append("time since start, client, key, input messages received")
         lines += [f"{at - self.wall0:8.2f} {name} {key} {count}"
-                  for (at, name, key), count in zip(self.keys_sent, per_key)]
+                  for (at, name, key), count in zip(keys, per_key)]
         (self.out / "inputs.txt").write_text("\n".join(lines) + "\n")
-        twice = [f"{at - self.wall0:.2f} {name} {key} x{count}"
-                 for (at, name, key), count in zip(self.keys_sent, per_key)
+        extra = [f"{at - self.wall0:.2f} {name} {key} x{count}"
+                 for (at, name, key), count in zip(keys, per_key)
                  if count > 1]
-        self.log(f"inputs: {len(self.keys_sent)} keys, "
-                 f"{sum(per_key)} input messages on channel {channel}; "
-                 f"received more than once: {twice or 'none'}")
+        missing = sum(1 for count in per_key if count == 0)
+        self.log(f"inputs: {len(keys)} keys, {len(channels[channel])} input "
+                 f"messages on channel {channel}; more than one: "
+                 f"{extra or 'none'}; none: {missing}")
 
     def finish(self):
         self.input_report()
@@ -1192,6 +1202,7 @@ class Client:
                     base = dy - 1
                     gravity_at = frame.at
                     break
+            self.h.keys_sent.append((time.time(), self.name, "Down"))
             xdotool("key", "Down")
             pressed_at = time.monotonic()
             self.h.log(f"{self.name}: key Down (soft drop)")

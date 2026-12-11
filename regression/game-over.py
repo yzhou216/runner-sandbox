@@ -39,18 +39,27 @@ def wait_link_gone(h, entity, timeout=15):
     return False
 
 
-def check_links(h, name, old, new):
+def check_links(h, name, old, new, timeout=10):
     """After the old link goes, the server logs only empty link lists until
-    the new client connects, and the old link never comes back."""
-    lists = h.link_lists()
-    with_old = [i for i, (_, links) in enumerate(lists) if old in links]
+    the new client connects, and the old link never comes back.
+
+    The server logs the links once a second, so this waits for the first
+    list that holds the new client."""
+    deadline = time.monotonic() + timeout
+    while True:
+        lists = h.link_lists()
+        with_old = [i for i, (_, links) in enumerate(lists) if old in links]
+        last_old = with_old[-1] if with_old else -1
+        with_new = [i for i, (_, links) in enumerate(lists)
+                    if new in links and i > last_old]
+        if (with_old and with_new) or time.monotonic() > deadline:
+            break
+        time.sleep(0.2)
     if not with_old:
         return h.check(f"{name}-links", False, f"{old} never in a link list")
-    last_old = with_old[-1]
-    with_new = [i for i, (_, links) in enumerate(lists)
-                if new in links and i > last_old]
     if not with_new:
-        return h.check(f"{name}-links", False, f"{new} not in a link list")
+        return h.check(f"{name}-links", False,
+                       f"{new} not in a link list after {timeout} s")
     between = lists[last_old + 1:with_new[0]]
     later = lists[last_old + 1:]
     h.check(f"{name}-links-empty",
