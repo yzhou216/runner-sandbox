@@ -13,10 +13,13 @@ defaults:
 env:
   CARGO_TERM_COLOR: never
   BINARYEN: version_133
+# Run 48678550575 ran `build` and `measure`, which now run only for a commit
+# whose message holds [rebuild]; the jobs after them reuse its builds
 jobs:
   # Build the client with each profile from scratch, timed, and the dev and
   # release servers
   build:
+    if: contains(github.event.head_commit.message, '[rebuild]')
     strategy:
       fail-fast: false
       matrix:
@@ -51,12 +54,6 @@ jobs:
           curl -fsSL "https://github.com/WebAssembly/binaryen/releases/download/$BINARYEN/binaryen-$BINARYEN-x86_64-linux.tar.gz" \
             | tar -xz -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/binaryen-$BINARYEN/bin" >> "$GITHUB_PATH"
-      - name: Use the larger disk for scratch builds
-        run: |
-          df -h / /mnt || true
-          if sudo mkdir -p /mnt/bench-build && sudo chown "$USER" /mnt/bench-build; then
-            echo BENCH_SCRATCH=/mnt/bench-build >> "$GITHUB_ENV"
-          fi
       - uses: actions/cache@v4
         with:
           path: |
@@ -80,7 +77,7 @@ jobs:
   # release servers with one and three clients, then a few builds in Chrome
   measure:
     needs: build
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && contains(github.event.head_commit.message, '[rebuild]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -110,17 +107,7 @@ jobs:
           pattern: build-*
           merge-multiple: true
       - name: Lay out the builds
-        run: |
-          shopt -s nullglob
-          for tar in build-*.tar; do tar -xf "$tar"; done
-          mkdir -p www results
-          for site in out/*/sites/*; do
-            name=$(basename "$site")
-            cp -r "$site" "www/$name"
-            cp milestone-2/site/index.html "www/$name/"
-          done
-          ls -la www/* out/*/bin
-          cat out/*/builds.jsonl out/*/sizes.jsonl > results/builds.jsonl
+        run: bash bench/layout.sh
       - name: Start Xvfb
         run: |
           Xvfb :99 -screen 0 3072x1080x24 -br > /dev/null 2>&1 &
@@ -135,3 +122,107 @@ jobs:
         with:
           name: results
           path: results.tar
+
+  # Every client profile built from scratch on one runner, so that their
+  # build times compare
+  build-timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the sandbox patches
+        run: |
+          git apply patches/client-bench.patch patches/server-bench.patch \
+            patches/wasm-release-profiles.patch
+      - name: Install the wasm32 target
+        run: rustup target add wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.115
+      - name: Install binaryen and brotli
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends brotli
+          curl -fsSL "https://github.com/WebAssembly/binaryen/releases/download/$BINARYEN/binaryen-$BINARYEN-x86_64-linux.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/binaryen-$BINARYEN/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target
+          key: milestone-2-ubuntu-24.04-${{ github.sha }}
+          restore-keys: milestone-2-ubuntu-24.04-
+      - name: Build
+        run: |
+          bash bench/build.sh out/timing client:dev:dev client:release:release:Oz \
+            client:wasm-release:wr-z:Oz client:wasm-release-s:wr-s:Oz \
+            client:wasm-release-thin:wr-thin:Oz
+      - name: Pack
+        if: always()
+        run: tar -cf build-timing.tar --exclude=sites out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-timing
+          path: build-timing.tar
+
+  # The server's resident memory over 3 minutes, from the builds of run
+  # 48678550575, and the Firefox measurements again on another runner
+  remeasure:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: memory
+            phases: memory
+          - name: firefox
+            phases: firefox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: read
+    env:
+      BENCH_WWW: ${{ github.workspace }}/www
+      BENCH_BIN: ${{ github.workspace }}/out/dev-release/bin
+      BENCH_OUT: ${{ github.workspace }}/results
+      BENCH_VARIANTS: dev release release-Oz wr-z-Oz wr-z-O3 wr-s-O3
+      BENCH_SERVER_CLIENT: wr-z-Oz
+      BENCH_REPS: 2
+      BENCH_LOADS: 3
+      BENCH_SECONDS: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the sandbox patches
+        run: git apply patches/client-bench.patch
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xdotool ffmpeg
+          firefox --version
+          nproc
+          lscpu | grep 'Model name'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: build-*
+          merge-multiple: true
+          run-id: 48678550575
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Lay out the builds
+        run: bash bench/layout.sh
+      - name: Start Xvfb
+        run: |
+          Xvfb :99 -screen 0 3072x1080x24 -br > /dev/null 2>&1 &
+          echo DISPLAY=:99 >> "$GITHUB_ENV"
+      - name: Measure
+        run: python3 bench/bench.py ${{ matrix.phases }}
+      - name: Pack
+        if: always()
+        run: tar -cf "results-${{ matrix.name }}.tar" results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.name }}
+          path: results-${{ matrix.name }}.tar

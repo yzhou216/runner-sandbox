@@ -9,8 +9,8 @@
 #
 # An ITEM is client:PROFILE:NAME[:LEVEL,...] or server:PROFILE.  A client is
 # built from scratch into a target directory of its own, then built again
-# after a one-line change to client/src/main.rs, which is the usual edit and
-# rebuild.  wasm-bindgen turns the first build into OUT/sites/NAME, and
+# after a one-line change to client/src/main.rs and again after undoing it,
+# which is the usual edit and rebuild.  wasm-bindgen turns the first build into OUT/sites/NAME, and
 # wasm-opt at each LEVEL (such as Oz) into OUT/sites/NAME-LEVEL.  The dev
 # server is built in milestone-2/target, which the cache keeps warm, and
 # other servers from scratch, into OUT/bin/server-PROFILE.  Every step's
@@ -55,7 +55,7 @@ profile_dir() {
 }
 
 build_client() {
-  local profile=$1 name=$2 levels=${3:-} target level cold edit bindgen used
+  local profile=$1 name=$2 levels=${3:-} target level cold edit edit2 bindgen used
   target=$scratch/client-$profile
   rm -rf "$target"
   export CARGO_TARGET_DIR=$target
@@ -69,6 +69,8 @@ build_client() {
   timed "client-$name-edit" cargo build --profile "$profile"
   edit=$seconds
   sed -i 's/Sending a heartbeat/Sending heartbeat/' src/main.rs
+  timed "client-$name-edit2" cargo build --profile "$profile"
+  edit2=$seconds
   unset CARGO_TARGET_DIR
   du -sh "$target"
   rm -rf "$target"
@@ -76,7 +78,7 @@ build_client() {
   timed "bindgen-$name" wasm-bindgen --no-typescript --target web \
     --out-dir "$out/sites/$name" --out-name client "$scratch/$name.wasm"
   bindgen=$seconds
-  record "{\"item\": \"client\", \"profile\": \"$profile\", \"variant\": \"$name\", \"cold_s\": $cold, \"edit_s\": $edit, \"bindgen_s\": $bindgen, \"rustc_wasm_bytes\": $(stat -c %s "$scratch/$name.wasm")}"
+  record "{\"item\": \"client\", \"profile\": \"$profile\", \"variant\": \"$name\", \"cold_s\": $cold, \"edit_s\": $edit, \"edit2_s\": $edit2, \"bindgen_s\": $bindgen, \"rustc_wasm_bytes\": $(stat -c %s "$scratch/$name.wasm")}"
   rm "$scratch/$name.wasm"
 
   for level in ${levels//,/ }; do

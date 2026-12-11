@@ -6,7 +6,7 @@
 
     bench.py PHASE...
 
-PHASE is firefox, server or chromium.  The environment names the inputs:
+PHASE is firefox, server, chromium or memory.  The environment names the inputs:
 
     BENCH_WWW        one client build per directory, served at /<name>/
     BENCH_BIN        server-dev and server-release
@@ -25,6 +25,7 @@ browser's processes and of the game server.  Results go to
 BENCH_OUT/results.jsonl, one line per run.
 """
 
+import datetime
 import json
 import os
 import pathlib
@@ -387,7 +388,7 @@ def record(result):
     with open(OUT / "results.jsonl", "a") as out:
         out.write(json.dumps(result) + "\n")
     say(json.dumps({k: v for k, v in result.items()
-                    if k not in ("frames", "cpu", "cpu_after")}))
+                    if k not in ("frames", "cpu", "samples", "updates")}))
 
 
 def has_piece(run):
@@ -574,6 +575,74 @@ def server_phase():
                 server_run(mode, env, build, clients)
 
 
+def memory_run(mode, env, build, clients, seconds=180):
+    """Sample the server's resident memory every 2 s from its start."""
+    name = f"memory-{mode}-{build}-{clients}c"
+    started = time.time()
+    server = GameServer(build, env, name=name)
+    pid = server.proc.pid
+    browsers, samples = [], []
+    done = threading.Event()
+
+    def sample():
+        while not done.is_set():
+            if info := proc_info(pid):
+                samples.append([round(time.time() - started, 1), info["rss_kb"]])
+            done.wait(2)
+
+    sampler = threading.Thread(target=sample, daemon=True)
+    sampler.start()
+    try:
+        for k in range(clients):
+            run = f"{name}-client{k}"
+            browsers.append(Browser("firefox", run, url(SERVER_CLIENT, run, False),
+                                    x=k * W, known=[b.window for b in browsers]))
+        if browsers:
+            wait_for(lambda: all(has_piece(b.run)() for b in browsers), 120)
+            for browser in browsers:
+                browser.focus()
+            play(browsers, max(0, started + seconds - time.time()))
+        else:
+            time.sleep(max(0, started + seconds - time.time()))
+        done.set()
+        sampler.join()
+        status = pathlib.Path(f"/proc/{pid}/status").read_text()
+        updates, total = [], 0
+        for line in server.log_path.read_text(errors="replace").splitlines():
+            line = re.sub(r"\x1b\[[0-9;]*m", "", line)
+            stamp = re.search(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?)Z", line)
+            count = re.search(r"bench server updates=(\d+)", line)
+            if stamp and count:
+                when = datetime.datetime.fromisoformat(stamp.group(1)[:26]).replace(
+                    tzinfo=datetime.timezone.utc).timestamp()
+                total += int(count.group(1))
+                updates.append([round(when - started, 1), total])
+        record({
+            "type": "memory", "mode": mode, "build": build, "clients": clients,
+            "connections": server.connections(), "samples": samples,
+            "updates": updates,
+            "hwm_kb": int(re.search(r"VmHWM:\s+(\d+)", status).group(1)),
+        })
+    except Exception as error:
+        record({"type": "error", "mode": mode, "build": build,
+                "clients": clients, "error": repr(error)})
+    finally:
+        done.set()
+        for browser in browsers:
+            browser.close()
+        server.stop()
+
+
+def memory_phase():
+    busy, wait = {}, {"BENCH_WAIT_MS": "1"}
+    for mode, env, build, clients in (
+        ("busy", busy, "dev", 0), ("busy", busy, "release", 0),
+        ("busy", busy, "dev", 1), ("busy", busy, "release", 1),
+        ("wait1ms", wait, "dev", 1),
+    ):
+        memory_run(mode, env, build, clients)
+
+
 def main():
     for path in (PAGES, RUNS):
         path.mkdir(parents=True, exist_ok=True)
@@ -597,6 +666,8 @@ def main():
                 browser_phase("chrome", CHROMIUM, 1, 2)
             elif phase == "server":
                 server_phase()
+            elif phase == "memory":
+                memory_phase()
     finally:
         web.kill()
 
