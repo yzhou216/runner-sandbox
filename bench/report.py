@@ -17,7 +17,8 @@ import sys
 
 results_dir = pathlib.Path(sys.argv[1])
 lines = lambda name: [json.loads(line) for line in
-                      (results_dir / name).read_text().splitlines() if line.strip()]
+                      ((results_dir / name).read_text().splitlines()
+                       if (results_dir / name).exists() else []) if line.strip()]
 results = lines("results.jsonl")
 builds = lines("builds.jsonl")
 
@@ -53,7 +54,8 @@ def build_time(variant):
     if not client:
         return None, None, None
     extra = opts[variant]["seconds"] if variant in opts else 0
-    return client["cold_s"], client["edit_s"] + client["bindgen_s"] + extra, extra
+    edit = mean([client["edit_s"], client.get("edit2_s", client["edit_s"])])
+    return client["cold_s"], edit + client["bindgen_s"] + extra, extra
 
 
 summary = {}
@@ -159,6 +161,31 @@ if server_rows:
                   fmt(r["update_mean_us"], 1), fmt(r["ticks_per_s"], 1),
                   fmt(r["tick_mean_us"], 1), fmt(r["tick_p99_us_max"], 0),
                   fmt(r["tick_max_us"], 0)] for r in server_rows]))
+
+memory = [r for r in results if r["type"] == "memory"]
+if memory:
+    def at(samples, t):
+        return min(samples, key=lambda s: abs(s[0] - t))[1] / 1024 if samples else None
+
+    def growth(r):
+        late = [s for s in r["samples"] if s[0] >= 60]
+        ups = [u for u in r["updates"] if u[0] >= 60]
+        if len(late) < 2 or len(ups) < 2:
+            return None, None
+        kb = late[-1][1] - late[0][1]
+        per_s = kb / (late[-1][0] - late[0][0])
+        per_update = kb * 1024 / max(1, ups[-1][1] - ups[0][1])
+        return per_s, per_update
+
+    print("\n## Server memory over time\n")
+    print(table(["mode", "build", "clients", "RSS 10 s MB", "60 s", "120 s", "180 s",
+                 "peak MB", "updates/s", "growth after 60 s KB/s",
+                 "growth bytes per update"],
+                [[r["mode"], r["build"], r["clients"],
+                  *(fmt(at(r["samples"], t), 0) for t in (10, 60, 120, 180)),
+                  fmt(r["hwm_kb"] / 1024, 0),
+                  fmt(r["updates"][-1][1] / r["updates"][-1][0] if r["updates"] else None, 0),
+                  fmt(growth(r)[0], 0), fmt(growth(r)[1], 1)] for r in memory]))
 
 errors = [r for r in results if r["type"] == "error"]
 if errors:
