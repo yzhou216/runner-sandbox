@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Tests the upstream fixes for the darwin test failures of cc-switch-cli:
+# the Nixpkgs package of nixpkgs PR 598884 with its darwin skips removed,
+# without and with the fixes, on aarch64-darwin with sandbox = true; and the
+# affected unit tests with plain cargo before and after the fixes.
+name: cc-switch-cli darwin tests
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  nix:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [skips-removed, fixed]
+    runs-on: macos-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: sandbox = true
+      - name: Build cc-switch-cli
+        env:
+          REV: e99fd9c83f58ec2e2dd0d2ef471f6e317aa39616
+        run: bash cc-switch-cli/nix-build.sh ${{ matrix.variant }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: nix-${{ matrix.variant }}
+          path: out
+  cargo:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, variant: upstream }
+          - { os: macos-latest, variant: fixed }
+          - { os: ubuntu-latest, variant: fixed }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the unit tests
+        env:
+          BASE: b8b326f82f80bff6196b5dc602be054244c9d26f
+          FIXES: >-
+            cffefd063bbf2e91edb72fef4ac88dd2cbca6edd
+            a143fb1a949786f77826e888534cf287f08bad51
+        run: bash cc-switch-cli/cargo-test.sh ${{ matrix.variant }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cargo-${{ matrix.os }}-${{ matrix.variant }}
+          path: out
