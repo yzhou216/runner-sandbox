@@ -6,14 +6,16 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # geoai's object storage before its pull request, on four platforms and in NixOS virtual machines
 
-`geoai/` is a snapshot of the working tree of
-[yiyu/geoai](https://codeberg.org/yiyu/geoai): master at 844a6a2 plus the
-uncommitted object storage changes of branch `t3/object-storage-tiff-files`.
-Those let geoai read and write rasters named by URLs, such as
-`s3://bucket/flood.tif`, from the command line and from Python, and read each
-input of `geoai run` once.  `.gitattributes` is left out, so that the test
-data is stored as plain files rather than through Git LFS.  geoai ignores its
-`flake.lock`, so the runs resolved nixpkgs-unstable 478c831 (2026-12-01).
+`geoai/` is a snapshot of
+[yiyu/geoai](https://codeberg.org/yiyu/geoai) pull request 10, branch
+`t3/object-storage-tiff-files` at 28883d3, rebased on master at fde4816.
+It lets geoai read and write rasters named by URLs, such as
+`s3://bucket/flood.tif`, from the command line and from Python.  An object
+is downloaded to a temporary file, which the reader of master reads lazily
+when it is large, and an output is written to a temporary file and then
+uploaded.  `.gitattributes` is left out, so that the test data is stored as
+plain files rather than through Git LFS.  geoai ignores its `flake.lock`, so
+the runs resolved nixpkgs-unstable aa99475 (2026-12-10).
 
 The workflow has four jobs:
 
@@ -27,22 +29,22 @@ The workflow has four jobs:
   and on a tile of AWS's public `elevation-tiles-prod` bucket without
   credentials, then the Python package installed with pip, its pytest
   suite, and `geoai.read_grid` on the HTTPS file.
-- `windows-master`: the catalog tests of master at 844a6a2 on Windows, to
-  tell failures of master from those of the change.
+- `windows-master`: every Rust test of master at fde4816 on Windows, to tell
+  failures of master from those of the change.
 
 ## Result
 
-Run 47091095476 (commit b496f74):
+Run 48862803527 (commit 1f0bb78):
 
 | Job | Outcome |
 | --- | --- |
-| `vm` | passed, test script 77 seconds |
+| `vm` | passed, test script 81 seconds |
 | `flake-check` | passed |
 | `native (ubuntu-latest)` | passed |
 | `native (ubuntu-24.04-arm)` | passed |
 | `native (macos-latest)` | passed |
-| `native (windows-latest)` | storage, HTTPS, S3, and Python all passed; 2 tests of master failed, below |
-| `windows-master` | failed: master fails the same catalog test |
+| `native (windows-latest)` | storage, HTTPS, S3, and Python reads passed; 4 tests failed, below |
+| `windows-master` | failed: master fails the same 2 Rust tests |
 
 The `vm` subtests:
 
@@ -53,28 +55,35 @@ The `vm` subtests:
 - A Python script read the grid of an S3 object, evaluated the earthquake
   hazard on an S3 input, and wrote an S3 output equal to the CLI's.
 - A 55 MB output went up in several parts, each and the completion 200.
-- `geoai info` gave the same text for an object as for its local copy, and
-  `gdalinfo /vsis3/` read it with range requests (206).
+- `geoai info` downloaded an object once and gave the same text as for its
+  local copy, and `gdalinfo /vsis3/` read it with range requests (206).
+- With `GEOAI_MAX_MEMORY=64MB`, under which the 313 MB images are decoded a
+  chunk at a time, `geoai info` on an object gave the same text, and
+  `geoai run` with an S3 input wrote an S3 output equal to the local one.
 - A missing object, a wrong secret key, and a bundle without the test CA in
   `SSL_CERT_FILE` failed with `not found`, `403 Forbidden`, and
   `invalid peer certificate: UnknownIssuer`.
 
-## Windows failures of master
+## Windows failures
 
-Both fail on Windows whatever the change, and neither touches storage:
+None of them touches storage:
 
 - `tests/catalog.rs` `files_may_require_the_same_library` asserts that an
   error names `library/common.scm`, which Windows prints as
-  `library\common.scm`.  `windows-master` fails it the same way at 844a6a2.
+  `library\common.scm`.  `windows-master` fails it the same way.
 - `tests/cli.rs` `later_hazards_replace_earlier_ones` points
   `XDG_CONFIG_HOME` at its user directory, which geoai follows only on POSIX
-  systems; Windows uses `%APPDATA%`.  The test and the catalog code are the
-  same as on master.
+  systems; Windows uses `%APPDATA%`.  `windows-master` fails it the same way.
+- `python/tests/test_guides.py` `test_every_guide_is_in_the_package` and
+  `test_the_overview_names_every_guide`, from master: the checkout gives the
+  guides CRLF line endings, which `include_str!` embeds in the package, while
+  `read_text` translates those of the files it compares with.  The failing
+  guides are ones the change leaves alone.
 
-## Earlier run
+## Earlier runs
 
-Run 47087320964 (commit 14e4a31) passed `vm` and `flake-check`.  Its `native`
-jobs ran pytest in `geoai/python` after a plain `pip install`, so Python
-imported the sources there, which lack the built module.  The second commit
-installs the package editable, as `maturin develop` does, and runs every
-test with `--no-fail-fast`.
+Run 47091095476 (commit b496f74) tested the change on master at 844a6a2,
+when objects were downloaded into memory: every job passed but those of
+Windows, which failed the two Rust tests above.  Run 47087320964 (commit
+14e4a31) ran pytest after a plain `pip install`, so Python imported the
+sources in `geoai/python`, which lack the built module.
