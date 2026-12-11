@@ -20,6 +20,12 @@ Gravity runs in every game while the script serves the others.  A client is
 served only while its active piece can still fall far enough for every key of
 its plan entry to reach it; a piece that gravity locks in the meantime is
 added to the model, and the plan entry goes to the next piece.
+
+With three browsers rendering in software, a client draws 2 to 9 frames per
+second.  It sends the keys pressed in one frame as one set, so two presses of
+the same key in one frame would count once.  The script therefore sends a key
+that moves, rotates or holds the piece only after the screen shows the effect
+of the previous one.
 """
 
 import copy
@@ -37,27 +43,29 @@ WINDOWS = {
     "middle": (960, 0, 950, 1060),
     "right": (1920, 0, 950, 1060),
 }
+# Short entries that keep the pieces off the spawn columns, where pieces
+# locked by gravity alone pile up
 PLANS = {
     "left": [
-        "Left Left Left Down Down Down",
-        "Right Right Right Right Down Down Down",
-        "Up Left Left Left Left Down Down Down",
-        "Up Right Right Right Down Down Down",
-        "Up Up Down Down Down",
-        "Left Down Down Down",
+        "Left Left Left Down",
+        "Right Right Right Down",
+        "Up Left Left Left Down",
+        "Up Right Right Right Down",
+        "Left Left Left Down",
+        "Right Right Right Down",
     ],
     "middle": [
         "z Up Right Right Right Down",
-        "Left Left Left Left Down",
-        "Up Up Down",
+        "Left Left Left Down",
+        "Up Up Right Right Right Down",
     ],
     "right": [
-        "x Right Right Right Down Down",
-        "Up Left Left Down Down",
-        "x Left Left Left Down Down",
-        "Right Right Right Right Down Down",
-        "x Up Right Down Down",
-        "Left Left Down Down",
+        "x Right Right Right Down",
+        "Up Left Left Left Down",
+        "x Left Left Left Down",
+        "Right Right Right Down",
+        "x Up Right Right Right Down",
+        "Left Left Left Down",
     ],
 }
 
@@ -94,17 +102,52 @@ def find(c, g):
     return None
 
 
+# Seconds a key takes when the script waits for its effect, and when not
+CHECKED_KEY_SECONDS = 0.8
+KEY_SECONDS = 0.35
+
+
+def changes_piece(g, key):
+    """Whether the key visibly moves, rotates or holds the active piece."""
+    if key not in ("Left", "Right", "Up", "space", "x") or g.active is None:
+        return False
+    after = copy.deepcopy(g)
+    after.press(key)
+    return (after.active.cells != g.active.cells
+            or (after.held and after.held.kind) != (g.held and g.held.kind))
+
+
 def room_needed(g, keys):
     """Rows the active piece must be able to fall while its state is checked
-    and every key is sent: about 1.5 s plus 0.3 s per key of gravity, the
-    soft drops, and one row to spare."""
-    hard, soft = g.hard_drop, 0
+    and every key is sent: about 1.5 s plus the time of each key of gravity,
+    the soft drops, and one row to spare."""
+    model = copy.deepcopy(g)
+    seconds, soft = 1.5, 0
     for key in keys:
-        if key == "z":
-            hard = not hard
-        elif key == "Down" and not hard:
+        seconds += CHECKED_KEY_SECONDS if changes_piece(model, key) else KEY_SECONDS
+        if key == "Down" and not model.hard_drop:
             soft += 1
-    return math.ceil((1.5 + 0.3 * len(keys)) / ROW_SECONDS) + soft + 1
+        model.press(key)
+    return math.ceil(seconds / ROW_SECONDS) + soft + 1
+
+
+def send_keys(h, c, g, keys, step, timeout=5.0):
+    """Send the keys of a plan entry one at a time.  After a key that moves,
+    rotates or holds the piece, wait until the screen shows its effect; a
+    key that was lost or applied twice fails the step here."""
+    for index, key in enumerate(keys, 1):
+        checked = changes_piece(g, key) and index < len(keys)
+        c.press(key, g, gap=0 if checked else KEY_SECONDS)
+        if not checked:
+            continue
+        deadline = time.monotonic() + timeout
+        while True:
+            _, _, problems = c.matches(g)
+            if not problems:
+                break
+            if time.monotonic() > deadline:
+                c.expect(f"{step}-key-{index}-{key}", g, 0, texts={})
+            time.sleep(0.05)
 
 
 def sync(h, c, g, step, timeout=60):
@@ -159,6 +202,8 @@ def play_all(h, clients, games, plans, first, last, stall=60):
                     ready.append((room - need, name, room))
                     continue
             if time.monotonic() - since[name] > stall:
+                h.log(f"{name}: the screen matched no state of the model, "
+                      f"allowing gravity locks, for {stall} s")
                 c.expect(step(name), games[name], 0)
         if not ready:
             time.sleep(0.1)
@@ -173,7 +218,7 @@ def play_all(h, clients, games, plans, first, last, stall=60):
                   f"{room} rows of room")
             c.expect(step(name), g, 1, texts={})
             c.focus()
-            c.keys(plans[name][n].split(), g)
+            send_keys(h, c, g, plans[name][n].split(), step(name))
             g.settle()
             entry[name] += 1
         since[name] = time.monotonic()
