@@ -344,6 +344,10 @@ fn kicked_into_place(
 /// This system also has to make sure that the swap is legal and kick the piece
 /// up by up to 4 times until the swap is legal.  If that is not possible, then
 /// abort the swap.
+///
+/// The swap is skipped when the same input also ends the game.  The game over
+/// despawns the pieces of the client before the commands of the swap apply,
+/// and an insert into a despawned piece would panic.
 pub fn swap_hold(
     trigger: On<ReceivedInput>,
     mut commands: Commands,
@@ -354,7 +358,8 @@ pub fn swap_hold(
     next: Query<(&mut Tetromino, &ControlledBy), (With<Next>, Without<Active>, Without<Hold>)>,
     obstacles: Query<(&Block, &ControlledBy), With<Obstacle>>,
 ) {
-    if !trigger.inputs.0.contains(&Input::Hold) {
+    let inputs = &trigger.inputs.0;
+    if !inputs.contains(&Input::Hold) || inputs.contains(&Input::EndGame) {
         return;
     }
     let client = trigger.target;
@@ -381,10 +386,10 @@ pub fn swap_hold(
     // Move the outgoing piece to the hold window, keeping its orientation
     let stored = centered_on(*outgoing, Cell(SIDE_WINDOW_OFFSET, SIDE_WINDOW_OFFSET));
 
-    commands.entity(active_entity).insert(swapped_in);
+    commands.entity(active_entity).try_insert(swapped_in);
     match held {
         Some((entity, _)) => {
-            commands.entity(entity).insert(stored);
+            commands.entity(entity).try_insert(stored);
         }
         None => {
             commands.spawn((stored, Hold, owned_by(client, &peer_ids)));
