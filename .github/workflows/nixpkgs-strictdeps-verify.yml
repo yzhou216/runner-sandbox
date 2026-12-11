@@ -22,7 +22,8 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: x86_64-linux-mdb-00, runner: ubuntu-latest, tree: 912067f79c739e1bf4a9b3c7fc750ec72a245311 }
+          - { batch: aarch64-darwin-mx1-mdb, runner: macos-latest, tree: c7784fa97c9cd9caf3caa9d9280f4fe42efbff90 }
+          - { batch: aarch64-darwin-mx1-mu, runner: macos-latest, tree: 89793d7a1ab7619e1440f0e743e62d31990692b9, checklogs: "true" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
@@ -42,9 +43,18 @@ jobs:
           OVERRIDE: ${{ matrix.override || 'false' }}
           STRUCTURED: ${{ matrix.structured || 'false' }}
           HOOKS: ${{ matrix.hooks || '' }}
+          CHECK_LOGS: ${{ matrix.checklogs || 'false' }}
           BUILD_MINUTES: "320"
           DRV_SECONDS: "0"
         run: strictdeps/verify.sh "$BATCH" "$TREE"
+      - name: Keep the build logs
+        if: always()
+        run: |
+          [ -s results/info.json ] || exit 0
+          jq -r 'to_entries[] | [.key, .value.strict] | @tsv' results/info.json |
+            while IFS=$'\t' read -r attr strict; do
+              nix log "$strict" > "results/logs/$attr.full.log" 2>&1 || echo "no log for $attr"
+            done
       - name: Pack the results
         if: always()
         run: tar -cf results.tar results
