@@ -84,12 +84,17 @@ jobs:
         working-directory: milestone-2/server
         run: cargo build
       # Both snapshots build into one target directory, so each client's
-      # bindings are generated before the next build
+      # bindings are generated before the next build.  Cargo tracks a
+      # workspace member by its path inside the workspace, so the second
+      # build would take the first one's client as fresh; touching the
+      # sources makes each build compile its own.
       - name: Build the clients
         if: ${{ !cancelled() }}
         run: |
           for dir in milestone-2 milestone-2-candidate; do
+            touch "$dir"/client/src/*.rs
             (cd "$dir/client" && cargo build)
+            grep -c 'Palette' "$dir/client/src/board.rs" || true
             wasm-bindgen --no-typescript --target web --out-dir "$dir/site/" \
               --out-name client \
               "$CARGO_TARGET_DIR/wasm32-unknown-unknown/debug/client.wasm"
