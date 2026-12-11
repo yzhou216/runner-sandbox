@@ -14,17 +14,21 @@
 //! many microseconds per frame instead of running frames back to back, which
 //! the soak test uses to show how the memory growth depends on the frame rate.
 //! When `SOAK_EXIT_AFTER_S` is set, the server exits normally after that many
-//! seconds, so that a heap profiler sees a clean exit.
+//! seconds, so that a heap profiler sees a clean exit.  When `SOAK_BLOCKS` is
+//! set, the `SOAK` line also counts the lines cleared and the writes to
+//! existing blocks, split into the ones that moved a block and the ones that
+//! left its cell unchanged, since lightyear replicates both.
 
 use bevy::app::ScheduleRunnerPlugin;
 use bevy::ecs::relationship::RelationshipTarget;
 use bevy::prelude::*;
 use common::board::Block;
-use common::data::{SharedGameState, Tetromino};
+use common::data::{Cell, SharedGameState, Tetromino};
 use lightyear::prelude::server::ClientOf;
 use lightyear::prelude::{
     Connected, ControlledBy, ControlledByRemote, LocalTimeline, PeerMetadata,
 };
+use std::collections::HashMap;
 use std::sync::OnceLock;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -57,6 +61,17 @@ struct SoakStats {
     exit_after: Option<f64>,
 }
 
+/// Writes to the blocks and lines cleared in the current interval, with the
+/// last cell of every block and the lines cleared of every game
+#[derive(Resource, Default)]
+struct BlockWrites {
+    moves: u64,
+    rewrites: u64,
+    lines: u64,
+    cells: HashMap<Entity, Cell>,
+    lines_cleared: HashMap<Entity, u64>,
+}
+
 impl Plugin for SoakPlugin {
     fn build(&self, app: &mut App) {
         let start = *START.get_or_init(Instant::now);
@@ -84,7 +99,49 @@ impl Plugin for SoakPlugin {
         })
         .add_systems(FixedUpdate, count_fixed_step)
         .add_systems(Last, report);
+        if std::env::var_os("SOAK_BLOCKS").is_some() {
+            println!("SOAK_BLOCKS=1");
+            app.init_resource::<BlockWrites>()
+                .add_systems(Last, count_block_writes.before(report));
+        }
     }
+}
+
+/// Count the existing blocks that were written since the last frame, apart
+/// by whether their cell changed, and the lines cleared
+fn count_block_writes(
+    blocks: Query<(Entity, Ref<Block>)>,
+    states: Query<(Entity, &SharedGameState)>,
+    mut removed: RemovedComponents<Block>,
+    mut writes: ResMut<BlockWrites>,
+) {
+    let writes = &mut *writes;
+    removed.read().for_each(|entity| {
+        writes.cells.remove(&entity);
+    });
+    let cells = &mut writes.cells;
+    let (moves, rewrites) = blocks
+        .iter()
+        .filter(|(_, block)| block.is_changed())
+        .fold((0, 0), |(moves, rewrites), (entity, block)| {
+            let previous = cells.insert(entity, block.cell);
+            match previous {
+                Some(cell) if !block.is_added() && cell == block.cell => (moves, rewrites + 1),
+                Some(_) if !block.is_added() => (moves + 1, rewrites),
+                _ => (moves, rewrites),
+            }
+        });
+    let seen = &mut writes.lines_cleared;
+    let lines: u64 = states
+        .iter()
+        .map(|(entity, state)| {
+            let now = u64::from(state.lines_cleared);
+            now.saturating_sub(seen.insert(entity, now).unwrap_or(0))
+        })
+        .sum();
+    writes.moves += moves;
+    writes.rewrites += rewrites;
+    writes.lines += lines;
 }
 
 /// Count the fixed steps of the current interval
@@ -167,13 +224,26 @@ fn report(world: &mut World) {
     let entities = world.entities().count_spawned();
     let entity_slots = world.entities().len();
     let archetypes = world.archetypes().len();
+    let block_writes = world
+        .get_resource_mut::<BlockWrites>()
+        .map(|mut writes| {
+            let counters = format!(
+                " lines={} block_moves={} block_rewrites={}",
+                writes.lines, writes.moves, writes.rewrites
+            );
+            writes.lines = 0;
+            writes.moves = 0;
+            writes.rewrites = 0;
+            counters
+        })
+        .unwrap_or_default();
 
     println!(
         "SOAK t={:.3} wall={:.3} interval_ms={:.1} tick={tick} fixed={fixed} frames={frames} \
          frame_max_ms={:.3} clients={clients} connected={connected} sessions={sessions} \
          peers={peers} entities={entities} entity_slots={entity_slots} archetypes={archetypes} \
          states={states} tetrominoes={tetrominoes} blocks={blocks} orphans={orphans} \
-         owned_total={owned_total} owned_max={owned_max} owned=[{owned_list}]",
+         owned_total={owned_total} owned_max={owned_max} owned=[{owned_list}]{block_writes}",
         uptime(),
         wall(),
         interval.as_secs_f64() * 1e3,

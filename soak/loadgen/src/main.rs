@@ -9,10 +9,11 @@
 //! that the browser client spawns.  The apps share one thread and one tokio
 //! runtime, and the main loop updates each of them in turn at the game's fixed
 //! rate.  A client sends a heartbeat every second and, unless it is passive,
-//! random inputs.  When its lifetime ends, it disconnects cleanly, goes silent
-//! until the server drops it, or stays.  A slot whose client ended starts a new
-//! one after a delay, so a slot whose game is over reconnects, as the browser
-//! client does.
+//! inputs: random ones, or with `--play stack`, the moves that place each piece
+//! where a line-clearing heuristic chooses.  When its lifetime ends, it
+//! disconnects cleanly, goes silent until the server drops it, or stays.  A
+//! slot whose client ended starts a new one after a delay, so a slot whose game
+//! is over reconnects, as the browser client does.
 //!
 //! The process writes one CSV row per second with its totals, one row per
 //! event, and one row per finished client.
@@ -23,7 +24,9 @@ use bevy::prelude::*;
 use clap::{Parser, ValueEnum};
 use common::FIXED_TIMESTEP_HZ;
 use common::board::Block;
-use common::data::{SharedGameState, Tetromino};
+use common::data::{
+    Active, BOARD_HEIGHT, BOARD_WIDTH, Cell, INVISIBLE_ROWS, Obstacle, SharedGameState, Tetromino,
+};
 use common::protocol::{Heartbeat, Input, InputChannel, Inputs, ProtocolPlugin};
 use core::net::SocketAddr;
 use core::time::Duration;
@@ -51,6 +54,16 @@ enum Exit {
     Silent,
 }
 
+/// How an active client chooses its inputs
+#[derive(ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]
+enum Play {
+    /// Random inputs at `--input-hz`
+    Random,
+    /// Place each piece with a line-clearing heuristic, and keep one cell of
+    /// the bottom row empty so that every cleared line has blocks below it
+    Stack,
+}
+
 /// Command-line arguments
 #[derive(Parser, Debug, Clone)]
 struct Args {
@@ -72,6 +85,9 @@ struct Args {
     /// Input messages per second of an active client
     #[arg(long, default_value_t = 4.0)]
     input_hz: f64,
+    /// How an active client chooses its inputs
+    #[arg(long, value_enum, default_value_t = Play::Random)]
+    play: Play,
     /// Fraction of the slots whose clients send only heartbeats
     #[arg(long, default_value_t = 0.0)]
     passive: f64,
@@ -256,6 +272,10 @@ struct Virtual {
     heartbeats: u64,
     inputs: u64,
     end: &'static str,
+    /// Active piece and when it was first seen, for the stacking strategy
+    piece: Option<(Entity, Instant)>,
+    /// Last piece that the stacking strategy moved
+    placed: Option<Entity>,
 }
 
 impl Virtual {
@@ -306,6 +326,45 @@ impl Virtual {
             self.app.world_mut().trigger(Disconnect { entity: client });
         }
     }
+
+    /// Move a new active piece to the placement that the stacking strategy
+    /// chooses, once per piece, and return the number of input messages sent
+    fn play_stack(&mut self, now: Instant) -> u64 {
+        let world = self.app.world_mut();
+        let Some((entity, piece)) = world
+            .query_filtered::<(Entity, &Tetromino), With<Active>>()
+            .iter(world)
+            .next()
+            .map(|(entity, piece)| (entity, *piece))
+        else {
+            return 0;
+        };
+        if self.placed == Some(entity) {
+            return 0;
+        }
+        let seen = match self.piece {
+            Some((seen, at)) if seen == entity => at,
+            _ => {
+                self.piece = Some((entity, now));
+                now
+            }
+        };
+        if now - seen < PLAN_DELAY {
+            return 0;
+        }
+        let obstacles: HashSet<Cell> = world
+            .query_filtered::<&Block, With<Obstacle>>()
+            .iter(world)
+            .map(|block| block.cell)
+            .collect();
+        self.placed = Some(entity);
+        best_placement(piece, &obstacles)
+            .map(placement_inputs)
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|&input| self.send_inputs(Inputs(HashSet::from([input]))))
+            .count() as u64
+    }
 }
 
 /// Inputs with their relative weights, without the one that ends the game
@@ -349,6 +408,123 @@ fn between(rng: &mut StdRng, low: f64, high: f64) -> Duration {
 fn gap(rng: &mut StdRng, rate_hz: f64) -> Duration {
     let uniform: f64 = rng.random_range(f64::EPSILON..1.0);
     Duration::from_secs_f64((-uniform.ln() / rate_hz).min(5.0 / rate_hz))
+}
+
+/// Columns of the board
+const COLUMNS: i32 = BOARD_WIDTH as i32;
+/// Rows of the board, with the hidden rows at the top
+const ROWS: i32 = (BOARD_HEIGHT + INVISIBLE_ROWS) as i32;
+/// Cell that the stacking strategy keeps empty, so that the bottom row never
+/// clears
+const RESERVED: Cell = Cell(COLUMNS - 1, 0);
+/// Time between the first sight of a piece and its moves, so that the
+/// obstacles from the previous piece have arrived
+const PLAN_DELAY: Duration = Duration::from_millis(100);
+/// Down inputs per piece, enough to drop through the whole board one row at a
+/// time
+const DROPS: usize = ROWS as usize + 1;
+
+/// Placement of the active piece: clockwise turns, then columns to move, then
+/// a drop
+#[derive(Clone, Copy, Debug)]
+struct Placement {
+    turns: usize,
+    shift: i32,
+}
+
+/// Return the piece changed by the function if the result fits, as the server
+/// applies an input
+fn moved(
+    piece: Tetromino,
+    blocked: &HashSet<Cell>,
+    change: impl Fn(&mut Tetromino),
+) -> Option<Tetromino> {
+    let mut next = piece;
+    change(&mut next);
+    (next.in_bounds() && next.cells().iter().all(|cell| !blocked.contains(cell))).then_some(next)
+}
+
+/// Return where the piece stops when it drops
+fn dropped(piece: Tetromino, blocked: &HashSet<Cell>) -> Tetromino {
+    std::iter::successors(Some(piece), |current| {
+        moved(*current, blocked, |next| next.shift(0, -1))
+    })
+    .last()
+    .unwrap_or(piece)
+}
+
+/// Score of the board after the piece lands, with the weights of a well-known
+/// heuristic for this game: aggregate height, complete lines, holes, and
+/// bumpiness.  The reserved cell counts as filled, except for complete lines.
+fn score(obstacles: &HashSet<Cell>, landed: &Tetromino) -> f64 {
+    let cells: HashSet<Cell> = obstacles.iter().chain(landed.cells()).copied().collect();
+    let full: Vec<i32> = (0..ROWS)
+        .filter(|&y| (0..COLUMNS).all(|x| cells.contains(&Cell(x, y))))
+        .collect();
+    let after: HashSet<Cell> = cells
+        .iter()
+        .chain([&RESERVED])
+        .filter(|cell| !full.contains(&cell.1))
+        .map(|&Cell(x, y)| Cell(x, y - full.iter().filter(|&&line| line < y).count() as i32))
+        .collect();
+    let heights: Vec<i32> = (0..COLUMNS)
+        .map(|x| {
+            after
+                .iter()
+                .filter(|cell| cell.0 == x)
+                .map(|cell| cell.1 + 1)
+                .max()
+                .unwrap_or(0)
+        })
+        .collect();
+    let holes: usize = heights
+        .iter()
+        .zip(0..)
+        .map(|(&height, x)| (0..height).filter(|&y| !after.contains(&Cell(x, y))).count())
+        .sum();
+    let bumpiness: i32 = heights.windows(2).map(|pair| (pair[0] - pair[1]).abs()).sum();
+    let aggregate: i32 = heights.iter().sum();
+    -0.510066 * f64::from(aggregate) + 0.760666 * full.len() as f64
+        - 0.35663 * holes as f64
+        - 0.184483 * f64::from(bumpiness)
+}
+
+/// Return the placement with the best score among the rotations and columns
+/// that the piece reaches
+fn best_placement(piece: Tetromino, obstacles: &HashSet<Cell>) -> Option<Placement> {
+    let blocked: HashSet<Cell> = obstacles.iter().copied().chain([RESERVED]).collect();
+    let blocked = &blocked;
+    std::iter::successors(Some(piece), |current| {
+        moved(*current, blocked, Tetromino::rotate)
+    })
+    .take(4)
+    .enumerate()
+    .flat_map(|(turns, turned)| {
+        let slide = move |step: i32| {
+            std::iter::successors(Some((0, turned)), move |&(shift, current)| {
+                moved(current, blocked, |next| next.shift(step, 0)).map(|next| (shift + step, next))
+            })
+        };
+        slide(-1).chain(slide(1).skip(1)).map(move |(shift, placed)| {
+            let placement = Placement { turns, shift };
+            (placement, score(obstacles, &dropped(placed, blocked)))
+        })
+    })
+    .max_by(|a, b| a.1.total_cmp(&b.1))
+    .map(|(placement, _)| placement)
+}
+
+/// Inputs that carry out the placement, one per message
+fn placement_inputs(placement: Placement) -> Vec<Input> {
+    let side = if placement.shift < 0 {
+        Input::Left
+    } else {
+        Input::Right
+    };
+    std::iter::repeat_n(Input::Rotate, placement.turns)
+        .chain(std::iter::repeat_n(side, placement.shift.unsigned_abs() as usize))
+        .chain(std::iter::repeat_n(Input::Down, DROPS))
+        .collect()
 }
 
 /// A slot keeps one client, and starts a new one when it ends
@@ -446,6 +622,8 @@ impl Loadgen {
             heartbeats: 0,
             inputs: 0,
             end: "",
+            piece: None,
+            placed: None,
         }
     }
 
@@ -510,13 +688,20 @@ impl Loadgen {
                         client.next_heartbeat = now + Duration::from_secs_f64(self.args.heartbeat);
                     }
                 }
-                if !client.passive && self.args.input_hz > 0.0 && now >= client.next_input {
+                let random = self.args.play == Play::Random;
+                if !client.passive && random && self.args.input_hz > 0.0 && now >= client.next_input
+                {
                     let inputs = random_inputs(&mut self.rng);
                     if client.send_inputs(inputs) {
                         client.inputs += 1;
                         self.totals.inputs += 1;
                     }
                     client.next_input = now + gap(&mut self.rng, self.args.input_hz);
+                }
+                if !client.passive && !random {
+                    let sent = client.play_stack(now);
+                    client.inputs += sent;
+                    self.totals.inputs += sent;
                 }
             }
             Phase::Silent if !connected => {

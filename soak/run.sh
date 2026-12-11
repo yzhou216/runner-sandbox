@@ -8,15 +8,16 @@
 #
 #   soak/run.sh soak <snapshot> <out>     scale, bandwidth, and churn
 #   soak/run.sh longrun <snapshot> <out>  steady clients past the tick wrap
+#   soak/run.sh lines <snapshot> <out>    clients that clear lines
 #
 # Each scenario starts a fresh server, samples it with soak/sample.py, and
 # drives it with loadgen processes.  The server runs on CPUs 0 and 1 and the
 # load generators on the rest, when the runner has at least four.  Timings can
-# be shortened for a trial run with SCALE_SECONDS, CHURN_SECONDS, and
-# LONGRUN_SECONDS.
+# be shortened for a trial run with SCALE_SECONDS, CHURN_SECONDS,
+# LONGRUN_SECONDS, and LINES_SECONDS.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-suite=${1:?usage: soak/run.sh soak|longrun <snapshot> <out>}
+suite=${1:?usage: soak/run.sh soak|longrun|lines <snapshot> <out>}
 snapshot=$(realpath "${2:?missing snapshot}")
 out=$(realpath -m "${3:?missing output directory}")
 target=${CARGO_TARGET_DIR:?set CARGO_TARGET_DIR}
@@ -332,10 +333,21 @@ longrun() {
   done
 }
 
+# Clients that stack their pieces and clear lines, with the server counting
+# the lines cleared and the writes to existing blocks, to compare what the
+# server replicates after a line clear
+lines() {
+  local secs=${LINES_SECONDS:-180}
+  export SOAK_BLOCKS=1
+  load lines-debug-n10 "$target/debug/server" 10 "$secs" --play stack
+  unset SOAK_BLOCKS
+}
+
 log "suite $suite on $snapshot, $ncpu CPUs, server on '${server_cpus:-any}', load on '${load_cpus:-any}'"
 case $suite in
   soak) soak ;;
   longrun) longrun ;;
+  lines) lines ;;
   *)
     echo "unknown suite $suite" >&2
     exit 2

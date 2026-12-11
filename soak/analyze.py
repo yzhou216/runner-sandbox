@@ -252,6 +252,53 @@ def bandwidth_rows(directory):
     }
 
 
+def lines_result(directory):
+    """Lines cleared and writes to existing blocks, from the server's counters
+    and the clients' summaries."""
+    soak = read_soak(directory)
+    if not soak or "block_rewrites" not in soak[-1]:
+        return None
+    clients = []
+    for path in sorted(glob.glob(os.path.join(directory, "cl-*.csv"))):
+        clients.extend(read_csv(path))
+    lines = sum(num(r.get("lines"), 0.0) for r in soak)
+    moves = sum(num(r.get("block_moves"), 0.0) for r in soak)
+    rewrites = sum(num(r.get("block_rewrites"), 0.0) for r in soak)
+    seconds = sum(num(r["connected_s"], 0.0) for r in clients)
+    received = sum(num(r["bytes_recv"], 0.0) for r in clients)
+    return {
+        "lines_cleared": int(lines),
+        "block_moves": int(moves),
+        "block_rewrites": int(rewrites),
+        "moves_per_line": moves / lines if lines else math.nan,
+        "rewrites_per_line": rewrites / lines if lines else math.nan,
+        "client_seconds": seconds,
+        "lines_per_client_minute": lines * 60.0 / seconds if seconds else math.nan,
+        "payload_bytes_per_client_s": received / seconds if seconds else math.nan,
+        "client_lines_cleared": int(sum(num(r["lines_cleared"], 0.0) for r in clients)),
+        "client_block_changes": int(sum(num(r["block_changes"], 0.0) for r in clients)),
+        "games_over": sum(1 for r in clients if r["end"] == "dropped"),
+    }
+
+
+def heap_excerpt(text, frames=8):
+    """Keep heaptrack's size lines and, under each, the first source locations
+    outside the standard library, since it cannot demangle the Rust symbols."""
+    kept, depth = [], 0
+    for line in text:
+        stripped = line.strip()
+        if "consumed" in stripped or stripped.isupper() or stripped.startswith(("total", "peak", "calls", "temporary", "bytes", "Debuggee")):
+            kept.append(stripped)
+            depth = 0
+        elif stripped.startswith("at ") and "/rustc/" not in stripped and depth < frames:
+            location = stripped[3:]
+            if "/registry/src/" in location:
+                location = location.split("/registry/src/", 1)[1].split("/", 1)[1]
+            kept.append("    " + location)
+            depth += 1
+    return kept
+
+
 def style_time_axis(ax):
     ax.set_xlabel("minutes since the server started")
     ax.margins(x=0.01)
@@ -480,7 +527,8 @@ def main():
         glob.glob(os.path.join(out, "scale-*"))
         + glob.glob(os.path.join(out, "bandwidth-*"))
         + glob.glob(os.path.join(out, "framecap*"))
-        + glob.glob(os.path.join(out, "noheartbeat-*")),
+        + glob.glob(os.path.join(out, "noheartbeat-*"))
+        + glob.glob(os.path.join(out, "lines-*")),
         key=lambda d: (os.path.basename(d).split("-")[0], os.path.basename(d).split("-")[1], int(re.search(r"(\d+)$", d).group(1))),
     )
     if scale_dirs:
@@ -516,6 +564,23 @@ def main():
                 )
             lines.append("")
 
+    for d in sorted(glob.glob(os.path.join(out, "lines-*"))):
+        result = lines_result(d)
+        if result is None:
+            continue
+        results[f"{os.path.basename(d)}-lines"] = result
+        lines += [f"## Line clears ({os.path.basename(d)})", "",
+                  "Clients place each piece with a line-clearing heuristic and keep one cell of the bottom row empty, "
+                  "so every cleared line has blocks below it.  The server counts the lines cleared and the writes to "
+                  "existing blocks: moves change the cell, rewrites leave it as it was.  Lightyear sends both, and "
+                  "the client ignores a rewrite, so `client block changes` counts moves only.", "",
+                  "| lines cleared | block moves | block rewrites | moves per line | rewrites per line | lines per client-minute | payload B/s per client | client block changes | games over |",
+                  "|---|---|---|---|---|---|---|---|---|",
+                  f"| {result['lines_cleared']} | {result['block_moves']} | {result['block_rewrites']} | "
+                  f"{fmt(result['moves_per_line'], 2)} | {fmt(result['rewrites_per_line'], 2)} | "
+                  f"{fmt(result['lines_per_client_minute'], 2)} | {fmt(result['payload_bytes_per_client_s'], 0)} | "
+                  f"{result['client_block_changes']} | {result['games_over']} |", ""]
+
     for d in sorted(glob.glob(os.path.join(out, "noheartbeat-*"))):
         events = []
         for path in sorted(glob.glob(os.path.join(d, "ev-*.csv"))):
@@ -539,7 +604,9 @@ def main():
         if os.path.exists(path):
             with open(path, errors="replace") as f:
                 text = f.read().splitlines()
-            lines += [f"## Heap profile ({os.path.basename(d)})", "", "```"] + text[:120] + ["```", ""]
+            lines += [f"## Heap profile ({os.path.basename(d)})", "",
+                      "Size lines of `heaptrack.txt` with the first source locations under each.", "",
+                      "```"] + heap_excerpt(text)[:80] + ["```", ""]
 
     rss_plot = plot_scale_rss(out, title)
     if rss_plot:
