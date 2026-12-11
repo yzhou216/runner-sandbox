@@ -1,0 +1,149 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Benchmarks the server of every snapshot under milestone-2/ (each directory
+# there with a server/Cargo.toml) in the release and dev profiles, then prints
+# a table that compares them.  Adding milestone-2/candidate/ adds its jobs.
+name: milestone-2 server-bench
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  snapshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      snapshots: ${{ steps.list.outputs.snapshots }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          snapshots=$(find milestone-2 -mindepth 3 -maxdepth 3 -path '*/server/Cargo.toml' \
+            | cut -d/ -f2 | sort | jq -Rcn '[inputs]')
+          echo "snapshots=$snapshots" | tee -a "$GITHUB_OUTPUT"
+
+  bench:
+    needs: snapshots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        snapshot: ${{ fromJSON(needs.snapshots.outputs.snapshots) }}
+        profile: [release, dev]
+    env:
+      BENCH_SNAPSHOT: ${{ matrix.snapshot }}
+      PROFILE: ${{ matrix.profile }}
+      # The dev profile runs fewer repetitions; it is several times slower
+      BENCH_REPS: ${{ matrix.profile == 'release' && '5' || '3' }}
+      BENCH_TICKS: 2000
+      BENCH_WARMUP: 200
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build every snapshot into the cached target directory
+        run: echo "CARGO_TARGET_DIR=$GITHUB_WORKSPACE/milestone-2/target" >>"$GITHUB_ENV"
+
+      # Dev-profile dependencies, from the warm cache.  The cache is saved
+      # right after the build, so a failing benchmark still leaves it, and
+      # only when nothing was restored, so each push does not add another.
+      - id: dev-cache
+        if: matrix.profile == 'dev'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target
+          key: milestone-2-ubuntu-24.04-${{ github.sha }}
+          restore-keys: milestone-2-ubuntu-24.04-
+      # Release artifacts, under their own key prefix
+      - id: release-cache
+        if: matrix.profile == 'release'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target/release
+          key: milestone-2-release-ubuntu-24.04-${{ github.sha }}
+          restore-keys: milestone-2-release-ubuntu-24.04-
+
+      - name: Apply the benchmark
+        run: milestone-2/bench/apply.sh "milestone-2/$BENCH_SNAPSHOT"
+      - name: Build
+        working-directory: milestone-2/${{ matrix.snapshot }}/server
+        run: |
+          flags=(--locked --lib --features test)
+          if [[ $PROFILE == release ]]; then flags+=(--release); fi
+          cargo test "${flags[@]}" --no-run
+
+      - if: matrix.profile == 'dev' && steps.dev-cache.outputs.cache-matched-key == ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target
+          key: milestone-2-ubuntu-24.04-${{ github.sha }}
+      - if: matrix.profile == 'release' && steps.release-cache.outputs.cache-matched-key == ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target/release
+          key: milestone-2-release-ubuntu-24.04-${{ github.sha }}
+
+      - name: Run the benchmark
+        working-directory: milestone-2/${{ matrix.snapshot }}/server
+        run: |
+          flags=(--locked --lib --features test)
+          if [[ $PROFILE == release ]]; then flags+=(--release); fi
+          out=$GITHUB_WORKSPACE/results/$BENCH_SNAPSHOT-$PROFILE
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          lscpu | tee "$out-lscpu.txt"
+          BENCH_OUT=$out.json cargo test "${flags[@]}" -- tests::bench:: \
+            --ignored --nocapture --test-threads=1 2>&1 | tee "$out.log"
+      - name: Run the per-system profile
+        if: matrix.profile == 'release'
+        working-directory: milestone-2/${{ matrix.snapshot }}/server
+        run: |
+          out=$GITHUB_WORKSPACE/results/$BENCH_SNAPSHOT-$PROFILE-profile
+          BENCH_PROFILE_OUT=$out.json cargo test --locked --lib --features test --release \
+            -- tests::profile:: --ignored --nocapture --test-threads=1 2>&1 | tee "$out.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.snapshot }}-${{ matrix.profile }}
+          path: results/
+          if-no-files-found: ignore
+
+  compare:
+    needs: bench
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          path: results
+          merge-multiple: true
+      - name: Compare the snapshots
+        run: |
+          python3 -I milestone-2/bench/compare.py results | tee comparison.md
+          cat comparison.md >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison
+          path: |
+            comparison.md
+            results/
