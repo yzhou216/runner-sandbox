@@ -8,6 +8,7 @@
     summary.py record ROW SNAPSHOT STATUS [RESULT]
         Print one job's result as JSON.  STATUS is the job's status so far,
         and RESULT the result.json of a feature script, if it wrote one.
+        The input counts of the feature script go along, as a diagnostic.
 
     summary.py checks SNAPSHOT
         Print the results of the checks job as JSON, from the step outcomes
@@ -16,7 +17,8 @@
     summary.py table DIRECTORY SNAPSHOTS
         Print a Markdown table of every result under DIRECTORY, one row per
         check or feature and one column per snapshot in the JSON list
-        SNAPSHOTS, followed by the failed checks.
+        SNAPSHOTS, followed by the failed checks and the keys whose input
+        message the server received more than once.
 """
 
 import json
@@ -38,6 +40,7 @@ def record(row, snapshot, status, result=None):
         data = json.loads(Path(result).read_text())
         entry["detail"] = f"{data['passed']}/{data['total']} checks"
         entry["failures"] = data.get("failures", [])
+        entry["inputs"] = data.get("inputs")
         if data["failed"] and status == "success":
             entry["status"] = "failure"
     return entry
@@ -84,6 +87,18 @@ def table(directory, snapshots):
     ]
     if failures:
         lines += ["", "## Failed checks", ""] + failures
+    twice = [
+        f"- {row} ({snapshot}): {inputs['keys']} keys, {inputs['received']} "
+        f"input messages; more than one at "
+        + ", ".join(f"`{k}`" for k in inputs["more_than_once"])
+        for row in ROWS for snapshot in snapshots
+        for inputs in [(results.get((row, snapshot)) or {}).get("inputs")]
+        if inputs and inputs["more_than_once"]
+    ]
+    if twice:
+        lines += ["", "## Keys received more than once (diagnostic)", "",
+                  "Seconds since the start, client, key, and messages.", ""]
+        lines += twice
     return "\n".join(lines)
 
 

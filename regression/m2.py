@@ -634,6 +634,7 @@ class Harness:
         self.shot_count = 0
         self.missing = set()
         self.keys_sent = []
+        self.inputs = None
         self.server_reader = None
         self.driver_log = open(self.out / "driver.log", "w", buffering=1)
         self.checks_log = open(self.out / "checks.log", "w", buffering=1)
@@ -912,6 +913,8 @@ class Harness:
                  for (at, name, key), count in zip(keys, per_key)
                  if count > 1]
         missing = sum(1 for count in per_key if count == 0)
+        self.inputs = {"keys": len(keys), "received": len(channels[channel]),
+                       "more_than_once": extra, "none": missing}
         self.log(f"inputs: {len(keys)} keys, {len(channels[channel])} input "
                  f"messages on channel {channel}; more than one: "
                  f"{extra or 'none'}; none: {missing}")
@@ -928,6 +931,7 @@ class Harness:
             "failures": [{"check": name, "detail": detail.splitlines()[0][:300]
                           if detail else ""}
                          for name, ok, detail in self.results if not ok],
+            "inputs": self.inputs,
         }
         (self.out / "result.json").write_text(json.dumps(result, indent=2))
         self.log(f"{result['passed']} of {result['total']} checks passed"
