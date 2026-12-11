@@ -8,6 +8,7 @@ use lightyear::prelude::Lifetime;
 use super::*;
 
 mod end_to_end;
+mod multi_client;
 mod net;
 mod rr;
 
