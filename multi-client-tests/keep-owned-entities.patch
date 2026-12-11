@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Mutation: do not despawn a client's entities when its link goes away.
+
+diff --git i/milestone-2/server/src/lib.rs w/milestone-2/server/src/lib.rs
+index a3bd15f..aef0b45 100644
+--- i/milestone-2/server/src/lib.rs
++++ w/milestone-2/server/src/lib.rs
+@@ -51,8 +51,7 @@ pub fn build_app(app: &mut App) {
+     .add_observer(update_score)
+     .add_observer(update_hard_drop)
+     .add_observer(game_over_on_esc)
+-    .add_observer(disconnect_on_game_over)
+-    .add_observer(despawn_owned_entities);
++    .add_observer(disconnect_on_game_over);
+ }
+ 
+ /// Convert given query to a hash map indexed by the owner of each query data.

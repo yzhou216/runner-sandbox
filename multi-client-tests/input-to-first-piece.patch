@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Mutation: apply every client's input to the first active piece.
+
+diff --git i/milestone-2/server/src/game_logic.rs w/milestone-2/server/src/game_logic.rs
+index 9ee6c66..f204a6d 100644
+--- i/milestone-2/server/src/game_logic.rs
++++ w/milestone-2/server/src/game_logic.rs
+@@ -75,7 +75,7 @@ pub fn handle_user_input(
+     let inputs = &trigger.inputs.0;
+     let (Some(state), Some(mut tetromino)) = (
+         take_controlled_by(states, client),
+-        take_controlled_by(tetrominoes, client),
++        tetrominoes.into_iter().next().map(|(tetromino, _)| tetromino),
+     ) else {
+         return;
+     };

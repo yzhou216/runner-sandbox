@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Fix: measure heartbeat times with Bevy's real time instead of the wrapping lightyear tick.
+
+diff --git i/milestone-2/server/src/net.rs w/milestone-2/server/src/net.rs
+index bcde5bf..777baf0 100644
+--- i/milestone-2/server/src/net.rs
++++ w/milestone-2/server/src/net.rs
+@@ -133,15 +133,14 @@ pub fn handle_input(
+ pub fn handle_heartbeat(
+     receivers: Query<(Entity, &mut MessageReceiver<Heartbeat>)>,
+     mut commands: Commands,
+-    timeline: Res<LocalTimeline>,
+-    tick_duration: Res<TickDuration>,
++    time: Res<Time<Real>>,
+ ) {
+     for (client, mut receiver) in receivers {
+         if receiver.receive().last().is_some() {
+             info!("Heartbeat received from {client:?}");
+             commands
+                 .entity(client)
+-                .insert(LastReceived(current_time(&timeline, &tick_duration)));
++                .insert(LastReceived(time.elapsed()));
+         }
+     }
+ }
+@@ -151,11 +150,10 @@ pub fn handle_heartbeat(
+ /// alive client, or despawn the block if none remain.
+ pub fn disconnect_unresponsive_clients(
+     clients: Query<(Entity, &LastReceived)>,
+-    timeline: Res<LocalTimeline>,
+-    tick_duration: Res<TickDuration>,
++    time: Res<Time<Real>>,
+     mut commands: Commands,
+ ) {
+-    let current_time = current_time(&timeline, &tick_duration);
++    let current_time = time.elapsed();
+ 
+     for (entity, LastReceived(last_received_time)) in &clients {
+         if current_time - *last_received_time > DISCONNECT_INTERVAL {

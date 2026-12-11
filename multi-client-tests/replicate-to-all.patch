@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Mutation: replicate every game to every client.
+
+diff --git i/milestone-2/server/src/lib.rs w/milestone-2/server/src/lib.rs
+index a3bd15f..a9c519a 100644
+--- i/milestone-2/server/src/lib.rs
++++ w/milestone-2/server/src/lib.rs
+@@ -110,7 +110,7 @@ pub fn replicate_to<F: QueryFilter>(client: Entity, peer_ids: &Query<&RemoteId,
+     let RemoteId(peer) = peer_ids
+         .get(client)
+         .expect("a connected client must have a remote ID");
+-    Replicate::to_clients(NetworkTarget::Single(*peer))
++    Replicate::to_clients(NetworkTarget::All)
+ }
+ 
+ /// Despawn the entities that a client owns when the client goes away, whether
