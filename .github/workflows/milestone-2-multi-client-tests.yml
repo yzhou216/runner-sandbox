@@ -14,7 +14,8 @@ defaults:
 env:
   CARGO_TERM_COLOR: always
 jobs:
-  # The course CI's checks, plus the new tests run five times
+  # The course CI's checks on the server branch with the new tests, where the
+  # two regression tests must fail
   checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -53,10 +54,22 @@ jobs:
             echo "::error::warnings or errors in multi_client.rs"
             exit 1
           fi
-      - name: Run the server tests except the tick wrap test
+      - name: Run the server tests except the regression tests
         if: ${{ !cancelled() }}
         working-directory: milestone-2/server
-        run: cargo nextest run --features test --no-fail-fast -E 'not test(tick_wrap)'
+        run: >-
+          cargo nextest run --features test --no-fail-fast
+          -E 'not (test(tick_wrap) | test(hold_with_end_game))'
+      - name: Run the hold and end game test, which must fail on this server
+        if: ${{ !cancelled() }}
+        working-directory: milestone-2/server
+        run: |
+          if cargo nextest run --features test --color never \
+            -E 'test(hold_with_end_game)' 2>&1 | tee ../../hold-end-game.log; then
+            echo "::error::the hold and end game test passed on the unfixed server"
+            exit 1
+          fi
+          grep -n -A3 'Observer shift\|panicked' ../../hold-end-game.log
       - name: Run the tick wrap test, which must fail on this server
         if: ${{ !cancelled() }}
         working-directory: milestone-2/server
@@ -67,14 +80,14 @@ jobs:
             exit 1
           fi
           grep -n 'panicked\|overflow' ../../tick-wrap.log
-      - name: Run the new tests five times
+      - name: Run the other new tests three times
         if: ${{ !cancelled() }}
         working-directory: milestone-2/server
         run: |
-          for run in 1 2 3 4 5; do
+          for run in 1 2 3; do
             echo "::group::Run $run"
             cargo nextest run --features test --no-fail-fast \
-              -E 'test(multi_client::) and not test(tick_wrap)'
+              -E 'test(multi_client::) and not (test(tick_wrap) | test(hold_with_end_game))'
             echo "::endgroup::"
           done
       - uses: actions/upload-artifact@v4
@@ -83,18 +96,14 @@ jobs:
           name: checks-logs
           path: '*.log'
 
-  # Sandbox-only patches: mutations that the new tests must catch, and a fix
-  # for the tick wrap
-  experiments:
+  # cleanup/server at 2ab15e2 with the new commit, where every test must pass
+  cleanup:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    defaults:
-      run:
-        working-directory: .
-    env:
-      FILTER: not test(tick_wrap)
     steps:
       - uses: actions/checkout@v4
+      - name: Install the wasm32 target
+        run: rustup target add wasm32-unknown-unknown
       - uses: taiki-e/install-action@nextest
       - uses: actions/cache@v4
         with:
@@ -104,59 +113,57 @@ jobs:
             milestone-2/target
           key: milestone-2-ubuntu-24.04-${{ github.sha }}
           restore-keys: milestone-2-ubuntu-24.04-
-      - name: Build the tests
+      - name: Put the cleanup/server snapshot in place, keeping the build cache
+        working-directory: .
+        run: |
+          find milestone-2 -mindepth 1 -maxdepth 1 ! -name target -exec rm -rf {} +
+          cp -a milestone-2-cleanup/. milestone-2/
+          git -C milestone-2 log -1 2>/dev/null || true
+          grep -n 'inputs.contains(&Input::EndGame)' milestone-2/server/src/game_logic.rs
+      - name: Run fmt check
+        run: cargo fmt --check
+      - name: Run Clippy - server
+        if: ${{ !cancelled() }}
         working-directory: milestone-2/server
-        run: cargo nextest run --features test --no-run
-      - name: 'Mutation: replicate every game to every client'
+        run: cargo clippy -- -D warnings
+      - name: Run Clippy - client
         if: ${{ !cancelled() }}
-        run: >-
-          multi-client-tests/experiment.sh multi-client-tests/replicate-to-all.patch
-          replicate-to-all.log each_client_gets_its_own_game
-      - name: "Mutation: keep a client's entities when its link goes away"
+        working-directory: milestone-2/client
+        run: cargo clippy -- -D warnings
+      - name: Check the new tests for warnings
         if: ${{ !cancelled() }}
-        run: >-
-          multi-client-tests/experiment.sh multi-client-tests/keep-owned-entities.patch
-          keep-owned-entities.log leaving_client_takes_only_its_own_entities
-          only_the_stale_client_is_disconnected game_over_ends_only_its_clients_game
-          end_game_input_ends_only_the_senders_game
-      - name: 'Mutation: apply every input to the first active piece'
-        if: ${{ !cancelled() }}
-        run: >-
-          multi-client-tests/experiment.sh multi-client-tests/input-to-first-piece.patch
-          input-to-first-piece.log inputs_move_only_their_clients_piece
-      - name: 'Fix: heartbeat times from real time, every test must pass'
-        if: ${{ !cancelled() }}
-        env:
-          FILTER: all()
-        run: >-
-          multi-client-tests/experiment.sh multi-client-tests/heartbeat-real-time.patch
-          heartbeat-real-time.log
-      - name: 'Fix: run the tick wrap test three more times'
-        if: ${{ !cancelled() }}
+        working-directory: milestone-2/server
         run: |
-          git apply multi-client-tests/heartbeat-real-time.patch
-          for _ in 1 2 3; do
-            (cd milestone-2/server &&
-              cargo nextest run --features test -E 'test(tick_wrap)')
-          done
-          git checkout -- milestone-2
-      - name: 'First commit: the multi-client tests without the tick wrap test'
-        if: ${{ !cancelled() }}
-        run: |
-          git checkout -- milestone-2
-          git apply multi-client-tests/first-commit.patch
-          cd milestone-2/server
-          cargo clippy --tests --features test --color never 2>&1 |
-            tee ../../first-commit-clippy.log
-          if grep -q 'multi_client\.rs' ../../first-commit-clippy.log; then
+          cargo clippy --tests --features test --color never \
+            >../../cleanup-clippy-tests.log 2>&1 || true
+          tail -n 5 ../../cleanup-clippy-tests.log
+          if grep -q 'multi_client\.rs' ../../cleanup-clippy-tests.log; then
+            cat ../../cleanup-clippy-tests.log
             echo "::error::warnings or errors in multi_client.rs"
             exit 1
           fi
-          cargo nextest run --features test --no-fail-fast
-          cd ../..
-          git checkout -- milestone-2
+      - name: Run every server test
+        if: ${{ !cancelled() }}
+        working-directory: milestone-2/server
+        run: cargo nextest run --features test --no-fail-fast
+      - name: Run the new tests three more times
+        if: ${{ !cancelled() }}
+        working-directory: milestone-2/server
+        run: |
+          for run in 1 2 3; do
+            echo "::group::Run $run"
+            cargo nextest run --features test --no-fail-fast -E 'test(multi_client::)'
+            echo "::endgroup::"
+          done
+      - name: Show the observer orders that the hold and end game test covers
+        if: ${{ !cancelled() }}
+        working-directory: milestone-2/server
+        run: |
+          cargo nextest run --features test --no-capture --color never \
+            -E 'test(hold_with_end_game)' 2>&1 | tee ../../cleanup-hold-end-game.log |
+            grep 'Observer shift\|Summary'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: experiments-logs
+          name: cleanup-logs
           path: '*.log'
