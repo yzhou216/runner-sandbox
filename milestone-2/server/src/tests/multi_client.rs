@@ -5,8 +5,10 @@
 //! its own pair of crossbeam channels, as the provided harness does for one
 //! client.  They check that each client gets its own game, replicated only to
 //! that client, and that inputs, line clears, bag draws, game over, and leaving
-//! affect only the client they belong to.  Every update advances time by a
-//! fixed amount, so the tests are deterministic.
+//! affect only the client they belong to.  One more test runs the server past
+//! the point where lightyear's tick wraps around, which must not disconnect the
+//! clients.  Every update advances time by a fixed amount, so the tests are
+//! deterministic.
 // From: Claude Code (AI-generated)
 
 use std::any::type_name;
