@@ -815,25 +815,29 @@ enum Policy {
         noise: f64,
         end_game: f64,
         steady: bool,
+        /// Keep the rightmost column empty for clears of three or four rows
+        well: bool,
     },
 }
 
 impl Policy {
     fn pick(rng: &mut Rng) -> Policy {
         const GAPS: [u64; 8] = [1, 2, 3, 5, 8, 16, 32, 64];
-        if rng.chance(0.15) {
+        if rng.chance(0.1) {
             Policy::Bot {
                 gap: 1,
                 noise: 0.0,
                 end_game: 0.0,
                 steady: true,
+                well: rng.chance(0.5),
             }
-        } else if rng.chance(0.4) {
+        } else if rng.chance(0.45) {
             Policy::Bot {
                 gap: 1 + rng.below(3),
                 noise: [0.0, 0.02, 0.1][rng.below(3) as usize],
                 end_game: [0.0, 0.0002][rng.below(2) as usize],
                 steady: false,
+                well: rng.chance(0.5),
             }
         } else {
             Policy::Random {
@@ -892,8 +896,10 @@ fn landed(piece: Tetromino, rows: &Rows) -> Tetromino {
     .unwrap_or(piece)
 }
 
-/// Board heuristic: cleared rows, total height, holes, and bumpiness
-fn evaluate(piece: &Tetromino, rows: &Rows) -> f64 {
+/// Board heuristic: cleared rows, total height, holes, and bumpiness.  With
+/// `well`, the rightmost column stays empty until a piece clears three or four
+/// rows there.
+fn evaluate(piece: &Tetromino, rows: &Rows, well: bool) -> f64 {
     let placed = piece
         .cells
         .iter()
@@ -918,15 +924,33 @@ fn evaluate(piece: &Tetromino, rows: &Rows) -> f64 {
                 .count() as i32
         })
         .sum();
-    let bumps: i32 = heights
-        .windows(2)
-        .map(|pair| (pair[0] - pair[1]).abs())
-        .sum();
-    let total: i32 = heights.iter().sum();
-    0.76 * cleared as f64 - 0.51 * total as f64 - 0.36 * holes as f64 - 0.18 * bumps as f64
+    let stack = if well {
+        &heights[..heights.len() - 1]
+    } else {
+        &heights[..]
+    };
+    let bumps: i32 = stack.windows(2).map(|pair| (pair[0] - pair[1]).abs()).sum();
+    let total: i32 = stack.iter().sum();
+    let base = -0.51 * total as f64 - 0.36 * holes as f64 - 0.18 * bumps as f64;
+    if well {
+        let in_well = kept
+            .iter()
+            .filter(|&&row| ((row >> (WIDTH - 1)) & 1) == 1)
+            .count();
+        let clear_bonus = [0.0, -1.0, -0.5, 5.0, 10.0][cleared.min(4)];
+        // Clear anything when the stack gets high
+        let rescue = if stack.iter().max().is_some_and(|&height| height > 14) {
+            2.28 * cleared as f64
+        } else {
+            0.0
+        };
+        base - 4.0 * in_well as f64 + clear_bonus + rescue
+    } else {
+        base + 0.76 * cleared as f64
+    }
 }
 
-fn best_placement(active: &Tetromino, obstacles: &[Block]) -> Tetromino {
+fn best_placement(active: &Tetromino, obstacles: &[Block], well: bool) -> Tetromino {
     let rows = rows_of(obstacles.iter().map(|block| &block.cell));
     successors(Some(*active), |turned| Some(rotated(*turned)))
         .take(4)
@@ -934,7 +958,7 @@ fn best_placement(active: &Tetromino, obstacles: &[Block]) -> Tetromino {
         .filter(|candidate| fits(candidate, &rows))
         .map(|candidate| {
             let down = landed(candidate, &rows);
-            (evaluate(&down, &rows), down)
+            (evaluate(&down, &rows, well), down)
         })
         .max_by(|a, b| a.0.total_cmp(&b.0))
         .map_or(*active, |(_, down)| down)
@@ -945,9 +969,15 @@ fn left_edge(piece: &Tetromino) -> i32 {
 }
 
 fn bot_move(active: &Tetromino, plan: &Plan, view: &View) -> u8 {
+    let rows = rows_of(view.obstacles.iter().map(|block| &block.cell));
+    let resting = !fits(&shifted(*active, 0, -1), &rows);
     let soft = view.states.first().is_some_and(|state| !state.hard_drop);
     let drop = if soft { DOWN | HARD_DROP } else { DOWN };
-    if plan.tries > 30 {
+    if resting {
+        // Wait for the lock, since the server applies inputs after the fixed
+        // update, so an input in the tick of the lock moves the next piece
+        0
+    } else if plan.tries > 30 {
         drop
     } else if shape(active) != shape(&plan.target) {
         ROTATE
@@ -966,6 +996,7 @@ fn bot_keys(
     rng: &mut Rng,
     noise: f64,
     end_game: f64,
+    well: bool,
 ) -> (u8, Option<Plan>) {
     let Some((view, &(entity, active))) =
         view.and_then(|view| view.active.first().map(|first| (view, first)))
@@ -984,7 +1015,7 @@ fn bot_keys(
             let plan = Plan {
                 piece: entity,
                 color: active.color,
-                target: best_placement(&active, &view.obstacles),
+                target: best_placement(&active, &view.obstacles, well),
                 tries: 1,
             };
             (bot_move(&active, &plan, view), Some(plan))
@@ -2792,8 +2823,11 @@ fn choose(slot: &mut Slot, tick: u32, rng: &mut Rng, pre: &Snapshot) -> Option<A
             let (keys, plan) = match session.policy {
                 Policy::Random { end_game, .. } => (random_keys(rng, end_game), None),
                 Policy::Bot {
-                    noise, end_game, ..
-                } => bot_keys(view, session.plan, rng, noise, end_game),
+                    noise,
+                    end_game,
+                    well,
+                    ..
+                } => bot_keys(view, session.plan, rng, noise, end_game, well),
             };
             session.plan = plan;
             session.next_action = tick + 1 + rng.below(session.policy.gap()) as u32;
