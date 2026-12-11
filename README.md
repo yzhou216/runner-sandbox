@@ -120,6 +120,34 @@ hex0 seed through minimal-bootstrap, without bootstrap-files, in
 (`minimal-bootstrap.test` at the same derivation in 47969271052, xgcc in
 48366621315).  The stdenv closure holds no bootstrap-tools.
 
+## Still running
+
+When this session stopped (11:10 UTC on Dec 11), job 2 of 48584010456 was
+still building the extras milestone (`jq`, `ninja`, `python3Minimal`: 122
+derivations with cmake-minimal, python3, perl, openssl, tcl, expect and
+dejagnu), to be followed by `pkgsMusl.stdenv`.  It builds until 02:50 UTC on
+Dec 12, and job 3 carries on from 03:40.  Check it with:
+
+```sh
+repo=yzhou216/runner-sandbox
+gh run view 48584010456 -R "$repo"
+gh run download 48584010456 -R "$repo" -n logs-native-2 -D logs
+gh api "repos/$repo/commits/658a768/check-runs" \
+  -q '.check_runs[] | select(.name | test("memory")) | .name, .output.summary'
+```
+
+The check run of the control 48584010571 stays `in_progress`, as its runner
+died before it could complete it.
+
+## Left for later
+
+- The extras and `pkgsMusl.stdenv`, from 48584010456.
+- Attempt 1 of 48472591854 died 1 h 10 min into the final GCC with a glibc
+  assertion in the runner, long before the links; it happened once, and its
+  cause is unknown.
+- The wait jobs still need a GitHub-hosted runner; when those queue, the
+  chain waits with them.
+
 ## Checking and resuming
 
 ```sh
@@ -145,7 +173,7 @@ actionlint .github/workflows/<name>.yml
 | --- | --- | --- |
 | 48353908938 | a31a81a | failed in `prune.sh`: `nix-instantiate` prints jq as `<drv>!bin`, which `nix-store -qR` rejects; fixed by stripping the output name |
 | 48366621315 | a31a81a | from the cache of 47969271052; job 1: xgcc (6 h 25 min), glibc 2.44 and stage 3 and 4 tools; `native wait 1` (ubuntu-24.04) then sat queued from 02:52 to 04:49, as did every amd64 job of the repository (some for 18 hours), while arm64 jobs ran; cancelled (force-cancel) |
-| 48472591854 | a31a81a | from the cache of 48366621315, wait jobs on ubuntu-24.04-arm; attempt 1 of job 1 died at 06:32 in the final GCC, with no logs, on a runner fault ("Fatal glibc error: pthread_mutex_lock.c:130 (___pthread_mutex_lock): assertion failed" in the runner); attempt 2 (09:01) died the same way at 15:36, about 6 h into the final GCC: "The self-hosted runner lost communication with the server", no logs |
+| 48472591854 | a31a81a | from the cache of 48366621315, wait jobs on ubuntu-24.04-arm; attempt 1 of job 1 died at 06:32 in the final GCC, with no logs and the annotation "Fatal glibc error: pthread_mutex_lock.c:130 (___pthread_mutex_lock): assertion failed" from the runner, about 1 h 10 min into the final GCC, long before its links; cause unknown; attempt 2 (09:01) died the same way at 15:36, about 6 h into the final GCC: "The self-hosted runner lost communication with the server", no logs |
 | 48582975978 | none | limits of a RISE job: BestEffort pod, no memory limit, no swap (`memory.swap.max` 0), `memory.oom.group` 1 on the container cgroup, 4 CPUs, 15.7 GiB, 82 GB of free disk on that node |
 | 48584010456 | b1b97cf | from the cache of 48366621315, with link serialization and the monitor.  Job 1: the final GCC (17:00 to 22:56, 5 h 56 min, lowest MemAvailable 10.1 GB), the stdenv (00:41) and hello (00:45, its tests pass: 6 pass, 1 skip), then the extras until 02:50.  Job 2 from 03:40: extras, `pkgsMusl.stdenv`; running |
 | 48584010571 | a31a81a | control without link serialization: at 21:59 the final GCC ran four `ld` at once, about 1.7 GB each and growing, with 8.2 GB available; the last record, at 22:09, had them at 1.9 to 2.0 GB and 7.0 GB available, and the job then lost its runner ("lost communication", no log), as attempt 2 of 48472591854 did |
