@@ -4,44 +4,31 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# ghc-bootstrap: Nixpkgs' GHC 9.4.8 booted from the source-built 9.0.2, built and tested
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Nixpkgs' `haskell.compiler.ghc948` with `bootPkgs = haskell.packages.ghc902Bootstrap`
+on x86_64-linux, from the yzhou216/nixpkgs branch
+`ghc-bootstrap-503150-ghc948` (one commit on `ghc-bootstrap-503150-climb`),
+and a draft of its pull request in `drafts/pr.md`.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+`ghc948/test.nix` builds the compiler, `hello`, `zlib`, `file-embed`,
+`unix-time` and `aeson` of `haskell.packages.ghc948`, and a program using
+Template Haskell, a C source file and a foreign import, compiled with
+`ghc`, `ghc -threaded` and `ghc -dynamic`.  The workflow
+`ghc-bootstrap-ghc948.yml` takes the binary cache artifact `nix-cache-2` of
+run 48306480423 (the chain from 6.2.2 to 9.0.2 and `ghc948`), builds the rest
+one derivation at a time with the Nix sandbox on, and writes the seconds
+each derivation took to `logs/times.tsv` from the internal-json log.
 
-## Setup
+## Runs
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- 48674667374 at the first commit: passed in 28 minutes.  The compiler
+  derivation is `qvgy82vpakfirkmhdk6zkzb9a20s8kl5-ghc-9.4.8.drv`, the one
+  run 48306480423 built, so `ghc-9.4.8` and the chain were fetched from the
+  cache.  100 derivations were built in 1561 s of build time, among them
+  aeson (63 s), zlib (36 s) and the test program (4 s), and 62 test suites
+  passed.  The longest was vector (193 s).
+- 48306480423 (session `ghc-bootstrap/2026-12-09-climb`): the chain and
+  `ghc948`.  The derivation times in `drafts/pr.md` are the intervals
+  between the start of a derivation and the start of its first dependent in
+  that run's `build.log`.
