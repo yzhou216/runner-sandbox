@@ -9,7 +9,7 @@
 name: nixpkgs strictdeps verify
 on: push
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-mu3
+  group: ${{ github.workflow }}-${{ github.ref }}-mx2
   cancel-in-progress: true
 defaults:
   run:
@@ -22,7 +22,7 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: aarch64-darwin-mx1-mu-fix2, runner: macos-latest, tree: 89793d7a1ab7619e1440f0e743e62d31990692b9, checklogs: fix2 }
+          - { batch: aarch64-darwin-mx2-mdb, runner: macos-latest, tree: 6dc6e95bafb535e79dfbe02c13909e793aa0abee }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
@@ -54,6 +54,22 @@ jobs:
             while IFS=$'\t' read -r attr strict; do
               nix log "$strict" > "results/logs/$attr.full.log" 2>&1 || echo "no log for $attr"
             done
+      - name: List the plugins
+        if: always()
+        run: |
+          [ -s results/info.json ] || exit 0
+          jq -r 'to_entries[] | [.key, .value.strict] | @tsv' results/info.json |
+            while IFS=$'\t' read -r attr strict; do
+              for out in $(nix-store -q --outputs "$strict" || true); do
+                [ -d "$out/lib" ] || continue
+                echo "== $attr $out"
+                ls -l "$out/lib/mysql/plugin" "$out"/lib/libmariadbd* 2>&1 || true
+                for so in "$out"/lib/mysql/plugin/auth_gssapi*.so; do
+                  if [ -e "$so" ]; then otool -L "$so" || true; fi
+                done
+              done
+            done > results/plugins.txt 2>&1 || true
+          cat results/plugins.txt
       - name: Pack the results
         if: always()
         run: tar -cf results.tar results
