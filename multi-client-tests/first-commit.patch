@@ -1,0 +1,140 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# The first commit's tests: drop the tick wrap test that the second commit adds.
+
+diff --git a/milestone-2/server/src/tests/multi_client.rs b/milestone-2/server/src/tests/multi_client.rs
+index 8981587..53d8fc2 100644
+--- a/milestone-2/server/src/tests/multi_client.rs
++++ b/milestone-2/server/src/tests/multi_client.rs
+@@ -5,10 +5,8 @@
+ //! its own pair of crossbeam channels, as the provided harness does for one
+ //! client.  They check that each client gets its own game, replicated only to
+ //! that client, and that inputs, line clears, bag draws, game over, and leaving
+-//! affect only the client they belong to.  One more test runs the server past
+-//! the point where lightyear's tick wraps around, which must not disconnect the
+-//! clients.  Every update advances time by a fixed amount, so the tests are
+-//! deterministic.
++//! affect only the client they belong to.  Every update advances time by a
++//! fixed amount, so the tests are deterministic.
+ // From: Claude Code (AI-generated)
+ 
+ use std::any::type_name;
+@@ -46,9 +44,6 @@ const SYNC_FRAMES: usize = 10;
+ /// Number of frames that a piece resting on something gets to lock.
+ const LOCK_FRAMES: usize = frames(LOCKDOWN_DURATION) + SYNC_FRAMES;
+ 
+-/// Number of fixed steps after which lightyear's 16-bit tick wraps around.
+-const TICK_WRAP: u32 = 1 << 16;
+-
+ /// Return the number of normal frames that cover the given duration.
+ const fn frames(duration: Duration) -> usize {
+     duration.as_nanos().div_ceil(FRAME.as_nanos()) as usize
+@@ -177,13 +172,6 @@ fn record_game_over(game_over: On<GameOver>, mut game_overs: ResMut<GameOvers>)
+     game_overs.0.push(game_over.entity);
+ }
+ 
+-/// Despawn every obstacle on the server, so that idle games never top out.
+-fn clear_obstacles(obstacles: Query<Entity, With<Obstacle>>, mut commands: Commands) {
+-    obstacles
+-        .iter()
+-        .for_each(|entity| commands.entity(entity).despawn());
+-}
+-
+ /// Build a client that connects over the given channels, sends a heartbeat
+ /// every second, and sends the inputs in its outbox.
+ fn build_client(io: CrossbeamIo) -> App {
+@@ -328,15 +316,6 @@ impl MultiRunner {
+         self.frozen.insert(client);
+     }
+ 
+-    /// Make every app advance time by the given duration on each update.
+-    fn set_frame_duration(&mut self, frame: Duration) {
+-        std::iter::once(&mut self.server)
+-            .chain(self.clients.iter_mut())
+-            .for_each(|app| {
+-                app.insert_resource(TimeUpdateStrategy::ManualDuration(frame));
+-            });
+-    }
+-
+     /// Return the link entity of the given client on the server.
+     fn link(&self, client: usize) -> Entity {
+         self.links[client]
+@@ -350,14 +329,6 @@ impl MultiRunner {
+             .is_ok_and(|link| link.contains::<Connected>())
+     }
+ 
+-    /// Return whether the server has recorded a heartbeat time for the client.
+-    fn has_heartbeat(&self, client: usize) -> bool {
+-        self.server
+-            .world()
+-            .get::<LastReceived>(self.link(client))
+-            .is_some()
+-    }
+-
+     /// Hand inputs to the client, which sends them to the server over the
+     /// network.
+     fn send(&mut self, client: usize, inputs: &[Input]) {
+@@ -417,11 +388,6 @@ impl MultiRunner {
+         self.server.world().resource::<GameOvers>().0.clone()
+     }
+ 
+-    /// Return the time that the server's fixed steps have covered.
+-    fn server_fixed_time(&self) -> Duration {
+-        self.server.world().resource::<Time<Fixed>>().elapsed()
+-    }
+-
+     /// Return the server-side entities that pass the filter.
+     fn server_count<F: QueryFilter>(&mut self) -> usize {
+         let world = self.server.world_mut();
+@@ -1018,49 +984,3 @@ fn end_game_input_ends_only_the_senders_game() {
+ 
+     assert_game_ended_alone(&mut runner, QUITTER, &quitter, PLAYING);
+ }
+-
+-// From: Claude Code (AI-generated)
+-#[test]
+-fn server_survives_tick_wrap() {
+-    const CLIENTS: usize = 2;
+-    // Bevy's virtual time advances by at most 250 ms per update
+-    const LONG_FRAME: Duration = Duration::from_millis(250);
+-    let mut runner = MultiRunner::new(CLIENTS, BagType::Deterministic);
+-    runner.wait_for_games();
+-    assert!(
+-        runner.step_until(frames(2 * HEARTBEAT_INTERVAL), |runner| {
+-            (0..CLIENTS).all(|client| runner.has_heartbeat(client))
+-        }),
+-        "the server must have a heartbeat time for every client"
+-    );
+-
+-    // Idle games would top out long before the tick wraps
+-    runner.server.add_systems(Last, clear_obstacles);
+-    // Many fixed steps per update keep the test fast
+-    runner.set_frame_duration(LONG_FRAME);
+-    // Past the wrap by more than the disconnect interval
+-    let target = FRAME * (TICK_WRAP + frames(DISCONNECT_INTERVAL + 2 * HEARTBEAT_INTERVAL) as u32);
+-    let max_frames = target.as_nanos().div_ceil(LONG_FRAME.as_nanos()) as usize;
+-    assert!(
+-        runner.step_until(max_frames, |runner| runner.server_fixed_time() >= target),
+-        "the server must run {} fixed steps",
+-        target.as_nanos() / FRAME.as_nanos()
+-    );
+-
+-    (0..CLIENTS).for_each(|client| {
+-        assert!(
+-            runner.is_linked(client),
+-            "client {client} must stay connected after the tick wraps"
+-        );
+-        assert_eq!(
+-            runner.owned_count::<SharedGameState>(client),
+-            1,
+-            "client {client} must keep its game after the tick wraps"
+-        );
+-        assert_eq!(
+-            runner.client_count::<(With<Client>, With<Connected>)>(client),
+-            1,
+-            "client {client} must still be connected after the tick wraps"
+-        );
+-    });
+-}

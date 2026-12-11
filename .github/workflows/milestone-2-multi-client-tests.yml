@@ -140,6 +140,21 @@ jobs:
               cargo nextest run --features test -E 'test(tick_wrap)')
           done
           git checkout -- milestone-2
+      - name: 'First commit: the multi-client tests without the tick wrap test'
+        if: ${{ !cancelled() }}
+        run: |
+          git checkout -- milestone-2
+          git apply multi-client-tests/first-commit.patch
+          cd milestone-2/server
+          cargo clippy --tests --features test --color never 2>&1 |
+            tee ../../first-commit-clippy.log
+          if grep -q 'multi_client\.rs' ../../first-commit-clippy.log; then
+            echo "::error::warnings or errors in multi_client.rs"
+            exit 1
+          fi
+          cargo nextest run --features test --no-fail-fast
+          cd ../..
+          git checkout -- milestone-2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
