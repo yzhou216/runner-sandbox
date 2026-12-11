@@ -8,8 +8,7 @@ use bevy::prelude::*;
 use common::board::*;
 use common::data::*;
 use common::protocol::{Input, InputChannel, Inputs};
-use lightyear::prelude::client::*;
-use lightyear::prelude::{Connected, MessageSender};
+use lightyear::prelude::{Client, Connected, MessageSender};
 
 // Create a logical tile to insert into a board.
 //
@@ -202,12 +201,36 @@ pub fn handle_user_input(
     }
 }
 
+/// Materials of the tile colors drawn so far, keyed by their sRGBA bytes
+///
+/// Tiles of the same color share one material, so a tile that changes color
+/// gets an existing handle instead of a new material asset that has to be
+/// prepared for the GPU.  Each redraw system keeps its own palette.
+#[derive(Default)]
+pub struct Palette(HashMap<[u8; 4], Handle<ColorMaterial>>);
+
+impl Palette {
+    /// Return the material of the given color, and add it the first time the
+    /// color is drawn.
+    fn material(
+        &mut self,
+        materials: &mut Assets<ColorMaterial>,
+        color: Color,
+    ) -> Handle<ColorMaterial> {
+        self.0
+            .entry(color.to_srgba().to_u8_array())
+            .or_insert_with(|| materials.add(color))
+            .clone()
+    }
+}
+
 /// Give the tile the given color, unless it already has it.
 ///
-/// Comparing first avoids creating a material for every tile in every frame.
+/// Comparing first avoids replacing the material of every tile in every frame.
 fn paint_tile(
     commands: &mut Commands,
     materials: &mut Assets<ColorMaterial>,
+    palette: &mut Palette,
     tile: Entity,
     block: &mut Block,
     color: Color,
@@ -216,7 +239,7 @@ fn paint_tile(
         block.color = color;
         commands
             .entity(tile)
-            .insert(MeshMaterial2d(materials.add(color)));
+            .insert(MeshMaterial2d(palette.material(materials, color)));
     }
 }
 
@@ -227,6 +250,7 @@ fn paint_tile(
 pub fn redraw_board(
     mut commands: Commands,
     mut materials: ResMut<Assets<ColorMaterial>>,
+    mut palette: Local<Palette>,
     tetrominoes: Query<&Tetromino, With<Active>>,
     obstacles: Query<&Block, With<Obstacle>>,
     // note: these are distinct from the obstacles
@@ -245,7 +269,14 @@ pub fn redraw_board(
 
     board.iter_mut().for_each(|(mut block, tile)| {
         let color = colors.get(&block.cell).copied().unwrap_or(BG_COLOR);
-        paint_tile(&mut commands, &mut materials, tile, &mut block, color);
+        paint_tile(
+            &mut commands,
+            &mut materials,
+            &mut palette,
+            tile,
+            &mut block,
+            color,
+        );
     });
 }
 
@@ -256,6 +287,7 @@ pub fn redraw_board(
 pub fn redraw_side_board<Marker: Component>(
     mut commands: Commands,
     mut materials: ResMut<Assets<ColorMaterial>>,
+    mut palette: Local<Palette>,
     mut side_board: Query<(&mut Block, Entity), With<Marker>>,
     tetromino: Option<Single<&Tetromino, With<Marker>>>,
 ) {
@@ -264,6 +296,13 @@ pub fn redraw_side_board<Marker: Component>(
             Some(tetromino) if tetromino.cells().contains(&block.cell) => tetromino.color,
             _ => BG_COLOR,
         };
-        paint_tile(&mut commands, &mut materials, tile, &mut block, color);
+        paint_tile(
+            &mut commands,
+            &mut materials,
+            &mut palette,
+            tile,
+            &mut block,
+            color,
+        );
     });
 }
