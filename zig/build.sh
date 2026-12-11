@@ -9,7 +9,7 @@
 # with --check, so the fetch runs here under the configured sandbox mode and
 # its output is compared with Hydra's.  A line "pkg <attr>" builds <attr> with
 # a dummy attribute so it is built here instead of substituted.  Writes
-# results/<variant>-<shard>.tsv and one log per failure.
+# results/<variant>-<shard>.tsv and one log per entry.
 set -euo pipefail
 
 shard=$1
@@ -44,7 +44,6 @@ while read -r kind attr; do
       ;;
   esac >"$log" 2>&1; then
     status=ok
-    rm "$log"
   else
     status=fail
   fi
