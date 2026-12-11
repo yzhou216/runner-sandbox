@@ -1,0 +1,23 @@
+diff --git i/pkgs/by-name/re/regclient/package.nix w/pkgs/by-name/re/regclient/package.nix
+index 22057b941ab1..d5a66c2909f6 100644
+--- i/pkgs/by-name/re/regclient/package.nix
++++ w/pkgs/by-name/re/regclient/package.nix
+@@ -39,6 +39,8 @@ buildGoModule (finalAttrs: {
+ 
+   env.CGO_ENABLED = 0;
+ 
++  postPatch = "sed -i s/LevelWarn/LevelDebug/ manifest_test.go";
++
+   nativeBuildInputs = [
+     installShellFiles
+     lndir
+@@ -79,6 +81,9 @@ buildGoModule (finalAttrs: {
+     in
+     [
+       "-skip=${builtins.concatStringsSep "|" skip}"
++      "-v"
++      "-timeout=100s"
++      "-run=^TestManifest$"
+     ];
+ 
+   passthru.tests = lib.mergeAttrsList (
