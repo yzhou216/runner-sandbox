@@ -1,4 +1,4 @@
-# nixpkgs: mariadb-embedded and mailutils strictDeps builds on aarch64-darwin
+# nixpkgs: mariadb GSSAPI strictDeps build on aarch64-darwin
 
 <!--
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
@@ -55,3 +55,10 @@ cached build of nixpkgs-unstable 478c8314389e.
   the sandbox denies reading /etc/mail.rc, bind and getcwd.
 - 48804309641: r31 with libmu_dotmail and libmu_mailer added to the
   libraries that mailutils.scm loads first: all 46 libmu_scm tests pass.
+- Session `nixpkgs/2026-12-11-mx2`, on `macos-latest` (aarch64-darwin,
+  `sandbox = relaxed`).
+- 48812347220: mariadb-embedded and mariadb.client from 6dc6e95bafb5 (libkrb5
+  in buildInputs and KRB5_CONFIG on all platforms) build and match the cached
+  Darwin build of 478c8314389e (same references and files): auth_gssapi.so and
+  auth_gssapi_client.so are back and link krb5-1.22.3-lib; `libmariadbd.a` is
+  still merged with cctools libtool.
