@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+"""Results of the milestone-2 regression workflow.
+
+    summary.py record ROW SNAPSHOT STATUS [RESULT]
+        Print one job's result as JSON.  STATUS is the job's status so far,
+        and RESULT the result.json of a feature script, if it wrote one.
+
+    summary.py checks SNAPSHOT
+        Print the results of the checks job as JSON, from the step outcomes
+        in FMT, CLIPPY_SERVER, CLIPPY_CLIENT, NEXTEST and NEXTEST_SUMMARY.
+
+    summary.py table DIRECTORY SNAPSHOTS
+        Print a Markdown table of every result under DIRECTORY, one row per
+        check or feature and one column per snapshot in the JSON list
+        SNAPSHOTS, followed by the failed checks.
+"""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+ROWS = [
+    "build", "fmt", "clippy-server", "clippy-client", "nextest",
+    "basic", "lines-score", "level-up", "hard-drop", "hold", "game-over",
+    "multi-client-kill", "multi-client-stop",
+]
+
+
+def record(row, snapshot, status, result=None):
+    entry = {"row": row, "snapshot": snapshot, "status": status,
+             "detail": "", "failures": []}
+    if result and Path(result).exists():
+        data = json.loads(Path(result).read_text())
+        entry["detail"] = f"{data['passed']}/{data['total']} checks"
+        entry["failures"] = data.get("failures", [])
+        if data["failed"] and status == "success":
+            entry["status"] = "failure"
+    return entry
+
+
+def checks(snapshot):
+    env = os.environ
+    entries = [
+        record("fmt", snapshot, env.get("FMT", "")),
+        record("clippy-server", snapshot, env.get("CLIPPY_SERVER", "")),
+        record("clippy-client", snapshot, env.get("CLIPPY_CLIENT", "")),
+        record("nextest", snapshot, env.get("NEXTEST", "")),
+    ]
+    entries[-1]["detail"] = env.get("NEXTEST_SUMMARY", "")
+    return entries
+
+
+def table(directory, snapshots):
+    results = {}
+    for path in sorted(Path(directory).rglob("*.json")):
+        data = json.loads(path.read_text())
+        for entry in data if isinstance(data, list) else [data]:
+            results[(entry["row"], entry["snapshot"])] = entry
+    words = {"success": "pass", "failure": "**fail**",
+             "cancelled": "cancelled", "skipped": "skipped"}
+    lines = ["# milestone-2 regression", "",
+             "| | " + " | ".join(snapshots) + " |",
+             "|---|" + "---|" * len(snapshots)]
+    for row in ROWS:
+        cells = []
+        for snapshot in snapshots:
+            entry = results.get((row, snapshot))
+            if entry is None:
+                cells.append("no result")
+                continue
+            word = words.get(entry["status"], entry["status"] or "no result")
+            cells.append(word + (f" ({entry['detail']})"
+                                 if entry["detail"] else ""))
+        lines.append(f"| {row} | " + " | ".join(cells) + " |")
+    failures = [
+        f"- {row} ({snapshot}): `{f['check']}`: {f['detail']}"
+        for row in ROWS for snapshot in snapshots
+        for f in results.get((row, snapshot), {}).get("failures", [])
+    ]
+    if failures:
+        lines += ["", "## Failed checks", ""] + failures
+    return "\n".join(lines)
+
+
+def main(args):
+    if args[0] == "record":
+        print(json.dumps(record(*args[1:])))
+    elif args[0] == "checks":
+        print(json.dumps(checks(args[1])))
+    elif args[0] == "table":
+        print(table(args[1], json.loads(args[2])))
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
