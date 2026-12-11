@@ -20,9 +20,9 @@
   # with those hooks swapped into its inputs, so that only the package and
   # the hooks rebuild
   hookRev ? "",
-  # Replace the check phase with check-logs.nix, which prints the test logs
-  # when the checks fail
-  checkLogs ? false,
+  # Mode of check-logs.nix ("logs" or "fix"), which replaces the check phase
+  # and prints the test logs when the checks fail; empty for no change
+  checkLogs ? "",
   system ? builtins.currentSystem,
 }:
 let
@@ -98,7 +98,7 @@ let
 
   variant =
     a:
-    (if checkLogs then import ./check-logs.nix else lib.id) (
+    (if checkLogs != "" then import ./check-logs.nix { mode = checkLogs; } else lib.id) (
       (swapHooks (get fixed a)).overrideAttrs (
         lib.optionalAttrs override { strictDeps = true; } // lib.optionalAttrs structured { __structuredAttrs = true; }
       )
