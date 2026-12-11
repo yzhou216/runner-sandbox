@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds the packages of localnet2/shard-*.txt on aarch64-darwin from Nixpkgs
+# master a39616e2c1c5 under the sandbox mode of the matrix entry.  aiounifi and
+# pymodbus already carry __darwinAllowLocalNetworking on master, so there is no
+# patch: the "localnet" shard builds each attribute on its own, and the
+# "collide" shard builds python313 and python314 together, as nixpkgs-review
+# does, to reproduce the fixed test ports that collided in review runs.
+name: nixpkgs darwin sandbox localnet
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { variant: master, sandbox: "true", shard: localnet, concurrent: "0" }
+          - { variant: master, sandbox: "false", shard: localnet, concurrent: "0" }
+          - { variant: master, sandbox: "true", shard: collide, concurrent: "1" }
+    runs-on: macos-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: sandbox = ${{ matrix.sandbox }}
+      - name: Build the shard
+        env:
+          REV: a39616e2c1c51a6ce9c7476f98004d7c4723dc06
+          VARIANT: ${{ matrix.variant }}
+          CONCURRENT: ${{ matrix.concurrent }}
+        run: bash -x localnet2/build.sh ${{ matrix.shard }}
+      - name: Pack the results
+        if: always()
+        run: tar -cf results.tar results
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.variant }}-${{ matrix.sandbox }}-${{ matrix.shard }}
+          path: results.tar
