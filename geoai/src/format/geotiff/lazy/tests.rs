@@ -467,18 +467,21 @@ fn chunks_that_cannot_be_decoded_fail_computations() -> Result<()> {
     Ok(())
 }
 
+fn chunk(bytes: u64) -> impl FnOnce() -> (Decoded, u64) {
+    move || (Arc::new(()), bytes)
+}
+
+fn cached() -> (Decoded, u64) {
+    panic!("a cached chunk was decoded again")
+}
+
 /// The cache drops the chunk used least recently to make room for another,
 /// never holds more than its capacity, and drops the chunks of a raster that
 /// is dropped.
 #[test]
 fn the_cache_drops_the_least_recently_used_chunks() {
-    fn chunk(bytes: u64) -> impl FnOnce() -> (Decoded, u64) {
-        move || (Arc::new(()), bytes)
-    }
-    fn cached() -> (Decoded, u64) {
-        panic!("a cached chunk was decoded again")
-    }
     let cache = Cache::new(100);
+    cache.grow(1000);
     cache.get((0, 0), chunk(40));
     cache.get((0, 1), chunk(40));
     cache.get((0, 0), cached);
@@ -492,10 +495,29 @@ fn the_cache_drops_the_least_recently_used_chunks() {
         chunk(40)()
     });
     assert!(decoded, "the least recently used chunk was kept");
-    cache.forget(1);
+    cache.forget(1, 0);
     assert_eq!(cache.bytes(), 40);
-    cache.set_capacity(30);
+    cache.set_limit(30);
     assert_eq!(cache.bytes(), 0);
+}
+
+/// The cache holds no more than the open rasters need, however large its
+/// limit, and less once a raster is dropped.
+#[test]
+fn the_cache_holds_what_open_rasters_need() {
+    let cache = Cache::new(1000);
+    cache.grow(60);
+    cache.grow(40);
+    for index in 0..5 {
+        cache.get((0, index), chunk(20));
+    }
+    assert_eq!(cache.bytes(), 100);
+    cache.get((0, 5), chunk(20));
+    assert_eq!(cache.bytes(), 80);
+    cache.get((0, 5), cached);
+    cache.forget(1, 40);
+    assert!(cache.bytes() <= 60);
+    cache.get((0, 5), cached);
 }
 
 /// Dropping a lazy raster drops its chunks from the cache.

@@ -159,14 +159,17 @@ time, so a change applies to the next computation.
 
 - `geoai.read` decodes a file whose image takes at most an eighth of the
   budget whole.  A larger one is decoded a tile or strip at a time where it
-  is sampled, keeping the decoded tiles in a cache of half the budget, so
-  `geoai.read` returns at once whatever the size of the file.
+  is sampled, so `geoai.read` returns at once whatever the size of the
+  file.  Decoded tiles are kept while a computation may use them again, in
+  at most half the budget, so a reduced view of a national file takes a
+  few hundred MB to a few GB however large the budget.
 - `geoai.write(layer, path)` and `hazard.evaluate_to(path, ...)` compute as
-  many rows as fit in a quarter of the budget, and write them before
-  computing the next, so the result may be of any size.  A local file is
-  written beside `path` and an object to a temporary file, and the result
-  replaces any earlier file only once complete, so a failed write leaves
-  that file as it was, and a layer may be written over a file it reads.
+  many rows as fit in a quarter of the budget and in 1 GiB, and write them
+  before computing the next, so the result may be of any size.  A local
+  file is written beside `path` and an object to a temporary file, and the
+  result replaces any earlier file only once complete, so a failed write
+  leaves that file as it was, and a layer may be written over a file it
+  reads.
   A result over 2 GiB is written as a BigTIFF.
 - `layer.compute`, `hazard.evaluate`, `Raster.from_numpy`, and
   `raster.to_numpy` hold the whole raster in memory, and `to_numpy` its

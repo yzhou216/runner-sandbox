@@ -22,7 +22,35 @@ Then start a new session of Claude Code, Codex, or another AI agent, and ask
 it for a hazard map.  The command installs geoai in `~/.geoai` and the geoai
 skill, which teaches agents to use it; run it again to update both.
 [install.sh](install.sh) explains what it does and how to remove geoai.
-Windows is not supported yet.
+
+### Windows
+
+These steps do what `install.sh` does, but have not been tested on Windows
+yet; please report what fails.  First install:
+
+- Python 3.9 or later from <https://www.python.org/downloads/>;
+- Git from <https://git-scm.com/download/win>;
+- Rust from <https://rustup.rs>, accepting its offer to install the Visual
+  Studio C++ Build Tools, which geoai needs to compile.
+
+Then, in a new PowerShell window:
+
+```powershell
+py -3 -m venv $HOME\.geoai
+& $HOME\.geoai\Scripts\python.exe -m pip install --upgrade pip numpy matplotlib
+$env:GIT_LFS_SKIP_SMUDGE = "1"
+& $HOME\.geoai\Scripts\python.exe -m pip install --force-reinstall --no-deps `
+  "geoai @ git+https://codeberg.org/yiyu/geoai.git@master#subdirectory=python"
+& $HOME\.geoai\Scripts\python.exe -m geoai skill install
+```
+
+To update geoai and its skill, run the commands again from the one that
+sets `GIT_LFS_SKIP_SMUDGE`.  To remove geoai:
+
+```powershell
+& $HOME\.geoai\Scripts\python.exe -m geoai skill uninstall
+Remove-Item -Recurse -Force $HOME\.geoai
+```
 
 ## Getting started
 

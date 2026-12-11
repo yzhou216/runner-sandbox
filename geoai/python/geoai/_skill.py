@@ -32,9 +32,9 @@ _HEADER = re.compile(r"\A<!--.*?-->\s*", re.DOTALL)
 # At most 200 characters, the limit of claude.ai, and without ": ", which
 # would end the YAML value in the skill file's front matter
 _DESCRIPTION = (
-    "Inspect, summarize, and compute with GeoTIFF rasters in Python using"
-    " geoai, such as statistics, areas, maps, and hazard or risk classes."
-    "  Use for any question about .tif raster files or hazard maps."
+    "Read, sample, summarize, and compute with GeoTIFF rasters in geoai,"
+    " such as values at places, statistics per province, maps, and hazard"
+    " classes.  Use for any question about .tif files or hazard maps."
 )
 
 _SKILL = """\

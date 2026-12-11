@@ -12,6 +12,7 @@ them.
 
 import argparse
 import inspect
+import os
 import sys
 
 import geoai
@@ -68,6 +69,8 @@ def check(paths):
             "geoai check needs numpy: install it with"
             f" {_skill.python()} -m pip install numpy"
         )
+    # A small budget, so that describing large files keeps few tiles
+    os.environ.setdefault("GEOAI_MAX_MEMORY", "2GB")
     _check.check(paths)
 
 

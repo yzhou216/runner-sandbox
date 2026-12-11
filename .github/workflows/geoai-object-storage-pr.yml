@@ -101,9 +101,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: dtolnay/rust-toolchain@stable
-      - name: Run the tests of master at fde4816
+      - name: Run the tests of master at 94ad9d2
         run: |
           git clone -q https://codeberg.org/yiyu/geoai.git master
           cd master
-          git checkout -q fde4816
+          git checkout -q 94ad9d2
           cargo test --locked --no-fail-fast

@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use anyhow::Context;
 use geoai::{
-    geo::{Constant, Grid, Layer},
+    geo::{Constant, Grid, Layer, Zones},
     hazard::SampleType,
     raster::Raster,
 };
@@ -126,4 +126,27 @@ impl PyLayer {
 #[pyfunction]
 pub fn constant(py: Python<'_>, value: f64) -> PyResult<Bound<'_, PyLayer>> {
     PyLayer::create(py, Arc::new(Constant(value)), None)
+}
+
+/// Layer of the zone containing each point, numbered from 1 in the order of
+/// `features`, each a list of rings in longitude and latitude if `lonlat`,
+/// and otherwise in `crs`.  `geoai.zones` reads them from GeoJSON.
+#[pyfunction]
+#[pyo3(name = "_zones")]
+pub fn zones(
+    py: Python<'_>,
+    features: Vec<Vec<Vec<(f64, f64)>>>,
+    crs: PyCrs,
+    lonlat: bool,
+) -> Result<Bound<'_, PyLayer>> {
+    let layer = py.detach(move || -> anyhow::Result<Zones> {
+        let mut features = features;
+        if lonlat {
+            for vertex in features.iter_mut().flatten().flatten() {
+                *vertex = crs.0.from_lonlat(vertex.0, vertex.1)?;
+            }
+        }
+        Zones::new(&features, Some(crs.0))
+    })?;
+    Ok(PyLayer::create(py, Arc::new(layer), None)?)
 }

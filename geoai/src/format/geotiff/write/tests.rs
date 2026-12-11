@@ -160,7 +160,7 @@ fn failed_writes_leave_no_file() -> Result<()> {
     let error = write().unwrap_err();
     assert_eq!(
         format!("{error:#}"),
-        "at (0.5, -650.5): missing value, and no nodata to write instead"
+        "at (0.5, -650.5): missing value, and no nodata to write instead: give a nodata value, such as NaN for f32 or 255 for u8"
     );
     assert!(files(&directory)?.is_empty());
 

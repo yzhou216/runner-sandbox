@@ -7,10 +7,13 @@
 //!
 //! Before an allocation proportional to the size of a raster, geoai checks
 //! that it fits in the [`Budget`], and otherwise fails with a [`MemoryLimit`]
-//! instead of exhausting the computer's memory.  Of the budget, half is for
-//! the tiles that large files decode as they are read, an eighth for the
-//! tiles that threads keep beside them, a quarter for the rows that a
-//! computation holds at once, and the rest for everything else.
+//! instead of exhausting the computer's memory.  Of the budget, up to half is
+//! for the tiles that large files decode as they are read, as many as
+//! computations sweeping their rows use again, an eighth for the tiles that
+//! threads keep beside them, a quarter, but at most 1 GiB, for the rows that
+//! a computation holds at once, and the rest for everything else.  The tiles
+//! and rows take no more than they need, so a computation that the budget
+//! would allow more memory uses no more of it.
 
 use std::{env, error, fmt};
 

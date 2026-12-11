@@ -13,7 +13,9 @@ values in them, and what to do about the operations it lacks.
 
 Operators on layers build an expression, which computes nothing.
 `pixelwise` turns an expression into a layer, and only a layer can be
-computed:
+computed.  `compute` raises an error at the first missing pixel unless it is
+given `nodata`, the value to write there: pass `nodata=float("nan")` for
+`f32`, or a value outside the data, such as 255, for `u8`.
 
 ```python
 import geoai
@@ -137,8 +139,45 @@ floats, which store most decimals approximately: a pixel written as 0.7 holds
 0.69999999, so `depth >= 0.7` fails there.  Put thresholds between the values
 that matter rather than on them, such as `depth >= 0.65`.
 
+Integer files are read exactly, so thresholds on whole numbers, such as
+`landslide >= 4` on classes from 1 to 5, are exact.
+
 A result too large for its output type is an error when computed, naming the
 pixel: more than about 3.4e38 for `f32`, or outside 0 to 255 for `u8`.
+
+### Scaled integers
+
+Some files store a measurement as integers with a scale factor and an
+offset: the value meant is `sample * scale + offset`.  geoai does not apply
+them, so expressions see the stored integers.  The `stored:` line of
+`python -m geoai check` shows the scale and offset, and flags them.  For a
+file with scale 0.0001, such as an index from 0 to 1 stored as 0 to 10,000,
+either convert thresholds to stored units, which keeps them exact:
+
+```python
+import numpy as np
+from geoai import Grid, Raster
+
+samples = np.array([[0, 4999, 5000, 5001, 10000]], "float32")
+stored = Raster.from_numpy(samples, Grid(5, 1))
+scale, offset = 0.0001, 0.0
+threshold = round((0.5 - offset) / scale)            # 5000 stored units
+above_half = pixelwise(if_(stored > threshold, 1, 0))
+print(above_half.compute(dtype="u8").to_numpy())     # [[0 0 0 1 1]]
+```
+
+Round the converted threshold: `0.7 / 0.0001` is 6999.999999999999 in
+floating point, so `stored >= 0.7 / scale` would also keep 6999.
+
+or scale the layer first, then compare as with any 32-bit value:
+
+```python
+index = pixelwise(stored * scale + offset)
+print(index.compute().to_numpy())                    # [[0. 0.4999 0.5 0.5001 1.]]
+```
+
+Say which you did, and keep stored units out of a report: an index above
+0.5, not above 5000.
 
 ## Output types
 
@@ -167,7 +206,19 @@ classes = pixelwise({"pga": pga},
 print(capped.compute(nodata=-1).stats(), classes.compute(dtype="u8").stats())
 ```
 
-The forms are those of `pixelwise` in hazard files, as the
-`defining-hazards` guide lists: `!=` does not exist there, so write
+The forms are those of `pixelwise` in hazard files, as "Writing a hazard"
+in the `hazards` guide lists: `!=` does not exist there, so write
 `(not (= a b))`.  A dict value must be a layer, a finite number, or `None`,
 not an expression: pass an expression through `pixelwise` first.
+
+## Traps that give no error
+
+- A condition on a missing value is missing, so `cond` and `if_` give a
+  missing result there: test `missing(x)` first.
+- A computed value equal to the `nodata` value is saved, then read back as
+  missing.
+- A threshold on a 32-bit value such as 0.7 misses pixels holding 0.7.
+- A scale factor in the file is not applied: thresholds compare with the
+  stored integers.
+- A layer made by `pixelwise` has no CRS, so a hazard does not check it.
+- `geoai.write` replaces an existing file without warning.

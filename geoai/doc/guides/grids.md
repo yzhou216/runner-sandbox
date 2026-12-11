@@ -14,8 +14,8 @@ how to choose, crop, align, and compare grids, CRSs included.
 A `Grid` is `width` by `height` pixels, north up.  Its `origin` is the
 upper-left corner of the upper-left pixel, and `pixel_size` is the width and
 height of a pixel, both positive, in the units of its CRS: degrees for a
-geographic CRS such as EPSG:4326, usually metres for a projected one.  Rows
-run from north to south.
+geographic CRS such as EPSG:4326, usually metres for a projected one such as
+a UTM zone.  Rows run from north to south.
 
 ```python
 import geoai
@@ -33,6 +33,9 @@ geoai does not check the pixel size: a negative or zero size gives a grid
 with inverted or empty bounds that samples nothing.  Two grids compare equal
 only if every number is equal, so grids read from different files often
 differ by rounding, such as 0.005 against 0.005000000000000009.
+
+`read_grid` reads only the grid of a file, without its pixels, so it is the
+quick way to learn the size of a file before computing anything.
 
 ## How values move between grids
 
@@ -57,9 +60,14 @@ Repeating and skipping matter:
   pixels 10 times smaller in each direction counts everyone 100 times.
   Convert counts to densities first, or bring the other data to the coarser
   grid instead, as the `recipes` guide shows for exposure.
-- **Skipping biases statistics.**  A coarser grid picks one pixel in each
-  block, which is fine for a quick picture but not for a mean or a maximum.
-  Aggregate with numpy instead:
+- **Skipping gives a sample, not a summary.**  A coarser grid reads one
+  pixel in each block, evenly spread: a reduced view.  That is right for a
+  picture, and close enough for the share of a class or the mean of a large
+  area, which come out within a fraction of a percent on millions of
+  pixels.  It is wrong for a maximum, a minimum, a rare class, or a small
+  area, which a sample can miss.  For those, compute every pixel, a band at
+  a time for a large file, as the `large-files` guide shows, or aggregate
+  blocks with numpy on a file small enough to hold:
 
 ```python
 import numpy as np
@@ -67,8 +75,8 @@ import geoai
 
 pga = geoai.read("pga.tif").compute(nodata=float("nan")).to_numpy()   # 500 x 500
 blocks = pga.reshape(50, 10, 50, 10)                # 10 x 10 pixels per block
-mean = np.nanmean(blocks, axis=(1, 3))               # or np.nanmax, np.nanmin
-print(mean.shape)
+peak = np.nanmax(blocks, axis=(1, 3))               # or np.nanmean, np.nanmin
+print(peak.shape)
 ```
 
 ## Choosing the output grid
@@ -78,7 +86,7 @@ default: the grid of the file a layer was read from, the grid of the first
 input of `pixelwise` that has one, or the grid of a hazard's first raster
 input in the order of its signature.  The order of operands therefore
 matters: `small + large` takes the grid of `small`.  A layer made only of
-constants has no grid, so `compute` needs one.
+constants or zones has no grid, so `compute` needs one.
 
 Pass a grid to choose the extent and resolution of the result.  To crop to
 an area, take a window on the pixel edges of an input, so that no pixel is
@@ -86,7 +94,6 @@ shifted or resampled:
 
 ```python
 import math
-import geoai
 from geoai import Grid
 
 def window(grid, west, south, east, north):
@@ -102,50 +109,57 @@ manila = window(pga.grid, 120.8, 14.3, 121.2, 14.8)
 print(manila, pga.compute(manila, nodata=-9999).stats())
 ```
 
-The window rounds outwards, so it may extend a pixel beyond the box.
+The window rounds outwards, so it may extend a pixel beyond the box.  The
+box is in the CRS of the grid: for a UTM grid, convert its corners from
+longitude and latitude with `grid.crs.from_lonlat` first.
 
 ## Aligning grids from different sources
 
 Inputs on different grids are combined on the output grid, each sampled at
-the output's pixel centers.  Before combining, compare the grids:
+the output's pixel centers.  `python -m geoai check` compares every pair of
+files it is given:
 
-- **Same CRS?**  See below.
-- **Overlap.**  Where a required input does not cover the output, the
-  result is missing.
-- **Pixel size.**  A tenfold difference means one input is repeated or
-  skipped tenfold; decide whether that suits the quantity.
-- **Pixel edges.**  Grids with the same pixel size but origins offset by a
-  fraction of a pixel sample pixels next to the intended ones.  Grids meant
-  to match should share their pixel edges exactly, or the finer one should
-  be the output.
+| Line | Meaning |
+| --- | --- |
+| `same grid` | Every number matches: combine them as they are |
+| `overlap: 99.99% of a.tif, 100% of b.tif` | How much of each the other covers; a percentage that reads 100% is exactly 100% |
+| `pixels line up, but the second starts +1 columns and +1 rows from the first ...` | Same pixel edges, different extent: computed on either grid, every pixel takes exactly one pixel of the other, and is missing where the other ends |
+| `! pixels are offset by 0.50 x 0.00 of a pixel` | The pixel edges differ: sampling one on the other's grid shifts its values by up to half a pixel |
+| `pixel size ratio 10` | One input is repeated or skipped tenfold on the other's grid |
+| `! different CRS` | See the next section |
+
+Grids that line up but differ by a pixel or two, as layers of one dataset
+cut separately often do, are harmless once you choose one grid to compute
+on and say which.  Grids offset by a fraction of a pixel sample pixels next
+to the intended ones: prefer the grid of the finer or the more important
+input as the output, and mention the shift.
+
+The same comparison in Python:
 
 ```python
-import geoai
+def offset(a, b):
+    """Columns and rows from the origin of grid a to that of grid b, in
+    pixels of a."""
+    (wa, ha) = a.pixel_size
+    return (b.origin[0] - a.origin[0]) / wa, (a.origin[1] - b.origin[1]) / ha
 
-def compare(a, b):
-    ab, bb = a.bounds, b.bounds
-    width = min(ab.east, bb.east) - max(ab.west, bb.west)
-    height = min(ab.north, bb.north) - max(ab.south, bb.south)
-    overlap = max(width, 0) * max(height, 0)
-    area = lambda bounds: (bounds.east - bounds.west) * (bounds.north - bounds.south)
-    print("same CRS:", a.crs == b.crs)
-    print("overlap:", f"{overlap / area(ab):.0%} of the first,",
-          f"{overlap / area(bb):.0%} of the second")
-    print("pixel size ratio:", a.pixel_size[0] / b.pixel_size[0])
-
-compare(geoai.read_grid("pga.tif"), geoai.read_grid("population.tif"))
+print(offset(pga.grid, manila))        # (159.0, 139.0) up to rounding: aligned
 ```
 
 ## CRSs
 
-geoai does not reproject.  Inputs combined in one computation must be in the
-same CRS, and only `Hazard.evaluate` checks it: a raster input in another CRS
-than the output raises an error.  Everything else proceeds silently:
+geoai does not reproject rasters.  Inputs combined in one computation must
+be in the same CRS, and only `Hazard.evaluate` checks it: a raster input in
+another CRS than the output raises an error.  Everything else proceeds
+silently:
 
 - `compute` onto a grid in another CRS samples the layer at the grid's
   coordinates as if they were in the layer's CRS.  A layer in degrees
   sampled at UTM coordinates in metres is missing everywhere; a grid with the
   right numbers but the wrong CRS gives values labeled with the wrong CRS.
+- `sample(x, y)` takes coordinates in the layer's CRS, and returns `None`
+  for a point given in another, such as longitude and latitude on a UTM
+  layer.
 - `pixelwise` over rasters in different CRSs gives a missing result
   everywhere, without mentioning the CRS.
 - A layer made by `pixelwise` has no CRS, so a hazard does not check it.
@@ -153,10 +167,17 @@ than the output raises an error.  Everything else proceeds silently:
   everywhere instead of an error.
 - A file whose CRS geoai cannot identify has none, and is never checked.
 
-So check `grid.crs` of every input yourself.  To combine rasters in
-different CRSs, reproject one with rasterio first, as the `interop` guide
-shows: bilinear or cubic for continuous values, nearest for classes and
-masks.
+So check `grid.crs` of every input yourself.  What geoai converts:
+
+- **Points:** `crs.from_lonlat(lon, lat)` and `crs.to_lonlat(x, y)`
+  convert between longitude and latitude and a UTM zone of WGS 84, as the
+  `zones` guide shows.
+- **Polygons:** `geoai.zones` converts GeoJSON polygons to the CRS of the
+  layers they are combined with.
+- **Rasters:** not at all.  Reprojecting a raster needs another package,
+  such as rasterio, which is not installed with geoai: ask the user before
+  installing it, as the `interop` guide shows.  Use bilinear or cubic
+  resampling for continuous values, nearest for classes and masks.
 
 ## Pixel sizes in degrees
 
@@ -164,14 +185,16 @@ A degree of longitude spans 111.32 km at the equator and less towards the
 poles, in proportion to the cosine of the latitude, while a degree of
 latitude spans about 110.6 km everywhere.  So pixels of a geographic grid
 cover less ground the further they are from the equator, and their area
-varies by row.  The `results` guide computes the area of each row; distances
-in pixels, such as for a buffer, need the same correction:
+varies by row.  The `reporting` guide computes the area of each row, on
+geographic and UTM grids; distances in pixels, such as for a buffer, need
+the same correction:
 
 ```python
-import math
-
 latitude, pixel = 14.5, 0.005
 east_west_km = pixel * 111.32 * math.cos(math.radians(latitude))
 north_south_km = pixel * 110.57
 print(f"{east_west_km * 1000:.0f} m x {north_south_km * 1000:.0f} m")
 ```
+
+Pixels of a UTM grid are squares of the same size everywhere, in metres,
+with areas distorted by at most a few tenths of a percent within the zone.

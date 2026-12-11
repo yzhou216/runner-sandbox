@@ -7,8 +7,14 @@
 //!
 //! A [`LazyRaster`] decodes each chunk of its image, a tile or a strip, when a
 //! sample first falls in it.  Decoded chunks are kept in a [`Cache`] that all
-//! lazy rasters share, of half the memory budget, which drops the chunks used
-//! least recently first.  Each thread also remembers the last few chunks it
+//! lazy rasters share, which drops the chunks used least recently first.  It
+//! holds the rows of chunks that the threads of a computation are sampling,
+//! two for each thread and open raster, but no more than half the memory
+//! budget.  A larger cache would only help a computation that samples the
+//! same chunks again much later, such as a second pass over the file, and
+//! decoding them again takes little time beside sampling them: a reduced
+//! view decodes a whole national file in about a second.  Each thread also
+//! remembers the last few chunks it
 //! sampled, so that most samples, which fall in the chunk of the sample
 //! before, take no lock.
 
@@ -63,8 +69,8 @@ thread_local! {
 /// `decoder`, whose `grid` and `nodata` text the decoder has read, decoded a
 /// chunk at a time.  Decoders for other threads read `file`, so the layer
 /// goes on reading it should `location` come to name another file.
-/// The cache of decoded chunks holds half of `budget` from now on, and each
-/// chunk must fit in it.
+/// The cache of decoded chunks holds at most half of `budget` from now on,
+/// and each chunk must fit in the budget.
 pub(super) fn open(
     location: &Location,
     file: Arc<File>,
@@ -73,7 +79,7 @@ pub(super) fn open(
     nodata: Option<&str>,
     budget: &Budget,
 ) -> Result<Arc<dyn Layer>> {
-    CACHE.set_capacity(budget.bytes / 2);
+    CACHE.set_limit(budget.bytes / 2);
     open_in(location, file, decoder, grid, nodata, budget, &CACHE)
 }
 
@@ -128,6 +134,9 @@ struct LazyRaster<T> {
     file: Arc<File>,
     /// Bytes of a whole decoded chunk.
     chunk_bytes: usize,
+    /// Bytes of the chunks that a sweep over the raster reuses, for which
+    /// the cache makes room.
+    sweep_bytes: u64,
     /// Bytes of the chunks that each thread may remember beyond the one it
     /// is sampling, which the cache may have dropped: together an eighth of
     /// the budget.
@@ -155,6 +164,12 @@ impl<T: LazySample> LazyRaster<T> {
         let chunk_bytes = usize::try_from(layout.chunk_pixels())? * mem::size_of::<T>();
         let what = format!("a {} of the decoded image", layout.kind());
         budget.ensure_fits(chunk_bytes as u64, &what)?;
+        let threads = rayon::current_num_threads() as u64;
+        // Threads sample rows of a grid far apart, each its own row of
+        // chunks, and room for as many again keeps them while the next rows
+        // are decoded
+        let sweep_bytes = 2 * threads * u64::from(layout.across) * chunk_bytes as u64;
+        cache.grow(sweep_bytes);
         Ok(Self {
             id: NEXT_ID.fetch_add(1, Ordering::Relaxed),
             location: location.clone(),
@@ -163,7 +178,8 @@ impl<T: LazySample> LazyRaster<T> {
             layout,
             file,
             chunk_bytes,
-            memo_bytes: budget.bytes / 8 / rayon::current_num_threads() as u64,
+            sweep_bytes,
+            memo_bytes: budget.bytes / 8 / threads,
             decoders: Mutex::new(vec![decoder.with_limits(limits_for(chunk_bytes))]),
             cache,
             failure: OnceLock::new(),
@@ -258,11 +274,12 @@ impl<T: LazySample> Layer for LazyRaster<T> {
     }
 }
 
-/// The chunks of a dropped raster leave the cache.  The few that threads
-/// remember are dropped as they sample others.
+/// The chunks of a dropped raster leave the cache, and so does the room made
+/// for them.  The few that threads remember are dropped as they sample
+/// others.
 impl<T> Drop for LazyRaster<T> {
     fn drop(&mut self) {
-        self.cache.forget(self.id);
+        self.cache.forget(self.id, self.sweep_bytes);
     }
 }
 
@@ -413,7 +430,8 @@ impl Memo {
 }
 
 /// Decoded chunks of lazy rasters, of at most a capacity in bytes, which
-/// drops the chunks used least recently first.
+/// drops the chunks used least recently first.  Its capacity is the room
+/// that the open rasters need, within a limit.
 ///
 /// Threads take its lock each time they sample a chunk other than the few
 /// they remember.  Chunks are dropped in batches, each down to nine tenths of
@@ -423,7 +441,10 @@ struct Cache {
 }
 
 struct State {
-    capacity: u64,
+    /// Bytes that the cache may hold, whatever the rasters need.
+    limit: u64,
+    /// Bytes that sweeps over the open rasters reuse.
+    needed: u64,
     /// Bytes of the decoded chunks held.
     bytes: u64,
     /// Uses of chunks so far, which number each use.
@@ -443,10 +464,11 @@ struct Entry {
 }
 
 impl Cache {
-    fn new(capacity: u64) -> Self {
+    fn new(limit: u64) -> Self {
         Self {
             state: Mutex::new(State {
-                capacity,
+                limit,
+                needed: 0,
                 bytes: 0,
                 uses: 0,
                 entries: HashMap::new(),
@@ -454,11 +476,16 @@ impl Cache {
         }
     }
 
-    /// Hold at most `capacity` bytes from now on.
-    fn set_capacity(&self, capacity: u64) {
+    /// Hold at most `limit` bytes from now on.
+    fn set_limit(&self, limit: u64) {
         let mut state = self.lock();
-        state.capacity = capacity;
+        state.limit = limit;
         state.evict();
+    }
+
+    /// Make room for `bytes` more, which a raster just opened needs.
+    fn grow(&self, bytes: u64) {
+        self.lock().needed += bytes;
     }
 
     /// Bytes of the decoded chunks held.
@@ -483,8 +510,9 @@ impl Cache {
         chunk
     }
 
-    /// Drop the chunks of the raster `id`.
-    fn forget(&self, id: u64) {
+    /// Drop the chunks of the raster `id`, and the room of `needed` bytes
+    /// made for them.
+    fn forget(&self, id: u64, needed: u64) {
         let mut state = self.lock();
         let State { bytes, entries, .. } = &mut *state;
         entries.retain(|key, entry| {
@@ -493,6 +521,8 @@ impl Cache {
             }
             key.0 != id
         });
+        state.needed -= needed;
+        state.evict();
     }
 
     fn lock(&self) -> MutexGuard<'_, State> {
@@ -530,10 +560,11 @@ impl State {
     /// If the cache holds more than its capacity, drop the chunks used least
     /// recently until it holds at most nine tenths of it.
     fn evict(&mut self) {
-        if self.bytes <= self.capacity {
+        let capacity = self.limit.min(self.needed);
+        if self.bytes <= capacity {
             return;
         }
-        let target = self.capacity - self.capacity / 10;
+        let target = capacity - capacity / 10;
         let mut decoded: Vec<_> = self
             .entries
             .iter()

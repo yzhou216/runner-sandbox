@@ -83,24 +83,33 @@ Rasters can be far larger than the computer's memory, so before decoding an
 image, computing a result in memory, or copying one to numpy, geoai checks
 the bytes it needs against the budget of `memory::Budget`.  If they exceed
 it, it fails with a `memory::MemoryLimit` error before allocating anything.
-Of the budget, half is for the tiles that large files decode as they are
-read, an eighth for the few tiles that each thread keeps beside them, a
-quarter for the rows that a computation holds at once, and the rest for
-everything else.
+Of the budget, up to half is for the tiles that large files decode as they
+are read, as many as computations sweeping their rows use again, an eighth
+for the few tiles that each thread keeps beside them, a quarter, but at most
+1 GiB, for the rows that a computation holds at once, and the rest for
+everything else.  Neither tiles nor rows take more than they need, since
+more would not be faster, so a large budget does not make geoai use more
+memory.
 
 An image that takes at most an eighth of the budget is decoded whole when
 read.  A larger one is read as a lazy layer (`format::geotiff::lazy`), which
 decodes each tile or strip when a sample first falls in it.  Decoded chunks
-are kept in one cache that all lazy layers share, of half the budget, which
-drops the chunks used least recently.  Each thread remembers the last few
-chunks it sampled, so most samples take no lock.  Decoders, which one thread
-at a time may use, are kept in a pool per layer, all reading the one open
-file, so a layer goes on reading the file it opened even if its path comes
-to name another.  A chunk that cannot be decoded leaves its samples missing,
-and `Layer::check` reports its error, which fails the computation.
+are kept in one cache that all lazy layers share, which drops the chunks
+used least recently.  It holds two rows of chunks of each open lazy layer
+for each thread, since the threads of a computation sample rows far apart,
+but at most half the budget.  A larger cache would only help a computation
+that samples chunks again long after, such as a second pass over a file,
+and decoding them again takes little time beside sampling them.  Each thread
+remembers the last few chunks it sampled, so most samples take no lock.
+Decoders, which one thread at a time may use, are kept in a pool per layer,
+all reading the one open file, so a layer goes on reading the file it opened
+even if its path comes to name another.  A chunk that cannot be decoded
+leaves its samples missing, and `Layer::check` reports its error, which
+fails the computation.
 
 `format::write_layer` writes a layer without holding its raster: it
-computes a band of rows, as many as fit in a quarter of the budget,
+computes a band of rows, as many as fit in a quarter of the budget and in
+1 GiB,
 writes it as strips, and computes the next.  The strips are those that the
 tiff crate writes, of about 1 MB, so the file is the one that writing the
 raster computed whole would give, byte for byte; `format::geotiff::Writer`

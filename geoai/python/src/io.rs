@@ -9,7 +9,7 @@ use geoai::{format, hazard::SampleType, storage::Location};
 use pyo3::{
     exceptions::{PyTypeError, PyValueError},
     prelude::*,
-    types::PyString,
+    types::{PyDict, PyString},
 };
 
 use crate::{
@@ -60,6 +60,24 @@ pub fn location(object: &Bound<'_, PyAny>) -> Option<anyhow::Result<Location>> {
 pub fn read(py: Python<'_>, path: FileLocation) -> Result<Bound<'_, PyLayer>> {
     let (grid, layer) = py.detach(|| format::read_layer_with_grid(&path.0))?;
     Ok(PyLayer::create(py, layer, Some(grid))?)
+}
+
+/// What the header of the GeoTIFF at `path` says about how its samples are
+/// stored and what they mean, for `python -m geoai check`.
+#[pyfunction]
+#[pyo3(name = "_header")]
+pub fn header(py: Python<'_>, path: PathBuf) -> Result<Bound<'_, PyDict>> {
+    let header = py.detach(|| format::geotiff::read_header(&path))?;
+    let dict = PyDict::new(py);
+    dict.set_item("sample_type", header.sample_type)?;
+    dict.set_item("bands", header.bands)?;
+    dict.set_item("nodata", header.nodata)?;
+    dict.set_item("scale", header.scale)?;
+    dict.set_item("offset", header.offset)?;
+    dict.set_item("description", header.description)?;
+    dict.set_item("compression", header.compression)?;
+    dict.set_item("tile", header.tile)?;
+    Ok(dict)
 }
 
 /// Grid of the raster file at `path`, read without decoding its pixels.

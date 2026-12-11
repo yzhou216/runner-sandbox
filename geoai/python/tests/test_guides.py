@@ -2,8 +2,8 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-"""The guides: their examples run, and the skill and the overview name every
-guide.
+"""The guides: their examples run, and the skill and the start guide name
+every guide.
 
 The ```python blocks of each guide run in order, in one namespace, in a
 folder holding the small files they use, which ``make_files`` makes.  The
@@ -63,6 +63,19 @@ def make_files(folder):
     )
     people = np.random.default_rng(0).gamma(2.0, 500.0, (50, 50)).astype("float32")
     write("population.tif", people, nodata=None, raster_grid=population_grid)
+    # Landslide vulnerability classes 1 to 5 in UTM zone 51N, 0 at sea,
+    # stored as the partner's national layers are
+    utm_grid = Grid(
+        560,
+        570,
+        origin=(170_000.0, 1_720_000.0),
+        pixel_size=(500.0, 500.0),
+        crs=Crs.projected(32651),
+    )
+    v, u = np.mgrid[0:570, 0:560] / 560
+    slope = 1 + 4 * np.abs(np.sin(u * 7) * np.cos(v * 5))
+    vulnerability = np.where(u < 0.05, 0, np.rint(slope)).astype("uint8")
+    write("vulnerability_utm.tif", vulnerability, nodata=0, raster_grid=utm_grid)
 
     side = 2.5 / 3
     districts = [
@@ -149,7 +162,7 @@ def files(tmp_path_factory):
 
 def test_every_guide_is_in_the_package():
     listed = re.findall(r"^  ([\w-]+): ", geoai.guide(), re.M)
-    assert sorted(listed) == sorted([*NAMES, "glossary"])
+    assert sorted(listed) == NAMES
     for name in NAMES:
         source = (GUIDES / f"{name}.md").read_text(encoding="utf-8")
         assert geoai.guide(name) == source.split("-->", 1)[1].lstrip(), (
@@ -206,9 +219,9 @@ def test_the_skill_names_every_guide():
     )
 
 
-def test_the_overview_names_every_guide():
-    overview = geoai.guide("overview")
-    others = {*NAMES, "glossary"} - {"overview"}
-    assert table_names(overview, "| Task | Guide |") == others, (
-        "the table of guides in doc/guides/overview.md must name every other guide"
+def test_the_start_guide_names_every_guide():
+    start = geoai.guide("start")
+    others = set(NAMES) - {"start"}
+    assert table_names(start, "| Task | Guide |") == others, (
+        "the table of guides in doc/guides/start.md must name every other guide"
     )

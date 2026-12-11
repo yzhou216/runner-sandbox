@@ -7,6 +7,8 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use geoai::geo::{Bounds, Crs, Grid};
 use pyo3::prelude::*;
 
+use crate::error::Result;
+
 /// Coordinate reference system identified by its EPSG code.
 #[pyclass(name = "Crs", module = "geoai", frozen, eq, from_py_object)]
 #[derive(Clone, Copy, PartialEq)]
@@ -39,6 +41,23 @@ impl PyCrs {
     #[getter]
     fn is_projected(&self) -> bool {
         matches!(self.0, Crs::Projected(_))
+    }
+
+    /// Coordinates `(x, y)` in this CRS of the point at `lon` and `lat` on
+    /// WGS 84, in degrees, such as a site to sample a layer at.  Only
+    /// EPSG:4326 and the WGS 84 UTM zones (EPSG:32601 to 32660 and 32701 to
+    /// 32760) are supported.
+    #[pyo3(name = "from_lonlat")]
+    fn point_from_lonlat(&self, lon: f64, lat: f64) -> Result<(f64, f64)> {
+        Ok(self.0.from_lonlat(lon, lat)?)
+    }
+
+    /// Longitude and latitude on WGS 84, in degrees, of the point at
+    /// `(x, y)` in this CRS, such as a pixel center to report.  Only the
+    /// CRSs that `from_lonlat` supports are.
+    #[pyo3(name = "to_lonlat")]
+    fn lonlat_of(&self, x: f64, y: f64) -> Result<(f64, f64)> {
+        Ok(self.0.to_lonlat(x, y)?)
     }
 
     fn __hash__(&self) -> u64 {

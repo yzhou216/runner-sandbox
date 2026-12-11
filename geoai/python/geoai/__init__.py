@@ -36,6 +36,10 @@ decodes a large file a tile at a time as it is sampled, and ``write`` and
 files of any size can be read and written.  A raster in memory, or its copy
 to numpy, that would need more raises ``MemoryLimitError`` instead.
 
+Places come from longitude and latitude through ``Crs.from_lonlat``, and
+zones such as provinces from GeoJSON polygons through ``zones``, a layer
+like any other.
+
 ``help(geoai.NAME)`` explains each name, and ``guide()`` lists the guides,
 which explain topics that span several names.  From a shell,
 ``python -m geoai`` prints an overview and ``python -m geoai skill`` the
@@ -71,6 +75,7 @@ from ._geoai import (
     read_grid,
     write,
 )
+from ._zones import zones
 
 __all__ = [
     "Bounds",
@@ -99,6 +104,7 @@ __all__ = [
     "read",
     "read_grid",
     "write",
+    "zones",
 ]
 
 # Point Steel, which runs the hazards written in Scheme, at geoai's cache, as

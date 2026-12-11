@@ -7,28 +7,25 @@
 //!
 //! A guide explains what the documentation of a single item cannot, such as
 //! how the parts of a pipeline fit together.  Each is a Markdown file of
-//! `doc/guides/`, or `doc/` for the glossary, in the source tree; its
-//! licensing comment is left out when read.
+//! `doc/guides/` in the source tree; its licensing comment is left out when
+//! read.
 
 /// Names and Markdown sources of the guides, in reading order.
 const GUIDES: [(&str, &str); 11] = [
-    ("overview", include_str!("../doc/guides/overview.md")),
+    ("start", include_str!("../doc/guides/start.md")),
     ("inputs", include_str!("../doc/guides/inputs.md")),
+    ("large-files", include_str!("../doc/guides/large-files.md")),
     ("grids", include_str!("../doc/guides/grids.md")),
     ("expressions", include_str!("../doc/guides/expressions.md")),
     ("hazards", include_str!("../doc/guides/hazards.md")),
-    (
-        "defining-hazards",
-        include_str!("../doc/guides/defining-hazards.md"),
-    ),
-    ("results", include_str!("../doc/guides/results.md")),
-    ("interop", include_str!("../doc/guides/interop.md")),
+    ("zones", include_str!("../doc/guides/zones.md")),
     ("recipes", include_str!("../doc/guides/recipes.md")),
+    ("reporting", include_str!("../doc/guides/reporting.md")),
+    ("interop", include_str!("../doc/guides/interop.md")),
     (
         "troubleshooting",
         include_str!("../doc/guides/troubleshooting.md"),
     ),
-    ("glossary", include_str!("../doc/glossary.md")),
 ];
 
 /// Names of the guides, in reading order.

@@ -70,7 +70,7 @@
             ];
             # AWS-LC for the TLS of object stores, and zstd for the tiff
             # crate, which cargoSetupHook has aws-lc-sys and zstd-sys link
-            # from the system rather than build
+            # from the system through pkg-config rather than build
             buildInputs = with pkgs; [
               aws-lc
               zstd

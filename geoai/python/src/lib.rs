@@ -43,6 +43,8 @@ fn _geoai(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(io::read_grid, module)?)?;
     module.add_function(wrap_pyfunction!(io::write, module)?)?;
     module.add_function(wrap_pyfunction!(layer::constant, module)?)?;
+    module.add_function(wrap_pyfunction!(layer::zones, module)?)?;
+    module.add_function(wrap_pyfunction!(io::header, module)?)?;
     module.add_function(wrap_pyfunction!(expr::pixelwise, module)?)?;
     module.add_function(wrap_pyfunction!(expr::minimum, module)?)?;
     module.add_function(wrap_pyfunction!(expr::maximum, module)?)?;

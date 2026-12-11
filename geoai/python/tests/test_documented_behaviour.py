@@ -188,5 +188,5 @@ def test_write_makes_lzw_strips(tmp_path):
         layout = (file.compression.name, file.profile.get("tiled", False))
     assert layout == ("lzw", False), (
         "update the interop guide, rasterio: writing other files, and the "
-        "results guide, Saving"
+        "reporting guide, Saving"
     )

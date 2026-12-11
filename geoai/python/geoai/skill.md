@@ -6,223 +6,200 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # geoai for AI agents
 
-geoai computes hazard rasters from GeoTIFF files.  These instructions apply
-to any work with GeoTIFF rasters, even a quick question about what a file
-holds, because the same traps apply.  Use geoai from Python: write a script
-that imports `geoai`, run it with `PYTHON`, and read what it prints.  That
-is the Python geoai is installed in, so use it for every script, and install
-other packages into it only when the user agrees.  geoai's core is written
-in Rust, so it computes fast and runs no Python code per pixel.
+geoai reads single-band GeoTIFF rasters, samples them at places and over
+zones, computes new rasters pixel by pixel, including hazard classes, and
+writes the results as GeoTIFF.  It does not reproject, does not handle
+vector data beyond turning GeoJSON polygons into zones, writes only `u8` and
+`f32` files, and ignores the scale and offset that GDAL stores with some
+integer files.
 
-These instructions tell you how to learn geoai and how to work with the
-user.  The library describes itself in its docstrings and guides, which
-always match the installed version, so trust them over what you remember of
-geoai.  A few facts are repeated here because getting them wrong gives a
-wrong map without any error.
+Use it from Python: write a script that imports `geoai`, run it with
+`PYTHON`, and read what it prints.  These instructions apply to any work
+with GeoTIFF rasters, even a quick question about one file.
 
-## Verify
+## What is installed
 
-Check once per session that geoai works, by listing the hazards it knows:
+`PYTHON` has geoai, numpy, and matplotlib, and nothing else: no rasterio,
+GDAL, pandas, geopandas, shapely, pyproj, scipy, or xarray.  You do not need
+them to read, sample, or summarize files of any size.  Write tables with
+the `csv` module and read GeoJSON with `json`.  If a task truly needs
+another package, such as reprojecting a raster, ask the user before
+installing it with `PYTHON -m pip install NAME`.
 
-```sh
-PYTHON -c "import geoai; print(list(geoai.Catalog.load()))"
-```
+## Large files cost nothing until you compute them
 
-This prints at least `['earthquake']`.
+`geoai.read` returns a lazy layer: a large file is decoded a tile at a time,
+only where it is sampled.  `layer.compute(grid)` computes only `grid`, so:
 
-## What geoai does
+- a reduced view, a coarse grid over the whole file, takes seconds even for
+  billions of pixels;
+- a window, a small grid inside the file, reads only that area;
+- statistics over a whole large file add up a band of rows at a time;
+- `geoai.write` and `Hazard.evaluate_to` write outputs of any size a band at
+  a time.
 
-- It **reads** single-band GeoTIFF rasters, **computes** a new raster pixel
-  by pixel, and **writes** the result as a GeoTIFF.
-- A **hazard** is a named calculation with named inputs, such as
-  `earthquake`, which turns peak ground acceleration into classes.  geoai
-  has built-in hazards, and users add more as Scheme files.
-- One-off calculations are written in Python with operators on layers, such
-  as `pga < 50`, turned into a layer by `pixelwise`.
-- Results convert to and from numpy arrays, so maps, statistics,
-  reprojection, and vector data are done with numpy, matplotlib, rasterio,
-  geopandas, and similar libraries.  geoai does none of these itself.
+Keep every array you hold, in geoai or numpy, under about 1 GB: rows times
+width times bytes per value, 8 bytes after `astype(float)`.  The
+`large-files` guide shows all four patterns.
 
-## Learn the library from itself
+## Memory
 
-| To learn | Run |
-| --- | --- |
-| What the package offers, its commands, and its guides | `PYTHON -m geoai` |
-| What one function or class does | `PAGER=cat PYTHON -m pydoc geoai.NAME` |
-| A topic that spans several names | `PYTHON -m geoai guide NAME` |
-| Which hazards exist, and their inputs | `geoai.Catalog.load()`, then each hazard's `inputs`, `type`, `nodata`, and `source` |
-| What a raster file holds | `PYTHON -m geoai check FILE ...` |
+geoai has a memory budget: the `GEOAI_MAX_MEMORY` environment variable if
+it is set, such as `8GB`, and otherwise half the memory available when each
+computation starts.  The budget limits what geoai holds at once:
 
-Read the docstring of each name before you first use it, and these guides at
-these moments:
+- A `Raster` from `compute`, `evaluate`, or `Raster.from_numpy`, and its
+  `to_numpy` copy, must fit in the budget whole.  geoai checks before it
+  allocates, and raises `MemoryLimitError` instead, giving the size needed
+  and the budget.
+- `read` decodes a file of up to an eighth of the budget whole, and a
+  larger one a few rows of tiles at a time, where it is sampled.
+- `write` and `evaluate_to` compute a band of rows at a time, of at most a
+  quarter of the budget and 1 GiB.
 
-| When | Guide |
-| --- | --- |
-| Once per session, before anything else | `overview` |
-| Before using any input file | `inputs`, and `grids` if the inputs differ in grid or CRS |
-| Before writing an expression | `expressions` |
-| Before running a hazard | `hazards`, which documents the built-in ones |
-| Before writing a hazard file | `defining-hazards` |
-| Before building a workflow: areas, districts, exposure, scenarios | `recipes`, then `results` and `interop` as needed |
-| On any error, or a result that looks wrong | `troubleshooting` |
+So reading and writing stay small whatever the budget: a reduced view of a
+national layer takes under 3 GB.  The budget does not count your own numpy
+arrays and their copies, which come on top, hence the 1 GB rule above.
 
-What a hazard's inputs mean, such as their units and classes, is written in
-the comment at the top of the file named by the hazard's `source`, and for
-built-in hazards in the `hazards` guide.  If neither gives the units of an
-input, ask the user rather than guess.
+On `MemoryLimitError`, or a command killed for lack of memory (exit code
+137), compute less at once: write the result with `write` or
+`evaluate_to`, or compute a window, a reduced view, or bands.  Change the
+budget, higher or lower, only if nothing smaller answers the task, and only
+once the user agrees: tell them the budget now, the value you propose, and
+why.  Then set it for that command alone, such as
+`GEOAI_MAX_MEMORY=24GB PYTHON script.py`, not in a shell profile or
+settings, unless the user asks for that.
 
-## Work with the user
+## First, check the inputs
 
-1. **Understand the request.**  Find out which hazard, which input files,
-   and what the user wants at the end: a file, a map, numbers, or a report.
-   Match the effort to it: for a quick number, give an estimate first and
-   say how precise it is, then offer the exact figure if that takes long.
-2. **Choose how to compute it.**  Use a hazard from the catalog if one fits,
-   rather than rewriting its rules, and follow a recipe if one fits.
-   Otherwise compute it with an expression for a one-off, or write a Scheme
-   hazard file if it will be reused.
-3. **Check every input before running,** as the next section describes.
-   Never skip this, even when the user says the files are ready: geoai
-   computes whatever it is given, and a wrong input gives a plausible-looking
-   wrong map.
-4. **Run it from a script file** that you can fix and rerun, kept with the
-   results as the next section says.  Do not name the script after a module
-   that Python or geoai imports, such as `inspect.py`, `types.py`, or
-   `geoai.py`.
-5. **Check the result before reporting it.**  Count the pixels of each
-   value, and the missing ones.  A result that is entirely missing, entirely
-   a "no data" class such as class 0 of `earthquake`, or almost entirely one
-   class usually means the inputs do not line up or are in other units:
-   investigate with the `troubleshooting` guide before you report.
-6. **Report** what you computed, from which inputs, with which assumptions
-   and fixes, on which grid, and the count or area of each class, as the
-   `results` guide lists.  Offer what the user may want next, such as a map
-   or the area of each class.
-7. **In every reply, not only the final report,** name each quantity as its
-   file name or source does: hazard, exposure, vulnerability, and risk
-   differ, so a landslide vulnerability layer does not show where landslides
-   are likely.  State only what you measured or read in a source, and never
-   put a guess about how a layer was made on a map or a slide.  Say what
-   failed or was killed on the way, even if a later attempt worked.
-
-## Files you write
-
-- **Where:** write scripts, intermediate files, and results in the folder
-  the session started in, or one the user names.  Never write into the
-  folder of the input files, and never only into a temporary folder: the
-  user cannot find files there, and a script that needs them cannot be
-  rerun.  Say where you wrote each file and how large it is.
-- **Scripts:** make each script self-contained, reading the original inputs
-  and making everything else it needs, so that the user can rerun it on next
-  month's files.
-- **Copies of inputs,** such as a smaller or clipped version, must mean what
-  the original means.  Keep its nodata value, CRS, scale, and offset, or
-  apply the scale and offset and say so.  Never state units that neither
-  the file nor its source gives.  Write it with `geoai.write`, or with
-  rasterio using no compression, LZW in strips, DEFLATE, or ZSTD: geoai
-  cannot read LERC or tiled LZW, as the `interop` guide shows.
-
-## Check the inputs before every run
-
-geoai checks little about its inputs.  It does not know what a file is
-supposed to hold, so a file with the wrong name, in the wrong units, or from
-the wrong place runs without error.  Checking is your job.
-
-### Describe the files
-
-Describe every input of the run together, so that they are also compared:
+Before any computation, describe every input of the task together:
 
 ```sh
 PYTHON -m geoai check pga.tif land.tif
 ```
 
-For each file it prints the CRS, the grid, the bounds, its size on the
-ground and where it lies, the share of missing pixels, and the distribution
-of the values.  For each pair, it prints whether they share a CRS, how far
-they overlap, and how their areas and pixel sizes compare.  Lines starting
-with `!` are warnings.  It needs numpy.  A file that geoai cannot read is
-reported with the reason; the `inputs` guide shows how to rewrite it.
+For each file it prints the grid, CRS, extent, how the samples are stored
+(type, nodata, scale and offset, compression), the share missing, and the
+distribution of values, from a reduced view for large files.  For each pair
+it prints whether they share a CRS and grid, and whether their pixels line
+up.  The `inputs` guide explains every line.  `check` does not tell you the
+units, what the classes mean, or which way a layer runs, and its values for
+a large file are a sample, which can miss a rare class.
 
-A file of more than 100 million pixels is described from its header alone,
-because reading it whole would not fit in memory.
+Lines starting with `!` are warnings.  Quote each one in your reply, and
+handle it by its kind:
 
-### Keep memory small in your own code
+- **Fix it and say how**, when the file itself gives the answer: a declared
+  scale factor (convert thresholds to stored units), a nodata marker the
+  file does not declare but that is plainly one, such as -9999, or two grids
+  whose pixels line up (compute on one and say which).
+- **Ask** when the answer depends on something only the user or the
+  source knows: units, what classes mean, which way a layer runs, or data
+  you would have to download.  Do not stop at the question: deliver what the
+  files support without the guess, such as figures on a bounding box, or in
+  both possible units, and say what the answer would change.  If no one can
+  answer, go ahead on the likeliest reading and state it in the first line.
+- **Report what geoai cannot do**, such as a file it cannot read or
+  rasters in different CRSs, before computing anything from it, and offer
+  what would work, such as a rewritten file or a package installed with the
+  user's agreement (the `inputs` and `grids` guides).
 
-The same limit applies to everything you write, with geoai, rasterio, or
-numpy, including code that only checks a result or draws a map.  Keep every
-array you hold under about 1 GB: rows times width times the bytes of each
-value, counted after any conversion.  `astype(int)` and `astype(float)` make
-8 bytes a value, so a band of 20,000 rows of a 71,000-pixel-wide file is
-11 GB as integers.  Get the size from `geoai.read_grid` or rasterio's
-`width` and `height` before reading anything:
+## Which guide to read
 
-- To look at or map a whole large file, read a reduced view of about 10
-  million pixels, with a step chosen from the file's size.
-- For a small area, read a window.
-- For statistics, counts, or areas over a whole large file, loop over bands
-  of rows, a few thousand rows at a time, and add up the results.
+Learn the library from itself: `PAGER=cat PYTHON -m pydoc geoai.NAME`
+explains each name, `PYTHON -m geoai guide NAME` prints a guide, and
+`geoai.Catalog.load()` lists the hazards.  Trust them over what you
+remember of geoai.
 
-The `interop` guide shows all three.  If a command is killed for lack of
-memory (exit code 137), do not run it again as it was: tell the user, and
-read less.
+| When | Guide |
+| --- | --- |
+| Once per session, before your first script | `start` |
+| Before using any input file | `inputs` |
+| A file over about 1 GB as f32, or a whole country at full resolution | `large-files` |
+| Inputs that differ in grid, CRS, or pixel size; pixel areas | `grids` |
+| Before writing an expression | `expressions` |
+| Running a hazard, or writing one | `hazards` |
+| Values at places, statistics per province or district, clipping to a boundary | `zones` |
+| A workflow: exposure, combining layers, scenarios, a script to rerun | `recipes` |
+| Before writing any answer, map, or report: wording, areas, saving | `reporting` |
+| numpy arrays, or rasterio, geopandas, and the like once installed | `interop` |
+| Any error, or a result that looks wrong | `troubleshooting` |
 
-### Check these before running
+## Traps that give no error
 
-1. **Each file is what its name says.**  A measurement is continuous, with
-   many distinct values; classes and masks hold a few integers.  A file
-   called `pga` that holds the integers 0 to 5 is a hazard result, not
-   acceleration.
-2. **The units are the ones the hazard expects.**  Common slips differ by a
-   round factor: g and cm/s² (about 980), m and cm or mm (100 or 1000), m/s
-   and km/h (3.6), a fraction and a percentage (100).  geoai ignores the
-   scale factors that GDAL applies to some integer files.
-3. **Missing data is marked as missing.**  A value such as -9999 or -3.4e38
-   among the valid values is an undeclared nodata value, which geoai counts
-   as data.
-4. **The files share a known CRS.**  geoai does not reproject, and checks
-   the CRS only for raster inputs passed directly to a hazard.
-5. **The files cover the same place, at the same scale of study.**  A 2 km
-   village near Hanoi and a 5,000 km map of Southeast Asia overlap, but do
-   not belong in one run unless the user means to cut one out of the other.
-   Where a required input does not cover the output, the result is missing.
-6. **The pixel sizes are compatible.**  Every input is sampled at the
-   output's pixel centers, so a coarser input is repeated: right for a rate
-   or a class, wrong for a count such as people per pixel.
-7. **The files belong together.**  `PGA_250y.tif` beside `PGA_475y.tif`
-   means two return periods, not two parts of one map.  Do not combine files
-   from different scenarios, dates, or sources unless the user asks to.
-8. **You know which way each layer runs.**  Before combining layers, say
-   which way you take each one, such as higher meaning more vulnerable, and
-   ask when no legend or source says: a layer named after a weakness may be
-   stored as a capacity.  The `recipes` guide has more.
+1. **Scale factors.**  geoai reads the stored integers, not the values GDAL
+   would scale them to: with scale 0.0001, the threshold 0.5 is 5000.
+2. **Undeclared nodata.**  A value such as -9999 that the file does not
+   declare counts as data.
+3. **Units.**  The `earthquake` hazard takes PGA in cm/s²; a file in g (0.1
+   to 1) gives the wrong classes.  Slips differ by a round factor: 980, 100,
+   1000, 3.6.
+4. **CRS.**  geoai does not reproject, and `Layer.sample(x, y)` takes the
+   layer's CRS: convert longitude and latitude with `crs.from_lonlat`.
+   `geoai.zones` converts a GeoJSON's longitude and latitude itself.
+5. **Counts and indices.**  A 0 to 1 index is not people: do not add it up
+   as if it were.
+6. **Direction.**  Before combining layers, state which way each runs, such
+   as higher meaning more vulnerable; ask when no legend or source says.
+7. **Missing is not sea.**  Data often stops short of the coast or runs out
+   to sea, so the missing pixels are not a land mask.
+8. **Samples.**  A reduced view, and `check` on a large file, can miss rare
+   values and extremes: count the whole file before saying which classes a
+   file holds or what its maximum is.
+9. **Class labels.**  Classes are labels: report the share of each class,
+   never their mean.
+10. **Names.**  Hazard, exposure, vulnerability, and risk differ: a landslide
+   vulnerability layer does not show where landslides are likely.
 
-### Traps that give no error
+`compute` raises an error at the first missing pixel unless given `nodata`,
+the value to write there, such as `nodata=float("nan")` for `f32`.
 
-- A condition on a missing value is missing, so `cond` and `if_` give a
-  missing result there: test `missing(x)` first.
-- An input built with `pixelwise` has no CRS, so a hazard does not check it.
-- A computed value equal to the `nodata` value is saved, then read back as
-  missing.
-- Thresholds on 32-bit values: a pixel holding 0.7 fails `>= 0.7`.
-- `geoai.write` replaces an existing file without warning.
+## Work with the user
 
-### When something looks wrong
+1. **Understand the request**: which files, and what the user wants at the
+   end: a number, a file, a map, or a report.  Match the effort to it: for
+   a quick number, give an estimate first and say how precise it is.
+2. **Check the inputs**, as above, even when the user says they are ready.
+3. **Run a script file** that you can fix and rerun.  Do not name it after
+   a module Python imports, such as `inspect.py` or `geoai.py`.
+4. **Check the result before reporting it**: count each value and the
+   missing pixels.  A result entirely missing, or almost entirely one
+   class, usually means misaligned inputs or wrong units.
+5. **Report** what you computed, from which inputs, on which grid, with
+   which assumptions and fixes, and whether numbers are exact or from a
+   reduced view.  If you went ahead on an assumption, such as a layer's
+   direction or units, put it in the first lines of the reply or
+   deliverable, not only at the end.
+6. **Name each quantity as its file or source does**, as trap 10 says.
+   Keep what the files say apart from what you know from elsewhere, and say
+   which is which.  Say what failed on the
+   way, even if a later attempt worked.
 
-Stop before computing.  Show the user what you found, quoting the lines of
-the check, say what you think it means, and propose a fix: reproject, convert
-units, declare nodata, choose another file, or clip to the overlap.  Make the
-fix only when the user agrees, and never silently: the user must be able to
-tell from your report which inputs were changed and how.
+## Files you write
+
+- Write in the folder the session started in, or one the user names, and
+  never into the folder of the inputs.  If the inputs are in the session
+  folder, write into a subfolder such as `results/`.  Keep scripts and
+  scratch files there too, not in `/tmp`, and do not `cd` away from it.
+  Say where you wrote each file and how large it is.
+- Never delete an output you made earlier in the session: write a new one
+  beside it, and replace the old one only once the new one is checked.
+- Make each script self-contained, reading the original inputs, so that it
+  reruns on next month's files.
+- A copy of an input must mean what the original means: keep its nodata,
+  CRS, scale, and offset, or apply them and say so.
+- To replace a file the user asked you to replace, write the new one beside
+  it, check it, then move it over the old one.
 
 ## Ask the user first
 
 Ask before you:
 
 - install software;
-- replace a file that already exists;
-- write into the user's geoai hazard folder, which changes every later run;
-- load a hazard file that neither you nor the user wrote, because loading
-  it runs its code;
-- start a run that may not fit in memory: about four to five times the size
-  of the decoded inputs;
-- compute with values whose units look wrong.
+- change geoai's memory budget, as "Memory" says;
+- replace or delete a file that already exists;
+- download data, such as boundaries, naming the source and its licence;
+- write into the user's geoai hazard folder, or load a hazard file that
+  neither you nor the user wrote, since loading it runs its code;
+- rely on units, a scale, or a direction you had to guess, delivering
+  meanwhile what does not depend on it, as "First, check the inputs" says.

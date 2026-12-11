@@ -79,14 +79,24 @@ where
     sampled
 }
 
+/// Bytes of a band at most, whatever the budget.  Larger bands compute no
+/// faster: a national layer is written as fast in bands of 64 MB as of
+/// 5.7 GB.  Its statistics, of 8-byte values, take a tenth longer in bands
+/// of 1 GB than of 5.7 GB, as more of a band's threads sample the same
+/// tiles, and half as long again in bands of 64 MB.
+const BAND_BYTES: u64 = 1 << 30;
+
 /// Rows of `grid` whose samples of `sample_size` bytes fit in the quarter of
-/// `budget` for them, but at least one, which must fit in the budget.
+/// `budget` for them, and in [`BAND_BYTES`], but at least one, which must fit
+/// in the budget.
 pub(crate) fn band_rows(grid: &Grid, sample_size: usize, budget: &Budget) -> Result<usize> {
     let row_bytes = u64::from(grid.width()) * sample_size as u64;
     budget.ensure_fits(row_bytes, "a row of the result")?;
-    Ok(usize::try_from(budget.bytes / 4 / row_bytes.max(1))
-        .unwrap_or(usize::MAX)
-        .max(1))
+    Ok(
+        usize::try_from((budget.bytes / 4).min(BAND_BYTES) / row_bytes.max(1))
+            .unwrap_or(usize::MAX)
+            .max(1),
+    )
 }
 
 /// `value` as a sample, or `nodata` if it is missing or not a finite number.
@@ -99,7 +109,9 @@ fn to_sample<T: Copy + Into<f64> + FromPrimitive>(
             // Conversion to f32 overflows to infinity instead of failing
             .filter(|&sample| Into::<f64>::into(sample).is_finite())
             .with_context(|| format!("{value} does not fit in {}", any::type_name::<T>())),
-        None => nodata.context("missing value, and no nodata to write instead"),
+        None => nodata.context(
+            "missing value, and no nodata to write instead: give a nodata value, such as NaN for f32 or 255 for u8",
+        ),
     }
 }
 
@@ -119,9 +131,11 @@ mod tests {
     }
 
     #[test]
-    fn bands_fill_a_quarter_of_the_budget() -> Result<()> {
+    fn bands_fill_a_quarter_of_the_budget_up_to_a_limit() -> Result<()> {
         let grid = Grid::new(100, 300);
         assert_eq!(band_rows(&grid, 4, &Budget::of(8000))?, 5);
+        let wide = Grid::new(1 << 20, 3000);
+        assert_eq!(band_rows(&wide, 4, &Budget::of(u64::MAX))?, 256);
         assert_eq!(band_rows(&grid, 4, &Budget::of(400))?, 1);
         assert_eq!(band_rows(&Grid::new(0, 3), 4, &Budget::of(20))?, 5);
         let error = band_rows(&grid, 4, &Budget::of(399)).unwrap_err();
