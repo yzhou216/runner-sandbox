@@ -1,0 +1,14 @@
+diff --git c/pkgs/development/python-modules/datalad-next/default.nix w/pkgs/development/python-modules/datalad-next/default.nix
+index aa66b2447cd7..228d2393235d 100644
+--- c/pkgs/development/python-modules/datalad-next/default.nix
++++ w/pkgs/development/python-modules/datalad-next/default.nix
+@@ -66,6 +66,9 @@ buildPythonPackage {
+     ];
+   };
+ 
++  # Tests use ports on localhost
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     datalad-core
+     git-annex
