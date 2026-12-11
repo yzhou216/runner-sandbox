@@ -1,0 +1,128 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: milestone-2 fuzz
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  # One fuzz job for each directory under snapshots/
+  snapshots:
+    runs-on: ubuntu-24.04
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          list=$(find snapshots -mindepth 1 -maxdepth 1 -type d -printf '%f\n' \
+            | sort | jq -Rsc 'split("\n") | map(select(length > 0))')
+          echo "list=$list" | tee -a "$GITHUB_OUTPUT"
+
+  # The build and fuzz steps may fail without failing the job, so that the
+  # cache is saved; the verdict job fails the run instead
+  fuzz:
+    needs: snapshots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        snapshot: ${{ fromJSON(needs.snapshots.outputs.list) }}
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/milestone-2/target
+      SNAPSHOT: snapshots/${{ matrix.snapshot }}
+      FUZZ_SEEDS: 200
+      FUZZ_TICKS: 20000
+      FUZZ_SHARDS: 4
+      FUZZ_BUDGET_SECS: 480
+      FUZZ_SHRINK_SECS: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target
+          key: milestone-2-ubuntu-24.04-${{ github.sha }}
+          restore-keys: milestone-2-ubuntu-24.04-
+      - name: Add the harness to the snapshot
+        run: fuzz/apply.sh "$SNAPSHOT"
+      - name: Build the server tests
+        id: build
+        continue-on-error: true
+        run: |
+          rustc --version
+          (cd "$SNAPSHOT" && cargo test -p server --lib --no-run \
+            --message-format=json-render-diagnostics) > "$RUNNER_TEMP/build.json"
+          bin=$(jq -r 'select(.reason == "compiler-artifact" and .target.name == "server"
+            and .profile.test == true) | .executable // empty' "$RUNNER_TEMP/build.json" | tail -n 1)
+          test -x "$bin"
+          echo "bin=$bin" | tee -a "$GITHUB_OUTPUT"
+      - name: Print the order of the input observers
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        env:
+          BIN: ${{ steps.build.outputs.bin }}
+        run: |
+          mkdir -p out
+          "$BIN" tests::fuzz::observer_order --exact --ignored --nocapture --test-threads 1 \
+            2>&1 | tee out/observer-order.log
+      - name: Fuzz
+        id: fuzz
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        env:
+          BIN: ${{ steps.build.outputs.bin }}
+        run: fuzz/run.sh "$BIN" out
+      - name: Record the outcome
+        if: always()
+        env:
+          BUILD: ${{ steps.build.outcome }}
+          FUZZ: ${{ steps.fuzz.outcome }}
+        run: |
+          mkdir -p out
+          echo "build=$BUILD fuzz=$FUZZ" | tee out/outcome
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fuzz-${{ matrix.snapshot }}
+          path: out/
+
+  verdict:
+    needs: fuzz
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fuzz-*
+          path: results
+      - name: Check every snapshot
+        env:
+          FUZZ_RESULT: ${{ needs.fuzz.result }}
+        run: |
+          status=0
+          [ "$FUZZ_RESULT" = success ] || { echo "fuzz jobs: $FUZZ_RESULT"; status=1; }
+          shopt -s nullglob
+          dirs=(results/fuzz-*)
+          [ "${#dirs[@]}" -gt 0 ] || { echo "no results"; status=1; }
+          for dir in "${dirs[@]}"; do
+            name=${dir#results/fuzz-}
+            outcome=$(cat "$dir/outcome" 2>/dev/null || echo missing)
+            echo "::group::$name: $outcome"
+            cat "$dir/summary.txt" 2>/dev/null
+            head -n 40 "$dir/failures.txt" 2>/dev/null
+            echo "::endgroup::"
+            echo "$name: $outcome"
+            [ "$outcome" = "build=success fuzz=success" ] || status=1
+          done
+          exit "$status"
