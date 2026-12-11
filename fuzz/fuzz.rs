@@ -38,8 +38,8 @@ use std::fmt;
 use std::iter::{once, repeat_n, successors};
 use std::net::{Ipv4Addr, SocketAddr};
 use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
+use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 use bevy::ecs::observer::Observer;
@@ -60,6 +60,7 @@ use lightyear::crossbeam::*;
 use lightyear::prelude::client::RawClient;
 use lightyear::prelude::server::*;
 use lightyear::prelude::*;
+use lightyear::websocket::prelude::WebSocketRuntime;
 
 use crate::net::{
     ServerPlugin, disconnect_unresponsive_clients, handle_connected, handle_heartbeat,
@@ -117,6 +118,7 @@ const KEYS: [(u8, Input, &str); 7] = [
 static PANIC: Mutex<Option<String>> = Mutex::new(None);
 static QUIET: AtomicBool = AtomicBool::new(false);
 static LOGGING: AtomicBool = AtomicBool::new(false);
+static WEBSOCKET_RUNTIME: OnceLock<WebSocketRuntime> = OnceLock::new();
 
 // ---------------------------------------------------------------------------
 // Randomness and inputs
@@ -622,6 +624,15 @@ fn frame() -> Duration {
     Duration::from_secs_f64(1.0 / FIXED_TIMESTEP_HZ)
 }
 
+/// Runtime for the websocket plugins of every app.  Without it each app
+/// creates a tokio runtime with a thread per core and leaks it, so a process
+/// that builds thousands of apps runs out of threads.
+fn websocket_runtime() -> WebSocketRuntime {
+    WEBSOCKET_RUNTIME
+        .get_or_init(WebSocketRuntime::default)
+        .clone()
+}
+
 fn spawn_server_entity(mut commands: Commands) {
     let server = commands.spawn((DeltaManager::default(), RawServer)).id();
     commands.trigger(Start { entity: server });
@@ -639,23 +650,24 @@ fn fuzz_server(cfg: GameConfig, shift: usize) -> App {
             ..default()
         });
     }
-    app.add_plugins(ServerPlugins {
-        tick_duration: frame(),
-    })
-    .insert_resource(cfg)
-    .add_plugins(ProtocolPlugin)
-    .add_systems(Startup, spawn_server_entity)
-    .add_observer(handle_new_client)
-    .add_observer(handle_connected)
-    .add_systems(
-        Update,
-        (
-            handle_input,
-            handle_heartbeat,
-            disconnect_unresponsive_clients.run_if(on_timer(HEARTBEAT_INTERVAL)),
-        ),
-    )
-    .insert_resource(TimeUpdateStrategy::ManualDuration(frame()));
+    app.insert_resource(websocket_runtime())
+        .add_plugins(ServerPlugins {
+            tick_duration: frame(),
+        })
+        .insert_resource(cfg)
+        .add_plugins(ProtocolPlugin)
+        .add_systems(Startup, spawn_server_entity)
+        .add_observer(handle_new_client)
+        .add_observer(handle_connected)
+        .add_systems(
+            Update,
+            (
+                handle_input,
+                handle_heartbeat,
+                disconnect_unresponsive_clients.run_if(on_timer(HEARTBEAT_INTERVAL)),
+            ),
+        )
+        .insert_resource(TimeUpdateStrategy::ManualDuration(frame()));
     (0..shift).for_each(|_| {
         app.world_mut().spawn_empty();
     });
@@ -727,7 +739,8 @@ fn fuzz_client(io: CrossbeamIo) -> App {
     use lightyear::prelude::client::ClientPlugins;
 
     let mut app = App::new();
-    app.add_systems(Startup, spawn_client_entity)
+    app.insert_resource(websocket_runtime())
+        .add_systems(Startup, spawn_client_entity)
         .add_systems(Update, send_heartbeat.run_if(on_timer(HEARTBEAT_INTERVAL)))
         .add_observer(on_client_linked)
         .insert_resource(ClientIo(io))
@@ -794,18 +807,33 @@ fn input_observer_order(world: &World) -> String {
 enum Policy {
     /// Random subsets of keys at random intervals
     Random { gap: u64, end_game: f64 },
-    /// Rotate and move toward a good placement, then drop, with some noise
-    Bot { gap: u64, noise: f64, end_game: f64 },
+    /// Rotate and move toward a good placement, then drop, with some noise.
+    /// A steady bot never ends its game, disconnects, or freezes, so that its
+    /// game reaches higher levels.
+    Bot {
+        gap: u64,
+        noise: f64,
+        end_game: f64,
+        steady: bool,
+    },
 }
 
 impl Policy {
     fn pick(rng: &mut Rng) -> Policy {
         const GAPS: [u64; 8] = [1, 2, 3, 5, 8, 16, 32, 64];
-        if rng.chance(0.5) {
+        if rng.chance(0.15) {
+            Policy::Bot {
+                gap: 1,
+                noise: 0.0,
+                end_game: 0.0,
+                steady: true,
+            }
+        } else if rng.chance(0.4) {
             Policy::Bot {
                 gap: 1 + rng.below(3),
                 noise: [0.0, 0.02, 0.1][rng.below(3) as usize],
                 end_game: [0.0, 0.0002][rng.below(2) as usize],
+                steady: false,
             }
         } else {
             Policy::Random {
@@ -819,6 +847,10 @@ impl Policy {
         match self {
             Policy::Random { gap, .. } | Policy::Bot { gap, .. } => gap,
         }
+    }
+
+    fn steady(self) -> bool {
+        matches!(self, Policy::Bot { steady: true, .. })
     }
 }
 
@@ -1481,6 +1513,17 @@ const ORDER_NAMES: [&str; 6] = [
     "drop,hold,move",
 ];
 
+/// Index in `ORDERS` of the order of the move, hold, and drop observers in a
+/// list of observer roles
+fn modeled_order(order: &str) -> Option<usize> {
+    let modeled = order
+        .split(',')
+        .filter(|role| matches!(*role, "move" | "hold" | "drop"))
+        .collect::<Vec<_>>()
+        .join(",");
+    ORDER_NAMES.iter().position(|name| *name == modeled)
+}
+
 /// Pieces and drop settings that the input observers change
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct Pieces {
@@ -1615,7 +1658,9 @@ struct UpdateEvent {
     multi: bool,
 }
 
-fn input_model(mid: &View, post: &View, keys: u8) -> (Found, UpdateEvent) {
+/// Check the outcome of one input message against every order of the input
+/// observers, and against the order in which they actually run, if known
+fn input_model(mid: &View, post: &View, keys: u8, order: Option<usize>) -> (Found, UpdateEvent) {
     let modelable = mid.active.len() == 1
         && mid.states.len() == 1
         && mid.next.len() <= 1
@@ -1679,6 +1724,20 @@ fn input_model(mid: &View, post: &View, keys: u8) -> (Found, UpdateEvent) {
                 ),
             )
         }),
+        order
+            .filter(|&index| !hits[index] && hits.contains(&true))
+            .map(|index| {
+                (
+                    "input_order",
+                    format!(
+                        "{} from {}: the observers run as {}, which gives {}, but the outcome is that of another order",
+                        key_names(keys),
+                        Pieces::text(&start),
+                        ORDER_NAMES[index],
+                        Pieces::text(&outcomes[index])
+                    ),
+                )
+            }),
         (!hits.contains(&true)).then(|| {
             let expected: BTreeSet<String> = outcomes.iter().map(Pieces::text).collect();
             (
@@ -1742,7 +1801,12 @@ fn unchanged_pieces(mid: &View, post: &View) -> Found {
 }
 
 /// Check the input handling of a tick, given the inputs that reached the game
-fn check_update(mid: &View, post: &View, keys: &[u8]) -> (Found, UpdateEvent) {
+fn check_update(
+    mid: &View,
+    post: &View,
+    keys: &[u8],
+    order: Option<usize>,
+) -> (Found, UpdateEvent) {
     let inputs = keys
         .iter()
         .map(|&keys| key_names(keys))
@@ -1790,7 +1854,7 @@ fn check_update(mid: &View, post: &View, keys: &[u8]) -> (Found, UpdateEvent) {
     let (pieces, event) = match keys {
         [] => (unchanged_pieces(mid, post), UpdateEvent::default()),
         [only] if only & END_GAME != 0 => (Vec::new(), UpdateEvent::default()),
-        [only] => input_model(mid, post, *only),
+        [only] => input_model(mid, post, *only, order),
         _ => (
             Vec::new(),
             UpdateEvent {
@@ -2139,6 +2203,8 @@ struct Run {
     server_entity: Entity,
     dt: Duration,
     order: String,
+    /// Index in `ORDERS` of the order in which the input observers run
+    order_index: Option<usize>,
     slots: Vec<Slot>,
     rng: Rng,
     /// Actions by tick when replaying a trace
@@ -2174,6 +2240,7 @@ impl Run {
             .expect("the server entity exists after startup");
         let dt = world.resource::<Time<Fixed>>().timestep();
         let order = input_observer_order(world);
+        let order_index = modeled_order(&order);
         world.resource_mut::<FixedRuns>().0 = 0;
         world.resource_mut::<Mid>().0 = None;
         world.resource_mut::<Received>().0.clear();
@@ -2206,6 +2273,7 @@ impl Run {
             server_entity,
             dt,
             order,
+            order_index,
             slots,
             rng,
             script,
@@ -2551,7 +2619,7 @@ impl Run {
             }
 
             if let (Some(mid_view), Some(post_view)) = (mid_view, post_view) {
-                let (found, event) = check_update(mid_view, post_view, &keys);
+                let (found, event) = check_update(mid_view, post_view, &keys, self.order_index);
                 findings.extend(at(found));
                 self.stats.swaps += event.swapped as u64;
                 self.stats.unmodeled_inputs += event.multi as u64;
@@ -2671,13 +2739,14 @@ fn choose(slot: &mut Slot, tick: u32, rng: &mut Rng, pre: &Snapshot) -> Option<A
         Slot::Idle(at) => (tick >= *at).then_some(Act::Connect),
         Slot::Live(session) if session.frozen.is_some() || session.leaving.is_some() => None,
         Slot::Live(session) => {
-            if rng.chance(P_KILL) {
+            let steady = session.policy.steady();
+            if !steady && rng.chance(P_KILL) {
                 return Some(Act::Kill);
             }
-            if rng.chance(P_LEAVE) {
+            if !steady && rng.chance(P_LEAVE) {
                 return Some(Act::Leave);
             }
-            if tick - session.since >= FREEZE_AFTER && rng.chance(P_FREEZE) {
+            if !steady && tick - session.since >= FREEZE_AFTER && rng.chance(P_FREEZE) {
                 return Some(Act::Freeze);
             }
             if tick < session.next_action {
@@ -2849,6 +2918,34 @@ fn shrink(
     (current, attempts)
 }
 
+/// Renumber the slots that the steps use from 0, and move every step to one
+/// tick after the previous one, keeping steps of the same tick together
+fn compacted(steps: &[Step]) -> (usize, Vec<Step>) {
+    let used: Vec<usize> = steps
+        .iter()
+        .map(|step| step.slot)
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect();
+    let compact = steps
+        .iter()
+        .scan(None::<(u32, u32)>, |last, step| {
+            let tick = match *last {
+                Some((old, new)) if old == step.tick => new,
+                Some((_, new)) => new + 1,
+                None => 0,
+            };
+            *last = Some((step.tick, tick));
+            Some(Step {
+                tick,
+                slot: used.binary_search(&step.slot).unwrap_or(step.slot),
+                act: step.act,
+            })
+        })
+        .collect();
+    (used.len().max(1), compact)
+}
+
 /// Replay the trace up to the failing tick, shrink it, and print the result
 fn minimize(seed: u64, slots: usize, trace: &[Step], target: &Target, tick: u32, budget: Duration) {
     let started = Instant::now();
@@ -2859,17 +2956,26 @@ fn minimize(seed: u64, slots: usize, trace: &[Step], target: &Target, tick: u32,
         .filter(|step| step.tick <= tick)
         .collect();
     QUIET.store(true, SeqCst);
-    let reproduces = |steps: &[Step]| {
+    let reproduces_in = |slots: usize, steps: &[Step]| {
         hits(
             &run_seed(seed, slots, Some(steps), limit, Some(target)),
             target,
         )
     };
+    let reproduces = |steps: &[Step]| reproduces_in(slots, steps);
     let reproducible = reproduces(steps.as_slice());
-    let (minimal, attempts) = if reproducible {
+    let (shrunk, attempts) = if reproducible {
         shrink(steps.clone(), &reproduces, started, budget)
     } else {
         (steps.clone(), 0)
+    };
+    // Close the gaps between the steps and drop the unused slots if the
+    // problem still shows up
+    let (compact_slots, compact) = compacted(&shrunk);
+    let (slots, minimal) = if reproducible && reproduces_in(compact_slots, compact.as_slice()) {
+        (compact_slots, compact)
+    } else {
+        (slots, shrunk)
     };
     QUIET.store(false, SeqCst);
     println!(

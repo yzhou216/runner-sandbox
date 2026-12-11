@@ -119,7 +119,7 @@ jobs:
             name=${dir#results/fuzz-}
             outcome=$(cat "$dir/outcome" 2>/dev/null || echo missing)
             echo "::group::$name: $outcome"
-            cat "$dir/summary.txt" 2>/dev/null
+            cat "$dir/replays.txt" "$dir/summary.txt" 2>/dev/null
             head -n 40 "$dir/failures.txt" 2>/dev/null
             echo "::endgroup::"
             echo "$name: $outcome"
