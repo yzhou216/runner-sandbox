@@ -2,18 +2,18 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Two patches from the Nixpkgs GHC bootstrap chain, tested at upstream HEAD on
-# FreeBSD 15.1 with and without the patch, before they go upstream:
-#
-# - Hugs (augustss/hugs98-plus-Sep2006): base's own execvpe clashes with the
-#   one FreeBSD's unistd.h declares; tools/ci/build.sh, the project's CI build.
-# - MicroHs (augustss/MicroHs): get_executable_path() returns NULL on FreeBSD,
-#   so mhs started from PATH or through a symlink cannot find its libraries.
+# MicroHs (augustss/MicroHs) at HEAD on FreeBSD 15.1, with and without the
+# Nixpkgs patch that implements get_executable_path() there.  Without it, mhs
+# started from PATH or through a symlink cannot find its libraries.  The Hugs
+# half of this session ran in run 48879410147, from the combined workflow
+# this file replaces.
 #
 # Each job fails unless the outcome is the expected one for its variant.
-name: upstream-patches hugs microhs freebsd
-on: push
-
+name: upstream-patches microhs freebsd
+on:
+  push:
+    paths:
+      - .github/workflows/upstream-patches-microhs-freebsd.yml
 permissions:
   contents: read
 
@@ -31,67 +31,6 @@ env:
   PATCHES: https://raw.githubusercontent.com/yzhou216/nixpkgs/846068298d1981a78cdaac14e4c7c93c28682775/pkgs
 
 jobs:
-  hugs:
-    name: Hugs ${{ matrix.patch }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        patch: [none, execvpe]
-    steps:
-      - name: Fetch Hugs
-        run: |
-          git clone -q https://github.com/augustss/hugs98-plus-Sep2006 hugs
-          git -C hugs checkout -q "$HUGS_REV"
-          if [ "${{ matrix.patch }}" = execvpe ]; then
-            curl -fsSL "$PATCHES/by-name/hu/hugs/execvpe.patch" -o execvpe.patch
-            git -C hugs apply -v ../execvpe.patch
-          fi
-
-      - uses: vmactions/freebsd-vm@v1
-        with:
-          release: '15.1'
-          usesh: true
-          prepare: pkg install -y bash gmake python3 bison readline
-          run: |
-            freebsd-version -ku
-            cc --version | head -1
-            mkdir -p shim logs
-            ln -sf /usr/local/bin/gmake shim/make
-            cd hugs
-            if PATH="$PWD/../shim:$PATH" bash -x tools/ci/build.sh > ../logs/build.log 2>&1; then
-              echo 0 > ../logs/status
-            else
-              echo $? > ../logs/status
-            fi
-            cp -R ci-logs ../logs/ 2>/dev/null || true
-
-      - name: Check the outcome
-        run: |
-          status=$(cat logs/status)
-          echo "tools/ci/build.sh exit status: $status"
-          grep -n "conflicting types for 'execvpe'" logs/build.log | head -5 || true
-          if [ "${{ matrix.patch }}" = none ]; then
-            [ "$status" != 0 ]
-            grep -q "conflicting types for 'execvpe'" logs/build.log
-          else
-            [ "$status" = 0 ]
-            if grep -q "conflicting types for 'execvpe'" logs/build.log; then
-              exit 1
-            fi
-          fi
-
-      - if: always()
-        name: Pack logs
-        run: tar -cf hugs-logs.tar logs
-
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: hugs-${{ matrix.patch }}
-          path: hugs-logs.tar
-
   microhs:
     name: MicroHs ${{ matrix.patch }}
     runs-on: ubuntu-24.04
@@ -109,7 +48,7 @@ jobs:
             curl -fsSL "$PATCHES/development/compilers/microhs/patches/freebsd-executable-path.patch" -o exepath.patch
             git -C microhs apply -v ../exepath.patch
           fi
-          printf 'main :: IO ()\nmain = putStrLn "hello"\n' > Hello.hs
+          printf 'module Hello(main) where\nmain :: IO ()\nmain = putStrLn "hello"\n' > Hello.hs
 
       - uses: vmactions/freebsd-vm@v1
         with:
