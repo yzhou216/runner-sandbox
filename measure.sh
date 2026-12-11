@@ -6,30 +6,31 @@
 # Play a scripted session of the milestone-2 game with one Firefox client,
 # measure the client, and take screenshots of what it draws:
 #
-#   measure.sh SNAPSHOT
+#   measure.sh SNAPSHOT OUT
 #
 # Expects the instrumented client in SNAPSHOT/site/, the server in
 # $CARGO_TARGET_DIR/debug/server, and a 1024x1080 X display.  Uses the
 # deterministic bag (S, Z, L, J, T, O, I, ...) and hard drop.
 #
 # - Game 1 places the first six pieces so that the O clears the bottom row,
-#   then drops every later piece where it spawns until the game is over.
+#   drops six more where they spawn, and ends with Escape.
 # - Game 2 moves the first piece with hard drop off, places the first six
-#   pieces as in game 1, holds the I, swaps it back, and drops pieces until
-#   the game is over.
+#   pieces as in game 1, holds the I, swaps it back, and drops every later
+#   piece where it spawns until the game is over.
 # - Game 3 moves its first piece and ends with Escape; game 4 is only shown.
 #
-# Writes to out/: the browser console with the PROBE lines (firefox.log), the
-# CPU time of the Firefox processes every 5 s (cpu.log), server.log,
-# timeline.txt with the session's start and end and the CPU time at both,
-# screenshots in shots/ with the cells each shows in cells.log, and
-# session.mp4.  Fails unless the client connects four times.
+# Writes to the directory OUT: the browser console with the PROBE lines
+# (firefox.log), the CPU time of the Firefox processes every 5 s (cpu.log),
+# server.log, timeline.txt with the session's start and end and the CPU time
+# at both, screenshots in shots/ with the cells each shows in cells.log, and
+# session.mp4.  Stops the programs it started when it is done.  Fails unless
+# the client connects four times.
 
 set -euxo pipefail
 
 root=$(cd "$(dirname "$0")" && pwd)
 snapshot=$(cd "$1" && pwd)
-out=$root/out
+out=$(mkdir -p "$2" && cd "$2" && pwd)
 mkdir -p "$out/raw" "$out/shots"
 size=1024x1080
 
@@ -47,8 +48,10 @@ EOF
 (cd "$snapshot/server" &&
   exec "$CARGO_TARGET_DIR/debug/server" --config config.json) \
   > "$out/server.log" 2>&1 &
+server=$!
 (cd "$snapshot/site" && exec python3 -m http.server 8000) \
   > "$out/http.log" 2>&1 &
+http=$!
 sleep 3
 
 # Steps of the script with their Unix time, to match against the logs
@@ -187,7 +190,8 @@ play() {
   return 1
 }
 
-# What the client shows while it is disconnected, and the next game
+# What the client shows while it is disconnected, and the next game, whose
+# first piece spawns right after the client connects
 after_game() {
   local game=$1 count=$2 i
   for i in 1 2 3 4 5 6; do
@@ -196,14 +200,24 @@ after_game() {
   done
   wait_connections "$count" 30
   mark "connection $count"
-  sleep 4
+  sleep 1.5
 }
 
 mark "session start"
 cpu start
 
 key z
-play g1 "${plans[@]}"
+for drop in $(seq 12); do
+  n=$(printf %02d "$drop")
+  shot "g1-piece-$n"
+  # shellcheck disable=SC2086
+  for k in ${plans[drop - 1]:-Down}; do
+    key "$k"
+  done
+  sleep 2.8
+done
+shot g1-before-escape
+key Escape
 after_game g1 2
 
 shot g2-piece-01-spawned
@@ -235,6 +249,8 @@ sleep 3
 kill "$sampler" || true
 kill -INT "$recorder" || true
 wait "$recorder" || true
+kill "$firefox" "$server" "$http" || true
+sleep 3
 rmdir "$out/raw"
 
 grep -E 'connected|stale|disconnect|Disconnect' "$out/server.log" \

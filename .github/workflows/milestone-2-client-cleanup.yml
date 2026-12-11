@@ -13,8 +13,11 @@ defaults:
 env:
   CARGO_TERM_COLOR: always
 jobs:
-  # The course CI's fmt and clippy checks on each snapshot, then the
-  # instrumented client in a scripted session under Xvfb
+  # The course CI's fmt and clippy checks on the matrix's snapshot, then a
+  # scripted session with each instrumented client under Xvfb, the matrix's
+  # snapshot first.  Runners differ in their processors, so each job
+  # measures both snapshots on one machine, and the two jobs run them in
+  # opposite orders.
   measure:
     strategy:
       fail-fast: false
@@ -22,18 +25,21 @@ jobs:
         include:
           - snapshot: baseline
             dir: milestone-2
+            other: candidate
+            other_dir: milestone-2-candidate
           - snapshot: candidate
             dir: milestone-2-candidate
+            other: baseline
+            other_dir: milestone-2
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
       CARGO_TARGET_DIR: ${{ github.workspace }}/milestone-2/target
-      SNAPSHOT: ${{ matrix.dir }}
     steps:
       - uses: actions/checkout@v4
-      # Before the cache brings in milestone-2/target
+      # The candidate is the baseline with the files in candidate/ on top,
+      # copied before the cache brings in milestone-2/target
       - name: Assemble the candidate
-        if: matrix.snapshot == 'candidate'
         run: |
           cp -a milestone-2 milestone-2-candidate
           cp -a candidate/. milestone-2-candidate/
@@ -68,36 +74,47 @@ jobs:
         if: ${{ !cancelled() }}
         working-directory: ${{ matrix.dir }}/server
         run: cargo clippy -- -D warnings
-      - name: Instrument the client
+      - name: Instrument the clients
         if: ${{ !cancelled() }}
-        run: ./instrument.sh "$SNAPSHOT"
+        run: |
+          ./instrument.sh milestone-2
+          ./instrument.sh milestone-2-candidate
       - name: Build the server
         if: ${{ !cancelled() }}
-        working-directory: ${{ matrix.dir }}/server
+        working-directory: milestone-2/server
         run: cargo build
-      - name: Build the client
+      # Both snapshots build into one target directory, so each client's
+      # bindings are generated before the next build
+      - name: Build the clients
         if: ${{ !cancelled() }}
-        working-directory: ${{ matrix.dir }}
         run: |
-          (cd client && cargo build)
-          wasm-bindgen --no-typescript --target web --out-dir ./site/ \
-            --out-name client \
-            "$CARGO_TARGET_DIR/wasm32-unknown-unknown/debug/client.wasm"
-          ls -la site
+          for dir in milestone-2 milestone-2-candidate; do
+            (cd "$dir/client" && cargo build)
+            wasm-bindgen --no-typescript --target web --out-dir "$dir/site/" \
+              --out-name client \
+              "$CARGO_TARGET_DIR/wasm32-unknown-unknown/debug/client.wasm"
+            ls -la "$dir/site"
+          done
       - name: Start Xvfb
         run: |
           Xvfb :99 -screen 0 1024x1080x24 &
           echo DISPLAY=:99 >> "$GITHUB_ENV"
-      - name: Play and measure
+      - name: Play and measure - ${{ matrix.snapshot }}
         if: ${{ !cancelled() }}
-        run: bash -x ./measure.sh "$SNAPSHOT"
+        run: bash -x ./measure.sh "${{ matrix.dir }}" "out/${{ matrix.snapshot }}"
+      - name: Play and measure - ${{ matrix.other }}
+        if: ${{ !cancelled() }}
+        run: bash -x ./measure.sh "${{ matrix.other_dir }}" "out/${{ matrix.other }}"
       - name: Summarize
         if: ${{ !cancelled() }}
         run: |
           cp runner.txt out/
-          python3 summarize.py out | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "${{ matrix.snapshot }} first" >> out/runner.txt
+          { cat out/runner.txt; echo
+            python3 summarize.py out/baseline out/candidate; } \
+            | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: measure-${{ matrix.snapshot }}
+          name: measure-${{ matrix.snapshot }}-first
           path: out/
