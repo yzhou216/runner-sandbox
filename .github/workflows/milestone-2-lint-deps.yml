@@ -115,7 +115,7 @@ jobs:
         run: |
           {
             echo '## Dependency health'
-            for name in status versions audit outdated upgrade machete machete-metadata tree-d-names; do
+            for name in status versions audit outdated upgrade machete duplicates; do
               printf '\n### %s\n\n```\n' "$name"
               head -c 60000 "$OUT/$name.txt"
               printf '\n```\n'
@@ -164,7 +164,9 @@ jobs:
             grep -vE '^ *(Compiling|Checking|Fresh|Downloaded|Downloading) ' "$OUT/udeps-$name.txt" |
               tail -n 40 || true
           }
-          udeps native --workspace
+          # The client binary builds only for wasm32
+          udeps native --workspace --exclude client
+          udeps native-client-lib -p client --lib
           udeps wasm -p client -p common --target wasm32-unknown-unknown
       - name: cargo geiger
         continue-on-error: true
@@ -185,7 +187,7 @@ jobs:
         run: |
           {
             echo '## Unused dependencies and unsafe code'
-            for name in status udeps-native udeps-wasm geiger-server; do
+            for name in status udeps-native udeps-native-client-lib udeps-wasm geiger-server; do
               printf '\n### %s\n\n```\n' "$name"
               grep -vE '^ *(Compiling|Checking|Fresh|Downloaded|Downloading|Building) ' "$OUT/$name.txt" |
                 tail -n 120

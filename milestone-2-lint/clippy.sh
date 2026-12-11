@@ -24,7 +24,8 @@ clippy() { # group platform -- clippy flags
   local group=$1 platform=$2 targets
   shift 3
   case $platform in
-    native) targets=(--workspace) ;;
+    # The client binary builds only for wasm32, so keep going past it
+    native) targets=(--workspace --keep-going) ;;
     wasm) targets=(-p client -p common --target wasm32-unknown-unknown) ;;
   esac
   # Fresh diagnostics for every set of flags, without rebuilding dependencies

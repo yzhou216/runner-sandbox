@@ -154,10 +154,36 @@ def lint_section(out, classify, student_log):
     print()
 
 
+def rca_functions(space):
+    if space.get("kind") == "function":
+        yield space
+    for child in space.get("spaces", []):
+        yield from rca_functions(child)
+
+
+def rca_rows(out):
+    """Functions and closures measured by rust-code-analysis"""
+    files = sorted((out / "rca").rglob("*.json")) if (out / "rca").exists() else []
+    for path in files:
+        try:
+            unit = json.load(open(path))
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            continue
+        name = unit.get("name") or str(path)
+        for root in ROOTS:
+            if root in name:
+                name = name[name.index(root):]
+        for space in rca_functions(unit):
+            yield name, space
+
+
 def function_section(out, classify):
     print("## Function size and cognitive complexity (Clippy floor thresholds)\n")
+    print("Lines count code lines without comments or blank lines; extents come "
+          "from rust-code-analysis.\n")
+    extents = {(name, s["start_line"]): s["end_line"] for name, s in rca_rows(out)}
     functions = {}
-    cognitive = []
+    cognitive = {}
     for platform in PLATFORMS:
         for d in diagnostics(out / f"clippy-complexity-{platform}.json"):
             value = re.search(r"\((\d+)/\d+\)", d.message)
@@ -166,20 +192,21 @@ def function_section(out, classify):
             if d.lint == "clippy::too_many_lines":
                 name = re.search(r"fn\s+(\w+)", d.text)
                 functions[(d.file, d.first)] = {
-                    "name": name.group(1) if name else "?",
-                    "file": d.file, "first": d.first, "last": d.last,
+                    "name": name.group(1) if name else "?", "file": d.file,
+                    "first": d.first, "last": extents.get((d.file, d.first), d.last),
                     "lines": int(value.group(1)), "cognitive": 1,
                 }
             elif d.lint == "clippy::cognitive_complexity":
-                cognitive.append((d.file, d.first, int(value.group(1))))
-    for name, line, score in set(cognitive):
+                cognitive[(d.file, d.first)] = int(value.group(1))
+    for key, function in functions.items():
+        function["cognitive"] = cognitive.pop(key, 1)
+    # What remains belongs to closures or to functions of a single line
+    for (name, line), score in cognitive.items():
         enclosing = [f for f in functions.values()
                      if f["file"] == name and f["first"] <= line <= f["last"]]
-        if enclosing:
-            min(enclosing, key=lambda f: f["last"] - f["first"])["cognitive"] = score
-        else:
-            functions[(name, line)] = {"name": "?", "file": name, "first": line,
-                                       "last": line, "lines": 0, "cognitive": score}
+        owner = min(enclosing, key=lambda f: f["last"] - f["first"])["name"] if enclosing else "?"
+        functions[(name, line)] = {"name": f"closure in {owner}", "file": name,
+                                   "first": line, "last": line, "lines": 0, "cognitive": score}
     if not functions:
         print("No data.\n")
         return
@@ -200,40 +227,23 @@ def function_section(out, classify):
             for f in rows]) if rows else "None.", "\n")
 
 
-def rca_functions(space, name):
-    if space.get("kind") == "function":
-        yield name, space
-    for child in space.get("spaces", []):
-        yield from rca_functions(child, name)
-
-
 def rca_section(out, classify):
     print("## rust-code-analysis\n")
-    files = sorted((out / "rca").rglob("*.json")) if (out / "rca").exists() else []
     rows = []
-    for path in files:
-        try:
-            unit = json.load(open(path))
-        except (json.JSONDecodeError, UnicodeDecodeError):
-            continue
-        name = unit.get("name") or str(path)
-        for root in ROOTS:
-            if root in name:
-                name = name[name.index(root):]
-        for _, space in rca_functions(unit, name):
-            m = space["metrics"]
-            first, last = space["start_line"], space["end_line"]
-            rows.append((
-                classify.side(name, first, last), space["name"], f"`{name}:{first}-{last}`",
-                m["loc"]["sloc"], m["loc"]["lloc"], m["cyclomatic"]["sum"],
-                m["cognitive"]["sum"], m["nargs"]["total"] if isinstance(m["nargs"], dict)
-                else m["nargs"]))
+    for name, space in rca_rows(out):
+        m = space["metrics"]
+        first, last = space["start_line"], space["end_line"]
+        rows.append((
+            classify.side(name, first, last), space["name"], f"`{name}:{first}-{last}`",
+            int(m["loc"]["sloc"]), int(m["loc"]["lloc"]), int(m["cyclomatic"]["sum"]),
+            int(m["cognitive"]["sum"])))
     if not rows:
         print("No data.\n")
         return
-    header = ["Function", "Location", "SLOC", "LLOC", "Cyclomatic", "Cognitive", "Args"]
-    student = sorted((r for r in rows if r[0] == "student"), key=lambda r: -r[3])
-    print("### Student functions\n")
+    header = ["Function", "Location", "SLOC", "LLOC", "Cyclomatic", "Cognitive"]
+    student = sorted((r for r in rows if r[0] == "student" and r[1] != "<anonymous>"),
+                     key=lambda r: -r[3])
+    print("### Student functions, without closures\n")
     print(table(header, [r[1:] for r in student]), "\n")
     starter = sorted((r for r in rows if r[0] == "starter" and (r[3] > LONG or r[6] > COMPLEX)),
                      key=lambda r: -r[3])
