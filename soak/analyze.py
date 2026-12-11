@@ -216,6 +216,11 @@ def scale_row(directory):
         "drops": max([r["drops"] for r in totals] or [0]),
         "loadgen_loop_max_ms": max([r["loop_max_ms"] for r in totals] or [math.nan]),
     }
+    row["bytes_per_update_per_client"] = (
+        row["rss_mb_per_s"] * 1048576 / row["frames_per_s"] / connected
+        if connected and row["frames_per_s"]
+        else math.nan
+    )
     return row
 
 
@@ -505,8 +510,29 @@ def longrun_result(directory):
         f.write("\n".join(panic) + "\n")
         f.write("\nserver.err around the panic:\n")
         f.write("\n".join(err_tail) + "\n")
+    sample = read_csv(os.path.join(directory, "sample.csv"))
+    start = phases.get("load_start", 0.0) + 60.0
+    end = phases.get("server_exit", phases.get("load_end", math.inf))
+    window = [r for r in sample if start <= num(r["wall"]) <= end]
+    window_soak = [r for r in soak if start <= num(r["wall"]) <= end]
+    rss_mb_per_s = slope([(num(r["wall"]), num(r["rss_kb"]) / 1024) for r in window])
+    frames_per_s = mean([num(r["frames"]) * 1000.0 / num(r["interval_ms"]) for r in window_soak])
+    clients = mean([num(r["clients"]) for r in window_soak])
+    events = []
+    for path in sorted(glob.glob(os.path.join(directory, "ev-*.csv"))):
+        events.extend(read_csv(path))
     return {
         "status": status,
+        "rss_window_s": (num(window[-1]["wall"]) - num(window[0]["wall"])) if len(window) > 1 else math.nan,
+        "rss_mb_start": num(window[0]["rss_kb"]) / 1024 if window else math.nan,
+        "rss_mb_max": max([num(r["rss_kb"]) for r in window] or [math.nan]) / 1024,
+        "rss_mb_per_hour": rss_mb_per_s * 3600,
+        "clients_mean": clients,
+        "frames_per_s": frames_per_s,
+        "rss_bytes_per_update_per_client": rss_mb_per_s * 1048576 / frames_per_s / clients
+        if frames_per_s and clients
+        else math.nan,
+        "games_over": sum(1 for e in events if e["event"] == "dropped"),
         "uptime_s": num(soak[-1]["t"]) if soak else math.nan,
         "last_tick": soak[-1]["tick"] if soak else None,
         "wraps": wraps,
@@ -523,12 +549,14 @@ def main():
     lines = [f"# {title}", ""]
     results = {}
 
+    patterns = ("scale-*", "bandwidth-*", "framecap*", "noheartbeat-*", "lines-*", "growth-*")
     scale_dirs = sorted(
-        glob.glob(os.path.join(out, "scale-*"))
-        + glob.glob(os.path.join(out, "bandwidth-*"))
-        + glob.glob(os.path.join(out, "framecap*"))
-        + glob.glob(os.path.join(out, "noheartbeat-*"))
-        + glob.glob(os.path.join(out, "lines-*")),
+        (
+            d
+            for pattern in patterns
+            for d in glob.glob(os.path.join(out, pattern))
+            if os.path.isdir(d)
+        ),
         key=lambda d: (os.path.basename(d).split("-")[0], os.path.basename(d).split("-")[1], int(re.search(r"(\d+)$", d).group(1))),
     )
     if scale_dirs:
@@ -539,12 +567,12 @@ def main():
             "",
             f"Window: from {WARMUP:.0f} s after the clients start to their end.  CPU is in percent of one core.",
             "",
-            "| scenario | clients | CPU % | RSS max MiB | RSS growth MiB/s | ticks/s mean (min) | frames/s | frame mean ms | frame max ms | server→client TCP B/s per client | payload B/s per client | packets/s per client | SharedGameState updates/s per client | drops |",
-            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+            "| scenario | clients | CPU % | RSS max MiB | RSS growth MiB/s | RSS growth B per update per client | ticks/s mean (min) | frames/s | frame mean ms | frame max ms | server→client TCP B/s per client | payload B/s per client | packets/s per client | SharedGameState updates/s per client | drops |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         ]
         for r in rows:
             lines.append(
-                f"| {r['scenario']} | {r['clients']} | {fmt(r['cpu_pct'])} | {fmt(r['rss_mb_max'])} | {fmt(r['rss_mb_per_s'], 2)} | "
+                f"| {r['scenario']} | {r['clients']} | {fmt(r['cpu_pct'])} | {fmt(r['rss_mb_max'])} | {fmt(r['rss_mb_per_s'], 2)} | {fmt(r['bytes_per_update_per_client'], 1)} | "
                 f"{fmt(r['ticks_per_s'])} ({fmt(r['ticks_per_s_min'])}) | {fmt(r['frames_per_s'], 0)} | "
                 f"{fmt(r['frame_ms_mean'], 3)} | {fmt(r['frame_ms_max'], 1)} | {fmt(r['tcp_bytes_per_client_s'], 0)} | "
                 f"{fmt(r['payload_bytes_per_client_s'], 0)} | {fmt(r['packets_per_client_s'])} | "

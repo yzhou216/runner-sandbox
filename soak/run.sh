@@ -9,15 +9,16 @@
 #   soak/run.sh soak <snapshot> <out>     scale, bandwidth, and churn
 #   soak/run.sh longrun <snapshot> <out>  steady clients past the tick wrap
 #   soak/run.sh lines <snapshot> <out>    clients that clear lines
+#   soak/run.sh growth <snapshot> <out>   memory growth and a heap profile
 #
 # Each scenario starts a fresh server, samples it with soak/sample.py, and
 # drives it with loadgen processes.  The server runs on CPUs 0 and 1 and the
 # load generators on the rest, when the runner has at least four.  Timings can
 # be shortened for a trial run with SCALE_SECONDS, CHURN_SECONDS,
-# LONGRUN_SECONDS, and LINES_SECONDS.
+# LONGRUN_SECONDS, LINES_SECONDS, GROWTH_SECONDS, and HEAP_SECONDS.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-suite=${1:?usage: soak/run.sh soak|longrun|lines <snapshot> <out>}
+suite=${1:?usage: soak/run.sh soak|longrun|lines|growth <snapshot> <out>}
 snapshot=$(realpath "${2:?missing snapshot}")
 out=$(realpath -m "${3:?missing output directory}")
 target=${CARGO_TARGET_DIR:?set CARGO_TARGET_DIR}
@@ -199,11 +200,11 @@ noheartbeat() {
   stop_server "$dir" "$server_pid" "$sampler_pid"
 }
 
-# One client against the debug server under heaptrack.  The diagnostics make
-# the server exit by itself after SOAK_EXIT_AFTER_S, so heaptrack sees a normal
-# exit and reports what was still allocated.
+# One stacking client against the debug server under heaptrack.  The
+# diagnostics make the server exit by itself after SOAK_EXIT_AFTER_S, so
+# heaptrack sees a normal exit and reports what was still allocated.
 heap() {
-  local secs=20 dir=$out/heaptrack-debug-n1
+  local secs=${HEAP_SECONDS:-60} dir=$out/heaptrack-debug-n1
   if ! command -v heaptrack >/dev/null; then
     log "heaptrack is not installed, skipping"
     return 0
@@ -226,7 +227,7 @@ heap() {
   done
   phase "$dir" load_start
   lg_pids=()
-  start_loadgen "$dir" p0 --clients 1 --duration "$secs" --seed 31
+  start_loadgen "$dir" p0 --clients 1 --duration "$secs" --seed 31 --play stack
   wait_loadgens
   phase "$dir" load_end
   wait "$wrapper" || log "heaptrack exited with status $?"
@@ -259,8 +260,19 @@ soak() {
   done
   unset SOAK_FRAME_WAIT_US
   noheartbeat
-  heap
   churn
+}
+
+# Memory growth with one and five clients whose games do not end, since the
+# server frees what a client used when its game ends, and a heap profile
+growth() {
+  local secs=${GROWTH_SECONDS:-120} profile n
+  for profile in debug release; do
+    for n in 1 5; do
+      load "growth-$profile-n$n" "$target/$profile/server" "$n" "$secs" --play stack
+    done
+  done
+  heap
 }
 
 longrun() {
@@ -286,7 +298,7 @@ longrun() {
   local -A lg
   for profile in debug release; do
     phase "${dirs[$profile]}" load_start
-    start_loadgen "${dirs[$profile]}" "steady" --clients 5 --passive 0.4 --input-hz 2 \
+    start_loadgen "${dirs[$profile]}" "steady" --clients 5 --play stack \
       --duration "$secs" --server "127.0.0.1:${ports[$profile]}" --seed 7
     lg[$profile]=${lg_pids[-1]}
   done
@@ -348,6 +360,7 @@ case $suite in
   soak) soak ;;
   longrun) longrun ;;
   lines) lines ;;
+  growth) growth ;;
   *)
     echo "unknown suite $suite" >&2
     exit 2
