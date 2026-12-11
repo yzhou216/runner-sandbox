@@ -7,21 +7,26 @@
 //! that client, and that inputs, line clears, bag draws, game over, and leaving
 //! affect only the client they belong to.  One more test runs the server past
 //! the point where lightyear's tick wraps around, which must not disconnect the
-//! clients.  Every update advances time by a fixed amount, so the tests are
+//! clients.  Another sends hold and end game in one input, under both orders of
+//! the observers that handle them, which must end the game without a crash.
+//! Every update advances time by a fixed amount, so the tests are
 //! deterministic.
 // From: Claude Code (AI-generated)
 
-use std::any::type_name;
+use std::any::{type_name, type_name_of_val};
 use std::collections::HashSet;
 use std::net::{Ipv4Addr, SocketAddr};
 use std::time::Duration;
 
+use bevy::ecs::observer::Observer;
 use bevy::ecs::query::QueryFilter;
 use bevy::ecs::system::RunSystemOnce;
 use bevy::prelude::*;
 use bevy::time::TimeUpdateStrategy;
 use bevy::time::common_conditions::on_timer;
-use common::board::{Block, GameOver, LOCKDOWN_DURATION, LockdownTimer, ReceivedInput};
+use common::board::{
+    Block, GameOver, LOCKDOWN_DURATION, LockdownTimer, ReceivedInput, game_over_on_esc,
+};
 use common::config::{BagType, GameConfig};
 use common::data::*;
 use common::protocol::*;
@@ -31,6 +36,7 @@ use lightyear::prelude::client::RawClient;
 use lightyear::prelude::server::*;
 use lightyear::prelude::*;
 
+use crate::game_logic::swap_hold;
 use crate::net::*;
 use crate::{controlled_by, replicate_to};
 
@@ -48,6 +54,15 @@ const LOCK_FRAMES: usize = frames(LOCKDOWN_DURATION) + SYNC_FRAMES;
 
 /// Number of fixed steps after which lightyear's 16-bit tick wraps around.
 const TICK_WRAP: u32 = 1 << 16;
+
+/// Number of observer shifts that a test tries.
+///
+/// Bevy keeps the observers of an event in a hash table, runs them in the
+/// order of their slots, and puts each observer in a slot that its entity ID
+/// picks.  Shifting the IDs of the game's observers through this many values
+/// therefore runs any two observers of one event in both orders, as long as
+/// their table has at most this many slots.
+const OBSERVER_SHIFTS: usize = 16;
 
 /// Return the number of normal frames that cover the given duration.
 const fn frames(duration: Duration) -> usize {
@@ -108,7 +123,11 @@ impl GameStatus {
 
 /// Build a server for the given client channels, with the same plugins,
 /// observers, and systems as the provided harness.
-fn build_server(ios: Vec<CrossbeamIo>, bag: BagType) -> App {
+///
+/// The server spawns the given number of empty entities before it adds the
+/// game's observers.  This shifts the observers' entity IDs, and with them the
+/// order in which the observers of one event run.
+fn build_server(ios: Vec<CrossbeamIo>, bag: BagType, observer_shift: usize) -> App {
     let mut app = App::new();
     app.add_plugins(bevy::log::LogPlugin::default())
         .add_plugins(ServerPlugins {
@@ -131,6 +150,9 @@ fn build_server(ios: Vec<CrossbeamIo>, bag: BagType) -> App {
             ),
         )
         .insert_resource(TimeUpdateStrategy::ManualDuration(FRAME));
+    (0..observer_shift).for_each(|_| {
+        app.world_mut().spawn_empty();
+    });
     crate::build_app(&mut app);
     app.finish();
     app.cleanup();
@@ -267,10 +289,17 @@ impl MultiRunner {
     /// Connect the given number of clients to a new server that uses the
     /// given type of bag.
     fn new(clients: usize, bag: BagType) -> Self {
+        Self::with_observer_shift(clients, bag, 0)
+    }
+
+    /// Connect the given number of clients to a new server that uses the
+    /// given type of bag and shifts its observers' entity IDs by the given
+    /// amount.
+    fn with_observer_shift(clients: usize, bag: BagType, observer_shift: usize) -> Self {
         let (client_ios, server_ios): (Vec<_>, Vec<_>) =
             (0..clients).map(|_| CrossbeamIo::new_pair()).unzip();
         let mut runner = Self {
-            server: build_server(server_ios, bag),
+            server: build_server(server_ios, bag, observer_shift),
             clients: client_ios.into_iter().map(build_client).collect(),
             links: Vec::new(),
             frozen: HashSet::new(),
@@ -420,6 +449,44 @@ impl MultiRunner {
     /// Return the time that the server's fixed steps have covered.
     fn server_fixed_time(&self) -> Duration {
         self.server.world().resource::<Time<Fixed>>().elapsed()
+    }
+
+    /// Return whether the server runs `game_over_on_esc` before `swap_hold`
+    /// when an input arrives.
+    fn esc_runs_before_hold(&self) -> bool {
+        let world = self.server.world();
+        // Observers of an input, in the order that they run
+        let order: Vec<String> = world
+            .event_key::<ReceivedInput>()
+            .and_then(|key| world.observers().try_get_observers(key))
+            .map(|observers| {
+                observers
+                    .global_observers()
+                    .keys()
+                    .filter_map(|&observer| world.get::<Observer>(observer))
+                    .map(|observer| observer.system_name().to_string())
+                    .collect()
+            })
+            .unwrap_or_default();
+        let position = |system: &str| {
+            order
+                .iter()
+                .position(|name| name == system)
+                .unwrap_or_else(|| panic!("no input observer is {system}, only {order:?}"))
+        };
+        position(type_name_of_val(&game_over_on_esc)) < position(type_name_of_val(&swap_hold))
+    }
+
+    /// Return the server-side entities whose owner no longer exists.
+    fn orphans(&mut self) -> Vec<Entity> {
+        let world = self.server.world_mut();
+        let mut owned = world.query::<(Entity, &ControlledBy)>();
+        let world: &World = world;
+        owned
+            .iter(world)
+            .filter(|(_, control)| world.get_entity(control.owner).is_err())
+            .map(|(entity, _)| entity)
+            .collect()
     }
 
     /// Return the server-side entities that pass the filter.
@@ -1063,4 +1130,61 @@ fn server_survives_tick_wrap() {
             "client {client} must still be connected after the tick wraps"
         );
     });
+}
+
+/// Have the first of two clients send hold and end game in one input, after a
+/// first hold if `held` is set, on a server whose observers are shifted by the
+/// given amount.  Check that only that client's game ends, and that the server
+/// drops the client and every entity that it owned.
+///
+/// Return whether the server ran `game_over_on_esc` before `swap_hold`.
+fn hold_and_end_game(observer_shift: usize, held: bool) -> bool {
+    const QUITTER: usize = 0;
+    const PLAYING: usize = 1;
+    let mut runner = MultiRunner::with_observer_shift(2, BagType::Deterministic, observer_shift);
+    let esc_first = runner.esc_runs_before_hold();
+    eprintln!(
+        "Observer shift {observer_shift}: game_over_on_esc runs {} swap_hold, piece held: {held}",
+        if esc_first { "before" } else { "after" }
+    );
+    runner.wait_for_games();
+    if held {
+        runner.send(QUITTER, &[Input::Hold]);
+        assert!(
+            runner.step_until(SYNC_FRAMES, |runner| {
+                runner.owned_count::<Hold>(QUITTER) == 1
+            }),
+            "a hold must put the piece in the hold window"
+        );
+    }
+    let quitter = runner.owned::<()>(QUITTER);
+
+    // Both keys in one message, as when they are pressed in the same frame
+    runner.send(QUITTER, &[Input::Hold, Input::EndGame]);
+    assert!(
+        runner.step_until(SYNC_FRAMES, |runner| !runner.game_overs().is_empty()),
+        "the end game input must end the game"
+    );
+    runner.step();
+
+    let orphans = runner.orphans();
+    assert!(
+        orphans.is_empty(),
+        "no entity may outlive its owner, but these did: {orphans:?}"
+    );
+    assert_game_ended_alone(&mut runner, QUITTER, &quitter, PLAYING);
+    esc_first
+}
+
+// From: Claude Code (AI-generated)
+#[test]
+fn hold_with_end_game_ends_only_the_senders_game() {
+    let esc_first: Vec<bool> = (0..OBSERVER_SHIFTS)
+        .flat_map(|shift| [false, true].map(|held| hold_and_end_game(shift, held)))
+        .collect();
+    assert!(
+        esc_first.contains(&true) && esc_first.contains(&false),
+        "the observer shifts must run game_over_on_esc both before and after swap_hold, \
+         but it ran before in these cases: {esc_first:?}"
+    );
 }
