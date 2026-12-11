@@ -2,19 +2,23 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-"""Summarize the measurements of measure.sh sessions.
+"""Summarize the measure.sh sessions of one job.
 
-    summarize.py BASELINE CANDIDATE
+    summarize.py OUT
 
-Reads the PROBE lines in each directory's firefox.log and the CPU marks in
-its timeline.txt between the session's start and end, writes the numbers to
-summary.json there, and prints a Markdown table of both sessions with the
-candidate's change from the baseline.  "Isolated Web Co" is the content
-process that runs the client; "firefox" is the parent process, which also
-composites the page and runs WebGL in software on a runner.
+Reads each session directory OUT/<n>-<snapshot>: the PROBE lines in its
+firefox.log and the CPU marks in its timeline.txt between the session's start
+and end.  Writes the numbers to summary.json in each session directory and
+prints two Markdown tables: every session, and the mean of each snapshot with
+the lowest and highest session and the change of the candidate's mean from
+the baseline's.  "Isolated Web Co" is the content process that runs the
+client; "firefox" is the parent process, which also composites the page and
+runs WebGL in software on a runner.
 """
 
+import glob
 import json
+import os
 import statistics
 import sys
 
@@ -55,37 +59,52 @@ def summarize(out):
         return cpu["end"][1].get(name, 0) - cpu["start"][1].get(name, 0)
 
     wall = end - start
-    firefox_cpu = cpu["end"][0] - cpu["start"][0]
     summary = {
         "session_s": round(wall, 1),
-        "frames": int(frames),
-        "fps_mean": round(frames / seconds, 2),
-        "main_ms_per_frame": round(per_frame("main_ms"), 3),
-        "busy_ms_per_frame": round(per_frame("busy_ms"), 3),
-        "busy_ms_median_of_seconds": round(
-            statistics.median(p["busy_ms"] for p in probes), 3),
-        "redraw_board_us_per_frame": round(per_frame("board_us"), 2),
-        "redraw_side_us_per_frame": round(per_frame("side_us"), 2),
-        "tiles_painted": int(total("painted")),
-        "materials_added": int(total("added")),
-        "materials_added_per_s": round(total("added") / seconds, 2),
-        "materials_removed_per_s": round(total("removed") / seconds, 2),
+        "fps": round(frames / seconds, 2),
+        "busy_ms/frame": round(per_frame("busy_ms"), 3),
+        "main_ms/frame": round(per_frame("main_ms"), 3),
+        "redraw_board_us/frame": round(per_frame("board_us"), 2),
+        "redraw_side_us/frame": round(per_frame("side_us"), 2),
+        "tiles_painted/s": round(total("painted") / seconds, 2),
+        "materials_added/s": round(total("added") / seconds, 2),
+        "materials_removed/s": round(total("removed") / seconds, 2),
         "materials_max": int(max(p["materials"] for p in probes)),
-        "materials_at_end": int(probes[-1]["materials"]),
-        "firefox_cpu_s": round(firefox_cpu, 2),
-        "firefox_cpu_s_per_s": round(firefox_cpu / wall, 3),
-        "content_cpu_ms_per_frame": round(cpu_of("Isolated_Web_Co") * 1e3 / frames, 3),
-        "parent_cpu_ms_per_frame": round(cpu_of("firefox") * 1e3 / frames, 2),
+        "content_cpu_ms/frame": round(cpu_of("Isolated_Web_Co") * 1e3 / frames, 3),
+        "parent_cpu_ms/frame": round(cpu_of("firefox") * 1e3 / frames, 2),
+        "firefox_cpu_s/s": round((cpu["end"][0] - cpu["start"][0]) / wall, 3),
     }
     with open(f"{out}/summary.json", "w") as dump:
         json.dump(summary, dump, indent=2)
     return summary
 
 
-baseline, candidate = (summarize(out) for out in sys.argv[1:3])
-print("| metric | baseline | candidate | change |")
+sessions = sorted(os.path.dirname(path)
+                  for path in glob.glob(f"{sys.argv[1]}/*-*/timeline.txt"))
+results = [(os.path.basename(s), os.path.basename(s).split("-", 1)[1], summarize(s))
+           for s in sessions]
+metrics = list(results[0][2])
+
+print("| session | " + " | ".join(metrics) + " |")
+print("| --- |" + " ---: |" * len(metrics))
+for name, _, summary in results:
+    print(f"| {name} | " + " | ".join(str(summary[m]) for m in metrics) + " |")
+print()
+
+by_snapshot = {
+    snapshot: [summary for _, s, summary in results if s == snapshot]
+    for snapshot in ("baseline", "candidate")
+}
+print("| metric | baseline mean (min to max) | candidate mean (min to max) | change |")
 print("| --- | ---: | ---: | ---: |")
-for name, before in baseline.items():
-    after = candidate[name]
-    change = f"{(after - before) / before * 100:+.1f}%" if before else ""
-    print(f"| {name} | {before} | {after} | {change} |")
+for metric in metrics:
+    cells = []
+    means = []
+    for snapshot in ("baseline", "candidate"):
+        values = [summary[metric] for summary in by_snapshot[snapshot]]
+        mean = statistics.mean(values) if values else 0
+        means.append(mean)
+        cells.append(f"{mean:.3g} ({min(values):.3g} to {max(values):.3g})"
+                     if values else "-")
+    change = f"{(means[1] - means[0]) / means[0] * 100:+.1f}%" if means[0] else ""
+    print(f"| {metric} | {cells[0]} | {cells[1]} | {change} |")

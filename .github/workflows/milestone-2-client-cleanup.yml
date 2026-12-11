@@ -13,11 +13,11 @@ defaults:
 env:
   CARGO_TERM_COLOR: always
 jobs:
-  # The course CI's fmt and clippy checks on the matrix's snapshot, then a
-  # scripted session with each instrumented client under Xvfb, the matrix's
+  # The course CI's fmt and clippy checks on the matrix's snapshot, then
+  # scripted sessions with the instrumented clients under Xvfb, the matrix's
   # snapshot first.  Runners differ in their processors, so each job
-  # measures both snapshots on one machine, and the two jobs run them in
-  # opposite orders.
+  # measures both snapshots twice on one machine, in the order ABBA, and the
+  # two jobs start with different snapshots.
   measure:
     strategy:
       fail-fast: false
@@ -25,12 +25,10 @@ jobs:
         include:
           - snapshot: baseline
             dir: milestone-2
-            other: candidate
-            other_dir: milestone-2-candidate
+            order: baseline candidate candidate baseline
           - snapshot: candidate
             dir: milestone-2-candidate
-            other: baseline
-            other_dir: milestone-2
+            order: candidate baseline baseline candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
@@ -104,20 +102,25 @@ jobs:
         run: |
           Xvfb :99 -screen 0 1024x1080x24 &
           echo DISPLAY=:99 >> "$GITHUB_ENV"
-      - name: Play and measure - ${{ matrix.snapshot }}
+      - name: Play and measure
         if: ${{ !cancelled() }}
-        run: bash -x ./measure.sh "${{ matrix.dir }}" "out/${{ matrix.snapshot }}"
-      - name: Play and measure - ${{ matrix.other }}
-        if: ${{ !cancelled() }}
-        run: bash -x ./measure.sh "${{ matrix.other_dir }}" "out/${{ matrix.other }}"
+        env:
+          ORDER: ${{ matrix.order }}
+        run: |
+          n=0 failed=0
+          for snapshot in $ORDER; do
+            n=$((n + 1))
+            dir=milestone-2
+            [ "$snapshot" = candidate ] && dir=milestone-2-candidate
+            bash -x ./measure.sh "$dir" "out/$n-$snapshot" || failed=1
+          done
+          exit "$failed"
       - name: Summarize
         if: ${{ !cancelled() }}
         run: |
           cp runner.txt out/
-          echo "${{ matrix.snapshot }} first" >> out/runner.txt
           { cat out/runner.txt; echo
-            python3 summarize.py out/baseline out/candidate; } \
-            | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 summarize.py out; } | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
