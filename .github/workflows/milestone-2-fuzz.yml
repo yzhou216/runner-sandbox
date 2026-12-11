@@ -131,8 +131,8 @@ jobs:
           for dir in "${dirs[@]}"; do
             [ "$dir" != results/fuzz-baseline ] && [ -f "$base" ] || continue
             name=${dir#results/fuzz-}
-            changed=$(diff "$base" "$dir/seeds.txt" | grep -c '^>')
+            changed=$(diff "$base" "$dir/seeds.txt" | grep -c '^>' || true)
             echo "$name vs baseline: $changed of $(wc -l < "$base") seeds differ"
-            diff "$base" "$dir/seeds.txt" | grep '^[<>]' | cut -c1-200 | head -n 20
+            { diff "$base" "$dir/seeds.txt" || true; } | grep '^[<>]' | cut -c1-200 | head -n 20 || true
           done
           exit "$status"
