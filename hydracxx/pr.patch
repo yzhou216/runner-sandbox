@@ -1,0 +1,81 @@
+diff --git i/pkgs/by-name/li/libopenshot-audio/package.nix w/pkgs/by-name/li/libopenshot-audio/package.nix
+index 61a5dcb57477..64c19d79fa96 100644
+--- i/pkgs/by-name/li/libopenshot-audio/package.nix
++++ w/pkgs/by-name/li/libopenshot-audio/package.nix
+@@ -57,6 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    install_name_tool -id $out/lib/libopenshot-audio.10.dylib $out/lib/libopenshot-audio.${finalAttrs.version}.dylib
++    install_name_tool -change @rpath/libopenshot-audio.10.dylib $out/lib/libopenshot-audio.10.dylib $out/bin/openshot-audio-demo
++  '';
++
+   meta = {
+     homepage = "http://openshot.org/";
+     description = "High-quality sound editing library";
+diff --git i/pkgs/by-name/li/libopenshot/package.nix w/pkgs/by-name/li/libopenshot/package.nix
+index 681ac667ee60..0d52b6747b01 100644
+--- i/pkgs/by-name/li/libopenshot/package.nix
++++ w/pkgs/by-name/li/libopenshot/package.nix
+@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace CMakeLists.txt \
+       --replace-fail "set(CMAKE_CXX_STANDARD 17)" "set(CMAKE_CXX_STANDARD 20)"
+     sed -i 's/\blerp(/lerp_(/g' src/effects/{AnalogTape,DenoiseImage,FilmGrain}.cpp
++    # The test's `#define private public` also rewrites `private:` in libc++ and Qt headers,
++    # which breaks libc++ 22's <ranges>. Include Clip.h first so those headers are already processed.
++    sed -i 's/^#define private public$/#include "Clip.h"\n#define private public/' tests/FFmpegReader.cpp
+   '';
+ 
+   nativeBuildInputs = [
+@@ -85,10 +88,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeCheckInputs = [ ctestCheckHook ];
+ 
+-  # Spherical metadata is not round-tripped when writing/reading with FFmpeg 8
++  # Spherical metadata is not round-tripped when writing/reading with FFmpeg 8.
++  # AudioDeviceManager expects a 44100 Hz default output device, which depends on the host.
+   ctestFlags = [
+     "--exclude-regex"
+-    "^SphericalMetadata"
++    "^(SphericalMetadata|AudioDeviceManager)"
+   ];
+ 
+   cmakeFlags = [
+diff --git i/pkgs/by-name/op/openshot-qt/package.nix w/pkgs/by-name/op/openshot-qt/package.nix
+index ff1bc60b15fc..8beb7fdfb1c1 100644
+--- i/pkgs/by-name/op/openshot-qt/package.nix
++++ w/pkgs/by-name/op/openshot-qt/package.nix
+@@ -6,6 +6,7 @@
+   libopenshot,
+   wrapGAppsHook3,
+   python3Packages,
++  qt6,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -48,7 +49,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   # imports qt_api.py from its own site-packages directory
+   postFixup = ''
+     wrapProgram $out/bin/openshot-qt \
+-      --prefix PYTHONPATH : "$out/${python3Packages.python.sitePackages}/openshot_qt"
++      --prefix PYTHONPATH : "$out/${python3Packages.python.sitePackages}/openshot_qt" \
++      --prefix QT_PLUGIN_PATH : "${qt6.qtsvg}/${qt6.qtbase.qtPluginPrefix}"
+   '';
+ 
+   passthru = {
+diff --git i/pkgs/by-name/re/resvg/package.nix w/pkgs/by-name/re/resvg/package.nix
+index d49c59c5118a..27ac48882c14 100644
+--- i/pkgs/by-name/re/resvg/package.nix
++++ w/pkgs/by-name/re/resvg/package.nix
+@@ -53,6 +53,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     install -Dm644 -t $out/include crates/c-api/*.h
+   '';
+ 
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    install_name_tool -id $out/lib/libresvg.dylib $out/lib/libresvg.dylib
++  '';
++
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
+   meta = {

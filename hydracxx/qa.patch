@@ -1,0 +1,13 @@
+diff --git i/pkgs/by-name/qu/qucs-s/package.nix w/pkgs/by-name/qu/qucs-s/package.nix
+index c53546c3ee8a..a7704ef8df9d 100644
+--- i/pkgs/by-name/qu/qucs-s/package.nix
++++ w/pkgs/by-name/qu/qucs-s/package.nix
+@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+     #       need more directories?
+     #           need to use InstallRequiredSystemLibraries?
+     #               run in install tree instead of build tree?
++    echo 'target_link_libraries(qt3_compat Qt6::Widgets)' >> qucs/qt3_compat/CMakeLists.txt
++
+     for filename in \
+       qucs/CMakeLists.txt \
+       qucs-transcalc/CMakeLists.txt \
