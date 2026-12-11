@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Headless load generator, copied into a snapshot by soak/apply.sh.  The
+# features of bevy, lightyear, and clap match the server's, so that building
+# it reuses the server's compiled dependencies.
+
+[package]
+name = "loadgen"
+version = "0.1.0"
+edition.workspace = true
+license = "0BSD OR CC0-1.0"
+publish = false
+
+[dependencies]
+aeronet_io = "0.19"
+bevy = { workspace = true, features = ["bevy_log"] }
+clap = { version = "4.5.60", features = ["derive"] }
+common = { path = "../common" }
+lightyear = { workspace = true, features = ["client", "crossbeam"] }
+rand = { workspace = true }
