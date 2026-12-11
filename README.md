@@ -1,4 +1,4 @@
-# nixpkgs: builds of the strictDeps fixes, compared with their cached builds
+# nixpkgs: mariadb-embedded and mailutils strictDeps builds on aarch64-darwin
 
 <!--
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
@@ -41,3 +41,17 @@ cached build of nixpkgs-unstable 478c8314389e.
   time limit, all matching on the other systems).
 - Config scripts of libraries patched with `patchShebangs --build` instead of
   bash in buildInputs (review on NixOS/nixpkgs#598341), commit 5ebb46461ebf.
+- Session `nixpkgs/2026-12-11-mx1`, all on `macos-latest` (aarch64-darwin,
+  `sandbox = relaxed`).  `strictdeps/check-logs.nix` replaces the check phase
+  with `make -k check` and prints the testsuite.log of every failed suite.
+- 48791066220: mariadb-embedded and mariadb.client from c7784fa97c9c (cctools
+  in nativeBuildInputs on Darwin) build; `libmariadbd.a` is merged with
+  cctools libtool.  Both lose the GSSAPI plugins against the cached Darwin
+  build.  mailutils from r31 89793d7a1ab7: all 46 libmu_scm tests fail,
+  because dyld cannot load the uninstalled libmu_scm (libmu_dotmail missing).
+- 48794924424: mailutils base 478c8314389e and r31 with all logs, and r31 with
+  DYLD_LIBRARY_PATH set in preCheck (libmu_scm passes, check 3 times slower).
+  mail (18), comsat (1) and imap4d (1) tests fail on this runner in base too:
+  the sandbox denies reading /etc/mail.rc, bind and getcwd.
+- 48804309641: r31 with libmu_dotmail and libmu_mailer added to the
+  libraries that mailutils.scm loads first: all 46 libmu_scm tests pass.
