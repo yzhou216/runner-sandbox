@@ -61,4 +61,8 @@ in
     aeson
     ;
   inherit th-ffi;
+
+  # ghc967 boots from ghc948 on x86_64-linux, so it changes with it
+  ghc967 = pkgs.haskell.compiler.ghc967;
+  ghc967-hello = pkgs.haskell.packages.ghc967.hello;
 }
