@@ -33,7 +33,7 @@
 //! - `FUZZ_REPLAY`: replay a trace printed by an earlier run instead.
 
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::fmt;
 use std::iter::{once, repeat_n, successors};
 use std::net::{Ipv4Addr, SocketAddr};
@@ -2028,6 +2028,9 @@ struct Session {
     policy: Policy,
     next_action: u32,
     plan: Option<Plan>,
+    /// Ticks at which the messages that the server has not handled yet were
+    /// sent, so that a bot waits for the outcome of its last input
+    in_flight: VecDeque<u32>,
 }
 
 enum Slot {
@@ -2119,6 +2122,11 @@ struct Stats {
     level_ups: u64,
     max_level: u32,
     max_score: u32,
+    /// Ticks between sending a message and the server handling it
+    latency_ticks: u64,
+    max_latency: u32,
+    /// Messages with both Hold and EndGame that the server handled
+    hold_end_games: u64,
     swaps: u64,
     ambiguous: u64,
     order_hits: [u64; 6],
@@ -2152,6 +2160,9 @@ impl Stats {
             }),
             unmodeled_fixed: self.unmodeled_fixed + other.unmodeled_fixed,
             unmodeled_inputs: self.unmodeled_inputs + other.unmodeled_inputs,
+            latency_ticks: self.latency_ticks + other.latency_ticks,
+            max_latency: self.max_latency.max(other.max_latency),
+            hold_end_games: self.hold_end_games + other.hold_end_games,
         }
     }
 
@@ -2172,7 +2183,7 @@ impl fmt::Display for Stats {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(
             f,
-            "ticks={} games={} max_clients={} topouts={} end_games={} leaves={} kills={} freezes={} timeouts={} sent={} received={} locks={} clears(1-4)={:?} level_ups={} max_level={} max_score={} swaps={} order_dependent_inputs={} unmodeled_fixed={} unmodeled_inputs={}",
+            "ticks={} games={} max_clients={} topouts={} end_games={} leaves={} kills={} freezes={} timeouts={} sent={} received={} locks={} clears(1-4)={:?} level_ups={} max_level={} max_score={} swaps={} hold_end_games={} order_dependent_inputs={} unmodeled_fixed={} unmodeled_inputs={} latency_ticks(sum,max)=({},{})",
             self.ticks,
             self.games,
             self.max_clients,
@@ -2190,9 +2201,12 @@ impl fmt::Display for Stats {
             self.max_level,
             self.max_score,
             self.swaps,
+            self.hold_end_games,
             self.ambiguous,
             self.unmodeled_fixed,
-            self.unmodeled_inputs
+            self.unmodeled_inputs,
+            self.latency_ticks,
+            self.max_latency
         )
     }
 }
@@ -2359,6 +2373,7 @@ impl Run {
             policy: Policy::pick(&mut self.rng),
             next_action: self.tick + 1,
             plan: None,
+            in_flight: VecDeque::new(),
         };
         self.slots[slot] = Slot::Live(Box::new(session));
         self.stats.games += 1;
@@ -2372,6 +2387,9 @@ impl Run {
                 let sent = send_keys(&mut session.client, keys);
                 if sent && keys & END_GAME != 0 {
                     session.leaving = Some((Exit::EndGame, tick));
+                }
+                if sent {
+                    session.in_flight.push_back(tick);
                 }
                 self.stats.sent += sent as u64;
                 sent
@@ -2467,9 +2485,21 @@ impl Run {
             .run_system_cached(take_snapshot)
             .expect("the snapshot system runs on the server world");
 
+        let tick = self.tick;
+        let stats = &mut self.stats;
         self.slots.iter_mut().for_each(|slot| {
             if let Slot::Live(session) = slot {
                 session.fixed_seen += fixed_runs;
+                let handled = received
+                    .iter()
+                    .filter(|&&(link, _)| link == session.link)
+                    .count();
+                (0..handled)
+                    .filter_map(|_| session.in_flight.pop_front())
+                    .for_each(|sent| {
+                        stats.latency_ticks += u64::from(tick - sent);
+                        stats.max_latency = stats.max_latency.max(tick - sent);
+                    });
             }
         });
         let ended = self.reap();
@@ -2550,6 +2580,10 @@ impl Run {
     ) -> Vec<Finding> {
         let tick = self.tick;
         self.stats.received += received.len() as u64;
+        self.stats.hold_end_games += received
+            .iter()
+            .filter(|&&(_, keys)| keys & (HOLD | END_GAME) == HOLD | END_GAME)
+            .count() as u64;
         self.stats.max_clients = self
             .stats
             .max_clients
@@ -2749,7 +2783,9 @@ fn choose(slot: &mut Slot, tick: u32, rng: &mut Rng, pre: &Snapshot) -> Option<A
             if !steady && tick - session.since >= FREEZE_AFTER && rng.chance(P_FREEZE) {
                 return Some(Act::Freeze);
             }
-            if tick < session.next_action {
+            let waiting =
+                matches!(session.policy, Policy::Bot { .. }) && !session.in_flight.is_empty();
+            if tick < session.next_action || waiting {
                 return None;
             }
             let view = pre.views.get(&session.link);
@@ -3157,7 +3193,7 @@ fn replay_file(path: &str) -> usize {
         script.seed,
         script.slots,
         Some(script.steps.as_slice()),
-        last + 500,
+        last + env("FUZZ_REPLAY_TICKS", 2000),
         None,
     );
     println!(

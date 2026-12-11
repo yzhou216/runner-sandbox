@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# One client connects shortly before lightyear's 16-bit tick counter wraps
+# around at tick 65536 and stays connected through the wrap.
+seed 100002 slots 1
+64062 0 connect
