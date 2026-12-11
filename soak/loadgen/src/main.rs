@@ -25,7 +25,8 @@ use clap::{Parser, ValueEnum};
 use common::FIXED_TIMESTEP_HZ;
 use common::board::Block;
 use common::data::{
-    Active, BOARD_HEIGHT, BOARD_WIDTH, Cell, INVISIBLE_ROWS, Obstacle, SharedGameState, Tetromino,
+    Active, BOARD_HEIGHT, BOARD_WIDTH, Cell, HARD_DROP_GRAVITY, INVISIBLE_ROWS, Obstacle,
+    SharedGameState, Tetromino,
 };
 use common::protocol::{Heartbeat, Input, InputChannel, Inputs, ProtocolPlugin};
 use core::net::SocketAddr;
@@ -35,7 +36,7 @@ use lightyear::prelude::*;
 use lightyear::websocket::prelude::WebSocketRuntime;
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
-use std::collections::HashSet;
+use std::collections::{HashSet, VecDeque};
 use std::fs::File;
 use std::io::{BufWriter, Write};
 use std::net::Ipv4Addr;
@@ -276,6 +277,10 @@ struct Virtual {
     piece: Option<(Entity, Instant)>,
     /// Last piece that the stacking strategy moved
     placed: Option<Entity>,
+    /// Inputs that the stacking strategy has yet to send, one per frame
+    queued: VecDeque<Input>,
+    /// When the stacking strategy last toggled hard drop
+    toggled: Option<Instant>,
 }
 
 impl Virtual {
@@ -327,9 +332,16 @@ impl Virtual {
         }
     }
 
-    /// Move a new active piece to the placement that the stacking strategy
-    /// chooses, once per piece, and return the number of input messages sent
+    /// Send the next queued input of the stacking strategy, or plan the moves
+    /// of a new active piece, and return the number of input messages sent.
+    ///
+    /// The input channel is sequenced, so of the messages that the server reads
+    /// together it keeps only the newest.  The strategy therefore sends one
+    /// input per frame, which puts each in a packet of its own.
     fn play_stack(&mut self, now: Instant) -> u64 {
+        if let Some(input) = self.queued.pop_front() {
+            return u64::from(self.send_inputs(Inputs(HashSet::from([input]))));
+        }
         let world = self.app.world_mut();
         let Some((entity, piece)) = world
             .query_filtered::<(Entity, &Tetromino), With<Active>>()
@@ -357,13 +369,27 @@ impl Virtual {
             .iter(world)
             .map(|block| block.cell)
             .collect();
+        // Turn hard drop on, and again if the replicated state still shows it
+        // off a while after the last toggle
+        let hard_drop = world
+            .query::<&SharedGameState>()
+            .iter(world)
+            .next()
+            .is_some_and(|state| state.hard_drop);
+        let toggle = !hard_drop
+            && self
+                .toggled
+                .is_none_or(|at| now - at > Duration::from_secs(1));
+        if toggle {
+            self.toggled = Some(now);
+        }
         self.placed = Some(entity);
-        best_placement(piece, &obstacles)
-            .map(placement_inputs)
-            .unwrap_or_default()
+        self.queued = toggle
+            .then_some(Input::HardDrop)
             .into_iter()
-            .filter(|&input| self.send_inputs(Inputs(HashSet::from([input]))))
-            .count() as u64
+            .chain(best_placement(piece, &obstacles).map_or_else(Vec::new, placement_inputs))
+            .collect();
+        0
     }
 }
 
@@ -419,10 +445,10 @@ const ROWS: i32 = (BOARD_HEIGHT + INVISIBLE_ROWS) as i32;
 const RESERVED: Cell = Cell(COLUMNS - 1, 0);
 /// Time between the first sight of a piece and its moves, so that the
 /// obstacles from the previous piece have arrived
-const PLAN_DELAY: Duration = Duration::from_millis(100);
-/// Down inputs per piece, enough to drop through the whole board one row at a
-/// time
-const DROPS: usize = ROWS as usize + 1;
+const PLAN_DELAY: Duration = Duration::from_millis(50);
+/// Down inputs per piece, enough to drop through the whole board in hard drop
+/// mode
+const DROPS: usize = ROWS as usize / HARD_DROP_GRAVITY as usize + 1;
 
 /// Placement of the active piece: clockwise turns, then columns to move, then
 /// a drop
@@ -453,40 +479,64 @@ fn dropped(piece: Tetromino, blocked: &HashSet<Cell>) -> Tetromino {
     .unwrap_or(piece)
 }
 
-/// Score of the board after the piece lands, with the weights of a well-known
-/// heuristic for this game: aggregate height, complete lines, holes, and
-/// bumpiness.  The reserved cell counts as filled, except for complete lines.
+/// Score of the board after the piece lands, with the features and weights of
+/// Pierre Dellacherie's heuristic: landing height, eroded piece cells, row and
+/// column transitions, holes, and wells.  The reserved cell counts as filled,
+/// except for complete lines.
 fn score(obstacles: &HashSet<Cell>, landed: &Tetromino) -> f64 {
     let cells: HashSet<Cell> = obstacles.iter().chain(landed.cells()).copied().collect();
     let full: Vec<i32> = (0..ROWS)
         .filter(|&y| (0..COLUMNS).all(|x| cells.contains(&Cell(x, y))))
         .collect();
+    let eroded = full.len()
+        * landed
+            .cells()
+            .iter()
+            .filter(|cell| full.contains(&cell.1))
+            .count();
+    let rows = landed.cells().iter().map(|cell| cell.1);
+    let landing = f64::from(rows.clone().min().unwrap_or(0) + rows.max().unwrap_or(0)) / 2.0;
     let after: HashSet<Cell> = cells
         .iter()
         .chain([&RESERVED])
         .filter(|cell| !full.contains(&cell.1))
         .map(|&Cell(x, y)| Cell(x, y - full.iter().filter(|&&line| line < y).count() as i32))
         .collect();
-    let heights: Vec<i32> = (0..COLUMNS)
+    // Walls and the floor count as filled
+    let filled = |x: i32, y: i32| !(0..COLUMNS).contains(&x) || y < 0 || after.contains(&Cell(x, y));
+    let row_transitions = (0..ROWS)
+        .flat_map(|y| (0..=COLUMNS).map(move |x| (x, y)))
+        .filter(|&(x, y)| filled(x - 1, y) != filled(x, y))
+        .count();
+    let column_transitions = (0..COLUMNS)
+        .flat_map(|x| (0..ROWS).map(move |y| (x, y)))
+        .filter(|&(x, y)| filled(x, y - 1) != filled(x, y))
+        .count();
+    let holes = (0..COLUMNS)
         .map(|x| {
-            after
-                .iter()
-                .filter(|cell| cell.0 == x)
-                .map(|cell| cell.1 + 1)
-                .max()
-                .unwrap_or(0)
+            let height = (0..ROWS).rev().find(|&y| filled(x, y)).map_or(0, |y| y + 1);
+            (0..height).filter(|&y| !filled(x, y)).count()
         })
-        .collect();
-    let holes: usize = heights
-        .iter()
-        .zip(0..)
-        .map(|(&height, x)| (0..height).filter(|&y| !after.contains(&Cell(x, y))).count())
+        .sum::<usize>();
+    let wells: i32 = (0..COLUMNS)
+        .map(|x| {
+            (0..ROWS)
+                .rev()
+                .fold((0, 0), |(depth, sum), y| {
+                    if !filled(x, y) && filled(x - 1, y) && filled(x + 1, y) {
+                        (depth + 1, sum + depth + 1)
+                    } else {
+                        (0, sum)
+                    }
+                })
+                .1
+        })
         .sum();
-    let bumpiness: i32 = heights.windows(2).map(|pair| (pair[0] - pair[1]).abs()).sum();
-    let aggregate: i32 = heights.iter().sum();
-    -0.510066 * f64::from(aggregate) + 0.760666 * full.len() as f64
-        - 0.35663 * holes as f64
-        - 0.184483 * f64::from(bumpiness)
+    -landing + eroded as f64
+        - row_transitions as f64
+        - column_transitions as f64
+        - 4.0 * holes as f64
+        - f64::from(wells)
 }
 
 /// Return the placement with the best score among the rotations and columns
@@ -514,7 +564,7 @@ fn best_placement(piece: Tetromino, obstacles: &HashSet<Cell>) -> Option<Placeme
     .map(|(placement, _)| placement)
 }
 
-/// Inputs that carry out the placement, one per message
+/// Inputs that carry out the placement in hard drop mode, one per message
 fn placement_inputs(placement: Placement) -> Vec<Input> {
     let side = if placement.shift < 0 {
         Input::Left
@@ -624,6 +674,8 @@ impl Loadgen {
             end: "",
             piece: None,
             placed: None,
+            queued: VecDeque::new(),
+            toggled: None,
         }
     }
 

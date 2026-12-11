@@ -521,7 +521,32 @@ def longrun_result(directory):
     events = []
     for path in sorted(glob.glob(os.path.join(directory, "ev-*.csv"))):
         events.extend(read_csv(path))
+    # The server frees what a client used when its game ends, so also fit the
+    # stretches between two games over
+    cuts = sorted(num(e["wall"]) for e in events if e["event"] == "dropped" and start <= num(e["wall"]) <= end)
+    segments = []
+    for low, high in zip([start] + cuts, cuts + [end]):
+        inside = [r for r in window if low + 5 <= num(r["wall"]) <= high - 1]
+        inside_soak = [r for r in window_soak if low + 5 <= num(r["wall"]) <= high - 1]
+        if len(inside) < 120:
+            continue
+        seg_slope = slope([(num(r["wall"]), num(r["rss_kb"]) / 1024) for r in inside])
+        seg_frames = mean([num(r["frames"]) * 1000.0 / num(r["interval_ms"]) for r in inside_soak])
+        seg_clients = mean([num(r["clients"]) for r in inside_soak])
+        segments.append(
+            {
+                "start_s": low - phases.get("load_start", 0.0),
+                "length_s": num(inside[-1]["wall"]) - num(inside[0]["wall"]),
+                "rss_mb_per_hour": seg_slope * 3600,
+                "rss_bytes_per_update_per_client": seg_slope * 1048576 / seg_frames / seg_clients
+                if seg_frames and seg_clients
+                else math.nan,
+            }
+        )
+    per_update = sorted(g["rss_bytes_per_update_per_client"] for g in segments)
     return {
+        "segments_between_games_over": segments,
+        "median_segment_bytes_per_update_per_client": per_update[len(per_update) // 2] if per_update else math.nan,
         "status": status,
         "rss_window_s": (num(window[-1]["wall"]) - num(window[0]["wall"])) if len(window) > 1 else math.nan,
         "rss_mb_start": num(window[0]["rss_kb"]) / 1024 if window else math.nan,
