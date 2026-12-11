@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Hugs (augustss/hugs98-plus-Sep2006) branch freebsd-build of yzhou216's fork,
+# which renames base's execvpe and runs hsc2hs's C compiler as cc, built and
+# checked with the project's tools/ci/build.sh on FreeBSD 15.1 and on Ubuntu.
+# Run 48879410147 showed HEAD failing on FreeBSD with the execvpe clash, and
+# with the rename alone failing for want of gcc.
+name: upstream-patches hugs freebsd
+on:
+  push:
+    paths:
+      - .github/workflows/upstream-patches-hugs-freebsd.yml
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HUGS_REV: 7e0f6be1fb490bc1291cedede8dd98047bf8859b
+
+jobs:
+  freebsd:
+    name: Hugs on FreeBSD 15.1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Fetch Hugs
+        run: |
+          git clone -q https://github.com/yzhou216/hugs98-plus-Sep2006 hugs
+          git -C hugs checkout -q "$HUGS_REV"
+          git -C hugs log --oneline -3
+
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.1'
+          usesh: true
+          prepare: pkg install -y bash gmake python3 bison readline
+          run: |
+            freebsd-version -ku
+            cc --version | head -1
+            mkdir -p shim logs
+            ln -sf /usr/local/bin/gmake shim/make
+            cd hugs
+            if PATH="$PWD/../shim:$PATH" bash -x tools/ci/build.sh > ../logs/build.log 2>&1; then
+              echo 0 > ../logs/status
+            else
+              echo $? > ../logs/status
+            fi
+            cp -R ci-logs ../logs/ 2>/dev/null || true
+
+      - name: Check the outcome
+        run: |
+          tail -n 20 logs/build.log
+          echo "tools/ci/build.sh exit status: $(cat logs/status)"
+          [ "$(cat logs/status)" = 0 ]
+
+      - if: always()
+        name: Pack logs
+        run: tar -cf hugs-logs.tar logs
+
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: hugs-freebsd
+          path: hugs-logs.tar
+
+  ubuntu:
+    name: Hugs on Ubuntu 24.04 with gcc 14
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CC: gcc-14
+    steps:
+      - name: Fetch Hugs
+        run: |
+          git clone -q https://github.com/yzhou216/hugs98-plus-Sep2006 hugs
+          git -C hugs checkout -q "$HUGS_REV"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 autoconf make bison libreadline-dev
+
+      - name: Build, test, and install
+        run: cd hugs && bash tools/ci/build.sh
+
+      - if: always()
+        name: Pack logs
+        run: tar -cf hugs-logs.tar -C hugs ci-logs
+
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: hugs-ubuntu
+          path: hugs-logs.tar
