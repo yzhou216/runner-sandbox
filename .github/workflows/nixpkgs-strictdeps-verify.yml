@@ -9,7 +9,7 @@
 name: nixpkgs strictdeps verify
 on: push
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-mu2
+  group: ${{ github.workflow }}-${{ github.ref }}-mu3
   cancel-in-progress: true
 defaults:
   run:
@@ -22,9 +22,7 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: aarch64-darwin-mx1-mu-base, runner: macos-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, checklogs: logs }
-          - { batch: aarch64-darwin-mx1-mu-r31, runner: macos-latest, tree: 89793d7a1ab7619e1440f0e743e62d31990692b9, checklogs: logs }
-          - { batch: aarch64-darwin-mx1-mu-fix, runner: macos-latest, tree: 89793d7a1ab7619e1440f0e743e62d31990692b9, checklogs: fix }
+          - { batch: aarch64-darwin-mx1-mu-fix2, runner: macos-latest, tree: 89793d7a1ab7619e1440f0e743e62d31990692b9, checklogs: fix2 }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:

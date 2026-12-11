@@ -7,8 +7,10 @@
 # Guile reports when it loads the uninstalled mailutils bindings (with and
 # without DYLD_LIBRARY_PATH), the whole testsuite.log of every failed suite,
 # and the libmu_scm suite run again with DYLD_LIBRARY_PATH set to the
-# uninstalled libraries, and then fails the build.  With mode "fix" it also
-# adds the preCheck proposed for mailutils on Darwin.
+# uninstalled libraries, and then fails the build.  Mode "fix" also adds a
+# preCheck that exports DYLD_LIBRARY_PATH to the uninstalled libraries; mode
+# "fix2" instead adds libmu_dotmail and libmu_mailer to the libraries that
+# mailutils.scm loads first, and loads the installed module after install.
 { mode }:
 drv:
 drv.overrideAttrs (
@@ -57,6 +59,21 @@ drv.overrideAttrs (
       {
         preCheck = (o.preCheck or "") + ''
           export DYLD_LIBRARY_PATH="$(find "$PWD" -type d -name .libs | paste -sd : -)"
+        '';
+      }
+    else if mode == "fix2" then
+      {
+        postPatch = (o.postPatch or "") + ''
+          substituteInPlace libmu_scm/mailutils/mailutils.scm.in \
+            --replace-fail '(cons "libproto/mbox"    "libmu_mbox")' \
+              '(cons "libproto/mbox"    "libmu_mbox") (cons "libproto/dotmail" "libmu_dotmail") (cons "libproto/mailer"  "libmu_mailer")'
+        '';
+        postInstall = (o.postInstall or "") + ''
+          scm=$(find "$out" -path '*/mailutils/mailutils.scm' | head -n 1)
+          echo "MX1 installed $scm"
+          grep -a -n 'cons "lib' "$scm" || true
+          GUILE_LOAD_PATH="$(dirname "$(dirname "$scm")")''${GUILE_LOAD_PATH:+:$GUILE_LOAD_PATH}" \
+            guile -q --no-auto-compile -c '(use-modules ((mailutils mailutils))) (display "MX1 installed loaded") (newline)' 2>&1 | tail -n 5 || true
         '';
       }
     else

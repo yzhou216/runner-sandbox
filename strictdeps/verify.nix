@@ -20,7 +20,7 @@
   # with those hooks swapped into its inputs, so that only the package and
   # the hooks rebuild
   hookRev ? "",
-  # Mode of check-logs.nix ("logs" or "fix"), which replaces the check phase
+  # Mode of check-logs.nix ("logs", "fix" or "fix2"), which replaces the check phase
   # and prints the test logs when the checks fail; empty for no change
   checkLogs ? "",
   system ? builtins.currentSystem,
