@@ -65,9 +65,13 @@ impl PyLayer {
         self.layer.crs().map(PyCrs)
     }
 
-    /// Value at `(x, y)`, or None where the layer has no data.
-    fn sample(&self, x: f64, y: f64) -> Option<f64> {
-        self.layer.sample(x, y)
+    /// Value at `(x, y)`, or None where the layer has no data.  A layer that
+    /// cannot give its value, such as from a tile of a file that cannot be
+    /// decoded, raises an error instead.
+    fn sample(&self, x: f64, y: f64) -> Result<Option<f64>> {
+        let value = self.layer.sample(x, y);
+        self.layer.check()?;
+        Ok(value)
     }
 
     /// Raster of the layer sampled at the center of every pixel of `grid`,

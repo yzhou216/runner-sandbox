@@ -7,6 +7,8 @@ mod stats;
 
 pub use stats::Stats;
 
+pub(crate) use layer::{band_rows, sample_rows};
+
 use anyhow::{Result, ensure};
 
 use crate::geo::Grid;

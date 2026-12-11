@@ -18,7 +18,7 @@ use tiff::{
         TiffEncoder, TiffValue,
         colortype::{ColorType, Gray8, GrayI16},
     },
-    tags::Tag,
+    tags::{CompressionMethod, Tag},
 };
 
 /// GeoKeyDirectory header declaring no keys.
@@ -83,10 +83,9 @@ fn rasters_read_back_as_written() -> Result<()> {
 
 #[test]
 fn files_are_read_by_content_and_written_by_extension() -> Result<()> {
-    let path = path("raster.data");
+    let file = Location::File(path("raster.data"));
     let raster = Raster::new(grid(), vec![0.0_f32; 6])?;
-    geotiff::Writer::new().write(&raster, File::create(&path)?)?;
-    let file = Location::File(path);
+    geotiff::Writer::new().write(&raster, &file)?;
     assert_eq!(format::read_grid(&file)?, grid());
     assert!(format::write(&raster, "raster", &file).is_err());
     Ok(())
@@ -140,5 +139,32 @@ fn nodata_values_are_read_as_numbers() -> Result<()> {
         (layer.sample(11.0, 49.0), layer.sample(12.0, 49.0)),
         (None, Some(-5.0))
     );
+    Ok(())
+}
+
+/// Files compressed with Zstandard, as many recent GDAL outputs are, are read.
+#[test]
+fn zstd_files_are_read() -> Result<()> {
+    let samples = [7_u8, 8, 9];
+    let compressed = zstd::encode_all(&samples[..], 0)?;
+    let path = path("zstd.tif");
+    let mut encoder = TiffEncoder::new(File::create(&path)?)?;
+    let mut tags = encoder.image_directory()?;
+    let offset = tags.write_data(&compressed[..])?;
+    tags.write_tag(Tag::ImageWidth, samples.len() as u32)?;
+    tags.write_tag(Tag::ImageLength, 1_u32)?;
+    tags.write_tag(Tag::BitsPerSample, 8_u16)?;
+    tags.write_tag(Tag::Compression, CompressionMethod::ZSTD.to_u16())?;
+    tags.write_tag(Tag::PhotometricInterpretation, 1_u16)?;
+    tags.write_tag(Tag::StripOffsets, u32::try_from(offset)?)?;
+    tags.write_tag(Tag::SamplesPerPixel, 1_u16)?;
+    tags.write_tag(Tag::RowsPerStrip, 1_u32)?;
+    tags.write_tag(Tag::StripByteCounts, u32::try_from(compressed.len())?)?;
+    tags.write_tag(Tag::ModelPixelScaleTag, &[1.0, 1.0, 0.0][..])?;
+    tags.write_tag(Tag::ModelTiepointTag, &[0.0, 0.0, 0.0, 10.5, 49.5, 0.0][..])?;
+    tags.write_tag(Tag::GeoKeyDirectoryTag, NO_KEYS)?;
+    tags.finish()?;
+    let read: Raster<f32> = format::read(&Location::File(path))?;
+    assert_eq!(read.data(), [7.0, 8.0, 9.0]);
     Ok(())
 }

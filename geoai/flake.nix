@@ -27,10 +27,12 @@
         { pkgs, lib, ... }:
         let
           craneLib = crane.mkLib pkgs;
-          # Cargo sources, the Scheme files built into geoai, and the test data
+          # Cargo sources, the Scheme files and guides built into geoai, and the
+          # test data
           cargoFiles = lib.fileset.unions [
             (craneLib.fileset.commonCargoSources ./.)
             (lib.fileset.fileFilter (file: file.hasExt "scm") ./.)
+            ./doc
             ./tests/data
           ];
           src = lib.fileset.toSource {
@@ -66,9 +68,13 @@
               rustPlatform.cargoSetupHook
               rustPlatform.maturinBuildHook
             ];
-            # AWS-LC for the TLS of object stores, which cargoSetupHook has
-            # aws-lc-sys link from the system rather than build
-            buildInputs = [ pkgs.aws-lc ];
+            # AWS-LC for the TLS of object stores, and zstd for the tiff
+            # crate, which cargoSetupHook has aws-lc-sys and zstd-sys link
+            # from the system rather than build
+            buildInputs = with pkgs; [
+              aws-lc
+              zstd
+            ];
             nativeCheckInputs = with pkgs.python3Packages; [
               numpy
               pytestCheckHook

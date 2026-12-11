@@ -16,6 +16,7 @@ _Kind = Literal["raster", "number"]
 _Operand = Union[Expr, float, None]
 
 class GeoaiError(RuntimeError): ...
+class MemoryLimitError(GeoaiError, MemoryError): ...
 
 @final
 class Crs:
@@ -143,7 +144,13 @@ class Raster(Layer):
 def read(path: _Path) -> Layer: ...
 def read_grid(path: _Path) -> Grid: ...
 def write(
-    raster: Raster, path: _Path, *, description: Optional[str] = None
+    raster: Layer,
+    path: _Path,
+    *,
+    description: Optional[str] = None,
+    grid: Optional[Grid] = None,
+    dtype: Optional[_DType] = None,
+    nodata: Optional[float] = None,
 ) -> None: ...
 def constant(value: float) -> Layer: ...
 @overload
@@ -157,6 +164,7 @@ def maximum(*operands: _Operand) -> Expr: ...
 def missing(operand: _Operand) -> Cond: ...
 def if_(condition: Cond, then: _Operand, else_: _Operand) -> Expr: ...
 def cond(*clauses: tuple[Cond, _Operand], else_: _Operand) -> Expr: ...
+def guide(name: Optional[str] = None) -> str: ...
 
 @final
 class Input:
@@ -201,6 +209,13 @@ class Hazard:
         /,
         **inputs: Union[Layer, _Path, float],
     ) -> Raster: ...
+    def evaluate_to(
+        self,
+        path: _Path,
+        grid: Optional[Grid] = None,
+        /,
+        **inputs: Union[Layer, _Path, float],
+    ) -> None: ...
 
 @final
 class Catalog:

@@ -2,6 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+use anyhow::Result;
+
 use super::Crs;
 
 /// Raster data queried at model coordinates, whatever its file format, grid,
@@ -18,6 +20,14 @@ pub trait Layer: Send + Sync {
     /// CRS of the coordinates at which the layer is sampled, if known.
     fn crs(&self) -> Option<Crs> {
         None
+    }
+
+    /// Ensure that every sample so far had the value the layer holds there,
+    /// or fail with the error that left one missing instead, such as a tile
+    /// of a file that could not be decoded.  A raster computed from the layer
+    /// fails with that error.
+    fn check(&self) -> Result<()> {
+        Ok(())
     }
 }
 

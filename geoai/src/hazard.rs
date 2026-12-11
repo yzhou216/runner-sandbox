@@ -107,8 +107,8 @@ impl Hazard {
 
     /// Compute the hazard as [`evaluate`](Self::evaluate) does, with `sample`
     /// in place of [`Raster::from_layer`].  A caller can then sample the
-    /// layer elsewhere, such as with a lock released, while the body still
-    /// runs on the calling thread.
+    /// layer elsewhere, such as with a lock released, or into a file as it
+    /// writes it, while the body still runs on the calling thread.
     pub fn evaluate_with<T, R>(
         &self,
         grid: Grid,

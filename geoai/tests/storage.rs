@@ -11,18 +11,38 @@ use geoai::{format, geo::Grid, raster::Raster, storage::Location};
 use object_store::memory::InMemory;
 use url::Url;
 
+/// Location of the object at `path` in a store of its own, held in memory.
+fn in_memory(path: &str) -> Result<Location> {
+    Ok(Location::Object {
+        url: Url::parse(&format!("memory:///{path}"))?,
+        store: Arc::new(InMemory::new()),
+        path: path.into(),
+    })
+}
+
 /// A raster written to an object store reads back, as it does from S3.
 #[test]
 fn rasters_read_back_from_an_object_store() -> Result<()> {
-    let location = Location::Object {
-        url: Url::parse("memory:///runs/flood.tif")?,
-        store: Arc::new(InMemory::new()),
-        path: "runs/flood.tif".into(),
-    };
+    let location = in_memory("runs/flood.tif")?;
     let flood = Raster::new(Grid::new(3, 1), vec![0_u8, 1, 2])?.with_nodata(255);
     format::write(&flood, "flood", &location)?;
     let read: Raster<u8> = format::read(&location)?;
     assert_eq!(read.grid(), flood.grid());
+    assert_eq!(read.data(), flood.data());
+    Ok(())
+}
+
+/// A write that fails, here at a missing value, leaves the object it was to
+/// replace as it was.
+#[test]
+fn failed_writes_leave_objects_as_they_were() -> Result<()> {
+    let location = in_memory("runs/flood.tif")?;
+    let flood = Raster::new(Grid::new(3, 1), vec![0_u8, 1, 2])?;
+    format::write(&flood, "flood", &location)?;
+    let missing = flood.clone().with_nodata(1);
+    let grid = *flood.grid();
+    assert!(format::write_layer(grid, &missing, None::<u8>, "flood", &location).is_err());
+    let read: Raster<u8> = format::read(&location)?;
     assert_eq!(read.data(), flood.data());
     Ok(())
 }

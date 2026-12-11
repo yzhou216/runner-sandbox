@@ -50,9 +50,14 @@ the same machine.  A store reached over TLS requires the CA certificates of
 the system, which a minimal container image may lack; `SSL_CERT_FILE` names
 a file of them elsewhere.
 
-geoai downloads an object whole before decoding it, even when it needs only
-the grid, as from the raster given with `--like`, and downloads each input
-once.  It uploads an output once it is computed, in parts if it is large.
+geoai downloads an object whole to a temporary file before decoding it,
+even when it needs only the grid, as from the raster given with `--like`,
+and downloads each input once.  It reads a large file from there a tile at
+a time, within its memory budget, as it reads a local file.  It writes an
+output to a temporary file as it computes it, and uploads the file once
+complete, in parts if it is large.  Temporary files go in the system's
+temporary directory, named by `TMPDIR` on POSIX systems and by `TMP` on
+Windows, which therefore needs room for the inputs and the output.
 
 ## The service
 

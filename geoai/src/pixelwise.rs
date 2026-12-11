@@ -57,4 +57,11 @@ impl Layer for Pixelwise {
             .collect();
         self.expression.evaluate(&|input| values[input])
     }
+
+    fn check(&self) -> Result<()> {
+        self.inputs
+            .iter()
+            .flatten()
+            .try_for_each(|layer| layer.check())
+    }
 }

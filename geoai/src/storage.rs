@@ -8,20 +8,24 @@
 //! Each object store takes its settings and credentials from the environment
 //! variables that the `object_store` crate reads, such as `AWS_ENDPOINT`,
 //! `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` for S3 and the stores
-//! compatible with it.  The functions here block until a transfer ends, so a
+//! compatible with it.  An object passes through a temporary file in the
+//! system's temporary directory, so that formats read and write it as they
+//! do a local file.  The functions here block until a transfer ends, so a
 //! caller running in an async runtime must call them from a blocking task.
 
 use std::{
     borrow::Cow,
-    ffi::OsStr,
+    ffi::{OsStr, OsString},
     fmt,
     fs::{self, File},
-    io::{BufReader, Cursor, Read, Seek},
+    io::{Seek, Write},
     path::{Path, PathBuf},
+    process,
     sync::{Arc, LazyLock},
 };
 
 use anyhow::{Result, anyhow, bail, ensure};
+use futures_util::TryStreamExt;
 use object_store::{
     ObjectStore, ObjectStoreExt, ObjectStoreScheme, aws::AmazonS3Builder,
     azure::MicrosoftAzureBuilder, buffered::BufWriter, gcp::GoogleCloudStorageBuilder,
@@ -50,11 +54,6 @@ pub enum Location {
     },
 }
 
-/// File open for reading, which a format may read in any order.
-pub trait Source: Read + Seek {}
-
-impl<T: Read + Seek> Source for T {}
-
 impl Location {
     /// Location written as `text`: a URL if it contains `://`, such as
     /// `s3://bucket/flood.tif`, and otherwise a local path.  A `file://` URL
@@ -78,27 +77,44 @@ impl Location {
         }
     }
 
-    /// Open the file for reading.  An object is downloaded whole first.
-    pub fn open(&self) -> Result<Box<dyn Source>> {
-        Ok(match self {
-            Self::File(path) => Box::new(BufReader::new(File::open(path)?)),
+    /// Open the file for reading.  An object is downloaded whole to a
+    /// temporary file first, which is removed once closed.
+    pub fn open(&self) -> Result<File> {
+        match self {
+            Self::File(path) => Ok(File::open(path)?),
             Self::Object { store, path, .. } => {
-                let bytes = RUNTIME.block_on(async { store.get(path).await?.bytes().await })?;
-                Box::new(Cursor::new(bytes))
+                let mut file = tempfile::tempfile()?;
+                RUNTIME.block_on(async {
+                    let mut chunks = store.get(path).await?.into_stream();
+                    while let Some(chunk) = chunks.try_next().await? {
+                        file.write_all(&chunk)?;
+                    }
+                    anyhow::Ok(())
+                })?;
+                file.rewind()?;
+                Ok(file)
             }
-        })
+        }
     }
 
-    /// Write `bytes` as the whole file, replacing any file already there.  A
-    /// large object is uploaded in parts.
-    pub fn write(&self, bytes: Vec<u8>) -> Result<()> {
+    /// Write the file whole with `write`, which receives an empty file to
+    /// write to.  The result replaces any file at the location only once
+    /// complete, so a failed write leaves that file as it was.  A local file
+    /// is written beside its location and renamed, and an object is written
+    /// to a temporary file and then uploaded, in parts if it is large.
+    pub fn write_with(&self, write: impl FnOnce(&mut File) -> Result<()>) -> Result<()> {
         match self {
-            Self::File(path) => fs::write(path, bytes)?,
-            Self::Object { store, path, .. } => RUNTIME.block_on(async {
-                let mut upload = BufWriter::new(Arc::clone(store), path.clone());
-                upload.put(bytes.into()).await?;
-                upload.shutdown().await
-            })?,
+            Self::File(path) => {
+                let temporary = Temporary::beside(path);
+                write(&mut File::create(&temporary.path)?)?;
+                fs::rename(&temporary.path, path)?;
+            }
+            Self::Object { store, path, .. } => {
+                let mut file = tempfile::tempfile()?;
+                write(&mut file)?;
+                file.rewind()?;
+                RUNTIME.block_on(upload(store, path, file))?;
+            }
         }
         Ok(())
     }
@@ -169,4 +185,48 @@ fn store(scheme: &ObjectStoreScheme, url: &Url) -> Result<Arc<dyn ObjectStore>> 
         ),
         _ => bail!("unsupported URL scheme `{}`", url.scheme()),
     })
+}
+
+/// Upload `file` as the object at `path` in `store`, in parts if it is
+/// large, and abandon the parts already uploaded if that fails.
+async fn upload(
+    store: &Arc<dyn ObjectStore>,
+    path: &object_store::path::Path,
+    file: File,
+) -> Result<()> {
+    let mut upload = BufWriter::new(Arc::clone(store), path.clone());
+    let uploaded = async {
+        tokio::io::copy(&mut tokio::fs::File::from_std(file), &mut upload).await?;
+        upload.shutdown().await
+    }
+    .await;
+    if uploaded.is_err() {
+        // The error of the upload tells more than one of abandoning it
+        let _ = upload.abort().await;
+    }
+    Ok(uploaded?)
+}
+
+/// Hidden file beside the one it is written to replace, removed when dropped
+/// unless it was renamed, so a failed write leaves no partial file.
+struct Temporary {
+    path: PathBuf,
+}
+
+impl Temporary {
+    fn beside(target: &Path) -> Self {
+        let mut name = OsString::from(".");
+        name.push(target.file_name().unwrap_or_default());
+        name.push(format!(".{}.tmp", process::id()));
+        Self {
+            path: target.with_file_name(name),
+        }
+    }
+}
+
+impl Drop for Temporary {
+    fn drop(&mut self) {
+        // Already renamed, or the write failed with a more telling error
+        let _ = fs::remove_file(&self.path);
+    }
 }

@@ -14,6 +14,7 @@
 mod error;
 mod expr;
 mod grid;
+mod guide;
 mod hazard;
 mod io;
 mod layer;
@@ -48,6 +49,7 @@ fn _geoai(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(expr::missing, module)?)?;
     module.add_function(wrap_pyfunction!(expr::if_, module)?)?;
     module.add_function(wrap_pyfunction!(expr::cond, module)?)?;
+    module.add_function(wrap_pyfunction!(guide::guide, module)?)?;
     module.add_function(wrap_pyfunction!(default_steel_home, module)?)?;
     Ok(())
 }

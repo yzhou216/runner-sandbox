@@ -7,7 +7,7 @@ use std::io::{self, Write};
 use anyhow::Result;
 use tabwriter::TabWriter;
 
-use crate::{format, raster::Raster, storage::Location};
+use crate::{format, geo::Grid, memory::Budget, raster::Stats, storage::Location};
 
 #[derive(clap::Args)]
 pub struct Args {
@@ -19,20 +19,32 @@ pub struct Args {
     at: Option<Vec<f64>>,
 }
 
+/// Print the metadata and statistics of the file, which may be of any size:
+/// a large file is read a tile at a time, and its statistics computed a band
+/// of rows at a time.
 pub fn run(args: &Args) -> Result<()> {
-    let raster: Raster<f32> = format::read(&args.file)?;
+    let (grid, nodata, layer) = format::read_layer_with_grid_and_nodata(&args.file)?;
+    let stats = Stats::of_layer(&grid, layer.as_ref(), &Budget::current()?)?;
+    let point = args
+        .at
+        .as_deref()
+        .map(|at| (at[0], at[1], layer.sample(at[0], at[1])));
+    layer.check()?;
     let mut out = TabWriter::new(io::stdout().lock());
-    summary(&raster, args.at.as_deref().map(|at| (at[0], at[1])))
+    summary(&grid, nodata, stats, point)
         .try_for_each(|(label, value)| writeln!(out, "{label}:\t{value}"))?;
     out.flush()?;
     Ok(())
 }
 
+/// Lines describing a raster on `grid` with `nodata` and `stats`, and its
+/// value at a `point` if any.
 fn summary(
-    raster: &Raster<f32>,
-    point: Option<(f64, f64)>,
-) -> impl Iterator<Item = (String, String)> + '_ {
-    let grid = raster.grid();
+    grid: &Grid,
+    nodata: Option<f64>,
+    stats: Option<Stats>,
+    point: Option<(f64, f64, Option<f64>)>,
+) -> impl Iterator<Item = (String, String)> {
     let bounds = grid.bounds();
     let (pixel_width, pixel_height) = grid.pixel_size();
     [
@@ -49,10 +61,10 @@ fn summary(
                 bounds.west, bounds.south, bounds.east, bounds.north
             ),
         ),
-        ("nodata", text(raster.nodata())),
+        ("nodata", text(nodata)),
         (
             "stats",
-            raster.stats().map_or("no valid samples".into(), |stats| {
+            stats.map_or("no valid samples".into(), |stats| {
                 format!(
                     "count={} min={:.6} max={:.6} mean={:.6}",
                     stats.count, stats.min, stats.max, stats.mean
@@ -62,10 +74,19 @@ fn summary(
     ]
     .into_iter()
     .map(|(label, value)| (label.to_string(), value))
-    .chain(point.map(|(x, y)| (format!("value at ({x}, {y})"), text(raster.get(x, y)))))
+    .chain(point.map(|(x, y, value)| (format!("value at ({x}, {y})"), text(value))))
 }
 
-/// `value` as text, or `none` if it is missing.
-fn text(value: Option<f32>) -> String {
-    value.map_or("none".into(), |value| value.to_string())
+/// `value` as text, or `none` if it is missing.  A value that an f32 holds
+/// exactly, as every sample of most files is, is written as the f32, in its
+/// shortest form.
+fn text(value: Option<f64>) -> String {
+    value.map_or("none".into(), |value| {
+        let single = value as f32;
+        if f64::from(single) == value {
+            single.to_string()
+        } else {
+            value.to_string()
+        }
+    })
 }

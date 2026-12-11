@@ -8,7 +8,8 @@
 pub mod geotiff;
 
 use std::{
-    io::{Cursor, Read},
+    fs::File,
+    io::{Read, Seek},
     sync::Arc,
 };
 
@@ -17,16 +18,17 @@ use tiff::encoder::{Compression, TiffValue};
 
 use crate::{
     geo::{Grid, Layer},
+    memory::Budget,
     raster::Raster,
-    storage::{Location, Source},
+    storage::Location,
 };
 
 /// Read the raster at `location` with samples of type `T`, to which its own
 /// samples must convert without loss.
 pub fn read<T: geotiff::Sample>(location: &Location) -> Result<Raster<T>> {
     open(location)
-        .and_then(|(format, source)| match format {
-            Format::GeoTiff => geotiff::read(source),
+        .and_then(|(format, file)| match format {
+            Format::GeoTiff => geotiff::read(file),
         })
         .with_context(|| format!("cannot read {location}"))
 }
@@ -34,8 +36,8 @@ pub fn read<T: geotiff::Sample>(location: &Location) -> Result<Raster<T>> {
 /// Read the raster at `location` as a layer of whichever sample type it holds.
 pub fn read_layer(location: &Location) -> Result<Arc<dyn Layer>> {
     open(location)
-        .and_then(|(format, source)| match format {
-            Format::GeoTiff => geotiff::read_layer(source),
+        .and_then(|(format, file)| match format {
+            Format::GeoTiff => geotiff::read_layer(location, file),
         })
         .with_context(|| format!("cannot read {location}"))
 }
@@ -44,8 +46,25 @@ pub fn read_layer(location: &Location) -> Result<Arc<dyn Layer>> {
 /// with its grid, opening the file only once.
 pub fn read_layer_with_grid(location: &Location) -> Result<(Grid, Arc<dyn Layer>)> {
     open(location)
-        .and_then(|(format, source)| match format {
-            Format::GeoTiff => geotiff::read_layer_with_grid(source),
+        .and_then(|(format, file)| match format {
+            Format::GeoTiff => geotiff::read_layer_with_grid(location, file),
+        })
+        .with_context(|| format!("cannot read {location}"))
+}
+
+/// Read the raster at `location` as a layer, as [`read_layer`] does, together
+/// with its grid and its GDAL nodata value, if it has one, opening the file
+/// only once.
+pub fn read_layer_with_grid_and_nodata(
+    location: &Location,
+) -> Result<(Grid, Option<f64>, Arc<dyn Layer>)> {
+    open(location)
+        .and_then(|(format, file)| match format {
+            Format::GeoTiff => {
+                let nodata = geotiff::read_nodata(file.try_clone()?)?;
+                let (grid, layer) = geotiff::read_layer_with_grid(location, file)?;
+                Ok((grid, nodata, layer))
+            }
         })
         .with_context(|| format!("cannot read {location}"))
 }
@@ -53,8 +72,8 @@ pub fn read_layer_with_grid(location: &Location) -> Result<(Grid, Arc<dyn Layer>
 /// Read the grid of the raster at `location` without decoding its pixels.
 pub fn read_grid(location: &Location) -> Result<Grid> {
     open(location)
-        .and_then(|(format, source)| match format {
-            Format::GeoTiff => geotiff::read_grid(source),
+        .and_then(|(format, file)| match format {
+            Format::GeoTiff => geotiff::read_grid(file),
         })
         .with_context(|| format!("cannot read {location}"))
 }
@@ -77,24 +96,45 @@ pub fn write<T: geotiff::Sample>(
 where
     [T]: TiffValue,
 {
-    Format::of_extension(location)
-        .and_then(|format| {
-            let mut file = Cursor::new(Vec::new());
-            match format {
-                Format::GeoTiff => geotiff::Writer::new()
-                    .compression(Compression::Lzw)
-                    .description(description)
-                    .write(raster, &mut file)?,
-            }
-            location.write(file.into_inner())
-        })
-        .with_context(|| format!("cannot write {location}"))
+    // The writer names the file in its own errors
+    match Format::of_extension(location).with_context(|| format!("cannot write {location}"))? {
+        Format::GeoTiff => geotiff::Writer::new()
+            .compression(Compression::Lzw)
+            .description(description)
+            .write(raster, location),
+    }
+}
+
+/// Write `layer`, sampled at the center of every pixel of `grid`, to
+/// `location` as samples of type `T`, with `description` as its band
+/// description.
+///
+/// The file holds the raster that [`Raster::from_layer`] computes with
+/// `nodata`, but computed and written a band of rows at a time within the
+/// [memory budget](Budget), so `grid` may be of any size.
+pub fn write_layer<T>(
+    grid: Grid,
+    layer: &dyn Layer,
+    nodata: Option<T>,
+    description: &str,
+    location: &Location,
+) -> Result<()>
+where
+    T: geotiff::Sample + Send + Sync,
+    [T]: TiffValue,
+{
+    match Format::of_extension(location).with_context(|| format!("cannot write {location}"))? {
+        Format::GeoTiff => geotiff::Writer::new()
+            .compression(Compression::Lzw)
+            .description(description)
+            .write_layer(&grid, layer, nodata, location, &Budget::current()?),
+    }
 }
 
 /// Format of the file at `location`, and the file open at its start.
-fn open(location: &Location) -> Result<(Format, Box<dyn Source>)> {
-    let mut source = location.open()?;
-    Ok((Format::of_content(&mut source)?, source))
+fn open(location: &Location) -> Result<(Format, File)> {
+    let mut file = location.open()?;
+    Ok((Format::of_content(&mut file)?, file))
 }
 
 enum Format {
@@ -102,12 +142,12 @@ enum Format {
 }
 
 impl Format {
-    /// Format of `source`, recognized by its signature, leaving `source` at
-    /// its start.
-    fn of_content(source: &mut impl Source) -> Result<Self> {
+    /// Format of `file`, recognized by its signature, leaving `file` at its
+    /// start.
+    fn of_content(file: &mut File) -> Result<Self> {
         let mut signature = Vec::new();
-        source.by_ref().take(4).read_to_end(&mut signature)?;
-        source.rewind()?;
+        file.by_ref().take(4).read_to_end(&mut signature)?;
+        file.rewind()?;
         match signature.as_slice() {
             // TIFF and BigTIFF, in little- and big-endian byte order
             b"II*\0" | b"MM\0*" | b"II+\0" | b"MM\0+" => Ok(Self::GeoTiff),

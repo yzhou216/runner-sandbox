@@ -2,7 +2,10 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-use pyo3::{create_exception, exceptions::PyRuntimeError, prelude::*};
+use geoai::memory::MemoryLimit;
+use pyo3::{
+    create_exception, exceptions::PyRuntimeError, prelude::*, sync::PyOnceLock, types::PyType,
+};
 
 create_exception!(
     geoai,
@@ -33,14 +36,27 @@ impl From<PyErr> for Error {
 
 /// A [`GeoaiError`] whose message is the error followed by its causes, and
 /// whose `__cause__` is the Python exception among them, such as one raised
-/// by the body of a hazard defined in Python.
+/// by the body of a hazard defined in Python.  An error caused by a
+/// [`MemoryLimit`] is a `geoai.MemoryLimitError`, a subclass of both
+/// [`GeoaiError`] and `MemoryError`, whose message says what to do instead.
 impl From<Error> for PyErr {
     fn from(error: Error) -> Self {
         let error = match error {
             Error::Geoai(error) => error,
             Error::Python(error) => return error,
         };
-        let exception = GeoaiError::new_err(format!("{error:#}"));
+        let message = format!("{error:#}");
+        let limited = error
+            .chain()
+            .any(|cause| cause.downcast_ref::<MemoryLimit>().is_some());
+        let exception = if limited {
+            memory_limit_error(format!(
+                "{message}: write the result to a file with geoai.write or \
+                 Hazard.evaluate_to instead, or compute a window or a coarser grid"
+            ))
+        } else {
+            GeoaiError::new_err(message)
+        };
         if let Some(cause) = error
             .chain()
             .find_map(|cause| cause.downcast_ref::<PyErr>())
@@ -49,4 +65,15 @@ impl From<Error> for PyErr {
         }
         exception
     }
+}
+
+/// A `geoai.MemoryLimitError` with `message`, a class that the Python package
+/// defines, since a class of this crate can only have one base.  It is a
+/// plain [`GeoaiError`] should the package not define it.
+fn memory_limit_error(message: String) -> PyErr {
+    static CLASS: PyOnceLock<Py<PyType>> = PyOnceLock::new();
+    Python::attach(|py| match CLASS.import(py, "geoai", "MemoryLimitError") {
+        Ok(class) => PyErr::from_type(class.clone(), message),
+        Err(_) => GeoaiError::new_err(message),
+    })
 }

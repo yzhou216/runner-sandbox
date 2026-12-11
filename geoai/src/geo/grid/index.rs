@@ -21,12 +21,19 @@ impl Grid {
     /// A point on the border of two pixels belongs to the later one, even
     /// where rounding places it slightly before the border.
     pub fn index_of(&self, x: f64, y: f64) -> Option<usize> {
+        self.cell_of(x, y)
+            .map(|(column, row)| row as usize * self.width as usize + column as usize)
+    }
+
+    /// Column and row of the pixel containing `(x, y)`, if inside the grid:
+    /// the pixel whose index [`index_of`](Self::index_of) gives.
+    pub(crate) fn cell_of(&self, x: f64, y: f64) -> Option<(u32, u32)> {
         let ((west, north), (pixel_width, pixel_height)) = (self.origin, self.pixel_size);
         let column = whole_pixels(x - west, pixel_width, x.abs().max(west.abs()));
         let row = whole_pixels(north - y, pixel_height, y.abs().max(north.abs()));
         ((0.0..f64::from(self.width)).contains(&column)
             && (0.0..f64::from(self.height)).contains(&row))
-        .then(|| row as usize * self.width as usize + column as usize)
+        .then_some((column as u32, row as u32))
     }
 }
 

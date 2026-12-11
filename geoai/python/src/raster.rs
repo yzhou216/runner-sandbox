@@ -2,12 +2,13 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-use std::sync::Arc;
+use std::{mem, sync::Arc};
 
 use anyhow::ensure;
 use geoai::{
     geo::{Grid, Layer},
     hazard::SampleType,
+    memory,
     raster::{Raster, Stats},
 };
 use num_traits::FromPrimitive;
@@ -69,7 +70,8 @@ impl PyRaster {
 #[pymethods]
 impl PyRaster {
     /// Raster of `array`, a 2-D numpy array of `uint8` or `float32` with one
-    /// row per row of `grid`, in which `nodata` marks missing values.
+    /// row per row of `grid`, in which `nodata` marks missing values.  The
+    /// raster holds a copy of the array, which must fit in the memory budget.
     #[staticmethod]
     #[pyo3(signature = (array, grid, nodata = None))]
     fn from_numpy<'py>(
@@ -117,11 +119,14 @@ impl PyRaster {
     }
 
     /// Samples as a new 2-D numpy array of shape `(height, width)`, nodata
-    /// included.
-    fn to_numpy<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+    /// included, which must fit in the memory budget together with the
+    /// raster.
+    fn to_numpy<'py>(&self, py: Python<'py>) -> Result<Bound<'py, PyAny>> {
         let grid = self.data.grid();
         let shape = [grid.height() as usize, grid.width() as usize];
         with_raster!(&self.data, raster => {
+            let bytes = 2 * mem::size_of_val(raster.data()) as u64;
+            memory::ensure_fits(bytes, "the raster with its numpy copy")?;
             Ok(PyArray1::from_slice(py, raster.data()).reshape(shape)?.into_any())
         })
     }
@@ -139,7 +144,8 @@ impl PyRaster {
     }
 }
 
-/// Raster of the samples of `array` on `grid`, which must have its shape.
+/// Raster of the samples of `array` on `grid`, which must have its shape,
+/// copied into memory, where the copy must fit in the memory budget.
 fn raster<T>(
     array: &PyReadonlyArray2<'_, T>,
     grid: Grid,
@@ -159,6 +165,7 @@ where
         grid.width()
     );
     check_nodata(nodata, sample_type)?;
+    memory::ensure_fits((array.len() * mem::size_of::<T>()) as u64, "the raster")?;
     let data = array.as_array().iter().copied().collect();
     Ok(Raster::new(grid, data)?.with_nodata(nodata.and_then(T::from_f64)))
 }

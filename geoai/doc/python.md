@@ -32,9 +32,10 @@ A pipeline is a graph of layers that is computed only when asked.
 `geoai.read` reads a raster file as a layer, and `geoai.constant` makes a
 layer with one value everywhere.  A file is named by a path, or by a string
 holding a URL such as `s3://bucket/flood.tif`, as [Storage](storage.md)
-explains.  `layer.compute(grid, dtype="u8")` samples a
-layer at the center of every pixel of a grid and returns a `Raster` held in
-memory, which `geoai.write` writes to a file:
+explains.  `layer.compute(grid, dtype="u8")` samples a layer at the center
+of every pixel of a grid and returns a `Raster` held in memory.
+`geoai.write` writes a raster to a file, or samples any other layer straight
+into one:
 
 ```python
 import geoai
@@ -48,19 +49,20 @@ classes = pixelwise(cond(
     (pga < 300, 4),
     else_=5,
 ))
-geoai.write(classes.compute(pga.grid, dtype="u8"), "earthquake.tif",
+geoai.write(classes, "earthquake.tif", dtype="u8",
             description="earthquake_class")
 ```
 
 A layer read from a file, or computed from such layers, keeps the grid of
-that file, so `compute` can also take no grid.  The sample type is `"u8"` or
-`"f32"`, and `nodata` gives the value written where the layer has no data,
-which is otherwise an error.  A raster is itself a layer, so it can feed
-further computations.
+that file, so `compute` and `write` can also take no grid.  The sample type
+is `"u8"` or `"f32"`, and `nodata` gives the value written where the layer
+has no data, which is otherwise an error.  A raster is itself a layer, so it
+can feed further computations.  `geoai.write(raster, path)` writes a raster
+as it is, so the grid, sample type, and nodata are only for other layers.
 
-`compute` runs in parallel and releases the GIL, so other Python threads run
-meanwhile.  No Python code runs per pixel: per-pixel logic is either an
-expression, as below, or computed with numpy and brought back with
+`compute` and `write` run in parallel and release the GIL, so other Python
+threads run meanwhile.  No Python code runs per pixel: per-pixel logic is
+either an expression, as below, or computed with numpy and brought back with
 `Raster.from_numpy(array, grid, nodata)`.  `raster.to_numpy()` returns the
 samples as a 2-D array of shape `(height, width)`.
 
@@ -101,13 +103,18 @@ A `Catalog` holds hazards by name.  `Catalog.load(paths)` loads the built-in
 hazards, those of the user directory, and those at `paths`, in the order
 described in [Hazards](hazards.md).  `Catalog.builtin()` loads only the
 built-in ones.  `hazard.evaluate(grid, name=value, ...)` computes a hazard
-from its inputs, each a layer, a raster file's path or URL, or a number, on the
-grid of its first raster input if no grid is given:
+from its inputs, each a layer, a raster file's path or URL, or a number, on
+the grid of its first raster input if no grid is given:
 
 ```python
 earthquake = geoai.Catalog.builtin()["earthquake"]
 classes = earthquake.evaluate(pga="tests/data/PGA_250y.tif")
 ```
+
+`hazard.evaluate_to(path, grid, name=value, ...)` computes the hazard
+straight into a file instead, with the description of the hazard as its band
+description, as `geoai run` does.  The path and the grid can only be passed
+by position, so a hazard input may have any name.
 
 The `hazard` decorator defines a hazard in Python.  Like the body of a
 Scheme hazard, the function runs once per evaluation, receives a layer, a
@@ -134,4 +141,42 @@ Errors of geoai raise `geoai.GeoaiError`, a subclass of `RuntimeError`,
 whose message lists each cause, such as
 `cannot read missing.tif: No such file or directory`.  An exception raised
 by the body of a Python hazard is its `__cause__`.  Arguments of the wrong
-Python type raise `TypeError`.
+Python type raise `TypeError`.  A tile of a large file that cannot be
+decoded raises `GeoaiError` when the layer is computed or sampled, since
+the file is only decoded then.
+
+A computation or numpy copy that would need more memory than geoai may use
+raises `geoai.MemoryLimitError`, which the next section describes.
+
+## Memory
+
+Rasters can be far larger than the computer's memory, so geoai checks the
+memory it needs against a budget before allocating it.  geoai may use the
+memory that the `GEOAI_MAX_MEMORY` environment variable gives, as bytes or
+with a unit such as `500MB`, `16GB`, or `2GiB`, and otherwise half the
+memory available when the computation starts.  The variable is read each
+time, so a change applies to the next computation.
+
+- `geoai.read` decodes a file whose image takes at most an eighth of the
+  budget whole.  A larger one is decoded a tile or strip at a time where it
+  is sampled, keeping the decoded tiles in a cache of half the budget, so
+  `geoai.read` returns at once whatever the size of the file.
+- `geoai.write(layer, path)` and `hazard.evaluate_to(path, ...)` compute as
+  many rows as fit in a quarter of the budget, and write them before
+  computing the next, so the result may be of any size.  A local file is
+  written beside `path` and an object to a temporary file, and the result
+  replaces any earlier file only once complete, so a failed write leaves
+  that file as it was, and a layer may be written over a file it reads.
+  A result over 2 GiB is written as a BigTIFF.
+- `layer.compute`, `hazard.evaluate`, `Raster.from_numpy`, and
+  `raster.to_numpy` hold the whole raster in memory, and `to_numpy` its
+  copy beside it.  When it would not fit in the budget, they raise
+  `geoai.MemoryLimitError`, a subclass of both `GeoaiError` and
+  `MemoryError`, before allocating it:
+
+```text
+the result needs 37.4 GB, but geoai may use about 12.1 GB (half the
+available memory; set GEOAI_MAX_MEMORY to change it): write the result to a
+file with geoai.write or Hazard.evaluate_to instead, or compute a window or
+a coarser grid
+```

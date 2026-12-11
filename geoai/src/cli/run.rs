@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 use anyhow::{Context, Result};
+use tiff::encoder::TiffValue;
 
 use super::hazards;
 use crate::{
-    format,
+    format::{self, geotiff::Sample},
     geo::Grid,
     hazard::{Hazard, Kind, SampleType, Value},
     storage::Location,
@@ -50,15 +51,24 @@ pub fn run(args: &Args) -> Result<()> {
         .into_iter()
         .map(|input| input.map(|(value, _)| value))
         .collect();
-    let (description, output) = (hazard.description(), &args.output);
+    let output = &args.output;
     match hazard.sample_type() {
-        SampleType::U8 => {
-            format::write(&hazard.evaluate::<u8>(grid, &values)?, description, output)
-        }
-        SampleType::F32 => {
-            format::write(&hazard.evaluate::<f32>(grid, &values)?, description, output)
-        }
+        SampleType::U8 => write::<u8>(hazard, grid, &values, output),
+        SampleType::F32 => write::<f32>(hazard, grid, &values, output),
     }
+}
+
+/// Compute `hazard` on `grid` from `values` as samples of type `T`, a band of
+/// rows at a time as it is written to `output`, so the output may be of any
+/// size.
+fn write<T>(hazard: &Hazard, grid: Grid, values: &[Option<Value>], output: &Location) -> Result<()>
+where
+    T: Sample + Send + Sync,
+    [T]: TiffValue,
+{
+    hazard.evaluate_with(grid, values, |grid, layer, nodata: Option<T>| {
+        format::write_layer(grid, layer, nodata, hazard.description(), output)
+    })
 }
 
 /// Value of an input, with the grid of a raster

@@ -250,7 +250,10 @@ pkgs.testers.runNixOSTest {
 
     with subtest("geoai and GDAL describe an object as they do a file"):
         local = client.succeed("geoai info /tmp/scaled.tif")
+        before = requests(r"GET /hazards/runs/scaled\.tif")
         assert client.succeed(f"{s3} geoai info s3://hazards/runs/scaled.tif") == local, local
+        downloads = requests(r"GET /hazards/runs/scaled\.tif")[len(before):]
+        assert len(downloads) == 1, downloads
         info = client.succeed(
             "env AWS_S3_ENDPOINT=storage AWS_HTTPS=YES AWS_VIRTUAL_HOSTING=FALSE"
             f" CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt {credentials}"
@@ -259,6 +262,17 @@ pkgs.testers.runNixOSTest {
         assert "Size is 9825, 7964" in info and "Description = scaled" in info, info
         ranges = requests(r"GET /hazards/runs/scaled\.tif")
         assert any(read.endswith(" 206") for read in ranges), ranges
+
+    # Images of 313 MB, over an eighth of the budget, so decoded a chunk at a time
+    with subtest("Objects too large for the memory budget are read as they are sampled"):
+        budget = "GEOAI_MAX_MEMORY=64MB"
+        lazily = client.succeed(f"{s3} {budget} geoai info s3://hazards/runs/scaled.tif")
+        assert lazily == local, lazily
+        client.succeed(
+            f"{s3} {budget} geoai run scaled s3://hazards/runs/lazy.tif --hazards ${scaled}"
+            " --input pga=s3://hazards/sources/PGA_250y.tif"
+        )
+        assert_stored("s3://hazards/runs/lazy.tif", "/tmp/scaled.tif")
 
     with subtest("Failures name their cause"):
         missing = client.fail(f"{s3} geoai info s3://hazards/runs/missing.tif 2>&1")

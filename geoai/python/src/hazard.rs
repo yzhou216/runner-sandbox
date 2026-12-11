@@ -35,7 +35,7 @@ use crate::{
     error::{GeoaiError, Result},
     expr::Expr,
     grid::PyGrid,
-    io,
+    io::{self, FileLocation},
     layer::PyLayer,
     raster::{Data, PyRaster},
 };
@@ -186,32 +186,7 @@ impl PyHazard {
         inputs: Option<&Bound<'py, PyDict>>,
     ) -> Result<Bound<'py, PyRaster>> {
         let hazard = self.hazard.get()?;
-        let bindings = inputs
-            .into_iter()
-            .flatten()
-            .map(|(name, value)| Ok((name.extract::<String>()?, value)))
-            .collect::<PyResult<Vec<_>>>()?;
-        let ordered = hazard.bind(&bindings)?;
-        let mut grids = Vec::new();
-        let values = hazard
-            .inputs()
-            .iter()
-            .zip(ordered)
-            .map(|(input, value)| {
-                value
-                    .map(|value| {
-                        let (value, grid) = value_of(input.kind, value)
-                            .with_context(|| format!("invalid value for input `{}`", input.name))?;
-                        grids.extend(grid);
-                        Ok(value)
-                    })
-                    .transpose()
-            })
-            .collect::<anyhow::Result<Vec<_>>>()?;
-        let grid = grid
-            .map(|grid| grid.0)
-            .or(grids.first().copied())
-            .context("no raster input to take the output grid from; pass the grid")?;
+        let (grid, values) = arguments(hazard, grid, inputs)?;
         let data = match hazard.sample_type() {
             SampleType::U8 => Data::U8(Arc::new(hazard.evaluate_with(
                 grid,
@@ -225,6 +200,42 @@ impl PyHazard {
             )?)),
         };
         Ok(PyRaster::create(py, data)?)
+    }
+
+    /// Compute the hazard as `evaluate` does, but write it to `path`, whose
+    /// extension names the format, with the description of the hazard as
+    /// its band description.
+    ///
+    /// The hazard is computed a band of rows at a time as it is written, so
+    /// it may be of any size, and the file replaces any at `path` only once
+    /// complete, so an input may be read from that file.
+    #[pyo3(signature = (path, grid = None, /, **inputs))]
+    fn evaluate_to<'py>(
+        &self,
+        py: Python<'py>,
+        path: FileLocation,
+        grid: Option<PyGrid>,
+        inputs: Option<&Bound<'py, PyDict>>,
+    ) -> Result<()> {
+        let FileLocation(location) = path;
+        let hazard = self.hazard.get()?;
+        // Checking first saves reading inputs for a file that cannot be written
+        format::check_writable(&location)?;
+        let (grid, values) = arguments(hazard, grid, inputs)?;
+        let description = hazard.description();
+        match hazard.sample_type() {
+            SampleType::U8 => {
+                hazard.evaluate_with(grid, &values, |grid, layer, nodata: Option<u8>| {
+                    py.detach(|| format::write_layer(grid, layer, nodata, description, &location))
+                })
+            }
+            SampleType::F32 => {
+                hazard.evaluate_with(grid, &values, |grid, layer, nodata: Option<f32>| {
+                    py.detach(|| format::write_layer(grid, layer, nodata, description, &location))
+                })
+            }
+        }?;
+        Ok(())
     }
 
     fn __repr__(&self) -> PyResult<String> {
@@ -272,6 +283,42 @@ impl<T> Drop for ThreadBound<T> {
             unsafe { ManuallyDrop::drop(&mut self.value) }
         }
     }
+}
+
+/// Grid and values of the inputs of `hazard` given as `inputs`, by name, to
+/// compute it on `grid`, or else on the grid of its first raster input.
+fn arguments(
+    hazard: &Hazard,
+    grid: Option<PyGrid>,
+    inputs: Option<&Bound<'_, PyDict>>,
+) -> Result<(Grid, Vec<Option<Value>>)> {
+    let bindings = inputs
+        .into_iter()
+        .flatten()
+        .map(|(name, value)| Ok((name.extract::<String>()?, value)))
+        .collect::<PyResult<Vec<_>>>()?;
+    let ordered = hazard.bind(&bindings)?;
+    let mut grids = Vec::new();
+    let values = hazard
+        .inputs()
+        .iter()
+        .zip(ordered)
+        .map(|(input, value)| {
+            value
+                .map(|value| {
+                    let (value, grid) = value_of(input.kind, value)
+                        .with_context(|| format!("invalid value for input `{}`", input.name))?;
+                    grids.extend(grid);
+                    Ok(value)
+                })
+                .transpose()
+        })
+        .collect::<anyhow::Result<Vec<_>>>()?;
+    let grid = grid
+        .map(|grid| grid.0)
+        .or(grids.first().copied())
+        .context("no raster input to take the output grid from; pass the grid")?;
+    Ok((grid, values))
 }
 
 /// Value of kind `kind` given as `object`, with the grid of a raster.
