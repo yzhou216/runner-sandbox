@@ -71,6 +71,9 @@ grep -h -E '^(SUMMARY|ORDERS)' "${logs[@]}" > "$out/summary.txt"
 grep -h -E '^(COUNTS|VIOLATION|PANIC|SHRINK)' "${logs[@]}" > "$out/failures.txt"
 awk '/^--- trace ---$/ { keep = 1 } keep { print } /^--- end trace ---$/ { keep = 0 }' \
   "${logs[@]}" > "$out/traces.txt"
+# One line per seed without the timing, to compare snapshots seed by seed
+grep -h -E '^seed [0-9]+:' "${logs[@]}" | sed -E 's/ ticks in [0-9.]+ s,/ ticks,/' \
+  | sort -n -k 2 > "$out/seeds.txt"
 cat "$out/summary.txt"
 echo "failure lines: $(wc -l < "$out/failures.txt")"
 head -n 60 "$out/failures.txt"

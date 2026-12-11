@@ -125,4 +125,14 @@ jobs:
             echo "$name: $outcome"
             [ "$outcome" = "build=success fuzz=success" ] || status=1
           done
+          # The harness is deterministic, so any difference from the baseline
+          # comes from the snapshot
+          base=results/fuzz-baseline/seeds.txt
+          for dir in "${dirs[@]}"; do
+            [ "$dir" != results/fuzz-baseline ] && [ -f "$base" ] || continue
+            name=${dir#results/fuzz-}
+            changed=$(diff "$base" "$dir/seeds.txt" | grep -c '^>')
+            echo "$name vs baseline: $changed of $(wc -l < "$base") seeds differ"
+            diff "$base" "$dir/seeds.txt" | grep '^[<>]' | cut -c1-200 | head -n 20
+          done
           exit "$status"

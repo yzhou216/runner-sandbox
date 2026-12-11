@@ -821,9 +821,11 @@ enum Policy {
 }
 
 impl Policy {
-    fn pick(rng: &mut Rng) -> Policy {
+    /// Pick the policy of a new client.  Only slot 0 hosts steady bots, so
+    /// that the other slots keep connecting and disconnecting clients.
+    fn pick(rng: &mut Rng, slot: usize) -> Policy {
         const GAPS: [u64; 8] = [1, 2, 3, 5, 8, 16, 32, 64];
-        if rng.chance(0.1) {
+        if slot == 0 && rng.chance(0.3) {
             Policy::Bot {
                 gap: 1,
                 noise: 0.0,
@@ -831,11 +833,11 @@ impl Policy {
                 steady: true,
                 well: rng.chance(0.5),
             }
-        } else if rng.chance(0.45) {
+        } else if rng.chance(0.4) {
             Policy::Bot {
                 gap: 1 + rng.below(3),
                 noise: [0.0, 0.02, 0.1][rng.below(3) as usize],
-                end_game: [0.0, 0.0002][rng.below(2) as usize],
+                end_game: [0.0005, 0.002][rng.below(2) as usize],
                 steady: false,
                 well: rng.chance(0.5),
             }
@@ -2401,7 +2403,7 @@ impl Run {
             fixed_seen: 0,
             frozen: None,
             leaving: None,
-            policy: Policy::pick(&mut self.rng),
+            policy: Policy::pick(&mut self.rng, slot),
             next_action: self.tick + 1,
             plan: None,
             in_flight: VecDeque::new(),
