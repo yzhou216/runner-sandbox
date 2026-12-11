@@ -1,6 +1,7 @@
 //! The main server binary
 
 use ::server::net::ServerPlugin;
+use bevy::app::ScheduleRunnerPlugin;
 use bevy::prelude::*;
 use clap::Parser;
 use common::FIXED_TIMESTEP_HZ;
@@ -8,6 +9,13 @@ use common::config::GameConfig;
 use common::protocol::ProtocolPlugin;
 use core::time::Duration;
 use lightyear::prelude::server::ServerPlugins;
+
+/// Minimum time between two updates of the server app.
+///
+/// Without a wait, the app updates as fast as it can, tens of thousands of
+/// times per second, and keeps a whole CPU core busy although the game only
+/// ticks 64 times per second.
+const UPDATE_WAIT: Duration = Duration::from_millis(1);
 
 /// Command-line arguments
 #[derive(Parser, Debug)]
@@ -29,7 +37,10 @@ fn main() {
     };
 
     App::new()
-        .add_plugins((MinimalPlugins, bevy::log::LogPlugin::default()))
+        .add_plugins((
+            MinimalPlugins.set(ScheduleRunnerPlugin::run_loop(UPDATE_WAIT)),
+            bevy::log::LogPlugin::default(),
+        ))
         .add_plugins(ServerPlugins {
             // How often we want the server to run a "tick"
             tick_duration: Duration::from_secs_f64(1.0 / FIXED_TIMESTEP_HZ),
