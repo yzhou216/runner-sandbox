@@ -9,7 +9,14 @@
 //! lightyear tick, and the counts of clients, sessions, peers, and game
 //! entities.  A panic also prints a `SOAK_PANIC` line with the uptime before
 //! the usual message.
+//!
+//! When `SOAK_FRAME_WAIT_US` is set, the server's loop waits for at least that
+//! many microseconds per frame instead of running frames back to back, which
+//! the soak test uses to show how the memory growth depends on the frame rate.
+//! When `SOAK_EXIT_AFTER_S` is set, the server exits normally after that many
+//! seconds, so that a heap profiler sees a clean exit.
 
+use bevy::app::ScheduleRunnerPlugin;
 use bevy::ecs::relationship::RelationshipTarget;
 use bevy::prelude::*;
 use common::board::Block;
@@ -47,6 +54,7 @@ struct SoakStats {
     frames: u32,
     fixed: u32,
     frame_max: Duration,
+    exit_after: Option<f64>,
 }
 
 impl Plugin for SoakPlugin {
@@ -57,12 +65,22 @@ impl Plugin for SoakPlugin {
             println!("SOAK_PANIC t={:.3} wall={:.3}", uptime(), wall());
             previous(info);
         }));
+        if let Some(wait) = std::env::var("SOAK_FRAME_WAIT_US")
+            .ok()
+            .and_then(|wait| wait.parse::<u64>().ok())
+        {
+            println!("SOAK_FRAME_WAIT_US={wait}");
+            ScheduleRunnerPlugin::run_loop(Duration::from_micros(wait)).build(app);
+        }
         app.insert_resource(SoakStats {
             last_report: start,
             last_frame: start,
             frames: 0,
             fixed: 0,
             frame_max: Duration::ZERO,
+            exit_after: std::env::var("SOAK_EXIT_AFTER_S")
+                .ok()
+                .and_then(|after| after.parse::<f64>().ok()),
         })
         .add_systems(FixedUpdate, count_fixed_step)
         .add_systems(Last, report);
@@ -107,6 +125,15 @@ fn report(world: &mut World) {
         stats.frame_max = Duration::ZERO;
         counters
     };
+
+    if world
+        .resource::<SoakStats>()
+        .exit_after
+        .is_some_and(|after| uptime() >= after)
+    {
+        println!("SOAK_EXIT t={:.3}", uptime());
+        world.write_message(AppExit::Success);
+    }
 
     let tick = world.resource::<LocalTimeline>().tick().0;
     let peers = world.resource::<PeerMetadata>().mapping.len();

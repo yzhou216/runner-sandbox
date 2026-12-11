@@ -125,6 +125,8 @@ struct Traffic {
     state_updates: u64,
     piece_updates: u64,
     blocks_added: u64,
+    block_changes: u64,
+    lines_cleared: u64,
 }
 
 impl Traffic {
@@ -137,6 +139,8 @@ impl Traffic {
             state_updates: self.state_updates + other.state_updates,
             piece_updates: self.piece_updates + other.piece_updates,
             blocks_added: self.blocks_added + other.blocks_added,
+            block_changes: self.block_changes + other.block_changes,
+            lines_cleared: self.lines_cleared + other.lines_cleared,
         }
     }
 }
@@ -160,16 +164,25 @@ fn spawn_client(mut commands: Commands, target: Res<Target>, mut spawned: ResMut
     spawned.0 = Some(client);
 }
 
-/// Count the replicated components that changed in this frame
+/// Count the replicated components that changed in this frame, and keep the
+/// number of lines cleared in the current game
 fn count_replication(
     states: Query<Ref<SharedGameState>>,
     pieces: Query<Ref<Tetromino>>,
-    blocks: Query<(), Added<Block>>,
+    blocks: Query<Ref<Block>>,
     mut traffic: ResMut<Traffic>,
 ) {
     traffic.state_updates += states.iter().filter(|state| state.is_changed()).count() as u64;
     traffic.piece_updates += pieces.iter().filter(|piece| piece.is_changed()).count() as u64;
-    traffic.blocks_added += blocks.iter().count() as u64;
+    traffic.blocks_added += blocks.iter().filter(|block| block.is_added()).count() as u64;
+    traffic.block_changes += blocks
+        .iter()
+        .filter(|block| block.is_changed() && !block.is_added())
+        .count() as u64;
+    traffic.lines_cleared = states
+        .iter()
+        .map(|state| u64::from(state.lines_cleared))
+        .fold(traffic.lines_cleared, u64::max);
 }
 
 /// Copy the IO layer's packet statistics
@@ -557,7 +570,7 @@ impl Loadgen {
         if let Some(file) = self.out.summary.as_mut() {
             writeln!(
                 file,
-                "{label},{},{},{exit},{},{connected_s:.3},{},{},{},{},{},{},{},{},{}",
+                "{label},{},{},{exit},{},{connected_s:.3},{},{},{},{},{},{},{},{},{},{},{}",
                 client.id,
                 client.passive,
                 client.end,
@@ -568,6 +581,8 @@ impl Loadgen {
                 traffic.state_updates,
                 traffic.piece_updates,
                 traffic.blocks_added,
+                traffic.block_changes,
+                traffic.lines_cleared,
                 client.heartbeats,
                 client.inputs,
             )
@@ -595,7 +610,7 @@ impl Loadgen {
         if let Some(file) = self.out.csv.as_mut() {
             writeln!(
                 file,
-                "{t:.3},{:.3},{label},{},{},{connected},{silent},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{loop_mean_ms:.3},{loop_max_ms:.3},{frames}",
+                "{t:.3},{:.3},{label},{},{},{connected},{silent},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{loop_mean_ms:.3},{loop_max_ms:.3},{frames}",
                 wall(),
                 slots.len(),
                 alive.len(),
@@ -615,6 +630,8 @@ impl Loadgen {
                 traffic.state_updates,
                 traffic.piece_updates,
                 traffic.blocks_added,
+                traffic.block_changes,
+                traffic.lines_cleared,
             )
             .expect("could not write the totals");
             file.flush().expect("could not flush the totals");
@@ -635,14 +652,15 @@ fn main() {
             &args.csv,
             "t,wall,label,slots,alive,connected,silent,created,connects,drops,clean_leaves,\
              stale_drops,stale_missed,timeouts,heartbeats,inputs,bytes_recv,bytes_sent,\
-             packets_recv,packets_sent,state_updates,piece_updates,blocks_added,loop_mean_ms,\
-             loop_max_ms,frames",
+             packets_recv,packets_sent,state_updates,piece_updates,blocks_added,block_changes,\
+             lines_cleared,loop_mean_ms,loop_max_ms,frames",
         ),
         events: create(&args.events, "t,wall,label,id,event,value,detail"),
         summary: create(
             &args.summary,
             "label,id,passive,exit,end,connected_s,bytes_recv,bytes_sent,packets_recv,\
-             packets_sent,state_updates,piece_updates,blocks_added,heartbeats,inputs",
+             packets_sent,state_updates,piece_updates,blocks_added,block_changes,lines_cleared,\
+             heartbeats,inputs",
         ),
     };
     let start = Instant::now();

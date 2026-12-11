@@ -180,6 +180,68 @@ churn() {
   stop_server "$dir" "$server_pid" "$sampler_pid"
 }
 
+# Two steady clients and three slots whose clients never send a heartbeat
+noheartbeat() {
+  local secs=${SCALE_SECONDS:-60}
+  local dir=$out/noheartbeat-debug-n5
+  log "scenario noheartbeat: $secs s"
+  start_server "$target/debug/server" 1337 "$dir" "$server_cpus"
+  sleep 3
+  phase "$dir" load_start
+  lg_pids=()
+  start_loadgen "$dir" steady --clients 2 --duration "$secs" --seed 21
+  start_loadgen "$dir" mute --clients 3 --exit silent --min-life 0 --max-life 0 \
+    --stale-wait 12 --duration "$secs" --seed 22
+  wait_loadgens
+  phase "$dir" load_end
+  sleep 3
+  stop_server "$dir" "$server_pid" "$sampler_pid"
+}
+
+# One client against the debug server under heaptrack.  The diagnostics make
+# the server exit by itself after SOAK_EXIT_AFTER_S, so heaptrack sees a normal
+# exit and reports what was still allocated.
+heap() {
+  local secs=20 dir=$out/heaptrack-debug-n1
+  if ! command -v heaptrack >/dev/null; then
+    log "heaptrack is not installed, skipping"
+    return 0
+  fi
+  log "scenario heaptrack: $secs s"
+  mkdir -p "$dir"
+  sed -E 's/"server_port" *: *[0-9]+/"server_port":1337/' \
+    "$snapshot/server/config.json" >"$dir/config.json"
+  (cd "$snapshot/server" && export SOAK_EXIT_AFTER_S=$((secs + 15)) &&
+    pinned "$server_cpus" heaptrack -o "$dir/server" "$target/debug/server" --config "$dir/config.json") \
+    >"$dir/server.out" 2>"$dir/server.err" &
+  local wrapper=$! i
+  (sleep $((secs + 120)) && kill -KILL "$wrapper") 2>/dev/null &
+  local watchdog=$!
+  for i in $(seq 300); do
+    if ss -ltnH "( sport = :1337 )" | grep -q .; then
+      break
+    fi
+    sleep 0.1
+  done
+  phase "$dir" load_start
+  lg_pids=()
+  start_loadgen "$dir" p0 --clients 1 --duration "$secs" --seed 31
+  wait_loadgens
+  phase "$dir" load_end
+  wait "$wrapper" || log "heaptrack exited with status $?"
+  kill "$watchdog" 2>/dev/null || true
+  local trace
+  trace=$(ls "$dir"/server*.zst "$dir"/server*.gz 2>/dev/null | head -n 1 || true)
+  if [ -n "$trace" ]; then
+    heaptrack_print --file "$trace" --print-peaks 1 --print-allocators 0 \
+      --print-temporary 0 --print-leaks 1 --peak-limit 6 --sub-peak-limit 6 \
+      >"$dir/heaptrack.txt" 2>&1 || log "heaptrack_print exited with status $?"
+    rm -f "$trace"
+  else
+    log "heaptrack wrote no trace"
+  fi
+}
+
 soak() {
   local secs=${SCALE_SECONDS:-60} profile n
   for profile in debug release; do
@@ -188,6 +250,15 @@ soak() {
     done
   done
   load bandwidth-debug-n10 "$target/debug/server" 10 "$secs" --passive 0.5
+  # The same ten clients with the server's frame rate capped by the
+  # diagnostics, to show that the memory grows with frames, not with time
+  export SOAK_FRAME_WAIT_US
+  for SOAK_FRAME_WAIT_US in 1000 15625; do
+    load "framecap${SOAK_FRAME_WAIT_US}us-debug-n10" "$target/debug/server" 10 "$secs"
+  done
+  unset SOAK_FRAME_WAIT_US
+  noheartbeat
+  heap
   churn
 }
 

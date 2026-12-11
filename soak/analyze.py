@@ -26,7 +26,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 # Reference palette, light mode: slots 1 to 3 and the text inks
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
 INK, INK_2, GRID = "#191919", "#666666", "#e4e4e4"
 TICK_HZ = 64.0
 # Seconds after the clients start that the steady-state windows skip
@@ -191,6 +191,9 @@ def scale_row(directory):
         "cpu_pct": mean([num(r["cpu_pct"]) for r in window_samples]),
         "rss_mb_max": max([num(r["rss_kb"]) for r in sample] or [math.nan]) / 1024,
         "rss_mb_end": (num(sample[-1]["rss_kb"]) / 1024) if sample else math.nan,
+        "rss_mb_per_s": slope(
+            [(num(r["wall"]), num(r["rss_kb"]) / 1024) for r in window_samples]
+        ),
         "threads": max([num(r["threads"]) for r in sample] or [math.nan]),
         "ticks_per_s": mean(fixed_rates),
         "ticks_per_s_min": min(fixed_rates or [math.nan]),
@@ -234,11 +237,17 @@ def bandwidth_rows(directory):
                 "state_updates_per_s": num(row["state_updates"]) / seconds,
                 "piece_updates_per_s": num(row["piece_updates"]) / seconds,
                 "sent_bytes_per_s": num(row["bytes_sent"]) / seconds,
+                "lines_cleared": num(row.get("lines_cleared"), 0.0),
+                "block_changes": num(row.get("block_changes"), 0.0),
             }
         )
     return {
         group: {key: mean([e[key] for e in entries]) for key in entries[0]}
-        | {"clients": len(entries)}
+        | {
+            "clients": len(entries),
+            "lines_cleared": sum(e["lines_cleared"] for e in entries),
+            "block_changes": sum(e["block_changes"] for e in entries),
+        }
         for group, entries in groups.items()
     }
 
@@ -338,6 +347,41 @@ def churn_result(directory):
     return result
 
 
+def plot_scale_rss(out, title):
+    """RSS of the debug server with ten clients, by frame rate."""
+    series = [
+        ("scale-debug-n10", "10 clients, frames back to back", BLUE),
+        ("framecap1000us-debug-n10", "10 clients, at most 1000 frames/s", ORANGE),
+        ("framecap15625us-debug-n10", "10 clients, at most 64 frames/s", AQUA),
+        ("scale-debug-n1", "1 client, frames back to back", YELLOW),
+    ]
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    drawn = 0
+    for name, label, color in series:
+        d = os.path.join(out, name)
+        sample = read_csv(os.path.join(d, "sample.csv"))
+        phases = read_phases(d)
+        if not sample or "load_start" not in phases:
+            continue
+        t0 = phases["load_start"]
+        ax.plot([num(r["wall"]) - t0 for r in sample], [num(r["rss_kb"]) / 1024 for r in sample], color=color, label=label)
+        drawn += 1
+    if not drawn:
+        plt.close(fig)
+        return None
+    ax.set_xlabel("seconds since the clients started")
+    ax.set_ylabel("MiB")
+    ax.set_ylim(bottom=0)
+    ax.set_title("Debug server resident set size", loc="left", fontsize=10, color=INK)
+    ax.legend(loc="upper left", fontsize=9)
+    fig.suptitle(title, x=0.01, ha="left", fontsize=11, color=INK)
+    fig.tight_layout()
+    path = os.path.join(out, "scale-rss.png")
+    fig.savefig(path)
+    plt.close(fig)
+    return path
+
+
 def plot_longrun(directories, title, out):
     fig, axes = plt.subplots(2, 1, figsize=(9, 6.5), sharex=True)
     colors = {"debug": BLUE, "release": ORANGE}
@@ -433,7 +477,10 @@ def main():
     results = {}
 
     scale_dirs = sorted(
-        glob.glob(os.path.join(out, "scale-*")) + glob.glob(os.path.join(out, "bandwidth-*")),
+        glob.glob(os.path.join(out, "scale-*"))
+        + glob.glob(os.path.join(out, "bandwidth-*"))
+        + glob.glob(os.path.join(out, "framecap*"))
+        + glob.glob(os.path.join(out, "noheartbeat-*")),
         key=lambda d: (os.path.basename(d).split("-")[0], os.path.basename(d).split("-")[1], int(re.search(r"(\d+)$", d).group(1))),
     )
     if scale_dirs:
@@ -444,12 +491,12 @@ def main():
             "",
             f"Window: from {WARMUP:.0f} s after the clients start to their end.  CPU is in percent of one core.",
             "",
-            "| scenario | clients | CPU % | RSS max MiB | ticks/s mean (min) | frames/s | frame mean ms | frame max ms | server→client TCP B/s per client | payload B/s per client | packets/s per client | SharedGameState updates/s per client | drops |",
-            "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+            "| scenario | clients | CPU % | RSS max MiB | RSS growth MiB/s | ticks/s mean (min) | frames/s | frame mean ms | frame max ms | server→client TCP B/s per client | payload B/s per client | packets/s per client | SharedGameState updates/s per client | drops |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         ]
         for r in rows:
             lines.append(
-                f"| {r['scenario']} | {r['clients']} | {fmt(r['cpu_pct'])} | {fmt(r['rss_mb_max'])} | "
+                f"| {r['scenario']} | {r['clients']} | {fmt(r['cpu_pct'])} | {fmt(r['rss_mb_max'])} | {fmt(r['rss_mb_per_s'], 2)} | "
                 f"{fmt(r['ticks_per_s'])} ({fmt(r['ticks_per_s_min'])}) | {fmt(r['frames_per_s'], 0)} | "
                 f"{fmt(r['frame_ms_mean'], 3)} | {fmt(r['frame_ms_max'], 1)} | {fmt(r['tcp_bytes_per_client_s'], 0)} | "
                 f"{fmt(r['payload_bytes_per_client_s'], 0)} | {fmt(r['packets_per_client_s'])} | "
@@ -460,13 +507,43 @@ def main():
         for d in bandwidth:
             groups = bandwidth_rows(d)
             results[os.path.basename(d)] = groups
-            lines += [f"## Bandwidth per client ({os.path.basename(d)})", "", "| clients | n | payload B/s received | packets/s | SharedGameState updates/s | Tetromino updates/s | payload B/s sent |", "|---|---|---|---|---|---|---|"]
+            lines += [f"## Bandwidth per client ({os.path.basename(d)})", "", "| clients | n | payload B/s received | packets/s | SharedGameState updates/s | Tetromino updates/s | payload B/s sent | lines cleared | updates of existing blocks |", "|---|---|---|---|---|---|---|---|---|"]
             for group, g in sorted(groups.items()):
                 lines.append(
                     f"| {group} | {g['clients']} | {fmt(g['bytes_per_s'], 0)} | {fmt(g['packets_per_s'])} | "
-                    f"{fmt(g['state_updates_per_s'])} | {fmt(g['piece_updates_per_s'])} | {fmt(g['sent_bytes_per_s'], 0)} |"
+                    f"{fmt(g['state_updates_per_s'])} | {fmt(g['piece_updates_per_s'])} | {fmt(g['sent_bytes_per_s'], 0)} | "
+                    f"{int(g['lines_cleared'])} | {int(g['block_changes'])} |"
                 )
             lines.append("")
+
+    for d in sorted(glob.glob(os.path.join(out, "noheartbeat-*"))):
+        events = []
+        for path in sorted(glob.glob(os.path.join(d, "ev-*.csv"))):
+            events.extend(read_csv(path))
+        table = {}
+        for e in events:
+            entry = table.setdefault((e["label"], e["event"]), [])
+            entry.append(num(e["value"]))
+        results[os.path.basename(d)] = {f"{k[0]} {k[1]}": len(v) for k, v in table.items()}
+        lines += [f"## Clients that never send a heartbeat ({os.path.basename(d)})", "",
+                  "`mute` clients connect and never send a heartbeat; `steady` clients send one every second.  "
+                  "`stale_dropped` is a drop by the server, with the seconds since the client connected, "
+                  "and `stale_not_dropped` means the server kept it for 12 s.", "",
+                  "| clients | event | count | mean s | max s |", "|---|---|---|---|---|"]
+        for (label, event), values in sorted(table.items()):
+            lines.append(f"| {label} | {event} | {len(values)} | {fmt(mean(values), 2)} | {fmt(max(values), 2)} |")
+        lines.append("")
+
+    for d in sorted(glob.glob(os.path.join(out, "heaptrack-*"))):
+        path = os.path.join(d, "heaptrack.txt")
+        if os.path.exists(path):
+            with open(path, errors="replace") as f:
+                text = f.read().splitlines()
+            lines += [f"## Heap profile ({os.path.basename(d)})", "", "```"] + text[:120] + ["```", ""]
+
+    rss_plot = plot_scale_rss(out, title)
+    if rss_plot:
+        lines += ["## Server memory by frame rate", "", f"Plot: `{os.path.relpath(rss_plot, out)}`", ""]
 
     for d in sorted(glob.glob(os.path.join(out, "churn-*"))):
         result = churn_result(d)

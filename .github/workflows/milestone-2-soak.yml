@@ -5,8 +5,9 @@
 # Soak test of the milestone-2 game server over WebSocket with headless
 # clients.  Every snapshot in the matrix gets the same load generator and
 # diagnostics from soak/apply.sh.  The soak suite measures scale, bandwidth,
-# and churn; the longrun suite keeps five clients on a debug and a release
-# server for 2150 s, past the lightyear tick's wrap at 1024 s.
+# memory growth by frame rate, clients that never send a heartbeat, a heap
+# profile, and churn; the longrun suite keeps five clients on a debug and a
+# release server for 2150 s, past the lightyear tick's wrap at 1024 s.
 name: milestone-2 soak
 on: push
 concurrency:
@@ -26,7 +27,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        snapshot: [baseline]
+        snapshot: [baseline, candidate]
         suite: [soak, longrun]
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +45,11 @@ jobs:
           ~/venv/bin/pip install --quiet matplotlib
           nproc
           free -m
+      - name: Install heaptrack
+        if: matrix.suite == 'soak'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends heaptrack
       - name: Add the load generator and the diagnostics
         run: soak/apply.sh "snapshots/${{ matrix.snapshot }}"
       - name: Build the server and the load generator
