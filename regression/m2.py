@@ -17,7 +17,14 @@ the snapshot's `config.json`, and `site/` with `index.html` and the output of
 wasm-bindgen.  Everything the run produces goes to M2_OUT (default out/):
 checks.log lists every check as PASS or FAIL, result.json sums them up, and
 shots/ holds a screenshot of every checked step.
+
+The server runs with the transport's packet traces on (M2_SERVER_LOG
+overrides its RUST_LOG).  Only the per-packet receive traces are kept, in
+server-recv.log, and inputs.txt lists how many input messages the server
+received for every key sent.  This is a diagnostic: nothing is checked.
 """
+
+from datetime import datetime
 
 import json
 import math
@@ -603,6 +610,10 @@ class StepFailed(Exception):
 
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+SERVER_LOG = "info,lightyear_transport::plugin=trace"
+# Receive trace of lightyear_transport 0.26.4, one per channel in a packet
+RECEIVED = re.compile(r"^(\S+) +TRACE .*lightyear_transport::plugin: "
+                      r"channel_id=(\S+) num_messages=(\d+)\s*$")
 
 
 class Harness:
@@ -616,11 +627,14 @@ class Harness:
         (self.out / "shots").mkdir(exist_ok=True)
         (self.out / "text").mkdir(exist_ok=True)
         self.t0 = time.monotonic()
+        self.wall0 = time.time()
         self.procs = {}
         self.clients = []
         self.results = []
         self.shot_count = 0
         self.missing = set()
+        self.keys_sent = []
+        self.server_reader = None
         self.driver_log = open(self.out / "driver.log", "w", buffering=1)
         self.checks_log = open(self.out / "checks.log", "w", buffering=1)
 
@@ -662,6 +676,13 @@ class Harness:
             time.sleep(0.1)
         else:
             raise RuntimeError("Xvfb did not start")
+        # No autorepeat, so that a stalled X server cannot repeat a key
+        subprocess.run(["xset", "r", "off"], check=True)
+        repeat = re.search(r"auto repeat: +(\S+)", subprocess.run(
+            ["xset", "q"], check=True, capture_output=True, text=True).stdout)
+        if not repeat or repeat.group(1) != "off":
+            raise RuntimeError("xset r off did not turn autorepeat off")
+        self.log("keyboard: autorepeat off")
 
         config = json.loads((self.build / "config.json").read_text())
         config["bag"] = "Deterministic"
@@ -671,10 +692,19 @@ class Harness:
         (self.build / "site" / "config.json").write_text(text)
         self.log(f"configuration: {json.dumps(config)}")
 
-        env = dict(os.environ, NO_COLOR="1")
-        self.spawn("server", [str(self.build / "server"), "--config",
-                              str(self.out / "config.json")],
-                   cwd=self.build, env=env)
+        env = dict(os.environ, NO_COLOR="1",
+                   RUST_LOG=os.environ.get("M2_SERVER_LOG", SERVER_LOG))
+        server = subprocess.Popen(
+            [str(self.build / "server"), "--config",
+             str(self.out / "config.json")],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL, cwd=self.build, env=env)
+        self.procs["server"] = server
+        self.server_reader = threading.Thread(
+            target=split_server_output,
+            args=(server.stdout, self.out / "server.log",
+                  self.out / "server-recv.log"), daemon=True)
+        self.server_reader.start()
         self.spawn("http", [sys.executable, "-m", "http.server", "8000",
                             "--bind", "127.0.0.1",
                             "--directory", str(self.build / "site")])
@@ -706,6 +736,8 @@ class Harness:
                     proc.wait(timeout=10)
                 except subprocess.TimeoutExpired:
                     proc.kill()
+        if self.server_reader:
+            self.server_reader.join(timeout=10)
 
     # Clients
 
@@ -817,7 +849,61 @@ class Harness:
                        "; ".join(panics[:3]) or
                        f"{len(lines)} console lines without a panic")
 
+    def input_report(self):
+        """Write inputs.txt: the input messages the server received per key.
+
+        The input channel is the busiest channel whose receptions all follow
+        a key within half a second.  Each reception counts for the last key
+        sent before it.  This is a diagnostic; it checks nothing.
+        """
+        path = self.out / "server-recv.log"
+        if not self.keys_sent or not path.exists():
+            return
+        received = []
+        for line in path.read_text(errors="replace").splitlines():
+            m = RECEIVED.match(line)
+            if m:
+                stamp = datetime.fromisoformat(m.group(1)).timestamp()
+                received.append((stamp, m.group(2), int(m.group(3))))
+        times = [at for at, _, _ in self.keys_sent]
+
+        def after_key(at):
+            return any(0 <= at - t <= 0.5 for t in times)
+
+        channels = {}
+        for at, channel, count in received:
+            channels.setdefault(channel, []).append((at, count))
+        inputs = sorted((c for c, seen in channels.items()
+                         if all(after_key(at) for at, _ in seen)),
+                        key=lambda c: -len(channels[c]))
+        lines = ["channels and receptions: "
+                 + ", ".join(f"{c} {len(s)}" for c, s in sorted(channels.items()))]
+        if not inputs:
+            lines.append("no channel has receptions only after keys")
+            self.log(f"inputs: {lines[-1]}")
+            (self.out / "inputs.txt").write_text("\n".join(lines) + "\n")
+            return
+        channel = inputs[0]
+        per_key = [0] * len(self.keys_sent)
+        for at, count in channels[channel]:
+            index = max((i for i, t in enumerate(times) if t <= at),
+                        default=None)
+            if index is not None:
+                per_key[index] += count
+        lines.append(f"input channel {channel}")
+        lines.append("time since start, client, key, input messages received")
+        lines += [f"{at - self.wall0:8.2f} {name} {key} {count}"
+                  for (at, name, key), count in zip(self.keys_sent, per_key)]
+        (self.out / "inputs.txt").write_text("\n".join(lines) + "\n")
+        twice = [f"{at - self.wall0:.2f} {name} {key} x{count}"
+                 for (at, name, key), count in zip(self.keys_sent, per_key)
+                 if count > 1]
+        self.log(f"inputs: {len(self.keys_sent)} keys, "
+                 f"{sum(per_key)} input messages on channel {channel}; "
+                 f"received more than once: {twice or 'none'}")
+
     def finish(self):
+        self.input_report()
         failed = [name for name, ok, _ in self.results if not ok]
         result = {
             "feature": self.feature,
@@ -833,6 +919,19 @@ class Harness:
         self.log(f"{result['passed']} of {result['total']} checks passed"
                  + (f"; failed: {', '.join(failed)}" if failed else ""))
         return 1 if failed else 0
+
+
+def split_server_output(stream, log_path, recv_path):
+    """Copy the server's output to its log, except the transport traces, of
+    which only the receive traces go to a log of their own."""
+    with open(log_path, "w") as log, open(recv_path, "w") as recv:
+        for raw in iter(stream.readline, b""):
+            line = raw.decode(errors="replace")
+            if " TRACE " not in line:
+                log.write(line)
+                log.flush()
+            elif RECEIVED.match(ANSI.sub("", line)):
+                recv.write(ANSI.sub("", line))
 
 
 def copy_with_time(stream, path):
@@ -919,6 +1018,7 @@ class Client:
         return frame
 
     def press(self, key, game=None, gap=0.25):
+        self.h.keys_sent.append((time.time(), self.name, key))
         xdotool("key", key)
         if game is not None:
             game.press(key)

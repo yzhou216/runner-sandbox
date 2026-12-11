@@ -205,7 +205,8 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends xvfb xdotool ffmpeg
+          sudo apt-get install -y --no-install-recommends xvfb xdotool ffmpeg \
+            x11-xserver-utils
           firefox --version
       - name: Play ${{ matrix.feature }}
         env:
