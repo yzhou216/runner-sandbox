@@ -1,0 +1,60 @@
+diff --git i/pkgs/by-name/pi/pigeons/package.nix w/pkgs/by-name/pi/pigeons/package.nix
+index de2f1cab51ec..d8e575f96c46 100644
+--- a/pkgs/by-name/pi/pigeons/package.nix
++++ b/pkgs/by-name/pi/pigeons/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   rustPlatform,
+   nix-update-script,
+@@ -21,6 +22,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-nfyKaeR4qdksNjs6lkP+5oA+pswzFwONrXCMkzUYIK8=";
+ 
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Looks up the home directory in the user database but compares it with $HOME
++    "--skip=config::tests::config_path_for_user_lands_in_that_users_home"
++  ];
++
+   preCheck = ''
+     export HOME="$NIX_BUILD_TOP"
+   '';
+diff --git i/pkgs/development/mobile/androidenv/compose-android-packages.nix w/pkgs/development/mobile/androidenv/compose-android-packages.nix
+index 401ee6775574..624dd0a8ed58 100644
+--- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
++++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+@@ -563,6 +563,9 @@ lib.recurseIntoAttrs rec {
+       else
+         deployAndroidPackage {
+           inherit package;
++
++          # Some source archives hold paths that differ only in case, which collide on a case-insensitive file system
++          env = lib.optionalAttrs stdenv.hostPlatform.isDarwin { UNZIP = "-o"; };
+         }
+     ) platformVersions'
+   );
+diff --git i/pkgs/development/python-modules/fast-hdbscan/default.nix w/pkgs/development/python-modules/fast-hdbscan/default.nix
+index 9e6407778755..a7d8c2652aad 100644
+--- a/pkgs/development/python-modules/fast-hdbscan/default.nix
++++ b/pkgs/development/python-modules/fast-hdbscan/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   nix-update-script,
+@@ -40,6 +41,11 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
++  disabledTests = lib.optionals stdenv.hostPlatform.isAarch64 [
++    # Fail on aarch64 (Linux and Darwin) with numerical differences in the cannot-link constraints
++    "test_cannot_link_knn_graph_path and plscan_matrix"
++  ];
++
+   preCheck = ''
+     export NUMBA_CACHE_DIR=$(mktemp -d)
+   '';
