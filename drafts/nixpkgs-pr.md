@@ -6,14 +6,8 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Draft pull request for NixOS/nixpkgs, not opened
 
-Head: yzhou216/nixpkgs `stdenv-freebsd-gnu-config` (fc884fae, one commit on
-master 378988ac).
-Base: `staging` (it rebuilds every x86_64-freebsd package; nothing else
-changes).  Rebase onto staging before opening.  The body is the template
-with boxes ticked; the `x86_64-freebsd` line is an added entry, for the native
-build of the stdenv and the attributes in README.md (runs 48029234676 and
-48061597779).  `Follows the automation/AI policy` is ticked; whether the
-commit needs an `Assisted-by:` trailer is left to the author.
+Head: yzhou216/nixpkgs `stdenv-freebsd-gnu-config` (c729ec34, one commit on
+master a4aa6538).  Base: `master`.
 
 Title:
 
@@ -21,17 +15,17 @@ Title:
 stdenv/freebsd: update gnu-config scripts of autotools packages
 ```
 
-Optional summary, to go above the template's first comment if wanted:
-
-```
-The GNU/Linux and Darwin stdenvs put updateAutotoolsGnuConfigScriptsHook among their default build inputs; the FreeBSD stdenv did not, so every autotools package ran its own config.guess.  Old ones run /usr/bin/uname, which the build sandbox lacks, or probe the CPU: GMP 6.1.2 fails with `./configfsf.guess: line 830: /usr/bin/uname: No such file or directory`.  The hook goes into every stage whose previous stage has it, as in the GNU/Linux stdenv, that is the second stage and the final stdenv.  The second stage's gnu-config keeps its `#! /bin/sh`, as gnu-config does in the GNU/Linux and Darwin bootstrap stages (dontPatchShebangs), so that packages that install config.guess, such as automake and libtool, do not reference the bootstrap shell.
-
-Only x86_64-freebsd derivations change: stdenv, hello, gmp, openssl, automake, libtool, python3 and coreutils evaluate to the same derivations on x86_64-linux, aarch64-linux and aarch64-darwin, as do pkgsCross.x86_64-freebsd.{stdenv,hello,gmp}.  The first FreeBSD stage (stdenv-freebsd-boot-0 and its LLVM) stays the same.
-```
-
 Body:
 
-```markdown
+````markdown
+The GNU/Linux and Darwin stdenvs put updateAutotoolsGnuConfigScriptsHook among their default build inputs; the FreeBSD stdenv did not, so autotools packages ran their own config.guess.  Old ones run /usr/bin/uname, which the build sandbox lacks: GMP 6.1.2 fails with `./configfsf.guess: line 830: /usr/bin/uname: No such file or directory`.
+
+The hook is added to every stage whose previous stage has it, as in the GNU/Linux stdenv: the second stage and the final stdenv.  The second stage's gnu-config is built with `dontPatchShebangs`, as in the GNU/Linux and Darwin bootstrap stages, so that automake and libtool install config.guess with `#! /bin/sh` instead of the bootstrap shell.
+
+Evaluation on x86_64-linux, aarch64-linux, x86_64-darwin and aarch64-darwin gives the same derivations as master for stdenv, hello, gmp, python3 and coreutils.  Only x86_64-freebsd derivations change, from stdenv-freebsd-boot-1 on; stdenv-freebsd-boot-0 and its LLVM stay the same.
+
+Built natively on x86_64-freebsd (FreeBSD 15.0 virtual machine, Nix 2.35.6, `sandbox = true`): the stdenv (210 derivations from the second stage's LLVM and clang on), hello, automake, libtool, expat, libffi and GMP 6.1.2.  GMP 6.1.2 fails on master's stdenv and builds with this change, its log showing `Updating Autotools / GNU config script to a newer upstream version: ./config.guess` and `checking build system type... x86_64-unknown-freebsd15.0`.  No closure holds bootstrap tools, and the config.guess of automake and libtool starts with `#! /bin/sh`.
+
 
 <!--
 ^ Please summarise the changes you have done and explain why they are necessary here ^
@@ -56,7 +50,6 @@ Please keep the section headings and do not remove the template as a whole, even
   - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
-  - [x] x86_64-freebsd
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -82,4 +75,4 @@ Please keep the section headings and do not remove the template as a whole, even
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-```
+````
