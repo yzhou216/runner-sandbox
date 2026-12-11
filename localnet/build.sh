@@ -34,7 +34,7 @@ let
       (f: p: {
         pythonPackagesExtensions = p.pythonPackagesExtensions ++ [
           (pf: pp: {
-            google-cloud-aiplatform = pp.google-cloud-aiplatform.overridePythonAttrs { doCheck = false; };
+            google-cloud-aiplatform = pp.google-cloud-aiplatform.overridePythonAttrs (o: { disabledTests = o.disabledTests or [ ] ++ [ "test_admit" ]; });
           })
         ];
       })
@@ -51,7 +51,7 @@ while read -r attr; do
   [ -n "$attr" ] || continue
   start=$(date +%s)
   log=$out/$VARIANT-$attr.log
-  if nix-build --no-out-link --keep-going --timeout 1800 -E "$(expr "$attr")" >"$log" 2>&1; then
+  if nix-build --no-out-link --keep-going --timeout 3600 -E "$(expr "$attr")" >"$log" 2>&1; then
     status=ok
     rm "$log"
   else
