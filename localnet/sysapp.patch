@@ -1,0 +1,66 @@
+diff --git a/pkgs/by-name/op/opensurge/package.nix b/pkgs/by-name/op/opensurge/package.nix
+index d1f805f9d43a..e71ccd488447 100644
+--- a/pkgs/by-name/op/opensurge/package.nix
++++ b/pkgs/by-name/op/opensurge/package.nix
+@@ -46,8 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+-  # Darwin fails with "Critical error: required built-in appearance SystemAppearance not found"
+-  doInstallCheck = !stdenv.hostPlatform.isDarwin;
++  doInstallCheck = true;
++  # AppKit aborts without it: "required built-in appearance SystemAppearance not found"
++  __impureHostDeps = [ "/System/Library/CoreServices/SystemAppearance.bundle" ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+diff --git a/pkgs/by-name/sd/sdl12-compat/package.nix b/pkgs/by-name/sd/sdl12-compat/package.nix
+index 94f3a663afee..b90360d79752 100644
+--- a/pkgs/by-name/sd/sdl12-compat/package.nix
++++ b/pkgs/by-name/sd/sdl12-compat/package.nix
+@@ -73,8 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  # Darwin fails with "Critical error: required built-in appearance SystemAppearance not found"
+-  doCheck = !stdenv.hostPlatform.isDarwin;
++  doCheck = true;
++  # AppKit aborts without it: "required built-in appearance SystemAppearance not found"
++  __impureHostDeps = [ "/System/Library/CoreServices/SystemAppearance.bundle" ];
+   checkPhase = ''
+     runHook preCheck
+     ./test/testver
+diff --git a/pkgs/development/python-modules/pymatgen/default.nix b/pkgs/development/python-modules/pymatgen/default.nix
+index a8aacff33e8d..66848feb2bc2 100644
+--- a/pkgs/development/python-modules/pymatgen/default.nix
++++ b/pkgs/development/python-modules/pymatgen/default.nix
+@@ -140,11 +140,10 @@ buildPythonPackage rec {
+     "test_timer"
+   ];
+ 
+-  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # Crash when running the pmg command
+-    # Critical error: required built-in appearance SystemAppearance not found
+-    "tests/cli/test_pmg_plot.py"
++  # AppKit aborts without it: "required built-in appearance SystemAppearance not found"
++  __impureHostDeps = [ "/System/Library/CoreServices/SystemAppearance.bundle" ];
+ 
++  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+     # attempt to insert nil object from objects[1]
+     # https://github.com/materialsproject/pymatgen/issues/4452
+     "tests/io/abinit/test_abitimer.py"
+diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+index 60247f87622f..72294969ff94 100644
+--- a/pkgs/development/tools/godot/common.nix
++++ b/pkgs/development/tools/godot/common.nix
+@@ -483,9 +483,7 @@ let
+ 
+         strictDeps = true;
+ 
+-        propagatedSandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-          (allow file-read* (subpath "/System/Library/CoreServices/SystemAppearance.bundle"))
+-        '';
++        __propagatedImpureHostDeps = [ "/System/Library/CoreServices/SystemAppearance.bundle" ];
+ 
+         patches =
+           lib.optionals (lib.versionOlder version "4.6") [

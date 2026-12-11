@@ -2,9 +2,9 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Builds the packages of localnet/shard-*.txt on aarch64-darwin with
-# sandbox = true, from Nixpkgs master and from master with
-# localnet/fix.patch (__darwinAllowLocalNetworking) applied.
+# Builds the packages of localnet/shard-*.txt on aarch64-darwin, from Nixpkgs
+# master, from master with localnet/fix.patch (__darwinAllowLocalNetworking),
+# or with localnet/sysapp.patch, under the sandbox mode of the matrix entry.
 name: nixpkgs darwin local networking
 on: push
 concurrency:
@@ -18,8 +18,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [master, fixed]
-        shard: [1, 2, 3]
+        include:
+          - { variant: fixed, sandbox: "true", shard: r2a }
+          - { variant: fixed, sandbox: "true", shard: r2b }
+          - { variant: fixed, sandbox: "false", shard: r2c }
+          - { variant: master, sandbox: "true", shard: r2d }
+          - { variant: sysapp, sandbox: "true", shard: r2e }
     runs-on: macos-latest
     timeout-minutes: 355
     steps:
@@ -27,7 +31,7 @@ jobs:
       - uses: cachix/install-nix-action@master
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-          extra_nix_config: sandbox = true
+          extra_nix_config: sandbox = ${{ matrix.sandbox }}
       - name: Build the shard
         env:
           REV: 214cb3b6bf9d5b0f23ca908af2a6d8ddd497e8e4
@@ -39,5 +43,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: results-${{ matrix.variant }}-${{ matrix.shard }}
+          name: results-${{ matrix.variant }}-${{ matrix.sandbox }}-${{ matrix.shard }}
           path: results.tar
