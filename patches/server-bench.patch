@@ -1,0 +1,129 @@
+diff --git a/milestone-2/server/src/bench.rs b/milestone-2/server/src/bench.rs
+new file mode 100644
+index 0000000..f8f9071
+--- /dev/null
++++ b/milestone-2/server/src/bench.rs
+@@ -0,0 +1,100 @@
++// SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
++//
++// SPDX-License-Identifier: 0BSD OR CC0-1.0
++
++//! Sandbox-only timing probes for comparing build profiles.
++//!
++//! Every 5 seconds the server logs how many updates and fixed ticks ran, with
++//! the mean, median, 99th percentile and maximum of their durations in
++//! microseconds.  With `BENCH_WAIT_MS` set, the schedule runner waits until
++//! each update has taken at least that long instead of looping at once.
++
++use bevy::app::{PluginGroupBuilder, ScheduleRunnerPlugin};
++use bevy::prelude::*;
++use core::time::Duration;
++use std::time::Instant;
++
++/// `MinimalPlugins`, with the wait from `BENCH_WAIT_MS` if it is set
++pub fn minimal_plugins() -> PluginGroupBuilder {
++    match std::env::var("BENCH_WAIT_MS")
++        .ok()
++        .and_then(|ms| ms.parse::<f64>().ok())
++    {
++        Some(ms) => MinimalPlugins.set(ScheduleRunnerPlugin::run_loop(Duration::from_secs_f64(
++            ms / 1000.0,
++        ))),
++        None => MinimalPlugins.build(),
++    }
++}
++
++#[derive(Resource)]
++struct Probe {
++    window: Instant,
++    update: Option<Instant>,
++    tick: Option<Instant>,
++    updates: Vec<f64>,
++    ticks: Vec<f64>,
++}
++
++fn summary(name: &str, values: &mut [f64]) -> String {
++    values.sort_by(f64::total_cmp);
++    let n = values.len();
++    let at = |q: f64| values.get(((n as f64 * q) as usize).min(n.saturating_sub(1)));
++    format!(
++        "{name}={n} {name}_mean_us={:.1} {name}_p50_us={:.1} {name}_p99_us={:.1} {name}_max_us={:.1}",
++        values.iter().sum::<f64>() / n.max(1) as f64,
++        at(0.5).copied().unwrap_or(0.0),
++        at(0.99).copied().unwrap_or(0.0),
++        values.last().copied().unwrap_or(0.0),
++    )
++}
++
++fn update_start(mut probe: ResMut<Probe>) {
++    probe.update = Some(Instant::now());
++}
++
++fn update_end(mut probe: ResMut<Probe>) {
++    let probe = &mut *probe;
++    if let Some(start) = probe.update.take() {
++        probe.updates.push(start.elapsed().as_secs_f64() * 1e6);
++    }
++    if probe.window.elapsed() >= Duration::from_secs(5) {
++        info!(
++            "bench server {} {}",
++            summary("updates", &mut probe.updates),
++            summary("ticks", &mut probe.ticks)
++        );
++        probe.updates.clear();
++        probe.ticks.clear();
++        probe.window = Instant::now();
++    }
++}
++
++fn tick_start(mut probe: ResMut<Probe>) {
++    probe.tick = Some(Instant::now());
++}
++
++fn tick_end(mut probe: ResMut<Probe>) {
++    if let Some(start) = probe.tick.take() {
++        probe.ticks.push(start.elapsed().as_secs_f64() * 1e6);
++    }
++}
++
++/// The probes above
++pub struct BenchPlugin;
++
++impl Plugin for BenchPlugin {
++    fn build(&self, app: &mut App) {
++        app.insert_resource(Probe {
++            window: Instant::now(),
++            update: None,
++            tick: None,
++            updates: Vec::new(),
++            ticks: Vec::new(),
++        })
++        .add_systems(First, update_start)
++        .add_systems(Last, update_end)
++        .add_systems(FixedFirst, tick_start)
++        .add_systems(FixedLast, tick_end);
++    }
++}
+diff --git a/milestone-2/server/src/main.rs b/milestone-2/server/src/main.rs
+index 3d35341..47e18ba 100644
+--- a/milestone-2/server/src/main.rs
++++ b/milestone-2/server/src/main.rs
+@@ -9,6 +9,8 @@ use common::protocol::ProtocolPlugin;
+ use core::time::Duration;
+ use lightyear::prelude::server::ServerPlugins;
+ 
++mod bench;
++
+ /// Command-line arguments
+ #[derive(Parser, Debug)]
+ pub struct Args {
+@@ -29,7 +31,8 @@ fn main() {
+     };
+ 
+     App::new()
+-        .add_plugins((MinimalPlugins, bevy::log::LogPlugin::default()))
++        .add_plugins((bench::minimal_plugins(), bevy::log::LogPlugin::default()))
++        .add_plugins(bench::BenchPlugin)
+         .add_plugins(ServerPlugins {
+             // How often we want the server to run a "tick"
+             tick_duration: Duration::from_secs_f64(1.0 / FIXED_TIMESTEP_HZ),

@@ -1,0 +1,230 @@
+diff --git a/milestone-2/client/Cargo.toml b/milestone-2/client/Cargo.toml
+index 984b361..8b0c8c4 100644
+--- a/milestone-2/client/Cargo.toml
++++ b/milestone-2/client/Cargo.toml
+@@ -18,7 +18,7 @@ serde = { workspace = true }
+ serde_json = { workspace = true }
+ wasm-bindgen = "0.2.115"
+ wasm-bindgen-futures = "0.4.64"
+-web-sys = { version = "0.3.91", features = [ "Window", "Request", "RequestInit", "RequestMode", "Response", "console" ] }
++web-sys = { version = "0.3.91", features = [ "Window", "Request", "RequestInit", "RequestMode", "Response", "console", "Performance" ] }
+ 
+ [features]
+ test = ["bevy/bevy_ci_testing"]
+diff --git a/milestone-2/client/src/bench.rs b/milestone-2/client/src/bench.rs
+new file mode 100644
+index 0000000..e2c267f
+--- /dev/null
++++ b/milestone-2/client/src/bench.rs
+@@ -0,0 +1,129 @@
++// SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
++//
++// SPDX-License-Identifier: 0BSD OR CC0-1.0
++
++//! Sandbox-only timing probes for comparing build profiles.
++//!
++//! Lines go to `window.benchLog`, which the page defines and forwards to the
++//! web server.  Times are `performance.now()` in milliseconds since the
++//! navigation started.  Every 60 frames one line lists, per frame, the time
++//! since the previous frame (`dt`), the time from the start of `First` to
++//! the end of `Last` (`main`), and the time from the start of `First` to the
++//! end of the render sub-app (`work`).
++
++use bevy::diagnostic::{FrameTimeDiagnosticsPlugin, LogDiagnosticsPlugin};
++use bevy::prelude::*;
++use bevy::render::{Render, RenderApp, RenderSystems};
++use common::data::Active;
++use lightyear::prelude::{Client, Connected};
++use std::cell::RefCell;
++use wasm_bindgen::prelude::wasm_bindgen;
++
++#[wasm_bindgen]
++extern "C" {
++    #[wasm_bindgen(js_name = benchLog)]
++    fn bench_log(line: &str);
++}
++
++/// Milliseconds since the navigation started
++pub fn now_ms() -> f64 {
++    web_sys::window()
++        .and_then(|window| window.performance())
++        .map_or(0.0, |performance| performance.now())
++}
++
++/// Log a named point in time.
++pub fn mark(name: &str) {
++    bench_log(&format!("bench mark {name} {:.3}", now_ms()));
++}
++
++#[derive(Default)]
++struct Frames {
++    count: u64,
++    start: Option<f64>,
++    main_end: Option<f64>,
++    render_end: Option<f64>,
++    dt: Vec<String>,
++    main: Vec<String>,
++    work: Vec<String>,
++}
++
++thread_local! {
++    static FRAMES: RefCell<Frames> = RefCell::new(Frames::default());
++}
++
++fn frame_start() {
++    let now = now_ms();
++    FRAMES.with_borrow_mut(|frames| {
++        if let Some(start) = frames.start {
++            let span = |end: Option<f64>| {
++                end.filter(|&end| end >= start)
++                    .map_or("-".to_string(), |end| format!("{:.2}", end - start))
++            };
++            let (main, work) = (span(frames.main_end), span(frames.render_end));
++            frames.dt.push(format!("{:.2}", now - start));
++            frames.main.push(main);
++            frames.work.push(work);
++        }
++        frames.count += 1;
++        frames.start = Some(now);
++        if matches!(frames.count, 1 | 2 | 3 | 10) {
++            bench_log(&format!("bench mark frame{} {now:.3}", frames.count));
++        }
++        if frames.dt.len() >= 60 {
++            bench_log(&format!(
++                "bench frames {now:.3} dt={} main={} work={}",
++                frames.dt.join(","),
++                frames.main.join(","),
++                frames.work.join(",")
++            ));
++            frames.dt.clear();
++            frames.main.clear();
++            frames.work.clear();
++        }
++    });
++}
++
++fn main_end() {
++    let now = now_ms();
++    FRAMES.with_borrow_mut(|frames| frames.main_end = Some(now));
++}
++
++fn render_end() {
++    let now = now_ms();
++    FRAMES.with_borrow_mut(|frames| frames.render_end = Some(now));
++}
++
++fn first_piece(active: Query<(), With<Active>>, mut seen: Local<bool>) {
++    if !*seen && !active.is_empty() {
++        *seen = true;
++        mark("first-piece");
++    }
++}
++
++fn connected(added: Query<(), (With<Client>, Added<Connected>)>) {
++    if !added.is_empty() {
++        mark("connected");
++    }
++}
++
++/// Frame time diagnostics, logged by Bevy, and the probes above
++pub struct BenchPlugin;
++
++impl Plugin for BenchPlugin {
++    fn build(&self, app: &mut App) {
++        app.add_plugins((
++            FrameTimeDiagnosticsPlugin::default(),
++            LogDiagnosticsPlugin::default(),
++        ))
++        .add_systems(First, frame_start)
++        .add_systems(Last, main_end)
++        .add_systems(Update, (first_piece, connected));
++        match app.get_sub_app_mut(RenderApp) {
++            Some(render_app) => {
++                render_app.add_systems(Render, render_end.in_set(RenderSystems::PostCleanup));
++            }
++            None => mark("no-render-app"),
++        }
++    }
++}
+diff --git a/milestone-2/client/src/main.rs b/milestone-2/client/src/main.rs
+index 873ed55..76b63a1 100644
+--- a/milestone-2/client/src/main.rs
++++ b/milestone-2/client/src/main.rs
+@@ -14,6 +14,8 @@ use lightyear::prelude::{Message, *};
+ use std::net::Ipv4Addr;
+ use wasm_bindgen::prelude::wasm_bindgen;
+ 
++mod bench;
++
+ const CONFIG_PATH: &str = "config.json";
+ 
+ // The client systems together as a plugin
+@@ -99,11 +101,13 @@ fn send_heartbeat(
+ async fn start() {
+     // print useful messages on panic.
+     console_error_panic_hook::set_once();
++    bench::mark("start");
+ 
+     let json = get_web_resource(CONFIG_PATH)
+         .await
+         .expect("Could not fetch the config file");
+     let cfg = GameConfig::load(&json).expect("Could not parse the config file");
++    bench::mark("config");
+     App::new()
+         .add_plugins(DefaultPlugins.set(WindowPlugin {
+             // This tells Bevy that our window should be projected to the given Canvas.
+@@ -113,6 +117,7 @@ async fn start() {
+             }),
+             ..default()
+         }))
++        .add_plugins(bench::BenchPlugin)
+         .add_plugins(ClientPlugins {
+             tick_duration: Duration::from_secs_f64(1.0 / FIXED_TIMESTEP_HZ),
+         })
+diff --git a/milestone-2/site/index.html b/milestone-2/site/index.html
+index f08f6e2..4ba35ea 100644
+--- a/milestone-2/site/index.html
++++ b/milestone-2/site/index.html
+@@ -15,9 +15,42 @@
+     </style>
+   </head>
+ <body style="margin: 0px;">
++  <script>
++    // Sandbox-only: forward lines from the bench probes, and with
++    // ?console=1 every console message, to the web server's /log
++    const benchRun = new URLSearchParams(location.search).get("run") || "none";
++    const benchLines = [];
++    window.benchLog = (line) => {
++      console.log(line);
++      benchLines.push(line);
++    };
++    const benchFlush = () => {
++      if (benchLines.length > 0) {
++        fetch("/log?run=" + encodeURIComponent(benchRun), {
++          method: "POST",
++          body: benchLines.splice(0).join("\n"),
++        }).catch(() => {});
++      }
++    };
++    setInterval(benchFlush, 500);
++    if (new URLSearchParams(location.search).get("console") === "1") {
++      for (const level of ["log", "info", "warn", "error", "debug"]) {
++        const original = console[level].bind(console);
++        console[level] = (...args) => {
++          original(...args);
++          benchLines.push("console " + level + " " + args.map(String).join(" ").replace(/\n/g, " | "));
++        };
++      }
++    }
++    window.addEventListener("error", (event) => benchLog("bench error " + event.message));
++    window.addEventListener("unhandledrejection", (event) => benchLog("bench error " + event.reason));
++    benchLog("bench origin " + performance.timeOrigin.toFixed(3) + " " + performance.now().toFixed(3));
++  </script>
+   <script type="module">
+     import init from './client.js'
+ 
++    benchLog("bench mark module " + performance.now().toFixed(3));
++
+     init().catch((error) => {
+       if (!error.message.startsWith("Using exceptions for control flow, don't mind me. This isn't actually an error!")) {
+         throw error;

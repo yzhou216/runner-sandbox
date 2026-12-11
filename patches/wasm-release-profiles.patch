@@ -1,0 +1,24 @@
+diff --git a/milestone-2/Cargo.toml b/milestone-2/Cargo.toml
+index b068721..d420bf4 100644
+--- a/milestone-2/Cargo.toml
++++ b/milestone-2/Cargo.toml
+@@ -30,3 +30,19 @@ missing_docs = "warn"
+ [workspace.lints.clippy]
+ type_complexity = "allow"
+ too_many_arguments = "allow"
++
++# Size-optimized WebAssembly builds: cargo build --profile wasm-release
++[profile.wasm-release]
++inherits = "release"
++opt-level = "z"
++lto = "fat"
++codegen-units = 1
++
++[profile.wasm-release-s]
++inherits = "wasm-release"
++opt-level = "s"
++
++[profile.wasm-release-thin]
++inherits = "wasm-release"
++lto = "thin"
++codegen-units = 16
