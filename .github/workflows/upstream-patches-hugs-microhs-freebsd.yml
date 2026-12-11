@@ -1,0 +1,164 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Two patches from the Nixpkgs GHC bootstrap chain, tested at upstream HEAD on
+# FreeBSD 15.1 with and without the patch, before they go upstream:
+#
+# - Hugs (augustss/hugs98-plus-Sep2006): base's own execvpe clashes with the
+#   one FreeBSD's unistd.h declares; tools/ci/build.sh, the project's CI build.
+# - MicroHs (augustss/MicroHs): get_executable_path() returns NULL on FreeBSD,
+#   so mhs started from PATH or through a symlink cannot find its libraries.
+#
+# Each job fails unless the outcome is the expected one for its variant.
+name: upstream-patches hugs microhs freebsd
+on: push
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HUGS_REV: c447d1c031895f9e1d45f7e1f57f9aa7f102cb3a
+  MICROHS_REV: d9029a6aeb4487a2e354d119e2f89c4ee7fc77f9
+  PATCHES: https://raw.githubusercontent.com/yzhou216/nixpkgs/846068298d1981a78cdaac14e4c7c93c28682775/pkgs
+
+jobs:
+  hugs:
+    name: Hugs ${{ matrix.patch }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        patch: [none, execvpe]
+    steps:
+      - name: Fetch Hugs
+        run: |
+          git clone -q https://github.com/augustss/hugs98-plus-Sep2006 hugs
+          git -C hugs checkout -q "$HUGS_REV"
+          if [ "${{ matrix.patch }}" = execvpe ]; then
+            curl -fsSL "$PATCHES/by-name/hu/hugs/execvpe.patch" -o execvpe.patch
+            git -C hugs apply -v ../execvpe.patch
+          fi
+
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.1'
+          usesh: true
+          prepare: pkg install -y bash gmake python3 bison readline
+          run: |
+            freebsd-version -ku
+            cc --version | head -1
+            mkdir -p shim logs
+            ln -sf /usr/local/bin/gmake shim/make
+            cd hugs
+            if PATH="$PWD/../shim:$PATH" bash -x tools/ci/build.sh > ../logs/build.log 2>&1; then
+              echo 0 > ../logs/status
+            else
+              echo $? > ../logs/status
+            fi
+            cp -R ci-logs ../logs/ 2>/dev/null || true
+
+      - name: Check the outcome
+        run: |
+          status=$(cat logs/status)
+          echo "tools/ci/build.sh exit status: $status"
+          grep -n "conflicting types for 'execvpe'" logs/build.log | head -5 || true
+          if [ "${{ matrix.patch }}" = none ]; then
+            [ "$status" != 0 ]
+            grep -q "conflicting types for 'execvpe'" logs/build.log
+          else
+            [ "$status" = 0 ]
+            if grep -q "conflicting types for 'execvpe'" logs/build.log; then
+              exit 1
+            fi
+          fi
+
+      - if: always()
+        name: Pack logs
+        run: tar -cf hugs-logs.tar logs
+
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: hugs-${{ matrix.patch }}
+          path: hugs-logs.tar
+
+  microhs:
+    name: MicroHs ${{ matrix.patch }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        patch: [none, executable-path]
+    steps:
+      - name: Fetch MicroHs
+        run: |
+          git clone -q https://github.com/augustss/MicroHs microhs
+          git -C microhs checkout -q "$MICROHS_REV"
+          if [ "${{ matrix.patch }}" = executable-path ]; then
+            curl -fsSL "$PATCHES/development/compilers/microhs/patches/freebsd-executable-path.patch" -o exepath.patch
+            git -C microhs apply -v ../exepath.patch
+          fi
+          printf 'main :: IO ()\nmain = putStrLn "hello"\n' > Hello.hs
+
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.1'
+          usesh: true
+          prepare: pkg install -y bash gmake
+          run: |
+            freebsd-version -ku
+            mkdir -p logs
+            root=$PWD
+            gmake -C microhs bin/mhs > logs/build.log 2>&1
+            # Started by its path, from PATH, and through a symlink, each in
+            # a directory away from the source tree
+            mkdir -p t/direct t/path t/link link
+            ln -s "$root/microhs/bin/mhs" link/mhs
+            cp Hello.hs t/direct/ && cp Hello.hs t/path/ && cp Hello.hs t/link/
+            for how in direct path link; do
+              case $how in
+                direct) cmd="$root/microhs/bin/mhs" ;;
+                path) cmd=mhs ;;
+                link) cmd="$root/link/mhs" ;;
+              esac
+              if (cd "t/$how" && PATH="$root/microhs/bin:$PATH" "$cmd" Hello -ohello && ./hello) > "logs/$how.log" 2>&1; then
+                echo "$how ok" >> logs/results
+              else
+                echo "$how failed" >> logs/results
+              fi
+            done
+            cat logs/results
+
+      - name: Check the outcome
+        run: |
+          for how in direct path link; do
+            echo "== $how"
+            cat "logs/$how.log"
+          done
+          if [ "${{ matrix.patch }}" = none ]; then
+            expected=$'direct ok\npath failed\nlink failed'
+          else
+            expected=$'direct ok\npath ok\nlink ok'
+          fi
+          diff <(printf '%s\n' "$expected") logs/results
+
+      - if: always()
+        name: Pack logs
+        run: tar -cf microhs-logs.tar logs
+
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: microhs-${{ matrix.patch }}
+          path: microhs-logs.tar
