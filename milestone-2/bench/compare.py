@@ -8,10 +8,12 @@
 Usage: compare.py <directory>
 
 The directory holds the JSON files that the bench jobs upload: one
-`<snapshot>-<profile>.json` from each job, and a
-`<snapshot>-<profile>-profile.json` where the per-system profile ran.  Each
-timing is the median of the repetitions' means, followed by the range of those
-means in parentheses.  Timings are in microseconds per tick.
+`<snapshot>-<profile>.json` from each job, a
+`<snapshot>-<profile>-profile.json` where the per-system profile ran, and a
+`<snapshot>-<profile>-reference.json` where the job of a snapshot other than
+the baseline also measured the baseline on the same runner.  Each timing is the
+median of the repetitions' means, followed by the range of those means in
+parentheses.  Timings are in microseconds per tick.
 """
 
 import json
@@ -21,13 +23,18 @@ from pathlib import Path
 PROFILES = ["release", "dev"]
 INPUTS = ["Left", "Right", "Rotate", "Down", "Hold", "HardDrop"]
 SYSTEMS = ["gravity", "deactivate_if_stuck", "delete_full_lines", "spawn_next_tetromino"]
+# Timings that the change tables compare, by level
+PARTS = [("micro", "total"), ("e2e", "server"), ("e2e", "replication")]
 
 
 def load(directory):
+    """Return the bench results, the same-runner references, and the profiles."""
     results = [json.loads(path.read_text()) for path in sorted(Path(directory).rglob("*.json"))]
     bench = [result for result in results if result.get("kind") == "bench"]
     profile = [result for result in results if result.get("kind") == "profile"]
-    return order(bench), order(profile)
+    own = [result for result in bench if not result["meta"].get("reference_for")]
+    references = [result for result in bench if result["meta"].get("reference_for")]
+    return order(own), order(references), order(profile)
 
 
 def order(results):
@@ -64,14 +71,24 @@ def rows_by_clients(results, level):
             yield result["meta"], entry
 
 
-def runners(bench, profile):
+def label(meta):
+    reference_for = meta.get("reference_for")
+    return f"{meta['snapshot']} (beside {reference_for})" if reference_for else meta["snapshot"]
+
+
+def runners(bench, references, profile):
     rows = [
-        [meta["snapshot"], meta["profile"], kind, meta["cpu"], meta["threads"],
-         f"{meta['reps']} x {meta['ticks']} (+{meta['warmup']})"]
-        for kind, results in (("bench", bench), ("profile", profile))
+        [label(meta), meta["profile"], kind, meta["cpu"], meta["threads"],
+         f"{meta['reps']} x {meta['ticks']} (+{meta['warmup']})",
+         meta.get("replication_ms", "n/a") if kind == "bench" else "n/a"]
+        for kind, results in (("bench", bench), ("bench", references), ("profile", profile))
         for meta in (result["meta"] for result in results)
     ]
-    return table(["snapshot", "profile", "test", "CPU", "threads", "reps x ticks (+warmup)"], rows)
+    return table(
+        ["snapshot", "profile", "test", "CPU", "threads", "reps x ticks (+warmup)",
+         "e2e replication interval (ms)"],
+        rows,
+    )
 
 
 def micro(bench):
@@ -112,6 +129,7 @@ def e2e(bench):
             meta["profile"], entry["clients"], meta["snapshot"], timed(summary["server"]),
             number(summary["server"]["p50"]), number(summary["server"]["p95"]),
             number(summary["fixed"]["mean"]),
+            number((summary.get("replication") or {}).get("mean")),
             number(None if bytes_per_s is None else bytes_per_s / 1024, 2),
             number(summary["packets_per_client_s"]), number(summary["state_updates_per_client_s"]),
             number(summary["piece_updates_per_client_s"]), number(summary["block_updates_per_client_s"]),
@@ -120,7 +138,7 @@ def e2e(bench):
         ])
     return table(
         ["profile", "N", "snapshot", "server update mean (range)", "p50", "p95", "fixed step",
-         "KiB/client/s", "packets/client/s", "state updates/client/s", "piece updates/client/s",
+         "replication", "KiB/client/s", "packets/client/s", "state updates/client/s", "piece updates/client/s",
          "block updates/client/s", "obstacles/client", "lines/client/s", "games alive"],
         rows,
     )
@@ -138,40 +156,74 @@ def systems(profile):
     return table(["profile", "N", "snapshot"] + SYSTEMS + ["fixed step"], rows)
 
 
-def changes(bench):
-    """Mean of each snapshot against the baseline's for the same profile, level and N."""
-    means = {}
-    for level, part in (("micro", "total"), ("e2e", "server")):
-        for meta, entry in rows_by_clients(bench, level):
-            key = (meta["profile"], level, entry["clients"])
-            means.setdefault(key, {})[meta["snapshot"]] = entry["summary"][part]
+def summaries(result, level):
+    return {entry["clients"]: entry["summary"] for entry in result.get(level, [])}
+
+
+def change_rows(base, other):
+    """Compare each timing of one result against the baseline result."""
     rows = []
-    for (profile, level, clients), by_snapshot in means.items():
-        base = by_snapshot.get("baseline")
-        for snapshot, stats in by_snapshot.items():
-            if snapshot == "baseline" or base is None:
+    for level, part in PARTS:
+        base_summaries = summaries(base, level)
+        for clients, summary in summaries(other, level).items():
+            stats = summary.get(part)
+            ref = base_summaries.get(clients, {}).get(part)
+            if stats is None or ref is None:
                 continue
-            bounds = [stats["mean_min"], stats["mean_max"], base["mean_min"], base["mean_max"]]
-            change = (100 * (stats["mean"] / base["mean"] - 1)
-                      if base["mean"] and stats["mean"] is not None else None)
+            bounds = [stats["mean_min"], stats["mean_max"], ref["mean_min"], ref["mean_max"]]
+            change = (100 * (stats["mean"] / ref["mean"] - 1)
+                      if ref["mean"] and stats["mean"] is not None else None)
             overlap = (None if None in bounds
-                       else stats["mean_min"] <= base["mean_max"] and base["mean_min"] <= stats["mean_max"])
+                       else stats["mean_min"] <= ref["mean_max"] and ref["mean_min"] <= stats["mean_max"])
             rows.append([
-                profile, level, clients, timed(base), snapshot, timed(stats),
+                other["meta"]["profile"], f"{level} {part}", clients, timed(ref),
+                other["meta"]["snapshot"], timed(stats),
                 "n/a" if change is None else f"{change:+.1f}%",
                 {None: "n/a", True: "yes", False: "no"}[overlap],
+                "yes" if base["meta"]["cpu"] == other["meta"]["cpu"] else "no",
             ])
+    return rows
+
+
+def changes(pairs, missing):
+    rows = [row for base, other in pairs for row in change_rows(base, other)]
     return table(
-        ["profile", "level", "N", "baseline", "snapshot", "snapshot mean", "change", "ranges overlap"],
+        ["profile", "timing", "N", "baseline", "snapshot", "snapshot mean", "change",
+         "ranges overlap", "same CPU"],
         rows,
-    ) if rows else "Only one snapshot ran, so there is nothing to compare."
+    ) if rows else missing
+
+
+def same_runner(bench, references):
+    """Pair each snapshot with the baseline that its own job measured."""
+    by_key = {(result["meta"]["snapshot"], result["meta"]["profile"]): result for result in bench}
+    return [
+        (reference, by_key[key])
+        for reference in references
+        for key in [(reference["meta"]["reference_for"], reference["meta"]["profile"])]
+        if key in by_key
+    ]
+
+
+def across_jobs(bench):
+    """Pair each snapshot with the baseline job of the same profile."""
+    baselines = {result["meta"]["profile"]: result
+                 for result in bench if result["meta"]["snapshot"] == "baseline"}
+    return [
+        (baselines[result["meta"]["profile"]], result)
+        for result in bench
+        if result["meta"]["snapshot"] != "baseline" and result["meta"]["profile"] in baselines
+    ]
 
 
 def main():
-    bench, profile = load(sys.argv[1])
+    bench, references, profile = load(sys.argv[1])
     sections = [
-        ("Runners", runners(bench, profile)),
-        ("Change against the baseline", changes(bench)),
+        ("Runners", runners(bench, references, profile)),
+        ("Change against the baseline on the same runner",
+         changes(same_runner(bench, references), "No job measured the baseline beside another snapshot.")),
+        ("Change against the baseline job, possibly on another CPU",
+         changes(across_jobs(bench), "Only one snapshot ran, so there is nothing to compare.")),
         ("Game-logic microbenchmark, µs per tick", micro(bench)),
         ("Microbenchmark, µs per input event by kind", inputs(bench)),
         ("End-to-end with N crossbeam clients, server µs per tick and traffic per client",

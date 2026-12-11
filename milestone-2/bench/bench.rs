@@ -14,9 +14,10 @@
 //!
 //! The end-to-end benchmark runs `ServerPlugin` as the server binary does and
 //! connects N in-process lightyear clients to its server entity through
-//! crossbeam channels, so it also measures replication.  Each client counts the
-//! bytes and packets that it receives and the replicated components that
-//! change.
+//! crossbeam channels, so it also measures replication.  It times the whole
+//! server update, its fixed step, and the `ReplicationSystems::Send` set.  Each
+//! client counts the bytes and packets that it receives and the replicated
+//! components that change.
 //!
 //! Both benchmarks start each board with about 105 obstacles in 13 partly
 //! filled rows.  Between ticks, they complete the lowest rows of any board
@@ -35,6 +36,7 @@
 //! `Settings::from_env` reads.
 
 use std::collections::{HashMap, HashSet};
+use std::marker::PhantomData;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::time::{Duration, Instant};
 
@@ -95,6 +97,13 @@ pub(crate) struct Settings {
     pub(crate) warmup: usize,
     /// Interval in ticks between the inputs of a client (`BENCH_INPUT_EVERY`)
     pub(crate) input_every: usize,
+    /// Replication interval of the end-to-end server in milliseconds
+    /// (`BENCH_REPLICATION_MS`).  The server binary runs its loop without a
+    /// wait, so with the configured 16 ms it replicates about every 16 ms.  In
+    /// the benchmark, each update advances time by a whole tick of 15.625 ms,
+    /// so 16 ms would replicate only every second tick; 15 ms replicates every
+    /// tick, the closest match.
+    pub(crate) replication_ms: u64,
 }
 
 impl Settings {
@@ -102,11 +111,12 @@ impl Settings {
     pub(crate) fn from_env() -> Self {
         Self {
             micro_clients: env_list("BENCH_MICRO_CLIENTS", &[1, 8, 32, 128]),
-            e2e_clients: env_list("BENCH_E2E_CLIENTS", &[1, 8, 32]),
+            e2e_clients: env_list("BENCH_E2E_CLIENTS", &[1, 8, 32, 64]),
             reps: env_or("BENCH_REPS", 5),
             ticks: env_or("BENCH_TICKS", 2000),
             warmup: env_or("BENCH_WARMUP", 200),
             input_every: env_or("BENCH_INPUT_EVERY", 4).max(1),
+            replication_ms: env_or("BENCH_REPLICATION_MS", 15),
         }
     }
 }
@@ -295,37 +305,71 @@ fn summarize_inputs(reps: &[Value]) -> Value {
     )
 }
 
-/// Wall time spent in fixed steps since it was last taken
-#[derive(Resource, Default)]
-pub(crate) struct FixedStepTiming {
+/// Wall time spent in a span of the schedules since it was last taken
+#[derive(Resource)]
+pub(crate) struct SpanTiming<S: Send + Sync + 'static> {
     started: Option<Instant>,
     elapsed: Duration,
+    span: PhantomData<S>,
 }
 
-impl FixedStepTiming {
+impl<S: Send + Sync + 'static> Default for SpanTiming<S> {
+    fn default() -> Self {
+        Self {
+            started: None,
+            elapsed: Duration::ZERO,
+            span: PhantomData,
+        }
+    }
+}
+
+impl<S: Send + Sync + 'static> SpanTiming<S> {
     /// Take the time accumulated so far
     fn take(&mut self) -> Duration {
         std::mem::take(&mut self.elapsed)
     }
 }
 
-/// Note when a fixed step starts
-fn fixed_step_started(mut timing: ResMut<FixedStepTiming>) {
+/// Fixed steps, from `FixedFirst` to `FixedLast`
+pub(crate) struct FixedSpan;
+
+/// Replication, the `ReplicationSystems::Send` set of `PostUpdate`
+pub(crate) struct ReplicationSpan;
+
+/// Note when the span starts
+fn span_started<S: Send + Sync + 'static>(mut timing: ResMut<SpanTiming<S>>) {
     timing.started = Some(Instant::now());
 }
 
-/// Add the time since the fixed step started
-fn fixed_step_finished(mut timing: ResMut<FixedStepTiming>) {
+/// Add the time since the span started
+fn span_finished<S: Send + Sync + 'static>(mut timing: ResMut<SpanTiming<S>>) {
     if let Some(started) = timing.started.take() {
         timing.elapsed += started.elapsed();
     }
 }
 
-/// Time each fixed step of the app, from `FixedFirst` to `FixedLast`
+/// Time each fixed step of the app
 fn time_fixed_steps(app: &mut App) {
-    app.init_resource::<FixedStepTiming>()
-        .add_systems(FixedFirst, fixed_step_started)
-        .add_systems(FixedLast, fixed_step_finished);
+    app.init_resource::<SpanTiming<FixedSpan>>()
+        .add_systems(FixedFirst, span_started::<FixedSpan>)
+        .add_systems(FixedLast, span_finished::<FixedSpan>);
+}
+
+/// Time the replication that the app sends in each update
+fn time_replication(app: &mut App) {
+    app.init_resource::<SpanTiming<ReplicationSpan>>()
+        .add_systems(
+            PostUpdate,
+            (
+                span_started::<ReplicationSpan>.before(ReplicationSystems::Send),
+                span_finished::<ReplicationSpan>.after(ReplicationSystems::Send),
+            ),
+        );
+}
+
+/// Take the time that the app spent in the span since it was last taken
+fn take_span<S: Send + Sync + 'static>(app: &mut App) -> Duration {
+    app.world_mut().resource_mut::<SpanTiming<S>>().take()
 }
 
 /// Clients that have a game, which are the owners of the shared game states
@@ -591,11 +635,7 @@ impl MicroRun {
         let inputs_done = Instant::now();
         self.app.update();
         let end = Instant::now();
-        let fixed = self
-            .app
-            .world_mut()
-            .resource_mut::<FixedStepTiming>()
-            .take();
+        let fixed = take_span::<FixedSpan>(&mut self.app);
         event_costs
             .into_iter()
             .for_each(|(input, cost)| costs.record(input, cost));
@@ -813,7 +853,7 @@ fn bench_client(io: CrossbeamIo, index: usize, input_every: usize, seed: u64) ->
 
 /// Build the end-to-end server app as the server binary does, with the
 /// WebSocket server on a port that the system picks
-fn e2e_server() -> App {
+fn e2e_server(settings: &Settings) -> App {
     let mut app = App::new();
     app.add_plugins(MinimalPlugins)
         .add_plugins(ServerPlugins {
@@ -822,12 +862,14 @@ fn e2e_server() -> App {
         .insert_resource(GameConfig {
             bag: BagType::Deterministic,
             server_port: 0,
+            replication_interval_ms: settings.replication_ms,
             ..default()
         })
         .add_plugins(ProtocolPlugin)
         .add_plugins(ServerPlugin)
         .insert_resource(TimeUpdateStrategy::ManualDuration(tick_duration()));
     time_fixed_steps(&mut app);
+    time_replication(&mut app);
     app.finish();
     app.cleanup();
     app
@@ -894,23 +936,39 @@ fn games_ready(server: &mut App, clients: &mut [App]) -> bool {
         })
 }
 
+/// Timing of one end-to-end tick
+#[derive(Debug, Clone, Copy)]
+struct ServerSample {
+    /// Server update
+    update: Duration,
+    /// Fixed step of the server update
+    fixed: Duration,
+    /// Replication in the server update
+    replication: Duration,
+    /// Obstacles on all boards
+    obstacles: usize,
+}
+
 /// Update every client, keep the boards in range, then update the server.
-/// Return the time of the server update and of its fixed step, and the
-/// obstacles on the server before the update.
-fn e2e_step(server: &mut App, clients: &mut [App]) -> (Duration, Duration, usize) {
+/// Only the server update is timed.
+fn e2e_step(server: &mut App, clients: &mut [App]) -> ServerSample {
     clients.iter_mut().for_each(|client| client.update());
     let obstacles = maintain_boards(server.world_mut());
     let start = Instant::now();
     server.update();
-    let elapsed = start.elapsed();
-    let fixed = server.world_mut().resource_mut::<FixedStepTiming>().take();
-    (elapsed, fixed, obstacles)
+    let update = start.elapsed();
+    ServerSample {
+        update,
+        fixed: take_span::<FixedSpan>(server),
+        replication: take_span::<ReplicationSpan>(server),
+        obstacles,
+    }
 }
 
 /// Run one repetition of the end-to-end benchmark
 fn e2e_rep(count: usize, settings: &Settings, seed: u64) -> Value {
     let mut rng = XorShift::new(seed);
-    let mut server = e2e_server();
+    let mut server = e2e_server(settings);
     let server_entity = wait_for_server(&mut server);
     let mut clients: Vec<App> = (0..count)
         .map(|index| connect_client(&mut server, server_entity, index, settings, seed))
@@ -931,7 +989,7 @@ fn e2e_rep(count: usize, settings: &Settings, seed: u64) -> Value {
         *client.world_mut().resource_mut::<ClientStats>() = ClientStats::default();
     });
     let lines_before = lines_cleared(server.world_mut());
-    let samples: Vec<(Duration, Duration, usize)> = (0..settings.ticks)
+    let samples: Vec<ServerSample> = (0..settings.ticks)
         .map(|_| e2e_step(&mut server, &mut clients))
         .collect();
     let lines = lines_cleared(server.world_mut()).saturating_sub(lines_before);
@@ -941,10 +999,13 @@ fn e2e_rep(count: usize, settings: &Settings, seed: u64) -> Value {
         .fold(ClientStats::default(), ClientStats::plus);
     let seconds = settings.ticks as f64 * tick_duration().as_secs_f64();
     let per_client_second = |total: u64| total as f64 / count as f64 / seconds;
+    let obstacles_per_client =
+        mean(samples.iter().map(|sample| sample.obstacles as f64)) / count as f64;
     json!({
-        "server": distribution(samples.iter().map(|sample| sample.0)),
-        "fixed": distribution(samples.iter().map(|sample| sample.1)),
-        "obstacles_per_client": mean(samples.iter().map(|sample| sample.2 as f64)) / count as f64,
+        "server": distribution(samples.iter().map(|sample| sample.update)),
+        "fixed": distribution(samples.iter().map(|sample| sample.fixed)),
+        "replication": distribution(samples.iter().map(|sample| sample.replication)),
+        "obstacles_per_client": obstacles_per_client,
         "bytes_per_client_s": per_client_second(stats.bytes),
         "packets_per_client_s": per_client_second(stats.packets),
         "state_updates_per_client_s": per_client_second(stats.state_updates),
@@ -961,8 +1022,9 @@ fn e2e_bench(count: usize, settings: &Settings) -> Value {
         .map(|rep| {
             let result = e2e_rep(count, settings, seed(count, rep));
             eprintln!(
-                "e2e N={count} rep {rep}: server {:.1} us per tick, {:.0} bytes per client per s, {:.1} state updates per client per s",
+                "e2e N={count} rep {rep}: server {:.1} us per tick, replication {:.1} us, {:.0} bytes per client per s, {:.1} state updates per client per s",
                 result["server"]["mean"].as_f64().unwrap_or(f64::NAN),
+                result["replication"]["mean"].as_f64().unwrap_or(f64::NAN),
                 result["bytes_per_client_s"].as_f64().unwrap_or(f64::NAN),
                 result["state_updates_per_client_s"].as_f64().unwrap_or(f64::NAN),
             );
@@ -973,7 +1035,7 @@ fn e2e_bench(count: usize, settings: &Settings) -> Value {
         "clients": count,
         "summary": summarize(
             &reps,
-            &["server", "fixed"],
+            &["server", "fixed", "replication"],
             &[
                 "obstacles_per_client",
                 "bytes_per_client_s",
@@ -999,7 +1061,8 @@ pub(crate) fn init_logging() {
 }
 
 /// Description of the run: the snapshot, the build profile, the machine, and
-/// the settings
+/// the settings.  A run that measures the baseline on the same runner as
+/// another snapshot names that snapshot in `reference_for`.
 pub(crate) fn meta(settings: &Settings) -> Value {
     let cpu = std::fs::read_to_string("/proc/cpuinfo")
         .ok()
@@ -1010,8 +1073,12 @@ pub(crate) fn meta(settings: &Settings) -> Value {
                 .map(|name| name.trim().to_string())
         })
         .unwrap_or_default();
+    let reference_for = std::env::var("BENCH_REFERENCE_FOR")
+        .ok()
+        .filter(|name| !name.is_empty());
     json!({
         "snapshot": std::env::var("BENCH_SNAPSHOT").unwrap_or_default(),
+        "reference_for": reference_for,
         "profile": if cfg!(debug_assertions) { "dev" } else { "release" },
         "cpu": cpu,
         "threads": std::thread::available_parallelism().map(usize::from).unwrap_or(0),
@@ -1019,6 +1086,7 @@ pub(crate) fn meta(settings: &Settings) -> Value {
         "ticks": settings.ticks,
         "warmup": settings.warmup,
         "input_every": settings.input_every,
+        "replication_ms": settings.replication_ms,
         "tick_us": micros(tick_duration()),
     })
 }
