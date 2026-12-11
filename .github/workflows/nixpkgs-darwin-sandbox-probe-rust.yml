@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds Rust packages of probe-rust/shard-*.txt on aarch64-darwin from
+# Nixpkgs master under sandbox = true, one job at a time.
+name: nixpkgs darwin sandbox probe rust
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - { variant: master, sandbox: "true", shard: p1 }
+          - { variant: master, sandbox: "true", shard: p2 }
+          - { variant: master, sandbox: "true", shard: p3 }
+          - { variant: master, sandbox: "true", shard: p4 }
+    runs-on: macos-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: sandbox = ${{ matrix.sandbox }}
+      - name: Build the shard
+        timeout-minutes: 335
+        env:
+          REV: a39616e2c1c51a6ce9c7476f98004d7c4723dc06
+          VARIANT: ${{ matrix.variant }}
+        run: bash -x probe-rust/build.sh ${{ matrix.shard }}
+      - name: Pack the results
+        if: always()
+        run: tar -cf results.tar results
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.variant }}-${{ matrix.sandbox }}-${{ matrix.shard }}
+          path: results.tar
