@@ -1,0 +1,494 @@
+diff --git i/pkgs/by-name/br/brutespray/package.nix w/pkgs/by-name/br/brutespray/package.nix
+index 35e5cbbb1983..558618ae6099 100644
+--- i/pkgs/by-name/br/brutespray/package.nix
++++ w/pkgs/by-name/br/brutespray/package.nix
+@@ -31,6 +31,8 @@ buildGoModule (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Tool to do brute-forcing from Nmap output";
+     homepage = "https://github.com/x90skysn3k/brutespray";
+diff --git i/pkgs/by-name/ca/cartography/package.nix w/pkgs/by-name/ca/cartography/package.nix
+index 926a3e90cf18..c1d1810efc50 100644
+--- i/pkgs/by-name/ca/cartography/package.nix
++++ w/pkgs/by-name/ca/cartography/package.nix
+@@ -98,6 +98,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   #   neo4j-rust = [ neo4j-rust-ext ];
+   # };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = with python3Packages; [
+     moto
+     pytest-asyncio
+diff --git i/pkgs/by-name/co/cook-cli/package.nix w/pkgs/by-name/co/cook-cli/package.nix
+index e5e8b28b6a09..50cd7141ffd9 100644
+--- i/pkgs/by-name/co/cook-cli/package.nix
++++ w/pkgs/by-name/co/cook-cli/package.nix
+@@ -58,6 +58,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     changelog = "https://github.com/cooklang/cookcli/releases/tag/v${finalAttrs.version}";
+     description = "Suite of tools to create shopping lists and maintain recipes";
+diff --git i/pkgs/by-name/fa/fastcrw/package.nix w/pkgs/by-name/fa/fastcrw/package.nix
+index 5da103a46dc3..11463b7052d3 100644
+--- i/pkgs/by-name/fa/fastcrw/package.nix
++++ w/pkgs/by-name/fa/fastcrw/package.nix
+@@ -30,6 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [ aws-lc ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   # The crw-cli journeys drive the built binary against local mock servers, but
+   # rustls still refuses to construct a client without a system trust store.
+   nativeCheckInputs = [ cacert ];
+diff --git i/pkgs/by-name/go/goeland/package.nix w/pkgs/by-name/go/goeland/package.nix
+index 3c275b7a793b..b054ae543955 100644
+--- i/pkgs/by-name/go/goeland/package.nix
++++ w/pkgs/by-name/go/goeland/package.nix
+@@ -26,6 +26,8 @@ buildGoModule (finalAttrs: {
+ 
+   passthru.tests.nixos = nixosTests.goeland;
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Alternative to rss2email written in golang with many filters";
+     mainProgram = "goeland";
+diff --git i/pkgs/by-name/gp/gpodder/package.nix w/pkgs/by-name/gp/gpodder/package.nix
+index 9e492163ed0a..e2cfa85cfeb1 100644
+--- i/pkgs/by-name/gp/gpodder/package.nix
++++ w/pkgs/by-name/gp/gpodder/package.nix
+@@ -50,6 +50,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     adwaita-icon-theme
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = with python3Packages; [
+     minimock
+     pytest
+diff --git i/pkgs/by-name/ic/icloudpd/package.nix w/pkgs/by-name/ic/icloudpd/package.nix
+index b1cf539bbe89..0589d29ef6aa 100644
+--- i/pkgs/by-name/ic/icloudpd/package.nix
++++ w/pkgs/by-name/ic/icloudpd/package.nix
+@@ -42,6 +42,8 @@ python314Packages.buildPythonApplication (finalAttrs: {
+ 
+   build-system = with python314Packages; [ setuptools ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = with python314Packages; [
+     freezegun
+     mock
+diff --git i/pkgs/by-name/jo/josh/package.nix w/pkgs/by-name/jo/josh/package.nix
+index 26d14edc877a..ddc0003436e7 100644
+--- i/pkgs/by-name/jo/josh/package.nix
++++ w/pkgs/by-name/jo/josh/package.nix
+@@ -39,6 +39,8 @@ rustPlatform.buildRustPackage {
+     aws-lc
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     cacert
+     git
+diff --git i/pkgs/by-name/ko/koffan/package.nix w/pkgs/by-name/ko/koffan/package.nix
+index 1c2d64569d9c..1e5686cde894 100644
+--- i/pkgs/by-name/ko/koffan/package.nix
++++ w/pkgs/by-name/ko/koffan/package.nix
+@@ -18,6 +18,8 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = "sha256-Phs9xPBfCbkMAXHTJNHy4F7xRGxrWNmJ9h9SfczoCNQ=";
+ 
++  __darwinAllowLocalNetworking = true;
++
+   passthru = {
+     updateScript = nix-update-script { };
+   };
+diff --git i/pkgs/by-name/ku/kube-state-metrics/package.nix w/pkgs/by-name/ku/kube-state-metrics/package.nix
+index dd2b1046ba8f..ea78944e2d76 100644
+--- i/pkgs/by-name/ku/kube-state-metrics/package.nix
++++ w/pkgs/by-name/ku/kube-state-metrics/package.nix
+@@ -22,6 +22,8 @@ buildGoModule (finalAttrs: {
+     "./tools"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     homepage = "https://github.com/kubernetes/kube-state-metrics";
+     description = "Add-on agent to generate and expose k8s cluster-level metrics";
+diff --git i/pkgs/by-name/ma/marmite/package.nix w/pkgs/by-name/ma/marmite/package.nix
+index 86a5f9c8c613..db898ce20574 100644
+--- i/pkgs/by-name/ma/marmite/package.nix
++++ w/pkgs/by-name/ma/marmite/package.nix
+@@ -32,6 +32,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   #   test_static_drift_warning_for_core_files
+   logLevel = "marmite=warn";
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+diff --git i/pkgs/by-name/ma/matterircd/package.nix w/pkgs/by-name/ma/matterircd/package.nix
+index 4245ee3c7496..dd9c85781fe8 100644
+--- i/pkgs/by-name/ma/matterircd/package.nix
++++ w/pkgs/by-name/ma/matterircd/package.nix
+@@ -22,6 +22,8 @@ buildGoModule (finalAttrs: {
+     "-w"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Minimal IRC server bridge to Mattermost";
+     mainProgram = "matterircd";
+diff --git i/pkgs/by-name/me/mealie/package.nix w/pkgs/by-name/me/mealie/package.nix
+index 848a8450e3b3..554eff50c867 100644
+--- i/pkgs/by-name/me/mealie/package.nix
++++ w/pkgs/by-name/me/mealie/package.nix
+@@ -165,6 +165,8 @@ pythonpkgs.buildPythonApplication (finalAttrs: {
+     finalAttrs.passthru.frontend
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = with pythonpkgs; [
+     freezegun
+     httpx2
+diff --git i/pkgs/by-name/me/meshstack-cli/package.nix w/pkgs/by-name/me/meshstack-cli/package.nix
+index 7713a79b353b..9449290b595d 100644
+--- i/pkgs/by-name/me/meshstack-cli/package.nix
++++ w/pkgs/by-name/me/meshstack-cli/package.nix
+@@ -41,6 +41,8 @@ buildGoModule (finalAttrs: {
+       --zsh <($out/bin/meshstack completion zsh)
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+diff --git i/pkgs/by-name/nf/nfpm/package.nix w/pkgs/by-name/nf/nfpm/package.nix
+index 79f01684014b..8a2f61550219 100644
+--- i/pkgs/by-name/nf/nfpm/package.nix
++++ w/pkgs/by-name/nf/nfpm/package.nix
+@@ -43,6 +43,8 @@ buildGoModule (finalAttrs: {
+ 
+   __structuredAttrs = true;
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Simple deb and rpm packager written in Go";
+     homepage = "https://github.com/goreleaser/nfpm";
+diff --git i/pkgs/by-name/oc/ocm-cli/package.nix w/pkgs/by-name/oc/ocm-cli/package.nix
+index 5958227d9c34..c4205c965c57 100644
+--- i/pkgs/by-name/oc/ocm-cli/package.nix
++++ w/pkgs/by-name/oc/ocm-cli/package.nix
+@@ -47,6 +47,8 @@ buildGoModule (finalAttrs: {
+       --fish <($out/bin/ocm completion fish)
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Open Component Model (OCM) is an open standard to describe software bills of delivery (SBOD)";
+     longDescription = ''
+diff --git i/pkgs/by-name/pa/parlay/package.nix w/pkgs/by-name/pa/parlay/package.nix
+index 7f8b16f0c2a1..e7f2fc08112b 100644
+--- i/pkgs/by-name/pa/parlay/package.nix
++++ w/pkgs/by-name/pa/parlay/package.nix
+@@ -20,6 +20,8 @@ buildGoModule (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Enriches SBOMs with data from third party services";
+     homepage = "https://github.com/snyk/parlay";
+diff --git i/pkgs/by-name/pa/pat/package.nix w/pkgs/by-name/pa/pat/package.nix
+index 761629045753..00b282056620 100644
+--- i/pkgs/by-name/pa/pat/package.nix
++++ w/pkgs/by-name/pa/pat/package.nix
+@@ -37,6 +37,8 @@ buildGoModule (finalAttrs: {
+     installManPage man/pat-configure.1 man/pat.1
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Cross-platform Winlink client written in Go";
+     homepage = "https://getpat.io/";
+diff --git i/pkgs/by-name/ph/phrase-cli/package.nix w/pkgs/by-name/ph/phrase-cli/package.nix
+index 1abab7ff6339..bb7cee538186 100644
+--- i/pkgs/by-name/ph/phrase-cli/package.nix
++++ w/pkgs/by-name/ph/phrase-cli/package.nix
+@@ -23,6 +23,8 @@ buildGoModule (finalAttrs: {
+     ln -s $out/bin/phrase-cli $out/bin/phrase
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     homepage = "http://docs.phraseapp.com";
+     description = "PhraseApp API v2 Command Line Client";
+diff --git i/pkgs/by-name/py/pyroscope/package.nix w/pkgs/by-name/py/pyroscope/package.nix
+index 7a2033a8ff27..c0fafb83ef5e 100644
+--- i/pkgs/by-name/py/pyroscope/package.nix
++++ w/pkgs/by-name/py/pyroscope/package.nix
+@@ -32,6 +32,8 @@ buildGoModule (finalAttrs: {
+     "-X=github.com/grafana/pyroscope/v2/pkg/util/build.BuildDate=1970-01-01T00:00:00Z"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   # We're overriding the version in 'ldFlags', so we should check that the
+   # derivation 'version' string is found in 'pyroscope --version'.
+   nativeInstallCheckInputs = [ versionCheckHook ];
+diff --git i/pkgs/by-name/rb/rbw/package.nix w/pkgs/by-name/rb/rbw/package.nix
+index bb84d72df1db..5382cc036ab9 100644
+--- i/pkgs/by-name/rb/rbw/package.nix
++++ w/pkgs/by-name/rb/rbw/package.nix
+@@ -72,6 +72,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace pass ${pass}/bin/pass
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Unofficial command line client for Bitwarden";
+     homepage = "https://github.com/TimotheFCN/rbw-ng";
+diff --git i/pkgs/by-name/se/seaweedfs-vector/package.nix w/pkgs/by-name/se/seaweedfs-vector/package.nix
+index 0d78aa648624..ca450dbdad8c 100644
+--- i/pkgs/by-name/se/seaweedfs-vector/package.nix
++++ w/pkgs/by-name/se/seaweedfs-vector/package.nix
+@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     zstd
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     inherit (seaweedfs.meta) homepage license maintainers;
+ 
+diff --git i/pkgs/by-name/se/seaweedfs-volume/package.nix w/pkgs/by-name/se/seaweedfs-volume/package.nix
+index fedc7e1d5ef3..84c4143b4a88 100644
+--- i/pkgs/by-name/se/seaweedfs-volume/package.nix
++++ w/pkgs/by-name/se/seaweedfs-volume/package.nix
+@@ -27,6 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     aws-lc
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     inherit (seaweedfs.meta) homepage license maintainers;
+ 
+diff --git i/pkgs/by-name/se/seaweedfs-worker/package.nix w/pkgs/by-name/se/seaweedfs-worker/package.nix
+index 5c2d383730cf..00172d4bcdf0 100644
+--- i/pkgs/by-name/se/seaweedfs-worker/package.nix
++++ w/pkgs/by-name/se/seaweedfs-worker/package.nix
+@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     zstd
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     inherit (seaweedfs.meta) homepage license maintainers;
+ 
+diff --git i/pkgs/by-name/se/sesh/package.nix w/pkgs/by-name/se/sesh/package.nix
+index bcf6d35c76ba..1e2e90d548be 100644
+--- i/pkgs/by-name/se/sesh/package.nix
++++ w/pkgs/by-name/se/sesh/package.nix
+@@ -40,6 +40,8 @@ buildGo127Module (finalAttrs: {
+     "-X main.version=${finalAttrs.version}"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckKeepEnvironment = [ "HOME" ];
+   doInstallCheck = true;
+diff --git i/pkgs/by-name/sp/spruce/package.nix w/pkgs/by-name/sp/spruce/package.nix
+index 3a0d08aa6f0c..a7ed941b9566 100644
+--- i/pkgs/by-name/sp/spruce/package.nix
++++ w/pkgs/by-name/sp/spruce/package.nix
+@@ -17,6 +17,8 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = null;
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "BOSH template merge tool";
+     mainProgram = "spruce";
+diff --git i/pkgs/by-name/sr/src-cli/package.nix w/pkgs/by-name/sr/src-cli/package.nix
+index e759ca62d183..50fe25bb939f 100644
+--- i/pkgs/by-name/sr/src-cli/package.nix
++++ w/pkgs/by-name/sr/src-cli/package.nix
+@@ -37,6 +37,8 @@ buildGoModule rec {
+     };
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Sourcegraph CLI";
+     homepage = "https://github.com/sourcegraph/src-cli";
+diff --git i/pkgs/by-name/tr/trillian/package.nix w/pkgs/by-name/tr/trillian/package.nix
+index f472ae9a07ae..388abd07cba3 100644
+--- i/pkgs/by-name/tr/trillian/package.nix
++++ w/pkgs/by-name/tr/trillian/package.nix
+@@ -24,6 +24,8 @@ buildGoModule (finalAttrs: {
+     "cmd/updatetree"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     homepage = "https://github.com/google/trillian";
+     description = "Transparent, highly scalable and cryptographically verifiable data store";
+diff --git i/pkgs/by-name/tu/tusd/package.nix w/pkgs/by-name/tu/tusd/package.nix
+index 3dac84fcb29f..ed6a0ad1f35f 100644
+--- i/pkgs/by-name/tu/tusd/package.nix
++++ w/pkgs/by-name/tu/tusd/package.nix
+@@ -22,6 +22,8 @@ buildGoModule (finalAttrs: {
+     "-X github.com/tus/tusd/v2/cmd/tusd/cli.VersionName=v${finalAttrs.version}"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   # Tests need the path to the binary:
+   # https://github.com/tus/tusd/blob/0e52ad650abed02ec961353bb0c3c8bc36650d2c/internal/e2e/e2e_test.go#L37
+   preCheck = ''
+diff --git i/pkgs/development/python-modules/aioautomower/default.nix w/pkgs/development/python-modules/aioautomower/default.nix
+index a873915510c8..b712eb35832d 100644
+--- i/pkgs/development/python-modules/aioautomower/default.nix
++++ w/pkgs/development/python-modules/aioautomower/default.nix
+@@ -47,6 +47,8 @@ buildPythonPackage (finalAttrs: {
+     tzlocal
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aiointercept
+     aioresponses
+diff --git i/pkgs/development/python-modules/checkdmarc/default.nix w/pkgs/development/python-modules/checkdmarc/default.nix
+index 524f926c6efa..d7c6777da367 100644
+--- i/pkgs/development/python-modules/checkdmarc/default.nix
++++ w/pkgs/development/python-modules/checkdmarc/default.nix
+@@ -57,6 +57,8 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ dnspython.optional-dependencies.doh;
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     httpx
+     pytestCheckHook
+diff --git i/pkgs/development/python-modules/ha-mcp/default.nix w/pkgs/development/python-modules/ha-mcp/default.nix
+index 75c1ff1c5d32..83e35abcda14 100644
+--- i/pkgs/development/python-modules/ha-mcp/default.nix
++++ w/pkgs/development/python-modules/ha-mcp/default.nix
+@@ -123,6 +123,8 @@ buildPythonPackage (finalAttrs: {
+   ++ py-key-value-aio.optional-dependencies.memory
+   ++ httpx.optional-dependencies.socks;
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     bash
+     gitMinimal
+diff --git i/pkgs/development/python-modules/humanbound/default.nix w/pkgs/development/python-modules/humanbound/default.nix
+index d79c19addfac..ebd49ddcc3ea 100644
+--- i/pkgs/development/python-modules/humanbound/default.nix
++++ w/pkgs/development/python-modules/humanbound/default.nix
+@@ -74,6 +74,8 @@ buildPythonPackage (finalAttrs: {
+     mcp = [ mcp ];
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-cov-stub
+     pytest-timeout
+diff --git i/pkgs/development/python-modules/jsonrpc-async/default.nix w/pkgs/development/python-modules/jsonrpc-async/default.nix
+index 5752a80ca579..55259ebbe28a 100644
+--- i/pkgs/development/python-modules/jsonrpc-async/default.nix
++++ w/pkgs/development/python-modules/jsonrpc-async/default.nix
+@@ -28,6 +28,8 @@ buildPythonPackage (finalAttrs: {
+     jsonrpc-base
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytestCheckHook
+diff --git i/pkgs/development/python-modules/pyatmo/default.nix w/pkgs/development/python-modules/pyatmo/default.nix
+index c12b052016da..85ba4e622d0c 100644
+--- i/pkgs/development/python-modules/pyatmo/default.nix
++++ w/pkgs/development/python-modules/pyatmo/default.nix
+@@ -45,6 +45,8 @@ buildPythonPackage rec {
+     tenacity
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     anyio
+     pytest-asyncio
+diff --git i/pkgs/development/python-modules/renault-api/default.nix w/pkgs/development/python-modules/renault-api/default.nix
+index ba7be2e52c4b..4b6dc68e90e0 100644
+--- i/pkgs/development/python-modules/renault-api/default.nix
++++ w/pkgs/development/python-modules/renault-api/default.nix
+@@ -54,6 +54,8 @@ buildPythonPackage (finalAttrs: {
+     ];
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aiointercept
+     pytest-asyncio
+diff --git i/pkgs/development/python-modules/uploadserver/default.nix w/pkgs/development/python-modules/uploadserver/default.nix
+index c74917220245..63648440b1db 100644
+--- i/pkgs/development/python-modules/uploadserver/default.nix
++++ w/pkgs/development/python-modules/uploadserver/default.nix
+@@ -22,6 +22,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   build-system = [ setuptools ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     urllib3
+diff --git i/pkgs/development/python-modules/workos/default.nix w/pkgs/development/python-modules/workos/default.nix
+index 88ccb52bb463..cb323810e1e3 100644
+--- i/pkgs/development/python-modules/workos/default.nix
++++ w/pkgs/development/python-modules/workos/default.nix
+@@ -33,6 +33,8 @@ buildPythonPackage (finalAttrs: {
+     typing-extensions
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytestCheckHook
