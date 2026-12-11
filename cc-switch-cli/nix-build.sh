@@ -18,7 +18,7 @@ curl -sSfL "https://github.com/NixOS/nixpkgs/archive/$REV.tar.gz" |
 nix config show sandbox
 
 status=0
-nix-build --no-out-link -L "$here/build.nix" \
+nix-build --no-out-link "$here/build.nix" \
   --arg nixpkgs "$PWD/nixpkgs" --argstr variant "$variant" 2>&1 |
   sed -E 's/^cc-switch-cli> //' >"$log" || status=$?
 echo "nix-build exit status: $status"
