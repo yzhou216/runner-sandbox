@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The aarch64-linux part of Nixpkgs' native minimal-bootstrap series, from
+# the fork branch minimal-bootstrap-native-aarch64, built from nothing with no
+# binary cache at all: every derivation, fixed-output ones included, is built
+# here.
+#
+# - `scratch1` to `scratch3` build from nothing in chained stages, each
+#   starting from the cache artifact of the one before, until the build is done.
+name: minimal-bootstrap-native-aarch64-strict
+on:
+  push:
+    paths:
+      - .github/workflows/minimal-bootstrap-native-aarch64-strict.yml
+
+permissions:
+  contents: read
+  actions: read
+
+# One group per commit: experiments run side by side, superseded runs are
+# cancelled by hand
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+env:
+  REV: 93f8e729d620b55a84f9ee2ff57897c02bf29001
+  BASE: 35a696d567ee3f45ebd85f8cba495dbcf20c90d8
+
+jobs:
+  scratch1:
+    uses: ./.github/workflows/mb-native-aarch64-job.yml
+    with:
+      rev: 93f8e729d620b55a84f9ee2ff57897c02bf29001
+      attrs: minimal-bootstrap.test stdenv hello pkgsMusl.stdenv pkgsMusl.hello
+      substituters: ''
+      out_artifact: nix-cache-strict1
+
+  scratch2:
+    needs: scratch1
+    if: needs.scratch1.outputs.status == '124'
+    uses: ./.github/workflows/mb-native-aarch64-job.yml
+    with:
+      rev: 93f8e729d620b55a84f9ee2ff57897c02bf29001
+      attrs: minimal-bootstrap.test stdenv hello pkgsMusl.stdenv pkgsMusl.hello
+      substituters: ''
+      from_artifact: nix-cache-strict1
+      out_artifact: nix-cache-strict2
+
+  scratch3:
+    needs: scratch2
+    if: needs.scratch2.outputs.status == '124'
+    uses: ./.github/workflows/mb-native-aarch64-job.yml
+    with:
+      rev: 93f8e729d620b55a84f9ee2ff57897c02bf29001
+      attrs: minimal-bootstrap.test stdenv hello pkgsMusl.stdenv pkgsMusl.hello
+      substituters: ''
+      from_artifact: nix-cache-strict2
+      out_artifact: nix-cache-strict3
+      final: true

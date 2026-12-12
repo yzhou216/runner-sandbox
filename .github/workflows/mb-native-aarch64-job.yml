@@ -35,6 +35,10 @@ on:
       budget_minutes:
         default: 320
         type: number
+      substituters:
+        description: Binary caches besides the cache artifact, or empty for none
+        default: https://cache.nixos.org/
+        type: string
       final:
         description: Fail the job when the budget runs out
         default: false
@@ -108,6 +112,7 @@ jobs:
           extra_nix_config: |
             max-jobs = 4
             cores = 4
+            substituters = ${{ inputs.substituters }}
             extra-substituters = file://${{ env.CACHE }}?trusted=true
             log-lines = 200
             max-silent-time = 1200
@@ -127,6 +132,7 @@ jobs:
           ATTRS: ${{ inputs.attrs }}
           BUDGET_MINUTES: ${{ inputs.budget_minutes }}
         run: |
+          nix config show | grep -E "^(extra-)?substituters"
           ls /nix/store > "$RUNNER_TEMP/before.txt"
           read -ra attrs <<< "$ATTRS"
           budget=$((START + BUDGET_MINUTES * 60 - $(date +%s)))
