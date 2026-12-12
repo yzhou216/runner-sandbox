@@ -8,16 +8,16 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 `geoai/` is a snapshot of
 [yiyu/geoai](https://codeberg.org/yiyu/geoai) pull request 10, branch
-`t3/object-storage-tiff-files` at 2626bc3, rebased on master at 94ad9d2,
-with two uncommitted changes: the NixOS test as the flake check `storage`,
-and `doc/guides/*.md text eol=lf` in `.gitattributes`.  It lets geoai read
-and write rasters named by URLs, such as `s3://bucket/flood.tif`, from the
-command line and from Python.  An object is downloaded to a temporary file,
-which the reader of master reads lazily when it is large, and an output is
-written to a temporary file and then uploaded.  `.gitattributes` keeps only
-the line-ending rule, so that the test data is stored as plain files rather
-than through Git LFS.  geoai ignores its `flake.lock`, so the runs resolved
-nixpkgs-unstable aa99475 (2026-12-10).
+`t3/object-storage-tiff-files` at 1275a11, on master at 94ad9d2.  The pull
+request lets geoai read and write rasters named by URLs, such as
+`s3://bucket/flood.tif`, from the command line and from Python.  An object
+is downloaded to a temporary file, which the reader of master reads lazily
+when it is large, and an output is written to a temporary file and then
+uploaded.  Two further commits check out the guides with LF line endings
+and run the NixOS test as the flake check `storage`.  `.gitattributes`
+keeps only the line-ending rule, so that the test data is stored as plain
+files rather than through Git LFS.  geoai ignores its `flake.lock`, so the
+runs resolved nixpkgs-unstable aa99475 (2026-12-10).
 
 The workflow has three jobs:
 
@@ -37,11 +37,11 @@ The workflow has three jobs:
 
 ## Result
 
-Run 48970264588 (commit 95b3d9e):
+Run 49018494442 (commit 72ce53c):
 
 | Job | Outcome |
 | --- | --- |
-| `flake-check` | passed, NixOS test script 110 seconds |
+| `flake-check` | passed, NixOS test script 96 seconds |
 | `native (ubuntu-latest)` | passed |
 | `native (ubuntu-24.04-arm)` | passed |
 | `native (macos-latest)` | passed |
@@ -78,6 +78,10 @@ Neither touches storage:
   systems; Windows uses `%APPDATA%`.  `windows-master` fails it the same way.
 
 ## Earlier runs
+
+Run 48970264588 (commit 95b3d9e) tested the same tree before the storage
+commit made `sample_rows` fail with the error of the first failing pixel in
+row order, with the same results.
 
 Run 48886986713 (commit 4efc892) tested 2626bc3 without the two changes,
 with the NixOS test in a job of its own.  The results were the same, except
