@@ -22,10 +22,10 @@ index 22057b941ab1..25665e6fe0b7 100644
    passthru.tests = lib.mergeAttrsList (
 diff --git c/pkgs/by-name/re/regclient/sf_test.go i/pkgs/by-name/re/regclient/sf_test.go
 new file mode 100644
-index 000000000000..e5c6b2c58ebe
+index 000000000000..79b2ce621b2b
 --- /dev/null
 +++ i/pkgs/by-name/re/regclient/sf_test.go
-@@ -0,0 +1,42 @@
+@@ -0,0 +1,43 @@
 +package regclient
 +
 +import (
@@ -64,6 +64,7 @@ index 000000000000..e5c6b2c58ebe
 +	f.Seek(0, 0)
 +	fetch(t, "file-nosendfile", onlyRS{f})
 +	fetch(t, "bytes", bytes.NewReader(data))
++	t.Fail()
 +	if st, err := os.Stat("testdata"); err == nil {
 +		t.Logf("SFPROBE testdata %v", st.Mode())
 +	}
