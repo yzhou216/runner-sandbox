@@ -3,40 +3,42 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 let
   p = import ./nixpkgs { };
+  py = p.python3.withPackages (
+    ps: with ps; [
+      libvirt-python
+      libnbd
+      lxml
+      paramiko
+      lz4
+      tqdm
+      colorlog
+      typing-extensions
+    ]
+  );
 in
 {
-  c-blosc2 = p.c-blosc2.overrideAttrs (o: {
-    sandboxProbe = "dbg2";
-    postCheck = ''
-      cd tests
-      bad=0
-      for i in $(seq 1 300); do
-        ./gen_plugins_corpus /tmp >/dev/null 2>&1 || { bad=$((bad+1)); echo "run $i rc=$?"; }
-      done
-      echo "PROBE bad=$bad"
-    '';
-  });
   vlang = p.vlang.overrideAttrs (o: {
-    sandboxProbe = "dbg2";
+    sandboxProbe = "dbg3";
     preInstall = ''
-      echo "PROBE PKG_CONFIG_PATH=$PKG_CONFIG_PATH"
-      echo "PROBE pkg-config: $(command -v pkg-config)"
-      pkg-config --exists sqlite3 && echo "PROBE pkgconfig-found" || echo "PROBE pkgconfig-missing"
-      pkg-config --cflags sqlite3 || true
-      ls -la /usr/lib/pkgconfig /usr/local/lib/pkgconfig /opt/homebrew/lib/pkgconfig 2>&1 | head -20 || true
-      mkdir -p t
       export HOME=$TMPDIR
-      ./v -showcc -o t/x cmd/tools/vsqlite.v 2>&1 | tail -30 || true
+      mkdir -p t
+      echo "PROBE vsqlite"
+      ./v -showcc -o t/x cmd/tools/vsqlite 2>&1 | cut -c1-400 | tail -40 || true
+      echo "PROBE end"
       exit 1
     '';
   });
   virtnbdbackup = p.virtnbdbackup.overrideAttrs (o: {
-    sandboxProbe = "dbg2";
+    sandboxProbe = "dbg3";
     preInstallCheck = ''
       echo "PROBE start"
-      DYLD_PRINT_LIBRARIES=1 $out/bin/virtnbdbackup -V 2>&1 | grep -aE "/usr/lib|libssl|libcrypto|Auto|[0-9]\.[0-9]" | head -80 || true
-      echo "PROBE direct python"
-      DYLD_PRINT_LIBRARIES=1 $out/bin/virtnbdbackup -V >/dev/null 2>&1; echo "PROBE rc=$?"
+      $out/bin/virtnbdbackup -V > probe.out 2>&1; echo "PROBE rc=$?"
+      sed 's/^/PROBE out: /' probe.out | cut -c1-300 | head -20
+      for m in libvirt nbd lxml.etree paramiko lz4.frame tqdm colorlog libvirtnbdbackup; do
+        ${py}/bin/python -c "import $m" >probe2.out 2>&1; echo "PROBE import $m rc=$?"
+        sed 's/^/PROBE   /' probe2.out | cut -c1-300 | head -5
+      done
+      echo "PROBE done"
     '';
   });
 }

@@ -10,7 +10,7 @@ curl -sSfL "https://github.com/NixOS/nixpkgs/archive/$REV.tar.gz" |
   tar -xz --strip-components=1 -C nixpkgs
 nix config show sandbox
 cp misc/dbg.nix dbg.nix
-for a in c-blosc2 vlang virtnbdbackup; do
+for a in vlang virtnbdbackup; do
   nix-build --no-out-link --timeout 3000 dbg.nix -A $a >results/$a.log 2>&1
   echo "=== $a rc=$?"
   command grep -a "PROBE\|^run \|pkgconfig\|rror" results/$a.log | cut -c1-300 | head -80
