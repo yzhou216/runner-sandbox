@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds the attributes of hydrafix/jobs.txt on each listed system.  The "fix"
+# variant builds the fork commit holding the fixes; the "base" variant builds
+# NixOS/nixpkgs at the base commit to show the failure still happens there.
+name: nixpkgs hydrafix b12-aarch64
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        # shard "i/n" builds the entries of jobs.txt whose index mod n is i;
+        # entry 6 (kftray) gets shard 5/6 to itself, with the extra disk.
+        shard: [0/6, 1/6, 2/6, 3/6, 4/6, 5/6]
+        variant: [base]
+        include:
+          - { runner: ubuntu-24.04-arm }
+          - { variant: base, repo: NixOS/nixpkgs, rev: aa994752b26810444f71141fd14eb427c0748824 }
+          - { shard: 5/6, bigdisk: true }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      # Builds that need more than the runner's ~14 GB free disk.
+      - uses: wimpysworld/nothing-but-nix@main
+        if: matrix.bigdisk
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: sandbox = true
+      - name: Build
+        env:
+          REPO: ${{ matrix.repo }}
+          REV: ${{ matrix.rev }}
+          VARIANT: ${{ matrix.variant }}
+          SHARD: ${{ matrix.shard }}
+        run: bash -x hydrafix/build.sh
+      - name: Pack the results
+        if: always()
+        run: tar -cf results.tar results
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.runner }}-${{ matrix.variant }}-${{ strategy.job-index }}
+          path: results.tar
