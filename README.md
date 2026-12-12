@@ -1,47 +1,14 @@
-<!--
-SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+# nixpkgs aarch64-darwin: qucs-s, c3c and libopenshot build failures on Hydra
 
-SPDX-License-Identifier: 0BSD OR CC0-1.0
--->
+Base: Nixpkgs a39616e2c1c51a6ce9c7476f98004d7c4723dc06, macos-latest runners.
 
-# runner-sandbox
+| Run | What | Outcome |
+| --- | --- | --- |
+| 48881389963 | master with sandbox true and false; variants qa, qb (qucs-s) and pr (libopenshot, PR NixOS/nixpkgs#587660 adapted) with sandbox true | master: qucs-s fails (true, false), libopenshot fails (true, false), c3c fails only with true and passes with false; qa gets past qt3_compat then fails in healer.cpp (libc++ 22 std::set<QPoint>); qb fails as master; pr passes |
+| 48954856592 | variants qc (qucs-s fix) and ca (c3c fix), sandbox true and false | all four builds pass |
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Root causes:
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
-
-## Setup
-
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- qucs-s: `qt3_compat` takes Qt include directories without linking `Qt6::Widgets`, so the framework headers are not found (`include_next`), and libc++ 22 compares `std::set<QPoint>` keys with `std::less<void>`, bypassing the `std::less<QPoint>` specialization.
+- c3c: the test suite compiles scripts with a nested c3c that looks for the macOS SDK in Xcode or the Command Line Tools, hidden by the sandbox, then in `$XDG_CACHE_HOME/c3/MacOSX.sdk`.
+- libopenshot: tests load `@rpath/libopenshot-audio.10.dylib` without an rpath; open PR NixOS/nixpkgs#587660 fixes it.
