@@ -1,0 +1,133 @@
+this derivation will be built:
+  /nix/store/hvybi4vmyy8gac8h64lfh84ply0aiqws-rs-tftpd-1.0.0.drv
+these 2 paths will be fetched (3.2 MiB download, 22.1 MiB unpacked):
+  /nix/store/3ykn01n3gmaz3dpnckqsfkw9wm9kxr4y-rs-tftpd-1.0.0-vendor
+  /nix/store/c4i1nzrj7ri2d14k55yjwb3jnp8pncky-source
+copying path '/nix/store/3ykn01n3gmaz3dpnckqsfkw9wm9kxr4y-rs-tftpd-1.0.0-vendor' from 'https://cache.nixos.org'...
+copying path '/nix/store/c4i1nzrj7ri2d14k55yjwb3jnp8pncky-source' from 'https://cache.nixos.org'...
+building '/nix/store/hvybi4vmyy8gac8h64lfh84ply0aiqws-rs-tftpd-1.0.0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/c4i1nzrj7ri2d14k55yjwb3jnp8pncky-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+Executing cargoSetupPostPatchHook
+Validating consistency between /nix/var/nix/builds/nix-5138-3341684010/source/Cargo.lock and /nix/var/nix/builds/nix-5138-3341684010/rs-tftpd-1.0.0-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Executing cargoBuildHook
+cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release --features=client
+   Compiling libc v0.2.186
+   Compiling signal-hook v0.4.4
+   Compiling tftpd v1.0.0 (/nix/var/nix/builds/nix-5138-3341684010/source)
+   Compiling errno v0.3.14
+   Compiling signal-hook-registry v1.4.8
+    Finished `release` profile [optimized] target(s) in 2.47s
+Executing cargoInstallPostBuildHook
+Finished cargoInstallPostBuildHook
+Finished cargoBuildHook
+Running phase: checkPhase
+Executing cargoCheckHook
+cargoCheckHook flags: -j 3 --profile release --features=client --target aarch64-apple-darwin --offline --
+   Compiling tftpd v1.0.0 (/nix/var/nix/builds/nix-5138-3341684010/source)
+    Finished `release` profile [optimized] target(s) in 1.56s
+     Running unittests src/lib.rs (target/aarch64-apple-darwin/release/deps/tftpd-6cd499b0df0cf5d8)
+
+running 46 tests
+test client_config::tests::converts_file_path_abs ... ok
+test client_config::tests::parses_file_paths ... ok
+test client_config::tests::parses_full_config ... ok
+test client_config::tests::parses_partial_config ... ok
+test config::tests::parses_config_with_ipv6 ... ok
+test config::tests::initializes_duplicate_packets_as_zero ... ok
+test config::tests::parses_full_config ... ok
+test config::tests::parses_some_config ... ok
+test config::tests::returns_error_on_invalid_down_directory ... ok
+test config::tests::returns_error_on_invalid_directory ... ok
+test config::tests::returns_error_on_invalid_duplicate_packets ... ok
+test config::tests::returns_error_on_invalid_ip ... ok
+test config::tests::returns_error_on_invalid_port ... ok
+test config::tests::returns_error_on_invalid_up_directory ... ok
+test config::tests::sets_receive_directory_to_directory ... ok
+test config::tests::returns_error_on_max_duplicate_packets ... ok
+test config::tests::sets_send_directory_to_directory ... ok
+test convert::tests::converts_to_string ... ok
+test convert::tests::converts_to_string_with_index ... ok
+test convert::tests::converts_to_u16 ... ok
+test convert::tests::returns_error_on_short_array ... ok
+test packet::tests::parses_ack ... ok
+test packet::tests::parses_data ... ok
+test packet::tests::parses_error ... ok
+test packet::tests::parses_error_without_message ... ok
+test packet::tests::parses_read_request ... ok
+test packet::tests::parses_oack ... ok
+test packet::tests::parses_read_request_with_options ... ok
+test packet::tests::parses_write_request ... ok
+test packet::tests::parses_write_request_with_options ... ok
+test packet::tests::serializes_ack ... ok
+test packet::tests::serializes_data ... ok
+test packet::tests::serializes_error ... ok
+test packet::tests::serializes_oack ... ok
+test packet::tests::serializes_rrq ... ok
+test packet::tests::serializes_rrq_with_options ... ok
+test packet::tests::serializes_wrq ... ok
+test server::tests::converts_file_path ... ok
+test packet::tests::serializes_wrq_with_options ... ok
+test server::tests::parses_default_options ... ok
+test server::tests::parses_read_options ... ok
+test server::tests::parses_write_options ... ok
+test server::tests::validates_file_path ... ok
+test socket::tests::test_recv ... FAILED
+test window::tests::adds_to_and_empties_window ... ok
+test window::tests::fills_and_removes_from_window ... ok
+
+failures:
+
+---- socket::tests::test_recv stdout ----
+
+thread 'socket::tests::test_recv' (19983) panicked at src/socket.rs:256:44:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    socket::tests::test_recv
+
+test result: FAILED. 45 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+error: Cannot build '/nix/store/hvybi4vmyy8gac8h64lfh84ply0aiqws-rs-tftpd-1.0.0.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/8l38900658p77xs2wqrqn7gr2w8qvka4-rs-tftpd-1.0.0
+       Last 25 log lines:
+       > test server::tests::converts_file_path ... ok
+       > test packet::tests::serializes_wrq_with_options ... ok
+       > test server::tests::parses_default_options ... ok
+       > test server::tests::parses_read_options ... ok
+       > test server::tests::parses_write_options ... ok
+       > test server::tests::validates_file_path ... ok
+       > test socket::tests::test_recv ... FAILED
+       > test window::tests::adds_to_and_empties_window ... ok
+       > test window::tests::fills_and_removes_from_window ... ok
+       >
+       > failures:
+       >
+       > ---- socket::tests::test_recv stdout ----
+       >
+       > thread 'socket::tests::test_recv' (19983) panicked at src/socket.rs:256:44:
+       > called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       >
+       >
+       > failures:
+       >     socket::tests::test_recv
+       >
+       > test result: FAILED. 45 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+       >
+       > error: test failed, to rerun pass `--lib`
+       For full logs, run:
+         nix log /nix/store/hvybi4vmyy8gac8h64lfh84ply0aiqws-rs-tftpd-1.0.0.drv

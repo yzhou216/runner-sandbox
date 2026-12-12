@@ -1,0 +1,394 @@
+this derivation will be built:
+  /nix/store/vs16h2an9lh46fbpb0x4a60xnh87drz8-encrypted-dns-server-0.9.22.drv
+these 3 paths will be fetched (24.5 MiB download, 180.5 MiB unpacked):
+  /nix/store/dn089j5l9mwhfzv3dn7rj8bdqq3xas84-encrypted-dns-server-0.9.22-vendor
+  /nix/store/vjza048a3qxf9wb1rk8h16yvgpvfinpc-libsodium-1.0.22-unstable-2026-11-07-dev
+  /nix/store/nbqjypz5gjw66qncpymiipkd4shliaih-source
+copying path '/nix/store/nbqjypz5gjw66qncpymiipkd4shliaih-source' from 'https://cache.nixos.org'...
+copying path '/nix/store/dn089j5l9mwhfzv3dn7rj8bdqq3xas84-encrypted-dns-server-0.9.22-vendor' from 'https://cache.nixos.org'...
+copying path '/nix/store/vjza048a3qxf9wb1rk8h16yvgpvfinpc-libsodium-1.0.22-unstable-2026-11-07-dev' from 'https://cache.nixos.org'...
+building '/nix/store/vs16h2an9lh46fbpb0x4a60xnh87drz8-encrypted-dns-server-0.9.22.drv'...
+Using versionCheckHook
+Running phase: unpackPhase
+unpacking source archive /nix/store/nbqjypz5gjw66qncpymiipkd4shliaih-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+Executing cargoSetupPostPatchHook
+Validating consistency between /nix/var/nix/builds/nix-54514-2056008396/source/Cargo.lock and /nix/var/nix/builds/nix-54514-2056008396/encrypted-dns-server-0.9.22-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Executing cargoBuildHook
+cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release
+   Compiling libc v0.2.189
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling rustix v1.1.4
+   Compiling httparse v1.10.1
+   Compiling cfg-if v1.0.4
+   Compiling syn v3.0.5
+   Compiling find-msvc-tools v0.1.12
+   Compiling crc32fast v1.5.1
+   Compiling shlex v2.0.1
+   Compiling equivalent v1.0.2
+   Compiling cc v1.4.5
+   Compiling serde_core v1.0.229
+   Compiling futures-core v0.3.34
+   Compiling memchr v2.8.3
+   Compiling pin-project-lite v0.2.17
+   Compiling log v0.4.34
+   Compiling errno v0.3.14
+   Compiling bytes v1.12.1
+   Compiling itoa v1.0.18
+   Compiling bitflags v2.13.1
+   Compiling foldhash v0.2.0
+   Compiling allocator-api2 v0.2.21
+   Compiling futures-sink v0.3.34
+   Compiling futures-channel v0.3.34
+   Compiling http v1.5.0
+   Compiling hashbrown v0.16.1
+   Compiling no_std_io2 v0.9.4
+   Compiling hashbrown v0.17.1
+   Compiling zlib-rs v0.6.7
+   Compiling base64 v0.23.1
+   Compiling rle-decode-fast v1.0.3
+   Compiling bumpalo v3.20.3
+   Compiling smallvec v1.16.0
+   Compiling simd-adler32 v0.3.10
+   Compiling zopfli v0.8.3
+   Compiling libflate_lz77 v2.3.0
+   Compiling ureq-proto v0.6.2
+   Compiling xattr v1.6.1
+   Compiling flate2 v1.1.10
+   Compiling indexmap v2.14.2
+   Compiling filetime v0.2.29
+   Compiling percent-encoding v2.3.2
+   Compiling dary_heap v0.3.9
+   Compiling utf8-zero v0.8.1
+   Compiling adler32 v1.2.0
+   Compiling cfg_aliases v0.2.2
+   Compiling parking_lot_core v0.9.12
+   Compiling typed-path v0.12.3
+   Compiling libflate v2.3.2
+   Compiling nix v0.30.1
+   Compiling ureq v3.4.1
+   Compiling zip v8.6.0
+   Compiling tar v0.4.46
+   Compiling http-body v1.1.0
+   Compiling futures-macro v0.3.34
+   Compiling libmimalloc-sys v0.1.49
+   Compiling mio v1.2.3
+   Compiling socket2 v0.6.5
+   Compiling syn v2.0.119
+   Compiling slab v0.4.12
+   Compiling futures-io v0.3.34
+   Compiling serde v1.0.229
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling pkg-config v0.3.34
+   Compiling thiserror v1.0.69
+   Compiling scopeguard v1.2.0
+   Compiling vcpkg v0.2.15
+   Compiling futures-task v0.3.34
+   Compiling minisign-verify v0.2.5
+   Compiling futures-util v0.3.34
+   Compiling libsodium-sys-stable v1.24.0
+   Compiling thiserror-impl v1.0.69
+   Compiling lock_api v0.4.14
+   Compiling tokio v1.53.1
+   Compiling terminal_size v0.4.4
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling winnow v1.0.4
+   Compiling rlimit v0.11.0
+   Compiling prometheus v0.13.4
+   Compiling anstyle v1.0.14
+   Compiling anyhow v1.0.104
+   Compiling httpdate v1.0.3
+   Compiling atomic-waker v1.1.2
+   Compiling jiff-core v0.1.0
+   Compiling clap_lex v1.1.0
+   Compiling hyper v1.11.1
+   Compiling jiff v0.2.35
+   Compiling clap_builder v4.6.6
+   Compiling toml_parser v1.1.3+spec-1.1.0
+   Compiling env_filter v2.0.0
+   Compiling enum-ordinalize v4.4.2
+   Compiling parking_lot v0.12.5
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling serde_spanned v1.1.1
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling toml_writer v1.1.2+spec-1.1.0
+   Compiling fnv v1.0.7
+   Compiling ct-codecs v1.1.7
+   Compiling lazy_static v1.5.0
+   Compiling byteorder v1.5.0
+   Compiling dnsstamps v0.1.10
+   Compiling toml v1.1.5+spec-1.1.0
+   Compiling serde-big-array v0.5.1
+   Compiling rand v0.10.2
+   Compiling futures v0.3.34
+   Compiling privdrop v0.5.6
+   Compiling educe v0.7.6
+   Compiling env_logger v0.11.11
+   Compiling mimalloc v0.1.52
+   Compiling clap v4.6.6
+   Compiling hyper-util v0.1.20
+   Compiling http-body-util v0.1.5
+   Compiling serde_derive v1.0.229
+   Compiling daemonize-simple v0.1.6
+   Compiling coarsetime v0.1.37
+   Compiling siphasher v1.0.3
+   Compiling rustc-hash v2.1.3
+   Compiling slabigator v0.9.5
+   Compiling sieve-cache v1.1.6
+   Compiling ipext v0.1.0
+   Compiling encrypted-dns v0.9.22 (/nix/var/nix/builds/nix-54514-2056008396/source)
+warning: use of deprecated constant `std::usize::MAX`: replaced by the `MAX` associated constant on this type
+   --> src/dns.rs:162:31
+    |
+162 |     debug_assert!(std::usize::MAX > 0xffff);
+    |                               ^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated constant `std::usize::MAX`: replaced by the `MAX` associated constant on this type
+   --> src/dns.rs:200:31
+    |
+200 |     debug_assert!(std::usize::MAX > 0xffff);
+    |                               ^^^
+
+warning: use of deprecated constant `std::usize::MAX`: replaced by the `MAX` associated constant on this type
+   --> src/dns.rs:237:31
+    |
+237 |     debug_assert!(std::usize::MAX > 0xffff);
+    |                               ^^^
+
+warning: `encrypted-dns` (bin "encrypted-dns") generated 3 warnings
+    Finished `release` profile [optimized] target(s) in 35.88s
+Executing cargoInstallPostBuildHook
+Finished cargoInstallPostBuildHook
+Finished cargoBuildHook
+buildPhase completed in 36 seconds
+Running phase: checkPhase
+Executing cargoCheckHook
+cargoCheckHook flags: -j 3 --profile release --target aarch64-apple-darwin --offline --
+   Compiling libc v0.2.189
+   Compiling cfg-if v1.0.4
+   Compiling futures-core v0.3.34
+   Compiling pin-project-lite v0.2.17
+   Compiling futures-sink v0.3.34
+   Compiling bytes v1.12.1
+   Compiling bitflags v2.13.1
+   Compiling futures-channel v0.3.34
+   Compiling serde_core v1.0.229
+   Compiling itoa v1.0.18
+   Compiling smallvec v1.16.0
+   Compiling http v1.5.0
+   Compiling errno v0.3.14
+   Compiling memchr v2.8.3
+   Compiling http-body v1.1.0
+   Compiling rustix v1.1.4
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.3
+   Compiling rand_core v0.10.1
+   Compiling futures-task v0.3.34
+   Compiling scopeguard v1.2.0
+   Compiling slab v0.4.12
+   Compiling futures-io v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling lock_api v0.4.14
+   Compiling httparse v1.10.1
+   Compiling terminal_size v0.4.4
+   Compiling tokio v1.53.1
+   Compiling parking_lot_core v0.9.12
+   Compiling atomic-waker v1.1.2
+   Compiling winnow v1.0.4
+   Compiling clap_lex v1.1.0
+   Compiling jiff-core v0.1.0
+   Compiling log v0.4.34
+   Compiling anstyle v1.0.14
+   Compiling httpdate v1.0.3
+   Compiling clap_builder v4.6.6
+   Compiling env_filter v2.0.0
+   Compiling jiff v0.2.35
+   Compiling hyper v1.11.1
+   Compiling futures-executor v0.3.34
+   Compiling toml_parser v1.1.3+spec-1.1.0
+   Compiling parking_lot v0.12.5
+   Compiling nix v0.30.1
+   Compiling libmimalloc-sys v0.1.49
+   Compiling thiserror v1.0.69
+   Compiling serde v1.0.229
+   Compiling getrandom v0.4.3
+   Compiling chacha20 v0.10.2
+   Compiling serde_spanned v1.1.1
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling toml_writer v1.1.2+spec-1.1.0
+   Compiling ct-codecs v1.1.7
+   Compiling fnv v1.0.7
+   Compiling byteorder v1.5.0
+   Compiling lazy_static v1.5.0
+   Compiling prometheus v0.13.4
+   Compiling toml v1.1.5+spec-1.1.0
+   Compiling dnsstamps v0.1.10
+   Compiling rand v0.10.2
+   Compiling libsodium-sys-stable v1.24.0
+   Compiling serde-big-array v0.5.1
+   Compiling privdrop v0.5.6
+   Compiling mimalloc v0.1.52
+   Compiling rlimit v0.11.0
+   Compiling hyper-util v0.1.20
+   Compiling futures v0.3.34
+   Compiling env_logger v0.11.11
+   Compiling clap v4.6.6
+   Compiling anyhow v1.0.104
+   Compiling http-body-util v0.1.5
+   Compiling coarsetime v0.1.37
+   Compiling daemonize-simple v0.1.6
+   Compiling ipext v0.1.0
+   Compiling siphasher v1.0.3
+   Compiling rustc-hash v2.1.3
+   Compiling slabigator v0.9.5
+   Compiling sieve-cache v1.1.6
+   Compiling encrypted-dns v0.9.22 (/nix/var/nix/builds/nix-54514-2056008396/source)
+warning: use of deprecated constant `std::usize::MAX`: replaced by the `MAX` associated constant on this type
+   --> src/dns.rs:162:31
+    |
+162 |     debug_assert!(std::usize::MAX > 0xffff);
+    |                               ^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated constant `std::usize::MAX`: replaced by the `MAX` associated constant on this type
+   --> src/dns.rs:200:31
+    |
+200 |     debug_assert!(std::usize::MAX > 0xffff);
+    |                               ^^^
+
+warning: use of deprecated constant `std::usize::MAX`: replaced by the `MAX` associated constant on this type
+   --> src/dns.rs:237:31
+    |
+237 |     debug_assert!(std::usize::MAX > 0xffff);
+    |                               ^^^
+
+warning: `encrypted-dns` (bin "encrypted-dns" test) generated 3 warnings
+    Finished `release` profile [optimized] target(s) in 24.19s
+     Running unittests src/main.rs (target/aarch64-apple-darwin/release/deps/encrypted_dns-5bb7c45bd6160d7c)
+
+running 33 tests
+test anonymized_dns::tests::certificate_validation_ignores_bytes_beyond_the_received_datagram ... ok
+test anonymized_dns::tests::only_txt_in_answers_are_certificate_responses ... ok
+test anonymized_dns::tests::complete_cached_certificate_is_reused_when_it_fits ... ok
+test anonymized_dns::tests::cached_certificate_respects_the_current_query_size ... ok
+test anonymized_dns::tests::truncated_certificate_does_not_replace_a_complete_response ... ok
+test blacklist::tests::case_insensitive ... ok
+test blacklist::tests::deep_subdomain_matches_short_suffix ... ok
+test blacklist::tests::empty_blacklist ... ok
+test blacklist::tests::exact_match ... ok
+test blacklist::tests::parent_of_blocked_is_not_blocked ... ok
+test blacklist::tests::unrelated_name_does_not_match ... ok
+test blacklist::tests::suffix_match_single_label ... ok
+test dns::tests::ttl_processing_accepts_responses_without_resource_records ... ok
+test dns::tests::txt_cert_rr_len_matches_appended_bytes ... ok
+test dnscrypt::tests::classical_responses_fit_and_round_trip_at_padding_boundaries ... ok
+test dnscrypt::tests::pq_ticket_is_withheld_before_the_response_is_truncated ... ok
+test metrics::tests::idle_metrics_connections_time_out ... FAILED
+test config::tests::save_state_to_a_bare_filename ... ok
+test quic_proxy::tests::cert_query_is_dns_query ... ok
+test quic_proxy::tests::long_header_detection ... ok
+test quic_proxy::tests::quic_ranges_match_rfc9443 ... ok
+test quic_proxy::tests::quic_v1_initial_is_not_mistaken_for_dns_query ... ok
+test quic_proxy::tests::reserved_magics_fall_in_quic_ranges ... ok
+test rate_limiter::tests::test_rate_limiter_allows_initial_requests ... ok
+test rate_limiter::tests::test_rate_limiter_exhausts_tokens ... ok
+test rate_limiter::tests::test_rate_limiter_separate_clients ... ok
+test resolver::tests::stale_response_restores_the_current_client_question ... FAILED
+test resolver::tests::tcp_rejects_an_echoed_query ... FAILED
+test resolver::tests::truncated_fresh_and_cached_responses_restore_the_current_client_question ... FAILED
+test resolver::tests::udp_failover_reaches_the_second_upstream_within_the_request_timeout ... FAILED
+test resolver::tests::udp_rejects_an_echoed_query ... FAILED
+test pq::tests::appendix3_vectors ... ok
+test dnscrypt::tests::pq_responses_fit_the_query_size_budget ... ok
+
+failures:
+
+---- metrics::tests::idle_metrics_connections_time_out stdout ----
+
+thread 'metrics::tests::idle_metrics_connections_time_out' (174640) panicked at src/metrics.rs:140:71:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- resolver::tests::stale_response_restores_the_current_client_question stdout ----
+
+thread 'resolver::tests::stale_response_restores_the_current_client_question' (174650) panicked at src/resolver.rs:453:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- resolver::tests::tcp_rejects_an_echoed_query stdout ----
+
+thread 'resolver::tests::tcp_rejects_an_echoed_query' (174651) panicked at src/resolver.rs:593:67:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- resolver::tests::truncated_fresh_and_cached_responses_restore_the_current_client_question stdout ----
+
+thread 'resolver::tests::truncated_fresh_and_cached_responses_restore_the_current_client_question' (174652) panicked at src/resolver.rs:491:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- resolver::tests::udp_failover_reaches_the_second_upstream_within_the_request_timeout stdout ----
+
+thread 'resolver::tests::udp_failover_reaches_the_second_upstream_within_the_request_timeout' (174653) panicked at src/resolver.rs:559:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- resolver::tests::udp_rejects_an_echoed_query stdout ----
+
+thread 'resolver::tests::udp_rejects_an_echoed_query' (174654) panicked at src/resolver.rs:535:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+
+failures:
+    metrics::tests::idle_metrics_connections_time_out
+    resolver::tests::stale_response_restores_the_current_client_question
+    resolver::tests::tcp_rejects_an_echoed_query
+    resolver::tests::truncated_fresh_and_cached_responses_restore_the_current_client_question
+    resolver::tests::udp_failover_reaches_the_second_upstream_within_the_request_timeout
+    resolver::tests::udp_rejects_an_echoed_query
+
+test result: FAILED. 27 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--bin encrypted-dns`
+error: Cannot build '/nix/store/vs16h2an9lh46fbpb0x4a60xnh87drz8-encrypted-dns-server-0.9.22.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/rhr495hpjpcx92mwipa6v0sfw92058sj-encrypted-dns-server-0.9.22
+       Last 25 log lines:
+       > thread 'resolver::tests::truncated_fresh_and_cached_responses_restore_the_current_client_question' (174652) panicked at src/resolver.rs:491:63:
+       > called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+       >
+       > ---- resolver::tests::udp_failover_reaches_the_second_upstream_within_the_request_timeout stdout ----
+       >
+       > thread 'resolver::tests::udp_failover_reaches_the_second_upstream_within_the_request_timeout' (174653) panicked at src/resolver.rs:559:63:
+       > called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+       >
+       > ---- resolver::tests::udp_rejects_an_echoed_query stdout ----
+       >
+       > thread 'resolver::tests::udp_rejects_an_echoed_query' (174654) panicked at src/resolver.rs:535:63:
+       > called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+       >
+       >
+       > failures:
+       >     metrics::tests::idle_metrics_connections_time_out
+       >     resolver::tests::stale_response_restores_the_current_client_question
+       >     resolver::tests::tcp_rejects_an_echoed_query
+       >     resolver::tests::truncated_fresh_and_cached_responses_restore_the_current_client_question
+       >     resolver::tests::udp_failover_reaches_the_second_upstream_within_the_request_timeout
+       >     resolver::tests::udp_rejects_an_echoed_query
+       >
+       > test result: FAILED. 27 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+       >
+       > error: test failed, to rerun pass `--bin encrypted-dns`
+       For full logs, run:
+         nix log /nix/store/vs16h2an9lh46fbpb0x4a60xnh87drz8-encrypted-dns-server-0.9.22.drv

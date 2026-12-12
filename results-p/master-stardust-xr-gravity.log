@@ -1,0 +1,248 @@
+this derivation will be built:
+  /nix/store/m379mb73qw4s5ig37rlmklwdziq9c5vb-stardust-xr-gravity-0.52.0.drv
+these 2 paths will be fetched (19.0 MiB download, 214.0 MiB unpacked):
+  /nix/store/i8726qrwa5m2mw771x9r821v370pzbn8-source
+  /nix/store/n1wzncvxjx4isb08kf1f0aicr3ad6bav-stardust-xr-gravity-0.52.0-vendor
+copying path '/nix/store/i8726qrwa5m2mw771x9r821v370pzbn8-source' from 'https://cache.nixos.org'...
+copying path '/nix/store/n1wzncvxjx4isb08kf1f0aicr3ad6bav-stardust-xr-gravity-0.52.0-vendor' from 'https://cache.nixos.org'...
+building '/nix/store/m379mb73qw4s5ig37rlmklwdziq9c5vb-stardust-xr-gravity-0.52.0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/i8726qrwa5m2mw771x9r821v370pzbn8-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+Executing cargoSetupPostPatchHook
+Validating consistency between /nix/var/nix/builds/nix-96217-728058347/source/Cargo.lock and /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Executing cargoBuildHook
+cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release
+   Compiling unicode-ident v1.0.24
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling libc v0.2.189
+   Compiling parking_lot_core v0.9.12
+   Compiling crossbeam-utils v0.8.22
+   Compiling syn v3.0.4
+   Compiling find-msvc-tools v0.1.11
+   Compiling object v0.39.1
+   Compiling shlex v2.0.1
+   Compiling cc v1.4.4
+   Compiling memchr v2.8.3
+   Compiling cfg-if v1.0.4
+   Compiling syn v2.0.119
+   Compiling futures-macro v0.3.34
+   Compiling thiserror v2.0.20
+   Compiling ar_archive_writer v0.5.3
+   Compiling pin-project-lite v0.2.17
+   Compiling thiserror-impl v2.0.20
+   Compiling psm v0.1.32
+   Compiling stacker v0.1.25
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.2
+   Compiling slab v0.4.12
+   Compiling rustix v1.1.4
+   Compiling futures-task v0.3.34
+   Compiling futures-core v0.3.34
+   Compiling smallvec v1.15.2
+   Compiling once_cell v1.21.4
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling futures-util v0.3.34
+   Compiling tokio v1.53.1
+   Compiling errno v0.3.14
+   Compiling futures-sink v0.3.34
+   Compiling bytes v1.12.1
+   Compiling equivalent v1.0.2
+   Compiling hashbrown v0.14.5
+   Compiling foldhash v0.1.5
+   Compiling allocator-api2 v0.2.21
+   Compiling bitflags v2.13.1
+   Compiling unicode-segmentation v1.13.3
+   Compiling dashmap v6.2.1
+   Compiling tokio-util v0.7.19
+   Compiling hashbrown v0.15.5
+   Compiling gluon-derive v0.1.0 (https://github.com/technobaboo/gluon?branch=refactor%2Fstrongipc#b950c3bc)
+   Compiling serde_core v1.0.229
+   Compiling autocfg v1.5.1
+   Compiling prettyplease v0.2.37
+   Compiling num-traits v0.2.19
+   Compiling strong-ipc v0.1.0 (https://github.com/technobaboo/strong-ipc#4dddd5ed)
+   Compiling chumsky v0.12.0
+error[E0432]: unresolved import `rustix::net::UCred`
+  --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/node.rs:10:5
+   |
+10 | use rustix::net::UCred;
+   |     ^^^^^^^^^^^^^-----
+   |                  |
+   |                  no `UCred` in `net`
+
+error[E0432]: unresolved import `rustix::net::UCred`
+  --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:19:2
+   |
+19 |     UCred,
+   |     ^^^^^ no `UCred` in `net`
+
+error[E0432]: unresolved import `rustix::net::UCred`
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/lib.rs:107:9
+    |
+107 | pub use rustix::net::UCred;
+    |         ^^^^^^^^^^^^^-----
+    |                      |
+    |                      no `UCred` in `net`
+
+   Compiling convert_case v0.11.0
+error[E0425]: cannot find type `UCred` in module `$crate::net`
+  --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:42:2
+   |
+42 |     rustix::cmsg_space!(ScmRights(EXPECTED_FDS), ScmCredentials(1));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `$crate::net`
+   |
+   = note: this error originates in the macro `$crate::cmsg_aligned_space` which comes from the expansion of the macro `rustix::cmsg_space` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0425]: cannot find type `UCred` in module `$crate::net`
+  --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:51:2
+   |
+51 |     rustix::cmsg_space!(ScmRights(MAX_FDS), ScmCredentials(1));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `$crate::net`
+   |
+   = note: this error originates in the macro `$crate::cmsg_aligned_space` which comes from the expansion of the macro `rustix::cmsg_space` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0425]: cannot find function `set_socket_passcred` in module `net::sockopt`
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:336:24
+    |
+336 |     let _ = net::sockopt::set_socket_passcred(fd, true);
+    |                           ^^^^^^^^^^^^^^^^^^^ not found in `net::sockopt`
+    |
+note: found an item that was configured out
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-registry-0/rustix-1.1.4/src/net/sockopt.rs:395:8
+    |
+392 | #[cfg(linux_kernel)]
+    |       ------------ the item is gated here
+...
+395 | pub fn set_socket_passcred<Fd: AsFd>(fd: Fd, value: bool) -> io::Result<()> {
+    |        ^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/capability.rs:50:6
+   |
+50 |     Ok((stat.st_dev, stat.st_ino))
+   |         ^^^^^^^^^^^ expected `u64`, found `i32`
+   |
+help: you can convert an `i32` to a `u64` and panic if the converted value doesn't fit
+   |
+50 |     Ok((stat.st_dev.try_into().unwrap(), stat.st_ino))
+   |                    ++++++++++++++++++++
+
+error[E0599]: no associated function or constant named `NOSIGNAL` found for struct `SendFlags` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:166:35
+    |
+166 |     SendFlags::DONTWAIT | SendFlags::NOSIGNAL | SendFlags::EOR
+    |                                      ^^^^^^^^ associated function or constant not found in `SendFlags`
+
+error[E0599]: no associated function or constant named `NONBLOCK` found for struct `SocketFlags` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:174:16
+    |
+174 |         SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
+    |                      ^^^^^^^^ associated function or constant not found in `SocketFlags`
+
+error[E0599]: no associated function or constant named `CLOEXEC` found for struct `SocketFlags` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:174:40
+    |
+174 |         SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
+    |                                              ^^^^^^^ associated function or constant not found in `SocketFlags`
+
+error[E0599]: no associated function or constant named `NONBLOCK` found for struct `SocketFlags` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:189:16
+    |
+189 |         SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
+    |                      ^^^^^^^^ associated function or constant not found in `SocketFlags`
+
+error[E0599]: no associated function or constant named `CLOEXEC` found for struct `SocketFlags` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:189:40
+    |
+189 |         SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
+    |                                              ^^^^^^^ associated function or constant not found in `SocketFlags`
+
+error[E0599]: no associated function or constant named `NONBLOCK` found for struct `SocketFlags` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:203:16
+    |
+203 |         SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
+    |                      ^^^^^^^^ associated function or constant not found in `SocketFlags`
+
+error[E0599]: no associated function or constant named `CLOEXEC` found for struct `SocketFlags` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:203:40
+    |
+203 |         SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
+    |                                              ^^^^^^^ associated function or constant not found in `SocketFlags`
+
+error[E0599]: no associated function or constant named `CMSG_CLOEXEC` found for struct `RecvFlags` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:295:14
+    |
+295 |         RecvFlags::CMSG_CLOEXEC | RecvFlags::TRUNC,
+    |                    ^^^^^^^^^^^^ associated function or constant not found in `RecvFlags`
+
+error[E0599]: no associated function or constant named `TRUNC` found for struct `RecvFlags` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:295:40
+    |
+295 |         RecvFlags::CMSG_CLOEXEC | RecvFlags::TRUNC,
+    |                                              ^^^^^ associated function or constant not found in `RecvFlags`
+
+error[E0599]: no variant, associated function, or constant named `ScmCredentials` found for enum `RecvAncillaryMessage<'a>` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:303:26
+    |
+303 |             RecvAncillaryMessage::ScmCredentials(c) => creds = Some(c),
+    |                                   ^^^^^^^^^^^^^^ variant, associated function, or constant not found in `RecvAncillaryMessage<'_>`
+
+error[E0599]: no associated function or constant named `NONBLOCK` found for struct `SocketFlags` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:322:16
+    |
+322 |         SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
+    |                      ^^^^^^^^ associated function or constant not found in `SocketFlags`
+
+error[E0599]: no associated function or constant named `CLOEXEC` found for struct `SocketFlags` in the current scope
+   --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:322:40
+    |
+322 |         SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
+    |                                              ^^^^^^^ associated function or constant not found in `SocketFlags`
+
+   Compiling signal-hook-registry v1.4.8
+Some errors have detailed explanations: E0308, E0425, E0432, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `strong-ipc` (lib) due to 19 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: Cannot build '/nix/store/m379mb73qw4s5ig37rlmklwdziq9c5vb-stardust-xr-gravity-0.52.0.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/ry9jyyqvw1n7lnjfngbbwrpmm4wpz83c-stardust-xr-gravity-0.52.0
+       Last 25 log lines:
+       >     |                                              ^^^^^ associated function or constant not found in `RecvFlags`
+       >
+       > error[E0599]: no variant, associated function, or constant named `ScmCredentials` found for enum `RecvAncillaryMessage<'a>` in the current scope
+       >    --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:303:26
+       >     |
+       > 303 |             RecvAncillaryMessage::ScmCredentials(c) => creds = Some(c),
+       >     |                                   ^^^^^^^^^^^^^^ variant, associated function, or constant not found in `RecvAncillaryMessage<'_>`
+       >
+       > error[E0599]: no associated function or constant named `NONBLOCK` found for struct `SocketFlags` in the current scope
+       >    --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:322:16
+       >     |
+       > 322 |         SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
+       >     |                      ^^^^^^^^ associated function or constant not found in `SocketFlags`
+       >
+       > error[E0599]: no associated function or constant named `CLOEXEC` found for struct `SocketFlags` in the current scope
+       >    --> /nix/var/nix/builds/nix-96217-728058347/stardust-xr-gravity-0.52.0-vendor/source-git-2/strong-ipc-0.1.0/src/wire.rs:322:40
+       >     |
+       > 322 |         SocketFlags::NONBLOCK | SocketFlags::CLOEXEC,
+       >     |                                              ^^^^^^^ associated function or constant not found in `SocketFlags`
+       >
+       >    Compiling signal-hook-registry v1.4.8
+       > Some errors have detailed explanations: E0308, E0425, E0432, E0599.
+       > For more information about an error, try `rustc --explain E0308`.
+       > error: could not compile `strong-ipc` (lib) due to 19 previous errors
+       > warning: build failed, waiting for other jobs to finish...
+       For full logs, run:
+         nix log /nix/store/m379mb73qw4s5ig37rlmklwdziq9c5vb-stardust-xr-gravity-0.52.0.drv

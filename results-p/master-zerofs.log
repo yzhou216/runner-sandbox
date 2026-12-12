@@ -1,0 +1,1625 @@
+this derivation will be built:
+  /nix/store/igcc4dndchkpqwjpdm27k8is1ii4p2bp-zerofs-2.3.5.drv
+these 2 paths will be fetched (85.9 MiB download, 688.6 MiB unpacked):
+  /nix/store/1vagky92axd67167zcppk1sq80mgjcqb-source
+  /nix/store/h3wiswwbiscr5wb85f8n1ahzkjcvhng9-zerofs-2.3.5-vendor
+copying path '/nix/store/1vagky92axd67167zcppk1sq80mgjcqb-source' from 'https://cache.nixos.org'...
+copying path '/nix/store/h3wiswwbiscr5wb85f8n1ahzkjcvhng9-zerofs-2.3.5-vendor' from 'https://cache.nixos.org'...
+building '/nix/store/igcc4dndchkpqwjpdm27k8is1ii4p2bp-zerofs-2.3.5.drv'...
+Using versionCheckHook
+Running phase: unpackPhase
+unpacking source archive /nix/store/1vagky92axd67167zcppk1sq80mgjcqb-source
+source root is source/zerofs
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+Executing cargoSetupPostPatchHook
+Validating consistency between /nix/var/nix/builds/nix-65157-1079175548/source/zerofs/Cargo.lock and /nix/var/nix/builds/nix-65157-1079175548/zerofs-2.3.5-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Executing cargoBuildHook
+cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling libc v0.2.189
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.6
+   Compiling syn v2.0.119
+   Compiling serde v1.0.229
+   Compiling smallvec v1.16.1
+   Compiling jobserver v0.1.35
+   Compiling log v0.4.34
+   Compiling shlex v2.0.1
+   Compiling pin-project-lite v0.2.17
+   Compiling find-msvc-tools v0.1.12
+   Compiling cc v1.4.6
+   Compiling once_cell v1.21.4
+   Compiling errno v0.3.14
+   Compiling parking_lot_core v0.9.12
+   Compiling serde_derive v1.0.229
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling version_check v0.9.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling foldhash v0.2.0
+   Compiling allocator-api2 v0.2.21
+   Compiling futures-core v0.3.34
+   Compiling equivalent v1.0.2
+   Compiling parking_lot v0.12.5
+   Compiling mio v1.2.3
+   Compiling tracing-core v0.1.36
+   Compiling hashbrown v0.17.1
+   Compiling tracing-attributes v0.1.31
+   Compiling memchr v2.8.3
+   Compiling bytes v1.12.1
+   Compiling itoa v1.0.18
+   Compiling tokio-macros v2.7.2
+   Compiling socket2 v0.6.5
+   Compiling tracing v0.1.44
+   Compiling slab v0.4.12
+   Compiling futures-sink v0.3.34
+   Compiling futures-macro v0.3.34
+   Compiling tokio v1.53.1
+   Compiling futures-channel v0.3.34
+   Compiling bitflags v2.13.2
+   Compiling futures-task v0.3.34
+   Compiling futures-io v0.3.34
+   Compiling typenum v1.20.1
+   Compiling futures-util v0.3.34
+   Compiling pkg-config v0.3.34
+   Compiling synstructure v0.14.0
+   Compiling generic-array v0.14.7
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling zerofrom-derive v0.1.8
+   Compiling cmake v0.1.58
+   Compiling zerofrom v0.1.8
+   Compiling yoke-derive v0.8.3
+   Compiling indexmap v2.14.2
+   Compiling hashbrown v0.15.5
+   Compiling subtle v2.6.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling anyhow v1.0.104
+   Compiling yoke v0.8.3
+   Compiling either v1.18.0
+   Compiling rustversion v1.0.23
+   Compiling zerovec-derive v0.11.6
+   Compiling autocfg v1.5.1
+   Compiling tokio-util v0.7.19
+   Compiling zerovec v0.11.8
+   Compiling crypto-common v0.1.7
+   Compiling http v1.5.0
+   Compiling displaydoc v0.2.7
+   Compiling zeroize v1.9.0
+   Compiling fs_extra v1.3.0
+   Compiling dunce v1.0.5
+   Compiling percent-encoding v2.3.2
+   Compiling zerocopy v0.8.57
+   Compiling aws-lc-sys v0.45.0
+   Compiling http-body v1.1.0
+   Compiling getrandom v0.3.4
+   Compiling tinystr v0.8.4
+   Compiling writeable v0.6.4
+   Compiling crossbeam-utils v0.8.23
+   Compiling tower-service v0.3.3
+   Compiling litemap v0.8.3
+   Compiling getrandom v0.4.3
+   Compiling thiserror v2.0.20
+   Compiling ryu v1.0.23
+   Compiling rand_core v0.10.1
+   Compiling icu_locale_core v2.1.1
+   Compiling zerotrie v0.2.5
+   Compiling potential_utf v0.1.6
+   Compiling thiserror-impl v2.0.20
+   Compiling ppv-lite86 v0.2.21
+   Compiling icu_properties_data v2.1.2
+   Compiling aws-lc-rs v1.18.1
+   Compiling heck v0.5.0
+   Compiling icu_normalizer_data v2.1.1
+   Compiling httparse v1.10.1
+   Compiling icu_provider v2.1.1
+   Compiling icu_collections v2.1.1
+   Compiling rand_core v0.9.5
+   Compiling hashbrown v0.16.1
+   Compiling try-lock v0.2.5
+   Compiling atomic-waker v1.1.2
+   Compiling fnv v1.0.7
+   Compiling h2 v0.4.19
+   Compiling want v0.3.1
+   Compiling chacha20 v0.10.2
+   Compiling block-buffer v0.10.4
+   Compiling sync_wrapper v1.0.2
+   Compiling base64 v0.22.1
+   Compiling core-foundation-sys v0.8.7
+   Compiling tower-layer v0.3.3
+   Compiling httpdate v1.0.3
+   Compiling itertools v0.14.0
+   Compiling digest v0.10.7
+   Compiling rand v0.10.2
+   Compiling icu_properties v2.1.2
+   Compiling hyper v1.11.1
+   Compiling icu_normalizer v2.1.1
+   Compiling rand_chacha v0.9.0
+   Compiling rustls-pki-types v1.15.1
+   Compiling num-traits v0.2.19
+   Compiling rustix v1.1.5
+   Compiling ipnet v2.12.2
+   Compiling rustls v0.23.45
+   Compiling untrusted v0.9.0
+   Compiling rustls-webpki v0.103.15
+   Compiling hyper-util v0.1.20
+   Compiling rand v0.9.5
+   Compiling idna_adapter v1.2.1
+   Compiling prost-derive v0.14.4
+   Compiling tower v0.5.3
+   Compiling http-body-util v0.1.5
+   Compiling form_urlencoded v1.2.2
+   Compiling itertools v0.15.0
+   Compiling crossbeam-epoch v0.9.21
+   Compiling utf8_iter v1.0.4
+   Compiling idna v1.1.0
+   Compiling zstd-sys v2.1.0+zstd.1.5.7
+   Compiling hybrid-array v0.4.15
+   Compiling proc-macro2-diagnostics v0.10.1
+   Compiling pin-project-internal v1.1.13
+   Compiling static_assertions v1.1.0
+   Compiling semver v1.0.28
+   Compiling ident_case v1.0.1
+   Compiling zmij v1.0.23
+   Compiling strsim v0.11.1
+   Compiling darling_core v0.20.11
+   Compiling pin-project v1.1.13
+   Compiling rustc_version v0.4.1
+   Compiling url v2.5.8
+   Compiling security-framework-sys v2.17.0
+   Compiling core-foundation v0.10.1
+   Compiling memoffset v0.9.1
+   Compiling async-trait v0.1.92
+   Compiling paste v1.0.15
+   Compiling unicode-segmentation v1.13.3
+   Compiling yansi v1.0.1
+   Compiling pulldown-cmark v0.13.4
+   Compiling signal-hook v0.3.18
+   Compiling unicode-width v0.2.2
+   Compiling serde_json v1.0.151
+   Compiling cfg_aliases v0.2.2
+   Compiling prettyplease v0.2.37
+   Compiling nix v0.31.3
+   Compiling convert_case v0.10.0
+   Compiling security-framework v3.7.0
+   Compiling darling_macro v0.20.11
+   Compiling tokio-rustls v0.26.5
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling twox-hash v2.1.4
+   Compiling strum_macros v0.28.0
+   Compiling castaway v0.2.4
+   Compiling lru v0.18.4
+   Compiling lz4-sys v1.11.1+lz4-1.10.0
+   Compiling num_threads v0.1.7
+   Compiling unicase v2.9.0
+   Compiling regex-syntax v0.8.11
+   Compiling foldhash v0.1.5
+   Compiling deranged v0.5.8
+   Compiling powerfmt v0.2.0
+   Compiling parking v2.2.1
+   Compiling num-conv v0.2.2
+   Compiling instability v0.3.10
+   Compiling zstd-safe v7.3.0
+   Compiling crc-catalog v2.5.0
+   Compiling time-core v0.1.9
+   Compiling time v0.3.55
+   Compiling crc v3.3.0
+   Compiling prost v0.14.4
+   Compiling event-listener v5.4.2
+   Compiling regex-automata v0.4.18
+   Compiling strum v0.28.0
+   Compiling compact_str v0.9.1
+   Compiling digest v0.11.3
+   Compiling rustls-platform-verifier v0.7.0
+   Compiling hyper-rustls v0.27.9
+   Compiling darling v0.20.11
+   Compiling derive_more-impl v2.1.1
+   Compiling unicode-truncate v2.0.1
+   Compiling tower-http v0.6.11
+   Compiling mixtrics v0.2.5
+   Compiling iana-time-zone v0.1.65
+   Compiling kasuari v0.4.12
+   Compiling rand_xoshiro v0.7.0
+   Compiling foyer-tokio v0.22.3
+   Compiling bincode v1.3.3
+   Compiling litrs v1.0.0
+   Compiling fastrand v2.5.0
+   Compiling indoc v2.0.7
+   Compiling base64 v0.23.1
+   Compiling spin v0.10.1
+   Compiling same-file v1.0.6
+   Compiling fixedbitset v0.5.7
+   Compiling winnow v0.7.15
+   Compiling critical-section v1.2.0
+   Compiling ratatui-core v0.1.2
+   Compiling petgraph v0.8.3
+   Compiling reqwest v0.13.5
+   Compiling walkdir v2.5.0
+   Compiling crc-fast v1.9.0
+   Compiling document-features v0.2.12
+   Compiling tempfile v3.27.0
+   Compiling foyer-common v0.22.3
+   Compiling chrono v0.4.45
+   Compiling signal-hook-mio v0.2.5
+   Compiling derive_more v2.1.1
+   Compiling foyer-intrusive-collections v0.10.0-dev
+   Compiling md-5 v0.11.0
+   Compiling regex v1.13.1
+   Compiling pulldown-cmark-to-cmark v22.0.1
+   Compiling event-listener-strategy v0.5.4
+   Compiling prost-types v0.14.4
+   Compiling serde_urlencoded v0.7.1
+   Compiling protobuf-src v2.1.1+27.1
+   Compiling futures-executor v0.3.34
+   Compiling mea v0.6.7
+   Compiling quick-xml v0.41.0
+   Compiling toml_datetime v0.6.11
+   Compiling serde_spanned v0.6.9
+   Compiling tikv-jemalloc-sys v0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8
+   Compiling uncased v0.9.10
+   Compiling thread_local v1.1.10
+   Compiling rust_decimal v1.43.0
+   Compiling thiserror v1.0.69
+   Compiling mime v0.3.17
+   Compiling arrayvec v0.7.8
+   Compiling small_ctor v0.1.2
+   Compiling multimap v0.10.1
+   Compiling toml_write v0.1.2
+   Compiling humantime v2.4.0
+   Compiling crossbeam-deque v0.8.8
+   Compiling web-time v1.1.0
+   Compiling utf8parse v0.2.2
+   Compiling cmsketch v0.2.4
+   Compiling anstyle-parse v1.0.0
+   Compiling fastant v0.1.11
+   Compiling object_store v0.14.2
+   Compiling toml_edit v0.22.27
+   Compiling foyer-memory v0.22.3
+   Compiling prost-build v0.14.4
+   Compiling axum-core v0.5.6
+   Compiling futures v0.3.34
+   Compiling crossterm v0.29.0
+   Compiling zstd v0.13.3
+   Compiling lz4 v1.28.1
+   Compiling tonic-build v0.14.5
+   Compiling pear_codegen v0.2.9
+   Compiling flatbuffers v25.12.19
+   Compiling fs4 v0.13.1
+   Compiling rapidhash v4.5.1
+   Compiling inout v0.1.4
+   Compiling objc2-core-foundation v0.3.2
+   Compiling line-clipping v0.3.8
+   Compiling figment v0.10.19
+   Compiling thiserror-impl v1.0.69
+   Compiling matchit v0.8.4
+   Compiling heck v0.4.1
+   Compiling unsafe-libyaml v0.2.11
+   Compiling inlinable_string v0.1.15
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling crc32fast v1.5.2
+   Compiling option-ext v0.2.0
+   Compiling foyer v0.22.3
+   Compiling anstyle v1.0.14
+   Compiling anstyle-query v1.1.5
+   Compiling rayon-core v1.13.0
+   Compiling colorchoice v1.0.5
+   Compiling anstream v1.0.0
+   Compiling pear v0.2.9
+   Compiling dirs-sys v0.5.0
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling ouroboros_macro v0.18.5
+   Compiling axum v0.8.9
+   Compiling ratatui-widgets v0.3.2
+   Compiling objc2-io-kit v0.3.2
+   Compiling cipher v0.4.4
+   Compiling metrics v0.24.6
+   Compiling foyer-storage v0.22.3
+   Compiling tonic-prost-build v0.14.5
+   Compiling slatedb-common v0.15.0 (https://github.com/Barre/slatedb.git?rev=20c14bbe9cb22405acc5b5067028c7b6d159baba#20c14bbe)
+   Compiling toml v0.8.23
+   Compiling crc32c v0.6.8
+   Compiling hyper-timeout v0.5.2
+   Compiling quanta v0.12.6
+   Compiling concurrent-queue v2.5.0
+   Compiling universal-hash v0.5.1
+   Compiling tokio-stream v0.1.19
+   Compiling sketches-ddsketch v0.3.1
+   Compiling clap_lex v1.1.1
+   Compiling byteorder v1.5.0
+   Compiling winnow v0.6.26
+   Compiling lazy_static v1.5.0
+   Compiling base64ct v1.8.3
+   Compiling bytemuck v1.25.2
+   Compiling aliasable v0.1.3
+   Compiling winnow v1.0.4
+   Compiling opaque-debug v0.3.1
+   Compiling poly1305 v0.8.0
+   Compiling toml_parser v1.1.3+spec-1.1.0
+   Compiling ouroboros v0.18.5
+   Compiling duration-str v0.11.3
+   Compiling atomic v0.6.1
+   Compiling clap_builder v4.6.7
+   Compiling password-hash v0.5.0
+   Compiling sharded-slab v0.1.7
+   Compiling bytestream v0.4.1
+   Compiling tonic v0.14.5
+   Compiling backon v1.6.0
+   Compiling metrics-util v0.20.4
+   Compiling async-channel v2.5.0
+   Compiling slatedb-txn-obj v0.15.0 (https://github.com/Barre/slatedb.git?rev=20c14bbe9cb22405acc5b5067028c7b6d159baba#20c14bbe)
+   Compiling chacha20 v0.9.1
+   Compiling sysinfo v0.35.2
+   Compiling ratatui-macros v0.7.2
+   Compiling dirs v6.0.0
+   Compiling matchers v0.2.0
+   Compiling ratatui-crossterm v0.1.2
+   Compiling async-lock v3.4.2
+   Compiling crossbeam-skiplist v0.1.3
+   Compiling fail-parallel v0.6.0
+   Compiling ulid v1.2.1
+   Compiling hmac v0.12.1
+   Compiling blake2 v0.10.6
+   Compiling uuid v1.26.1
+   Compiling clap_derive v4.6.7
+   Compiling rand_chacha v0.3.1
+   Compiling aead v0.5.2
+   Compiling combine v4.6.8
+   Compiling tracing-log v0.2.0
+   Compiling num-derive v0.4.2
+   Compiling serde_spanned v1.1.1
+   Compiling toml_datetime v0.7.5+spec-1.1.0
+   Compiling cpufeatures v0.2.17
+   Compiling mach2 v0.4.3
+   Compiling filetime v0.2.29
+   Compiling siphasher v1.0.3
+   Compiling arcstr v1.2.0
+   Compiling hashbrown v0.14.5
+   Compiling sha1_smol v1.0.1
+   Compiling bitflags v1.3.2
+   Compiling toml_writer v1.1.2+spec-1.1.0
+   Compiling xxhash-rust v0.8.18
+   Compiling dotenvy v0.15.7
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling redis v1.2.2
+   Compiling slatedb v0.15.0 (https://github.com/Barre/slatedb.git?rev=20c14bbe9cb22405acc5b5067028c7b6d159baba#20c14bbe)
+   Compiling toml v0.9.12+spec-1.1.0
+   Compiling region v3.0.2
+   Compiling dashmap v6.2.1
+   Compiling zerofs_nfsserve v0.19.1
+   Compiling sha2 v0.10.9
+   Compiling clap v4.6.7
+   Compiling chacha20poly1305 v0.10.1
+   Compiling rand v0.8.8
+   Compiling argon2 v0.5.3
+   Compiling hkdf v0.12.4
+   Compiling ratatui v0.30.2
+   Compiling shellexpand v3.1.2
+   Compiling rayon v1.12.0
+   Compiling metrics-exporter-prometheus v0.17.2
+   Compiling tonic-prost v0.14.5
+   Compiling tikv-jemalloc-ctl v0.7.0
+   Compiling tikv-jemallocator v0.7.0
+   Compiling comfy-table v7.2.2
+   Compiling num-format v0.4.4
+   Compiling lz4_flex v0.12.2
+   Compiling arc-swap v1.9.2
+   Compiling bytes-utils v0.1.4
+   Compiling ninep-proto v0.4.0 (/nix/var/nix/builds/nix-65157-1079175548/source/zerofs/ninep-proto)
+   Compiling nbd-proto v0.1.0 (/nix/var/nix/builds/nix-65157-1079175548/source/zerofs/nbd-proto)
+   Compiling zerofs v2.3.5 (/nix/var/nix/builds/nix-65157-1079175548/source/zerofs)
+warning: method `session_has_locks` is never used
+  --> src/ninep/lock_manager.rs:82:12
+   |
+73 | impl FileLockManager {
+   | -------------------- method in this implementation
+...
+82 |     pub fn session_has_locks(&self, session_id: u64) -> bool {
+   |            ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `zerofs` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 13m 05s
+Executing cargoInstallPostBuildHook
+Finished cargoInstallPostBuildHook
+Finished cargoBuildHook
+buildPhase completed in 13 minutes 6 seconds
+Running phase: checkPhase
+Executing cargoCheckHook
+cargoCheckHook flags: -j 3 --profile release --target aarch64-apple-darwin --offline -- --skip=zerofs_client_tests::metadata_operations
+   Compiling fastrand v2.5.0
+   Compiling regex-syntax v0.8.11
+   Compiling wait-timeout v0.2.1
+   Compiling backon v1.6.0
+   Compiling tempfile v3.27.0
+   Compiling slatedb v0.15.0 (https://github.com/Barre/slatedb.git?rev=20c14bbe9cb22405acc5b5067028c7b6d159baba#20c14bbe)
+   Compiling bit-vec v0.8.0
+   Compiling quick-error v1.2.3
+   Compiling rusty-fork v0.3.1
+   Compiling regex-automata v0.4.18
+   Compiling matchers v0.2.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling bit-set v0.8.0
+   Compiling ninep-client v0.4.0 (/nix/var/nix/builds/nix-65157-1079175548/source/zerofs/ninep-client)
+   Compiling rand_xorshift v0.4.0
+   Compiling unarray v0.1.4
+   Compiling proptest v1.11.0
+   Compiling zerofs-client v0.4.0 (/nix/var/nix/builds/nix-65157-1079175548/source/zerofs/zerofs-client)
+   Compiling zerofs v2.3.5 (/nix/var/nix/builds/nix-65157-1079175548/source/zerofs)
+warning: method `session_has_locks` is never used
+  --> src/ninep/lock_manager.rs:82:12
+   |
+73 | impl FileLockManager {
+   | -------------------- method in this implementation
+...
+82 |     pub fn session_has_locks(&self, session_id: u64) -> bool {
+   |            ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src/retrying_object_store.rs:315:18
+    |
+315 |                 .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |n| n.checked_sub(1))
+    |                  ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+315 -                 .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |n| n.checked_sub(1))
+315 +                 .try_update(Ordering::SeqCst, Ordering::SeqCst, |n| n.checked_sub(1))
+    |
+
+warning: `zerofs` (lib) generated 1 warning
+warning: `zerofs` (lib test) generated 1 warning (run `cargo fix --lib -p zerofs --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 10m 03s
+     Running unittests src/lib.rs (target/aarch64-apple-darwin/release/deps/zerofs-a31a90dffd5cb2a2)
+
+running 829 tests
+test block_transformer::prop_tests::wrong_key_never_decodes ... ok
+test block_transformer::tests::test_cross_algorithm_lz4_to_zstd ... ok
+test block_transformer::tests::test_cross_algorithm_zstd_to_lz4 ... ok
+test block_transformer::tests::test_different_keys_fail_decrypt ... ok
+test block_transformer::tests::test_empty_data ... ok
+test block_transformer::tests::test_large_data ... ok
+test block_transformer::tests::test_roundtrip_lz4 ... ok
+test block_transformer::tests::test_roundtrip_zstd ... ok
+test block_transformer::tests::test_truncated_ciphertext_fails ... ok
+test bucket_identity::tests::concurrent_get_or_create_converges ... ok
+test bucket_identity::tests::test_cache_directory_name ... ok
+test bucket_identity::tests::test_cache_directory_name_with_new_uuid ... ok
+test cli::debug::tests::test_describe_key_decodes_every_kind ... ok
+test cli::debug::tests::test_describe_key_rejects_undecodable_keys ... ok
+test block_transformer::prop_tests::decode_is_algorithm_agnostic ... ok
+test cli::init::role_decision_tests::unresolved_handoff_uses_recovery_even_if_peer_still_answers_active ... ok
+test cli::monitor::tests::active_repack_resources_are_rendered_directly ... ok
+test cli::monitor::tests::bar_bands_are_proportional ... ok
+test cli::monitor::tests::buffered_bytes_do_not_reduce_the_live_total ... ok
+test cli::password::tests::test_validate_password ... ok
+test cli::server::tests::coordinated_flush_thresholds_are_valid ... ok
+test cli::server::tests::emfile_is_detected_and_hinted ... ok
+test cli::server::tests::enfile_is_detected ... ok
+test cli::server::tests::maintenance_runtime_is_shared_across_open_attempts ... ok
+test cli::server::tests::other_io_errors_get_no_hint ... ok
+test cli::server::tests::parts_engine_knobs_scale_with_device ... ok
+test cli::server::tests::split_disk_budget_favors_segments ... ok
+test cli::server::tests::split_memory_budget_favors_segments ... ok
+test cli::server::tests::warm_metadata::warm_eliminates_cold_metadata_gets ... ok
+test config::tests::compression_config_default_is_zstd_3 ... ok
+test config::tests::compression_config_parses_valid_strings ... ok
+test config::tests::compression_config_rejects_bad_strings ... ok
+test config::tests::compression_config_round_trips ... ok
+test config::tests::compression_config_serializes_to_canonical_strings ... ok
+test config::tests::missing_encryption_password_has_an_accurate_error ... ok
+test config::tests::reclaim_defaults_and_clamps ... ok
+test config::tests::replication_empty_peer_entry_rejected ... ok
+test config::tests::replication_leader_with_listen_but_no_peers_is_rejected ... ok
+test config::tests::replication_leader_with_peers_but_no_listen_is_rejected ... ok
+test config::tests::replication_more_than_one_peer_is_rejected ... ok
+test config::tests::replication_node_id_rejects_surrounding_whitespace ... ok
+test config::tests::replication_role_round_trips ... ok
+test config::tests::test_address_invalid_after_expansion_rejected ... ok
+test config::tests::test_address_partial_env_var_expansion ... ok
+test config::tests::test_aws_azure_config_expansion ... ok
+test config::tests::test_aws_bool_values ... ok
+test config::tests::test_env_var_expansion ... ok
+test config::tests::test_generated_config_round_trips ... ok
+test config::tests::test_home_env_var ... ok
+test config::tests::test_ignore_fsync_parses ... ok
+test config::tests::test_ignore_fsync_with_sync_writes_rejected ... ok
+test config::tests::test_mixed_expansion ... ok
+test config::tests::test_no_replication_is_single_node ... ok
+test config::tests::test_replication_bad_role_rejected ... ok
+test config::tests::test_replication_balanced_pair_validates ... ok
+test config::tests::test_replication_defaults_validate ... ok
+test config::tests::test_replication_empty_node_id_rejected ... ok
+test config::tests::test_replication_invalid_listen_rejected ... ok
+test config::tests::test_replication_listen_and_peers_env_var_expansion ... ok
+test config::tests::test_replication_node_id_env_var_expansion ... ok
+test config::tests::test_replication_self_peer_rejected ... ok
+test config::tests::test_replication_standby_role ... ok
+test config::tests::test_replication_standby_without_listen_rejected ... ok
+test config::tests::test_server_addresses_env_var_expansion ... ok
+test config::tests::test_storage_class_env_var_expansion ... ok
+test config::tests::test_undefined_env_var_error ... ok
+test config::tests::test_unknown_lsm_key_still_rejected ... ok
+test db::lease_gate_tests::lease_gates_reads_and_writes ... ok
+test db::scan_error_tests::forwarder_delivers_a_mid_scan_error_instead_of_truncating ... ok
+test block_transformer::prop_tests::encode_decode_roundtrips ... ok
+test db::warm_tracker_tests::warms_new_ssts_once_across_flushes_and_compactions ... ok
+test dedup::tests::absent_op_id_is_never_deduplicated ... ok
+test dedup::tests::absolute_promotion_deadline_is_not_reset_when_armed ... ok
+test dedup::tests::admitted_replay_pins_result_across_expiry ... ok
+test dedup::tests::clearing_promotion_grace_rejects_an_unseen_retry ... ok
+test dedup::tests::create_inode_protection_tracks_replay_pin ... ok
+test dedup::tests::default_cache_uses_the_runtime_clock ... ok
+test dedup::tests::delay_queue_expiry_defers_to_an_admitted_replay_pin ... ok
+test dedup::tests::distinct_inflight_reservations_are_independent ... ok
+test dedup::tests::duplicate_publication_keeps_first_result_and_expiry ... ok
+test dedup::tests::expired_pinned_result_cannot_issue_another_replay_pin ... ok
+test dedup::tests::expired_results_are_reclaimed_on_target_access ... ok
+test dedup::tests::final_create_unprotect_notifies_reclaimer_once ... ok
+test dedup::tests::ordinary_cache_rejects_an_unseen_retry ... ok
+test dedup::tests::pinned_oldest_result_does_not_block_later_expiry ... ok
+test dedup::tests::promotion_grace_admits_an_unseen_retry_as_fresh ... ok
+test dedup::tests::promotion_grace_can_reuse_an_expired_unpinned_id ... ok
+test dedup::tests::promotion_grace_expires_at_deadline ... ok
+test dedup::tests::promotion_grace_rejects_invalid_origins ... ok
+test dedup::tests::reaper_drains_large_expiry_cohorts_in_batches ... ok
+test dedup::tests::receive_time_first_pins_a_cached_result_across_expiry ... ok
+test dedup::tests::records_and_returns_the_cached_reply ... ok
+test dedup::tests::rerecord_keeps_first_result_without_growth ... ok
+test dedup::tests::retry_after_result_expiry_fails_closed ... ok
+test dedup::tests::shared_inode_protection_handles_reverse_expiry ... ok
+test cli::init::role_decision_tests::peer_silence_refreshes_ownership ... ok
+test dedup::tests::single_flight_serializes_concurrent_ops ... ok
+test dedup::tests::unexpired_results_do_not_block_new_admission ... ok
+test dedup::tests::wire_result_roundtrips_and_rejects_bad_encodings ... ok
+test fault_store::tests::fail_gets_then_recovers ... ok
+test fault_store::tests::fail_puts_then_recovers ... ok
+test fault_store::tests::partition_blocks_writes_but_not_reads ... ok
+test fault_store::tests::truncates_a_bounded_number_of_gets ... ok
+test frame_codec::tests::aad_mismatch_fails ... ok
+test frame_codec::tests::empty_payload_roundtrips ... ok
+test frame_codec::tests::owned_and_shared_frames_preserve_authentication_and_cached_ciphertext ... ok
+test frame_codec::tests::seal_open_roundtrips_with_aad ... ok
+test db::scan_error_tests::scan_streams_a_multi_window_range_completely ... ok
+test frame_codec::tests::split_seal_roundtrips_like_fused_seal ... ok
+test frame_codec::tests::too_short_frame_fails ... ok
+test frame_codec::tests::wrong_subkey_fails ... ok
+test frame_codec::tests::zstd_context_reuse_survives_level_changes ... ok
+test fs::boot::tests::ignore_fsync_applies_to_verified_barriers ... ok
+test fs::boot::tests::clean_inode_fsync_still_verifies_lineage ... ok
+test fs::boot::tests::test_create_filesystem ... ok
+test fs::errors::tests::database_error_mapping_preserves_filesystem_errors_through_context ... ok
+test fs::filter_policy::tests::extracts_dir_kinds ... ok
+test fs::filter_policy::tests::skips_other_kinds_and_extents ... ok
+test fs::boot::tests::test_read_only_mode_operations ... ok
+test fs::flush_coordinator::tests::flush_uploads_all_ssts_while_manifest_waits_for_seal ... ok
+test fs::flush_coordinator::tests::inode_flush_skips_clean_and_already_durable_generations ... ok
+test fs::flush_coordinator::tests::fsync_arriving_during_flush_joins_inflight_cycle ... ok
+test fs::flush_coordinator::tests::segment_put_starts_while_another_manifest_hold_is_active ... ok
+test fs::flush_coordinator::tests::slatedb_does_not_retry_disabled_manifest_puts ... ok
+test fs::handle::tests::reclaim_drainer_shutdown_waits_for_queued_work_and_closes_queue ... ok
+test fs::handle::tests::test_link_resurrects_open_unlinked_clears_orphan ... ok
+test fs::handle::tests::test_open_unlink_fifo_defers_and_reclaims ... ok
+test fs::handle::tests::test_open_unlink_hardlinked_decrements_only ... ok
+test fs::handle::tests::test_open_unlink_read_via_open_fid ... ok
+test fs::handle::tests::test_open_unlink_reopen_before_clunk ... ok
+test fs::handle::tests::post_commit_schedule_rechecks_expired_deferral_protection ... ok
+test fs::handle::tests::test_open_unlink_symlink_defers_and_reclaims ... ok
+test fs::handle::tests::test_open_unlink_two_handles ... ok
+test dedup::tests::stale_delay_queue_event_cannot_remove_a_reused_op_id ... ok
+test fs::handle::tests::test_rename_over_open_symlink_and_special ... ok
+test fs::handle::tests::test_rename_over_open_target ... ok
+test fs::inode::tests::test_directory_inode_to_fattr3 ... ok
+test fs::inode::tests::test_file_inode_to_fattr3 ... ok
+test fs::inode::tests::test_inode_serialization ... ok
+test fs::inode::tests::test_symlink_inode_to_fattr3 ... ok
+test fs::key_codec::prop_tests::dir_scan_key_roundtrips_and_orders ... ok
+test fs::key_codec::prop_tests::dir_scan_resume_is_next_cookie ... ok
+test fs::handle::tests::test_unlink_no_handle_deletes_immediately ... ok
+test fs::key_codec::prop_tests::extent_key_roundtrips_and_orders ... ok
+test fs::key_codec::prop_tests::non_extent_keys_never_parse_as_extent ... ok
+test fs::key_codec::prop_tests::orphan_key_roundtrips ... ok
+test fs::key_codec::prop_tests::prefix_range_isolates_extents ... ok
+test fs::key_codec::tests::last_orphan_sweep_key_is_distinct_system_key ... ok
+test fs::key_codec::tests::segcount_key_roundtrips_and_orders ... ok
+test fs::key_codec::prop_tests::tombstone_key_roundtrips_and_orders ... ok
+test fs::key_codec::tests::test_dir_scan_parsing ... ok
+test fs::key_codec::tests::test_extent_parsing ... ok
+test fs::key_codec::prop_tests::value_codecs_roundtrip ... ok
+test fs::key_codec::tests::test_ha_stamp_encoding ... ok
+test fs::key_codec::tests::test_invalid_key_parsing ... ok
+test fs::key_codec::tests::test_layout_routing ... ok
+test fs::key_codec::tests::test_tombstone_parsing ... ok
+test fs::key_codec::tests::test_value_encoding ... ok
+test fs::lock_manager::tests::test_generic_with_bytes ... ok
+test fs::lock_manager::tests::test_multiple_keys_no_deadlock ... ok
+test fs::lock_manager::tests::test_multiple_lock_ordering ... ok
+test fs::lock_manager::tests::test_single_lock_acquisition ... ok
+test fs::metrics::tests::footprint_derives_reclaimable_bytes_from_sampled_gauges ... ok
+test fs::ops::create::tests::create_retry_replays_original_result_after_name_is_replaced ... ok
+test fs::ops::create::tests::mkdir_and_mknod_retries_do_not_retarget_replacements ... ok
+test fs::ops::create::tests::test_process_create_file ... ok
+test fs::ops::create::tests::test_process_create_file_already_exists ... ok
+test fs::ops::create::tests::test_process_mkdir ... ok
+test fs::ops::create::tests::test_process_mkdir_with_custom_attrs ... ok
+test fs::ops::io::tests::empty_write_retry_replays_typed_result_without_overwriting_a_later_write ... ok
+test fs::ops::io::tests::fallocate_allocate_grows_without_overwriting ... ok
+test fs::ops::io::tests::fallocate_by_non_owner_clears_suid_and_sgid ... ok
+test fs::ops::io::tests::fallocate_punch_and_zero_range_semantics ... ok
+test fs::ops::io::tests::fallocate_reserves_logical_quota_for_later_writes ... ok
+test fs::ops::io::tests::fallocate_retry_does_not_zero_a_later_write ... ok
+test fs::ops::io::tests::fallocate_updates_metadata_when_data_and_size_are_unchanged ... ok
+test fs::ops::io::tests::test_append_after_truncate_sees_the_truncated_extent ... ok
+test fs::ops::io::tests::test_process_write_across_extents ... ok
+test fs::ops::io::tests::test_process_write_and_read ... ok
+test fs::ops::io::tests::test_process_write_partial_extents ... ok
+test fs::ops::io::tests::test_read_beyond_truncated_extent ... ok
+test fs::ops::io::tests::test_small_sequential_appends_match ... ok
+test fs::lock_manager::tests::test_no_collision_different_keys ... ok
+test fs::ops::io::tests::test_sparse_write_creates_hole_without_corruption ... ok
+test fs::ops::io::tests::trim_preserves_timestamps_and_zeroes_the_requested_range ... ok
+test fs::ops::io::tests::write_offset_length_overflow_is_rejected ... ok
+test fs::ops::io::tests::write_retry_replays_result_without_overwriting_a_later_write ... ok
+test fs::ops::link::tests::hardlink_retry_preserves_original_identity_and_post_link_attrs ... ok
+test fs::ops::link::tests::hardlinked_open_symlink_orphans_only_after_its_final_unlink ... ok
+test fs::ops::io::tests::cancelled_foreground_write_keeps_inode_locked_until_apply ... ok
+test fs::ops::link::tests::hardlinked_symlink_reads_through_both_names_and_unlinks_one_at_a_time ... ok
+test fs::ops::link::tests::symlink_hardlink_retry_does_not_increment_nlink_twice ... ok
+test fs::ops::link::tests::rename_clobber_of_one_symlink_alias_preserves_the_other ... ok
+test fs::ops::link::tests::symlink_retry_replays_original_result_after_name_is_replaced ... ok
+test fs::ops::link::tests::test_process_symlink ... ok
+test fs::ops::lookup::tests::test_dir_scan_entries_unchanged_on_rename_over_same_inode ... ok
+test fs::ops::lookup::tests::test_dir_scan_entry_becomes_reference_on_hardlink ... ok
+test fs::ops::link::tests::test_max_hardlinks_limit ... ok
+test fs::ops::lookup::tests::test_dir_scan_entry_updates_on_setattr ... ok
+test fs::ops::lookup::tests::test_dir_scan_entry_embeds_inode_on_create ... ok
+test fs::ops::lookup::tests::test_dir_scan_entry_updates_on_write ... ok
+test fs::ops::lookup::tests::test_process_readdir ... ok
+test fs::ops::lookup::tests::test_process_readdir_pagination ... ok
+test fs::ops::lookup::tests::test_readdir_fetches_inode_for_hardlinks ... ok
+test fs::ops::lookup::tests::test_readdir_uses_embedded_inode ... ok
+test fs::ops::remove::tests::checked_remove_enforces_target_kind_under_the_mutation_lock ... ok
+test fs::ops::lookup::tests::test_readdir_with_hardlinks_stable_cookies ... ok
+test fs::ops::remove::tests::remove_checks_parent_search_before_resolving_a_missing_name ... ok
+test fs::ops::remove::tests::remove_retry_requires_a_remove_result ... ok
+test fs::ops::remove::tests::remove_retry_replays_success_after_entry_is_gone ... ok
+test fs::ops::remove::tests::test_process_remove_empty_directory ... ok
+test fs::ops::remove::tests::test_process_remove_non_empty_directory ... ok
+test fs::ops::remove::tests::test_process_remove_file ... ok
+test fs::ops::rename::tests::rename_directory_over_empty_directory_updates_parent_nlink ... ok
+test fs::ops::rename::tests::rename_cross_directory_hardlinks_is_idempotent_noop ... ok
+test fs::ops::rename::tests::rename_last_symlink_alias_restores_embedded_metadata_updates ... ok
+test fs::ops::rename::tests::rename_retry_replays_success_after_source_is_gone ... ok
+test fs::ops::rename::tests::rename_rejects_directory_non_directory_replacements_without_mutation ... ok
+test fs::ops::rename::tests::rename_retry_requires_a_rename_result ... ok
+test fs::ops::rename::tests::rename_same_directory_hardlinks_is_idempotent_noop ... ok
+test fs::ops::rename::tests::test_process_rename_across_directories ... ok
+test fs::ops::rename::tests::test_is_ancestor_of ... ok
+test fs::ops::rename::tests::test_process_rename_prevent_directory_cycles ... ok
+test fs::ops::rename::tests::test_process_rename_directory_entry_count ... ok
+test fs::ops::rename::tests::test_process_rename_same_directory ... ok
+test fs::ops::rename::tests::test_process_rename_replace_existing ... ok
+test fs::ops::setattr::tests::access_time_update_is_monotonic_and_replayable_without_ctime_change ... ok
+test fs::ops::setattr::tests::opened_setattr_still_enforces_ownership_atomically ... ok
+test fs::ops::setattr::tests::combined_truncate_and_metadata_commit_and_replay_together ... ok
+test fs::ops::setattr::tests::opened_truncate_remains_authorized_after_chmod ... ok
+test fs::ops::setattr::tests::truncate_retry_replays_result_without_destroying_a_later_write ... ok
+test fs::stats::tests::test_size_delta_clamps ... ok
+test fs::stats::tests::test_stage_and_publish_delta ... ok
+test fs::ops::setattr::tests::test_process_setattr_file_size ... ok
+test fs::stats::tests::test_fsstat_reporting ... ok
+test fs::stats::tests::test_stats_concurrent_operations ... ok
+test fs::stats::tests::test_stats_directory_operations ... ok
+test fs::stats::tests::test_stats_file_creation ... ok
+test fs::stats::tests::test_stats_file_removal ... ok
+test fs::stats::tests::test_stats_file_overwrite ... ok
+test fs::stats::tests::test_stats_concurrent_create_write_remove_persisted ... ok
+test fs::stats::tests::test_stats_file_truncate ... ok
+test fs::stats::tests::test_stats_file_write ... ok
+test fs::stats::tests::test_stats_hard_links ... ok
+test fs::stats::tests::test_stats_initialization ... ok
+test fs::stats::tests::test_stats_rename_cross_directory ... ok
+test fs::stats::tests::test_stats_rename_replacing_directory ... ok
+test fs::stats::tests::test_stats_persisted_shards_match_totals_after_mixed_ops ... ok
+test fs::stats::tests::test_stats_rename_replacing_file ... ok
+test fs::stats::tests::test_stats_rename_replacing_symlink ... ok
+test fs::stats::tests::test_stats_rename_replacing_file_with_hard_links ... ok
+test fs::stats::tests::test_stats_rename_special_files ... ok
+test fs::stats::tests::test_stats_sparse_file ... ok
+test fs::stats::tests::test_stats_rename_without_replacement ... ok
+test fs::stats::tests::test_stats_symlink ... ok
+test fs::store::directory::tests::cached_metadata_is_refused_after_serving_authority_is_lost ... ok
+test fs::store::directory::tests::cached_metadata_is_refused_after_database_close ... ok
+test fs::stats::tests::test_stats_totals_survive_reopen ... ok
+test fs::store::directory::tests::commits_invalidate_entries_without_write_through_pollution ... ok
+test fs::store::directory::tests::exists_checks_raw_presence_without_decoding_the_entry ... ok
+test fs::store::directory::tests::lookup_and_readdir_agree_after_apply_before_invalidation_ends ... ok
+test fs::store::directory::tests::pre_apply_failure_leaves_the_existing_entry_cache_untouched ... ok
+test fs::store::extent::read::tests::corrupt_frameloc_into_open_segment_is_eio_not_panic ... ok
+test fs::store::extent::read::tests::read_ahead_planner ... ok
+test fs::store::extent::read::tests::contiguous_multiextent_read_is_one_ranged_get ... ok
+test fs::store::extent::read::tests::multi_extent_read_of_a_corrupt_value_is_eio_not_zeros ... ok
+test fs::store::extent::read::tests::read_ahead_skip_at_cap_keeps_coverage_honest ... ok
+test fs::store::extent::read::tests::reresolve_distinguishes_a_hole_from_a_corrupt_value ... ok
+test fs::store::extent::reclaim::activity::tests::acknowledging_a_snapshot_keeps_later_activity_pending ... ok
+test fs::store::extent::read::tests::read_ahead_spawns_only_on_confirmed_sequential ... ok
+test fs::store::extent::read::tests::sparse_chunks_share_zeroes_and_preserve_unaligned_extent_boundaries ... ok
+test fs::store::extent::reclaim::cycle::tests::completed_scan_acknowledges_activity ... ok
+test fs::store::extent::reclaim::cycle::tests::directory_verify_keeps_a_durably_referenced_segment_masked_by_an_unflushed_overwrite ... ok
+test fs::store::extent::reclaim::cycle::tests::directory_verify_keeps_a_segment_with_a_malformed_extent_pointer ... ok
+test fs::store::extent::reclaim::cycle::tests::counter_reclaim_leaves_a_no_counter_orphan ... ok
+test fs::store::extent::reclaim::cycle::tests::directory_verify_blocks_deleting_an_undercounted_live_segment ... ok
+test fs::store::extent::reclaim::cycle::tests::footprint_gauges_drop_when_a_segment_is_reclaimed ... ok
+test fs::store::extent::reclaim::cycle::tests::full_candidate_snapshot_drains_beyond_one_job_budget ... ok
+test fs::store::extent::reclaim::cycle::tests::persistent_checkpoint_protects_older_segments ... ok
+test fs::store::extent::reclaim::cycle::tests::executor_overlaps_disjoint_repack_jobs_and_segment_io ... ok
+test fs::store::extent::reclaim::cycle::tests::reclaim_drops_a_counter_whose_object_is_gone ... ok
+test fs::store::extent::reclaim::cycle::tests::reclaim_deletes_dead_segments_concurrently ... ok
+test fs::store::extent::reclaim::cycle::tests::reclaim_drains_staged_frame_publishers_before_classification ... ok
+test fs::store::extent::reclaim::cycle::tests::reclaims_dead_repack_outputs_without_further_writes ... ok
+test fs::store::extent::reclaim::cycle::tests::repack_leaves_a_few_tiny_segments_alone ... ok
+test fs::store::extent::reclaim::cycle::tests::repack_combines_small_segments_once_they_clear_the_floor ... ok
+test fs::store::extent::reclaim::cycle::tests::reclaim_waits_for_delete_horizon ... ok
+test fs::store::extent::reclaim::cycle::tests::repack_threshold_reclaims_mildly_dead_dense_segments ... ok
+test fs::store::extent::reclaim::cycle::tests::sweep_orphans_keeps_an_uncounted_referenced_segment ... ok
+test fs::store::extent::reclaim::cycle::tests::sweep_orphans_continues_after_a_verification_failure ... ok
+test fs::store::extent::reclaim::cycle::tests::sweep_orphans_reclaims_an_orphan_after_restart ... ok
+test fs::store::extent::reclaim::cycle::tests::sweep_orphans_reclaims_repack_outputs_without_further_writes ... ok
+test fs::store::extent::reclaim::cycle::tests::transient_dead_segment_verify_retries_without_resetting_its_deadline ... ok
+test fs::store::extent::reclaim::cycle::tests::tiny_repack_output_stays_stable_across_cycles_and_restart ... ok
+test fs::store::extent::reclaim::driver::tests::cancelled_orphan_sweep_preserves_restart_record ... ok
+test fs::store::extent::reclaim::driver::tests::checkpoint_deadline_survives_wall_clock_jumps ... ok
+test fs::store::extent::reclaim::cycle::tests::sweep_orphans_streams_deletes_and_reports_progress_on_shutdown ... ok
+test fs::store::extent::reclaim::driver::tests::inflight_deadline_survives_wall_clock_jumps ... ok
+test fs::store::extent::reclaim::driver::tests::invalid_checkpoint_span_blocks_reclamation ... ok
+test fs::store::extent::reclaim::driver::tests::orphan_startup_delay_recovers_and_clamps_timestamps ... ok
+test fs::store::extent::reclaim::driver::tests::orphan_sweeps_ignore_clock_jumps_after_startup ... ok
+test fs::store::extent::reclaim::driver::tests::idle_store_waits_for_activity ... ok
+test fs::store::extent::reclaim::driver::tests::checkpoint_deadline_ignores_initial_clock_skew ... ok
+test fs::store::extent::reclaim::driver::tests::shutdown_before_start_skips_startup_work ... ok
+test fs::store::extent::reclaim::repack::tests::compressible_sources_pack_in_one_job_under_the_stored_byte_cap ... ok
+test fs::store::extent::reclaim::repack::tests::exhausted_gather_budget_consumes_only_the_first_source ... ok
+test fs::store::extent::reclaim::repack::tests::later_singleton_must_fit_the_remaining_gather_budget ... ok
+test fs::store::extent::reclaim::repack::tests::partially_repointed_output_counts_discarded_frames_as_dead ... ok
+test fs::store::extent::reclaim::driver::tests::repacking_settles_without_further_writes ... ok
+test fs::store::extent::reclaim::repack::tests::repack_groups_a_files_extents_for_one_get_reads ... ok
+test fs::store::extent::reclaim::repack::tests::repack_moves_counter_from_sources_to_packed ... ok
+test fs::store::extent::reclaim::repack::tests::repack_passes_compressed_payloads_through_across_codec_configs ... ok
+test fs::store::extent::reclaim::repack::tests::repack_relocates_live_frames_and_skips_dead ... ok
+test fs::store::extent::reclaim::driver::tests::renewed_checkpoint_retains_its_full_span ... ok
+test fs::store::extent::reclaim::select::tests::an_oversized_first_candidate_still_makes_progress ... ok
+test fs::store::extent::reclaim::select::tests::candidacy_is_small_or_past_the_dead_floor ... ok
+test fs::store::extent::reclaim::select::tests::candidates_are_ranked_by_reclaim_yield_and_byte_bounded ... ok
+test fs::store::extent::reclaim::select::tests::payoff_gate_needs_dead_bytes_or_a_stable_multi_source_pack ... ok
+test fs::store::extent::reclaim::select::tests::unconsumed_suffix_is_restored_in_order ... ok
+test fs::store::extent::tests::concurrent_commits_preserve_counter_deltas ... ok
+test fs::store::extent::tests::footprint_gauges_track_writes_incrementally ... ok
+test fs::store::extent::write::tests::all_zero_write_makes_hole ... ok
+test fs::store::extent::write::tests::bench_sequential_write_throughput ... ignored, throughput measurement, run explicitly in release
+test fs::store::extent::reclaim::repack::tests::repack_acquires_reference_guard_before_sealing ... ok
+test fs::store::extent::write::tests::delete_range_tombstones_only_existing_extents ... ok
+test fs::store::extent::reclaim::repack::tests::repacking_after_a_partial_repoint_converges ... ok
+test fs::store::extent::write::tests::failed_seals_preserve_reads_and_replication_until_retry ... ok
+test fs::store::extent::write::tests::large_batch_write_takes_parallel_compression_path ... ok
+test fs::store::extent::write::tests::cancelled_tombstone_cleanup_retains_lock_and_applies_progress ... ok
+test fs::store::extent::write::tests::segcount_debits_every_extent_of_a_multi_extent_overwrite ... ok
+test fs::store::extent::write::tests::segcount_total_is_monotonic_never_debited ... ok
+test fs::store::extent::write::tests::segcount_tracks_live_bytes_across_overwrite_and_delete ... ok
+test fs::store::extent::write::tests::single_and_multi_extent_write_read ... ok
+test fs::store::extent::write::tests::small_sequential_appends_splice_into_the_partial_extent ... ok
+test fs::store::extent::write::tests::sparse_hole_reads_zero ... ok
+test fs::store::extent::write::tests::truncate_shrink_then_regrow_reads_zero ... ok
+test fs::store::extent::write::tests::saturated_seals_backpressure_before_later_writers_append ... ok
+test fs::store::extent::write::tests::zero_range_punches_hole ... ok
+test fs::store::extent::write::tests::writes_buffer_until_seal_with_read_your_writes ... ok
+test fs::store::read_cache::tests::cancelling_a_cold_load_removes_its_state ... ok
+test fs::store::read_cache::tests::failed_parallel_load_does_not_discard_a_successful_fill ... ok
+test fs::store::read_cache::tests::invalidation_overtakes_a_cold_fill_without_waiting_for_it ... ok
+test fs::store::extent::write::tests::zero_range_tombstones_only_existing_extents ... ok
+test fs::store::read_cache::tests::overlapping_invalidations_keep_fills_blocked_until_both_end ... ok
+test fs::store::read_cache::tests::same_key_cold_loads_do_not_serialize ... ok
+test fs::tests::test_extent_key_generation ... ok
+test fs::tests::test_inode_key_generation ... ok
+test fs::tests::test_allocate_inode ... ok
+test fs::tests::test_load_nonexistent_inode ... ok
+test fs::tests::test_save_and_load_inode ... ok
+test fs::tombstone_cleanup::tests::tombstone_cleanup_removes_a_zero_size_tombstone ... ok
+test fs::tombstone_cleanup::tests::tombstone_cleanup_deletes_extents_and_removes_the_tombstone ... ok
+test fs::write_coordinator::tests::barrier_follows_combined_footprint_publication ... ok
+test fs::write_coordinator::tests::coalesces_concurrent_commits ... ok
+test fs::write_coordinator::tests::commits_single_transaction ... ok
+test fs::write_coordinator::tests::corrupt_segcount_value_fails_the_batch ... ok
+test fs::write_coordinator::tests::counter_emitted_only_when_advanced ... ok
+test fs::write_coordinator::tests::counter_reemitted_after_aborted_batch ... ok
+test fs::write_coordinator::tests::dedup_only_outcome_ships_and_publishes_on_standby ... FAILED
+test fs::write_coordinator::tests::dedup_only_transaction_publishes_terminal_outcome ... ok
+test fs::write_coordinator::tests::deposal_revokes_without_apply_or_flush ... ok
+test fs::write_coordinator::tests::empty_transaction_is_noop_not_fatal ... ok
+test fs::write_coordinator::tests::failed_solo_base_flush_stops_before_reconnect_ship ... FAILED
+test fs::write_coordinator::tests::idle_receiver_repair_wakes_commit_worker ... FAILED
+test fs::write_coordinator::tests::inode_commits_invalidate_without_write_through_pollution ... ok
+test fs::write_coordinator::tests::pre_apply_failure_leaves_the_existing_inode_cache_untouched ... ok
+test fs::write_coordinator::tests::reconnect_flush_handles_staged_extent ... FAILED
+test fs::write_coordinator::tests::rejected_ship_fails_the_batch_instead_of_acking ... FAILED
+test fs::write_coordinator::tests::shipped_batch_waits_through_suspension ... FAILED
+test fs::write_coordinator::tests::solo_base_is_flushed_before_the_first_reconnect_ship ... FAILED
+test fs::write_coordinator::tests::stats_deltas_aggregate_per_shard_across_batches ... ok
+test fs::write_coordinator::tests::sync_writes_commits_persist ... ok
+test fs::store::extent::write::tests::large_write_seals_async_then_drains ... ok
+test key_management::tests::change_password_without_a_key_errors ... ok
+test fs::write_coordinator::tests::cancelled_multi_inode_mutation_keeps_locks_until_apply ... ok
+test key_management::tests::direct_kdf_matches_the_legacy_password_hash_path ... ok
+test key_management::tests::load_wrapped_key_rejects_corrupt_bytes ... ok
+test key_management::tests::read_only_init_without_a_key_errors ... ok
+test key_management::tests::concurrent_init_converges_on_one_key ... ok
+test key_management::tests::reload_with_wrong_password_errors ... ok
+test key_management::tests::change_password_rotates_without_losing_the_dek ... ok
+test key_management::tests::test_key_wrap_unwrap ... ok
+test key_management::tests::unwrap_rejects_a_corrupt_salt ... ok
+test key_management::tests::test_wrong_password ... ok
+test length_checked_object_store::tests::full_body_passes_through ... ok
+test length_checked_object_store::tests::propagates_a_hard_get_error ... ok
+test length_checked_object_store::tests::ranged_read_passes_through ... ok
+test length_checked_object_store::tests::recovers_after_transient_short_body ... ok
+test length_checked_object_store::tests::retries_a_truncated_ranged_read ... ok
+test manifest_publication::tests::hold_blocks_manifest_put_but_not_sst_put ... ok
+test manifest_publication::tests::recognizes_only_direct_manifest_children ... ok
+test manifest_publication::tests::unreleased_hold_fails_manifest_puts_with_terminal_error ... ok
+test metadata_digest::tests::digest_is_silent_when_idle ... ok
+test metadata_digest::tests::digest_reports_activity_and_l0 ... ok
+test nbd::tests::bounds_check_handles_edges_and_overflow ... ok
+test net_util::tests::addr_in_use_names_the_listener_and_hints_at_a_running_instance ... ok
+test net_util::tests::permission_denied_hints_at_privilege ... ok
+test net_util::tests::unrelated_errors_get_no_hint_and_keep_their_kind ... ok
+test nfs::tests::test_complex_filesystem_operations ... ok
+test nfs::tests::test_concurrent_readdir_operations ... ok
+test nfs::tests::test_create_exclusive ... ok
+test nfs::tests::test_getattr ... ok
+test nfs::tests::test_large_directory_pagination ... ok
+test nfs::tests::test_lookup ... ok
+test nfs::tests::test_mkdir_and_readdir ... ok
+test nfs::tests::test_nfs_filesystem_trait ... ok
+test nfs::tests::test_pagination_edge_cases ... ok
+test nfs::tests::test_pagination_with_many_hardlinks ... ok
+test nfs::tests::test_read_write ... ok
+test nfs::tests::test_remove ... ok
+test nfs::tests::test_rename ... ok
+test key_management::tests::unwrap_rejects_an_unsupported_version ... ok
+test nfs::tests::test_setattr ... ok
+test nfs::tests::test_symlink_and_readlink ... ok
+test ninep::handler::tests::access_time_extension_requires_a_readable_open_fid ... ok
+test ninep::handler::tests::both_setattr_handlers_reject_invalid_wire_values ... ok
+test ninep::handler::tests::compound_opens_authorize_before_installing_newfid ... ok
+test ninep::handler::tests::confined_rebind_uses_new_hardlink_subtree ... ok
+test ninep::handler::tests::connected_bad_fid_remains_a_terminal_dedup_result ... ok
+test ninep::handler::tests::disconnect_releases_open_handle_immediately ... ok
+test ninep::handler::tests::failed_empty_walk_getattr_does_not_publish_newfid ... ok
+test ninep::handler::tests::fsync_uses_shared_inode_generation_and_ignores_unrelated_dirtiness ... ok
+test ninep::handler::tests::fid_paths_release_receive_buffers ... ok
+test ninep::handler::tests::fsyncdur_rejects_unknown_flags ... ok
+test ninep::handler::tests::fsyncdur_honors_inode_and_global_scope_and_ignores_datasync ... ok
+test ninep::handler::tests::linux_device_encoding_rejects_unrepresentable_components ... ok
+test ninep::handler::tests::linux_device_encoding_round_trips_high_minor_and_boundaries ... ok
+test ninep::handler::tests::getattr_rejects_legacy_unrepresentable_device_number ... ok
+test ninep::handler::tests::lopen_never_attaches_snapshot_authority_to_a_racing_walk_replacement ... ok
+test ninep::handler::tests::lopen_with_authoritative_credentials_checks_access_before_open ... FAILED
+test ninep::handler::tests::mknod_rejects_unrepresentable_linux_device_numbers ... ok
+test ninep::handler::tests::mknodattr_and_getattr_encode_high_minor_with_linux_layout ... ok
+test ninep::handler::tests::only_proven_unapplied_deposal_stays_clean_after_lease_loss ... ok
+test ninep::handler::tests::nonmutation_op_envelope_is_rejected_without_entering_dedup ... ok
+test ninep::handler::tests::opened_fids_preserve_authorized_io_after_chmod ... ok
+test ninep::handler::tests::promotion_grace_accepts_only_predecessor_retry ... ok
+test ninep::handler::tests::readdir_uses_the_capability_the_open_authorized ... ok
+test ninep::handler::tests::rebind_binds_a_hardlinked_inode_without_ancestry ... ok
+test ninep::handler::tests::rebind_binary_credentials_are_strictly_validated ... ok
+test ninep::handler::tests::rebind_credential_override_replaces_binary_credentials ... ok
+test ninep::handler::tests::rebind_credentials_isolate_users_at_open ... ok
+test ninep::handler::tests::rebind_enforces_ancestor_search_from_global_root ... ok
+test ninep::handler::tests::rebind_incomplete_groups_authorize_group_only_open ... ok
+test ninep::handler::tests::rebind_installs_binary_filesystem_credentials ... ok
+test ninep::handler::tests::rebind_preserves_name_derived_credentials ... ok
+test ninep::handler::tests::rebind_tracks_renamed_attach_root ... ok
+test ninep::handler::tests::replay_opened_flag_does_not_bypass_current_dac ... ok
+test ninep::handler::tests::replay_opened_is_only_a_marker_until_reopen_succeeds ... ok
+test ninep::handler::tests::replay_rejects_parentless_hardlink_without_subtree_witness ... ok
+test ninep::handler::tests::replay_rejects_inode_moved_outside_recorded_root ... ok
+test ninep::handler::tests::root_self_orphan_rebind_is_always_stale ... ok
+test ninep::handler::tests::replay_reopen_loses_to_final_unlink_without_repinning_the_orphan ... ok
+test ninep::handler::tests::root_self_rebind_checks_the_declared_root_path ... ok
+test ninep::handler::tests::setattr_accepts_the_ctime_bit_the_linux_client_sends ... ok
+test ninep::handler::tests::setattr_wire_values_are_validated_before_conversion ... ok
+test ninep::handler::tests::standard_attach_uses_unknown_group_dac_without_group_credentials ... ok
+test ninep::handler::tests::test_close_all_vs_inflight_open_no_leak ... ok
+test ninep::handler::tests::test_concurrent_lopen_same_fid_counts_once ... ok
+test ninep::handler::tests::test_open_unlink_read_after_unlink_via_9p ... ok
+test ninep::handler::tests::test_readdir_backwards_seek ... ok
+test ninep::handler::tests::test_readdir_empty_directory ... ok
+test ninep::handler::tests::stress_handle_lifecycle_no_leak ... ok
+test ninep::handler::tests::test_readdir_random_pagination ... ok
+test ninep::handler::tests::test_reclaim_drainer_reclaims_after_last_clunk ... ok
+test ninep::handler::tests::test_statfs ... ok
+test ninep::handler::tests::test_statfs_with_files ... ok
+test ninep::handler::tests::test_readdir_pagination_duplicates_at_boundary ... ok
+test ninep::handler::tests::test_tversion_releases_byte_range_locks ... ok
+test ninep::handler::tests::test_walk_in_place_over_locked_dir_releases_lock ... ok
+test ninep::handler::tests::test_walk_in_place_over_open_dir_leaks_handle ... ok
+test ninep::handler::tests::trename_retry_replays_after_source_parent_is_removed ... ok
+test ninep::handler::tests::tunlinkat_retry_rejects_mismatched_result_type ... ok
+test ninep::handler::tests::unknown_op_envelope_flags_fail_closed ... ok
+test ninep::handler::tests::unlinkat_rejects_unknown_flags_and_preserves_wrong_kinds ... ok
+test ninep::handler::tests::unseen_retry_is_rejected_before_mutation_dispatch ... ok
+test ninep::handler::tests::version_negotiation_accepts_only_exact_dialects ... FAILED
+test ninep::handler::tests::zero_length_twrite_retry_keeps_its_typed_result ... ok
+test ninep::handler::tests::zerofs_dialect_enables_fallocate_with_ignore_fsync ... ok
+test ninep::lock_manager::tests::check_would_block_returns_the_conflicting_lock ... ok
+test ninep::lock_manager::tests::failed_upgrade_preserves_existing_lock ... ok
+test ninep::lock_manager::tests::read_locks_share_but_writes_conflict ... ok
+test ninep::lock_manager::tests::release_fid_locks_targets_one_fid_and_backs_the_lock_guard ... ok
+test ninep::lock_manager::tests::release_session_locks_clears_all_of_a_sessions_locks ... ok
+test ninep::lock_manager::tests::same_session_relock_replaces_in_place ... ok
+test ninep::lock_manager::tests::same_session_subrange_relock_preserves_both_old_tails ... ok
+test ninep::lock_manager::tests::unlock_range_removes_a_whole_lock_then_reports_nothing_left ... ok
+test ninep::lock_manager::tests::unlock_range_splits_a_lock_in_the_middle ... ok
+test ninep::lock_manager::tests::unlock_range_trims_the_back ... ok
+test ninep::lock_manager::tests::unlock_range_trims_the_front ... ok
+test ninep::response::tests::all_counted_responses_match_contiguous_encoding_including_empty_payloads ... ok
+test ninep::response::tests::failed_response_discards_read_data ... ok
+test ninep::response::tests::segmented_read_matches_wire_codec_and_retains_payload ... ok
+test ninep::server::tests::already_queued_responses_share_one_transport_write ... ok
+test ninep::server::tests::backpressured_response_keeps_tag_until_publication ... ok
+test ninep::server::tests::barrier_snapshot_waits_for_all_prior_tags ... ok
+test ninep::server::tests::concurrent_flushes_each_receive_a_response ... ok
+test ninep::server::tests::duplicate_wire_tag_stops_the_connection_reader ... ok
+test ninep::server::tests::early_completion_is_observable ... ok
+test ninep::server::tests::fid_snapshot_waits_only_for_matching_prior_requests ... ok
+test ninep::server::tests::flush_of_an_unknown_tag_responds_immediately ... ok
+test key_management::tests::test_password_change ... ok
+test ninep::server::tests::flush_tail_cleanup_preserves_the_newer_tail ... ok
+test ninep::server::tests::flush_targets_stay_bound_across_oldtag_reuse ... ok
+test ninep::server::tests::malformed_first_releases_reservation ... ok
+test ninep::server::tests::flushing_a_flush_waits_for_its_response ... ok
+test ninep::server::tests::received_first_precedes_reconnect_retry ... ok
+test ninep::server::tests::rejected_flush_does_not_install_a_tail ... ok
+test ninep::server::tests::response_publication_holds_the_tag_registry_lock ... ok
+test ninep::server::tests::revocation_blocks_implicit_success_flush ... ok
+test ninep::server::tests::occupied_tag_is_rejected_and_reusable_after_completion ... ok
+test ninep::server::tests::segmented_responses_handle_partial_writes ... ok
+test ninep::server::tests::revocation_filters_success_not_errors ... ok
+test ninep::server::tests::shallow_inspection_does_not_decode_a_write_payload ... ok
+test ninep::server::tests::single_response_flushes_buffered_transport_before_writer_drain_returns ... ok
+test ninep::server::tests::session_release_drop_sweeps_byte_range_locks ... ok
+test ninep::server::tests::stuck_response_sender_times_out_and_closes_writer ... ok
+test ninep::server::tests::tclunk_does_not_wait_for_an_unrelated_fid ... ok
+test ninep::server::tests::tclunk_cannot_overtake_an_earlier_lopenat_install ... ok
+test ninep::server::tests::timed_join_aborts_and_awaits_the_task_before_returning ... ok
+test ninep::server::tests::tflush_captures_its_target_before_dispatch_returns ... ok
+test ninep::server::tests::tversion_waits_for_prior_lopenat ... ok
+test ninep::server::tests::writer_failure_cancels_further_request_dispatch ... ok
+test ninep::server::tests::zerofs_tflush_keeps_the_standard_body_offset ... ok
+test object_store_prefetch::tests::async_prefetch_fills_cache_ahead_of_consumer ... ok
+test object_store_prefetch::tests::backward_access_resets_window ... ok
+test object_store_prefetch::tests::cached_start_prefetch_window_fetches_remainder ... ok
+test ninep::handler::tests::test_teardown_vs_clunk_releases_handle_once ... ok
+test object_store_prefetch::tests::cold_suffix_read_is_one_get_and_warms_the_tail ... ok
+test object_store_prefetch::tests::async_prefetch_never_fetches_past_eof ... ok
+test object_store_prefetch::tests::conditional_get_bypasses_cache ... ok
+test object_store_prefetch::tests::cached_tail_prefetch_does_not_get_past_eof ... ok
+test object_store_prefetch::tests::fetch_slots_released_after_async_prefetch ... ok
+test object_store_prefetch::tests::first_access_uses_min_window ... ok
+test object_store_prefetch::tests::full_object_read_populates_all_parts ... ok
+test object_store_prefetch::tests::head_eviction_does_not_refetch_cached_parts ... ok
+test object_store_prefetch::tests::head_miss_near_eof_does_not_lead_past_cached_request ... ok
+test object_store_prefetch::tests::interleaved_streams_dont_interfere ... ok
+test object_store_prefetch::tests::lagging_read_after_eviction_fetches_min_window ... ok
+test object_store_prefetch::tests::lagging_read_uses_min_window ... ok
+test object_store_prefetch::tests::large_contiguous_requests_ramp_despite_stride ... ok
+test object_store_prefetch::tests::mostly_cached_window_is_not_refetched ... ok
+test object_store_prefetch::tests::note_fetch_credits_lagging_window_leader ... ok
+test object_store_prefetch::tests::note_fetch_ignores_unrelated_stream ... ok
+test object_store_prefetch::tests::note_fetch_only_advances_fetched_until ... ok
+test object_store_prefetch::tests::offset_range ... ok
+test object_store_prefetch::tests::concurrent_sequential_amplification_is_bounded ... ok
+test object_store_prefetch::tests::demand_read_joins_in_flight_async_prefetch ... ok
+test object_store_prefetch::tests::partial_cache_then_range_fetches_only_misses ... ok
+test object_store_prefetch::tests::put_invalidates_head ... ok
+test object_store_prefetch::tests::put_writes_through_to_parts_cache ... ok
+test object_store_prefetch::tests::random_access_starts_new_stream ... ok
+test object_store_prefetch::tests::random_burst_does_not_evict_ramped_stream ... ok
+test object_store_prefetch::tests::random_reads_stay_at_min_window ... ok
+test object_store_prefetch::tests::read_part_handles_eof_with_window ... ok
+test object_store_prefetch::tests::overlapping_concurrent_reads_coalesce_into_one_get ... ok
+test object_store_prefetch::tests::record_emits_async_prefetch_in_trigger_zone ... ok
+test object_store_prefetch::tests::record_no_async_prefetch_at_min_window ... ok
+test object_store_prefetch::tests::record_no_async_prefetch_when_far_from_fetched_until ... ok
+test object_store_prefetch::tests::read_part_prefetches_window_when_head_cached ... ok
+test object_store_prefetch::tests::overlapping_async_prefetches_dedup_to_one_get ... ok
+test object_store_prefetch::tests::small_read_caches_full_part ... ok
+test object_store_prefetch::tests::streamed_parts_are_cached_before_eof ... ok
+test object_store_prefetch::tests::suffix_range ... ok
+test object_store_prefetch::tests::unaligned_large_read_is_one_get ... ok
+test object_store_prefetch::tests::sequential_reads_ramp_up_prefetch ... ok
+test object_store_prefetch::tests::warm_object_parts_own_their_bytes ... ok
+test object_store_prefetch::tests::warm_object_populates_parts_cache ... ok
+test object_store_prefetch::tests::window_fetch_parts_own_their_bytes ... ok
+test object_store_prefetch::tests::window_ramps_up_on_sequential_access ... ok
+test object_trace::tests::a_failed_request_sets_the_error_flag ... ok
+test object_trace::tests::no_subscribers_stays_silent_and_transparent ... ok
+test object_trace::tests::put_get_head_delete_emit_events_in_order ... ok
+test object_trace::tests::ranged_get_records_offset_and_length ... ok
+test parse_object_store::tests::test_parse ... ok
+test posix_tests::tests::test_chmod_basic ... ok
+test posix_tests::tests::test_chmod_setuid_setgid_sticky ... ok
+test posix_tests::tests::test_chmod_special_bits ... ok
+test posix_tests::tests::test_create_exclusive ... ok
+test posix_tests::tests::test_create_with_specific_attributes ... ok
+test posix_tests::tests::test_directory_attributes ... ok
+test posix_tests::tests::test_directory_hierarchy ... ok
+test posix_tests::tests::test_directory_timestamps ... ok
+test posix_tests::tests::test_file_growth_and_truncation ... ok
+test posix_tests::tests::test_file_operations_edge_cases ... ok
+test posix_tests::tests::test_hardlink_both_names_visible ... ok
+test posix_tests::tests::test_hardlink_clears_parent_and_name ... ok
+test posix_tests::tests::test_hardlink_parent_and_name_stay_none_after_unlink ... ok
+test posix_tests::tests::test_hardlink_permission_checks_skipped ... ok
+test posix_tests::tests::test_lazy_parent_and_name_restoration_on_rename ... ok
+test posix_tests::tests::test_quota_allows_deletes_when_over_limit ... ok
+test posix_tests::tests::test_quota_default_unlimited ... ok
+test posix_tests::tests::test_quota_setattr_enforcement ... ok
+test posix_tests::tests::test_quota_write_enforcement ... ok
+test posix_tests::tests::test_readdir_basic ... ok
+test posix_tests::tests::test_remove_non_empty_directory ... ok
+test posix_tests::tests::test_rename_across_directories ... ok
+test posix_tests::tests::test_rename_directory_with_contents ... ok
+test posix_tests::tests::test_rename_hardlinked_file_parent_and_name_stay_none ... ok
+test posix_tests::tests::test_rename_overwrite_regular_file ... ok
+test posix_tests::tests::test_rename_replace_file ... ok
+test posix_tests::tests::test_rename_to_descendant ... ok
+test posix_tests::tests::test_set_times_permissions ... ok
+test posix_tests::tests::test_sparse_file_operations ... ok
+test posix_tests::tests::test_sticky_bit_deletion ... ok
+test posix_tests::tests::test_sticky_bit_permissions ... ok
+test posix_tests::tests::test_symlink_creation ... ok
+test posix_tests::tests::test_symlink_operations ... ok
+test posix_tests::tests::test_time_updates ... ok
+test posix_tests::tests::test_trim_on_fully_sparse_file ... ok
+test posix_tests::tests::test_truncate_with_setattr ... ok
+test posix_tests::tests::test_umask_directory ... ok
+test prometheus::tests::engine_metric_names_export_under_the_lsm_prefix ... ok
+test object_store_prefetch::tests::warm_head_concurrent_prefetch_stays_alive ... ok
+test redis_conditional_store::tests::hex_encode_roundtrip ... ok
+test redis_conditional_store::tests::invalid_url_errors ... ok
+test redis_conditional_store::tests::tokens_are_unique_32_hex ... ok
+test object_store_prefetch::tests::serial_sequential_amplification_is_bounded ... ok
+test prometheus::tests::segment_footprint_export_derives_reclaimable_bytes ... ok
+test replication::failover::tests::incompatible_heartbeat_blocks_an_already_armed_takeover ... ok
+test replication::failover::tests::shutdown_stands_down ... ok
+test replication::leader_record::tests::abandoned_claiming_is_replaced_after_exact_stale_observation ... ok
+test replication::leader_record::tests::abandoned_opening_is_replaced_after_exact_stale_observation ... ok
+test replication::leader_record::tests::exact_active_validation_rejects_every_other_state_or_identity ... ok
+test replication::leader_record::tests::handoff_recovery_cannot_replace_an_active_record ... ok
+test replication::leader_record::tests::leader_marker_bootstraps_the_ownership_record ... ok
+test replication::leader_record::tests::leader_marker_decodes_and_preserves_identity_whitespace ... ok
+test replication::failover::tests::a_second_watch_pass_requires_a_fresh_heartbeat ... ok
+test replication::leader_record::tests::only_one_contender_can_recover_an_abandoned_handoff_snapshot ... ok
+test replication::leader_record::tests::opening_waits_full_claim_grace ... ok
+test replication::leader_record::tests::retrying_store_preserves_inspection_and_claim_across_transient_errors ... ok
+test replication::failover::tests::hints_only_after_observed_then_silent ... ok
+test replication::leader_record::tests::retrying_store_reconciles_an_applied_claim_with_a_lost_response ... ok
+test replication::lease::tests::degraded_validation_resumes_immediately_after_slow_recovery ... ok
+test replication::lease::tests::delayed_ack_does_not_suppress_ownership_validation ... ok
+test replication::lease::tests::expiry_gates_serving_until_one_exact_ownership_recovery_succeeds ... ok
+test replication::lease::tests::fenced_db_wins_a_race_with_successful_final_recovery ... ok
+test replication::lease::tests::final_ownership_mismatch_and_error_are_terminal ... ok
+test replication::lease::tests::final_ownership_timeout_is_once_and_terminal_despite_a_later_ack ... ok
+test replication::lease::tests::fresh_peer_acks_short_circuit_ownership_validation ... ok
+test replication::lease::tests::initial_ownership_grant_is_anchored_at_request_start ... ok
+test replication::lease::tests::injected_wall_clock_expires_without_monotonic_progress ... ok
+test replication::lease::tests::ordinary_ownership_read_may_outlive_the_poll_cadence ... ok
+test replication::lease::tests::owner_drop_abort_and_panic_all_fail_closed ... ok
+test replication::lease::tests::ownership_mismatch_is_terminal_and_a_later_ack_cannot_revive_it ... ok
+test replication::lease::tests::preclosed_status_is_rejected_synchronously ... ok
+test replication::lease::tests::renewal_uses_request_time_and_never_shortens_a_newer_grant ... ok
+test replication::lease::tests::revoke_and_nonclean_db_termination_beat_shutdown ... ok
+test replication::lease::tests::slow_initial_ownership_result_retries_before_exposing_a_short_grant ... ok
+test replication::lease::tests::stale_peer_ack_resumes_ownership_validation ... ok
+test replication::lease::tests::status_churn_and_child_shutdown_preserve_authority_until_clean_close ... ok
+test replication::lease::tests::suspended_internal_work_waits_for_recovery_and_wakes_every_waiter ... ok
+test replication::lease::tests::suspended_recovery_is_request_start_anchored_and_revoke_wins ... ok
+test replication::lease::tests::terminal_reason_is_first_wins_and_expiry_is_not_clean ... ok
+test replication::replay::tests::dedup_only_tail_batch_replays_without_empty_db_write ... ok
+test replication::replay::tests::fenced_stamp_reader_restores_tail_and_retries_role ... ok
+test replication::replay::tests::legacy_durable_stamp_does_not_block_idle_takeover ... ok
+test replication::replay::tests::malformed_durable_stamp_fails_without_discarding_the_tail ... ok
+test replication::replay::tests::older_legacy_stamp_allows_a_new_epoch_tail_to_replay ... ok
+test replication::replay::tests::pruned_result_expiry_bounds_promotion_retry_grace ... ok
+test replication::replay::tests::retry_grace_rejects_a_latched_solo_term_after_shipping_recovers ... ok
+test replication::replay::tests::retry_grace_requires_complete_predecessor_history ... ok
+test replication::replay::tests::solo_takeover_publishes_applied_ambiguous_result_through_frontier ... ok
+test replication::replay::tests::solo_takeover_replays_suffix_accepted_after_the_durable_head ... ok
+test replication::replay::tests::start_solo_takeover_replays_the_first_reconnect_ship ... ok
+test replication::replicator::tests::durability_event_order_preserves_watermark ... ok
+test replication::replicator::tests::failed_ambiguous_apply_poison_prevents_a_later_ship ... FAILED
+test replication::replicator::tests::failed_solo_apply_does_not_commit_candidate_or_poison ... ok
+test replication::replicator::tests::heartbeat_repair_is_serialized_and_advances_coverage_immediately ... FAILED
+test replication::replicator::tests::newer_writer_is_not_deposed_by_a_stale_leading_peer ... FAILED
+test replication::replicator::tests::replacement_receiver_cannot_accept_a_torn_suffix ... FAILED
+test replication::replicator::tests::run_reconnect_reestablishes_the_sender ... FAILED
+test replication::replicator::tests::ship_assigns_increasing_seqnos_and_buffers_on_the_standby ... FAILED
+test replication::replicator::tests::ship_downgrades_to_solo_when_the_standby_is_unreachable ... FAILED
+test replication::replicator::tests::ship_is_solo_when_disconnected ... ok
+test replication::replicator::tests::ship_reports_deposed_on_stale_epoch_rejection_and_stays_deposed ... FAILED
+test replication::replicator::tests::solo_ship_does_not_consume_a_seqno ... FAILED
+test replication::replicator::tests::stamp_counts_solo_commits_but_latches_solo_history ... FAILED
+test replication::replicator::tests::unresolved_peer_copy_poison_is_distinct_from_deposal ... FAILED
+test replication::tail::tests::buffers_in_seqno_order ... ok
+test replication::tail::tests::dedup_results_follow_durable_prune_and_successful_replay ... ok
+test replication::tail::tests::discard_drops_pending_dedup_results ... ok
+test replication::tail::tests::lineage_coverage_matrix ... ok
+test replication::tail::tests::newer_epoch_replaces_prior_tail ... ok
+test replication::tail::tests::predecessor_coverage_requires_a_durable_or_contiguous_prefix ... ok
+test replication::tail::tests::prune_is_inclusive ... ok
+test replication::tail::tests::replay_decisions_preserve_durable_history ... ok
+test replication::tail::tests::reship_replaces_same_seqno ... ok
+test replication::tail::tests::stale_cross_term_input_invalidates_exact_dedup_lineage ... ok
+test replication::transport::tests::control_plane_conflict_demotes_completed_leader ... ok
+test replication::transport::tests::cross_term_tail_replacement_drops_pending_dedup_results ... FAILED
+test replication::transport::tests::current_hello_client_rejects_an_unversioned_response ... ok
+test replication::transport::tests::dedup_payload_round_trips_exact_results ... ok
+test replication::transport::tests::dropped_promotion_snapshot_leaves_receiver_fail_closed ... FAILED
+test replication::transport::tests::fenced_receiver_does_not_acknowledge_heartbeat_liveness ... FAILED
+test replication::transport::tests::fresh_receiver_requires_the_sender_to_cover_a_missing_prefix ... FAILED
+test replication::transport::tests::fresh_receiver_ticks_liveness_only_after_the_applied_base_is_durable ... ok
+test replication::transport::tests::heartbeat_ack_quiesce_preserves_ship_and_tail_admission ... ok
+test replication::transport::tests::heartbeat_epoch_update_waits_for_ship_admission ... FAILED
+test replication::transport::tests::heartbeat_holding_phase_lock_linearizes_before_quiesce ... ok
+test replication::transport::tests::heartbeat_losing_the_promotion_race_cannot_change_replay_snapshot ... ok
+test replication::transport::tests::heartbeat_paused_before_phase_lock_cannot_ack_after_quiesce ... ok
+test replication::transport::tests::heartbeat_sender_reconnects_after_an_established_transport_failure ... FAILED
+test replication::transport::tests::heartbeat_sender_surfaces_base_not_covered_without_retrying ... FAILED
+test replication::transport::tests::heartbeat_sender_surfaces_protocol_incompatibility_without_retrying ... FAILED
+test replication::transport::tests::heartbeats_tick_liveness_and_stop_on_break ... FAILED
+test replication::transport::tests::hello_does_not_trigger_takeover_for_an_uncovered_tail ... ok
+test replication::transport::tests::hello_rejects_an_empty_peer_identity ... FAILED
+test replication::transport::tests::hello_reports_the_responders_node_id ... FAILED
+test replication::transport::tests::leader_ack_is_exact_epoch_and_anchored_at_request_start ... FAILED
+test replication::transport::tests::legacy_heartbeat_latches_protocol_incompatibility ... ok
+test replication::transport::tests::legacy_hello_caller_is_forced_to_defer_without_triggering_takeover ... ok
+test replication::transport::tests::live_prune_preserves_the_oldest_result_expiry_for_promotion ... FAILED
+test replication::transport::tests::malformed_dedup_wire_entries_are_rejected ... ok
+test replication::transport::tests::malformed_heartbeat_response_is_terminal_without_ack ... FAILED
+test replication::transport::tests::malformed_heartbeats_do_not_mutate_receiver_state ... ok
+test replication::transport::tests::malformed_ship_identity_cannot_mutate_leading_receiver_state ... ok
+test replication::transport::tests::newer_ship_deposes_leading_runtime_without_accepting_a_tail ... ok
+test replication::transport::tests::newer_ship_losing_the_promotion_race_sees_stale_receiver ... FAILED
+test replication::transport::tests::newer_term_replaces_the_old_tail_with_or_without_a_prior_heartbeat ... FAILED
+test replication::transport::tests::pending_dedup_results_publish_only_when_pruned_as_durable ... FAILED
+test replication::transport::tests::promoting_receiver_rejects_zombies_and_yields_to_newer_writer ... FAILED
+test replication::transport::tests::reconstructed_standby_stays_quiesced_until_role_election_rearms_it ... ok
+test replication::transport::tests::reordered_lower_heartbeat_cannot_hide_a_missing_frontier ... ok
+test replication::transport::tests::ship_larger_than_the_default_decode_limit_is_accepted ... FAILED
+test replication::transport::tests::ship_losing_the_promotion_race_is_rejected ... FAILED
+test replication::transport::tests::ships_buffer_and_prune_the_durable_prefix ... FAILED
+test replication::transport::tests::stale_promotion_entry_preserves_the_live_standby_tail ... ok
+test replication::transport::tests::stale_ship_losing_the_phase_lock_race_is_rejected ... FAILED
+test replication::types::tests::durable_coverage_cannot_outrun_applied_attempts ... ok
+test replication::types::tests::ha_stamp_rejects_an_applied_frontier_behind_an_acknowledged_ship ... ok
+test replication::types::tests::ha_stamp_requires_solo_history_for_an_applied_unacknowledged_attempt ... ok
+test replication::types::tests::protocol_identifiers_are_nonzero ... ok
+test replication::types::tests::solo_history_rejects_count_without_latch ... ok
+test replication::types::tests::watermark_must_precede_its_ship ... ok
+test replication::zombie::tests::deposed_leader_is_fenced_and_cannot_corrupt ... ok
+test retrying_object_store::tests::list_retries_transient_errors ... ok
+test retrying_object_store::tests::not_found_is_not_retried ... ok
+test retrying_object_store::tests::put_retries_and_conditional_errors_pass_through ... ok
+test retrying_object_store::tests::ranged_get_retries_transient_errors ... ok
+test retrying_object_store::tests::truncated_range_body_is_retried ... ok
+test retrying_object_store::tests::unsatisfiable_range_is_not_retried ... ok
+test rpc::convert::tests::checkpoint_info_round_trips ... ok
+test rpc::convert::tests::checkpoint_info_try_from_defaults_a_missing_timestamp ... ok
+test rpc::convert::tests::checkpoint_info_try_from_rejects_a_bad_uuid ... ok
+test rpc::convert::tests::every_operation_maps_to_its_proto_code ... ok
+test rpc::convert::tests::file_access_event_propagates_timestamp_and_path ... ok
+test rpc::convert::tests::operation_params_carry_the_right_fields ... ok
+test rpc::convert::tests::proto_file_operation_display_is_named_and_padded ... ok
+test rpc::server::tests::create_directory_creates_parents_and_is_idempotent ... ok
+test rpc::server::tests::create_directory_refuses_non_directory_component ... ok
+test rpc::server::tests::create_directory_refuses_trash_paths ... ok
+test rpc::server::tests::remove_directory_moves_to_trash_and_background_deletes ... ok
+test rpc::server::tests::remove_directory_refuses_non_directory_target ... ok
+test rpc::server::tests::remove_directory_refuses_root_and_trash_paths ... ok
+test rpc::server::tests::revocation_filters_admin_success ... ok
+test rpc::server::tests::startup_sweep_drains_trash_left_by_previous_run ... ok
+test secrets::tests::encryption_password_is_redacted ... ok
+test secrets::tests::environment_expansion_preserves_config_syntax ... ok
+test secrets::tests::expansion_matches_shellexpand ... ok
+test secrets::tests::files_read_into_locked_memory ... ok
+test secrets::tests::long_password_lines_grow_the_locked_buffer ... ok
+test secrets::tests::moving_secret_bytes_does_not_move_the_secret_allocation ... ok
+test secrets::tests::password_input_is_trimmed_without_an_owned_plaintext_copy ... ok
+test segment::prop_tests::build_parse_read_roundtrips ... ok
+test segment::prop_tests::single_byte_tail_corruption_is_detected ... ok
+test segment::tests::aead_catches_frame_tamper ... ok
+test segment::tests::chunked_segment_preserves_frames_and_wire_format ... ok
+test segment::tests::crc_detects_directory_corruption ... ok
+test segment::tests::frame_cannot_be_lifted_to_another_segment ... ok
+test segment::tests::frame_cannot_be_read_under_wrong_slot ... ok
+test segment::tests::frameloc_encode_roundtrips ... ok
+test segment::tests::large_relocation_batch_roundtrips_through_parallel_crypto ... ok
+test segment::tests::large_run_roundtrips_through_parallel_decode ... ok
+test segment::tests::object_key_round_trips_and_shards_on_counter ... ok
+test segment::tests::rejects_truncated_and_bad_magic ... ok
+test segment::tests::roundtrips_all_frames_via_directory_offsets ... ok
+test segment::tests::segmented_frames_decode_across_every_boundary_and_reject_truncation ... ok
+test segment_extractor::tests::extractor_matches_real_keys ... ok
+test segment_extractor::tests::extractor_name_is_stable ... ok
+test segment_extractor::tests::extractor_routes_meta_and_extent_domains ... ok
+test segment_store::tests::concurrent_full_seal_wins_over_partial_takeover_reconstruction ... ok
+test segment_store::tests::distinct_seals_get_distinct_segids ... ok
+test segment_store::tests::existing_segment_mismatch_aborts_takeover ... ok
+test segment_store::tests::list_segments_covers_all_shards_exactly_once ... ok
+test segment_store::tests::lost_create_response_is_verified_as_success ... ok
+test segment_store::tests::materialization_propagates_create_errors ... ok
+test segment_store::tests::read_under_wrong_slot_fails ... ok
+test segment_store::tests::seal_then_read_roundtrips ... ok
+test segment_store::tests::segment_object_size_limit_is_inclusive ... ok
+test segment_store::tests::segments_are_isolated_by_db_path_prefix ... ok
+test segment_store::tests::shipped_frames_reconstruct_a_readable_segment ... ok
+test storage_class_object_store::tests::does_not_clobber_explicit_class ... ok
+test storage_class_object_store::tests::stamps_storage_class_on_put_and_multipart ... ok
+test storage_class_object_store::tests::with_storage_class_empty_does_not_stamp ... ok
+test storage_class_object_store::tests::with_storage_class_none_does_not_wrap_or_stamp ... ok
+test storage_compatibility::tests::conformant_store_passes ... ok
+test storage_compatibility::tests::lost_update_response_restarts_probe_with_fresh_object ... ok
+test storage_compatibility::tests::store_that_ignores_if_match_is_rejected ... ok
+test storage_compatibility::tests::transient_update_failure_restarts_probe ... ok
+test zerofs_client_tests::append_offsets_and_content ... ok
+test zerofs_client_tests::cancelled_futures_leak_nothing ... ok
+test zerofs_client_tests::close_semantics_and_handle_independence ... ok
+test zerofs_client_tests::concurrent_close_does_not_corrupt_or_leak ... ok
+test zerofs_client_tests::concurrent_shared_client ... ok
+test zerofs_client_tests::connect_timeout_expires ... FAILED
+test zerofs_client_tests::connect_with_options_identity_aname_and_msize ... ok
+test zerofs_client_tests::create_dir_all_accepts_symlink_to_dir ... ok
+test zerofs_client_tests::dir_at_rejects_cross_client_sessions_without_rpc ... ok
+test zerofs_client_tests::dir_at_suite_create_rename_remove ... ok
+test zerofs_client_tests::dir_entries_stream ... ok
+test zerofs_client_tests::directories_and_listing ... ok
+test zerofs_client_tests::error_converts_to_io_error_losslessly ... ok
+test zerofs_client_tests::extreme_timestamps_decode_without_panic ... ok
+test zerofs_client_tests::file_cursor_async_io_and_seek ... ok
+test zerofs_client_tests::file_handle_positioned_io ... ok
+test zerofs_client_tests::handle_fids_are_recycled ... ok
+test zerofs_client_tests::large_file_chunks_across_msize ... ok
+test zerofs_client_tests::non_utf8_names_via_dir_at ... ok
+test zerofs_client_tests::open_options_semantics ... ok
+test zerofs_client_tests::path_validation_and_errors ... ok
+test zerofs_client_tests::read_zero_length_returns_empty ... ok
+test zerofs_client_tests::rename_remove_and_recursive_delete ... FAILED
+test zerofs_client_tests::serde_roundtrip_and_systemtime_conversions ... ok
+test zerofs_client_tests::set_times_rejects_pre_epoch ... ok
+test zerofs_client_tests::statfs_sync_and_mknod ... ok
+test zerofs_client_tests::symlink_resolution ... ok
+test zerofs_client_tests::write_read_roundtrip ... ok
+test replication::leader_record::tests::live_opening_rejects_a_competing_claim ... ok
+test replication::leader_record::tests::simultaneous_claim_loser_does_not_leapfrog ... ok
+
+failures:
+
+---- fs::write_coordinator::tests::dedup_only_outcome_ships_and_publishes_on_standby stdout ----
+
+thread 'fs::write_coordinator::tests::dedup_only_outcome_ships_and_publishes_on_standby' (726545) panicked at src/fs/write_coordinator.rs:1173:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- fs::write_coordinator::tests::failed_solo_base_flush_stops_before_reconnect_ship stdout ----
+
+thread 'fs::write_coordinator::tests::failed_solo_base_flush_stops_before_reconnect_ship' (726549) panicked at src/fs/write_coordinator.rs:1173:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- fs::write_coordinator::tests::idle_receiver_repair_wakes_commit_worker stdout ----
+
+thread 'fs::write_coordinator::tests::idle_receiver_repair_wakes_commit_worker' (726552) panicked at src/fs/write_coordinator.rs:1173:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- fs::write_coordinator::tests::reconnect_flush_handles_staged_extent stdout ----
+
+thread 'fs::write_coordinator::tests::reconnect_flush_handles_staged_extent' (726555) panicked at src/fs/write_coordinator.rs:1173:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- fs::write_coordinator::tests::rejected_ship_fails_the_batch_instead_of_acking stdout ----
+
+thread 'fs::write_coordinator::tests::rejected_ship_fails_the_batch_instead_of_acking' (726558) panicked at src/fs/write_coordinator.rs:1173:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- fs::write_coordinator::tests::shipped_batch_waits_through_suspension stdout ----
+
+thread 'fs::write_coordinator::tests::shipped_batch_waits_through_suspension' (726559) panicked at src/fs/write_coordinator.rs:1173:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- fs::write_coordinator::tests::solo_base_is_flushed_before_the_first_reconnect_ship stdout ----
+
+thread 'fs::write_coordinator::tests::solo_base_is_flushed_before_the_first_reconnect_ship' (726562) panicked at src/fs/write_coordinator.rs:1173:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- ninep::handler::tests::lopen_with_authoritative_credentials_checks_access_before_open stdout ----
+
+thread 'ninep::handler::tests::lopen_with_authoritative_credentials_checks_access_before_open' (726639) panicked at src/ninep/handler.rs:2929:13:
+flags 0x400 unexpectedly opened a read-only inode: Rlopen(Rlopen { qid: Qid { type_: 0, version: 1797038512, path: 1 }, iounit: 0 })
+
+---- ninep::handler::tests::version_negotiation_accepts_only_exact_dialects stdout ----
+
+thread 'ninep::handler::tests::version_negotiation_accepts_only_exact_dialects' (726706) panicked at src/ninep/handler.rs:4591:9:
+assertion failed: matches!(private_response.body, Message::Rlerror(Rlerror { ecode }) if ecode
+    == libc::EOPNOTSUPP as u32)
+
+---- replication::replicator::tests::failed_ambiguous_apply_poison_prevents_a_later_ship stdout ----
+
+thread 'replication::replicator::tests::failed_ambiguous_apply_poison_prevents_a_later_ship' (727109) panicked at src/replication/replicator.rs:688:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::replicator::tests::heartbeat_repair_is_serialized_and_advances_coverage_immediately stdout ----
+
+thread 'replication::replicator::tests::heartbeat_repair_is_serialized_and_advances_coverage_immediately' (727111) panicked at src/replication/replicator.rs:688:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::replicator::tests::newer_writer_is_not_deposed_by_a_stale_leading_peer stdout ----
+
+thread 'replication::replicator::tests::newer_writer_is_not_deposed_by_a_stale_leading_peer' (727112) panicked at src/replication/replicator.rs:688:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::replicator::tests::replacement_receiver_cannot_accept_a_torn_suffix stdout ----
+
+thread 'replication::replicator::tests::replacement_receiver_cannot_accept_a_torn_suffix' (727113) panicked at src/replication/replicator.rs:773:69:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::replicator::tests::run_reconnect_reestablishes_the_sender stdout ----
+
+thread 'replication::replicator::tests::run_reconnect_reestablishes_the_sender' (727114) panicked at src/replication/replicator.rs:688:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::replicator::tests::ship_assigns_increasing_seqnos_and_buffers_on_the_standby stdout ----
+
+thread 'replication::replicator::tests::ship_assigns_increasing_seqnos_and_buffers_on_the_standby' (727115) panicked at src/replication/replicator.rs:688:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::replicator::tests::ship_downgrades_to_solo_when_the_standby_is_unreachable stdout ----
+
+thread 'replication::replicator::tests::ship_downgrades_to_solo_when_the_standby_is_unreachable' (727116) panicked at src/replication/replicator.rs:688:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::replicator::tests::ship_reports_deposed_on_stale_epoch_rejection_and_stays_deposed stdout ----
+
+thread 'replication::replicator::tests::ship_reports_deposed_on_stale_epoch_rejection_and_stays_deposed' (727118) panicked at src/replication/replicator.rs:688:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::replicator::tests::solo_ship_does_not_consume_a_seqno stdout ----
+
+thread 'replication::replicator::tests::solo_ship_does_not_consume_a_seqno' (727119) panicked at src/replication/replicator.rs:688:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::replicator::tests::stamp_counts_solo_commits_but_latches_solo_history stdout ----
+
+thread 'replication::replicator::tests::stamp_counts_solo_commits_but_latches_solo_history' (727120) panicked at src/replication/replicator.rs:688:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::replicator::tests::unresolved_peer_copy_poison_is_distinct_from_deposal stdout ----
+
+thread 'replication::replicator::tests::unresolved_peer_copy_poison_is_distinct_from_deposal' (727121) panicked at src/replication/replicator.rs:688:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::cross_term_tail_replacement_drops_pending_dedup_results stdout ----
+
+thread 'replication::transport::tests::cross_term_tail_replacement_drops_pending_dedup_results' (727133) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::dropped_promotion_snapshot_leaves_receiver_fail_closed stdout ----
+
+thread 'replication::transport::tests::dropped_promotion_snapshot_leaves_receiver_fail_closed' (727136) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::fenced_receiver_does_not_acknowledge_heartbeat_liveness stdout ----
+
+thread 'replication::transport::tests::fenced_receiver_does_not_acknowledge_heartbeat_liveness' (727137) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::fresh_receiver_requires_the_sender_to_cover_a_missing_prefix stdout ----
+
+thread 'replication::transport::tests::fresh_receiver_requires_the_sender_to_cover_a_missing_prefix' (727138) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::heartbeat_epoch_update_waits_for_ship_admission stdout ----
+
+thread 'replication::transport::tests::heartbeat_epoch_update_waits_for_ship_admission' (727141) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::heartbeat_sender_reconnects_after_an_established_transport_failure stdout ----
+
+thread 'replication::transport::tests::heartbeat_sender_reconnects_after_an_established_transport_failure' (727145) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::heartbeat_sender_surfaces_base_not_covered_without_retrying stdout ----
+
+thread 'replication::transport::tests::heartbeat_sender_surfaces_base_not_covered_without_retrying' (727146) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::heartbeat_sender_surfaces_protocol_incompatibility_without_retrying stdout ----
+
+thread 'replication::transport::tests::heartbeat_sender_surfaces_protocol_incompatibility_without_retrying' (727147) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::heartbeats_tick_liveness_and_stop_on_break stdout ----
+
+thread 'replication::transport::tests::heartbeats_tick_liveness_and_stop_on_break' (727148) panicked at src/replication/transport.rs:2035:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::hello_rejects_an_empty_peer_identity stdout ----
+
+thread 'replication::transport::tests::hello_rejects_an_empty_peer_identity' (727150) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::hello_reports_the_responders_node_id stdout ----
+
+thread 'replication::transport::tests::hello_reports_the_responders_node_id' (727151) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::leader_ack_is_exact_epoch_and_anchored_at_request_start stdout ----
+
+thread 'replication::transport::tests::leader_ack_is_exact_epoch_and_anchored_at_request_start' (727152) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::live_prune_preserves_the_oldest_result_expiry_for_promotion stdout ----
+
+thread 'replication::transport::tests::live_prune_preserves_the_oldest_result_expiry_for_promotion' (727155) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::malformed_heartbeat_response_is_terminal_without_ack stdout ----
+
+thread 'replication::transport::tests::malformed_heartbeat_response_is_terminal_without_ack' (727157) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::newer_ship_losing_the_promotion_race_sees_stale_receiver stdout ----
+
+thread 'replication::transport::tests::newer_ship_losing_the_promotion_race_sees_stale_receiver' (727161) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::newer_term_replaces_the_old_tail_with_or_without_a_prior_heartbeat stdout ----
+
+thread 'replication::transport::tests::newer_term_replaces_the_old_tail_with_or_without_a_prior_heartbeat' (727162) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::pending_dedup_results_publish_only_when_pruned_as_durable stdout ----
+
+thread 'replication::transport::tests::pending_dedup_results_publish_only_when_pruned_as_durable' (727163) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::promoting_receiver_rejects_zombies_and_yields_to_newer_writer stdout ----
+
+thread 'replication::transport::tests::promoting_receiver_rejects_zombies_and_yields_to_newer_writer' (727164) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::ship_larger_than_the_default_decode_limit_is_accepted stdout ----
+
+thread 'replication::transport::tests::ship_larger_than_the_default_decode_limit_is_accepted' (727167) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::ship_losing_the_promotion_race_is_rejected stdout ----
+
+thread 'replication::transport::tests::ship_losing_the_promotion_race_is_rejected' (727168) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::ships_buffer_and_prune_the_durable_prefix stdout ----
+
+thread 'replication::transport::tests::ships_buffer_and_prune_the_durable_prefix' (727169) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- replication::transport::tests::stale_ship_losing_the_phase_lock_race_is_rejected stdout ----
+
+thread 'replication::transport::tests::stale_ship_losing_the_phase_lock_race_is_rejected' (727171) panicked at src/replication/transport.rs:1310:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- zerofs_client_tests::connect_timeout_expires stdout ----
+
+thread 'zerofs_client_tests::connect_timeout_expires' (727260) panicked at src/zerofs_client_tests.rs:828:71:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- zerofs_client_tests::rename_remove_and_recursive_delete stdout ----
+
+thread 'zerofs_client_tests::rename_remove_and_recursive_delete' (727423) panicked at src/zerofs_client_tests.rs:453:5:
+i/o error (errno 66): /tree/sub: Directory not empty (os error 66)
+
+
+failures:
+    fs::write_coordinator::tests::dedup_only_outcome_ships_and_publishes_on_standby
+    fs::write_coordinator::tests::failed_solo_base_flush_stops_before_reconnect_ship
+    fs::write_coordinator::tests::idle_receiver_repair_wakes_commit_worker
+    fs::write_coordinator::tests::reconnect_flush_handles_staged_extent
+    fs::write_coordinator::tests::rejected_ship_fails_the_batch_instead_of_acking
+    fs::write_coordinator::tests::shipped_batch_waits_through_suspension
+    fs::write_coordinator::tests::solo_base_is_flushed_before_the_first_reconnect_ship
+    ninep::handler::tests::lopen_with_authoritative_credentials_checks_access_before_open
+    ninep::handler::tests::version_negotiation_accepts_only_exact_dialects
+    replication::replicator::tests::failed_ambiguous_apply_poison_prevents_a_later_ship
+    replication::replicator::tests::heartbeat_repair_is_serialized_and_advances_coverage_immediately
+    replication::replicator::tests::newer_writer_is_not_deposed_by_a_stale_leading_peer
+    replication::replicator::tests::replacement_receiver_cannot_accept_a_torn_suffix
+    replication::replicator::tests::run_reconnect_reestablishes_the_sender
+    replication::replicator::tests::ship_assigns_increasing_seqnos_and_buffers_on_the_standby
+    replication::replicator::tests::ship_downgrades_to_solo_when_the_standby_is_unreachable
+    replication::replicator::tests::ship_reports_deposed_on_stale_epoch_rejection_and_stays_deposed
+    replication::replicator::tests::solo_ship_does_not_consume_a_seqno
+    replication::replicator::tests::stamp_counts_solo_commits_but_latches_solo_history
+    replication::replicator::tests::unresolved_peer_copy_poison_is_distinct_from_deposal
+    replication::transport::tests::cross_term_tail_replacement_drops_pending_dedup_results
+    replication::transport::tests::dropped_promotion_snapshot_leaves_receiver_fail_closed
+    replication::transport::tests::fenced_receiver_does_not_acknowledge_heartbeat_liveness
+    replication::transport::tests::fresh_receiver_requires_the_sender_to_cover_a_missing_prefix
+    replication::transport::tests::heartbeat_epoch_update_waits_for_ship_admission
+    replication::transport::tests::heartbeat_sender_reconnects_after_an_established_transport_failure
+    replication::transport::tests::heartbeat_sender_surfaces_base_not_covered_without_retrying
+    replication::transport::tests::heartbeat_sender_surfaces_protocol_incompatibility_without_retrying
+    replication::transport::tests::heartbeats_tick_liveness_and_stop_on_break
+    replication::transport::tests::hello_rejects_an_empty_peer_identity
+    replication::transport::tests::hello_reports_the_responders_node_id
+    replication::transport::tests::leader_ack_is_exact_epoch_and_anchored_at_request_start
+    replication::transport::tests::live_prune_preserves_the_oldest_result_expiry_for_promotion
+    replication::transport::tests::malformed_heartbeat_response_is_terminal_without_ack
+    replication::transport::tests::newer_ship_losing_the_promotion_race_sees_stale_receiver
+    replication::transport::tests::newer_term_replaces_the_old_tail_with_or_without_a_prior_heartbeat
+    replication::transport::tests::pending_dedup_results_publish_only_when_pruned_as_durable
+    replication::transport::tests::promoting_receiver_rejects_zombies_and_yields_to_newer_writer
+    replication::transport::tests::ship_larger_than_the_default_decode_limit_is_accepted
+    replication::transport::tests::ship_losing_the_promotion_race_is_rejected
+    replication::transport::tests::ships_buffer_and_prune_the_durable_prefix
+    replication::transport::tests::stale_ship_losing_the_phase_lock_race_is_rejected
+    zerofs_client_tests::connect_timeout_expires
+    zerofs_client_tests::rename_remove_and_recursive_delete
+
+test result: FAILED. 784 passed; 44 failed; 1 ignored; 0 measured; 1 filtered out; finished in 10.97s
+
+error: test failed, to rerun pass `--lib`
+error: Cannot build '/nix/store/igcc4dndchkpqwjpdm27k8is1ii4p2bp-zerofs-2.3.5.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/9kjva2h6c8lz0wq7xx307vs5x0flgi72-zerofs-2.3.5
+       Last 25 log lines:
+       >     replication::transport::tests::fresh_receiver_requires_the_sender_to_cover_a_missing_prefix
+       >     replication::transport::tests::heartbeat_epoch_update_waits_for_ship_admission
+       >     replication::transport::tests::heartbeat_sender_reconnects_after_an_established_transport_failure
+       >     replication::transport::tests::heartbeat_sender_surfaces_base_not_covered_without_retrying
+       >     replication::transport::tests::heartbeat_sender_surfaces_protocol_incompatibility_without_retrying
+       >     replication::transport::tests::heartbeats_tick_liveness_and_stop_on_break
+       >     replication::transport::tests::hello_rejects_an_empty_peer_identity
+       >     replication::transport::tests::hello_reports_the_responders_node_id
+       >     replication::transport::tests::leader_ack_is_exact_epoch_and_anchored_at_request_start
+       >     replication::transport::tests::live_prune_preserves_the_oldest_result_expiry_for_promotion
+       >     replication::transport::tests::malformed_heartbeat_response_is_terminal_without_ack
+       >     replication::transport::tests::newer_ship_losing_the_promotion_race_sees_stale_receiver
+       >     replication::transport::tests::newer_term_replaces_the_old_tail_with_or_without_a_prior_heartbeat
+       >     replication::transport::tests::pending_dedup_results_publish_only_when_pruned_as_durable
+       >     replication::transport::tests::promoting_receiver_rejects_zombies_and_yields_to_newer_writer
+       >     replication::transport::tests::ship_larger_than_the_default_decode_limit_is_accepted
+       >     replication::transport::tests::ship_losing_the_promotion_race_is_rejected
+       >     replication::transport::tests::ships_buffer_and_prune_the_durable_prefix
+       >     replication::transport::tests::stale_ship_losing_the_phase_lock_race_is_rejected
+       >     zerofs_client_tests::connect_timeout_expires
+       >     zerofs_client_tests::rename_remove_and_recursive_delete
+       >
+       > test result: FAILED. 784 passed; 44 failed; 1 ignored; 0 measured; 1 filtered out; finished in 10.97s
+       >
+       > error: test failed, to rerun pass `--lib`
+       For full logs, run:
+         nix log /nix/store/igcc4dndchkpqwjpdm27k8is1ii4p2bp-zerofs-2.3.5.drv

@@ -1,0 +1,195 @@
+this derivation will be built:
+  /nix/store/cakaxad80yya7g79gf1xgidzl4yb38m6-tcping-rs-1.2.27.drv
+these 2 paths will be fetched (13.6 MiB download, 105.3 MiB unpacked):
+  /nix/store/bs5llg53ll613y07n8bif4vm4lg77hnz-source
+  /nix/store/mqk5j9wm56gay3b3vjg7kspf500qyi9l-tcping-rs-1.2.27-vendor
+copying path '/nix/store/bs5llg53ll613y07n8bif4vm4lg77hnz-source' from 'https://cache.nixos.org'...
+copying path '/nix/store/mqk5j9wm56gay3b3vjg7kspf500qyi9l-tcping-rs-1.2.27-vendor' from 'https://cache.nixos.org'...
+building '/nix/store/cakaxad80yya7g79gf1xgidzl4yb38m6-tcping-rs-1.2.27.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/bs5llg53ll613y07n8bif4vm4lg77hnz-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+Executing cargoSetupPostPatchHook
+Validating consistency between /nix/var/nix/builds/nix-25373-4141413701/source/Cargo.lock and /nix/var/nix/builds/nix-25373-4141413701/tcping-rs-1.2.27-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Executing cargoBuildHook
+cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.18
+   Compiling libc v0.2.184
+   Compiling serde_core v1.0.228
+   Compiling utf8parse v0.2.2
+   Compiling anstyle-parse v1.0.0
+   Compiling zmij v1.0.2
+   Compiling is_terminal_polyfill v1.70.1
+   Compiling syn v2.0.117
+   Compiling colorchoice v1.0.3
+   Compiling anstyle-query v1.1.2
+   Compiling anstyle v1.0.13
+   Compiling anstream v1.0.0
+   Compiling time-core v0.1.8
+   Compiling num-conv v0.2.1
+   Compiling powerfmt v0.2.0
+   Compiling thiserror v2.0.18
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.149
+   Compiling itoa v1.0.15
+   Compiling heck v0.5.0
+   Compiling strsim v0.11.1
+   Compiling clap_lex v1.0.0
+   Compiling clap_builder v4.6.0
+   Compiling deranged v0.5.8
+   Compiling tokio-macros v2.7.0
+   Compiling thiserror-impl v2.0.18
+   Compiling clap_derive v4.6.1
+   Compiling serde_derive v1.0.228
+   Compiling time-macros v0.2.27
+   Compiling socket2 v0.6.3
+   Compiling signal-hook-registry v1.4.5
+   Compiling mio v1.2.0
+   Compiling pin-project-lite v0.2.16
+   Compiling memchr v2.7.4
+   Compiling time v0.3.47
+   Compiling tokio v1.52.1
+   Compiling clap v4.6.1
+   Compiling tcping v1.2.27 (/nix/var/nix/builds/nix-25373-4141413701/source)
+    Finished `release` profile [optimized] target(s) in 15.32s
+Executing cargoInstallPostBuildHook
+Finished cargoInstallPostBuildHook
+Finished cargoBuildHook
+Running phase: checkPhase
+Executing cargoCheckHook
+cargoCheckHook flags: -j 3 --profile release --target aarch64-apple-darwin --offline -- --skip=resolve_domain
+   Compiling libc v0.2.184
+   Compiling utf8parse v0.2.2
+   Compiling is_terminal_polyfill v1.70.1
+   Compiling anstyle-parse v1.0.0
+   Compiling colorchoice v1.0.3
+   Compiling anstyle-query v1.1.2
+   Compiling anstyle v1.0.13
+   Compiling serde_core v1.0.228
+   Compiling anstream v1.0.0
+   Compiling strsim v0.11.1
+   Compiling clap_lex v1.0.0
+   Compiling powerfmt v0.2.0
+   Compiling itoa v1.0.15
+   Compiling deranged v0.5.8
+   Compiling clap_builder v4.6.0
+   Compiling socket2 v0.6.3
+   Compiling signal-hook-registry v1.4.5
+   Compiling mio v1.2.0
+   Compiling zmij v1.0.2
+   Compiling pin-project-lite v0.2.16
+   Compiling time-core v0.1.8
+   Compiling num-conv v0.2.1
+   Compiling memchr v2.7.4
+   Compiling time v0.3.47
+   Compiling serde_json v1.0.149
+   Compiling tokio v1.52.1
+   Compiling clap v4.6.1
+   Compiling serde v1.0.228
+   Compiling thiserror v2.0.18
+   Compiling tcping v1.2.27 (/nix/var/nix/builds/nix-25373-4141413701/source)
+    Finished `release` profile [optimized] target(s) in 20.11s
+     Running unittests src/lib.rs (target/aarch64-apple-darwin/release/deps/tcping-b3682fe743bb4a49)
+
+running 17 tests
+test probe::tests::clamp_limits_overshoot ... ok
+test session::tests::collect_rejects_continuous_sessions ... ok
+test session::tests::handler_can_stop_after_resolution ... ok
+test session::tests::rejects_zero_probe_count ... ok
+test stats::tests::jitter_is_difference_between_successive_successes ... ok
+test stats::tests::jitter_is_only_computed_for_successes ... ok
+test stats::tests::jitter_p95_is_none_when_disabled ... ok
+test stats::tests::jitter_p95_is_reported_when_enabled ... ok
+test stats::tests::summary_handles_zero_probes ... ok
+test stats::tests::schema_upgrades_only_when_timestamps_are_enabled ... ok
+test target::tests::parses_hostname ... ok
+test target::tests::parses_ipv4_literal ... ok
+test target::tests::parses_ipv6_literal ... ok
+test target::tests::rejects_missing_port ... ok
+test target::tests::rejects_port_zero ... ok
+test timestamp::tests::rfc3339_is_utc_with_millis ... ok
+test timestamp::tests::unix_ms_round_trips ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/tcping/main.rs (target/aarch64-apple-darwin/release/deps/tcping-e15ab9de74dce806)
+
+running 21 tests
+test app::tests::args_map_to_library_options ... ok
+test app::tests::continuous_flag_maps_to_continuous_probe_count ... ok
+test app::tests::output_mode_is_not_part_of_library_options ... ok
+test cli::tests::continuous_flag ... ok
+test cli::tests::date_alias_enables_iso8601_timestamps ... ok
+test cli::tests::exit_on_success ... ok
+test cli::tests::output_mode_json ... ok
+test cli::tests::parse_basic ... ok
+test cli::tests::reject_zero_count ... ok
+test cli::tests::reject_zero_timeout ... ok
+test cli::tests::timestamp_accepts_explicit_unix_value ... ok
+test cli::tests::timestamp_defaults_to_iso8601_when_enabled_without_value ... ok
+test formatter::tests::csv_rows_match_header_column_count ... ok
+test cli::tests::uppercase_d_enables_unix_timestamps ... ok
+test formatter::tests::csv_summary_columns_are_aligned ... ok
+test formatter::tests::json_includes_timestamp_fields_when_present ... ok
+test formatter::tests::json_omits_timestamp_fields_when_disabled ... ok
+test formatter::tests::markdown_header_only_prints_once ... ok
+test formatter::tests::markdown_rows_include_timestamp_when_enabled ... ok
+test formatter::tests::markdown_rows_use_ascii_status ... ok
+test cli::tests::resolve_localhost ... FAILED
+
+failures:
+
+---- cli::tests::resolve_localhost stdout ----
+
+thread 'cli::tests::resolve_localhost' (87170) panicked at src/bin/tcping/cli.rs:154:9:
+assertion failed: "localhost:80".to_socket_addrs().is_ok()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    cli::tests::resolve_localhost
+
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin tcping`
+error: Cannot build '/nix/store/cakaxad80yya7g79gf1xgidzl4yb38m6-tcping-rs-1.2.27.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/q8cqvqavjcr4qlfc33xjc4nijph7x3q7-tcping-rs-1.2.27
+       Last 25 log lines:
+       > test formatter::tests::csv_rows_match_header_column_count ... ok
+       > test cli::tests::uppercase_d_enables_unix_timestamps ... ok
+       > test formatter::tests::csv_summary_columns_are_aligned ... ok
+       > test formatter::tests::json_includes_timestamp_fields_when_present ... ok
+       > test formatter::tests::json_omits_timestamp_fields_when_disabled ... ok
+       > test formatter::tests::markdown_header_only_prints_once ... ok
+       > test formatter::tests::markdown_rows_include_timestamp_when_enabled ... ok
+       > test formatter::tests::markdown_rows_use_ascii_status ... ok
+       > test cli::tests::resolve_localhost ... FAILED
+       >
+       > failures:
+       >
+       > ---- cli::tests::resolve_localhost stdout ----
+       >
+       > thread 'cli::tests::resolve_localhost' (87170) panicked at src/bin/tcping/cli.rs:154:9:
+       > assertion failed: "localhost:80".to_socket_addrs().is_ok()
+       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       >
+       >
+       > failures:
+       >     cli::tests::resolve_localhost
+       >
+       > test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+       >
+       > error: test failed, to rerun pass `--bin tcping`
+       For full logs, run:
+         nix log /nix/store/cakaxad80yya7g79gf1xgidzl4yb38m6-tcping-rs-1.2.27.drv

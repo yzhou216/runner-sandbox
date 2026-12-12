@@ -1,0 +1,508 @@
+this derivation will be built:
+  /nix/store/nd5b0cdphg29hhd4l4fd2dca64rick8y-roapi-http-0.6.0.drv
+these 2 paths will be fetched (52.5 MiB download, 414.8 MiB unpacked):
+  /nix/store/dch3d9yq2ylgn1wl6cdxks0yc74q7nw5-roapi-http-0.6.0-vendor
+  /nix/store/b5dp9v63mnxvfkbi13v4r28fvch1lv76-source
+copying path '/nix/store/dch3d9yq2ylgn1wl6cdxks0yc74q7nw5-roapi-http-0.6.0-vendor' from 'https://cache.nixos.org'...
+copying path '/nix/store/b5dp9v63mnxvfkbi13v4r28fvch1lv76-source' from 'https://cache.nixos.org'...
+building '/nix/store/nd5b0cdphg29hhd4l4fd2dca64rick8y-roapi-http-0.6.0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/b5dp9v63mnxvfkbi13v4r28fvch1lv76-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+Executing cargoSetupPostPatchHook
+Validating consistency between /nix/var/nix/builds/nix-19123-772361207/source/Cargo.lock and /nix/var/nix/builds/nix-19123-772361207/roapi-http-0.6.0-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Executing cargoBuildHook
+/nix/var/nix/builds/nix-19123-772361207/source/roapi-http /nix/var/nix/builds/nix-19123-772361207/source
+cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release --no-default-features --features=rustls
+   Compiling libc v0.2.121
+   Compiling proc-macro2 v1.0.36
+   Compiling unicode-xid v0.2.2
+   Compiling syn v1.0.89
+   Compiling cfg-if v1.0.0
+   Compiling autocfg v1.1.0
+   Compiling memchr v2.4.1
+   Compiling quote v1.0.16
+   Compiling jobserver v0.1.24
+   Compiling cc v1.0.73
+   Compiling version_check v0.9.4
+   Compiling log v0.4.14
+   Compiling smallvec v1.8.0
+   Compiling num_cpus v1.13.1
+   Compiling pin-project-lite v0.2.8
+   Compiling futures-core v0.3.21
+   Compiling num-traits v0.2.14
+   Compiling serde_derive v1.0.136
+   Compiling lazy_static v1.4.0
+   Compiling once_cell v1.10.0
+   Compiling bytes v1.1.0
+   Compiling parking_lot_core v0.9.1
+   Compiling scopeguard v1.1.0
+   Compiling itoa v1.0.1
+   Compiling serde v1.0.136
+   Compiling lock_api v0.4.6
+   Compiling indexmap v1.8.0
+   Compiling typenum v1.15.0
+   Compiling futures-sink v0.3.21
+   Compiling parking_lot v0.12.0
+   Compiling mio v0.8.2
+   Compiling generic-array v0.14.5
+   Compiling tokio-macros v1.7.0
+   Compiling socket2 v0.4.4
+   Compiling signal-hook-registry v1.4.0
+   Compiling futures-channel v0.3.21
+   Compiling futures-task v0.3.21
+   Compiling hashbrown v0.11.2
+   Compiling tokio v1.17.0
+   Compiling futures-util v0.3.21
+   Compiling futures-macro v0.3.21
+   Compiling ring v0.16.20
+   Compiling slab v0.4.5
+   Compiling futures-io v0.3.21
+   Compiling pin-utils v0.1.0
+   Compiling num-integer v0.1.44
+   Compiling ryu v1.0.9
+   Compiling fnv v1.0.7
+   Compiling untrusted v0.7.1
+   Compiling http v0.2.6
+   Compiling tracing-attributes v0.1.20
+   Compiling tracing-core v0.1.23
+   Compiling serde_json v1.0.79
+   Compiling tracing v0.1.32
+   Compiling bitflags v1.3.2
+   Compiling base64 v0.13.0
+   Compiling http-body v0.4.4
+   Compiling subtle v2.4.1
+   Compiling tower-service v0.3.1
+   Compiling httparse v1.6.0
+   Compiling tokio-util v0.6.9
+   Compiling time v0.1.43
+   Compiling try-lock v0.2.3
+   Compiling want v0.3.0
+   Compiling chrono v0.4.19
+   Compiling h2 v0.3.12
+   Compiling async-trait v0.1.52
+   Compiling httpdate v1.0.2
+   Compiling percent-encoding v2.1.0
+   Compiling core-foundation-sys v0.8.3
+   Compiling futures-executor v0.3.21
+   Compiling hex v0.4.3
+   Compiling crc32fast v1.3.2
+   Compiling futures v0.3.21
+   Compiling sct v0.6.1
+   Compiling digest v0.9.0
+   Compiling webpki v0.21.4
+   Compiling standback v0.2.17
+   Compiling dirs-sys-next v0.1.2
+   Compiling cpufeatures v0.2.2
+   Compiling dirs-next v2.0.0
+   Compiling rustls v0.19.1
+   Compiling security-framework-sys v2.6.1
+   Compiling core-foundation v0.9.3
+   Compiling block-buffer v0.9.0
+   Compiling getrandom v0.2.5
+   Compiling opaque-debug v0.3.0
+   Compiling zeroize v1.5.4
+   Compiling security-framework v2.6.1
+   Compiling static_assertions v1.1.0
+   Compiling proc-macro-hack v0.5.19
+   Compiling lexical-util v0.8.3
+   Compiling tokio-rustls v0.22.0
+   Compiling rustls-native-certs v0.5.0
+   Compiling sha2 v0.9.9
+   Compiling ct-logs v0.8.0
+   Compiling matches v0.1.9
+   Compiling thiserror-impl v1.0.30
+   Compiling zstd-sys v1.6.3+zstd.1.5.2
+   Compiling num-bigint v0.4.3
+   Compiling hyper v0.14.17
+   Compiling semver-parser v0.7.0
+   Compiling rustversion v1.0.6
+   Compiling const_fn v0.4.9
+   Compiling semver v0.9.0
+   Compiling thiserror v1.0.30
+   Compiling time-macros-impl v0.1.2
+   Compiling form_urlencoded v1.0.1
+   Compiling time v0.2.27
+   Compiling num-rational v0.4.0
+   Compiling num-iter v0.1.42
+   Compiling itoa v0.4.8
+   Compiling xml-rs v0.8.4
+   Compiling unicode-segmentation v1.9.0
+   Compiling byteorder v1.4.3
+   Compiling tinyvec_macros v0.1.0
+   Compiling tinyvec v1.5.1
+   Compiling heck v0.3.3
+   Compiling time-macros v0.1.1
+   Compiling rustc_version v0.2.3
+   Compiling lexical-write-integer v0.8.3
+   Compiling lexical-parse-integer v0.8.3
+   Compiling rand_core v0.6.3
+   Compiling crypto-mac v0.10.1
+   Compiling lz4-sys v1.9.3
+   Compiling aho-corasick v0.7.18
+   Compiling miniz_oxide v0.4.4
+   Compiling ppv-lite86 v0.2.16
+   Compiling zstd-safe v4.1.4+zstd.1.5.2
+   Compiling shlex v0.1.1
+   Compiling regex-syntax v0.6.25
+   Compiling semver v1.0.6
+   Compiling regex-automata v0.1.10
+   Compiling alloc-no-stdlib v2.0.3
+   Compiling alloc-stdlib v0.2.1
+   Compiling bstr v0.2.17
+   Compiling rand_chacha v0.3.1
+   Compiling regex v1.5.5
+   Compiling hyper-rustls v0.22.1
+   Compiling rusoto_credential v0.46.0
+   Compiling hmac v0.10.1
+   Compiling lexical-parse-float v0.8.3
+   Compiling lexical-write-float v0.8.4
+   Compiling strum_macros v0.23.1
+   Compiling rusoto_core v0.46.0
+   Compiling unicode-normalization v0.1.19
+   Compiling crypto-common v0.1.3
+   Compiling block-buffer v0.10.2
+   Compiling multiversion-macros v0.6.1
+   Compiling num-complex v0.4.0
+   Compiling ordered-float v1.1.1
+   Compiling threadpool v1.8.1
+   Compiling csv-core v0.1.10
+   Compiling integer-encoding v1.1.7
+   Compiling strum v0.23.0
+   Compiling unicode-bidi v0.3.7
+   Compiling unicode-width v0.1.9
+   Compiling md5 v0.7.0
+   Compiling snap v1.0.5
+   Compiling adler v1.0.2
+   Compiling rusoto_signature v0.46.0
+   Compiling idna v0.2.3
+   Compiling comfy-table v5.0.1
+   Compiling thrift v0.13.0
+   Compiling csv v1.1.6
+   Compiling multiversion v0.6.1
+   Compiling num v0.4.0
+   Compiling digest v0.10.3
+   Compiling lexical-core v0.8.3
+   Compiling rand v0.8.5
+   Compiling brotli-decompressor v2.3.2
+   Compiling flatbuffers v2.0.0
+   Compiling ahash v0.7.6
+   Compiling parquet v9.1.0
+   Compiling half v1.8.2
+   Compiling arrow v9.1.0
+   Compiling brotli v3.3.3
+   Compiling rustc_version v0.4.0
+   Compiling parquet-format v4.0.0
+   Compiling url v2.2.2
+   Compiling flate2 v1.0.22
+   Compiling crypto-mac v0.11.1
+   Compiling webpki v0.22.0
+   Compiling shlex v1.1.0
+   Compiling rustls v0.20.4
+   Compiling rusoto_credential v0.47.0
+   Compiling hmac v0.11.0
+   Compiling rusoto_core v0.47.0
+   Compiling md-5 v0.9.1
+   Compiling sct v0.7.0
+   Compiling ordered-float v2.10.0
+   Compiling sqlparser v0.14.0
+   Compiling blake3 v1.3.1
+   Compiling either v1.6.1
+   Compiling rusoto_signature v0.47.0
+   Compiling glibc_version v0.1.2
+   Compiling serde_urlencoded v0.7.1
+   Compiling pin-project-internal v1.0.10
+   Compiling anyhow v1.0.56
+   Compiling remove_dir_all v0.5.3
+   Compiling constant_time_eq v0.1.5
+   Compiling arrayref v0.3.6
+   Compiling fastrand v1.7.0
+   Compiling encoding_rs v0.8.30
+   Compiling void v1.0.2
+   Compiling dtoa v0.4.8
+   Compiling mime v0.3.16
+   Compiling arrayvec v0.7.2
+   Compiling serde_urlencoded v0.6.1
+   Compiling unreachable v1.0.0
+   Compiling tempfile v3.3.0
+   Compiling pin-project v1.0.10
+   Compiling deltalake v0.4.1 (https://github.com/delta-io/delta-rs.git?rev=f5e4b5f94393b517d3d88c200d7169cce11b304b#f5e4b5f9)
+   Compiling tokio-rustls v0.23.3
+   Compiling hashbrown v0.12.0
+   Compiling rusoto_dynamodb v0.46.0
+   Compiling md-5 v0.10.1
+   Compiling blake2 v0.10.4
+   Compiling sha2 v0.10.2
+   Compiling uuid v0.8.2
+   Compiling tokio-stream v0.1.8
+   Compiling tokio-util v0.7.0
+   Compiling paste v1.0.6
+   Compiling tower-layer v0.3.1
+   Compiling maplit v1.0.2
+   Compiling ascii v0.9.3
+   Compiling combine v3.8.1
+   Compiling dynamodb_lock v0.4.1 (https://github.com/delta-io/delta-rs.git?rev=f5e4b5f94393b517d3d88c200d7169cce11b304b#f5e4b5f9)
+   Compiling tower v0.4.12
+   Compiling hyper-rustls v0.23.0
+   Compiling rusoto_sts v0.46.0
+   Compiling itertools v0.10.3
+   Compiling webpki-roots v0.22.2
+   Compiling rusoto_s3 v0.46.0
+   Compiling rustls-pemfile v0.3.0
+   Compiling atty v0.2.14
+   Compiling errno v0.2.8
+   Compiling linked-hash-map v0.5.4
+   Compiling termcolor v1.1.3
+   Compiling seahash v4.1.0
+   Compiling ipnet v2.4.0
+   Compiling http-range-header v0.3.0
+   Compiling tower-http v0.2.5
+   Compiling reqwest v0.11.10
+   Compiling yup-oauth2 v6.3.1
+   Compiling yaml-rust v0.4.5
+   Compiling graphql-parser v0.4.0
+   Compiling rusoto_sts v0.47.0
+   Compiling rusoto_s3 v0.47.0
+   Compiling axum-core v0.1.2
+   Compiling uriparse v0.6.4
+   Compiling os_str_bytes v6.0.0
+   Compiling matchit v0.4.6
+   Compiling sync_wrapper v0.1.1
+   Compiling humantime v2.1.0
+   Compiling strsim v0.10.0
+   Compiling textwrap v0.15.0
+   Compiling clap v3.1.6
+   Compiling env_logger v0.9.0
+   Compiling axum v0.4.8
+   Compiling serde_yaml v0.8.23
+   Compiling lz4 v1.23.3
+   Compiling zstd v0.10.0+zstd.1.5.2
+   Compiling datafusion-common v7.0.0
+   Compiling datafusion-expr v7.0.0
+   Compiling datafusion v7.0.0
+   Compiling columnq v0.4.5 (/nix/var/nix/builds/nix-19123-772361207/source/columnq)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> columnq/src/table/mod.rs:340:23
+    |
+340 |     pub fn parsed_uri(&self) -> Result<URIReference, ColumnQError> {
+    |                       ^^^^^            ^^^^^^^^^^^^ the same lifetime is hidden here
+    |                       |
+    |                       the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+note: the lint level is defined here
+   --> columnq/src/lib.rs:1:9
+    |
+  1 | #![deny(warnings)]
+    |         ^^^^^^^^
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` implied by `#[warn(warnings)]`
+help: use `'_` for type paths
+    |
+340 |     pub fn parsed_uri(&self) -> Result<URIReference<'_>, ColumnQError> {
+    |                                                    ++++
+
+   Compiling roapi-http v0.6.0 (/nix/var/nix/builds/nix-19123-772361207/source/roapi-http)
+warning: `columnq` (lib) generated 1 warning (run `cargo fix --lib -p columnq` to apply 1 suggestion)
+warning: unexpected `cfg` condition name: `snmalloc`
+ --> roapi-http/src/main.rs:6:7
+  |
+6 | #[cfg(snmalloc)]
+  |       ^^^^^^^^ help: found config with similar value: `feature = "snmalloc"`
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 34 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(snmalloc)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(snmalloc)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+note: the lint level is defined here
+ --> roapi-http/src/main.rs:1:9
+  |
+1 | #![deny(warnings)]
+  |         ^^^^^^^^
+  = note: `#[warn(unexpected_cfgs)]` implied by `#[warn(warnings)]`
+
+warning: `roapi-http` (bin "roapi-http") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 6m 17s
+warning: the following packages contain code that will be rejected by a future version of Rust: datafusion v7.0.0
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+/nix/var/nix/builds/nix-19123-772361207/source
+Executing cargoInstallPostBuildHook
+Finished cargoInstallPostBuildHook
+Finished cargoBuildHook
+buildPhase completed in 6 minutes 19 seconds
+Running phase: checkPhase
+Executing cargoCheckHook
+/nix/var/nix/builds/nix-19123-772361207/source/roapi-http /nix/var/nix/builds/nix-19123-772361207/source
+cargoCheckHook flags: -j 3 --profile release --no-default-features --features=rustls --target aarch64-apple-darwin --offline -- --skip=test_http2
+   Compiling parking v2.0.0
+   Compiling waker-fn v1.1.0
+   Compiling cache-padded v1.2.0
+   Compiling signal-hook v0.3.13
+   Compiling concurrent-queue v1.2.2
+   Compiling futures-lite v1.12.0
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> columnq/src/table/mod.rs:340:23
+    |
+340 |     pub fn parsed_uri(&self) -> Result<URIReference, ColumnQError> {
+    |                       ^^^^^            ^^^^^^^^^^^^ the same lifetime is hidden here
+    |                       |
+    |                       the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+note: the lint level is defined here
+   --> columnq/src/lib.rs:1:9
+    |
+  1 | #![deny(warnings)]
+    |         ^^^^^^^^
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` implied by `#[warn(warnings)]`
+help: use `'_` for type paths
+    |
+340 |     pub fn parsed_uri(&self) -> Result<URIReference<'_>, ColumnQError> {
+    |                                                    ++++
+
+warning: `columnq` (lib) generated 1 warning (run `cargo fix --lib -p columnq` to apply 1 suggestion)
+   Compiling polling v2.2.0
+   Compiling event-listener v2.5.2
+warning: unexpected `cfg` condition name: `snmalloc`
+ --> roapi-http/src/main.rs:6:7
+  |
+6 | #[cfg(snmalloc)]
+  |       ^^^^^^^^ help: found config with similar value: `feature = "snmalloc"`
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 34 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(snmalloc)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(snmalloc)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+note: the lint level is defined here
+ --> roapi-http/src/main.rs:1:9
+  |
+1 | #![deny(warnings)]
+  |         ^^^^^^^^
+  = note: `#[warn(unexpected_cfgs)]` implied by `#[warn(warnings)]`
+
+warning: `roapi-http` (bin "roapi-http") generated 1 warning
+   Compiling async-io v1.6.0
+   Compiling async-process v1.3.0
+   Compiling roapi-http v0.6.0 (/nix/var/nix/builds/nix-19123-772361207/source/roapi-http)
+warning: `roapi-http` (bin "roapi-http" test) generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 3m 27s
+warning: the following packages contain code that will be rejected by a future version of Rust: datafusion v7.0.0
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running unittests src/lib.rs (/nix/var/nix/builds/nix-19123-772361207/source/target/aarch64-apple-darwin/release/deps/roapi_http-45eb9fbe6645a34b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/nix/var/nix/builds/nix-19123-772361207/source/target/aarch64-apple-darwin/release/deps/roapi_http-9c68c6442036ecd8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_test.rs (/nix/var/nix/builds/nix-19123-772361207/source/target/aarch64-apple-darwin/release/deps/api_test-ebad702c207b0f48)
+
+running 7 tests
+test test_graphql_post_query_op ... FAILED
+test test_rest_get ... FAILED
+test test_graphql_post_selection ... FAILED
+test test_schema ... FAILED
+test test_sql_invalid_post ... FAILED
+test test_ubuntu_ami_sql_post ... FAILED
+test test_uk_cities_sql_post ... FAILED
+
+failures:
+
+---- test_graphql_post_query_op stdout ----
+
+thread 'test_graphql_post_query_op' (552488) panicked at roapi-http/tests/helpers.rs:24:10:
+Failed to build application config: failed to lookup address information: nodename nor servname provided, or not known
+
+---- test_rest_get stdout ----
+
+thread 'test_rest_get' (552490) panicked at roapi-http/tests/helpers.rs:24:10:
+Failed to build application config: failed to lookup address information: nodename nor servname provided, or not known
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_graphql_post_selection stdout ----
+
+thread 'test_graphql_post_selection' (552489) panicked at roapi-http/tests/helpers.rs:24:10:
+Failed to build application config: failed to lookup address information: nodename nor servname provided, or not known
+
+---- test_schema stdout ----
+
+thread 'test_schema' (552491) panicked at roapi-http/tests/helpers.rs:24:10:
+Failed to build application config: failed to lookup address information: nodename nor servname provided, or not known
+
+---- test_sql_invalid_post stdout ----
+
+thread 'test_sql_invalid_post' (552492) panicked at roapi-http/tests/helpers.rs:24:10:
+Failed to build application config: failed to lookup address information: nodename nor servname provided, or not known
+
+---- test_ubuntu_ami_sql_post stdout ----
+
+thread 'test_ubuntu_ami_sql_post' (552493) panicked at roapi-http/tests/helpers.rs:24:10:
+Failed to build application config: failed to lookup address information: nodename nor servname provided, or not known
+
+---- test_uk_cities_sql_post stdout ----
+
+thread 'test_uk_cities_sql_post' (552494) panicked at roapi-http/tests/helpers.rs:24:10:
+Failed to build application config: failed to lookup address information: nodename nor servname provided, or not known
+
+
+failures:
+    test_graphql_post_query_op
+    test_graphql_post_selection
+    test_rest_get
+    test_schema
+    test_sql_invalid_post
+    test_ubuntu_ami_sql_post
+    test_uk_cities_sql_post
+
+test result: FAILED. 0 passed; 7 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test api_test`
+error: Cannot build '/nix/store/nd5b0cdphg29hhd4l4fd2dca64rick8y-roapi-http-0.6.0.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/lg0kfcgsk8d1y6xn1g18hqals123s2wv-roapi-http-0.6.0
+       Last 25 log lines:
+       > Failed to build application config: failed to lookup address information: nodename nor servname provided, or not known
+       >
+       > ---- test_ubuntu_ami_sql_post stdout ----
+       >
+       > thread 'test_ubuntu_ami_sql_post' (552493) panicked at roapi-http/tests/helpers.rs:24:10:
+       > Failed to build application config: failed to lookup address information: nodename nor servname provided, or not known
+       >
+       > ---- test_uk_cities_sql_post stdout ----
+       >
+       > thread 'test_uk_cities_sql_post' (552494) panicked at roapi-http/tests/helpers.rs:24:10:
+       > Failed to build application config: failed to lookup address information: nodename nor servname provided, or not known
+       >
+       >
+       > failures:
+       >     test_graphql_post_query_op
+       >     test_graphql_post_selection
+       >     test_rest_get
+       >     test_schema
+       >     test_sql_invalid_post
+       >     test_ubuntu_ami_sql_post
+       >     test_uk_cities_sql_post
+       >
+       > test result: FAILED. 0 passed; 7 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+       >
+       > error: test failed, to rerun pass `--test api_test`
+       For full logs, run:
+         nix log /nix/store/nd5b0cdphg29hhd4l4fd2dca64rick8y-roapi-http-0.6.0.drv

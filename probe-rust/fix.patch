@@ -1,0 +1,143 @@
+diff --git a/pkgs/by-name/co/codex-relay/package.nix b/pkgs/by-name/co/codex-relay/package.nix
+index abb20170e138..69abd31f69be 100644
+--- a/pkgs/by-name/co/codex-relay/package.nix
++++ b/pkgs/by-name/co/codex-relay/package.nix
+@@ -19,6 +19,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-3c9jWgUpfvdpUB6XV2jHFk/TbWVI51mbnR9J+3QI8IQ=";
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+diff --git a/pkgs/by-name/do/domain-check/package.nix b/pkgs/by-name/do/domain-check/package.nix
+index 5d25e82668f3..efb54b89a139 100644
+--- a/pkgs/by-name/do/domain-check/package.nix
++++ b/pkgs/by-name/do/domain-check/package.nix
+@@ -20,6 +20,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-eoSxZa7GS8nSzDVLwP6b/Dd0ZSWwme9iXPj/kUOZnk4=";
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   checkFlags = [
+diff --git a/pkgs/by-name/du/dummyhttp/package.nix b/pkgs/by-name/du/dummyhttp/package.nix
+index d3eee27af110..43ffb4370687 100644
+--- a/pkgs/by-name/du/dummyhttp/package.nix
++++ b/pkgs/by-name/du/dummyhttp/package.nix
+@@ -17,6 +17,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-566hk79oXApJm5p+gEgikV08n19hH1Tk36DvgPuQKLI=";
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Super simple HTTP server that replies a fixed body with a fixed response code";
+     homepage = "https://github.com/svenstaro/dummyhttp";
+diff --git a/pkgs/by-name/en/encrypted-dns-server/package.nix b/pkgs/by-name/en/encrypted-dns-server/package.nix
+index f5da3b8c67e4..a8088f5b718b 100644
+--- a/pkgs/by-name/en/encrypted-dns-server/package.nix
++++ b/pkgs/by-name/en/encrypted-dns-server/package.nix
+@@ -30,6 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+   versionCheckProgram = "${placeholder "out"}/bin/encrypted-dns";
+diff --git a/pkgs/by-name/es/essh/package.nix b/pkgs/by-name/es/essh/package.nix
+index 208719da1055..68f93983478a 100644
+--- a/pkgs/by-name/es/essh/package.nix
++++ b/pkgs/by-name/es/essh/package.nix
+@@ -27,6 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [ sqlite ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [ versionCheckHook ];
+ 
+   doInstallCheck = true;
+diff --git a/pkgs/by-name/oh/oha/package.nix b/pkgs/by-name/oh/oha/package.nix
+index b22dccceb74b..c0317895608a 100644
+--- a/pkgs/by-name/oh/oha/package.nix
++++ b/pkgs/by-name/oh/oha/package.nix
+@@ -46,6 +46,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     rust-jemalloc-sys
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   checkInputs = [ cacert ];
+   nativeCheckInputs = [
+     libredirect.hook
+diff --git a/pkgs/by-name/ro/roapi-http/package.nix b/pkgs/by-name/ro/roapi-http/package.nix
+index 068ec508eecd..4546d9af5512 100644
+--- a/pkgs/by-name/ro/roapi-http/package.nix
++++ b/pkgs/by-name/ro/roapi-http/package.nix
+@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # newer rustc releases than the code was written against
+   env.RUSTFLAGS = "--cap-lints warn";
+ 
++  __darwinAllowLocalNetworking = true;
++
+   checkFlags = [ "--skip=test_http2" ]; # this test tries `curl` and fails
+ 
+   meta = {
+diff --git a/pkgs/by-name/rs/rs-tftpd/package.nix b/pkgs/by-name/rs/rs-tftpd/package.nix
+index 01d3d16524f0..13a1386844ed 100644
+--- a/pkgs/by-name/rs/rs-tftpd/package.nix
++++ b/pkgs/by-name/rs/rs-tftpd/package.nix
+@@ -20,6 +20,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildFeatures = [ "client" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+diff --git a/pkgs/by-name/tc/tcping-rs/package.nix b/pkgs/by-name/tc/tcping-rs/package.nix
+index 2429974e7b83..8dc5a6bbc6b6 100644
+--- a/pkgs/by-name/tc/tcping-rs/package.nix
++++ b/pkgs/by-name/tc/tcping-rs/package.nix
+@@ -18,6 +18,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-O94qItpOhLyWxdj7TXljacMbufbYGZw4F5FRS/o7qME=";
+ 
++  __darwinAllowLocalNetworking = true;
++
+   checkFlags = [
+     # This test requires external network access
+     "--skip=resolve_domain"
+diff --git a/pkgs/by-name/wa/wastebin/package.nix b/pkgs/by-name/wa/wastebin/package.nix
+index 9b056d4a1e50..8637c50e9eb2 100644
+--- a/pkgs/by-name/wa/wastebin/package.nix
++++ b/pkgs/by-name/wa/wastebin/package.nix
+@@ -34,6 +34,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ZSTD_SYS_USE_PKG_CONFIG = true;
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   passthru.tests = {
+     inherit (nixosTests) wastebin;
+   };
+diff --git a/pkgs/by-name/ze/zerofs/package.nix b/pkgs/by-name/ze/zerofs/package.nix
+index 939a68c1b0d3..b82194f9e366 100644
+--- a/pkgs/by-name/ze/zerofs/package.nix
++++ b/pkgs/by-name/ze/zerofs/package.nix
+@@ -42,6 +42,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     RUSTFLAGS = "--cfg tokio_unstable";
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   checkFlags = [
+     # fails with NotPermitted inside the build sandbox
+     "--skip=zerofs_client_tests::metadata_operations"

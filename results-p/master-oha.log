@@ -1,0 +1,830 @@
+this derivation will be built:
+  /nix/store/4vgp6li1jq7ww4xpmla91sqwimkyyq04-oha-1.17.0.drv
+these 9 paths will be fetched (44.9 MiB download, 501.4 MiB unpacked):
+  /nix/store/jl4944j3nmddd7mvqg4dd56v9mfkig5b-aws-lc-5.14.0
+  /nix/store/n21h07sgi3lxrcgyx8wfnp3apn1gvl7m-aws-lc-5.14.0-bin
+  /nix/store/qlcysl2i130kwbfmii3kabzzgfk8jj4d-aws-lc-5.14.0-dev
+  /nix/store/zhvh5hw9j8f86z75k9pg4pgji2n58ap3-jemalloc-5.4.0
+  /nix/store/0rx67ggw4bwff7ikkkzl543ds5krqypx-libredirect-0
+  /nix/store/8djrnb7wy8xnwkc9s0s1j55ry9fphn80-libredirect-0-hook
+  /nix/store/haym25zv63gjjygc8hc9ji5992d5vxgf-nss-cacert-3.131.1
+  /nix/store/zssx0cbpdhpqlyxm32dx562699bjvqm9-oha-1.17.0-vendor
+  /nix/store/x4cxj91bzibgjl7shsckd4596nsyqfwr-source
+copying path '/nix/store/haym25zv63gjjygc8hc9ji5992d5vxgf-nss-cacert-3.131.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/zssx0cbpdhpqlyxm32dx562699bjvqm9-oha-1.17.0-vendor' from 'https://cache.nixos.org'...
+copying path '/nix/store/x4cxj91bzibgjl7shsckd4596nsyqfwr-source' from 'https://cache.nixos.org'...
+copying path '/nix/store/zhvh5hw9j8f86z75k9pg4pgji2n58ap3-jemalloc-5.4.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/0rx67ggw4bwff7ikkkzl543ds5krqypx-libredirect-0' from 'https://cache.nixos.org'...
+copying path '/nix/store/jl4944j3nmddd7mvqg4dd56v9mfkig5b-aws-lc-5.14.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/8djrnb7wy8xnwkc9s0s1j55ry9fphn80-libredirect-0-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/n21h07sgi3lxrcgyx8wfnp3apn1gvl7m-aws-lc-5.14.0-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/qlcysl2i130kwbfmii3kabzzgfk8jj4d-aws-lc-5.14.0-dev' from 'https://cache.nixos.org'...
+building '/nix/store/4vgp6li1jq7ww4xpmla91sqwimkyyq04-oha-1.17.0.drv'...
+Setting up libredirect
+Using versionCheckHook
+Running phase: unpackPhase
+unpacking source archive /nix/store/x4cxj91bzibgjl7shsckd4596nsyqfwr-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+Executing cargoSetupPostPatchHook
+Validating consistency between /nix/var/nix/builds/nix-35253-328346886/source/Cargo.lock and /nix/var/nix/builds/nix-35253-328346886/oha-1.17.0-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Executing cargoBuildHook
+cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release
+   Compiling libc v0.2.191
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling cfg-if v1.0.5
+   Compiling jobserver v0.1.35
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling syn v3.0.10
+   Compiling cc v1.11.2
+   Compiling smallvec v1.16.5
+   Compiling errno v0.3.15
+   Compiling scopeguard v1.2.0
+   Compiling parking_lot_core v0.9.12
+   Compiling stable_deref_trait v1.2.1
+   Compiling lock_api v0.4.14
+   Compiling log v0.4.35
+   Compiling signal-hook-registry v1.4.8
+   Compiling equivalent v1.0.3
+   Compiling parking_lot v0.12.5
+   Compiling mio v1.2.5
+   Compiling portable-atomic v1.15.0
+   Compiling pin-project-lite v0.2.17
+   Compiling libm v0.2.16
+   Compiling itoa v1.0.19
+   Compiling allocator-api2 v0.2.21
+   Compiling pkg-config v0.3.34
+   Compiling synstructure v0.14.0
+   Compiling bytes v1.12.1
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom v0.1.8
+   Compiling displaydoc v0.2.7
+   Compiling yoke v0.8.4
+   Compiling bitflags v2.13.2
+   Compiling zerovec v0.11.9
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling tinystr v0.8.5
+   Compiling litemap v0.8.3
+   Compiling critical-section v1.2.0
+   Compiling core-foundation-sys v0.8.7
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling icu_locale_core v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling once_cell v1.21.4
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling tokio-macros v2.7.2
+   Compiling socket2 v0.6.5
+   Compiling thiserror v2.0.21
+   Compiling either v1.19.0
+   Compiling icu_properties_data v2.4.0
+   Compiling futures-core v0.3.34
+   Compiling icu_normalizer_data v2.4.0
+   Compiling heck v0.5.0
+   Compiling tokio v1.54.1
+   Compiling icu_provider v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling cmake v0.1.58
+   Compiling syn v2.0.119
+   Compiling fs_extra v1.3.0
+   Compiling getrandom v0.4.3
+   Compiling version_check v0.9.5
+   Compiling dunce v1.0.5
+   Compiling rand_core v0.10.1
+   Compiling serde_core v1.0.229
+   Compiling aws-lc-sys v0.47.0
+   Compiling generic-array v0.14.7
+   Compiling rustversion v1.0.23
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling typenum v1.20.1
+   Compiling strsim v0.11.1
+   Compiling serde v1.0.229
+   Compiling ident_case v1.0.1
+   Compiling darling_core v0.24.1
+   Compiling tracing v0.1.44
+   Compiling idna_adapter v1.2.2
+   Compiling serde_derive v1.0.229
+   Compiling http v1.5.0
+   Compiling utf8parse v0.2.2
+   Compiling signal-hook v0.3.18
+   Compiling unicode-segmentation v1.13.3
+   Compiling percent-encoding v2.3.2
+   Compiling slab v0.4.12
+   Compiling zeroize v1.9.1
+   Compiling crossbeam-utils v0.8.23
+   Compiling aws-lc-rs v1.19.0
+   Compiling form_urlencoded v1.2.2
+   Compiling convert_case v0.10.0
+   Compiling anstyle-parse v1.0.0
+   Compiling darling_macro v0.24.1
+   Compiling castaway v0.2.4
+   Compiling idna v1.1.0
+   Compiling strum_macros v0.28.0
+   Compiling chacha20 v0.10.2
+   Compiling itertools v0.14.0
+   Compiling rustix v1.1.6
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling unicode-width v0.2.3
+   Compiling untrusted v0.9.0
+   Compiling colorchoice v1.0.5
+   Compiling anstyle v1.0.14
+   Compiling static_assertions v1.1.0
+   Compiling anstyle-query v1.1.5
+   Compiling ryu v1.0.23
+   Compiling anstream v1.0.0
+   Compiling compact_str v0.9.1
+   Compiling unicode-truncate v2.0.1
+   Compiling strum v0.28.0
+   Compiling rand v0.10.3
+   Compiling ipnet v2.12.2
+   Compiling url v2.5.8
+   Compiling darling v0.24.1
+   Compiling derive_more-impl v2.1.1
+   Compiling rustls-pki-types v1.16.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling kasuari v0.4.13
+   Compiling futures-channel v0.3.34
+   Compiling lru v0.18.5
+   Compiling async-trait v0.1.92
+   Compiling system-configuration-sys v0.6.0
+   Compiling vcpkg v0.2.15
+   Compiling indoc v2.0.8
+   Compiling futures-sink v0.3.34
+   Compiling litrs v1.0.1
+   Compiling crossbeam-epoch v0.9.21
+   Compiling clap_lex v1.1.1
+   Compiling httparse v1.10.1
+   Compiling document-features v0.2.12
+   Compiling clap_builder v4.6.7
+   Compiling instability v0.3.14
+   Compiling tokio-util v0.7.20
+   Compiling libsqlite3-sys v0.40.0
+   Compiling ratatui-core v0.1.2
+   Compiling digest v0.10.7
+   Compiling derive_more v2.1.1
+   Compiling signal-hook-mio v0.2.5
+   Compiling prefix-trie v0.8.4
+   Compiling http-body v1.1.0
+   Compiling clap_derive v4.6.7
+   Compiling indexmap v2.14.2
+   Compiling futures-macro v0.3.34
+   Compiling ring v0.17.14
+   Compiling tikv-jemalloc-sys v0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8
+   Compiling cpufeatures v0.2.17
+   Compiling tinyvec v1.13.3
+   Compiling data-encoding v2.11.1
+   Compiling rustls v0.23.46
+   Compiling rust_decimal v1.43.0
+   Compiling fnv v1.0.7
+   Compiling try-lock v0.2.5
+   Compiling zmij v1.0.23
+   Compiling futures-task v0.3.34
+   Compiling atomic-waker v1.1.2
+   Compiling h2 v0.4.20
+   Compiling futures-util v0.3.34
+   Compiling want v0.3.2
+   Compiling hickory-proto v0.26.3
+   Compiling sha2 v0.10.9
+   Compiling clap v4.6.7
+   Compiling crossterm v0.29.0
+   Compiling rustls-webpki v0.103.17
+   Compiling crossbeam-channel v0.5.17
+   Compiling uuid v1.26.1
+   Compiling iana-time-zone v0.1.65
+   Compiling core-foundation v0.9.4
+   Compiling security-framework-sys v2.17.0
+   Compiling core-foundation v0.10.1
+   Compiling line-clipping v0.3.8
+   Compiling getrandom v0.2.17
+   Compiling subtle v2.6.1
+   Compiling serde_json v1.0.154
+   Compiling tagptr v0.2.0
+   Compiling hex v0.4.3
+   Compiling futures-io v0.3.34
+   Compiling anyhow v1.0.104
+   Compiling arrayvec v0.7.8
+   Compiling rlimit v0.11.0
+   Compiling sha256 v1.6.0
+   Compiling hickory-net v0.26.3
+   Compiling moka v0.12.16
+   Compiling ratatui-widgets v0.3.2
+   Compiling security-framework v3.7.0
+   Compiling system-configuration v0.7.0
+   Compiling chrono v0.4.45
+   Compiling hyper v1.12.0
+   Compiling ratatui-crossterm v0.1.2
+   Compiling easy-cast v0.5.4
+   Compiling hashlink v0.12.2
+   Compiling fallible-iterator v0.3.0
+   Compiling regex-syntax v0.8.11
+   Compiling memchr v2.8.3
+   Compiling resolv-conf v0.7.6
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling utf8-width v0.1.9
+   Compiling float-ord v0.3.2
+   Compiling average v0.17.0
+   Compiling rand_regex v0.19.0
+   Compiling byte-unit v5.2.6
+   Compiling rusqlite v0.42.0
+   Compiling hickory-resolver v0.26.3
+   Compiling ratatui v0.30.2
+   Compiling tikv-jemallocator v0.7.0
+   Compiling hyper-util v0.1.21
+   Compiling aws-sign-v4 v0.3.0
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-native-certs v0.8.5
+   Compiling clap_complete v4.6.11
+   Compiling clap-cargo v0.19.1
+   Compiling http-body-util v0.1.5
+   Compiling kanal v0.1.1
+   Compiling num_cpus v1.17.0
+   Compiling base64 v0.23.1
+   Compiling humantime v2.4.0
+   Compiling oha v1.17.0 (/nix/var/nix/builds/nix-35253-328346886/source)
+    Finished `release` profile [optimized] target(s) in 1m 47s
+Executing cargoInstallPostBuildHook
+Finished cargoInstallPostBuildHook
+Finished cargoBuildHook
+buildPhase completed in 1 minutes 48 seconds
+Running phase: checkPhase
+Executing cargoCheckHook
+cargoCheckHook flags: -j 3 --profile release --target aarch64-apple-darwin --offline -- --skip=test_google --skip=test_proxy
+   Compiling syn v2.0.119
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling serde v1.0.229
+   Compiling futures-channel v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling futures-util v0.3.34
+   Compiling typenum v1.20.1
+   Compiling indexmap v2.14.2
+   Compiling tracing-attributes v0.1.31
+   Compiling ipnet v2.12.2
+   Compiling form_urlencoded v1.2.2
+   Compiling zerocopy v0.8.63
+   Compiling tracing v0.1.44
+   Compiling httpdate v1.0.3
+   Compiling tower-service v0.3.3
+   Compiling idna v1.1.0
+   Compiling cfg-if v1.0.5
+   Compiling h2 v0.4.20
+   Compiling serde_json v1.0.154
+   Compiling url v2.5.8
+   Compiling unicode-xid v0.2.6
+   Compiling derive_more-impl v2.1.1
+   Compiling generic-array v0.14.7
+   Compiling hyper v1.12.0
+   Compiling strum_macros v0.28.0
+   Compiling hyper-util v0.1.21
+   Compiling num-integer v0.1.47
+   Compiling aho-corasick v1.1.5
+   Compiling zstd-sys v2.1.3+zstd.1.5.7
+   Compiling rustix v1.1.6
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling time-macros v0.2.32
+   Compiling regex-automata v0.4.18
+   Compiling strum v0.28.0
+   Compiling derive_more v2.1.1
+   Compiling security-framework-sys v2.17.0
+   Compiling hybrid-array v0.4.15
+   Compiling sync_wrapper v1.0.2
+   Compiling getrandom v0.3.4
+   Compiling powerfmt v0.2.1
+   Compiling deranged v0.5.9
+   Compiling tower-layer v0.3.3
+   Compiling security-framework v3.7.0
+   Compiling time v0.3.55
+   Compiling num-bigint v0.4.8
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling kasuari v0.4.13
+   Compiling ahash v0.8.12
+   Compiling lru v0.18.5
+   Compiling crc32fast v1.5.5
+   Compiling data-encoding v2.11.1
+   Compiling alloc-no-stdlib v3.0.0
+   Compiling winnow v1.0.5
+   Compiling ref-cast v1.0.27
+   Compiling semver v1.0.28
+   Compiling equivalent v1.0.3
+   Compiling zstd-safe v8.3.0
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling rustc_version v0.4.1
+   Compiling alloc-stdlib v0.3.0
+   Compiling ratatui-core v0.1.2
+   Compiling digest v0.10.7
+   Compiling num-rational v0.4.2
+   Compiling regex v1.13.1
+   Compiling tower v0.5.3
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling num-iter v0.1.46
+   Compiling getrandom v0.2.17
+   Compiling prefix-trie v0.8.4
+   Compiling encoding_rs v0.8.44
+   Compiling http v0.2.12
+   Compiling num-complex v0.4.6
+   Compiling ref-cast-impl v1.0.27
+   Compiling log v0.4.35
+   Compiling adler2 v2.0.1
+   Compiling local-waker v0.1.4
+   Compiling bytes v1.12.1
+   Compiling const-oid v0.10.3
+   Compiling pin-project-lite v0.2.17
+   Compiling simd-adler32 v0.3.10
+   Compiling regex-syntax v0.8.11
+   Compiling tracing-core v0.1.36
+   Compiling mime v0.3.18
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling toml_edit v0.25.19+spec-1.1.0
+   Compiling bytestring v1.5.1
+   Compiling miniz_oxide v0.9.1
+   Compiling digest v0.11.3
+   Compiling hickory-proto v0.26.3
+   Compiling sha2 v0.10.9
+   Compiling num v0.4.3
+   Compiling rand_core v0.6.4
+   Compiling crossterm v0.29.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling brotli-decompressor v6.3.1
+   Compiling rstest_macros v0.28.0
+   Compiling cookie v0.16.2
+   Compiling fs-err v3.3.2
+   Compiling actix-service v2.0.3
+   Compiling cpufeatures v0.3.1
+   Compiling simdutf8 v0.1.5
+   Compiling bit-vec v0.8.0
+   Compiling regex-lite v0.1.9
+   Compiling jsonschema-value v0.61.2
+   Compiling unicode-general-category v1.1.0
+   Compiling multiversion_no_op v1.0.0
+   Compiling borrow-or-share v0.2.4
+   Compiling fluent-uri v0.4.1
+   Compiling actix-router v0.5.5
+   Compiling sha256 v1.6.0
+   Compiling bit-set v0.8.0
+   Compiling sha1 v0.11.0
+   Compiling ratatui-widgets v0.3.2
+   Compiling flate2 v1.1.11
+   Compiling brotli v9.1.1
+   Compiling ratatui-crossterm v0.1.2
+   Compiling rand_chacha v0.3.1
+   Compiling hickory-net v0.26.3
+   Compiling zstd v0.14.4
+   Compiling fraction v0.17.0
+   Compiling proc-macro-crate v3.5.0
+   Compiling local-channel v0.1.5
+   Compiling actix-utils v3.0.2
+   Compiling h2 v0.3.27
+   Compiling tower-http v0.6.11
+   Compiling yasna v0.6.0
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling hyper-rustls v0.27.10
+   Compiling serde_urlencoded v0.7.1
+   Compiling actix-codec v0.5.4
+   Compiling pem v4.0.0
+   Compiling futures-executor v0.3.34
+   Compiling hashlink v0.12.2
+   Compiling actix-rt v2.15.0
+   Compiling relative-path v1.9.3
+   Compiling language-tags v0.3.2
+   Compiling micromap v0.3.0
+   Compiling num-cmp v0.1.0
+   Compiling vsimd v0.8.0
+   Compiling glob v0.3.4
+   Compiling bytecount v0.6.9
+   Compiling outref v0.5.2
+   Compiling uuid-simd v0.8.0
+   Compiling rusqlite v0.42.0
+   Compiling actix-http v3.21.0
+   Compiling referencing v0.61.2
+   Compiling hickory-resolver v0.26.3
+   Compiling actix-server v2.9.8
+   Compiling futures v0.3.34
+   Compiling rcgen v0.14.10
+   Compiling reqwest v0.13.5
+   Compiling rand v0.8.8
+   Compiling ratatui v0.30.2
+   Compiling aws-sign-v4 v0.3.0
+   Compiling fancy-regex v0.20.2
+   Compiling actix-web-codegen v4.5.0
+   Compiling axum-core v0.5.6
+   Compiling rustls-native-certs v0.8.5
+   Compiling jsonschema-regex v0.61.2
+   Compiling arc-swap v1.9.5
+   Compiling email_address v0.2.9
+   Compiling serde_path_to_error v0.1.20
+   Compiling float-cmp v0.10.0
+   Compiling actix-macros v0.2.5
+   Compiling futures-timer v3.0.4
+   Compiling difflib v0.4.0
+   Compiling matchit v0.8.4
+   Compiling normalize-line-endings v0.3.0
+   Compiling link-section v0.19.4
+   Compiling impl-more v0.3.10
+   Compiling predicates-core v1.0.10
+   Compiling fastrand v2.5.0
+   Compiling linktime-proc-macro v0.2.3
+   Compiling tempfile v3.27.0
+   Compiling ctor v1.0.14
+   Compiling predicates v3.1.4
+   Compiling actix-web v4.19.0
+   Compiling axum v0.8.9
+   Compiling rstest v0.28.0
+   Compiling jsonschema v0.61.2
+   Compiling axum-server v0.9.2
+   Compiling rstest_reuse v0.7.1
+   Compiling http-mitm-proxy v0.18.0
+   Compiling oha v1.17.0 (/nix/var/nix/builds/nix-35253-328346886/source)
+    Finished `release` profile [optimized] target(s) in 2m 58s
+     Running unittests src/main.rs (target/aarch64-apple-darwin/release/deps/oha-128382c927f9345d)
+
+running 41 tests
+test cli::tests::test_parse_no_color ... ok
+test curl_compat::tests::test_empty_form_body ... ok
+test curl_compat::tests::test_boundary_generation_is_random ... ok
+test curl_compat::tests::test_form_content_type ... ok
+test curl_compat::tests::test_parse_field_with_filename ... ok
+test curl_compat::tests::test_form_creation_and_body_generation ... ok
+test curl_compat::tests::test_parse_field_with_filename_and_type ... ok
+test curl_compat::tests::test_parse_field_with_type ... ok
+test curl_compat::tests::test_form_with_file_upload ... ok
+test curl_compat::tests::test_parse_invalid_format ... ok
+test curl_compat::tests::test_parse_file_upload ... ok
+test curl_compat::tests::test_parse_file_upload_without_filename ... ok
+test curl_compat::tests::test_parse_simple_field ... ok
+test pcg64si::tests::test_rng_fill_bytes ... ok
+test histogram::tests::test_histogram ... ok
+test pcg64si::tests::test_rng_from_seed ... ok
+test pcg64si::tests::test_rng_next ... ok
+test printer::tests::test_percentile_iter ... ok
+test result_data::tests::test_calculate_average_request ... ok
+test result_data::tests::test_calculate_connection_times_dns_dialup_average ... ok
+test result_data::tests::test_calculate_connection_times_dns_dialup_fastest ... ok
+test result_data::tests::test_calculate_connection_times_dns_dialup_slowest ... ok
+test result_data::tests::test_calculate_connection_times_dns_lookup_average ... ok
+test result_data::tests::test_calculate_connection_times_dns_lookup_fastest ... ok
+test result_data::tests::test_calculate_connection_times_dns_lookup_slowest ... ok
+test result_data::tests::test_calculate_size_per_request ... ok
+test result_data::tests::test_calculate_slowest_request ... ok
+test result_data::tests::test_calculate_success_rate ... ok
+test result_data::tests::test_calculate_total_data ... ok
+test tests::test_no_color_cli_flag ... ok
+test tests::test_invalid_numeric_cli_flags ... ok
+test timescale::tests::test_timescale_dec ... ok
+test timescale::tests::test_timescale_inc ... ok
+test timescale::tests::test_timescale_ranges ... ok
+test tests::test_worker_threads_cli_flag ... ok
+test url_generator::tests::test_url_generator_dynamic_consistency ... ok
+test url_generator::tests::test_url_generator_multi_consistency ... ok
+test url_generator::tests::test_url_generator_multistatic ... ok
+test url_generator::tests::test_url_generator_static ... ok
+test url_generator::tests::test_url_generator_dynamic ... ok
+test db::test_db::test_store ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/tests.rs (target/aarch64-apple-darwin/release/deps/tests-5f0b0aaed7706397)
+
+running 41 tests
+test test_connect_to ... FAILED
+test test_connect_to_http_proxy_override ... FAILED
+test test_connect_to_https_proxy_connect_override ... FAILED
+test test_connect_to_ipv6_requested ... FAILED
+test test_connect_to_ipv6_target ... FAILED
+test test_connect_to_randomness ... FAILED
+test test_connect_to_redirect ... FAILED
+test test_body_path_lines ... FAILED
+test test_csv_output ... FAILED
+test test_enable_compression_default::case_1 ... FAILED
+test test_enable_compression_default::case_2 ... FAILED
+test test_http_versions ... FAILED
+test test_ipv6 ... FAILED
+test test_json_schema::case_1_plain ... FAILED
+test test_json_schema::case_2_success_breakdown ... FAILED
+test test_latency_correction::case_1 ... FAILED
+test test_latency_correction::case_2 ... FAILED
+test test_query ... FAILED
+test test_query_limit ... FAILED
+test test_mtls ... FAILED
+test test_query_limit_with_time_limit ... FAILED
+test test_query_rand_regex ... FAILED
+test test_redirect ... FAILED
+test test_result_collection_ctrl_c ... FAILED
+test test_result_collection_single_worker::case_1 ... FAILED
+test test_result_collection_single_worker::case_2 ... FAILED
+test test_setting_accept_header::case_2 ... FAILED
+test test_setting_accept_header::case_1 ... FAILED
+test test_setting_basic_auth::case_1 ... FAILED
+test test_setting_basic_auth::case_2 ... FAILED
+test test_setting_body::case_1 ... FAILED
+test test_setting_body::case_2 ... FAILED
+test test_setting_content_type_header ... FAILED
+test test_setting_custom_header::case_1 ... FAILED
+test test_setting_custom_header::case_2 ... FAILED
+test test_setting_host ... FAILED
+test test_setting_method ... FAILED
+test test_text_output_first_byte ... FAILED
+test test_worker_threads_fast_mode ... FAILED
+DNS: failed to load /etc/resolv.conf: failed to access System Configuration dynamic store
+test test_unix_socket ... ok
+DNS: failed to load /etc/resolv.conf: failed to access System Configuration dynamic store
+test test_no_color_env_convention ... ok
+
+failures:
+
+---- test_connect_to stdout ----
+
+thread 'test_connect_to' (578240) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_connect_to_http_proxy_override stdout ----
+
+thread 'test_connect_to_http_proxy_override' (578241) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_connect_to_https_proxy_connect_override stdout ----
+
+thread 'test_connect_to_https_proxy_connect_override' (578242) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_connect_to_ipv6_requested stdout ----
+
+thread 'test_connect_to_ipv6_requested' (578243) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_connect_to_ipv6_target stdout ----
+
+thread 'test_connect_to_ipv6_target' (578244) panicked at tests/tests.rs:99:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_connect_to_randomness stdout ----
+
+thread 'test_connect_to_randomness' (578245) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_connect_to_redirect stdout ----
+
+thread 'test_connect_to_redirect' (578246) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_body_path_lines stdout ----
+
+thread 'test_body_path_lines' (578239) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_csv_output stdout ----
+
+thread 'test_csv_output' (578247) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_enable_compression_default::case_1 stdout ----
+
+thread 'test_enable_compression_default::case_1' (578248) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_enable_compression_default::case_2 stdout ----
+
+thread 'test_enable_compression_default::case_2' (578249) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_http_versions stdout ----
+
+thread 'test_http_versions' (578250) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_ipv6 stdout ----
+
+thread 'test_ipv6' (578251) panicked at tests/tests.rs:99:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_json_schema::case_1_plain stdout ----
+
+thread 'test_json_schema::case_1_plain' (578252) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_json_schema::case_2_success_breakdown stdout ----
+
+thread 'test_json_schema::case_2_success_breakdown' (578253) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_latency_correction::case_1 stdout ----
+
+thread 'test_latency_correction::case_1' (578254) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_latency_correction::case_2 stdout ----
+
+thread 'test_latency_correction::case_2' (578255) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_query stdout ----
+
+thread 'test_query' (578258) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_query_limit stdout ----
+
+thread 'test_query_limit' (578259) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_mtls stdout ----
+
+thread 'test_mtls' (578256) panicked at tests/tests.rs:1512:66:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_query_limit_with_time_limit stdout ----
+
+thread 'test_query_limit_with_time_limit' (578261) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_query_rand_regex stdout ----
+
+thread 'test_query_rand_regex' (578262) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_redirect stdout ----
+
+thread 'test_redirect' (578263) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_result_collection_ctrl_c stdout ----
+
+thread 'test_result_collection_ctrl_c' (578264) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_result_collection_single_worker::case_1 stdout ----
+
+thread 'test_result_collection_single_worker::case_1' (578265) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_result_collection_single_worker::case_2 stdout ----
+
+thread 'test_result_collection_single_worker::case_2' (578266) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_setting_accept_header::case_2 stdout ----
+
+thread 'test_setting_accept_header::case_2' (578268) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_setting_accept_header::case_1 stdout ----
+
+thread 'test_setting_accept_header::case_1' (578267) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_setting_basic_auth::case_1 stdout ----
+
+thread 'test_setting_basic_auth::case_1' (578269) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_setting_basic_auth::case_2 stdout ----
+
+thread 'test_setting_basic_auth::case_2' (578270) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_setting_body::case_1 stdout ----
+
+thread 'test_setting_body::case_1' (578271) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_setting_body::case_2 stdout ----
+
+thread 'test_setting_body::case_2' (578272) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_setting_content_type_header stdout ----
+
+thread 'test_setting_content_type_header' (578273) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_setting_custom_header::case_1 stdout ----
+
+thread 'test_setting_custom_header::case_1' (578274) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_setting_custom_header::case_2 stdout ----
+
+thread 'test_setting_custom_header::case_2' (578275) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_setting_host stdout ----
+
+thread 'test_setting_host' (578276) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_setting_method stdout ----
+
+thread 'test_setting_method' (578277) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_text_output_first_byte stdout ----
+
+thread 'test_text_output_first_byte' (578278) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- test_worker_threads_fast_mode stdout ----
+
+thread 'test_worker_threads_fast_mode' (578280) panicked at tests/tests.rs:91:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+
+failures:
+    test_body_path_lines
+    test_connect_to
+    test_connect_to_http_proxy_override
+    test_connect_to_https_proxy_connect_override
+    test_connect_to_ipv6_requested
+    test_connect_to_ipv6_target
+    test_connect_to_randomness
+    test_connect_to_redirect
+    test_csv_output
+    test_enable_compression_default::case_1
+    test_enable_compression_default::case_2
+    test_http_versions
+    test_ipv6
+    test_json_schema::case_1_plain
+    test_json_schema::case_2_success_breakdown
+    test_latency_correction::case_1
+    test_latency_correction::case_2
+    test_mtls
+    test_query
+    test_query_limit
+    test_query_limit_with_time_limit
+    test_query_rand_regex
+    test_redirect
+    test_result_collection_ctrl_c
+    test_result_collection_single_worker::case_1
+    test_result_collection_single_worker::case_2
+    test_setting_accept_header::case_1
+    test_setting_accept_header::case_2
+    test_setting_basic_auth::case_1
+    test_setting_basic_auth::case_2
+    test_setting_body::case_1
+    test_setting_body::case_2
+    test_setting_content_type_header
+    test_setting_custom_header::case_1
+    test_setting_custom_header::case_2
+    test_setting_host
+    test_setting_method
+    test_text_output_first_byte
+    test_worker_threads_fast_mode
+
+test result: FAILED. 2 passed; 39 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `--test tests`
+error: Cannot build '/nix/store/4vgp6li1jq7ww4xpmla91sqwimkyyq04-oha-1.17.0.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/zmf3gnrjab4p9msgd01jqnw0hjvj1pdz-oha-1.17.0
+       Last 25 log lines:
+       >     test_query
+       >     test_query_limit
+       >     test_query_limit_with_time_limit
+       >     test_query_rand_regex
+       >     test_redirect
+       >     test_result_collection_ctrl_c
+       >     test_result_collection_single_worker::case_1
+       >     test_result_collection_single_worker::case_2
+       >     test_setting_accept_header::case_1
+       >     test_setting_accept_header::case_2
+       >     test_setting_basic_auth::case_1
+       >     test_setting_basic_auth::case_2
+       >     test_setting_body::case_1
+       >     test_setting_body::case_2
+       >     test_setting_content_type_header
+       >     test_setting_custom_header::case_1
+       >     test_setting_custom_header::case_2
+       >     test_setting_host
+       >     test_setting_method
+       >     test_text_output_first_byte
+       >     test_worker_threads_fast_mode
+       >
+       > test result: FAILED. 2 passed; 39 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.06s
+       >
+       > error: test failed, to rerun pass `--test tests`
+       For full logs, run:
+         nix log /nix/store/4vgp6li1jq7ww4xpmla91sqwimkyyq04-oha-1.17.0.drv

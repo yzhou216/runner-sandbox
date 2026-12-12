@@ -1,0 +1,197 @@
+this derivation will be built:
+  /nix/store/0nmraqijahi52rpfh4n5l430h3d1m2jn-rmatrix-0.4.0.drv
+these 2 paths will be fetched (25.6 MiB download, 174.5 MiB unpacked):
+  /nix/store/xcqpgwgls4n6hrvqiypjrvk2akanbd71-rmatrix-0.4.0-vendor
+  /nix/store/bgzh4xqbpcal38wpamn4wnxq44lbrvz7-source
+copying path '/nix/store/bgzh4xqbpcal38wpamn4wnxq44lbrvz7-source' from 'https://cache.nixos.org'...
+copying path '/nix/store/xcqpgwgls4n6hrvqiypjrvk2akanbd71-rmatrix-0.4.0-vendor' from 'https://cache.nixos.org'...
+building '/nix/store/0nmraqijahi52rpfh4n5l430h3d1m2jn-rmatrix-0.4.0.drv'...
+Using versionCheckHook
+Running phase: unpackPhase
+unpacking source archive /nix/store/bgzh4xqbpcal38wpamn4wnxq44lbrvz7-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+Executing cargoSetupPostPatchHook
+Validating consistency between /nix/var/nix/builds/nix-52387-1469751636/source/Cargo.lock and /nix/var/nix/builds/nix-52387-1469751636/rmatrix-0.4.0-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Executing cargoBuildHook
+cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release
+   Compiling libc v0.2.189
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.4
+   Compiling unicode-segmentation v1.13.3
+   Compiling signal-hook v0.3.18
+   Compiling errno v0.3.14
+   Compiling parking_lot_core v0.9.12
+   Compiling syn v3.0.3
+   Compiling utf8parse v0.2.2
+   Compiling anstyle-parse v1.0.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling syn v2.0.119
+   Compiling convert_case v0.10.0
+   Compiling anstyle v1.0.14
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling rustix v1.1.5
+   Compiling smallvec v1.15.2
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling colorchoice v1.0.5
+   Compiling scopeguard v1.2.0
+   Compiling anstyle-query v1.1.5
+   Compiling log v0.4.33
+   Compiling derive_more-impl v2.1.1
+   Compiling mio v1.2.2
+   Compiling anstream v1.0.0
+   Compiling lock_api v0.4.14
+   Compiling anyhow v1.0.104
+   Compiling litrs v1.0.0
+   Compiling bitflags v2.13.1
+   Compiling thiserror v2.0.21
+   Compiling heck v0.5.0
+   Compiling strsim v0.11.1
+   Compiling clap_lex v1.1.0
+   Compiling clap_derive v4.6.7
+   Compiling clap_builder v4.6.7
+   Compiling document-features v0.2.12
+   Compiling signal-hook-mio v0.2.5
+   Compiling parking_lot v0.12.5
+   Compiling thiserror-impl v2.0.21
+   Compiling derive_more v2.1.1
+   Compiling chacha20 v0.10.2
+   Compiling rand v0.10.3
+   Compiling clap v4.6.7
+   Compiling crossterm v0.29.0
+   Compiling rmatrix-reloaded v0.4.0 (/nix/var/nix/builds/nix-52387-1469751636/source)
+    Finished `release` profile [optimized] target(s) in 19.78s
+Executing cargoInstallPostBuildHook
+Finished cargoInstallPostBuildHook
+Finished cargoBuildHook
+Running phase: checkPhase
+Executing cargoCheckHook
+cargoCheckHook flags: -j 3 --profile release --target aarch64-apple-darwin --offline --
+   Compiling rmatrix-reloaded v0.4.0 (/nix/var/nix/builds/nix-52387-1469751636/source)
+    Finished `release` profile [optimized] target(s) in 17.68s
+     Running unittests src/lib.rs (target/aarch64-apple-darwin/release/deps/rmatrix-1acd1b9b289ac958)
+
+running 66 tests
+test charset::tests::ascii_matches_the_matrix_code_nfi_coverage ... ok
+test charset::tests::classic_is_katakana_plus_digits ... ok
+test charset::tests::custom_is_used_verbatim ... ok
+test charset::tests::empty_custom_falls_back_rather_than_producing_a_blank_screen ... ok
+test charset::tests::every_built_in_charset_is_single_column ... ok
+test charset::tests::greek_skips_the_unassigned_codepoint ... ok
+test charset::tests::katakana_is_the_halfwidth_block ... ok
+test charset::tests::the_width_check_splits_halfwidth_forms_from_fullwidth_ones ... ok
+test charset::tests::no_charset_is_empty_or_contains_control_characters ... ok
+test charset::tests::the_zero_width_check_catches_combining_marks_and_joiners ... ok
+test rain::tests::a_long_stall_does_not_panic ... ok
+test rain::tests::a_head_that_falls_off_screen_stops_being_a_head ... ok
+test rain::tests::degenerate_sizes_do_not_panic ... ok
+test rain::tests::a_trail_fades_through_many_levels ... ok
+test rain::tests::empty_glyph_set_falls_back_to_blank_not_panic ... ok
+test rain::tests::different_seeds_diverge ... ok
+test rain::tests::hostile_dt_values_are_ignored ... ok
+test rain::tests::a_dark_cell_never_keeps_a_stale_glyph ... ok
+test rain::tests::out_of_bounds_reads_are_none_not_panics ... ok
+test rain::tests::glyph_selection_is_uniform ... ok
+test rain::tests::rain_actually_lights_cells ... ok
+test rain::tests::resize_clears_and_reshapes ... ok
+test rain::tests::same_seed_replays_identically ... ok
+test rain::tests::speed_only_ever_scales_the_clock ... ok
+test rain::tests::tail_config_controls_trail_length ... ok
+test rain::tests::terminal_colors_are_stable_per_column_and_vary_across_columns ... ok
+test rain::tests::the_reported_speed_is_the_one_step_applies ... ok
+test rain::tests::zero_density_never_spawns ... ok
+test render::tests::an_unchanged_frame_emits_nothing ... ok
+test render::tests::first_frame_emits_the_lit_cells ... ok
+test render::tests::forgetting_the_cache_reemits_color ... ok
+test render::tests::near_identical_colors_are_within_tolerance ... ok
+test rain::tests::rainbow_mode_sweeps_the_hue_across_the_screen ... ok
+test rain::tests::no_head_outlives_the_drop_that_wrote_it ... ok
+test render::tests::renderer_larger_than_the_grid_does_not_panic ... ok
+test render::tests::resize_forces_a_full_repaint ... ok
+test render::tests::stats_report_damage_and_bytes ... ok
+test render::tests::zero_sized_renderer_is_a_no_op ... ok
+test theme::tests::auto_levels_handles_a_zero_sized_window ... ok
+test theme::tests::auto_levels_is_monotonic_and_bounded ... ok
+test theme::tests::auto_levels_matches_the_sizes_we_tuned_by_hand ... ok
+test theme::tests::bad_colors_are_rejected_not_panicked ... ok
+test theme::tests::depth_detection_table ... ok
+test theme::tests::every_depth_maps_every_color_without_panicking ... ok
+test theme::tests::fixed_levels_ignore_the_window_but_auto_tracks_it ... ok
+test theme::tests::greyscale_quantisation_stays_in_the_256_ramp ... ok
+test theme::tests::head_is_the_brightest_thing_on_screen ... ok
+test theme::tests::hex_colors_parse_with_and_without_hash ... ok
+test theme::tests::hsv_primaries ... ok
+test theme::tests::levels_setting_parses ... ok
+test theme::tests::named_colors_parse ... ok
+test theme::tests::neighbouring_columns_are_scattered_across_the_palette ... ok
+test theme::tests::no_hue_can_crash_terminal_mode ... ok
+test theme::tests::out_of_range_glow_is_clamped ... ok
+test theme::tests::rainbow_hue_rotates_and_wraps ... ok
+test theme::tests::rainbow_wins_over_the_terminal_palette_so_r_can_toggle_back ... ok
+test theme::tests::ramp_is_monotonic_in_glow ... ok
+test theme::tests::terminal_mode_uses_each_palette_color_with_the_normal_continuous_ramp ... ok
+test render::tests::quantising_the_ramp_cuts_damage ... ok
+test render::tests::pen_tolerance_saves_bytes_without_changing_damage ... ok
+test writer::tests::a_dead_writer_is_reported_rather_than_silently_dropping_bytes ... ok
+test writer::tests::everything_submitted_is_written_in_order ... ok
+test writer::tests::shutdown_emits_the_restore_sequence_last ... ok
+test writer::tests::shutdown_still_restores_when_frames_are_being_dropped ... ok
+test writer::tests::a_slow_sink_coalesces_instead_of_blocking_the_caller ... FAILED
+test writer::tests::at_most_one_frame_is_ever_in_flight ... ok
+
+failures:
+
+---- writer::tests::a_slow_sink_coalesces_instead_of_blocking_the_caller stdout ----
+
+thread 'writer::tests::a_slow_sink_coalesces_instead_of_blocking_the_caller' (164226) panicked at src/writer.rs:338:9:
+the caller was blocked by the sink: 426.782333ms
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    writer::tests::a_slow_sink_coalesces_instead_of_blocking_the_caller
+
+test result: FAILED. 65 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+error: test failed, to rerun pass `--lib`
+error: Cannot build '/nix/store/0nmraqijahi52rpfh4n5l430h3d1m2jn-rmatrix-0.4.0.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/83jcphb8clyahbfbjc94d2v72hazax64-rmatrix-0.4.0
+       Last 25 log lines:
+       > test theme::tests::terminal_mode_uses_each_palette_color_with_the_normal_continuous_ramp ... ok
+       > test render::tests::quantising_the_ramp_cuts_damage ... ok
+       > test render::tests::pen_tolerance_saves_bytes_without_changing_damage ... ok
+       > test writer::tests::a_dead_writer_is_reported_rather_than_silently_dropping_bytes ... ok
+       > test writer::tests::everything_submitted_is_written_in_order ... ok
+       > test writer::tests::shutdown_emits_the_restore_sequence_last ... ok
+       > test writer::tests::shutdown_still_restores_when_frames_are_being_dropped ... ok
+       > test writer::tests::a_slow_sink_coalesces_instead_of_blocking_the_caller ... FAILED
+       > test writer::tests::at_most_one_frame_is_ever_in_flight ... ok
+       >
+       > failures:
+       >
+       > ---- writer::tests::a_slow_sink_coalesces_instead_of_blocking_the_caller stdout ----
+       >
+       > thread 'writer::tests::a_slow_sink_coalesces_instead_of_blocking_the_caller' (164226) panicked at src/writer.rs:338:9:
+       > the caller was blocked by the sink: 426.782333ms
+       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       >
+       >
+       > failures:
+       >     writer::tests::a_slow_sink_coalesces_instead_of_blocking_the_caller
+       >
+       > test result: FAILED. 65 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+       >
+       > error: test failed, to rerun pass `--lib`
+       For full logs, run:
+         nix log /nix/store/0nmraqijahi52rpfh4n5l430h3d1m2jn-rmatrix-0.4.0.drv

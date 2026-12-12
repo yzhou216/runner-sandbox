@@ -16,12 +16,12 @@ jobs:
   build:
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 2
       matrix:
         include:
-          - { variant: master, sandbox: "true", shard: p1 }
-          - { variant: master, sandbox: "true", shard: p2 }
-          - { variant: master, sandbox: "true", shard: p3 }
+          - { variant: fixed, sandbox: "true", shard: v1 }
+          - { variant: fixed, sandbox: "false", shard: v1 }
+          - { variant: master, sandbox: "false", shard: m1 }
           - { variant: master, sandbox: "true", shard: p4 }
     runs-on: macos-latest
     timeout-minutes: 355

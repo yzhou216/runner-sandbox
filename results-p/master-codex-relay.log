@@ -1,0 +1,794 @@
+this derivation will be built:
+  /nix/store/fxxvr4c7lw0jsr17hsnmhi2l07psg522-codex-relay-0.6.1.drv
+these 2 paths will be fetched (16.8 MiB download, 183.9 MiB unpacked):
+  /nix/store/fv6balhr4bcj3cnlhjdyl5jgdrnlqx33-codex-relay-0.6.1-vendor
+  /nix/store/q474yynyvkjd0bcq7nhzfhcq9kf0bjww-source
+copying path '/nix/store/fv6balhr4bcj3cnlhjdyl5jgdrnlqx33-codex-relay-0.6.1-vendor' from 'https://cache.nixos.org'...
+copying path '/nix/store/q474yynyvkjd0bcq7nhzfhcq9kf0bjww-source' from 'https://cache.nixos.org'...
+building '/nix/store/fxxvr4c7lw0jsr17hsnmhi2l07psg522-codex-relay-0.6.1.drv'...
+Using versionCheckHook
+Running phase: unpackPhase
+unpacking source archive /nix/store/q474yynyvkjd0bcq7nhzfhcq9kf0bjww-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+Executing cargoSetupPostPatchHook
+Validating consistency between /nix/var/nix/builds/nix-57099-207701685/source/Cargo.lock and /nix/var/nix/builds/nix-57099-207701685/codex-relay-0.6.1-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Executing cargoBuildHook
+cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.24
+   Compiling libc v0.2.185
+   Compiling cfg-if v1.0.4
+   Compiling pin-project-lite v0.2.17
+   Compiling smallvec v1.15.1
+   Compiling futures-core v0.3.32
+   Compiling bytes v1.11.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling parking_lot_core v0.9.12
+   Compiling syn v2.0.117
+   Compiling scopeguard v1.2.0
+   Compiling itoa v1.0.18
+   Compiling once_cell v1.21.4
+   Compiling lock_api v0.4.14
+   Compiling errno v0.3.14
+   Compiling signal-hook-registry v1.4.8
+   Compiling parking_lot v0.12.5
+   Compiling socket2 v0.6.3
+   Compiling mio v1.2.0
+   Compiling tracing-core v0.1.36
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.9
+   Compiling synstructure v0.13.2
+   Compiling log v0.4.29
+   Compiling cc v1.2.60
+   Compiling http v1.4.0
+   Compiling zerofrom-derive v0.1.7
+   Compiling yoke-derive v0.8.2
+   Compiling zerofrom v0.1.7
+   Compiling yoke v0.8.2
+   Compiling zerovec-derive v0.11.3
+   Compiling tokio-macros v2.7.0
+   Compiling displaydoc v0.2.5
+   Compiling tokio v1.52.1
+   Compiling tracing-attributes v0.1.31
+   Compiling zerovec v0.11.6
+   Compiling tinystr v0.8.3
+   Compiling ring v0.17.14
+   Compiling tracing v0.1.44
+   Compiling http-body v1.0.1
+   Compiling futures-macro v0.3.32
+   Compiling futures-task v0.3.32
+   Compiling serde_core v1.0.228
+   Compiling writeable v0.6.3
+   Compiling litemap v0.8.2
+   Compiling slab v0.4.12
+   Compiling icu_locale_core v2.2.0
+   Compiling futures-util v0.3.32
+   Compiling potential_utf v0.1.5
+   Compiling zerotrie v0.2.4
+   Compiling icu_normalizer_data v2.2.0
+   Compiling utf8_iter v1.0.4
+   Compiling tower-service v0.3.3
+   Compiling percent-encoding v2.3.2
+   Compiling zeroize v1.8.2
+   Compiling httparse v1.10.1
+   Compiling icu_properties_data v2.2.0
+   Compiling rustls-pki-types v1.14.0
+   Compiling icu_collections v2.2.0
+   Compiling icu_provider v2.2.0
+   Compiling getrandom v0.2.17
+   Compiling try-lock v0.2.5
+   Compiling untrusted v0.9.0
+   Compiling want v0.3.1
+   Compiling futures-channel v0.3.32
+   Compiling sync_wrapper v1.0.2
+   Compiling serde v1.0.228
+   Compiling httpdate v1.0.3
+   Compiling zmij v1.0.21
+   Compiling memchr v2.8.0
+   Compiling rustls v0.23.46
+   Compiling atomic-waker v1.1.2
+   Compiling tower-layer v0.3.3
+   Compiling hyper v1.9.0
+   Compiling rustls-webpki v0.103.16
+   Compiling icu_properties v2.2.0
+   Compiling icu_normalizer v2.2.0
+   Compiling form_urlencoded v1.2.2
+   Compiling serde_derive v1.0.228
+   Compiling rustversion v1.0.22
+   Compiling ipnet v2.12.0
+   Compiling subtle v2.6.1
+   Compiling base64 v0.22.1
+   Compiling serde_json v1.0.149
+   Compiling utf8parse v0.2.2
+   Compiling anstyle-parse v1.0.0
+   Compiling hyper-util v0.1.20
+   Compiling idna_adapter v1.2.1
+   Compiling tower v0.5.3
+   Compiling http-body-util v0.1.3
+   Compiling getrandom v0.4.2
+   Compiling colorchoice v1.0.5
+   Compiling anstyle v1.0.14
+   Compiling ryu v1.0.23
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstyle-query v1.1.5
+   Compiling regex-syntax v0.8.10
+   Compiling anstream v1.0.0
+   Compiling tokio-rustls v0.26.4
+   Compiling serde_urlencoded v0.7.1
+   Compiling regex-automata v0.4.14
+   Compiling idna v1.1.0
+   Compiling webpki-roots v1.0.6
+   Compiling async-trait v0.1.89
+   Compiling iri-string v0.7.12
+   Compiling anyhow v1.0.102
+   Compiling heck v0.5.0
+   Compiling strsim v0.11.1
+   Compiling mime v0.3.17
+   Compiling bitflags v2.11.1
+   Compiling futures-sink v0.3.32
+   Compiling minimal-lexical v0.2.1
+   Compiling clap_lex v1.1.0
+   Compiling lazy_static v1.5.0
+   Compiling sharded-slab v0.1.7
+   Compiling nom v7.1.3
+   Compiling clap_builder v4.6.0
+   Compiling tokio-util v0.7.18
+   Compiling tower-http v0.6.8
+   Compiling axum-core v0.4.5
+   Compiling clap_derive v4.6.1
+   Compiling hyper-rustls v0.27.9
+   Compiling url v2.5.8
+   Compiling matchers v0.2.0
+   Compiling serde_path_to_error v0.1.20
+   Compiling async-stream-impl v0.3.6
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.9
+   Compiling matchit v0.7.3
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling axum v0.7.9
+   Compiling async-stream v0.3.6
+   Compiling uuid v1.23.1
+   Compiling reqwest v0.12.28
+   Compiling clap v4.6.1
+   Compiling eventsource-stream v0.2.3
+   Compiling tokio-stream v0.1.18
+   Compiling codex-relay v0.6.1 (/nix/var/nix/builds/nix-57099-207701685/source)
+    Finished `release` profile [optimized] target(s) in 59.53s
+Executing cargoInstallPostBuildHook
+Finished cargoInstallPostBuildHook
+Finished cargoBuildHook
+buildPhase completed in 1 minutes 0 seconds
+Running phase: checkPhase
+Executing cargoCheckHook
+cargoCheckHook flags: -j 3 --profile release --target aarch64-apple-darwin --offline --
+   Compiling codex-relay v0.6.1 (/nix/var/nix/builds/nix-57099-207701685/source)
+    Finished `release` profile [optimized] target(s) in 26.45s
+     Running unittests src/lib.rs (target/aarch64-apple-darwin/release/deps/codex_relay-121158520eec5085)
+
+running 173 tests
+test corpus::tests::civil_from_days_matches_known_dates ... ok
+test corpus::tests::isolated_child_with_unknown_parent_starts_new_conversation ... ok
+test corpus::tests::placeholder_reasoning_content_is_not_archived ... ok
+test corpus::tests::preserves_tool_calls_and_reasoning ... ok
+test dsml::tests::attributes_require_whitespace_separators ... ok
+test corpus::tests::records_full_conversation_on_first_turn ... ok
+test dsml::tests::bounded_malformed_open_tag_does_not_block_later_sibling ... ok
+test corpus::tests::records_only_delta_on_continued_turn ... ok
+test dsml::tests::disabled_stream_filter_passes_markup_through ... ok
+test dsml::tests::double_bar_attribute_parser_handles_escapes_and_tag_text ... ok
+test dsml::tests::double_bar_self_closing_parameter_keeps_special_characters ... ok
+test dsml::tests::double_bar_supports_bodied_parameters_too ... ok
+test dsml::tests::foreign_dialect_parameter_cannot_expose_nested_call ... ok
+test dsml::tests::heal_chat_message_fires_on_double_bar ... ok
+test dsml::tests::heal_chat_message_moves_markup_into_tool_calls ... ok
+test dsml::tests::invoke_close_inside_parameter_cannot_expose_nested_call ... ok
+test dsml::tests::malformed_call_is_preserved_when_later_call_heals ... ok
+test dsml::tests::malformed_calls_fail_closed ... ok
+test dsml::tests::malformed_marker_does_not_block_later_valid_dialect ... ok
+test dsml::tests::mixed_validity_envelope_keeps_both_wrappers ... ok
+test dsml::tests::nested_call_inside_malformed_invoke_never_executes ... ok
+test dsml::tests::parses_double_bar_envelope_with_self_closing_parameters ... ok
+test dsml::tests::parses_leaked_envelope ... ok
+test dsml::tests::parses_multiline_and_nonstring_parameters ... ok
+test dsml::tests::parses_mixed_dialects_in_source_order ... ok
+test dsml::tests::parses_multiple_invokes ... ok
+test dsml::tests::plain_text_is_untouched ... ok
+test dsml::tests::stream_filter_handles_mixed_dialects_one_character_at_a_time ... ok
+test dsml::tests::stream_filter_holds_split_double_bar_marker_and_heals ... ok
+test dsml::tests::stream_filter_holds_split_marker_and_heals ... ok
+test dsml::tests::stream_filter_passes_incomplete_markup_through ... ok
+test dsml::tests::stream_filter_passes_plain_text ... ok
+test dsml::tests::stream_filter_releases_false_marker_prefix ... ok
+test dsml::tests::unbounded_malformed_open_tag_fails_closed ... ok
+test dsml::tests::unclosed_parameter_cannot_borrow_close_from_nested_call ... ok
+test opencode::tests::names_are_bounded_in_bytes_and_flattening_collisions_are_rejected ... ok
+test opencode::tests::schema_references_do_not_destroy_siblings_property_names_or_example_data ... ok
+test opencode::tests::session_registry_expires_and_evicts_response_bindings ... ok
+test opencode::tests::stream_rejects_changed_identities_and_duplicate_call_ids ... ok
+test quirks::tests::glm_like_model_matching ... ok
+test quirks::tests::mistral_host_matching ... ok
+test quirks::tests::parses_disable_list ... ok
+test session::tests::test_cleanup_removes_expired_reasoning ... ok
+test session::tests::test_cleanup_removes_expired_session ... ok
+test session::tests::test_disk_store_ignores_corrupt_session_file ... ok
+test session::tests::test_disk_store_evicts_files_by_count ... ok
+test dsml::tests::blocking_and_streaming_visible_text_match ... ok
+test session::tests::test_disk_store_reasoning_across_instances ... ok
+test session::tests::test_empty_reasoning_not_stored ... ok
+test session::tests::test_disk_store_save_load_history_across_instances ... ok
+test session::tests::test_evicts_oldest_session_by_count ... ok
+test session::tests::test_evicts_oldest_session_by_bytes ... ok
+test session::tests::test_get_reasoning_missing ... ok
+test session::tests::test_history_save_and_get ... ok
+test session::tests::test_oversized_session_not_cached ... ok
+test session::tests::test_reasoning_entries_are_bounded_by_bytes ... ok
+test session::tests::test_store_and_get_reasoning ... ok
+test session::tests::test_turn_key_is_deterministic_and_includes_prior ... ok
+test session::tests::test_turn_reasoning_also_stores_call_ids ... ok
+test session::tests::test_turn_reasoning_by_content ... ok
+test session::tests::test_turn_reasoning_does_not_cross_identical_assistant_text ... ok
+test session::tests::test_turn_reasoning_empty_content ... ok
+test session::tests::test_disk_store_turn_reasoning_across_instances ... ok
+test think::tests::blocking_bare_close_tag_stays_visible_like_streaming ... ok
+test think::tests::close_tag_after_visible_text_is_not_reasoning ... ok
+test think::tests::disabled_filter_passes_markup_through ... ok
+test think::tests::heals_blocking_message ... ok
+test think::tests::kimi_markers_are_recognized ... ok
+test think::tests::explicit_tags_are_chunk_invariant ... ok
+test think::tests::passes_plain_text_through_untouched ... ok
+test think::tests::preserves_plain_text_leading_whitespace ... ok
+test think::tests::preserves_whitespace_after_think_block ... ok
+test think::tests::preserves_whitespace_around_mid_message_think_block ... ok
+test think::tests::recognizes_tags_split_across_deltas ... ok
+test think::tests::removes_empty_blocking_think_block ... ok
+test think::tests::splits_a_complete_think_block ... ok
+test think::tests::streaming_bare_close_tag_is_chunk_invariant_visible_text ... ok
+test think::tests::unterminated_think_block_stays_reasoning ... ok
+test timing::tests::disabled_trace_is_inert ... ok
+test timing::tests::finish_is_idempotent_for_drop_reporting ... ok
+test timing::tests::phase_marks_record_only_the_first_occurrence ... ok
+test translate::tests::glm_thinking_switch_applies_without_upstream_host ... ok
+test translate::tests::mistral_reasoning_strip_honors_the_kill_switch ... ok
+test translate::tests::glm_thinking_switch_is_provider_aware ... ok
+test translate::tests::mistral_upstream_strips_history_reasoning_content ... ok
+test translate::tests::test_absent_reasoning_omits_the_field ... ok
+test translate::tests::test_agent_message_plaintext_input_reaches_chat_upstream ... ok
+test translate::tests::non_mistral_upstream_keeps_history_reasoning_content ... ok
+test translate::tests::test_all_blank_messages_keep_only_the_newest ... ok
+test translate::tests::test_allowed_tools_intersect_declared_and_final_upstream_body ... ok
+test translate::tests::test_assistant_message_with_tool_calls_and_no_content_is_kept ... ok
+test translate::tests::test_blank_developer_input_does_not_replace_instructions ... ok
+test translate::tests::test_blank_history_system_does_not_suppress_instructions ... ok
+test translate::tests::test_blank_instructions_fall_back_to_system ... ok
+test translate::tests::test_blank_messages_do_not_split_parallel_tool_calls ... ok
+test translate::tests::test_blank_user_message_in_history_is_dropped ... ok
+test translate::tests::test_chat_style_image_url_passes_through ... ok
+test translate::tests::test_collaboration_calls_request_plaintext_arguments ... ok
+test translate::tests::test_convert_tool_already_nested ... ok
+test translate::tests::test_convert_tool_flat_to_nested ... ok
+test translate::tests::test_convert_tools_denylist_filters_flat_and_namespaced_tools ... ok
+test translate::tests::test_convert_tools_preserves_subagent_tools_without_denylist ... ok
+test translate::tests::test_custom_tool_call_and_output_replay_as_chat_messages ... ok
+test translate::tests::test_current_instructions_refresh_without_dropping_developer_history ... ok
+test translate::tests::test_denylist_filters_nested_custom_from_tools_and_reverse_map ... ok
+test translate::tests::test_denylisted_collision_is_removed_from_tools_and_reverse_map ... ok
+test translate::tests::test_developer_input_merges_with_instructions ... ok
+test translate::tests::test_developer_role_mapped_to_system ... ok
+test translate::tests::test_duplicate_tool_call_ids_across_blank_messages_are_skipped ... ok
+test translate::tests::test_duplicate_tool_call_in_later_group_does_not_create_empty_assistant ... ok
+test translate::tests::test_empty_arguments_in_retained_history_are_repaired_before_duplicate_input ... ok
+test translate::tests::test_empty_blocking_custom_tool_arguments_remain_empty_input ... ok
+test translate::tests::test_empty_blocking_tool_arguments_are_completed_as_json_object ... ok
+test translate::tests::test_empty_completed_tool_arguments_become_json_object ... ok
+test translate::tests::test_empty_function_call_arguments_are_repaired_during_replay ... ok
+test translate::tests::test_empty_input_still_produces_one_message ... ok
+test translate::tests::test_explicit_null_reasoning_deserializes_to_none ... ok
+test translate::tests::test_from_chat_response_keeps_legacy_non_namespaced_tool_name ... ok
+test translate::tests::test_from_chat_response_preserves_hyphen_flat_tool_name ... ok
+test translate::tests::test_from_chat_response_uses_request_tool_map_for_namespace ... ok
+test translate::tests::test_function_call_output_becomes_tool_message ... ok
+test translate::tests::test_function_call_grouping ... ok
+test translate::tests::test_image_only_message_is_kept ... ok
+test translate::tests::test_map_model_name_no_env_var ... ok
+test translate::tests::test_input_image_becomes_multimodal_content ... ok
+test translate::tests::test_map_model_name_no_match_passthrough ... ok
+test translate::tests::test_map_model_name_trims_whitespace ... ok
+test translate::tests::test_map_model_name_with_env ... ok
+test translate::tests::test_multipart_developer_merges_with_instructions ... ok
+test translate::tests::test_namespace_custom_tool_uses_bare_name_and_round_trips_as_custom ... ok
+test translate::tests::test_namespaced_function_call_replays_to_flattened_chat_name ... ok
+test translate::tests::test_never_empties_the_message_array ... ok
+test translate::tests::test_newer_blank_input_wins_over_blank_history_fallback ... ok
+test translate::tests::test_non_string_function_call_output_is_not_lost ... ok
+test translate::tests::test_non_string_tool_arguments_are_not_silently_rewritten ... ok
+test translate::tests::test_null_user_message_is_dropped ... ok
+test translate::tests::test_reasoning_effort_is_forwarded_verbatim ... ok
+test translate::tests::test_only_blank_developer_input_is_kept_as_fallback ... ok
+test translate::tests::test_reasoning_without_effort_forwards_nothing ... ok
+test translate::tests::test_rejects_flat_and_namespace_tool_name_collision ... ok
+test translate::tests::test_rejects_namespace_tool_name_collision ... ok
+test translate::tests::test_rejects_nested_chat_and_namespace_tool_name_collision ... ok
+test translate::tests::test_rejects_nested_custom_bare_name_collision ... ok
+test translate::tests::test_skip_duplicate_function_call_from_history ... ok
+test translate::tests::test_skip_duplicate_function_call_output_from_history ... ok
+test translate::tests::test_system_message_at_start_of_input ... ok
+test translate::tests::test_system_message_between_tool_calls_moved_to_front ... ok
+test translate::tests::test_system_prompt_from_instructions ... ok
+test translate::tests::test_text_input_becomes_user_message ... ok
+test translate::tests::test_text_only_parts_collapse_to_string ... ok
+test translate::tests::test_to_chat_request_honors_tool_denylist_env ... ok
+test translate::tests::test_tool_call_validation_rejects_undeclared_duplicate_and_empty_ids ... ok
+test translate::tests::test_unmapped_dot_name_is_not_promoted_to_namespace ... ok
+test translate::tests::test_value_to_text_string ... ok
+test translate::tests::test_value_to_text_parts_array ... ok
+test translate::tests::test_whitespace_only_user_message_is_dropped ... ok
+test types::tests::cache_summary_prefers_top_level_hit_when_both_shapes_exist ... ok
+test types::tests::cache_summary_handles_missing_usage_fields ... ok
+test types::tests::cache_summary_uses_deepseek_top_level_cache_fields ... ok
+test types::tests::cache_summary_uses_openai_prompt_tokens_details ... ok
+test types::tests::delta_accepts_mistral_text_blocks ... ok
+test types::tests::delta_accepts_mistral_thinking_blocks ... ok
+test types::tests::delta_accepts_plain_string_content ... ok
+test types::tests::delta_ignores_unknown_block_kinds_and_extra_fields ... ok
+test types::tests::delta_missing_or_null_content_yields_nothing ... ok
+test types::tests::delta_mixed_blocks_map_text_and_thinking_separately ... ok
+test types::tests::delta_thinking_block_accepts_string_payload ... ok
+test types::tests::mistral_stream_chunk_with_structured_content_deserializes ... ok
+test types::tests::delta_tool_calls_survive_alongside_structured_content ... ok
+test upstream_request::tests::merges_extra_params_and_drops_top_level_params ... ok
+test upstream_request::tests::rejects_multiple_upstream_completions ... ok
+test upstream_request::tests::rejects_non_object_extra_params ... ok
+test upstream_request::tests::rejects_non_string_drop_params ... ok
+
+test result: ok. 173 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/aarch64-apple-darwin/release/deps/codex_relay-dbdd5d3a2435c1d9)
+
+running 212 tests
+test corpus::tests::civil_from_days_matches_known_dates ... ok
+test corpus::tests::isolated_child_with_unknown_parent_starts_new_conversation ... ok
+test corpus::tests::placeholder_reasoning_content_is_not_archived ... ok
+test corpus::tests::preserves_tool_calls_and_reasoning ... ok
+test dsml::tests::attributes_require_whitespace_separators ... ok
+test corpus::tests::records_full_conversation_on_first_turn ... ok
+test dsml::tests::bounded_malformed_open_tag_does_not_block_later_sibling ... ok
+test corpus::tests::records_only_delta_on_continued_turn ... ok
+test dsml::tests::disabled_stream_filter_passes_markup_through ... ok
+test dsml::tests::double_bar_attribute_parser_handles_escapes_and_tag_text ... ok
+test dsml::tests::double_bar_self_closing_parameter_keeps_special_characters ... ok
+test dsml::tests::double_bar_supports_bodied_parameters_too ... ok
+test dsml::tests::foreign_dialect_parameter_cannot_expose_nested_call ... ok
+test dsml::tests::heal_chat_message_fires_on_double_bar ... ok
+test dsml::tests::heal_chat_message_moves_markup_into_tool_calls ... ok
+test dsml::tests::invoke_close_inside_parameter_cannot_expose_nested_call ... ok
+test dsml::tests::malformed_call_is_preserved_when_later_call_heals ... ok
+test dsml::tests::malformed_calls_fail_closed ... ok
+test dsml::tests::malformed_marker_does_not_block_later_valid_dialect ... ok
+test dsml::tests::mixed_validity_envelope_keeps_both_wrappers ... ok
+test dsml::tests::nested_call_inside_malformed_invoke_never_executes ... ok
+test dsml::tests::parses_double_bar_envelope_with_self_closing_parameters ... ok
+test dsml::tests::parses_leaked_envelope ... ok
+test dsml::tests::parses_mixed_dialects_in_source_order ... ok
+test dsml::tests::parses_multiline_and_nonstring_parameters ... ok
+test dsml::tests::parses_multiple_invokes ... ok
+test dsml::tests::plain_text_is_untouched ... ok
+test dsml::tests::stream_filter_handles_mixed_dialects_one_character_at_a_time ... ok
+test dsml::tests::stream_filter_holds_split_double_bar_marker_and_heals ... ok
+test dsml::tests::stream_filter_holds_split_marker_and_heals ... ok
+test dsml::tests::stream_filter_passes_incomplete_markup_through ... ok
+test dsml::tests::stream_filter_passes_plain_text ... ok
+test dsml::tests::stream_filter_releases_false_marker_prefix ... ok
+test dsml::tests::unbounded_malformed_open_tag_fails_closed ... ok
+test dsml::tests::unclosed_parameter_cannot_borrow_close_from_nested_call ... ok
+test opencode::tests::names_are_bounded_in_bytes_and_flattening_collisions_are_rejected ... ok
+test opencode::tests::schema_references_do_not_destroy_siblings_property_names_or_example_data ... ok
+test opencode::tests::session_registry_expires_and_evicts_response_bindings ... ok
+test opencode::tests::stream_rejects_changed_identities_and_duplicate_call_ids ... ok
+test quirks::tests::glm_like_model_matching ... ok
+test quirks::tests::mistral_host_matching ... ok
+test quirks::tests::parses_disable_list ... ok
+test session::tests::test_cleanup_removes_expired_reasoning ... ok
+test session::tests::test_cleanup_removes_expired_session ... ok
+test session::tests::test_disk_store_ignores_corrupt_session_file ... ok
+test session::tests::test_disk_store_evicts_files_by_count ... ok
+test session::tests::test_disk_store_reasoning_across_instances ... ok
+test dsml::tests::blocking_and_streaming_visible_text_match ... ok
+test session::tests::test_empty_reasoning_not_stored ... ok
+test session::tests::test_evicts_oldest_session_by_bytes ... ok
+test session::tests::test_evicts_oldest_session_by_count ... ok
+test session::tests::test_disk_store_save_load_history_across_instances ... ok
+test session::tests::test_get_reasoning_missing ... ok
+test session::tests::test_history_save_and_get ... ok
+test session::tests::test_oversized_session_not_cached ... ok
+test session::tests::test_reasoning_entries_are_bounded_by_bytes ... ok
+test session::tests::test_store_and_get_reasoning ... ok
+test session::tests::test_turn_key_is_deterministic_and_includes_prior ... ok
+test session::tests::test_turn_reasoning_also_stores_call_ids ... ok
+test session::tests::test_turn_reasoning_by_content ... ok
+test session::tests::test_turn_reasoning_does_not_cross_identical_assistant_text ... ok
+test session::tests::test_turn_reasoning_empty_content ... ok
+test session::tests::test_disk_store_turn_reasoning_across_instances ... ok
+test tests::catalog_generation_uses_upstream_context_metadata ... ok
+test tests::config_snippet_embeds_model_and_catalog_when_available ... ok
+test tests::config_snippet_points_base_url_at_the_relay_not_the_upstream ... ok
+test tests::local_relay_base_url_maps_unspecified_bind_to_loopback ... ok
+test tests::local_relay_base_url_respects_configured_port ... ok
+test tests::test_build_model_catalog_rejects_unknown_template ... ok
+test tests::test_build_model_catalog_preserves_bundled_models_and_template_protocol ... ok
+test tests::test_build_model_catalog_sanitizes_bundled_slug_collision ... ok
+test tests::test_chat_response_tool_call_debug_names_do_not_include_arguments ... ok
+test tests::test_duplicate_spawn_call_ids_cannot_disable_child_isolation ... ok
+test tests::test_encrypted_agent_message_is_rejected_before_translation ... ok
+test tests::test_estimate_model_properties_deepseek ... ok
+test tests::test_estimate_model_properties_deepseek_r1 ... ok
+test tests::test_estimate_model_properties_unknown ... ok
+test tests::test_legacy_encrypted_agent_message_is_normalized_on_exact_pending_spawn_match ... ok
+test tests::test_join_base_adds_trailing_slash ... ok
+test tests::test_join_base_preserves_trailing_slash ... ok
+test tests::test_legacy_encrypted_agent_message_rejects_ambiguous_pending_spawn_match ... ok
+test tests::test_legacy_encrypted_agent_message_requires_both_recipient_and_message_match ... ok
+test tests::test_opaque_agent_message_is_not_treated_as_plaintext_child ... ok
+test tests::test_plaintext_agent_message_does_not_isolate_unmatched_recipient ... ok
+test tests::test_plaintext_agent_message_isolated_by_recipient ... ok
+test tests::test_spawn_child_isolation_does_not_match_tool_outputs ... ok
+test tests::test_response_tool_debug_names_include_flat_and_namespace_tools ... ok
+test tests::test_spawn_child_isolation_ignores_completed_spawn_calls ... ok
+test tests::test_spawn_child_request_isolated_for_single_v2_encrypted_spawn ... ok
+test tests::test_spawn_child_request_isolated_when_input_matches_spawn_message ... ok
+test tests::test_spawn_child_v2_encrypted_fallback_requires_unambiguous_spawn ... ok
+test tests::test_validate_upstream_http_localhost ... ok
+test tests::test_toml_string_quotes_untrusted_model_ids ... ok
+test tests::test_validate_upstream_https ... ok
+test tests::test_validate_upstream_rejects_file ... ok
+test tests::test_validate_upstream_rejects_ftp ... ok
+test tests::test_validate_upstream_rejects_garbage ... ok
+test tests::test_validate_upstream_trailing_slash_stripped ... ok
+test tests::upstream_context_larger_than_u32_is_rejected ... ok
+test tests::upstream_context_length_field_shapes ... ok
+test tests::upstream_context_metadata_overrides_the_heuristic ... ok
+test tests::upstream_models_from_response_parses_both_list_shapes ... ok
+test think::tests::blocking_bare_close_tag_stays_visible_like_streaming ... ok
+test think::tests::close_tag_after_visible_text_is_not_reasoning ... ok
+test think::tests::disabled_filter_passes_markup_through ... ok
+test think::tests::explicit_tags_are_chunk_invariant ... ok
+test think::tests::heals_blocking_message ... ok
+test think::tests::kimi_markers_are_recognized ... ok
+test think::tests::passes_plain_text_through_untouched ... ok
+test think::tests::preserves_plain_text_leading_whitespace ... ok
+test think::tests::preserves_whitespace_after_think_block ... ok
+test think::tests::preserves_whitespace_around_mid_message_think_block ... ok
+test think::tests::recognizes_tags_split_across_deltas ... ok
+test think::tests::removes_empty_blocking_think_block ... ok
+test think::tests::splits_a_complete_think_block ... ok
+test think::tests::streaming_bare_close_tag_is_chunk_invariant_visible_text ... ok
+test think::tests::unterminated_think_block_stays_reasoning ... ok
+test timing::tests::disabled_trace_is_inert ... ok
+test timing::tests::finish_is_idempotent_for_drop_reporting ... ok
+test timing::tests::phase_marks_record_only_the_first_occurrence ... ok
+test translate::tests::glm_thinking_switch_applies_without_upstream_host ... ok
+test translate::tests::glm_thinking_switch_is_provider_aware ... ok
+test translate::tests::mistral_reasoning_strip_honors_the_kill_switch ... ok
+test translate::tests::mistral_upstream_strips_history_reasoning_content ... ok
+test translate::tests::test_absent_reasoning_omits_the_field ... ok
+test translate::tests::non_mistral_upstream_keeps_history_reasoning_content ... ok
+test translate::tests::test_all_blank_messages_keep_only_the_newest ... ok
+test translate::tests::test_agent_message_plaintext_input_reaches_chat_upstream ... ok
+test translate::tests::test_assistant_message_with_tool_calls_and_no_content_is_kept ... ok
+test translate::tests::test_allowed_tools_intersect_declared_and_final_upstream_body ... ok
+test translate::tests::test_blank_developer_input_does_not_replace_instructions ... ok
+test translate::tests::test_blank_history_system_does_not_suppress_instructions ... ok
+test translate::tests::test_blank_instructions_fall_back_to_system ... ok
+test translate::tests::test_blank_messages_do_not_split_parallel_tool_calls ... ok
+test translate::tests::test_blank_user_message_in_history_is_dropped ... ok
+test translate::tests::test_chat_style_image_url_passes_through ... ok
+test translate::tests::test_convert_tool_already_nested ... ok
+test translate::tests::test_collaboration_calls_request_plaintext_arguments ... ok
+test translate::tests::test_convert_tool_flat_to_nested ... ok
+test translate::tests::test_convert_tools_denylist_filters_flat_and_namespaced_tools ... ok
+test translate::tests::test_convert_tools_preserves_subagent_tools_without_denylist ... ok
+test translate::tests::test_current_instructions_refresh_without_dropping_developer_history ... ok
+test translate::tests::test_custom_tool_call_and_output_replay_as_chat_messages ... ok
+test translate::tests::test_denylist_filters_nested_custom_from_tools_and_reverse_map ... ok
+test translate::tests::test_denylisted_collision_is_removed_from_tools_and_reverse_map ... ok
+test translate::tests::test_developer_input_merges_with_instructions ... ok
+test translate::tests::test_duplicate_tool_call_ids_across_blank_messages_are_skipped ... ok
+test translate::tests::test_developer_role_mapped_to_system ... ok
+test translate::tests::test_duplicate_tool_call_in_later_group_does_not_create_empty_assistant ... ok
+test translate::tests::test_empty_arguments_in_retained_history_are_repaired_before_duplicate_input ... ok
+test translate::tests::test_empty_blocking_custom_tool_arguments_remain_empty_input ... ok
+test translate::tests::test_empty_completed_tool_arguments_become_json_object ... ok
+test translate::tests::test_empty_blocking_tool_arguments_are_completed_as_json_object ... ok
+test translate::tests::test_empty_function_call_arguments_are_repaired_during_replay ... ok
+test translate::tests::test_empty_input_still_produces_one_message ... ok
+test translate::tests::test_explicit_null_reasoning_deserializes_to_none ... ok
+test translate::tests::test_from_chat_response_keeps_legacy_non_namespaced_tool_name ... ok
+test translate::tests::test_from_chat_response_preserves_hyphen_flat_tool_name ... ok
+test translate::tests::test_from_chat_response_uses_request_tool_map_for_namespace ... ok
+test translate::tests::test_function_call_output_becomes_tool_message ... ok
+test translate::tests::test_function_call_grouping ... ok
+test translate::tests::test_image_only_message_is_kept ... ok
+test translate::tests::test_input_image_becomes_multimodal_content ... ok
+test translate::tests::test_map_model_name_no_env_var ... ok
+test translate::tests::test_map_model_name_no_match_passthrough ... ok
+test translate::tests::test_map_model_name_trims_whitespace ... ok
+test translate::tests::test_map_model_name_with_env ... ok
+test translate::tests::test_multipart_developer_merges_with_instructions ... ok
+test translate::tests::test_namespaced_function_call_replays_to_flattened_chat_name ... ok
+test translate::tests::test_namespace_custom_tool_uses_bare_name_and_round_trips_as_custom ... ok
+test translate::tests::test_never_empties_the_message_array ... ok
+test translate::tests::test_newer_blank_input_wins_over_blank_history_fallback ... ok
+test translate::tests::test_non_string_function_call_output_is_not_lost ... ok
+test translate::tests::test_non_string_tool_arguments_are_not_silently_rewritten ... ok
+test translate::tests::test_null_user_message_is_dropped ... ok
+test translate::tests::test_only_blank_developer_input_is_kept_as_fallback ... ok
+test translate::tests::test_reasoning_effort_is_forwarded_verbatim ... ok
+test translate::tests::test_reasoning_without_effort_forwards_nothing ... ok
+test translate::tests::test_rejects_namespace_tool_name_collision ... ok
+test translate::tests::test_rejects_flat_and_namespace_tool_name_collision ... ok
+test translate::tests::test_rejects_nested_chat_and_namespace_tool_name_collision ... ok
+test translate::tests::test_rejects_nested_custom_bare_name_collision ... ok
+test translate::tests::test_skip_duplicate_function_call_from_history ... ok
+test translate::tests::test_skip_duplicate_function_call_output_from_history ... ok
+test translate::tests::test_system_message_at_start_of_input ... ok
+test translate::tests::test_system_message_between_tool_calls_moved_to_front ... ok
+test translate::tests::test_system_prompt_from_instructions ... ok
+test translate::tests::test_text_input_becomes_user_message ... ok
+test translate::tests::test_text_only_parts_collapse_to_string ... ok
+test translate::tests::test_to_chat_request_honors_tool_denylist_env ... ok
+test translate::tests::test_tool_call_validation_rejects_undeclared_duplicate_and_empty_ids ... ok
+test translate::tests::test_unmapped_dot_name_is_not_promoted_to_namespace ... ok
+test translate::tests::test_value_to_text_parts_array ... ok
+test translate::tests::test_value_to_text_string ... ok
+test translate::tests::test_whitespace_only_user_message_is_dropped ... ok
+test types::tests::cache_summary_handles_missing_usage_fields ... ok
+test types::tests::cache_summary_uses_deepseek_top_level_cache_fields ... ok
+test types::tests::cache_summary_uses_openai_prompt_tokens_details ... ok
+test types::tests::cache_summary_prefers_top_level_hit_when_both_shapes_exist ... ok
+test types::tests::delta_accepts_mistral_text_blocks ... ok
+test types::tests::delta_accepts_plain_string_content ... ok
+test types::tests::delta_accepts_mistral_thinking_blocks ... ok
+test types::tests::delta_ignores_unknown_block_kinds_and_extra_fields ... ok
+test types::tests::delta_missing_or_null_content_yields_nothing ... ok
+test types::tests::delta_thinking_block_accepts_string_payload ... ok
+test types::tests::delta_mixed_blocks_map_text_and_thinking_separately ... ok
+test types::tests::delta_tool_calls_survive_alongside_structured_content ... ok
+test types::tests::mistral_stream_chunk_with_structured_content_deserializes ... ok
+test upstream_request::tests::merges_extra_params_and_drops_top_level_params ... ok
+test upstream_request::tests::rejects_multiple_upstream_completions ... ok
+test upstream_request::tests::rejects_non_object_extra_params ... ok
+test upstream_request::tests::rejects_non_string_drop_params ... ok
+
+test result: ok. 212 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/compat_codex_0_128.rs (target/aarch64-apple-darwin/release/deps/compat_codex_0_128-2f0fc8aafc74ae4e)
+
+running 4 tests
+test reasoning_input_items_are_dropped ... ok
+test input_image_becomes_chat_completions_multimodal ... ok
+test namespace_tools_are_flattened ... ok
+test unknown_top_level_fields_dont_break_parse ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/compat_deepseek_live.rs (target/aarch64-apple-darwin/release/deps/compat_deepseek_live-a82a3e68ae7e0318)
+
+running 10 tests
+test live_deepseek_models_lists_both_keys ... ignored
+test live_deepseek_v4_flash_blocking ... ignored
+test live_deepseek_v4_flash_streaming ... ignored
+test live_deepseek_v4_flash_tool_call ... ignored
+test live_deepseek_v4_pro_blocking ... ignored
+test live_deepseek_v4_pro_image_input_currently_rejected_by_upstream ... ignored
+test live_deepseek_v4_pro_image_input_wire_shape ... ignored
+test live_deepseek_v4_pro_reasoning_round_trip ... ignored
+test live_deepseek_v4_pro_streaming ... ignored
+test live_deepseek_v4_pro_tool_call ... ignored
+
+test result: ok. 0 passed; 0 failed; 10 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/compat_deepseek_v4_pro.rs (target/aarch64-apple-darwin/release/deps/compat_deepseek_v4_pro-3f4ea0f4f4613d8b)
+
+running 5 tests
+test test_deepseek_v4_pro_reasoning_roundtrip_text_only ... ok
+test test_deepseek_v4_pro_multi_turn_reasoning ... ok
+test test_deepseek_v4_pro_reasoning_roundtrip_with_tool_calls ... ok
+test test_non_thinking_model_no_reasoning_content ... ok
+test test_kimi_k2_6_reasoning_via_call_id ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/compat_kimi_live.rs (target/aarch64-apple-darwin/release/deps/compat_kimi_live-696fa833cc56e9dd)
+
+running 2 tests
+test live_kimi_k2_6_image_input_blocking ... ignored
+test live_kimi_v1_vision_preview_image_input_blocking ... ignored
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/compat_opencode_go.rs (target/aarch64-apple-darwin/release/deps/compat_opencode_go-46c3efa1655346a8)
+
+running 19 tests
+test body_limit_is_configurable_and_compatibility_remains_opt_in ... FAILED
+test blocking_roundtrip_restores_custom_namespaces_long_names_and_metadata ... FAILED
+test collisions_and_unavailable_forced_tools_fail_before_network_io ... FAILED
+test forced_choices_allowed_tools_and_history_use_the_same_mapping ... FAILED
+test function_declared_apply_patch_preserves_historical_input_argument ... FAILED
+test native_apply_patch_preserves_editing_rules_for_all_declarations ... FAILED
+test declared_hosted_search_is_preserved_but_overrides_cannot_authorize_it ... FAILED
+test native_path_honors_model_map_denylist_and_parameter_overrides ... FAILED
+test orphan_outputs_remain_untrusted_and_reasoning_summary_is_preserved ... FAILED
+test malformed_unknown_and_duplicate_blocking_tool_calls_are_rejected ... FAILED
+test parameter_overrides_cannot_authorize_extra_tools_or_change_stream_mode ... FAILED
+test session_headers_are_unique_for_roots_and_reused_for_continuations ... FAILED
+test sse_restores_custom_events_and_namespaced_items ... FAILED
+test sse_text_reasoning_and_custom_done_without_argument_done_are_preserved ... FAILED
+test streaming_headers_and_first_event_do_not_wait_for_upstream_completion ... FAILED
+test truncated_and_invalid_streams_fail_without_completing_tools ... FAILED
+test undeclared_native_call_types_are_rejected_in_json_and_sse ... FAILED
+test upstream_http_errors_keep_status_content_type_and_retry_headers ... FAILED
+test upstream_stream_errors_before_created_have_a_valid_failure_identity ... FAILED
+
+failures:
+
+---- body_limit_is_configurable_and_compatibility_remains_opt_in stdout ----
+
+thread 'body_limit_is_configurable_and_compatibility_remains_opt_in' (184722) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- blocking_roundtrip_restores_custom_namespaces_long_names_and_metadata stdout ----
+
+thread 'blocking_roundtrip_restores_custom_namespaces_long_names_and_metadata' (184721) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- collisions_and_unavailable_forced_tools_fail_before_network_io stdout ----
+
+thread 'collisions_and_unavailable_forced_tools_fail_before_network_io' (184723) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- forced_choices_allowed_tools_and_history_use_the_same_mapping stdout ----
+
+thread 'forced_choices_allowed_tools_and_history_use_the_same_mapping' (184725) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- function_declared_apply_patch_preserves_historical_input_argument stdout ----
+
+thread 'function_declared_apply_patch_preserves_historical_input_argument' (184726) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- native_apply_patch_preserves_editing_rules_for_all_declarations stdout ----
+
+thread 'native_apply_patch_preserves_editing_rules_for_all_declarations' (184728) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- declared_hosted_search_is_preserved_but_overrides_cannot_authorize_it stdout ----
+
+thread 'declared_hosted_search_is_preserved_but_overrides_cannot_authorize_it' (184724) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- native_path_honors_model_map_denylist_and_parameter_overrides stdout ----
+
+thread 'native_path_honors_model_map_denylist_and_parameter_overrides' (184729) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- orphan_outputs_remain_untrusted_and_reasoning_summary_is_preserved stdout ----
+
+thread 'orphan_outputs_remain_untrusted_and_reasoning_summary_is_preserved' (184730) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- malformed_unknown_and_duplicate_blocking_tool_calls_are_rejected stdout ----
+
+thread 'malformed_unknown_and_duplicate_blocking_tool_calls_are_rejected' (184727) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- parameter_overrides_cannot_authorize_extra_tools_or_change_stream_mode stdout ----
+
+thread 'parameter_overrides_cannot_authorize_extra_tools_or_change_stream_mode' (184731) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- session_headers_are_unique_for_roots_and_reused_for_continuations stdout ----
+
+thread 'session_headers_are_unique_for_roots_and_reused_for_continuations' (184732) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- sse_restores_custom_events_and_namespaced_items stdout ----
+
+thread 'sse_restores_custom_events_and_namespaced_items' (184733) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- sse_text_reasoning_and_custom_done_without_argument_done_are_preserved stdout ----
+
+thread 'sse_text_reasoning_and_custom_done_without_argument_done_are_preserved' (184734) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- streaming_headers_and_first_event_do_not_wait_for_upstream_completion stdout ----
+
+thread 'streaming_headers_and_first_event_do_not_wait_for_upstream_completion' (184735) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- truncated_and_invalid_streams_fail_without_completing_tools stdout ----
+
+thread 'truncated_and_invalid_streams_fail_without_completing_tools' (184736) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- undeclared_native_call_types_are_rejected_in_json_and_sse stdout ----
+
+thread 'undeclared_native_call_types_are_rejected_in_json_and_sse' (184737) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- upstream_http_errors_keep_status_content_type_and_retry_headers stdout ----
+
+thread 'upstream_http_errors_keep_status_content_type_and_retry_headers' (184738) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+---- upstream_stream_errors_before_created_have_a_valid_failure_identity stdout ----
+
+thread 'upstream_stream_errors_before_created_have_a_valid_failure_identity' (184739) panicked at tests/compat_opencode_go.rs:63:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+
+failures:
+    blocking_roundtrip_restores_custom_namespaces_long_names_and_metadata
+    body_limit_is_configurable_and_compatibility_remains_opt_in
+    collisions_and_unavailable_forced_tools_fail_before_network_io
+    declared_hosted_search_is_preserved_but_overrides_cannot_authorize_it
+    forced_choices_allowed_tools_and_history_use_the_same_mapping
+    function_declared_apply_patch_preserves_historical_input_argument
+    malformed_unknown_and_duplicate_blocking_tool_calls_are_rejected
+    native_apply_patch_preserves_editing_rules_for_all_declarations
+    native_path_honors_model_map_denylist_and_parameter_overrides
+    orphan_outputs_remain_untrusted_and_reasoning_summary_is_preserved
+    parameter_overrides_cannot_authorize_extra_tools_or_change_stream_mode
+    session_headers_are_unique_for_roots_and_reused_for_continuations
+    sse_restores_custom_events_and_namespaced_items
+    sse_text_reasoning_and_custom_done_without_argument_done_are_preserved
+    streaming_headers_and_first_event_do_not_wait_for_upstream_completion
+    truncated_and_invalid_streams_fail_without_completing_tools
+    undeclared_native_call_types_are_rejected_in_json_and_sse
+    upstream_http_errors_keep_status_content_type_and_retry_headers
+    upstream_stream_errors_before_created_have_a_valid_failure_identity
+
+test result: FAILED. 0 passed; 19 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test compat_opencode_go`
+error: Cannot build '/nix/store/fxxvr4c7lw0jsr17hsnmhi2l07psg522-codex-relay-0.6.1.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/85s1fp4nm0x90nib48dcwjadighrzcs9-codex-relay-0.6.1
+       Last 25 log lines:
+       >
+       > failures:
+       >     blocking_roundtrip_restores_custom_namespaces_long_names_and_metadata
+       >     body_limit_is_configurable_and_compatibility_remains_opt_in
+       >     collisions_and_unavailable_forced_tools_fail_before_network_io
+       >     declared_hosted_search_is_preserved_but_overrides_cannot_authorize_it
+       >     forced_choices_allowed_tools_and_history_use_the_same_mapping
+       >     function_declared_apply_patch_preserves_historical_input_argument
+       >     malformed_unknown_and_duplicate_blocking_tool_calls_are_rejected
+       >     native_apply_patch_preserves_editing_rules_for_all_declarations
+       >     native_path_honors_model_map_denylist_and_parameter_overrides
+       >     orphan_outputs_remain_untrusted_and_reasoning_summary_is_preserved
+       >     parameter_overrides_cannot_authorize_extra_tools_or_change_stream_mode
+       >     session_headers_are_unique_for_roots_and_reused_for_continuations
+       >     sse_restores_custom_events_and_namespaced_items
+       >     sse_text_reasoning_and_custom_done_without_argument_done_are_preserved
+       >     streaming_headers_and_first_event_do_not_wait_for_upstream_completion
+       >     truncated_and_invalid_streams_fail_without_completing_tools
+       >     undeclared_native_call_types_are_rejected_in_json_and_sse
+       >     upstream_http_errors_keep_status_content_type_and_retry_headers
+       >     upstream_stream_errors_before_created_have_a_valid_failure_identity
+       >
+       > test result: FAILED. 0 passed; 19 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+       >
+       > error: test failed, to rerun pass `--test compat_opencode_go`
+       For full logs, run:
+         nix log /nix/store/fxxvr4c7lw0jsr17hsnmhi2l07psg522-codex-relay-0.6.1.drv
