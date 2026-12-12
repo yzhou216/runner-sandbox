@@ -26,26 +26,28 @@ esac
 
 nix config show sandbox
 
+# Shard lines are "tag<TAB>attr<TAB>nix attrset merged into overrideAttrs".
 expr() {
   cat <<NIX
 let
   p = import ./nixpkgs { };
 in
-p.$1.overrideAttrs { sandboxProbe = "jvm"; }
+p.$1.overrideAttrs (o: { sandboxProbe = "jvm"; } // ($2))
 NIX
 }
 
 tsv=$out/$VARIANT-$shard.tsv
 : >"$tsv"
-while read -r attr; do
-  [ -n "$attr" ] || continue
+while IFS=$'\t' read -r tag attr extra; do
+  [ -n "$tag" ] || continue
+  extra=${extra:-"{ }"}
   start=$(date +%s)
-  log=$out/$VARIANT-$attr.log
-  if nix-build --no-out-link --keep-going --timeout 3600 -E "$(expr "$attr")" >"$log" 2>&1; then
+  log=$out/$VARIANT-$tag.log
+  if nix-build --no-out-link --keep-going --timeout 3600 -E "$(expr "$attr" "$extra")" >"$log" 2>&1; then
     status=ok
     rm "$log"
   else
     status=fail
   fi
-  printf '%s\t%s\t%s\n' "$attr" "$status" "$(($(date +%s) - start))" | tee -a "$tsv"
+  printf '%s\t%s\t%s\n' "$tag" "$status" "$(($(date +%s) - start))" | tee -a "$tsv"
 done <"$here/shard-$shard.txt"

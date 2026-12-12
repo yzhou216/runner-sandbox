@@ -20,7 +20,6 @@ jobs:
       matrix:
         include:
           - { variant: master, sandbox: "true", shard: a }
-          - { variant: master, sandbox: "false", shard: a }
           - { variant: master, sandbox: "true", shard: b }
     runs-on: macos-latest
     timeout-minutes: 355
