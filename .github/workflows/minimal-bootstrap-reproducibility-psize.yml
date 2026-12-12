@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [idle, load, sigpipe-ignored]
+        variant: [load]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -61,7 +61,7 @@ jobs:
         run: |
           mkdir out
           nproc | tee out/nproc
-          nix build -L --no-link --print-out-paths -f sandbox/verify/probe.nix \
+          timeout 1200 nix build -L --no-link --print-out-paths -f sandbox/verify/probe.nix \
             --argstr nixpkgs "$PWD/nixpkgs-base" --arg runs 40 --argstr variant "${{ matrix.variant }}" > out/path 2> out/build.log
           cp "$(cat out/path)/debug" out/debug
           cat out/debug

@@ -75,7 +75,7 @@ let
         start=$(date +%s.%N)
         ./psize-dbg.aux 2> err.$n | sleep 3
         end=$(date +%s.%N)
-        echo "$1 $n start=$start end=$end stderr=[$(tr "\n" " " < err.$n)]" >> $out/debug
+        echo "$1 $n start=$start end=$end stderr=[$(tr "\n" " " < err.$n)]" | tee -a $out/debug >&2
         n=$((n + 1))
       done
     }
@@ -90,7 +90,7 @@ let
           n=$((n + 1))
         done
         run load
-        kill $pids
+        kill -9 $pids
         ;;
       sigpipe-ignored) ( trap "" PIPE; run sigpipe-ignored ) ;;
     esac

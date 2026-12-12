@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Build minimal-bootstrap.test of the fixed tree on x86_64-linux and rebuild
+# every derivation that differs from the unfixed tree.  FIXED is the head of the
+# fork branch minimal-bootstrap-reproducibility and BASE its merge base with
+# upstream.
+name: minimal-bootstrap reproducibility fixes (chain)
+on:
+  push:
+    paths:
+      - .github/workflows/minimal-bootstrap-reproducibility-chain.yml
+      - verify/chain.sh
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FIXED: '59b73b89d67b62730056af75d4140a6e62e35f10'
+  BASE: '35a696d567ee3f45ebd85f8cba495dbcf20c90d8'
+
+jobs:
+  chain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          persist-credentials: false
+      - name: free disk space
+        run: |
+          sudo rm -rf /opt/hostedtoolcache /usr/local/lib/android \
+            /usr/local/.ghcup /usr/share/dotnet /opt/az /usr/local/share/boost
+          sudo apt-get clean
+          df -h /
+      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 4
+            cores = 4
+            log-lines = 200
+            max-silent-time = 3600
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.FIXED }}
+          path: nixpkgs
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.BASE }}
+          path: nixpkgs-base
+          persist-credentials: false
+      - name: build and rebuild
+        env:
+          TMPDIR: ${{ runner.temp }}/nix-tmp
+        run: |
+          mkdir -p "$TMPDIR"
+          OUT=$PWD/out bash sandbox/verify/chain.sh nixpkgs nixpkgs-base "${{ matrix.part }}" 3
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: chain-part${{ matrix.part }}
+          path: out
