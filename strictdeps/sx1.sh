@@ -24,21 +24,31 @@ for t in $(jq -r '[.[].tree] | unique[]' "$rows"); do
   echo "sx1-$t on $rev" >> results/tree.txt
   roots=$(jq -c --arg t "$t" --arg d "$dir" '. + {($t): $d}' <<< "$roots")
 done
+if ! command -v timeout > /dev/null; then
+  # macOS has no timeout; alarm survives exec
+  timeout() {
+    local minutes=${1%m}
+    shift
+    perl -e 'alarm shift; exec @ARGV or die' "$((minutes * 60))" "$@"
+  }
+fi
 args=(strictdeps/sx1.nix --argstr batch "$batch" --argstr chanRev "$rev" --argstr roots "$roots")
 nix-instantiate --eval --strict --json "${args[@]}" -A info > results/info.json || exit 1
 start=$(date +%s)
 timeout "${BUILD_MINUTES:-320}m" nix-build "${args[@]}" -A builds --keep-going --no-out-link \
   --max-jobs "${MAX_JOBS:-2}" --cores "${CORES:-2}" > results/build.log 2>&1
 echo "nix-build exit $? after $(( ($(date +%s) - start) / 60 )) minutes" | tee results/build-exit
-jq -r 'to_entries[] | [.key, .value.mode, .value.find // "", .value.before, .value.after] | @tsv' results/info.json |
-  while IFS=$'\t' read -r label mode find before after; do
+# find is last: read collapses consecutive tabs, so an empty field in the middle
+# would shift the drv paths into the wrong variables
+jq -r 'to_entries[] | [.key, .value.mode, .value.before, .value.after, .value.find // ""] | @tsv' results/info.json |
+  while IFS=$'\t' read -r label mode before after find; do
     for side in before after; do
       drv=$before
       [ "$side" = after ] && drv=$after
       if [ "$mode" = eval ]; then
         nix derivation show "$drv" > "results/evidence/$label.$side.drv.json" 2> /dev/null
         status=eval
-      elif nix-store -q --outputs "$drv" 2> /dev/null | xargs -r nix-store --check-validity 2> /dev/null; then
+      elif outs=$(nix-store -q --outputs "$drv" 2> /dev/null) && [ -n "$outs" ] && nix-store --check-validity $outs 2> /dev/null; then
         status=ok
       else
         status=fail
