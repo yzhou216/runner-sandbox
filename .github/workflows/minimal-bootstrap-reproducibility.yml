@@ -7,12 +7,11 @@
 # minimal-bootstrap-reproducibility, BASE its merge base with the unfixed
 # tree, and PYTHON_COMMIT the Python fix that the aarch64 job applies to the
 # aarch64-linux series at 2490144f.
-name: minimal-bootstrap reproducibility fixes
+name: minimal-bootstrap reproducibility fixes (python)
 on:
   push:
     paths:
-      - .github/workflows/minimal-bootstrap-reproducibility.yml
-      - verify/**
+      - verify/python.sh
 
 defaults:
   run:
@@ -34,107 +33,6 @@ env:
   FROM_AARCH64: '47870158585'
 
 jobs:
-  bash:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: sandbox
-          persist-credentials: false
-      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
-        with:
-          extra_nix_config: |
-            max-jobs = 4
-            cores = 4
-            log-lines = 200
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: yzhou216/nixpkgs
-          ref: ${{ env.FIXED }}
-          path: nixpkgs
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: yzhou216/nixpkgs
-          ref: ${{ env.BASE }}
-          path: nixpkgs-base
-          persist-credentials: false
-      - name: verify
-        run: OUT=$PWD/out bash sandbox/verify/bash.sh nixpkgs nixpkgs-base
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: bash
-          path: out
-
-  psize-probe:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: sandbox
-          persist-credentials: false
-      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
-        with:
-          extra_nix_config: |
-            max-jobs = 4
-            cores = 4
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: yzhou216/nixpkgs
-          ref: ${{ env.BASE }}
-          path: nixpkgs-base
-          persist-credentials: false
-      - name: probe
-        run: |
-          mkdir out
-          nproc | tee out/nproc
-          nix build -L --no-link --print-out-paths -f sandbox/verify/probe.nix \
-            --argstr nixpkgs "$PWD/nixpkgs-base" --arg runs 30 > out/path 2> out/build.log
-          cat "$(cat out/path)/results" | tee out/results
-          sort out/results | uniq -c | tee out/counts
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: psize-probe
-          path: out
-
-  gcc-cxx:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 340
-    strategy:
-      fail-fast: false
-      matrix:
-        tree: [fixed, base]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: sandbox
-          persist-credentials: false
-      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
-        with:
-          extra_nix_config: |
-            max-jobs = 4
-            cores = 4
-            log-lines = 200
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: yzhou216/nixpkgs
-          ref: ${{ matrix.tree == 'fixed' && env.FIXED || env.BASE }}
-          path: nixpkgs
-          persist-credentials: false
-      - name: verify
-        # The unfixed tree is expected to differ
-        continue-on-error: ${{ matrix.tree == 'base' }}
-        run: OUT=$PWD/out bash sandbox/verify/fs-order.sh nixpkgs minimal-bootstrap.gcc46-cxx "${{ matrix.tree }}"
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: gcc-cxx-${{ matrix.tree }}
-          path: out
-
   python-x86_64:
     runs-on: ubuntu-24.04
     timeout-minutes: 180

@@ -33,6 +33,20 @@ let
     run load
     kill $(jobs -p) || true
     ( trap "" PIPE; run sigpipe-ignored )
+    # The probe step by step: exit status of both sides of the pipe, and the
+    # standard error that psize.sh reads
+    {
+      type sleep
+      echo "SHELL=$SHELL"
+      echo "bash $BASH_VERSION"
+    } >> $out/debug 2>&1
+    n=0
+    while [ $n -lt 40 ]; do
+      start=$(date +%s.%N)
+      ./psize.aux 2> err.$n | sleep 3
+      echo "$n psize=''${PIPESTATUS[0]} sleep=''${PIPESTATUS[1]} seconds=$(date +%s.%N | awk -v s=$start '{ print $1 - s }') stderr=[$(cat err.$n)]" >> $out/debug
+      n=$((n + 1))
+    done
     exit 0
     # Build
   '';

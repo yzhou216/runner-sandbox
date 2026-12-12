@@ -1,0 +1,142 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Verify the reproducibility fixes of bash-5.3, gcc-cxx-4.6.4 and python-3.14.6
+# of the minimal-bootstrap chain.  FIXED is the head of the fork branch
+# minimal-bootstrap-reproducibility, BASE its merge base with the unfixed
+# tree, and PYTHON_COMMIT the Python fix that the aarch64 job applies to the
+# aarch64-linux series at 2490144f.
+name: minimal-bootstrap reproducibility fixes (bash and gcc-cxx)
+on:
+  push:
+    paths:
+      - .github/workflows/minimal-bootstrap-reproducibility-bash-gcc.yml
+      - verify/bash.sh
+      - verify/fs-order.sh
+      - verify/probe.nix
+      - verify/lib.sh
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  actions: read # Download another run's artifact
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FIXED: '804b03f2a5a1f736e9eaa0493989b41a98404c8d'
+  BASE: '35a696d567ee3f45ebd85f8cba495dbcf20c90d8'
+  PYTHON_COMMIT: '95b60eda3c7d6df718c16215dce4f97685847f47'
+  AARCH64_REV: 2490144ffae75ea877ff9fc873f28e93df7629fb
+  FROM_AARCH64: '47870158585'
+
+jobs:
+  bash:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          persist-credentials: false
+      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 4
+            cores = 4
+            log-lines = 200
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.FIXED }}
+          path: nixpkgs
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.BASE }}
+          path: nixpkgs-base
+          persist-credentials: false
+      - name: verify
+        run: OUT=$PWD/out bash sandbox/verify/bash.sh nixpkgs nixpkgs-base
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bash
+          path: out
+
+  psize-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          persist-credentials: false
+      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 4
+            cores = 4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ env.BASE }}
+          path: nixpkgs-base
+          persist-credentials: false
+      - name: probe
+        run: |
+          mkdir out
+          nproc | tee out/nproc
+          nix build -L --no-link --print-out-paths -f sandbox/verify/probe.nix \
+            --argstr nixpkgs "$PWD/nixpkgs-base" --arg runs 30 > out/path 2> out/build.log
+          cat "$(cat out/path)/results" | tee out/results
+          sort out/results | uniq -c | tee out/counts
+          cp "$(cat out/path)/debug" out/debug
+          cat out/debug
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: psize-probe
+          path: out
+
+  gcc-cxx:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [fixed, base]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sandbox
+          persist-credentials: false
+      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            max-jobs = 4
+            cores = 4
+            log-lines = 200
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yzhou216/nixpkgs
+          ref: ${{ matrix.tree == 'fixed' && env.FIXED || env.BASE }}
+          path: nixpkgs
+          persist-credentials: false
+      - name: verify
+        # The unfixed tree is expected to differ
+        continue-on-error: ${{ matrix.tree == 'base' }}
+        run: OUT=$PWD/out bash sandbox/verify/fs-order.sh nixpkgs minimal-bootstrap.gcc46-cxx "${{ matrix.tree }}"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gcc-cxx-${{ matrix.tree }}
+          path: out
+

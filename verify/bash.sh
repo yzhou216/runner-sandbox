@@ -27,30 +27,41 @@ rebuild "$fixed" minimal-bootstrap.bash fixed-rebuild-load --cores 1 || status=1
 stop_load
 rebuild "$fixed" minimal-bootstrap.bash fixed-rebuild-idle-2 --cores 2 || status=1
 
+# The unfixed bash comes from the binary cache, built on Hydra.  Rebuild it
+# here, where the probe picks the normal value, and keep the new output, which
+# Nix stores as <output>.check when it differs.
 base_out=$(nix build -L --no-link --print-out-paths -f "$base" minimal-bootstrap.bash 2> "$OUT/base-build.log")
-echo "base $base_out" | tee -a "$OUT/summary.txt"
+echo "base stored $base_out" | tee -a "$OUT/summary.txt"
+base_status=0
+rebuild "$base" minimal-bootstrap.bash base-rebuild || base_status=$?
+echo "base rebuild exit status $base_status" | tee -a "$OUT/summary.txt"
+base_here=$base_out
+[ -d "$base_out.check" ] && base_here=$base_out.check
 
 # The store paths differ in their hash only, which has the same length in
 # every reference, so a byte-wise comparison after the replacement shows any
 # other difference.
-norm=$(mktemp -d)
-cp -r "$fixed_out" "$norm/fixed"
-cp -r "$base_out" "$norm/base"
-chmod -R u+w "$norm"
-fixed_hash=$(basename "$fixed_out" | cut -c1-32)
-base_hash=$(basename "$base_out" | cut -c1-32)
-grep -rlF "$fixed_hash" "$norm/fixed" | xargs -r env LC_ALL=C sed -i "s|$fixed_hash|$base_hash|g" || true
-if diff -r "$norm/fixed" "$norm/base" > "$OUT/fixed-vs-base.diff" 2>&1; then
-  echo "fixed-vs-base: identical after replacing the output hash" | tee -a "$OUT/summary.txt"
-else
-  echo "fixed-vs-base: DIFFERENT" | tee -a "$OUT/summary.txt"
-  status=1
-fi
+compare() {
+  local name=$1 other=$2 norm
+  norm=$(mktemp -d)
+  cp -r "$fixed_out" "$norm/fixed"
+  cp -r "$other" "$norm/other"
+  chmod -R u+w "$norm"
+  grep -rlF "$(basename "$fixed_out" | cut -c1-32)" "$norm/fixed" \
+    | xargs -r env LC_ALL=C sed -i "s|$(basename "$fixed_out" | cut -c1-32)|$(basename "$base_out" | cut -c1-32)|g" || true
+  if diff -r "$norm/fixed" "$norm/other" > "$OUT/fixed-vs-$name.diff" 2>&1; then
+    echo "fixed-vs-$name: identical after replacing the output hash" | tee -a "$OUT/summary.txt"
+  else
+    echo "fixed-vs-$name: DIFFERENT" | tee -a "$OUT/summary.txt"
+    return 1
+  fi
+}
+compare base-here "$base_here" || status=1
+compare base-stored "$base_out" || true
 
 # The value the compiled code uses, as the immediate compared in here_document_to_fd
-for which in fixed base; do
-  out=$fixed_out
-  [ "$which" = base ] && out=$base_out
+for which in fixed base-stored base-here; do
+  case $which in fixed) out=$fixed_out ;; base-stored) out=$base_out ;; *) out=$base_here ;; esac
   objdump -d --no-show-raw-insn --line-numbers "$out/bin/bash" \
     | awk '/redir.c:454/ { getline; getline; print; exit }' \
     | sed "s|^|$which here_document_to_fd: |" | tee -a "$OUT/summary.txt"
