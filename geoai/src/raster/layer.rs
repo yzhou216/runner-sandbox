@@ -47,7 +47,8 @@ impl<T: Copy + PartialEq + Into<f64> + Send + Sync + FromPrimitive> Raster<T> {
 /// Sample `layer` at the center of every pixel of the whole rows of `grid`
 /// that `samples` holds, starting at row `first`, in parallel, as
 /// [`Raster::from_layer`] does, failing with whatever error
-/// [`Layer::check`] then reports.
+/// [`Layer::check`] then reports, or else with the error of the first pixel
+/// in row order that fails.
 pub(crate) fn sample_rows<T>(
     grid: &Grid,
     layer: &dyn Layer,
@@ -59,10 +60,10 @@ where
     T: Copy + Into<f64> + Send + Sync + FromPrimitive,
 {
     let width = (grid.width() as usize).max(1);
-    let sampled = samples
+    let first_error = samples
         .par_chunks_mut(width)
         .enumerate()
-        .try_for_each(|(row, samples)| {
+        .find_map_first(|(row, samples)| {
             let start = (first + row) * width;
             samples
                 .iter_mut()
@@ -73,10 +74,11 @@ where
                         .with_context(|| format!("at ({x}, {y})"))?;
                     anyhow::Ok(())
                 })
+                .err()
         });
     // A value the layer failed to give is the first error
     layer.check()?;
-    sampled
+    first_error.map_or(Ok(()), Err)
 }
 
 /// Bytes of a band at most, whatever the budget.  Larger bands compute no
