@@ -1,10 +1,25 @@
-# nixpkgs: builds of the strictDeps fixes, compared with their cached builds
+# nixpkgs: before and after builds of the structuredAttrs fixes (sx1)
 
 <!--
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
+
+## sx1: structuredAttrs fixes
+
+Run 48986551411 (commit a3845dcfe5a0, GitHub-hosted ubuntu-latest,
+ubuntu-24.04-arm and macos-latest runners; not waited for).
+`.github/workflows/nixpkgs-strictdeps-sx1.yml` builds each row of
+`strictdeps/sx1/<batch>.json` from nixpkgs-unstable 478c8314389e (before) and
+from the same source with `strictdeps/trees/sx1-<tree>.diff` applied (after),
+with `strictdeps/sx1.sh` and `strictdeps/sx1.nix`.  Both sides print the
+argument vector of npm, yarn, make and go as `SX1-ARGV` lines, and the build
+logs are kept in the artifacts `results-<batch>`.  `strictdeps/sx1-extract.sh`
+prints the status and the evidence lines per attribute.  The verify workflow
+of the sections below is not part of this branch.
+
+## Earlier runs
 
 Verification runs for the strictDeps sweep of nixpkgs, after the probes on
 branches `nixpkgs/2026-12-04-strictdeps-probe` (round 2),
