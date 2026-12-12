@@ -28,8 +28,9 @@ piece that gravity locks before the script reaches it is added to the model.
 With three browsers rendering in software, a client draws 2 to 9 frames per
 second.  It sends the keys pressed in one frame as one set, so two presses of
 the same key in one frame would count once.  The script therefore sends a key
-that moves, rotates or holds the piece only after the screen shows the effect
-of the previous one, and times these waits to judge how long a turn takes.
+only after the server received the input message of the previous one, and
+times these waits, per client, to judge how long a turn takes.  The screen
+shows the outcome of an entry at the client's next turn.
 """
 
 import copy
@@ -71,8 +72,7 @@ PLANS = {
         "Left Left Left Down",
     ],
 }
-# Fillers end with Down so that the script waits for every move to show
-FILLERS = ("Left Left Left Down", "Right Right Right Down")
+FILLERS = ("Left Left Left", "Right Right Right")
 
 # Gravity at level 0, which these games never leave
 ROW_SECONDS = 48 / 60
@@ -80,26 +80,24 @@ ROW_SECONDS = 48 / 60
 GRAVITY_LOCKS = 6
 # Rows a piece must still be able to fall when a state is checked
 CHECK_ROOM = 3
-# Seconds from sending a key to the server applying it, at worst
+# Seconds from the server receiving a key to applying it, at worst
 KEY_LAG = 0.5
-# Seconds a key takes when the script does not wait for its effect
-KEY_SECONDS = 0.35
-# Seconds between two looks for keys the server received twice
-REDO_EVERY = 0.5
-# Rows a plan entry must leave to spare, for keys slower than the estimate
-PLAN_MARGIN = 1
+# Seconds after the server received a key to wait for a second copy of it
+COPY_WAIT = 0.15
+# Rows an entry must leave to spare, for keys slower than the estimate
+MARGIN = 1
 # Pieces in a row a client may get a filler while its plan entry waits
 MAX_PASSED = 4
 
 
 class Pace:
-    """How long the start of a turn and a key the script waits on took
-    lately; the estimates allow a fifth more than the slowest of the last
-    five.  The first samples are what three browsers that just started
-    take."""
+    """How long the start of a client's turn and a key, until the server
+    received it, took lately; the estimates allow a fifth more than the
+    slowest of the last five.  The first samples are what a browser among
+    three that just started takes."""
 
     def __init__(self):
-        self.samples = {"start": [1.5], "key": [1.25]}
+        self.samples = {"start": [1.5], "key": [0.8]}
 
     def note(self, kind, seconds):
         self.samples[kind] = (self.samples[kind] + [seconds])[-5:]
@@ -130,16 +128,6 @@ def find(c, g):
         if not problems:
             return locks, state, dy or 0
     return None
-
-
-def changes_piece(g, key):
-    """Whether the key visibly moves, rotates or holds the active piece."""
-    if key not in ("Left", "Right", "Up", "space", "x") or g.active is None:
-        return False
-    after = copy.deepcopy(g)
-    after.press(key)
-    return (after.active.cells != g.active.cells
-            or (after.held and after.held.kind) != (g.held and g.held.kind))
 
 
 def attempt(g, key):
@@ -190,12 +178,11 @@ def slack(g, dy, keys, pace):
         least = min(least, model.drop_distance() - depth)
         if least < 0:
             return least
-        checked = changes_piece(model, key) and index < len(keys)
         before = copy.deepcopy(model)
         model.press(key)
         if not same_below(before, model, key, depth):
             return -1
-        seconds += pace.estimate("key") if checked else KEY_SECONDS
+        seconds += pace.estimate("key") + COPY_WAIT
     return least
 
 
@@ -207,61 +194,44 @@ def landing_room(g, keys):
     return model.drop_distance() if model.active else -1
 
 
-def redo(h, c, g, since, applied, step, only=None):
-    """Apply again, on the model, every key sent to the client since `since`
-    whose input message the server received twice, which the server then
-    applied twice (see m2.py).  The second copy arrives about 50 ms after the
-    first, before the script sends the next key.  `only` limits the keys
-    considered.  Returns whether there was such a key."""
-    found = [(at, key) for at, key, count in h.received(c.name, since)
-             if count > 1 and (at, key) not in applied
-             and (only is None or key in only)]
-    for at, key in found:
-        applied.add((at, key))
-        g.press(key)
-        h.log(f"{c.name}: {step}: the server received {key} sent at "
-              f"{at - h.wall0:.2f} s twice; the model applies it again")
-    return bool(found)
-
-
 def send_keys(h, c, g, keys, step, pace, timeout=5.0):
-    """Send the keys of an entry one at a time.  After a key that moves,
-    rotates or holds the piece, wait until the screen shows its effect.  A
-    key whose effect does not show fails the step here.  While the script
-    waits, it looks every REDO_EVERY seconds for a key the server received
-    twice: the model then applies it again and the wait starts over, before
-    gravity locks the piece.  A z received twice is applied again after the
-    last key."""
+    """Send the keys of an entry one at a time, each COPY_WAIT seconds after
+    the server received the input message of the one before.  A key the
+    server did not receive within `timeout` fails the step.
+
+    The server applies a key whose message it received twice twice (see
+    m2.py).  The second copy arrives about 50 ms after the first, within
+    COPY_WAIT and so before the next key, so the model is then built again
+    from its state before the entry with each key applied as often as the
+    server received it."""
+    before = copy.deepcopy(g)
     since = time.time()
-    applied = set()
     for index, key in enumerate(keys, 1):
-        checked = changes_piece(g, key) and index < len(keys)
         pressed = time.monotonic()
-        c.press(key, g, gap=0 if checked else KEY_SECONDS)
-        if not checked:
-            continue
-        deadline = pressed + timeout
-        look = pressed + REDO_EVERY
-        redone = False
-        while True:
-            _, _, problems = c.matches(g)
-            if not problems:
-                if not redone:
-                    pace.note("key", time.monotonic() - pressed)
-                break
-            now = time.monotonic()
-            if now >= look:
-                look = now + REDO_EVERY
-                if redo(h, c, g, since, applied, step):
-                    redone = True
-                    deadline = now + timeout
-                    continue
-            if now > deadline:
-                c.expect(f"{step}-key-{index}-{key}", g, 0, texts={})
-            time.sleep(0.05)
-    if "z" in keys:
-        time.sleep(KEY_LAG)
-        redo(h, c, g, since, applied, step, only=("z",))
+        c.press(key, g, gap=0)
+        while not all(count for _, _, count
+                      in h.received(c.name, since)[:index]):
+            if time.monotonic() - pressed > timeout:
+                name = f"{c.name}-{step}-key-{index}-{key}"
+                c.grab().save(h.next_shot(f"{name}-FAILED"))
+                h.check(name, False, f"the server received no input "
+                        f"message within {timeout:.0f} s", client=c.name)
+                raise StepFailed(f"{step}-key-{index}-{key}")
+            time.sleep(0.02)
+        pace.note("key", time.monotonic() - pressed)
+        time.sleep(COPY_WAIT)
+    sent = h.received(c.name, since)
+    if all(count <= 1 for _, _, count in sent):
+        return
+    model = copy.deepcopy(before)
+    for _, key, count in sent:
+        for _ in range(count):
+            model.press(key)
+    g.__dict__.update(model.__dict__)
+    h.log(f"{c.name}: {step}: the server received "
+          + ", ".join(f"{key} sent at {at - h.wall0:.2f} s x{count}"
+                      for at, key, count in sent if count > 1)
+          + "; the model applies each key as often")
 
 
 def sync(h, c, g, step, timeout=60):
@@ -282,17 +252,17 @@ def sync(h, c, g, step, timeout=60):
 
 def choices(name, g, dy, plan, finished, pace):
     """What the client could do now, as (slack, kind, keys): its next plan
-    entry if gravity leaves time for it with PLAN_MARGIN rows to spare, else
-    a filler that gravity leaves time for."""
+    entry if gravity leaves time for it with MARGIN rows to spare, else a
+    filler that does."""
     if not finished:
         keys = plan.split()
         spare = slack(g, dy, keys, pace)
-        if spare >= PLAN_MARGIN:
+        if spare >= MARGIN:
             return [(spare, "plan", keys)]
     fillers = [(landing_room(g, f.split()), slack(g, dy, f.split(), pace), f)
                for f in FILLERS]
     room, spare, filler = max(fillers)
-    return [(spare, "filler", filler.split())] if spare >= 0 else []
+    return [(spare, "filler", filler.split())] if spare >= MARGIN else []
 
 
 def play_all(h, clients, games, plans, first, last, pace, stall=60):
@@ -339,7 +309,8 @@ def play_all(h, clients, games, plans, first, last, pace, stall=60):
                 continue
             plan = plans[name][n] if name not in done else None
             ready += [(spare, name, kind, keys) for spare, kind, keys
-                      in choices(name, g, dy, plan, name in done, pace)]
+                      in choices(name, g, dy, plan, name in done,
+                                 pace[name])]
         if not ready:
             time.sleep(0.1)
             continue
@@ -369,8 +340,8 @@ def play_all(h, clients, games, plans, first, last, pace, stall=60):
         chosen = time.monotonic()
         c.expect(step, g, 1, texts={})
         c.focus()
-        pace.note("start", time.monotonic() - chosen)
-        send_keys(h, c, g, keys, step, pace)
+        pace[name].note("start", time.monotonic() - chosen)
+        send_keys(h, c, g, keys, step, pace[name])
         g.settle()
 
 
@@ -413,7 +384,7 @@ def scenario(h, sig):
     if len(set(entities.values()) - {None}) != 3:
         raise StepFailed("mapping")
 
-    pace = Pace()
+    pace = {name: Pace() for name in clients}
     games = {name: sync(h, c, Game(), "start")
              for name, c in clients.items()}
     play_all(h, clients, games, PLANS, 0, 3, pace)

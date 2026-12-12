@@ -24,8 +24,8 @@ server-recv.log, and inputs.txt lists how many input messages the server
 received on the input channel for every key sent.  The lightyear_transport
 0.26.4 receiver of a sequenced reliable channel delivers a resent copy of
 its latest message again, so the server now and then applies one key twice.
-multi-client.py applies such a key again on its model and goes on.  In the
-other scripts, a failed check of a client's step whose keys, or those of the
+multi-client.py builds its model again with such a key applied twice and
+goes on.  In the other scripts, a failed check of a client's step whose keys, or those of the
 step before it, include one the server received more than once is known, not
 failed: result.json lists it under "known" as a lightyear duplicate delivery,
 and the job passes.
@@ -646,6 +646,8 @@ class Harness:
         self.shot_count = 0
         self.missing = set()
         self.keys_sent = []
+        # Reception times of input messages, appended as the server logs them
+        self.input_times = []
         # Times each client's last two steps ended
         self.marks = {}
         self.stopped = None
@@ -727,7 +729,8 @@ class Harness:
         self.server_reader = threading.Thread(
             target=split_server_output,
             args=(server.stdout, self.out / "server.log",
-                  self.out / "server-recv.log"), daemon=True)
+                  self.out / "server-recv.log", self.input_times),
+            daemon=True)
         self.server_reader.start()
         self.spawn("http", [sys.executable, "-m", "http.server", "8000",
                             "--bind", "127.0.0.1",
@@ -897,26 +900,16 @@ class Harness:
                     channels.setdefault(m.group(2), []).extend(
                         [stamp] * int(m.group(3)))
         keys = sorted(self.keys_sent)
-        per_key = [[] for _ in keys]
-        waiting = 0
-        for at in sorted(channels.get(INPUT_CHANNEL, [])):
-            while waiting < len(keys) and per_key[waiting]:
-                waiting += 1
-            if waiting < len(keys) and keys[waiting][0] <= at:
-                per_key[waiting].append(at)
-                waiting += 1
-                continue
-            last = max((i for i, (sent, _, _) in enumerate(keys) if sent <= at),
-                       default=None)
-            if last is not None:
-                per_key[last].append(at)
+        per_key = pair(keys, channels.get(INPUT_CHANNEL, []))
         counts = {channel: len(seen) for channel, seen in channels.items()}
         return counts, keys, per_key
 
     def received(self, name, since):
         """The keys sent to a client since `since`, in order, as (time sent,
-        key, input messages the server received for it so far)."""
-        _, keys, per_key = self.receptions()
+        key, input messages the server received for it so far), from the
+        receptions logged so far."""
+        keys = sorted(self.keys_sent)
+        per_key = pair(keys, list(self.input_times))
         return [(sent, key, len(times))
                 for (sent, who, key), times in zip(keys, per_key)
                 if who == name and sent >= since]
@@ -1004,18 +997,47 @@ class Harness:
         return 1 if failed else 0
 
 
-def split_server_output(stream, log_path, recv_path):
+def pair(keys, times):
+    """Pair the reception times of input messages with the keys sent, as
+    (time sent, client, key) in order: each reception goes to the oldest key
+    sent before it that has none yet, so that a lagging client does not
+    shift the count to the next key; a reception with no such key is a
+    further copy, put on the last key sent before it.  Returns the
+    reception times of each key."""
+    per_key = [[] for _ in keys]
+    waiting = 0
+    for at in sorted(times):
+        while waiting < len(keys) and per_key[waiting]:
+            waiting += 1
+        if waiting < len(keys) and keys[waiting][0] <= at:
+            per_key[waiting].append(at)
+            waiting += 1
+            continue
+        last = max((i for i, (sent, _, _) in enumerate(keys) if sent <= at),
+                   default=None)
+        if last is not None:
+            per_key[last].append(at)
+    return per_key
+
+
+def split_server_output(stream, log_path, recv_path, inputs):
     """Copy the server's output to its log, except the transport traces, of
-    which only the receive traces go to a log of their own."""
+    which only the receive traces go to a log of their own.  The reception
+    times of input messages also go to the list `inputs`."""
     with open(log_path, "w") as log, open(recv_path, "w") as recv:
         for raw in iter(stream.readline, b""):
             line = raw.decode(errors="replace")
             if " TRACE " not in line:
                 log.write(line)
                 log.flush()
-            elif RECEIVED.match(ANSI.sub("", line)):
-                recv.write(ANSI.sub("", line))
-                recv.flush()
+                continue
+            line = ANSI.sub("", line)
+            m = RECEIVED.match(line)
+            if m:
+                recv.write(line)
+                if m.group(2) == INPUT_CHANNEL:
+                    stamp = datetime.fromisoformat(m.group(1)).timestamp()
+                    inputs.extend([stamp] * int(m.group(3)))
 
 
 def copy_with_time(stream, path):
