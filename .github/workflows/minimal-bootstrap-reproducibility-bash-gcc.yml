@@ -11,10 +11,8 @@ name: minimal-bootstrap reproducibility fixes (bash and gcc-cxx)
 on:
   push:
     paths:
-      - .github/workflows/minimal-bootstrap-reproducibility-bash-gcc.yml
       - verify/bash.sh
       - verify/fs-order.sh
-      - verify/probe.nix
       - verify/lib.sh
 
 defaults:
@@ -69,41 +67,6 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bash
-          path: out
-
-  psize-probe:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: sandbox
-          persist-credentials: false
-      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
-        with:
-          extra_nix_config: |
-            max-jobs = 4
-            cores = 4
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: yzhou216/nixpkgs
-          ref: ${{ env.BASE }}
-          path: nixpkgs-base
-          persist-credentials: false
-      - name: probe
-        run: |
-          mkdir out
-          nproc | tee out/nproc
-          nix build -L --no-link --print-out-paths -f sandbox/verify/probe.nix \
-            --argstr nixpkgs "$PWD/nixpkgs-base" --arg runs 30 > out/path 2> out/build.log
-          cat "$(cat out/path)/results" | tee out/results
-          sort out/results | uniq -c | tee out/counts
-          cp "$(cat out/path)/debug" out/debug
-          cat out/debug
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: psize-probe
           path: out
 
   gcc-cxx:

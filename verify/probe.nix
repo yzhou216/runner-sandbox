@@ -36,7 +36,10 @@ let
     while [ $n -lt 40 ]; do
       start=$(date +%s.%N)
       ./psize.aux 2> err.$n | sleep 3
-      echo "$n psize=''${PIPESTATUS[0]} sleep=''${PIPESTATUS[1]} seconds=$(date +%s.%N | awk -v s=$start '{ print $1 - s }') stderr=[$(cat err.$n)]" >> $out/debug
+      st0=''${PIPESTATUS[0]}
+      st1=''${PIPESTATUS[1]}
+      end=$(date +%s.%N)
+      echo "$n psize=$st0 sleep=$st1 start=$start end=$end stderr=[$(cat err.$n)]" >> $out/debug
       n=$((n + 1))
     done
     run idle
