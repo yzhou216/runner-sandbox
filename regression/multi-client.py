@@ -83,15 +83,20 @@ CHECK_ROOM = 3
 KEY_LAG = 0.5
 # Seconds a key takes when the script does not wait for its effect
 KEY_SECONDS = 0.35
+# Rows a plan entry must leave to spare, for keys slower than the estimate
+PLAN_MARGIN = 1
+# Pieces in a row a client may get a filler while its plan entry waits
+MAX_PASSED = 4
 
 
 class Pace:
     """How long the start of a turn and a key the script waits on took
     lately; the estimates allow a fifth more than the slowest of the last
-    five."""
+    five.  The first samples are what three browsers that just started
+    take."""
 
     def __init__(self):
-        self.samples = {"start": [1.5], "key": [0.8]}
+        self.samples = {"start": [1.5], "key": [1.25]}
 
     def note(self, kind, seconds):
         self.samples[kind] = (self.samples[kind] + [seconds])[-5:]
@@ -149,12 +154,14 @@ def attempt(g, key):
 
 def same_below(before, after, key, depth):
     """Whether the key acts on the piece at every depth from 0 to `depth`
-    rows below the model as it does on the model's piece."""
+    rows below the model as it does on the model's piece.  A move or
+    rotation applies where the result fits, so it must fit at every depth
+    or at none; a rotation of the O piece changes nothing and fits."""
     lowered = range(depth + 1)
     if key in ("Left", "Right", "Up", "space"):
         tried = attempt(before, key)
-        moved = after.active.cells != before.active.cells
-        return all(before.fits(tried.shifted(0, -r)) == moved for r in lowered)
+        fits = before.fits(tried)
+        return all(before.fits(tried.shifted(0, -r)) == fits for r in lowered)
     if key == "x":
         # Only a hold that needs no kick acts the same at every depth
         tried = attempt(before, key)
@@ -236,11 +243,12 @@ def sync(h, c, g, step, timeout=60):
 
 def choices(name, g, dy, plan, finished, pace):
     """What the client could do now, as (slack, kind, keys): its next plan
-    entry if gravity leaves time for it, else a filler that does."""
+    entry if gravity leaves time for it with PLAN_MARGIN rows to spare, else
+    a filler that gravity leaves time for."""
     if not finished:
         keys = plan.split()
         spare = slack(g, dy, keys, pace)
-        if spare >= 0:
+        if spare >= PLAN_MARGIN:
             return [(spare, "plan", keys)]
     fillers = [(landing_room(g, f.split()), slack(g, dy, f.split(), pace), f)
                for f in FILLERS]
@@ -255,14 +263,17 @@ def play_all(h, clients, games, plans, first, last, pace, stall=60):
     Every round looks at all clients and serves the one with the least time
     to spare: its next plan entry, the check that its last piece locked, or
     a filler for a piece its plan entry no longer fits or after its last
-    entry.  Pieces that gravity locks while a client waits are added to its
-    model.  The texts are checked at the end only, to keep the turns short.
+    entry.  A plan entry that waits for more than MAX_PASSED pieces in a row
+    fails the step.  Pieces that gravity locks while a client waits are
+    added to its model.  The texts are checked at the end only, to keep the
+    turns short.
     """
     ends = {name: min(last, len(plans[name])) for name in clients}
     entry = dict.fromkeys(clients, first)
     done = set()
     seen = dict.fromkeys(clients, time.monotonic())
     fillers = dict.fromkeys(clients, 0)
+    passed = dict.fromkeys(clients, 0)
 
     while len(done) < len(clients):
         ready = []
@@ -302,9 +313,18 @@ def play_all(h, clients, games, plans, first, last, pace, stall=60):
         if kind == "plan":
             step = f"piece-{n + 1}"
             entry[name] += 1
+            passed[name] = 0
         else:
             fillers[name] += 1
             step = f"filler-{fillers[name]}"
+            if name not in done:
+                passed[name] += 1
+                if passed[name] > MAX_PASSED:
+                    h.check(f"{name}-piece-{n + 1}-fits", False,
+                            f"plan entry {n + 1} ({plans[name][n]}) did not "
+                            f"fit {MAX_PASSED} pieces in a row",
+                            client=name)
+                    raise StepFailed(f"piece-{n + 1}")
         h.log(f"{name}: {step} ({' '.join(keys)}) goes to {g.active.kind}, "
               f"{spare} row(s) to spare")
         chosen = time.monotonic()
