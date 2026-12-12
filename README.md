@@ -1,4 +1,4 @@
-# cc-switch-cli: upstream fixes for the three darwin test failures of nixpkgs PR 598884, tested on macOS and GNU/Linux
+# cc-switch-cli: upstream fixes for the three darwin test failures of nixpkgs PR 598884 pass in the darwin Nix sandbox
 
 <!--
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
@@ -38,12 +38,18 @@ at its correct hash, and with the two fixes (`fixed`) or without them
   the hash of the PR 611 patch in Nixpkgs PR 598884 does not match.  Fetching
   it gives `sha256-izmIyb0nlP6V6+t7rwyJ1k4cn5fFujXhP9ArUgK/Nv0=` (also on
   x86_64-linux with substituters off).
-- 48882050607 (87c65b6), nix with the corrected hash: queued since
-  2026-12-11 21:43 UTC behind 64 queued macOS jobs of other sessions; no
-  result when this was written.
+- 48882050607 (87c65b6), nix with the corrected hash, `sandbox = true` on
+  `macos-latest` (aarch64); queued about 2.5 hours behind 64 macOS jobs of
+  other sessions:
+  - skips-removed: failure.  `init_rejects_unsafe_config_dir` failed; the
+    `Immutable` helper could not start `/usr/bin/chflags`
+    (`Operation not permitted`), and its `Drop` panicked again during
+    unwinding, so the lib test binary aborted with SIGABRT.
+  - fixed: success.  All three tests pass; the lib target ran 4573 passed,
+    2 ignored, 3 filtered out (the three remaining non-darwin skips).
 
 ## Outcome
 
-Both fixes pass with plain cargo on macOS and GNU/Linux, and the config
-directory fix turns the macOS failure into a pass.  The build of the Nixpkgs
-package with `sandbox = true` on aarch64-darwin has no result yet.
+With SaladDay/cc-switch-cli#631 and #632, the Nixpkgs package builds and
+passes its checks on aarch64-darwin with `sandbox = true` and without its
+three darwin skips.  Plain cargo on macOS and GNU/Linux passes too.
