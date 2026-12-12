@@ -10,6 +10,7 @@
 {
   nixpkgs,
   runs ? 40,
+  variant ? "idle",
 }:
 let
   pkgs = import nixpkgs { system = "x86_64-linux"; };
@@ -78,15 +79,21 @@ let
         n=$((n + 1))
       done
     }
-    run idle
-    n=0
-    while [ $n -lt 6 ]; do
-      (while :; do :; done) &
-      n=$((n + 1))
-    done
-    run load
-    kill $(jobs -p) || true
-    ( trap "" PIPE; run sigpipe-ignored )
+    case ${variant} in
+      idle) run idle ;;
+      load)
+        pids=""
+        n=0
+        while [ $n -lt 6 ]; do
+          (while :; do :; done) &
+          pids="$pids $!"
+          n=$((n + 1))
+        done
+        run load
+        kill $pids
+        ;;
+      sigpipe-ignored) ( trap "" PIPE; run sigpipe-ignored ) ;;
+    esac
     exit 0
     # Build
   '';
