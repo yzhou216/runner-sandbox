@@ -29,10 +29,10 @@ receiver drops, so when the server received a key's message more than once
 the screen tells which happened (Client.applied).  Client.keys then sends
 keys that undo the second application where the model shows they do, and
 multi-client.py applies the key again on its model.  Where neither applies,
-a failed check of a client's step
-whose keys, or those of the step before it, include one the server received
-more than once is known, not failed: result.json lists it under "known" as a
-lightyear duplicate delivery, and the job passes.
+a failed check of a client's step whose keys, or those of the step before
+it, include one the server received more than once is known, not failed:
+result.json lists it under "known" as a lightyear duplicate delivery, and
+the job passes.
 """
 
 from datetime import datetime
