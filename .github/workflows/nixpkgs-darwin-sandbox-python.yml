@@ -20,7 +20,7 @@ jobs:
       matrix:
         include:
           - { variant: fixed, sandbox: "true", shard: c }
-          - { variant: fixed, sandbox: "false", shard: c }
+          - { variant: fixed, sandbox: "false", shard: d }
     runs-on: macos-latest
     timeout-minutes: 355
     steps:

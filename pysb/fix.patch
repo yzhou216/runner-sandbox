@@ -1,13 +1,30 @@
+diff --git c/pkgs/development/python-modules/datalad-core/default.nix w/pkgs/development/python-modules/datalad-core/default.nix
+index 462f0638334f..2843eb10565b 100644
+--- c/pkgs/development/python-modules/datalad-core/default.nix
++++ w/pkgs/development/python-modules/datalad-core/default.nix
+@@ -47,6 +47,9 @@ buildPythonPackage (finalAttrs: {
+     annex = [ git-annex ];
+   };
+ 
++  # Tests use ports on localhost
++  __darwinAllowLocalNetworking = true;
++
+   disabledTests = [
+     "test_call_annex_json_lines"
+     "test_call_git_oneline"
 diff --git c/pkgs/development/python-modules/datalad-next/default.nix w/pkgs/development/python-modules/datalad-next/default.nix
-index aa66b2447cd7..228d2393235d 100644
+index aa66b2447cd7..e4a62939936a 100644
 --- c/pkgs/development/python-modules/datalad-next/default.nix
 +++ w/pkgs/development/python-modules/datalad-next/default.nix
-@@ -66,6 +66,9 @@ buildPythonPackage {
+@@ -66,6 +66,12 @@ buildPythonPackage {
      ];
    };
  
 +  # Tests use ports on localhost
 +  __darwinAllowLocalNetworking = true;
++
++  # Shell tests list /etc/passwd
++  __impureHostDeps = [ "/etc/passwd" ];
 +
    nativeCheckInputs = [
      datalad-core
