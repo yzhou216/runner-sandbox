@@ -1,5 +1,5 @@
 diff --git c/pkgs/development/python-modules/deebot-client/default.nix w/pkgs/development/python-modules/deebot-client/default.nix
-index 9d52dcfa548a..a4083962c25d 100644
+index 9d52dcfa548a..1f6a4ad41027 100644
 --- c/pkgs/development/python-modules/deebot-client/default.nix
 +++ w/pkgs/development/python-modules/deebot-client/default.nix
 @@ -5,6 +5,7 @@
@@ -29,3 +29,12 @@ index 9d52dcfa548a..a4083962c25d 100644
    ];
  
    buildInputs = [
+@@ -67,6 +73,8 @@ buildPythonPackage (finalAttrs: {
+     orjson
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     docker
+     pycountry
