@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Built while busy loops keep the load average above mod_tile's default
+# --max-load of 16, as on a busy Hydra builder.
+x86_64-linux apacheHttpdPackages.mod_tile
+aarch64-linux apacheHttpdPackages.mod_tile

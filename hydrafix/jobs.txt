@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Batch b08-pg-c: PostgreSQL 19 extensions and C/C++ packages failing on Hydra
+x86_64-linux postgresql19Packages.temporal_tables
+x86_64-linux postgresql19Packages.pgx_ulid
+x86_64-linux postgresql19Packages.pg_graphql
+x86_64-linux ax25-tools
+x86_64-linux directfb
+x86_64-linux jerryscript
+x86_64-linux digibyte
+aarch64-linux postgresql19Packages.temporal_tables
+aarch64-linux postgresql19Packages.pgx_ulid
+aarch64-linux postgresql19Packages.pg_graphql
+aarch64-linux ax25-tools
+aarch64-linux directfb
+aarch64-linux digibyte
+aarch64-darwin postgresql19Packages.temporal_tables
