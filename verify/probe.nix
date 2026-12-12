@@ -3,11 +3,13 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Run the pipe size probe of bash 5.3 (builtins/psize.sh) many times in the
-# environment of the minimal-bootstrap bash build, idle and under load.
+# environment of the minimal-bootstrap bash build, idle, under load, and with
+# SIGPIPE ignored.  The program is psize.c with trace output on standard error
+# and an alarm, and the pipeline is the one of psize.sh.
 # Usage: nix build -f probe.nix --argstr nixpkgs <path> [--arg runs 20]
 {
   nixpkgs,
-  runs ? 20,
+  runs ? 40,
 }:
 let
   pkgs = import nixpkgs { system = "x86_64-linux"; };
@@ -17,39 +19,46 @@ let
     set +x
     mkdir $out
     cd builtins
-    make CC="$CC" psize.aux
-    run() {
-      i=0
-      while [ $i -lt ${toString runs} ]; do
-        echo "$1 $(bash ./psize.sh | grep PIPESIZE)" >> $out/results
-        i=$((i + 1))
-      done
-    }
-    # The probe with a trace: the program tells on standard error when it has
-    # started and when it has installed its SIGPIPE handler
     cat > psize-dbg.c << "EOF"
     #include <stdio.h>
     #include <signal.h>
     #include <stdlib.h>
     #include <unistd.h>
-    int nw;
+    #include <errno.h>
+    int nw, nerr, lasterr;
     void sigpipe (int sig)
     {
       fprintf (stderr, "%d\n", nw);
       exit (0);
     }
+    void hung (int sig)
+    {
+      fprintf (stderr, "hung nw=%d errors=%d errno=%d\n", nw, nerr, lasterr);
+      exit (1);
+    }
     int main (void)
     {
       char buf[128];
-      int i;
+      int i, n;
       write (2, "started\n", 8);
       for (i = 0; i < 128; i++)
         buf[i] = ' ';
       signal (SIGPIPE, sigpipe);
+      signal (SIGALRM, hung);
+      alarm (10);
       write (2, "armed\n", 6);
       nw = 0;
       for (;;)
-        nw += write (1, buf, 128);
+        {
+          n = write (1, buf, 128);
+          if (n < 0)
+            {
+              nerr++;
+              lasterr = errno;
+            }
+          else
+            nw += n;
+        }
       return 0;
     }
     EOF
@@ -59,14 +68,16 @@ let
       echo "SHELL=$SHELL"
       echo "bash $BASH_VERSION"
     } >> $out/debug 2>&1
-    n=0
-    while [ $n -lt 40 ]; do
-      start=$(date +%s.%N)
-      ./psize-dbg.aux 2> err.$n | sleep 3
-      end=$(date +%s.%N)
-      echo "$n start=$start end=$end stderr=[$(tr "\n" " " < err.$n)]" >> $out/debug
-      n=$((n + 1))
-    done
+    run() {
+      n=0
+      while [ $n -lt ${toString runs} ]; do
+        start=$(date +%s.%N)
+        ./psize-dbg.aux 2> err.$n | sleep 3
+        end=$(date +%s.%N)
+        echo "$1 $n start=$start end=$end stderr=[$(tr "\n" " " < err.$n)]" >> $out/debug
+        n=$((n + 1))
+      done
+    }
     run idle
     n=0
     while [ $n -lt 6 ]; do

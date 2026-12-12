@@ -36,7 +36,7 @@ env:
 jobs:
   psize-probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -59,10 +59,9 @@ jobs:
           nproc | tee out/nproc
           nix build -L --no-link --print-out-paths -f sandbox/verify/probe.nix \
             --argstr nixpkgs "$PWD/nixpkgs-base" --arg runs 30 > out/path 2> out/build.log
-          cat "$(cat out/path)/results" | tee out/results
-          sort out/results | uniq -c | tee out/counts
           cp "$(cat out/path)/debug" out/debug
           cat out/debug
+          sed -E "s/^([a-z-]+) [0-9]+ start=\S+ end=\S+ /\1 /" out/debug | grep -E "^(idle|load|sigpipe-ignored) " | sort | uniq -c | tee out/counts
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
