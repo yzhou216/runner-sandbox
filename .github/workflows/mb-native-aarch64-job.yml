@@ -125,6 +125,30 @@ jobs:
           path: nixpkgs
           persist-credentials: false
 
+      # With no substituters, take only the outputs of fixed-output
+      # derivations (sources and patches) from cache.nixos.org, since the
+      # builder of stage0-posix-source always fails and the upstream servers
+      # of some sources time out.  Every other path is built here.
+      - name: fetch the fixed-output paths from cache.nixos.org
+        if: inputs.substituters == ''
+        working-directory: nixpkgs
+        env:
+          ATTRS: ${{ inputs.attrs }}
+        run: |
+          read -ra attrs <<< "$ATTRS"
+          args=()
+          for a in "${attrs[@]}"; do args+=(-A "$a"); done
+          nix-instantiate --argstr system "$SYSTEM" "${args[@]}" | sed 's/!.*//' > "$RUNNER_TEMP/drvs.txt"
+          xargs nix-store -qR < "$RUNNER_TEMP/drvs.txt" | grep '\.drv$' > "$RUNNER_TEMP/closure.txt"
+          xargs grep -l '"outputHash"' < "$RUNNER_TEMP/closure.txt" > "$RUNNER_TEMP/fixed.txt"
+          xargs nix-store -q --outputs < "$RUNNER_TEMP/fixed.txt" | sort -u > "$RUNNER_TEMP/fixed-outputs.txt"
+          echo "$(wc -l < "$RUNNER_TEMP/closure.txt") derivations, $(wc -l < "$RUNNER_TEMP/fixed-outputs.txt") fixed outputs"
+          xargs nix-store -r --keep-going --option substituters https://cache.nixos.org/ \
+            < "$RUNNER_TEMP/fixed-outputs.txt" > /dev/null 2> "$RUNNER_TEMP/fetch.log" || true
+          missing=$(while read -r p; do nix-store --check-validity "$p" 2> /dev/null || echo "$p"; done < "$RUNNER_TEMP/fixed-outputs.txt")
+          echo "fixed outputs not on cache.nixos.org, to be fetched by the build:"
+          echo "${missing:-none}"
+
       - name: build
         id: build
         working-directory: nixpkgs

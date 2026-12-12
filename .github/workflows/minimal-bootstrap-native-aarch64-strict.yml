@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # The aarch64-linux part of Nixpkgs' native minimal-bootstrap series, from
-# the fork branch minimal-bootstrap-native-aarch64, built from nothing with no
-# binary cache at all: every derivation, fixed-output ones included, is built
-# here.
+# the fork branch minimal-bootstrap-native-aarch64, built from nothing: only the outputs of
+# fixed-output derivations come from cache.nixos.org, and every other
+# derivation is built here.
 #
 # - `scratch1` to `scratch3` build from nothing in chained stages, each
 #   starting from the cache artifact of the one before, until the build is done.
@@ -60,3 +60,6 @@ jobs:
       from_artifact: nix-cache-strict2
       out_artifact: nix-cache-strict3
       final: true
+
+# Second attempt: fixed-output paths from cache.nixos.org (run 49013725823
+# failed on stage0-posix-source, whose builder always fails)
