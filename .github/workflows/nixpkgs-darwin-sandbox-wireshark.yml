@@ -5,7 +5,11 @@
 # Builds the packages of sbwire/shard-*.txt on aarch64-darwin from Nixpkgs
 # master or master with sbwire/fix.patch, under the sandbox mode of the entry.
 name: nixpkgs darwin sandbox wireshark
-on: push
+on:
+  push:
+    paths-ignore:
+      - sbwire/diag.sh
+      - .github/workflows/nixpkgs-darwin-sandbox-wireshark-diag.yml
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
