@@ -1,3 +1,16 @@
+diff --git a/pkgs/by-name/ch/chirpstack-packet-multiplexer/package.nix b/pkgs/by-name/ch/chirpstack-packet-multiplexer/package.nix
+index a87e8f11759a..05cc0caef17f 100644
+--- a/pkgs/by-name/ch/chirpstack-packet-multiplexer/package.nix
++++ b/pkgs/by-name/ch/chirpstack-packet-multiplexer/package.nix
+@@ -18,6 +18,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-DUPhgDfJQ6BhhgiBhYr6qtO8hjB1KcOXlFSbvjo1PHk=";
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   doInstallCheck = true;
 diff --git a/pkgs/by-name/co/codex-relay/package.nix b/pkgs/by-name/co/codex-relay/package.nix
 index abb20170e138..69abd31f69be 100644
 --- a/pkgs/by-name/co/codex-relay/package.nix
@@ -63,6 +76,19 @@ index 208719da1055..68f93983478a 100644
    nativeCheckInputs = [ versionCheckHook ];
  
    doInstallCheck = true;
+diff --git a/pkgs/by-name/ly/lychee/package.nix b/pkgs/by-name/ly/lychee/package.nix
+index 2726432bacb5..c987d12b27d1 100644
+--- a/pkgs/by-name/ly/lychee/package.nix
++++ b/pkgs/by-name/ly/lychee/package.nix
+@@ -40,6 +40,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installShellFiles
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [ cacert ];
+ 
+   postFixup = lib.optionalString canRun ''
 diff --git a/pkgs/by-name/oh/oha/package.nix b/pkgs/by-name/oh/oha/package.nix
 index b22dccceb74b..c0317895608a 100644
 --- a/pkgs/by-name/oh/oha/package.nix
@@ -115,6 +141,19 @@ index 2429974e7b83..8dc5a6bbc6b6 100644
    checkFlags = [
      # This test requires external network access
      "--skip=resolve_domain"
+diff --git a/pkgs/by-name/tu/tun2proxy/package.nix b/pkgs/by-name/tu/tun2proxy/package.nix
+index a2befc12452a..2d3c4b7f2a26 100644
+--- a/pkgs/by-name/tu/tun2proxy/package.nix
++++ b/pkgs/by-name/tu/tun2proxy/package.nix
+@@ -46,6 +46,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     homepage = "https://github.com/tun2proxy/tun2proxy";
+     description = "Tunnel (TUN) interface for SOCKS and HTTP proxies";
 diff --git a/pkgs/by-name/wa/wastebin/package.nix b/pkgs/by-name/wa/wastebin/package.nix
 index 9b056d4a1e50..8637c50e9eb2 100644
 --- a/pkgs/by-name/wa/wastebin/package.nix
@@ -128,16 +167,17 @@ index 9b056d4a1e50..8637c50e9eb2 100644
    passthru.tests = {
      inherit (nixosTests) wastebin;
    };
-diff --git a/pkgs/by-name/ze/zerofs/package.nix b/pkgs/by-name/ze/zerofs/package.nix
-index 939a68c1b0d3..b82194f9e366 100644
---- a/pkgs/by-name/ze/zerofs/package.nix
-+++ b/pkgs/by-name/ze/zerofs/package.nix
-@@ -42,6 +42,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     RUSTFLAGS = "--cfg tokio_unstable";
-   };
- 
+diff --git a/pkgs/by-name/ws/wstunnel/package.nix b/pkgs/by-name/ws/wstunnel/package.nix
+index 1845cf99da0d..4c11be5f2921 100644
+--- a/pkgs/by-name/ws/wstunnel/package.nix
++++ b/pkgs/by-name/ws/wstunnel/package.nix
+@@ -31,6 +31,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     versionCheckHook
+   ];
+   buildInputs = [ aws-lc ];
++
 +  __darwinAllowLocalNetworking = true;
 +
+   doInstallCheck = true;
+ 
    checkFlags = [
-     # fails with NotPermitted inside the build sandbox
-     "--skip=zerofs_client_tests::metadata_operations"

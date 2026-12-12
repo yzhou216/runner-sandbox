@@ -1,0 +1,271 @@
+this derivation will be built:
+  /nix/store/k91n1bycxhlv5xcnvh7xqapvhpxa93mb-tun2proxy-0.8.6.drv
+these 3 paths will be fetched (29.0 MiB download, 214.3 MiB unpacked):
+  /nix/store/lcc8cc7x4lxfhbqdv3qa70r18gifq3n1-rust-cbindgen-0.29.4
+  /nix/store/xdpx030daf64ch0irrb4fjbwiymj4k7h-tun2proxy-0.8.6-vendor
+  /nix/store/33hdgm0wj51rwqna7dflrg03plb4vfv4-tun2proxy-0.8.6.tar.gz
+copying path '/nix/store/lcc8cc7x4lxfhbqdv3qa70r18gifq3n1-rust-cbindgen-0.29.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/xdpx030daf64ch0irrb4fjbwiymj4k7h-tun2proxy-0.8.6-vendor' from 'https://cache.nixos.org'...
+copying path '/nix/store/33hdgm0wj51rwqna7dflrg03plb4vfv4-tun2proxy-0.8.6.tar.gz' from 'https://cache.nixos.org'...
+building '/nix/store/k91n1bycxhlv5xcnvh7xqapvhpxa93mb-tun2proxy-0.8.6.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/33hdgm0wj51rwqna7dflrg03plb4vfv4-tun2proxy-0.8.6.tar.gz
+source root is tun2proxy-0.8.6.tar.gz
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+Executing cargoSetupPostPatchHook
+Validating consistency between /nix/var/nix/builds/nix-75056-616317037/tun2proxy-0.8.6.tar.gz/Cargo.lock and /nix/var/nix/builds/nix-75056-616317037/tun2proxy-0.8.6-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Executing cargoBuildHook
+cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling zmij v1.0.23
+   Compiling stable_deref_trait v1.2.1
+   Compiling autocfg v1.5.1
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.9
+   Compiling serde_json v1.0.154
+   Compiling version_check v0.9.5
+   Compiling errno v0.3.14
+   Compiling pin-project-lite v0.2.17
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling synstructure v0.14.0
+   Compiling memchr v2.8.3
+   Compiling bitflags v2.13.2
+   Compiling itoa v1.0.18
+   Compiling generic-array v0.14.7
+   Compiling num-traits v0.2.19
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.6
+   Compiling zerofrom v0.1.8
+   Compiling displaydoc v0.2.7
+   Compiling yoke v0.8.3
+   Compiling icu_properties_data v2.3.0
+   Compiling zerovec v0.11.8
+   Compiling zerocopy v0.8.63
+   Compiling zerotrie v0.2.5
+   Compiling icu_normalizer_data v2.3.0
+   Compiling tinystr v0.8.4
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.3.0
+   Compiling utf8_iter v1.0.4
+   Compiling portable-atomic v1.15.0
+   Compiling icu_collections v2.3.0
+   Compiling icu_provider v2.3.1
+   Compiling tokio-macros v2.7.2
+   Compiling log v0.4.34
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.4
+   Compiling bytes v1.12.1
+   Compiling futures-core v0.3.34
+   Compiling futures-sink v0.3.34
+   Compiling typenum v1.20.1
+   Compiling tokio v1.54.0
+   Compiling smallvec v1.16.3
+   Compiling critical-section v1.2.0
+   Compiling core-foundation-sys v0.8.7
+   Compiling thiserror v2.0.21
+   Compiling once_cell v1.21.4
+   Compiling icu_normalizer v2.3.0
+   Compiling icu_properties v2.3.0
+   Compiling thiserror-impl v2.0.21
+   Compiling memoffset v0.9.1
+   Compiling rustix v1.1.5
+   Compiling serde v1.0.229
+   Compiling cfg_aliases v0.2.2
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling nix v0.31.3
+   Compiling idna_adapter v1.2.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling futures-channel v0.3.34
+   Compiling serde_derive v1.0.229
+   Compiling futures-macro v0.3.34
+   Compiling getrandom v0.2.17
+   Compiling futures-io v0.3.34
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.34
+   Compiling system-configuration-sys v0.6.0
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling iana-time-zone v0.1.65
+   Compiling futures-util v0.3.34
+   Compiling rand_core v0.6.4
+   Compiling digest v0.10.7
+   Compiling idna v1.1.0
+   Compiling chacha20 v0.10.2
+   Compiling ppv-lite86 v0.2.21
+   Compiling aho-corasick v1.1.5
+   Compiling ahash v0.8.12
+   Compiling regex-syntax v0.8.11
+   Compiling rand_chacha v0.3.1
+   Compiling regex-automata v0.4.18
+   Compiling terminal_size v0.4.4
+   Compiling rand v0.10.3
+   Compiling futures-executor v0.3.34
+   Compiling url v2.5.8
+   Compiling chrono v0.4.45
+   Compiling tracing-core v0.1.36
+   Compiling core-foundation v0.10.1
+   Compiling ipstack v1.0.1
+   Compiling tun v0.8.14
+   Compiling cpufeatures v0.2.17
+   Compiling strsim v0.11.1
+   Compiling anstyle v1.0.14
+   Compiling foldhash v0.2.0
+   Compiling heck v0.5.0
+   Compiling clap_lex v1.1.1
+   Compiling jiff-core v0.1.1
+   Compiling arrayvec v0.7.8
+   Compiling httparse v1.10.1
+   Compiling ipnet v2.12.2
+   Compiling jiff v0.2.38
+   Compiling etherparse v0.20.3
+   Compiling clap_builder v4.6.7
+   Compiling clap_derive v4.6.7
+   Compiling hashbrown v0.17.1
+   Compiling sha2 v0.10.9
+   Compiling system-configuration v0.8.0
+   Compiling tracing v0.1.44
+   Compiling tun2proxy v0.8.6 (/nix/var/nix/builds/nix-75056-616317037/tun2proxy-0.8.6.tar.gz)
+   Compiling futures v0.3.34
+   Compiling regex v1.13.1
+   Compiling rand v0.8.8
+   Compiling md-5 v0.10.6
+   Compiling cidr v0.3.2
+   Compiling tokio-util v0.7.20
+   Compiling env_filter v2.0.0
+   Compiling async-trait v0.1.92
+   Compiling libloading v0.9.0
+   Compiling resolv-conf v0.7.6
+   Compiling hex v0.4.3
+   Compiling data-encoding v2.11.1
+   Compiling tinyvec v1.13.3
+   Compiling digest_auth v0.3.1
+   Compiling hickory-proto v0.26.3
+   Compiling tproxy-config v7.0.9
+   Compiling socks5-impl v0.10.3
+   Compiling env_logger v0.11.11
+   Compiling hashlink v0.12.2
+   Compiling clap v4.6.7
+   Compiling ctrlc2 v4.0.0
+   Compiling udp-stream v0.0.12
+   Compiling daemonize v0.5.0
+   Compiling base64easy v0.1.7
+   Compiling unicase v2.10.0
+   Compiling shlex v2.0.1
+   Compiling dotenvy v0.15.7
+    Finished `release` profile [optimized] target(s) in 1m 10s
+WARN: Skip tun2proxy::FORCE_EXIT_TIMEOUT - (Unsupported path expression. Path { leading_colon: None, segments: [PathSegment { ident: Ident(std), arguments: PathArguments::None }, PathSep, PathSegment { ident: Ident(time), arguments: PathArguments::None }, PathSep, PathSegment { ident: Ident(Duration), arguments: PathArguments::None }, PathSep, PathSegment { ident: Ident(from_secs), arguments: PathArguments::None }] })
+WARN: Skip tun2proxy::DNS_PORT - (not `pub`).
+WARN: Skip tun2proxy::DUMP_CALLBACK - (not `no_mangle`).
+WARN: Skip tun2proxy::TUN_QUIT - (not `no_mangle`).
+WARN: Skip tun2proxy::PROXY_AUTHENTICATE - (not `no_mangle`).
+WARN: Skip tun2proxy::PROXY_AUTHORIZATION - (not `no_mangle`).
+WARN: Skip tun2proxy::CONNECTION - (not `no_mangle`).
+WARN: Skip tun2proxy::TRANSFER_ENCODING - (not `no_mangle`).
+WARN: Skip tun2proxy::CONTENT_LENGTH - (not `no_mangle`).
+WARN: Skip tun2proxy::SESSION_ID - (not `no_mangle`).
+WARN: Skip tun2proxy::REQUEST_BUFFER_SIZE - (not `pub`).
+WARN: Skip tun2proxy::TRAFFIC_STATUS_CALLBACK - (not `no_mangle`).
+WARN: Skip tun2proxy::SEND_INTERVAL_SECS - (not `no_mangle`).
+WARN: Skip tun2proxy::TRAFFIC_STATUS - (not `no_mangle`).
+WARN: Skip tun2proxy::TIME_STAMP - (not `no_mangle`).
+WARN: Skip tun2proxy::UDPGW_LENGTH_FIELD_SIZE - (not `pub`).
+WARN: Skip tun2proxy::UDPGW_MAX_CONNECTIONS - (not `pub`).
+WARN: Skip tun2proxy::UDPGW_KEEPALIVE_TIME - (not `pub`).
+WARN: Skip tun2proxy::SERIAL_NUMBER - (not `no_mangle`).
+WARN: Skip tun2proxy::MAPPING_TIMEOUT - (not `pub`).
+WARN: Skip tun2proxy::SERVICE_NAME - (not `pub`).
+WARN: Can't find UdpFlag. This usually means that this type was incompatible or not found.
+WARN: Can't find UdpFlag. This usually means that this type was incompatible or not found.
+WARN: Can't find UdpFlag. This usually means that this type was incompatible or not found.
+WARN: Can't find UdpFlag. This usually means that this type was incompatible or not found.
+WARN: Can't find UdpFlag. This usually means that this type was incompatible or not found.
+WARN: Can't find UdpFlag. This usually means that this type was incompatible or not found.
+WARN: Can't find UdpFlag. This usually means that this type was incompatible or not found.
+WARN: Can't find UdpFlag. This usually means that this type was incompatible or not found.
+Finished cargoBuildHook
+buildPhase completed in 1 minutes 11 seconds
+Running phase: checkPhase
+Executing cargoCheckHook
+cargoCheckHook flags: -j 3 --profile release --target aarch64-apple-darwin --offline --
+   Compiling tun2proxy v0.8.6 (/nix/var/nix/builds/nix-75056-616317037/tun2proxy-0.8.6.tar.gz)
+    Finished `release` profile [optimized] target(s) in 8.94s
+     Running unittests src/lib.rs (target/aarch64-apple-darwin/release/deps/tun2proxy-5133f399fbd0df49)
+
+running 6 tests
+test http::tests::is_digest_scheme_short_values_do_not_panic ... ok
+test http::tests::basic_auth_header_value_uses_raw_user_pass_not_percent_encoded ... ok
+test udpgw::tests::build_packet_from_address_rejects_frames_exceeding_u16_max ... ok
+test udpgw::tests::csafe_reader_handles_addressless_frame ... FAILED
+test udpgw::tests::try_from_slice_ignores_trailing_bytes_and_rejects_truncated_header ... ok
+test udpgw::tests::csafe_reader_returns_byte_exact_payload ... FAILED
+
+failures:
+
+---- udpgw::tests::csafe_reader_handles_addressless_frame stdout ----
+
+thread 'udpgw::tests::csafe_reader_handles_addressless_frame' (245145) panicked at src/udpgw.rs:707:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- udpgw::tests::csafe_reader_returns_byte_exact_payload stdout ----
+
+thread 'udpgw::tests::csafe_reader_returns_byte_exact_payload' (245146) panicked at src/udpgw.rs:707:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+
+
+failures:
+    udpgw::tests::csafe_reader_handles_addressless_frame
+    udpgw::tests::csafe_reader_returns_byte_exact_payload
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+error: Cannot build '/nix/store/k91n1bycxhlv5xcnvh7xqapvhpxa93mb-tun2proxy-0.8.6.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/0qk7356rbs2f1mj7pqwf8w9sd7ilaffh-tun2proxy-0.8.6
+         /nix/store/1crilj7vgfig4n40646cfxxpd4znb5m0-tun2proxy-0.8.6-lib
+         /nix/store/ix0hhv2g91hn8h9vq01z3gnxs4mhnwj4-tun2proxy-0.8.6-dev
+       Last 25 log lines:
+       > test udpgw::tests::csafe_reader_handles_addressless_frame ... FAILED
+       > test udpgw::tests::try_from_slice_ignores_trailing_bytes_and_rejects_truncated_header ... ok
+       > test udpgw::tests::csafe_reader_returns_byte_exact_payload ... FAILED
+       >
+       > failures:
+       >
+       > ---- udpgw::tests::csafe_reader_handles_addressless_frame stdout ----
+       >
+       > thread 'udpgw::tests::csafe_reader_handles_addressless_frame' (245145) panicked at src/udpgw.rs:707:75:
+       > called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       >
+       > ---- udpgw::tests::csafe_reader_returns_byte_exact_payload stdout ----
+       >
+       > thread 'udpgw::tests::csafe_reader_returns_byte_exact_payload' (245146) panicked at src/udpgw.rs:707:75:
+       > called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+       >
+       >
+       > failures:
+       >     udpgw::tests::csafe_reader_handles_addressless_frame
+       >     udpgw::tests::csafe_reader_returns_byte_exact_payload
+       >
+       > test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+       >
+       > error: test failed, to rerun pass `--lib`
+       For full logs, run:
+         nix log /nix/store/k91n1bycxhlv5xcnvh7xqapvhpxa93mb-tun2proxy-0.8.6.drv

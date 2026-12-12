@@ -19,10 +19,8 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - { variant: fixed, sandbox: "true", shard: v1 }
-          - { variant: fixed, sandbox: "false", shard: v1 }
-          - { variant: master, sandbox: "false", shard: m1 }
-          - { variant: master, sandbox: "true", shard: p4 }
+          - { variant: fixed, sandbox: "true", shard: v2 }
+          - { variant: fixed, sandbox: "false", shard: v2 }
     runs-on: macos-latest
     timeout-minutes: 355
     steps:
