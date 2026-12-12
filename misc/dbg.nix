@@ -32,10 +32,10 @@ in
     sandboxProbe = "dbg3";
     preInstallCheck = ''
       echo "PROBE start"
-      $out/bin/virtnbdbackup -V > probe.out 2>&1; echo "PROBE rc=$?"
+      rc=0; $out/bin/virtnbdbackup -V > probe.out 2>&1 || rc=$?; echo "PROBE rc=$rc"
       sed 's/^/PROBE out: /' probe.out | cut -c1-300 | head -20
       for m in libvirt nbd lxml.etree paramiko lz4.frame tqdm colorlog libvirtnbdbackup; do
-        ${py}/bin/python -c "import $m" >probe2.out 2>&1; echo "PROBE import $m rc=$?"
+        ${py}/bin/python -c "import $m" >probe2.out 2>&1 && r=0 || r=$?; echo "PROBE import $m rc=$r"
         sed 's/^/PROBE   /' probe2.out | cut -c1-300 | head -5
       done
       echo "PROBE done"
