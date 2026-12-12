@@ -1,0 +1,21 @@
+diff --git i/pkgs/by-name/qu/qucs-s/package.nix w/pkgs/by-name/qu/qucs-s/package.nix
+index c53546c3ee8a..f2f1ccb3b9db 100644
+--- i/pkgs/by-name/qu/qucs-s/package.nix
++++ w/pkgs/by-name/qu/qucs-s/package.nix
+@@ -45,6 +45,16 @@ stdenv.mkDerivation (finalAttrs: {
+       substituteInPlace "$filename" \
+         --replace-fail 'fixup_bundle(' 'message(\"nixpkgs will not fixup_bundle: \" '
+     done
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # qt3_compat includes Qt headers without linking Qt6::Widgets, so the
++    # framework headers are not found
++    echo 'target_link_libraries(qt3_compat Qt6::Widgets)' >> qucs/qt3_compat/CMakeLists.txt
++
++    # libc++ 22 compares std::set<QPoint> keys with std::less<void>, which
++    # bypasses the std::less<QPoint> specialization
++    substituteInPlace qucs/healer.cpp \
++      --replace-fail '#include <set>' $'#include <set>\ninline bool operator<(const QPoint& lhs, const QPoint& rhs) { return lhs.x() == rhs.x() ? lhs.y() < rhs.y() : lhs.x() < rhs.x(); }'
+   '';
+ 
+   nativeBuildInputs = [

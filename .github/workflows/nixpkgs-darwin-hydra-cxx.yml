@@ -18,9 +18,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: master-true, sandbox: "true", plan: "master:all" }
-          - { name: master-false, sandbox: "false", plan: "master:all" }
-          - { name: fixes-true, sandbox: "true", plan: "qa:q qb:q pr:l" }
+          - { name: fix-true, sandbox: "true", plan: "qc:q ca:c" }
+          - { name: fix-false, sandbox: "false", plan: "qc:q ca:c" }
     runs-on: macos-latest
     timeout-minutes: 355
     steps:
