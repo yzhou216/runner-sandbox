@@ -41,3 +41,13 @@ cached build of nixpkgs-unstable 478c8314389e.
   time limit, all matching on the other systems).
 - Config scripts of libraries patched with `patchShebangs --build` instead of
   bash in buildInputs (review on NixOS/nixpkgs#598341), commit 5ebb46461ebf.
+- 48981807092: staging-series-56 (the held strictDeps fixes rebased on
+  staging 98156dbbed25, groups B to M; group A changes stdenv and is left
+  out).  Each tree is nixpkgs-unstable 478c8314389e with some of the series
+  diffs applied, kept in `strictdeps/trees/sv1-<tree>.diff` and applied by
+  `strictdeps/verify.sh` (`tree: "patch:sv1-<tree>"`), so no fork commit is
+  needed.  The commits are split over 16 trees so that no package in a batch
+  rebuilds another tree commit's package (jemalloc rebuilds rustc, avahi
+  rebuilds cups).  30 jobs (x86_64-linux 12, aarch64-linux 12,
+  aarch64-darwin 6), 254 rows, `structured: "false"`; the GHC 9.10.3 job
+  uses 4 cores.
