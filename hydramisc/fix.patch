@@ -1,5 +1,5 @@
-diff --git i/pkgs/by-name/pi/pigeons/package.nix w/pkgs/by-name/pi/pigeons/package.nix
-index de2f1cab51ec..d8e575f96c46 100644
+diff --git a/pkgs/by-name/pi/pigeons/package.nix b/pkgs/by-name/pi/pigeons/package.nix
+index de2f1cab51ec..e3756fbde9ca 100644
 --- a/pkgs/by-name/pi/pigeons/package.nix
 +++ b/pkgs/by-name/pi/pigeons/package.nix
 @@ -1,5 +1,6 @@
@@ -9,19 +9,18 @@ index de2f1cab51ec..d8e575f96c46 100644
    fetchFromGitHub,
    rustPlatform,
    nix-update-script,
-@@ -21,6 +22,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -23,6 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   cargoHash = "sha256-nfyKaeR4qdksNjs6lkP+5oA+pswzFwONrXCMkzUYIK8=";
- 
-+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Looks up the home directory in the user database but compares it with $HOME
-+    "--skip=config::tests::config_path_for_user_lands_in_that_users_home"
-+  ];
-+
    preCheck = ''
      export HOME="$NIX_BUILD_TOP"
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # Looks up the home directory in the user database but compares it with $HOME
++    appendToVar checkFlags --skip=config::tests::config_path_for_user_lands_in_that_users_home
    '';
-diff --git i/pkgs/development/mobile/androidenv/compose-android-packages.nix w/pkgs/development/mobile/androidenv/compose-android-packages.nix
+ 
+   doInstallCheck = true;
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
 index 401ee6775574..624dd0a8ed58 100644
 --- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
 +++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
@@ -35,8 +34,8 @@ index 401ee6775574..624dd0a8ed58 100644
          }
      ) platformVersions'
    );
-diff --git i/pkgs/development/python-modules/fast-hdbscan/default.nix w/pkgs/development/python-modules/fast-hdbscan/default.nix
-index 9e6407778755..a7d8c2652aad 100644
+diff --git a/pkgs/development/python-modules/fast-hdbscan/default.nix b/pkgs/development/python-modules/fast-hdbscan/default.nix
+index 9e6407778755..67dddc5ceb15 100644
 --- a/pkgs/development/python-modules/fast-hdbscan/default.nix
 +++ b/pkgs/development/python-modules/fast-hdbscan/default.nix
 @@ -1,5 +1,6 @@
@@ -51,7 +50,7 @@ index 9e6407778755..a7d8c2652aad 100644
    ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
  
 +  disabledTests = lib.optionals stdenv.hostPlatform.isAarch64 [
-+    # Fail on aarch64 (Linux and Darwin) with numerical differences in the cannot-link constraints
++    # Fail on aarch64 (Linux and Darwin) because of numerical differences in the cannot-link constraints
 +    "test_cannot_link_knn_graph_path and plscan_matrix"
 +  ];
 +
