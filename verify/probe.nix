@@ -25,8 +25,35 @@ let
         i=$((i + 1))
       done
     }
-    # The probe step by step: exit status of both sides of the pipe, and the
-    # standard error that psize.sh reads
+    # The probe with a trace: the program tells on standard error when it has
+    # started and when it has installed its SIGPIPE handler
+    cat > psize-dbg.c << "EOF"
+    #include <stdio.h>
+    #include <signal.h>
+    #include <stdlib.h>
+    #include <unistd.h>
+    int nw;
+    void sigpipe (int sig)
+    {
+      fprintf (stderr, "%d\n", nw);
+      exit (0);
+    }
+    int main (void)
+    {
+      char buf[128];
+      int i;
+      write (2, "started\n", 8);
+      for (i = 0; i < 128; i++)
+        buf[i] = ' ';
+      signal (SIGPIPE, sigpipe);
+      write (2, "armed\n", 6);
+      nw = 0;
+      for (;;)
+        nw += write (1, buf, 128);
+      return 0;
+    }
+    EOF
+    $CC -o psize-dbg.aux psize-dbg.c
     {
       type sleep
       echo "SHELL=$SHELL"
@@ -35,11 +62,9 @@ let
     n=0
     while [ $n -lt 40 ]; do
       start=$(date +%s.%N)
-      ./psize.aux 2> err.$n | sleep 3
-      st0=''${PIPESTATUS[0]}
-      st1=''${PIPESTATUS[1]}
+      ./psize-dbg.aux 2> err.$n | sleep 3
       end=$(date +%s.%N)
-      echo "$n psize=$st0 sleep=$st1 start=$start end=$end stderr=[$(cat err.$n)]" >> $out/debug
+      echo "$n start=$start end=$end stderr=[$(tr "\n" " " < err.$n)]" >> $out/debug
       n=$((n + 1))
     done
     run idle
