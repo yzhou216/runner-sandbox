@@ -22,10 +22,12 @@ jobs:
         include:
           # Keep only the systems jobs.txt needs.  shard "i/n" splits one
           # system's list over n jobs; use "0/1" for a single job.
+          - { runner: ubuntu-latest, variant: fix, repo: yzhou216/nixpkgs, rev: 40e21ac8ab93255b4a1b85078747fb4c04b89181, shard: 0/2 }
+          - { runner: ubuntu-latest, variant: fix, repo: yzhou216/nixpkgs, rev: 40e21ac8ab93255b4a1b85078747fb4c04b89181, shard: 1/2 }
           - { runner: ubuntu-latest, variant: base, repo: NixOS/nixpkgs, rev: aa994752b26810444f71141fd14eb427c0748824, shard: 0/2 }
           - { runner: ubuntu-latest, variant: base, repo: NixOS/nixpkgs, rev: aa994752b26810444f71141fd14eb427c0748824, shard: 1/2 }
-          # - { runner: ubuntu-24.04-arm, variant: fix, repo: yzhou216/nixpkgs, rev: FIX_SHA, shard: 0/1 }
-          # - { runner: macos-latest, variant: fix, repo: yzhou216/nixpkgs, rev: FIX_SHA, shard: 0/1 }
+          - { runner: ubuntu-24.04-arm, variant: fix, repo: yzhou216/nixpkgs, rev: 40e21ac8ab93255b4a1b85078747fb4c04b89181, shard: 0/1 }
+          - { runner: macos-latest, variant: fix, repo: yzhou216/nixpkgs, rev: 40e21ac8ab93255b4a1b85078747fb4c04b89181, shard: 0/1 }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
