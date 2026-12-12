@@ -16,7 +16,7 @@ args=(strictdeps/verify.nix --argstr batch "$batch" --argstr treeRev "$treeRev" 
 mkdir -p results/reports results/logs
 if [[ $treeRev == patch:* ]]; then
   diff=$PWD/strictdeps/trees/${treeRev#patch:}.diff
-  src=$(nix-instantiate --eval --json -E "builtins.fetchTarball \"https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz\"" | jq -r .) || exit 1
+  src=$(nix-prefetch-url --unpack --print-path "https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" | tail -n 1) && [ -d "$src" ] || exit 1
   dir=${RUNNER_TEMP:-/tmp}/strictdeps-tree/source
   rm -rf "$dir" && mkdir -p "${dir%/source}" && cp -R "$src" "$dir" && chmod -R u+w "$dir" || exit 1
   (cd "$dir" && git apply "$diff") || exit 1
