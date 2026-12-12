@@ -41,7 +41,7 @@ import subprocess
 import sys
 import time
 
-from m2 import Game, Piece, StepFailed, compare, run
+from m2 import COPY_WAIT, Game, Piece, StepFailed, compare, run
 
 WINDOWS = {
     "left": (0, 0, 950, 1060),
@@ -82,8 +82,6 @@ GRAVITY_LOCKS = 6
 CHECK_ROOM = 3
 # Seconds from the server receiving a key to applying it, at worst
 KEY_LAG = 0.5
-# Seconds after the server received a key to wait for a second copy of it
-COPY_WAIT = 0.15
 # Rows an entry must leave to spare, for keys slower than the estimate
 MARGIN = 1
 # Pieces in a row a client may get a filler while its plan entry waits

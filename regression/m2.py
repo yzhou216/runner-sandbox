@@ -24,15 +24,17 @@ server-recv.log, and inputs.txt lists how many input messages the server
 received on the input channel for every key sent.  The lightyear_transport
 0.26.4 receiver of a sequenced reliable channel delivers a resent copy of
 its latest message again, so the server now and then applies one key twice.
-multi-client.py builds its model again with such a key applied twice and
-goes on.  In the other scripts, a failed check of a client's step whose keys, or those of the
-step before it, include one the server received more than once is known, not
-failed: result.json lists it under "known" as a lightyear duplicate delivery,
-and the job passes.
+Client.keys sends keys that undo the second application where the model
+shows they do, and multi-client.py builds its model again with such a key
+applied twice.  Where neither applies, a failed check of a client's step
+whose keys, or those of the step before it, include one the server received
+more than once is known, not failed: result.json lists it under "known" as a
+lightyear duplicate delivery, and the job passes.
 """
 
 from datetime import datetime
 
+import copy
 import json
 import math
 import os
@@ -626,6 +628,19 @@ RECEIVED = re.compile(r"^(\S+) +TRACE .*lightyear_transport::plugin: "
 # InputChannel (5) and Heartbeat (6), in both snapshots.
 INPUT_CHANNEL = os.environ.get("M2_INPUT_CHANNEL", "5")
 KNOWN_DUPLICATE = "lightyear duplicate delivery"
+# Seconds after the server received a key to wait for a second copy of it,
+# which comes about 50 ms after the first
+COPY_WAIT = 0.15
+# Keys that undo one more application of a key, if the model agrees
+UNDO = {"Left": ["Right"], "Right": ["Left"], "Up": ["Up"] * 3,
+        "space": ["space"] * 3, "z": ["z"], "x": ["x"]}
+
+
+def game_state(g):
+    """What two models of a game must share to show the same screen."""
+    return (g.active and g.active.cells, g.held and g.held.kind,
+            g.held and g.held.cells, g.hard_drop, frozenset(g.locked.items()),
+            g.index, g.score, g.over)
 
 
 class Harness:
@@ -1137,9 +1152,51 @@ class Client:
         self.h.log(f"{self.name}: key {key}")
         time.sleep(gap)
 
-    def keys(self, keys, game=None, gap=0.25):
+    def keys(self, keys, game=None, timeout=5.0):
+        """Send keys one at a time, each COPY_WAIT seconds after the server
+        received the input message of the one before, so that the client
+        sends each in a frame of its own."""
         for key in keys:
-            self.press(key, game, gap)
+            self.send(key, game, timeout)
+
+    def send(self, key, game, timeout):
+        """Send one key and wait until the server received it.  When it
+        received the key twice and applied it twice (see the module's
+        description), send the keys of UNDO for it, if the model shows that
+        they restore the game."""
+        before = copy.deepcopy(game)
+        since = time.time()
+        self.press(key, game, gap=0)
+        deadline = time.monotonic() + timeout
+        while not any(count for _, _, count
+                      in self.h.received(self.name, since)[:1]):
+            if time.monotonic() > deadline:
+                self.h.log(f"{self.name}: the server received no {key} "
+                           f"within {timeout:.0f} s")
+                return
+            time.sleep(0.02)
+        time.sleep(COPY_WAIT)
+        count = self.h.received(self.name, since)[0][2]
+        if game is None or count <= 1:
+            return
+        actual = copy.deepcopy(before)
+        for _ in range(count):
+            actual.press(key)
+        said = f"{self.name}: the server received {key} x{count}"
+        if game_state(actual) == game_state(game):
+            return self.h.log(f"{said}, which changed nothing")
+        if key == "Down":
+            return self.h.log(f"{said}, which only moved the piece lower")
+        undo = UNDO.get(key, []) * (count - 1)
+        trial = copy.deepcopy(actual)
+        for k in undo:
+            trial.press(k)
+        if not undo or game_state(trial) != game_state(game):
+            return self.h.log(f"{said}; no keys undo it")
+        self.h.log(f"{said}; sending {' '.join(undo)} to undo it")
+        game.__dict__.update(actual.__dict__)
+        for k in undo:
+            self.send(k, game, timeout)
 
     def stream(self):
         """Start a capture of the window at 20 frames per second."""
@@ -1243,9 +1300,9 @@ class Client:
                     + f"; saved text/{out.name}.png", client=self.name)
             time.sleep(0.1)
 
-    def play(self, step, keys, game, timeout=10.0, gap=0.25):
+    def play(self, step, keys, game, timeout=10.0):
         """Send a piece's keys, let it lock, and check the next spawn."""
-        self.keys(keys, game, gap)
+        self.keys(keys, game)
         game.settle()
         if game.over:
             return None
