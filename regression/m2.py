@@ -24,17 +24,15 @@ server-recv.log, and inputs.txt lists how many input messages the server
 received on the input channel for every key sent.  The lightyear_transport
 0.26.4 receiver of a sequenced reliable channel delivers a resent copy of
 its latest message again, so the server now and then applies one key twice.
-When a step of Client.play or of multi-client.py does not show up and the
-server received one of its keys twice, the model applies that key twice and
-the step is checked again, so the script goes on.  A failed check of a
-client's step whose keys include one the server received more than once is
-known, not failed: result.json lists it under "known" as a lightyear
-duplicate delivery, and the job passes.
+multi-client.py applies such a key again on its model and goes on.  In the
+other scripts, a failed check of a client's step whose keys, or those of the
+step before it, include one the server received more than once is known, not
+failed: result.json lists it under "known" as a lightyear duplicate delivery,
+and the job passes.
 """
 
 from datetime import datetime
 
-import copy
 import json
 import math
 import os
@@ -648,7 +646,7 @@ class Harness:
         self.shot_count = 0
         self.missing = set()
         self.keys_sent = []
-        # Time each client's last step ended; its next step's keys follow
+        # Times each client's last two steps ended
         self.marks = {}
         self.stopped = None
         self.inputs = None
@@ -661,11 +659,16 @@ class Harness:
         print(line, flush=True)
         self.driver_log.write(line + "\n")
 
+    def mark(self, client):
+        """Note that a step of the client ended now."""
+        self.marks[client] = (self.marks.get(client, []) + [time.time()])[-2:]
+
     def check(self, name, ok, detail="", client=None):
         """Record a check.  `client` names the client whose step it checks:
         the keys sent to it since its last step belong to the step."""
         status = "PASS" if ok else "FAIL"
-        since = self.marks.get(client, self.wall0) if client else None
+        marks = [self.wall0] + self.marks.get(client, [])
+        since = marks[-2] if client else None
         self.results.append((name, ok, detail, client, since, time.time()))
         text = f"{status} {name}" + (f": {detail}" if detail else "")
         self.checks_log.write(text + "\n")
@@ -943,11 +946,13 @@ class Harness:
     def duplicates(self, keys, per_key):
         """Failed checks of a client's step that a duplicate explains.
 
-        A step's keys are those sent to the client after its previous step
-        ended and before the check.  When the server received one of them
-        more than once, or received a further copy of an earlier key of the
-        client in that time, the check is known: the key was applied twice.
-        Returns the keys received more than once, per index in results.
+        The keys considered are those sent to the client after the step
+        before its previous one ended and before the check: the second copy
+        of a key can show on the screen only after the step of the key
+        passed.  When the server received one of them more than once, or
+        received a further copy of an earlier key of the client in that time,
+        the check is known: the key was applied twice.  Returns the keys
+        received more than once, per index in results.
         """
         known = {}
         for index, (_, ok, _, client, since, at) in enumerate(self.results):
@@ -1168,7 +1173,7 @@ class Client:
             texts = {"score": game.score_ref(), "hard-drop": game.hard_drop_ref()}
         for region, reference in texts.items():
             self.expect_text(step, region, reference)
-        self.h.marks[self.name] = time.time()
+        self.h.mark(self.name)
         return frame, dy, waited
 
     def expect_text(self, step, region, reference, timeout=4.0):
@@ -1211,39 +1216,12 @@ class Client:
             time.sleep(0.1)
 
     def play(self, step, keys, game, timeout=10.0, gap=0.25):
-        """Send a piece's keys, let it lock, and check the next spawn.
-
-        If the step does not show up and the server received one of the keys
-        twice, the step is checked again against the model with that key
-        applied twice, right after itself: the second copy arrives about
-        50 ms after the first, before the next key.
-        """
-        before = copy.deepcopy(game)
-        since = time.time()
+        """Send a piece's keys, let it lock, and check the next spawn."""
         self.keys(keys, game, gap)
         game.settle()
         if game.over:
             return None
-        try:
-            return self.expect(step, game, timeout)
-        except StepFailed:
-            sent = self.h.received(self.name, since)
-            if all(count <= 1 for _, _, count in sent):
-                raise
-        redone = copy.deepcopy(before)
-        for _, key, count in sent:
-            for _ in range(max(count, 1)):
-                redone.press(key)
-        redone.settle()
-        game.__dict__.update(redone.__dict__)
-        twice = [f"{at - self.h.wall0:.2f} {key} x{count}"
-                 for at, key, count in sent if count > 1]
-        self.h.log(f"{self.name}: {step}: the server received "
-                   f"{', '.join(twice)}; checking again with the keys "
-                   f"applied as often")
-        if game.over:
-            return None
-        return self.expect(f"{step}-again", game, timeout)
+        return self.expect(step, game, timeout)
 
     def measure_fall(self, step, game, timeout=30.0):
         """Watch the active piece fall alone until it lands.
@@ -1323,7 +1301,7 @@ class Client:
                 f"the piece moved to {moved} rows below "
                 f"{moved_at - gravity_at:.2f} s after the gravity step (one "
                 f"row within 0.65 s expected)", client=self.name)
-        self.h.marks[self.name] = time.time()
+        self.h.mark(self.name)
         return ok
 
 

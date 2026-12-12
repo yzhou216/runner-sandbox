@@ -84,6 +84,8 @@ CHECK_ROOM = 3
 KEY_LAG = 0.5
 # Seconds a key takes when the script does not wait for its effect
 KEY_SECONDS = 0.35
+# Seconds between two looks for keys the server received twice
+REDO_EVERY = 0.5
 # Rows a plan entry must leave to spare, for keys slower than the estimate
 PLAN_MARGIN = 1
 # Pieces in a row a client may get a filler while its plan entry waits
@@ -225,9 +227,11 @@ def redo(h, c, g, since, applied, step, only=None):
 def send_keys(h, c, g, keys, step, pace, timeout=5.0):
     """Send the keys of an entry one at a time.  After a key that moves,
     rotates or holds the piece, wait until the screen shows its effect.  A
-    key whose effect does not show fails the step here, unless the server
-    received it twice: the model then applies it again and the wait goes
-    on.  A z received twice is applied again after the last key."""
+    key whose effect does not show fails the step here.  While the script
+    waits, it looks every REDO_EVERY seconds for a key the server received
+    twice: the model then applies it again and the wait starts over, before
+    gravity locks the piece.  A z received twice is applied again after the
+    last key."""
     since = time.time()
     applied = set()
     for index, key in enumerate(keys, 1):
@@ -237,6 +241,7 @@ def send_keys(h, c, g, keys, step, pace, timeout=5.0):
         if not checked:
             continue
         deadline = pressed + timeout
+        look = pressed + REDO_EVERY
         redone = False
         while True:
             _, _, problems = c.matches(g)
@@ -244,11 +249,15 @@ def send_keys(h, c, g, keys, step, pace, timeout=5.0):
                 if not redone:
                     pace.note("key", time.monotonic() - pressed)
                 break
-            if time.monotonic() > deadline:
-                if not redo(h, c, g, since, applied, step):
-                    c.expect(f"{step}-key-{index}-{key}", g, 0, texts={})
-                redone = True
-                deadline = time.monotonic() + timeout
+            now = time.monotonic()
+            if now >= look:
+                look = now + REDO_EVERY
+                if redo(h, c, g, since, applied, step):
+                    redone = True
+                    deadline = now + timeout
+                    continue
+            if now > deadline:
+                c.expect(f"{step}-key-{index}-{key}", g, 0, texts={})
             time.sleep(0.05)
     if "z" in keys:
         time.sleep(KEY_LAG)
