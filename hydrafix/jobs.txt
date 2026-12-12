@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# <system> <attribute>: batch b01-python (Python packages failing on Hydra)
+x86_64-linux python3Packages.cgal
+x86_64-linux python3Packages.gdcm
+x86_64-linux python3Packages.dask-ml
+x86_64-linux python3Packages.datashader
+x86_64-linux python3Packages.duecredit
+x86_64-linux python3Packages.emborg
+x86_64-linux python3Packages.hg-git
+x86_64-linux python3Packages.hydrogram
+x86_64-linux python3Packages.kbcstorage
+x86_64-linux emborg
+aarch64-linux python3Packages.cgal
+aarch64-linux python3Packages.gdcm
+aarch64-linux python3Packages.dask-ml
+aarch64-linux python3Packages.datashader
+aarch64-linux python3Packages.duecredit
+aarch64-linux python3Packages.emborg
+aarch64-linux python3Packages.hg-git
+aarch64-linux python3Packages.hydrogram
+aarch64-linux python3Packages.kbcstorage
+aarch64-linux emborg
