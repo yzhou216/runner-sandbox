@@ -1,0 +1,20 @@
+diff --git i/pkgs/by-name/tr/traccar/package.nix w/pkgs/by-name/tr/traccar/package.nix
+index 9f8e1212fcd1..43eaf3d2ca47 100644
+--- i/pkgs/by-name/tr/traccar/package.nix
++++ w/pkgs/by-name/tr/traccar/package.nix
+@@ -53,7 +53,14 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "\$protobufVersion" "${protobufJavaVer}"
+   '';
+ 
+-  env.protocPath = lib.getExe' protobuf "protoc";
++  env = {
++    protocPath = lib.getExe' protobuf "protoc";
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    # The Gradle client reaches its forked daemon over loopback.  The sandbox
++    # refuses the IPv4-mapped IPv6 socket that Java opens by default.
++    JAVA_TOOL_OPTIONS = "-Djava.net.preferIPv4Stack=true";
++  };
+ 
+   mitmCache = gradle.fetchDeps {
+     pkg = finalAttrs.finalPackage;
