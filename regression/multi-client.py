@@ -195,41 +195,32 @@ def landing_room(g, keys):
 def send_keys(h, c, g, keys, step, pace, timeout=5.0):
     """Send the keys of an entry one at a time, each COPY_WAIT seconds after
     the server received the input message of the one before.  A key the
-    server did not receive within `timeout` fails the step.
-
-    The server applies a key whose message it received twice twice (see
-    m2.py).  The second copy arrives about 50 ms after the first, within
-    COPY_WAIT and so before the next key, so the model is then built again
-    from its state before the entry with each key applied as often as the
-    server received it."""
-    before = copy.deepcopy(g)
-    since = time.time()
+    server did not receive within `timeout` fails the step.  When the
+    server received a key's message more than once and the screen shows the
+    key applied that often (see m2.py), the model applies it again.  The
+    second copy arrives about 50 ms after the first, within COPY_WAIT and so
+    before the next key."""
     for index, key in enumerate(keys, 1):
+        before = copy.deepcopy(g)
+        since = time.time()
         pressed = time.monotonic()
         c.press(key, g, gap=0)
-        while not all(count for _, _, count
-                      in h.received(c.name, since)[:index]):
-            if time.monotonic() - pressed > timeout:
-                name = f"{c.name}-{step}-key-{index}-{key}"
-                c.grab().save(h.next_shot(f"{name}-FAILED"))
-                h.check(name, False, f"the server received no input "
-                        f"message within {timeout:.0f} s", client=c.name)
-                raise StepFailed(f"{step}-key-{index}-{key}")
-            time.sleep(0.02)
-        pace.note("key", time.monotonic() - pressed)
-        time.sleep(COPY_WAIT)
-    sent = h.received(c.name, since)
-    if all(count <= 1 for _, _, count in sent):
-        return
-    model = copy.deepcopy(before)
-    for _, key, count in sent:
-        for _ in range(count):
-            model.press(key)
-    g.__dict__.update(model.__dict__)
-    h.log(f"{c.name}: {step}: the server received "
-          + ", ".join(f"{key} sent at {at - h.wall0:.2f} s x{count}"
-                      for at, key, count in sent if count > 1)
-          + "; the model applies each key as often")
+        count = c.await_key(since, timeout)
+        name = f"{c.name}-{step}-key-{index}-{key}"
+        if count == 0:
+            c.grab().save(h.next_shot(f"{name}-FAILED"))
+            h.check(name, False, f"the server received no input message "
+                    f"within {timeout:.0f} s", client=c.name)
+            raise StepFailed(f"{step}-key-{index}-{key}")
+        pace.note("key", time.monotonic() - pressed - COPY_WAIT)
+        if count == 1:
+            continue
+        times = c.applied(key, before, g, count)
+        h.log(f"{c.name}: {step}: the server received {key} x{count}; the "
+              + ("screen shows neither one nor all applications"
+                 if times is None else f"screen shows it applied {times}x"))
+        for _ in range((times or 1) - 1):
+            g.press(key)
 
 
 def sync(h, c, g, step, timeout=60):

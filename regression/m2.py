@@ -24,9 +24,12 @@ server-recv.log, and inputs.txt lists how many input messages the server
 received on the input channel for every key sent.  The lightyear_transport
 0.26.4 receiver of a sequenced reliable channel delivers a resent copy of
 its latest message again, so the server now and then applies one key twice.
-Client.keys sends keys that undo the second application where the model
-shows they do, and multi-client.py builds its model again with such a key
-applied twice.  Where neither applies, a failed check of a client's step
+The receive traces count a resent copy of an older message too, which the
+receiver drops, so when the server received a key's message more than once
+the screen tells which happened (Client.applied).  Client.keys then sends
+keys that undo the second application where the model shows they do, and
+multi-client.py applies the key again on its model.  Where neither applies,
+a failed check of a client's step
 whose keys, or those of the step before it, include one the server received
 more than once is known, not failed: result.json lists it under "known" as a
 lightyear duplicate delivery, and the job passes.
@@ -631,6 +634,8 @@ KNOWN_DUPLICATE = "lightyear duplicate delivery"
 # Seconds after the server received a key to wait for a second copy of it,
 # which comes about 50 ms after the first
 COPY_WAIT = 0.15
+# Seconds the screen must show the same to tell how often a key applied
+STEADY = 1.0
 # Keys that undo one more application of a key, if the model agrees
 UNDO = {"Left": ["Right"], "Right": ["Left"], "Up": ["Up"] * 3,
         "space": ["space"] * 3, "z": ["z"], "x": ["x"]}
@@ -1159,34 +1164,74 @@ class Client:
         for key in keys:
             self.send(key, game, timeout)
 
-    def send(self, key, game, timeout):
-        """Send one key and wait until the server received it.  When it
-        received the key twice and applied it twice (see the module's
-        description), send the keys of UNDO for it, if the model shows that
-        they restore the game."""
-        before = copy.deepcopy(game)
-        since = time.time()
-        self.press(key, game, gap=0)
+    def await_key(self, since, timeout):
+        """Wait until the server received the key sent at `since`, then
+        COPY_WAIT seconds more.  Returns how many input messages it received
+        for the key, 0 if none within `timeout`."""
         deadline = time.monotonic() + timeout
         while not any(count for _, _, count
                       in self.h.received(self.name, since)[:1]):
             if time.monotonic() > deadline:
-                self.h.log(f"{self.name}: the server received no {key} "
-                           f"within {timeout:.0f} s")
-                return
+                return 0
             time.sleep(0.02)
         time.sleep(COPY_WAIT)
-        count = self.h.received(self.name, since)[0][2]
-        if game is None or count <= 1:
+        return self.h.received(self.name, since)[0][2]
+
+    def applied(self, key, before, game, count, timeout=5.0):
+        """How many times the server applied a key it received `count`
+        times, from `before`, the model before the key, and `game`, the
+        model with the key applied once: 1 when the screen shows `game`,
+        `count` when it shows the key applied that often, or None when it
+        shows neither within `timeout`.  The screen must show the same for
+        STEADY seconds, since it may show the first application before the
+        second.  A key whose further applications change nothing, or only
+        move the piece lower, counts as applied once."""
+        repeated = copy.deepcopy(before)
+        for _ in range(count):
+            repeated.press(key)
+        if game_state(repeated) == game_state(game) or key == "Down":
+            return 1
+        deadline = time.monotonic() + timeout
+        seen, since = None, time.monotonic()
+        while time.monotonic() < deadline:
+            try:
+                view = self.view(self.grab())
+            except RuntimeError:
+                continue
+            shown = next((times for times, model
+                          in ((1, game), (count, repeated))
+                          if not compare(view, model)[1]), None)
+            if shown != seen:
+                seen, since = shown, time.monotonic()
+            elif shown is not None and time.monotonic() - since >= STEADY:
+                return shown
+            time.sleep(0.05)
+        return None
+
+    def send(self, key, game, timeout):
+        """Send one key and wait until the server received it.  When the
+        server applied it more than once (see the module's description),
+        send the keys of UNDO for it, if the model shows that they restore
+        the game."""
+        before = copy.deepcopy(game)
+        since = time.time()
+        self.press(key, game, gap=0)
+        count = self.await_key(since, timeout)
+        if count == 0:
+            return self.h.log(f"{self.name}: the server received no {key} "
+                              f"within {timeout:.0f} s")
+        if game is None or count == 1:
             return
+        said = f"{self.name}: the server received {key} x{count}"
+        times = self.applied(key, before, game, count)
+        if times == 1:
+            return self.h.log(f"{said}; the screen shows it applied once")
+        if times is None:
+            return self.h.log(f"{said}; the screen shows neither one nor "
+                              f"{count} applications")
         actual = copy.deepcopy(before)
         for _ in range(count):
             actual.press(key)
-        said = f"{self.name}: the server received {key} x{count}"
-        if game_state(actual) == game_state(game):
-            return self.h.log(f"{said}, which changed nothing")
-        if key == "Down":
-            return self.h.log(f"{said}, which only moved the piece lower")
         undo = UNDO.get(key, []) * (count - 1)
         trial = copy.deepcopy(actual)
         for k in undo:
