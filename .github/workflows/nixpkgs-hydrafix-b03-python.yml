@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds the attributes of hydrafix/jobs.txt on each listed system.  The "fix"
+# variant builds the fork commit holding the fixes; the "base" variant builds
+# NixOS/nixpkgs at the base commit to show the failure still happens there.
+# Drop the base entries once the failure is reproduced, or keep them to compare.
+name: nixpkgs hydrafix b03-python
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Keep only the systems jobs.txt needs.  shard "i/n" splits one
+          # system's list over n jobs; use "0/1" for a single job.
+          - { runner: ubuntu-latest, variant: base, repo: NixOS/nixpkgs, rev: aa994752b26810444f71141fd14eb427c0748824, shard: 0/2 }
+          - { runner: ubuntu-latest, variant: base, repo: NixOS/nixpkgs, rev: aa994752b26810444f71141fd14eb427c0748824, shard: 1/2 }
+          # - { runner: ubuntu-24.04-arm, variant: fix, repo: yzhou216/nixpkgs, rev: FIX_SHA, shard: 0/1 }
+          # - { runner: macos-latest, variant: fix, repo: yzhou216/nixpkgs, rev: FIX_SHA, shard: 0/1 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      # Uncomment for builds that need more than the runner's ~14 GB free disk
+      # (GNU/Linux runners only).
+      # - uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: sandbox = true
+      - name: Build
+        env:
+          REPO: ${{ matrix.repo }}
+          REV: ${{ matrix.rev }}
+          VARIANT: ${{ matrix.variant }}
+          SHARD: ${{ matrix.shard }}
+        run: bash -x hydrafix/build.sh
+      - name: Pack the results
+        if: always()
+        run: tar -cf results.tar results
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.runner }}-${{ matrix.variant }}-${{ strategy.job-index }}
+          path: results.tar
