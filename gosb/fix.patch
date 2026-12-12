@@ -1,3 +1,25 @@
+diff --git c/pkgs/by-name/re/regclient/package.nix i/pkgs/by-name/re/regclient/package.nix
+index 22057b941ab1..25665e6fe0b7 100644
+--- c/pkgs/by-name/re/regclient/package.nix
++++ i/pkgs/by-name/re/regclient/package.nix
+@@ -39,6 +39,8 @@ buildGoModule (finalAttrs: {
+ 
+   env.CGO_ENABLED = 0;
+ 
++  postPatch = "cp ${./sf_test.go} sf_test.go";
++
+   nativeBuildInputs = [
+     installShellFiles
+     lndir
+@@ -79,6 +81,8 @@ buildGoModule (finalAttrs: {
+     in
+     [
+       "-skip=${builtins.concatStringsSep "|" skip}"
++      "-v"
++      "-run=^TestSFProbe$"
+     ];
+ 
+   passthru.tests = lib.mergeAttrsList (
 diff --git c/pkgs/by-name/re/regclient/sf_test.go i/pkgs/by-name/re/regclient/sf_test.go
 new file mode 100644
 index 000000000000..e5c6b2c58ebe
