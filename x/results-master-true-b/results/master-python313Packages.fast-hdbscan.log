@@ -1,0 +1,515 @@
+this derivation will be built:
+  /nix/store/wc7r40z3fb9ynvshdqfj67vjaiqiwbwa-python3.13-fast-hdbscan-0.3.4.drv
+these 114 paths will be fetched (413.4 MiB download, 2.2 GiB unpacked):
+  /nix/store/2zkz5kim8b8qg8f8ngl78mi9wkzbcklw-apple-sdk-14.4
+  /nix/store/glmhn7dgp82whw0zb942w653g6di3p6j-bash-5.3p20
+  /nix/store/d2s3hxr0hl6ryfwlnspsrvp87ql7hlnc-blas-3
+  /nix/store/fjnw0l6ldjiklwfgab3mjb40qkds6h2m-bzip2-1.0.8
+  /nix/store/v98mp3gbxpdqw48bcv0m1inp00337ap9-bzip2-1.0.8-bin
+  /nix/store/sgnjhhlh263qc0rb8wbbqn1lmyarrj55-cctools-1010.6
+  /nix/store/1cnmzznmdhmhszh5342pngsnkq0dx3yq-cctools-1010.6-libtool
+  /nix/store/s695l175w4h0kvg7v344lvhq3wi78vr0-cctools-binutils-darwin-1010.6
+  /nix/store/2agdifdil7dh5b7wn8hh7s3mvlcjsaqi-cctools-binutils-darwin-wrapper-1010.6
+  /nix/store/jcznmxp1s8brf6fgl8xmykxra7nvvzqs-check-phase-thread-limit-hook
+  /nix/store/5ar94010shr4272saf89pn0jaha6r4fv-clang-21.1.8
+  /nix/store/0wr4nv5ngk78c522lwaj9pplz3ynbkya-clang-21.1.8-lib
+  /nix/store/vca87x7l8ga68dl6zh8ig6y1s84hlgdq-clang-wrapper-21.1.8
+  /nix/store/v0jpq6l4fapiy0nf8lx4zhnn6lafkxfr-compiler-rt-libc-21.1.8
+  /nix/store/9qgm2xyfnnmkp1a67lm9dkzvsbwa7d6k-compiler-rt-libc-21.1.8-dev
+  /nix/store/85xccc0wq2nqmp5ivaqbbb36mr5pkxxf-coreutils-9.12
+  /nix/store/cbbxccm0sqsmncbpc6nlwa2zq5czy3p8-cups-headers-2.4.20
+  /nix/store/abmy00c6lgv6z7nqqqwn0d9dqxplpf73-die-hook
+  /nix/store/2p7wyyzx0yaqqflplljlv75kgmlwdwiw-diffutils-3.12
+  /nix/store/jk2yr0rqvjgalawv47aa18iv4pa2vx42-ed-1.22.6
+  /nix/store/b6f7hfa885vgavp9996qay5y8bfv9bvx-ensure-newer-sources-hook
+  /nix/store/f55iay16s1jfkm21d6nfijmx8m68g0pv-expand-response-params
+  /nix/store/0bqg8nw88h5rk110vnqv2dargill3n87-expat-2.10.0
+  /nix/store/vmkxcjhcfawj8yvryac3iyl4z89ymjpk-file-5.48
+  /nix/store/bgzdxqaq2q5rmzis2j672lhljlw6dgsd-findutils-4.11.0
+  /nix/store/4xsx7k76yzwyz0hvdk606xhqrsfhfqqj-gawk-5.4.1
+  /nix/store/49jqf48sm2gmfjygmls6d97ai0yxlvap-gdbm-1.26-lib
+  /nix/store/n6r9h29fl1nl2yym40g9vbp0ad12jp3b-gettext-1.0
+  /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0
+  /nix/store/cr279i5ffdzfqnp5q9y85b5n062235gs-gfortran-16.2.0-lib
+  /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0
+  /nix/store/96hx83hjvgyf3k4jm54yxslrf4nc4hdp-gnu-config-2024-01-01
+  /nix/store/iqh1giah2jr862sbn7wklj0d6fyccjs6-gnugrep-3.12
+  /nix/store/p8p9kvbkmhgw84axmqjkva931gf3hc6d-gnumake-4.4.1
+  /nix/store/ihn8rwff03cw4pcaq0dfm46l3s5akf7w-gnused-4.10
+  /nix/store/q6r2hxzxy8s727nxk3ja1cw7j0dczx5r-gnutar-1.35
+  /nix/store/z692c5kzhf4zb3kg420a2cbf57fdigr1-gzip-1.15
+  /nix/store/1vqy2528fc59p2nmrmxqvxji948n35sg-ld64-957.1
+  /nix/store/6mxqzm7g524v1l4m6vn6kcndc4iply11-ld64-957.1-lib
+  /nix/store/6g1ijxm39v6lp7jh9zjb36dx09fs6fir-libSystem-B
+  /nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0
+  /nix/store/iph502k79qc8hq899jvrh22wprkg0f5l-libffi-40
+  /nix/store/j79ib8jw7p73431fxkx7n9590h4kb0gx-libiconv-115.100.1
+  /nix/store/z0rf8pclb4ia2rc1q85v04ibj65gd5mf-libiconv-115.100.1-dev
+  /nix/store/q0d94p0l1zbizx06288dq41cm3wivpg1-libmpc-1.4.1
+  /nix/store/lqnh1sfjyf73yqkvjyy9r2d90czh9lz0-libresolv-96
+  /nix/store/2niw8x9qx8nd5r38pf7v4hzwqhbdv3wp-libresolv-96-dev
+  /nix/store/qqpxfpxbv1z6jriv32n94ran53yna37m-libsbuf-14.1.0
+  /nix/store/ak84vsy66ylzhsadakrl7vb8iabf811x-libsbuf-14.1.0-dev
+  /nix/store/40sxri8zq0md9s6sgkjagfv0cb7zk901-libutil-73
+  /nix/store/8ri745mxakb7wy8pgld25jlhi6039j0i-libxml2-2.15.4
+  /nix/store/9cm5w53wrj1hvbks4fkggqqbb4n2jxqm-llvm-21.1.8
+  /nix/store/3sq6kxr497hxmb164jfxarqbhh2djmd8-llvm-21.1.8-lib
+  /nix/store/x4gn70k48k29lnjqfgjsqzhqr32bjyvp-locale-118
+  /nix/store/q3n0prxq8papiq4g1i6040i5rf99l0jh-mailcap-2.1.54
+  /nix/store/vsdqg63gy9v33qr5blhgn1i1sijpzzxk-make-shell-wrapper-hook
+  /nix/store/f9k5n4vkjssrnpw37lllbk5dqwhwiif4-mpdecimal-4.0.1
+  /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2
+  /nix/store/4s58f4jqkdf8c5s6vakk1lnxg1492i0b-ncurses-6.6
+  /nix/store/pq9jjl9xp9clvwyxkiz6ybfb889vnxgk-ncurses-6.6-dev
+  /nix/store/2chhjj8cblshjx1h9y04d37frvvjlrla-ncurses-6.6-man
+  /nix/store/b9xs5vhqix5mf4np4zd0ry55dwdnsybs-openblas-0.3.33
+  /nix/store/zz3sv0lz92wammm4b91qm1ywhz7y9jij-openmp-21.1.8
+  /nix/store/8sh2j70ar1al4spynnxca7mg03w9b3fc-openssl-3.5.9
+  /nix/store/f6ym95krvqjjpc57c63yqz4vcmqnc2ax-patch-2.8.1
+  /nix/store/6gz0q1ig37h38c2r2rqm9955fy2zv2il-pcre2-10.49
+  /nix/store/slw06g3yyh05r4fvjmd6cmsk8rvw9hz5-pypa-build-hook.sh
+  /nix/store/502dzw48p40vynbdzm1nr6k6sf26i1gw-pypa-install-hook
+  /nix/store/83hkprgfvvrbqx373aqwq3xj2zrwjfwq-pytest-check-hook
+  /nix/store/5gcvyvfk4pb076wkgllk6pdx80wi6kaa-python-catch-conflicts-hook
+  /nix/store/qgai9zl3gmvr2kn4q03nvfjw18s9kj1x-python-imports-check-hook.sh
+  /nix/store/w4v26gyvs2pqjzfih33p09svjq0qbgy0-python-metadata-check-hook.sh
+  /nix/store/dny8lzwmy2a8j8qzm053awqgf6ksmnz1-python-namespaces-hook.sh
+  /nix/store/13p79ldbyv41xvdm1hmfbfj1b1j9122f-python-output-dist-hook
+  /nix/store/fgwa0syfzy04021y3wx9zjr1cfjqw3bg-python-remove-bin-bytecode-hook
+  /nix/store/sxm4f3b3fnm7gjwc67ffwqcym85djghl-python-remove-tests-dir-hook
+  /nix/store/s2zbvkpfzzb3x4h2lpsbijwy3gvnym1n-python-runtime-deps-check-hook.sh
+  /nix/store/x99c954xqhv71l56f8rj3ygqwsxnsyl0-python3-3.13.18
+  /nix/store/yrbxl9iw8li107fbclgpsfzzk66fpksl-python3-3.13.18-env
+  /nix/store/fqh4zqf120vz3gpjlv5di3fm8idim47d-python3.13-build-1.5.1
+  /nix/store/fgchs2sim6kqiviih1zwiazpyk7gfwhl-python3.13-iniconfig-2.3.0
+  /nix/store/3mbx6vx5xfskbd6lmpx8r87vc3zbd1h1-python3.13-installer-1.0.1
+  /nix/store/q61cy735vr0rnq1fx5d531s59yxg7acl-python3.13-joblib-1.5.3
+  /nix/store/gcpghm3mcvldslpcnp6w51i9fl3n2hbh-python3.13-llvmlite-0.49.0
+  /nix/store/mqnhsh7cp95m4amlxjd9iggjllv73aqp-python3.13-lz4-4.4.5
+  /nix/store/5rp9wsp60cd3bvvx16n7r48299hzc0bm-python3.13-narwhals-2.25.0
+  /nix/store/xmv794a2zpgw36ia0yibyggq9hqkbizn-python3.13-numba-0.67.0
+  /nix/store/qgmjwiyy7af42cypzv3i8gbvh7g2gdwl-python3.13-numpy-2.5.4
+  /nix/store/sh4g3k9lslc1r6vi02bjs3mwhc12i7ba-python3.13-packaging-26.3
+  /nix/store/w6jjczd740n2aq7rwpdp666snfwvyf1s-python3.13-pluggy-1.7.0
+  /nix/store/3n5cxjkdz0sklqkff88bm91xrjla3i0v-python3.13-psutil-7.2.2
+  /nix/store/wq05qlpsbnfnab5nr5dyfzsqxcdszi07-python3.13-pygments-2.21.0
+  /nix/store/asdbbwdmikmc6f4c64vwd4prkm0pwgc7-python3.13-pynndescent-0.7.0
+  /nix/store/nfn5ladd0a84nazcy4qvljs9wp1g6aw6-python3.13-pyproject-hooks-1.2.0
+  /nix/store/1wj0fzyxap597d63zmi6777wd3311nmx-python3.13-pytest-9.1.1
+  /nix/store/mpb2xqk3n3x3m0gbyxh56va5smz6kcyp-python3.13-scikit-learn-1.9.1
+  /nix/store/1zprsv08lwms7slg3xlyivnxdqpwpjmk-python3.13-scipy-1.18.1
+  /nix/store/akrwfcygf3gi5ik5vxw00kvr6p8ps05n-python3.13-setuptools-83.0.0
+  /nix/store/qz5wk9v26hywqw9k1as110mhzj5n87q9-python3.13-threadpoolctl-3.6.0
+  /nix/store/bafj9xkpmk8dblk4sayniz6iydrjdqqi-python3.13-wheel-0.47.0
+  /nix/store/3f8v93pqcb9fmw066vcsj39b4rjdrqbj-qhull-2020.2
+  /nix/store/zxv9l0nbi92j6pj2lv51jl5w3j9snszb-readline-8.3p3
+  /nix/store/v9gc3xp6mnmm3xy196hvsjcnxsmdfc74-source
+  /nix/store/yqmf6bcnn7aq61546hi5vrb37sma2a7y-sqlite-3.54.0
+  /nix/store/8cpjgs2g8n1hvgmf2gggq7xxp3zchhpm-stdenv-darwin
+  /nix/store/3fdqw3ffh1wj9z78956aq8dwp0c0qqmx-tzdata-2026f
+  /nix/store/axlq4dwc34c2yixlir8xaknvm6gi6qas-update-autotools-gnu-config-scripts-hook
+  /nix/store/z5izhlrddpqwc59s330grnycgaxn6wpr-wrap-python-hook
+  /nix/store/d5ddgh9zz26pbmza8np1ivmbwf8ppx7i-xar-minimal-503-lib
+  /nix/store/8fwm3sxvvs7j57w45dghn430blbvjjrm-xcbuild-0.1.1-unstable-2019-11-20
+  /nix/store/2km0ycmp6978m3xrn2g0f9s572nl1wvf-xcbuild-0.1.1-unstable-2019-11-20-xcrun
+  /nix/store/a77g15nxxsyn6d2q640drwyszpwa0n8a-xz-5.8.4
+  /nix/store/kl6xpawic79z5dvyq7as0nbc8bg72zfr-xz-5.8.4-bin
+  /nix/store/2xip0rs92a6jvxqphshx5h8f5w3hhjap-zlib-1.4
+copying path '/nix/store/glmhn7dgp82whw0zb942w653g6di3p6j-bash-5.3p20' from 'https://cache.nixos.org'...
+copying path '/nix/store/13p79ldbyv41xvdm1hmfbfj1b1j9122f-python-output-dist-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/fgwa0syfzy04021y3wx9zjr1cfjqw3bg-python-remove-bin-bytecode-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/v9gc3xp6mnmm3xy196hvsjcnxsmdfc74-source' from 'https://cache.nixos.org'...
+copying path '/nix/store/sxm4f3b3fnm7gjwc67ffwqcym85djghl-python-remove-tests-dir-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/fjnw0l6ldjiklwfgab3mjb40qkds6h2m-bzip2-1.0.8' from 'https://cache.nixos.org'...
+copying path '/nix/store/jcznmxp1s8brf6fgl8xmykxra7nvvzqs-check-phase-thread-limit-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/4xsx7k76yzwyz0hvdk606xhqrsfhfqqj-gawk-5.4.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/49jqf48sm2gmfjygmls6d97ai0yxlvap-gdbm-1.26-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/0bqg8nw88h5rk110vnqv2dargill3n87-expat-2.10.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/iph502k79qc8hq899jvrh22wprkg0f5l-libffi-40' from 'https://cache.nixos.org'...
+copying path '/nix/store/f9k5n4vkjssrnpw37lllbk5dqwhwiif4-mpdecimal-4.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/p8p9kvbkmhgw84axmqjkva931gf3hc6d-gnumake-4.4.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/x4gn70k48k29lnjqfgjsqzhqr32bjyvp-locale-118' from 'https://cache.nixos.org'...
+copying path '/nix/store/ihn8rwff03cw4pcaq0dfm46l3s5akf7w-gnused-4.10' from 'https://cache.nixos.org'...
+copying path '/nix/store/q3n0prxq8papiq4g1i6040i5rf99l0jh-mailcap-2.1.54' from 'https://cache.nixos.org'...
+copying path '/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/v0jpq6l4fapiy0nf8lx4zhnn6lafkxfr-compiler-rt-libc-21.1.8' from 'https://cache.nixos.org'...
+copying path '/nix/store/2xip0rs92a6jvxqphshx5h8f5w3hhjap-zlib-1.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/4s58f4jqkdf8c5s6vakk1lnxg1492i0b-ncurses-6.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/3fdqw3ffh1wj9z78956aq8dwp0c0qqmx-tzdata-2026f' from 'https://cache.nixos.org'...
+copying path '/nix/store/8sh2j70ar1al4spynnxca7mg03w9b3fc-openssl-3.5.9' from 'https://cache.nixos.org'...
+copying path '/nix/store/a77g15nxxsyn6d2q640drwyszpwa0n8a-xz-5.8.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/zz3sv0lz92wammm4b91qm1ywhz7y9jij-openmp-21.1.8' from 'https://cache.nixos.org'...
+copying path '/nix/store/3f8v93pqcb9fmw066vcsj39b4rjdrqbj-qhull-2020.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/j79ib8jw7p73431fxkx7n9590h4kb0gx-libiconv-115.100.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/abmy00c6lgv6z7nqqqwn0d9dqxplpf73-die-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/v98mp3gbxpdqw48bcv0m1inp00337ap9-bzip2-1.0.8-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/vmkxcjhcfawj8yvryac3iyl4z89ymjpk-file-5.48' from 'https://cache.nixos.org'...
+copying path '/nix/store/6gz0q1ig37h38c2r2rqm9955fy2zv2il-pcre2-10.49' from 'https://cache.nixos.org'...
+copying path '/nix/store/yqmf6bcnn7aq61546hi5vrb37sma2a7y-sqlite-3.54.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/85xccc0wq2nqmp5ivaqbbb36mr5pkxxf-coreutils-9.12' from 'https://cache.nixos.org'...
+copying path '/nix/store/kl6xpawic79z5dvyq7as0nbc8bg72zfr-xz-5.8.4-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/40sxri8zq0md9s6sgkjagfv0cb7zk901-libutil-73' from 'https://cache.nixos.org'...
+copying path '/nix/store/cbbxccm0sqsmncbpc6nlwa2zq5czy3p8-cups-headers-2.4.20' from 'https://cache.nixos.org'...
+copying path '/nix/store/6g1ijxm39v6lp7jh9zjb36dx09fs6fir-libSystem-B' from 'https://cache.nixos.org'...
+copying path '/nix/store/f55iay16s1jfkm21d6nfijmx8m68g0pv-expand-response-params' from 'https://cache.nixos.org'...
+copying path '/nix/store/jk2yr0rqvjgalawv47aa18iv4pa2vx42-ed-1.22.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/iqh1giah2jr862sbn7wklj0d6fyccjs6-gnugrep-3.12' from 'https://cache.nixos.org'...
+copying path '/nix/store/z692c5kzhf4zb3kg420a2cbf57fdigr1-gzip-1.15' from 'https://cache.nixos.org'...
+copying path '/nix/store/vsdqg63gy9v33qr5blhgn1i1sijpzzxk-make-shell-wrapper-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/j5c32dqm3lbgm2kdid9ppsansk6gpcmm-libcxx-22.1.6+apple-sdk-27.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/96hx83hjvgyf3k4jm54yxslrf4nc4hdp-gnu-config-2024-01-01' from 'https://cache.nixos.org'...
+copying path '/nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/bgzdxqaq2q5rmzis2j672lhljlw6dgsd-findutils-4.11.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/2p7wyyzx0yaqqflplljlv75kgmlwdwiw-diffutils-3.12' from 'https://cache.nixos.org'...
+copying path '/nix/store/9qgm2xyfnnmkp1a67lm9dkzvsbwa7d6k-compiler-rt-libc-21.1.8-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/lqnh1sfjyf73yqkvjyy9r2d90czh9lz0-libresolv-96' from 'https://cache.nixos.org'...
+copying path '/nix/store/qqpxfpxbv1z6jriv32n94ran53yna37m-libsbuf-14.1.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/axlq4dwc34c2yixlir8xaknvm6gi6qas-update-autotools-gnu-config-scripts-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/2chhjj8cblshjx1h9y04d37frvvjlrla-ncurses-6.6-man' from 'https://cache.nixos.org'...
+copying path '/nix/store/f6ym95krvqjjpc57c63yqz4vcmqnc2ax-patch-2.8.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/q0d94p0l1zbizx06288dq41cm3wivpg1-libmpc-1.4.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/6mxqzm7g524v1l4m6vn6kcndc4iply11-ld64-957.1-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/b6f7hfa885vgavp9996qay5y8bfv9bvx-ensure-newer-sources-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/dny8lzwmy2a8j8qzm053awqgf6ksmnz1-python-namespaces-hook.sh' from 'https://cache.nixos.org'...
+copying path '/nix/store/2niw8x9qx8nd5r38pf7v4hzwqhbdv3wp-libresolv-96-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/ak84vsy66ylzhsadakrl7vb8iabf811x-libsbuf-14.1.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/n6r9h29fl1nl2yym40g9vbp0ad12jp3b-gettext-1.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/z0rf8pclb4ia2rc1q85v04ibj65gd5mf-libiconv-115.100.1-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/8ri745mxakb7wy8pgld25jlhi6039j0i-libxml2-2.15.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/3sq6kxr497hxmb164jfxarqbhh2djmd8-llvm-21.1.8-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/d5ddgh9zz26pbmza8np1ivmbwf8ppx7i-xar-minimal-503-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/8fwm3sxvvs7j57w45dghn430blbvjjrm-xcbuild-0.1.1-unstable-2019-11-20' from 'https://cache.nixos.org'...
+copying path '/nix/store/2km0ycmp6978m3xrn2g0f9s572nl1wvf-xcbuild-0.1.1-unstable-2019-11-20-xcrun' from 'https://cache.nixos.org'...
+copying path '/nix/store/pq9jjl9xp9clvwyxkiz6ybfb889vnxgk-ncurses-6.6-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/zxv9l0nbi92j6pj2lv51jl5w3j9snszb-readline-8.3p3' from 'https://cache.nixos.org'...
+copying path '/nix/store/cr279i5ffdzfqnp5q9y85b5n062235gs-gfortran-16.2.0-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/q6r2hxzxy8s727nxk3ja1cw7j0dczx5r-gnutar-1.35' from 'https://cache.nixos.org'...
+copying path '/nix/store/0wr4nv5ngk78c522lwaj9pplz3ynbkya-clang-21.1.8-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/9cm5w53wrj1hvbks4fkggqqbb4n2jxqm-llvm-21.1.8' from 'https://cache.nixos.org'...
+copying path '/nix/store/1vqy2528fc59p2nmrmxqvxji948n35sg-ld64-957.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/1cnmzznmdhmhszh5342pngsnkq0dx3yq-cctools-1010.6-libtool' from 'https://cache.nixos.org'...
+copying path '/nix/store/sgnjhhlh263qc0rb8wbbqn1lmyarrj55-cctools-1010.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/5ar94010shr4272saf89pn0jaha6r4fv-clang-21.1.8' from 'https://cache.nixos.org'...
+copying path '/nix/store/s695l175w4h0kvg7v344lvhq3wi78vr0-cctools-binutils-darwin-1010.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/2zkz5kim8b8qg8f8ngl78mi9wkzbcklw-apple-sdk-14.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/2agdifdil7dh5b7wn8hh7s3mvlcjsaqi-cctools-binutils-darwin-wrapper-1010.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/vca87x7l8ga68dl6zh8ig6y1s84hlgdq-clang-wrapper-21.1.8' from 'https://cache.nixos.org'...
+copying path '/nix/store/x99c954xqhv71l56f8rj3ygqwsxnsyl0-python3-3.13.18' from 'https://cache.nixos.org'...
+copying path '/nix/store/8cpjgs2g8n1hvgmf2gggq7xxp3zchhpm-stdenv-darwin' from 'https://cache.nixos.org'...
+copying path '/nix/store/5gcvyvfk4pb076wkgllk6pdx80wi6kaa-python-catch-conflicts-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/fgchs2sim6kqiviih1zwiazpyk7gfwhl-python3.13-iniconfig-2.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/3mbx6vx5xfskbd6lmpx8r87vc3zbd1h1-python3.13-installer-1.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/gcpghm3mcvldslpcnp6w51i9fl3n2hbh-python3.13-llvmlite-0.49.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/5rp9wsp60cd3bvvx16n7r48299hzc0bm-python3.13-narwhals-2.25.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/qgmjwiyy7af42cypzv3i8gbvh7g2gdwl-python3.13-numpy-2.5.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/sh4g3k9lslc1r6vi02bjs3mwhc12i7ba-python3.13-packaging-26.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/mqnhsh7cp95m4amlxjd9iggjllv73aqp-python3.13-lz4-4.4.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/w6jjczd740n2aq7rwpdp666snfwvyf1s-python3.13-pluggy-1.7.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/3n5cxjkdz0sklqkff88bm91xrjla3i0v-python3.13-psutil-7.2.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/wq05qlpsbnfnab5nr5dyfzsqxcdszi07-python3.13-pygments-2.21.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/qgai9zl3gmvr2kn4q03nvfjw18s9kj1x-python-imports-check-hook.sh' from 'https://cache.nixos.org'...
+copying path '/nix/store/akrwfcygf3gi5ik5vxw00kvr6p8ps05n-python3.13-setuptools-83.0.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/qz5wk9v26hywqw9k1as110mhzj5n87q9-python3.13-threadpoolctl-3.6.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/nfn5ladd0a84nazcy4qvljs9wp1g6aw6-python3.13-pyproject-hooks-1.2.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/z5izhlrddpqwc59s330grnycgaxn6wpr-wrap-python-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/bafj9xkpmk8dblk4sayniz6iydrjdqqi-python3.13-wheel-0.47.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/502dzw48p40vynbdzm1nr6k6sf26i1gw-pypa-install-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/q61cy735vr0rnq1fx5d531s59yxg7acl-python3.13-joblib-1.5.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/s2zbvkpfzzb3x4h2lpsbijwy3gvnym1n-python-runtime-deps-check-hook.sh' from 'https://cache.nixos.org'...
+copying path '/nix/store/yrbxl9iw8li107fbclgpsfzzk66fpksl-python3-3.13.18-env' from 'https://cache.nixos.org'...
+copying path '/nix/store/fqh4zqf120vz3gpjlv5di3fm8idim47d-python3.13-build-1.5.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/slw06g3yyh05r4fvjmd6cmsk8rvw9hz5-pypa-build-hook.sh' from 'https://cache.nixos.org'...
+copying path '/nix/store/w4v26gyvs2pqjzfih33p09svjq0qbgy0-python-metadata-check-hook.sh' from 'https://cache.nixos.org'...
+copying path '/nix/store/1wj0fzyxap597d63zmi6777wd3311nmx-python3.13-pytest-9.1.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/83hkprgfvvrbqx373aqwq3xj2zrwjfwq-pytest-check-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/xmv794a2zpgw36ia0yibyggq9hqkbizn-python3.13-numba-0.67.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/b9xs5vhqix5mf4np4zd0ry55dwdnsybs-openblas-0.3.33' from 'https://cache.nixos.org'...
+copying path '/nix/store/d2s3hxr0hl6ryfwlnspsrvp87ql7hlnc-blas-3' from 'https://cache.nixos.org'...
+copying path '/nix/store/1zprsv08lwms7slg3xlyivnxdqpwpjmk-python3.13-scipy-1.18.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/mpb2xqk3n3x3m0gbyxh56va5smz6kcyp-python3.13-scikit-learn-1.9.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/asdbbwdmikmc6f4c64vwd4prkm0pwgc7-python3.13-pynndescent-0.7.0' from 'https://cache.nixos.org'...
+building '/nix/store/wc7r40z3fb9ynvshdqfj67vjaiqiwbwa-python3.13-fast-hdbscan-0.3.4.drv'...
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-metadata-check-hook.sh
+Using pythonMetadataCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+Using checkPhaseThreadLimitHook
+Running phase: unpackPhase
+unpacking source archive /nix/store/v9gc3xp6mnmm3xy196hvsjcnxsmdfc74-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/setup.py"
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+running egg_info
+creating fast_hdbscan.egg-info
+writing fast_hdbscan.egg-info/PKG-INFO
+writing dependency_links to fast_hdbscan.egg-info/dependency_links.txt
+writing requirements to fast_hdbscan.egg-info/requires.txt
+writing top-level names to fast_hdbscan.egg-info/top_level.txt
+writing manifest file 'fast_hdbscan.egg-info/SOURCES.txt'
+reading manifest file 'fast_hdbscan.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'fast_hdbscan.egg-info/SOURCES.txt'
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/fast_hdbscan
+copying fast_hdbscan/branches.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/numba_kdtree.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/variables.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/__init__.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/boruvka.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/disjoint_set.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/layer_clusters.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/core_graph.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/sub_clusters.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/nndescent.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/hdbscan.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/precomputed.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/kruskal.py -> build/lib/fast_hdbscan
+copying fast_hdbscan/cluster_trees.py -> build/lib/fast_hdbscan
+installing to build/bdist.macosx-14.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-14.0-arm64/wheel
+creating build/bdist.macosx-14.0-arm64/wheel/fast_hdbscan
+copying build/lib/fast_hdbscan/branches.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/numba_kdtree.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/variables.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/__init__.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/boruvka.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/disjoint_set.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/layer_clusters.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/core_graph.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/sub_clusters.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/nndescent.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/hdbscan.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/precomputed.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/kruskal.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+copying build/lib/fast_hdbscan/cluster_trees.py -> build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan
+running install_egg_info
+running egg_info
+writing fast_hdbscan.egg-info/PKG-INFO
+writing dependency_links to fast_hdbscan.egg-info/dependency_links.txt
+writing requirements to fast_hdbscan.egg-info/requires.txt
+writing top-level names to fast_hdbscan.egg-info/top_level.txt
+reading manifest file 'fast_hdbscan.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'fast_hdbscan.egg-info/SOURCES.txt'
+Copying fast_hdbscan.egg-info to build/bdist.macosx-14.0-arm64/wheel/./fast_hdbscan-0.3.4-py3.13.egg-info
+running install_scripts
+creating build/bdist.macosx-14.0-arm64/wheel/fast_hdbscan-0.3.4.dist-info/WHEEL
+creating '/nix/var/nix/builds/nix-2115-2290068047/source/dist/.tmp-chrto668/fast_hdbscan-0.3.4-py3-none-any.whl' and adding 'build/bdist.macosx-14.0-arm64/wheel' to it
+adding 'fast_hdbscan/__init__.py'
+adding 'fast_hdbscan/boruvka.py'
+adding 'fast_hdbscan/branches.py'
+adding 'fast_hdbscan/cluster_trees.py'
+adding 'fast_hdbscan/core_graph.py'
+adding 'fast_hdbscan/disjoint_set.py'
+adding 'fast_hdbscan/hdbscan.py'
+adding 'fast_hdbscan/kruskal.py'
+adding 'fast_hdbscan/layer_clusters.py'
+adding 'fast_hdbscan/nndescent.py'
+adding 'fast_hdbscan/numba_kdtree.py'
+adding 'fast_hdbscan/precomputed.py'
+adding 'fast_hdbscan/sub_clusters.py'
+adding 'fast_hdbscan/variables.py'
+adding 'fast_hdbscan-0.3.4.dist-info/licenses/LICENSE'
+adding 'fast_hdbscan-0.3.4.dist-info/METADATA'
+adding 'fast_hdbscan-0.3.4.dist-info/WHEEL'
+adding 'fast_hdbscan-0.3.4.dist-info/top_level.txt'
+adding 'fast_hdbscan-0.3.4.dist-info/RECORD'
+removing build/bdist.macosx-14.0-arm64/wheel
+Successfully built fast_hdbscan-0.3.4-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for fast_hdbscan-0.3.4-py3-none-any.whl
+Finished executing pythonRuntimeDepsCheck
+Running phase: installPhase
+Executing pypaInstallPhase
+Successfully installed fast_hdbscan-0.3.4-py3-none-any.whl
+Finished executing pypaInstallPhase
+Running phase: pythonOutputDistPhase
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
+Running phase: fixupPhase
+checking for references to /nix/var/nix/builds/nix-2115-2290068047/ in /nix/store/ff0pf93zn473p8mms9y8jhz19mv6s0rq-python3.13-fast-hdbscan-0.3.4-dist...
+patching script interpreter paths in /nix/store/ff0pf93zn473p8mms9y8jhz19mv6s0rq-python3.13-fast-hdbscan-0.3.4-dist
+checking for references to /nix/var/nix/builds/nix-2115-2290068047/ in /nix/store/yfgd6ns5r7v01dnkkh5dcdkmh6p6wqah-python3.13-fast-hdbscan-0.3.4...
+patching script interpreter paths in /nix/store/yfgd6ns5r7v01dnkkh5dcdkmh6p6wqah-python3.13-fast-hdbscan-0.3.4
+stripping (with command strip and flags -S) in /nix/store/yfgd6ns5r7v01dnkkh5dcdkmh6p6wqah-python3.13-fast-hdbscan-0.3.4/lib
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+setting known thread variables to default: 1
+ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+Running phase: pythonRemoveBinBytecodePhase
+Running phase: pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: fast_hdbscan
+Running phase: pythonMetadataCheckPhase
+Executing pythonMetadataCheckPhase
+Running phase: pytestCheckPhase
+Executing pytestCheckPhase
+setting known thread variables to default: 1
+ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+pytest flags: -m pytest
+============================= test session starts ==============================
+platform darwin -- Python 3.13.18, pytest-9.1.1, pluggy-1.7.0
+rootdir: /nix/var/nix/builds/nix-2115-2290068047/source
+configfile: pyproject.toml
+collected 274 items                                                            
+
+fast_hdbscan/tests/test_branches.py s.........                           [  3%]
+fast_hdbscan/tests/test_core_graph.py ...                                [  4%]
+fast_hdbscan/tests/test_edge_cases.py ........                           [  7%]
+fast_hdbscan/tests/test_hdbscan.py ............s........................ [ 21%]
+................                                                         [ 27%]
+fast_hdbscan/tests/test_kdtree.py ...                                    [ 28%]
+fast_hdbscan/tests/test_kruskal.py ..................................... [ 41%]
+.......................................................................F [ 67%]
+F                                                                        [ 68%]
+fast_hdbscan/tests/test_nndescent.py .....ss...............              [ 76%]
+fast_hdbscan/tests/test_plscan.py ...................................... [ 90%]
+.................                                                        [ 96%]
+fast_hdbscan/tests/test_sub_clusters.py s........                        [ 99%]
+fast_hdbscan/tests/test_variables.py .                                   [100%]
+
+=================================== FAILURES ===================================
+_________ test_cannot_link_knn_graph_path[plscan_matrix-euclidean-31] __________
+
+metric = 'euclidean', n_features = 31, model = 'plscan_matrix'
+
+    @pytest.mark.skipif(not HAVE_PYNNDESCENT, reason="pynndescent not installed")
+    @pytest.mark.parametrize("metric,n_features", [("euclidean", 31), ("cosine", 2)])
+    @pytest.mark.parametrize("model", ["hdbscan_groups", "hdbscan_matrix", "plscan_matrix"])
+    def test_cannot_link_knn_graph_path(metric, n_features, model):
+        """CL is honored on the pynndescent path (non-euclidean, or > 30 features)."""
+        rng = np.random.RandomState(0)
+        n_groups, n_sessions = 20, 6
+        # Near-identical pairs of groups merge unless CL keeps them apart
+        centers = np.repeat(rng.normal(scale=10.0, size=(n_groups // 2, n_features)), 2, axis=0)
+        X = np.repeat(centers, n_sessions, axis=0) + rng.normal(
+            scale=0.1, size=(n_groups * n_sessions, n_features)
+        )
+        session = np.tile(np.arange(n_sessions, dtype=np.int32), n_groups)
+    
+        if model == "hdbscan_groups":
+            clusterer = HDBSCAN(min_cluster_size=4, min_samples=2, metric=metric,
+                                algorithm="kruskal", cannot_link_groups=session)
+        elif model == "hdbscan_matrix":
+            clusterer = HDBSCAN(min_cluster_size=4, min_samples=2, metric=metric,
+                                algorithm="kruskal", cannot_link=_groups_to_cl_matrix(session))
+        else:
+            clusterer = PLSCAN(base_min_cluster_size=4, metric=metric,
+                               algorithm="kruskal", cannot_link=_groups_to_cl_matrix(session))
+        labels = clusterer.fit(X).labels_
+    
+        assert labels.max() >= 0
+>       assert _check_cl_violations(labels, _groups_to_cl_pairs(session)) == []
+E       assert [(0, 6), (0, ... (0, 36), ...] == []
+E         
+E         Left contains 486 more items, first extra item: (0, 6)
+E         Use -v to get more diff
+
+fast_hdbscan/tests/test_kruskal.py:1900: AssertionError
+___________ test_cannot_link_knn_graph_path[plscan_matrix-cosine-2] ____________
+
+metric = 'cosine', n_features = 2, model = 'plscan_matrix'
+
+    @pytest.mark.skipif(not HAVE_PYNNDESCENT, reason="pynndescent not installed")
+    @pytest.mark.parametrize("metric,n_features", [("euclidean", 31), ("cosine", 2)])
+    @pytest.mark.parametrize("model", ["hdbscan_groups", "hdbscan_matrix", "plscan_matrix"])
+    def test_cannot_link_knn_graph_path(metric, n_features, model):
+        """CL is honored on the pynndescent path (non-euclidean, or > 30 features)."""
+        rng = np.random.RandomState(0)
+        n_groups, n_sessions = 20, 6
+        # Near-identical pairs of groups merge unless CL keeps them apart
+        centers = np.repeat(rng.normal(scale=10.0, size=(n_groups // 2, n_features)), 2, axis=0)
+        X = np.repeat(centers, n_sessions, axis=0) + rng.normal(
+            scale=0.1, size=(n_groups * n_sessions, n_features)
+        )
+        session = np.tile(np.arange(n_sessions, dtype=np.int32), n_groups)
+    
+        if model == "hdbscan_groups":
+            clusterer = HDBSCAN(min_cluster_size=4, min_samples=2, metric=metric,
+                                algorithm="kruskal", cannot_link_groups=session)
+        elif model == "hdbscan_matrix":
+            clusterer = HDBSCAN(min_cluster_size=4, min_samples=2, metric=metric,
+                                algorithm="kruskal", cannot_link=_groups_to_cl_matrix(session))
+        else:
+            clusterer = PLSCAN(base_min_cluster_size=4, metric=metric,
+                               algorithm="kruskal", cannot_link=_groups_to_cl_matrix(session))
+        labels = clusterer.fit(X).labels_
+    
+        assert labels.max() >= 0
+>       assert _check_cl_violations(labels, _groups_to_cl_pairs(session)) == []
+E       assert [(30, 36), (4...(27, 39), ...] == []
+E         
+E         Left contains 10 more items, first extra item: (30, 36)
+E         Use -v to get more diff
+
+fast_hdbscan/tests/test_kruskal.py:1900: AssertionError
+=========================== short test summary info ============================
+FAILED fast_hdbscan/tests/test_kruskal.py::test_cannot_link_knn_graph_path[plscan_matrix-euclidean-31] - assert [(0, 6), (0, ... (0, 36), ...] == []
+FAILED fast_hdbscan/tests/test_kruskal.py::test_cannot_link_knn_graph_path[plscan_matrix-cosine-2] - assert [(30, 36), (4...(27, 39), ...] == []
+============= 2 failed, 267 passed, 5 skipped in 144.33s (0:02:24) =============
+error: Cannot build '/nix/store/wc7r40z3fb9ynvshdqfj67vjaiqiwbwa-python3.13-fast-hdbscan-0.3.4.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/ff0pf93zn473p8mms9y8jhz19mv6s0rq-python3.13-fast-hdbscan-0.3.4-dist
+         /nix/store/yfgd6ns5r7v01dnkkh5dcdkmh6p6wqah-python3.13-fast-hdbscan-0.3.4
+       Last 25 log lines:
+       >         session = np.tile(np.arange(n_sessions, dtype=np.int32), n_groups)
+       >     
+       >         if model == "hdbscan_groups":
+       >             clusterer = HDBSCAN(min_cluster_size=4, min_samples=2, metric=metric,
+       >                                 algorithm="kruskal", cannot_link_groups=session)
+       >         elif model == "hdbscan_matrix":
+       >             clusterer = HDBSCAN(min_cluster_size=4, min_samples=2, metric=metric,
+       >                                 algorithm="kruskal", cannot_link=_groups_to_cl_matrix(session))
+       >         else:
+       >             clusterer = PLSCAN(base_min_cluster_size=4, metric=metric,
+       >                                algorithm="kruskal", cannot_link=_groups_to_cl_matrix(session))
+       >         labels = clusterer.fit(X).labels_
+       >     
+       >         assert labels.max() >= 0
+       > >       assert _check_cl_violations(labels, _groups_to_cl_pairs(session)) == []
+       > E       assert [(30, 36), (4...(27, 39), ...] == []
+       > E         
+       > E         Left contains 10 more items, first extra item: (30, 36)
+       > E         Use -v to get more diff
+       >
+       > fast_hdbscan/tests/test_kruskal.py:1900: AssertionError
+       > =========================== short test summary info ============================
+       > FAILED fast_hdbscan/tests/test_kruskal.py::test_cannot_link_knn_graph_path[plscan_matrix-euclidean-31] - assert [(0, 6), (0, ... (0, 36), ...] == []
+       > FAILED fast_hdbscan/tests/test_kruskal.py::test_cannot_link_knn_graph_path[plscan_matrix-cosine-2] - assert [(30, 36), (4...(27, 39), ...] == []
+       > ============= 2 failed, 267 passed, 5 skipped in 144.33s (0:02:24) =============
+       For full logs, run:
+         nix log /nix/store/wc7r40z3fb9ynvshdqfj67vjaiqiwbwa-python3.13-fast-hdbscan-0.3.4.drv

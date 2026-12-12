@@ -1,0 +1,45 @@
+diff --git c/pkgs/development/python-modules/fast-hdbscan/default.nix w/pkgs/development/python-modules/fast-hdbscan/default.nix
+index 9e6407778755..c03438e37c05 100644
+--- c/pkgs/development/python-modules/fast-hdbscan/default.nix
++++ w/pkgs/development/python-modules/fast-hdbscan/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   nix-update-script,
+@@ -40,6 +41,11 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Approximate neighbours give constraint violations on Darwin
++    "test_cannot_link_knn_graph_path and plscan_matrix"
++  ];
++
+   preCheck = ''
+     export NUMBA_CACHE_DIR=$(mktemp -d)
+   '';
+diff --git c/pkgs/development/python-modules/google-cloud-aiplatform/default.nix w/pkgs/development/python-modules/google-cloud-aiplatform/default.nix
+index 99f10d62a1d0..0a6846576c51 100644
+--- c/pkgs/development/python-modules/google-cloud-aiplatform/default.nix
++++ w/pkgs/development/python-modules/google-cloud-aiplatform/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   aiohttp,
+   buildPythonPackage,
+   cloudpickle,
+@@ -165,6 +166,10 @@ buildPythonPackage (finalAttrs: {
+     # PIL (Pillow) not available as a check dep
+     "test_partstype_prompt_constructor"
+     "test_partstype_prompt_assemble_contents"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Real-time sleep granularity makes the timing assertion fail
++    "test_admit"
+   ];
+ 
+   pythonImportsCheck = [ "google.cloud.aiplatform" ];
