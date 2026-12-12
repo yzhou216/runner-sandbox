@@ -1,0 +1,34 @@
+diff --git c/pkgs/development/python-modules/aiounifi/default.nix w/pkgs/development/python-modules/aiounifi/default.nix
+index 9889e8cf7faf..d40e5fa1e955 100644
+--- c/pkgs/development/python-modules/aiounifi/default.nix
++++ w/pkgs/development/python-modules/aiounifi/default.nix
+@@ -34,6 +34,12 @@ buildPythonPackage (finalAttrs: {
+     substituteInPlace pyproject.toml \
+       --replace-fail "setuptools==84.2.1" "setuptools" \
+       --replace-fail "wheel==0.48.0" "wheel"
++
++    # Bind the test server to a free port so concurrent builds do not collide
++    substituteInPlace tests/test_controller.py \
++      --replace-fail "await aiohttp_server(app, port=8443, ssl=ssl_context)" "server = await aiohttp_server(app, ssl=ssl_context)" \
++      --replace-fail 'ClientSession(), "0.0.0.0", username="user", password="pass", ssl_context=False' \
++        'ClientSession(), "0.0.0.0", username="user", password="pass", port=server.port, ssl_context=False'
+   '';
+ 
+   build-system = [ setuptools ];
+diff --git c/pkgs/development/python-modules/pymodbus/default.nix w/pkgs/development/python-modules/pymodbus/default.nix
+index 76c4e7e44879..9a916c3db781 100644
+--- c/pkgs/development/python-modules/pymodbus/default.nix
++++ w/pkgs/development/python-modules/pymodbus/default.nix
+@@ -27,6 +27,12 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-0SP9Dm2Kedm6ozjlqydHGNi1O/DwIOTXk6WQUQcLtzo=";
+   };
+ 
++  postPatch = ''
++    # Bind the test server to a free port so concurrent builds do not collide
++    substituteInPlace test/server/test_startstop.py \
++      --replace-fail '("127.0.0.1", 9118)' '("127.0.0.1", 0)'
++  '';
++
+   __darwinAllowLocalNetworking = true;
+ 
+   build-system = [ setuptools ];
