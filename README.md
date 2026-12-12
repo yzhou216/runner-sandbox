@@ -4,44 +4,46 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Hugs and MicroHs FreeBSD fixes tested at upstream HEAD before sending them upstream
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Two fixes that the Nixpkgs GHC bootstrap chain (NixOS/nixpkgs#599558) carries
+as patches, tested on FreeBSD 15.1-RELEASE-p6 amd64 (vmactions/freebsd-vm on
+ubuntu-24.04, base clang 19.1.7) at the upstream commits of 2026-12-11.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Hugs (augustss/hugs98-plus-Sep2006 c447d1c)
 
-## Setup
+`bash tools/ci/build.sh`, the project's CI build, with `gmake` as `make`:
 
-Fork this repository, then clone it into the agent's skills directory:
+| Tree | Result | Run |
+| --- | --- | --- |
+| c447d1c | fails: `HsBase.h:154:12: error: conflicting types for 'execvpe'` against FreeBSD's `unistd.h` | 48879410147 |
+| c447d1c + Nixpkgs `execvpe.patch` | fails: hsc2hs says "Can't find gcc", check.py reports base, network and unix missing | 48879410147 |
+| fork branch `freebsd-build` 7e0f6be (rename + hsc2hs runs `cc`) | passes, cpphs fixtures and installed-copy check included | 48889075879 |
+| same, Ubuntu 24.04 with `CC=gcc-14` | passes | 48889075879 |
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+Sent as augustss/hugs98-plus-Sep2006#1.  MSYS2's `mingw-w64-i686-gcc`, used
+by the project's Windows job, ships `cc.exe`.
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+## MicroHs (augustss/MicroHs d9029a6a)
 
-## Contributing
+`gmake bin/mhs`, then a hello world compiled and run from another directory
+with `bin/mhs` started by its full path, from `PATH`, and through a symlink
+(run 48884061139):
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
+| Tree | full path | `PATH` | symlink |
+| --- | --- | --- | --- |
+| d9029a6a | ok | `Module not found: Prelude` | `Module not found: Prelude` |
+| d9029a6a + `freebsd-executable-path.patch` | ok | ok | ok |
 
-## License
+Sent as augustss/MicroHs#589 (fork branch `freebsd-executable-path`,
+dbbf0f23).
 
-Licensed under `0BSD OR CC0-1.0`
+## Workflows
+
+- `upstream-patches-hugs-microhs-freebsd.yml` (removed in 0041d7c): run
+  48879410147, both projects with and without the Nixpkgs patches.  Its
+  MicroHs jobs failed because the test file `Hello.hs` had no
+  `module Hello` header, so even the full-path case failed.
+- `upstream-patches-microhs-freebsd.yml`: run 48884061139, MicroHs again with
+  a `Hello` module.
+- `upstream-patches-hugs-freebsd.yml`: run 48889075879, the Hugs fork branch.
