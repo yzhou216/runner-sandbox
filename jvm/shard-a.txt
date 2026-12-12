@@ -1,1 +1,1 @@
-traccar-debug	traccar	{ gradleFlags = [ "--debug" "--stacktrace" ]; }
+traccar-opts	traccar	{ env = o.env // { _JAVA_OPTIONS = "-Djava.net.preferIPv4Stack=true"; JDK_JAVA_OPTIONS = "-Djava.net.preferIPv4Stack=true"; }; gradleFlags = [ "--stacktrace" ]; }
