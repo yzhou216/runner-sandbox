@@ -1,0 +1,36 @@
+diff --git i/pkgs/by-name/cs/cspell/package.nix w/pkgs/by-name/cs/cspell/package.nix
+index 175643ee5ae6..5187c17c2349 100644
+--- i/pkgs/by-name/cs/cspell/package.nix
++++ w/pkgs/by-name/cs/cspell/package.nix
+@@ -48,6 +48,13 @@ stdenv.mkDerivation (finalAttrs: {
+     gitMinimal
+   ];
+ 
++  # pnpm 12 shims of workspace packages run under /bin/sh, which is bash 3.2 on
++  # Darwin and looks helpers such as sed up in a system path that the sandbox hides
++  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    find . -type d -path "*/node_modules/.bin" -not -path "./node_modules/*" -print0 |
++      while IFS= read -r -d "" dir; do patchShebangs "$dir"; done
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+ 
+diff --git i/pkgs/by-name/et/etherpad-lite/package.nix w/pkgs/by-name/et/etherpad-lite/package.nix
+index e51bacb7f0bb..cb5ab19de2a0 100644
+--- i/pkgs/by-name/et/etherpad-lite/package.nix
++++ w/pkgs/by-name/et/etherpad-lite/package.nix
+@@ -45,6 +45,13 @@ stdenv.mkDerivation (finalAttrs: {
+     nodejs
+   ];
+ 
++  # pnpm 12 shims of workspace packages run under /bin/sh, which is bash 3.2 on
++  # Darwin and looks helpers such as sed up in a system path that the sandbox hides
++  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    find . -type d -path "*/node_modules/.bin" -not -path "./node_modules/*" -print0 |
++      while IFS= read -r -d "" dir; do patchShebangs "$dir"; done
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+     NODE_ENV="production" pnpm run build:etherpad

@@ -2,26 +2,43 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Debug build of cspell on aarch64-darwin with sandbox = true.
+# Builds the packages of node/shard-*.txt on aarch64-darwin, from Nixpkgs
+# master, from master with node/fix.patch (fixes
+# or with node/sysapp.patch, under the sandbox mode of the matrix entry.
 name: nixpkgs darwin sandbox node
 on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
 jobs:
   build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { variant: fixed, sandbox: "true", shard: a }
+          - { variant: fixed, sandbox: "true", shard: b }
     runs-on: macos-latest
-    timeout-minutes: 120
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@master
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-          extra_nix_config: sandbox = true
-      - name: Debug
+          extra_nix_config: sandbox = ${{ matrix.sandbox }}
+      - name: Build the shard
         env:
           REV: a39616e2c1c51a6ce9c7476f98004d7c4723dc06
-        run: bash node/debug.sh
-      - name: Show
+          VARIANT: ${{ matrix.variant }}
+        run: bash -x node/build.sh ${{ matrix.shard }}
+      - name: Pack the results
         if: always()
-        run: grep -a -v "interpreter directive" results/dbg.log | tail -150
+        run: tar -cf results.tar results
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.variant }}-${{ matrix.sandbox }}-${{ matrix.shard }}
+          path: results.tar
