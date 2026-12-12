@@ -24,13 +24,17 @@ server-recv.log, and inputs.txt lists how many input messages the server
 received on the input channel for every key sent.  The lightyear_transport
 0.26.4 receiver of a sequenced reliable channel delivers a resent copy of
 its latest message again, so the server now and then applies one key twice.
-A failed check of a client's step whose keys include one the server received
-more than once is therefore known, not failed: result.json lists it under
-"known" as a lightyear duplicate delivery, and the job passes.
+When a step of Client.play or of multi-client.py does not show up and the
+server received one of its keys twice, the model applies that key twice and
+the step is checked again, so the script goes on.  A failed check of a
+client's step whose keys include one the server received more than once is
+known, not failed: result.json lists it under "known" as a lightyear
+duplicate delivery, and the job passes.
 """
 
 from datetime import datetime
 
+import copy
 import json
 import math
 import os
@@ -906,6 +910,14 @@ class Harness:
         counts = {channel: len(seen) for channel, seen in channels.items()}
         return counts, keys, per_key
 
+    def received(self, name, since):
+        """The keys sent to a client since `since`, in order, as (time sent,
+        key, input messages the server received for it so far)."""
+        _, keys, per_key = self.receptions()
+        return [(sent, key, len(times))
+                for (sent, who, key), times in zip(keys, per_key)
+                if who == name and sent >= since]
+
     def input_report(self, counts, keys, per_key):
         """Write inputs.txt: the input messages the server received per key."""
         if not self.keys_sent:
@@ -998,6 +1010,7 @@ def split_server_output(stream, log_path, recv_path):
                 log.flush()
             elif RECEIVED.match(ANSI.sub("", line)):
                 recv.write(ANSI.sub("", line))
+                recv.flush()
 
 
 def copy_with_time(stream, path):
@@ -1198,12 +1211,39 @@ class Client:
             time.sleep(0.1)
 
     def play(self, step, keys, game, timeout=10.0, gap=0.25):
-        """Send a piece's keys, let it lock, and check the next spawn."""
+        """Send a piece's keys, let it lock, and check the next spawn.
+
+        If the step does not show up and the server received one of the keys
+        twice, the step is checked again against the model with that key
+        applied twice, right after itself: the second copy arrives about
+        50 ms after the first, before the next key.
+        """
+        before = copy.deepcopy(game)
+        since = time.time()
         self.keys(keys, game, gap)
         game.settle()
         if game.over:
             return None
-        return self.expect(step, game, timeout)
+        try:
+            return self.expect(step, game, timeout)
+        except StepFailed:
+            sent = self.h.received(self.name, since)
+            if all(count <= 1 for _, _, count in sent):
+                raise
+        redone = copy.deepcopy(before)
+        for _, key, count in sent:
+            for _ in range(max(count, 1)):
+                redone.press(key)
+        redone.settle()
+        game.__dict__.update(redone.__dict__)
+        twice = [f"{at - self.h.wall0:.2f} {key} x{count}"
+                 for at, key, count in sent if count > 1]
+        self.h.log(f"{self.name}: {step}: the server received "
+                   f"{', '.join(twice)}; checking again with the keys "
+                   f"applied as often")
+        if game.over:
+            return None
+        return self.expect(f"{step}-again", game, timeout)
 
     def measure_fall(self, step, game, timeout=30.0):
         """Watch the active piece fall alone until it lands.

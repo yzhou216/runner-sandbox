@@ -71,7 +71,8 @@ PLANS = {
         "Left Left Left Down",
     ],
 }
-FILLERS = ("Left Left Left", "Right Right Right")
+# Fillers end with Down so that the script waits for every move to show
+FILLERS = ("Left Left Left Down", "Right Right Right Down")
 
 # Gravity at level 0, which these games never leave
 ROW_SECONDS = 48 / 60
@@ -204,10 +205,31 @@ def landing_room(g, keys):
     return model.drop_distance() if model.active else -1
 
 
+def redo(h, c, g, since, applied, step, only=None):
+    """Apply again, on the model, every key sent to the client since `since`
+    whose input message the server received twice, which the server then
+    applied twice (see m2.py).  The second copy arrives about 50 ms after the
+    first, before the script sends the next key.  `only` limits the keys
+    considered.  Returns whether there was such a key."""
+    found = [(at, key) for at, key, count in h.received(c.name, since)
+             if count > 1 and (at, key) not in applied
+             and (only is None or key in only)]
+    for at, key in found:
+        applied.add((at, key))
+        g.press(key)
+        h.log(f"{c.name}: {step}: the server received {key} sent at "
+              f"{at - h.wall0:.2f} s twice; the model applies it again")
+    return bool(found)
+
+
 def send_keys(h, c, g, keys, step, pace, timeout=5.0):
     """Send the keys of an entry one at a time.  After a key that moves,
-    rotates or holds the piece, wait until the screen shows its effect; a
-    key that was lost or applied twice fails the step here."""
+    rotates or holds the piece, wait until the screen shows its effect.  A
+    key whose effect does not show fails the step here, unless the server
+    received it twice: the model then applies it again and the wait goes
+    on.  A z received twice is applied again after the last key."""
+    since = time.time()
+    applied = set()
     for index, key in enumerate(keys, 1):
         checked = changes_piece(g, key) and index < len(keys)
         pressed = time.monotonic()
@@ -215,14 +237,22 @@ def send_keys(h, c, g, keys, step, pace, timeout=5.0):
         if not checked:
             continue
         deadline = pressed + timeout
+        redone = False
         while True:
             _, _, problems = c.matches(g)
             if not problems:
-                pace.note("key", time.monotonic() - pressed)
+                if not redone:
+                    pace.note("key", time.monotonic() - pressed)
                 break
             if time.monotonic() > deadline:
-                c.expect(f"{step}-key-{index}-{key}", g, 0, texts={})
+                if not redo(h, c, g, since, applied, step):
+                    c.expect(f"{step}-key-{index}-{key}", g, 0, texts={})
+                redone = True
+                deadline = time.monotonic() + timeout
             time.sleep(0.05)
+    if "z" in keys:
+        time.sleep(KEY_LAG)
+        redo(h, c, g, since, applied, step, only=("z",))
 
 
 def sync(h, c, g, step, timeout=60):
