@@ -49,6 +49,7 @@
           crate = arguments // {
             cargoArtifacts = craneLib.buildDepsOnly arguments;
           };
+          geoai = craneLib.buildPackage (crate // { doCheck = false; });
           # Python bindings, built by maturin from the shared Cargo.lock
           python = pkgs.python3Packages.buildPythonPackage {
             pname = "geoai";
@@ -86,7 +87,7 @@
         in
         {
           packages = {
-            default = craneLib.buildPackage (crate // { doCheck = false; });
+            default = geoai;
             inherit python;
           };
 
@@ -111,6 +112,9 @@
               reuse --root ${./.} lint
               touch $out
             '';
+          }
+          // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+            storage = pkgs.testers.runNixOSTest (import ./tests/storage.nix { inherit pkgs geoai python; });
           };
 
           devShells.default = pkgs.mkShell {

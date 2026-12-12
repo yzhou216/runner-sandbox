@@ -66,8 +66,10 @@ cargo test
 ```
 
 `nix flake check` runs the checks of the pre-push hook in `.githooks`: Clippy,
-the tests, and the formatting, Markdown, and licensing checks.  `nix develop`
-enables the hook and provides Git LFS and the Markdown and licensing tools.
+the tests, and the formatting, Markdown, and licensing checks.  On GNU/Linux,
+it also tests object storage in NixOS virtual machines, which requires KVM.
+`nix develop` enables the hook and provides Git LFS and the Markdown and
+licensing tools.
 
 ## Documentation
 

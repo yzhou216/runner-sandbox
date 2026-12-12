@@ -14,7 +14,7 @@ env:
   HTTPS_RASTER: https://raw.githubusercontent.com/OSGeo/gdal/v3.10.0/autotest/gcore/data/byte.tif
   S3_RASTER: s3://elevation-tiles-prod/geotiff/0/0/0.tif
 jobs:
-  vm:
+  flake-check:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -30,17 +30,7 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           extra_nix_config: |
             system-features = nixos-test benchmark big-parallel kvm
-      - name: Test object storage in NixOS virtual machines
-        run: nix build -L --impure --expr "import ./storage.nix { workspace = \"$PWD\"; }"
-  flake-check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@master
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Check the flake of geoai
+      - name: Check the flake of geoai, its NixOS test included
         run: nix flake check -L --keep-going "git+file://$PWD?dir=geoai&shallow=1"
   native:
     strategy:

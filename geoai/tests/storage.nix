@@ -2,21 +2,20 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# NixOS virtual machines that test the object storage of geoai, whose tree is
-# in geoai/.  `storage` runs Garage behind nginx, which serves its S3 API on
-# port 443 and a directory of files on port 8443, both over TLS with a
-# certificate from a test CA.  `client` trusts that CA through its system
-# trust store and runs geoai and its Python package.  The flake of geoai
-# comes from the clone at WORKSPACE as a Git repository.
-#
-# Usage: nix build --impure --expr 'import ./storage.nix { workspace = "WORKSPACE"; }'
-{ workspace }:
+# NixOS virtual machines that test reading and writing objects, run by
+# `nix flake check` on GNU/Linux with KVM.  `storage` runs Garage behind
+# nginx, which serves its S3 API on port 443 and a directory of files on port
+# 8443, both over TLS with a certificate from a test CA.  `client` trusts
+# that CA through its system trust store and runs geoai and its Python
+# package.
+{
+  pkgs,
+  geoai,
+  python,
+}:
 let
-  geoai = builtins.getFlake "git+file://${workspace}?dir=geoai&shallow=1";
-  system = "x86_64-linux";
-  pkgs = geoai.inputs.nixpkgs.legacyPackages.${system};
-  pga = ./geoai/tests/data/PGA_250y.tif;
-  reference = ./geoai/tests/data/hazard_earthquake.tif;
+  pga = ./data/PGA_250y.tif;
+  reference = ./data/hazard_earthquake.tif;
   # Output of 32-bit numbers, 55 MB, which is uploaded in parts
   scaled = pkgs.writeText "scaled.scm" ''
     (define-hazard (scaled pga)
@@ -77,7 +76,7 @@ let
     sslCertificateKey = "${certificates}/storage.key";
   };
 in
-pkgs.testers.runNixOSTest {
+{
   name = "geoai-storage";
 
   nodes.storage = {
@@ -135,16 +134,12 @@ pkgs.testers.runNixOSTest {
 
   nodes.client = {
     environment.systemPackages = [
-      geoai.packages.${system}.default
-      (pkgs.python3.withPackages (_: [ geoai.packages.${system}.python ]))
+      geoai
+      (pkgs.python3.withPackages (_: [ python ]))
       pkgs.s5cmd
       pkgs.gdalMinimal
     ];
     security.pki.certificateFiles = [ "${certificates}/ca.pem" ];
-    nix.settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
     virtualisation.memorySize = 4096;
     virtualisation.cores = 2;
     virtualisation.diskSize = 2048;
