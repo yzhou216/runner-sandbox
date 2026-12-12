@@ -1,0 +1,74 @@
+diff --git a/pkgs/by-name/gd/gd/package.nix b/pkgs/by-name/gd/gd/package.nix
+index a8e835c0b12a..eea12d277adf 100644
+--- a/pkgs/by-name/gd/gd/package.nix
++++ b/pkgs/by-name/gd/gd/package.nix
+@@ -6,6 +6,7 @@
+   autoconf,
+   automake,
+   pkg-config,
++  perl,
+   zlib,
+   libpng,
+   libjpeg,
+@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    perl # Shebang of bin/bdftogd
+     zlib
+     freetype
+     libpng
+diff --git a/pkgs/by-name/um/umockdev/package.nix b/pkgs/by-name/um/umockdev/package.nix
+index c7a1357dbddc..53f760cc3fe4 100644
+--- a/pkgs/by-name/um/umockdev/package.nix
++++ b/pkgs/by-name/um/umockdev/package.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   lib,
++  bashNonInteractive,
+   docbook-xsl-nons,
+   fetchurl,
+   glib,
+@@ -63,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of bin/umockdev-wrapper
+     glib
+     systemdMinimal
+     libpcap
+@@ -79,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   strictDeps = true;
++  __structuredAttrs = true;
+ 
+   mesonFlags = [
+     "-Dgtk_doc=true"
+diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
+index 09a33cd070bd..9c2fb0bb9d00 100644
+--- a/pkgs/by-name/xt/xterm/package.nix
++++ b/pkgs/by-name/xt/xterm/package.nix
+@@ -19,6 +19,7 @@
+   nixosTests,
+   pkgsCross,
+   gitUpdater,
++  bashNonInteractive,
+   enableDecLocator ? true,
+ }:
+ 
+@@ -42,9 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+     pkg-config
+     fontconfig
++    # configure probes for luit on PATH and bakes its path into the locale
++    # converter resource; luit stays in buildInputs for the run-time feature
++    luit
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebangs of bin/uxterm and bin/koi8rxterm
+     libxaw
+     xorgproto
+     libxt

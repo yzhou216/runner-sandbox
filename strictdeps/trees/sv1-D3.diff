@@ -1,0 +1,90 @@
+diff --git a/pkgs/by-name/gr/graphviz/package.nix b/pkgs/by-name/gr/graphviz/package.nix
+index 9af4534b9e97..6682f521f299 100644
+--- a/pkgs/by-name/gr/graphviz/package.nix
++++ b/pkgs/by-name/gr/graphviz/package.nix
+@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    python3 # Shebang of bin/dot_sandbox, also used at build time
+     libpng
+     libjpeg
+     expat
+diff --git a/pkgs/by-name/r/R/package.nix b/pkgs/by-name/r/R/package.nix
+index c604331346bf..d3b3cd72f401 100644
+--- a/pkgs/by-name/r/R/package.nix
++++ b/pkgs/by-name/r/R/package.nix
+@@ -43,6 +43,18 @@
+ 
+ assert (!blas.isILP64) && (!lapack.isILP64);
+ 
++let
++  texlive = texliveSmall.withPackages (
++    ps: with ps; [
++      inconsolata
++      helvetic
++      ps.texinfo
++      fancyvrb
++      cm-super
++      rsfs
++    ]
++  );
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "R";
+   version = "4.6.1";
+@@ -68,6 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     tzdata
+     which
++    # makeinfo and texi2dvi build the info and PDF manuals (install-info and
++    # install-pdf); strictDeps keeps buildInputs off the build PATH
++    texinfo
++    texlive
+   ];
+   buildInputs = [
+     bzip2
+@@ -83,16 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pango
+     pcre2
+     readline
+-    (texliveSmall.withPackages (
+-      ps: with ps; [
+-        inconsolata
+-        helvetic
+-        ps.texinfo
+-        fancyvrb
+-        cm-super
+-        rsfs
+-      ]
+-    ))
++    texlive
+     xz
+     zlib
+     less
+diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
+index c1b63fceeab6..5b7b4f57c1b3 100644
+--- a/pkgs/development/compilers/ecl/default.nix
++++ b/pkgs/development/compilers/ecl/default.nix
+@@ -33,6 +33,9 @@ stdenv.mkDerivation rec {
+     hash = "sha256-oBpbzajFtz5Z3aNJT9E+X+xdtqodrXgsPMO7V/FjNDU=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     libtool
+     autoconf
+@@ -86,6 +89,11 @@ stdenv.mkDerivation rec {
+     }"
+   '';
+ 
++  # ecl-config runs on the build platform
++  postFixup = ''
++    patchShebangs --build $out/bin/ecl-config
++  '';
++
+   # ECL is used as a bootstrap compiler for SBCL.
+   passthru.tests.sbcl = sbcl;
+ 

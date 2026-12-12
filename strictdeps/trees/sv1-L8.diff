@@ -1,0 +1,45 @@
+diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
+index 076f34e74b76..2ecbfe638c3a 100644
+--- a/pkgs/by-name/ar/arrow-cpp/package.nix
++++ b/pkgs/by-name/ar/arrow-cpp/package.nix
+@@ -232,6 +232,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # fails tests on glibc with this enabled
+   hardeningDisable = [ "glibcxxassertions" ];
+ 
++  strictDeps = true;
++
+   preConfigure = ''
+     patchShebangs build-support/
+     substituteInPlace "src/arrow/vendored/datetime/tz.cpp" \
+diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
+index 72605eee52f6..520d7d731839 100644
+--- a/pkgs/by-name/bl/bluez/package.nix
++++ b/pkgs/by-name/bl/bluez/package.nix
+@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     readline
+     udev
+   ];
++  strictDeps = true;
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+diff --git a/pkgs/by-name/ne/netpbm/package.nix b/pkgs/by-name/ne/netpbm/package.nix
+index 29fadb554a59..c05b6f4bc178 100644
+--- a/pkgs/by-name/ne/netpbm/package.nix
++++ b/pkgs/by-name/ne/netpbm/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchsvn,
++  bashNonInteractive,
+   pkg-config,
+   libjpeg,
+   libpng,
+@@ -49,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxml2
+     libtiff
+     jbigkit
++    bashNonInteractive # Shebang of bin/ppmquant
+   ]
+   ++ lib.optional enableX11 libx11;
+ 

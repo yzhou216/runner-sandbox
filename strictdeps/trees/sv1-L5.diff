@@ -1,0 +1,39 @@
+diff --git a/pkgs/by-name/li/libcamera/package.nix b/pkgs/by-name/li/libcamera/package.nix
+index e5cb4edf534c..6055e3f45e5f 100644
+--- a/pkgs/by-name/li/libcamera/package.nix
++++ b/pkgs/by-name/li/libcamera/package.nix
+@@ -1,5 +1,6 @@
+ {
+   stdenv,
++  bashNonInteractive,
+   fetchFromGitLab,
+   testers,
+   nix-update-script,
+@@ -77,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of bin/libcamerify
+     # IPA and signing
+     openssl
+ 
+diff --git a/pkgs/by-name/w3/w3m/package.nix b/pkgs/by-name/w3/w3m/package.nix
+index 9014f39f8256..5feda6112fe5 100644
+--- a/pkgs/by-name/w3/w3m/package.nix
++++ b/pkgs/by-name/w3/w3m/package.nix
+@@ -6,6 +6,7 @@
+   boehmgc,
+   gettext,
+   zlib,
++  bashNonInteractive,
+   sslSupport ? true,
+   openssl,
+   graphicsSupport ? !stdenv.hostPlatform.isDarwin,
+@@ -82,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+     updateAutotoolsGnuConfigScriptsHook
+   ];
+   buildInputs = [
++    bashNonInteractive # Shebang of libexec/w3m/cgi-bin/w3mdict.cgi
+     ncurses
+     boehmgc
+     zlib

@@ -1,0 +1,12 @@
+diff --git a/pkgs/by-name/gr/graphviz/package.nix b/pkgs/by-name/gr/graphviz/package.nix
+index 9af4534b9e97..6682f521f299 100644
+--- a/pkgs/by-name/gr/graphviz/package.nix
++++ b/pkgs/by-name/gr/graphviz/package.nix
+@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    python3 # Shebang of bin/dot_sandbox, also used at build time
+     libpng
+     libjpeg
+     expat

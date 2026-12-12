@@ -1,0 +1,40 @@
+diff --git a/pkgs/by-name/el/elfutils/package.nix b/pkgs/by-name/el/elfutils/package.nix
+index b0124617be22..3f3a098a5e35 100644
+--- a/pkgs/by-name/el/elfutils/package.nix
++++ b/pkgs/by-name/el/elfutils/package.nix
+@@ -10,6 +10,7 @@
+   zlib,
+   zstd,
+   bzip2,
++  bashNonInteractive,
+   bison,
+   flex,
+   gettext,
+@@ -93,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+   ];
+   buildInputs = [
++    bashNonInteractive # Shebang of bin/eu-make-debug-archive
+     zlib
+     zstd
+     bzip2
+diff --git a/pkgs/by-name/pc/pcsclite/package.nix b/pkgs/by-name/pc/pcsclite/package.nix
+index c82bd4d3d8ac..4c0a7ebfbe96 100644
+--- a/pkgs/by-name/pc/pcsclite/package.nix
++++ b/pkgs/by-name/pc/pcsclite/package.nix
+@@ -22,6 +22,7 @@
+   polkitSupport ? false,
+   nixosTests,
+   runCommand,
++  bashNonInteractive,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -103,6 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of the installed share/doc/pcsc-lite/setup_spy.sh
+     python3
+   ]
+   ++ lib.optionals systemdSupport [ systemdLibs ]

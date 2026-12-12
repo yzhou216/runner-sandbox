@@ -20,6 +20,9 @@
   # with those hooks swapped into its inputs, so that only the package and
   # the hooks rebuild
   hookRev ? "",
+  # Local nixpkgs tree to build from instead of the fork commit treeRev:
+  # verify.sh unpacks chanRev there and applies strictdeps/trees/<name>.diff
+  treePath ? "",
   system ? builtins.currentSystem,
 }:
 let
@@ -27,7 +30,12 @@ let
     allowUnfree = true;
     allowInsecurePredicate = _: true;
   };
-  fixed = import (builtins.fetchTarball "https://github.com/yzhou216/nixpkgs/archive/${treeRev}.tar.gz") {
+  fixed = import (
+    if treePath != "" then
+      /. + treePath
+    else
+      builtins.fetchTarball "https://github.com/yzhou216/nixpkgs/archive/${treeRev}.tar.gz"
+  ) {
     inherit config system;
   };
   chan = import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/${chanRev}.tar.gz") {

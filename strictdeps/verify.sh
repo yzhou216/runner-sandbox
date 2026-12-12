@@ -3,7 +3,9 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Usage: strictdeps/verify.sh <batch> <tree rev>
+# Usage: strictdeps/verify.sh <batch> <tree rev | patch:<name>>
+# With patch:<name>, the tree is the chanRev source with strictdeps/trees/<name>.diff
+# applied, so the tree needs no commit in a nixpkgs fork.
 # Runs the verification of one batch and writes results/status.tsv (attribute and
 # same, diff, fail, timeout, cmp-fail, or unbuilt), results/reports/<attr>.txt for each
 # comparison, and results/logs/<attr>.log for each failed strict build.
@@ -12,6 +14,15 @@ batch=$1 treeRev=$2
 rev=$(cat strictdeps/rev)
 args=(strictdeps/verify.nix --argstr batch "$batch" --argstr treeRev "$treeRev" --argstr chanRev "$rev" --arg override "${OVERRIDE:-false}" --arg structured "${STRUCTURED:-false}" --argstr hookRev "${HOOKS:-}")
 mkdir -p results/reports results/logs
+if [[ $treeRev == patch:* ]]; then
+  diff=$PWD/strictdeps/trees/${treeRev#patch:}.diff
+  src=$(nix-instantiate --eval --json -E "builtins.fetchTarball \"https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz\"" | jq -r .) || exit 1
+  dir=${RUNNER_TEMP:-/tmp}/strictdeps-tree/source
+  rm -rf "$dir" && mkdir -p "${dir%/source}" && cp -R "$src" "$dir" && chmod -R u+w "$dir" || exit 1
+  (cd "$dir" && git apply "$diff") || exit 1
+  printf '%s on %s\n' "${treeRev#patch:}" "$rev" > results/tree.txt
+  args+=(--argstr treePath "$dir")
+fi
 if ! command -v timeout > /dev/null; then
   # macOS has no timeout; alarm survives exec
   timeout() {
@@ -23,7 +34,7 @@ fi
 nix-instantiate --eval --strict --json "${args[@]}" -A info > results/info.json || exit 1
 start=$(date +%s)
 timeout "${BUILD_MINUTES:-320}m" nix-build "${args[@]}" -A probes --keep-going --no-out-link -Q \
-  --max-jobs 3 --cores 2 --timeout "${DRV_SECONDS:-0}" > results/build.log 2>&1
+  --max-jobs "${MAX_JOBS:-3}" --cores "${CORES:-2}" --timeout "${DRV_SECONDS:-0}" > results/build.log 2>&1
 echo "nix-build exit $? after $(( ($(date +%s) - start) / 60 )) minutes" | tee results/build-exit
 jq -r 'to_entries[] | [.key, .value.strict, .value.cmpOut] | @tsv' results/info.json |
   while IFS=$'\t' read -r attr strict cmpOut; do

@@ -1,0 +1,188 @@
+diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
+index 698bcce5870e..3ffae253f4ef 100644
+--- a/pkgs/by-name/ed/edk2/package.nix
++++ b/pkgs/by-name/ed/edk2/package.nix
+@@ -206,7 +206,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+           buildPhase = ''
+             runHook preBuild
+-            build -a ${targetArch} -b ${attrs.buildConfig or "RELEASE"} -t ${buildType} -p ${projectDscPath} -n $NIX_BUILD_CORES $buildFlags
++            local -a flagsArray=()
++            concatTo flagsArray buildFlags buildFlagsArray
++            build -a ${targetArch} -b ${attrs.buildConfig or "RELEASE"} -t ${buildType} -p ${projectDscPath} -n $NIX_BUILD_CORES "''${flagsArray[@]}"
+             runHook postBuild
+           '';
+ 
+diff --git a/pkgs/by-name/ne/networkmanager/package.nix b/pkgs/by-name/ne/networkmanager/package.nix
+index 2d778e0efd5d..a6ca51bc9493 100644
+--- a/pkgs/by-name/ne/networkmanager/package.nix
++++ b/pkgs/by-name/ne/networkmanager/package.nix
+@@ -24,6 +24,7 @@
+ 
+   # libs
+   audit,
++  bashNonInteractive,
+   curl,
+   dbus,
+   gnutls,
+@@ -178,6 +179,9 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     bpftools
+     clang
+@@ -206,6 +210,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     audit
++    bashNonInteractive # Shebangs of nm-initrd-generator.sh and 90-nm-cloud-setup.sh
+     bluez5
+     curl
+     dbus # used to get directory paths with pkg-config during configuration
+diff --git a/pkgs/by-name/ov/OVMF-amdsev/package.nix b/pkgs/by-name/ov/OVMF-amdsev/package.nix
+index 218a84e6e538..488567dda6cc 100644
+--- a/pkgs/by-name/ov/OVMF-amdsev/package.nix
++++ b/pkgs/by-name/ov/OVMF-amdsev/package.nix
+@@ -31,7 +31,7 @@ edk2.mkDerivation "OvmfPkg/AmdSev/AmdSevX64.dsc" (finalAttrs: {
+     "fortify"
+   ];
+ 
+-  buildFlags = lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ];
++  buildFlags = lib.optionals debug [ "-DDEBUG_ON_SERIAL_PORT=TRUE" ];
+   buildConfig = if debug then "DEBUG" else "RELEASE";
+ 
+   # The AmdSev platform embeds a grub image, built by the PREBUILD hook
+diff --git a/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix b/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
+index aa0e71380764..08b9c1038c5b 100644
+--- a/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
++++ b/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
+@@ -91,22 +91,22 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
+ 
+   buildFlags =
+     # IPv6 has no reason to be disabled.
+-    [ "-D NETWORK_IP6_ENABLE=TRUE" ]
+-    ++ lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ]
+-    ++ lib.optionals sourceDebug [ "-D SOURCE_DEBUG_ENABLE=TRUE" ]
+-    ++ lib.optionals secureBoot [ "-D SECURE_BOOT_ENABLE=TRUE" ]
+-    ++ lib.optionals systemManagementModeRequired [ "-D SMM_REQUIRE=TRUE" ]
+-    ++ lib.optionals fdSize2MB [ "-D FD_SIZE_2MB" ]
+-    ++ lib.optionals fdSize4MB [ "-D FD_SIZE_4MB" ]
++    [ "-DNETWORK_IP6_ENABLE=TRUE" ]
++    ++ lib.optionals debug [ "-DDEBUG_ON_SERIAL_PORT=TRUE" ]
++    ++ lib.optionals sourceDebug [ "-DSOURCE_DEBUG_ENABLE=TRUE" ]
++    ++ lib.optionals secureBoot [ "-DSECURE_BOOT_ENABLE=TRUE" ]
++    ++ lib.optionals systemManagementModeRequired [ "-DSMM_REQUIRE=TRUE" ]
++    ++ lib.optionals fdSize2MB [ "-DFD_SIZE_2MB" ]
++    ++ lib.optionals fdSize4MB [ "-DFD_SIZE_4MB" ]
+     ++ lib.optionals httpSupport [
+-      "-D NETWORK_HTTP_ENABLE=TRUE"
+-      "-D NETWORK_HTTP_BOOT_ENABLE=TRUE"
++      "-DNETWORK_HTTP_ENABLE=TRUE"
++      "-DNETWORK_HTTP_BOOT_ENABLE=TRUE"
+     ]
+-    ++ lib.optionals tlsSupport [ "-D NETWORK_TLS_ENABLE=TRUE" ]
++    ++ lib.optionals tlsSupport [ "-DNETWORK_TLS_ENABLE=TRUE" ]
+     ++ lib.optionals tpmSupport [
+-      "-D TPM_ENABLE"
+-      "-D TPM2_ENABLE"
+-      "-D TPM2_CONFIG_ENABLE"
++      "-DTPM_ENABLE"
++      "-DTPM2_ENABLE"
++      "-DTPM2_CONFIG_ENABLE"
+     ];
+ 
+   buildConfig = if debug then "DEBUG" else "RELEASE";
+diff --git a/pkgs/by-name/ov/OVMF-inteltdx/package.nix b/pkgs/by-name/ov/OVMF-inteltdx/package.nix
+index a061aebec071..2871fb88040b 100644
+--- a/pkgs/by-name/ov/OVMF-inteltdx/package.nix
++++ b/pkgs/by-name/ov/OVMF-inteltdx/package.nix
+@@ -31,7 +31,7 @@ edk2.mkDerivation "OvmfPkg/IntelTdx/IntelTdxX64.dsc" (finalAttrs: {
+     "fortify"
+   ];
+ 
+-  buildFlags = lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ];
++  buildFlags = lib.optionals debug [ "-DDEBUG_ON_SERIAL_PORT=TRUE" ];
+   buildConfig = if debug then "DEBUG" else "RELEASE";
+ 
+   # Only ship the unified firmware image: TDX attests the initial guest
+diff --git a/pkgs/by-name/ov/OVMF/package.nix b/pkgs/by-name/ov/OVMF/package.nix
+index dc39ab594a1e..30cdfe7c9021 100644
+--- a/pkgs/by-name/ov/OVMF/package.nix
++++ b/pkgs/by-name/ov/OVMF/package.nix
+@@ -217,22 +217,22 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
+ 
+   buildFlags =
+     # IPv6 has no reason to be disabled.
+-    [ "-D NETWORK_IP6_ENABLE=TRUE" ]
+-    ++ lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ]
+-    ++ lib.optionals sourceDebug [ "-D SOURCE_DEBUG_ENABLE=TRUE" ]
+-    ++ lib.optionals secureBoot [ "-D SECURE_BOOT_ENABLE=TRUE" ]
+-    ++ lib.optionals systemManagementModeRequired [ "-D SMM_REQUIRE=TRUE" ]
+-    ++ lib.optionals fdSize2MB [ "-D FD_SIZE_2MB" ]
+-    ++ lib.optionals fdSize4MB [ "-D FD_SIZE_4MB" ]
++    [ "-DNETWORK_IP6_ENABLE=TRUE" ]
++    ++ lib.optionals debug [ "-DDEBUG_ON_SERIAL_PORT=TRUE" ]
++    ++ lib.optionals sourceDebug [ "-DSOURCE_DEBUG_ENABLE=TRUE" ]
++    ++ lib.optionals secureBoot [ "-DSECURE_BOOT_ENABLE=TRUE" ]
++    ++ lib.optionals systemManagementModeRequired [ "-DSMM_REQUIRE=TRUE" ]
++    ++ lib.optionals fdSize2MB [ "-DFD_SIZE_2MB" ]
++    ++ lib.optionals fdSize4MB [ "-DFD_SIZE_4MB" ]
+     ++ lib.optionals httpSupport [
+-      "-D NETWORK_HTTP_ENABLE=TRUE"
+-      "-D NETWORK_HTTP_BOOT_ENABLE=TRUE"
++      "-DNETWORK_HTTP_ENABLE=TRUE"
++      "-DNETWORK_HTTP_BOOT_ENABLE=TRUE"
+     ]
+-    ++ lib.optionals tlsSupport [ "-D NETWORK_TLS_ENABLE=TRUE" ]
++    ++ lib.optionals tlsSupport [ "-DNETWORK_TLS_ENABLE=TRUE" ]
+     ++ lib.optionals tpmSupport [
+-      "-D TPM_ENABLE"
+-      "-D TPM2_ENABLE"
+-      "-D TPM2_CONFIG_ENABLE"
++      "-DTPM_ENABLE"
++      "-DTPM2_ENABLE"
++      "-DTPM2_CONFIG_ENABLE"
+     ];
+ 
+   buildConfig = if debug then "DEBUG" else "RELEASE";
+diff --git a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
+index 53fe7676ffcf..7f3648622015 100644
+--- a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  bashNonInteractive,
+   stdenv,
+   gcc_meta,
+   release_version,
+@@ -313,6 +314,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     libbacktrace
++    bashNonInteractive # Shebang of libexec/gcc/*/*/install-tools/mkinstalldirs
+     gmp
+     libmpc
+     mpfr
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.17.nix b/pkgs/development/ocaml-modules/janestreet/0.17.nix
+index b5a5e9b60231..0d322f5043bd 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.17.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.17.nix
+@@ -519,7 +519,12 @@ with self;
+     version = "0.17.1";
+     hash = "sha256-xJoBW6TBBnzR5n38E5LHBFYO2CRIsME7OTdEZKn8EqU=";
+     meta.description = "Unix-specific portions of Core";
+-    buildInputs = [ jst-config ];
++    # Providing bash here also lets patchShebangs fix the shebangs of
++    # bin/corebuild and bin/coretop.
++    buildInputs = [
++      jst-config
++      bash
++    ];
+     propagatedBuildInputs = [
+       core_kernel
+       expect_test_helpers_core

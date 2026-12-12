@@ -1,0 +1,179 @@
+diff --git a/pkgs/by-name/ge/geos/package.nix b/pkgs/by-name/ge/geos/package.nix
+index 7d34f8ee7afb..358dab75d714 100644
+--- a/pkgs/by-name/ge/geos/package.nix
++++ b/pkgs/by-name/ge/geos/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   callPackage,
+   fetchFromGitHub,
+   testers,
+@@ -21,6 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  buildInputs = [
++    bashNonInteractive # Shebangs of bin/geos-config
++  ];
++
+   strictDeps = true;
+ 
+   doCheck = true;
+diff --git a/pkgs/by-name/ib/ibus/package.nix b/pkgs/by-name/ib/ibus/package.nix
+index 0ecea6d713a3..182c663bddb7 100644
+--- a/pkgs/by-name/ib/ibus/package.nix
++++ b/pkgs/by-name/ib/ibus/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   replaceVars,
+   fetchFromGitHub,
+   fetchpatch,
+@@ -188,6 +189,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of bin/ibus-setup
+     dbus
+     dconf
+     isocodes
+diff --git a/pkgs/by-name/r/R/package.nix b/pkgs/by-name/r/R/package.nix
+index c604331346bf..d3b3cd72f401 100644
+--- a/pkgs/by-name/r/R/package.nix
++++ b/pkgs/by-name/r/R/package.nix
+@@ -43,6 +43,18 @@
+ 
+ assert (!blas.isILP64) && (!lapack.isILP64);
+ 
++let
++  texlive = texliveSmall.withPackages (
++    ps: with ps; [
++      inconsolata
++      helvetic
++      ps.texinfo
++      fancyvrb
++      cm-super
++      rsfs
++    ]
++  );
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "R";
+   version = "4.6.1";
+@@ -68,6 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     tzdata
+     which
++    # makeinfo and texi2dvi build the info and PDF manuals (install-info and
++    # install-pdf); strictDeps keeps buildInputs off the build PATH
++    texinfo
++    texlive
+   ];
+   buildInputs = [
+     bzip2
+@@ -83,16 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pango
+     pcre2
+     readline
+-    (texliveSmall.withPackages (
+-      ps: with ps; [
+-        inconsolata
+-        helvetic
+-        ps.texinfo
+-        fancyvrb
+-        cm-super
+-        rsfs
+-      ]
+-    ))
++    texlive
+     xz
+     zlib
+     less
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index d320647360d1..278816137541 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -61,7 +61,6 @@ let
+         libGLU
+         wxwidgets_3_2
+         libx11
+-        wrapGAppsHook3
+       ];
+ 
+   major = builtins.head (builtins.splitVersion version);
+@@ -95,13 +94,19 @@ stdenv.mkDerivation {
+     LANG = "C.UTF-8";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     makeWrapper
+     perl
+     gnum4
+     libxslt
+     libxml2
+-  ];
++  ]
++  # Wraps the programs with the GSettings and GTK paths of the wx GUI
++  ++ optionals (wxSupport && !stdenv.hostPlatform.isDarwin) [ wrapGAppsHook3 ]
++  # javac builds jinterface
++  ++ optionals javacSupport [ openjdk11 ];
+ 
+   buildInputs = [
+     ncurses
+@@ -134,6 +139,8 @@ stdenv.mkDerivation {
+   ++ optional javacSupport "--with-javac"
+   ++ optional odbcSupport "--with-odbc=${unixodbc}"
+   ++ optional wxSupport "--enable-wx"
++  # lib/wx/configure looks for wx-config on PATH and only warns when it is missing
++  ++ optional wxSupport "--with-wx-config=${lib.getExe' wxwidgets_3_2 "wx-config"}"
+   ++ optional enableSystemd "--enable-systemd"
+   ++ optional stdenv.hostPlatform.isDarwin "--enable-darwin-64bit";
+ 
+diff --git a/pkgs/development/python-modules/shiboken6-generator/default.nix b/pkgs/development/python-modules/shiboken6-generator/default.nix
+index 220e1eee47f0..99eb81017afa 100644
+--- a/pkgs/development/python-modules/shiboken6-generator/default.nix
++++ b/pkgs/development/python-modules/shiboken6-generator/default.nix
+@@ -47,12 +47,16 @@ stdenv'.mkDerivation (finalAttrs: {
+     "-Dis_pyside6_superproject_build=1"
+   ];
+ 
++  strictDeps = true;
++
+   dontWrapQtApps = true;
+ 
+   postInstall = ''
+     cd ../../..
+     chmod +w .
+-    python3 setup.py egg_info --build-type=shiboken6-generator
++    # setup.py looks for qtpaths6 on PATH, where strictDeps does not put qtbase
++    python3 setup.py egg_info --build-type=shiboken6-generator \
++      --qtpaths=${lib.getExe' python.pkgs.qt6.qtbase "qtpaths6"}
+     cp -r shiboken6_generator.egg-info $out/${python.sitePackages}/
+   '';
+ 
+diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
+index b5b9a8e98ac1..2106e0c6ec77 100644
+--- a/pkgs/development/python-modules/shiboken6/default.nix
++++ b/pkgs/development/python-modules/shiboken6/default.nix
+@@ -54,10 +54,14 @@ stdenv'.mkDerivation (finalAttrs: {
+   postInstall = ''
+     cd ../../..
+     chmod +w .
+-    python3 setup.py egg_info --build-type=shiboken6
++    # setup.py looks for qtpaths6 on PATH, where strictDeps does not put qtbase
++    python3 setup.py egg_info --build-type=shiboken6 \
++      --qtpaths=${lib.getExe' python.pkgs.qt6.qtbase "qtpaths6"}
+     cp -r shiboken6.egg-info $out/${python.sitePackages}/
+   '';
+ 
++  strictDeps = true;
++
+   dontWrapQtApps = true;
+ 
+   meta = {

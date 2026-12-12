@@ -1,0 +1,445 @@
+diff --git a/pkgs/by-name/av/avahi/package.nix b/pkgs/by-name/av/avahi/package.nix
+index fbe367eaa577..e870f655c544 100644
+--- a/pkgs/by-name/av/avahi/package.nix
++++ b/pkgs/by-name/av/avahi/package.nix
+@@ -13,6 +13,7 @@
+   glib,
+   autoconf-archive,
+   autoreconfHook,
++  bashNonInteractive,
+   libiconv,
+   libevent,
+   libeventSupport ? true,
+@@ -207,6 +208,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebangs of the installed etc/avahi action scripts
+     libdaemon
+     dbus
+     expat
+diff --git a/pkgs/by-name/fr/freeglut/package.nix b/pkgs/by-name/fr/freeglut/package.nix
+index 047ff3810142..64acb5e3c77f 100644
+--- a/pkgs/by-name/fr/freeglut/package.nix
++++ b/pkgs/by-name/fr/freeglut/package.nix
+@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxxf86vm
+     libGLU
+   ];
++  strictDeps = true;
+ 
+   cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+     "-DOPENGL_INCLUDE_DIR=${lib.getInclude libGLX}/include"
+diff --git a/pkgs/by-name/gn/gnupth/package.nix b/pkgs/by-name/gn/gnupth/package.nix
+index e30d536ef6df..5a4aeefc25e0 100644
+--- a/pkgs/by-name/gn/gnupth/package.nix
++++ b/pkgs/by-name/gn/gnupth/package.nix
+@@ -13,6 +13,9 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "0ckjqw5kz5m30srqi87idj7xhpw6bpki43mj07bazjm2qmh3cdbj";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   preConfigure =
+     lib.optionalString stdenv.hostPlatform.isAarch32 ''
+       configureFlagsArray=("CFLAGS=-DJB_SP=8 -DJB_PC=9")
+@@ -28,6 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
+   #     pth_uctx.c:31:10: fatal error: pth_p.h: No such file
+   enableParallelBuilding = false;
+ 
++  # pth-config runs on the build platform
++  postFixup = ''
++    patchShebangs --build $out/bin/pth-config
++  '';
++
+   meta = {
+     description = "GNU Portable Threads library";
+     mainProgram = "pth-config";
+diff --git a/pkgs/by-name/hu/hunspell/package.nix b/pkgs/by-name/hu/hunspell/package.nix
+index 58fa3a3ccfbf..8d48c63bbaa8 100644
+--- a/pkgs/by-name/hu/hunspell/package.nix
++++ b/pkgs/by-name/hu/hunspell/package.nix
+@@ -2,10 +2,12 @@
+   lib,
+   stdenv,
+   autoreconfHook,
++  bashNonInteractive,
+   callPackage,
+   fetchFromGitHub,
+   ncurses,
+   nix-update-script,
++  perl,
+   readline,
+   testers,
+   validatePkgConfig,
+@@ -41,6 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    # Shebangs of bin/affixcompress, bin/makealias, bin/wordforms and
++    # bin/wordlist2hunspell
++    bashNonInteractive
++    perl # Shebang of bin/ispellaff2myspell
+     ncurses
+     readline
+   ];
+diff --git a/pkgs/by-name/hy/hyphen/package.nix b/pkgs/by-name/hy/hyphen/package.nix
+index 1be6ebb50247..c919168d6dae 100644
+--- a/pkgs/by-name/hy/hyphen/package.nix
++++ b/pkgs/by-name/hy/hyphen/package.nix
+@@ -15,6 +15,10 @@ stdenv.mkDerivation (finalAttrs: {
+     perl
+   ];
+ 
++  buildInputs = [
++    perl # Shebangs of bin/substrings.pl
++  ];
++
+   strictDeps = true;
+ 
+   src = fetchFromGitHub {
+diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+index 5f7fd57e183b..1f91f6eb5594 100644
+--- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
++++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   fetchFromGitHub,
+   cmake,
+   gettext,
+@@ -152,6 +153,7 @@ stdenv.mkDerivation (
+         );
+ 
+     buildInputs = [
++      bashNonInteractive # Shebang of share/nvim/runtime/scripts/less.sh
+       libuv
+       # This is actually a c library, hence it's not included in neovimLuaEnv,
+       # see:
+diff --git a/pkgs/by-name/ne/netcdf/package.nix b/pkgs/by-name/ne/netcdf/package.nix
+index 34e5b3f47459..c7bd3519e3e5 100644
+--- a/pkgs/by-name/ne/netcdf/package.nix
++++ b/pkgs/by-name/ne/netcdf/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   fetchurl,
+   unzip,
+   hdf5,
+@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of bin/nc-config
+     curl
+     hdf5
+     libxml2
+diff --git a/pkgs/by-name/op/openresolv/package.nix b/pkgs/by-name/op/openresolv/package.nix
+index 35922bde47ca..fb4a23d185ca 100644
+--- a/pkgs/by-name/op/openresolv/package.nix
++++ b/pkgs/by-name/op/openresolv/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  bashNonInteractive,
+   makeWrapper,
+   coreutils,
+ }:
+@@ -17,7 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-I86BHiSI3G4xlYRJC99elHw8RyUd3eHdkV5kiEGRXNE=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [ makeWrapper ];
++  # Shebang of resolvconf
++  buildInputs = [ bashNonInteractive ];
+ 
+   configurePhase = ''
+     cat > config.mk <<EOF
+diff --git a/pkgs/development/compilers/chicken/common/chicken.nix b/pkgs/development/compilers/chicken/common/chicken.nix
+index 9b043ef00a38..c8abbb4bb96f 100644
+--- a/pkgs/development/compilers/chicken/common/chicken.nix
++++ b/pkgs/development/compilers/chicken/common/chicken.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   fetchurl,
+   makeWrapper,
+   darwin,
+@@ -261,6 +262,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals isCrossChicken [ buildChicken ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.autoSignDarwinBinariesHook ];
+ 
++  buildInputs = [
++    bashNonInteractive # Shebang of bin/feathers
++  ];
++
+   # The libraries to link programs for the target with depend on the target's
+   # PLATFORM, so they are taken from the runtime built with it rather than
+   # from the cross chicken's own, as the manual does for Windows.
+@@ -292,6 +297,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+ 
+   __structuredAttrs = true;
++  strictDeps = true;
+   enableParallelBuilding = true;
+   # On platforms that need relinking, the install-bin target deletes
+   # libchicken.so and relinks it, racing with install-libs, which installs it.
+diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
+index c1b63fceeab6..5b7b4f57c1b3 100644
+--- a/pkgs/development/compilers/ecl/default.nix
++++ b/pkgs/development/compilers/ecl/default.nix
+@@ -33,6 +33,9 @@ stdenv.mkDerivation rec {
+     hash = "sha256-oBpbzajFtz5Z3aNJT9E+X+xdtqodrXgsPMO7V/FjNDU=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     libtool
+     autoconf
+@@ -86,6 +89,11 @@ stdenv.mkDerivation rec {
+     }"
+   '';
+ 
++  # ecl-config runs on the build platform
++  postFixup = ''
++    patchShebangs --build $out/bin/ecl-config
++  '';
++
+   # ECL is used as a bootstrap compiler for SBCL.
+   passthru.tests.sbcl = sbcl;
+ 
+diff --git a/pkgs/development/compilers/ghc/9.8.4-binary.nix b/pkgs/development/compilers/ghc/9.8.4-binary.nix
+index 50fb1be83bfa..fc4d17f801b8 100644
+--- a/pkgs/development/compilers/ghc/9.8.4-binary.nix
++++ b/pkgs/development/compilers/ghc/9.8.4-binary.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   fetchurl,
+   perl,
+   gcc,
+@@ -204,8 +205,14 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl binDistUsed.src;
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [ perl ];
+ 
++  buildInputs = [
++    bashNonInteractive # Shebangs of the installed scripts
++  ];
++
+   # Set LD_LIBRARY_PATH or equivalent so that the programs running as part
+   # of the bindist installer can find the libraries they expect.
+   # Cannot patchelf beforehand due to relative RPATHs that anticipate
+diff --git a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
+index 8209abaeced0..4acd96f8f08d 100644
+--- a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
++++ b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
+@@ -2,6 +2,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   lua,
+   wrapLua,
+   luarocks_bootstrap,
+@@ -123,7 +124,12 @@ let
+             # example externalDeps': [ { name = "CRYPTO"; dep = pkgs.openssl; } ]
+             externalDeps' = lib.filter (dep: !lib.isDerivation dep) self.externalDeps;
+           in
+-          [ luarocks_bootstrap ] ++ buildInputs ++ (map (d: d.dep) externalDeps');
++          [ luarocks_bootstrap ]
++          # luarocks writes a "#!/bin/sh" launcher for every program of a rock,
++          # and patchShebangs can only resolve it with a shell in the host inputs.
++          ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
++          ++ buildInputs
++          ++ (map (d: d.dep) externalDeps');
+ 
+         # propagate lua to active setup-hook in nix-shell
+         propagatedBuildInputs = propagatedBuildInputs ++ [ lua ];
+@@ -146,7 +152,9 @@ let
+         # TODO make it the default variable
+         luarocksConfig =
+           let
+-            externalDepsGenerated = lib.filter (drv: !drv ? luaModule) (
++            # bashNonInteractive is a host input for the shebangs only; keep it
++            # out of the luarocks external dependency search path.
++            externalDepsGenerated = lib.filter (drv: !drv ? luaModule && drv != bashNonInteractive) (
+               self.finalPackage.nativeBuildInputs ++ self.propagatedBuildInputs ++ self.buildInputs
+             );
+ 
+diff --git a/pkgs/development/lisp-modules/nix-cl.nix b/pkgs/development/lisp-modules/nix-cl.nix
+index 9e26c871a6ac..b9c11d731fe2 100644
+--- a/pkgs/development/lisp-modules/nix-cl.nix
++++ b/pkgs/development/lisp-modules/nix-cl.nix
+@@ -227,7 +227,8 @@ let
+ 
+             export CL_SOURCE_REGISTRY=$CL_SOURCE_REGISTRY:$src//
+             export ASDF_OUTPUT_TRANSLATIONS="$src:$(pwd):${storeDir}:${storeDir}"
+-            ${pkg}/bin/${program} ${toString flags} < $buildScript
++            # builder.lisp reads the systems to build from the environment
++            systems="''${systems[*]}" ${pkg}/bin/${program} ${toString flags} < $buildScript
+ 
+             runHook postBuild
+           '';
+diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
+index ec911d0913ed..fb88f1f996ea 100644
+--- a/pkgs/development/lisp-modules/packages.nix
++++ b/pkgs/development/lisp-modules/packages.nix
+@@ -41,7 +41,8 @@ let
+           mkdir __fasls
+           export ASDF_OUTPUT_TRANSLATIONS="$(pwd):$(pwd)/__fasls:${storeDir}:${storeDir}"
+           export CL_SOURCE_REGISTRY=$CL_SOURCE_REGISTRY:$(pwd)//
+-          ${o.pkg}/bin/${o.program} ${toString (o.flags or [ ])} < ${o.buildScript}
++          # builder.lisp reads the systems to build from the environment
++          systems="''${systems[*]}" ${o.pkg}/bin/${o.program} ${toString (o.flags or [ ])} < ${o.buildScript}
+ 
+           runHook postBuild
+         '';
+diff --git a/pkgs/development/lisp-modules/setup-hook.sh b/pkgs/development/lisp-modules/setup-hook.sh
+index 6beb96231b21..5e7d8f3095cc 100644
+--- a/pkgs/development/lisp-modules/setup-hook.sh
++++ b/pkgs/development/lisp-modules/setup-hook.sh
+@@ -2,7 +2,9 @@
+ 
+ buildAsdfPath () {
+     declare -A seen=()
+-    for dep in $propagatedBuildInputs; do
++    local -a deps=()
++    concatTo deps propagatedBuildInputs
++    for dep in "${deps[@]}"; do
+         _addToAsdfPath $dep
+     done
+ }
+diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
+index 3c8900103c7c..0edee41aca98 100644
+--- a/pkgs/development/ocaml-modules/cmdliner/default.nix
++++ b/pkgs/development/ocaml-modules/cmdliner/default.nix
+@@ -22,6 +22,7 @@ stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [ ocaml ];
++  strictDeps = true;
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+   installTargets = "install install-doc";
+diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
+index 170cebc5783e..ac0cdb67897f 100644
+--- a/pkgs/development/python-modules/pyspark/default.nix
++++ b/pkgs/development/python-modules/pyspark/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  bashNonInteractive,
+   buildPythonPackage,
+   fetchPypi,
+ 
+@@ -48,6 +49,9 @@ buildPythonPackage (finalAttrs: {
+                   'export PYTHONPATH="''${SPARK_HOME}/..:''${SPARK_HOME}/python/:$PYTHONPATH"'
+   '';
+ 
++  # Shebangs of bin/beeline, bin/pyspark, bin/spark-* and bin/load-spark-env.sh
++  buildInputs = [ bashNonInteractive ];
++
+   dependencies = [ py4j ];
+ 
+   optional-dependencies = {
+diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
+index b7888b3d4b29..8c07fc1fdd79 100644
+--- a/pkgs/development/tools/ocaml/findlib/default.nix
++++ b/pkgs/development/tools/ocaml/findlib/default.nix
+@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ ocaml ];
+   buildInputs = lib.optional (lib.versionOlder ocaml.version "4.07") ncurses;
++  strictDeps = true;
+ 
+   patches = [
+     ./ldconf.patch
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/lorder.nix b/pkgs/os-specific/bsd/freebsd/pkgs/lorder.nix
+index acc2f0d34ac7..4bb8d345667b 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/lorder.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/lorder.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  bashNonInteractive,
+   mkDerivation,
+   bsdSetupHook,
+   freebsdSetupHook,
+@@ -18,7 +19,7 @@ mkDerivation {
+     bsdSetupHook
+     freebsdSetupHook
+   ];
+-  buildInputs = [ ];
++  buildInputs = [ bashNonInteractive ]; # Shebang of bin/lorder
+   outputs = [
+     "out"
+     "man"
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/genassym.nix b/pkgs/os-specific/bsd/netbsd/pkgs/genassym.nix
+index 9eed584b29ae..371a45c02ee5 100644
+--- a/pkgs/os-specific/bsd/netbsd/pkgs/genassym.nix
++++ b/pkgs/os-specific/bsd/netbsd/pkgs/genassym.nix
+@@ -1,3 +1,7 @@
+-{ mkDerivation }:
++{ mkDerivation, bashNonInteractive }:
+ 
+-mkDerivation { path = "usr.bin/genassym"; }
++mkDerivation {
++  path = "usr.bin/genassym";
++
++  buildInputs = [ bashNonInteractive ]; # Shebang of bin/genassym
++}
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/lorder.nix b/pkgs/os-specific/bsd/netbsd/pkgs/lorder.nix
+index b10b8caee2ff..087b791b085c 100644
+--- a/pkgs/os-specific/bsd/netbsd/pkgs/lorder.nix
++++ b/pkgs/os-specific/bsd/netbsd/pkgs/lorder.nix
+@@ -1,4 +1,5 @@
+ {
++  bashNonInteractive,
+   mkDerivation,
+   bsdSetupHook,
+   netbsdSetupHook,
+@@ -18,4 +19,6 @@ mkDerivation {
+     mandoc
+     groff
+   ];
++
++  buildInputs = [ bashNonInteractive ]; # Shebang of bin/lorder
+ }
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix b/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix
+index c923a8431768..351ba3cfdc00 100644
+--- a/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  bashNonInteractive,
+   mkDerivation,
+   bsdSetupHook,
+   openbsdSetupHook,
+@@ -17,5 +18,7 @@ mkDerivation {
+     install
+   ];
+ 
++  buildInputs = [ bashNonInteractive ]; # Shebang of bin/lorder
++
+   meta.platforms = lib.platforms.unix;
+ }

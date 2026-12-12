@@ -1,0 +1,96 @@
+diff --git a/pkgs/by-name/gj/gjs/package.nix b/pkgs/by-name/gj/gjs/package.nix
+index 66df42e871ca..e24ea11e1a0b 100644
+--- a/pkgs/by-name/gj/gjs/package.nix
++++ b/pkgs/by-name/gj/gjs/package.nix
+@@ -2,6 +2,7 @@
+   fetchurl,
+   lib,
+   stdenv,
++  bashNonInteractive,
+   meson,
+   mesonEmulatorHook,
+   ninja,
+@@ -88,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebangs of the installed-tests shell scripts
+     cairo
+     readline
+     libsysprof-capture
+diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
+index b6c6f5f3bfda..719ba78fa4e0 100644
+--- a/pkgs/by-name/li/libadwaita/package.nix
++++ b/pkgs/by-name/li/libadwaita/package.nix
+@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ministream
+     fribidi
+   ];
++  strictDeps = true;
+ 
+   propagatedBuildInputs = [
+     gtk4
+diff --git a/pkgs/by-name/ta/taglib/package.nix b/pkgs/by-name/ta/taglib/package.nix
+index 7c6b2fca01b5..3a438d5dc1f3 100644
+--- a/pkgs/by-name/ta/taglib/package.nix
++++ b/pkgs/by-name/ta/taglib/package.nix
+@@ -32,6 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+   ];
+ 
++  # taglib-config runs on the build platform
++  postFixup = ''
++    patchShebangs --build $out/bin/taglib-config
++  '';
++
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
+   meta = {
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+index 144b5c10f349..d5ce0920d4e7 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+@@ -3,6 +3,7 @@
+   lib,
+   src,
+   version,
++  bashNonInteractive,
+   bison,
+   flex,
+   gperf,
+@@ -56,6 +57,7 @@
+   libxslt,
+   openssl,
+   pcre2,
++  python3,
+   sqlite,
+   udev,
+   libxcb-util,
+@@ -176,15 +178,18 @@ stdenv.mkDerivation {
+     wayland-scanner
+   ];
+ 
+-  buildInputs =
+-    lib.optionals (lib.meta.availableOn stdenv.hostPlatform at-spi2-core) [
+-      at-spi2-core
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin (darwinVersionInputs ++ [ moltenvk ])
+-    ++ lib.optional withGtk3 gtk3
+-    ++ lib.optional withLibinput libinput
+-    ++ lib.optional (libmysqlclient != null && !stdenv.hostPlatform.isMinGW) libmysqlclient
+-    ++ lib.optional (libpq != null && lib.meta.availableOn stdenv.hostPlatform libpq) libpq;
++  buildInputs = [
++    bashNonInteractive # Shebangs of bin/qt-cmake, bin/qt-cmake-create, bin/qt-configure-module and libexec/qt-cmake-*
++    python3 # Shebang of libexec/qt-android-runner.py
++  ]
++  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform at-spi2-core) [
++    at-spi2-core
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin (darwinVersionInputs ++ [ moltenvk ])
++  ++ lib.optional withGtk3 gtk3
++  ++ lib.optional withLibinput libinput
++  ++ lib.optional (libmysqlclient != null && !stdenv.hostPlatform.isMinGW) libmysqlclient
++  ++ lib.optional (libpq != null && lib.meta.availableOn stdenv.hostPlatform libpq) libpq;
+ 
+   nativeBuildInputs = [
+     bison

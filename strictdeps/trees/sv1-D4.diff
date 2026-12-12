@@ -1,0 +1,117 @@
+diff --git a/pkgs/by-name/av/avahi/package.nix b/pkgs/by-name/av/avahi/package.nix
+index fbe367eaa577..e870f655c544 100644
+--- a/pkgs/by-name/av/avahi/package.nix
++++ b/pkgs/by-name/av/avahi/package.nix
+@@ -13,6 +13,7 @@
+   glib,
+   autoconf-archive,
+   autoreconfHook,
++  bashNonInteractive,
+   libiconv,
+   libevent,
+   libeventSupport ? true,
+@@ -207,6 +208,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebangs of the installed etc/avahi action scripts
+     libdaemon
+     dbus
+     expat
+diff --git a/pkgs/by-name/ge/geos/package.nix b/pkgs/by-name/ge/geos/package.nix
+index 7d34f8ee7afb..358dab75d714 100644
+--- a/pkgs/by-name/ge/geos/package.nix
++++ b/pkgs/by-name/ge/geos/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   callPackage,
+   fetchFromGitHub,
+   testers,
+@@ -21,6 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  buildInputs = [
++    bashNonInteractive # Shebangs of bin/geos-config
++  ];
++
+   strictDeps = true;
+ 
+   doCheck = true;
+diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
+index b6c6f5f3bfda..719ba78fa4e0 100644
+--- a/pkgs/by-name/li/libadwaita/package.nix
++++ b/pkgs/by-name/li/libadwaita/package.nix
+@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ministream
+     fribidi
+   ];
++  strictDeps = true;
+ 
+   propagatedBuildInputs = [
+     gtk4
+diff --git a/pkgs/by-name/ne/netpbm/package.nix b/pkgs/by-name/ne/netpbm/package.nix
+index 29fadb554a59..c05b6f4bc178 100644
+--- a/pkgs/by-name/ne/netpbm/package.nix
++++ b/pkgs/by-name/ne/netpbm/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchsvn,
++  bashNonInteractive,
+   pkg-config,
+   libjpeg,
+   libpng,
+@@ -49,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxml2
+     libtiff
+     jbigkit
++    bashNonInteractive # Shebang of bin/ppmquant
+   ]
+   ++ lib.optional enableX11 libx11;
+ 
+diff --git a/pkgs/development/python-modules/shiboken6-generator/default.nix b/pkgs/development/python-modules/shiboken6-generator/default.nix
+index 220e1eee47f0..99eb81017afa 100644
+--- a/pkgs/development/python-modules/shiboken6-generator/default.nix
++++ b/pkgs/development/python-modules/shiboken6-generator/default.nix
+@@ -47,12 +47,16 @@ stdenv'.mkDerivation (finalAttrs: {
+     "-Dis_pyside6_superproject_build=1"
+   ];
+ 
++  strictDeps = true;
++
+   dontWrapQtApps = true;
+ 
+   postInstall = ''
+     cd ../../..
+     chmod +w .
+-    python3 setup.py egg_info --build-type=shiboken6-generator
++    # setup.py looks for qtpaths6 on PATH, where strictDeps does not put qtbase
++    python3 setup.py egg_info --build-type=shiboken6-generator \
++      --qtpaths=${lib.getExe' python.pkgs.qt6.qtbase "qtpaths6"}
+     cp -r shiboken6_generator.egg-info $out/${python.sitePackages}/
+   '';
+ 
+diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
+index b5b9a8e98ac1..2106e0c6ec77 100644
+--- a/pkgs/development/python-modules/shiboken6/default.nix
++++ b/pkgs/development/python-modules/shiboken6/default.nix
+@@ -54,10 +54,14 @@ stdenv'.mkDerivation (finalAttrs: {
+   postInstall = ''
+     cd ../../..
+     chmod +w .
+-    python3 setup.py egg_info --build-type=shiboken6
++    # setup.py looks for qtpaths6 on PATH, where strictDeps does not put qtbase
++    python3 setup.py egg_info --build-type=shiboken6 \
++      --qtpaths=${lib.getExe' python.pkgs.qt6.qtbase "qtpaths6"}
+     cp -r shiboken6.egg-info $out/${python.sitePackages}/
+   '';
+ 
++  strictDeps = true;
++
+   dontWrapQtApps = true;
+ 
+   meta = {

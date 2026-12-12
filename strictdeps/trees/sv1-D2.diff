@@ -1,0 +1,217 @@
+diff --git a/pkgs/by-name/gd/gd/package.nix b/pkgs/by-name/gd/gd/package.nix
+index a8e835c0b12a..eea12d277adf 100644
+--- a/pkgs/by-name/gd/gd/package.nix
++++ b/pkgs/by-name/gd/gd/package.nix
+@@ -6,6 +6,7 @@
+   autoconf,
+   automake,
+   pkg-config,
++  perl,
+   zlib,
+   libpng,
+   libjpeg,
+@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    perl # Shebang of bin/bdftogd
+     zlib
+     freetype
+     libpng
+diff --git a/pkgs/by-name/gj/gjs/package.nix b/pkgs/by-name/gj/gjs/package.nix
+index 66df42e871ca..e24ea11e1a0b 100644
+--- a/pkgs/by-name/gj/gjs/package.nix
++++ b/pkgs/by-name/gj/gjs/package.nix
+@@ -2,6 +2,7 @@
+   fetchurl,
+   lib,
+   stdenv,
++  bashNonInteractive,
+   meson,
+   mesonEmulatorHook,
+   ninja,
+@@ -88,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebangs of the installed-tests shell scripts
+     cairo
+     readline
+     libsysprof-capture
+diff --git a/pkgs/by-name/gn/gnupth/package.nix b/pkgs/by-name/gn/gnupth/package.nix
+index e30d536ef6df..5a4aeefc25e0 100644
+--- a/pkgs/by-name/gn/gnupth/package.nix
++++ b/pkgs/by-name/gn/gnupth/package.nix
+@@ -13,6 +13,9 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "0ckjqw5kz5m30srqi87idj7xhpw6bpki43mj07bazjm2qmh3cdbj";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   preConfigure =
+     lib.optionalString stdenv.hostPlatform.isAarch32 ''
+       configureFlagsArray=("CFLAGS=-DJB_SP=8 -DJB_PC=9")
+@@ -28,6 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
+   #     pth_uctx.c:31:10: fatal error: pth_p.h: No such file
+   enableParallelBuilding = false;
+ 
++  # pth-config runs on the build platform
++  postFixup = ''
++    patchShebangs --build $out/bin/pth-config
++  '';
++
+   meta = {
+     description = "GNU Portable Threads library";
+     mainProgram = "pth-config";
+diff --git a/pkgs/by-name/ta/taglib/package.nix b/pkgs/by-name/ta/taglib/package.nix
+index 7c6b2fca01b5..3a438d5dc1f3 100644
+--- a/pkgs/by-name/ta/taglib/package.nix
++++ b/pkgs/by-name/ta/taglib/package.nix
+@@ -32,6 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+   ];
+ 
++  # taglib-config runs on the build platform
++  postFixup = ''
++    patchShebangs --build $out/bin/taglib-config
++  '';
++
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
+   meta = {
+diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
+index 09a33cd070bd..9c2fb0bb9d00 100644
+--- a/pkgs/by-name/xt/xterm/package.nix
++++ b/pkgs/by-name/xt/xterm/package.nix
+@@ -19,6 +19,7 @@
+   nixosTests,
+   pkgsCross,
+   gitUpdater,
++  bashNonInteractive,
+   enableDecLocator ? true,
+ }:
+ 
+@@ -42,9 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+     pkg-config
+     fontconfig
++    # configure probes for luit on PATH and bakes its path into the locale
++    # converter resource; luit stays in buildInputs for the run-time feature
++    luit
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebangs of bin/uxterm and bin/koi8rxterm
+     libxaw
+     xorgproto
+     libxt
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index d320647360d1..278816137541 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -61,7 +61,6 @@ let
+         libGLU
+         wxwidgets_3_2
+         libx11
+-        wrapGAppsHook3
+       ];
+ 
+   major = builtins.head (builtins.splitVersion version);
+@@ -95,13 +94,19 @@ stdenv.mkDerivation {
+     LANG = "C.UTF-8";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     makeWrapper
+     perl
+     gnum4
+     libxslt
+     libxml2
+-  ];
++  ]
++  # Wraps the programs with the GSettings and GTK paths of the wx GUI
++  ++ optionals (wxSupport && !stdenv.hostPlatform.isDarwin) [ wrapGAppsHook3 ]
++  # javac builds jinterface
++  ++ optionals javacSupport [ openjdk11 ];
+ 
+   buildInputs = [
+     ncurses
+@@ -134,6 +139,8 @@ stdenv.mkDerivation {
+   ++ optional javacSupport "--with-javac"
+   ++ optional odbcSupport "--with-odbc=${unixodbc}"
+   ++ optional wxSupport "--enable-wx"
++  # lib/wx/configure looks for wx-config on PATH and only warns when it is missing
++  ++ optional wxSupport "--with-wx-config=${lib.getExe' wxwidgets_3_2 "wx-config"}"
+   ++ optional enableSystemd "--enable-systemd"
+   ++ optional stdenv.hostPlatform.isDarwin "--enable-darwin-64bit";
+ 
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+index 144b5c10f349..d5ce0920d4e7 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+@@ -3,6 +3,7 @@
+   lib,
+   src,
+   version,
++  bashNonInteractive,
+   bison,
+   flex,
+   gperf,
+@@ -56,6 +57,7 @@
+   libxslt,
+   openssl,
+   pcre2,
++  python3,
+   sqlite,
+   udev,
+   libxcb-util,
+@@ -176,15 +178,18 @@ stdenv.mkDerivation {
+     wayland-scanner
+   ];
+ 
+-  buildInputs =
+-    lib.optionals (lib.meta.availableOn stdenv.hostPlatform at-spi2-core) [
+-      at-spi2-core
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin (darwinVersionInputs ++ [ moltenvk ])
+-    ++ lib.optional withGtk3 gtk3
+-    ++ lib.optional withLibinput libinput
+-    ++ lib.optional (libmysqlclient != null && !stdenv.hostPlatform.isMinGW) libmysqlclient
+-    ++ lib.optional (libpq != null && lib.meta.availableOn stdenv.hostPlatform libpq) libpq;
++  buildInputs = [
++    bashNonInteractive # Shebangs of bin/qt-cmake, bin/qt-cmake-create, bin/qt-configure-module and libexec/qt-cmake-*
++    python3 # Shebang of libexec/qt-android-runner.py
++  ]
++  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform at-spi2-core) [
++    at-spi2-core
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin (darwinVersionInputs ++ [ moltenvk ])
++  ++ lib.optional withGtk3 gtk3
++  ++ lib.optional withLibinput libinput
++  ++ lib.optional (libmysqlclient != null && !stdenv.hostPlatform.isMinGW) libmysqlclient
++  ++ lib.optional (libpq != null && lib.meta.availableOn stdenv.hostPlatform libpq) libpq;
+ 
+   nativeBuildInputs = [
+     bison
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix b/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix
+index c923a8431768..351ba3cfdc00 100644
+--- a/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  bashNonInteractive,
+   mkDerivation,
+   bsdSetupHook,
+   openbsdSetupHook,
+@@ -17,5 +18,7 @@ mkDerivation {
+     install
+   ];
+ 
++  buildInputs = [ bashNonInteractive ]; # Shebang of bin/lorder
++
+   meta.platforms = lib.platforms.unix;
+ }
