@@ -6,7 +6,13 @@
 # Usage: strictdeps/verify.sh <batch> <tree rev>
 # Runs the verification of one batch and writes results/status.tsv (attribute and
 # same, diff, fail, timeout, cmp-fail, or unbuilt), results/reports/<attr>.txt for each
-# comparison, and results/logs/<attr>.log for each failed strict build.
+# comparison, and results/logs/<attr>.log for each failed strict build.  With
+# KEEP_LOGS=true it keeps the build log of every strict build that ran, not only
+# the failed ones.  CHECK lists attributes (space separated) whose strict build is
+# run again with nix-build --check, which really runs the builder even when the
+# output is already valid (a fixed-output derivation found in the cache); the
+# result goes to results/check.tsv (attribute, exit status, ok or hash-mismatch
+# or fail) and results/check/<attr>.log.
 set -uo pipefail
 batch=$1 treeRev=$2
 rev=$(cat strictdeps/rev)
@@ -40,6 +46,29 @@ jq -r 'to_entries[] | [.key, .value.strict, .value.cmpOut] | @tsv' results/info.
       rm -f "results/logs/$attr.log"
       status=unbuilt
     fi
+    if [ "${KEEP_LOGS:-false}" = true ] && [ ! -s "results/logs/$attr.log" ]; then
+      nix log "$strict" > "results/logs/$attr.log" 2> /dev/null || true
+      [ -s "results/logs/$attr.log" ] || rm -f "results/logs/$attr.log"
+    fi
     printf '%s\t%s\n' "$attr" "$status" | tee -a results/status.tsv
   done
+if [ -n "${CHECK:-}" ]; then
+  mkdir -p results/check
+  for attr in $CHECK; do
+    strict=$(jq -r --arg a "$attr" '.[$a].strict // empty' results/info.json)
+    [ -n "$strict" ] || { printf '%s\t-\tnot-in-batch\n' "$attr" | tee -a results/check.tsv; continue; }
+    # --check needs the output to be valid first
+    nix-store --realise "$strict" > /dev/null 2>&1
+    timeout 60m nix-build "$strict" --check --no-out-link > "results/check/$attr.log" 2>&1
+    rc=$?
+    if [ $rc -eq 0 ]; then
+      result=ok
+    elif grep -a -q -i 'hash mismatch' "results/check/$attr.log"; then
+      result=hash-mismatch
+    else
+      result=fail
+    fi
+    printf '%s\t%s\t%s\n' "$attr" "$rc" "$result" | tee -a results/check.tsv
+  done
+fi
 grep -a -c 'STRICTDEPS-' results/build.log || true

@@ -22,27 +22,21 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: x86_64-linux-p32-00, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-01, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-02, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-03, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-04, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-05, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-06, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-07, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-08, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-09, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-10, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-11, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-12, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-13, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-14, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-15, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-16, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-17, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-18, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "true", structured: "true" }
-          - { batch: x86_64-linux-p32-19, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true" }
-          - { batch: x86_64-linux-p32-20, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true" }
+          - { batch: x86_64-linux-p33-00, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-01, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-02, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-03, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-04, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-05, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-06, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-07, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-08, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-09, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-10, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-11, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-12, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-13, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
+          - { batch: x86_64-linux-p33-14, runner: ubuntu-latest, tree: 478c8314389ef60a6286b825d8ab363ab62f73bd, override: "false", structured: "true", keeplogs: "true" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
@@ -62,8 +56,9 @@ jobs:
           OVERRIDE: ${{ matrix.override || 'false' }}
           STRUCTURED: ${{ matrix.structured || 'false' }}
           HOOKS: ${{ matrix.hooks || '' }}
+          KEEP_LOGS: ${{ matrix.keeplogs || 'false' }}
           BUILD_MINUTES: "320"
-          DRV_SECONDS: "2400"
+          DRV_SECONDS: "0"
         run: strictdeps/verify.sh "$BATCH" "$TREE"
       - name: Pack the results
         if: always()
