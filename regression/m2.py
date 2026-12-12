@@ -667,7 +667,7 @@ class Harness:
         """Record a check.  `client` names the client whose step it
         checks, for the keys of the step and of the step before it."""
         status = "PASS" if ok else "FAIL"
-        marks = [self.wall0] + self.marks.get(client, [])
+        marks = [self.wall0, self.wall0] + self.marks.get(client, [])
         since = marks[-2] if client else None
         self.results.append((name, ok, detail, client, since, time.time()))
         text = f"{status} {name}" + (f": {detail}" if detail else "")
