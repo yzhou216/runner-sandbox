@@ -31,21 +31,28 @@ if [ -n "$base" ]; then
   base_out=$(nix build -L --no-link --print-out-paths -f "$base" minimal-bootstrap.python 2> "$OUT/$label-base-build.log")
   echo "$label base: $base_out" | tee -a "$OUT/summary.txt"
   "$base_out/bin/python3" -c 'import sys; print(sys.version)' | tee -a "$OUT/summary.txt"
-  sleep 90
   base_status=0
   rebuild "$base" minimal-bootstrap.python "$label-base-rebuild" || base_status=$?
   echo "$label base rebuild exit status $base_status (non-zero expected)" | tee -a "$OUT/summary.txt"
+  # The rebuild that differs from the stored output is kept as <output>.check
+  base_here=$base_out
+  [ -d "$base_out.check" ] && base_here=$base_out.check
+  "$base_here/bin/python3" -c 'import sys; print(sys.version)' | sed "s|^|$label base rebuilt here: |" | tee -a "$OUT/summary.txt"
 
   norm=$(mktemp -d)
   cp -r "$out" "$norm/fixed"
-  cp -r "$base_out" "$norm/base"
+  cp -r "$base_here" "$norm/base"
   chmod -R u+w "$norm"
   fixed_hash=$(basename "$out" | cut -c1-32)
   base_hash=$(basename "$base_out" | cut -c1-32)
   grep -rlF "$fixed_hash" "$norm/fixed" | xargs -r env LC_ALL=C sed -i "s|$fixed_hash|$base_hash|g" || true
   diff -rq "$norm/fixed" "$norm/base" | tee "$OUT/fixed-vs-base.txt" || true
-  cmp -l "$norm/fixed/bin/python3.14" "$norm/base/bin/python3.14" | wc -l | sed 's/^/differing bytes in bin\/python3.14: /' | tee -a "$OUT/summary.txt"
-  strings -a "$out/bin/python3.14" | grep -E '^[A-Z][a-z]{2} [ 0-9][0-9] [0-9]{4}$|^[0-9]{2}:[0-9]{2}:[0-9]{2}$' | sed 's/^/fixed date string: /' | tee -a "$OUT/summary.txt"
-  strings -a "$base_out/bin/python3.14" | grep -E '^[A-Z][a-z]{2} [ 0-9][0-9] [0-9]{4}$|^[0-9]{2}:[0-9]{2}:[0-9]{2}$' | sed 's/^/base date string: /' | tee -a "$OUT/summary.txt"
+  # Size of each difference
+  { diff -rq "$norm/fixed" "$norm/base" || true; } | sed -E "s/^Files (\S+) and .*/\1/" | while read -r f; do
+    rel=${f#$norm/fixed/}
+    echo "differing bytes in $rel: $(cmp -l "$f" "$norm/base/$rel" | wc -l)" | tee -a "$OUT/summary.txt"
+  done
+  mk=$(find "$norm/fixed/lib" -name Makefile | head -1)
+  { diff "$mk" "$norm/base/${mk#$norm/fixed/}" | head -40 || true; } | tee "$OUT/makefile.diff"
 fi
 exit "$status"
