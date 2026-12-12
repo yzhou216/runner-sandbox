@@ -1,0 +1,806 @@
+diff --git a/pkgs/by-name/do/docstrfmt/package.nix b/pkgs/by-name/do/docstrfmt/package.nix
+index c09320e4e19c..0752cc9810d5 100644
+--- a/pkgs/by-name/do/docstrfmt/package.nix
++++ b/pkgs/by-name/do/docstrfmt/package.nix
+@@ -40,6 +40,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     types-docutils
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = with python3Packages; [
+     pytestCheckHook
+     pytest-aiohttp
+diff --git a/pkgs/by-name/gp/gpodder/package.nix b/pkgs/by-name/gp/gpodder/package.nix
+index 9e492163ed0a..e2cfa85cfeb1 100644
+--- a/pkgs/by-name/gp/gpodder/package.nix
++++ b/pkgs/by-name/gp/gpodder/package.nix
+@@ -50,6 +50,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     adwaita-icon-theme
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = with python3Packages; [
+     minimock
+     pytest
+diff --git a/pkgs/development/python-modules/a2a-sdk/default.nix b/pkgs/development/python-modules/a2a-sdk/default.nix
+index ed669e9d0f17..66fd2ea53119 100644
+--- a/pkgs/development/python-modules/a2a-sdk/default.nix
++++ b/pkgs/development/python-modules/a2a-sdk/default.nix
+@@ -96,6 +96,8 @@ buildPythonPackage (finalAttrs: {
+     ];
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aiosqlite
+     alembic
+diff --git a/pkgs/development/python-modules/aioecowitt/default.nix b/pkgs/development/python-modules/aioecowitt/default.nix
+index 5478e356a3ba..bde68c5dab29 100644
+--- a/pkgs/development/python-modules/aioecowitt/default.nix
++++ b/pkgs/development/python-modules/aioecowitt/default.nix
+@@ -33,6 +33,8 @@ buildPythonPackage rec {
+     meteocalc
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/aioftp/default.nix b/pkgs/development/python-modules/aioftp/default.nix
+index ee4c326d4214..bc946ea02652 100644
+--- a/pkgs/development/python-modules/aioftp/default.nix
++++ b/pkgs/development/python-modules/aioftp/default.nix
+@@ -29,6 +29,8 @@ buildPythonPackage rec {
+     socks = [ siosocks ];
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     async-timeout
+     pytest-asyncio
+diff --git a/pkgs/development/python-modules/aiohasupervisor/default.nix b/pkgs/development/python-modules/aiohasupervisor/default.nix
+index 1778776f8bc1..5ad7095703cd 100644
+--- a/pkgs/development/python-modules/aiohasupervisor/default.nix
++++ b/pkgs/development/python-modules/aiohasupervisor/default.nix
+@@ -45,6 +45,8 @@ buildPythonPackage rec {
+     yarl
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aiointercept
+     pytest-aiohttp
+diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
+index 66c198d1f9d7..ba8fe992fc4d 100644
+--- a/pkgs/development/python-modules/aiohomekit/default.nix
++++ b/pkgs/development/python-modules/aiohomekit/default.nix
+@@ -44,6 +44,8 @@ buildPythonPackage (finalAttrs: {
+     zeroconf
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/aiohttp-client-cache/default.nix b/pkgs/development/python-modules/aiohttp-client-cache/default.nix
+index 18b2d92744f5..5baaa9d8ac84 100644
+--- a/pkgs/development/python-modules/aiohttp-client-cache/default.nix
++++ b/pkgs/development/python-modules/aiohttp-client-cache/default.nix
+@@ -61,6 +61,8 @@ buildPythonPackage rec {
+     sqlite = [ aiosqlite ];
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     faker
+     pytest-asyncio
+diff --git a/pkgs/development/python-modules/aiohttp-middlewares/default.nix b/pkgs/development/python-modules/aiohttp-middlewares/default.nix
+index d23cc2253a65..d8722b98e097 100644
+--- a/pkgs/development/python-modules/aiohttp-middlewares/default.nix
++++ b/pkgs/development/python-modules/aiohttp-middlewares/default.nix
+@@ -36,6 +36,8 @@ buildPythonPackage rec {
+     yarl
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/aiopinboard/default.nix b/pkgs/development/python-modules/aiopinboard/default.nix
+index d9be911d3a6c..ee230558dcf9 100644
+--- a/pkgs/development/python-modules/aiopinboard/default.nix
++++ b/pkgs/development/python-modules/aiopinboard/default.nix
+@@ -35,6 +35,8 @@ buildPythonPackage rec {
+     yarl
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aresponses
+     pytest-aiohttp
+diff --git a/pkgs/development/python-modules/aioptdevices/default.nix b/pkgs/development/python-modules/aioptdevices/default.nix
+index 7e0a5dcb46b8..646a2ab24c61 100644
+--- a/pkgs/development/python-modules/aioptdevices/default.nix
++++ b/pkgs/development/python-modules/aioptdevices/default.nix
+@@ -43,6 +43,8 @@ buildPythonPackage (finalAttrs: {
+     orjson
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytest-asyncio
+diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
+index a7e652a125a9..d3d8d1ca5c4b 100644
+--- a/pkgs/development/python-modules/anthropic/default.nix
++++ b/pkgs/development/python-modules/anthropic/default.nix
+@@ -83,6 +83,8 @@ buildPythonPackage (finalAttrs: {
+     vertex = [ google-auth ] ++ google-auth.optional-dependencies.requests;
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     dirty-equals
+     http-snapshot
+diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
+index 3c1024db52bc..911010d8749a 100644
+--- a/pkgs/development/python-modules/arcam-fmj/default.nix
++++ b/pkgs/development/python-modules/arcam-fmj/default.nix
+@@ -39,6 +39,8 @@ buildPythonPackage rec {
+     serialx
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-aiohttp
+diff --git a/pkgs/development/python-modules/arris-tg2492lg/default.nix b/pkgs/development/python-modules/arris-tg2492lg/default.nix
+index 8bccd80d2507..b7a458ff6928 100644
+--- a/pkgs/development/python-modules/arris-tg2492lg/default.nix
++++ b/pkgs/development/python-modules/arris-tg2492lg/default.nix
+@@ -24,6 +24,8 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ aiohttp ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
+index 47415d79dd1f..b93eaec6c9dd 100644
+--- a/pkgs/development/python-modules/async-upnp-client/default.nix
++++ b/pkgs/development/python-modules/async-upnp-client/default.nix
+@@ -40,6 +40,8 @@ buildPythonPackage rec {
+     voluptuous
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-aiohttp
+diff --git a/pkgs/development/python-modules/cross-web/default.nix b/pkgs/development/python-modules/cross-web/default.nix
+index 86e7981a9d8e..9f71786e9405 100644
+--- a/pkgs/development/python-modules/cross-web/default.nix
++++ b/pkgs/development/python-modules/cross-web/default.nix
+@@ -63,6 +63,8 @@ buildPythonPackage (finalAttrs: {
+     ];
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-django
+diff --git a/pkgs/development/python-modules/datastar-py/default.nix b/pkgs/development/python-modules/datastar-py/default.nix
+index 6ce4a9d85de0..6b21eea14638 100644
+--- a/pkgs/development/python-modules/datastar-py/default.nix
++++ b/pkgs/development/python-modules/datastar-py/default.nix
+@@ -29,6 +29,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "datastar_py" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     anyio
+     django
+diff --git a/pkgs/development/python-modules/dicomweb-client/default.nix b/pkgs/development/python-modules/dicomweb-client/default.nix
+index 97aef53b8737..a38917916ff5 100644
+--- a/pkgs/development/python-modules/dicomweb-client/default.nix
++++ b/pkgs/development/python-modules/dicomweb-client/default.nix
+@@ -48,6 +48,8 @@ buildPythonPackage (finalAttrs: {
+     retrying
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-localserver
+diff --git a/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix b/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
+index 754e73f08d45..e0647268717f 100644
+--- a/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
++++ b/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
+@@ -34,6 +34,8 @@ buildPythonPackage rec {
+ 
+   dependencies = [ aiohttp ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aioresponses
+     pytest-aiohttp
+diff --git a/pkgs/development/python-modules/dockerflow/default.nix b/pkgs/development/python-modules/dockerflow/default.nix
+index 1aa9187b3ae2..909f9127ff53 100644
+--- a/pkgs/development/python-modules/dockerflow/default.nix
++++ b/pkgs/development/python-modules/dockerflow/default.nix
+@@ -58,6 +58,8 @@ buildPythonPackage rec {
+     ];
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     fakeredis
+     jsonschema
+diff --git a/pkgs/development/python-modules/elastic-transport/9.nix b/pkgs/development/python-modules/elastic-transport/9.nix
+index aac391b98cc6..0ecdb1b0baae 100644
+--- a/pkgs/development/python-modules/elastic-transport/9.nix
++++ b/pkgs/development/python-modules/elastic-transport/9.nix
+@@ -41,6 +41,8 @@ buildPythonPackage (finalAttrs: {
+     urllib3
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aiohttp
+     mock
+diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
+index d31de188f348..ea1a29dfbcc6 100644
+--- a/pkgs/development/python-modules/elastic-transport/default.nix
++++ b/pkgs/development/python-modules/elastic-transport/default.nix
+@@ -47,6 +47,8 @@ buildPythonPackage rec {
+     certifi
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aiohttp
+     mock
+diff --git a/pkgs/development/python-modules/energyflip-client/default.nix b/pkgs/development/python-modules/energyflip-client/default.nix
+index 809864a6f058..cffac3a8e43d 100644
+--- a/pkgs/development/python-modules/energyflip-client/default.nix
++++ b/pkgs/development/python-modules/energyflip-client/default.nix
+@@ -27,6 +27,8 @@ buildPythonPackage rec {
+     yarl
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/fitbit-web-api/default.nix b/pkgs/development/python-modules/fitbit-web-api/default.nix
+index a5bc5ca0e787..180efbe2e6e0 100644
+--- a/pkgs/development/python-modules/fitbit-web-api/default.nix
++++ b/pkgs/development/python-modules/fitbit-web-api/default.nix
+@@ -38,6 +38,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "fitbit_web_api" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/flask-mailman/default.nix b/pkgs/development/python-modules/flask-mailman/default.nix
+index e839279660a4..977e5935eb4c 100644
+--- a/pkgs/development/python-modules/flask-mailman/default.nix
++++ b/pkgs/development/python-modules/flask-mailman/default.nix
+@@ -28,6 +28,8 @@ buildPythonPackage rec {
+     mkdocs-material-extensions
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aiosmtpd
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/google-air-quality-api/default.nix b/pkgs/development/python-modules/google-air-quality-api/default.nix
+index fb137d552b54..689e463a1bc1 100644
+--- a/pkgs/development/python-modules/google-air-quality-api/default.nix
++++ b/pkgs/development/python-modules/google-air-quality-api/default.nix
+@@ -40,6 +40,8 @@ buildPythonPackage (finalAttrs: {
+     mashumaro
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aioresponses
+     pytest-aiohttp
+diff --git a/pkgs/development/python-modules/google-health-api/default.nix b/pkgs/development/python-modules/google-health-api/default.nix
+index 7c1a4a217fba..797cf8b2997f 100644
+--- a/pkgs/development/python-modules/google-health-api/default.nix
++++ b/pkgs/development/python-modules/google-health-api/default.nix
+@@ -41,6 +41,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   optional-dependencies.webhook = [ cryptography ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     cryptography
+     pytest-aiohttp
+diff --git a/pkgs/development/python-modules/greeneye-monitor/default.nix b/pkgs/development/python-modules/greeneye-monitor/default.nix
+index 6c15df1dbf96..9f2a137e59d2 100644
+--- a/pkgs/development/python-modules/greeneye-monitor/default.nix
++++ b/pkgs/development/python-modules/greeneye-monitor/default.nix
+@@ -40,6 +40,8 @@ buildPythonPackage rec {
+     siobrultech-protocols
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-socket
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/gunicorn/default.nix b/pkgs/development/python-modules/gunicorn/default.nix
+index 5d283ad955bc..5e5d766c2bb3 100644
+--- a/pkgs/development/python-modules/gunicorn/default.nix
++++ b/pkgs/development/python-modules/gunicorn/default.nix
+@@ -47,6 +47,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "gunicorn" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/haveniaq/default.nix b/pkgs/development/python-modules/haveniaq/default.nix
+index 9f898612c209..ff6126957fc4 100644
+--- a/pkgs/development/python-modules/haveniaq/default.nix
++++ b/pkgs/development/python-modules/haveniaq/default.nix
+@@ -25,6 +25,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [ aiohttp ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytest-asyncio
+diff --git a/pkgs/development/python-modules/humanbound/default.nix b/pkgs/development/python-modules/humanbound/default.nix
+index 83cc0fbb98d2..a8e9dc2112e7 100644
+--- a/pkgs/development/python-modules/humanbound/default.nix
++++ b/pkgs/development/python-modules/humanbound/default.nix
+@@ -84,6 +84,8 @@ buildPythonPackage (finalAttrs: {
+     mcp = [ mcp ];
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-cov-stub
+     pytest-timeout
+diff --git a/pkgs/development/python-modules/incomfort-client/default.nix b/pkgs/development/python-modules/incomfort-client/default.nix
+index 3283ca576229..3d7087901e0d 100644
+--- a/pkgs/development/python-modules/incomfort-client/default.nix
++++ b/pkgs/development/python-modules/incomfort-client/default.nix
+@@ -26,6 +26,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [ aiohttp ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytest-asyncio
+diff --git a/pkgs/development/python-modules/moonraker-api/default.nix b/pkgs/development/python-modules/moonraker-api/default.nix
+index 9d13fc1ca83f..b6dab2835029 100644
+--- a/pkgs/development/python-modules/moonraker-api/default.nix
++++ b/pkgs/development/python-modules/moonraker-api/default.nix
+@@ -31,6 +31,8 @@ buildPythonPackage rec {
+     async-timeout
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
+index ae8c93a4d742..d1adff7b8a87 100644
+--- a/pkgs/development/python-modules/nibabel/default.nix
++++ b/pkgs/development/python-modules/nibabel/default.nix
+@@ -66,6 +66,8 @@ buildPythonPackage (finalAttrs: {
+     zstd = lib.optionals (pythonOlder "3.14") [ backports-zstd ];
+   });
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     addBinToPathHook
+     gitMinimal
+diff --git a/pkgs/development/python-modules/openai-agents/default.nix b/pkgs/development/python-modules/openai-agents/default.nix
+index 99ad9989bda4..d84fcfdf3cef 100644
+--- a/pkgs/development/python-modules/openai-agents/default.nix
++++ b/pkgs/development/python-modules/openai-agents/default.nix
+@@ -137,6 +137,8 @@ buildPythonPackage (finalAttrs: {
+     ];
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aiosqlite
+     fastapi
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+index 81c620595302..518965f9b18d 100644
+--- a/pkgs/development/python-modules/openai/default.nix
++++ b/pkgs/development/python-modules/openai/default.nix
+@@ -100,6 +100,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "openai" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     inline-snapshot
+diff --git a/pkgs/development/python-modules/py7zr/default.nix b/pkgs/development/python-modules/py7zr/default.nix
+index 06a17b7e635b..93741e50247e 100644
+--- a/pkgs/development/python-modules/py7zr/default.nix
++++ b/pkgs/development/python-modules/py7zr/default.nix
+@@ -57,6 +57,8 @@ buildPythonPackage rec {
+     "inflate64"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     py-cpuinfo
+     pytest-benchmark
+diff --git a/pkgs/development/python-modules/pydruid/default.nix b/pkgs/development/python-modules/pydruid/default.nix
+index ed5a993e7ae9..0ec43c9b618c 100644
+--- a/pkgs/development/python-modules/pydruid/default.nix
++++ b/pkgs/development/python-modules/pydruid/default.nix
+@@ -35,6 +35,8 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ requests ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     pycurl
+diff --git a/pkgs/development/python-modules/pyemoncms/default.nix b/pkgs/development/python-modules/pyemoncms/default.nix
+index 9c94737e9342..f71998980556 100644
+--- a/pkgs/development/python-modules/pyemoncms/default.nix
++++ b/pkgs/development/python-modules/pyemoncms/default.nix
+@@ -26,6 +26,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pyemoncms" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/pyimgbox/default.nix b/pkgs/development/python-modules/pyimgbox/default.nix
+index 1dca15949264..4f29e3dea296 100644
+--- a/pkgs/development/python-modules/pyimgbox/default.nix
++++ b/pkgs/development/python-modules/pyimgbox/default.nix
+@@ -32,6 +32,8 @@ buildPythonPackage (finalAttrs: {
+     beautifulsoup4
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-httpserver
+diff --git a/pkgs/development/python-modules/pynws/default.nix b/pkgs/development/python-modules/pynws/default.nix
+index ed194f77d188..7c7a1205d11e 100644
+--- a/pkgs/development/python-modules/pynws/default.nix
++++ b/pkgs/development/python-modules/pynws/default.nix
+@@ -38,6 +38,8 @@ buildPythonPackage rec {
+ 
+   optional-dependencies.retry = [ tenacity ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     freezegun
+     pytest-aiohttp
+diff --git a/pkgs/development/python-modules/pyreqwest/default.nix b/pkgs/development/python-modules/pyreqwest/default.nix
+index dcc1d550518a..5733fa9831b1 100644
+--- a/pkgs/development/python-modules/pyreqwest/default.nix
++++ b/pkgs/development/python-modules/pyreqwest/default.nix
+@@ -52,6 +52,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "pyreqwest" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     cacert
+     dirty-equals
+diff --git a/pkgs/development/python-modules/pyshacl/default.nix b/pkgs/development/python-modules/pyshacl/default.nix
+index b3496f4ed0c7..7982c373e566 100644
+--- a/pkgs/development/python-modules/pyshacl/default.nix
++++ b/pkgs/development/python-modules/pyshacl/default.nix
+@@ -51,6 +51,8 @@ buildPythonPackage (finalAttrs: {
+     oxigraph = [ pyoxigraph ];
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-cov-stub
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/pysmartyplants/default.nix b/pkgs/development/python-modules/pysmartyplants/default.nix
+index 3b621227a28f..0dd682fa728a 100644
+--- a/pkgs/development/python-modules/pysmartyplants/default.nix
++++ b/pkgs/development/python-modules/pysmartyplants/default.nix
+@@ -24,6 +24,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [ aiohttp ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/python-citybikes/default.nix b/pkgs/development/python-modules/python-citybikes/default.nix
+index dcba98e7295f..efb3b3cf46f4 100644
+--- a/pkgs/development/python-modules/python-citybikes/default.nix
++++ b/pkgs/development/python-modules/python-citybikes/default.nix
+@@ -34,6 +34,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "citybikes" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytest-asyncio
+diff --git a/pkgs/development/python-modules/python-google-drive-api/default.nix b/pkgs/development/python-modules/python-google-drive-api/default.nix
+index 4b39cee7d0eb..30f7f8b7109b 100644
+--- a/pkgs/development/python-modules/python-google-drive-api/default.nix
++++ b/pkgs/development/python-modules/python-google-drive-api/default.nix
+@@ -31,6 +31,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "google_drive_api" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytest-cov-stub
+diff --git a/pkgs/development/python-modules/python-google-weather-api/default.nix b/pkgs/development/python-modules/python-google-weather-api/default.nix
+index 08c971b6ac6d..1125330b4be7 100644
+--- a/pkgs/development/python-modules/python-google-weather-api/default.nix
++++ b/pkgs/development/python-modules/python-google-weather-api/default.nix
+@@ -31,6 +31,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "google_weather_api" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytest-cov-stub
+diff --git a/pkgs/development/python-modules/pytomorrowio/default.nix b/pkgs/development/python-modules/pytomorrowio/default.nix
+index 683f112ddedb..8201989aa5d1 100644
+--- a/pkgs/development/python-modules/pytomorrowio/default.nix
++++ b/pkgs/development/python-modules/pytomorrowio/default.nix
+@@ -20,6 +20,8 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ aiohttp ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytest-asyncio
+diff --git a/pkgs/development/python-modules/requests-hardened/default.nix b/pkgs/development/python-modules/requests-hardened/default.nix
+index b86c999a7ca4..416837031f96 100644
+--- a/pkgs/development/python-modules/requests-hardened/default.nix
++++ b/pkgs/development/python-modules/requests-hardened/default.nix
+@@ -27,6 +27,8 @@ buildPythonPackage (finalAttrs: {
+   build-system = [ uv-build ];
+   dependencies = [ requests ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pproxy
+     pytest-socket
+diff --git a/pkgs/development/python-modules/samsungtvws/default.nix b/pkgs/development/python-modules/samsungtvws/default.nix
+index 097b3aabca40..5093b18077b0 100644
+--- a/pkgs/development/python-modules/samsungtvws/default.nix
++++ b/pkgs/development/python-modules/samsungtvws/default.nix
+@@ -55,6 +55,8 @@ buildPythonPackage (finalAttrs: {
+     ];
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aiointercept
+     aioresponses
+diff --git a/pkgs/development/python-modules/sanic-auth/default.nix b/pkgs/development/python-modules/sanic-auth/default.nix
+index 9cd01b8544f8..3a7be07d18e6 100644
+--- a/pkgs/development/python-modules/sanic-auth/default.nix
++++ b/pkgs/development/python-modules/sanic-auth/default.nix
+@@ -23,6 +23,8 @@ buildPythonPackage rec {
+ 
+   dependencies = [ sanic ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     sanic-testing
+diff --git a/pkgs/development/python-modules/sanic-cors/default.nix b/pkgs/development/python-modules/sanic-cors/default.nix
+index f904d9310809..1c52a1074e9b 100644
+--- a/pkgs/development/python-modules/sanic-cors/default.nix
++++ b/pkgs/development/python-modules/sanic-cors/default.nix
+@@ -29,6 +29,8 @@ buildPythonPackage (finalAttrs: {
+     sanic
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     sanic-testing
+diff --git a/pkgs/development/python-modules/sanic-ext/default.nix b/pkgs/development/python-modules/sanic-ext/default.nix
+index cd8eb48eab12..4cddf6008507 100644
+--- a/pkgs/development/python-modules/sanic-ext/default.nix
++++ b/pkgs/development/python-modules/sanic-ext/default.nix
+@@ -42,6 +42,8 @@ buildPythonPackage rec {
+     pyyaml
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+ 
+diff --git a/pkgs/development/python-modules/scim2-client/default.nix b/pkgs/development/python-modules/scim2-client/default.nix
+index cf6fc2316448..7dd0f5c2a18c 100644
+--- a/pkgs/development/python-modules/scim2-client/default.nix
++++ b/pkgs/development/python-modules/scim2-client/default.nix
+@@ -36,6 +36,8 @@ buildPythonPackage rec {
+ 
+   dependencies = [ scim2-models ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     portpicker
+diff --git a/pkgs/development/python-modules/scim2-tester/default.nix b/pkgs/development/python-modules/scim2-tester/default.nix
+index 0f2d1b1c6329..5673788cd32c 100644
+--- a/pkgs/development/python-modules/scim2-tester/default.nix
++++ b/pkgs/development/python-modules/scim2-tester/default.nix
+@@ -35,6 +35,8 @@ buildPythonPackage rec {
+     scim2-models
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-scim2-server
+diff --git a/pkgs/development/python-modules/simple-rest-client/default.nix b/pkgs/development/python-modules/simple-rest-client/default.nix
+index 036bcb75a942..95b72f394d8b 100644
+--- a/pkgs/development/python-modules/simple-rest-client/default.nix
++++ b/pkgs/development/python-modules/simple-rest-client/default.nix
+@@ -29,6 +29,8 @@ buildPythonPackage rec {
+     python-status
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-cov-stub
+diff --git a/pkgs/development/python-modules/treq/default.nix b/pkgs/development/python-modules/treq/default.nix
+index 29c65ae713d8..e87c6a7c3c0e 100644
+--- a/pkgs/development/python-modules/treq/default.nix
++++ b/pkgs/development/python-modules/treq/default.nix
+@@ -43,6 +43,8 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ twisted.optional-dependencies.tls;
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     httpbin
+     twisted
+diff --git a/pkgs/development/python-modules/urlscan-python/default.nix b/pkgs/development/python-modules/urlscan-python/default.nix
+index 6923630b2845..0131378d2634 100644
+--- a/pkgs/development/python-modules/urlscan-python/default.nix
++++ b/pkgs/development/python-modules/urlscan-python/default.nix
+@@ -32,6 +32,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [ httpx ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-freezer
+     pytest-httpserver
+diff --git a/pkgs/development/python-modules/uvicorn-worker/default.nix b/pkgs/development/python-modules/uvicorn-worker/default.nix
+index 28a680bc4ea3..304b242260a2 100644
+--- a/pkgs/development/python-modules/uvicorn-worker/default.nix
++++ b/pkgs/development/python-modules/uvicorn-worker/default.nix
+@@ -29,6 +29,8 @@ buildPythonPackage rec {
+     uvicorn
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     gunicorn
+     httpx
+diff --git a/pkgs/development/python-modules/vt-py/default.nix b/pkgs/development/python-modules/vt-py/default.nix
+index 12cdeb137c12..50b9a95bfba6 100644
+--- a/pkgs/development/python-modules/vt-py/default.nix
++++ b/pkgs/development/python-modules/vt-py/default.nix
+@@ -37,6 +37,8 @@ buildPythonPackage rec {
+     aiohttp
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     flask
+     pytest-asyncio
+diff --git a/pkgs/development/python-modules/webtest-aiohttp/default.nix b/pkgs/development/python-modules/webtest-aiohttp/default.nix
+index f8dfdd4476c5..d9695774549b 100644
+--- a/pkgs/development/python-modules/webtest-aiohttp/default.nix
++++ b/pkgs/development/python-modules/webtest-aiohttp/default.nix
+@@ -44,6 +44,8 @@ buildPythonPackage rec {
+     webtest
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-asyncio_0
+     pytest-aiohttp
+diff --git a/pkgs/development/python-modules/wyoming/default.nix b/pkgs/development/python-modules/wyoming/default.nix
+index 344279fde5a6..1d591d9bf91a 100644
+--- a/pkgs/development/python-modules/wyoming/default.nix
++++ b/pkgs/development/python-modules/wyoming/default.nix
+@@ -44,6 +44,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "wyoming" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytestCheckHook
