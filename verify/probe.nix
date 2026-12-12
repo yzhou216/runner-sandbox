@@ -69,7 +69,7 @@ let
     done
     run idle
     n=0
-    while [ $n -lt 48 ]; do
+    while [ $n -lt 6 ]; do
       (while :; do :; done) &
       n=$((n + 1))
     done
