@@ -1,71 +1,20 @@
 diff --git c/pkgs/by-name/re/regclient/package.nix i/pkgs/by-name/re/regclient/package.nix
-index 22057b941ab1..25665e6fe0b7 100644
+index 22057b941ab1..ea78b1e0a79e 100644
 --- c/pkgs/by-name/re/regclient/package.nix
 +++ i/pkgs/by-name/re/regclient/package.nix
-@@ -39,6 +39,8 @@ buildGoModule (finalAttrs: {
+@@ -64,6 +64,15 @@ buildGoModule (finalAttrs: {
+     ''
+   ) bins;
  
-   env.CGO_ENABLED = 0;
- 
-+  postPatch = "cp ${./sf_test.go} sf_test.go";
++  # Serving a file with sendfile(2) truncates the response after 512 bytes in
++  # the Darwin sandbox, which makes the registry tests retry until they time out
++  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    store=vendor/github.com/olareg/olareg/internal/store
++    chmod -R u+w $store
++    substituteInPlace $store/mem.go $store/dir.go \
++      --replace-fail 'return fh, nil' 'return struct{ io.ReadSeeker; io.Closer }{fh, fh}, nil'
++  '';
 +
-   nativeBuildInputs = [
-     installShellFiles
-     lndir
-@@ -79,6 +81,8 @@ buildGoModule (finalAttrs: {
-     in
-     [
-       "-skip=${builtins.concatStringsSep "|" skip}"
-+      "-v"
-+      "-run=^TestSFProbe$"
-     ];
- 
-   passthru.tests = lib.mergeAttrsList (
-diff --git c/pkgs/by-name/re/regclient/sf_test.go i/pkgs/by-name/re/regclient/sf_test.go
-new file mode 100644
-index 000000000000..79b2ce621b2b
---- /dev/null
-+++ i/pkgs/by-name/re/regclient/sf_test.go
-@@ -0,0 +1,43 @@
-+package regclient
-+
-+import (
-+	"bytes"
-+	"io"
-+	"net/http"
-+	"net/http/httptest"
-+	"os"
-+	"testing"
-+	"time"
-+)
-+
-+type onlyRS struct{ io.ReadSeeker }
-+
-+func fetch(t *testing.T, name string, rs io.ReadSeeker) {
-+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		w.Header().Set("Content-Type", "application/json")
-+		http.ServeContent(w, r, "", time.Time{}, rs)
-+	}))
-+	defer ts.Close()
-+	resp, err := http.Get(ts.URL)
-+	if err != nil {
-+		t.Logf("SFPROBE %s: get error %v", name, err)
-+		return
-+	}
-+	b, err := io.ReadAll(resp.Body)
-+	t.Logf("SFPROBE %s: content-length=%d read=%d err=%v", name, resp.ContentLength, len(b), err)
-+}
-+
-+func TestSFProbe(t *testing.T) {
-+	data := bytes.Repeat([]byte("x"), 1262)
-+	f, _ := os.CreateTemp("", "sf")
-+	f.Write(data)
-+	f.Seek(0, 0)
-+	fetch(t, "file-sendfile", f)
-+	f.Seek(0, 0)
-+	fetch(t, "file-nosendfile", onlyRS{f})
-+	fetch(t, "bytes", bytes.NewReader(data))
-+	t.Fail()
-+	if st, err := os.Stat("testdata"); err == nil {
-+		t.Logf("SFPROBE testdata %v", st.Mode())
-+	}
-+}
+   checkFlags =
+     let
+       skip = [
