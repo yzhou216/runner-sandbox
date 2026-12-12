@@ -664,8 +664,8 @@ class Harness:
         self.marks[client] = (self.marks.get(client, []) + [time.time()])[-2:]
 
     def check(self, name, ok, detail="", client=None):
-        """Record a check.  `client` names the client whose step it checks:
-        the keys sent to it since its last step belong to the step."""
+        """Record a check.  `client` names the client whose step it
+        checks, for the keys of the step and of the step before it."""
         status = "PASS" if ok else "FAIL"
         marks = [self.wall0] + self.marks.get(client, [])
         since = marks[-2] if client else None

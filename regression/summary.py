@@ -102,8 +102,8 @@ def table(directory, snapshots):
     ]
     if known:
         lines += ["", "## Known failures", "",
-                  "A key of the step reached the server twice and was "
-                  "applied twice; the job passes.", ""] + known
+                  "A key of the step, or of the step before it, reached the "
+                  "server twice and was applied twice; the job passes.", ""] + known
     twice = [
         f"- {row} ({snapshot}): {inputs['keys']} keys, {inputs['received']} "
         f"input messages; more than one at "
