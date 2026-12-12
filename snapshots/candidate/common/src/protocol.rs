@@ -10,6 +10,10 @@ use crate::board::Block;
 use crate::data::*;
 
 /// Channel for keyboard inputs to send over the network.
+///
+/// It is ordered, so that the server applies every input once.  The
+/// sequenced receiver of lightyear_transport 0.26.4 delivers a resent copy of
+/// its latest message again, which applies a key twice.
 #[derive(Serialize, Deserialize, Debug, Default, PartialEq, Clone, Reflect)]
 pub struct InputChannel;
 
@@ -49,7 +53,7 @@ impl Plugin for ProtocolPlugin {
         app.register_component::<Obstacle>();
 
         app.add_channel::<InputChannel>(ChannelSettings {
-            mode: ChannelMode::SequencedReliable(ReliableSettings::default()),
+            mode: ChannelMode::OrderedReliable(ReliableSettings::default()),
             ..default()
         })
         .add_direction(NetworkDirection::ClientToServer);
