@@ -9,12 +9,15 @@
 # reproduce the failure).
 #
 # jobs.txt has one "<system> <attribute>" pair per line; "#" starts a comment.
+# A variant reads jobs-<variant>.txt instead when that file exists.
 # Writes results/<variant>/summary.tsv and one log per attribute, and exits 1
 # if any attribute failed.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
 variant=${VARIANT:-fix}
+jobs=$here/jobs.txt
+[ ! -f "$here/jobs-$variant.txt" ] || jobs=$here/jobs-$variant.txt
 out=$PWD/results/$variant-${SHARD:-0/1}
 out=${out%/*}-${out##*/}
 mkdir -p "$out" nixpkgs
@@ -44,7 +47,7 @@ while read -r sys attr _; do
   log=$out/$attr.log
   echo "::group::$attr"
   if nix-build nixpkgs -A "$attr" --no-out-link --keep-going \
-    --timeout 10800 --max-silent-time 3600 -L >"$log" 2>&1; then
+    --timeout 10800 --max-silent-time 3600 >"$log" 2>&1; then
     result=ok
   else
     result=FAIL
@@ -54,5 +57,5 @@ while read -r sys attr _; do
   echo "::endgroup::"
   printf '%s\t%s\t%s\t%ss\n' "$system" "$attr" "$result" "$(($(date +%s) - start))" |
     tee -a "$out/summary.tsv"
-done <"$here/jobs.txt"
+done <"$jobs"
 exit "$status"

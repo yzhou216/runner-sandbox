@@ -22,6 +22,8 @@ jobs:
         include:
           # Keep only the systems jobs.txt needs.  shard "i/n" splits one
           # system's list over n jobs; use "0/1" for a single job.
+          - { runner: ubuntu-24.04-arm, variant: fix, repo: yzhou216/nixpkgs, rev: 478de3220aea4d1bb5eeddc7054ebc1e76734812, shard: 0/2 }
+          - { runner: ubuntu-24.04-arm, variant: fix, repo: yzhou216/nixpkgs, rev: 478de3220aea4d1bb5eeddc7054ebc1e76734812, shard: 1/2 }
           - { runner: ubuntu-24.04-arm, variant: base, repo: NixOS/nixpkgs, rev: aa994752b26810444f71141fd14eb427c0748824, shard: 0/4 }
           - { runner: ubuntu-24.04-arm, variant: base, repo: NixOS/nixpkgs, rev: aa994752b26810444f71141fd14eb427c0748824, shard: 1/4 }
           - { runner: ubuntu-24.04-arm, variant: base, repo: NixOS/nixpkgs, rev: aa994752b26810444f71141fd14eb427c0748824, shard: 2/4 }
