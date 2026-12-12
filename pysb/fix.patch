@@ -13,19 +13,38 @@ index 462f0638334f..2843eb10565b 100644
      "test_call_annex_json_lines"
      "test_call_git_oneline"
 diff --git c/pkgs/development/python-modules/datalad-next/default.nix w/pkgs/development/python-modules/datalad-next/default.nix
-index aa66b2447cd7..e4a62939936a 100644
+index aa66b2447cd7..b25feb618592 100644
 --- c/pkgs/development/python-modules/datalad-next/default.nix
 +++ w/pkgs/development/python-modules/datalad-next/default.nix
-@@ -66,6 +66,12 @@ buildPythonPackage {
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   annexremote,
+   buildPythonPackage,
+   datalad-core,
+@@ -66,6 +67,9 @@ buildPythonPackage {
      ];
    };
  
 +  # Tests use ports on localhost
 +  __darwinAllowLocalNetworking = true;
 +
-+  # Shell tests list /etc/passwd
-+  __impureHostDeps = [ "/etc/passwd" ];
-+
    nativeCheckInputs = [
      datalad-core
      git-annex
+@@ -133,6 +137,14 @@ buildPythonPackage {
+   ++ lib.optionals (pythonAtLeast "3.13") [
+     # RuntimeError
+     "test_tree_with_broken_symlinks"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Sandbox denies access to /etc/passwd
++    "test_download_error"
++    "test_download_length_error"
++    "test_download_local_bash"
++    "test_upload_local_bash"
++    "test_upload_local_bash_error"
+   ];
+ 
+   pythonImportsCheck = [ "datalad_next" ];
