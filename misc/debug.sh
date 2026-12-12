@@ -10,7 +10,7 @@ curl -sSfL "https://github.com/NixOS/nixpkgs/archive/$REV.tar.gz" |
   tar -xz --strip-components=1 -C nixpkgs
 nix config show sandbox
 b() {
-  nix-build --no-out-link -L --timeout 3000 -E "let p = import ./nixpkgs {}; in $1" 2>&1 | tail -n 150
+  nix-build --no-out-link --timeout 3000 -E "let p = import ./nixpkgs {}; in $1" 2>&1 | tail -n 150
 }
 echo "=== c-blosc2"
 b 'p.c-blosc2.overrideAttrs (o: { sandboxProbe = "dbg1"; postCheck = "cd tests; bad=0; for i in $(seq 1 300); do ./gen_plugins_corpus /tmp >/dev/null 2>&1 || { bad=$((bad+1)); echo \"run $i rc=$?\"; }; done; echo \"bad=$bad\""; })'
