@@ -15,7 +15,7 @@ batch=$1
 rev=$(cat strictdeps/rev)
 rows=strictdeps/sx1/$batch.json
 mkdir -p results/logs results/evidence
-src=$(nix-instantiate --eval --json -E "builtins.fetchTarball \"https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz\"" | jq -r .) || exit 1
+src=$(nix-prefetch-url --unpack --print-path "https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" | tail -n 1) && [ -d "$src" ] || exit 1
 roots='{}'
 for t in $(jq -r '[.[].tree] | unique[]' "$rows"); do
   dir=${RUNNER_TEMP:-/tmp}/sx1-trees/$t/source
