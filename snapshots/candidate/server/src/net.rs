@@ -92,14 +92,10 @@ pub fn handle_new_client(trigger: On<Add, LinkOf>, mut commands: Commands, cfg: 
 /// client.  The private state, which holds the bag, and the lockdown timer stay
 /// on the server.  The first piece and the preview are spawned by
 /// `spawn_next_tetromino` in the next fixed step, as for every later piece.
-///
-/// The heartbeat clock of the client starts now, so that a client that never
-/// sends a heartbeat is disconnected too.
 pub fn handle_connected(
     trigger: On<Add, Connected>,
     peer_ids: Query<&RemoteId, With<ClientOf>>,
     cfg: Res<GameConfig>,
-    time: Res<Time<Virtual>>,
     mut commands: Commands,
 ) {
     let client = trigger.entity;
@@ -108,7 +104,6 @@ pub fn handle_connected(
         .expect("Possible networking stack bug: Client connected with no remote ID!");
     info!("Client {:?} ({:?}) connected", client, client_id);
 
-    commands.entity(client).insert(LastReceived(time.elapsed()));
     commands.spawn((
         cfg.build_shared_game_state(),
         cfg.build_private_game_state(),
