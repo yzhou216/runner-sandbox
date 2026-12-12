@@ -8,7 +8,7 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 `geoai/` is a snapshot of
 [yiyu/geoai](https://codeberg.org/yiyu/geoai) pull request 10, branch
-`t3/object-storage-tiff-files` at 28883d3, rebased on master at fde4816.
+`t3/object-storage-tiff-files` at 2626bc3, rebased on master at 94ad9d2.
 It lets geoai read and write rasters named by URLs, such as
 `s3://bucket/flood.tif`, from the command line and from Python.  An object
 is downloaded to a temporary file, which the reader of master reads lazily
@@ -29,16 +29,16 @@ The workflow has four jobs:
   and on a tile of AWS's public `elevation-tiles-prod` bucket without
   credentials, then the Python package installed with pip, its pytest
   suite, and `geoai.read_grid` on the HTTPS file.
-- `windows-master`: every Rust test of master at fde4816 on Windows, to tell
+- `windows-master`: every Rust test of master at 94ad9d2 on Windows, to tell
   failures of master from those of the change.
 
 ## Result
 
-Run 48862803527 (commit 1f0bb78):
+Run 48886986713 (commit 4efc892):
 
 | Job | Outcome |
 | --- | --- |
-| `vm` | passed, test script 81 seconds |
+| `vm` | passed, test script 83 seconds |
 | `flake-check` | passed |
 | `native (ubuntu-latest)` | passed |
 | `native (ubuntu-24.04-arm)` | passed |
@@ -75,15 +75,17 @@ None of them touches storage:
   `XDG_CONFIG_HOME` at its user directory, which geoai follows only on POSIX
   systems; Windows uses `%APPDATA%`.  `windows-master` fails it the same way.
 - `python/tests/test_guides.py` `test_every_guide_is_in_the_package` and
-  `test_the_overview_names_every_guide`, from master: the checkout gives the
-  guides CRLF line endings, which `include_str!` embeds in the package, while
-  `read_text` translates those of the files it compares with.  The failing
-  guides are ones the change leaves alone.
+  `test_the_start_guide_names_every_guide`, from master: the checkout gives
+  the guides CRLF line endings, which `include_str!` embeds in the package,
+  while `read_text` translates those of the files it compares with.  The
+  failing guides are ones the change leaves alone.
 
 ## Earlier runs
 
-Run 47091095476 (commit b496f74) tested the change on master at 844a6a2,
-when objects were downloaded into memory: every job passed but those of
-Windows, which failed the two Rust tests above.  Run 47087320964 (commit
-14e4a31) ran pytest after a plain `pip install`, so Python imported the
-sources in `geoai/python`, which lack the built module.
+Run 48862803527 (commit 1f0bb78) tested 28883d3, the change on master at
+fde4816, with the same results.  Run 47091095476 (commit b496f74) tested
+the change on master at 844a6a2, when objects were downloaded into memory:
+every job passed but those of Windows, which failed the two Rust tests
+above.  Run 47087320964 (commit 14e4a31) ran pytest after a plain `pip
+install`, so Python imported the sources in `geoai/python`, which lack the
+built module.
