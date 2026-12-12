@@ -1,4 +1,4 @@
-# nixpkgs: mariadb GSSAPI strictDeps build on aarch64-darwin
+# nixpkgs: mariadb pkg-config GSSAPI strictDeps build on aarch64-darwin
 
 <!--
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
@@ -62,3 +62,11 @@ cached build of nixpkgs-unstable 478c8314389e.
   Darwin build of 478c8314389e (same references and files): auth_gssapi.so and
   auth_gssapi_client.so are back and link krb5-1.22.3-lib; `libmariadbd.a` is
   still merged with cctools libtool.
+- Session `nixpkgs/2026-12-11-mx3`, on `macos-latest` (aarch64-darwin,
+  `sandbox = relaxed`).
+- 48878339751: mariadb-embedded and mariadb.client from 455e1ff9c9b6
+  (7a185fe761a6 with GSSAPI_LIBS and GSSAPI_FLAVOR from pkg-config, plus
+  libkrb5 and that preConfigure on all platforms) build and match the cached
+  Darwin build of 478c8314389e (same references and files): auth_gssapi.so and
+  auth_gssapi_client.so link krb5-1.22.3-lib; `libmariadbd.a` is merged with
+  cctools libtool.
