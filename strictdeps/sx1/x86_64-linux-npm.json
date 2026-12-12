@@ -1,0 +1,77 @@
+[
+ {
+  "label": "ghui",
+  "tree": "hooks",
+  "attr": "ghui",
+  "mode": "build",
+  "tools": [
+   "npm"
+  ],
+  "extra": null,
+  "find": null
+ },
+ {
+  "label": "css-vls",
+  "tree": "hooks",
+  "attr": "css-variables-language-server",
+  "mode": "build",
+  "tools": [
+   "npm"
+  ],
+  "extra": null,
+  "find": null
+ },
+ {
+  "label": "godot-mcp",
+  "tree": "hooks",
+  "attr": "godot-mcp",
+  "mode": "build",
+  "tools": [
+   "npm"
+  ],
+  "extra": null,
+  "find": null
+ },
+ {
+  "label": "sourcey",
+  "tree": "hooks",
+  "attr": "sourcey",
+  "mode": "build",
+  "tools": [
+   "npm"
+  ],
+  "extra": "sourcey-flags",
+  "find": null
+ },
+ {
+  "label": "lidarr-frontend",
+  "tree": "hooks",
+  "attr": "lidarr.passthru.frontend",
+  "mode": "build",
+  "tools": [
+   "yarn"
+  ],
+  "extra": null,
+  "find": null
+ },
+ {
+  "label": "luacheck",
+  "tree": "hooks",
+  "attr": "luaPackages.luacheck",
+  "mode": "build",
+  "tools": [],
+  "extra": "luacheck-wrapper",
+  "find": "*/bin/luacheck"
+ },
+ {
+  "label": "thunderhub",
+  "tree": "scalar",
+  "attr": "thunderhub",
+  "mode": "build",
+  "tools": [
+   "npm"
+  ],
+  "extra": null,
+  "find": null
+ }
+]

@@ -1,0 +1,60 @@
+[
+ {
+  "label": "django-cachalot",
+  "tree": "split",
+  "attr": "python3Packages.django-cachalot",
+  "mode": "build",
+  "tools": [],
+  "extra": null,
+  "find": null
+ },
+ {
+  "label": "shiny",
+  "tree": "split",
+  "attr": "python3Packages.shiny",
+  "mode": "build",
+  "tools": [],
+  "extra": null,
+  "find": null
+ },
+ {
+  "label": "free5gc-n3iwf",
+  "tree": "split",
+  "attr": "free5gc-n3iwf",
+  "mode": "build",
+  "tools": [
+   "go"
+  ],
+  "extra": null,
+  "find": null
+ },
+ {
+  "label": "free5gc-udr",
+  "tree": "split",
+  "attr": "free5gc-udr",
+  "mode": "build",
+  "tools": [
+   "go"
+  ],
+  "extra": null,
+  "find": null
+ },
+ {
+  "label": "ms-python",
+  "tree": "scalar",
+  "attr": "vscode-extensions.ms-python.python",
+  "mode": "build",
+  "tools": [],
+  "extra": null,
+  "find": "*/python_files/run-jedi-language-server.py"
+ },
+ {
+  "label": "torch-bin",
+  "tree": "scalar",
+  "attr": "python3Packages.torch-bin",
+  "mode": "eval",
+  "tools": [],
+  "extra": null,
+  "find": null
+ }
+]

@@ -1,0 +1,69 @@
+diff --git a/pkgs/by-name/fr/free5gc-n3iwf/package.nix b/pkgs/by-name/fr/free5gc-n3iwf/package.nix
+index 594d19855783..01d756da6cc0 100644
+--- a/pkgs/by-name/fr/free5gc-n3iwf/package.nix
++++ b/pkgs/by-name/fr/free5gc-n3iwf/package.nix
+@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
+   versionCheckProgramArg = "irrelevant"; # has no version flag, empty string didn't work
+ 
+   checkFlags = [
+-    "-skip TestCheckIKEMessage"
++    "-skip=TestCheckIKEMessage"
+     # --- FAIL: TestCheckIKEMessage (0.00s)
+     #     Error Trace:    /build/source/internal/ike/server_test.go:170
+     #     Error:          Received unexpected error: dial udp 10.100.100.2:500: connect: network is unreachable
+diff --git a/pkgs/by-name/fr/free5gc-udr/package.nix b/pkgs/by-name/fr/free5gc-udr/package.nix
+index e35f22238805..d6846105f5cc 100644
+--- a/pkgs/by-name/fr/free5gc-udr/package.nix
++++ b/pkgs/by-name/fr/free5gc-udr/package.nix
+@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
+   versionCheckProgramArg = "irrelevant"; # has no version flag, empty string didn't work
+ 
+   checkFlags = [
+-    "-skip TestUDR_InfluData_CreateThenGet"
++    "-skip=TestUDR_InfluData_CreateThenGet"
+     # --- FAIL: TestUDR_InfluData_CreateThenGet (30.00s)
+     #     Error Trace:    /build/source/internal/sbi/api_sanity_test.go:64
+     #     Error:          Expected nil, but got: topology.ServerSelectionError
+diff --git a/pkgs/by-name/me/meles/package.nix b/pkgs/by-name/me/meles/package.nix
+index c44ca39d9a86..9f80d2b74080 100644
+--- a/pkgs/by-name/me/meles/package.nix
++++ b/pkgs/by-name/me/meles/package.nix
+@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
+   versionCheckProgramArg = [ "version" ];
+ 
+   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+-    "-skip TestProxyVersionWithConfigHash|TestProxyVersionWithConfigHash/rules_and_config|TestVersioning|TestProxyVersionWithConfigHash/default_options"
++    "-skip=TestProxyVersionWithConfigHash|TestProxyVersionWithConfigHash/rules_and_config|TestVersioning|TestProxyVersionWithConfigHash/default_options"
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
+diff --git a/pkgs/development/python-modules/django-cachalot/default.nix b/pkgs/development/python-modules/django-cachalot/default.nix
+index 80c077a3ef13..a4dfd1319292 100644
+--- a/pkgs/development/python-modules/django-cachalot/default.nix
++++ b/pkgs/development/python-modules/django-cachalot/default.nix
+@@ -61,8 +61,8 @@ buildPythonPackage rec {
+   '';
+ 
+   pytestFlags = [
+-    "-o python_files=*.py"
+-    "-o collect_imported_tests=false"
++    "-opython_files=*.py"
++    "-ocollect_imported_tests=false"
+     "cachalot/tests"
+     "cachalot/admin_tests"
+   ];
+diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
+index 7fbb4164db45..627f6d4267d6 100644
+--- a/pkgs/development/python-modules/shiny/default.nix
++++ b/pkgs/development/python-modules/shiny/default.nix
+@@ -119,8 +119,8 @@ buildPythonPackage (finalAttrs: {
+     # ERROR: 'fixture' is not a valid asyncio_default_fixture_loop_scope.
+     # Valid scopes are: function, class, module, package, session.
+     # https://github.com/pytest-dev/pytest-asyncio/issues/924
+-    "-o asyncio_mode=auto"
+-    "-o asyncio_default_fixture_loop_scope=function"
++    "-oasyncio_mode=auto"
++    "-oasyncio_default_fixture_loop_scope=function"
+   ];
+ 
+   env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";

@@ -1,0 +1,154 @@
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
+index 0304dc88765a..1b63cad94082 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
+@@ -14,7 +14,10 @@ npmBuildHook() {
+         exit 1
+     fi
+ 
+-    if ! npm run ${npmWorkspace+--workspace=$npmWorkspace} "$npmBuildScript" $npmBuildFlags "${npmBuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
++    local -a npmRunArgs=()
++    concatTo npmRunArgs npmBuildFlags npmBuildFlagsArray npmFlags npmFlagsArray
++
++    if ! npm run ${npmWorkspace+--workspace=$npmWorkspace} "$npmBuildScript" "${npmRunArgs[@]}"; then
+         echo
+         echo "ERROR: \`npm run $npmBuildScript [...]\` failed"
+         echo
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
+index 5962f22b572e..f15eee4a3cf1 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
+@@ -122,7 +122,10 @@ npmConfigHook() {
+ 
+     echo "Installing dependencies"
+ 
+-    if ! npm ci --ignore-scripts $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
++    local -a npmCiArgs=()
++    concatTo npmCiArgs npmInstallFlags npmInstallFlagsArray npmFlags npmFlagsArray
++
++    if ! npm ci --ignore-scripts "${npmCiArgs[@]}"; then
+         echo
+         echo "ERROR: npm failed to install dependencies"
+         echo
+@@ -138,7 +141,10 @@ npmConfigHook() {
+ 
+     patchShebangs node_modules
+ 
+-    npm rebuild $npmRebuildFlags "${npmRebuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
++    local -a npmRebuildArgs=()
++    concatTo npmRebuildArgs npmRebuildFlags npmRebuildFlagsArray npmFlags npmFlagsArray
++
++    npm rebuild "${npmRebuildArgs[@]}"
+ 
+     patchShebangs node_modules
+ 
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+index d495caf2d048..e98f03febf35 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+@@ -7,12 +7,15 @@ npmInstallHook() {
+ 
+     local -r packageOut="$out/lib/node_modules/$(@jq@ --raw-output '.name' package.json)"
+ 
++    local -a npmPackArgs=()
++    concatTo npmPackArgs npmPackFlags npmPackFlagsArray npmFlags npmFlagsArray
++
+     # `npm pack` writes to cache so temporarily override it
+     while IFS= read -r file; do
+         local dest="$packageOut/$(dirname "$file")"
+         mkdir -p "$dest"
+         cp "${npmWorkspace-.}/$file" "$dest"
+-    done < <(@jq@ --raw-output '.[0].files | map(.path | select(. | startswith("node_modules/") | not)) | join("\n")' <<< "$(npm_config_cache="$HOME/.npm" npm pack --json --dry-run --loglevel=warn --no-foreground-scripts ${npmWorkspace+--workspace=$npmWorkspace} $npmPackFlags "${npmPackFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}")")
++    done < <(@jq@ --raw-output '.[0].files | map(.path | select(. | startswith("node_modules/") | not)) | join("\n")' <<< "$(npm_config_cache="$HOME/.npm" npm pack --json --dry-run --loglevel=warn --no-foreground-scripts ${npmWorkspace+--workspace=$npmWorkspace} "${npmPackArgs[@]}")")
+ 
+     nodejsInstallExecutables "${npmWorkspace-.}/package.json"
+ 
+@@ -22,7 +25,10 @@ npmInstallHook() {
+ 
+     if [ ! -d "$nodeModulesPath" ]; then
+         if [ -z "${dontNpmPrune-}" ]; then
+-            if ! npm prune --omit=dev --no-save ${npmWorkspace+--workspace=$npmWorkspace} $npmPruneFlags "${npmPruneFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
++            local -a npmPruneArgs=()
++            concatTo npmPruneArgs npmPruneFlags npmPruneFlagsArray npmFlags npmFlagsArray
++
++            if ! npm prune --omit=dev --no-save ${npmWorkspace+--workspace=$npmWorkspace} "${npmPruneArgs[@]}"; then
+               echo
+               echo
+               echo "ERROR: npm prune step failed"
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/yarn-build-hook.sh b/pkgs/build-support/node/fetch-yarn-deps/yarn-build-hook.sh
+index 947aa1736b6f..4976476826e4 100644
+--- a/pkgs/build-support/node/fetch-yarn-deps/yarn-build-hook.sh
++++ b/pkgs/build-support/node/fetch-yarn-deps/yarn-build-hook.sh
+@@ -13,7 +13,10 @@ yarnBuildHook() {
+             for Nodejs related tools.
+     fi
+ 
+-    yarn --offline "$yarnBuildScript" $yarnBuildFlags
++    local -a yarnBuildArgs=()
++    concatTo yarnBuildArgs yarnBuildFlags
++
++    yarn --offline "$yarnBuildScript" "${yarnBuildArgs[@]}"
+ 
+     echo "finished yarnBuildHook"
+     runHook postBuild
+diff --git a/pkgs/build-support/node/import-npm-lock/hooks/npm-config-hook.sh b/pkgs/build-support/node/import-npm-lock/hooks/npm-config-hook.sh
+index 35c3a2061d4b..109647c1f8ee 100644
+--- a/pkgs/build-support/node/import-npm-lock/hooks/npm-config-hook.sh
++++ b/pkgs/build-support/node/import-npm-lock/hooks/npm-config-hook.sh
+@@ -34,7 +34,10 @@ npmConfigHook() {
+ 
+     echo "Installing dependencies"
+ 
+-    if ! npm install --ignore-scripts $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
++    local -a npmInstallArgs=()
++    concatTo npmInstallArgs npmInstallFlags npmInstallFlagsArray npmFlags npmFlagsArray
++
++    if ! npm install --ignore-scripts "${npmInstallArgs[@]}"; then
+         echo
+         echo "ERROR: npm failed to install dependencies"
+         echo
+@@ -47,7 +50,10 @@ npmConfigHook() {
+ 
+     patchShebangs node_modules
+ 
+-    npm rebuild $npmRebuildFlags "${npmRebuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
++    local -a npmRebuildArgs=()
++    concatTo npmRebuildArgs npmRebuildFlags npmRebuildFlagsArray npmFlags npmFlagsArray
++
++    npm rebuild "${npmRebuildArgs[@]}"
+ 
+     patchShebangs node_modules
+ 
+diff --git a/pkgs/development/interpreters/lua-5/wrap.sh b/pkgs/development/interpreters/lua-5/wrap.sh
+index 6ac752289c39..47f0e6e5c9d0 100644
+--- a/pkgs/development/interpreters/lua-5/wrap.sh
++++ b/pkgs/development/interpreters/lua-5/wrap.sh
+@@ -53,8 +53,13 @@ wrapLuaProgramsIn() {
+ 
+     # Add any additional arguments provided by makeWrapperArgs
+     # argument to buildLuaPackage.
+-    # makeWrapperArgs
+-    local -a user_args="($makeWrapperArgs)"
++    # We need to support both the case when makeWrapperArgs
++    # is an array and a IFS-separated string.
++    if [[ "${makeWrapperArgs+defined}" == "defined" && "$(declare -p makeWrapperArgs)" =~ ^'declare -a makeWrapperArgs=' ]]; then
++      local -a user_args=("${makeWrapperArgs[@]}")
++    else
++      local -a user_args="(${makeWrapperArgs:-})"
++    fi
+     local -a wrapProgramArgs=("${wrap_args[@]}" "${user_args[@]}")
+ 
+     # see setup-hooks/make-wrapper.sh
+diff --git a/pkgs/os-specific/cygwin/cygwin-dll-link-hook/cygwin-dll-link.sh b/pkgs/os-specific/cygwin/cygwin-dll-link-hook/cygwin-dll-link.sh
+index 95e63b5458ab..d0d00fb29547 100644
+--- a/pkgs/os-specific/cygwin/cygwin-dll-link-hook/cygwin-dll-link.sh
++++ b/pkgs/os-specific/cygwin/cygwin-dll-link-hook/cygwin-dll-link.sh
+@@ -43,7 +43,7 @@ _linkDeps() {
+   fi
+ 
+   local output inOutput
+-  for output in $outputs ; do
++  for output in $(getAllOutputNames); do
+     if [[ $target == "${!output}"* && ! -L $target ]]; then
+       echo "_linkDeps: $target is in $output (${!output})." 1>&2
+       inOutput=1

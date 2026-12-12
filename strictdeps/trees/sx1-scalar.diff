@@ -1,0 +1,172 @@
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
+index d88989b0b40d..37c2c5e3f4a2 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
+@@ -54,7 +54,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     rm -r python_files/lib
+     mkdir -p python_files/lib/python/
+     ln -s ${python3.pkgs.debugpy}/lib/*/site-packages/debugpy python_files/lib/python/
+-    buildPythonPath "$propagatedBuildInputs"
++    buildPythonPath "''${propagatedBuildInputs[*]}"
+     for i in python_files/*.py; do
+       patchPythonScript "$i"
+     done
+diff --git a/pkgs/by-name/ae/aerc/package.nix b/pkgs/by-name/ae/aerc/package.nix
+index f49bc07e6dac..f27b45c6594a 100644
+--- a/pkgs/by-name/ae/aerc/package.nix
++++ b/pkgs/by-name/ae/aerc/package.nix
+@@ -62,7 +62,7 @@ buildGoModule (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    make $makeFlags GOFLAGS="$GOFLAGS${lib.optionalString withNotmuch " -tags=notmuch"}" install
++    make "''${makeFlags[@]}" GOFLAGS="$GOFLAGS${lib.optionalString withNotmuch " -tags=notmuch"}" install
+     wrapPythonProgramsIn "$out/libexec/" "''${pythonPath[*]}"
+ 
+     runHook postInstall
+diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
+index 9e656e93dd03..89aafffd83ce 100644
+--- a/pkgs/by-name/co/cosmic-files/package.nix
++++ b/pkgs/by-name/co/cosmic-files/package.nix
+@@ -58,15 +58,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    defaultCargoBuildFlags="$cargoBuildFlags"
++    local -a defaultCargoBuildFlags=()
++    concatTo defaultCargoBuildFlags cargoBuildFlags
+ 
+-    cargoBuildFlags="$defaultCargoBuildFlags --package cosmic-files"
++    cargoBuildFlags=("''${defaultCargoBuildFlags[@]}" --package cosmic-files)
+     runHook cargoBuildHook
+ 
+-    cargoBuildFlags="$defaultCargoBuildFlags --package cosmic-files-thumbnailer"
++    cargoBuildFlags=("''${defaultCargoBuildFlags[@]}" --package cosmic-files-thumbnailer)
+     runHook cargoBuildHook
+ 
+-    cargoBuildFlags="$defaultCargoBuildFlags --package cosmic-files-applet"
++    cargoBuildFlags=("''${defaultCargoBuildFlags[@]}" --package cosmic-files-applet)
+     runHook cargoBuildHook
+ 
+     runHook postBuild
+@@ -75,15 +76,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   checkPhase = ''
+     runHook preCheck
+ 
+-    defaultCargoTestFlags="$cargoTestFlags"
++    local -a defaultCargoTestFlags=()
++    concatTo defaultCargoTestFlags cargoTestFlags
+ 
+-    cargoTestFlags="$defaultCargoTestFlags --package cosmic-files"
++    cargoTestFlags=("''${defaultCargoTestFlags[@]}" --package cosmic-files)
+     runHook cargoCheckHook
+ 
+-    cargoTestFlags="$defaultCargoTestFlags --package cosmic-files-thumbnailer"
++    cargoTestFlags=("''${defaultCargoTestFlags[@]}" --package cosmic-files-thumbnailer)
+     runHook cargoCheckHook
+ 
+-    cargoTestFlags="$defaultCargoTestFlags --package cosmic-files-applet"
++    cargoTestFlags=("''${defaultCargoTestFlags[@]}" --package cosmic-files-applet)
+     runHook cargoCheckHook
+ 
+     runHook postCheck
+diff --git a/pkgs/by-name/ge/gearboy/package.nix b/pkgs/by-name/ge/gearboy/package.nix
+index b3503b4fb442..8cd05c906614 100644
+--- a/pkgs/by-name/ge/gearboy/package.nix
++++ b/pkgs/by-name/ge/gearboy/package.nix
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ''
+   + lib.optionalString isDarwin ''
+     # create the Gearboy.app bundle
+-    make $makeFlags bundle
++    make "''${makeFlags[@]}" bundle
+ 
+     mkdir -p $out/{bin,Applications}
+     cp -r platforms/macos/Gearboy.app $out/Applications/Gearboy.app
+diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
+index c135e89644c2..e33e7c8c1a8d 100644
+--- a/pkgs/by-name/gr/grist-core/package.nix
++++ b/pkgs/by-name/gr/grist-core/package.nix
+@@ -160,7 +160,7 @@ stdenv.mkDerivation (
+       yarn config --offline set yarn-offline-mirror ${enterprise.offlineCache}
+       fixup-yarn-lock yarn.lock
+ 
+-      yarn install $yarnInstallFlags \
++      yarn install "''${yarnInstallFlags[@]}" \
+         --production=false
+ 
+       patchShebangs node_modules
+@@ -180,7 +180,7 @@ stdenv.mkDerivation (
+ 
+     postBuild = ''
+       rm -r ./node_modules
+-      yarn install $yarnInstallFlags \
++      yarn install "''${yarnInstallFlags[@]}" \
+         --production=true
+     '';
+ 
+diff --git a/pkgs/by-name/ki/kitops/package.nix b/pkgs/by-name/ki/kitops/package.nix
+index 79461b6f11d8..23999fef2e7c 100644
+--- a/pkgs/by-name/ki/kitops/package.nix
++++ b/pkgs/by-name/ki/kitops/package.nix
+@@ -49,7 +49,7 @@ buildGoModule (finalAttrs: {
+   checkPhase = ''
+     runHook preCheck
+     export GOFLAGS=''${GOFLAGS//-trimpath/}
+-    go test ./... "$checkFlags"
++    go test ./... "''${checkFlags[@]}"
+     runHook postCheck
+   '';
+ 
+diff --git a/pkgs/by-name/so/socket-vmnet/package.nix b/pkgs/by-name/so/socket-vmnet/package.nix
+index 678569b83e1f..4aca2ad79f1b 100644
+--- a/pkgs/by-name/so/socket-vmnet/package.nix
++++ b/pkgs/by-name/so/socket-vmnet/package.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    make PREFIX=$out $makeFlags install.{bin,doc}
++    make PREFIX=$out "''${makeFlags[@]}" install.{bin,doc}
+ 
+     runHook postInstall
+   '';
+diff --git a/pkgs/by-name/sy/sydbox/package.nix b/pkgs/by-name/sy/sydbox/package.nix
+index 1d8f45c70539..6a780e754ede 100644
+--- a/pkgs/by-name/sy/sydbox/package.nix
++++ b/pkgs/by-name/sy/sydbox/package.nix
+@@ -109,7 +109,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   postInstall = ''
+     mkdir -p $out/share/man/man{1,2,5,7}
+ 
+-    make $makeFlags install-{man,vim}
++    make "''${makeFlags[@]}" install-{man,vim}
+   '';
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+diff --git a/pkgs/by-name/th/thunderhub/package.nix b/pkgs/by-name/th/thunderhub/package.nix
+index 91da1af56d6e..de31ba997d0b 100644
+--- a/pkgs/by-name/th/thunderhub/package.nix
++++ b/pkgs/by-name/th/thunderhub/package.nix
+@@ -62,7 +62,7 @@ buildNpmPackage (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    npm prune --omit=dev --ignore-scripts $npmFlags
++    npm prune --omit=dev --ignore-scripts "''${npmFlags[@]}"
+ 
+     # Keep the native addons without their build files and toolchain references.
+     find node_modules/{better-sqlite3,secp256k1}/build \
+diff --git a/pkgs/development/python-modules/torch/bin/default.nix b/pkgs/development/python-modules/torch/bin/default.nix
+index cdadb507ffda..15731e9c8335 100644
+--- a/pkgs/development/python-modules/torch/bin/default.nix
++++ b/pkgs/development/python-modules/torch/bin/default.nix
+@@ -153,7 +153,7 @@ buildPythonPackage {
+   postPhases = lib.optionals stdenv.hostPlatform.isLinux [ "postPatchelfPhase" ];
+   postPatchelfPhase = ''
+     while IFS= read -r -d $'\0' elf ; do
+-      for extra in $extraRunpaths ; do
++      for extra in "''${extraRunpaths[@]}"; do
+         echo patchelf "$elf" --add-rpath "$extra" >&2
+         patchelf "$elf" --add-rpath "$extra"
+       done
