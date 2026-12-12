@@ -16,16 +16,20 @@ browser is killed (SIGKILL closes its socket) or stopped (SIGSTOP freezes it
 with the socket open).  The server must drop exactly the middle client's
 link, log one stale disconnect for it, and the other two must play on.
 
-Gravity runs in every game while the script serves the others.  A client is
-served only while its active piece can still fall far enough for every key of
-its plan entry to reach it; a piece that gravity locks in the meantime is
-added to the model, and the plan entry goes to the next piece.
+Gravity runs in every game while the script serves the others, and a piece
+nobody moves locks in the spawn columns.  Enough of those top the game out,
+and the server then drops the client's link and the browser reconnects into
+a fresh game.  The script therefore moves every piece it can reach off the
+spawn columns: a client gets its next plan entry when gravity leaves time
+for every key of it, and otherwise, or once it has played its entries, a
+filler that moves the piece three columns to the side with more room.  A
+piece that gravity locks before the script reaches it is added to the model.
 
 With three browsers rendering in software, a client draws 2 to 9 frames per
 second.  It sends the keys pressed in one frame as one set, so two presses of
 the same key in one frame would count once.  The script therefore sends a key
 that moves, rotates or holds the piece only after the screen shows the effect
-of the previous one.
+of the previous one, and times these waits to judge how long a turn takes.
 """
 
 import copy
@@ -36,15 +40,14 @@ import subprocess
 import sys
 import time
 
-from m2 import Game, StepFailed, compare, run
+from m2 import Game, Piece, StepFailed, compare, run
 
 WINDOWS = {
     "left": (0, 0, 950, 1060),
     "middle": (960, 0, 950, 1060),
     "right": (1920, 0, 950, 1060),
 }
-# Short entries that keep the pieces off the spawn columns, where pieces
-# locked by gravity alone pile up
+# Short entries that move the pieces off the spawn columns
 PLANS = {
     "left": [
         "Left Left Left Down",
@@ -68,14 +71,33 @@ PLANS = {
         "Left Left Left Down",
     ],
 }
+FILLERS = ("Left Left Left", "Right Right Right")
 
-
-# Gravity at level 0, which these plans never leave
+# Gravity at level 0, which these games never leave
 ROW_SECONDS = 48 / 60
 # Pieces gravity alone may lock between two looks at a client
 GRAVITY_LOCKS = 6
 # Rows a piece must still be able to fall when a state is checked
 CHECK_ROOM = 3
+# Seconds from sending a key to the server applying it, at worst
+KEY_LAG = 0.5
+# Seconds a key takes when the script does not wait for its effect
+KEY_SECONDS = 0.35
+
+
+class Pace:
+    """How long the start of a turn and a key the script waits on took
+    lately; the estimates allow a fifth more than the slowest of the last
+    five."""
+
+    def __init__(self):
+        self.samples = {"start": [1.5], "key": [0.8]}
+
+    def note(self, kind, seconds):
+        self.samples[kind] = (self.samples[kind] + [seconds])[-5:]
+
+    def estimate(self, kind):
+        return 1.2 * max(self.samples[kind])
 
 
 def gravity_states(g):
@@ -88,8 +110,9 @@ def gravity_states(g):
 
 
 def find(c, g):
-    """Grab once and return (locks, state, room) for the first gravity state
-    on screen, or None.  `room` is how far the active piece can still fall."""
+    """Grab once and return (locks, state, dy) for the first gravity state
+    on screen, or None.  `dy` is how many rows the active piece is below
+    the model's."""
     try:
         view = c.view(c.grab())
     except RuntimeError:
@@ -97,14 +120,8 @@ def find(c, g):
     for locks, state in enumerate(gravity_states(g)):
         dy, problems = compare(view, state)
         if not problems:
-            room = state.drop_distance() - dy if state.active else 0
-            return locks, state, room
+            return locks, state, dy or 0
     return None
-
-
-# Seconds a key takes when the script waits for its effect, and when not
-CHECKED_KEY_SECONDS = 0.8
-KEY_SECONDS = 0.35
 
 
 def changes_piece(g, key):
@@ -117,33 +134,84 @@ def changes_piece(g, key):
             or (after.held and after.held.kind) != (g.held and g.held.kind))
 
 
-def room_needed(g, keys):
-    """Rows the active piece must be able to fall while its state is checked
-    and every key is sent: about 1.5 s plus the time of each key of gravity,
-    the soft drops, and one row to spare."""
+def attempt(g, key):
+    """The piece a key would produce, whether or not it fits."""
+    piece = g.active
+    if key in ("Left", "Right"):
+        return piece.shifted(-1 if key == "Left" else 1, 0)
+    if key in ("Up", "space"):
+        return piece.rotated()
+    # Hold: the incoming piece at the outgoing one's center, before any kick
+    incoming = g.held or Piece.canonical(g.peek()).in_side_window()
+    (out_x, out_y), (in_x, in_y) = piece.center_cell(), incoming.center_cell()
+    return incoming.shifted(out_x - in_x, out_y - in_y)
+
+
+def same_below(before, after, key, depth):
+    """Whether the key acts on the piece at every depth from 0 to `depth`
+    rows below the model as it does on the model's piece."""
+    lowered = range(depth + 1)
+    if key in ("Left", "Right", "Up", "space"):
+        tried = attempt(before, key)
+        moved = after.active.cells != before.active.cells
+        return all(before.fits(tried.shifted(0, -r)) == moved for r in lowered)
+    if key == "x":
+        # Only a hold that needs no kick acts the same at every depth
+        tried = attempt(before, key)
+        return all(before.fits(tried.shifted(0, -r)) for r in lowered)
+    if key == "Down" and not before.hard_drop:
+        return before.fits(before.active.shifted(0, -depth - 1))
+    return True
+
+
+def slack(g, dy, keys, pace):
+    """Rows to spare if the keys go now to a piece `dy` rows below the
+    model's: the least, over the keys, of how much further the piece could
+    still fall when the server applies the key, at the worst gravity phase.
+    Negative when gravity could lock the piece before a key, or when a key
+    could act differently at the piece's height than on the model."""
     model = copy.deepcopy(g)
-    seconds, soft = 1.5, 0
-    for key in keys:
-        seconds += CHECKED_KEY_SECONDS if changes_piece(model, key) else KEY_SECONDS
-        if key == "Down" and not model.hard_drop:
-            soft += 1
+    seconds = pace.estimate("start")
+    least = math.inf
+    for index, key in enumerate(keys, 1):
+        if model.active is None:
+            return -1
+        depth = dy + math.floor((seconds + KEY_LAG) / ROW_SECONDS) + 1
+        least = min(least, model.drop_distance() - depth)
+        if least < 0:
+            return least
+        checked = changes_piece(model, key) and index < len(keys)
+        before = copy.deepcopy(model)
         model.press(key)
-    return math.ceil(seconds / ROW_SECONDS) + soft + 1
+        if not same_below(before, model, key, depth):
+            return -1
+        seconds += pace.estimate("key") if checked else KEY_SECONDS
+    return least
 
 
-def send_keys(h, c, g, keys, step, timeout=5.0):
-    """Send the keys of a plan entry one at a time.  After a key that moves,
+def landing_room(g, keys):
+    """Rows the piece falls after the keys, a measure of the side's room."""
+    model = copy.deepcopy(g)
+    for key in keys:
+        model.press(key)
+    return model.drop_distance() if model.active else -1
+
+
+def send_keys(h, c, g, keys, step, pace, timeout=5.0):
+    """Send the keys of an entry one at a time.  After a key that moves,
     rotates or holds the piece, wait until the screen shows its effect; a
     key that was lost or applied twice fails the step here."""
     for index, key in enumerate(keys, 1):
         checked = changes_piece(g, key) and index < len(keys)
+        pressed = time.monotonic()
         c.press(key, g, gap=0 if checked else KEY_SECONDS)
         if not checked:
             continue
-        deadline = time.monotonic() + timeout
+        deadline = pressed + timeout
         while True:
             _, _, problems = c.matches(g)
             if not problems:
+                pace.note("key", time.monotonic() - pressed)
                 break
             if time.monotonic() > deadline:
                 c.expect(f"{step}-key-{index}-{key}", g, 0, texts={})
@@ -156,7 +224,7 @@ def sync(h, c, g, step, timeout=60):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         found = find(c, g)
-        if found and found[2] >= CHECK_ROOM:
+        if found and found[1].drop_distance() - found[2] >= CHECK_ROOM:
             locks, state, _ = found
             h.log(f"{c.name}: {locks} piece(s) locked by gravity alone")
             c.expect(step, state, 1)
@@ -166,62 +234,85 @@ def sync(h, c, g, step, timeout=60):
     return g
 
 
-def play_all(h, clients, games, plans, first, last, stall=60):
+def choices(name, g, dy, plan, finished, pace):
+    """What the client could do now, as (slack, kind, keys): its next plan
+    entry if gravity leaves time for it, else a filler that does."""
+    if not finished:
+        keys = plan.split()
+        spare = slack(g, dy, keys, pace)
+        if spare >= 0:
+            return [(spare, "plan", keys)]
+    fillers = [(landing_room(g, f.split()), slack(g, dy, f.split(), pace), f)
+               for f in FILLERS]
+    room, spare, filler = max(fillers)
+    return [(spare, "filler", filler.split())] if spare >= 0 else []
+
+
+def play_all(h, clients, games, plans, first, last, pace, stall=60):
     """Play entries first to last-1 of each client's plan, then check that
     the last piece locked.
 
-    Every round looks at all clients and serves the one with the least room
-    to spare among those whose active piece can still fall far enough for
-    the keys of their next plan entry.  Pieces that gravity locks while a
-    client waits are added to its model and do not use up plan entries.  The
-    texts are checked at the end only, to keep the turns short.
+    Every round looks at all clients and serves the one with the least time
+    to spare: its next plan entry, the check that its last piece locked, or
+    a filler for a piece its plan entry no longer fits or after its last
+    entry.  Pieces that gravity locks while a client waits are added to its
+    model.  The texts are checked at the end only, to keep the turns short.
     """
     ends = {name: min(last, len(plans[name])) for name in clients}
     entry = dict.fromkeys(clients, first)
-    pending = list(clients)
-    since = dict.fromkeys(clients, time.monotonic())
+    done = set()
+    seen = dict.fromkeys(clients, time.monotonic())
+    fillers = dict.fromkeys(clients, 0)
 
-    def step(name):
-        n = entry[name]
-        return f"pieces-to-{n}-locked" if n == ends[name] else f"piece-{n + 1}"
-
-    while pending:
+    while len(done) < len(clients):
         ready = []
-        for name in pending:
-            c, n = clients[name], entry[name]
+        for name, c in clients.items():
             found = find(c, games[name])
-            if found is not None:
-                locks, g, room = found
-                if locks:
-                    h.log(f"{name}: {locks} piece(s) locked by gravity alone")
-                    games[name] = g
-                    since[name] = time.monotonic()
-                need = (CHECK_ROOM if n == ends[name]
-                        else room_needed(g, plans[name][n].split()))
-                if room >= need:
-                    ready.append((room - need, name, room))
-                    continue
-            if time.monotonic() - since[name] > stall:
-                h.log(f"{name}: the screen matched no state of the model, "
-                      f"allowing gravity locks, for {stall} s")
-                c.expect(step(name), games[name], 0)
+            if found is None:
+                if time.monotonic() - seen[name] > stall:
+                    fresh = find(c, Game())
+                    h.log(f"{name}: the screen matched no state of the model, "
+                          f"allowing gravity locks, for {stall} s"
+                          + ("; it shows a fresh game" if fresh else ""))
+                    c.expect(f"piece-{entry[name] + 1}", games[name], 0)
+                continue
+            seen[name] = time.monotonic()
+            locks, g, dy = found
+            if locks:
+                h.log(f"{name}: {locks} piece(s) locked by gravity alone")
+                games[name] = g
+            n = entry[name]
+            if name not in done and n == ends[name]:
+                if g.drop_distance() - dy >= CHECK_ROOM:
+                    ready.append((g.drop_distance() - dy - CHECK_ROOM,
+                                  name, "end", None))
+                continue
+            plan = plans[name][n] if name not in done else None
+            ready += [(spare, name, kind, keys) for spare, kind, keys
+                      in choices(name, g, dy, plan, name in done, pace)]
         if not ready:
             time.sleep(0.1)
             continue
-        _, name, room = min(ready)
+        spare, name, kind, keys = min(ready)
         c, g, n = clients[name], games[name], entry[name]
-        if n == ends[name]:
-            c.expect(step(name), g, 1)
-            pending.remove(name)
-        else:
-            h.log(f"{name}: plan entry {n + 1} goes to {g.active.kind}, "
-                  f"{room} rows of room")
-            c.expect(step(name), g, 1, texts={})
-            c.focus()
-            send_keys(h, c, g, plans[name][n].split(), step(name))
-            g.settle()
+        if kind == "end":
+            c.expect(f"pieces-to-{n}-locked", g, 1)
+            done.add(name)
+            continue
+        if kind == "plan":
+            step = f"piece-{n + 1}"
             entry[name] += 1
-        since[name] = time.monotonic()
+        else:
+            fillers[name] += 1
+            step = f"filler-{fillers[name]}"
+        h.log(f"{name}: {step} ({' '.join(keys)}) goes to {g.active.kind}, "
+              f"{spare} row(s) to spare")
+        chosen = time.monotonic()
+        c.expect(step, g, 1, texts={})
+        c.focus()
+        pace.note("start", time.monotonic() - chosen)
+        send_keys(h, c, g, keys, step, pace)
+        g.settle()
 
 
 def browser_ports(h, clients):
@@ -263,9 +354,10 @@ def scenario(h, sig):
     if len(set(entities.values()) - {None}) != 3:
         raise StepFailed("mapping")
 
+    pace = Pace()
     games = {name: sync(h, c, Game(), "start")
              for name, c in clients.items()}
-    play_all(h, clients, games, PLANS, 0, 3)
+    play_all(h, clients, games, PLANS, 0, 3, pace)
 
     links = latest_links(h)
     h.check("three-linked", links == sorted(entities.values()),
@@ -296,7 +388,7 @@ def scenario(h, sig):
 
     for name, c in survivors.items():
         games[name] = sync(h, c, games[name], "after-signal")
-    play_all(h, survivors, games, PLANS, 3, 6)
+    play_all(h, survivors, games, PLANS, 3, 6, pace)
     h.check("survivors-still-linked", latest_links(h) == expected,
             f"links at the end: {latest_links(h)}")
     h.check("one-stale-disconnect", h.stale() == [entities["middle"]],

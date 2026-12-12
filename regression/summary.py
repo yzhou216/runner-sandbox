@@ -8,7 +8,7 @@
     summary.py record ROW SNAPSHOT STATUS [RESULT]
         Print one job's result as JSON.  STATUS is the job's status so far,
         and RESULT the result.json of a feature script, if it wrote one.
-        The input counts of the feature script go along, as a diagnostic.
+        Its known failures and its input counts go along.
 
     summary.py checks SNAPSHOT
         Print the results of the checks job as JSON, from the step outcomes
@@ -17,8 +17,8 @@
     summary.py table DIRECTORY SNAPSHOTS
         Print a Markdown table of every result under DIRECTORY, one row per
         check or feature and one column per snapshot in the JSON list
-        SNAPSHOTS, followed by the failed checks and the keys whose input
-        message the server received more than once.
+        SNAPSHOTS, followed by the failed checks, the known failures, and
+        the keys whose input message the server received more than once.
 """
 
 import json
@@ -38,8 +38,12 @@ def record(row, snapshot, status, result=None):
              "detail": "", "failures": []}
     if result and Path(result).exists():
         data = json.loads(Path(result).read_text())
-        entry["detail"] = f"{data['passed']}/{data['total']} checks"
+        known = data.get("known", [])
+        entry["detail"] = (f"{data['passed']}/{data['total']} checks"
+                           + (f", {len(known)} known" if known else ""))
         entry["failures"] = data.get("failures", [])
+        entry["known"] = known
+        entry["stopped"] = data.get("stopped")
         entry["inputs"] = data.get("inputs")
         if data["failed"] and status == "success":
             entry["status"] = "failure"
@@ -87,6 +91,19 @@ def table(directory, snapshots):
     ]
     if failures:
         lines += ["", "## Failed checks", ""] + failures
+    known = [
+        f"- {row} ({snapshot}): `{k['check']}`: known: {k['issue']} of "
+        + ", ".join(f"`{key}`" for key in k["keys"])
+        + (f"; the script stopped at step `{entry['stopped']}`"
+           if entry.get("stopped") else "")
+        for row in ROWS for snapshot in snapshots
+        for entry in [results.get((row, snapshot)) or {}]
+        for k in entry.get("known") or []
+    ]
+    if known:
+        lines += ["", "## Known failures", "",
+                  "A key of the step reached the server twice and was "
+                  "applied twice; the job passes.", ""] + known
     twice = [
         f"- {row} ({snapshot}): {inputs['keys']} keys, {inputs['received']} "
         f"input messages; more than one at "

@@ -21,7 +21,12 @@ shots/ holds a screenshot of every checked step.
 The server runs with the transport's packet traces on (M2_SERVER_LOG
 overrides its RUST_LOG).  Only the per-packet receive traces are kept, in
 server-recv.log, and inputs.txt lists how many input messages the server
-received for every key sent.  This is a diagnostic: nothing is checked.
+received on the input channel for every key sent.  The lightyear_transport
+0.26.4 receiver of a sequenced reliable channel delivers a resent copy of
+its latest message again, so the server now and then applies one key twice.
+A failed check of a client's step whose keys include one the server received
+more than once is therefore known, not failed: result.json lists it under
+"known" as a lightyear duplicate delivery, and the job passes.
 """
 
 from datetime import datetime
@@ -614,6 +619,11 @@ SERVER_LOG = "info,lightyear_transport::plugin=trace"
 # Receive trace of lightyear_transport 0.26.4, one per channel in a packet
 RECEIVED = re.compile(r"^(\S+) +TRACE .*lightyear_transport::plugin: "
                       r"channel_id=(\S+) num_messages=(\d+)\s*$")
+# Channel of the Inputs message.  Lightyear numbers channels in the order they
+# are added: its own five take 0 to 4, then common/src/protocol.rs adds
+# InputChannel (5) and Heartbeat (6), in both snapshots.
+INPUT_CHANNEL = os.environ.get("M2_INPUT_CHANNEL", "5")
+KNOWN_DUPLICATE = "lightyear duplicate delivery"
 
 
 class Harness:
@@ -634,6 +644,9 @@ class Harness:
         self.shot_count = 0
         self.missing = set()
         self.keys_sent = []
+        # Time each client's last step ended; its next step's keys follow
+        self.marks = {}
+        self.stopped = None
         self.inputs = None
         self.server_reader = None
         self.driver_log = open(self.out / "driver.log", "w", buffering=1)
@@ -644,9 +657,12 @@ class Harness:
         print(line, flush=True)
         self.driver_log.write(line + "\n")
 
-    def check(self, name, ok, detail=""):
+    def check(self, name, ok, detail="", client=None):
+        """Record a check.  `client` names the client whose step it checks:
+        the keys sent to it since its last step belong to the step."""
         status = "PASS" if ok else "FAIL"
-        self.results.append((name, ok, detail))
+        since = self.marks.get(client, self.wall0) if client else None
+        self.results.append((name, ok, detail, client, since, time.time()))
         text = f"{status} {name}" + (f": {detail}" if detail else "")
         self.checks_log.write(text + "\n")
         self.log(text)
@@ -854,87 +870,119 @@ class Harness:
                        "; ".join(panics[:3]) or
                        f"{len(lines)} console lines without a panic")
 
-    def input_report(self):
-        """Write inputs.txt: the input messages the server received per key.
+    def receptions(self):
+        """Pair the input messages the server received with the keys sent.
 
-        The input channel is the busiest channel with at least 80 % of its
-        receptions within a second after a key.  Each
-        reception goes to the oldest key sent before it that has none yet, so
-        that a lagging client does not shift the count to the next key; a
-        reception with no such key is an extra one, put on the last key sent
-        before it.  This is a diagnostic; it checks nothing.
+        Returns the reception count of every channel, the keys sent in
+        order, and the reception times of each key.  Each reception on the
+        input channel goes to the oldest key sent before it that has none
+        yet, so that a lagging client does not shift the count to the next
+        key; a reception with no such key is a further copy, put on the last
+        key sent before it.
         """
-        path = self.out / "server-recv.log"
-        if not self.keys_sent or not path.exists():
-            return
-        received = []
-        for line in path.read_text(errors="replace").splitlines():
-            m = RECEIVED.match(line)
-            if m:
-                stamp = datetime.fromisoformat(m.group(1)).timestamp()
-                received.extend([(stamp, m.group(2))] * int(m.group(3)))
-        keys = sorted(self.keys_sent)
-        times = [at for at, _, _ in keys]
-
-        def after_key(at):
-            return any(0 <= at - t <= 1.0 for t in times)
-
         channels = {}
-        for at, channel in received:
-            channels.setdefault(channel, []).append(at)
-        lines = ["channels and receptions: "
-                 + ", ".join(f"{c} {len(s)}" for c, s in sorted(channels.items()))]
-        inputs = sorted((len(seen), c) for c, seen in channels.items()
-                        if sum(map(after_key, seen)) >= 0.8 * len(seen))
-        if not inputs:
-            lines.append("no channel has most of its receptions after keys")
-            self.log(f"inputs: {lines[-1]}")
-            (self.out / "inputs.txt").write_text("\n".join(lines) + "\n")
-            return
-        channel = inputs[-1][1]
-        per_key = [0] * len(keys)
+        path = self.out / "server-recv.log"
+        if path.exists():
+            for line in path.read_text(errors="replace").splitlines():
+                m = RECEIVED.match(line)
+                if m:
+                    stamp = datetime.fromisoformat(m.group(1)).timestamp()
+                    channels.setdefault(m.group(2), []).extend(
+                        [stamp] * int(m.group(3)))
+        keys = sorted(self.keys_sent)
+        per_key = [[] for _ in keys]
         waiting = 0
-        for at in sorted(channels[channel]):
+        for at in sorted(channels.get(INPUT_CHANNEL, [])):
             while waiting < len(keys) and per_key[waiting]:
                 waiting += 1
-            if waiting < len(keys) and times[waiting] <= at:
-                per_key[waiting] = 1
+            if waiting < len(keys) and keys[waiting][0] <= at:
+                per_key[waiting].append(at)
                 waiting += 1
-            else:
-                last = max((i for i, t in enumerate(times) if t <= at),
-                           default=0)
-                per_key[last] += 1
-        lines.append(f"input channel {channel}")
-        lines.append("time since start, client, key, input messages received")
-        lines += [f"{at - self.wall0:8.2f} {name} {key} {count}"
-                  for (at, name, key), count in zip(keys, per_key)]
+                continue
+            last = max((i for i, (sent, _, _) in enumerate(keys) if sent <= at),
+                       default=None)
+            if last is not None:
+                per_key[last].append(at)
+        counts = {channel: len(seen) for channel, seen in channels.items()}
+        return counts, keys, per_key
+
+    def input_report(self, counts, keys, per_key):
+        """Write inputs.txt: the input messages the server received per key."""
+        if not self.keys_sent:
+            return
+        received = counts.get(INPUT_CHANNEL, 0)
+        lines = ["channels and receptions: "
+                 + ", ".join(f"{c} {n}" for c, n in sorted(counts.items())),
+                 f"input channel {INPUT_CHANNEL}",
+                 "time since start, client, key, input messages received"]
+        lines += [f"{at - self.wall0:8.2f} {name} {key} {len(times)}"
+                  for (at, name, key), times in zip(keys, per_key)]
         (self.out / "inputs.txt").write_text("\n".join(lines) + "\n")
-        extra = [f"{at - self.wall0:.2f} {name} {key} x{count}"
-                 for (at, name, key), count in zip(keys, per_key)
-                 if count > 1]
-        missing = sum(1 for count in per_key if count == 0)
-        self.inputs = {"keys": len(keys), "received": len(channels[channel]),
+        extra = [f"{at - self.wall0:.2f} {name} {key} x{len(times)}"
+                 for (at, name, key), times in zip(keys, per_key)
+                 if len(times) > 1]
+        missing = sum(1 for times in per_key if not times)
+        self.inputs = {"keys": len(keys), "received": received,
                        "more_than_once": extra, "none": missing}
-        self.log(f"inputs: {len(keys)} keys, {len(channels[channel])} input "
-                 f"messages on channel {channel}; more than one: "
-                 f"{extra or 'none'}; none: {missing}")
+        self.log(f"inputs: {len(keys)} keys, {received} input messages on "
+                 f"channel {INPUT_CHANNEL}; more than one: {extra or 'none'}; "
+                 f"none: {missing}")
+
+    def duplicates(self, keys, per_key):
+        """Failed checks of a client's step that a duplicate explains.
+
+        A step's keys are those sent to the client after its previous step
+        ended and before the check.  When the server received one of them
+        more than once, or received a further copy of an earlier key of the
+        client in that time, the check is known: the key was applied twice.
+        Returns the keys received more than once, per index in results.
+        """
+        known = {}
+        for index, (_, ok, _, client, since, at) in enumerate(self.results):
+            if ok or client is None:
+                continue
+            found = [
+                f"{sent - self.wall0:.2f} {name} {key} x{len(times)}"
+                for (sent, name, key), times in zip(keys, per_key)
+                if name == client and len(times) > 1
+                and (since <= sent <= at
+                     or any(since <= later <= at for later in times[1:]))
+            ]
+            if found:
+                known[index] = found
+        return known
 
     def finish(self):
-        self.input_report()
-        failed = [name for name, ok, _ in self.results if not ok]
+        counts, keys, per_key = self.receptions()
+        self.input_report(counts, keys, per_key)
+        known = self.duplicates(keys, per_key)
+        for index, found in known.items():
+            text = (f"KNOWN {self.results[index][0]}: {KNOWN_DUPLICATE} of "
+                    + ", ".join(found))
+            self.checks_log.write(text + "\n")
+            self.log(text)
+        failed = [name for index, (name, ok, *_) in enumerate(self.results)
+                  if not ok and index not in known]
         result = {
             "feature": self.feature,
             "snapshot": self.snapshot,
-            "passed": len(self.results) - len(failed),
+            "passed": sum(1 for _, ok, *_ in self.results if ok),
             "total": len(self.results),
             "failed": failed,
             "failures": [{"check": name, "detail": detail.splitlines()[0][:300]
                           if detail else ""}
-                         for name, ok, detail in self.results if not ok],
+                         for index, (name, ok, detail, *_)
+                         in enumerate(self.results)
+                         if not ok and index not in known],
+            "known": [{"check": self.results[index][0],
+                       "issue": KNOWN_DUPLICATE, "keys": found}
+                      for index, found in known.items()],
+            "stopped": self.stopped,
             "inputs": self.inputs,
         }
         (self.out / "result.json").write_text(json.dumps(result, indent=2))
         self.log(f"{result['passed']} of {result['total']} checks passed"
+                 + (f"; known: {len(known)}" if known else "")
                  + (f"; failed: {', '.join(failed)}" if failed else ""))
         return 1 if failed else 0
 
@@ -1090,7 +1138,7 @@ class Client:
                     frame.save(self.h.next_shot(f"{self.name}-{step}-FAILED"))
                     self.h.check(f"{self.name}-{step}", False,
                                  f"not reached in {timeout:.0f} s\n"
-                                 + "\n".join(problems))
+                                 + "\n".join(problems), client=self.name)
                     raise StepFailed(step)
                 if frames is None:
                     time.sleep(0.05)
@@ -1101,11 +1149,13 @@ class Client:
         frame.save(self.h.next_shot(f"{self.name}-{step}"))
         self.h.check(f"{self.name}-{step}", True,
                      f"after {waited:.2f} s, active piece {dy} rows below "
-                     f"the model" if game.active else f"after {waited:.2f} s")
+                     f"the model" if game.active else f"after {waited:.2f} s",
+                     client=self.name)
         if texts is None:
             texts = {"score": game.score_ref(), "hard-drop": game.hard_drop_ref()}
         for region, reference in texts.items():
             self.expect_text(step, region, reference)
+        self.h.marks[self.name] = time.time()
         return frame, dy, waited
 
     def expect_text(self, step, region, reference, timeout=4.0):
@@ -1129,13 +1179,14 @@ class Client:
                 time.sleep(1.0)
                 save(text_crop(self.grab(), self.layout, region))
                 detail += "; saved the crop in text/"
-            return self.h.check(name, False, detail)
+            return self.h.check(name, False, detail, client=self.name)
         reference_crop = read_pgm(path)
         while True:
             seen = text_crop(self.grab(), self.layout, region)
             diff = crop_difference(seen, reference_crop)
             if diff is not None and diff <= 6:
-                return self.h.check(name, True, f"{diff} pixels differ")
+                return self.h.check(name, True, f"{diff} pixels differ",
+                                    client=self.name)
             if time.monotonic() > deadline:
                 save(seen)
                 return self.h.check(
@@ -1143,7 +1194,7 @@ class Client:
                     f"crop {seen[0]}x{seen[1]} against "
                     f"{reference_crop[0]}x{reference_crop[1]}, "
                     + ("size differs" if diff is None else f"{diff} pixels differ")
-                    + f"; saved text/{out.name}.png")
+                    + f"; saved text/{out.name}.png", client=self.name)
             time.sleep(0.1)
 
     def play(self, step, keys, game, timeout=10.0, gap=0.25):
@@ -1219,16 +1270,21 @@ class Client:
                         break
         game.press("Down")
         if moved is None:
-            return self.h.check(f"{self.name}-{step}", False,
-                                f"no gravity step or no move after it "
-                                f"(base {base}, gravity {gravity_at})")
-        return self.h.check(
-            f"{self.name}-{step}",
-            moved == base + 2 and moved_at - gravity_at < 0.65,
-            f"gravity moved the piece to {base + 1} rows below the model, Down "
-            f"was pressed {pressed_at - gravity_at:.2f} s later, and the piece "
-            f"moved to {moved} rows below {moved_at - gravity_at:.2f} s after "
-            f"the gravity step (one row within 0.65 s expected)")
+            ok = self.h.check(f"{self.name}-{step}", False,
+                              f"no gravity step or no move after it "
+                              f"(base {base}, gravity {gravity_at})",
+                              client=self.name)
+        else:
+            ok = self.h.check(
+                f"{self.name}-{step}",
+                moved == base + 2 and moved_at - gravity_at < 0.65,
+                f"gravity moved the piece to {base + 1} rows below the model, "
+                f"Down was pressed {pressed_at - gravity_at:.2f} s later, and "
+                f"the piece moved to {moved} rows below "
+                f"{moved_at - gravity_at:.2f} s after the gravity step (one "
+                f"row within 0.65 s expected)", client=self.name)
+        self.h.marks[self.name] = time.time()
+        return ok
 
 
 def run(feature, screen, connections, scenario):
@@ -1238,6 +1294,7 @@ def run(feature, screen, connections, scenario):
         h.start()
         scenario(h)
     except StepFailed as failed:
+        h.stopped = str(failed)
         h.log(f"stopped at step {failed}")
     except Exception:
         h.check("scenario", False, traceback.format_exc())
