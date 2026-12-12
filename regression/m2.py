@@ -865,9 +865,15 @@ class Harness:
         text = self.server_log()
         panics = [l for l in text.splitlines() if "panicked" in l]
         self.check("server-no-panic", not panics, "; ".join(panics[:3]))
+        # A script that stopped early may not have made every connection
         count = len(self.connections())
-        self.check("server-connections", count == connections,
-                   f"{count} lines with ') connected', expected {connections}")
+        self.check("server-connections",
+                   count <= connections if self.stopped
+                   else count == connections,
+                   f"{count} lines with ') connected', expected "
+                   + (f"at most {connections}, as the script stopped at "
+                      f"step {self.stopped}" if self.stopped
+                      else f"{connections}"))
         http_log = self.out / "http.log"
         http = http_log.read_text(errors="replace") if http_log.exists() else ""
         self.check("client-served", '"GET /client_bg.wasm HTTP/1.1" 200' in http,
