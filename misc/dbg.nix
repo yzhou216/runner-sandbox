@@ -7,11 +7,14 @@ let
 in
 {
   virtnbdbackup = p.virtnbdbackup.overrideAttrs (o: {
-    sandboxProbe = "dbg7";
+    sandboxProbe = "dbg8";
     preInstallCheck = ''
-      DYLD_PRINT_LIBRARIES=1 ${py}/bin/python -c "import libvirt" > probe.out 2>&1 || true
-      grep -a "dyld" probe.out | grep -av "/nix/store" | sed 's/^/PROBE nonnix: /' | cut -c1-250 | head -40
-      grep -a "libvirt\|ssl\|crypto\|curl\|ssh" probe.out | sed 's/^/PROBE lib: /' | cut -c1-250 | head -40
+      set +e +o pipefail
+      DYLD_PRINT_LIBRARIES=1 ${py}/bin/python -c "import libvirt" > probe.out 2>&1
+      grep -a "dyld" probe.out | grep -av "/nix/store\|/usr/lib/system" | sed 's/<[0-9A-F-]*> //; s/^/PROBE nonnix: /' > p1.out
+      cat p1.out
+      grep -a "libvirt\|ssl\|crypto\|curl\|ssh" probe.out | sed 's/<[0-9A-F-]*> //; s/^/PROBE lib: /' | cut -c1-250 > p2.out
+      cat p2.out
       tail -3 probe.out | sed 's/^/PROBE tail: /' | cut -c1-200
       echo "PROBE end"
       exit 1
