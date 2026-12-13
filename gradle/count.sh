@@ -3,9 +3,10 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Counts the top-level attributes whose derivation changes with
-# gradle/fix.patch, per system, by evaluating Nixpkgs at REV with and without
-# the patch.  Writes results/count-<system>.txt with one attribute per line.
+# Counts the attributes whose output paths change with gradle/fix.patch, per
+# system, with the evaluation of Nixpkgs CI (ci/eval) at REV with and without
+# the patch.  Writes results/count-<system>.txt with one attribute path per
+# line.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -16,13 +17,14 @@ for d in base fixed; do
 done
 patch -d fixed -p1 <"$here/fix.patch"
 
-for system in aarch64-darwin x86_64-darwin x86_64-linux aarch64-linux; do
+for system in aarch64-darwin x86_64-linux; do
   for d in base fixed; do
-    nix-env -f "$d" -qaP --drv-path --argstr system "$system" \
-      --arg config '{ allowUnfree = true; allowBroken = true; allowUnsupportedSystem = true; allowInsecure = true; permittedInsecurePackages = []; }' \
-      2>"results/$d-$system.err" | sort >"results/$d-$system.txt" || head -5 "results/$d-$system.err"
+    out=$(nix-build "$d/ci" -A eval.singleSystem --argstr evalSystem "$system" --no-out-link)
+    cp "$out/$system/paths.json" "results/$d-$system.json"
   done
-  diff "results/base-$system.txt" "results/fixed-$system.txt" | sed -n 's/^> *\([^ ]*\) .*/\1/p' |
-    sort >"results/count-$system.txt" || true
-  echo "$system: $(wc -l <"results/base-$system.txt") attrs, $(wc -l <"results/count-$system.txt") changed"
+  nix run nixpkgs#jq -- -r -n \
+    --slurpfile b "results/base-$system.json" --slurpfile f "results/fixed-$system.json" \
+    '$b[0] as $b | $f[0] | to_entries[] | select($b[.key] != .value) | .key' |
+    sort >"results/count-$system.txt"
+  echo "$system: $(nix run nixpkgs#jq -- 'length' "results/base-$system.json") attrs, $(wc -l <"results/count-$system.txt") changed"
 done
