@@ -1,0 +1,166 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# AFK-surf/xnulinux at HEAD and yzhou216/xnulinux fix/fki-lpa2-s1pie: the
+# fix's modules against Ubuntu 24.04's kernels (upstream's modules.yml and
+# modules-kernels.yml), HEAD's free kernel collection with upstream's scripts
+# alone, and a NixOS VM under QEMU TCG on three CPUs (xnulinux/check.sh)
+name: xnulinux upstream
+on:
+  push:
+    paths:
+      - .github/workflows/xnulinux-upstream.yml
+      - xnulinux/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  HEAD_REV: 88decfe85160f39afa5c5f612212808c865b4c05
+  FIX_REV: 4035bd8762e9c2211f08c431963ea529977d4713
+  NIXPKGS_REV: a349d4b3ce421fa2a68b233bf13609665ebf0884
+  DISK_RUN: 45913719742
+jobs:
+  modules:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Source
+        run: |
+          git init -q x && cd x
+          git fetch -q --depth 1 https://github.com/yzhou216/xnulinux "$FIX_REV" && git checkout -q FETCH_HEAD
+      - name: The newest headers of each series
+        run: |
+          sudo apt-get update -qq
+          apt-cache search --names-only '^linux-headers-[0-9.]+-[0-9]+-generic$' | awk '{print $1}' | sort -V > all
+          sed -E 's/^linux-headers-([0-9]+\.[0-9]+)\..*/\1/' all | sort -uV > series
+          for s in $(cat series); do grep -E "^linux-headers-${s/./\\.}\.[0-9]+-" all | tail -1; done > pkgs
+          cat pkgs
+          sudo apt-get install -y -qq $(cat pkgs) >/dev/null
+      - name: fki.ko and xnu.ko against each
+        run: |
+          bad=""
+          for p in $(cat pkgs); do
+            v=${p#linux-headers-}; k=/usr/src/$p; b=$RUNNER_TEMP/$v; mkdir -p "$b"; cp -r x/fki-ko x/xnu-ko x/xnu-patches "$b/"
+            echo "::group::$v"
+            if make -C "$k" M="$b/fki-ko" modules &&
+               make -C "$k" M="$b/xnu-ko" KBUILD_EXTRA_SYMBOLS="$b/fki-ko/Module.symvers" modules &&
+               [ -e "$b/fki-ko/fki.ko" ] && [ -e "$b/xnu-ko/xnu.ko" ]; then r=built; else r=FAILED; bad="$bad $v"; fi
+            echo "::endgroup::"
+            echo "$v: $r"
+          done
+          [ -z "$bad" ] || { echo "did not build against:$bad"; exit 1; }
+      - name: The fixed fki.ko on the runner (Neoverse-N2, no LPA2 or S1PIE)
+        run: |
+          sudo apt-get install -y -qq "linux-headers-$(uname -r)" >/dev/null
+          make -s -C "/lib/modules/$(uname -r)/build" M="$PWD/x/fki-ko" modules
+          sudo insmod x/fki-ko/fki.ko carve_mb=0
+          sudo dmesg | grep -a 'fki:'
+          sudo rmmod fki
+
+  kc:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    steps:
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/kc
+          key: xnulinux-kc-${{ env.HEAD_REV }}-1
+      - name: Source
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone -q https://github.com/AFK-surf/xnulinux "$HOME/xnulinux"
+          git -C "$HOME/xnulinux" checkout -q "$HEAD_REV"
+          df -h / "$HOME"; nproc; free -m
+      - name: XNU and xnulinux's kexts (vm-xnu-build.sh)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo mkdir -p /lib/firmware/xnu
+          bash "$HOME/xnulinux/scripts/vm-xnu-build.sh" 2>&1 | tee "$RUNNER_TEMP/vm-xnu-build.log"
+          df -h /
+      - name: The collection without Apple's kexts (free-kc/build.sh)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/kc"
+          OUT="$RUNNER_TEMP/kc/kc-free.bin" bash "$HOME/xnulinux/scripts/free-kc/build.sh"
+          sudo chown "$(id -u):$(id -g)" "$RUNNER_TEMP/kc/kc-free.bin"
+      - run: ls -la "$RUNNER_TEMP/kc"; sha256sum "$RUNNER_TEMP/kc"/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kc
+          path: ${{ runner.temp }}/kc
+      - name: Logs
+        if: failure()
+        run: |
+          mkdir -p "$RUNNER_TEMP/kc-logs"
+          cp "$RUNNER_TEMP"/*.log ~/w/dvm/k27/segaddrs.sh ~/w/free-kc/*.log "$RUNNER_TEMP/kc-logs/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: kc-logs
+          path: ${{ runner.temp }}/kc-logs
+
+  boot:
+    needs: kc
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: lpa2
+            cpu: max,pauth-impdef=on
+            params: ""
+          - case: pie
+            cpu: max,pauth-impdef=on
+            params: arm64.nolva
+          - case: n2
+            cpu: neoverse-n2,pauth-impdef=on
+            params: ""
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 240
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: kc
+          path: ${{ runner.temp }}/kc
+      - uses: actions/download-artifact@v4
+        with:
+          name: disk
+          path: ${{ runner.temp }}
+          run-id: ${{ env.DISK_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: cachix/install-nix-action@v31
+      - name: Sources
+        run: |
+          for t in "nixpkgs https://github.com/NixOS/nixpkgs $NIXPKGS_REV" "head https://github.com/AFK-surf/xnulinux $HEAD_REV" \
+                   "fix https://github.com/yzhou216/xnulinux $FIX_REV"; do
+            set -- $t
+            git init -q "$RUNNER_TEMP/$1" && git -C "$RUNNER_TEMP/$1" fetch -q --depth 1 "$2" "$3" && git -C "$RUNNER_TEMP/$1" checkout -q FETCH_HEAD
+            rm -rf "$RUNNER_TEMP/$1/.git"
+          done
+          mkdir -p "$RUNNER_TEMP/disk"
+          zstd -d < "$RUNNER_TEMP/disk.tar.zst" | tar -C "$RUNNER_TEMP/disk" -xf -
+      - name: VM
+        run: |
+          . "$RUNNER_TEMP/disk/pd.conf"
+          nix-build xnulinux/vm.nix -o vm --arg nixpkgs "$RUNNER_TEMP/nixpkgs" --arg head "$RUNNER_TEMP/head" --arg fix "$RUNNER_TEMP/fix" \
+            --arg kc "$RUNNER_TEMP/kc/kc-free.bin" --arg disk "$RUNNER_TEMP/disk/pd.img" --argstr rootUuid "$ROOT_UUID"
+      - name: Check (${{ matrix.case }})
+        run: |
+          export XNU_OUT=$RUNNER_TEMP/out; mkdir -p "$XNU_OUT"
+          export QEMU_OPTS="-cpu ${{ matrix.cpu }}"
+          export QEMU_KERNEL_PARAMS="xnucase=${{ matrix.case }} ${{ matrix.params }}"
+          cd "$RUNNER_TEMP" && timeout 200m "$GITHUB_WORKSPACE"/vm/bin/run-*-vm 2>&1 | tee "$XNU_OUT/serial.log" | grep -a --line-buffered -E 'check:|xnu-check|fki|xnu:|Unable|Oops|Linux version' || true
+          echo "status: $(cat "$XNU_OUT/status" 2>/dev/null)"
+          [ "$(cat "$XNU_OUT/status" 2>/dev/null)" = 0 ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boot-${{ matrix.case }}
+          path: ${{ runner.temp }}/out
