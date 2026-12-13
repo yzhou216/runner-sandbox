@@ -41,13 +41,13 @@ let
     {
       char buf[128];
       int i, n;
-      write (2, "started\n", 8);
+      write (3, "started\n", 8);
       for (i = 0; i < 128; i++)
         buf[i] = ' ';
       signal (SIGPIPE, sigpipe);
       signal (SIGALRM, hung);
       alarm (10);
-      write (2, "armed\n", 6);
+      write (3, "armed\n", 6);
       nw = 0;
       for (;;)
         {
@@ -64,6 +64,14 @@ let
     }
     EOF
     $CC -o psize-dbg.aux psize-dbg.c
+    make CC="$CC" psize.aux
+    psizesh() {
+      n=0
+      while [ $n -lt ${toString runs} ]; do
+        echo "psizesh $n $(bash ./psize.sh | grep PIPESIZE)" | tee -a $out/debug >&2
+        n=$((n + 1))
+      done
+    }
     {
       type sleep
       echo "SHELL=$SHELL"
@@ -73,14 +81,17 @@ let
       n=0
       while [ $n -lt ${toString runs} ]; do
         start=$(date +%s.%N)
-        ./psize-dbg.aux 2> err.$n | sleep 3
+        ./psize-dbg.aux 2> err.$n 3> trace.$n | sleep 3
+        # The test of psize.sh, right after the pipeline
+        if [ -s err.$n ]; then imm=nonempty; else imm=EMPTY; fi
         end=$(date +%s.%N)
-        echo "$1 $n start=$start end=$end stderr=[$(tr "\n" " " < err.$n)]" | tee -a $out/debug >&2
+        sleep 1
+        echo "$1 $n start=$start end=$end immediately=$imm later=[$(tr "\n" " " < err.$n)] trace=[$(tr "\n" " " < trace.$n)]" | tee -a $out/debug >&2
         n=$((n + 1))
       done
     }
     case ${variant} in
-      idle) run idle ;;
+      idle) run idle; psizesh ;;
       load)
         pids=""
         n=0
