@@ -39,6 +39,13 @@ for opt in "" "-Djava.net.preferIPv4Stack=true"; do
   "$jdk/bin/java" $opt "$here/Net.java" 2>&1 | tee -a "$top/results/net.txt"
 done
 
+# Could the profile allow the IPv4-mapped address instead?
+for rule in '(allow network* (remote ip "::ffff:127.0.0.1:*"))' '(allow network* (remote ip "[::ffff:127.0.0.1]:*"))' '(allow network* (remote ip "::ffff:7f00:1:*"))' '(allow network* (remote ip6 "::ffff:127.0.0.1:*"))' '(allow network* (remote ip "*:*"))'; do
+  echo "== extra rule: $rule" | tee -a "$top/results/mapped.txt"
+  sandbox-exec -p "$profile
+$rule" "$jdk/bin/java" "$here/Net.java" 2>&1 | head -4 | tee -a "$top/results/mapped.txt"
+done
+
 # Warm the dependency cache without the sandbox
 export GRADLE_USER_HOME_BASE=$top/guh-base
 rm -rf "$top/p0" && cp -R "$here/proj" "$top/p0"

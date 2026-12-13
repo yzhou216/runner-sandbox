@@ -1,2 +1,2 @@
-v1-tool-options	JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true	-	-	proj
+
 i-disable	JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true	-	--init-script @HERE@/init-disable.gradle	proj
