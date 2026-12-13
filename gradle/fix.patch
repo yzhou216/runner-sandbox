@@ -1,5 +1,96 @@
+diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
+index e18b88e92a55..4bde7e31ef03 100644
+--- a/pkgs/by-name/at/atlauncher/package.nix
++++ b/pkgs/by-name/at/atlauncher/package.nix
+@@ -52,6 +52,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     data = ./deps.json;
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   doCheck = true;
+ 
+   gradleBuildTask = "shadowJar";
+diff --git a/pkgs/by-name/ja/java-hamcrest/package.nix b/pkgs/by-name/ja/java-hamcrest/package.nix
+index ffb5e6969d47..08f2d145c71b 100644
+--- a/pkgs/by-name/ja/java-hamcrest/package.nix
++++ b/pkgs/by-name/ja/java-hamcrest/package.nix
+@@ -32,6 +32,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     homepage = "https://hamcrest.org/JavaHamcrest/";
+     description = "Java library containing matchers that can be combined to create flexible expressions of intent";
+diff --git a/pkgs/by-name/je/jextract/package.nix b/pkgs/by-name/je/jextract/package.nix
+index 109d3ebb3b14..96535a04073a 100644
+--- a/pkgs/by-name/je/jextract/package.nix
++++ b/pkgs/by-name/je/jextract/package.nix
+@@ -33,6 +33,8 @@ stdenv.mkDerivation {
+     ./copy_lib_clang.patch
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   doCheck = true;
+ 
+   gradleCheckTask = "verify";
+diff --git a/pkgs/by-name/js/jspecify/package.nix b/pkgs/by-name/js/jspecify/package.nix
+index 1cfc2178590f..1f2cdccaab7e 100644
+--- a/pkgs/by-name/js/jspecify/package.nix
++++ b/pkgs/by-name/js/jspecify/package.nix
+@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   gradleBuildTask = "assemble";
+ 
++  __darwinAllowLocalNetworking = true;
++
+   doCheck = true;
+ 
+   installPhase = ''
+diff --git a/pkgs/by-name/pr/procyon/package.nix b/pkgs/by-name/pr/procyon/package.nix
+index 51e70d41c56f..12bd9feffd95 100644
+--- a/pkgs/by-name/pr/procyon/package.nix
++++ b/pkgs/by-name/pr/procyon/package.nix
+@@ -63,6 +63,8 @@ stdenv.mkDerivation rec {
+       --add-flags "-jar $out/share/procyon/procyon-decompiler.jar"
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Suite of Java metaprogramming tools including a Java decompiler";
+     homepage = "https://github.com/mstrobel/procyon/";
+diff --git a/pkgs/by-name/rh/rhino/package.nix b/pkgs/by-name/rh/rhino/package.nix
+index d28164c8937e..fdb13a877938 100644
+--- a/pkgs/by-name/rh/rhino/package.nix
++++ b/pkgs/by-name/rh/rhino/package.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s "js-$pkgver.jar" "$out/share/java/js.jar"
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Implementation of JavaScript written in Java";
+ 
+diff --git a/pkgs/by-name/si/simple-binary-encoding/package.nix b/pkgs/by-name/si/simple-binary-encoding/package.nix
+index e0b45e92a2c1..2175e3f899aa 100644
+--- a/pkgs/by-name/si/simple-binary-encoding/package.nix
++++ b/pkgs/by-name/si/simple-binary-encoding/package.nix
+@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+   gradleBuildTask = "build";
+   enableParallelBuilding = false;
+ 
++  __darwinAllowLocalNetworking = true;
++
+   doCheck = true;
+   enableParallelChecking = false;
+   gradleCheckTask = "runJavaExamples";
 diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index ff8b19f70684..5826fca071b0 100644
+index ff8b19f70684..87f02c05c989 100644
 --- a/pkgs/development/tools/build-managers/gradle/default.nix
 +++ b/pkgs/development/tools/build-managers/gradle/default.nix
 @@ -13,6 +13,7 @@ let
@@ -10,27 +101,50 @@ index ff8b19f70684..5826fca071b0 100644
        callPackage,
        mitm-cache,
        replaceVars,
-@@ -45,7 +46,8 @@ let
+@@ -45,7 +46,12 @@ let
                  inherit (gradle) jdk;
                  init_script = "${./init-build.gradle}";
                })
 -            ];
 +            ]
-+            ++ lib.optional stdenv.hostPlatform.isDarwin ./setup-hook-darwin.sh;
++            ++ lib.optional stdenv.hostPlatform.isDarwin (
++              replaceVars ./setup-hook-darwin.sh {
++                init_script_darwin = "${./init-darwin.gradle}";
++              }
++            );
            })
          )
          gradle
+diff --git a/pkgs/development/tools/build-managers/gradle/init-darwin.gradle b/pkgs/development/tools/build-managers/gradle/init-darwin.gradle
+new file mode 100644
+index 000000000000..46f0217d7f1c
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/gradle/init-darwin.gradle
+@@ -0,0 +1,12 @@
++// Checkstyle, PMD and CodeNarc run in Gradle worker daemons, which start with
++// an empty environment.  JAVA_TOOL_OPTIONS does not reach them, so they cannot
++// connect to the build in the Darwin sandbox.
++allprojects {
++    [
++        org.gradle.api.plugins.quality.Checkstyle,
++        org.gradle.api.plugins.quality.CodeNarc,
++        org.gradle.api.plugins.quality.Pmd,
++    ].each { type ->
++        tasks.withType(type).configureEach { enabled = false }
++    }
++}
 diff --git a/pkgs/development/tools/build-managers/gradle/setup-hook-darwin.sh b/pkgs/development/tools/build-managers/gradle/setup-hook-darwin.sh
 new file mode 100644
-index 000000000000..2aff775ef5c7
+index 000000000000..fb1950429f62
 --- /dev/null
 +++ b/pkgs/development/tools/build-managers/gradle/setup-hook-darwin.sh
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,9 @@
 +# The Darwin sandbox refuses loopback connections made through the IPv4-mapped
 +# IPv6 sockets that Java opens by default, which breaks the connection of the
 +# Gradle client to its daemon and of test workers to the build.
-+gradleDarwinIPv4Hook() {
++gradleDarwinConfigureHook() {
 +    export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }-Djava.net.preferIPv4Stack=true"
++    gradleFlagsArray+=(--init-script @init_script_darwin@)
 +}
 +
-+preConfigureHooks=(gradleDarwinIPv4Hook "${preConfigureHooks[@]}")
++preConfigureHooks=(gradleDarwinConfigureHook "${preConfigureHooks[@]}")

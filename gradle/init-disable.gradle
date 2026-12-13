@@ -1,3 +1,5 @@
 allprojects {
-    tasks.withType(org.gradle.api.plugins.quality.Checkstyle).configureEach { enabled = false }
+    [org.gradle.api.plugins.quality.Checkstyle, org.gradle.api.plugins.quality.Pmd, org.gradle.api.plugins.quality.CodeNarc].each { type ->
+        tasks.withType(type).configureEach { enabled = false }
+    }
 }

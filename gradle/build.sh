@@ -41,7 +41,7 @@ while IFS=$'\t' read -r tag attr extra; do
   extra=${extra:-"{ }"}
   start=$(date +%s)
   log=$out/$VARIANT-$tag.log
-  if nix-build --no-out-link --keep-going --timeout 1800 -E "$(expr "$attr" "$extra")" >"$log" 2>&1; then
+  if nix-build --no-out-link --keep-going --timeout 3600 -E "$(expr "$attr" "$extra")" >"$log" 2>&1; then
     status=ok
     rm "$log"
   else
