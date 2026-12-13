@@ -67,3 +67,5 @@ for which in fixed base-stored base-here; do
     | sed "s|^|$which here_document_to_fd: |" | tee -a "$OUT/summary.txt"
 done
 exit "$status"
+
+# The fixed tree is the head of the fork branch minimal-bootstrap-reproducibility.
