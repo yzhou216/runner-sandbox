@@ -4,44 +4,22 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Nixpkgs django time zone tests on aarch64-darwin with sandbox = true
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Nixpkgs `a39616e2c1c51a6ce9c7476f98004d7c4723dc06`, `macos-latest` runners.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
-
-## Setup
-
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- Master, `sandbox = true`: `python3Packages.django` (5.2.19) fails 8 tests
+  (run 49073255050, artifact `results-fixed-true-ra`, file `master-m.tsv`);
+  `python3Packages.django_6` (6.1.4) fails 7 (run 49104396851).
+- Master, `sandbox = false`: `python3Packages.django` passes (run
+  49073255050, shard `mf`).
+- Probe (run 49103829109, `django/probe.py`): under the sandbox,
+  `/usr/share/zoneinfo`, `/var/db/timezone`, `/etc/localtime` all give EPERM
+  (`/usr/share/zoneinfo` is a symlink into `/var/db/timezone/zoneinfo`).
+  `TZ=Europe/Vienna` gives UTC offset 0, also with `TZDIR` set; an absolute
+  path or a POSIX TZ string gives 7200.  `__impureHostDeps` of
+  `/var/db/timezone` is refused with `sandbox = true`.
+- Fix (`django/fix.patch`): skip the tests that read libc local time, on Darwin
+  only.  Run 49104396851: `django` fixed passes with `sandbox = true`
+  (job 151049653358) and `sandbox = false` (job 151049653172).  Run
+  49110248172: `django_6` fixed passes in both modes (jobs 151068095638 and 151068095427).  Master `django_6` with `sandbox = true` failed in run 49104396851 (7 tests).
