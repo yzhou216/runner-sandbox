@@ -1,0 +1,739 @@
+this derivation will be built:
+  /nix/store/98ydgm0chzfh1xdsr2962zxcn4jdn8nf-wstunnel-11.1.0.drv
+these 8 paths will be fetched (70.7 MiB download, 578.5 MiB unpacked):
+  /nix/store/jl4944j3nmddd7mvqg4dd56v9mfkig5b-aws-lc-5.14.0
+  /nix/store/n21h07sgi3lxrcgyx8wfnp3apn1gvl7m-aws-lc-5.14.0-bin
+  /nix/store/qlcysl2i130kwbfmii3kabzzgfk8jj4d-aws-lc-5.14.0-dev
+  /nix/store/c7rw8mf2cgwmfj9ms6y2qarvmh58gp3i-expand-response-params
+  /nix/store/67l5y6w18qnncsm7ilin4f9ygdw5xy6x-pkg-config-0.29.2
+  /nix/store/wdwj516inj4kwfsn63s370bhazga77q1-pkg-config-wrapper-0.29.2
+  /nix/store/dmjqhqv0p7nchgfc7bxfvvl63ph1fmii-source
+  /nix/store/3c4daax7pv2vznzw0adqxiyk61wxm92m-wstunnel-11.1.0-vendor
+copying path '/nix/store/dmjqhqv0p7nchgfc7bxfvvl63ph1fmii-source' from 'https://cache.nixos.org'...
+copying path '/nix/store/3c4daax7pv2vznzw0adqxiyk61wxm92m-wstunnel-11.1.0-vendor' from 'https://cache.nixos.org'...
+copying path '/nix/store/jl4944j3nmddd7mvqg4dd56v9mfkig5b-aws-lc-5.14.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/c7rw8mf2cgwmfj9ms6y2qarvmh58gp3i-expand-response-params' from 'https://cache.nixos.org'...
+copying path '/nix/store/67l5y6w18qnncsm7ilin4f9ygdw5xy6x-pkg-config-0.29.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/wdwj516inj4kwfsn63s370bhazga77q1-pkg-config-wrapper-0.29.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/n21h07sgi3lxrcgyx8wfnp3apn1gvl7m-aws-lc-5.14.0-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/qlcysl2i130kwbfmii3kabzzgfk8jj4d-aws-lc-5.14.0-dev' from 'https://cache.nixos.org'...
+building '/nix/store/98ydgm0chzfh1xdsr2962zxcn4jdn8nf-wstunnel-11.1.0.drv'...
+Using versionCheckHook
+Running phase: unpackPhase
+unpacking source archive /nix/store/dmjqhqv0p7nchgfc7bxfvvl63ph1fmii-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+Executing cargoSetupPostPatchHook
+Validating consistency between /nix/var/nix/builds/nix-7589-758081148/source/Cargo.lock and /nix/var/nix/builds/nix-7589-758081148/wstunnel-11.1.0-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Executing cargoBuildHook
+cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release --package=wstunnel-cli
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling smallvec v1.16.3
+   Compiling portable-atomic v1.15.0
+   Compiling syn v3.0.9
+   Compiling syn v2.0.119
+   Compiling memchr v2.8.3
+   Compiling bytes v1.12.1
+   Compiling parking_lot_core v0.9.12
+   Compiling synstructure v0.14.0
+   Compiling critical-section v1.2.0
+   Compiling once_cell v1.21.4
+   Compiling jobserver v0.1.35
+   Compiling scopeguard v1.2.0
+   Compiling shlex v2.0.1
+   Compiling zerofrom-derive v0.1.8
+   Compiling displaydoc v0.2.7
+   Compiling log v0.4.34
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.9.0
+   Compiling lock_api v0.4.14
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling stable_deref_trait v1.2.1
+   Compiling parking_lot v0.12.5
+   Compiling yoke v0.8.3
+   Compiling cmake v0.1.58
+   Compiling socket2 v0.6.5
+   Compiling errno v0.3.14
+   Compiling autocfg v1.5.1
+   Compiling futures-core v0.3.34
+   Compiling fs_extra v1.3.0
+   Compiling dunce v1.0.5
+   Compiling pkg-config v0.3.34
+   Compiling signal-hook-registry v1.4.8
+   Compiling zerovec-derive v0.11.6
+   Compiling tokio-macros v2.7.2
+   Compiling aws-lc-sys v0.46.0
+   Compiling zeroize_derive v1.5.0
+   Compiling mio v1.2.4
+   Compiling zeroize v1.9.1
+   Compiling tokio v1.54.0
+   Compiling zerovec v0.11.8
+   Compiling tracing-core v0.1.36
+   Compiling itoa v1.0.18
+   Compiling serde_core v1.0.229
+   Compiling aws-lc-rs v1.18.2
+   Compiling tracing-attributes v0.1.31
+   Compiling slab v0.4.12
+   Compiling thiserror v2.0.21
+   Compiling futures-sink v0.3.34
+   Compiling tracing v0.1.44
+   Compiling tinystr v0.8.4
+   Compiling rustls-pki-types v1.15.1
+   Compiling num-traits v0.2.19
+   Compiling thiserror-impl v2.0.21
+   Compiling core-foundation-sys v0.8.7
+   Compiling litemap v0.8.3
+   Compiling untrusted v0.7.1
+   Compiling rand_core v0.10.1
+   Compiling equivalent v1.0.3
+   Compiling writeable v0.6.4
+   Compiling icu_locale_core v2.3.0
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling getrandom v0.4.3
+   Compiling icu_normalizer_data v2.3.0
+   Compiling bitflags v2.13.2
+   Compiling icu_properties_data v2.3.0
+   Compiling hashbrown v0.17.1
+   Compiling utf8_iter v1.0.4
+   Compiling version_check v0.9.5
+   Compiling icu_collections v2.3.0
+   Compiling icu_provider v2.3.1
+   Compiling indexmap v2.14.2
+   Compiling futures-channel v0.3.34
+   Compiling http v1.5.0
+   Compiling serde v1.0.229
+   Compiling cfg_aliases v0.2.2
+   Compiling serde_derive v1.0.229
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling rustls v0.23.46
+   Compiling untrusted v0.9.0
+   Compiling time-macros v0.2.32
+   Compiling rustls-webpki v0.103.15
+   Compiling icu_properties v2.3.0
+   Compiling icu_normalizer v2.3.0
+   Compiling num_threads v0.1.8
+   Compiling crossbeam-utils v0.8.23
+   Compiling subtle v2.6.1
+   Compiling deranged v0.5.9
+   Compiling powerfmt v0.2.1
+   Compiling idna_adapter v1.2.2
+   Compiling generic-array v0.14.9
+   Compiling chacha20 v0.10.2
+   Compiling futures-macro v0.3.34
+   Compiling time v0.3.55
+   Compiling futures-task v0.3.34
+   Compiling zerocopy v0.8.63
+   Compiling futures-io v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling futures-util v0.3.34
+   Compiling rand v0.10.3
+   Compiling idna v1.1.0
+   Compiling security-framework-sys v2.17.0
+   Compiling core-foundation v0.10.1
+   Compiling tokio-util v0.7.20
+   Compiling thiserror v1.0.69
+   Compiling fnv v1.0.7
+   Compiling tinyvec v1.13.3
+   Compiling libm v0.2.16
+   Compiling atomic-waker v1.1.2
+   Compiling minimal-lexical v0.2.1
+   Compiling typenum v1.20.1
+   Compiling nom v7.1.3
+   Compiling h2 v0.4.20
+   Compiling security-framework v3.7.0
+   Compiling url v2.5.8
+   Compiling thiserror-impl v1.0.69
+   Compiling synstructure v0.13.2
+   Compiling aho-corasick v1.1.5
+   Compiling regex-syntax v0.8.11
+   Compiling httparse v1.10.1
+   Compiling ref-cast v1.0.27
+   Compiling asn1-rs-derive v0.6.0
+   Compiling regex-automata v0.4.18
+   Compiling rusticata-macros v4.1.0
+   Compiling ipnet v2.12.2
+   Compiling http-body v1.1.0
+   Compiling quinn-udp v0.5.16
+   Compiling ref-cast-impl v1.0.27
+   Compiling asn1-rs-impl v0.2.0
+   Compiling getrandom v0.2.17
+   Compiling crossbeam-epoch v0.9.21
+   Compiling utf8parse v0.2.2
+   Compiling base64 v0.22.1
+   Compiling zmij v1.0.23
+   Compiling system-configuration-sys v0.6.0
+   Compiling data-encoding v2.11.1
+   Compiling try-lock v0.2.5
+   Compiling siphasher v1.0.4
+   Compiling foldhash v0.2.0
+   Compiling either v1.19.0
+   Compiling prefix-trie v0.8.4
+   Compiling fastbloom v0.17.0
+   Compiling want v0.3.2
+   Compiling anstyle-parse v1.0.0
+   Compiling rand_core v0.6.4
+   Compiling asn1-rs v0.7.2
+   Compiling ppv-lite86 v0.2.21
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling quinn v0.11.12
+   Compiling num-integer v0.1.47
+   Compiling rand_pcg v0.10.2
+   Compiling memoffset v0.9.1
+   Compiling async-trait v0.1.92
+   Compiling oid-registry v0.8.1
+   Compiling getrandom v0.3.4
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anyhow v1.0.104
+   Compiling unicode-segmentation v1.13.3
+   Compiling parking v2.2.1
+   Compiling rustversion v1.0.23
+   Compiling colorchoice v1.0.5
+   Compiling anstyle v1.0.14
+   Compiling rustc-hash v2.1.3
+   Compiling lazy_static v1.5.1
+   Compiling anstyle-query v1.1.5
+   Compiling httpdate v1.0.3
+   Compiling lru-slab v0.1.3
+   Compiling serde_json v1.0.154
+   Compiling quinn-proto v0.11.19
+   Compiling hyper v1.12.0
+   Compiling anstream v1.0.0
+   Compiling event-listener v5.4.2
+   Compiling convert_case v0.10.0
+   Compiling num-bigint v0.4.8
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.3.1
+   Compiling sfv v0.15.0
+   Compiling hickory-proto v0.26.3
+   Compiling crossbeam-channel v0.5.17
+   Compiling futures-executor v0.3.34
+   Compiling tokio-rustls v0.26.6
+   Compiling uuid v1.28.0
+   Compiling nix v0.31.3
+   Compiling ahash v0.8.12
+   Compiling core-foundation v0.9.4
+   Compiling pin-project-internal v1.1.13
+   Compiling cpufeatures v0.2.17
+   Compiling tagptr v0.2.0
+   Compiling strsim v0.11.1
+   Compiling same-file v1.0.6
+   Compiling clap_lex v1.1.1
+   Compiling heck v0.5.0
+   Compiling unicode-xid v0.2.6
+   Compiling clap_derive v4.6.7
+   Compiling derive_more-impl v2.1.1
+   Compiling clap_builder v4.6.7
+   Compiling walkdir v2.5.0
+   Compiling moka v0.12.16
+   Compiling sha1 v0.10.7
+   Compiling pin-project v1.1.13
+   Compiling system-configuration v0.7.0
+   Compiling hickory-net v0.26.3
+   Compiling futures v0.3.34
+   Compiling web-transport-proto v0.6.2
+   Compiling der-parser v10.0.0
+   Compiling rand v0.8.8
+   Compiling event-listener-strategy v0.5.4
+   Compiling hyper-util v0.1.21
+   Compiling regex v1.13.1
+   Compiling http-body-util v0.1.5
+   Compiling rustls-native-certs v0.8.5
+   Compiling concurrent-queue v2.5.0
+   Compiling yasna v0.6.0
+   Compiling notify-types v2.1.0
+   Compiling tokio-stream v0.1.19
+   Compiling web-transport-trait v0.5.0
+   Compiling fsevent-sys v4.1.0
+   Compiling socket2 v0.5.10
+   Compiling kio v0.5.9
+   Compiling utf-8 v0.7.6
+   Compiling ryu v1.0.23
+   Compiling simdutf8 v0.1.5
+   Compiling signature v2.2.0
+   Compiling resolv-conf v0.7.6
+   Compiling base64 v0.21.7
+   Compiling unsafe-libyaml v0.2.11
+   Compiling fastwebsockets v0.10.0
+   Compiling hickory-resolver v0.26.3
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling jsonwebtoken v11.1.0
+   Compiling web-transport-quinn v0.13.2
+   Compiling fast-socks5 v1.0.0
+   Compiling notify v8.2.0
+   Compiling rcgen v0.14.10
+   Compiling async-channel v2.5.0
+   Compiling serde_regex v1.2.0
+   Compiling arc-swap v1.9.3
+   Compiling x509-parser v0.18.1
+   Compiling clap v4.6.7
+   Compiling derive_more v2.1.1
+   Compiling sharded-slab v0.1.7
+   Compiling matchers v0.2.0
+   Compiling ppp v2.3.0
+   Compiling bb8 v0.9.1
+   Compiling tokio-fd v0.3.0
+   Compiling rustls-pemfile v2.2.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling urlencoding v2.1.3
+   Compiling base64 v0.23.1
+   Compiling nu-ansi-term v0.50.3
+   Compiling wstunnel v11.1.0 (/nix/var/nix/builds/nix-7589-758081148/source/wstunnel)
+   Compiling tracing-subscriber v0.3.23
+   Compiling fdlimit v0.3.0
+warning: this lint expectation is unfulfilled
+   --> wstunnel/src/protocols/udp/server.rs:169:49
+    |
+169 |     #[cfg_attr(not(target_os = "linux"), expect(dead_code))]
+    |                                                 ^^^^^^^^^
+    |
+    = note: `#[warn(unfulfilled_lint_expectations)]` on by default
+
+warning: `wstunnel` (lib) generated 1 warning
+   Compiling wstunnel-cli v11.1.0 (/nix/var/nix/builds/nix-7589-758081148/source/wstunnel-cli)
+    Finished `release` profile [optimized] target(s) in 3m 22s
+Executing cargoInstallPostBuildHook
+Finished cargoInstallPostBuildHook
+Finished cargoBuildHook
+buildPhase completed in 3 minutes 22 seconds
+Running phase: checkPhase
+Executing cargoCheckHook
+cargoCheckHook flags: -j 3 --profile release --target aarch64-apple-darwin --offline -- --skip=tcp::tests::test_proxy_connection --skip=protocols::tcp::server::tests::test_proxy_connection
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.191
+   Compiling pin-project-lite v0.2.17
+   Compiling smallvec v1.16.3
+   Compiling memchr v2.8.3
+   Compiling portable-atomic v1.15.0
+   Compiling bytes v1.12.1
+   Compiling serde_core v1.0.229
+   Compiling futures-core v0.3.34
+   Compiling scopeguard v1.2.0
+   Compiling critical-section v1.2.0
+   Compiling once_cell v1.21.4
+   Compiling lock_api v0.4.14
+   Compiling parking_lot_core v0.9.12
+   Compiling errno v0.3.14
+   Compiling log v0.4.34
+   Compiling parking_lot v0.12.5
+   Compiling socket2 v0.6.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.4
+   Compiling itoa v1.0.18
+   Compiling futures-sink v0.3.34
+   Compiling tokio v1.54.0
+   Compiling slab v0.4.12
+   Compiling tracing-core v0.1.36
+   Compiling futures-channel v0.3.34
+   Compiling tracing v0.1.44
+   Compiling equivalent v1.0.3
+   Compiling futures-task v0.3.34
+   Compiling hashbrown v0.17.1
+   Compiling futures-io v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling indexmap v2.14.2
+   Compiling http v1.5.0
+   Compiling zerofrom v0.1.8
+   Compiling stable_deref_trait v1.2.1
+   Compiling zeroize v1.9.1
+   Compiling yoke v0.8.3
+   Compiling getrandom v0.2.17
+   Compiling zerovec v0.11.8
+   Compiling serde v1.0.229
+   Compiling tokio-util v0.7.20
+   Compiling num-traits v0.2.19
+   Compiling bitflags v2.13.2
+   Compiling aws-lc-sys v0.46.0
+   Compiling rustls-pki-types v1.15.1
+   Compiling http-body v1.1.0
+   Compiling ring v0.17.14
+   Compiling rand_core v0.10.1
+   Compiling fnv v1.0.7
+   Compiling percent-encoding v2.3.2
+   Compiling atomic-waker v1.1.2
+   Compiling untrusted v0.7.1
+   Compiling h2 v0.4.20
+   Compiling aws-lc-rs v1.18.2
+   Compiling tinystr v0.8.4
+   Compiling writeable v0.6.4
+   Compiling core-foundation-sys v0.8.7
+   Compiling tower-service v0.3.3
+   Compiling litemap v0.8.3
+   Compiling icu_locale_core v2.3.0
+   Compiling thiserror v2.0.21
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling utf8_iter v1.0.4
+   Compiling untrusted v0.9.0
+   Compiling try-lock v0.2.5
+   Compiling want v0.3.2
+   Compiling icu_collections v2.3.0
+   Compiling icu_provider v2.3.1
+   Compiling getrandom v0.4.3
+   Compiling httparse v1.10.1
+   Compiling httpdate v1.0.3
+   Compiling rustls v0.23.46
+   Compiling time-macros v0.2.32
+   Compiling hyper v1.12.0
+   Compiling icu_normalizer_data v2.3.0
+   Compiling icu_properties_data v2.3.0
+   Compiling deranged v0.5.9
+   Compiling num_threads v0.1.8
+   Compiling powerfmt v0.2.1
+   Compiling base64 v0.22.1
+   Compiling num-conv v0.2.2
+   Compiling rustls-webpki v0.103.15
+   Compiling subtle v2.6.1
+   Compiling time-core v0.1.9
+   Compiling time v0.3.55
+   Compiling hyper-util v0.1.21
+   Compiling icu_properties v2.3.0
+   Compiling icu_normalizer v2.3.0
+   Compiling chacha20 v0.10.2
+   Compiling http-body-util v0.1.5
+   Compiling rand v0.10.3
+   Compiling idna_adapter v1.2.2
+   Compiling form_urlencoded v1.2.2
+   Compiling idna v1.1.0
+   Compiling core-foundation v0.10.1
+   Compiling security-framework-sys v2.17.0
+   Compiling num-integer v0.1.47
+   Compiling tokio-stream v0.1.19
+   Compiling pin-project v1.1.13
+   Compiling security-framework v3.7.0
+   Compiling url v2.5.8
+   Compiling anyhow v1.0.104
+   Compiling aho-corasick v1.1.5
+   Compiling either v1.19.0
+   Compiling tower-layer v0.3.3
+   Compiling sync_wrapper v1.0.2
+   Compiling regex-syntax v0.8.11
+   Compiling regex-automata v0.4.18
+   Compiling itertools v0.14.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling zmij v1.0.23
+   Compiling num-bigint v0.4.8
+   Compiling minimal-lexical v0.2.1
+   Compiling tinyvec v1.13.3
+   Compiling typenum v1.20.1
+   Compiling mime v0.3.17
+   Compiling axum-core v0.5.6
+   Compiling generic-array v0.14.9
+   Compiling nom v7.1.3
+   Compiling serde_json v1.0.154
+   Compiling prost-derive v0.14.4
+   Compiling zerocopy v0.8.63
+   Compiling tower v0.5.3
+   Compiling tokio-rustls v0.26.6
+   Compiling rustc-hash v2.1.3
+   Compiling matchit v0.8.4
+   Compiling axum v0.8.9
+   Compiling thiserror v1.0.69
+   Compiling prost v0.14.4
+   Compiling rusticata-macros v4.1.0
+   Compiling libm v0.2.16
+   Compiling hyper-timeout v0.5.2
+   Compiling ipnet v2.12.2
+   Compiling futures-executor v0.3.34
+   Compiling ident_case v1.0.1
+   Compiling utf8parse v0.2.2
+   Compiling ryu v1.0.23
+   Compiling siphasher v1.0.4
+   Compiling foldhash v0.2.0
+   Compiling strsim v0.11.1
+   Compiling data-encoding v2.11.1
+   Compiling fastbloom v0.17.0
+   Compiling darling_core v0.24.1
+   Compiling anstyle-parse v1.0.0
+   Compiling prefix-trie v0.8.4
+   Compiling ref-cast v1.0.27
+   Compiling asn1-rs v0.7.2
+   Compiling tonic v0.14.6
+   Compiling regex v1.13.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling rustls-native-certs v0.8.5
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling rand_pcg v0.10.2
+   Compiling rand_core v0.6.4
+   Compiling rustix v1.1.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling lru-slab v0.1.3
+   Compiling bollard-buildkit-proto v0.8.1
+   Compiling winnow v1.0.4
+   Compiling parking v2.2.1
+   Compiling colorchoice v1.0.5
+   Compiling anstyle v1.0.14
+   Compiling anstyle-query v1.1.5
+   Compiling semver v1.0.28
+   Compiling lazy_static v1.5.1
+   Compiling rustc_version v0.4.1
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling anstream v1.0.0
+   Compiling event-listener v5.4.2
+   Compiling quinn-proto v0.11.19
+   Compiling rand_chacha v0.3.1
+   Compiling tonic-prost v0.14.6
+   Compiling digest v0.10.7
+   Compiling quinn-udp v0.5.16
+   Compiling darling_macro v0.24.1
+   Compiling sfv v0.15.0
+   Compiling system-configuration-sys v0.6.0
+   Compiling hickory-proto v0.26.3
+   Compiling crossbeam-epoch v0.9.21
+   Compiling futures v0.3.34
+   Compiling prost-types v0.14.4
+   Compiling crossbeam-channel v0.5.17
+   Compiling uuid v1.28.0
+   Compiling core-foundation v0.9.4
+   Compiling cpufeatures v0.2.17
+   Compiling structmeta-derive v0.3.0
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling clap_lex v1.1.1
+   Compiling tagptr v0.2.0
+   Compiling same-file v1.0.6
+   Compiling derive_more-impl v2.1.1
+   Compiling walkdir v2.5.0
+   Compiling moka v0.12.16
+   Compiling clap_builder v4.6.7
+   Compiling toml_edit v0.25.17+spec-1.1.0
+   Compiling structmeta v0.3.0
+   Compiling sha1 v0.10.7
+   Compiling system-configuration v0.7.0
+   Compiling hickory-net v0.26.3
+   Compiling quinn v0.11.12
+   Compiling web-transport-proto v0.6.2
+   Compiling darling v0.24.1
+   Compiling rand v0.8.8
+   Compiling memoffset v0.9.1
+   Compiling getrandom v0.3.4
+   Compiling event-listener-strategy v0.5.4
+   Compiling oid-registry v0.8.1
+   Compiling rstest_macros v0.28.0
+   Compiling der-parser v10.0.0
+   Compiling num-rational v0.4.2
+   Compiling concurrent-queue v2.5.0
+   Compiling num-iter v0.1.46
+   Compiling yasna v0.6.0
+   Compiling notify-types v2.1.0
+   Compiling num-complex v0.4.6
+   Compiling web-transport-trait v0.5.0
+   Compiling socket2 v0.5.10
+   Compiling fsevent-sys v4.1.0
+   Compiling kio v0.5.9
+   Compiling async-stream-impl v0.3.6
+   Compiling serde_repr v0.1.21
+   Compiling resolv-conf v0.7.6
+   Compiling simdutf8 v0.1.5
+   Compiling unsafe-libyaml v0.2.11
+   Compiling hex v0.4.3
+   Compiling base64 v0.21.7
+   Compiling signature v2.2.0
+   Compiling utf-8 v0.7.6
+   Compiling fastwebsockets v0.10.0
+   Compiling jsonwebtoken v11.1.0
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling hyperlocal v0.9.1
+   Compiling bollard-stubs v1.53.1-rc.29.3.1
+   Compiling async-stream v0.3.6
+   Compiling hickory-resolver v0.26.3
+   Compiling web-transport-quinn v0.13.2
+   Compiling fast-socks5 v1.0.0
+   Compiling notify v8.2.0
+   Compiling num v0.4.3
+   Compiling rcgen v0.14.10
+   Compiling async-channel v2.5.0
+   Compiling x509-parser v0.18.1
+   Compiling xattr v1.6.1
+   Compiling arc-swap v1.9.3
+   Compiling ahash v0.8.12
+   Compiling nix v0.31.3
+   Compiling serde_with_macros v3.24.0
+   Compiling clap v4.6.7
+   Compiling proc-macro-crate v3.5.0
+   Compiling parse-display-derive v0.11.0
+   Compiling derive_more v2.1.1
+   Compiling test-case-core v3.4.0
+   Compiling serde_regex v1.2.0
+   Compiling serde_urlencoded v0.7.1
+   Compiling ppp v2.3.0
+   Compiling hyper-rustls v0.27.10
+   Compiling rustls-pemfile v2.2.0
+   Compiling tokio-fd v0.3.0
+   Compiling bb8 v0.9.1
+   Compiling home v0.5.12
+   Compiling glob v0.3.4
+   Compiling base64 v0.23.1
+   Compiling urlencoding v2.1.3
+   Compiling relative-path v1.9.3
+   Compiling bollard v0.21.1
+   Compiling parse-display v0.11.0
+   Compiling test-case-macros v3.4.0
+   Compiling serde_with v3.24.0
+   Compiling astral-tokio-tar v0.6.4
+   Compiling docker_credential v1.4.0
+   Compiling ferroid v2.0.0
+   Compiling etcetera v0.11.0
+   Compiling serial_test_derive v4.0.1
+   Compiling futures-timer v3.0.4
+   Compiling c_linked_list v1.1.1
+   Compiling get_if_addrs v0.5.3
+   Compiling rstest v0.28.0
+   Compiling serial_test v4.0.1
+   Compiling testcontainers v0.28.0
+   Compiling test-case v3.4.0
+   Compiling wstunnel v11.1.0 (/nix/var/nix/builds/nix-7589-758081148/source/wstunnel)
+   Compiling sharded-slab v0.1.7
+   Compiling matchers v0.2.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling collection_macros v0.2.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling fdlimit v0.3.0
+warning: this lint expectation is unfulfilled
+   --> wstunnel/src/protocols/udp/server.rs:169:49
+    |
+169 |     #[cfg_attr(not(target_os = "linux"), expect(dead_code))]
+    |                                                 ^^^^^^^^^
+    |
+    = note: `#[warn(unfulfilled_lint_expectations)]` on by default
+
+warning: `wstunnel` (lib) generated 1 warning
+   Compiling wstunnel-cli v11.1.0 (/nix/var/nix/builds/nix-7589-758081148/source/wstunnel-cli)
+warning: `wstunnel` (lib test) generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 4m 25s
+     Running unittests src/lib.rs (target/aarch64-apple-darwin/release/deps/wstunnel-3e3b4760370cbc39)
+
+running 54 tests
+test config::parsers::test::test_parse_local_bind::test_case_1_with_domain ... ok
+test config::parsers::test::test_parse_local_bind::test_case_2_with_no_port ... ok
+test config::parsers::test::test_parse_local_bind::test_case_3_with_too_long_port ... ok
+test config::parsers::test::test_parse_local_bind::test_case_4_with_ipv4 ... ok
+test config::parsers::test::test_parse_local_bind::test_case_5_with_ipv6 ... ok
+test config::parsers::test::test_parse_tunnel_arg::test_case_3_with_no_local_bind ... ok
+test config::parsers::test::test_parse_tunnel_arg::test_case_1_with_no_protocol - should panic ... ok
+test config::parsers::test::test_parse_tunnel_arg::test_case_2_with_invalid_protocol - should panic ... ok
+test config::parsers::test::test_parse_tunnel_arg::test_case_4_with_fully_defined_tunnel ... ok
+test config::parsers::test::test_parse_tunnel_arg::test_case_5_with_full_ipv6_tunnel ... ok
+test config::parsers::test::test_parse_tunnel_dest::test_case_1_with_domain ... ok
+test config::parsers::test::test_parse_tunnel_dest::test_case_3_with_ipv4 ... ok
+test config::parsers::test::test_parse_tunnel_dest::test_case_2_with_domain_and_options ... ok
+test config::parsers::test::test_parse_tunnel_dest::test_case_4_with_ipv6 ... ok
+test config::parsers::test::test_parse_tunnel_dest::test_case_5_with_options ... ok
+test protocols::dns::resolver::tests::test_sort_socket_addrs ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connect_connection::case_2 ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connect_connection::case_3 ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connect_connection::case_1 ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connect_connection::case_4 ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connect_connection::case_5 ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connect_connection::case_6 ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connection::case_2 ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connection::case_1 ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connection::case_3 ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connection::case_5 ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connection::case_4 ... ok
+test protocols::http_proxy::server::tests::test_handle_new_connection::case_6 ... ok
+test protocols::udp::server::tests::test_multiple_client ... ok
+test restrictions::tests::test_restriction_rule_with_host_restriction ... ok
+test restrictions::tests::test_restriction_rule_with_ip_restriction ... ok
+test restrictions::tests::test_restriction_rule_with_path_prefix ... ok
+test test_integrations::test_reverse_tunnel_timeout_disabled ... ok
+test protocols::udp::server::tests::test_udp_server ... ok
+test protocols::udp::server::tests::test_udp_should_timeout ... ok
+test test_integrations::test_reverse_tunnel_timeout_recovers::case_1 ... ok
+test test_integrations::test_socks5_tunnel ... ok
+test test_integrations::test_socks5_tunnel_unreachable_target_replies_error ... ok
+test test_integrations::test_tcp_tunnel ... ok
+test test_integrations::test_tcp_tunnel_webtransport ... FAILED
+test tunnel::server::utils::tests::test_extract_path_prefix_happy_path ... ok
+test tunnel::server::utils::tests::test_extract_path_prefix_no_events_suffix ... ok
+test tunnel::server::utils::tests::test_extract_path_prefix_no_slash_prefix ... ok
+test tunnel::server::utils::tests::test_reverse_tunnel_is_allowed ... ok
+test tunnel::server::utils::tests::test_reverse_tunnel_is_not_allowed ... ok
+test tunnel::server::utils::tests::test_reverse_unix_tunnel_is_allowed ... ok
+test tunnel::server::utils::tests::test_tunnel_is_allowed ... ok
+test tunnel::server::utils::tests::test_tunnel_is_not_allowed ... ok
+test tunnel::server::utils::tests::test_validate_tunnel ... ok
+test tunnel::server::utils::tests::test_validate_tunnel_with_auth ... ok
+test tunnel::tests::debug_keeps_none_credentials_visible ... ok
+test tunnel::tests::debug_redacts_credentials ... ok
+test test_integrations::test_udp_tunnel_webtransport ... FAILED
+test test_integrations::test_udp_tunnel ... ok
+
+failures:
+
+---- test_integrations::test_tcp_tunnel_webtransport stdout ----
+
+thread 'test_integrations::test_tcp_tunnel_webtransport' (74520) panicked at wstunnel/src/test_integrations.rs:168:6:
+called `Result::unwrap()` on an `Err` value: failed to open a webtransport session with the server wts://127.0.0.1:49259
+
+Caused by:
+    timed out after 10s doing the webtransport handshake with 127.0.0.1:49259. Is UDP reachable on that port?
+
+---- test_integrations::test_udp_tunnel_webtransport stdout ----
+
+thread 'test_integrations::test_udp_tunnel_webtransport' (74522) panicked at wstunnel/src/test_integrations.rs:168:6:
+called `Result::unwrap()` on an `Err` value: failed to open a webtransport session with the server wts://127.0.0.1:49263
+
+Caused by:
+    timed out after 10s doing the webtransport handshake with 127.0.0.1:49263. Is UDP reachable on that port?
+
+
+failures:
+    test_integrations::test_tcp_tunnel_webtransport
+    test_integrations::test_udp_tunnel_webtransport
+
+test result: FAILED. 52 passed; 2 failed; 0 ignored; 0 measured; 1 filtered out; finished in 30.23s
+
+error: test failed, to rerun pass `-p wstunnel --lib`
+error: Cannot build '/nix/store/98ydgm0chzfh1xdsr2962zxcn4jdn8nf-wstunnel-11.1.0.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/fwmkrq9pndqm0nwfakxrrmw1kdnn3hcd-wstunnel-11.1.0
+       Last 25 log lines:
+       >
+       > ---- test_integrations::test_tcp_tunnel_webtransport stdout ----
+       >
+       > thread 'test_integrations::test_tcp_tunnel_webtransport' (74520) panicked at wstunnel/src/test_integrations.rs:168:6:
+       > called `Result::unwrap()` on an `Err` value: failed to open a webtransport session with the server wts://127.0.0.1:49259
+       >
+       > Caused by:
+       >     timed out after 10s doing the webtransport handshake with 127.0.0.1:49259. Is UDP reachable on that port?
+       >
+       > ---- test_integrations::test_udp_tunnel_webtransport stdout ----
+       >
+       > thread 'test_integrations::test_udp_tunnel_webtransport' (74522) panicked at wstunnel/src/test_integrations.rs:168:6:
+       > called `Result::unwrap()` on an `Err` value: failed to open a webtransport session with the server wts://127.0.0.1:49263
+       >
+       > Caused by:
+       >     timed out after 10s doing the webtransport handshake with 127.0.0.1:49263. Is UDP reachable on that port?
+       >
+       >
+       > failures:
+       >     test_integrations::test_tcp_tunnel_webtransport
+       >     test_integrations::test_udp_tunnel_webtransport
+       >
+       > test result: FAILED. 52 passed; 2 failed; 0 ignored; 0 measured; 1 filtered out; finished in 30.23s
+       >
+       > error: test failed, to rerun pass `-p wstunnel --lib`
+       For full logs, run:
+         nix log /nix/store/98ydgm0chzfh1xdsr2962zxcn4jdn8nf-wstunnel-11.1.0.drv

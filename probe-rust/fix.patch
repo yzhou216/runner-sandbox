@@ -168,10 +168,18 @@ index 9b056d4a1e50..8637c50e9eb2 100644
      inherit (nixosTests) wastebin;
    };
 diff --git a/pkgs/by-name/ws/wstunnel/package.nix b/pkgs/by-name/ws/wstunnel/package.nix
-index 1845cf99da0d..4c11be5f2921 100644
+index 1845cf99da0d..2e1e0f8c0967 100644
 --- a/pkgs/by-name/ws/wstunnel/package.nix
 +++ b/pkgs/by-name/ws/wstunnel/package.nix
-@@ -31,6 +31,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -3,6 +3,7 @@
+   aws-lc,
+   fetchFromGitHub,
+   rustPlatform,
++  stdenv,
+   nixosTests,
+   pkg-config,
+   nix-update-script,
+@@ -31,12 +32,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
      versionCheckHook
    ];
    buildInputs = [ aws-lc ];
@@ -181,3 +189,14 @@ index 1845cf99da0d..4c11be5f2921 100644
    doInstallCheck = true;
  
    checkFlags = [
+     # Tries to launch a test container
+     "--skip=tcp::tests::test_proxy_connection"
+     "--skip=protocols::tcp::server::tests::test_proxy_connection"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # QUIC sessions cannot be opened in the Darwin sandbox
++    "--skip=test_integrations::test_tcp_tunnel_webtransport"
++    "--skip=test_integrations::test_udp_tunnel_webtransport"
+   ];
+ 
+   passthru = {
