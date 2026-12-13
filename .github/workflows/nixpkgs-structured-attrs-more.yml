@@ -46,22 +46,9 @@ jobs:
         with:
           name: build-${{ matrix.side }}-${{ strategy.job-index }}
           path: results.tar
-  baseline:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v7
-      - uses: wimpysworld/nothing-but-nix@main
-      - uses: cachix/install-nix-action@master
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - run: sam/eval.sh baseline
-      - uses: actions/upload-artifact@v7
-        with:
-          name: baseline
-          path: baseline.tar
   eval:
-    needs: baseline
+    permissions:
+      actions: read
     strategy:
       fail-fast: false
       matrix:
@@ -77,6 +64,9 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: baseline
+          # Baseline of run 49157594963, from sam/eval.sh baseline at BASE
+          run-id: 49157594963
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - env:
           GROUP: ${{ matrix.group }}
         run: sam/eval.sh "$GROUP"

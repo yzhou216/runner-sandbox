@@ -26,7 +26,8 @@ git -C nixpkgs fetch -q https://github.com/yzhou216/nixpkgs structured-attrs-mor
 git -C nixpkgs -c user.name=ci -c user.email=ci@localhost cherry-pick ${GROUP[$group]}
 git -C nixpkgs log --oneline -5
 mkdir baseline && tar -xf baseline.tar -C baseline
-nix-build nixpkgs/ci -A eval.full --arg evalSystems "$systems" --arg baseline ./baseline --out-link report
+baseline=$(nix-store --add baseline)
+nix-build nixpkgs/ci -A eval.full --arg evalSystems "$systems" --arg baseline "$baseline" --out-link report
 cp report/step-summary.md "results/$group.md"
 cat "results/$group.md" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
 cat "results/$group.md"

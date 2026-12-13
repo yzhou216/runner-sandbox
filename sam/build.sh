@@ -15,7 +15,7 @@ case $side in
   before) url=https://github.com/NixOS/nixpkgs/archive/$BASE.tar.gz ;;
   after) url=https://github.com/yzhou216/nixpkgs/archive/$HEAD.tar.gz ;;
 esac
-src=$(nix-instantiate --eval --raw --expr "builtins.fetchTarball \"$url\"")
+src="builtins.fetchTarball \"$url\""
 mkdir -p results
 status=0
 for attr in "$@"; do
