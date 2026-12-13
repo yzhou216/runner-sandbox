@@ -204,6 +204,19 @@ index 8bccd80d2507..b7a458ff6928 100644
    nativeCheckInputs = [
      pytest-aiohttp
      pytestCheckHook
+diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
+index 55a885843f2a..a77d5daa319c 100644
+--- a/pkgs/development/python-modules/asdf/default.nix
++++ b/pkgs/development/python-modules/asdf/default.nix
+@@ -51,6 +51,8 @@ buildPythonPackage rec {
+     attrs
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aiohttp
+     fsspec
 diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
 index 47415d79dd1f..b93eaec6c9dd 100644
 --- a/pkgs/development/python-modules/async-upnp-client/default.nix
@@ -438,19 +451,6 @@ index ae8c93a4d742..d1adff7b8a87 100644
    nativeCheckInputs = [
      addBinToPathHook
      gitMinimal
-diff --git a/pkgs/development/python-modules/openai-agents/default.nix b/pkgs/development/python-modules/openai-agents/default.nix
-index 99ad9989bda4..d84fcfdf3cef 100644
---- a/pkgs/development/python-modules/openai-agents/default.nix
-+++ b/pkgs/development/python-modules/openai-agents/default.nix
-@@ -137,6 +137,8 @@ buildPythonPackage (finalAttrs: {
-     ];
-   };
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   nativeCheckInputs = [
-     aiosqlite
-     fastapi
 diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
 index 81c620595302..518965f9b18d 100644
 --- a/pkgs/development/python-modules/openai/default.nix
@@ -491,10 +491,18 @@ index ed5a993e7ae9..0ec43c9b618c 100644
      pytestCheckHook
      pycurl
 diff --git a/pkgs/development/python-modules/pyemoncms/default.nix b/pkgs/development/python-modules/pyemoncms/default.nix
-index 9c94737e9342..f71998980556 100644
+index 9c94737e9342..849302df199d 100644
 --- a/pkgs/development/python-modules/pyemoncms/default.nix
 +++ b/pkgs/development/python-modules/pyemoncms/default.nix
-@@ -26,6 +26,8 @@ buildPythonPackage rec {
+@@ -6,6 +6,7 @@
+   aiohttp,
+   pytest-aiohttp,
+   pytestCheckHook,
++  stdenv,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -26,6 +27,8 @@ buildPythonPackage rec {
  
    pythonImportsCheck = [ "pyemoncms" ];
  
@@ -503,6 +511,17 @@ index 9c94737e9342..f71998980556 100644
    nativeCheckInputs = [
      pytest-aiohttp
      pytestCheckHook
+@@ -34,6 +37,10 @@ buildPythonPackage rec {
+   disabledTests = [
+     # requires networking
+     "test_timeout"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # logs an unclosed client session in the sandbox
++    "test_raise_client_error"
+   ];
+ 
+   meta = {
 diff --git a/pkgs/development/python-modules/pyimgbox/default.nix b/pkgs/development/python-modules/pyimgbox/default.nix
 index 1dca15949264..4f29e3dea296 100644
 --- a/pkgs/development/python-modules/pyimgbox/default.nix

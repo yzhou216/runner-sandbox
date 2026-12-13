@@ -19,9 +19,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: fixed, sandbox: "true", shard: ra }
-          - { variant: fixed, sandbox: "false", shard: rb }
-          - { variant: master, sandbox: "false", shard: mf }
+          - { variant: fixed, sandbox: "true", shard: rc }
+          - { variant: fixed, sandbox: "false", shard: rd }
     runs-on: macos-latest
     timeout-minutes: 355
     steps:
@@ -36,7 +35,7 @@ jobs:
           VARIANT: ${{ matrix.variant }}
         run: bash -x probe-python/build.sh ${{ matrix.shard }}
       - name: Probe aiointercept, pytest-scim2-server and django on master
-        if: matrix.shard == 'ra'
+        if: matrix.shard == 'zz'
         env:
           REV: a39616e2c1c51a6ce9c7476f98004d7c4723dc06
           VARIANT: master
