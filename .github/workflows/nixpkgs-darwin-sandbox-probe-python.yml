@@ -19,9 +19,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: fixed, sandbox: "true", shard: fa }
-          - { variant: fixed, sandbox: "true", shard: fb }
-          - { variant: fixed, sandbox: "false", shard: fall }
+          - { variant: fixed, sandbox: "true", shard: ra }
+          - { variant: fixed, sandbox: "false", shard: rb }
+          - { variant: master, sandbox: "false", shard: mf }
     runs-on: macos-latest
     timeout-minutes: 355
     steps:
@@ -35,8 +35,8 @@ jobs:
           REV: a39616e2c1c51a6ce9c7476f98004d7c4723dc06
           VARIANT: ${{ matrix.variant }}
         run: bash -x probe-python/build.sh ${{ matrix.shard }}
-      - name: Probe elastic-transport on master
-        if: matrix.shard == 'fa'
+      - name: Probe aiointercept, pytest-scim2-server and django on master
+        if: matrix.shard == 'ra'
         env:
           REV: a39616e2c1c51a6ce9c7476f98004d7c4723dc06
           VARIANT: master

@@ -25,7 +25,7 @@ index 9e492163ed0a..e2cfa85cfeb1 100644
      minimock
      pytest
 diff --git a/pkgs/development/python-modules/a2a-sdk/default.nix b/pkgs/development/python-modules/a2a-sdk/default.nix
-index ed669e9d0f17..66fd2ea53119 100644
+index ed669e9d0f17..5f0d169fc9d6 100644
 --- a/pkgs/development/python-modules/a2a-sdk/default.nix
 +++ b/pkgs/development/python-modules/a2a-sdk/default.nix
 @@ -96,6 +96,8 @@ buildPythonPackage (finalAttrs: {
@@ -37,6 +37,17 @@ index ed669e9d0f17..66fd2ea53119 100644
    nativeCheckInputs = [
      aiosqlite
      alembic
+@@ -126,6 +128,10 @@ buildPythonPackage (finalAttrs: {
+     "test_notification_triggering_with_in_message_config_e2e"
+     "test_notification_triggering_after_config_change_e2e"
+     "test_trace_function_sync_attribute_extractor_error_logged"
++
++    # gRPC cannot connect to a local server in the sandbox
++    "test_grpc_error_metadata"
++    "test_cli_against_sample_agent"
+   ];
+ 
+   meta = {
 diff --git a/pkgs/development/python-modules/aioecowitt/default.nix b/pkgs/development/python-modules/aioecowitt/default.nix
 index 5478e356a3ba..bde68c5dab29 100644
 --- a/pkgs/development/python-modules/aioecowitt/default.nix
@@ -115,6 +126,19 @@ index d23cc2253a65..d8722b98e097 100644
    nativeCheckInputs = [
      pytest-aiohttp
      pytestCheckHook
+diff --git a/pkgs/development/python-modules/aiointercept/default.nix b/pkgs/development/python-modules/aiointercept/default.nix
+index e6e5a4353e4a..d28df7d1545a 100644
+--- a/pkgs/development/python-modules/aiointercept/default.nix
++++ b/pkgs/development/python-modules/aiointercept/default.nix
+@@ -38,6 +38,8 @@ buildPythonPackage (finalAttrs: {
+     "aiointercept.pytest_plugin"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     ddt
+     httpx
 diff --git a/pkgs/development/python-modules/aiopinboard/default.nix b/pkgs/development/python-modules/aiopinboard/default.nix
 index d9be911d3a6c..ee230558dcf9 100644
 --- a/pkgs/development/python-modules/aiopinboard/default.nix
@@ -271,19 +295,6 @@ index aac391b98cc6..0ecdb1b0baae 100644
    nativeCheckInputs = [
      aiohttp
      mock
-diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
-index d31de188f348..ea1a29dfbcc6 100644
---- a/pkgs/development/python-modules/elastic-transport/default.nix
-+++ b/pkgs/development/python-modules/elastic-transport/default.nix
-@@ -47,6 +47,8 @@ buildPythonPackage rec {
-     certifi
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   nativeCheckInputs = [
-     aiohttp
-     mock
 diff --git a/pkgs/development/python-modules/energyflip-client/default.nix b/pkgs/development/python-modules/energyflip-client/default.nix
 index 809864a6f058..cffac3a8e43d 100644
 --- a/pkgs/development/python-modules/energyflip-client/default.nix
@@ -361,19 +372,6 @@ index 6c15df1dbf96..9f2a137e59d2 100644
 +
    nativeCheckInputs = [
      pytest-socket
-     pytestCheckHook
-diff --git a/pkgs/development/python-modules/gunicorn/default.nix b/pkgs/development/python-modules/gunicorn/default.nix
-index 5d283ad955bc..5e5d766c2bb3 100644
---- a/pkgs/development/python-modules/gunicorn/default.nix
-+++ b/pkgs/development/python-modules/gunicorn/default.nix
-@@ -47,6 +47,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "gunicorn" ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   nativeCheckInputs = [
-     pytest-asyncio
      pytestCheckHook
 diff --git a/pkgs/development/python-modules/haveniaq/default.nix b/pkgs/development/python-modules/haveniaq/default.nix
 index 9f898612c209..ff6126957fc4 100644
@@ -531,19 +529,6 @@ index ed194f77d188..7c7a1205d11e 100644
    nativeCheckInputs = [
      freezegun
      pytest-aiohttp
-diff --git a/pkgs/development/python-modules/pyreqwest/default.nix b/pkgs/development/python-modules/pyreqwest/default.nix
-index dcc1d550518a..5733fa9831b1 100644
---- a/pkgs/development/python-modules/pyreqwest/default.nix
-+++ b/pkgs/development/python-modules/pyreqwest/default.nix
-@@ -52,6 +52,8 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "pyreqwest" ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   nativeCheckInputs = [
-     cacert
-     dirty-equals
 diff --git a/pkgs/development/python-modules/pyshacl/default.nix b/pkgs/development/python-modules/pyshacl/default.nix
 index b3496f4ed0c7..7982c373e566 100644
 --- a/pkgs/development/python-modules/pyshacl/default.nix
@@ -570,6 +555,19 @@ index 3b621227a28f..0dd682fa728a 100644
    nativeCheckInputs = [
      pytest-aiohttp
      pytestCheckHook
+diff --git a/pkgs/development/python-modules/pytest-scim2-server/default.nix b/pkgs/development/python-modules/pytest-scim2-server/default.nix
+index 73ab9b8f5601..95e50f33d60f 100644
+--- a/pkgs/development/python-modules/pytest-scim2-server/default.nix
++++ b/pkgs/development/python-modules/pytest-scim2-server/default.nix
+@@ -38,6 +38,8 @@ buildPythonPackage (finalAttrs: {
+     scim2-server
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     scim2-client
 diff --git a/pkgs/development/python-modules/python-citybikes/default.nix b/pkgs/development/python-modules/python-citybikes/default.nix
 index dcba98e7295f..efb3b3cf46f4 100644
 --- a/pkgs/development/python-modules/python-citybikes/default.nix
