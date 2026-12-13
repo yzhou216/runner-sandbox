@@ -2,9 +2,10 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Scans every derivation of Nixpkgs master that has structuredAttrs on, on
-# three systems, for list elements and attributes that relied on the old
-# string handling.
+# Checks every derivation of Nixpkgs master that has structuredAttrs on, on
+# three systems, inner derivations included, for list elements and attributes
+# that relied on the old string handling.  Run 49161817050 ran sas/run.sh,
+# which checks only the derivations at attribute paths.
 name: nixpkgs structured-attrs scan
 on: push
 concurrency:
@@ -26,6 +27,7 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v7
+      - uses: wimpysworld/nothing-but-nix@main
       - uses: cachix/install-nix-action@master
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
@@ -38,10 +40,10 @@ jobs:
         env:
           SYSTEM: ${{ matrix.system }}
           SHARD: ${{ matrix.shard }}
-        run: sas/run.sh "$SYSTEM" "$SHARD" 4 | tee summary.txt
+        run: sas/run2.sh "$SYSTEM" "$SHARD" 4 | tee summary.txt
       - name: Pack the results
         if: always()
-        run: tar -cf results.tar findings.tsv summary.txt err paths.json 2>/dev/null || tar -cf results.tar err
+        run: tar -cf results.tar findings.tsv summary.txt crashed.txt err 2>/dev/null || tar -cf results.tar err
       - uses: actions/upload-artifact@v7
         if: always()
         with:
