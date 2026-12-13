@@ -20,7 +20,7 @@ for system in aarch64-darwin x86_64-darwin x86_64-linux aarch64-linux; do
   for d in base fixed; do
     nix-env -f "$d" -qaP --drv-path --argstr system "$system" \
       --arg config '{ allowUnfree = true; allowBroken = true; allowUnsupportedSystem = true; allowInsecure = true; permittedInsecurePackages = []; }' \
-      2>/dev/null | sort >"results/$d-$system.txt" || true
+      2>"results/$d-$system.err" | sort >"results/$d-$system.txt" || head -5 "results/$d-$system.err"
   done
   diff "results/base-$system.txt" "results/fixed-$system.txt" | sed -n 's/^> *\([^ ]*\) .*/\1/p' |
     sort >"results/count-$system.txt" || true
