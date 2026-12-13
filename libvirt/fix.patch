@@ -1,15 +1,24 @@
 diff --git c/pkgs/by-name/li/libvirt/package.nix w/pkgs/by-name/li/libvirt/package.nix
-index fd251c221873..8373d9f54ebf 100644
+index fd251c221873..b77445d29a7c 100644
 --- c/pkgs/by-name/li/libvirt/package.nix
 +++ w/pkgs/by-name/li/libvirt/package.nix
-@@ -162,6 +162,10 @@ stdenv.mkDerivation rec {
-     # Darwin doesn’t support -fsemantic-interposition, but the problem doesn’t seem to affect Mach-O.
-     # See https://gitlab.com/libvirt/libvirt/-/merge_requests/235
-     sed -i "s/not supported_cc_flags.contains('-fsemantic-interposition')/false/" meson.build
-+    # Flat namespace lookup binds libvirt.0.dylib to the first image that defines a symbol.  A process that
-+    # has already loaded /usr/lib/libcurl.4.dylib then runs its curl_global_init instead of that of Nixpkgs curl.
-+    substituteInPlace meson.build \
-+      --replace-fail "libvirt_flat_namespace = '-Wl,-flat_namespace'" "libvirt_flat_namespace = []"
-     sed -i '/qemucapabilitiestest/d' tests/meson.build
-     sed -i '/qemufirmwaretest/d' tests/meson.build
-     sed -i '/qemuhotplugtest/d' tests/meson.build
+@@ -369,6 +369,19 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  # The tests interpose symbols of libvirt.0.dylib, which needs -flat_namespace.  Flat lookup binds the
++  # installed library to the first image that defines a symbol, so a process that has already loaded
++  # /usr/lib/libcurl.4.dylib (as Python does) runs its curl_global_init instead of that of Nixpkgs curl.
++  # Relink without the flag once the tests have passed.
++  preInstall =
++    if isDarwin then
++      ''
++        sed -i 's/-Wl,-flat_namespace//g' build.ninja
++        ninja -j"$NIX_BUILD_CORES"
++      ''
++    else
++      null;
++
+   postInstall = ''
+     substituteInPlace $out/bin/virt-xml-validate \
+       --replace xmllint ${libxml2}/bin/xmllint
