@@ -1,1 +1,1 @@
-traccar-opts	traccar	{ env = o.env // { _JAVA_OPTIONS = "-Djava.net.preferIPv4Stack=true"; JDK_JAVA_OPTIONS = "-Djava.net.preferIPv4Stack=true"; }; gradleFlags = [ "--stacktrace" ]; }
+traccar-ps	traccar	{ preBuild = o.preBuild + ''(for i in $(seq 1 600); do ps eww -ax -o pid,command 2>&1 | tr ' ' '\n' | grep -E '^(JAVA_TOOL_OPTIONS|_JAVA_OPTIONS|JDK_JAVA_OPTIONS)=|Gradle Worker|^ps:|not permitted' | sed 's/^/WATCH /' ; sleep 0.3; done) & ''; }
