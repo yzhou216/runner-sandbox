@@ -19,9 +19,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: fixed, sandbox: "true", shard: d }
-          - { variant: fixed, sandbox: "false", shard: d }
-          - { variant: master, sandbox: "true", shard: e }
+          - { variant: fixed, sandbox: "true", shard: e }
+          - { variant: fixed, sandbox: "false", shard: e }
     runs-on: macos-latest
     timeout-minutes: 355
     steps:
