@@ -14,9 +14,10 @@ in
       cat > t/pc.v <<'V'
       import v.pkgconfig
       fn main() {
-        pkgconfig.load('sqlite3', pkgconfig.Options{}) or { println('PROBE load error: ''${err}') return }
-        println('PROBE load ok')
-        pc := pkgconfig.load('sqlite3', pkgconfig.Options{}) or { return }
+        pc := pkgconfig.load('sqlite3', pkgconfig.Options{}) or {
+          println('PROBE load error: ''${err}')
+          return
+        }
         println('PROBE cflags ''${pc.cflags}')
       }
       V
