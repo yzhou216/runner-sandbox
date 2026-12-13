@@ -77,18 +77,120 @@ index a559d8d5a0e1..c8a9008acf06 100644
      homepage = "https://github.com/rogerwelin/cassowary";
      description = "Modern cross-platform HTTP load-testing tool written in Go";
 diff --git a/pkgs/by-name/ce/centrifugo/package.nix b/pkgs/by-name/ce/centrifugo/package.nix
-index 23510fcf85ee..ad91bc2a803d 100644
+index 23510fcf85ee..92de069c1916 100644
 --- a/pkgs/by-name/ce/centrifugo/package.nix
 +++ b/pkgs/by-name/ce/centrifugo/package.nix
-@@ -39,6 +39,8 @@ buildGoModule (finalAttrs: {
-     "./internal/gen/api"
-   ];
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+   nix-update-script,
+@@ -14,52 +15,63 @@ let
+     "425599:eyJrIjoi"
+     + "OWJhMTcyZGNjN2FkYjEzM2E1OTQwZjIyMTU3MTBjMjUyYzAyZWE2MSIsIm4iOiJVc2FnZSBTdGF0cyIsImlkIjo2NDUzOTN9";
+ in
+-buildGoModule (finalAttrs: {
+-  pname = "centrifugo";
+-  version = "6.9.6";
++buildGoModule (
++  finalAttrs:
++  {
++    pname = "centrifugo";
++    version = "6.9.6";
  
-+  __darwinAllowLocalNetworking = true;
+-  src = fetchFromGitHub {
+-    owner = "centrifugal";
+-    repo = "centrifugo";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-Tx64oIRGVymqhMHZ8xv8axhAiENbMszna1uj9gdSteE=";
+-  };
++    src = fetchFromGitHub {
++      owner = "centrifugal";
++      repo = "centrifugo";
++      rev = "v${finalAttrs.version}";
++      hash = "sha256-Tx64oIRGVymqhMHZ8xv8axhAiENbMszna1uj9gdSteE=";
++    };
+ 
+-  vendorHash = "sha256-Ps9twv+q0looN4WHr4wYof1ri/Xy99M13zMpZDItLOQ=";
++    vendorHash = "sha256-Ps9twv+q0looN4WHr4wYof1ri/Xy99M13zMpZDItLOQ=";
+ 
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X=github.com/centrifugal/centrifugo/v6/internal/build.Version=${finalAttrs.version}"
+-    "-X=github.com/centrifugal/centrifugo/v6/internal/build.UsageStatsEndpoint=${statsEndpoint}"
+-    "-X=github.com/centrifugal/centrifugo/v6/internal/build.UsageStatsToken=${statsToken}"
+-  ];
++    ldflags = [
++      "-s"
++      "-w"
++      "-X=github.com/centrifugal/centrifugo/v6/internal/build.Version=${finalAttrs.version}"
++      "-X=github.com/centrifugal/centrifugo/v6/internal/build.UsageStatsEndpoint=${statsEndpoint}"
++      "-X=github.com/centrifugal/centrifugo/v6/internal/build.UsageStatsToken=${statsToken}"
++    ];
+ 
+-  excludedPackages = [
+-    "./internal/gen/api"
+-  ];
++    excludedPackages = [
++      "./internal/gen/api"
++    ];
+ 
+-  passthru = {
+-    updateScript = nix-update-script { };
+-    tests = {
+-      inherit (nixosTests) centrifugo;
+-      version = testers.testVersion {
+-        package = centrifugo;
+-        command = "centrifugo version";
+-        version = "v${finalAttrs.version}";
++    __darwinAllowLocalNetworking = true;
 +
-   passthru = {
-     updateScript = nix-update-script { };
-     tests = {
++    passthru = {
++      updateScript = nix-update-script { };
++      tests = {
++        inherit (nixosTests) centrifugo;
++        version = testers.testVersion {
++          package = centrifugo;
++          command = "centrifugo version";
++          version = "v${finalAttrs.version}";
++        };
+       };
+     };
+-  };
+ 
+-  meta = {
+-    description = "Scalable real-time messaging server";
+-    homepage = "https://centrifugal.dev";
+-    changelog = "https://github.com/centrifugal/centrifugo/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.asl20;
+-    maintainers = [
+-      lib.maintainers.tie
+-      lib.maintainers.valodim
++    meta = {
++      description = "Scalable real-time messaging server";
++      homepage = "https://centrifugal.dev";
++      changelog = "https://github.com/centrifugal/centrifugo/releases/tag/v${finalAttrs.version}";
++      license = lib.licenses.asl20;
++      maintainers = [
++        lib.maintainers.tie
++        lib.maintainers.valodim
++      ];
++      mainProgram = "centrifugo";
++    };
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    checkFlags = [
++      # QUIC over loopback is denied by the sandbox
++      "-skip=^TestWebTransportWithLogMiddleware$"
+     ];
+-    mainProgram = "centrifugo";
+-  };
+-})
++  }
++)
 diff --git a/pkgs/by-name/ce/certstream-server-go/package.nix b/pkgs/by-name/ce/certstream-server-go/package.nix
 index 7d24b1c71eff..55f6a5b29302 100644
 --- a/pkgs/by-name/ce/certstream-server-go/package.nix
@@ -141,19 +243,6 @@ index aa68fe357d5b..6cf17a23805b 100644
    meta = {
      description = "Dynamic DNS (DDNS) client for Cloudflare";
      longDescription = ''
-diff --git a/pkgs/by-name/co/cocoon/package.nix b/pkgs/by-name/co/cocoon/package.nix
-index 622ea42cadbf..493aa5d10241 100644
---- a/pkgs/by-name/co/cocoon/package.nix
-+++ b/pkgs/by-name/co/cocoon/package.nix
-@@ -25,6 +25,8 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-Dzhr1n8iuEOFTFiQ5sWonyk7rchKZOFclynXQZZctnk=";
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru = {
-     tests = lib.optionalAttrs stdenvNoCC.hostPlatform.isLinux { inherit (nixosTests) cocoon; };
-     updateScript = nix-update-script { };
 diff --git a/pkgs/by-name/cr/crawley/package.nix b/pkgs/by-name/cr/crawley/package.nix
 index 1ba0bb9c7dae..c26750550b11 100644
 --- a/pkgs/by-name/cr/crawley/package.nix
@@ -220,18 +309,108 @@ index 155c816f31c7..fba691684665 100644
      description = "Daemon for using DNS over HTTPS";
      homepage = "https://blitiri.com.ar/git/r/dnss/";
 diff --git a/pkgs/by-name/do/doggo/package.nix b/pkgs/by-name/do/doggo/package.nix
-index 0c35feb99994..3bb8b771f59f 100644
+index 0c35feb99994..351c9c0f028a 100644
 --- a/pkgs/by-name/do/doggo/package.nix
 +++ b/pkgs/by-name/do/doggo/package.nix
-@@ -36,6 +36,8 @@ buildGoModule (finalAttrs: {
+@@ -7,47 +7,58 @@
+   nix-update-script,
+ }:
  
-   passthru.updateScript = nix-update-script { };
+-buildGoModule (finalAttrs: {
+-  pname = "doggo";
+-  version = "1.4.2";
++buildGoModule (
++  finalAttrs:
++  {
++    pname = "doggo";
++    version = "1.4.2";
  
-+  __darwinAllowLocalNetworking = true;
+-  src = fetchFromGitHub {
+-    owner = "mr-karan";
+-    repo = "doggo";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-ar/0Q54PutWdtqqNDP2rS3zfqBT36UmfcFQM8AU1yu0=";
+-  };
++    src = fetchFromGitHub {
++      owner = "mr-karan";
++      repo = "doggo";
++      rev = "v${finalAttrs.version}";
++      hash = "sha256-ar/0Q54PutWdtqqNDP2rS3zfqBT36UmfcFQM8AU1yu0=";
++    };
+ 
+-  vendorHash = "sha256-syOzmcvAvcQ81emSMdYhDWajMnci4Hd/18s/I7rDNc8=";
+-  nativeBuildInputs = [ installShellFiles ];
+-  subPackages = [ "cmd/doggo" ];
++    vendorHash = "sha256-syOzmcvAvcQ81emSMdYhDWajMnci4Hd/18s/I7rDNc8=";
++    nativeBuildInputs = [ installShellFiles ];
++    subPackages = [ "cmd/doggo" ];
+ 
+-  ldflags = [
+-    "-s"
+-    "-X main.buildVersion=v${finalAttrs.version}"
+-  ];
+-
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd doggo \
+-      --bash <($out/bin/doggo completions bash) \
+-      --fish <($out/bin/doggo completions fish) \
+-      --zsh <($out/bin/doggo completions zsh)
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    homepage = "https://github.com/mr-karan/doggo";
+-    description = "Command-line DNS Client for Humans. Written in Golang";
+-    mainProgram = "doggo";
+-    longDescription = ''
+-      doggo is a modern command-line DNS client (like dig) written in Golang.
+-      It outputs information in a neat concise manner and supports protocols like DoH, DoT, DoQ, and DNSCrypt as well
+-    '';
+-    license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [
+-      georgesalkhouri
+-      ma27
++    ldflags = [
++      "-s"
++      "-X main.buildVersion=v${finalAttrs.version}"
+     ];
+-  };
+-})
 +
-   meta = {
-     homepage = "https://github.com/mr-karan/doggo";
-     description = "Command-line DNS Client for Humans. Written in Golang";
++    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --cmd doggo \
++        --bash <($out/bin/doggo completions bash) \
++        --fish <($out/bin/doggo completions fish) \
++        --zsh <($out/bin/doggo completions zsh)
++    '';
++
++    passthru.updateScript = nix-update-script { };
++
++    __darwinAllowLocalNetworking = true;
++
++    meta = {
++      homepage = "https://github.com/mr-karan/doggo";
++      description = "Command-line DNS Client for Humans. Written in Golang";
++      mainProgram = "doggo";
++      longDescription = ''
++        doggo is a modern command-line DNS client (like dig) written in Golang.
++        It outputs information in a neat concise manner and supports protocols like DoH, DoT, DoQ, and DNSCrypt as well
++      '';
++      license = lib.licenses.gpl3Only;
++      maintainers = with lib.maintainers; [
++        georgesalkhouri
++        ma27
++      ];
++    };
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    checkFlags = [
++      # QUIC over loopback is denied by the sandbox
++      "-skip=^TestCLIUsesHTTP3ForDOH$"
++    ];
++  }
++)
 diff --git a/pkgs/by-name/dr/drasl/package.nix b/pkgs/by-name/dr/drasl/package.nix
 index 601423953afc..f6e4ddbe76b8 100644
 --- a/pkgs/by-name/dr/drasl/package.nix
@@ -336,19 +515,6 @@ index 00ab7e53990f..ed440cef420d 100644
    meta = {
      description = "Grafana Cloud CLI";
      homepage = "https://github.com/grafana/gcx";
-diff --git a/pkgs/by-name/gh/ghostunnel/package.nix b/pkgs/by-name/gh/ghostunnel/package.nix
-index 4ba21d359ce3..fbead64aa0d3 100644
---- a/pkgs/by-name/gh/ghostunnel/package.nix
-+++ b/pkgs/by-name/gh/ghostunnel/package.nix
-@@ -20,6 +20,8 @@ buildGo127Module (finalAttrs: {
- 
-   deleteVendor = true;
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   checkFlags = [
-     # These tests don't exist for Linux, and on Darwin they attempt to use the macOS Keychain
-     # which doesn't work from a nix build. Presumably other platform implementations of the
 diff --git a/pkgs/by-name/gi/git-codereview/package.nix b/pkgs/by-name/gi/git-codereview/package.nix
 index 8f8b0018762e..9c893004d12b 100644
 --- a/pkgs/by-name/gi/git-codereview/package.nix
@@ -623,18 +789,98 @@ index 5cf3b9c965cb..a4a37b9e1aeb 100644
      description = "Checks a Kubernetes cluster for objects using deprecated API versions";
      homepage = "https://github.com/kubepug/kubepug";
 diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
-index 2a195c69378f..7d155c463802 100644
+index 2a195c69378f..b8f250712c87 100644
 --- a/pkgs/by-name/la/lazysql/package.nix
 +++ b/pkgs/by-name/la/lazysql/package.nix
-@@ -36,6 +36,8 @@ buildGoModule (finalAttrs: {
-   versionCheckKeepEnvironment = [ "HOME" ];
-   doInstallCheck = true;
+@@ -3,45 +3,58 @@
+   stdenv,
+   buildGoModule,
+   fetchFromGitHub,
++  iana-etc,
++  libredirect,
+   libx11,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+ }:
  
-+  __darwinAllowLocalNetworking = true;
+-buildGoModule (finalAttrs: {
+-  pname = "lazysql";
+-  version = "0.7.0";
++buildGoModule (
++  finalAttrs:
++  {
++    pname = "lazysql";
++    version = "0.7.0";
+ 
+-  __structuredAttrs = true;
++    __structuredAttrs = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "jorgerojas26";
+-    repo = "lazysql";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-s22JHYS8H1KQb54mExJlh1yrADcgLohf5/xeevnrxAo=";
+-  };
++    src = fetchFromGitHub {
++      owner = "jorgerojas26";
++      repo = "lazysql";
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-s22JHYS8H1KQb54mExJlh1yrADcgLohf5/xeevnrxAo=";
++    };
+ 
+-  vendorHash = "sha256-dhQRURBA8WzA0uweIWcS/x9edClGatbMCcOn55xlF2w=";
++    vendorHash = "sha256-dhQRURBA8WzA0uweIWcS/x9edClGatbMCcOn55xlF2w=";
+ 
+-  ldflags = [
+-    "-X main.version=${finalAttrs.version}"
+-  ];
++    ldflags = [
++      "-X main.version=${finalAttrs.version}"
++    ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
++    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
+ 
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-    writableTmpDirAsHomeHook
+-  ];
+-  versionCheckKeepEnvironment = [ "HOME" ];
+-  doInstallCheck = true;
++    nativeInstallCheckInputs = [
++      versionCheckHook
++      writableTmpDirAsHomeHook
++    ];
++    versionCheckKeepEnvironment = [ "HOME" ];
++    doInstallCheck = true;
+ 
+-  meta = {
+-    description = "Cross-platform TUI database management tool written in Go";
+-    homepage = "https://github.com/jorgerojas26/lazysql";
+-    changelog = "https://github.com/jorgerojas26/lazysql/releases/tag/${finalAttrs.src.tag}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ kamadorueda ];
+-    mainProgram = "lazysql";
+-  };
+-})
++    meta = {
++      description = "Cross-platform TUI database management tool written in Go";
++      homepage = "https://github.com/jorgerojas26/lazysql";
++      changelog = "https://github.com/jorgerojas26/lazysql/releases/tag/${finalAttrs.src.tag}";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ kamadorueda ];
++      mainProgram = "lazysql";
++    };
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    nativeCheckInputs = [ libredirect.hook ];
 +
-   meta = {
-     description = "Cross-platform TUI database management tool written in Go";
-     homepage = "https://github.com/jorgerojas26/lazysql";
++    preCheck = ''
++      # modernc.org/libc reads /etc/protocols and /etc/services during init
++      export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/services=${iana-etc}/etc/services
++    '';
++  }
++)
 diff --git a/pkgs/by-name/li/lifecycled/package.nix b/pkgs/by-name/li/lifecycled/package.nix
 index 8c8d3587e2ce..c4e4d95322b5 100644
 --- a/pkgs/by-name/li/lifecycled/package.nix
@@ -649,31 +895,68 @@ index 8c8d3587e2ce..c4e4d95322b5 100644
      description = "Daemon for responding to AWS AutoScaling Lifecycle Hooks";
      homepage = "https://github.com/buildkite/lifecycled/";
 diff --git a/pkgs/by-name/ma/matcha-rss-digest/package.nix b/pkgs/by-name/ma/matcha-rss-digest/package.nix
-index 8905b887c274..32814e5a9fbc 100644
+index 8905b887c274..d8b97aa7f129 100644
 --- a/pkgs/by-name/ma/matcha-rss-digest/package.nix
 +++ b/pkgs/by-name/ma/matcha-rss-digest/package.nix
-@@ -17,6 +17,8 @@ buildGoModule (finalAttrs: {
+@@ -2,26 +2,40 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  iana-etc,
++  libredirect,
++  stdenv,
+ }:
  
-   vendorHash = "sha256-CURFy92K4aNF9xC8ik6RDadRAvlw8p3Xc+gWE2un6cc=";
+-buildGoModule (finalAttrs: {
+-  pname = "matcha-rss-digest";
+-  version = "0.9.0";
++buildGoModule (
++  finalAttrs:
++  {
++    pname = "matcha-rss-digest";
++    version = "0.9.0";
  
-+  __darwinAllowLocalNetworking = true;
+-  src = fetchFromGitHub {
+-    owner = "piqoni";
+-    repo = "matcha";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-ezwZmJVJjbrrWJAsZ3+CUZ7K4WpA1HLKL9V+kTZTfj8=";
+-  };
++    src = fetchFromGitHub {
++      owner = "piqoni";
++      repo = "matcha";
++      rev = "v${finalAttrs.version}";
++      hash = "sha256-ezwZmJVJjbrrWJAsZ3+CUZ7K4WpA1HLKL9V+kTZTfj8=";
++    };
+ 
+-  vendorHash = "sha256-CURFy92K4aNF9xC8ik6RDadRAvlw8p3Xc+gWE2un6cc=";
++    vendorHash = "sha256-CURFy92K4aNF9xC8ik6RDadRAvlw8p3Xc+gWE2un6cc=";
+ 
+-  meta = {
+-    homepage = "https://github.com/piqoni/matcha";
+-    description = "Daily digest generator from a list of RSS feeds";
+-    license = lib.licenses.mit;
+-    mainProgram = "matcha";
+-    maintainers = [ ];
+-  };
+-})
++    meta = {
++      homepage = "https://github.com/piqoni/matcha";
++      description = "Daily digest generator from a list of RSS feeds";
++      license = lib.licenses.mit;
++      mainProgram = "matcha";
++      maintainers = [ ];
++    };
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    nativeCheckInputs = [ libredirect.hook ];
 +
-   meta = {
-     homepage = "https://github.com/piqoni/matcha";
-     description = "Daily digest generator from a list of RSS feeds";
-diff --git a/pkgs/by-name/mi/mieru/package.nix b/pkgs/by-name/mi/mieru/package.nix
-index e7bf4c2434a2..d43c8f661e1f 100644
---- a/pkgs/by-name/mi/mieru/package.nix
-+++ b/pkgs/by-name/mi/mieru/package.nix
-@@ -23,6 +23,8 @@ buildGoModule (finalAttrs: {
-     "-w"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Socks5 / HTTP / HTTPS proxy to bypass censorship";
-     homepage = "https://github.com/enfein/mieru";
++    preCheck = ''
++      # modernc.org/libc reads /etc/protocols and /etc/services during init
++      export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/services=${iana-etc}/etc/services
++    '';
++  }
++)
 diff --git a/pkgs/by-name/mo/mosdns/package.nix b/pkgs/by-name/mo/mosdns/package.nix
 index 445beaf0fed9..608474128481 100644
 --- a/pkgs/by-name/mo/mosdns/package.nix
@@ -714,10 +997,18 @@ index f4bff4938257..0c1a78c8b9f1 100644
      description = "Find the best Mullvad VPN server to connect to";
      homepage = "https://github.com/Ch00k/mullvad-compass";
 diff --git a/pkgs/by-name/nc/ncps/package.nix b/pkgs/by-name/nc/ncps/package.nix
-index cc085fd71b05..37ad7953d0e0 100644
+index cc085fd71b05..7baa6d0c6d7a 100644
 --- a/pkgs/by-name/nc/ncps/package.nix
 +++ b/pkgs/by-name/nc/ncps/package.nix
-@@ -47,6 +47,8 @@ buildGoModule (finalAttrs: {
+@@ -5,6 +5,7 @@
+   makeWrapper,
+   nix-update-script,
+   nixosTests,
++  stdenv,
+   xz,
+ }:
+ 
+@@ -47,9 +48,17 @@ buildGoModule (finalAttrs: {
      wrapProgram $out/bin/ncps --set XZ_BINARY_PATH ${lib.getExe' xz "xz"}
    '';
  
@@ -725,7 +1016,17 @@ index cc085fd71b05..37ad7953d0e0 100644
 +
    doCheck = true;
  
-   checkFlags = [ "-race" ];
+-  checkFlags = [ "-race" ];
++  checkFlags = [
++    "-race"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Dialing an unreachable address fails at once instead of timing out
++    "-skip=^TestNewWithOptions/DialerTimeout_fires_on_unreachable_host$"
++  ];
+ 
+   passthru = {
+     tests = {
 diff --git a/pkgs/by-name/nv/nvdtools/package.nix b/pkgs/by-name/nv/nvdtools/package.nix
 index 7db368207b88..3ee82ecc7803 100644
 --- a/pkgs/by-name/nv/nvdtools/package.nix
@@ -752,19 +1053,6 @@ index 82423e9c3d75..037f5fdabce2 100644
    meta = {
      description = "Reverse proxy that provides authentication with Google, GitHub, or other providers";
      homepage = "https://github.com/oauth2-proxy/oauth2-proxy/";
-diff --git a/pkgs/by-name/oa/oauth2l/package.nix b/pkgs/by-name/oa/oauth2l/package.nix
-index abe8a06bb6a7..3df32f917907 100644
---- a/pkgs/by-name/oa/oauth2l/package.nix
-+++ b/pkgs/by-name/oa/oauth2l/package.nix
-@@ -24,6 +24,8 @@ buildGoModule (finalAttrs: {
-     "-w"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
-   # tests fail on linux for some reason
 diff --git a/pkgs/by-name/op/openfga-cli/package.nix b/pkgs/by-name/op/openfga-cli/package.nix
 index cae11bae53f0..a2552b8905f1 100644
 --- a/pkgs/by-name/op/openfga-cli/package.nix
@@ -856,19 +1144,6 @@ index c7b8de5c3951..484036d35592 100644
    meta = {
      description = "Provides a Prometheus exporter for the apcupsd Network Information Server (NIS)";
      mainProgram = "apcupsd_exporter";
-diff --git a/pkgs/by-name/pr/prometheus-bind-exporter/package.nix b/pkgs/by-name/pr/prometheus-bind-exporter/package.nix
-index b135449f097b..26bb2eb2f618 100644
---- a/pkgs/by-name/pr/prometheus-bind-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-bind-exporter/package.nix
-@@ -20,6 +20,8 @@ buildGoModule rec {
- 
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) bind; };
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Prometheus exporter for bind9 server";
-     mainProgram = "bind_exporter";
 diff --git a/pkgs/by-name/pr/prometheus-dnssec-exporter/package.nix b/pkgs/by-name/pr/prometheus-dnssec-exporter/package.nix
 index a351eec0dba4..6beb22941258 100644
 --- a/pkgs/by-name/pr/prometheus-dnssec-exporter/package.nix
@@ -960,19 +1235,6 @@ index 4c554aa7bce1..223d48b95c49 100644
    # skips tests with external dependencies, e.g. on mysqld
    checkFlags = [
      "-short"
-diff --git a/pkgs/by-name/pr/prometheus-nats-exporter/package.nix b/pkgs/by-name/pr/prometheus-nats-exporter/package.nix
-index 09424e5fb687..033de73b4a16 100644
---- a/pkgs/by-name/pr/prometheus-nats-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-nats-exporter/package.nix
-@@ -26,6 +26,8 @@ buildGoModule rec {
-     "-X main.version=${version}"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru = {
-     updateScript = gitUpdater { rev-prefix = "v"; };
-     tests = {
 diff --git a/pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix b/pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix
 index 28dfa1604780..750abfab047d 100644
 --- a/pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix
