@@ -789,10 +789,10 @@ index 5cf3b9c965cb..a4a37b9e1aeb 100644
      description = "Checks a Kubernetes cluster for objects using deprecated API versions";
      homepage = "https://github.com/kubepug/kubepug";
 diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
-index 2a195c69378f..b8f250712c87 100644
+index 2a195c69378f..a20bd75b1772 100644
 --- a/pkgs/by-name/la/lazysql/package.nix
 +++ b/pkgs/by-name/la/lazysql/package.nix
-@@ -3,45 +3,58 @@
+@@ -3,45 +3,60 @@
    stdenv,
    buildGoModule,
    fetchFromGitHub,
@@ -863,6 +863,8 @@ index 2a195c69378f..b8f250712c87 100644
 -    mainProgram = "lazysql";
 -  };
 -})
++    __darwinAllowLocalNetworking = true;
++
 +    meta = {
 +      description = "Cross-platform TUI database management tool written in Go";
 +      homepage = "https://github.com/jorgerojas26/lazysql";
