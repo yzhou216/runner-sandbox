@@ -36,14 +36,14 @@ jq --raw-output '
 
 printf '### Failures by declared LilyPond series\n\n| Series | Pieces | Failed |\n|---|---|---|\n'
 jq --raw-output '
-  group_by(.lilypond.declared | split(" ")[0] | split(".")[0:2] | join("."))
-  | sort_by(.[0].lilypond.declared | split(" ")[0] | split(".")[0:2] | map(tonumber? // 0))
-  | .[] | "| \(.[0].lilypond.declared | split(" ")[0] | split(".")[0:2] | join(".")) | \(length) | \(map(select(.status != "ok")) | length) |"
+  map(. + {series: (.lilypond.declared // "" | split(" ")[0] // "" | split(".")[0:2] | join(".") | if . == "" then "none" else . end)})
+  | group_by(.series) | sort_by(.[0].series | split(".") | map(tonumber? // 0))
+  | .[] | "| \(.[0].series) | \(length) | \(map(select(.status != "ok")) | length) |"
 ' all-meta.json
 
 printf '\n### Most common first error\n\n```\n'
-find build/logs -name '*.log' -print0 |
-  xargs -0 grep -h -m1 -oE 'error: .{0,60}' |
+sed 's#^#build/logs/#; s#$#.log#' build/failed.txt |
+  xargs -d '\n' -r grep -h -m1 -oE 'error: .{0,60}' |
   sed -E 's/`[^'\'']*'\''/`X'\''/g; s/[0-9]+/N/g' | sort | uniq -c | sort -rn | awk 'NR <= 15'
 printf '```\n\n## Time\n\n| Shard | Seconds | CPUs | Pieces |\n|---|---|---|---|\n'
 cat build/times/shard-*.tsv | sort -n | awk -F'\t' '{ printf "| %s | %s | %s | %s |\n", $1, $2, $3, $4 }'
