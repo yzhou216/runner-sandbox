@@ -1,1 +1,1 @@
-traccar-init	traccar	{ preBuild = o.preBuild + ''printf '%s\n' 'allprojects { tasks.withType(Test).configureEach { jvmArgs "-Djava.net.preferIPv4Stack=true" } }' > "$TMPDIR/ipv4.gradle"; gradleFlagsArray+=(--init-script "$TMPDIR/ipv4.gradle" -x checkstyleMain -x checkstyleTest --stacktrace) ''; }
+traccar	traccar	{ }

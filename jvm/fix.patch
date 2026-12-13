@@ -1,6 +1,6 @@
-diff --git i/pkgs/by-name/tr/traccar/package.nix w/pkgs/by-name/tr/traccar/package.nix
-index 9f8e1212fcd1..43eaf3d2ca47 100644
---- i/pkgs/by-name/tr/traccar/package.nix
+diff --git c/pkgs/by-name/tr/traccar/package.nix w/pkgs/by-name/tr/traccar/package.nix
+index 9f8e1212fcd1..5fb74d40c81b 100644
+--- c/pkgs/by-name/tr/traccar/package.nix
 +++ w/pkgs/by-name/tr/traccar/package.nix
 @@ -53,7 +53,14 @@ stdenv.mkDerivation (finalAttrs: {
        --replace-fail "\$protobufVersion" "${protobufJavaVer}"
@@ -18,3 +18,15 @@ index 9f8e1212fcd1..43eaf3d2ca47 100644
  
    mitmCache = gradle.fetchDeps {
      pkg = finalAttrs.finalPackage;
+@@ -71,6 +78,11 @@ stdenv.mkDerivation (finalAttrs: {
+     pushd traccar-web
+     npm run build
+     popd
++  ''
++  # Checkstyle runs in a Gradle worker JVM, which does not inherit
++  # JAVA_TOOL_OPTIONS and so cannot connect to the daemon in the sandbox.
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    gradleFlagsArray+=(-x checkstyleMain -x checkstyleTest)
+   '';
+ 
+   gradleBuildTask = "build";
