@@ -1,47 +1,20 @@
-<!--
-SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+# Which Python packages with local test servers fail on aarch64-darwin with sandbox = true
 
-SPDX-License-Identifier: 0BSD OR CC0-1.0
--->
+Probed 217 Python packages (python3Packages plus a few Python applications) whose check inputs include a
+test-server library (pytest-aiohttp, aiohttp, pytest-httpserver, uvicorn, websockets, trustme, werkzeug,
+pytest-socket, tornado, twisted and others).  Each was rebuilt on aarch64-darwin from Nixpkgs master
+`a39616e2c1c51a6ce9c7476f98004d7c4723dc06` with `sandbox = true` (the package itself rebuilt via a dummy
+attribute, dependencies substituted).
 
-# runner-sandbox
-
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
-
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
-
-## Setup
-
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- Probe, master x `sandbox = true`: run 48882422134 (shards s0 to s5).  217 probed, 140 ok, 77 failed,
+  59 of them local networking (`bind`/`connect` EPERM, `nodename nor servname`), 18 other.
+  Results: `probe-python/probe-results.tsv`.
+- Verification round 1, fix x true (fa, fb) and fix x false: run 49042514416 (cancelled before its false job finished).
+- Verification round 2: run 49073255050.  fixed x true (ra, with master probes of aiointercept,
+  pytest-scim2-server, django), fixed x false (rb), master x false (mf, for the non-obvious failures).
+- Verification round 3: run 49095004871.  fixed x true and x false for asdf and pyemoncms (and humanbound x false).
+- `probe-python/fix.patch` is the final patch (61 files); `probe-python/fixed-attrs.txt` lists attributes of
+  round 2.
+- Findings: django fails 9 timezone tests under `sandbox = true` and passes with `false` (master, run 49073255050);
+  pyreqwest TLS tests fail under `true` (OSStatus -26276, Security.framework trust evaluation) and pass with `false`;
+  asdf hangs under `true` until the 1800 s timeout and passes in 61 s with `false`.
