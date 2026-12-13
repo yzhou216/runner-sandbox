@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 { variant }:
 let
-  p = import ./nixpkgs { };
+  p = import ../nixpkgs { };
   extra =
     {
       plain = { };
