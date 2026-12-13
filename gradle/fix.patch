@@ -1,0 +1,36 @@
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index ff8b19f70684..5826fca071b0 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -13,6 +13,7 @@ let
+   wrapGradle =
+     {
+       lib,
++      stdenv,
+       callPackage,
+       mitm-cache,
+       replaceVars,
+@@ -45,7 +46,8 @@ let
+                 inherit (gradle) jdk;
+                 init_script = "${./init-build.gradle}";
+               })
+-            ];
++            ]
++            ++ lib.optional stdenv.hostPlatform.isDarwin ./setup-hook-darwin.sh;
+           })
+         )
+         gradle
+diff --git a/pkgs/development/tools/build-managers/gradle/setup-hook-darwin.sh b/pkgs/development/tools/build-managers/gradle/setup-hook-darwin.sh
+new file mode 100644
+index 000000000000..2aff775ef5c7
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/gradle/setup-hook-darwin.sh
+@@ -0,0 +1,8 @@
++# The Darwin sandbox refuses loopback connections made through the IPv4-mapped
++# IPv6 sockets that Java opens by default, which breaks the connection of the
++# Gradle client to its daemon and of test workers to the build.
++gradleDarwinIPv4Hook() {
++    export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }-Djava.net.preferIPv4Stack=true"
++}
++
++preConfigureHooks=(gradleDarwinIPv4Hook "${preConfigureHooks[@]}")
