@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Tests whether allowing the time zone database and ICU data in the Darwin
+# sandbox of Nix fixes builds that fail with sandbox = true: default Nix,
+# Nix with extra-sandbox-paths, and a Nix daemon patched with nixdef/nix.patch.
+name: nixpkgs darwin sandbox nixdefaults
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [default, paths, patched]
+    runs-on: macos-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: sandbox = true
+      - name: Probe and build
+        env:
+          REV: a39616e2c1c51a6ce9c7476f98004d7c4723dc06
+        run: bash -x nixdef/run.sh ${{ matrix.mode }}
+      - name: Pack the results
+        if: always()
+        run: tar -cf results.tar results
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.mode }}
+          path: results.tar
