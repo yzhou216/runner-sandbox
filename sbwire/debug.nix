@@ -2,24 +2,48 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Prints the sandbox profile of a build and runs dumpcap under tracing, then
-# fails on purpose to keep the log
+# Runs dumpcap in a build with a preloaded SIGSEGV handler that prints a
+# backtrace, then fails on purpose to keep the log
 p:
-p.runCommand "dumpcap-debug"
+p.runCommandCC "dumpcap-debug"
   {
     nativeBuildInputs = [ p.wireshark-cli ];
-    sandboxProbe = "sbwire-debug2";
+    sandboxProbe = "sbwire-debug3";
   }
   ''
     set +e
-    echo "--- top: $NIX_BUILD_TOP"
-    ls -la "$NIX_BUILD_TOP" "$NIX_BUILD_TOP/.." 2>&1 | head -30
-    for f in "$NIX_BUILD_TOP"/.sandbox.sb "$NIX_BUILD_TOP"/../.sandbox.sb "$NIX_BUILD_TOP"/*.sb; do
-      [ -f "$f" ] && { echo "--- profile $f"; cat "$f"; }
-    done
-    echo "--- env"; env | sort | head -40
-    echo "--- dumpcap -D -v"; dumpcap -D -v; echo "rc=$?"
-    echo "--- dumpcap -D, stderr on"; WIRESHARK_LOG_LEVEL=debug dumpcap -D --log-level=debug 2>&1 | tail -20; echo "rc=$?"
-    echo "--- otool"; otool -L "$(command -v dumpcap)" 2>&1 | head
+    cat > crash.c <<'EOC'
+    #include <execinfo.h>
+    #include <signal.h>
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <unistd.h>
+    #include <string.h>
+    static void handler(int sig, siginfo_t *si, void *uc)
+    {
+    	void *bt[64];
+    	int n = backtrace(bt, 64);
+    	char msg[64];
+    	int l = snprintf(msg, sizeof msg, "CRASH sig=%d addr=%p\n", sig, si->si_addr);
+    	write(2, msg, l);
+    	backtrace_symbols_fd(bt, n, 2);
+    	_exit(139);
+    }
+    __attribute__((constructor)) static void init(void)
+    {
+    	struct sigaction sa;
+    	memset(&sa, 0, sizeof sa);
+    	sa.sa_sigaction = handler;
+    	sa.sa_flags = SA_SIGINFO;
+    	sigaction(SIGSEGV, &sa, 0);
+    	sigaction(SIGBUS, &sa, 0);
+    	sigaction(SIGABRT, &sa, 0);
+    }
+    EOC
+    cc -dynamiclib -o crash.dylib crash.c || echo "cc failed"
+    echo "--- dumpcap -D with handler"
+    DYLD_INSERT_LIBRARIES=$PWD/crash.dylib dumpcap -D 2>&1 | head -60
+    echo "--- dumpcap -D without handler"
+    dumpcap -D; echo "rc=$?"
     exit 1
   ''
