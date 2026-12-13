@@ -1,47 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+# Darwin sandbox = true triage: regclient, okteto, fosrl-olm (aarch64-darwin)
 
-SPDX-License-Identifier: 0BSD OR CC0-1.0
--->
+Nixpkgs base a39616e2c1c51a6ce9c7476f98004d7c4723dc06, macos-latest.
 
-# runner-sandbox
-
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
-
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
-
-## Setup
-
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- 48878578692: master, sandbox true. okteto ok, fosrl-olm ok, regclient fails (10 min test timeout).
+- 48888929614: regclient debug logging, short reads (512 of 1262 bytes).
+- 48981974945: probe in the sandbox: http.ServeContent of an *os.File (sendfile) truncates at 512 bytes; bytes.Reader and a file hidden behind io.ReadSeeker are fine.
+- 48986578037: fix (gosb/fix.patch, wraps olareg file readers in preCheck on Darwin), sandbox true and false: both ok (master true failed after 653 s).
+- okteto 3.25.0 and olm 1.10.2 on master pass; the failures in the bump PR logs (x509 OSStatus -26276 trust evaluation, /usr/bin/security exec) appear only in newer versions.
