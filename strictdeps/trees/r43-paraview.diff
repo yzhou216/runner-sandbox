@@ -1,0 +1,29 @@
+diff --git a/pkgs/by-name/pa/paraview/package.nix b/pkgs/by-name/pa/paraview/package.nix
+index 6046db5170e9..7bf56fedc8be 100644
+--- a/pkgs/by-name/pa/paraview/package.nix
++++ b/pkgs/by-name/pa/paraview/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   cmake,
++  libxslt,
+   ninja,
+   qt6Packages,
+   protobuf,
+@@ -55,8 +56,16 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     qt6Packages.wrapQtAppsHook
+     vtk-full.vtkPackages.python3Packages.pythonRecompileBytecodeHook
++    # CMake needs the interpreter for PARAVIEW_USE_PYTHON
++    vtk-full.vtkPackages.python3Packages.python
++    # FindMPI runs the mpicc compiler wrapper from PATH
++    vtk-full.vtkPackages.mpi
++    # xsltproc for the plugin documentation
++    libxslt
+   ];
+ 
++  strictDeps = true;
++
+   # propagation required by paraview-config.cmake
+   propagatedBuildInputs = [
+     qt6Packages.qttools

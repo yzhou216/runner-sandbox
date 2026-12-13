@@ -1,0 +1,34 @@
+diff --git a/pkgs/by-name/cu/cursor-cli/package.nix b/pkgs/by-name/cu/cursor-cli/package.nix
+index 2d3068eb4be2..6749fa80ac12 100644
+--- a/pkgs/by-name/cu/cursor-cli/package.nix
++++ b/pkgs/by-name/cu/cursor-cli/package.nix
+@@ -3,6 +3,7 @@
+   fetchurl,
+   stdenv,
+   autoPatchelfHook,
++  bashNonInteractive,
+   zlib,
+ }:
+ 
+@@ -29,13 +30,19 @@ stdenv.mkDerivation {
+ 
+   src = sources.${hostPlatform.system};
+ 
+-  buildInputs = lib.optionals hostPlatform.isLinux [
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  buildInputs = [
++    bashNonInteractive # Shebangs of cursor-agent and cursor-askpass
++  ]
++  ++ lib.optionals hostPlatform.isLinux [
++    stdenv.cc.cc.lib
+     zlib
+   ];
+ 
+   nativeBuildInputs = lib.optionals hostPlatform.isLinux [
+     autoPatchelfHook
+-    stdenv.cc.cc.lib
+   ];
+ 
+   installPhase = ''

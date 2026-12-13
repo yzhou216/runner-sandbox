@@ -3,12 +3,15 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Usage: strictdeps/verify.sh <batch> <tree rev>
+# Usage: strictdeps/verify.sh <batch> <tree rev | patch:<name>>
+# With patch:<name>, the tree is the chanRev source with strictdeps/trees/<name>.diff
+# applied, so the tree needs no commit in a nixpkgs fork.
 # Runs the verification of one batch and writes results/status.tsv (attribute and
 # same, diff, fail, timeout, cmp-fail, or unbuilt), results/reports/<attr>.txt for each
 # comparison, and results/logs/<attr>.log for each failed strict build.  With
 # KEEP_LOGS=true it keeps the build log of every strict build that ran, not only
-# the failed ones.  CHECK lists attributes (space separated) whose strict build is
+# the failed ones, and results/logs/<attr>.lax.log the log of the lax build (built
+# here or fetched from the binary cache).  CHECK lists attributes (space separated) whose strict build is
 # run again with nix-build --check, which really runs the builder even when the
 # output is already valid (a fixed-output derivation found in the cache); the
 # result goes to results/check.tsv (attribute, exit status, ok or hash-mismatch
@@ -18,6 +21,15 @@ batch=$1 treeRev=$2
 rev=$(cat strictdeps/rev)
 args=(strictdeps/verify.nix --argstr batch "$batch" --argstr treeRev "$treeRev" --argstr chanRev "$rev" --arg override "${OVERRIDE:-false}" --arg structured "${STRUCTURED:-false}" --argstr hookRev "${HOOKS:-}")
 mkdir -p results/reports results/logs
+if [[ $treeRev == patch:* ]]; then
+  diff=$PWD/strictdeps/trees/${treeRev#patch:}.diff
+  src=$(nix-prefetch-url --unpack --print-path "https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" | tail -n 1) && [ -d "$src" ] || exit 1
+  dir=${RUNNER_TEMP:-/tmp}/strictdeps-tree/source
+  rm -rf "$dir" && mkdir -p "${dir%/source}" && cp -R "$src" "$dir" && chmod -R u+w "$dir" || exit 1
+  (cd "$dir" && git apply "$diff") || exit 1
+  printf '%s on %s\n' "${treeRev#patch:}" "$rev" > results/tree.txt
+  args+=(--argstr treePath "$dir")
+fi
 if ! command -v timeout > /dev/null; then
   # macOS has no timeout; alarm survives exec
   timeout() {
@@ -29,7 +41,7 @@ fi
 nix-instantiate --eval --strict --json "${args[@]}" -A info > results/info.json || exit 1
 start=$(date +%s)
 timeout "${BUILD_MINUTES:-320}m" nix-build "${args[@]}" -A probes --keep-going --no-out-link -Q \
-  --max-jobs 3 --cores 2 --timeout "${DRV_SECONDS:-0}" > results/build.log 2>&1
+  --max-jobs "${MAX_JOBS:-3}" --cores "${CORES:-2}" --timeout "${DRV_SECONDS:-0}" > results/build.log 2>&1
 echo "nix-build exit $? after $(( ($(date +%s) - start) / 60 )) minutes" | tee results/build-exit
 jq -r 'to_entries[] | [.key, .value.strict, .value.cmpOut] | @tsv' results/info.json |
   while IFS=$'\t' read -r attr strict cmpOut; do
@@ -49,6 +61,11 @@ jq -r 'to_entries[] | [.key, .value.strict, .value.cmpOut] | @tsv' results/info.
     if [ "${KEEP_LOGS:-false}" = true ] && [ ! -s "results/logs/$attr.log" ]; then
       nix log "$strict" > "results/logs/$attr.log" 2> /dev/null || true
       [ -s "results/logs/$attr.log" ] || rm -f "results/logs/$attr.log"
+    fi
+    if [ "${KEEP_LOGS:-false}" = true ]; then
+      lax=$(jq -r --arg a "$attr" '.[$a].lax // empty' results/info.json)
+      [ -z "$lax" ] || nix log "$lax" > "results/logs/$attr.lax.log" 2> /dev/null || true
+      [ -s "results/logs/$attr.lax.log" ] || rm -f "results/logs/$attr.lax.log"
     fi
     printf '%s\t%s\n' "$attr" "$status" | tee -a results/status.tsv
   done

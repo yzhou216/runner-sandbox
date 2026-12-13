@@ -3,9 +3,11 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Builds each package of strictdeps/verify/<batch>.txt from the nixpkgs fork
-# commit with the strictDeps fixes given by the matrix entry, on the batch's
-# system, and compares it with the cached build of the nixpkgs-unstable
-# commit in strictdeps/rev.  A commit message with [no-verify] skips it.
+# commit with the strictDeps fixes given by the matrix entry, or from the
+# strictdeps/rev source with strictdeps/trees/<name>.diff applied for a tree
+# patch:<name>, on the batch's system, and compares it with the cached build
+# of the nixpkgs-unstable commit in strictdeps/rev.  A commit message with
+# [no-verify] skips it.
 name: nixpkgs strictdeps verify
 on: push
 concurrency:
@@ -22,20 +24,12 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: aarch64-darwin-r42-d00, runner: macos-latest, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-darwin-r42-d01, runner: macos-latest, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-darwin-r42-d02, runner: macos-latest, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r42-p00, runner: ubuntu-24.04-arm, timeout: 360, buildminutes: "335", tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r42-s00, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r42-s01, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r42-s02, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r42-s03, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r42-s04, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r42-s05, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r42-s06, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: x86_64-linux-r42-c00, runner: ubuntu-latest, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
-          - { batch: x86_64-linux-r42-d00, runner: ubuntu-latest, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "false", check: "" }
-          - { batch: x86_64-linux-r42-p00, runner: ubuntu-latest, timeout: 360, buildminutes: "335", tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r43-paraview, runner: ubuntu-latest, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r43-paraview", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r43-paraview, runner: ubuntu-24.04-arm, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r43-paraview", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-darwin-r43-cursor, runner: macos-latest, tree: "patch:r43-cursor-cli", structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r43-cursor, runner: ubuntu-latest, tree: "patch:r43-cursor-cli", structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r43-dcv-a, runner: ubuntu-latest, tree: "patch:r43-nice-dcv-client", structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r43-dcv-b, runner: ubuntu-latest, tree: "patch:r43-nice-dcv-client", structured: "true", keeplogs: "true", check: "" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: ${{ matrix.timeout || 355 }}
     steps:
@@ -57,6 +51,8 @@ jobs:
           HOOKS: ${{ matrix.hooks || '' }}
           KEEP_LOGS: ${{ matrix.keeplogs || 'false' }}
           CHECK: ${{ matrix.check || '' }}
+          CORES: ${{ matrix.cores || '2' }}
+          MAX_JOBS: ${{ matrix.max_jobs || '3' }}
           BUILD_MINUTES: ${{ matrix.buildminutes || '320' }}
           DRV_SECONDS: "0"
         run: strictdeps/verify.sh "$BATCH" "$TREE"

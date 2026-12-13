@@ -1,0 +1,30 @@
+diff --git a/pkgs/by-name/ni/nice-dcv-client/package.nix b/pkgs/by-name/ni/nice-dcv-client/package.nix
+index 2692cf7fac01..0d8ccda39297 100644
+--- a/pkgs/by-name/ni/nice-dcv-client/package.nix
++++ b/pkgs/by-name/ni/nice-dcv-client/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  bashNonInteractive,
+   autoPatchelfHook,
+   replaceVars,
+   wrapGAppsHook4,
+@@ -34,6 +35,9 @@ stdenv.mkDerivation {
+     sha256 = "sha256-r9FNZEa2fIQjcJdMFm7XDLgBh3kEbLktw4blZl4Syvk=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     autoPatchelfHook
+     wrapGAppsHook4
+@@ -45,6 +49,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of dcvviewer
+     cups
+     cyrus_sasl
+     gdk-pixbuf
