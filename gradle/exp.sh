@@ -45,22 +45,29 @@ rm -rf "$top/p0" && cp -R "$here/proj" "$top/p0"
 (cd "$top/p0" && GRADLE_USER_HOME=$GRADLE_USER_HOME_BASE "$gradle/bin/gradle" --no-daemon -Dorg.gradle.console=plain build) \
   >"$top/results/warm.log" 2>&1 || { tail -50 "$top/results/warm.log"; exit 1; }
 
-# Unsandboxed worker environment check
-rm -f /tmp/diag-worker.txt
-(cd "$top/p0" && JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true GRADLE_USER_HOME=$GRADLE_USER_HOME_BASE \
-  "$gradle/bin/gradle" --no-daemon -Dorg.gradle.console=plain diag) >"$top/results/diag.log" 2>&1
-echo "== diag worker with JAVA_TOOL_OPTIONS in the environment" | tee -a "$top/results/diag.txt"
-cat /tmp/diag-worker.txt 2>&1 | tee -a "$top/results/diag.txt"
-
-while IFS=$'\t' read -r name envs props args; do
+# Which environment variables and properties reach a Gradle worker daemon
+diag() {
+  name=$1; shift
+  rm -f /tmp/diag-worker.txt
+  rm -rf "$top/pd" && cp -R "$here/proj" "$top/pd"
+  (cd "$top/pd" && env "$@" GRADLE_USER_HOME="$top/guh-diag" \
+    "$gradle/bin/gradle" --offline --no-daemon -Dorg.gradle.console=plain -Dxdiag.cli=cli diag) >"$top/results/diag-$name.log" 2>&1
+  { echo "== diag $name: $*"; cat /tmp/diag-worker.txt; } 2>&1 | tee -a "$top/results/diag.txt"
+}
+rm -rf "$top/guh-diag" && cp -R "$GRADLE_USER_HOME_BASE" "$top/guh-diag"
+printf '%s\n' 'systemProp.xdiag.sysprop=sys' >>"$top/guh-diag/gradle.properties"
+printf '%s\n' 'org.gradle.jvmargs=-Xmx512m -Dxdiag.jvmargs=jv -Dfile.encoding=UTF-8 -XX:+UseParallelGC' >>"$top/guh-diag/gradle.properties"
+diag all FOO=1 JAVA_TOOL_OPTIONS=-Dxdiag.tool=1 JDK_JAVA_OPTIONS=-Dxdiag.jdk=1 _JAVA_OPTIONS=-Dxdiag.under=1 GRADLE_OPTS=-Dxdiag.go=1
+while IFS=$'\t' read -r name envs props args project; do
   [ -n "$name" ] || continue
   case $name in \#*) continue ;; esac
   echo "=== variant $name"
   guh=$top/guh-$name
-  rm -rf "$guh" "$top/p-$name" && cp -R "$GRADLE_USER_HOME_BASE" "$guh" && cp -R "$here/proj" "$top/p-$name"
+  rm -rf "$guh" "$top/p-$name" && cp -R "$GRADLE_USER_HOME_BASE" "$guh" && cp -R "$here/${project:-proj}" "$top/p-$name"
   [ "$props" = - ] || printf "%b\n" "$props" >>"$guh/gradle.properties"
   [ "$envs" = - ] && envs=
   [ "$args" = - ] && args=
+  [ "$project" = - ] && project=
   log=$top/results/$name.log
   start=$(date +%s)
   # shellcheck disable=SC2086

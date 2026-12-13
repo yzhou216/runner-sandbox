@@ -1,6 +1,4 @@
-v0-none	-	-	-
-v1-tool-options	JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true	-	-
-v2-gradle-opts	GRADLE_OPTS=-Djava.net.preferIPv4Stack=true	-	-
-v3-systemprop	-	systemProp.java.net.preferIPv4Stack=true	-
-v4-jdk-java-options	JDK_JAVA_OPTIONS=-Djava.net.preferIPv4Stack=true	-	-
-v5-jvmargs-guh	-	org.gradle.jvmargs=-Xmx512m -Dfile.encoding=UTF-8 -XX:+UseParallelGC -Djava.net.preferIPv4Stack=true	-
+v0-none	-	-	-	proj
+v1-tool-options	JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true	-	-	proj
+n0-none	-	-	-	proj-nojv
+n1-tool-options	JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true	-	-	proj-nojv

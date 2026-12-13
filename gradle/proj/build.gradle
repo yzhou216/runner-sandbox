@@ -15,7 +15,14 @@ import org.gradle.workers.*
 
 abstract class DiagAction implements WorkAction<WorkParameters.None> {
     void execute() {
-        new File('/tmp/diag-worker.txt').text = "env JAVA_TOOL_OPTIONS=" + System.getenv('JAVA_TOOL_OPTIONS') + "\nprop preferIPv4Stack=" + System.getProperty('java.net.preferIPv4Stack') + "\n"
+        def f = new File('/tmp/diag-worker.txt')
+        f.text = ''
+        System.getenv().keySet().sort().each { k ->
+            if (k.startsWith('JAVA') || k.startsWith('_JAVA') || k.startsWith('JDK') || k.startsWith('FOO') || k.startsWith('GRADLE')) f << "env ${k}=${System.getenv(k)}\n"
+        }
+        f << "env count=" + System.getenv().size() + "\n"
+        ['java.net.preferIPv4Stack', 'xdiag.sysprop', 'xdiag.cli', 'xdiag.jvmargs', 'xdiag.tool', 'file.encoding'].each { f << "prop ${it}=${System.getProperty(it)}\n" }
+        f << "args=" + java.lang.ProcessHandle.current().info().arguments().orElse(new String[0]).toList() + "\n"
     }
 }
 abstract class Diag extends DefaultTask {

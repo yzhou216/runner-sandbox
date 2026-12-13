@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id 'checkstyle'
+}
+repositories { mavenCentral() }
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+}
+test { useJUnitPlatform() }
+checkstyle { toolVersion = '10.12.0' }
+
+import javax.inject.Inject
+import org.gradle.workers.*
+
+abstract class DiagAction implements WorkAction<WorkParameters.None> {
+    void execute() {
+        def f = new File('/tmp/diag-worker.txt')
+        f.text = ''
+        System.getenv().keySet().sort().each { k ->
+            if (k.startsWith('JAVA') || k.startsWith('_JAVA') || k.startsWith('JDK') || k.startsWith('FOO') || k.startsWith('GRADLE')) f << "env ${k}=${System.getenv(k)}\n"
+        }
+        f << "env count=" + System.getenv().size() + "\n"
+        ['java.net.preferIPv4Stack', 'xdiag.sysprop', 'xdiag.cli', 'xdiag.jvmargs', 'xdiag.tool', 'file.encoding'].each { f << "prop ${it}=${System.getProperty(it)}\n" }
+        f << "args=" + java.lang.ProcessHandle.current().info().arguments().orElse(new String[0]).toList() + "\n"
+    }
+}
+abstract class Diag extends DefaultTask {
+    @Inject abstract WorkerExecutor getWorkerExecutor()
+    @TaskAction void run() { getWorkerExecutor().processIsolation().submit(DiagAction) { } }
+}
+tasks.register('diag', Diag)
