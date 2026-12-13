@@ -9,13 +9,16 @@ CATALOG := $(BUILD)/catalog.json
 DATAFILES := $(addprefix datafiles/,composers.dat instruments.dat styles.dat collections.dat)
 SITE_SOURCES := $(shell find site -type f ! -name '*.mk')
 
+# The list of metadata files goes through a file, since a recipe is one
+# argument of the shell, which Linux limits to 128 KiB
 $(CATALOG): $(PIECE_META) $(DATAFILES) site/catalog.jq
 	@mkdir -p -- $(@D)
-	jq --slurp --sort-keys --from-file site/catalog.jq \
+	$(file >$@.list,$(PIECE_META))
+	xargs --arg-file=$@.list cat -- | jq --slurp --sort-keys --from-file site/catalog.jq \
 	  --arg lilypond '$(LILYPOND_VERSION)' \
-	  $(foreach f,$(DATAFILES),--rawfile $(basename $(notdir $(f))) $(f)) \
-	  $(PIECE_META) >$@.tmp
+	  $(foreach f,$(DATAFILES),--rawfile $(basename $(notdir $(f))) $(f)) >$@.tmp
 	mv -- $@.tmp $@
+	rm -f -- $@.list
 
 .PHONY: catalog
 catalog: $(CATALOG) ## Join the metadata of the pieces into $(CATALOG)

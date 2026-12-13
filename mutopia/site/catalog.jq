@@ -18,7 +18,12 @@ def pairs:
     | capture("^(?<key>[^:]+):\\s*(?<title>.*):(?<ids>[0-9, ]*)$")
     | .ids |= (split(",") | map(select(test("[0-9]")) | tonumber))
   )) as $collections
-| (map(select(.status == "ok")) | sort_by(.path)) as $ok
+# Pieces that engraved.  The first directory of a piece is the key of its
+# composer, which the header may leave out, as it may leave out the title.
+| (map(
+    select(.status == "ok")
+    | . + {composer: (.path | split("/")[0]), title: (.title // .name)}
+  ) | sort_by(.path)) as $ok
 | {
     lilypond: $lilypond,
     count: ($ok | length),
