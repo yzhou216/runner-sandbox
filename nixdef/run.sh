@@ -32,7 +32,7 @@ restart() {
 
 case $mode in
   paths)
-    echo "extra-sandbox-paths = /private/var/db/timezone /usr/share/icu" |  echo "allowed-impure-host-deps = /System/Library /usr/lib /dev /bin/sh /private/var/db/timezone /var/db/timezone /usr/share/icu" | sudo tee -a /etc/nix/nix.conf
+    echo "extra-sandbox-paths = /private/var/db/timezone /usr/share/icu" | sudo tee -a /etc/nix/nix.conf
     restart
     ;;
   patched)
@@ -69,7 +69,7 @@ probe plain
 if [ "$mode" = default ]; then
   bash "$here/sbx.sh" "$(nix-build --no-out-link nixpkgs -A python3)" 2>&1 | tee "$out/sbx.log"
   probe impPrivate before
-  echo "extra-allowed-impure-host-deps = /private/var/db/timezone /var/db/timezone /usr/share/icu" | sudo tee -a /etc/nix/nix.conf
+  echo "allowed-impure-host-deps = /System/Library /usr/lib /dev /bin/sh /private/var/db/timezone /var/db/timezone /usr/share/icu" | sudo tee -a /etc/nix/nix.conf
   restart
   nix config show allowed-impure-host-deps
   probe impPrivate
