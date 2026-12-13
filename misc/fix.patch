@@ -1,0 +1,42 @@
+diff --git c/pkgs/by-name/vi/virtnbdbackup/package.nix w/pkgs/by-name/vi/virtnbdbackup/package.nix
+index 36ee1e9fd620..fc8ba4d92d39 100644
+--- c/pkgs/by-name/vi/virtnbdbackup/package.nix
++++ w/pkgs/by-name/vi/virtnbdbackup/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   python3Packages,
+   versionCheckHook,
+@@ -32,6 +33,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     colorlog
+   ];
+ 
++  # Apple libressl, loaded by libvirt, exits when it cannot read /etc/ssl/openssl.cnf
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    OPENSSL_CONF = "/dev/null";
++  };
++
+   nativeCheckInputs = [
+     versionCheckHook
+   ];
+diff --git c/pkgs/by-name/vl/vlang/package.nix w/pkgs/by-name/vl/vlang/package.nix
+index deded5495626..0e4ed7a1a0ab 100644
+--- c/pkgs/by-name/vl/vlang/package.nix
++++ w/pkgs/by-name/vl/vlang/package.nix
+@@ -95,7 +95,13 @@ stdenv.mkDerivation {
+     "local=1"
+   ];
+ 
+-  env.VC = vc;
++  env = {
++    VC = vc;
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    # V reads the unreadable Homebrew sqlite3.pc before the one in the store
++    PKG_CONFIG_PATH_DEFAULTS = "/var/empty";
++  };
+ 
+   preBuild = ''
+     export HOME=$(mktemp -d)

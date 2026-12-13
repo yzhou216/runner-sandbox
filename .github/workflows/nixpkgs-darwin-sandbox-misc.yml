@@ -19,7 +19,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: master, sandbox: "true", shard: all }
+          - { variant: fixed, sandbox: "true", shard: all }
+          - { variant: fixed, sandbox: "false", shard: all }
     runs-on: macos-latest
     timeout-minutes: 355
     steps:
@@ -32,7 +33,7 @@ jobs:
         env:
           REV: a39616e2c1c51a6ce9c7476f98004d7c4723dc06
           VARIANT: ${{ matrix.variant }}
-        run: bash misc/debug.sh
+        run: bash -x misc/build.sh ${{ matrix.shard }}
       - name: Pack the results
         if: always()
         run: tar -cf results.tar results
