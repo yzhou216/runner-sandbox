@@ -1,0 +1,42 @@
+diff --git a/pkgs/development/python-modules/shiboken6-generator/default.nix b/pkgs/development/python-modules/shiboken6-generator/default.nix
+index 220e1eee47f0..99eb81017afa 100644
+--- a/pkgs/development/python-modules/shiboken6-generator/default.nix
++++ b/pkgs/development/python-modules/shiboken6-generator/default.nix
+@@ -47,12 +47,16 @@ stdenv'.mkDerivation (finalAttrs: {
+     "-Dis_pyside6_superproject_build=1"
+   ];
+ 
++  strictDeps = true;
++
+   dontWrapQtApps = true;
+ 
+   postInstall = ''
+     cd ../../..
+     chmod +w .
+-    python3 setup.py egg_info --build-type=shiboken6-generator
++    # setup.py looks for qtpaths6 on PATH, where strictDeps does not put qtbase
++    python3 setup.py egg_info --build-type=shiboken6-generator \
++      --qtpaths=${lib.getExe' python.pkgs.qt6.qtbase "qtpaths6"}
+     cp -r shiboken6_generator.egg-info $out/${python.sitePackages}/
+   '';
+ 
+diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
+index b5b9a8e98ac1..2106e0c6ec77 100644
+--- a/pkgs/development/python-modules/shiboken6/default.nix
++++ b/pkgs/development/python-modules/shiboken6/default.nix
+@@ -54,10 +54,14 @@ stdenv'.mkDerivation (finalAttrs: {
+   postInstall = ''
+     cd ../../..
+     chmod +w .
+-    python3 setup.py egg_info --build-type=shiboken6
++    # setup.py looks for qtpaths6 on PATH, where strictDeps does not put qtbase
++    python3 setup.py egg_info --build-type=shiboken6 \
++      --qtpaths=${lib.getExe' python.pkgs.qt6.qtbase "qtpaths6"}
+     cp -r shiboken6.egg-info $out/${python.sitePackages}/
+   '';
+ 
++  strictDeps = true;
++
+   dontWrapQtApps = true;
+ 
+   meta = {

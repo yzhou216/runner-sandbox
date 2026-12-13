@@ -1,0 +1,20 @@
+diff --git a/pkgs/by-name/gd/gd/package.nix b/pkgs/by-name/gd/gd/package.nix
+index a8e835c0b12a..eea12d277adf 100644
+--- a/pkgs/by-name/gd/gd/package.nix
++++ b/pkgs/by-name/gd/gd/package.nix
+@@ -6,6 +6,7 @@
+   autoconf,
+   automake,
+   pkg-config,
++  perl,
+   zlib,
+   libpng,
+   libjpeg,
+@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    perl # Shebang of bin/bdftogd
+     zlib
+     freetype
+     libpng

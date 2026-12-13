@@ -24,38 +24,16 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: aarch64-darwin-sv1-L0, runner: macos-latest, tree: "patch:sv1-L0", structured: "false" }
-          - { batch: aarch64-linux-sv1-L0, runner: ubuntu-24.04-arm, tree: "patch:sv1-L0", structured: "false" }
-          - { batch: x86_64-linux-sv1-L0, runner: ubuntu-latest, tree: "patch:sv1-L0", structured: "false" }
-          - { batch: aarch64-darwin-sv1-D1, runner: macos-latest, tree: "patch:sv1-D1", structured: "false" }
-          - { batch: aarch64-darwin-sv1-D2, runner: macos-latest, tree: "patch:sv1-D2", structured: "false" }
-          - { batch: aarch64-darwin-sv1-D3, runner: macos-latest, tree: "patch:sv1-D3", structured: "false" }
-          - { batch: aarch64-darwin-sv1-D4, runner: macos-latest, tree: "patch:sv1-D4", structured: "false" }
-          - { batch: aarch64-darwin-sv1-D5, runner: macos-latest, tree: "patch:sv1-D5", structured: "false" }
-          - { batch: aarch64-linux-sv1-L1, runner: ubuntu-24.04-arm, tree: "patch:sv1-L1", structured: "false" }
-          - { batch: aarch64-linux-sv1-L10, runner: ubuntu-24.04-arm, tree: "patch:sv1-L10", structured: "false" }
-          - { batch: aarch64-linux-sv1-L2, runner: ubuntu-24.04-arm, tree: "patch:sv1-L2", structured: "false" }
-          - { batch: aarch64-linux-sv1-L3, runner: ubuntu-24.04-arm, tree: "patch:sv1-L3", structured: "false" }
-          - { batch: aarch64-linux-sv1-L4, runner: ubuntu-24.04-arm, tree: "patch:sv1-L4", structured: "false" }
-          - { batch: aarch64-linux-sv1-L5, runner: ubuntu-24.04-arm, tree: "patch:sv1-L5", structured: "false" }
-          - { batch: aarch64-linux-sv1-L6, runner: ubuntu-24.04-arm, tree: "patch:sv1-L6", structured: "false" }
-          - { batch: aarch64-linux-sv1-L7, runner: ubuntu-24.04-arm, tree: "patch:sv1-L7", structured: "false" }
-          - { batch: aarch64-linux-sv1-L8, runner: ubuntu-24.04-arm, tree: "patch:sv1-L8", structured: "false" }
-          - { batch: aarch64-linux-sv1-L9, runner: ubuntu-24.04-arm, tree: "patch:sv1-L9", structured: "false" }
-          - { batch: x86_64-linux-sv1-L1, runner: ubuntu-latest, tree: "patch:sv1-L1", structured: "false" }
-          - { batch: x86_64-linux-sv1-L10, runner: ubuntu-latest, tree: "patch:sv1-L10", structured: "false" }
-          - { batch: x86_64-linux-sv1-L1b, runner: ubuntu-latest, tree: "patch:sv1-L1", structured: "false" }
-          - { batch: x86_64-linux-sv1-L1j, runner: ubuntu-latest, tree: "patch:sv1-L1", structured: "false", cores: "4", max_jobs: "1" }
-          - { batch: x86_64-linux-sv1-L2, runner: ubuntu-latest, tree: "patch:sv1-L2", structured: "false" }
-          - { batch: x86_64-linux-sv1-L3, runner: ubuntu-latest, tree: "patch:sv1-L3", structured: "false" }
-          - { batch: x86_64-linux-sv1-L4, runner: ubuntu-latest, tree: "patch:sv1-L4", structured: "false" }
-          - { batch: x86_64-linux-sv1-L5, runner: ubuntu-latest, tree: "patch:sv1-L5", structured: "false" }
-          - { batch: x86_64-linux-sv1-L6, runner: ubuntu-latest, tree: "patch:sv1-L6", structured: "false" }
-          - { batch: x86_64-linux-sv1-L7, runner: ubuntu-latest, tree: "patch:sv1-L7", structured: "false" }
-          - { batch: x86_64-linux-sv1-L8, runner: ubuntu-latest, tree: "patch:sv1-L8", structured: "false" }
-          - { batch: x86_64-linux-sv1-L9, runner: ubuntu-latest, tree: "patch:sv1-L9", structured: "false" }
+          - { batch: x86_64-linux-sv2-IK, runner: ubuntu-latest, tree: "patch:sv2-SIK", structured: "false" }
+          - { batch: x86_64-linux-sv2-E, runner: ubuntu-latest, tree: "patch:sv2-SE", structured: "false" }
+          - { batch: x86_64-linux-sv2-H, runner: ubuntu-latest, tree: "patch:sv2-SH", structured: "false", cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335" }
+          - { batch: aarch64-linux-sv2-IK, runner: ubuntu-24.04-arm, tree: "patch:sv2-SIK", structured: "false" }
+          - { batch: aarch64-linux-sv2-E, runner: ubuntu-24.04-arm, tree: "patch:sv2-SE", structured: "false" }
+          - { batch: aarch64-linux-sv2-H, runner: ubuntu-24.04-arm, tree: "patch:sv2-SH", structured: "false", cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335" }
+          - { batch: aarch64-darwin-sv2-IK, runner: macos-latest, tree: "patch:sv2-SIK", structured: "false" }
+          - { batch: aarch64-darwin-sv2-E, runner: macos-latest, tree: "patch:sv2-SE", structured: "false" }
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 355
+    timeout-minutes: ${{ matrix.timeout || 355 }}
     steps:
       - uses: actions/checkout@v7
       - if: runner.os == 'Linux'
@@ -75,7 +53,7 @@ jobs:
           HOOKS: ${{ matrix.hooks || '' }}
           CORES: ${{ matrix.cores || '2' }}
           MAX_JOBS: ${{ matrix.max_jobs || '3' }}
-          BUILD_MINUTES: "320"
+          BUILD_MINUTES: ${{ matrix.buildminutes || '320' }}
           DRV_SECONDS: "0"
         run: strictdeps/verify.sh "$BATCH" "$TREE"
       - name: Pack the results
