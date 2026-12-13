@@ -1,0 +1,87 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds the packages touched by the structuredAttrs fixes before and after,
+# and counts the rebuilds of each group of commits with the Nixpkgs CI eval.
+name: nixpkgs structured-attrs-more
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [before, after]
+        set:
+          - "yt-dlp ghui css-variables-language-server octave-statistics"
+          - "gorm spellchecker-cli treecat tcl-expect sbcl-alexandria"
+          - "smithy-cli"
+          - "k3s-bundle"
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build
+        env:
+          SIDE: ${{ matrix.side }}
+          SET: ${{ matrix.set }}
+        run: |
+          # shellcheck disable=SC2086
+          sam/build.sh "$SIDE" $SET 2>build.log | tee evidence.txt
+      - name: Pack the results
+        if: always()
+        run: tar -cf results.tar results build.log evidence.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build-${{ matrix.side }}-${{ strategy.job-index }}
+          path: results.tar
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: sam/eval.sh baseline
+      - uses: actions/upload-artifact@v7
+        with:
+          name: baseline
+          path: baseline.tar
+  eval:
+    needs: baseline
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [pkgs, npm, yarn, haredo, gradle, octave, tcl, gnustep, lisp]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: baseline
+      - env:
+          GROUP: ${{ matrix.group }}
+        run: sam/eval.sh "$GROUP"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: eval-${{ matrix.group }}
+          path: results
