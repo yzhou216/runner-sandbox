@@ -40,7 +40,7 @@ export -f inst
 seq 0 "$chunk" "$((total - 1))" | awk -v s="$shard" -v n="$shards" '(NR - 1) % n == s' |
   xargs -P "${JOBS:-3}" -I{} bash -c 'inst {} '"$chunk"
 
-cat inst/[0-9]*.txt | sort -u >roots.txt
+cat inst/[0-9]*.txt | sed "s/!.*//" | sort -u >roots.txt
 echo "roots: $(wc -l <roots.txt)"
 xargs -n 2000 nix-store --query --requisites <roots.txt | grep '\.drv$' | sort -u >closure.txt
 echo "closure: $(wc -l <closure.txt)"
