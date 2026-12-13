@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Scans every derivation of Nixpkgs master that has structuredAttrs on, on
+# three systems, for list elements and attributes that relied on the old
+# string handling.
+name: nixpkgs structured-attrs scan
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  NIXPKGS_REV: d52a4ada7fbb07e294afcce9b8f252e6f1b41768
+jobs:
+  scan:
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [x86_64-linux, aarch64-linux, aarch64-darwin]
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch Nixpkgs
+        run: |
+          git init -q nixpkgs
+          git -C nixpkgs fetch -q --depth 1 https://github.com/NixOS/nixpkgs "$NIXPKGS_REV"
+          git -C nixpkgs checkout -q FETCH_HEAD
+      - name: Scan
+        env:
+          SYSTEM: ${{ matrix.system }}
+          SHARD: ${{ matrix.shard }}
+        run: sas/run.sh "$SYSTEM" "$SHARD" 4 | tee summary.txt
+      - name: Pack the results
+        if: always()
+        run: tar -cf results.tar findings.tsv summary.txt err paths.json 2>/dev/null || tar -cf results.tar err
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: scan-${{ matrix.system }}-${{ matrix.shard }}
+          path: results.tar
