@@ -1,16 +1,3 @@
-diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-index e18b88e92a55..4bde7e31ef03 100644
---- a/pkgs/by-name/at/atlauncher/package.nix
-+++ b/pkgs/by-name/at/atlauncher/package.nix
-@@ -52,6 +52,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     data = ./deps.json;
-   };
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   doCheck = true;
- 
-   gradleBuildTask = "shadowJar";
 diff --git a/pkgs/by-name/ja/java-hamcrest/package.nix b/pkgs/by-name/ja/java-hamcrest/package.nix
 index ffb5e6969d47..08f2d145c71b 100644
 --- a/pkgs/by-name/ja/java-hamcrest/package.nix
