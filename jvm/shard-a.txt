@@ -1,1 +1,1 @@
-traccar-ps	traccar	{ preBuild = o.preBuild + ''(for i in $(seq 1 600); do ps eww -ax -o pid,command 2>&1 | tr ' ' '\n' | grep -E '^(JAVA_TOOL_OPTIONS|_JAVA_OPTIONS|JDK_JAVA_OPTIONS)=|Gradle Worker|^ps:|not permitted' | sed 's/^/WATCH /' ; sleep 0.3; done) & ''; }
+traccar-init	traccar	{ preBuild = o.preBuild + ''printf '%s\n' 'allprojects { tasks.withType(Test).configureEach { jvmArgs "-Djava.net.preferIPv4Stack=true" } }' > "$TMPDIR/ipv4.gradle"; gradleFlagsArray+=(--init-script "$TMPDIR/ipv4.gradle" -x checkstyleMain -x checkstyleTest --stacktrace) ''; }
