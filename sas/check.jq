@@ -4,7 +4,8 @@
 
 # Reads the output of `nix derivation show` and reports, for each derivation
 # with structured attributes, the same classes as scan.nix, one line each:
-# drv path, name, class, attribute, detail.
+# drv path, name, class, attribute, detail.  Class SA marks every structured
+# derivation, so that an empty result shows up in the counts.
 def flagish:
   test("(Flags|FLAGS|flags|Args|ARGS|args|Opts|OPTS|opts|Options|options|Params|params|Parameters|parameters|Array)$");
 def short: if length > 300 then .[0:300] + "..." else . end | gsub("\n"; "\\n") | gsub("\t"; "\\t");
@@ -12,11 +13,12 @@ def short: if length > 300 then .[0:300] + "..." else . end | gsub("\n"; "\\n") 
 (if has("derivations") then .derivations else . end)
 | to_entries[]
 | .key as $drv
-| (.value.env.__json // empty | fromjson) as $a
+| (.value.structuredAttrs // (.value.env.__json // empty | fromjson)) as $a
 | ($a | to_entries) as $all
 | [$all[] | select(.value | type == "string")] as $strs
 | ($a.env // {}) as $env
 | (
+    ["SA", "", ""],
     ($all[] | select(.value | type == "array") | .key as $k | .value as $v
       | (
           ($v[] | select(type == "string") | select(test("\\s")) | ["C1", $k, short]),

@@ -50,3 +50,5 @@ xargs -n 500 nix derivation show <structured.txt | jq -r -f "$here/check.jq" | s
 cut -f3 findings.tsv | sort | uniq -c
 cat inst/crash-*.txt 2>/dev/null | sort -u >crashed.txt || true
 echo "crashed paths: $(wc -l <crashed.txt)"
+# Fail when the derivations were not parsed, as with an unknown JSON format
+(($(awk -F'\t' '$3 == "SA"' findings.tsv | wc -l) > 0))
