@@ -1,0 +1,93 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Full build of the Mutopia Project with the Makefile of its build-system
+# branch, snapshotted in mutopia/, as its pages.yml runs it but without the
+# deployment, and a report of what it built.
+name: mutopia build system
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia
+jobs:
+  pieces:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache@v6
+        with:
+          path: |
+            mutopia/build/stamps
+            mutopia/build/meta
+            mutopia/build/logs
+            mutopia/dist/ftp
+          key: mutopia-pieces-${{ matrix.shard }}-of-16-${{ github.sha }}
+          restore-keys: mutopia-pieces-${{ matrix.shard }}-of-16-
+      - name: Fetch the development shell
+        run: nix develop --command true
+      - name: Engrave the shard
+        run: |
+          mkdir -p build/times
+          start=$SECONDS
+          nix develop --command make --jobs="$(nproc)" pieces SHARD=${{ matrix.shard }}/16 2>&1 | tee pieces.log
+          printf '%s\t%s\t%s\t%s\n' ${{ matrix.shard }} "$((SECONDS - start))" "$(nproc)" \
+            "$(grep -c '^engraved\|^FAILED' pieces.log || true)" >build/times/shard-${{ matrix.shard }}.tsv
+          cat build/times/shard-${{ matrix.shard }}.tsv
+      - run: |
+          mkdir -p dist/ftp
+          tar --create --file=shard.tar build dist/ftp
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shard-${{ matrix.shard }}
+          path: mutopia/shard.tar
+          retention-days: 3
+  site:
+    needs: pieces
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          path: mutopia/shards
+      - run: for f in shards/*/shard.tar; do tar --extract --file="$f"; done
+      - name: Build the site
+        run: |
+          nix develop --command true
+          start=$SECONDS
+          nix develop --command make site 2>&1 | grep -v '^write \|^copy ' | tee site.log
+          printf 'site\t%s\n' "$((SECONDS - start))" >build/times/site.tsv
+      - name: Report
+        if: always()
+        run: bash ../mutopia-report.sh | tee report.md >>"$GITHUB_STEP_SUMMARY"
+      - name: Package the site as GitHub Pages would
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: mutopia/dist
+          retention-days: 3
+      - if: always()
+        run: tar --create --file=evidence.tar report.md site.log build/catalog.json build/failed.txt build/logs build/meta build/times
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence
+          path: mutopia/evidence.tar
+          retention-days: 30
