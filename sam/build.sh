@@ -11,14 +11,16 @@ here=$(cd "$(dirname "$0")" && pwd)
 source "$here/revs.sh"
 side=$1
 shift
-case $side in
-  before) url=https://github.com/NixOS/nixpkgs/archive/$BASE.tar.gz ;;
-  after) url=https://github.com/yzhou216/nixpkgs/archive/$HEAD.tar.gz ;;
-esac
-src="builtins.fetchTarball \"$url\""
 mkdir -p results
 status=0
 for attr in "$@"; do
+  case $side:$attr in
+    before:*) url=https://github.com/NixOS/nixpkgs/archive/$BASE.tar.gz ;;
+    after:ghui | after:css-variables-language-server) url=https://github.com/yzhou216/nixpkgs/archive/$HEAD_NPM.tar.gz ;;
+    after:tcl-expect) url=https://github.com/yzhou216/nixpkgs/archive/$HEAD_TCL.tar.gz ;;
+    after:*) url=https://github.com/yzhou216/nixpkgs/archive/$HEAD.tar.gz ;;
+  esac
+  src="builtins.fetchTarball \"$url\""
   log=results/$side-$attr.log
   if out=$(nix-build --no-out-link --keep-going --cores 0 -A "$attr" "$here/pkgs.nix" \
       --arg nixpkgs "$src" 2> >(tee "$log" >&2)); then

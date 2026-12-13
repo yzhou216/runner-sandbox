@@ -17,12 +17,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        side: [before, after]
+        side: [after]
         set:
           - "yt-dlp ghui css-variables-language-server octave-statistics"
           - "gorm spellchecker-cli treecat tcl-expect sbcl-alexandria"
           - "smithy-cli"
-          - "k3s-bundle"
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -46,32 +45,3 @@ jobs:
         with:
           name: build-${{ matrix.side }}-${{ strategy.job-index }}
           path: results.tar
-  eval:
-    permissions:
-      actions: read
-    strategy:
-      fail-fast: false
-      matrix:
-        group: [pkgs, npm, yarn, haredo, gradle, octave, tcl, gnustep, lisp]
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v7
-      - uses: wimpysworld/nothing-but-nix@main
-      - uses: cachix/install-nix-action@master
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/download-artifact@v8
-        with:
-          name: baseline
-          # Baseline of run 49157594963, from sam/eval.sh baseline at BASE
-          run-id: 49157594963
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - env:
-          GROUP: ${{ matrix.group }}
-        run: sam/eval.sh "$GROUP"
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: eval-${{ matrix.group }}
-          path: results

@@ -3,9 +3,13 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Nixpkgs revisions: upstream base and the head of the fork branch
-# yzhou216/nixpkgs structured-attrs-more, with the commits of each group
+# yzhou216/nixpkgs structured-attrs-more (master set), structured-attrs-more-npm
+# and structured-attrs-more-tcl (staging sets), with the commits of each
+# group as first applied on top of BASE for sam/eval.sh
 BASE=6323e7ef1749e28662043132d16d0c6504d69801
-HEAD=eaf2241c2fce0252e11a15a302f344b7f1c97c4f
+HEAD=c4c66f1c878644cee41336237505ac13235f48ff
+HEAD_NPM=6937d317874b3b954c498ec0f19871d9aac0b309
+HEAD_TCL=38e1a6ee2e493a1e820689f046cca58ed1b0934a
 declare -A GROUP=(
   [pkgs]="5669e907fa7b993d7e99cfcdb227e69ecb545cb1 420b9a072f64fa6cf78b09e89f99d6d7020df71e "
   [npm]="2dba51e22d663565cd78bf9d6065705015853265 273d5e4ae2fbe166680f7dc79bead107a8efe55c "
