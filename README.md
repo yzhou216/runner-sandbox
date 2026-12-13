@@ -1,4 +1,4 @@
-# nixpkgs: builds of the strictDeps fixes, compared with their cached builds
+# nixpkgs: sv2 re-verify of erlang, qt6.qtbase, graphviz and pyside6 from the updated strictDeps staging series
 
 <!--
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
@@ -51,3 +51,7 @@ cached build of nixpkgs-unstable 478c8314389e.
   rebuilds cups).  30 jobs (x86_64-linux 12, aarch64-linux 12,
   aarch64-darwin 6), 254 rows, `structured: "false"`; the GHC 9.10.3 job
   uses 4 cores.
+
+## sv2 (2026-12-13)
+
+Run 49093899275: 8 jobs (x86_64-linux 3, aarch64-linux 3, aarch64-darwin 2) built erlang, beam27Packages.erlang, beamPackages.elixir, qt6.qtbase, graphviz, graphviz-nox and pyside6 from `strictdeps/trees/sv2-*.diff` on 478c8314389e and compared them with the cached builds.  All jobs succeeded: erlang, beam27Packages.erlang, graphviz, graphviz-nox and pyside6 same; beamPackages.elixir same (Darwin: elixir self path only); qt6.qtbase differs only by bash shebangs and the bash reference.
