@@ -18,7 +18,12 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        shard: [s00, s01, s02, s03, s04, s05, s06, s07, s08, s09]
+        include:
+          - { variant: fixed, sandbox: "true", shard: f00 }
+          - { variant: fixed, sandbox: "true", shard: f01 }
+          - { variant: master, sandbox: "false", shard: m00 }
+          - { variant: fixed, sandbox: "false", shard: f00 }
+          - { variant: fixed, sandbox: "false", shard: f01 }
     runs-on: macos-latest
     timeout-minutes: 355
     steps:
@@ -26,11 +31,11 @@ jobs:
       - uses: cachix/install-nix-action@master
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-          extra_nix_config: sandbox = true
+          extra_nix_config: sandbox = ${{ matrix.sandbox }}
       - name: Build the shard
         env:
           REV: a39616e2c1c51a6ce9c7476f98004d7c4723dc06
-          VARIANT: master
+          VARIANT: ${{ matrix.variant }}
         run: bash -x probe/build.sh ${{ matrix.shard }}
       - name: Pack the results
         if: always()
@@ -38,5 +43,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: results-master-true-${{ matrix.shard }}
+          name: results-${{ matrix.variant }}-${{ matrix.sandbox }}-${{ matrix.shard }}
           path: results.tar
