@@ -14,8 +14,10 @@ in
       cat > t/pc.v <<'V'
       import v.pkgconfig
       fn main() {
-        pkgconfig.load('sqlite3', pkgconfig.Options{}) or { println('PROBE load error: $err') return }
+        pkgconfig.load('sqlite3', pkgconfig.Options{}) or { println('PROBE load error: ''${err}') return }
         println('PROBE load ok')
+        pc := pkgconfig.load('sqlite3', pkgconfig.Options{}) or { return }
+        println('PROBE cflags ''${pc.cflags}')
       }
       V
       ./v -d trace_pkgconfig_add_path run t/pc.v 2>&1 | sed 's/^/PROBE v: /' | cut -c1-300 | tail -40 || true
