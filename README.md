@@ -4,44 +4,28 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Darwin sandbox = true failures: c-blosc2, vlang, virtnbdbackup
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Base: Nixpkgs a39616e2c1c51a6ce9c7476f98004d7c4723dc06, macos-latest (aarch64).
+`misc/build.sh` builds with a dummy attribute so the package is rebuilt.
+`misc/fix.patch` is the vlang fix (the last probe round replaced `misc/dbg.nix`
+and `misc/debug.sh`, which are in the branch history).
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
-
-## Setup
-
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- Triage, master: run 48878964801.  sandbox = false: all three ok.
+  sandbox = true: c-blosc2 ok, vlang fail, virtnbdbackup fail.
+- c-blosc2: not reproducible.  The review failure was a SIGSEGV of
+  `gen_plugins_corpus`; 300 consecutive runs inside the sandboxed check phase
+  gave 0 failures (run 48968747029), and master passes with sandbox = true.
+- vlang: V's own `$pkgconfig('sqlite3')` searches /opt/homebrew/Library/Homebrew/os/mac/pkgconfig/11
+  before PKG_CONFIG_PATH.  The Homebrew file exists on the runner but is
+  unreadable in the sandbox, so the lookup fails ("could not be parsed"), V
+  emits no sqlite3.h include, and vbug-report and vsqlite fail to compile
+  (runs 49042363698 for the pkgconfig result, 49094881959 for the error).
+  Fix `PKG_CONFIG_PATH_DEFAULTS = "/var/empty"` on Darwin.  Fixed run 49096061384:
+  sandbox = true and false both ok for vlang.
+- virtnbdbackup: libvirt's `virGlobalInit` calls `curl_global_init`, which
+  resolves to Apple's /usr/lib/libcurl.4.dylib; its libressl reads
+  /private/etc/ssl/openssl.cnf, is denied, and calls exit(1) while importing
+  libvirt (backtrace in run 49123899575).  `import libvirt` fails the same
+  way outside this package.  OPENSSL_CONF is ignored by Apple's libressl
+  (run 49096061384, fixed variant still fails).  Not fixed.
