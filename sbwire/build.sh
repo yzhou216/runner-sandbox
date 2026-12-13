@@ -23,6 +23,7 @@ case $VARIANT in
 esac
 
 nix config show sandbox
+nix config show allowed-impure-host-deps
 
 expr() {
   case $1 in
