@@ -24,7 +24,7 @@ dmesg | grep -a -E 'CPU features: detected|Virtual address|LPA2|S1PIE' | tee "$o
 
 # The fixed fki.ko
 dmesg -C
-rc=0; insmod "$(ko fix fki)" $carve 2> "$out/insmod-fix-fki.txt" || rc=$?
+rc=0; err=$(insmod "$(ko fix fki)" $carve 2>&1) || rc=$?
 dmesg | grep -a 'fki:' | tee "$out/fix-fki-dmesg.txt"
 log "insmod of the fixed fki.ko: $rc, $err"
 case $case in
