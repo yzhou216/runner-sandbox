@@ -789,17 +789,10 @@ index 5cf3b9c965cb..a4a37b9e1aeb 100644
      description = "Checks a Kubernetes cluster for objects using deprecated API versions";
      homepage = "https://github.com/kubepug/kubepug";
 diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
-index 2a195c69378f..db86ad0f9e68 100644
+index 2a195c69378f..2af40d5f49d3 100644
 --- a/pkgs/by-name/la/lazysql/package.nix
 +++ b/pkgs/by-name/la/lazysql/package.nix
-@@ -3,45 +3,66 @@
-   stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-+  iana-etc,
-+  libredirect,
-   libx11,
-   versionCheckHook,
+@@ -8,40 +8,52 @@
    writableTmpDirAsHomeHook,
  }:
  
@@ -875,17 +868,10 @@ index 2a195c69378f..db86ad0f9e68 100644
 +    };
 +  }
 +  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    nativeCheckInputs = [ libredirect.hook ];
-+
-+    versionCheckKeepEnvironment = [
-+      "HOME"
-+      "DYLD_INSERT_LIBRARIES"
-+      "NIX_REDIRECTS"
-+    ];
-+
-+    preCheck = ''
-+      # modernc.org/libc reads /etc/protocols and /etc/services during init
-+      export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/services=${iana-etc}/etc/services
++    # modernc.org/libc panics when /etc/protocols exists but is not readable
++    preBuild = ''
++      substituteInPlace vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go \
++        --replace-fail '!os.IsNotExist(err)' '!os.IsNotExist(err) && !os.IsPermission(err)'
 +    '';
 +  }
 +)
