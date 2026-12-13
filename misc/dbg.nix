@@ -7,14 +7,29 @@ let
 in
 {
   virtnbdbackup = p.virtnbdbackup.overrideAttrs (o: {
-    sandboxProbe = "dbg10";
+    sandboxProbe = "dbg11";
     preInstallCheck = ''
       set +e +o pipefail
+      cat > hook.c <<'C'
+      #include <execinfo.h>
+      #include <stdlib.h>
+      #include <unistd.h>
+      static void my_exit(int c) {
+        void *b[64];
+        int n = backtrace(b, 64);
+        backtrace_symbols_fd(b, n, 2);
+        _exit(c);
+      }
+      __attribute__((used)) static struct { const void *r; const void *o; } interp[]
+        __attribute__((section("__DATA,__interpose"))) = { { (void *)my_exit, (void *)exit } };
+      C
+      sed -i 's/^      //' hook.c
+      cc -dynamiclib -o hook.dylib hook.c 2>&1 | sed 's/^/PROBE cc: /'
       printf 'import libvirt\n' > t.py
-      /usr/bin/lldb -b -o "breakpoint set -r OPENSSL_config" -o "breakpoint set -r OPENSSL_init_ssl" -o "breakpoint set -r ^OPENSSL_load_builtin_modules" -o run -o bt -o "continue" -o bt -o "continue" -o bt -- ${py}/bin/python t.py > lldb.out 2>&1
-      echo "PROBE lldb rc=$?"
-      grep -a "frame #\|stop reason\|Breakpoint\|error" lldb.out | sed 's/^/PROBE lldb: /' | cut -c1-260 > l.out
-      head -60 l.out
+      DYLD_INSERT_LIBRARIES=$PWD/hook.dylib ${py}/bin/python t.py > bt.out 2>&1
+      echo "PROBE rc=$?"
+      grep -a "^[0-9]" bt.out | sed 's/^/PROBE bt: /' | cut -c1-230 > b.out
+      head -40 b.out
       echo "PROBE end"
       exit 1
     '';
