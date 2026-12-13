@@ -32,7 +32,7 @@ restart() {
 
 case $mode in
   paths)
-    echo "extra-sandbox-paths = /private/var/db/timezone /usr/share/icu" | sudo tee -a /etc/nix/nix.conf
+    echo "extra-sandbox-paths = /private/var/db/timezone /usr/share/icu" |  echo "allowed-impure-host-deps = /System/Library /usr/lib /dev /bin/sh /private/var/db/timezone /var/db/timezone /usr/share/icu" | sudo tee -a /etc/nix/nix.conf
     restart
     ;;
   patched)
@@ -83,6 +83,7 @@ in p.$1.overrideAttrs { sandboxProbe = "nixdef"; }
 NIX
 }
 
+[ "${SHARD:-1}" = 1 ] || exit 0
 tsv=$out/$mode.tsv
 : >"$tsv"
 while read -r attr; do

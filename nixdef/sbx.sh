@@ -13,6 +13,8 @@ set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 py=$1/bin/python3
 tmp=$(mktemp -d /private/tmp/sbx.XXXXXX)
+cp "$here/probe.py" "$tmp/probe.py"
+cd "$tmp" || exit 1
 
 base="(version 1)
 (deny default)
@@ -71,13 +73,13 @@ run "cat icu (base)" "" /bin/sh -c '/bin/cat /usr/share/icu/*.dat | /usr/bin/wc 
 run "cat icu +icu" "$icu" /bin/sh -c '/bin/cat /usr/share/icu/*.dat | /usr/bin/wc -c'
 
 echo "== loopback with _ALLOW_LOCAL_NETWORKING"
-for m in v4 mapped v6; do run "net $m (base)" "" "$py" "$here/probe.py" net "$m"; done
-run "net mapped +ip6 localhost" '(allow network-outbound (remote ip6 "localhost:*"))' "$py" "$here/probe.py" net mapped
-run "net mapped +ip ::ffff:127.0.0.1" '(allow network-outbound (remote ip "::ffff:127.0.0.1:*"))' "$py" "$here/probe.py" net mapped
-run "net mapped +ip [::ffff:127.0.0.1]" '(allow network-outbound (remote ip "[::ffff:127.0.0.1]:*"))' "$py" "$here/probe.py" net mapped
-run "net mapped +ip 127.0.0.1" '(allow network-outbound (remote ip "127.0.0.1:*"))' "$py" "$here/probe.py" net mapped
-run "net mapped +ip6 *" '(allow network-outbound (remote ip6 "*:*"))' "$py" "$here/probe.py" net mapped
-run "net mapped +tcp6 localhost" '(allow network-outbound (remote tcp6 "localhost:*"))' "$py" "$here/probe.py" net mapped
+for m in v4 mapped v6; do run "net $m (base)" "" "$py" "$tmp/probe.py" net "$m"; done
+run "net mapped +ip6 localhost" '(allow network-outbound (remote ip6 "localhost:*"))' "$py" "$tmp/probe.py" net mapped
+run "net mapped +ip ::ffff:127.0.0.1" '(allow network-outbound (remote ip "::ffff:127.0.0.1:*"))' "$py" "$tmp/probe.py" net mapped
+run "net mapped +ip [::ffff:127.0.0.1]" '(allow network-outbound (remote ip "[::ffff:127.0.0.1]:*"))' "$py" "$tmp/probe.py" net mapped
+run "net mapped +ip 127.0.0.1" '(allow network-outbound (remote ip "127.0.0.1:*"))' "$py" "$tmp/probe.py" net mapped
+run "net mapped +ip6 *" '(allow network-outbound (remote ip6 "*:*"))' "$py" "$tmp/probe.py" net mapped
+run "net mapped +tcp6 localhost" '(allow network-outbound (remote tcp6 "localhost:*"))' "$py" "$tmp/probe.py" net mapped
 
 echo "== /etc files read by system libraries"
 etc='(allow file-read* (literal "/private/etc/protocols") (literal "/private/etc/services"))'
@@ -91,3 +93,6 @@ run "cat openssl.cnf +ssl" "$ssl" /bin/sh -c '/bin/cat /etc/ssl/openssl.cnf | /u
 run "system curl -V (base)" "" /usr/bin/curl -V
 run "system curl file:// (base)" "" /usr/bin/curl -sS -o /dev/null "file:///System/Library/CoreServices/SystemVersion.plist"
 run "system curl file:// +ssl" "$ssl" /usr/bin/curl -sS -o /dev/null "file:///System/Library/CoreServices/SystemVersion.plist"
+run "getproto/getserv +etc" "$etc" "$py" -c 'import socket; print(socket.getprotobyname("tcp"), socket.getservbyname("http", "tcp"))'
+run "net mapped +ip6 localhost (any op)" '(allow network* (remote ip6 "localhost:*"))' "$py" "$tmp/probe.py" net mapped
+run "net mapped +ip4 localhost" '(allow network* (remote ip4 "localhost:*"))' "$py" "$tmp/probe.py" net mapped
