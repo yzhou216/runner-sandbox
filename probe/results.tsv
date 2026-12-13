@@ -1,0 +1,381 @@
+attr	result	seconds	category	fix
+aks-mcp-server	ok	94	-	
+albedo	fail	14	local-network	fixed
+alertmanager-gotify-bridge	fail	21	local-network	fixed
+ali	fail	0	eval-problem(not-probed)	none
+alpaca-proxy	fail	22	local-network	fixed
+aperture	ok	109	-	
+api-linter	ok	20	-	
+asouldocs	ok	21	-	
+assh	ok	41	-	
+athens	ok	57	-	
+aws-codeartifact-proxy	ok	11	-	
+bashd	ok	12	-	
+beeper-bridge-manager	ok	35	-	
+birdwatcher	fail	16	other(flaky-cache-test)	none
+boring	ok	13	-	
+broadcast-box	fail	27	local-network	fixed
+brook	ok	34	-	
+c3-lsp	ok	64	-	
+cassowary	fail	27	local-network	fixed
+cbtemulator	ok	24	-	
+cc-token	ok	9	-	
+centrifugo	fail	70	local-network	fixed
+certstream-server-go	fail	51	local-network	fixed
+cgiserver	ok	6	-	
+chaos	ok	32	-	
+chessh	ok	11	-	
+chirpstack-fuota-server	fail	33	local-network	fixed
+chirpstack-gateway-bridge	fail	28	local-network	fixed
+chirpstack-rest-api	fail	38	build-error(unrelated)	none
+claws	ok	10	-	
+cli53	ok	70	-	
+cloudflare-ddns	fail	36	local-network	fixed
+cloudflare-dynamic-dns	ok	72	-	
+cocoon	fail	85	local-network	none
+conduktor-ctl	ok	25	-	
+cortex-tools	ok	80	-	
+dcp	ok	153	-	
+ddns-updater	ok	18	-	
+dli	ok	63	-	
+dns-collector	ok	160	-	
+dnscontrol	ok	401	-	
+dnscrypt-proxy	fail	66	local-network	fixed
+dnslookup	ok	30	-	
+dns-over-https	ok	37	-	
+dnss	fail	39	local-network(panic/timeout)	fixed
+dnstake	fail	0	eval-problem(not-probed)	none
+dnstap	fail	1	eval-problem(not-probed)	none
+doggo	fail	46	local-network	fixed
+drasl	fail	123	local-network	fixed
+duckling-proxy	ok	12	-	
+efm-langserver	ok	13	-	
+evans	ok	40	-	
+exoscale-cli	fail	75	local-network	fixed
+fastly	ok	66	-	
+feed2imap-go	ok	29	-	
+fmd-server	ok	131	-	
+galah	ok	131	-	
+geesefs	ok	128	-	
+ghostunnel	fail	83	local-network	none
+gh-webhook	ok	26	-	
+ghz	ok	110	-	
+git-codereview	fail	70	local-network	fixed
+git-lfs-transfer	ok	27	-	
+git-pages	ok	44	-	
+git-pages-cli	ok	12	-	
+glance-agent	ok	27	-	
+go-autoconfig	ok	28	-	
+goaway	ok	101	-	
+godevccu	fail	34	local-network	fixed
+go-dnscollector	ok	163	-	
+go-ecoflow-exporter	fail	63	local-network	fixed
+golds	ok	117	-	
+google-play	fail	1	eval-problem(not-probed)	none
+gopher64-netplay-server	ok	31	-	
+gortr	ok	52	-	
+goss	ok	75	-	
+go-swag	ok	50	-	
+gqlgen	ok	39	-	
+gqmqtt	ok	16	-	
+grizzly	ok	77	-	
+grpc-client-cli	fail	62	local-network(panic/timeout)	fixed
+grpc-gateway	fail	67	local-network	fixed
+grpc-health-probe	fail	47	local-network	fixed
+grpcurl	ok	63	-	
+h2spec	ok	31	-	
+heimdall-proxy	ok	183	-	
+helm-ls	ok	199	-	
+hey	fail	33	local-network	fixed
+honeycomb-refinery	fail	117	local-network	fixed
+http3-ytproxy	ok	28	-	
+httpdump	ok	35	-	
+httpref	ok	22	-	
+httprobe	ok	13	-	
+http-scanner	fail	0	eval-problem(not-probed)	none
+hyprls	ok	43	-	
+ingress2gateway	ok	147	-	
+jq-lsp	ok	19	-	
+jsonnet-language-server	ok	42	-	
+juicity	ok	52	-	
+kamal-proxy	ok	32	-	
+kitex	ok	36	-	
+kubedock	fail	237	local-network	fixed
+kubepug	fail	99	local-network	fixed
+license-scanner	ok	32	-	
+lightningstream	ok	60	-	
+madonctl	ok	26	-	
+mailhog	ok	12	-	
+mantra	ok	9	-	
+matrix-corporal	ok	24	-	
+matrix-hook	ok	17	-	
+mbtileserver	ok	71	-	
+mcp-language-server	ok	22	-	
+mesos-dns	ok	26	-	
+micromdm	ok	48	-	
+mieru	fail	63	local-network	none
+minecraft-server-hibernation	ok	50	-	
+molly-brown	ok	20	-	
+moonpalace	ok	80	-	
+moribito	ok	40	-	
+mosdns	fail	84	local-network	fixed
+mpls	fail	71	local-network	fixed
+mqtt-benchmark	ok	20	-	
+mubeng	ok	61	-	
+mullvad-compass	fail	34	local-network	fixed
+mx-takeover	fail	0	eval-problem(not-probed)	none
+ncdns	fail	0	eval-problem(not-probed)	none
+ncps	fail	287	local-network	fixed
+netfoil	fail	19	linux-only-code	none
+netproxrc	ok	15	-	
+niks3	ok	94	-	
+nix-store-gcs-proxy	ok	31	-	
+oauth2l	fail	41	local-network	none
+oauth2-proxy	fail	149	local-network	fixed
+oink	ok	19	-	
+oneshot	ok	72	-	
+openfga-cli	fail	152	local-network	fixed
+opensmtpd-filter-rspamd	ok	18	-	
+pacproxy	fail	33	local-network	fixed
+passdetective	ok	19	-	
+pb	fail	226	local-network	fixed
+pg_featureserv	ok	58	-	
+pgrok	ok	97	-	
+phantomsocks	ok	20	-	
+phylactery	ok	15	-	
+plakar-plugin-s3	ok	79	-	
+plow	fail	45	local-network	fixed
+policyserv	ok	106	-	
+postmoogle	ok	155	-	
+prometheus-aws-s3-exporter	ok	44	-	
+prometheus-bind-exporter	fail	36	local-network	none
+prometheus-collectd-exporter	ok	37	-	
+prometheus-dnssec-exporter	fail	28	local-network	fixed
+prometheus-fastly-exporter	fail	43	local-network	fixed
+prometheus-haproxy-exporter	fail	44	local-network	fixed
+prometheus-mysqld-exporter	fail	45	local-network	fixed
+prometheus-nextcloud-exporter	fail	39	local-network	fixed
+prometheus-unbound-exporter	ok	47	-	
+promql-cli	ok	42	-	
+protobuf-language-server	ok	32	-	
+protoc-gen-connect-go	fail	34	local-network	fixed
+protoc-gen-go-grpc	ok	34	-	
+protoc-gen-go-ttrpc	ok	19	-	
+protoc-gen-twirp	fail	0	eval-problem(not-probed)	none
+protoc-gen-twirp_php	ok	27	-	
+protorpc	fail	29	local-network	fixed
+proxify	ok	82	-	
+rakkess	ok	101	-	
+ran	ok	16	-	
+rdpgw	fail	27	other(not-sandbox)	none
+redis-dump-go	ok	24	-	
+redka	ok	92	-	
+redli	ok	17	-	
+regols	ok	37	-	
+resgate	ok	34	-	
+restic-rest-server	fail	44	local-network	fixed
+restish	fail	211	local-network	fixed
+restman	ok	48	-	
+rhttp	ok	41	-	
+rogitproxy	fail	170	local-network	fixed
+sarif-converter	ok	72	-	
+sbom-utility	ok	25	-	
+scilla	ok	51	-	
+scout	fail	28	local-network	fixed
+sendspin-go	fail	1	eval-problem(not-probed)	none
+sftpgo-plugin-auth	ok	36	-	
+simple64-netplay-server	ok	17	-	
+simplehttp2server	ok	26	-	
+sish	fail	84	local-network	fixed
+smtprelay	ok	29	-	
+snet	ok	30	-	
+snid	fail	27	linux-only-code	none
+snip	ok	72	-	
+spire-tpm-plugin	fail	2	eval-problem(not-probed)	none
+sqlcmd	ok	72	-	
+sshified	ok	40	-	
+sshportal	ok	86	-	
+stayrtr	ok	42	-	
+step-cli	fail	146	local-network	fixed
+tgpt	fail	91	local-network	fixed
+thrift-ls	ok	48	-	
+thruster	ok	34	-	
+tinfoil-cli	fail	79	local-network	fixed
+tlsrouter	fail	16	local-network	fixed
+tproxy	ok	19	-	
+transfer-sh	ok	118	-	
+tscli	fail	124	local-network	fixed
+tsidp	ok	171	-	
+tuleap-cli	ok	26	-	
+tun2socks	ok	43	-	
+tunwg	ok	21	-	
+uncover	ok	67	-	
+vegeta	fail	34	local-network	fixed
+versus	ok	34	-	
+wasmserve	ok	19	-	
+webhook	fail	25	local-network	fixed
+webtunnel	ok	20	-	
+wg-ddns	ok	40	-	
+whoami	ok	38	-	
+wireproxy	ok	31	-	
+wuzz	ok	27	-	
+xteve	fail	1	eval-problem(not-probed)	none
+yaml-schema-router	ok	14	-	
+yuhaiin	ok	65	-	
+zabbixctl	fail	30	local-network	fixed
+age-plugin-1p	ok	13	-	
+alertmanager-webhook-logger	ok	33	-	
+amazon-ecr-credential-helper	fail	39	local-network	fixed
+atmos	ok	844	-	
+backrest	ok	128	-	
+berglas	ok	121	-	
+bloat	ok	20	-	
+bombadillo	ok	30	-	
+brev-cli	ok	117	-	
+canard	ok	30	-	
+captive-browser	ok	11	-	
+cayley	ok	104	-	
+certinfo-go	ok	29	-	
+cf-hero	fail	0	eval-problem(not-probed)	none
+cliam	ok	41	-	
+cloudbrute	ok	29	-	
+cloudlist	ok	428	-	
+cloud-provider-kind	ok	237	-	
+cloudquery	ok	109	-	
+cnquery	fail	0	eval-problem(not-probed)	none
+cnspec	fail	1	eval-problem(not-probed)	none
+compile-daemon	ok	13	-	
+coroot-node-agent	fail	1	eval-problem(not-probed)	none
+crawley	fail	34	local-network	fixed
+crypto-tracker	ok	19	-	
+cuetsy	ok	55	-	
+dblab	ok	103	-	
+dbmate	ok	197	-	
+dbtpl	ok	89	-	
+dcrctl	ok	21	-	
+dcrwallet	fail	45	local-network	fixed
+dependency-track-exporter	fail	37	local-network	fixed
+devpod	ok	359	-	
+dovecot_exporter	ok	22	-	
+emacsclient-commands	ok	14	-	
+exportarr	fail	42	local-network	fixed
+ffuf	fail	34	local-network	fixed
+filebrowser	fail	75	local-network	fixed
+filebrowser-quantum	fail	116	local-network	fixed
+firefly	fail	1	eval-problem(not-probed)	none
+firefox-sync-client	fail	38	local-network	fixed
+fits-cloudctl	ok	112	-	
+foks-server	ok	118	-	
+galer	ok	36	-	
+garm	ok	151	-	
+gau	ok	27	-	
+gb-backup	ok	170	-	
+gcsfuse	fail	0	eval-problem(not-probed)	none
+gcx	fail	149	local-network	fixed
+ggh	ok	21	-	
+ghfetch	ok	23	-	
+git-credential-oauth	ok	33	-	
+glooctl	ok	392	-	
+goatcounter	fail	665	local-network(panic/timeout)	fixed
+gobetween	ok	33	-	
+goctl	ok	122	-	
+goimapnotify	fail	48	local-network	fixed
+go-migrate	ok	161	-	
+go-musicfox	ok	70	-	
+google-alloydb-auth-proxy	ok	66	-	
+google-cloud-bigtable-tool	fail	46	local-network	fixed
+google-cloud-sql-proxy	ok	66	-	
+goread	ok	53	-	
+gowebly	ok	32	-	
+gowitness	ok	78	-	
+granted	ok	51	-	
+greenmask	ok	61	-	
+grimoire	ok	235	-	
+gs1200-exporter	fail	48	local-network	fixed
+hakrawler	ok	23	-	
+hcloud	ok	55	-	
+hcloud-upload-image	ok	37	-	
+hcp	ok	116	-	
+headlamp-server	fail	146	local-network	fixed
+icebreaker	ok	21	-	
+imapgoose	ok	63	-	
+immudb	fail	0	eval-problem(not-probed)	none
+infracost	fail	272	local-network	fixed
+ivpn-service	fail	0	eval-problem(not-probed)	none
+izrss	fail	88	local-network	fixed
+jdd	ok	33	-	
+ketch	fail	95	local-network	fixed
+kool	fail	67	local-network	fixed
+kthxbye	ok	20	-	
+kubelogin-oidc	fail	43	local-network	fixed
+kubeone	fail	1336	local-network	fixed
+kubevela	ok	329	-	
+lazyhetzner	ok	36	-	
+lazysql	fail	113	local-network	fixed
+lazyssh	ok	37	-	
+legit-web	ok	33	-	
+lenpaste	ok	89	-	
+lifecycled	fail	132	local-network	fixed
+linx-server	ok	54	-	
+livedl	ok	53	-	
+lnd	ok	356	-	
+markscribe	ok	29	-	
+matcha-rss-digest	fail	73	local-network	fixed
+mbmd	ok	61	-	
+meg	ok	19	-	
+melt	ok	39	-	
+minify	ok	41	-	
+mirrorbits	ok	50	-	
+mmdbctl	ok	41	-	
+mongodb-cli	ok	105	-	
+mtr-exporter	ok	34	-	
+nesting	ok	133	-	
+nom	ok	115	-	
+nvdtools	fail	44	local-network	fixed
+openbooks	ok	34	-	
+open-in-mpv	ok	21	-	
+opkssh	fail	69	other(not-sandbox)	none
+os-agent	ok	30	-	
+oxidized-exporter	ok	18	-	
+pack	ok	78	-	
+pget	fail	50	local-network	fixed
+pg_exporter	ok	46	-	
+pgweb	fail	57	local-network	fixed
+piv-agent	ok	38	-	
+plakar-plugin-ftp	ok	42	-	
+plakar-plugin-gcs	ok	74	-	
+plakar-plugin-imap	ok	45	-	
+plakar-plugin-k8s	ok	97	-	
+plakar-plugin-nfs	fail	22	build-error(unrelated)	none
+plakar-plugin-sftp	fail	23	build-error(unrelated)	none
+plakar-plugin-smb	fail	21	build-error(unrelated)	none
+plan-exporter	ok	19	-	
+powerpipe	ok	267	-	
+prometheus-apcupsd-exporter	fail	37	local-network	fixed
+prometheus-artifactory-exporter	ok	36	-	
+prometheus-aruba-exporter	ok	32	-	
+prometheus-atlas-exporter	ok	66	-	
+prometheus-bird-exporter	ok	58	-	
+prometheus-chrony-exporter	ok	50	-	
+prometheus-consul-exporter	ok	48	-	
+prometheus-elasticsearch-exporter	fail	69	local-network	fixed
+prometheus-fail2ban-exporter	ok	50	-	
+prometheus-fritzbox-exporter	ok	34	-	
+prometheus-frr-exporter	ok	43	-	
+prometheus-gitlab-ci-pipelines-exporter	ok	72	-	
+prometheus-graphite-exporter	ok	67	-	
+prometheus-idrac-exporter	ok	16	-	
+prometheus-influxdb-exporter	ok	30	-	
+prometheus-ipmi-exporter	ok	23	-	
+prometheus-jitsi-exporter	ok	26	-	
+prometheus-json-exporter	fail	35	local-network	fixed
+prometheus-junos-czerwonk-exporter	ok	72	-	
+prometheus-keylight-exporter	fail	26	local-network	fixed
+prometheus-libvirt-exporter	ok	28	-	
+prometheus-lnd-exporter	ok	80	-	
+prometheus-modbus-exporter	ok	39	-	
+prometheus-modemmanager-exporter	ok	29	-	
+prometheus-nats-exporter	fail	56	other	none
+prometheus-nginx-exporter	ok	36	-	
+prometheus-nginxlog-exporter	ok	26	-	
+prometheus-node-cert-exporter	ok	28	-	
