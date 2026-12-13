@@ -78,3 +78,16 @@ run "net mapped +ip [::ffff:127.0.0.1]" '(allow network-outbound (remote ip "[::
 run "net mapped +ip 127.0.0.1" '(allow network-outbound (remote ip "127.0.0.1:*"))' "$py" "$here/probe.py" net mapped
 run "net mapped +ip6 *" '(allow network-outbound (remote ip6 "*:*"))' "$py" "$here/probe.py" net mapped
 run "net mapped +tcp6 localhost" '(allow network-outbound (remote tcp6 "localhost:*"))' "$py" "$here/probe.py" net mapped
+
+echo "== /etc files read by system libraries"
+etc='(allow file-read* (literal "/private/etc/protocols") (literal "/private/etc/services"))'
+ssl='(allow file-read* (literal "/private/etc/ssl/openssl.cnf"))'
+run "cat /etc/protocols (base)" "" /bin/sh -c '/bin/cat /etc/protocols | /usr/bin/wc -c'
+run "cat /etc/protocols +etc" "$etc" /bin/sh -c '/bin/cat /etc/protocols | /usr/bin/wc -c'
+run "cat /etc/services (base)" "" /bin/sh -c '/bin/cat /etc/services | /usr/bin/wc -c'
+run "getproto/getserv (base)" "" "$py" -c 'import socket; print(socket.getprotobyname("tcp"), socket.getservbyname("http", "tcp"))'
+run "cat openssl.cnf (base)" "" /bin/sh -c '/bin/cat /etc/ssl/openssl.cnf | /usr/bin/wc -c'
+run "cat openssl.cnf +ssl" "$ssl" /bin/sh -c '/bin/cat /etc/ssl/openssl.cnf | /usr/bin/wc -c'
+run "system curl -V (base)" "" /usr/bin/curl -V
+run "system curl file:// (base)" "" /usr/bin/curl -sS -o /dev/null "file:///System/Library/CoreServices/SystemVersion.plist"
+run "system curl file:// +ssl" "$ssl" /usr/bin/curl -sS -o /dev/null "file:///System/Library/CoreServices/SystemVersion.plist"

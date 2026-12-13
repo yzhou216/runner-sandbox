@@ -78,6 +78,13 @@ for p in [
     "/private/var/db/timezone/zoneinfo/Europe/Vienna",
     "/etc/localtime",
     "/usr/share/icu",
+    "/etc/protocols",
+    "/etc/services",
+    "/private/etc/protocols",
+    "/private/etc/services",
+    "/etc/ssl/openssl.cnf",
+    "/private/etc/ssl/openssl.cnf",
+    "/etc/ssl/cert.pem",
     zi + "/Europe/Vienna",
 ]:
     print("access", p, "->", os.path.realpath(p), access(p))
@@ -91,6 +98,12 @@ try:
         print("access icu", f, access("/usr/share/icu/" + f))
 except OSError as e:
     print("list /usr/share/icu ERR", e)
+
+for f, a in [("getprotobyname tcp", lambda: socket.getprotobyname("tcp")), ("getservbyname http", lambda: socket.getservbyname("http", "tcp"))]:
+    try:
+        print(f, a())
+    except OSError as e:
+        print(f, "ERR", e)
 
 print("TZ=UTC", off("UTC"))
 print("TZ=Europe/Vienna", off("Europe/Vienna"))

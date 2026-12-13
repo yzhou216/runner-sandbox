@@ -62,7 +62,7 @@ probe() {
   else
     echo "probe $1 failed"
   fi
-  command grep -a -E '^(access|readlink|TZ|net|dumpcap|java|error)' "$log" || tail -20 "$log"
+  command grep -a -E '^(access|readlink|TZ|net|dumpcap|java|error|getprotobyname|getservbyname)' "$log" || tail -20 "$log"
 }
 
 probe plain
