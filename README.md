@@ -41,3 +41,8 @@ cached build of nixpkgs-unstable 478c8314389e.
   time limit, all matching on the other systems).
 - Config scripts of libraries patched with `patchShebangs --build` instead of
   bash in buildInputs (review on NixOS/nixpkgs#598341), commit 5ebb46461ebf.
+- 49097071020 (branch `nixpkgs/2026-12-13-strictdeps-r43`): paraview
+  (x86_64-linux, aarch64-linux), cursor-cli (aarch64-darwin, x86_64-linux) and
+  nice-dcv-client (x86_64-linux, twice), each built from nixpkgs 478c8314389e
+  plus one patch (`strictdeps/trees/r43-*.diff`, `tree: "patch:<name>"`) so
+  that dependencies come from the binary cache.  All six jobs same as lax.
