@@ -41,12 +41,12 @@ esac
 
 uuid=$(cat /etc/xnulinux/root-uuid)
 cp --sparse=always /etc/xnulinux/pd.img /var/tmp/pd.img && chmod 644 /var/tmp/pd.img
-: > /var/tmp/console-in; : > /var/tmp/xnu-input; : > /var/tmp/xnu-fb.raw; truncate -s 1M /var/tmp/xnu-keystore.bin
+: > /var/tmp/xnu-input; : > /var/tmp/xnu-fb.raw; truncate -s 1M /var/tmp/xnu-keystore.bin
 echo e > /proc/irq/default_smp_affinity
 for f in /proc/irq/*/smp_affinity; do echo e > "$f" 2>/dev/null || true; done
 xnu() {	# xnu TREE: xnu.ko of TREE, run detached
   systemd-run --unit=xnulinux insmod "$(ko "$1" xnu)" mode=3 cpus=1 ram_mb=3072 image=xnu/kc-free.bin \
-    disk=/var/tmp/pd.img root_uuid="$uuid" boot_uuid="$uuid" preboot_uuid="$uuid" console_in=/var/tmp/console-in \
+    disk=/var/tmp/pd.img root_uuid="$uuid" boot_uuid="$uuid" preboot_uuid="$uuid" \
     input_in=/var/tmp/xnu-input fb_dump=/var/tmp/xnu-fb.raw keystore=/var/tmp/xnu-keystore.bin \
     'bootargs="amfi_get_out_of_my_way=1 lp-sip0=2050 bt-transport-override=10 -v"'
 }
@@ -65,13 +65,13 @@ if [ "$case" = n2 ]; then
   log "shell prompt $((SECONDS - start)) s after insmod xnu.ko"
   sleep 30
   for eol in '\n' '\r'; do
-    printf "uname -a; echo done-\$((6*7))$eol" >> /var/tmp/console-in
+    printf "uname -a; echo done-\$((6*7))$eol" | timeout 10 tee -a /dev/xnu-chan0 > /dev/null
     wait_for 120 on_console "done-42" && break
   done
   on_console "done-42" || { console > "$out/console.txt"; fail "the shell did not answer"; }
-  printf "sync; halt$eol" >> /var/tmp/console-in
-  wait_for 900 sh -c "dmesg | grep -a 'the hosted system halted'" || fail "no halt"
-  wait_for 300 sh -c "! systemctl is-active -q xnulinux"
+  printf "sync; halt$eol" | timeout 10 tee -a /dev/xnu-chan0 > /dev/null
+  wait_for 900 bash -c "dmesg | grep -a 'the hosted system halted'" || fail "no halt"
+  wait_for 300 bash -c "! systemctl is-active -q xnulinux"
   console > "$out/console.txt"
   dmesg > "$out/dmesg.txt"
   log "PureDarwin answered on the console and halted"
@@ -87,7 +87,7 @@ case $case in
   lpa2) symptom="no L1 table for the top window";;
   pie) symptom="Unable to handle kernel write to read-only memory";;
 esac
-wait_for 900 sh -c "dmesg | grep -a -F '$symptom'" || fail "HEAD: no '$symptom'"
+wait_for 900 bash -c "dmesg | grep -a -F '$symptom'" || fail "HEAD: no '$symptom'"
 sleep 10
 dmesg > "$out/dmesg.txt"
 dmesg | grep -a -E 'fki|xnu|Unable|ESR|FSC|Internal error|pc :|lr :' | grep -av 'darwin console' | tail -n 40

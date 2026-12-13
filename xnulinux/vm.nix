@@ -91,6 +91,7 @@ let
             wantedBy = [ "multi-user.target" ];
             after = [ "multi-user.target" ];
             path = with pkgs; [
+              bash
               kmod
               util-linux
               gnugrep
