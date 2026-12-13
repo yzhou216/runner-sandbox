@@ -7,17 +7,14 @@ let
 in
 {
   virtnbdbackup = p.virtnbdbackup.overrideAttrs (o: {
-    sandboxProbe = "dbg9";
+    sandboxProbe = "dbg10";
     preInstallCheck = ''
       set +e +o pipefail
-      DYLD_PRINT_LIBRARIES=1 ${py}/bin/python -c "import libvirt" > probe.out 2>&1
-      sed 's/<[0-9A-F-]*> //; s/dyld\[[0-9]*\]: //' probe.out > pr.out
-      n=$(grep -an "libcrypto\|libssl" pr.out | head -1 | cut -d: -f1)
-      echo "PROBE first ssl line: $n of $(wc -l < pr.out)"
-      if [ -n "$n" ]; then
-        sed -n "$((n>12?n-12:1)),$((n+3))p" pr.out | sed 's/^/PROBE ctx: /' | cut -c1-200
-      fi
-      grep -an "nix/store.*\(libvirt\|curl\|ssh\|gnutls\|ssl\|crypto\)" pr.out | sed 's/^/PROBE nixlib: /' | cut -c1-200 | head -20
+      printf 'import libvirt\n' > t.py
+      /usr/bin/lldb -b -o "breakpoint set -r OPENSSL_config" -o "breakpoint set -r OPENSSL_init_ssl" -o "breakpoint set -r ^OPENSSL_load_builtin_modules" -o run -o bt -o "continue" -o bt -o "continue" -o bt -- ${py}/bin/python t.py > lldb.out 2>&1
+      echo "PROBE lldb rc=$?"
+      grep -a "frame #\|stop reason\|Breakpoint\|error" lldb.out | sed 's/^/PROBE lldb: /' | cut -c1-260 > l.out
+      head -60 l.out
       echo "PROBE end"
       exit 1
     '';
