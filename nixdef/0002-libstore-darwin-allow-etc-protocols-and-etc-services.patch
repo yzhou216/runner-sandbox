@@ -1,0 +1,33 @@
+From efc003df14817fb5cfe087f6d90b83d3ba5c92ac Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 13 Dec 2026 07:40:20 -0800
+Subject: [PATCH 2/2] libstore/darwin: allow /etc/protocols and /etc/services
+ in the sandbox
+
+getprotobyname() and getservbyname() in Apple's libc read these files
+directly; in the sandbox they get EPERM and fail.  Some libraries treat
+EPERM as fatal, unlike the ENOENT of the Linux sandbox; for example
+modernc.org/libc panics.
+---
+ src/libstore/darwin/build/sandbox-defaults.sb | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/src/libstore/darwin/build/sandbox-defaults.sb b/src/libstore/darwin/build/sandbox-defaults.sb
+index cac1c104..3f8a6cdc 100644
+--- a/src/libstore/darwin/build/sandbox-defaults.sb
++++ b/src/libstore/darwin/build/sandbox-defaults.sb
+@@ -101,6 +101,11 @@ R""(
+ ; CoreFoundation and libicucore load their ICU data from here.
+ (allow file-read* (subpath "/usr/share/icu"))
+ 
++; Network databases read by getprotobyname(), getservbyname() and similar.
++(allow file-read*
++       (literal "/private/etc/protocols")
++       (literal "/private/etc/services"))
++
+ (allow file-read* (subpath "/usr/share/locale"))
+ 
+ ; This is mostly to get more specific log messages when builds try to
+-- 
+2.56.1
+

@@ -9,7 +9,7 @@
 #            __impureHostDeps before and after extending
 #            allowed-impure-host-deps
 #   paths    extra-sandbox-paths = /private/var/db/timezone /usr/share/icu
-#   patched  a daemon built from nixComponents_2_36 with nixdef/nix.patch
+#   patched  a daemon built from nixComponents_2_36 with nixdef/0*.patch
 # The host time zone is set to Asia/Tokyo first, to see whether builds read
 # it.  Writes results/<mode>.tsv, probe logs and one log per failure.
 set -euo pipefail
@@ -39,7 +39,7 @@ case $mode in
     start=$(date +%s)
     nixdrv=$(sudo /nix/var/nix/profiles/default/bin/nix-build --option sandbox false --no-out-link -E "
       let p = import ./nixpkgs { };
-      in (p.nixVersions.nixComponents_2_36.appendPatches [ $here/nix.patch ]).nix-cli")
+      in (p.nixVersions.nixComponents_2_36.appendPatches [ $(printf "%s " "$here"/0*.patch)]).nix-cli")
     echo "patched nix $nixdrv built in $(($(date +%s) - start)) s" | tee "$out/patched-nix.txt"
     { nix-store -qR "$nixdrv" | command grep -a nix-store | xargs -I{} grep -rl --text private/var/db/timezone {} || true; } | tee -a "$out/patched-nix.txt"
     sudo launchctl bootout system/org.nixos.nix-daemon
@@ -83,7 +83,7 @@ in p.$1.overrideAttrs { sandboxProbe = "nixdef"; }
 NIX
 }
 
-[ "${SHARD:-1}" = 1 ] || exit 0
+[ -f "$here/$SHARD.txt" ] || exit 0
 tsv=$out/$mode.tsv
 : >"$tsv"
 while read -r attr; do
@@ -96,4 +96,4 @@ while read -r attr; do
     status=fail
   fi
   printf '%s\t%s\t%s\n' "$attr" "$status" "$(($(date +%s) - start))" | tee -a "$tsv"
-done <"$here/shard.txt"
+done < <(cat "$here/$SHARD.txt")

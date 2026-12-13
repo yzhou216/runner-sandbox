@@ -18,7 +18,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [default]
+        include:
+          - { mode: default, shard: go }
+          - { mode: patched, shard: all }
     runs-on: macos-latest
     timeout-minutes: 355
     steps:
@@ -30,7 +32,7 @@ jobs:
       - name: Probe and build
         env:
           REV: a39616e2c1c51a6ce9c7476f98004d7c4723dc06
-          SHARD: "0"
+          SHARD: ${{ matrix.shard }}
         run: bash -x nixdef/run.sh ${{ matrix.mode }}
       - name: Pack the results
         if: always()
@@ -38,5 +40,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: results-${{ matrix.mode }}
+          name: results-${{ matrix.mode }}-${{ matrix.shard }}
           path: results.tar

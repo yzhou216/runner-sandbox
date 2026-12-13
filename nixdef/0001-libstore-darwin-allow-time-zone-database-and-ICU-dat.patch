@@ -1,0 +1,68 @@
+From 21e18db04103dfd0739e66977843f7f71c423e23 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 13 Dec 2026 06:56:02 -0800
+Subject: [PATCH 1/2] libstore/darwin: allow time zone database and ICU data in
+ the sandbox
+
+On current macOS, /usr/share/zoneinfo is a symlink to
+/var/db/timezone/zoneinfo.  Seatbelt checks both the symlink and its
+resolved target (/private/var/db/timezone/tz/<version>/zoneinfo/...), so
+the existing (subpath "/usr/share/zoneinfo") rule never allowed reading
+a zone file, and libc silently fell back to UTC for TZ=<area>/<city>.
+Allow the target directory as well.  /etc/localtime stays denied, so
+builds keep UTC as the default zone.
+
+Also allow /usr/share/icu, the data file of the system libicucore.
+CoreFoundation number and date formatters return NULL without it, which
+crashes for example SCNetworkInterfaceGetLocalizedDisplayName.
+
+__impureHostDeps cannot request either directory, because both are
+outside the default allowed-impure-host-deps.
+---
+ doc/manual/rl-next/darwin-sandbox-timezone-icu.md | 11 +++++++++++
+ src/libstore/darwin/build/sandbox-defaults.sb     | 11 +++++++++--
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+ create mode 100644 doc/manual/rl-next/darwin-sandbox-timezone-icu.md
+
+diff --git a/doc/manual/rl-next/darwin-sandbox-timezone-icu.md b/doc/manual/rl-next/darwin-sandbox-timezone-icu.md
+new file mode 100644
+index 00000000..90c9ed1a
+--- /dev/null
++++ b/doc/manual/rl-next/darwin-sandbox-timezone-icu.md
+@@ -0,0 +1,11 @@
++---
++synopsis: The Darwin sandbox allows the time zone database and ICU data
++prs: []
++---
++
++On macOS, `/usr/share/zoneinfo` is a symlink into `/private/var/db/timezone`, and the sandbox checks both the symlink and its target, so the existing allowance for `/usr/share/zoneinfo` had no effect.
++Builds now get read access to `/private/var/db/timezone`, so `tzset()` with `TZ=Europe/Vienna` and similar zone names works instead of falling back to UTC.
++`/etc/localtime` stays inaccessible, so builds still default to UTC.
++
++Builds also get read access to `/usr/share/icu`, the ICU data of `libicucore` that CoreFoundation loads.
++Without it, programs that format numbers or dates through CoreFoundation, such as `dumpcap -D`, crash.
+diff --git a/src/libstore/darwin/build/sandbox-defaults.sb b/src/libstore/darwin/build/sandbox-defaults.sb
+index dd6a064c..cac1c104 100644
+--- a/src/libstore/darwin/build/sandbox-defaults.sb
++++ b/src/libstore/darwin/build/sandbox-defaults.sb
+@@ -91,8 +91,15 @@ R""(
+ ; Does nothing, but reduces build noise.
+ (allow file* (literal "/dev/dtracehelper"))
+ 
+-; Allow access to zoneinfo since libSystem needs it.
+-(allow file-read* (subpath "/usr/share/zoneinfo"))
++; Allow access to the time zone database since libSystem needs it.
++; /usr/share/zoneinfo is a symlink into /private/var/db/timezone, and the
++; sandbox checks both a symlink and its target, so allow the target as well.
++(allow file-read*
++       (subpath "/usr/share/zoneinfo")
++       (subpath "/private/var/db/timezone"))
++
++; CoreFoundation and libicucore load their ICU data from here.
++(allow file-read* (subpath "/usr/share/icu"))
+ 
+ (allow file-read* (subpath "/usr/share/locale"))
+ 
+-- 
+2.56.1
+
