@@ -1,4 +1,3 @@
-v0-none	-	-	-	proj
 v1-tool-options	JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true	-	-	proj
-n0-none	-	-	-	proj-nojv
-n1-tool-options	JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true	-	-	proj-nojv
+i-disable	JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true	-	--init-script @HERE@/init-disable.gradle	proj
+i-launcher	JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true	-	--init-script @HERE@/init-launcher.gradle --stacktrace	proj

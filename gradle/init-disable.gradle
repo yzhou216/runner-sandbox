@@ -1,0 +1,3 @@
+allprojects {
+    tasks.withType(org.gradle.api.plugins.quality.Checkstyle).configureEach { enabled = false }
+}

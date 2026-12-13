@@ -1,0 +1,14 @@
+import org.gradle.jvm.toolchain.JavaLauncher
+import org.gradle.api.file.RegularFile
+
+allprojects {
+    tasks.withType(org.gradle.api.plugins.quality.Checkstyle).configureEach { t ->
+        def orig = t.javaLauncher
+        t.javaLauncher.set(orig.map { JavaLauncher l ->
+            def shim = new File(System.getenv('TMPDIR') ?: '/tmp', 'ipv4-java')
+            shim.text = "#!/bin/sh\nexec '${l.executablePath.asFile}' -Djava.net.preferIPv4Stack=true \"\$@\"\n"
+            shim.setExecutable(true)
+            [getMetadata: { l.metadata }, getExecutablePath: { [getAsFile: { shim }] as RegularFile }] as JavaLauncher
+        })
+    }
+}

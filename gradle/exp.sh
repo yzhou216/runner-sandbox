@@ -67,6 +67,7 @@ while IFS=$'\t' read -r name envs props args project; do
   [ "$props" = - ] || printf "%b\n" "$props" >>"$guh/gradle.properties"
   [ "$envs" = - ] && envs=
   [ "$args" = - ] && args=
+  args=${args//@HERE@/$here}
   [ "$project" = - ] && project=
   log=$top/results/$name.log
   start=$(date +%s)
@@ -79,3 +80,10 @@ while IFS=$'\t' read -r name envs props args project; do
     command grep -aE '^> Task :(checkstyle|test|compileJava)|FAILED|BUILD|Operation not permitted|Could not connect' "$log" | sort | uniq -c | sed 's/^/    /'
   } | tee -a "$top/results/summary.txt"
 done <"$here/variants.txt"
+
+# Does a copied java binary get its own java.home?
+shim=$top/shimjdk
+rm -rf "$shim" && mkdir -p "$shim/bin" && cp "$jdk/bin/java" "$shim/bin/java"
+for d in lib conf legal release; do [ -e "$jdk/$d" ] && ln -s "$jdk/$d" "$shim/$d"; done
+"$shim/bin/java" -XshowSettings:properties -version 2>&1 | command grep -a "java.home" | tee -a "$top/results/shim.txt"
+echo "real: $("$jdk/bin/java" -XshowSettings:properties -version 2>&1 | command grep -a java.home)" | tee -a "$top/results/shim.txt"
