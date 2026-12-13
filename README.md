@@ -4,44 +4,33 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Nixpkgs on aarch64-darwin: pyshark, wireshark and dependents under sandbox = true
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Nixpkgs `a39616e2c1c51a6ce9c7476f98004d7c4723dc06`, runner `macos-latest`
+(macOS 26.7, Apple M1).  Files are in `sbwire/`.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+Results:
 
-## Setup
+- `wireshark` (wireshark-qt 4.6.10) builds with `sandbox = true`, run
+  48879297984.  The 5.0.0 failure of PR 596904 is a CMake check, "Qt version
+  6.12.0 requires CMAKE_OSX_DEPLOYMENT_TARGET (14.0) >= 14.4", not the sandbox.
+- `python3Packages.pyshark` fails with `sandbox = true` and passes with
+  `sandbox = false` (run 48879297984): four `test_get_dumpcap_interface_parameter`
+  cases run `tshark -D`, which exits 13 because `dumpcap -D` segfaults.
+- `dissect-cobaltstrike` and `python-roborock` only fail because pyshark does.
+- Cause: backtrace (run 49072458599) is `if_info_new` ->
+  `SCNetworkInterfaceGetLocalizedDisplayName` -> `localizeNumberString` ->
+  `CFNumberFormatterCreateNumberFromString` with a NULL formatter.  `fs_usage`
+  (run 49074882017) shows it reads `/usr/share/icu/icudt78l*`, and denying
+  `/usr/share/icu` alone reproduces the segfault under `sandbox-exec`.  The
+  Nix sandbox does not allow that path, and requesting it as an impure host
+  dependency is refused: "requested impure path '/usr/share/icu', but it was
+  not in allowed-impure-host-deps" (run 49094873204).
+- Fix: disable `test_get_dumpcap_interface_parameter` on Darwin in pyshark
+  (`sbwire/fix.patch`).  With it, pyshark, dissect-cobaltstrike and
+  python-roborock pass with `sandbox = true`, and pyshark passes with
+  `sandbox = false` (run 49096858553).
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+Runs: 48879297984 (master triage), 48955754107, 49042361133, 49072458599,
+49074882017 (diagnosis), 49094873204 (impure host dependency), 49096858553
+(fixed).
