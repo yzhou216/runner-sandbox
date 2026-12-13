@@ -84,6 +84,7 @@ let
             sharedDirectories.out = {
               source = ''"$XNU_OUT"'';
               target = "/out";
+              writable = true;
             };
           };
           systemd.services.xnu-check = {
@@ -105,7 +106,7 @@ let
             };
             script = ''
               rc=0; ${pkgs.bash}/bin/bash ${./check.sh} || rc=$?
-              echo "$rc" > /out/status
+              echo "$rc" > /out/status || echo "status: $rc"
               sync
               systemctl poweroff --force --force
             '';

@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+rc=0; err=$(insmod "$(ko fix fki)" $carve 2>&1) || rc=$?#!/usr/bin/env bash
 # SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
@@ -26,7 +26,7 @@ dmesg | grep -a -E 'CPU features: detected|Virtual address|LPA2|S1PIE' | tee "$o
 dmesg -C
 rc=0; insmod "$(ko fix fki)" $carve 2> "$out/insmod-fix-fki.txt" || rc=$?
 dmesg | grep -a 'fki:' | tee "$out/fix-fki-dmesg.txt"
-log "insmod of the fixed fki.ko: $rc, $(cat "$out/insmod-fix-fki.txt")"
+log "insmod of the fixed fki.ko: $rc, $err"
 case $case in
   lpa2)
     [ "$rc" != 0 ] || fail "the fixed fki.ko loaded"
