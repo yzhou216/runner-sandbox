@@ -5,7 +5,14 @@
 # Runs gradle/exp.sh, which tries Gradle on aarch64-darwin under a Seatbelt
 # profile with the loopback rules of Nix's sandbox.
 name: nixpkgs darwin sandbox gradle
-on: push
+on:
+  push:
+    paths:
+      - .github/workflows/nixpkgs-darwin-sandbox-gradle.yml
+      - gradle/exp.sh
+      - gradle/variants.txt
+      - gradle/Net.java
+      - gradle/proj*/**
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
