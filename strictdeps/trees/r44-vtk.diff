@@ -1,0 +1,20 @@
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index 6266a60126d1..69005c22e3e2 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -144,10 +144,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = sourceSha256;
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config # required for finding MySQl
++    sqlite # ThirdParty/sqlite looks up the sqlite3 binary
+   ]
++  # FindMPI runs the mpicc compiler wrapper from PATH
++  ++ lib.optional mpiSupport mpi
+   ++ lib.optionals pythonSupport [
+     python3Packages.python
+     python3Packages.pythonRecompileBytecodeHook

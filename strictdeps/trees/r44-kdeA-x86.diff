@@ -1,0 +1,241 @@
+diff --git a/pkgs/kde/gear/kate/default.nix b/pkgs/kde/gear/kate/default.nix
+index 622787ac3877..5232287a3245 100644
+--- a/pkgs/kde/gear/kate/default.nix
++++ b/pkgs/kde/gear/kate/default.nix
+@@ -1,4 +1,11 @@
+-{ mkKdeDerivation }:
++{
++  bashNonInteractive,
++  mkKdeDerivation,
++}:
+ mkKdeDerivation {
+   pname = "kate";
++
++  extraBuildInputs = [
++    bashNonInteractive # Shebang of bin/exec_inspect.sh
++  ];
+ }
+diff --git a/pkgs/kde/gear/kcachegrind/default.nix b/pkgs/kde/gear/kcachegrind/default.nix
+index 638a7c8d1dea..74fcdfd9921c 100644
+--- a/pkgs/kde/gear/kcachegrind/default.nix
++++ b/pkgs/kde/gear/kcachegrind/default.nix
+@@ -1,6 +1,8 @@
+ {
+   lib,
+   mkKdeDerivation,
++  python3,
++  php,
+   qttools,
+   graphviz,
+ }:
+@@ -8,6 +10,10 @@ mkKdeDerivation {
+   pname = "kcachegrind";
+ 
+   extraNativeBuildInputs = [ qttools ];
++  extraBuildInputs = [
++    python3 # Shebang of bin/hotshot2calltree
++    php # Shebang of bin/pprof2calltree
++  ];
+ 
+   qtWrapperArgs = [
+     "--suffix"
+diff --git a/pkgs/kde/gear/kdevelop/default.nix b/pkgs/kde/gear/kdevelop/default.nix
+index 5a2b02b41530..52f2880f0b3d 100644
+--- a/pkgs/kde/gear/kdevelop/default.nix
++++ b/pkgs/kde/gear/kdevelop/default.nix
+@@ -1,4 +1,5 @@
+ {
++  bashNonInteractive,
+   lib,
+   mkKdeDerivation,
+   qtwebengine,
+@@ -28,6 +29,7 @@ mkKdeDerivation {
+   ];
+ 
+   extraBuildInputs = [
++    bashNonInteractive # Shebangs of bin/kdevelop! and bin/kdevplatform_shell_environment.sh
+     qttools
+     apr
+     aprutil
+diff --git a/pkgs/kde/gear/kig/default.nix b/pkgs/kde/gear/kig/default.nix
+index dd2f827e1afd..093f3f79e436 100644
+--- a/pkgs/kde/gear/kig/default.nix
++++ b/pkgs/kde/gear/kig/default.nix
+@@ -1,4 +1,11 @@
+-{ mkKdeDerivation }:
++{
++  mkKdeDerivation,
++  python3,
++}:
+ mkKdeDerivation {
+   pname = "kig";
++
++  extraBuildInputs = [
++    python3 # Shebang of bin/pykig.py
++  ];
+ }
+diff --git a/pkgs/kde/gear/kmix/default.nix b/pkgs/kde/gear/kmix/default.nix
+index 9b9c8bc0076d..2311487c5a39 100644
+--- a/pkgs/kde/gear/kmix/default.nix
++++ b/pkgs/kde/gear/kmix/default.nix
+@@ -1,4 +1,5 @@
+ {
++  bashNonInteractive,
+   mkKdeDerivation,
+ 
+   alsa-lib,
+@@ -9,6 +10,7 @@ mkKdeDerivation {
+   pname = "kmix";
+ 
+   extraBuildInputs = [
++    bashNonInteractive # Shebang of bin/kmixremote
+     alsa-lib
+     libcanberra
+     libpulseaudio
+diff --git a/pkgs/kde/gear/konsole/default.nix b/pkgs/kde/gear/konsole/default.nix
+index 42aa2a042ea1..4b55109fc161 100644
+--- a/pkgs/kde/gear/konsole/default.nix
++++ b/pkgs/kde/gear/konsole/default.nix
+@@ -1,4 +1,5 @@
+ {
++  bashNonInteractive,
+   mkKdeDerivation,
+   qtmultimedia,
+   libssh,
+@@ -7,6 +8,7 @@ mkKdeDerivation {
+   pname = "konsole";
+ 
+   extraBuildInputs = [
++    bashNonInteractive # Shebang of bin/konsoleprofile
+     qtmultimedia
+ 
+     libssh
+diff --git a/pkgs/kde/third-party/krohnkite/default.nix b/pkgs/kde/third-party/krohnkite/default.nix
+index 9e04affd9085..1f3d339b2ab4 100644
+--- a/pkgs/kde/third-party/krohnkite/default.nix
++++ b/pkgs/kde/third-party/krohnkite/default.nix
+@@ -5,6 +5,7 @@
+   fetchFromCodeberg,
+   kwin,
+   kpackage,
++  python3,
+   zip,
+ }:
+ buildNpmPackage (finalAttrs: {
+@@ -22,6 +23,10 @@ buildNpmPackage (finalAttrs: {
+ 
+   dontWrapQtApps = true;
+ 
++  buildInputs = [
++    python3 # Shebangs of share/kwin/scripts/krohnkite/contents/code/collect-diagnostics.py and install-icons.py
++  ];
++
+   nativeBuildInputs = [
+     kpackage
+     zip
+diff --git a/pkgs/kde/plasma/aurorae/default.nix b/pkgs/kde/plasma/aurorae/default.nix
+index 03cb5174b4d0..4e457e7aefed 100644
+--- a/pkgs/kde/plasma/aurorae/default.nix
++++ b/pkgs/kde/plasma/aurorae/default.nix
+@@ -1,4 +1,5 @@
+ {
++  bashNonInteractive,
+   mkKdeDerivation,
+   qttools,
+ }:
+@@ -10,5 +11,8 @@ mkKdeDerivation {
+     ./0001-follow-symlinks.patch
+   ];
+ 
+-  extraBuildInputs = [ qttools ];
++  extraBuildInputs = [
++    bashNonInteractive # Shebang of libexec/plasma-apply-aurorae
++    qttools
++  ];
+ }
+diff --git a/pkgs/kde/plasma/kde-cli-tools/default.nix b/pkgs/kde/plasma/kde-cli-tools/default.nix
+index 45b3040e6d9f..5aea0bc2ecb6 100644
+--- a/pkgs/kde/plasma/kde-cli-tools/default.nix
++++ b/pkgs/kde/plasma/kde-cli-tools/default.nix
+@@ -1,9 +1,13 @@
+ {
++  bashNonInteractive,
+   mkKdeDerivation,
+   qtsvg,
+ }:
+ mkKdeDerivation {
+   pname = "kde-cli-tools";
+ 
+-  extraBuildInputs = [ qtsvg ];
++  extraBuildInputs = [
++    bashNonInteractive # Shebangs of bin/kinfo and libexec/kf6/kdeeject
++    qtsvg
++  ];
+ }
+diff --git a/pkgs/kde/plasma/kwallet-pam/default.nix b/pkgs/kde/plasma/kwallet-pam/default.nix
+index 4dc35d59f485..a59384cc9031 100644
+--- a/pkgs/kde/plasma/kwallet-pam/default.nix
++++ b/pkgs/kde/plasma/kwallet-pam/default.nix
+@@ -1,4 +1,5 @@
+ {
++  bashNonInteractive,
+   lib,
+   mkKdeDerivation,
+   pkg-config,
+@@ -15,6 +16,7 @@ mkKdeDerivation {
+ 
+   extraNativeBuildInputs = [ pkg-config ];
+   extraBuildInputs = [
++    bashNonInteractive # Shebang of libexec/pam_kwallet_init
+     pam
+     libgcrypt
+   ];
+diff --git a/pkgs/by-name/qt/qtcreator/package.nix b/pkgs/by-name/qt/qtcreator/package.nix
+index 45a4fd55fc87..fd05b80f4548 100644
+--- a/pkgs/by-name/qt/qtcreator/package.nix
++++ b/pkgs/by-name/qt/qtcreator/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  bashNonInteractive,
+   fetchurl,
+   cmake,
+   pkg-config,
+@@ -21,6 +22,7 @@
+ }:
+ let
+   pname = "qtcreator";
++  qttools = qt6.qttools.override { withClang = true; };
+   version = "20.0.1";
+   src = fetchurl {
+     url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
+@@ -40,10 +42,12 @@ in
+ stdenv'.mkDerivation {
+   inherit pname version src;
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-    (qt6.qttools.override { withClang = true; })
++    qttools
+     qt6.wrapQtAppsHook
+     python3
+     ninja
+@@ -51,6 +55,7 @@ stdenv'.mkDerivation {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of qtcreator.sh
+     qt6.qtbase
+     qt6.qtdoc
+     qt6.qtsvg
+@@ -62,6 +67,7 @@ stdenv'.mkDerivation {
+     qt6.qt5compat
+     qt6.qtdeclarative
+     qt6.qtquicktimeline
++    qttools # Designer and Help plugins link its libraries
+     yaml-cpp
+     litehtml
+     libsecret

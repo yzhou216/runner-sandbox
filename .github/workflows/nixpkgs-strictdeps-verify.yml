@@ -24,12 +24,26 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: x86_64-linux-r43-paraview, runner: ubuntu-latest, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r43-paraview", structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r43-paraview, runner: ubuntu-24.04-arm, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r43-paraview", structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-darwin-r43-cursor, runner: macos-latest, tree: "patch:r43-cursor-cli", structured: "true", keeplogs: "true", check: "" }
-          - { batch: x86_64-linux-r43-cursor, runner: ubuntu-latest, tree: "patch:r43-cursor-cli", structured: "true", keeplogs: "true", check: "" }
-          - { batch: x86_64-linux-r43-dcv-a, runner: ubuntu-latest, tree: "patch:r43-nice-dcv-client", structured: "true", keeplogs: "true", check: "" }
-          - { batch: x86_64-linux-r43-dcv-b, runner: ubuntu-latest, tree: "patch:r43-nice-dcv-client", structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r44-vtk, runner: ubuntu-latest, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-vtk", structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r44-swift, runner: ubuntu-latest, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-swift", structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r44-kdea, runner: ubuntu-latest, cores: "2", max_jobs: "2", timeout: 360, buildminutes: "335", tree: "patch:r44-kdeA-x86", structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r44-kdeb, runner: ubuntu-latest, cores: "2", max_jobs: "2", timeout: 360, buildminutes: "335", tree: "patch:r44-kdeB-x86", structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r44-qt, runner: ubuntu-latest, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-qt-x86", structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r44-hooks, runner: ubuntu-latest, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-hooks", structured: "true", keeplogs: "true", hooks: 837b9db05d966acfee7a25e0039183c19108183a, check: "" }
+          - { batch: aarch64-linux-r44-vtk, runner: ubuntu-24.04-arm, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-vtk", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r44-swift, runner: ubuntu-24.04-arm, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-swift", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r44-kdea, runner: ubuntu-24.04-arm, cores: "2", max_jobs: "2", timeout: 360, buildminutes: "335", tree: "patch:r44-kdeA-a64l", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r44-kdeb, runner: ubuntu-24.04-arm, cores: "2", max_jobs: "2", timeout: 360, buildminutes: "335", tree: "patch:r44-kdeB-a64l", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r44-qt, runner: ubuntu-24.04-arm, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-qt-a64l", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r44-hooks, runner: ubuntu-24.04-arm, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-hooks", structured: "true", keeplogs: "true", hooks: 837b9db05d966acfee7a25e0039183c19108183a, check: "" }
+          - { batch: x86_64-linux-r44-rocm1, runner: ubuntu-latest, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-rocm1", structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r44-rocm2, runner: ubuntu-latest, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-rocm2", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r44-pws, runner: ubuntu-24.04-arm, cores: "4", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-pws", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r44-misc, runner: ubuntu-24.04-arm, cores: "2", max_jobs: "2", timeout: 360, buildminutes: "335", tree: "patch:r44-misc-a64l", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-darwin-r44-vtk, runner: macos-latest, cores: "3", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-vtk", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-darwin-r44-swift, runner: macos-latest, cores: "3", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-swift", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-darwin-r44-dqt, runner: macos-latest, cores: "3", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-dqt", structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-darwin-r44-hooks, runner: macos-latest, cores: "3", max_jobs: "1", timeout: 360, buildminutes: "335", tree: "patch:r44-hooks", structured: "true", keeplogs: "true", hooks: 837b9db05d966acfee7a25e0039183c19108183a, check: "" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: ${{ matrix.timeout || 355 }}
     steps:

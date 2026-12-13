@@ -1,0 +1,26 @@
+diff --git a/pkgs/by-name/ku/kuro/package.nix b/pkgs/by-name/ku/kuro/package.nix
+index 9e1d1f4ebf36..798a68ff39d7 100644
+--- a/pkgs/by-name/ku/kuro/package.nix
++++ b/pkgs/by-name/ku/kuro/package.nix
+@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     yarnConfigHook
+     yarnBuildHook
+diff --git a/pkgs/by-name/ga/gatsby-cli/package.nix b/pkgs/by-name/ga/gatsby-cli/package.nix
+index 5b1ee7c1e0a7..22cd3fdbcfd9 100644
+--- a/pkgs/by-name/ga/gatsby-cli/package.nix
++++ b/pkgs/by-name/ga/gatsby-cli/package.nix
+@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "--include-dependencies"
+   ];
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     yarnConfigHook
+     yarnBuildHook

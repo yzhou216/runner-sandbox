@@ -1,0 +1,69 @@
+diff --git a/pkgs/development/rocm-modules/migraphx/default.nix b/pkgs/development/rocm-modules/migraphx/default.nix
+index dfa8bd5ea457..0301baef4863 100644
+--- a/pkgs/development/rocm-modules/migraphx/default.nix
++++ b/pkgs/development/rocm-modules/migraphx/default.nix
+@@ -84,6 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-oDVJn2vwSoLxrA5ynRduZ3uRR8XhBa0pAf3Vyx7o3HE=";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     pkg-config
+     cmake
+@@ -103,6 +105,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    # cmake package configs, found through CMAKE_PREFIX_PATH
++    clr
++    rocm-cmake
+     openmp
+     rocblas
+     hipblas-common
+diff --git a/pkgs/development/rocm-modules/mivisionx/default.nix b/pkgs/development/rocm-modules/mivisionx/default.nix
+index a7eb4e647e44..31ec861c9b20 100644
+--- a/pkgs/development/rocm-modules/mivisionx/default.nix
++++ b/pkgs/development/rocm-modules/mivisionx/default.nix
+@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
+   ];
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     rocm-cmake
+@@ -67,6 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    # cmake package configs, found through CMAKE_PREFIX_PATH
++    rocm-cmake
++    clr
+     rpp
+     openmp
+     half
+diff --git a/pkgs/development/rocm-modules/rccl/default.nix b/pkgs/development/rocm-modules/rccl/default.nix
+index 1dbcd0c84945..5e476a819521 100644
+--- a/pkgs/development/rocm-modules/rccl/default.nix
++++ b/pkgs/development/rocm-modules/rccl/default.nix
+@@ -63,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   requiredSystemFeatures = [ "big-parallel" ]; # Very resource intensive LTO
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     rocm-cmake
+@@ -75,6 +77,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    # cmake package configs, found through CMAKE_PREFIX_PATH
++    rocm-cmake
++    clr
+     rocm-smi
+     fmt
+     gtest

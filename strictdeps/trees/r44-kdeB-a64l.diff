@@ -1,0 +1,143 @@
+diff --git a/pkgs/kde/misc/ktextaddons/default.nix b/pkgs/kde/misc/ktextaddons/default.nix
+index d421ed161221..66fbbc43f5dd 100644
+--- a/pkgs/kde/misc/ktextaddons/default.nix
++++ b/pkgs/kde/misc/ktextaddons/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   mkKdeDerivation,
+   fetchurl,
++  python3,
+   qtspeech,
+   qttools,
+   kxmlgui,
+@@ -16,6 +17,7 @@ mkKdeDerivation rec {
+   };
+ 
+   extraBuildInputs = [
++    python3 # Shebangs of bin/kokoro_helper.py and bin/whisper_helper.py
+     qtspeech
+     qttools
+     kxmlgui
+diff --git a/pkgs/kde/gear/kdepim-addons/default.nix b/pkgs/kde/gear/kdepim-addons/default.nix
+index d66f0d4cb395..1ac413faa561 100644
+--- a/pkgs/kde/gear/kdepim-addons/default.nix
++++ b/pkgs/kde/gear/kdepim-addons/default.nix
+@@ -1,6 +1,7 @@
+ {
+   mkKdeDerivation,
+   sources,
++  bashNonInteractive,
+   pkg-config,
+   rustPlatform,
+   cargo,
+@@ -30,6 +31,7 @@ mkKdeDerivation rec {
+   ];
+ 
+   extraBuildInputs = [
++    bashNonInteractive # Shebangs of bin/kmail_antivir.sh, bin/kmail_clamav.sh, bin/kmail_fprot.sh and bin/kmail_sav.sh
+     discount
+     corrosion
+     alpaka
+diff --git a/pkgs/kde/gear/konversation/default.nix b/pkgs/kde/gear/konversation/default.nix
+index b78bb62f62fc..cde76571dfc9 100644
+--- a/pkgs/kde/gear/konversation/default.nix
++++ b/pkgs/kde/gear/konversation/default.nix
+@@ -1,5 +1,7 @@
+ {
++  bashNonInteractive,
+   mkKdeDerivation,
++  python3,
+   qttools,
+   qtmultimedia,
+   qt5compat,
+@@ -7,7 +9,11 @@
+ mkKdeDerivation {
+   pname = "konversation";
+ 
+-  extraBuildInputs = [ qt5compat ];
++  extraBuildInputs = [
++    bashNonInteractive # Shebangs of share/konversation/scripts/gauge and share/konversation/scripts/tinyurl
++    python3 # Shebangs of share/konversation/scripts/bug, cmd, media, sayclip, sysinfo
++    qt5compat
++  ];
+   extraNativeBuildInputs = [
+     qtmultimedia
+     qttools
+diff --git a/pkgs/kde/plasma/plasma-bigscreen/default.nix b/pkgs/kde/plasma/plasma-bigscreen/default.nix
+index f87dd20705b7..823d0b95e5db 100644
+--- a/pkgs/kde/plasma/plasma-bigscreen/default.nix
++++ b/pkgs/kde/plasma/plasma-bigscreen/default.nix
+@@ -1,4 +1,5 @@
+ {
++  bashNonInteractive,
+   lib,
+   mkKdeDerivation,
+   plasma-workspace,
+@@ -30,6 +31,7 @@ mkKdeDerivation {
+   ];
+ 
+   extraBuildInputs = [
++    bashNonInteractive # Shebangs of bin/plasma-bigscreen-common-env, -swap-session and -wayland
+     qtwebengine
+ 
+     kdeconnect-kde
+diff --git a/pkgs/kde/plasma/plasma-login-manager/default.nix b/pkgs/kde/plasma/plasma-login-manager/default.nix
+index 47ebbef47cd7..78b524967cb9 100644
+--- a/pkgs/kde/plasma/plasma-login-manager/default.nix
++++ b/pkgs/kde/plasma/plasma-login-manager/default.nix
+@@ -1,4 +1,5 @@
+ {
++  bashNonInteractive,
+   lib,
+   mkKdeDerivation,
+   replaceVars,
+@@ -24,7 +25,10 @@ mkKdeDerivation {
+     qttools
+   ];
+ 
+-  extraBuildInputs = [ pam ];
++  extraBuildInputs = [
++    bashNonInteractive # Shebangs of share/plasmalogin/scripts/{wayland-session,Xsession,Xsetup,Xstop}
++    pam
++  ];
+ 
+   extraCmakeFlags = [
+     "-DUID_MIN=1000"
+diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
+index ab531cd9b4ab..fbbbd3eab3b3 100644
+--- a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
++++ b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   fetchFromGitHub,
+   cmake,
+   kdePackages,
+@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebangs of contents/ui/tools/list_presets.sh
+     kdePackages.plasma-desktop
+   ];
+ 
+diff --git a/pkgs/kde/plasma/plasma-mobile/default.nix b/pkgs/kde/plasma/plasma-mobile/default.nix
+index f0af2072c00a..7938c6efd3a6 100644
+--- a/pkgs/kde/plasma/plasma-mobile/default.nix
++++ b/pkgs/kde/plasma/plasma-mobile/default.nix
+@@ -1,4 +1,5 @@
+ {
++  bashNonInteractive,
+   mkKdeDerivation,
+   pkg-config,
+   qtsensors,
+@@ -10,6 +11,7 @@ mkKdeDerivation {
+ 
+   extraNativeBuildInputs = [ pkg-config ];
+   extraBuildInputs = [
++    bashNonInteractive # Shebang of bin/startplasmamobile
+     qtsensors
+     qtwayland
+   ];

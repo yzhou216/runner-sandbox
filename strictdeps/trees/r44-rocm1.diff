@@ -1,0 +1,46 @@
+diff --git a/pkgs/development/rocm-modules/rocfft/default.nix b/pkgs/development/rocm-modules/rocfft/default.nix
+index c48529ac5a83..a6d24c849166 100644
+--- a/pkgs/development/rocm-modules/rocfft/default.nix
++++ b/pkgs/development/rocm-modules/rocfft/default.nix
+@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+   sourceRoot = "${finalAttrs.src.name}/projects/rocfft";
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     clr
+@@ -42,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    # cmake package configs, found through CMAKE_PREFIX_PATH
++    rocm-cmake
++    clr
+     sqlite
+     hiprand
+   ];
+diff --git a/pkgs/development/rocm-modules/hipfft/default.nix b/pkgs/development/rocm-modules/hipfft/default.nix
+index 62c98375d029..ce5abc86f4bf 100644
+--- a/pkgs/development/rocm-modules/hipfft/default.nix
++++ b/pkgs/development/rocm-modules/hipfft/default.nix
+@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+   sourceRoot = "${finalAttrs.src.name}/projects/hipfft";
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     clr
+     cmake
+@@ -56,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    # cmake package configs, found through CMAKE_PREFIX_PATH
++    rocm-cmake
++    clr
+     rocfft
+   ]
+   ++ lib.optionals (buildTests || buildBenchmarks || buildSamples) [

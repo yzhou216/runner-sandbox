@@ -1,0 +1,18 @@
+diff --git a/pkgs/kde/plasma/plasma-workspace/default.nix b/pkgs/kde/plasma/plasma-workspace/default.nix
+index 782cc41d9c23..e0e08936cbe9 100644
+--- a/pkgs/kde/plasma/plasma-workspace/default.nix
++++ b/pkgs/kde/plasma/plasma-workspace/default.nix
+@@ -1,4 +1,5 @@
+ {
++  bashNonInteractive,
+   lib,
+   mkKdeDerivation,
+   replaceVars,
+@@ -64,6 +65,7 @@ mkKdeDerivation {
+   ];
+ 
+   extraBuildInputs = [
++    bashNonInteractive # Shebangs of libexec/fontinst_x11 and libexec/plasma-dbus-run-session-if-needed
+     qtlocation
+     qtpositioning
+     qtsvg

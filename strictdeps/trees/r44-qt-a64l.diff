@@ -1,0 +1,285 @@
+diff --git a/pkgs/development/compilers/fpc/libqtpas.nix b/pkgs/development/compilers/fpc/libqtpas.nix
+index 32307b1cf1d9..bf6bdbf66d41 100644
+--- a/pkgs/development/compilers/fpc/libqtpas.nix
++++ b/pkgs/development/compilers/fpc/libqtpas.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation {
+       --replace 'target.path = $$[QT_INSTALL_LIBS]' "target.path = $out/lib"
+   '';
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [ qmake ];
+ 
+   # Tell qmake to embed an absolute library path on macOS.
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 5ef17e29aa22..1d2ec39d77dc 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -308,6 +308,10 @@ let
+             makeBinaryWrapper
+           ]
+           ++ lib.optional stdenv.hostPlatform.isLinux qtwayland.dev;
++          # Host platform qtwayland for the wrappers.  With strictDeps and in
++          # cross builds, qtHostPathHook ignores the build platform copy above,
++          # which then only provides tools on PATH, such as qmlcachegen.
++          depsTargetTargetPropagated = lib.optional stdenv.targetPlatform.isLinux qtwayland.dev;
+           passthru.tests = callPackages ../../qt-6/tests/wrap-qt-apps-hook.nix {
+             inherit qtbase wrapQtAppsHook;
+           };
+diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+index 1a9b94032868..50ce29f850ed 100644
+--- a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+@@ -57,6 +57,9 @@ qmakePathHook() {
+     fi
+ }
+ envBuildHostHooks+=(qmakePathHook)
++# With strictDeps, the hook above only sees nativeBuildInputs.  The Qt modules
++# that qmake builds against are in buildInputs, so look at those too.
++envHostTargetHooks+=(qmakePathHook)
+ 
+ # Propagate any runtime dependency of the building package.
+ # Each dependency is propagated to the user environment and as a build
+diff --git a/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix b/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
+index df1c9bf14884..e92e096bdb02 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
+@@ -3,6 +3,9 @@
+ qtModule {
+   pname = "qtgraphicaleffects";
+   propagatedBuildInputs = [ qtdeclarative ];
++  nativeBuildInputs = [
++    qtdeclarative # qmlcachegen
++  ];
+   outputs = [
+     "out"
+     "dev"
+diff --git a/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix b/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
+index 3b78a2a6c87e..89c8edfe8891 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
+@@ -3,4 +3,7 @@
+ qtModule {
+   pname = "qtquickcontrols";
+   propagatedBuildInputs = [ qtdeclarative ];
++  nativeBuildInputs = [
++    qtdeclarative # qmlcachegen
++  ];
+ }
+diff --git a/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix b/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
+index 041a00174374..71bd32fd420e 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
+@@ -3,6 +3,9 @@
+ qtModule {
+   pname = "qtquickcontrols2";
+   propagatedBuildInputs = [ qtdeclarative ];
++  nativeBuildInputs = [
++    qtdeclarative # qmlcachegen
++  ];
+   outputs = [
+     "out"
+     "dev"
+diff --git a/pkgs/development/libraries/qt-5/modules/qtspeech.nix b/pkgs/development/libraries/qt-5/modules/qtspeech.nix
+index 6678b9f7a2ca..9e26d830e1a5 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtspeech.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtspeech.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   qtModule,
++  qtbase,
+   stdenv,
+   speechd-minimal,
+   pkg-config,
+@@ -8,6 +9,7 @@
+ 
+ qtModule {
+   pname = "qtspeech";
++  propagatedBuildInputs = [ qtbase ];
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ speechd-minimal ];
+   nativeBuildInputs = [ pkg-config ];
+   outputs = [
+diff --git a/pkgs/development/libraries/qt-5/modules/qttools.nix b/pkgs/development/libraries/qt-5/modules/qttools.nix
+index 438300124964..a36d5d421d3c 100644
+--- a/pkgs/development/libraries/qt-5/modules/qttools.nix
++++ b/pkgs/development/libraries/qt-5/modules/qttools.nix
+@@ -60,6 +60,9 @@ qtModule {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ "bin/macdeployqt" ];
+ 
++  # Location of llvm-config for qdoc, otherwise looked up in PATH
++  env.LLVM_INSTALL_DIR = "${lib.getDev llvmPackages.libllvm}";
++
+   env.NIX_CFLAGS_COMPILE = lib.optionalString (
+     stdenv.hostPlatform.isDarwin && qtdeclarative != null
+   ) ''-DNIXPKGS_QMLIMPORTSCANNER="${qtdeclarative.dev}/bin/qmlimportscanner"'';
+diff --git a/pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix b/pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix
+index ca2b08531c86..91c2c6b494d1 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix
+@@ -8,6 +8,9 @@
+ 
+ qtModule {
+   pname = "qtvirtualkeyboard";
++  nativeBuildInputs = [
++    qtdeclarative # qmlcachegen
++  ];
+   propagatedBuildInputs = [
+     qtbase
+     qtdeclarative
+diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
+index db3519cdda51..38cf377e6e22 100644
+--- a/pkgs/development/libraries/qt-5/qtModule.nix
++++ b/pkgs/development/libraries/qt-5/qtModule.nix
+@@ -30,6 +30,8 @@ mkDerivation (
+ 
+     buildInputs = args.buildInputs or [ ];
+ 
++    strictDeps = true;
++
+     nativeBuildInputs =
+       (args.nativeBuildInputs or [ ])
+       ++ [
+diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+index f2cbd39ac6cd..dfe89fe83a1e 100644
+--- a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+@@ -34,6 +34,9 @@ else # Only set up Qt once.
+         fi
+     }
+     envBuildHostHooks+=(qmakePathHook)
++    # With strictDeps, the hook above only sees nativeBuildInputs.  The Qt
++    # modules that qmake builds against are in buildInputs, so look at those too.
++    envHostTargetHooks+=(qmakePathHook)
+ 
+     declare -g qttoolsPathSeen=
+     qtToolsHook() {
+diff --git a/pkgs/development/libraries/qtfeedback/default.nix b/pkgs/development/libraries/qtfeedback/default.nix
+index 8849c071ead6..d838da5581bd 100644
+--- a/pkgs/development/libraries/qtfeedback/default.nix
++++ b/pkgs/development/libraries/qtfeedback/default.nix
+@@ -23,6 +23,8 @@ mkDerivation {
+     hash = "sha256-R85oqU3hL3qFHp2NoAceLNHjOw7PzKxYoPipmLdzMU4=";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     perl
+     qmake
+diff --git a/pkgs/development/libraries/qwt/default.nix b/pkgs/development/libraries/qwt/default.nix
+index 075177065126..57fb72c4dabb 100644
+--- a/pkgs/development/libraries/qwt/default.nix
++++ b/pkgs/development/libraries/qwt/default.nix
+@@ -41,6 +41,7 @@ stdenv.mkDerivation rec {
+     qtsvg
+     qttools
+   ];
++  strictDeps = true;
+   nativeBuildInputs = [ qmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+ 
+   postPatch = ''
+diff --git a/pkgs/by-name/cs/csound-qt/package.nix b/pkgs/by-name/cs/csound-qt/package.nix
+index e3fbdb5f0492..3be53f3421ee 100644
+--- a/pkgs/by-name/cs/csound-qt/package.nix
++++ b/pkgs/by-name/cs/csound-qt/package.nix
+@@ -25,10 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
+     ./rtmidipath.patch
+   ];
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = with qt6; [
+     qmake
+-    qtwebengine
+-    qtdeclarative
+     wrapQtAppsHook
+   ];
+ 
+@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
+     csound
+     desktop-file-utils
+     rtmidi
++    qt6.qtwebengine
++    qt6.qtdeclarative
+   ];
+ 
+   qmakeFlags = [
+diff --git a/pkgs/by-name/go/golden-cheetah/package.nix b/pkgs/by-name/go/golden-cheetah/package.nix
+index f3e4cc1b0bfa..26320d2e3830 100644
+--- a/pkgs/by-name/go/golden-cheetah/package.nix
++++ b/pkgs/by-name/go/golden-cheetah/package.nix
+@@ -54,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
+       libusb-compat-0_1
+       zlib
+     ];
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     bison
+     flex
+diff --git a/pkgs/by-name/ki/kikoplay/package.nix b/pkgs/by-name/ki/kikoplay/package.nix
+index 632f90a4910c..e83240b26892 100644
+--- a/pkgs/by-name/ki/kikoplay/package.nix
++++ b/pkgs/by-name/ki/kikoplay/package.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Rj+U7hs6PGq3BwLUoCRxbTl3lOVd8S5F5Lwb0tG67oM=";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     makeWrapper
+diff --git a/pkgs/by-name/ki/kitsas/package.nix b/pkgs/by-name/ki/kitsas/package.nix
+index d54b1f68ad55..98d0f6ee9fe9 100644
+--- a/pkgs/by-name/ki/kitsas/package.nix
++++ b/pkgs/by-name/ki/kitsas/package.nix
+@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ZU6b7Yl/dE0vk8UfyEVXtpt4ANnuKInvJ/RZYbIZj+Y=";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     pkg-config
+     qt6.qmake
+diff --git a/pkgs/by-name/ql/qlog/package.nix b/pkgs/by-name/ql/qlog/package.nix
+index f3fc79443fe6..21143cc5b224 100644
+--- a/pkgs/by-name/ql/qlog/package.nix
++++ b/pkgs/by-name/ql/qlog/package.nix
+@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cups
+   ];
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     pkg-config
+     qt6.qmake
+diff --git a/pkgs/by-name/qr/qradiolink/package.nix b/pkgs/by-name/qr/qradiolink/package.nix
+index bb674fbe6de1..1eeb63033962 100644
+--- a/pkgs/by-name/qr/qradiolink/package.nix
++++ b/pkgs/by-name/qr/qradiolink/package.nix
+@@ -84,6 +84,7 @@ gnuradio.pkgs.mkDerivation rec {
+     thrift
+     gnuradio.unwrapped.python.pkgs.thrift
+   ];
++  strictDeps = true;
+   nativeBuildInputs = [
+     pkg-config
+     protobuf
+diff --git a/pkgs/by-name/ki/kiwix/package.nix b/pkgs/by-name/ki/kiwix/package.nix
+index 15739c9eea60..17cfa0dcd8e4 100644
+--- a/pkgs/by-name/ki/kiwix/package.nix
++++ b/pkgs/by-name/ki/kiwix/package.nix
+@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
+     ./remove-Werror.patch
+   ];
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     qt6.qmake
+     pkg-config

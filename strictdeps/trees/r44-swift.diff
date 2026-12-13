@@ -1,0 +1,12 @@
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
+index f73776fdc387..1e7bec525b32 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
+@@ -375,6 +375,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    python3 # Shebang of bin/swift-api-checker.py
+     libedit
+     libffi
+     libllvm

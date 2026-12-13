@@ -1,0 +1,179 @@
+diff --git a/pkgs/by-name/cu/cutter/package.nix b/pkgs/by-name/cu/cutter/package.nix
+index eb05f732b7a2..700073740dd7 100644
+--- a/pkgs/by-name/cu/cutter/package.nix
++++ b/pkgs/by-name/cu/cutter/package.nix
+@@ -63,6 +63,7 @@ let
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
+       qt6.qtwayland
+     ];
++    strictDeps = true;
+ 
+     cmakeFlags = [
+       "-DCUTTER_USE_BUNDLED_RIZIN=OFF"
+diff --git a/pkgs/development/gnuradio-modules/bladeRF/default.nix b/pkgs/development/gnuradio-modules/bladeRF/default.nix
+index 406fee83202e..ff351fc362b6 100644
+--- a/pkgs/development/gnuradio-modules/bladeRF/default.nix
++++ b/pkgs/development/gnuradio-modules/bladeRF/default.nix
+@@ -28,7 +28,6 @@ mkDerivation {
+ 
+   buildInputs = [
+     boost
+-    doxygen
+     gmp
+     gnuradio
+     libbladeRF
+@@ -46,12 +45,15 @@ mkDerivation {
+   nativeBuildInputs = [
+     cmake
+     pkg-config
++    doxygen # docs target is part of ALL
+   ]
+   ++ lib.optionals (gnuradio.hasFeature "python-support") [
+     python.pkgs.mako
+     python.pkgs.pygccxml
+   ];
+ 
++  strictDeps = true;
++
+   meta = {
+     description = "GNU Radio source and sink blocks for bladeRF devices";
+     homepage = "https://github.com/Nuand/gr-bladeRF";
+diff --git a/pkgs/development/gnuradio-modules/gr-difi/default.nix b/pkgs/development/gnuradio-modules/gr-difi/default.nix
+index 2c6835de897b..2fb67f4499f3 100644
+--- a/pkgs/development/gnuradio-modules/gr-difi/default.nix
++++ b/pkgs/development/gnuradio-modules/gr-difi/default.nix
+@@ -33,6 +33,7 @@ mkDerivation {
+     python.pkgs.pybind11
+     python.pkgs.numpy
+   ];
++  strictDeps = true;
+ 
+   nativeBuildInputs = [
+     cmake
+diff --git a/pkgs/development/gnuradio-modules/lora_sdr/default.nix b/pkgs/development/gnuradio-modules/lora_sdr/default.nix
+index 84a5f0247236..172b28eebecc 100644
+--- a/pkgs/development/gnuradio-modules/lora_sdr/default.nix
++++ b/pkgs/development/gnuradio-modules/lora_sdr/default.nix
+@@ -45,6 +45,7 @@ mkDerivation {
+     python.pkgs.pybind11
+     python.pkgs.numpy
+   ];
++  strictDeps = true;
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "ENABLE_PYTHON" (gnuradio.hasFeature "python-support"))
+diff --git a/pkgs/development/gnuradio-modules/osmosdr/default.nix b/pkgs/development/gnuradio-modules/osmosdr/default.nix
+index 55dbf6517d96..2178baa1b72a 100644
+--- a/pkgs/development/gnuradio-modules/osmosdr/default.nix
++++ b/pkgs/development/gnuradio-modules/osmosdr/default.nix
+@@ -79,6 +79,8 @@ mkDerivation (finalAttrs: {
+     python.pkgs.numpy
+     python.pkgs.pybind11
+   ];
++  strictDeps = true;
++
+   cmakeFlags = [
+     (lib.cmakeBool "ENABLE_PYTHON" (gnuradio.hasFeature "python-support"))
+   ]
+diff --git a/pkgs/by-name/ki/ki-ng/package.nix b/pkgs/by-name/ki/ki-ng/package.nix
+index 9cc137e17a33..32054d78b9d1 100644
+--- a/pkgs/by-name/ki/ki-ng/package.nix
++++ b/pkgs/by-name/ki/ki-ng/package.nix
+@@ -1,4 +1,5 @@
+ {
++  bashNonInteractive,
+   lib,
+   fetchFromGitHub,
+   python3Packages,
+@@ -26,6 +27,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     setuptools
+   ];
+ 
++  buildInputs = [
++    bashNonInteractive # Shebang of bin/subdeck
++  ];
++
+   dependencies = [
+     anki
+   ]
+diff --git a/pkgs/by-name/si/sitespeed-io/package.nix b/pkgs/by-name/si/sitespeed-io/package.nix
+index d965790d36ce..5de3c2c8a1e1 100644
+--- a/pkgs/by-name/si/sitespeed-io/package.nix
++++ b/pkgs/by-name/si/sitespeed-io/package.nix
+@@ -50,6 +50,7 @@ buildNpmPackage (finalAttrs: {
+   dontNpmBuild = true;
+   npmInstallFlags = [ "--omit=dev" ];
+   npmDepsHash = "sha256-NFhsVh3Hu/PFE1pPLPBYWswSWUqJmSriCaDn1KFM054=";
++  __structuredAttrs = true;
+ 
+   postInstall = ''
+     mv $out/bin/sitespeed{.,-}io
+diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
+index 1a4cb4670049..70d0698d6afa 100644
+--- a/pkgs/by-name/qu/qutebrowser/package.nix
++++ b/pkgs/by-name/qu/qutebrowser/package.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   lib,
++  bashNonInteractive,
+   fetchurl,
+   fetchzip,
+   python3,
+@@ -49,6 +50,7 @@ python3.pkgs.buildPythonApplication {
+   doCheck = false;
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of share/qutebrowser/scripts/open_url_in_instance.sh
+     qt6Packages.qtbase
+     glib-networking
+   ]
+diff --git a/pkgs/by-name/qt/qtcreator/package.nix b/pkgs/by-name/qt/qtcreator/package.nix
+index 45a4fd55fc87..fd05b80f4548 100644
+--- a/pkgs/by-name/qt/qtcreator/package.nix
++++ b/pkgs/by-name/qt/qtcreator/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  bashNonInteractive,
+   fetchurl,
+   cmake,
+   pkg-config,
+@@ -21,6 +22,7 @@
+ }:
+ let
+   pname = "qtcreator";
++  qttools = qt6.qttools.override { withClang = true; };
+   version = "20.0.1";
+   src = fetchurl {
+     url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
+@@ -40,10 +42,12 @@ in
+ stdenv'.mkDerivation {
+   inherit pname version src;
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-    (qt6.qttools.override { withClang = true; })
++    qttools
+     qt6.wrapQtAppsHook
+     python3
+     ninja
+@@ -51,6 +55,7 @@ stdenv'.mkDerivation {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of qtcreator.sh
+     qt6.qtbase
+     qt6.qtdoc
+     qt6.qtsvg
+@@ -62,6 +67,7 @@ stdenv'.mkDerivation {
+     qt6.qt5compat
+     qt6.qtdeclarative
+     qt6.qtquicktimeline
++    qttools # Designer and Help plugins link its libraries
+     yaml-cpp
+     litehtml
+     libsecret
