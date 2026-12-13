@@ -1,0 +1,15 @@
+diff --git c/pkgs/by-name/li/libvirt/package.nix w/pkgs/by-name/li/libvirt/package.nix
+index fd251c221873..8373d9f54ebf 100644
+--- c/pkgs/by-name/li/libvirt/package.nix
++++ w/pkgs/by-name/li/libvirt/package.nix
+@@ -162,6 +162,10 @@ stdenv.mkDerivation rec {
+     # Darwin doesn’t support -fsemantic-interposition, but the problem doesn’t seem to affect Mach-O.
+     # See https://gitlab.com/libvirt/libvirt/-/merge_requests/235
+     sed -i "s/not supported_cc_flags.contains('-fsemantic-interposition')/false/" meson.build
++    # Flat namespace lookup binds libvirt.0.dylib to the first image that defines a symbol.  A process that
++    # has already loaded /usr/lib/libcurl.4.dylib then runs its curl_global_init instead of that of Nixpkgs curl.
++    substituteInPlace meson.build \
++      --replace-fail "libvirt_flat_namespace = '-Wl,-flat_namespace'" "libvirt_flat_namespace = []"
+     sed -i '/qemucapabilitiestest/d' tests/meson.build
+     sed -i '/qemufirmwaretest/d' tests/meson.build
+     sed -i '/qemuhotplugtest/d' tests/meson.build

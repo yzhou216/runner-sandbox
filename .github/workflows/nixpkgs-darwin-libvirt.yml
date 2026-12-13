@@ -19,7 +19,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: master, sandbox: "true", shard: a }
+          - { variant: fixed, sandbox: "true", shard: a }
+          - { variant: fixed, sandbox: "false", shard: a }
     runs-on: macos-latest
     timeout-minutes: 355
     steps:
@@ -41,14 +42,3 @@ jobs:
         with:
           name: results-${{ matrix.variant }}-${{ matrix.sandbox }}-${{ matrix.shard }}
           path: results.tar
-  probe:
-    runs-on: macos-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@master
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - run: bash libvirt/probe.sh
-        env:
-          REV: a39616e2c1c51a6ce9c7476f98004d7c4723dc06
