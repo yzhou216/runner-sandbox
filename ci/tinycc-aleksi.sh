@@ -17,8 +17,9 @@ cd "$root"
 
 set -x
 clone_at "$ALEKSI_TCC_URL" "$ALEKSI_TCC_REV" tinycc "$root/patches/tinycc-aleksi" |& tee "$out/clone.log" || exit 1
+# arm64-asm.c calls assert without including assert.h, so the link fails; include it for the build
 cd tinycc
-./configure --cc=gcc |& tee "$out/configure.log" || exit 1
+./configure --cc=gcc --extra-cflags="-Wall -O2 -include assert.h" |& tee "$out/configure.log" || exit 1
 make -j"$(nproc)" |& tee "$out/make.log" || exit 1
 make test -k -j1 |& tee "$out/make-test.log"
 echo "MAKE-TEST exit ${PIPESTATUS[0]}"
