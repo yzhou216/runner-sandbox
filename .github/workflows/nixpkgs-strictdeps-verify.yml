@@ -22,37 +22,22 @@ jobs:
       max-parallel: 24
       matrix:
         include:
-          - { batch: aarch64-darwin-r41-b00, runner: macos-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-darwin-r41-b01, runner: macos-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-darwin-r41-b02, runner: macos-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-darwin-r41-b03, runner: macos-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-darwin-r41-k00, runner: macos-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r41-b00, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-linux-r41-b01, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-linux-r41-b02, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-linux-r41-b03, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-linux-r41-b04, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-linux-r41-e00, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-linux-r41-e01, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-linux-r41-e02, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-linux-r41-e03, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: aarch64-linux-r41-k00, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r41-k01, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r41-s00, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "true", check: "" }
-          - { batch: aarch64-linux-r41-t00, runner: ubuntu-24.04-arm, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "true", check: "" }
-          - { batch: x86_64-linux-r41-b00, runner: ubuntu-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: x86_64-linux-r41-b01, runner: ubuntu-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: x86_64-linux-r41-b02, runner: ubuntu-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: x86_64-linux-r41-b03, runner: ubuntu-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: x86_64-linux-r41-b04, runner: ubuntu-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: x86_64-linux-r41-b05, runner: ubuntu-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: x86_64-linux-r41-b06, runner: ubuntu-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: x86_64-linux-r41-k00, runner: ubuntu-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "true", check: "" }
-          - { batch: x86_64-linux-r41-k01, runner: ubuntu-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "true", check: "" }
-          - { batch: x86_64-linux-r41-n00, runner: ubuntu-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
-          - { batch: x86_64-linux-r41-n01, runner: ubuntu-latest, tree: eb0cae2d4acf6adefa94c7b261330c5c33742cac, structured: "true", keeplogs: "false", check: "" }
+          - { batch: aarch64-darwin-r42-d00, runner: macos-latest, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-darwin-r42-d01, runner: macos-latest, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-darwin-r42-d02, runner: macos-latest, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r42-p00, runner: ubuntu-24.04-arm, timeout: 360, buildminutes: "335", tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r42-s00, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r42-s01, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r42-s02, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r42-s03, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r42-s04, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r42-s05, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: aarch64-linux-r42-s06, runner: ubuntu-24.04-arm, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r42-c00, runner: ubuntu-latest, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
+          - { batch: x86_64-linux-r42-d00, runner: ubuntu-latest, tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "false", check: "" }
+          - { batch: x86_64-linux-r42-p00, runner: ubuntu-latest, timeout: 360, buildminutes: "335", tree: 2865fcd37d256c303e8cc80e81efabb9056900aa, structured: "true", keeplogs: "true", check: "" }
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 355
+    timeout-minutes: ${{ matrix.timeout || 355 }}
     steps:
       - uses: actions/checkout@v7
       - if: runner.os == 'Linux'
@@ -72,7 +57,7 @@ jobs:
           HOOKS: ${{ matrix.hooks || '' }}
           KEEP_LOGS: ${{ matrix.keeplogs || 'false' }}
           CHECK: ${{ matrix.check || '' }}
-          BUILD_MINUTES: "320"
+          BUILD_MINUTES: ${{ matrix.buildminutes || '320' }}
           DRV_SECONDS: "0"
         run: strictdeps/verify.sh "$BATCH" "$TREE"
       - name: Pack the results
