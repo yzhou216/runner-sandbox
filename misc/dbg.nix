@@ -7,15 +7,17 @@ let
 in
 {
   virtnbdbackup = p.virtnbdbackup.overrideAttrs (o: {
-    sandboxProbe = "dbg8";
+    sandboxProbe = "dbg9";
     preInstallCheck = ''
       set +e +o pipefail
       DYLD_PRINT_LIBRARIES=1 ${py}/bin/python -c "import libvirt" > probe.out 2>&1
-      grep -a "dyld" probe.out | grep -av "/nix/store\|/usr/lib/system" | sed 's/<[0-9A-F-]*> //; s/^/PROBE nonnix: /' > p1.out
-      cat p1.out
-      grep -a "libvirt\|ssl\|crypto\|curl\|ssh" probe.out | sed 's/<[0-9A-F-]*> //; s/^/PROBE lib: /' | cut -c1-250 > p2.out
-      cat p2.out
-      tail -3 probe.out | sed 's/^/PROBE tail: /' | cut -c1-200
+      sed 's/<[0-9A-F-]*> //; s/dyld\[[0-9]*\]: //' probe.out > pr.out
+      n=$(grep -an "libcrypto\|libssl" pr.out | head -1 | cut -d: -f1)
+      echo "PROBE first ssl line: $n of $(wc -l < pr.out)"
+      if [ -n "$n" ]; then
+        sed -n "$((n>12?n-12:1)),$((n+3))p" pr.out | sed 's/^/PROBE ctx: /' | cut -c1-200
+      fi
+      grep -an "nix/store.*\(libvirt\|curl\|ssh\|gnutls\|ssl\|crypto\)" pr.out | sed 's/^/PROBE nixlib: /' | cut -c1-200 | head -20
       echo "PROBE end"
       exit 1
     '';
