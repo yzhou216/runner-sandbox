@@ -7,7 +7,11 @@
 # that relied on the old string handling.  Run 49161817050 ran sas/run.sh,
 # which checks only the derivations at attribute paths.
 name: nixpkgs structured-attrs scan
-on: push
+on:
+  push:
+    paths:
+      - sas/**
+      - .github/workflows/nixpkgs-structured-attrs-scan.yml
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
