@@ -57,8 +57,8 @@
 % capo is the bbarre function from Mutopia-2014/04/22-1951 specialized for invocation brevity.
 % It takes a numeric arg that can look like a suffix, e.g. \capo5 vs. \bbarre #"C.5".
 capo =
-#(define-music-function (parser location str music) (number? ly:music?)
-   % had to include RestEvent for this piece
+#(define-music-function (barre location str music) (number? ly:music?)
+   ; had to include RestEvent for this piece
    (let ((elts (extract-named-music music '(RestEvent NoteEvent EventChord))))
      (if (pair? elts)
          (let ((first-element (first elts))

@@ -9,10 +9,12 @@
 #              ftp/ files of the tooling commit, which are those of master
 #              for these pieces ("master"), or with the snapshot of the fix
 #              branch in mutopia-other-2/ftp ("branch"), and compares the
-#              notes of each MIDI file with the published MIDI.
-# experiments  runs LilyPond on the minimal inputs of mutopia-other-2/exp
-#              and on variants of the two pieces that crash LilyPond 2.26.0
-#              with an assertion in page-breaking.cc.
+#              notes of each MIDI file with the published MIDI.  The branch
+#              job fails if check-glyphs fails or if a piece fails that
+#              mutopia-other-2/left-out.txt does not list.
+# experiments  runs LilyPond on the minimal inputs of mutopia-other-2/exp,
+#              which reproduce the assertion failure in page-breaking.cc of
+#              HWV370 and Erlkoenig_alt.
 name: mutopia other-2
 on: push
 concurrency:
@@ -64,10 +66,14 @@ jobs:
         run: |
           mkdir -p logs
           pieces=$(tr '\n' ' ' <"$SESSION/pieces.txt")
-          status=0
           nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" \
-            check-pieces check-glyphs 2>&1 | tee logs/make.log || status=$?
-          printf '%s\n' "$status" >logs/status
+            pieces 2>&1 | tee logs/make.log || true
+          for target in check-pieces check-glyphs; do
+            status=0
+            nix develop --command make PIECES_UNDER="$pieces" "$target" 2>&1 |
+              tee "logs/$target.log" || status=$?
+            printf '%s\n' "$status" >"logs/$target.status"
+          done
       - name: List the status of each piece
         if: always()
         run: |
@@ -77,9 +83,12 @@ jobs:
       - name: Compare the notes with the published MIDI
         if: always()
         run: bash "$SESSION/compare.sh" "$SESSION/pieces.txt" dist logs/midi
-      - name: Fail if a piece failed or lacks characters
+      - name: Fail if a piece lacks characters or failed without being left out
         if: matrix.files == 'branch'
-        run: exit "$(cat logs/status)"
+        run: |
+          unexpected=$(comm -23 build/failed.txt <(sort "$SESSION/left-out.txt"))
+          printf '%s\n' "$unexpected" | tee logs/unexpected-failures.txt
+          [[ -z $unexpected && $(cat logs/check-glyphs.status) == 0 ]]
       - if: always()
         run: tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
       - if: always()

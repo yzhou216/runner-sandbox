@@ -79,8 +79,9 @@ pinceH =        \once \override Hairpin #'extra-offset = #'(0 . 1.5)
 pinceMontante = \once \override Hairpin #'rotation = #'(15 -1 0)
 
 % DEPLACER UN CRESC/DECRESC
-cresD =    { \set crescendoText = \markup { \italic " cresc." } \set crescendoSpanner = #'dashed-line }
-cresDDDD = { \set crescendoText = \markup { \italic "    cresc." } \set crescendoSpanner = #'dashed-line }
+cresD =    { \once \set crescendoText = \markup { \italic " cresc." } \once \set crescendoSpanner = #'text }
+cresDDDD = { \once \set crescendoText = \markup { \italic "    cresc." } \once \set crescendoSpanner = #'text }
+decres =   { \once \set decrescendoText = \markup { \italic "decresc." } \once \set decrescendoSpanner = #'text }
 
 % DYNAMIQUE ENTRE PARENTHESES
 ppAdLib = \markup { \fontsize #-2 \line { \bold \italic ( \dynamic pp ) } }
@@ -266,7 +267,7 @@ pianoBasNoteMidi = {
 \score {
   \transpose sol mi {
     <<
-      \new Voice = "mel" \with { \consists Ambitus_engraver }  << \meloNotePart \pageBreak \skip 1*3>>
+      \new Voice = "mel" \with { \consists Ambitus_engraver }  << \meloNotePart \skip 1*3>>
       \new Lyrics \lyricsto "mel" \poeme
       \new PianoStaff <<
         \new Staff = "up" << \pianoHautNotePart >>
