@@ -10,10 +10,10 @@ The 43 pieces of the `syntax` workstream (`mutopia/lists/syntax.tsv` of
 <https://github.com/yzhou216/runner-sandbox/tree/mutopia/2026-12-14-fix-plan>)
 fail with LilyPond 2.26.0 on a syntax error, and SousaJP/TheGladiator,
 TheInvincibleEagle, and TheLibertyBell fail `make check-glyphs` on U+0095
-in their taglines.  The fixes are the 14 commits of the branch
+in their taglines.  The fixes are the 15 commits of the branch
 `treewide/syntax` of MutopiaProject/MutopiaProject, draft pull request
 <https://github.com/MutopiaProject/MutopiaProject/pull/1181>, head
-9783d8ab2.
+4a36b41db.
 
 [mutopia-syntax/list.txt](mutopia-syntax/list.txt) holds the 46 pieces, and
 [mutopia-syntax/patches](mutopia-syntax/patches) the commits as
@@ -34,11 +34,14 @@ pitch with `compare.py` and `midi-notes.py`.  Every job ran on
   convert-ly writes for `\cresc`.
 - 49390311257: 14 commits, with the fixes of those two pieces.  The CC
   BY-SA taglines of five pieces ran past the edge of the page.
-- 49391155707: the final 14 commits, with those taglines in three lines.
+- 49391155707: 14 commits, with those taglines in three lines.
+- 49393345235: the final 15 commits, with 4a36b41db, which formats the
+  changed files with `nix fmt` for the treefmt check of the pull request.
+  Its results and MIDI reports are the same as those of 49391155707.
 
 Each run fails as a whole because the `after` job fails at the MIDI step,
 where 19 pieces differ; its engraving step succeeds.  The numbers of
-49391155707 are:
+49393345235 are:
 
 | Files | Engraved | All glyphs | Same MIDI notes as published |
 |---|---|---|---|
