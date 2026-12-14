@@ -4,44 +4,56 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia: engrave the pieces whose scores the build does not find, with scores files and IPA fonts
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Engraving with LilyPond 2.26.0 on `ubuntu-latest` of the pieces of the
+`entries` list of the failure triage
+(`mutopia/2026-12-14-failure-triage`), the six Japanese pieces, and the six
+quartets of HaydnFJ/O76, with the tooling of
+[yzhou216/MutopiaProject `entries-tooling`](https://github.com/yzhou216/MutopiaProject/compare/build-system...entries-tooling)
+at 0ff49245b (five commits on `build-system` at eb85d8717) and the piece
+commits of
+[MutopiaProject/MutopiaProject#1183](https://github.com/MutopiaProject/MutopiaProject/pull/1183)
+from `mutopia-entries/patches/`.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+The workflow `.github/workflows/mutopia-entries.yml` has a job `sample`,
+which engraves the 50 pieces of `mutopia-entries/sample.txt` with the old
+and the new tooling and compares them with `compare.py`, and a job `engrave`
+for each list, which applies the patches, engraves the list, runs
+`make check-glyphs`, and summarizes the files, archive members, and PDF
+fonts with `summarize.py`.  The last commit sets `sample` to `if: false` and
+the matrix to `haydn` only, for run 3.
 
-## Setup
+## Runs
 
-Fork this repository, then clone it into the agent's skills directory:
+- [49331877325](https://github.com/yzhou216/runner-sandbox/actions/runs/49331877325),
+  tooling at 25e2a2680 (four commits, `scores` in the `-lys` directory):
+  VivaldiA/O3/vivaldi-o3 failed on `../violinI.ily` and the like, which
+  LilyPond 2.26 resolves from the including file; the Sceaux editions failed
+  on their sources.
+- [49392786220](https://github.com/yzhou216/runner-sandbox/actions/runs/49392786220),
+  tooling at 0ff49245b:
+  - `sample`: 48 of 50 pieces have the same files, archive members,
+    metadata, and bytes.  HanonCL/virtuoso-pianist-pt1 and
+    JapartJ/27-tmeiskin gain a preview and their header fields, which the
+    old tooling took from a first score that writes only MIDI; their PDFs,
+    MIDI, and sources are the same bytes.  The step fails on these two
+    differences.
+  - `engrave rest`: 12 of 12 engraved, `check-glyphs` passes, and the
+    Japanese pieces use IPAMincho.
+  - `engrave others`: the six Sceaux editions of the list and
+    HandelGF/HWV56/Messiah, LullyJB/LWV61/LWV61Phaeton, and
+    RoyerJNP/PremierLivre fail on their Sceaux libraries; SousaJP/JPSFotF on
+    `override-auto-beam-setting`; MozartWA/KV525 and BachJS/BWV1080
+    contrapunctusXVI and XVII engrave with the fixes of their lists.
+  - `engrave haydn`: op76-n2 to op76-n6 engraved; op76-n1 failed on
+    `\deprecatedcresc` in `1/iv-violoncello.ily`.
+- [49394646690](https://github.com/yzhou216/runner-sandbox/actions/runs/49394646690),
+  with the fix of op76-n1: `engrave haydn` engraved 6 of 6, and
+  `check-glyphs` passes.
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+The names of the PDFs and MIDI files match the published archives on
+mutopiaproject.org, with the PDFs in an archive named without `-a4`, except
+the `Trombone.mid` of HandelGF/hallelujah, whose source the piece commits
+remove, and `eine-kleine-nachtmusik-mvt1-4.pdf` of MozartWA/KV525, which
+LilyPond 2.26 numbers after the four empty `\book` blocks of its parts.
