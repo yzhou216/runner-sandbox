@@ -4,44 +4,39 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: the website of a fork's Pages run, served through a Cloudflare quick tunnel
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Run 49261696324 of
+[mutopia-web-preview.yml](.github/workflows/mutopia-web-preview.yml) served the
+Mutopia Project website from an `ubuntu-latest` runner at
+<https://precipitation-shapes-manitoba-preference.trycloudflare.com/MutopiaProject/>
+for 90 minutes.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+The site came from run 49257479421 of yzhou216/MutopiaProject, whose Pages
+workflow built the branch `pages-preview` (`collection-pages` at 05f5ec1b7,
+plus one commit that lets that branch deploy) and deployed it.  GitHub
+publishes it at <https://yzhou216.github.io/MutopiaProject/> but redirects
+there to <https://www.yiyuzhou.io/MutopiaProject/>, because the account's own
+site, yzhou216.github.io, has the custom domain www.yiyuzhou.io.  Another
+server answers that domain and returns 404 for the path.
 
-## Setup
+The workflow downloads the run's `github-pages` artifact with
+`actions/download-artifact`, `repository: yzhou216/MutopiaProject`, and the
+sandbox's own `GITHUB_TOKEN`.  It unpacks the artifact into
+`site/MutopiaProject/`, since the site was built for that base path, and
+serves `site/` with `python3 -m http.server` through
+`cloudflared tunnel --url`, which needs no account.
 
-Fork this repository, then clone it into the agent's skills directory:
+## Results
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- The 727 MB artifact downloaded in 7 seconds.  The tunnel answered 17
+  seconds after its step started.
+- The workflow uploads the URL as the artifact `preview-url`, which
+  `gh run download` fetched while the run was still going.  The `::notice`
+  annotation with the URL was still missing from
+  `GET /repos/{owner}/{repo}/check-runs/{job}/annotations` 12 minutes after
+  its step ended.
+- Through the tunnel, the home page, `collection/`,
+  `collection/hymnproject/`, `composer/`, `instrument/`, `latest/`,
+  `search/`, `piece/AbtF/Vocalise1/`, `feed.xml`, `pagefind/pagefind.js`, and
+  `ftp/AbtF/Vocalise1/Vocalise1-a4.pdf` (as `application/pdf`) returned 200.
