@@ -4,44 +4,68 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: engraving and MIDI of the 43 syntax pieces and 3 SousaJP marches with LilyPond 2.26
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+The 43 pieces of the `syntax` workstream (`mutopia/lists/syntax.tsv` of
+<https://github.com/yzhou216/runner-sandbox/tree/mutopia/2026-12-14-fix-plan>)
+fail with LilyPond 2.26.0 on a syntax error, and SousaJP/TheGladiator,
+TheInvincibleEagle, and TheLibertyBell fail `make check-glyphs` on U+0095
+in their taglines.  The fixes are the 14 commits of the branch
+`treewide/syntax` of MutopiaProject/MutopiaProject, draft pull request
+<https://github.com/MutopiaProject/MutopiaProject/pull/1181>, head
+9783d8ab2.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+[mutopia-syntax/list.txt](mutopia-syntax/list.txt) holds the 46 pieces, and
+[mutopia-syntax/patches](mutopia-syntax/patches) the commits as
+`git format-patch origin/master..HEAD`.  The workflow
+[mutopia-syntax.yml](.github/workflows/mutopia-syntax.yml) runs a matrix
+over `before` (master) and `after` (master with the patches applied).  Each
+job checks out the tooling of collection-pages (#1176) at a4f174ed9,
+downloads the published MIDI files with `fetch-published.sh`, engraves the
+pieces with `make check-pieces check-glyphs` in the shell of the flake, and
+compares the notes of the MIDI files with the published ones by onset and
+pitch with `compare.py` and `midi-notes.py`.  Every job ran on
+`ubuntu-latest`.
 
-## Setup
+## Runs
 
-Fork this repository, then clone it into the agent's skills directory:
+- 49328068770: the first 12 commits.  SardainL/complainte and
+  ChopinFF/O25/PS-chopin-25-02 failed on `\deprecatedcresc`, which
+  convert-ly writes for `\cresc`.
+- 49390311257: 14 commits, with the fixes of those two pieces.  The CC
+  BY-SA taglines of five pieces ran past the edge of the page.
+- 49391155707: the final 14 commits, with those taglines in three lines.
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+Each run fails as a whole because the `after` job fails at the MIDI step,
+where 19 pieces differ; its engraving step succeeds.  The numbers of
+49391155707 are:
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+| Files | Engraved | All glyphs | Same MIDI notes as published |
+|---|---|---|---|
+| before | 3 of 46 | 0 of 3 | 1 of 3 |
+| after | 46 of 46 | 46 of 46 | 27 of 46 |
 
-## Contributing
+## MIDI differences
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
+None comes from the commits:
 
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- Two voices of a staff play the same pitch at the same time or one right
+  after the other.  The old MIDI files have one note there, and 2.26 two:
+  Austria, Lyngham, eugenia, CRson, HSpre5, MWfan, Psalm23, complainte,
+  TheLibertyBell, PS-chopin-25-02, and 30 notes of TantumErgo, whose MIDI
+  score puts both violins and the viola on one staff.
+- TantumErgo, bar 33: the 2.11 MIDI plays the tied E-flat of violin I from
+  beat 3 and leaves out the A-flat of violin II.
+- Onsets after grace notes and tuplets differ by up to 18/384 of a quarter
+  note, with the same notes in the same order: bmh, sor_op2_2, sor_op2_3,
+  TheInvincibleEagle, TheLibertyBell, and PS-chopin-25-02.  The two Sousa
+  marches differ the same way in the `before` job.
+- partita-1: the published MIDI files are of 2013, before 967d4c045 (#1118)
+  changed bar 6 of the Sarabande from B to A.
+- k477: `\partCombine` keeps the C of oboe II in the last bar of the score in
+  2.4, and the E of oboe I in 2.26.
+- Thaxted: the chord name `c/e` under `\transpose c' bes` is voiced D3,
+  B-flat3, F4 in 2.4 and D3, F3, B-flat3 in 2.26.
+- DieNacht: the 2.11 MIDI writes dynamics as channel volume at velocity 127.
+  In 2.26, the `\ppppp` a sixteenth before the note after a fermata gives
+  that note velocity 0 in the two bass voices, 8 notes, and 1 in the tenors.
