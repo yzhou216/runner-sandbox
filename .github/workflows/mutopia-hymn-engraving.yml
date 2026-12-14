@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the 69 pieces of the hymnproject collection that fail with
+# the new build of the Mutopia Project, and of a sample of 20 other pieces
+# of every declared LilyPond series, at each commit of the matrix.  Each
+# job runs make check-pieces on its list of pieces and uploads the logs and
+# the metadata of the pieces with a summary.
+name: mutopia hymn engraving
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: yzhou216/MutopiaProject
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia
+jobs:
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [hymns, sample]
+        commit:
+          - name: before
+            sha: 10ddb229d51c6689f92a7152c5e44b004e771fe4
+    name: ${{ matrix.set }} ${{ matrix.commit.name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ matrix.commit.sha }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build the shell of the flake
+        run: nix develop --command lilypond --version | head -n 1
+      - name: Engrave the pieces
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <../sandbox/mutopia-hymn-engraving/${{ matrix.set }}.txt)
+          nix develop --command make --jobs=4 PIECES_UNDER="$pieces" check-pieces 2>&1 | tee logs/make.log
+      - name: Summarize the results
+        if: always()
+        run: |
+          {
+            printf '%s at %s\n' '${{ matrix.set }}' '${{ matrix.commit.sha }}'
+            find build/meta -name '*.json' -print0 | sort --zero-terminated | xargs --null cat |
+              jq --raw-output --slurp '
+                "\(map(select(.status == "ok")) | length) ok, \(map(select(.status != "ok")) | length) failed of \(length)",
+                (.[] | [.status, .path, .lilypond.declared, (.lilypond.converted | tostring), (.warnings | tostring)] | join(" "))'
+          } | tee logs/summary.txt
+          # First error of each failed piece
+          find build/logs -name '*.log' | sort | while read -r log; do
+            first=$(grep --max-count=1 --extended-regexp 'error|Error|ERROR' "$log" || true)
+            [[ -n $first ]] && printf '%s: %s\n' "${log#build/logs/}" "$first"
+          done | tee logs/first-errors.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.set }}-${{ matrix.commit.name }}
+          path: mutopia/evidence.tar
+          retention-days: 30
