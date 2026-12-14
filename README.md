@@ -4,44 +4,45 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: metadata of pieces with header values that are not text, before and after header-text
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+The workflow `mutopia-header-text.yml` engraves the 169 pieces in
+`pieces.txt` with `make catalog` in `nix develop`, from a checkout of
+yzhou216/MutopiaProject at four revisions:
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+- base: aaf5240bd, the `contributing` branch
+- fix: ff5be08d0, `build-aux: leave header values that are not text out
+  of the metadata`
+- head and head-again: 3c88ef4b3, the `header-text` branch, which adds two
+  commits that simplify `build-aux/engrave-piece.sh` without changing its
+  output
 
-## Setup
+`pieces.txt` lists the 167 pieces whose metadata in an earlier full build
+held a header value with `#<`, a markup or music that LilyPond printed with
+display, and BachJS/BWV776 and MozartWA/KV397/Fantasia.  Each job uploads
+`build/meta`, `build/logs`, and `build/catalog.json`.  A fifth job runs
+`nix flake check` at 3c88ef4b3.
 
-Fork this repository, then clone it into the agent's skills directory:
+## Runners
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+`ubuntu-latest` for all 5 jobs.
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+## Outcome
 
-## Contributing
+Run 49246705793 succeeded.  All 169 pieces engraved at every revision.
+Compared without `seconds`:
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
+- base to fix: 172 values in 167 pieces left out, all of them values with
+  `#<` (subtitle 87, opus 57, metre 13, lyricist 11, arranger 4), and no
+  other field changed.  The 10 pieces under ftp/CzernyC/O840 lose `metre`,
+  the music `{ \tempo 4 = 140 }` with the path of the scratch directory.
+  The number `date = 1782` of MozartWA/KV397/Fantasia stays.
+- fix to head: only `sizes` differ.
+- head to head-again: only `sizes` differ, the A4 or letter PDF of 13
+  pieces by 1 to 8 bytes; CzernyC/O840 is identical.  `catalog.json`
+  differs only in `sizes`.
+- No metadata of fix, head, or head-again holds `#<` or a scratch path.
+- `nix flake check` passed.
 
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+The PDFs of some pieces are not the same size on every build, which the
+header-text branch does not change.
