@@ -13,9 +13,9 @@ through free hosted runners
 Each session pushes a branch to a public sandbox repository, follows its
 workflow runs, and leaves a `README.md` with the outcome.
 [SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+`scripts/` helpers that find earlier sessions, follow runs, and print the URL
+of a web preview, and `templates/` starting workflows.  Branches other than
+`master` record earlier sessions.
 
 ## Setup
 
