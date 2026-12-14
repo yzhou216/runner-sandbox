@@ -1,0 +1,85 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraves the 14 pieces of the other-1 list of the Mutopia Project with
+# LilyPond 2.26.0 and the tooling of collection-pages at a4f174ed9, and
+# compares the notes of their MIDI with those that mutopiaproject.org
+# publishes.  The matrix chooses the files of the pieces: master, the
+# files of MutopiaProject master at MASTER, or branch, the snapshot of the
+# pieces of the fix branch in mutopia-other-1/ftp.
+name: mutopia other-1
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+  MASTER: 386c76044771c5c8642d664cef945aeff55a1fb1
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.files }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        files: [master, branch]
+    env:
+      SESSION: ../sandbox/mutopia-other-1
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the files of the pieces in place
+        run: |
+          mapfile -t pieces <"$SESSION/pieces.txt"
+          if [[ '${{ matrix.files }}' == master ]]; then
+            git fetch --depth=1 origin "$MASTER"
+            for p in "${pieces[@]}"; do
+              rm -rf -- "ftp/$p"
+              git checkout FETCH_HEAD -- "ftp/$p"
+            done
+          else
+            for p in "${pieces[@]}"; do
+              rm -rf -- "ftp/$p"
+              cp -a -- "$SESSION/ftp/$p" "ftp/$p"
+            done
+          fi
+          git status --short | tail -n 20
+      - name: Engrave the pieces
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <"$SESSION/pieces.txt")
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" \
+            check-pieces check-glyphs 2>&1 | tee logs/make.log
+      - name: Compare the notes with the published MIDI
+        if: always()
+        run: bash "$SESSION/compare-midi.sh" "$SESSION/pieces.txt" logs | tee logs/midi.txt
+      - if: always()
+        run: |
+          mapfile -t pieces <"$SESSION/pieces.txt"
+          tar --create --file=evidence.tar --ignore-failed-read logs build/logs build/meta \
+            "${pieces[@]/#/dist/ftp/}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.files }}
+          path: mutopia/evidence.tar
+          retention-days: 30
