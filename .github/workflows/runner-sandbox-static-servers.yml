@@ -1,0 +1,119 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Static file servers for web previews, compared on the 727 MB Mutopia
+# Project site that run 49257479421 of yzhou216/MutopiaProject built: time
+# from the end of the download to the first answer, directory indexes,
+# content types, a missing page, and a load of parallel requests.
+name: runner-sandbox static servers
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  actions: read
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  serve:
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [python, static-web-server, miniserve, warp, hunchentoot]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SERVER: ${{ matrix.server }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          repository: yzhou216/MutopiaProject
+          run-id: 49257479421
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: pages
+      - run: |
+          mkdir --parents site/MutopiaProject results
+          tar --extract --file=pages/artifact.tar --directory=site/MutopiaProject
+          rm --recursive pages
+          date +%s.%N >results/start
+      - if: matrix.server == 'warp' || matrix.server == 'hunchentoot'
+        uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install and start the server
+        run: |
+          case $SERVER in
+            python)
+              cmd=(python3 -m http.server 8000 --bind 127.0.0.1 --directory site)
+              ;;
+            static-web-server)
+              gh release download --repo static-web-server/static-web-server \
+                --pattern '*-x86_64-unknown-linux-musl.tar.gz' --output sws.tar.gz
+              tar --extract --file=sws.tar.gz --strip-components=1 --wildcards '*/static-web-server'
+              cmd=(./static-web-server --host 127.0.0.1 --port 8000 --root site)
+              ;;
+            miniserve)
+              gh release download --repo svenstaro/miniserve \
+                --pattern '*-x86_64-unknown-linux-musl' --output miniserve
+              chmod +x miniserve
+              cmd=(./miniserve --interfaces 127.0.0.1 --port 8000 --index index.html site)
+              ;;
+            warp)
+              out=$(nix build --no-link --print-out-paths nixpkgs#haskellPackages.wai-app-static)
+              cmd=("$out/bin/warp" --docroot site --port 8000 --host 127.0.0.1)
+              ;;
+            hunchentoot)
+              out=$(nix build --impure --no-link --print-out-paths --expr \
+                '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.sbcl.withPackages (ps: [ ps.hunchentoot ])')
+              cmd=("$out/bin/sbcl" --script lisp/serve.lisp)
+              ;;
+          esac
+          nohup "${cmd[@]}" >results/server.log 2>&1 &
+          for _ in $(seq 300); do
+            curl --silent --output /dev/null http://127.0.0.1:8000/ && break
+            sleep 0.2
+          done
+          end=$(date +%s.%N)
+          awk -v start="$(cat results/start)" -v end="$end" 'BEGIN { printf "setup: %.1f s\n", end - start }' | tee results/setup
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8000/MutopiaProject/
+      - name: Check paths and content types
+        run: |
+          cd site/MutopiaProject
+          first() { find . -type f -name "$1" -print -quit | cut --characters=3-; }
+          paths=(
+            '' collection/ collection css/mutopia.css pagefind/pagefind.js feed.xml
+            ftp/AbtF/Vocalise1/Vocalise1-a4.pdf "$(first '*.mid')" "$(first '*.ly')"
+            "$(first '*.png')" "$(first '*.pf_fragment')" "$(first 'wasm.*.pagefind')"
+            missing-page/ ../../etc/passwd %2e%2e/%2e%2e/etc/passwd
+          )
+          cd ../..
+          for p in "${paths[@]}"; do
+            curl --silent --path-as-is --output /dev/null \
+              --write-out "%{http_code} %{content_type} /MutopiaProject/$p\n" \
+              "http://127.0.0.1:8000/MutopiaProject/$p"
+          done | tee results/paths
+      - name: Fetch 3000 files, 32 at a time
+        run: |
+          # Paths percent-encoded segment by segment
+          (cd site && find . -type f | cut --characters=3- | shuf --random-source=<(yes) --head-count=3000) |
+            jq --raw-input --raw-output 'split("/") | map(@uri) | join("/")' >files
+          start=$(date +%s.%N)
+          xargs --max-procs=32 --replace={} curl --silent --output /dev/null \
+            --write-out '%{http_code}\n' 'http://127.0.0.1:8000/{}' <files | sort | uniq --count >results/load
+          awk -v start="$start" -v end="$(date +%s.%N)" 'BEGIN { printf "3000 files: %.1f s\n", end - start }' |
+            tee --append results/load
+          cat results/load
+          big=$(cd site && find . -type f -printf '%s %P\n' | sort --numeric-sort | tail --lines=1)
+          curl --silent --output /dev/null --write-out "largest, ${big%% *} bytes: %{http_code} %{time_total} s\n" \
+            "http://127.0.0.1:8000/${big#* }" | tee --append results/load
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.server }}
+          path: results
