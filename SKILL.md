@@ -58,10 +58,12 @@ in your user's account, as the scripts do:
 ```sh
 repo=${RUNNER_SANDBOX_REPO:-$(gh api user -q .login)/runner-sandbox}
 gh repo view "$repo" --json visibility -q .visibility
+export RUNNER_SANDBOX_REPO=$repo
 ```
 
 If that does not print `PUBLIC`, stop and ask your user for a sandbox; do not
-create or change one.
+create or change one.  The export makes the scripts use the same sandbox,
+including one your user named.
 
 1. Clone the default branch into a fresh directory and create a branch named
    `<project>/<YYYY-MM-DD>-<topic>`, with the date in UTC:
@@ -102,6 +104,10 @@ create or change one.
    git push -u origin HEAD
    scripts/follow.sh
    ```
+
+   GitHub refuses a push over HTTPS that adds or changes a workflow unless the
+   token has the `workflow` scope; `gh auth refresh --scopes workflow` adds
+   it, and a push over SSH needs none.
 
    `scripts/follow.sh [commit]` checks every `EVERY` seconds (default 60) for
    up to `WAIT` seconds (default 540, under a ten-minute command limit).  It
@@ -149,7 +155,9 @@ git push --force-with-lease origin <last-clean-commit>:<default-branch>
 
 - To reuse what an earlier run built, `actions/download-artifact` with
   `run-id: <run>` and `github-token: ${{ secrets.GITHUB_TOKEN }}` fetches its
-  artifacts, given `permissions: actions: read`.
+  artifacts, given `permissions: actions: read`.  Adding
+  `repository: <owner>/<name>` fetches them from a run of another public
+  repository, such as the project's own CI.
 
 ## Workflows
 
@@ -181,8 +189,10 @@ git push --force-with-lease origin <last-clean-commit>:<default-branch>
   drops file modes.  Artifacts uploaded with `archive: false` cannot be
   fetched with `gh run download`; use
   `gh api "repos/$repo/actions/artifacts/<id>/zip" > <file>`.
-- `cachix/install-nix-action` installs Nix on GNU/Linux and Darwin runners.
-  If a build needs more disk than a GNU/Linux runner has free, run
+- `cachix/install-nix-action` installs Nix on GNU/Linux and Darwin runners;
+  give it `github_access_token: ${{ secrets.GITHUB_TOKEN }}` so that fetching
+  flakes from GitHub does not hit the limit for anonymous API requests.  If a
+  build needs more disk than a GNU/Linux runner has free, run
   `wimpysworld/nothing-but-nix` first; otherwise skip it to save time.
 
 ## Caches
