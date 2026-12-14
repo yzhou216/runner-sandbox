@@ -10448,7 +10448,7 @@ index 96ee2f449..47b024b9d 100644
  }
  % EOF
 diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/cello.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/cello.ly
-index f0b59d8f6..1e1d81aa1 100644
+index f0b59d8f6..a93837a24 100644
 --- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/cello.ly
 +++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/cello.ly
 @@ -1,11 +1,11 @@
@@ -10490,7 +10490,15 @@ index f0b59d8f6..1e1d81aa1 100644
      d
      d8 d d d d d d d
      d d d d d4 r
-@@ -191,7 +191,7 @@ cello = \new Voice {
+@@ -179,6 +179,7 @@ cello = \new Voice {
+ }
+ 
+ \book {
++  \bookOutputName "cello"
+   \header {
+     \include "headers.ly"
+     instrument = "Cello & Double Bass"
+@@ -191,7 +192,7 @@ cello = \new Voice {
      \layout {}
    }
    \paper {
@@ -10627,7 +10635,7 @@ index 355bed3ed..07586de11 100644
 -tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
 +tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url "http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url "http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url "http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
 diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/viola.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/viola.ly
-index 10f851be5..b67f10285 100644
+index 10f851be5..4775092ad 100644
 --- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/viola.ly
 +++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/viola.ly
 @@ -1,11 +1,11 @@
@@ -10669,7 +10677,15 @@ index 10f851be5..b67f10285 100644
      \repeat tremolo 8 <a d,> \repeat tremolo 8 <a e>
      \repeat tremolo 4 <a d,> \repeat tremolo 4 <a e> \repeat tremolo 4 <a d,> \repeat tremolo 4 <a e>
      <a d,>8 d,, d d d4 r
-@@ -192,7 +192,7 @@ viola = \new Voice {
+@@ -180,6 +180,7 @@ viola = \new Voice {
+ }
+ 
+ \book {
++  \bookOutputName "viola"
+   \header {
+     \include "headers.ly"
+     instrument = "Viola"
+@@ -192,7 +193,7 @@ viola = \new Voice {
      \layout {}
    }
    \paper {
@@ -10679,7 +10695,7 @@ index 10f851be5..b67f10285 100644
      ragged-last-bottom = ##f
    }
 diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin1.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin1.ly
-index a90be6c51..ffcfc8873 100644
+index a90be6c51..783ceec86 100644
 --- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin1.ly
 +++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin1.ly
 @@ -1,11 +1,11 @@
@@ -10844,7 +10860,15 @@ index a90be6c51..ffcfc8873 100644
      e,4.\p( a8) g( fis e d)
      d'( cis c b d cis c b)
      e,4.( a8) g( fis e d)
-@@ -194,7 +194,7 @@ violinOne = \new Voice {
+@@ -182,6 +182,7 @@ violinOne = \new Voice {
+ }
+ 
+ \book {
++  \bookOutputName "violin1"
+   \header {
+     \include "headers.ly"
+     instrument = "Violin 1"
+@@ -194,7 +195,7 @@ violinOne = \new Voice {
      \layout {}
    }
    \paper {
@@ -10854,7 +10878,7 @@ index a90be6c51..ffcfc8873 100644
      ragged-last-bottom = ##f
    }
 diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin2.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin2.ly
-index bd6bdbc58..d52e02527 100644
+index bd6bdbc58..839f87808 100644
 --- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin2.ly
 +++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin2.ly
 @@ -1,11 +1,11 @@
@@ -10952,7 +10976,15 @@ index bd6bdbc58..d52e02527 100644
      c,1\p(
      b4) r r2
      c1(
-@@ -192,7 +192,7 @@ violinTwo = \new Voice {
+@@ -180,6 +180,7 @@ violinTwo = \new Voice {
+ }
+ 
+ \book {
++  \bookOutputName "violin2"
+   \header {
+     \include "headers.ly"
+     instrument = "Violin 2"
+@@ -192,7 +193,7 @@ violinTwo = \new Voice {
      \layout {}
    }
    \paper {

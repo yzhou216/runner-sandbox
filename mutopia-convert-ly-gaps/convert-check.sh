@@ -34,6 +34,8 @@ version_of() {
 bad=0
 while IFS= read -r file; do
   [[ $file =~ \.(ly|ily|lyi)$ ]] || continue
+  # Old name of a renamed file
+  [[ -f $file ]] || continue
   piece=
   while IFS= read -r p; do
     [[ -n $p && $file == ftp/$p/* ]] && piece=$p
