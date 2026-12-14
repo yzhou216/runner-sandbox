@@ -4,44 +4,41 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: full build of the repo-cleanup branch with the steps of pages.yml
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+The workflow `mutopia-repo-cleanup.yml` checks out the `repo-cleanup`
+branch of yzhou216/MutopiaProject at a1d0c6a5d, which is stacked on
+`build-system`, and runs the steps of its `pages.yml` without the
+deployment: 16 shard jobs that run `make prune` and `make pack` with
+`SHARD` taken from `strategy.job-total`, and a site job that runs
+`make unpack`, `make site`, `make summary`, and `make check`.  The cache
+of `pages.yml` is only restored, to check its key.  The site job then
+checks that the instrument and style indexes link each page once and that
+the Piano page lists every piece of the catalog with Piano.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Runners
 
-## Setup
+`ubuntu-latest` for all 17 jobs.
 
-Fork this repository, then clone it into the agent's skills directory:
+## Outcome
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+Run 49224096389 succeeded in 11 minutes, from a cold cache:
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+- Each shard job printed `SHARD=K/16` from the environment, and
+  `make help` showed the same value.
+- 1,733 of 2,123 pieces engraved and 390 failed, the same pieces as the
+  nix build of run 49192166488.  `make check` failed on the 390, as
+  expected.
+- The instrument and style indexes link each page once, and the Piano page
+  lists 551 pieces, as the catalog does.  Before the branch, the Piano
+  page listed 2.
+- Against the catalog of run 49192166488, the instruments of 41 pieces and
+  the style of 1 piece changed, as the branch intends.  The names of 6
+  composers changed with `composers.toml`, and the sizes of 146 pieces
+  changed with the later font configuration of `build-system`.  The
+  `metre` of the 10 pieces of CzernyC/O840 holds a printed music
+  expression with the path of the scratch directory, so it differs on
+  every build.
 
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+The `evidence` artifact holds the catalog, the logs of `make site` and
+`make check`, and the pages without `ftp/` and `pagefind/`.
