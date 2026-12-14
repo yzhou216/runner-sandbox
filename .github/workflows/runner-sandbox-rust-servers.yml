@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Rust static file servers compared on the 727 MB Mutopia Project site that
+# run 49257479421 of yzhou216/MutopiaProject built: paths and content types,
+# then three rounds of load from wrk over keep-alive connections, on two
+# runners.
+name: runner-sandbox rust servers
+on:
+  push:
+    paths:
+      - bench/**
+      - .github/workflows/runner-sandbox-rust-servers.yml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  actions: read
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RUNNER: runner-${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          repository: yzhou216/MutopiaProject
+          run-id: 49257479421
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: pages
+      - name: Unpack the site
+        run: |
+          mkdir --parents site/MutopiaProject results
+          tar --extract --file=pages/artifact.tar --directory=site/MutopiaProject
+          rm --recursive pages
+          # Outside the root, for the checks of ../ in paths
+          echo "canary-$RANDOM-$RANDOM" >canary.txt
+      - name: Install wrk and record the machine
+        run: |
+          sudo apt-get update --quiet=2
+          sudo apt-get install --yes --quiet=2 --no-install-recommends wrk
+          {
+            uname --all
+            grep PRETTY_NAME /etc/os-release
+            dpkg-query --show wrk curl
+            nproc
+            free --mega
+            lscpu
+            grep . /sys/devices/system/cpu/cpu*/topology/thread_siblings_list
+          } 2>&1 | tee results/machine.txt
+      - name: Fetch the latest release of each server
+        run: |
+          source bench/servers.sh
+          mkdir bin
+          for s in "${servers[@]}"; do
+            printf '%s\t%s\n' "$s" "$(fetch "$s" bin)"
+          done | tee results/versions.tsv
+      - name: Check and benchmark
+        run: bench/run.sh bin site results 2>&1 | tee results/run.log
+      - name: Summarize
+        run: bench/summary.sh results | tee --append "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.runner }}
+          path: results
