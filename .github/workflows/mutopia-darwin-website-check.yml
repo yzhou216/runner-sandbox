@@ -48,9 +48,10 @@ jobs:
         run: |
           nix build --out-link lilypond-before ./mutopia#lilypond
           for font in sans serif; do
+            rc=0
             HOME=$PWD/home-before lilypond-before/bin/lilypond --loglevel=WARNING \
-              --output="out/before-$font" "out/$font.ly" 2>"out/before-$font.log"
-            printf 'before %s: exit %s\n' "$font" "$?" | tee --append out/summary.txt
+              --output="out/before-$font" "out/$font.ly" 2>"out/before-$font.log" || rc=$?
+            printf 'before %s: exit %s\n' "$font" "$rc" | tee --append out/summary.txt
             cat "out/before-$font.log"
           done
       - name: Apply the patches
