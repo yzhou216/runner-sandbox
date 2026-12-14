@@ -7,9 +7,9 @@
 # compares the notes of their MIDI with those that mutopiaproject.org
 # publishes.  The matrix chooses the files of the pieces: master, the
 # files of MutopiaProject master at MASTER, or branch, the snapshot of the
-# pieces of the fix branch in mutopia-other-1/ftp.  The probe job runs
-# mutopia-other-1/probe/probe.sh: minimal inputs for the crash of hwv361,
-# variants of hwv361 and minuit_chretiens, and the MIDI file of BWV1041.
+# pieces of the fix branch in mutopia-other-1/ftp.  The probe job reduces
+# HWV361-violin.ly of hwv361 as master has it, on which LilyPond aborts,
+# with mutopia-other-1/probe/probe.sh.
 name: mutopia other-1
 on: push
 concurrency:
@@ -88,7 +88,7 @@ jobs:
   probe:
     name: probe
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       SESSION: ../sandbox/mutopia-other-1
     defaults:
@@ -107,8 +107,13 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Engrave the minimal inputs and the variants
-        run: nix develop --command bash "$SESSION/probe/probe.sh" "$SESSION/ftp" probe
+      - name: Reduce the input on which LilyPond aborts
+        run: |
+          git fetch --depth=1 origin "$MASTER"
+          mkdir -p master
+          git archive FETCH_HEAD ftp/HandelGF/HWV361/hwv361 | tar --extract --directory=master
+          nix develop --command bash "$SESSION/probe/probe.sh" \
+            master/ftp/HandelGF/HWV361/hwv361/hwv361-lys probe
       - if: always()
         run: tar --create --file=probe.tar --ignore-failed-read probe
       - if: always()
