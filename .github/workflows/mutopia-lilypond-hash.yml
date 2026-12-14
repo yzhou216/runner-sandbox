@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  PROJECT_SHA: c8bb47bb1e0eb7bfe5e25d7d4c3d04258cdcb5f1
+  PROJECT_SHA: a4f174ed945894072768f9460fe134710ffefdf0
   PIECE: BachJS/BWV776/bach-invention-05
 defaults:
   run:
@@ -60,3 +60,47 @@ jobs:
             exit 1
           fi
           echo 'books: out of date with another hash'
+  # Two builds give the same PDFs and archives, and each PDF has an ID of
+  # its own
+  ids:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      UNDER: AbtF BeethovenLv/O27
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.PROJECT_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: nix develop --command true
+      - name: Engrave twice
+        run: |
+          m() { nix develop --command make --jobs="$(nproc)" PIECES_UNDER="$UNDER" "$@"; }
+          sums() {
+            find dist/ftp build/books -type f \( -name '*.pdf' -o -name '*.zip' \) -print0 |
+              LC_ALL=C sort --zero-terminated | xargs --null sha256sum
+          }
+          m pieces books
+          sums >../first.txt
+          mkdir ../pdfs
+          find dist/ftp build/books -type f -name '*.pdf' -exec cp --target-directory=../pdfs {} +
+          find dist/ftp -type f -name '*-pdfs.zip' -exec unzip -q -o -d ../pdfs {} \;
+          rm --recursive --force build dist
+          m pieces books
+          sums >../second.txt
+          diff ../first.txt ../second.txt
+          echo "identical in both builds: $(wc --lines <../first.txt) files"
+      - name: IDs of the PDFs
+        working-directory: pdfs
+        run: |
+          for f in *.pdf; do
+            printf '%s\t%s\n' "$f" "$(grep --text --only-matching --perl-regexp '/ID\s*\[.*?\]' "$f" | head --lines=1)"
+          done | tee ../ids.txt
+          total=$(wc --lines <../ids.txt)
+          unique=$(cut --fields=2 ../ids.txt | sort --unique | wc --lines)
+          echo "PDFs: $total, distinct IDs: $unique"
+          test "$total" -gt 4 && test "$unique" -eq "$total"
