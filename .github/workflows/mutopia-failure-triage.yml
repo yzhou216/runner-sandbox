@@ -13,8 +13,10 @@
 # fix   applies the fix of one group to the files of its pieces, or a patch
 #       to the tooling, with the tooling of collection-pages at 05f5ec1b7,
 #       engraves the pieces, and counts those that engrave.  The pieces
-#       are those of the group, from lists/, and the fixes of markup-order
-#       include guile-format, the next error of six of its pieces.
+#       are those of the group, from lists/.  Where the next error of the
+#       pieces of a group has a fix of its own, the job applies it too:
+#       guile-format and lyricsto-lyricmode for markup-order, and misc for
+#       guile-format and crash-unset-timing.
 # all   applies every fix with apply-all.sh and engraves the 390 pieces in
 #       four shards.
 name: mutopia failure triage
@@ -91,8 +93,8 @@ jobs:
           - {name: old-relative, fix: old-relative}
           - {name: q-variable, fix: q-variable}
           - {name: set-octavation, fix: set-octavation}
-          - {name: markup-order, fix: markup-order guile-format}
-          - {name: guile-format, fix: guile-format}
+          - {name: markup-order, fix: markup-order guile-format lyricsto-lyricmode}
+          - {name: guile-format, fix: guile-format misc}
           - {name: context-propop, fix: context-propop}
           - {name: script-symbols, fix: script-symbols}
           - {name: make-moment-crash, fix: make-moment-crash}
@@ -105,7 +107,7 @@ jobs:
           - {name: version, fix: version}
           - {name: guile-underscore, fix: guile-underscore}
           - {name: dotted-pair, fix: dotted-pair}
-          - {name: crash-unset-timing, fix: crash-unset-timing}
+          - {name: crash-unset-timing, fix: crash-unset-timing misc}
           - {name: misc, fix: misc}
           - {name: entries, patch: patches/entries.diff}
           - {name: glyph-cjk, patch: patches/cjk-font.diff}

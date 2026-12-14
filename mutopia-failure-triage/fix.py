@@ -308,9 +308,16 @@ def relative_language(s):
 
 
 def lyricsto_lyricmode(s):
-    """\\lyricsto "voice" must be followed by a braced block in LilyPond
-    2.26, and the included files start with \\lyricmode {"""
-    return re.sub(r'(\\lyricsto\s*"[^"]*"\s*)(\\include\s*"[^"]*")', r"\1{ \2 }", s)
+    """\\lyricsto "voice" must be followed by a braced block or a variable
+    in LilyPond 2.26: put an \\include or \\includeLyrics in braces, drop
+    a \\lyricmode, which \\lyricsto implies, and write \\lyricsto "voice"
+    \\new Lyrics of LilyPond 2.10 as \\new Lyrics \\lyricsto "voice" before
+    the music"""
+    voice = r'(?:\$[\w-]+|#?"[^"]*"|[A-Za-z][\w-]*)'
+    s = re.sub(rf'\\lyricsto(\s*{voice}\s*)(\\new\s+Lyrics(?:\s*=\s*"[^"]*")?)\s+',
+               r"\2 \\lyricsto\1", s)
+    s = re.sub(rf"(\\lyricsto\s*{voice}\s*)\\lyricmode\s*\{{", r"\1{", s)
+    return re.sub(rf'(\\lyricsto\s*{voice}\s*)(\\include(?:Lyrics)?\s*"[^"]*")', r"\1{ \2 }", s)
 
 
 PROP_VALUE = r'(?:"(?:[^"\\]|\\.)*"|##[tf]|#\'?\((?:[^()]|\([^()]*\))*\)|#\'?[^\s{}]+|-?[\d.]+|[A-Za-z]+)'
@@ -343,9 +350,9 @@ def removed_callbacks(s):
 
 
 def ottava_bar(s):
-    """Guile 2 reads #0| and #1\\tuplet, which convert-ly makes of
-    #(set-octavation 0)| and #(set-octavation 1)\\times, as symbols"""
-    return re.sub(r"(\\ottava\s*#-?\d+|#\(\s*set-octavation\s+-?\d+\s*\))(?=[|\\])", r"\1 ", s)
+    """Guile 2 reads #0| and #1<, which convert-ly makes of
+    #(set-octavation 0)| and #(set-octavation 1)<, as symbols"""
+    return re.sub(r"(\\ottava\s*#-?\d+|#\(\s*set-octavation\s+-?\d+\s*\))(?=[^\s\d.)])", r"\1 ", s)
 
 
 def version(s):
@@ -381,13 +388,45 @@ def glyph_bullet(s):
     return s.replace("\u0095", "•")
 
 
+def scheme_escapes(s):
+    """Double the backslash of an escape that Guile 2 rejects, such as the
+    \\o of \\once, in the strings of the top-level #(define forms"""
+    valid = set('abfnrtvxuU0"\\\n')
+
+    def fix_string(m):
+        return re.sub(r"\\(.)", lambda e: e.group(0) if e.group(1) in valid else "\\\\" + e.group(1),
+                      m.group(0), flags=re.S)
+
+    parts, pos = [], 0
+    for m in re.finditer(r"(?m)^#\(define", s):
+        if m.start() < pos:
+            continue
+        try:
+            end = sexp_end(s, m.start() + 1)
+        except ValueError:
+            continue
+        form = re.sub(r'"(?:[^"\\]|\\.)*"', fix_string, s[m.start():end], flags=re.S)
+        parts += [s[pos:m.start()], form]
+        pos = end
+    return "".join(parts) + s[pos:]
+
+
 def misc(s):
     """Single pieces: a missing = in a header, a stray y after the last },
-    an unquoted () that Guile 2 rejects, and include names whose case
-    differs from the files"""
+    an unquoted () and a #' that Guile 2 reads otherwise, include names
+    whose case differs from the files, a no-break space after a direction,
+    bare words as text scripts, which LilyPond 2.26 reads as one word with
+    the note before them, book-last-page?, which LilyPond 2.26 calls
+    on-last-page, and the escapes of scheme_escapes"""
+    s = scheme_escapes(s)
     s = re.sub(r'(?m)^(\s*maintainerWeb)\s+(")', r"\1 = \2", s)
+    s = re.sub(r"\(book-last-page\?(?=\s)", "(on-last-page", s)
     s = re.sub(r"\}y(\s*)\Z", r"}\1", s)
     s = re.sub(r"(=\s*)#\(\)", r"\1#'()", s)
+    s = re.sub(r"(\(set-global-staff-size\s+)#'", r"\1", s)
+    s = re.sub(r"([_^-])\u00a0", r"\1", s)
+    s = re.sub(r"(_)(tutti)\b|\b(s-)(smorzando)\b|\b(d-)(\u00ba)", lambda m: "".join(
+        f'{a}"{b}"' for a, b in zip(m.groups()[::2], m.groups()[1::2]) if a), s)
     return s.replace('\\include "LVB_Sonate_111_1_', '\\include "lvb_sonate_111_1_')
 
 

@@ -64,7 +64,8 @@ def first_error(lines):
         m = re.search(r"(Aborted|Segmentation fault)\s+\(core dumped\)", raw)
         if m:
             return "LilyPond crashed: " + m.group(1), strip(raw)
-        if re.search(r"(?<!programming )error: ", line) and "failed files" not in line:
+        if (re.search(r"(?<!programming )error: ", line) and "failed files" not in line
+                and not line.startswith("Fontconfig error:")):
             msg = re.sub(r"^.*?((?:fatal )?error: )", r"\1", line)
             if "Guile signaled an error" in msg:
                 j = next((j for j in range(i + 1, min(i + 12, len(lines)))
