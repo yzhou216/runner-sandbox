@@ -1,0 +1,13 @@
+diff --git i/build-aux/engrave-piece.sh w/build-aux/engrave-piece.sh
+index b48bb3bf7..5b6587eb8 100755
+--- i/build-aux/engrave-piece.sh
++++ w/build-aux/engrave-piece.sh
+@@ -219,7 +219,7 @@ if [[ $status == ok ]]; then
+         SOURCE_DATE_EPOCH=$epoch TMPDIR=$work/tmp \
+           lilypond "${opts[@]}" --output="$work/$tag/$base" "$base.ly" </dev/null) 2>>"$log"; then
+         status=failed
+-        break 2
++        continue 2
+       fi
+     done
+     first=${first:-$base}

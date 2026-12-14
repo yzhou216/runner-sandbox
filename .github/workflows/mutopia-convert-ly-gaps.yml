@@ -10,7 +10,10 @@
 # mutopia-convert-ly-gaps/patches/head.diff.  The job head-entries
 # engraves SousaJP/JPSFotF with patches/entries.diff of the tooling (from
 # mutopia/2026-12-14-failure-triage, PR 1172), which makes its parts the
-# entries in place of JPSFotF-lys/JPSFotF.ly, which they include.
+# entries in place of JPSFotF-lys/JPSFotF.ly, which they include.  The
+# job dvorak-all engraves DvorakA/O70/DvorakSYMPH7 with
+# patches/all-entries.diff of the tooling, which engraves the entries that
+# follow a failed one, so that one run shows the errors of every part.
 #
 # Each job runs make check-pieces and check-glyphs, compares the notes of
 # the MIDI files with those that mutopiaproject.org publishes, and uploads
@@ -39,6 +42,7 @@ jobs:
         include:
           - {files: head, patch: head, tooling: '', list: pieces}
           - {files: head-entries, patch: head, tooling: entries, list: jpsfotf}
+          - {files: dvorak-all, patch: head, tooling: all-entries, list: dvorak}
     name: ${{ matrix.files }}
     env:
       HERE: ../sandbox/mutopia-convert-ly-gaps
