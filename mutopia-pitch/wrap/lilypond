@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
-#
-# SPDX-License-Identifier: 0BSD OR CC0-1.0
-#
-# LilyPond of the PATH that follows this directory, with old-relative.ly
-# included before each file, for the old-relative job
-exec "${REAL_LILYPOND:?}" -dinclude-settings="${OLD_RELATIVE_LY:?}" "$@"

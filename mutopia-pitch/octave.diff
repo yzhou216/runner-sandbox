@@ -1,0 +1,108 @@
+diff --git c/ftp/GiordanoG/caromioben/caromioben.ly w/ftp/GiordanoG/caromioben/caromioben.ly
+index c169eac9c..4683c9483 100644
+--- c/ftp/GiordanoG/caromioben/caromioben.ly
++++ w/ftp/GiordanoG/caromioben/caromioben.ly
+@@ -120,7 +120,7 @@ pianoRH = \relative c' {
+     { \voiceTwo <cis a>4 }
+   >> |
+   \context Staff <<
+-    {  \voiceOne  a8[(  d)]  d,[(  g)] fis4 \shiftOn  e8.[ d16] }\\
++    {  \voiceOne  a'8[(  d)]  d,[(  g)] fis4 \shiftOn  e8.[ d16] }\\
+     {  \voiceTwo d4_\markup{\italic {largamente}} b d  d8[ cis] }
+   >>
+   %5
+@@ -134,7 +134,7 @@ pianoRH = \relative c' {
+     {\voiceOne  fis8[ e]}\\
+     {\voiceTwo cis4}
+   >> |
+-  <a d, a>2) <d, gis,> |
++  <a' d, a>2) <d, gis,> |
+   <<
+     {\voiceOne d4(  cis) }\\
+     {\voiceTwo a2}
+@@ -149,15 +149,15 @@ pianoRH = \relative c' {
+     { \voiceOne  a8.[( g16] | <fis d>2) }\\
+     { \voiceTwo cis4 | s2 }
+   >>
+-  <g e b>4(
++  <g' e b>4(
+   <<
+     {\voiceOne  fis8[ e] }\\
+     {\voiceTwo cis4}
+   >> |
+-  <a d,>4)  <<
++  <a' d,>4)  <<
+     {\voiceOne  d,8[ g]}\\
+     {\voiceTwo b,4}
+-  >> <fis d a>4 <e cis g> |
++  >> <fis' d a>4 <e cis g> |
+   <d fis,>8[ a' d fis] <a d, a>4(
+   <<
+     { \voiceOne  g8.[ fis16] }\\
+@@ -170,7 +170,7 @@ pianoRH = \relative c' {
+     { \voiceOne a4(  gis)} \\
+     {\voiceTwo <e b>2}
+   >>
+-  <b e, b>4 <b gis b,> |
++  <b' e, b>4 <b gis b,> |
+   <a cis, >4.\<  r8 < a e a,>4 <  gis e d>8[ <a e cis>\!] |
+   <gis e b \> >4 <a e a,>8[ <a d,>] <a e cis>4 <gis e  d > \! |
+   <a e cis>2 <g! e b  >4\pp  <e a,> |
+@@ -183,7 +183,7 @@ pianoRH = \relative c' {
+     {\voiceTwo s2 | d,4 (  cis) }
+   >>
+   <<
+-    {\voiceOne b4( <a fis>8.[  <g e>16] | <fis b,>2)}\\
++    {\voiceOne b'4( <a fis>8.[  <g e>16] | <fis b,>2)}\\
+     {\voiceTwo b,4 \p cis | \shiftOn e4 (  d) }
+   >>
+   <g e b >4(\mf  <fis d a>8.[ <e cis a>16] |
+@@ -201,7 +201,7 @@ pianoRH = \relative c' {
+     {\voiceOne <cis fis,>8[ <b g>] }\\
+     {\voiceTwo  d,4 }
+   >>
+-  <a d, a>4 r4 r4\fermata <g e b >\f |
++  <a' d, a>4 r4 r4\fermata <g e b >\f |
+   %30
+   <fis d a>2 <e cis a g> |
+   <d a fis> <d' fis, d>4(
+@@ -209,7 +209,7 @@ pianoRH = \relative c' {
+     {\voiceOne <cis fis,>8[ <b g>] }\\
+     {\voiceTwo d,4}
+   >> |
+-  <a d,>8[_\markup{\italic {rit.}} d d, \< <g e b>] <fis d a>4 <e cis   g > \!
++  <a' d,>8[_\markup{\italic {rit.}} d d, \< <g e b>] <fis d a>4 <e cis   g > \!
+   <d fis,>2)\fermata \bar "|."
+ }
+ 
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
+index f0e722937..9810bd8a4 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
++++ w/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
+@@ -34,7 +34,7 @@ ViolinoPrincipaleSpringThree =  {
+     <<
+       \context Voice = "soloup" { \stemUp cis4. }
+       \context Voice = "solodown" { \stemDown e,8._"Tutti" fis16 e8 }
+-    >> e,4 fis8
++    >> e4 fis8
+     fis4. ( gis4) fis8 |
+     e8. fis16 e8 e4 fis8	fis4. ( gis4) fis8 |
+     e8. fis16 gis8 gis8. fis16 e8	e4.\trill dis4. |
+@@ -91,7 +91,7 @@ ViolinoPrincipaleSpringThree =  {
+         gis8 fis e  gis fis e
+       }
+     >>
+-    b8 gis b  b16 ( cis  dis8) e-| |
++    b'8 gis b  b16 ( cis  dis8) e-| |
+     b8 gis b  b16 ( cis  dis8) e-|	a, fis a  a16 ( b  cis8) dis-| |
+     % 50
+     a fis a  a16 ( b  cis8) dis-|	gis, e gis  gis16 ( a  b8) cis-| |
+@@ -133,7 +133,7 @@ ViolinoPrincipaleSpringThree =  {
+       \context Voice = "solodown" { \stemDown b,4. }
+     >>
+     \key e \major
+-    gis8._"Tutti" a16 gis8  gis4 a8 |
++    gis'8._"Tutti" a16 gis8  gis4 a8 |
+     % 80
+     a4. ( b4) a8	gis8. a16 gis8  gis4 a8 |
+     a4. ( b4) a8	gis8. a16 b8  b8. a16 gis8 |

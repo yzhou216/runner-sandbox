@@ -12,10 +12,14 @@
 # sceaux        the same for the three editions of Nicolas Sceaux, whose
 #               main files the tooling does not find, engraved as their own
 #               Makefiles do.
-# old-relative  engraves the old-relative pieces as they are on master,
-#               without the option line, with old-relative.ly emulating
-#               the option, and compares their MIDI with the published
-#               MIDI; it also runs convert-ly on the inputs that crash it.
+# old-relative  engraves the old-relative pieces with the fixes of
+#               ftp.diff, but with the octave marks of octave.diff taken
+#               back and an \include of old-relative.ly in place of each
+#               option line (old-relative-lines.txt), so that the
+#               emulation applies from where the option was set; it lists
+#               the places where the option changes the reference pitch
+#               and compares the MIDI with the published MIDI.  It also
+#               runs convert-ly on the inputs that crash it.
 name: mutopia pitch
 on: push
 concurrency:
@@ -156,28 +160,24 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Remove the option lines only
+      - name: Apply the fixes and put the emulation in place of the option
         run: |
           mkdir -p logs
-          while read -r piece; do
-            grep --recursive --files-with-matches --null "old-relative" "ftp/$piece" |
-              xargs --null --no-run-if-empty sed --in-place --regexp-extended \
-                "/^[[:space:]%]*#\(ly:set-option[[:space:]]+'old-relative[[:space:]]*\)[[:space:]]*\r?$/d"
-          done <"$SESSION/old-relative.txt"
+          git apply --index "$SESSION/ftp.diff"
+          git apply --reverse "$SESSION/octave.diff"
+          harness=$(realpath "$SESSION/old-relative.ly")
+          while read -r file line; do
+            sed --in-place "${line}i \\\\include \"$harness\"" "$file"
+            sed --quiet "${line}p" "$file"
+          done <"$SESSION/old-relative-lines.txt"
           git diff --stat | tail -n 1
-          ! grep --recursive "old-relative" $(sed 's|^|ftp/|' "$SESSION/old-relative.txt")
       - name: Download the published MIDI
         run: bash "$SESSION/download-midi.sh" "$SESSION/old-relative.txt" published
       - name: Engrave with the emulation of old-relative
         run: |
           pieces=$(tr '\n' ' ' <"$SESSION/old-relative.txt")
-          nix develop --command bash -c '
-            export REAL_LILYPOND=$(command -v lilypond)
-            export OLD_RELATIVE_LY=$(realpath "$SESSION/old-relative.ly")
-            export PATH=$(realpath "$SESSION/wrap"):$PATH
-            lilypond --version | head -n 1
-            make --keep-going --jobs="$(nproc)" BUILD=build-old DIST=dist-old \
-              PIECES_UNDER="$1" check-pieces' bash "$pieces" 2>&1 | tee logs/make-old.log
+          nix develop --command make --keep-going --jobs="$(nproc)" BUILD=build-old DIST=dist-old \
+            PIECES_UNDER="$pieces" check-pieces 2>&1 | tee logs/make-old.log
       - name: List the places where old-relative changes the reference
         if: always()
         run: |
