@@ -1,0 +1,37 @@
+From c32f9d5bf538a00684a3b75477d95081f05c3721 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 08:07:00 -0800
+Subject: [PATCH 4/4] HandelGF/hallelujah: remove Trombone.ly
+
+Trombone.ly transposes \CelloStaff, which cello.ly no longer defines, so
+LilyPond 2.26 fails on it.  Trombone2.ly gives the trombone MIDI from
+\CelloNotes.
+---
+ .../hallelujah/hallelujah-lys/Trombone.ly         | 15 ---------------
+ 1 file changed, 15 deletions(-)
+ delete mode 100644 ftp/HandelGF/hallelujah/hallelujah-lys/Trombone.ly
+
+diff --git a/ftp/HandelGF/hallelujah/hallelujah-lys/Trombone.ly b/ftp/HandelGF/hallelujah/hallelujah-lys/Trombone.ly
+deleted file mode 100644
+index f195de4bd..000000000
+--- a/ftp/HandelGF/hallelujah/hallelujah-lys/Trombone.ly
++++ /dev/null
+@@ -1,15 +0,0 @@
+-\version "2.19.15"
+-\include "header.ly"
+-\include "cello.ly"
+-
+-BbTrombone =  \transpose bes c' \CelloStaff %\CelloNotes
+-
+-\score {
+-  <<
+-    \context Staff=Trombone \BbTrombone
+-  >>
+-  \header {
+-    instrument = "Trombone"
+-  }
+-  \midi  {}
+-}
+-- 
+2.56.1
+

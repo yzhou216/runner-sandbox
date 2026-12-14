@@ -1,0 +1,143 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the pieces whose scores the rule of build-aux/engrave-piece.sh
+# does not find, with the tooling of yzhou216/MutopiaProject entries-tooling
+# (NEW, four commits on build-system at OLD).
+#
+# sample   engraves the 50 pieces of mutopia-entries/sample.txt with OLD and
+#          with NEW and compares the names of the files, the members of the
+#          archives, the metadata, and the bytes with compare.py.
+# engrave  applies the piece commits of treewide/entries from patches/ and
+#          engraves a list with check-glyphs: operas.txt, the six Sceaux
+#          editions; rest.txt, the other twelve pieces of the entries
+#          workstream and the six Japanese ones; others.txt, the pieces of
+#          other workstreams whose scores the rule now finds, with the fixes
+#          of their first errors from fix.py of the failure triage.
+name: mutopia entries
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  FORK: yzhou216/MutopiaProject
+  OLD: eb85d8717c5a94bdb454acbc98e26c34092ecf53
+  NEW: 25e2a2680ef6aa5c753f39f2e2b1a2078147819f
+defaults:
+  run:
+    shell: bash
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      DIR: sandbox/mutopia-entries
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.OLD }}
+          path: old
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.FORK }}
+          ref: ${{ env.NEW }}
+          path: new
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave with the old tooling
+        working-directory: old
+        run: |
+          pieces=$(tr '\n' ' ' <"../$DIR/sample.txt")
+          nix develop --command make --keep-going --jobs=4 PIECES_UNDER="$pieces" pieces 2>&1 |
+            tee ../make-old.log
+      - name: Engrave with the new tooling
+        working-directory: new
+        run: |
+          pieces=$(tr '\n' ' ' <"../$DIR/sample.txt")
+          nix develop --command make --keep-going --jobs=4 PIECES_UNDER="$pieces" pieces 2>&1 |
+            tee ../make-new.log
+      - name: Compare
+        run: python3 -I "$DIR/compare.py" old new "$DIR/sample.txt" | tee compare.txt
+      - if: always()
+        run: |
+          for side in old new; do
+            find "$side/dist/ftp" -type f -printf '%P %s\n' | LC_ALL=C sort >"files-$side.txt"
+          done
+          tar --create --ignore-failed-read --file=evidence.tar compare.txt make-*.log files-*.txt \
+            old/build/meta old/build/logs new/build/meta new/build/logs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-sample
+          path: evidence.tar
+          retention-days: 30
+  engrave:
+    name: engrave ${{ matrix.list }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        list: [operas, rest, others]
+    env:
+      DIR: ../sandbox/mutopia-entries
+      LIST: ../sandbox/mutopia-entries/${{ matrix.list }}.txt
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.FORK }}
+          ref: ${{ env.NEW }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the piece commits and the fixes
+        run: |
+          mkdir -p logs
+          git apply --index "$DIR"/patches/*.patch
+          while read -r piece fix; do
+            [[ -z $fix ]] || nix develop --command python3 -I "$DIR/fix.py" "$fix" "$piece" </dev/null
+          done <"$LIST" | tee logs/fix.txt
+          if [[ ${{ matrix.list }} == others ]]; then
+            sed --in-place \
+              's/(filename (car (ly:input-file-line-char-column location)))/(filename (basename (car (ly:input-file-line-char-column location))))/' \
+              ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/functions.ly
+          fi
+          git diff HEAD >logs/changes.diff
+          git diff HEAD --stat | tail -n 1
+      - name: Engrave the pieces
+        run: |
+          pieces=$(cut --delimiter=' ' --fields=1 "$LIST" | tr '\n' ' ')
+          nix develop --command make --keep-going --jobs=4 PIECES_UNDER="$pieces" pieces 2>&1 |
+            tee logs/make.log
+      - name: Check the characters
+        run: |
+          pieces=$(cut --delimiter=' ' --fields=1 "$LIST" | tr '\n' ' ')
+          nix develop --command make PIECES_UNDER="$pieces" check-glyphs
+      - name: Summarize the results
+        if: always()
+        run: |
+          nix shell nixpkgs#poppler-utils --command \
+            python3 -I "$DIR/summarize.py" "$LIST" "$DIR/expected-failures.txt" logs
+      - if: always()
+        run: tar --create --ignore-failed-read --file=evidence.tar logs build/logs build/meta build/glyphs.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.list }}
+          path: mutopia/evidence.tar
+          retention-days: 30

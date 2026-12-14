@@ -1,0 +1,825 @@
+From df9c9d5ca3398c9556ba56a5473caf4d6e1d146a Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 08:06:59 -0800
+Subject: [PATCH 2/4] MozartWA/KV130/k130: remove the parts that no file
+ includes
+
+basso.ly, horn1.ly to horn4.ly, viola.ly, violin1.ly, and violin2.ly
+predate the split of the parts into movements.  No file of the piece
+includes them, k130-lys/Makefile does not build them, and basso.ly fails
+with LilyPond 2.26 on \noTupletBracket, which it does not define.
+---
+ ftp/MozartWA/KV130/k130/k130-lys/basso.ly   | 119 -----------------
+ ftp/MozartWA/KV130/k130/k130-lys/horn1.ly   |  58 ---------
+ ftp/MozartWA/KV130/k130/k130-lys/horn2.ly   |  58 ---------
+ ftp/MozartWA/KV130/k130/k130-lys/horn3.ly   |  58 ---------
+ ftp/MozartWA/KV130/k130/k130-lys/horn4.ly   |  58 ---------
+ ftp/MozartWA/KV130/k130/k130-lys/viola.ly   | 127 ------------------
+ ftp/MozartWA/KV130/k130/k130-lys/violin1.ly | 136 --------------------
+ ftp/MozartWA/KV130/k130/k130-lys/violin2.ly | 131 -------------------
+ 8 files changed, 745 deletions(-)
+ delete mode 100644 ftp/MozartWA/KV130/k130/k130-lys/basso.ly
+ delete mode 100644 ftp/MozartWA/KV130/k130/k130-lys/horn1.ly
+ delete mode 100644 ftp/MozartWA/KV130/k130/k130-lys/horn2.ly
+ delete mode 100644 ftp/MozartWA/KV130/k130/k130-lys/horn3.ly
+ delete mode 100644 ftp/MozartWA/KV130/k130/k130-lys/horn4.ly
+ delete mode 100644 ftp/MozartWA/KV130/k130/k130-lys/viola.ly
+ delete mode 100644 ftp/MozartWA/KV130/k130/k130-lys/violin1.ly
+ delete mode 100644 ftp/MozartWA/KV130/k130/k130-lys/violin2.ly
+
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/basso.ly b/ftp/MozartWA/KV130/k130/k130-lys/basso.ly
+deleted file mode 100644
+index 717219968..000000000
+--- a/ftp/MozartWA/KV130/k130/k130-lys/basso.ly
++++ /dev/null
+@@ -1,119 +0,0 @@
+-\version "2.18.2"
+-bassoPart =  \relative c {
+-  \key c \major
+-  \clef bass
+-
+-  \noTupletBracket
+-
+-  c8^\markup { pizz. } r g' r
+-  | c[ g c,] r
+-  | c'\p^\markup { arco } r g r
+-  | c, r c r
+-  | c r c' r
+-  | c, r c' r
+-  | a4( as)
+-  | g g8 c,
+-  | f4 g
+-
+-  % 10
+-  | c, c'8( b)
+-  | a4( as)
+-  | g8-. f-. r4
+-  | R2
+-  | c4( es)
+-  | d2 ~
+-  | d ~
+-  | d
+-  | g4 r
+-  | R2*2
+-
+-  % 21
+-  | g8^\markup { pizz. } r d r
+-  | g a b r
+-  | a r g r
+-  | fis g a r
+-  | R2*3
+-  | r8^\markup { arco } e[( d c)]
+-  | b8 r b r
+-
+-  % 30
+-  | c[ c c c]
+-  | d r d r
+-  | d r d r
+-  | g4\f b
+-  | c c,8 d
+-  | e32( fis g fis) e4( d8)
+-  | c[ c d d]
+-  | g, r r4
+-  | g'8^\markup { pizz. } r d r
+-  | g, d' g r
+-
+-  % 40
+-  | a2^\markup { arco }
+-  | bes8-. fis-. g-. r
+-  | R2
+-  | g4( f!)
+-  | e( d)
+-  | cis( d)
+-  | e2
+-  | f8-. cis-. d-. r
+-  | R2
+-  | d4 b!
+-
+-  % 50
+-  | c! gis'
+-  | a( f)
+-  | e16-. e-. e-. e-. e8-. r
+-  | r16 d d d d8 r
+-  | r16 g!\f g g g8 r
+-  | c,^\markup { pizz. } r g' r
+-  | c[ g c,] r
+-  | c'8\p^\markup { arco } r g r
+-  | c, r c r
+-  | c r c' r
+-
+-  % 60
+-  | c, r c' r
+-  | a4( as)
+-  | g g8 c,
+-  | f4 g
+-  | c, c'8( b)
+-  | a4( as)
+-  | g8-. f-. r4
+-  | R2
+-  | c2 ~
+-  | c ~
+-
+-  % 70
+-  | c ~
+-  | c4 r
+-  | R2*3
+-  | c8\p^\markup { pizz. } r g' r
+-  | c,[ d e] r
+-  | f r e r
+-  | b[ c d] r
+-  | R2*3
+-
+-  % 82
+-  | \raiseText r8^\markup { arco } a'[( g f)]
+-  | e r c r
+-  | f[ f f f]
+-  | g r g r
+-  | g r g r
+-  | c,4\f e
+-  | f cis
+-  | d b8( c!)
+-  | f32( g a g) f4( fis8)
+-  | g( as g fis)
+-
+-  % 90
+-  | g4 r\fermata
+-  | c8^\markup { pizz. } r g r
+-  | c,[ g' c] r
+-  | c\p^\markup { arco } r g r
+-  | c,2 ~
+-  | c8[ f g g,]
+-  | c4 ~ c8 r
+-
+-  \bar "|."
+-}
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/horn1.ly b/ftp/MozartWA/KV130/k130/k130-lys/horn1.ly
+deleted file mode 100644
+index 3dd2ccb87..000000000
+--- a/ftp/MozartWA/KV130/k130/k130-lys/horn1.ly
++++ /dev/null
+@@ -1,58 +0,0 @@
+-\version "2.18.2"
+-hornIPart =  \relative c'' {
+-  \key c \major
+-  \clef violin
+-
+-  \noTupletBracket
+-
+-  c4\p d
+-  | e8[ d c] r
+-  | R2*12
+-  | d2\p ~
+-  | d ~
+-  | d
+-  | d4 r
+-  | R2*4
+-  | d2\p ~
+-  | d8 d d r
+-  | R2*6
+-
+-  % 31
+-  | d2 ~
+-  | d
+-  | d\f
+-  | e4. d8
+-  | c4. d8
+-  | e4 d
+-  | d8 r r4
+-  | R2*17
+-  | c4\p d
+-  | e8[ d c] r
+-  | R2*11
+-  | c2\p ~
+-  | c ~
+-  | c ~
+-  | c
+-  | R2*5
+-  | g2\p ~
+-  | g8[ g g] r
+-  | R2*6
+-  | g2 ~
+-  | g
+-  | c\f ~
+-  | c4 e
+-  | d d8 e
+-
+-  % 90
+-  | d d4 c8
+-  | c[ c c c]
+-  | g4 r\fermata
+-  | c4 d
+-  | e8[ d c] r
+-  | R2
+-  | c2\p ~
+-  | c8 r r d
+-  | d4( c8) r
+-
+-  \bar "|."
+-}
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/horn2.ly b/ftp/MozartWA/KV130/k130/k130-lys/horn2.ly
+deleted file mode 100644
+index 1b14997b4..000000000
+--- a/ftp/MozartWA/KV130/k130/k130-lys/horn2.ly
++++ /dev/null
+@@ -1,58 +0,0 @@
+-\version "2.18.2"
+-hornIIPart =  \relative e' {
+-  \key c \major
+-  \clef violin
+-
+-  \noTupletBracket
+-
+-  e4\p g
+-  | c8[ g e] r
+-  | R2*12
+-  | d'2\p ~
+-  | d ~
+-  | d
+-  | g,4 r
+-  | R2*4
+-  | d'2\p ~
+-  | d8 d d r
+-  | R2*6
+-
+-  % 31
+-  | d2 ~
+-  | d
+-  | g,\f
+-  | c4. g8
+-  | g4. g8
+-  | c4 d
+-  | g,8 r r4
+-  | R2*17
+-  | e4\p g
+-  | c8[ g e] r
+-  | R2*11
+-  | c2\p ~
+-  | c ~
+-  | c ~
+-  | c
+-  | R2*5
+-  | g'2\p ~
+-  | g8[ g g] r
+-  | R2*6
+-  | g2 ~
+-  | g
+-  | c,\f ~
+-  | c4 e'
+-  | d g,8 c
+-
+-  % 90
+-  | c c4 c8
+-  | c,[ c c c]
+-  | g'4 r\fermata
+-  | e4 g
+-  | c8[ g e] r
+-  | R2
+-  | c2\p ~
+-  | c8 r r g'
+-  | g4( e8) r
+-
+-  \bar "|."
+-}
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/horn3.ly b/ftp/MozartWA/KV130/k130/k130-lys/horn3.ly
+deleted file mode 100644
+index 3dd2ccb87..000000000
+--- a/ftp/MozartWA/KV130/k130/k130-lys/horn3.ly
++++ /dev/null
+@@ -1,58 +0,0 @@
+-\version "2.18.2"
+-hornIPart =  \relative c'' {
+-  \key c \major
+-  \clef violin
+-
+-  \noTupletBracket
+-
+-  c4\p d
+-  | e8[ d c] r
+-  | R2*12
+-  | d2\p ~
+-  | d ~
+-  | d
+-  | d4 r
+-  | R2*4
+-  | d2\p ~
+-  | d8 d d r
+-  | R2*6
+-
+-  % 31
+-  | d2 ~
+-  | d
+-  | d\f
+-  | e4. d8
+-  | c4. d8
+-  | e4 d
+-  | d8 r r4
+-  | R2*17
+-  | c4\p d
+-  | e8[ d c] r
+-  | R2*11
+-  | c2\p ~
+-  | c ~
+-  | c ~
+-  | c
+-  | R2*5
+-  | g2\p ~
+-  | g8[ g g] r
+-  | R2*6
+-  | g2 ~
+-  | g
+-  | c\f ~
+-  | c4 e
+-  | d d8 e
+-
+-  % 90
+-  | d d4 c8
+-  | c[ c c c]
+-  | g4 r\fermata
+-  | c4 d
+-  | e8[ d c] r
+-  | R2
+-  | c2\p ~
+-  | c8 r r d
+-  | d4( c8) r
+-
+-  \bar "|."
+-}
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/horn4.ly b/ftp/MozartWA/KV130/k130/k130-lys/horn4.ly
+deleted file mode 100644
+index 1b14997b4..000000000
+--- a/ftp/MozartWA/KV130/k130/k130-lys/horn4.ly
++++ /dev/null
+@@ -1,58 +0,0 @@
+-\version "2.18.2"
+-hornIIPart =  \relative e' {
+-  \key c \major
+-  \clef violin
+-
+-  \noTupletBracket
+-
+-  e4\p g
+-  | c8[ g e] r
+-  | R2*12
+-  | d'2\p ~
+-  | d ~
+-  | d
+-  | g,4 r
+-  | R2*4
+-  | d'2\p ~
+-  | d8 d d r
+-  | R2*6
+-
+-  % 31
+-  | d2 ~
+-  | d
+-  | g,\f
+-  | c4. g8
+-  | g4. g8
+-  | c4 d
+-  | g,8 r r4
+-  | R2*17
+-  | e4\p g
+-  | c8[ g e] r
+-  | R2*11
+-  | c2\p ~
+-  | c ~
+-  | c ~
+-  | c
+-  | R2*5
+-  | g'2\p ~
+-  | g8[ g g] r
+-  | R2*6
+-  | g2 ~
+-  | g
+-  | c,\f ~
+-  | c4 e'
+-  | d g,8 c
+-
+-  % 90
+-  | c c4 c8
+-  | c,[ c c c]
+-  | g'4 r\fermata
+-  | e4 g
+-  | c8[ g e] r
+-  | R2
+-  | c2\p ~
+-  | c8 r r g'
+-  | g4( e8) r
+-
+-  \bar "|."
+-}
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/viola.ly b/ftp/MozartWA/KV130/k130/k130-lys/viola.ly
+deleted file mode 100644
+index 2de9e64b2..000000000
+--- a/ftp/MozartWA/KV130/k130/k130-lys/viola.ly
++++ /dev/null
+@@ -1,127 +0,0 @@
+-\version "2.18.2"
+-violaPart =  \relative g {
+-  \key c \major
+-  \clef alto
+-
+-  \noTupletBracket
+-
+-  <g g'>8^\markup { pizz. } r <g g'> r
+-  | << { g[ g g] } { g'[ g g] } >> r
+-  | g2\p^\markup { arco } ~
+-  | g4 c ~
+-  | c c, ~
+-  | c c' ~
+-  | c2
+-  | b4( g')
+-  | r r8 g,
+-
+-  % 10
+-  | g2
+-  | c
+-  | g8-. f-. r e
+-  | f4 g8 g
+-  | f16( e) e8 g4
+-  | d r
+-  | fis'( g)
+-  | e( \set Staff.autoBeaming = ##f fis8) d-.
+-  \set Staff.autoBeaming = ##t
+-  | d4 r8 b
+-  | c[ c c cis]
+-
+-  % 20
+-  | d d d r
+-  | d^\markup { pizz. } r d r
+-  | d d d r
+-  | << { d r d r } \\ { a s g s } >>
+-  | d d << { d } \\ { c } >> r
+-  | g,4(^\markup { arco } b)
+-  | c( g)
+-  | a( d,)
+-  | r8 b'4( c8)
+-  | r16 b b b b b d d
+-
+-  % 30
+-  | d( c) c8 e a
+-  | d,4 ~ d16 e( fis g)
+-  | << { d4 ~ d16 d d d } \\ { c4 ~ c16 c c c } >>
+-  | << { d16 } \\ { b\f } >> b( d b) g( b d b)
+-  | g( c e c) g( c b g)
+-  | g g'( e c) g( g') g,( g')
+-  | c,8[ e d d]
+-  | << { d8 } \\ { b } >> r r4
+-  | d8^\markup { pizz. } r d r
+-  | d d <g, d'> r
+-
+-  % 40
+-  | r16^\markup { arco } fis( a c) es4
+-  | d8-. d-. d-. r
+-  | c4 d
+-  | d2
+-  | cis4( d)
+-  | e d16 f( e d)
+-  | r cis,( e g) bes4
+-  | a8-. a-. a-. r
+-  | g4 a
+-  | a b!
+-
+-  % 50
+-  | c! gis
+-  | a( f)
+-  | e8[ e'16-. e-.] e8-. r
+-  | r16 f f f f8 r
+-  | r16 << { g,!\f g g g8 } { g'!16 g g g8 } >> r
+-  | <g g'>^\markup { pizz. } r <g g'> r
+-  | << { g g g } { g' g g } >> r
+-  | g2\p^\markup { arco } ~
+-  | g4 c ~
+-  | c c, ~
+-
+-  % 60
+-  | c c'
+-  | c2
+-  | b4( g')
+-  | r4 r8 g,
+-  | g2
+-  | c
+-  | g8-. f-. r e
+-  | f4 g8 g
+-  | f16( e) e8 g4
+-  | a( bes)
+-
+-  % 70
+-  | g( a)
+-  | c c,
+-  | f8[( g a g)]
+-  | f[ f f f]
+-  | g g' g, r
+-  | <g g'>^\markup { pizz. } r <g g'> r
+-  | << { g[ g g] } { g'[ g g] } >> r
+-  | << { d' r e r } \\ { g, s g s } >>
+-  | << { g, g g } { g' g g } >> r
+-  | \raiseText c4(^\markup { arco } e)
+-
+-  % 80
+-  | f( c)
+-  | d( g,)
+-  | r8 e'4( f8)
+-  | r16 e e e e( g f e)
+-  | f8[ c a f']
+-  | g4 g,16( a b c)
+-  | << { g4 ~ g16 g g g } \\ { f4 ~ f16 f f f } >>
+-  | << { g16 } \\ { e\f } >> e( g e) c( e g e)
+-  | f( a c a) e( a e' a,)
+-  | f( a f d) d( g) g-. g-.
+-
+-  % 90
+-  | a32( g f g) a4 a8
+-  | g[( f g a)]
+-  | g4 r\fermata
+-  | <g g'>8^\markup { pizz. } r <g g'> r
+-  | << { g[ g g] } { g'[ g g] } >> r
+-  | g2\p^\markup { arco } ~
+-  | g8[ bes( a f)]
+-  | e( f) g( f)
+-  | f4( e8) r
+-
+-  \bar "|."
+-}
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/violin1.ly b/ftp/MozartWA/KV130/k130/k130-lys/violin1.ly
+deleted file mode 100644
+index 35249190b..000000000
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin1.ly
++++ /dev/null
+@@ -1,136 +0,0 @@
+-\version "2.18.2"
+-violinIPart =  \relative g {
+-  \key c \major
+-  \clef violin
+-
+-  \noTupletBracket
+-
+-  <g e' c'>8^\markup { pizz. } r <g d' b'> r
+-  | <g e' c'>-<g g' d'>[ <c g' c e>] r
+-  | r16^\markup { arco } \lowerDynamics e(\p g e g e f d)
+-  | r dis( e dis e) e( f g)
+-  | r a( f a) c-. c( b a)
+-  | r a( g fis) g( c) e,( g)
+-  | r f( a c) r f,( as c)
+-  | r d,( f b) r b( c g)
+-  | f4.( d8)
+-  | r16 dis( e f) fis( g b d!)
+-
+-  % 10
+-  | r f,!( a c) r f,( as c)
+-  | b8-. g-. r g
+-  | f( a) r16 g( e d)
+-  | r c( e g) r es( g c)
+-  | r8 d4 c8 ~
+-  | c c'([ b]) b, ~
+-  | b b'[( a]) a,
+-  | b4 r16 d,( g f!)
+-  | e16[ e'8 d c b16]
+-  | a8 a a r
+-
+-  % 20
+-  | <g, g'>^\markup { pizz. } r <d' a'> r
+-  | << { d d d } { b' c d } >> r
+-  | <a fis'> r <b g'> r
+-  | << { d d d } { a' b c } >> r
+-  | r16^\markup { arco } g( d' b) g g g g
+-  | r g( e g) c c b b
+-  | r g g g fis fis fis fis
+-  | r8 <g, g'>4 <g g'>8 ~
+-  | <g g'> g'4( gis8)
+-
+-  % 30
+-  | b16( a) a8 c e
+-  | r16 b( d) d-. d( cis c b)
+-  | r a a a a32( b c b c d e fis)
+-  | g(\f a b a) g4( fis8)
+-  | e32( fis g fis) e4( d8)
+-  | c32( d e d) c4( b8)
+-  | gis16( a c e) d16.( b32) \grace {
+-    \override Flag.stroke-style = #"grace"
+-    d32
+-    \revert Flag.stroke-style
+-  }
+-  c16 b32 a
+-  | g8 r r4
+-  | <g, g'>8^\markup { pizz. } r <a fis'> r
+-  | << { g[ d' d] } { g[ a bes] } >> r
+-
+-  % 40
+-  | r4 r16^\markup { arco } fis( a c)
+-  | d8-. c-. bes-. r
+-  | r es[( d c)]
+-  | c16( bes) bes-. bes-. r bes( a bes)
+-  | r bes( a bes) r bes( a bes)
+-  | r a( gis a) r a( g f)
+-  | r4 r16 cis( e g)
+-  | a8-. g-. f-. r
+-  | r bes[( a g)]
+-  | g16( f) f-. f-. gis4
+-
+-  % 50
+-  | r16 a a a b!4
+-  | b16( a) a4 a8
+-  | a16( gis) gis-. gis-. gis8-. r
+-  | r16 b b b b8 r
+-  | r16 << { d,\f d d d8 } { b'16 b b b8 } >> r8
+-  | <g, e' c'>^\markup { pizz. } r <g d' b'> r
+-  | <g e' c'>-<g g' d'>[ <c g' c e>] r
+-  | r16^\markup { arco } \lowerDynamics e(\p g e g e f d)
+-  | r dis( e dis e) e( f g)
+-  | r a( f a) c-. c( b a)
+-
+-  % 60
+-  | r a( g fis) g( c e, g)
+-  | r f!( a c) r f,( as c)
+-  | r d,( f b) r b( c g)
+-  | f4.( d8)
+-  | r16 dis( e f) fis( g b d!)
+-  | r16 f,!( a c) r f,( as c)
+-  | b8-. g-. r g
+-  | f( a) r16 g( e d)
+-  | r c( e g) r e( g c)
+-  | r fis,( a c) r g( bes d)
+-
+-  % 70
+-  | r e,( g bes) r f!( a c)
+-  | r d,( f a) g-. bes( a g)
+-  | f8[( e f g)]
+-  | a[ a a a]
+-  | g4 ~ g8 r
+-  | <g, e' c'>^\markup { pizz. } r <g d' d'> r
+-  | << { g' g g } { e' f g } >> r
+-  | <d b'> r <e c'> r
+-  | << { g g g } { d' e f } >> r
+-  | r16^\markup { arco } c16( g' e) c c c c
+-
+-  % 80
+-  | r a( f' c) a a g g
+-  | r << { d d d d d d d } { c' c c b b b b } >>
+-  | r8 c'4 c8 ~
+-  | c c4 c8
+-  | c[ a f a]
+-  | r16 e( g) g-. g( fis f e)
+-  | r d d d d32( e f e f g a b)
+-  | c(\f d e d) c4( b8)
+-  | a32( b c b) a4( g8)
+-  | f32( g a g) f4( e8)
+-
+-  % 90
+-  | d32( e f e) d4( es8)
+-  | e![( f e es)]
+-  | <g, e'!>4 r\fermata
+-  | <g e' c'>8^\markup { pizz. } r <g d' b'> r
+-  | <g e' c'>-<g g' d'>[ <c g' c e>] r
+-  | r16^\markup { arco } \lowerDynamics e(\p g e g e f d)
+-  | r dis( e g) a[( f8 d16])
+-  | g8[ \grace {
+-    \override Flag.stroke-style = #"grace"
+-    g32
+-    \revert Flag.stroke-style
+-  }
+-  f16 e32 d] c8 b
+-  | b4( c8) r
+-
+-  \bar "|."
+-}
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/violin2.ly b/ftp/MozartWA/KV130/k130/k130-lys/violin2.ly
+deleted file mode 100644
+index 3777096d3..000000000
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin2.ly
++++ /dev/null
+@@ -1,131 +0,0 @@
+-\version "2.18.2"
+-violinIIPart =  \relative g {
+-  \key c \major
+-  \clef violin
+-
+-  \noTupletBracket
+-
+-  <g e'>8^\markup { pizz. } r <g f'> r
+-  | <g e'>-<g d' b'>[ <g e' c'>] r
+-  | r16^\markup { arco } \lowerDynamics c( e c e c d b)
+-  | r b( c b c) c( d e)
+-  | r f( c f) a-. a( g f)
+-  | r f( e dis) e( g) c,( e)
+-  | r c( f a) r c,( f as)
+-  | r b,( d f) r f( e) e
+-  | d4.( b8)
+-
+-  % 10
+-  | r16 b( c d) dis( e) d( g,)
+-  | r16 c( f a) r c,( f as)
+-  | d,8-. d-. r c
+-  | c( d) r16 e( c b)
+-  | r g( c e) r c( es g)
+-  | a8[ fis( g a)] ~
+-  | a a'[( g)] g, ~
+-  | g g'[( fis)] fis,
+-  | g4 r8 g ~
+-  | g[ gis( a e)]
+-
+-  % 20
+-  | fis fis fis r
+-  | << { d^\markup { pizz. } r fis r } \\ { b, s c s } >>
+-  | << { b, c b } { g' fis g } >> r
+-  | << { d r d r } \\ { c s b s } >>
+-  | << { c b a } { a' g fis } >> r
+-  | r16^\markup { arco } b( b' g) d d d d
+-  | r e( c e) g g g g
+-  | r e e e a a a a
+-  | r8 g[( fis e)]
+-  | r16 d d d d d f! f
+-
+-  % 30
+-  | f( e) e8 a c
+-  | r16 g( b) b-. b( ais a g)
+-  | r g g g fis32( g a g a b c a)
+-  | g(\f a b a) g4( fis8)
+-  | e32( fis g fis) e4( d8)
+-  | c32( d e d) c4( b8)
+-  | e8 a16( c) b16.[( g32)] \grace {
+-    \override Flag.stroke-style = #"grace"
+-    b32
+-    \revert Flag.stroke-style
+-  }
+-  a16[ g32 fis]
+-  | g8 r r4
+-  | << { d8^\markup { pizz. } r d r } \\ { bes s c s } >>
+-  | << { d fis g } { bes, c bes } >> r
+-
+-  % 40
+-  | c,2^\markup { arco }
+-  | bes8-. a-. g-. r
+-  | r c'[( bes a)]
+-  | fis16( g) g-. g-. r g( fis g)
+-  | r g( fis g) r g( fis g)
+-  | g4 f!16-. f( e d)
+-  | g,2
+-  | a8-. e'-. d-. r
+-  | r g[( f e)]
+-  | cis16( d) d-. d-. d4
+-
+-  % 50
+-  | r16 e e e e4 ~
+-  | e8 c4 a8
+-  | c16( b) b-. b-. b8-. r
+-  | r16 gis' gis gis gis8 r
+-  | r16 << { g,!\f g g g8 } { f'16 f f f8 } >> r
+-  | <g e'>^\markup { pizz. } r <g f'> r
+-  | <g e'>-<g d' b'>[ <g e' c'>] r
+-  | r16^\markup { arco } \lowerDynamics c( e c e c d b)
+-  | r b( c b c) c( d e)
+-  | r f( c f) a-. a( g f)
+-
+-  % 60
+-  | r f( e dis) e( g) c,( e)
+-  | r c( f a) r c,( f as)
+-  | r b,( d f) r f( e) e
+-  | d4.( b8)
+-  | r16 b( c d) dis( e) d( g,)
+-  | r16 c( f a) r c,( f as)
+-  | d,8-. d-. r c
+-  | c( d) r16 e( c b)
+-  | r g( c e) r c( e) e-.
+-  | r c( fis a) r d,( g bes)
+-
+-  % 70
+-  | r bes,( e g) r c,( f a)
+-  | r a,( d f) e4
+-  | c2
+-  | a4.( f'8)
+-  | e8.( f32 e d8) r
+-  | <g, e' c'>^\markup { pizz. } r <g d' b'> r
+-  | << { g g g } { e' f e } { c' b c } >> r
+-  | <b g'> r <c g'> r
+-  | << { g g b } { f' e g } >> r
+-  | r16^\markup { arco } e( e' c) g g g g
+-
+-  % 80
+-  | r c-. c( a) f f e e
+-  | r a a a g g g g
+-  | r8 c[( b a)]
+-  | r16 g g g g( bes a gis)
+-  | a8[ f c d]
+-  | r16 c( e) e-. e( dis d c)
+-  | r c c c b32( c d c d e f d)
+-  | c(\f d e d) c4 c8
+-  | c16( f a f) a,( e' g e)
+-  | a,( d) a( as) g( d' g, c)
+-
+-  % 90
+-  | c8 c4 c8 ~
+-  | c c4 c8
+-  | c4 r\fermata
+-  | <g e' c'>8^\markup { pizz. } r <g f'> r
+-  | << { g g g } { e' d e } { c' b c } >> r
+-  | r16^\markup { arco } \lowerDynamics c16(\p e c e c d b)
+-  | r b( c e) f( d8 b16)
+-  | c8.( a16) g8 g
+-  | g4 ~ g8 r
+-
+-  \bar "|."
+-}
+-- 
+2.56.1
+

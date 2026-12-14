@@ -1,0 +1,228 @@
+From 68e198eb8c85af4fe2aebe92d7d6c48e04cb891a Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 08:06:59 -0800
+Subject: [PATCH 1/4] treewide: list the scores that the build does not find
+
+A new file named scores at the top of the -lys directory of 11 pieces
+lists the LilyPond files that build-aux/engrave-piece.sh of #1172
+engraves, each with its output name and -d options:
+
+- The nine pieces by Nicolas Sceaux: the score and the parts that the
+  Makefiles build, from main.ly and from part.ly with -dpart, named as
+  the files on mutopiaproject.org, with the Mutopia header of the piece
+  through -dinclude-settings
+- VivaldiA/O3/vivaldi-o3: the 54 scores in the numbered directories
+- MozartWA/KV525/eine-kleine-nachtmusik-mvt1: the score and the four
+  parts
+---
+ .../DavidEtJonathas-lys/scores                |  9 +++
+ ftp/HandelGF/HWV56/Messiah/Messiah-lys/scores | 15 +++++
+ ftp/LullyJB/LWV05/lwv05/lwv05-lys/scores      |  2 +
+ ftp/LullyJB/LWV08/lwv08/lwv08-lys/scores      |  2 +
+ .../scores                                    |  2 +
+ ftp/LullyJB/LWV56/lwv56/lwv56-lys/scores      | 13 +++++
+ .../LWV61Phaeton/LWV61Phaeton-lys/scores      | 10 ++++
+ .../eine-kleine-nachtmusik-mvt1-lys/scores    |  6 ++
+ .../HippolyteEtAricie-lys/scores              |  2 +
+ .../PremierLivre/PremierLivre-lys/scores      |  2 +
+ .../O3/vivaldi-o3/vivaldi-o3-lys/scores       | 55 +++++++++++++++++++
+ 11 files changed, 118 insertions(+)
+ create mode 100644 ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/scores
+ create mode 100644 ftp/HandelGF/HWV56/Messiah/Messiah-lys/scores
+ create mode 100644 ftp/LullyJB/LWV05/lwv05/lwv05-lys/scores
+ create mode 100644 ftp/LullyJB/LWV08/lwv08/lwv08-lys/scores
+ create mode 100644 ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/scores
+ create mode 100644 ftp/LullyJB/LWV56/lwv56/lwv56-lys/scores
+ create mode 100644 ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/scores
+ create mode 100644 ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/scores
+ create mode 100644 ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/scores
+ create mode 100644 ftp/RoyerJNP/PremierLivre/PremierLivre-lys/scores
+ create mode 100644 ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/scores
+
+diff --git a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/scores b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/scores
+new file mode 100644
+index 000000000..f4ed3e223
+--- /dev/null
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/scores
+@@ -0,0 +1,9 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++Charpentier/Opera/DavidEtJonathas/main.ly DavidEtJonathas -dinclude-settings=DavidEtJonathas-header.ly
++Charpentier/Opera/DavidEtJonathas/part.ly DavidEtJonathas-dessus1 -dpart=dessus1 -dinclude-settings=DavidEtJonathas-header.ly
++Charpentier/Opera/DavidEtJonathas/part.ly DavidEtJonathas-dessus2 -dpart=dessus2 -dinclude-settings=DavidEtJonathas-header.ly
++Charpentier/Opera/DavidEtJonathas/part.ly DavidEtJonathas-haute-contre -dpart=haute-contre -dinclude-settings=DavidEtJonathas-header.ly
++Charpentier/Opera/DavidEtJonathas/part.ly DavidEtJonathas-taille -dpart=taille -dinclude-settings=DavidEtJonathas-header.ly
++Charpentier/Opera/DavidEtJonathas/part.ly DavidEtJonathas-basse -dpart=basse -dinclude-settings=DavidEtJonathas-header.ly
++Charpentier/Opera/DavidEtJonathas/part.ly DavidEtJonathas-voix -dpart=voix -dinclude-settings=DavidEtJonathas-header.ly
++Charpentier/Opera/DavidEtJonathas/part-bc.ly DavidEtJonathas-basse-continue -dpart=basse-continue -dinclude-settings=DavidEtJonathas-header.ly
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/scores b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/scores
+new file mode 100644
+index 000000000..f419230b3
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/scores
+@@ -0,0 +1,15 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++Haendel/Oratorio/Messiah/main.ly Messiah -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-violino1 -dpart=violino1 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-violino2 -dpart=violino2 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-violino3 -dpart=violino3 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-viola -dpart=viola -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-oboe1 -dpart=oboe1 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-oboe2 -dpart=oboe2 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-bassi -dpart=bassi -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-tromba.ly Messiah-tromba1 -dpart=tromba1 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-tromba.ly Messiah-tromba2 -dpart=tromba2 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-tympani.ly Messiah-tympani -dpart=tympani -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-vocal.ly Messiah-vocal -dpart=vocal -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-keyboard.ly Messiah-keyboard -dpart=keyboard -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-vocal-keyboard.ly Messiah-vocal-keyboard -dpart=vocal-keyboard -dinclude-settings=Messiah-header.ly
+diff --git a/ftp/LullyJB/LWV05/lwv05/lwv05-lys/scores b/ftp/LullyJB/LWV05/lwv05/lwv05-lys/scores
+new file mode 100644
+index 000000000..2b2e15f7a
+--- /dev/null
++++ b/ftp/LullyJB/LWV05/lwv05/lwv05-lys/scores
+@@ -0,0 +1,2 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++lully/lwv05.ly lwv05 -dinclude-settings=lully/lwv05-header.ly
+diff --git a/ftp/LullyJB/LWV08/lwv08/lwv08-lys/scores b/ftp/LullyJB/LWV08/lwv08/lwv08-lys/scores
+new file mode 100644
+index 000000000..262310f35
+--- /dev/null
++++ b/ftp/LullyJB/LWV08/lwv08/lwv08-lys/scores
+@@ -0,0 +1,2 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++lully/lwv08.ly lwv08 -dinclude-settings=lully/lwv08-header.ly
+diff --git a/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/scores b/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/scores
+new file mode 100644
+index 000000000..83889eb57
+--- /dev/null
++++ b/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/scores
+@@ -0,0 +1,2 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/main.ly LWV22LesPlaisirsDeLIleEnchantee -dinclude-settings=header.ly
+diff --git a/ftp/LullyJB/LWV56/lwv56/lwv56-lys/scores b/ftp/LullyJB/LWV56/lwv56/lwv56-lys/scores
+new file mode 100644
+index 000000000..b3d5d7766
+--- /dev/null
++++ b/ftp/LullyJB/LWV56/lwv56/lwv56-lys/scores
+@@ -0,0 +1,13 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++Lully/Opera/LWV56Psyche/main.ly LWV56Psyche -dinclude-settings=lwv56-header.ly
++Lully/Opera/LWV56Psyche/part.ly LWV56Psyche-dessus1 -dpart=dessus1 -dinclude-settings=lwv56-header.ly
++Lully/Opera/LWV56Psyche/part.ly LWV56Psyche-dessus2 -dpart=dessus2 -dinclude-settings=lwv56-header.ly
++Lully/Opera/LWV56Psyche/part.ly LWV56Psyche-haute-contre -dpart=haute-contre -dinclude-settings=lwv56-header.ly
++Lully/Opera/LWV56Psyche/part.ly LWV56Psyche-taille -dpart=taille -dinclude-settings=lwv56-header.ly
++Lully/Opera/LWV56Psyche/part.ly LWV56Psyche-quinte -dpart=quinte -dinclude-settings=lwv56-header.ly
++Lully/Opera/LWV56Psyche/part.ly LWV56Psyche-basse -dpart=basse -dinclude-settings=lwv56-header.ly
++Lully/Opera/LWV56Psyche/part.ly LWV56Psyche-basse-continue -dpart=basse-continue -dinclude-settings=lwv56-header.ly
++Lully/Opera/LWV56Psyche/part.ly LWV56Psyche-voix -dpart=voix -dinclude-settings=lwv56-header.ly
++Lully/Opera/LWV56Psyche/part.ly LWV56Psyche-trompette -dpart=trompette -dinclude-settings=lwv56-header.ly
++Lully/Opera/LWV56Psyche/part.ly LWV56Psyche-tambour -dpart=tambour -dinclude-settings=lwv56-header.ly
++Lully/Opera/LWV56Psyche/part.ly LWV56Psyche-timbales -dpart=timbales -dinclude-settings=lwv56-header.ly
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/scores b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/scores
+new file mode 100644
+index 000000000..00455081d
+--- /dev/null
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/scores
+@@ -0,0 +1,10 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++Lully/Opera/LWV61Phaeton/main.ly LWV61Phaeton -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-dessus1 -dpart=dessus1 -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-dessus2 -dpart=dessus2 -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-haute-contre -dpart=haute-contre -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-taille -dpart=taille -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-quinte -dpart=quinte -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-basse -dpart=basse -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-voix -dpart=voix -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part-bc.ly LWV61Phaeton-basse-continue -dpart=basse-continue -dinclude-settings=LWV61Phaeton-header.ly
+diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/scores b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/scores
+new file mode 100644
+index 000000000..aef3ecda3
+--- /dev/null
++++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/scores
+@@ -0,0 +1,6 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++eine-kleine-nachtmusik-mvt1.ly
++violin1.ly
++violin2.ly
++viola.ly
++cello.ly
+diff --git a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/scores b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/scores
+new file mode 100644
+index 000000000..3c108b3bf
+--- /dev/null
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/scores
+@@ -0,0 +1,2 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++Rameau/Opera/HippolyteEtAricie/main.ly HippolyteEtAricie -dinclude-settings=HippolyteEtAricie-header.ly
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/scores b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/scores
+new file mode 100644
+index 000000000..f9da2b7e5
+--- /dev/null
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/scores
+@@ -0,0 +1,2 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++PancraceRoyer/PremierLivre/main.ly PremierLivre -dinclude-settings=PremierLivre-header.ly
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/scores b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/scores
+new file mode 100644
+index 000000000..3591865e3
+--- /dev/null
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/scores
+@@ -0,0 +1,55 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++1/score.ly
++1/violinI.ly
++1/violinII.ly
++1/violinIII.ly
++1/violinIV.ly
++1/violaI.ly
++1/violaII.ly
++1/cello.ly
++1/bass.ly
++2/score.ly
++2/violinI.ly
++2/violinII.ly
++2/violinIII.ly
++2/violinIV.ly
++2/violaI.ly
++2/violaII.ly
++2/cello.ly
++2/bass.ly
++3/score.ly
++3/violinI.ly
++3/violinII.ly
++3/violinIII.ly
++3/violinIV.ly
++3/violaI.ly
++3/violaII.ly
++3/cello.ly
++3/bass.ly
++4/score.ly
++4/violinI.ly
++4/violinII.ly
++4/violinIII.ly
++4/violinIV.ly
++4/violaI.ly
++4/violaII.ly
++4/cello.ly
++4/bass.ly
++5/score.ly
++5/violinI.ly
++5/violinII.ly
++5/violinIII.ly
++5/violinIV.ly
++5/violaI.ly
++5/violaII.ly
++5/cello.ly
++5/bass.ly
++6/score.ly
++6/violinI.ly
++6/violinII.ly
++6/violinIII.ly
++6/violinIV.ly
++6/violaI.ly
++6/violaII.ly
++6/cello.ly
++6/bass.ly
+-- 
+2.56.1
+
