@@ -4,44 +4,48 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: why 69 hymns of hymnproject fail to engrave, and the edit that fixes them
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+The workflow `mutopia-hymn-engraving.yml` checks out yzhou216/MutopiaProject
+at 10ddb229d (`collection-pages`) and runs `make check-pieces` in
+`nix develop` (LilyPond 2.26.0) on the 69 pieces of the hymnproject
+collection listed in `mutopia-hymn-engraving/hymns.txt`, all typeset by
+Steve Dunlop from one template and declaring `\version "2.10.10"`.  The
+first run also engraved the 20 pieces of `mutopia-hymn-engraving/sample.txt`,
+which declare versions from 2.4.6 to 2.26.0.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Cause
 
-## Setup
+Every one of the 69 sets the paper variable `between-system-space = 1\mm`
+in the `\layout` block of its score.  The convert-ly rule of 2.13.10
+rewrites it as
 
-Fork this repository, then clone it into the agent's skills directory:
+    obsolete-between-system-space = 1\mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+and `staff-space` is bound in a `\paper` block but not in a `\layout`
+block, so LilyPond fails with `Unbound variable: staff-space` twice in each
+piece.  convert-ly itself succeeds on all 69.  The engraving script runs
+convert-ly and LilyPond as intended.
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+## Runners
 
-## Contributing
+`ubuntu-latest` for every job.
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
+## Outcome
 
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- Run 49252216517: 0 of the 69 hymns engraved, each log with two
+  `Unbound variable: staff-space` errors; 20 of the 20 sample pieces
+  engraved.
+- Run 49252940504, a matrix over edits made only in the checkout of the
+  runner:
+  - none: 0 of 69 engraved, the same errors.
+  - delete, `sed --in-place --regexp-extended
+    '/^[[:space:]]*between-system-space = 1\\mm$/d'` on the 2.10.10
+    sources (69 files, one line each): 69 of 69 engraved, converted from
+    2.10.10 by the build.
+  - update, `convert-ly --edit` to 2.26.0 and then
+    `sed --in-place --regexp-extended '/^[[:space:]]*obsolete-between-system-space = /d'`:
+    69 of 69 engraved without conversion.
+- With either edit, each piece keeps two warnings, `the property
+  'tempWholesPerMinute' does not exist`, from a misspelling of
+  `tempoWholesPerMinute` in the `\midi` block of the template.
