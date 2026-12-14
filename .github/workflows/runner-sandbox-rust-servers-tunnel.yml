@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The fastest servers of runner-sandbox-rust-servers.yml, and miniserve,
+# which waits 40 ms on every response over a kept-alive connection, measured
+# through a Cloudflare quick tunnel to the runner, on two runners.
+name: runner-sandbox rust servers tunnel
+on:
+  push:
+    paths:
+      - tunnel/**
+      - .github/workflows/runner-sandbox-rust-servers-tunnel.yml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  actions: read
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  tunnel:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SERVERS: nano-web static-web-server www miniserve
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          repository: yzhou216/MutopiaProject
+          run-id: 49257479421
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: pages
+      - name: Unpack the site, install wrk, and fetch the servers and cloudflared
+        run: |
+          mkdir --parents site/MutopiaProject results bin
+          tar --extract --file=pages/artifact.tar --directory=site/MutopiaProject
+          rm --recursive pages
+          sudo apt-get update --quiet=2
+          sudo apt-get install --yes --quiet=2 --no-install-recommends wrk
+          source bench/servers.sh
+          read -r -a chosen <<<"$SERVERS"
+          for s in "${chosen[@]}"; do
+            printf '%s\t%s\n' "$s" "$(fetch "$s" bin)"
+          done | tee results/versions.tsv
+          gh release download --repo cloudflare/cloudflared --pattern cloudflared-linux-amd64 --output bin/cloudflared
+          chmod +x bin/cloudflared
+          printf 'cloudflared\t%s\n' "$(bin/cloudflared --version)" | tee --append results/versions.tsv
+      - name: Measure through the tunnel
+        run: |
+          read -r -a chosen <<<"$SERVERS"
+          tunnel/run.sh bin site results "${chosen[@]}" 2>&1 | tee results/run.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tunnel-${{ matrix.runner }}
+          path: results
