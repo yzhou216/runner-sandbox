@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# checks.website of the Mutopia Project flake on Darwin, with the logs of
+# LilyPond installed beside the website and make check left out, so that
+# the logs of the pieces that fail there can be read
+name: mutopia darwin website check
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  SHA: ea209cd314a0fa126186bb5c26a6d089c41a2540
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch the project
+        run: |
+          git init --quiet mutopia
+          git -C mutopia fetch --quiet --depth=1 https://github.com/yzhou216/MutopiaProject "$SHA"
+          git -C mutopia checkout --quiet FETCH_HEAD
+      - name: Build checks.website with its logs
+        run: |
+          system=$(nix eval --impure --raw --expr builtins.currentSystem)
+          nix build --print-build-logs --impure --expr "((builtins.getFlake (toString ./mutopia)).checks.$system.website.overrideAttrs (o: { doCheck = false; postInstall = \"cp -r build/logs \$out/logs\n\"; }))"
+      - name: Show the failed pieces and their logs
+        if: always()
+        run: |
+          mkdir -p out
+          cp result/catalog.json out/
+          jq --raw-output '.failed[]' result/catalog.json | tee out/failed.txt
+          for log in AbtF/Vocalise1 AlkanCV/O75/toccatina KopylovA/kopylov-gladsome-light; do
+            printf '=== %s\n' "$log"
+            cat "result/logs/$log.log"
+          done | tee out/logs.txt
+          tar --create --gzip --file=out/logs.tar.gz -C result logs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.os }}
+          path: out
