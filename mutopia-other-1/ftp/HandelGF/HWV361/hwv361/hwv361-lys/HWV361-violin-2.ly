@@ -62,6 +62,6 @@ violinPartII = \relative g {
   | a'16 a, gis' a, fis' a, e' a, d a cis a b d, a' d,
   | e d' gis d e, d' b' d, e, d' gis d e, d' b' d,
   | gis4.^\trill fis16 gis a8 gis16 fis e8 d
-  | cis4 b8.^\trill a16 a2 \bar "|." \tag #'vllayout \pageBreak
+  | cis4 b8.^\trill a16 a2 \bar "|."
 
 }

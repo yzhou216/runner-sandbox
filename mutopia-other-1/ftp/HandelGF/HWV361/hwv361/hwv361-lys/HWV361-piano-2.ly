@@ -72,7 +72,7 @@ pianoRightPartII = \relative c' {
       | d4 b d b
       % 50
       | <e, gis b> <e gis b e> <e a e'> r8 <fis a d>
-      | <e a cis>4 <d e gis> <cis e a>2 \bar "|." \pageBreak
+      | <e a cis>4 <d e gis> <cis e a>2 \bar "|." \break
     }
 
     % 2nd Voice

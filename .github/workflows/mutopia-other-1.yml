@@ -7,9 +7,7 @@
 # compares the notes of their MIDI with those that mutopiaproject.org
 # publishes.  The matrix chooses the files of the pieces: master, the
 # files of MutopiaProject master at MASTER, or branch, the snapshot of the
-# pieces of the fix branch in mutopia-other-1/ftp.  The probe job reduces
-# HWV361-violin.ly of hwv361 as master has it, on which LilyPond aborts,
-# with mutopia-other-1/probe/probe.sh.
+# pieces of the fix branch in mutopia-other-1/ftp.
 name: mutopia other-1
 on: push
 concurrency:
@@ -84,41 +82,4 @@ jobs:
         with:
           name: evidence-${{ matrix.files }}
           path: mutopia/evidence.tar
-          retention-days: 30
-  probe:
-    name: probe
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    env:
-      SESSION: ../sandbox/mutopia-other-1
-    defaults:
-      run:
-        shell: bash
-        working-directory: mutopia
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          path: sandbox
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ env.PROJECT }}
-          ref: ${{ env.TOOLING }}
-          path: mutopia
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Reduce the input on which LilyPond aborts
-        run: |
-          git fetch --depth=1 origin "$MASTER"
-          mkdir -p master
-          git archive FETCH_HEAD ftp/HandelGF/HWV361/hwv361 | tar --extract --directory=master
-          nix develop --command bash "$SESSION/probe/probe.sh" \
-            master/ftp/HandelGF/HWV361/hwv361/hwv361-lys probe
-      - if: always()
-        run: tar --create --file=probe.tar --ignore-failed-read probe
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: evidence-probe
-          path: mutopia/probe.tar
           retention-days: 30

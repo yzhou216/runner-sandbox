@@ -62,6 +62,8 @@
       \keepWithTag #'vllayout \violinPartIII
     }
 
+    \header { breakbefore = ##t }
+
     \layout {
       indent = 5.6 \mm
     }
