@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The warp executable of wai-app-static, built with Nixpkgs' Haskell
+# packages from yesodweb/wai master and from the branch
+# wai-app-static-threaded of yzhou216/wai, serving a few files.
+name: wai warp threaded
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  warp:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: master
+            rev: b07048cba5cd47fde6a9f2cfb4c1bc78c5054aa3
+          - name: threaded
+            rev: 0699e852fd5ac91f08bd949af34169d86ff7eede
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      REV: ${{ matrix.rev }}
+    steps:
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build wai-app-static at the revision
+        run: |
+          mkdir --parents out
+          # Dollar signs and braces in the expression belong to Nix
+          # shellcheck disable=SC2016
+          out=$(nix build --impure --no-link --print-out-paths --print-build-logs --expr '
+            let
+              pkgs = (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux;
+              rev = builtins.getEnv "REV";
+              src = builtins.fetchTarball "https://github.com/yzhou216/wai/archive/${rev}.tar.gz";
+            in
+            pkgs.haskell.lib.compose.dontCheck (
+              pkgs.haskell.lib.compose.overrideSrc { src = "${src}/wai-app-static"; } pkgs.haskellPackages.wai-app-static
+            )')
+          echo "warp=$out/bin/warp" >>"$GITHUB_ENV"
+          grep --after-context=6 '^Executable warp' "$(nix eval --impure --raw --expr 'builtins.fetchTarball "https://github.com/yzhou216/wai/archive/'"$REV"'.tar.gz"')/wai-app-static/wai-app-static.cabal" | tee out/stanza
+      - name: Serve a few files
+        run: |
+          mkdir --parents site/dir
+          echo '<p>index</p>' >site/index.html
+          echo '<p>dir</p>' >site/dir/index.html
+          echo 'body { }' >site/style.css
+          nohup "$warp" --docroot site --port 8000 --host 127.0.0.1 >out/server.log 2>&1 &
+          sleep 2
+          for p in / /dir/ /style.css /missing; do
+            curl --silent --show-error --output /dev/null \
+              --write-out "%{http_code} %{content_type} $p\n" "http://127.0.0.1:8000$p"
+          done 2>&1 | tee out/requests
+          # Three requests on one connection
+          curl --silent --show-error --output /dev/null --write-out '%{http_code} %{num_connects}\n' \
+            http://127.0.0.1:8000/ http://127.0.0.1:8000/dir/ http://127.0.0.1:8000/style.css 2>&1 | tee --append out/requests
+          echo '--- server log'
+          head --lines=5 out/server.log
+          ! grep --quiet --invert-match '^200 \|^404 ' out/requests
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.name }}
+          path: out
