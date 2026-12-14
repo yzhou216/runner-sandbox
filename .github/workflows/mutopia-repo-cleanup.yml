@@ -1,0 +1,111 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Full build of the Mutopia Project at the repo-cleanup branch of the fork,
+# stacked on build-system, with the steps of its pages.yml but without the
+# deployment and with a cache that is only restored.  The site job checks
+# that every instrument and style has one page and keeps the catalog and
+# the pages for comparison with earlier builds.
+name: mutopia repo cleanup
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: yzhou216/MutopiaProject
+  PROJECT_SHA: a1d0c6a5d439920d0d5cf62278ce72ce00843b8e
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia
+jobs:
+  pieces:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    # As in pages.yml
+    env:
+      SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.PROJECT_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      # Key of pages.yml, restored only, to check that it evaluates
+      - id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            mutopia/build/stamps
+            mutopia/build/meta
+            mutopia/build/logs
+            mutopia/dist/ftp
+          key: pieces-${{ matrix.shard }}-of-${{ strategy.job-total }}-${{ github.sha }}
+          restore-keys: pieces-${{ matrix.shard }}-of-${{ strategy.job-total }}-
+      - name: Show the shard that make takes from the environment
+        run: |
+          printf 'SHARD=%s cache-hit=%s\n' "$SHARD" '${{ steps.cache.outputs.cache-hit }}'
+          nix develop --command make help | grep -E '^  SHARD +${{ matrix.shard }}/16$'
+      - run: nix develop --command make prune
+      - run: nix develop --command make --jobs="$(nproc)" pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shard-${{ matrix.shard }}
+          path: mutopia/build/shard.tar
+          retention-days: 3
+  site:
+    needs: pieces
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.PROJECT_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          path: mutopia/shards
+      - run: nix develop --command make unpack SHARDS='shards/*/shard.tar'
+      - run: nix develop --command make site 2>&1 | grep -v '^write \|^copy ' | tee site.log
+      - run: nix develop --command make summary >>"$GITHUB_STEP_SUMMARY"
+      - name: Check that every piece engraved
+        continue-on-error: true
+        run: nix develop --command make check 2>&1 | tee check.log
+      # Each index links every page once, and each page lists the pieces of
+      # every spelling of its name
+      - name: Check the instrument and style pages
+        run: |
+          for dir in instrument style; do
+            dups=$(grep -o "<li><a href=\"/$dir/[^\"]*" "dist/$dir/index.html" | sort | uniq -d)
+            if [[ -n $dups ]]; then
+              printf 'links to the same page in %s/index.html:\n%s\n' "$dir" "$dups" >&2
+              exit 1
+            fi
+          done
+          want=$(nix develop --command jq '[.pieces[] | select(.instruments | index("Piano"))] | length' build/catalog.json)
+          got=$(grep -o '<li><a href="/piece/' dist/instrument/piano/index.html | wc -l)
+          printf 'Piano: %s pieces in the catalog, %s on its page\n' "$want" "$got"
+          [[ $want == "$got" ]]
+      - if: always()
+        run: |
+          tar --create --file=evidence.tar --exclude=dist/ftp --exclude=dist/pagefind \
+            site.log check.log build/catalog.json build/failed.txt build/glyphs.txt dist || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence
+          path: mutopia/evidence.tar
+          retention-days: 30
