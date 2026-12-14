@@ -47,7 +47,9 @@ seed() {
 }
 (cd "$root" && find . -type f ! -path '*/.*' -printf '/%P\t%s\n') | sort |
   shuf --head-count="$count" --random-source=<(seed files) >"$out/files.tsv"
-cut --fields=1 "$out/files.tsv" |
+# A page in index.html is requested as its directory, as links on the site
+# do: www answers 301 for any path ending in /index.html
+cut --fields=1 "$out/files.tsv" | sed 's|/index\.html$|/|' |
   jq --raw-input --raw-output 'split("/") | map(@uri) | join("/")' >"$out/paths"
 largest=$( (cd "$root" && find . -type f ! -path '*/.*' -printf '%s\t/%P\n') | sort --numeric-sort | tail --lines=1)
 largest_path=$(jq --raw-input --raw-output 'split("/") | map(@uri) | join("/")' <<<"${largest#*$'\t'}")
