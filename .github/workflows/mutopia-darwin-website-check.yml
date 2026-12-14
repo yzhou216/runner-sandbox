@@ -51,9 +51,10 @@ jobs:
             rc=0
             HOME=$PWD/home-before lilypond-before/bin/lilypond --loglevel=WARNING \
               --output="out/before-$font" "out/$font.ly" 2>"out/before-$font.log" || rc=$?
-            printf 'before %s: exit %s\n' "$font" "$rc" | tee --append out/summary.txt
+            printf 'before %s: exit %s\n' "$font" "$rc" >>out/summary.txt
             cat "out/before-$font.log"
           done
+          cat out/summary.txt
       - name: Apply the patches
         run: |
           git -C mutopia -c user.name=sandbox -c user.email=sandbox@localhost am --quiet "$PWD"/patches/*.patch
@@ -65,10 +66,11 @@ jobs:
           for font in sans serif; do
             HOME=$PWD/home-after lilypond-after/bin/lilypond --loglevel=WARNING \
               --output="out/after-$font" "out/$font.ly" 2>"out/after-$font.log" || status=1
-            printf 'after %s: exit %s\n' "$font" "$status" | tee --append out/summary.txt
+            printf 'after %s: exit %s\n' "$font" "$status" >>out/summary.txt
             cat "out/after-$font.log"
             [[ ! -s out/after-$font.log ]] || status=1
           done
+          cat out/summary.txt
           exit "$status"
       - name: Checks of the patched flake
         run: |
