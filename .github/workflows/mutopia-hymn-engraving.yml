@@ -9,14 +9,13 @@
 #
 #   master     the files of master, the same as those of collection-pages
 #   commit-1   between-system-space removed from the layout of the hymns
-#   head       also tempWholesPerMinute corrected and the system spacing
-#              removed from the layout of moonlight
-#   padding    master with only between-system-padding removed from
-#              moonlight3-a4.ly and moonlight3-let.ly
+#   head       also tempWholesPerMinute corrected to tempoWholesPerMinute
 #
-# Each job runs make check-pieces, lists the warnings of each piece,
-# compares the tempo of the MIDI file of each hymn with its source, and
-# uploads the logs and the metadata of the pieces.
+# Each job of engrave runs make check-pieces, lists the warnings of each
+# piece, compares the tempo of the MIDI file of each hymn with its source,
+# and uploads the logs and the metadata of the pieces.  The job
+# moonlight-entries engraves each file of moonlight on its own, as it is
+# and with the edits of moonlight-entries.sh.
 name: mutopia hymn engraving
 on: push
 concurrency:
@@ -45,11 +44,8 @@ jobs:
             sha: 880dac4d6426bfc0f134d44607b65a55b686ef14
             list: pieces
           - files: head
-            sha: 35a9a4a6860b78566aeeaf7fc98482c8d6b49cf0
+            sha: d42dc39b5c1217a6d1ca2496670af5589325808f
             list: pieces
-          - files: padding
-            sha: ''
-            list: moonlight
     name: ${{ matrix.files }}
     env:
       LIST: ../sandbox/mutopia-hymn-engraving/${{ matrix.list }}.txt
@@ -69,12 +65,6 @@ jobs:
           mapfile -t dirs <"$LIST"
           git checkout FETCH_HEAD -- "${dirs[@]}"
           git status --short | tee /dev/stderr | wc -l
-      - name: Remove only between-system-padding from moonlight
-        if: matrix.files == 'padding'
-        run: |
-          sed --in-place --regexp-extended '/^[[:space:]]*between-system-padding = #0\.1$/d' \
-            ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-{a4,let}.ly
-          git diff --stat
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
@@ -105,7 +95,7 @@ jobs:
           sed --regexp-extended 's/^[^:]*: //; s/^[^ ]*\.ly:[0-9]+:[0-9]+: //' logs/warnings.txt |
             sort | uniq --count | sort --reverse --numeric-sort | tee logs/warning-counts.txt
       - name: Compare the MIDI tempo with the source
-        if: always() && matrix.list == 'pieces'
+        if: always()
         run: |
           python3 -I ../sandbox/mutopia-hymn-engraving/midi-tempo.py \
             ../sandbox/mutopia-hymn-engraving/hymns.txt ftp dist/ftp | tee logs/midi-tempo.txt
@@ -115,5 +105,34 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: evidence-${{ matrix.files }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+  moonlight-entries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave each file of moonlight on its own
+        run: |
+          nix develop --command bash -x ../sandbox/mutopia-hymn-engraving/moonlight-entries.sh \
+            ftp/BeethovenLv/O27/moonlight logs 2>trace.txt | tee summary.txt
+      - if: always()
+        run: |
+          tail -n 20 trace.txt
+          tar --create --file=evidence.tar logs trace.txt summary.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-moonlight-entries
           path: mutopia/evidence.tar
           retention-days: 30
