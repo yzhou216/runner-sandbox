@@ -1,0 +1,177 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Beams of the 70 pieces of the auto-beam workstream of the Mutopia
+# Project, as published and as LilyPond 2.26.0 engraves them.
+#
+# old      engraves the pieces of master with the old LilyPond that made
+#          their published PDFs (2.8.8, 2.10.33, or 2.12.3) and prints
+#          their beams; skipped when old-run.txt names a run to take them
+#          from
+# new      engraves the pieces of the commit in commit.txt with LilyPond
+#          2.26.0 and the tooling of collection-pages at a4f174ed9, runs
+#          check-pieces and check-glyphs, prints their beams, and compares
+#          their MIDI files with the published ones
+# compare  compares the beams of old and new
+name: mutopia auto-beam
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+  MASTER: 386c76044771c5c8642d664cef945aeff55a1fb1
+defaults:
+  run:
+    shell: bash
+jobs:
+  old:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - name: Check for an earlier run
+        id: plan
+        run: |
+          run=$(tr --delete '[:space:]' <sandbox/mutopia-auto-beam/old-run.txt 2>/dev/null || true)
+          printf 'run=%s\n' "$run" >>"$GITHUB_OUTPUT"
+      - if: steps.plan.outputs.run == ''
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.MASTER }}
+          path: mutopia
+      - name: Install LilyPond 2.8.8, 2.10.33, and 2.12.3
+        if: steps.plan.outputs.run == ''
+        run: |
+          for v in 2.8.8 2.10.33 2.12.3; do
+            curl --silent --show-error --fail --location --retry 3 \
+              -o "lilypond-$v.sh" "https://lilypond.org/download/binaries/linux-64/lilypond-$v-1.linux-64.sh"
+            mkdir -p "/opt/lp/$v"
+            sh "lilypond-$v.sh" --batch --prefix "/opt/lp/$v" >"install-$v.log" 2>&1 || { cat "install-$v.log"; exit 1; }
+            tail -n 5 "install-$v.log"
+            ls "/opt/lp/$v" "/opt/lp/$v/bin"
+            "/opt/lp/$v/bin/lilypond" --version | head -n 1
+          done
+      - name: Engrave and print the beams
+        if: steps.plan.outputs.run == ''
+        run: |
+          mapfile -t pieces <sandbox/mutopia-auto-beam/pieces.txt
+          bash sandbox/mutopia-auto-beam/old-dump.sh /opt/lp "$PWD/mutopia" "$PWD/old" "${pieces[@]}"
+          cut -f2,3 old/status.tsv | sort | uniq --count
+          cut -f4 old/status.tsv | sort | uniq --count
+      - if: always() && steps.plan.outputs.run == ''
+        run: tar --create --file=old.tar old --exclude=old/pdf
+      - if: always() && steps.plan.outputs.run == ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: old
+          path: old.tar
+          retention-days: 30
+  new:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - name: Take the pieces from the commit under test
+        run: |
+          read -r repo sha <../sandbox/mutopia-auto-beam/commit.txt
+          git fetch --quiet --depth 1 "https://github.com/$repo.git" "$sha"
+          mapfile -t pieces <../sandbox/mutopia-auto-beam/pieces.txt
+          for p in "${pieces[@]}"; do rm -rf "ftp/$p"; done
+          git checkout FETCH_HEAD -- "${pieces[@]/#/ftp/}"
+          git status --short | tail -n 3
+          git log -1 --format='%H %s' FETCH_HEAD
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the pieces
+        run: |
+          mkdir -p ../new
+          pieces=$(tr '\n' ' ' <../sandbox/mutopia-auto-beam/pieces.txt)
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" check-pieces check-glyphs 2>&1 |
+            tee ../new/make.log
+      - name: Print the beams
+        if: always()
+        run: |
+          mapfile -t pieces <../sandbox/mutopia-auto-beam/pieces.txt
+          nix develop --command bash ../sandbox/mutopia-auto-beam/new-dump.sh "$PWD" "$PWD/../new" "${pieces[@]}" >/dev/null
+          cut -f2 ../new/status.tsv | sort | uniq --count
+      - name: Compare the MIDI files with the published ones
+        if: always()
+        run: |
+          mapfile -t pieces <../sandbox/mutopia-auto-beam/pieces.txt
+          bash ../sandbox/mutopia-auto-beam/midi-compare.sh dist ../new "${pieces[@]}"
+      - if: always()
+        run: |
+          cp -r build/logs build/meta ../new/
+          cp build/glyphs.txt ../new/ 2>/dev/null || true
+          mkdir -p ../new/pdf
+          (cd dist/ftp && find . -name '*-a4.pdf' -o -name '*-a4-pdfs.zip') | while read -r f; do
+            mkdir -p "../new/pdf/$(dirname "$f")"; cp "dist/ftp/$f" "../new/pdf/$f"
+          done
+          tar --create --file=../new.tar --directory=.. new
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: new
+          path: new.tar
+          retention-days: 30
+  compare:
+    needs: [old, new]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - name: Check for an earlier run
+        id: plan
+        run: |
+          run=$(tr --delete '[:space:]' <sandbox/mutopia-auto-beam/old-run.txt 2>/dev/null || true)
+          printf 'run=%s\n' "${run:-${{ github.run_id }}}" >>"$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v8
+        with:
+          name: old
+          run-id: ${{ steps.plan.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: new
+      - name: Compare the beams
+        run: |
+          tar --extract --file=old.tar
+          tar --extract --file=new.tar
+          python3 -I sandbox/mutopia-auto-beam/compare-beams.py old new sandbox/mutopia-auto-beam/pieces.txt out
+          cp new/status.tsv out/new-status.tsv
+          cp old/status.tsv out/old-status.tsv
+          cp new/midi.tsv new/midi-diff.txt out/
+          find new/meta -name '*.json' -exec jq --raw-output '[.path, .status, .warnings] | @tsv' {} + | sort >out/engraved.tsv
+          cut -f2 out/engraved.tsv | sort | uniq --count
+          cut -f3 out/midi.tsv | sort | uniq --count
+          awk -F'\t' 'NR > 1 && ($5 > 0 || $6 > 0)' out/beams.tsv
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compare
+          path: out
+          retention-days: 30
