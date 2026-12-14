@@ -32,8 +32,6 @@ newSmallStaff =
 newHaraKiriStaff =
 #(define-music-function (music) (ly:music?)
    #{ \new Staff \with {
-     \remove "Axis_group_engraver"
-     \consists "Hara_kiri_engraver"
      \override Beam.auto-knee-gap = #'()
      \override VerticalAxisGroup.remove-empty = ##t
      \override VerticalAxisGroup.remove-first = ##t
@@ -44,8 +42,6 @@ newHaraKiriSmallStaff =
    #{ \new Staff \with {
      fontSize = #-2
      \override StaffSymbol.staff-space = #(magstep -2)
-     \remove "Axis_group_engraver"
-     \consists "Hara_kiri_engraver"
      \override Beam.auto-knee-gap = #'()
      \override VerticalAxisGroup.remove-empty = ##t
      \override VerticalAxisGroup.remove-first = ##t
