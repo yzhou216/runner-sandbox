@@ -31,16 +31,16 @@
 
     (define (moment->skip mom)
       (let ((main (if (> (ly:moment-main-numerator mom) 0)
-                      (format "\\skip 1*~a/~a"
+                      (format #f "\\skip 1*~a/~a"
                               (ly:moment-main-numerator mom)
                               (ly:moment-main-denominator mom))
                       ""))
             (grace (if (< (ly:moment-grace-numerator mom) 0)
-                       (format "\\grace { \\skip 1*~a/~a }"
+                       (format #f "\\grace { \\skip 1*~a/~a }"
                                (- (ly:moment-grace-numerator mom))
                                (ly:moment-grace-denominator mom))
                        "")))
-        (format "~a~a" main grace)))
+        (format #f "~a~a" main grace)))
 
     (define (dump-tweaks out-port tweak-list last-moment)
       (if (not (null? tweak-list))
@@ -62,7 +62,7 @@
     (define (dump-all-tweaks)
       (let* ((paper (ly:paper-book-paper (page-property  (car pages) 'paper-book)))
              (parser (ly:output-def-parser paper))
-             (name  (format "~a-page-layout.ly"
+             (name  (format #f "~a-page-layout.ly"
                             (ly:parser-output-name parser)))
              (out-port (open-output-file name)))
         (ly:progress "Writing page layout to ~a" name)

@@ -255,8 +255,9 @@ scoreTitleMarkup = \markup \null
 
   %--Function to detect positive page numbers
   #(define (print-positive-page-number layout props arg)
-     (if (> (chain-assoc-get 'page:page-number props -1) 0)
-         (create-page-number-stencil layout props arg)
+     (if (and (> (chain-assoc-get 'page:page-number props -1) 0)
+              (eq? (ly:output-def-lookup layout 'print-page-number) #t))
+         (interpret-markup layout props arg)
          empty-stencil))
 
   evenHeaderMarkup = \markup { \column { \on-the-fly #print-positive-page-number { \abs-fontsize #10 \even-header \null } } }
