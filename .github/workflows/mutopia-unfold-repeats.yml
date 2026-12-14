@@ -15,13 +15,18 @@
 #   mozart   also (unfold-repeats mus) to (unfold-repeats '() mus) there
 #   head     also \deprecatedcresc to <>\cresc in DiabelliA/O149/op149-6
 #
+# The job merge-unisons engraves the two horn concertos at head with
+# midiMergeUnisons set in their MIDI scores by merge-unisons.sh, an
+# experiment that is not part of the branch.
+#
 # Each job of engrave runs make check-pieces and check-glyphs, checks that
 # convert-ly, as the build runs it, keeps every line that the patch adds,
 # compares the notes of the MIDI files with those that
 # mutopiaproject.org publishes, and uploads the logs, the metadata, and the
 # MIDI files.  The job head also renders the pages of the published and the
 # new A4 score of DiabelliA/O149/op149-6.  Run 49280987644 engraved master
-# and unfold and made the convert-ly diff of the convert patch.
+# and unfold and made the convert-ly diff of the convert patch, and run
+# 49282305797 engraved convert, mozart, and head.
 name: mutopia unfold repeats
 on: push
 concurrency:
@@ -41,11 +46,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        files: [convert, mozart, head]
+        include:
+          - {files: head, patch: head, list: pieces}
+          - {files: merge-unisons, patch: head, list: mozart}
     name: ${{ matrix.files }}
     env:
       HERE: ../sandbox/mutopia-unfold-repeats
-      LIST: ../sandbox/mutopia-unfold-repeats/pieces.txt
+      LIST: ../sandbox/mutopia-unfold-repeats/${{ matrix.list }}.txt
     steps:
       - uses: actions/checkout@v7
         with:
@@ -56,9 +63,9 @@ jobs:
           ref: ${{ env.TOOLING }}
           path: mutopia
       - name: Apply the patch of the files
-        if: matrix.files != 'master'
+        if: matrix.patch != ''
         run: |
-          git apply --verbose "$HERE/patches/${{ matrix.files }}.diff"
+          git apply --verbose "$HERE/patches/${{ matrix.patch }}.diff"
           git diff --stat | tail -n 1
       - uses: cachix/install-nix-action@v32
         with:
@@ -66,7 +73,7 @@ jobs:
       - name: Build the shell of the flake
         run: nix develop --command lilypond --version | head -n 1
       - name: Check that the convert-ly of the build keeps the added lines
-        if: matrix.files != 'master'
+        if: matrix.patch != ''
         run: |
           mkdir -p logs/convert
           git diff --name-only | while read -r file; do
@@ -89,6 +96,11 @@ jobs:
             printf '%s %s %s %s\n' "$file" "${from:-none}" "$added" "$missing"
           done | tee logs/convert-check.txt
           awk '$4 != 0 { bad = 1 } END { exit bad }' logs/convert-check.txt
+      - name: Set midiMergeUnisons in the MIDI scores of the horn concertos
+        if: matrix.files == 'merge-unisons'
+        run: |
+          mkdir -p logs
+          bash "$HERE/merge-unisons.sh" . | tee logs/merge-unisons.diff
       - name: Engrave the pieces
         run: |
           mkdir -p logs
@@ -115,6 +127,14 @@ jobs:
       - name: Compare the MIDI files with the published ones
         if: always()
         run: bash "$HERE/compare-midi.sh" "$LIST" . logs
+      - name: Classify the differences of the MIDI files
+        if: always()
+        run: |
+          awk -F '\t' '$2 == "different" { print $1 }' logs/midi.tsv | while read -r piece; do
+            name=${piece##*/}
+            printf '== %s\n' "$piece"
+            python3 -I "$HERE/midi-classify.py" "logs/published/$piece/files/$name.mid" "logs/new/$piece/$name.mid"
+          done | tee logs/midi-classes.txt
       - name: Render the pages of the A4 scores of op149-6
         if: always() && matrix.files == 'head'
         run: |
