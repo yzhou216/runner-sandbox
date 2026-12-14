@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the 35 pieces of the guile workstream of the Mutopia Project,
+# which fail with LilyPond 2.26.0 on Scheme code that Guile 2 rejects or
+# reads differently, with the tooling of collection-pages at a4f174ed9.
+#
+# engrave  engraves the pieces with the files of MutopiaProject at the
+#          tooling commit (master), or with the files of the fix branch
+#          from mutopia-guile/ftp (branch), checks that they engrave and
+#          lack no character, and compares their MIDI with the MIDI that
+#          mutopiaproject.org publishes.
+name: mutopia guile
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.files }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        files: [branch]
+    env:
+      GUILE: ../sandbox/mutopia-guile
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Use the files of the fix branch
+        if: matrix.files == 'branch'
+        run: |
+          mkdir -p logs
+          while IFS= read -r piece; do
+            rm -rf -- "ftp/$piece"
+            cp -r -- "$GUILE/ftp/$piece" "ftp/$piece"
+          done <"$GUILE/pieces.txt"
+          git add --all ftp
+          git diff --cached --stat | tee logs/files.txt | tail -n 1
+      - name: Engrave the pieces
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <"$GUILE/pieces.txt")
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" \
+            check-pieces check-glyphs 2>&1 | tee logs/make.log
+      - name: Compare the MIDI with the published MIDI
+        if: always()
+        run: |
+          python3 -I "$GUILE/compare-midi.py" ../sandbox/mutopia/midi-notes.py "$GUILE/pieces.txt" \
+            build dist logs | tee logs/midi.txt
+      - name: Summarize the results
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            status=$(jq --raw-output .status "build/meta/$piece.json" 2>/dev/null || printf 'missing')
+            warnings=$(jq --raw-output '.warnings // 0' "build/meta/$piece.json" 2>/dev/null || printf '?')
+            printf '%s\t%s\twarnings %s\n' "$status" "$piece" "$warnings"
+            if [[ $status != ok ]]; then
+              grep --max-count=3 --ignore-case 'error' "build/logs/$piece.log" | sed 's/^/    /' || true
+            fi
+          done <"$GUILE/pieces.txt" | tee logs/summary.txt
+      - if: always()
+        run: |
+          mapfile -t pieces <"$GUILE/pieces.txt"
+          outputs=()
+          for piece in "${pieces[@]}"; do
+            [[ -d dist/ftp/$piece ]] && outputs+=("dist/ftp/$piece")
+          done
+          tar --create --file=evidence.tar logs build/logs build/meta "${outputs[@]}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.files }}
+          path: mutopia/evidence.tar
+          retention-days: 30
