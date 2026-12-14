@@ -178,9 +178,10 @@ jobs:
           cp new/status.tsv out/new-status.tsv
           cp old/status.tsv out/old-status.tsv
           cp new/midi.tsv new/midi-diff.txt out/
+          cp -r new/midi out/
           find new/meta -name '*.json' -exec jq --raw-output '[.path, .status, .warnings] | @tsv' {} + | sort >out/engraved.tsv
           cut -f2 out/engraved.tsv | sort | uniq --count
-          cut -f3 out/midi.tsv | sort | uniq --count
+          cut -f4 out/midi.tsv | sort | uniq --count
           awk -F'\t' 'NR > 1 && ($5 > 0 || $6 > 0)' out/beams.tsv
       - if: always()
         uses: actions/upload-artifact@v7

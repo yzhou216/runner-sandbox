@@ -16,13 +16,16 @@
 
 #(define (beamdump beam)
    (let ((port (current-error-port)))
-     (display "BEAMDUMP" port)
-     (for-each
-      (lambda (stem)
-        (display " " port)
-        (display (beamdump-moment (grob::when stem)) port))
-      (ly:grob-array->list (ly:grob-object beam 'stems)))
-     (newline port)))
+     (force-output port)
+     (display
+      (apply string-append
+             "BEAMDUMP"
+             (map (lambda (stem)
+                    (string-append " " (beamdump-moment (grob::when stem))))
+                  (ly:grob-array->list (ly:grob-object beam 'stems))))
+      port)
+     (newline port)
+     (force-output port)))
 
 \layout {
   \context {

@@ -36,14 +36,19 @@
 
 #(define (beamdump beam)
    (let ((port (current-error-port)))
-     (display "BEAMDUMP" port)
-     (for-each
-      (lambda (stem)
-        (let ((col (beamdump-column stem)))
-          (display " " port)
-          (display (beamdump-moment (and col (ly:grob-property col 'when))) port)))
-      (beamdump-stems beam))
-     (newline port)))
+     (force-output port)
+     (display
+      (apply string-append
+             "BEAMDUMP"
+             (map (lambda (stem)
+                    (let ((col (beamdump-column stem)))
+                      (string-append
+                       " "
+                       (beamdump-moment (and col (ly:grob-property col 'when))))))
+                  (beamdump-stems beam)))
+      port)
+     (newline port)
+     (force-output port)))
 
 \layout {
   \context {

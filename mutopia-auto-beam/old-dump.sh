@@ -26,20 +26,14 @@ work=$(mktemp -d)
 export here lproot mutopia out work
 
 published_version() {
-  local piece=$1 name=${1##*/} dir=$out/pdf/$1
-  mkdir -p "$dir"
-  if curl --silent --fail --location --retry 3 -o "$dir/a4.pdf" \
-    "https://www.mutopiaproject.org/ftp/$piece/$name-a4.pdf"; then
-    :
-  elif curl --silent --fail --location --retry 3 -o "$dir/a4.zip" \
-    "https://www.mutopiaproject.org/ftp/$piece/$name-a4-pdfs.zip"; then
-    unzip -q -o -d "$dir/zip" "$dir/a4.zip"
-    cp "$(find "$dir/zip" -name '*.pdf' | sort | head -n 1)" "$dir/a4.pdf"
-  else
+  local piece=$1 dir=$out/pdf/$1 pdf
+  published_fetch "$piece" '(-a4\.pdf|-a4-pdfs\.zip)$' "$dir"
+  pdf=$(find "$dir" -name '*.pdf' | sort | head -n 1)
+  if [[ -z $pdf ]]; then
     printf 'none\n'
     return
   fi
-  grep -a -o -m 1 -E 'Creator ?\(LilyPond [0-9.]+' "$dir/a4.pdf" | grep -o -E '[0-9.]+$' | head -n 1 || printf 'unknown\n'
+  grep -a -o -m 1 -E 'Creator ?\(LilyPond [0-9.]+' "$pdf" | grep -o -E '[0-9.]+$' | head -n 1 || printf 'unknown\n'
 }
 
 binary_for() {
@@ -65,7 +59,7 @@ inject() {
 
 one() {
   . "$here/common.sh"
-  eval "$(declare -f published_version binary_for inject)"
+  . "$here/published.sh"
   local piece=$1
     local name=${piece##*/} pub bin lp dir lowest status file v from entry rel base
     pub=$(published_version "$piece")

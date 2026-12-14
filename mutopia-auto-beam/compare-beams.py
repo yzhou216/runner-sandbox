@@ -40,8 +40,13 @@ def beams(path):
     out = Counter()
     for line in path.read_text(errors="replace").splitlines():
         tokens = line.split()
-        if tokens:
-            out[tuple(moment(t) for t in tokens)] += 1
+        try:
+            key = tuple(moment(t) for t in tokens)
+        except (ValueError, ZeroDivisionError):
+            # Line that other output of LilyPond split
+            continue
+        if key:
+            out[key] += 1
     return out
 
 
