@@ -70,6 +70,14 @@ jobs:
           tar --create --gzip --file=out/logs.tar.gz --directory=result logs meta
           du --summarize --human-readable --dereference result/ | tee --append out/runner.txt
           jq '{count, failed: (.failed | length)}' out/catalog.json | tee --append "$GITHUB_STEP_SUMMARY"
+      - name: Keep the A4 scores of a few pieces, for their fonts
+        run: |
+          pieces=(AbtF/Vocalise1 BachJS/BWV568/bwv-568 ChopinFF/O28/Chop-28-11
+            GiulianiM/O51/giuliani-o51-02 TchaikovskyPI/O35/tchai_op35
+            KopylovA/kopylov-gladsome-light SchubertF/D120/SchubertF-D120-TrostInThraenen)
+          (cd result/ftp && find "${pieces[@]}" -name '*-a4*') |
+            tar --create --file=out/scores.tar --directory=result/ftp --files-from=-
+          tar --list --verbose --file=out/scores.tar
       - name: Keep the logs of a failed build
         if: failure()
         run: |
@@ -93,6 +101,12 @@ jobs:
         with:
           name: logs
           path: out/logs.tar.gz
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scores
+          path: out/scores.tar
           retention-days: 30
       - if: always()
         uses: actions/upload-artifact@v7

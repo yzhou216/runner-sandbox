@@ -1,7 +1,7 @@
 From ff6c2e9497ccd0a955b9e6e887fcfe0107e4a828 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 13 Dec 2026 16:11:15 -0800
-Subject: [PATCH 2/3] workflows: run the steps of the pages build as make
+Subject: [PATCH 2/5] workflows: run the steps of the pages build as make
  targets
 
 make pack engraves a shard and archives its stamps, metadata, logs, and outputs in build/shard.tar, make unpack extracts the archives that SHARDS matches, and make summary prints the engraved and failed pieces as Markdown.  make check runs check-pieces.

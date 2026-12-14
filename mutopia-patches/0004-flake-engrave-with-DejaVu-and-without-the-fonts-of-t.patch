@@ -1,0 +1,118 @@
+From 7c88d0b44a7c8ddd3fe57642b600090979a3a295 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 13 Dec 2026 17:29:05 -0800
+Subject: [PATCH 4/5] flake: engrave with DejaVu and without the fonts of the
+ host
+
+The LilyPond wrapper sets FONTCONFIG_FILE to a configuration with only DejaVu 2.37, beside the TeX Gyre fonts in its data directory, in the shell and in the sandbox alike.  Without DejaVu, 570 pieces of a full nix build lacked characters that TeX Gyre has no glyph for, such as the U+01C0 bars of the Mutopia footer, Cyrillic lyrics, and music signs in text; before, the shell took DejaVu from the host.  checks.lilypond engraves Cyrillic lyrics, a music sign, and the bar.
+---
+ flake/build.nix    |  9 +--------
+ flake/lilypond.nix | 41 +++++++++++++++++++++++++++++------------
+ 2 files changed, 30 insertions(+), 20 deletions(-)
+
+diff --git a/flake/build.nix b/flake/build.nix
+index 93a150b27..6eaa3f40b 100644
+--- a/flake/build.nix
++++ b/flake/build.nix
+@@ -65,16 +65,9 @@
+             patchShebangs build-aux
+           '';
+ 
+-          # LilyPond caches its fonts under HOME, and finds no font
+-          # configuration in the sandbox but this one
++          # LilyPond and Fontconfig cache the fonts under HOME
+           preBuild = ''
+             export HOME=$TMPDIR
+-            export FONTCONFIG_FILE=$TMPDIR/fonts.conf
+-            cat >"$FONTCONFIG_FILE" <<EOF
+-            <?xml version="1.0"?>
+-            <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+-            <fontconfig><cachedir>$TMPDIR/fontconfig</cachedir></fontconfig>
+-            EOF
+           '';
+         }
+       ) { };
+diff --git a/flake/lilypond.nix b/flake/lilypond.nix
+index 660075a5d..a346c5fd4 100644
+--- a/flake/lilypond.nix
++++ b/flake/lilypond.nix
+@@ -4,6 +4,21 @@
+     let
+       inherit (pkgs.lilypond) version;
+ 
++      # Font configuration of LilyPond, which leaves out the fonts and the
++      # configuration of the host, so that a score engraves the same in the
++      # shell, in the sandbox, and on any machine.  DejaVu draws what TeX
++      # Gyre lacks, such as Cyrillic, music signs in text, and the bars of
++      # the Mutopia footer, and it is the font that many pieces name.
++      # Fontconfig caches the fonts under XDG_CACHE_HOME or HOME.
++      fontsConf = pkgs.writeText "lilypond-fonts.conf" ''
++        <?xml version="1.0"?>
++        <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
++        <fontconfig>
++          <dir>${pkgs.dejavu_fonts}/share/fonts</dir>
++          <cachedir prefix="xdg">fontconfig</cachedir>
++        </fontconfig>
++      '';
++
+       # LilyPond with the TeX Gyre fonts that its official binaries bundle.
+       # Without them, the text of a score takes whichever font the host
+       # provides, which changes the width of lyrics and markup and so the
+@@ -22,7 +37,8 @@
+           datadir=$out/share/lilypond/${version}
+           ln --symbolic ${pkgs.gyre-fonts}/share/fonts/opentype/texgyre{cursor,heros,schola}-*.otf "$datadir/fonts/otf"
+           # Only the engraver reads the fonts, and lilypond-book runs it
+-          wrapProgram "$out/bin/lilypond" --set LILYPOND_DATADIR "$datadir"
++          wrapProgram "$out/bin/lilypond" --set LILYPOND_DATADIR "$datadir" \
++            --set FONTCONFIG_FILE ${fontsConf}
+         '';
+       };
+     in
+@@ -36,32 +52,33 @@
+       ];
+ 
+       # Engraving of a short score with no warning, which shows that the
+-      # LilyPond of the shell runs on each system and finds its text fonts
+-      # without help from the host
++      # LilyPond of the shell runs on each system and finds its fonts
++      # without help from the host: TeX Gyre for the title and the Latin
++      # lyrics, and DejaVu for the Cyrillic lyrics, the music sign, and the
++      # bar of the footer
+       checks.lilypond =
+         pkgs.runCommandLocal "lilypond-engrave"
+           {
+             nativeBuildInputs = [ lilypond ];
+             score = pkgs.writeText "scale.ly" ''
+               \version "${version}"
+-              \header { title = "Scale" composer = "Anonymous" }
++              \header {
++                title = "Scale ♫"
++                composer = "Anonymous"
++                tagline = "Mutopia ǀ Scale"
++              }
+               \score {
+                 \new Staff { \relative { c'4 d e f g a b c } }
+                 \addlyrics { do re mi fa sol la ti do }
++                \addlyrics { до ре ми фа соль ля си до }
+                 \layout { }
+                 \midi { }
+               }
+             '';
+           }
+           ''
+-            # Font configuration of a host with no fonts, which leaves only
+-            # those of LilyPond.  LilyPond caches its own fonts under HOME.
+-            cat >fonts.conf <<EOF
+-            <?xml version="1.0"?>
+-            <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+-            <fontconfig><cachedir>$TMPDIR/fontconfig</cachedir></fontconfig>
+-            EOF
+-            export FONTCONFIG_FILE=$PWD/fonts.conf HOME=$TMPDIR
++            # LilyPond and Fontconfig cache the fonts under HOME
++            export HOME=$TMPDIR
+             mkdir "$out"
+             if ! lilypond --loglevel=WARNING --output="$out/scale" "$score" 2>warnings || [ -s warnings ]; then
+               cat warnings >&2
+-- 
+2.56.1
+

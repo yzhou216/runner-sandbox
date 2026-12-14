@@ -1,7 +1,7 @@
 From 814764b867d5bf8607a1098ba281b34edae2614b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Sun, 13 Dec 2026 16:11:15 -0800
-Subject: [PATCH 3/3] flake: build the website with stdenvNoCC.mkDerivation
+Subject: [PATCH 3/5] flake: build the website with stdenvNoCC.mkDerivation
  running make
 
 packages.default runs make, make check, and make install prefix=$out in the sandbox, with the programs of the Makefile as nativeBuildInputs, which the shell of the flake shares.  Its pieces argument limits the build and its source to directories under ftp/, and checks.website builds three pieces with make check.  The wrapped LilyPond is exposed as packages.lilypond.
