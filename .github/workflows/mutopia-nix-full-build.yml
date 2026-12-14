@@ -1,0 +1,106 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Hermetic build of the Mutopia Project website: nix build of the
+# packages.default of the flake of yzhou216/MutopiaProject at BASE_SHA with
+# the patches in mutopia-patches/ applied, through mutopia-website.nix,
+# which also installs the LilyPond log and the metadata of every piece.
+name: mutopia nix full build
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  BASE_REPO: https://github.com/yzhou216/MutopiaProject
+  BASE_SHA: 6ad976bd34ee4b153d84f04f5c9d76110dd3f50e
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: wimpysworld/nothing-but-nix@v12
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Clone the fork at the base commit and apply the patches
+        run: |
+          git clone --quiet --no-checkout "$BASE_REPO" mutopia
+          cd mutopia
+          git checkout --quiet --detach "$BASE_SHA"
+          git -c user.name='Runner Sandbox' -c user.email=runner-sandbox@localhost \
+            am --quiet ../sandbox/mutopia-patches/*.patch
+          git log --format='%H %s' -4
+          echo "FLAKE=git+file://$PWD" >>"$GITHUB_ENV"
+      - name: Record the runner
+        run: |
+          mkdir -p out
+          {
+            printf 'image %s %s\n' "${ImageOS:-}" "${ImageVersion:-}"
+            printf 'cpus %s\n' "$(nproc)"
+            free --giga
+            df --human-readable / /nix
+            nix --version
+          } | tee out/runner.txt
+      - name: Fetch the inputs of the build
+        run: |
+          drv=$(nix eval --raw --impure --file sandbox/mutopia-website.nix \
+            --argstr flake "$FLAKE" drvPath)
+          printf '%s\n' "$drv" | tee out/drv.txt
+          mapfile -t inputs < <(nix-store --query --references "$drv")
+          nix-store --realise "${inputs[@]}" >/dev/null
+      - name: Build the website
+        run: |
+          start=$SECONDS
+          status=0
+          nix build --print-build-logs --keep-failed --impure \
+            --file sandbox/mutopia-website.nix --argstr flake "$FLAKE" \
+            --out-link result 2>&1 | tee out/build.log || status=$?
+          printf '%s\n' "$((SECONDS - start))" | tee out/wall-seconds
+          exit "$status"
+      - name: Keep the catalog and the logs
+        run: |
+          cp result/catalog.json out/
+          tar --create --gzip --file=out/logs.tar.gz --directory=result logs meta
+          du --summarize --human-readable --dereference result/ | tee --append out/runner.txt
+          jq '{count, failed: (.failed | length)}' out/catalog.json | tee --append "$GITHUB_STEP_SUMMARY"
+      - name: Keep the logs of a failed build
+        if: failure()
+        run: |
+          dir=$(sed -nE "s/.*keeping build directory '([^']+)'.*/\1/p" out/build.log | head -n 1)
+          [ -n "$dir" ]
+          logs=$(sudo find "$dir" -type d -path '*/build/logs' -print -quit)
+          [ -n "$logs" ]
+          sudo tar --create --gzip --file=out/logs.tar.gz --directory="${logs%/logs}" logs meta
+          if sudo test -f "${logs%/logs}/catalog.json"; then
+            sudo cp "${logs%/logs}/catalog.json" out/
+          fi
+          sudo chown --recursive "$(id --user)" out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: catalog
+          path: out/catalog.json
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs
+          path: out/logs.tar.gz
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-log
+          path: |
+            out/build.log
+            out/runner.txt
+            out/drv.txt
+            out/wall-seconds
+          retention-days: 30
