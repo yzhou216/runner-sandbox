@@ -1,7 +1,7 @@
-diff --git c/ftp/GiordanoG/caromioben/caromioben.ly w/ftp/GiordanoG/caromioben/caromioben.ly
-index c169eac9c..4683c9483 100644
---- c/ftp/GiordanoG/caromioben/caromioben.ly
-+++ w/ftp/GiordanoG/caromioben/caromioben.ly
+diff --git a/ftp/GiordanoG/caromioben/caromioben.ly b/ftp/GiordanoG/caromioben/caromioben.ly
+index c169eac..4683c94 100644
+--- a/ftp/GiordanoG/caromioben/caromioben.ly
++++ b/ftp/GiordanoG/caromioben/caromioben.ly
 @@ -120,7 +120,7 @@ pianoRH = \relative c' {
      { \voiceTwo <cis a>4 }
    >> |
@@ -75,10 +75,36 @@ index c169eac9c..4683c9483 100644
    <d fis,>2)\fermata \bar "|."
  }
  
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
-index f0e722937..9810bd8a4 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+index 201d3d1..384031d 100644
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+@@ -63,7 +63,7 @@ violinIIFirstMov =  \relative cis'' {
+     | <b e>
+     | <cis fis>
+     | << { b ~ b } \\ { fis'(  e) } >>
+-    | <fis' a>
++    | <fis a>
+     | << { a4( gis2  fis4) } \\ b,1 >>
+     | e8 b4\pp b b b8 ~
+     | b b4 b b b8(
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+index 682760b..b351690 100644
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+@@ -138,7 +138,7 @@ violinIIThirdMov =  \relative a' {
+ 
+   \repeat volta 2 {
+     r
+-    | <<b gis'^\markup { pizz. }>> <b gis'> r
++    | <<b gis'^\markup { pizz. }>> <b, gis'> r
+     | <a a'> <a a'> r
+     | <gis' b> <gis b> <a cis>
+     | <gis b> <gis b> r
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
+index f0e7229..9810bd8 100644
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
 @@ -34,7 +34,7 @@ ViolinoPrincipaleSpringThree =  {
      <<
        \context Voice = "soloup" { \stemUp cis4. }
