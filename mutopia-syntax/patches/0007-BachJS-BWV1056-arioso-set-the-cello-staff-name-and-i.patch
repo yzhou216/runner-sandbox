@@ -1,7 +1,7 @@
 From b2a44de9983e6f2570edb22286f233a3fc312337 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 14 Dec 2026 07:51:21 -0800
-Subject: [PATCH 07/12] BachJS/BWV1056/arioso: set the cello staff name and
+Subject: [PATCH 07/14] BachJS/BWV1056/arioso: set the cello staff name and
  instrument in \with
 
 \new Staff = "Violoncello" is directly followed by \set, which LilyPond

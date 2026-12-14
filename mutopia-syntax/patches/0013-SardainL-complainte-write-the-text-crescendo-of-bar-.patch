@@ -1,0 +1,31 @@
+From 264d303e1bd1cea47f0b0a31a55a7a0953931949 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 12:50:49 -0800
+Subject: [PATCH 13/14] SardainL/complainte: write the text crescendo of bar 25
+ as \cresc
+
+The conversion to 2.26 renamed the \cresc of LilyPond 2.4 to
+\deprecatedcresc, which 2.26 does not define.  In 2.4, \cresc was an
+event between r4. and sold4. that started a "cresc." text crescendo with
+a dashed line at sold4.  It is now the post-event \cresc on sold4.,
+which the \! of bar 29 ends, as in the published PDF.
+---
+ ftp/SardainL/complainte/complainte.ly | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ftp/SardainL/complainte/complainte.ly b/ftp/SardainL/complainte/complainte.ly
+index 4965efbd4..9878cb5ff 100644
+--- a/ftp/SardainL/complainte/complainte.ly
++++ b/ftp/SardainL/complainte/complainte.ly
+@@ -55,7 +55,7 @@ clarinette =  \relative do' {
+   mi8 mi fadd sold fad mi |
+   red8-.) r8 fadd( sold4.~ |
+   sold~ sold4) r8 |
+-  r4.\deprecatedcresc sold4.( |
++  r4. sold4.\cresc( |
+   la si |
+   mi~ mi4 re8 |
+   mid4. re |
+-- 
+2.56.1
+
