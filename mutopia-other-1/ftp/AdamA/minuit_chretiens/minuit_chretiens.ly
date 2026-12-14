@@ -65,7 +65,7 @@ pb = \change Staff = basse
                              (if id (list 'context-id id) '()))))
 #(define*-public (mus:override context layout property val #:optional once)
    "Layout property override.
- \once\override Voice.Fingering #'padding = #3
+ \\once\\override Voice.Fingering #'padding = #3
  <=>
  (mus:override 'Voice 'Fingering 'padding 3 #t)"
    (mus:make-context context (make-music 'OverrideProperty
@@ -153,7 +153,6 @@ chant = \lyricmode {
 
 
 dessus = \relative do {
-  % \override TupletBracket #'number-visibility = ##f
   \repeat unfold 2 {
     \zza \zza
   }

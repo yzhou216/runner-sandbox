@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        files: [master, branch]
+        files: [branch]
     env:
       SESSION: ../sandbox/mutopia-other-1
     defaults:

@@ -358,7 +358,7 @@ tekst = \lyricmode {
   ``Va -- der, mach ic__ naer Hal -- wi -- ne gaen?
   Va -- der, mach ic__ naer Hal -- wi -- ne gaen?''
   Neen, mi -- ne doch -- ter, neen, ghi siet;
-  die daer gaen, en kee -- ren niet."
+  die daer gaen, en kee -- ren "niet.\""
 Here Ha -- le -- wijn sanc een lie -- de -- kijn;
 al wie dat hoor -- de wou der bi sijn,
 al wie dat hoor -- de wou der bi sijn.	 
@@ -555,12 +555,10 @@ r2 r4 |
 		        \set PianoStaff.midiInstrument = "reed organ"
 		        \set PianoStaff.instrumentName = "Harmonium"
 		        \new Staff = "up" {
-		          #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
 			  \global
 		          \organUp
 		        }
 		        \new Staff = "down" {
-		          #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
 			  \global
 		          \organDown
 		        }

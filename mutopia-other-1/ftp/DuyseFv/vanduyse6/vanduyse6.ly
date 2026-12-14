@@ -420,17 +420,17 @@ bas = \relative c {
 
 toptekst = \lyricmode {
   Wil -- len wy, wil -- len wy
-  't_haes -- ken ja -- gen door de heî?"
+  't_haes -- ken ja -- gen door de "heî?\""
 Ja, wy wil -- len door de hei -- de 
 't_haes -- ken ja -- gen al -- le bei -- de,
 't_haes -- ken wil -- len wy ja -- gen gaen 
-'t_haes -- ken wil -- len wy ja -- gen gaen."
+'t_haes -- ken wil -- len wy ja -- gen "gaen.\""
   Deur, haes -- ken, doo -- de -- lik haes -- ken,
   deur, haes -- ken, door de heî,
   Deur, haes -- ken, doo -- de -- lik haes -- ken,
   deur, haes -- ken, door de heî.
   Wil -- len wy, __ wil -- len wy __
-  't_haes -- ken ja -- gen door de heî?"
+  't_haes -- ken ja -- gen door de "heî?\""
 
 't_Haes -- ken bly, 't_haes -- ken bly
 kwam ge -- loo -- pen door de heî;
@@ -457,17 +457,17 @@ wil maar spe -- len door de heî. __
 ondertekst = \lyricmode {
 % Original starts as "Wy len" (sic)
 Wil -- len wy
-'t_haes -- ken ja -- gen door de heî?"
+'t_haes -- ken ja -- gen door de "heî?\""
   Ja, wy wil -- len door de hei -- de
   't_haes -- ken ja -- gen al -- le bei -- de,
   't_haes -- ken wil -- len wy ja -- gen gaen
-  't_haes -- ken wil -- len wy ja -- gen gaen."
+  't_haes -- ken wil -- len wy ja -- gen "gaen.\""
 Deur, haes -- ken, doo -- de -- lik haes -- ken,
 deur, haes -- ken, door de heî, 
 Deur, haes -- ken, doo -- de -- lik haes -- ken,
 deur, haes -- ken, door de heî.
 Wil -- len wy, wil -- len wy 
-'t_haes -- ken ja -- gen door de heî?"
+'t_haes -- ken ja -- gen door de "heî?\""
 
   't_Haes -- ken bly, 't_haes -- ken bly
   kwam ge -- loo -- pen door de heî;
@@ -870,12 +870,10 @@ organDown = \relative c {
       \set PianoStaff.midiInstrument = "reed organ"
       \set PianoStaff.instrumentName = "Harmonium (I)"
       \new Staff = "up" {
-        #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
         \global
         \organUp
       }
       \new Staff = "down" {
-        #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
         \global
         \organDown
       }

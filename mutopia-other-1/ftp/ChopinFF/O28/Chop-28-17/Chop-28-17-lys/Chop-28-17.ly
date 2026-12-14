@@ -39,7 +39,7 @@ forceHShift = {
 
 shapeSlurA = \shape #'((0.5 . 1.5) (0 . 1.5) (0 . 1.5) (0 . 0)) \etc
 shapeSlurB = \shape #'((1 . 4.5) (0 . 3) (0 . 3) (0 . 0)) \etc
-shapeSlurC = \shapeSlur #'((0 3.5 0 4 0 3 0 2) (0 2 0 2 0 1 0 0))
+shapeSlurC = \shape #'(((0 . 3.5) (0 . 4) (0 . 3) (0 . 2)) ((0 . 2) (0 . 2) (0 . 1) (0 . 0))) Slur
 shapeSlurD = \shape #'((0 . -2) (0 . 0) (0 . 0) (0 . 0)) \etc
 shapeSlurE = \shape #'((0 . 3) (0 . 3) (0 . 3) (0 . 0)) \etc
 shapeSlurF = \shape #'((0 . 0.5) (0 . 1) (0 . 1) (0 . 1)) \etc
