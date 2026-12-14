@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Checks that make engraves a piece and the books again when the hash of
+# the lilypond on the PATH changes, at the collection-pages branch of the
+# Mutopia Project, and that nothing is engraved again when it does not.
+name: mutopia lilypond hash
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  PROJECT_SHA: c8bb47bb1e0eb7bfe5e25d7d4c3d04258cdcb5f1
+  PIECE: BachJS/BWV776/bach-invention-05
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia
+jobs:
+  stamps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.PROJECT_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: nix develop --command true
+      - name: Pieces
+        run: |
+          m() { nix develop --command make PIECES_UNDER="$PIECE" "$@"; }
+          m pieces
+          cat "build/stamps/$PIECE.stamp"
+          grep --extended-regexp '^[0-9a-f]{64}  lilypond$' "build/stamps/$PIECE.stamp"
+          m --question pieces
+          echo 'pieces: up to date with the same lilypond'
+          if m --question pieces LILYPOND_HASH=0; then
+            echo 'pieces: up to date with another hash'
+            exit 1
+          fi
+          echo 'pieces: out of date with another hash'
+          m pieces
+          m --question pieces
+          echo 'pieces: up to date again'
+      - name: Books
+        run: |
+          m() { nix develop --command make PIECES_UNDER="$PIECE" "$@"; }
+          m books
+          cat build/books/lilypond.txt
+          m --question books
+          echo 'books: up to date with the same lilypond'
+          if m --question books LILYPOND_HASH=0; then
+            echo 'books: up to date with another hash'
+            exit 1
+          fi
+          echo 'books: out of date with another hash'
