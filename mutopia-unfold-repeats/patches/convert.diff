@@ -1,0 +1,1009 @@
+diff --git a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
+index ecb4e346a..605bdb845 100644
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
+@@ -124,7 +124,7 @@ theScore =  {
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \score
+ {
+-  { \applyMusic #unfold-repeats \theScore }
++  { \unfoldRepeats \theScore }
+   \midi{
+     \tempo 2=72
+     %\context { \defMidiDynamics }
+diff --git a/ftp/BrahmsJ/O39/brahms-vals3/brahms-vals3.ly b/ftp/BrahmsJ/O39/brahms-vals3/brahms-vals3.ly
+index d92bddd14..898448523 100644
+--- a/ftp/BrahmsJ/O39/brahms-vals3/brahms-vals3.ly
++++ b/ftp/BrahmsJ/O39/brahms-vals3/brahms-vals3.ly
+@@ -122,8 +122,8 @@ SoloXguitarA = <<
+ }
+ \score {
+   <<
+-    \applyMusic #unfold-repeats \SoloXguitarAVoiceA
+-    \applyMusic #unfold-repeats \SoloXguitarAVoiceB
++    \unfoldRepeats \SoloXguitarAVoiceA
++    \unfoldRepeats \SoloXguitarAVoiceB
+   >>
+   \midi {
+     \tempo 4 = 120
+diff --git a/ftp/BrahmsJ/O39/brahms-vals9/brahms-vals9.ly b/ftp/BrahmsJ/O39/brahms-vals9/brahms-vals9.ly
+index c132cc0a7..e2cce12b5 100644
+--- a/ftp/BrahmsJ/O39/brahms-vals9/brahms-vals9.ly
++++ b/ftp/BrahmsJ/O39/brahms-vals9/brahms-vals9.ly
+@@ -111,8 +111,8 @@ StaffAVoiceB = \relative c {
+ }
+ \score {
+   <<
+-    \applyMusic #unfold-repeats \StaffAVoiceA
+-    \applyMusic #unfold-repeats \StaffAVoiceB
++    \unfoldRepeats \StaffAVoiceA
++    \unfoldRepeats \StaffAVoiceB
+   >>
+   \midi {
+     \tempo 4 = 136
+diff --git a/ftp/ChopinFF/O64/chopin_valse_op64_no1/chopin_valse_op64_no1-lys/chopin_valse_op64_no1.ly b/ftp/ChopinFF/O64/chopin_valse_op64_no1/chopin_valse_op64_no1-lys/chopin_valse_op64_no1.ly
+index 76de3d29b..1c25c2d8c 100644
+--- a/ftp/ChopinFF/O64/chopin_valse_op64_no1/chopin_valse_op64_no1-lys/chopin_valse_op64_no1.ly
++++ b/ftp/ChopinFF/O64/chopin_valse_op64_no1/chopin_valse_op64_no1-lys/chopin_valse_op64_no1.ly
+@@ -134,7 +134,7 @@ scoreAll =  {
+ \score
+ {
+   {
+-    \applyMusic #unfold-repeats
++    \unfoldRepeats
+     \scoreAll
+   }
+   \midi {
+diff --git a/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly b/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
+index 9f95e00f2..abfbe4f76 100644
+--- a/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
+@@ -217,12 +217,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
+index 229683025..12170951c 100644
+--- a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
+@@ -245,12 +245,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-10/op149-10.ly b/ftp/DiabelliA/O149/op149-10/op149-10.ly
+index 88c57cf28..1f0a2e8d0 100644
+--- a/ftp/DiabelliA/O149/op149-10/op149-10.ly
++++ b/ftp/DiabelliA/O149/op149-10/op149-10.ly
+@@ -326,12 +326,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-11/op149-11.ly b/ftp/DiabelliA/O149/op149-11/op149-11.ly
+index 1ea24010e..8ba1b3da6 100644
+--- a/ftp/DiabelliA/O149/op149-11/op149-11.ly
++++ b/ftp/DiabelliA/O149/op149-11/op149-11.ly
+@@ -239,12 +239,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-12/op149-12.ly b/ftp/DiabelliA/O149/op149-12/op149-12.ly
+index 39a8f8ce3..fdeafdc45 100644
+--- a/ftp/DiabelliA/O149/op149-12/op149-12.ly
++++ b/ftp/DiabelliA/O149/op149-12/op149-12.ly
+@@ -220,12 +220,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-13/op149-13.ly b/ftp/DiabelliA/O149/op149-13/op149-13.ly
+index eb55d1e74..f270df32b 100644
+--- a/ftp/DiabelliA/O149/op149-13/op149-13.ly
++++ b/ftp/DiabelliA/O149/op149-13/op149-13.ly
+@@ -282,12 +282,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-14/op149-14.ly b/ftp/DiabelliA/O149/op149-14/op149-14.ly
+index 353199b30..1495e38c7 100644
+--- a/ftp/DiabelliA/O149/op149-14/op149-14.ly
++++ b/ftp/DiabelliA/O149/op149-14/op149-14.ly
+@@ -207,12 +207,12 @@ secondoAllegrettoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoAllegrettoUp
+-      \applyMusic #unfold-repeats \secondoAllegrettoUp
++      \unfoldRepeats \primoAllegrettoUp
++      \unfoldRepeats \secondoAllegrettoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoAllegrettoDown
+-      \applyMusic #unfold-repeats \secondoAllegrettoDown
++      \unfoldRepeats \primoAllegrettoDown
++      \unfoldRepeats \secondoAllegrettoDown
+     >>
+   >>
+ 
+@@ -395,12 +395,12 @@ secondoTrioDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoTrioUp
+-      \applyMusic #unfold-repeats \secondoTrioUp
++      \unfoldRepeats \primoTrioUp
++      \unfoldRepeats \secondoTrioUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoTrioDown
+-      \applyMusic #unfold-repeats \secondoTrioDown
++      \unfoldRepeats \primoTrioDown
++      \unfoldRepeats \secondoTrioDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-15/op149-15.ly b/ftp/DiabelliA/O149/op149-15/op149-15.ly
+index 3ed443a38..bbaf98b9e 100644
+--- a/ftp/DiabelliA/O149/op149-15/op149-15.ly
++++ b/ftp/DiabelliA/O149/op149-15/op149-15.ly
+@@ -327,12 +327,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-16/op149-16.ly b/ftp/DiabelliA/O149/op149-16/op149-16.ly
+index d659aed45..4e003ee49 100644
+--- a/ftp/DiabelliA/O149/op149-16/op149-16.ly
++++ b/ftp/DiabelliA/O149/op149-16/op149-16.ly
+@@ -372,12 +372,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+@@ -680,12 +680,12 @@ secondoTrioDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoTrioUp
+-      \applyMusic #unfold-repeats \secondoTrioUp
++      \unfoldRepeats \primoTrioUp
++      \unfoldRepeats \secondoTrioUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoTrioDown
+-      \applyMusic #unfold-repeats \secondoTrioDown
++      \unfoldRepeats \primoTrioDown
++      \unfoldRepeats \secondoTrioDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-17/op149-17.ly b/ftp/DiabelliA/O149/op149-17/op149-17.ly
+index eebf8aa22..88e1f0957 100644
+--- a/ftp/DiabelliA/O149/op149-17/op149-17.ly
++++ b/ftp/DiabelliA/O149/op149-17/op149-17.ly
+@@ -305,12 +305,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-18/op149-18.ly b/ftp/DiabelliA/O149/op149-18/op149-18.ly
+index 3d9008ce1..8a1bd1011 100644
+--- a/ftp/DiabelliA/O149/op149-18/op149-18.ly
++++ b/ftp/DiabelliA/O149/op149-18/op149-18.ly
+@@ -241,12 +241,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O149/op149-19/op149-19.ly b/ftp/DiabelliA/O149/op149-19/op149-19.ly
+index 3863e2f91..939d47208 100644
+--- a/ftp/DiabelliA/O149/op149-19/op149-19.ly
++++ b/ftp/DiabelliA/O149/op149-19/op149-19.ly
+@@ -287,12 +287,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O149/op149-20/op149-20.ly b/ftp/DiabelliA/O149/op149-20/op149-20.ly
+index a33707add..6c168e714 100644
+--- a/ftp/DiabelliA/O149/op149-20/op149-20.ly
++++ b/ftp/DiabelliA/O149/op149-20/op149-20.ly
+@@ -200,12 +200,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O149/op149-21/op149-21.ly b/ftp/DiabelliA/O149/op149-21/op149-21.ly
+index 08b0c2c65..96e81a4b3 100644
+--- a/ftp/DiabelliA/O149/op149-21/op149-21.ly
++++ b/ftp/DiabelliA/O149/op149-21/op149-21.ly
+@@ -258,12 +258,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O149/op149-22/op149-22.ly b/ftp/DiabelliA/O149/op149-22/op149-22.ly
+index f74e4fca6..4490e4c46 100644
+--- a/ftp/DiabelliA/O149/op149-22/op149-22.ly
++++ b/ftp/DiabelliA/O149/op149-22/op149-22.ly
+@@ -201,12 +201,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O149/op149-23/op149-23.ly b/ftp/DiabelliA/O149/op149-23/op149-23.ly
+index 67964c385..49540bab0 100644
+--- a/ftp/DiabelliA/O149/op149-23/op149-23.ly
++++ b/ftp/DiabelliA/O149/op149-23/op149-23.ly
+@@ -249,12 +249,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O149/op149-24/op149-24.ly b/ftp/DiabelliA/O149/op149-24/op149-24.ly
+index 0bad8a27e..ede93d5d8 100644
+--- a/ftp/DiabelliA/O149/op149-24/op149-24.ly
++++ b/ftp/DiabelliA/O149/op149-24/op149-24.ly
+@@ -276,12 +276,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O149/op149-25/op149-25.ly b/ftp/DiabelliA/O149/op149-25/op149-25.ly
+index 8271c41ac..ea43fb41c 100644
+--- a/ftp/DiabelliA/O149/op149-25/op149-25.ly
++++ b/ftp/DiabelliA/O149/op149-25/op149-25.ly
+@@ -210,12 +210,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O149/op149-26/op149-26.ly b/ftp/DiabelliA/O149/op149-26/op149-26.ly
+index 5b3e27ee5..bbb0aea0f 100644
+--- a/ftp/DiabelliA/O149/op149-26/op149-26.ly
++++ b/ftp/DiabelliA/O149/op149-26/op149-26.ly
+@@ -237,12 +237,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O149/op149-27/op149-27.ly b/ftp/DiabelliA/O149/op149-27/op149-27.ly
+index e019e650a..aa3a971e0 100644
+--- a/ftp/DiabelliA/O149/op149-27/op149-27.ly
++++ b/ftp/DiabelliA/O149/op149-27/op149-27.ly
+@@ -214,12 +214,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O149/op149-28/op149-28.ly b/ftp/DiabelliA/O149/op149-28/op149-28.ly
+index dc0f78c17..5bd5c6cfd 100644
+--- a/ftp/DiabelliA/O149/op149-28/op149-28.ly
++++ b/ftp/DiabelliA/O149/op149-28/op149-28.ly
+@@ -219,12 +219,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O149/op149-3/op149-3.ly b/ftp/DiabelliA/O149/op149-3/op149-3.ly
+index 4cd9c8ac3..6058d1817 100644
+--- a/ftp/DiabelliA/O149/op149-3/op149-3.ly
++++ b/ftp/DiabelliA/O149/op149-3/op149-3.ly
+@@ -367,12 +367,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-4/op149-4.ly b/ftp/DiabelliA/O149/op149-4/op149-4.ly
+index a04ac0863..94c432ffa 100644
+--- a/ftp/DiabelliA/O149/op149-4/op149-4.ly
++++ b/ftp/DiabelliA/O149/op149-4/op149-4.ly
+@@ -238,12 +238,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-5/op149-5.ly b/ftp/DiabelliA/O149/op149-5/op149-5.ly
+index b359017da..daf8131b5 100644
+--- a/ftp/DiabelliA/O149/op149-5/op149-5.ly
++++ b/ftp/DiabelliA/O149/op149-5/op149-5.ly
+@@ -239,12 +239,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-6/op149-6.ly b/ftp/DiabelliA/O149/op149-6/op149-6.ly
+index a94f15cc2..d2a99c761 100644
+--- a/ftp/DiabelliA/O149/op149-6/op149-6.ly
++++ b/ftp/DiabelliA/O149/op149-6/op149-6.ly
+@@ -240,12 +240,12 @@ secondoAllegroDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoAllegroUp
+-      \applyMusic #unfold-repeats \secondoAllegroUp
++      \unfoldRepeats \primoAllegroUp
++      \unfoldRepeats \secondoAllegroUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoAllegroDown
+-      \applyMusic #unfold-repeats \secondoAllegroDown
++      \unfoldRepeats \primoAllegroDown
++      \unfoldRepeats \secondoAllegroDown
+     >>
+   >>
+ 
+@@ -402,12 +402,12 @@ secondoTrioDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoTrioUp
+-      \applyMusic #unfold-repeats \secondoTrioUp
++      \unfoldRepeats \primoTrioUp
++      \unfoldRepeats \secondoTrioUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoTrioDown
+-      \applyMusic #unfold-repeats \secondoTrioDown
++      \unfoldRepeats \primoTrioDown
++      \unfoldRepeats \secondoTrioDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-7/op149-7.ly b/ftp/DiabelliA/O149/op149-7/op149-7.ly
+index 90dd31aed..01ad214cc 100644
+--- a/ftp/DiabelliA/O149/op149-7/op149-7.ly
++++ b/ftp/DiabelliA/O149/op149-7/op149-7.ly
+@@ -229,12 +229,12 @@ secondoMarciaDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoMarciaUp
+-      \applyMusic #unfold-repeats \secondoMarciaUp
++      \unfoldRepeats \primoMarciaUp
++      \unfoldRepeats \secondoMarciaUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoMarciaDown
+-      \applyMusic #unfold-repeats \secondoMarciaDown
++      \unfoldRepeats \primoMarciaDown
++      \unfoldRepeats \secondoMarciaDown
+     >>
+   >>
+   \midi {
+@@ -404,12 +404,12 @@ secondoTrioDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoTrioUp
+-      \applyMusic #unfold-repeats \secondoTrioUp
++      \unfoldRepeats \primoTrioUp
++      \unfoldRepeats \secondoTrioUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoTrioDown
+-      \applyMusic #unfold-repeats \secondoTrioDown
++      \unfoldRepeats \primoTrioDown
++      \unfoldRepeats \secondoTrioDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-8/op149-8.ly b/ftp/DiabelliA/O149/op149-8/op149-8.ly
+index 8142107e4..c3582a153 100644
+--- a/ftp/DiabelliA/O149/op149-8/op149-8.ly
++++ b/ftp/DiabelliA/O149/op149-8/op149-8.ly
+@@ -311,12 +311,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O149/op149-9/op149-9.ly b/ftp/DiabelliA/O149/op149-9/op149-9.ly
+index 5649129ea..059a9ded7 100644
+--- a/ftp/DiabelliA/O149/op149-9/op149-9.ly
++++ b/ftp/DiabelliA/O149/op149-9/op149-9.ly
+@@ -250,12 +250,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly b/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly
+index 5d02bbdfc..5af9bbbd4 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly
+@@ -389,12 +389,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly b/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly
+index 64acd49d0..6327dc592 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly
+@@ -510,12 +510,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly b/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
+index f440d6b1f..99a453e39 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
+@@ -370,12 +370,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly b/ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly
+index c5a59dfc2..51054b213 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly
+@@ -542,12 +542,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s2-1/diabeli.op163.s2-1.ly b/ftp/DiabelliA/O163/diabeli.op163.s2-1/diabeli.op163.s2-1.ly
+index ef1243e9d..f8fb9bf6f 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s2-1/diabeli.op163.s2-1.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s2-1/diabeli.op163.s2-1.ly
+@@ -326,12 +326,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly b/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
+index 24ecc35be..565dc6d7f 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
+@@ -430,12 +430,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s2-3/diabeli.op163.s2-3.ly b/ftp/DiabelliA/O163/diabeli.op163.s2-3/diabeli.op163.s2-3.ly
+index 8a9f93da6..d95b3f291 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s2-3/diabeli.op163.s2-3.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s2-3/diabeli.op163.s2-3.ly
+@@ -365,12 +365,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly b/ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly
+index f72242355..055bf5722 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly
+@@ -487,12 +487,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
+diff --git a/ftp/FischerJKF/Fischer_EratoAllemande/Fischer_EratoAllemande.ly b/ftp/FischerJKF/Fischer_EratoAllemande/Fischer_EratoAllemande.ly
+index 0b619101b..8e5a3742a 100644
+--- a/ftp/FischerJKF/Fischer_EratoAllemande/Fischer_EratoAllemande.ly
++++ b/ftp/FischerJKF/Fischer_EratoAllemande/Fischer_EratoAllemande.ly
+@@ -100,7 +100,7 @@ basb =  \relative c {
+ 
+ \score {
+ 
+-  \applyMusic #unfold-repeats <<
++  \unfoldRepeats <<
+     \context Staff = "up"   {
+       \set Staff.midiInstrument = "harpsichord"
+       \time 4/4 \key e \minor \mela <<\melb \melbb>>
+diff --git a/ftp/JoplinS/maple/maple.ly b/ftp/JoplinS/maple/maple.ly
+index 9dc5b0cdf..9f120cc6e 100644
+--- a/ftp/JoplinS/maple/maple.ly
++++ b/ftp/JoplinS/maple/maple.ly
+@@ -279,9 +279,9 @@ bottom =  \relative c {
+ \score {
+   \context PianoStaff <<
+     \context Staff = "up"
+-    \applyMusic #unfold-repeats \top
++    \unfoldRepeats \top
+     \context Staff = "down"
+-    \applyMusic #unfold-repeats \bottom
++    \unfoldRepeats \bottom
+   >>
+ 
+   \midi {
+diff --git a/ftp/JoplinS/solace/solace-lys/joplin_solace.ly b/ftp/JoplinS/solace/solace-lys/joplin_solace.ly
+index f79e41913..a479ed7a0 100644
+--- a/ftp/JoplinS/solace/solace-lys/joplin_solace.ly
++++ b/ftp/JoplinS/solace/solace-lys/joplin_solace.ly
+@@ -69,7 +69,7 @@ scoreAll =  {
+ {
+ 
+   {
+-    \applyMusic #unfold-repeats
++    \unfoldRepeats
+     \scoreAll
+   }
+   \midi {
+diff --git a/ftp/LullyJB/LWV71/Armide/Armide-lys/score.ly b/ftp/LullyJB/LWV71/Armide/Armide-lys/score.ly
+index ecfbb3a22..3f20f3546 100644
+--- a/ftp/LullyJB/LWV71/Armide/Armide-lys/score.ly
++++ b/ftp/LullyJB/LWV71/Armide/Armide-lys/score.ly
+@@ -50,7 +50,7 @@
+ 
+ \score{
+   {
+-    \applyMusic #unfold-repeats
++    \unfoldRepeats
+     <<
+       \new Staff = Dessus
+       <<
+diff --git a/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/tremolo.ily b/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/tremolo.ily
+index ec02940cf..d12282a02 100644
+--- a/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/tremolo.ily
++++ b/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/tremolo.ily
+@@ -1,3 +1,4 @@
++\version "2.26.0"
+ % tremolo functions
+ #(define (tremolo-repeat-count dur music)
+    (let* ((elements (ly:music-property music 'elements))
+@@ -25,7 +26,7 @@
+        music))
+ 
+ %dur is 8, 16, 32, etc.
+-tremolos = #(define-music-function (parser location dur mus) (integer? ly:music?)
++tremolos = #(define-music-function (dur mus) (integer? ly:music?)
+               (music-map (lambda (x) (tremoloize dur x)) mus))
+ 
+ #(define (unfold-tremolos mus)
+@@ -33,5 +34,5 @@ tremolos = #(define-music-function (parser location dur mus) (integer? ly:music?
+        (unfold-repeats mus)
+        mus))
+ 
+-unfoldTremolos = #(define-music-function (parser location mus) (ly:music?)
++unfoldTremolos = #(define-music-function (mus) (ly:music?)
+                     (music-map unfold-tremolos mus))
+diff --git a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/defs.ily b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/defs.ily
+index e1cf9c191..2435ac17e 100644
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/defs.ily
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/defs.ily
+@@ -1,15 +1,15 @@
+-\version "2.13.10"
++\version "2.26.0"
+ 
+ %Unfold all tremolo repeats for use with midi output.
+ #(define (unfold-tremolos mus)
+    (if (eq? (ly:music-property mus 'name) 'TremoloRepeatedMusic)
+        (unfold-repeats mus)
+        mus))
+-unfoldTremolos = #(define-music-function (parser location mus) (ly:music?)
++unfoldTremolos = #(define-music-function (mus) (ly:music?)
+                     (music-map unfold-tremolos mus))
+ 
+ stop =
+-#(define-music-function (parser location music) (ly:music?)
++#(define-music-function (music) (ly:music?)
+    (set! (ly:music-property music 'tweaks)
+          (acons 'before-line-breaking
+                 (lambda (grob)
+@@ -28,14 +28,14 @@ conEspress = \markup {\italic {con espress.} }
+ cadenza = \markup {\italic {Cadenza ad lib} }
+ pConEspressione = #(make-dynamic-script (markup #:dynamic "p" #:normal-text #:italic "con espressione"))
+ pEspress = #(make-dynamic-script (markup #:dynamic "p" #:normal-text #:italic "espress."))
+-staccatoThree = \markup{\musicglyph #"scripts.staccato" \musicglyph #"scripts.staccato" \musicglyph #"scripts.staccato"}
++staccatoThree = \markup{\musicglyph "scripts.staccato" \musicglyph "scripts.staccato" \musicglyph "scripts.staccato"}
+ 
+ hornsInstrumentName = \markup
+ \center-column {Horns \line {in E\flat}}
+ hornInstrumentName = \markup
+ \center-column {\line {Solo Horn} \line {in E\flat}}
+ 
+-rMark = #(define-music-function (parser location markp) (string?)
++rMark = #(define-music-function (markp) (string?)
+            #{
+              \mark \markup { \box \bold $markp }
+            #})
+@@ -156,7 +156,7 @@ outlineMvtIII =
+ 
+   \context
+   {
+-    \RemoveEmptyStaffContext
++    \Staff \RemoveEmptyStaves
+   }
+ }
+ 

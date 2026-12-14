@@ -10,14 +10,18 @@
 #
 #   master   the files of master, the same as those of the tooling
 #   unfold   \applyMusic #unfold-repeats replaced with \unfoldRepeats
+#   convert  also the two files of the horn concertos that define
+#            unfoldTremolos converted to LilyPond 2.26.0 with convert-ly
+#   mozart   also (unfold-repeats mus) to (unfold-repeats '() mus) there
+#   head     also \deprecatedcresc to <>\cresc in DiabelliA/O149/op149-6
 #
 # Each job of engrave runs make check-pieces and check-glyphs, checks that
-# the convert-ly of the build keeps \unfoldRepeats and the Scheme calls of
-# unfold-repeats, compares the notes of the MIDI files with those that
+# convert-ly, as the build runs it, keeps every line that the patch adds,
+# compares the notes of the MIDI files with those that
 # mutopiaproject.org publishes, and uploads the logs, the metadata, and the
-# MIDI files.  The job convert converts the files of the two horn concertos
-# that call unfold-repeats from Scheme to LilyPond 2.26.0 with convert-ly
-# and uploads the diff.
+# MIDI files.  The job head also renders the pages of the published and the
+# new A4 score of DiabelliA/O149/op149-6.  Run 49280987644 engraved master
+# and unfold and made the convert-ly diff of the convert patch.
 name: mutopia unfold repeats
 on: push
 concurrency:
@@ -31,50 +35,13 @@ defaults:
     shell: bash
     working-directory: mutopia
 jobs:
-  convert:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          path: sandbox
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ env.PROJECT }}
-          ref: ${{ env.TOOLING }}
-          path: mutopia
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Convert the files with the Scheme calls to LilyPond 2.26.0
-        run: |
-          mkdir -p logs
-          nix develop --command convert-ly --version | head -n 1 | tee logs/convert-ly-version.txt
-          dir3=ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys
-          dir4=ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys
-          # tremolo.ily declares no version; the piece declares 2.13.9
-          nix develop --command convert-ly --edit --from=2.13.9 --to=2.26.0 "$dir3/tremolo.ily" 2>&1 |
-            tee logs/convert-tremolo.txt
-          nix develop --command convert-ly --edit --to=2.26.0 "$dir4/defs.ily" 2>&1 |
-            tee logs/convert-defs.txt
-          git status --short
-          git diff -- ftp >logs/convert.diff
-          git diff --stat -- ftp
-      - if: always()
-        run: tar --create --file=evidence.tar logs
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: evidence-convert
-          path: mutopia/evidence.tar
-          retention-days: 30
   engrave:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        files: [master, unfold]
+        files: [convert, mozart, head]
     name: ${{ matrix.files }}
     env:
       HERE: ../sandbox/mutopia-unfold-repeats
@@ -98,12 +65,11 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build the shell of the flake
         run: nix develop --command lilypond --version | head -n 1
-      - name: Check that convert-ly keeps the calls
+      - name: Check that the convert-ly of the build keeps the added lines
         if: matrix.files != 'master'
         run: |
           mkdir -p logs/convert
           git diff --name-only | while read -r file; do
-            before=$(grep --count --extended-regexp 'unfoldRepeats|unfold-repeats' "$file" || true)
             copy=logs/convert/${file#ftp/}
             mkdir -p "$(dirname "$copy")"
             cp "$file" "$copy"
@@ -111,11 +77,18 @@ jobs:
             if [[ -n $from && ${from%.*} != 2.26 ]]; then
               nix develop --command convert-ly --loglevel=WARN --edit "$copy" </dev/null 2>>logs/convert/messages.txt
             fi
-            after=$(grep --count --extended-regexp 'unfoldRepeats|unfold-repeats' "$copy" || true)
-            kept=$(grep --count --extended-regexp '\\unfoldRepeats|unfold-repeats .\(\)' "$copy" || true)
-            printf '%s %s %s %s %s\n' "$file" "${from:-none}" "$before" "$after" "$kept"
+            added=0
+            missing=0
+            while IFS= read -r line; do
+              added=$((added + 1))
+              if ! grep --quiet --line-regexp --fixed-strings -- "$line" "$copy"; then
+                missing=$((missing + 1))
+                printf 'not kept in %s: %s\n' "$file" "$line" >&2
+              fi
+            done < <(git diff --unified=0 -- "$file" | sed -n 's/^+\([^+]\)/\1/p')
+            printf '%s %s %s %s\n' "$file" "${from:-none}" "$added" "$missing"
           done | tee logs/convert-check.txt
-          awk '$3 != $4 || $3 != $5 { bad = 1; print "changed by convert-ly: " $1 } END { exit bad }' logs/convert-check.txt
+          awk '$4 != 0 { bad = 1 } END { exit bad }' logs/convert-check.txt
       - name: Engrave the pieces
         run: |
           mkdir -p logs
@@ -142,6 +115,18 @@ jobs:
       - name: Compare the MIDI files with the published ones
         if: always()
         run: bash "$HERE/compare-midi.sh" "$LIST" . logs
+      - name: Render the pages of the A4 scores of op149-6
+        if: always() && matrix.files == 'head'
+        run: |
+          mkdir -p logs/pages
+          piece=DiabelliA/O149/op149-6
+          curl --silent --fail --location --retry 3 --output logs/pages/published.pdf \
+            "https://www.mutopiaproject.org/ftp/$piece/op149-6-a4.pdf"
+          cp "dist/ftp/$piece/op149-6-a4.pdf" logs/pages/new.pdf
+          for pdf in published new; do
+            nix shell nixpkgs#poppler-utils --command pdftoppm -r 80 -png "logs/pages/$pdf.pdf" "logs/pages/$pdf"
+          done
+          ls logs/pages
       - if: always()
         run: |
           mkdir -p logs build/logs build/meta dist/ftp
