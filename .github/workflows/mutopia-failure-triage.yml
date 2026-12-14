@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Triage of the 390 pieces that failed to engrave, and of the 9 that lack
+# characters, in run 49257479421 of the Pages workflow of
+# yzhou216/MutopiaProject (collection-pages at 05f5ec1b7 plus a deploy
+# condition).
+#
+# The job logs downloads the 16 shard archives of that run and keeps the
+# logs and the metadata of the pieces.
+name: mutopia failure triage
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  RUN: 49257479421
+defaults:
+  run:
+    shell: bash
+jobs:
+  logs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          repository: yzhou216/MutopiaProject
+          run-id: ${{ env.RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: shard-*
+          path: shards
+      - name: Extract the logs and the metadata
+        run: |
+          find shards -type f | sort
+          mkdir -p work
+          for f in shards/*/shard.tar; do
+            tar --list --file="$f" | awk -F/ '{print $1 "/" $2}' | sort -u | sed "s|^|${f}: |"
+            tar --extract --file="$f" --directory=work build/logs build/meta
+          done
+          find work/build/logs -name '*.log' | wc -l
+          find work/build/meta -name '*.json' | wc -l
+      - name: Check the list of failures against the metadata
+        run: |
+          find work/build/meta -name '*.json' -print0 | xargs --null cat |
+            jq --raw-output 'select(.status != "ok") | .path' | sort >failed-meta.txt
+          wc -l failed-meta.txt
+          diff <(sort mutopia-failure-triage/failed.txt) failed-meta.txt
+      - if: always()
+        run: tar --create --file=evidence.tar --directory=work build/logs build/meta
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-logs
+          path: evidence.tar
+          retention-days: 30
