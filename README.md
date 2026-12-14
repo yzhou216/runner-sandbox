@@ -9,3 +9,9 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 [web-preview-retry.yml](.github/workflows/web-preview-retry.yml) is
 `templates/web-preview.yml` of the skill pull request, serving the Mutopia
 Project website of run 49257479421 of yzhou216/MutopiaProject for 3 minutes.
+
+Run 49328791845 printed <https://halifax-zone-financing-onion.trycloudflare.com/>
+through `scripts/preview-url.sh`, and `/` and `/MutopiaProject/composer/`
+answered 200.  The tunnel came up on the first attempt.  The retry path was
+checked locally with a cloudflared stub that refuses the first tunnel with a
+429.
