@@ -1,4 +1,4 @@
->>>>> >>>>> >>>>> >>>>> >>>>> >>>>> >>>>> >>>>> # SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
@@ -73,4 +73,3 @@ jobs:
         with:
           name: pr-${{ matrix.pr }}
           path: pr-${{ matrix.pr }}.tar.gz
-4086
