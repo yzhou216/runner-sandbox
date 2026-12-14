@@ -3,15 +3,13 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Flake checks of the Mutopia Project with the commits in patches/ applied,
-# the last of which writes header fields that are markups as text.  Run from
-# the root of the sandbox, with the project in mutopia/.
+# Flake checks of the header-text branch of the Mutopia Project, which writes
+# header fields that are markups as text.  Run from the root of the sandbox,
+# with the project in mutopia/.
 set -o nounset -o pipefail
 root=$PWD
 out=$root/out
 mkdir -p "$out"
-git -C mutopia -c user.name=sandbox -c user.email=sandbox@example.invalid \
-  am --quiet "$root"/patches/*.patch || exit 1
 git -C mutopia log --oneline -7 >"$out/commits.txt"
 system=$(nix eval --impure --raw --expr builtins.currentSystem)
 rc=0
