@@ -1,0 +1,119 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the 13 pieces of the other-2 list of the Mutopia Project with
+# LilyPond 2.26.0 and the tooling of collection-pages at a4f174ed9.
+#
+# engrave      engraves the pieces of mutopia-other-2/pieces.txt with the
+#              ftp/ files of the tooling commit, which are those of master
+#              for these pieces ("master"), or with the snapshot of the fix
+#              branch in mutopia-other-2/ftp ("branch"), and compares the
+#              notes of each MIDI file with the published MIDI.
+# experiments  runs LilyPond on the minimal inputs of mutopia-other-2/exp
+#              and on variants of the two pieces that crash LilyPond 2.26.0
+#              with an assertion in page-breaking.cc.
+name: mutopia other-2
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.files }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        files: [master, branch]
+    env:
+      SESSION: ../sandbox/mutopia-other-2
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Use the files of the fix branch
+        if: matrix.files == 'branch'
+        run: |
+          mapfile -t pieces <"$SESSION/pieces.txt"
+          for piece in "${pieces[@]}"; do
+            rm -rf -- "ftp/$piece"
+            cp -r -- "$SESSION/ftp/$piece" "ftp/$piece"
+          done
+          git status --short
+      - name: Engrave the pieces
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <"$SESSION/pieces.txt")
+          status=0
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" \
+            check-pieces check-glyphs 2>&1 | tee logs/make.log || status=$?
+          printf '%s\n' "$status" >logs/status
+      - name: List the status of each piece
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            jq --raw-output '"\(.status) \(.warnings) \(.path) \(.files | tostring)"' "build/meta/$piece.json"
+          done <"$SESSION/pieces.txt" | tee logs/status.txt
+      - name: Compare the notes with the published MIDI
+        if: always()
+        run: bash "$SESSION/compare.sh" "$SESSION/pieces.txt" dist logs/midi
+      - name: Fail if a piece failed or lacks characters
+        if: matrix.files == 'branch'
+        run: exit "$(cat logs/status)"
+      - if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: engrave-${{ matrix.files }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+  experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run the experiments
+        run: nix develop --command bash -x ../sandbox/mutopia-other-2/exp/run.sh ../sandbox/mutopia-other-2/exp logs 2>logs-trace.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs logs-trace.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: experiments
+          path: mutopia/evidence.tar
+          retention-days: 30
