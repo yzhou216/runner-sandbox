@@ -50,7 +50,7 @@ reach() {
   for _ in $(seq 90); do
     code=$(curl --silent --output /dev/null --max-time 10 --write-out '%{http_code}' "$url$1" || true)
     [ "$code" = 200 ] && return 0
-    # A lookup made before the name existed stays cached otherwise
+    # Lookup made before the name existed, cached otherwise
     sudo resolvectl flush-caches 2>/dev/null || true
     sleep 2
   done

@@ -28,7 +28,7 @@ mkdir --parents "$out/log" "$out/wrk"
 tmp=$(mktemp --directory)
 trap 'rm --recursive --force "$tmp"' EXIT
 
-# The server gets half of the cores and wrk the other half, siblings of one
+# Server on half of the cores and wrk on the other half, siblings of one
 # core kept together
 mapfile -t groups < <(sort --unique /sys/devices/system/cpu/cpu*/topology/thread_siblings_list)
 if ((${#groups[@]} >= 2)); then
@@ -47,8 +47,8 @@ seed() {
 }
 (cd "$root" && find . -type f ! -path '*/.*' -printf '/%P\t%s\n') | sort |
   shuf --head-count="$count" --random-source=<(seed files) >"$out/files.tsv"
-# A page in index.html is requested as its directory, as links on the site
-# do: www answers 301 for any path ending in /index.html
+# Pages in index.html requested as their directory, as links on the site
+# do, since www answers 301 for any path ending in /index.html
 cut --fields=1 "$out/files.tsv" | sed 's|/index\.html$|/|' |
   jq --raw-input --raw-output 'split("/") | map(@uri) | join("/")' >"$out/paths"
 largest=$( (cd "$root" && find . -type f ! -path '*/.*' -printf '%s\t/%P\n') | sort --numeric-sort | tail --lines=1)
@@ -177,7 +177,7 @@ for round in $(seq "$rounds"); do
         "$(fetch_all >"$tmp/all" && echo pass || echo fail)" "$(cat "$tmp/all")" |
         tee --append "$out/check-$server.tsv"
     fi
-    # A server that redirects index.html to its directory gets the directory
+    # Directory for a server that redirects index.html to it
     small=/MutopiaProject/index.html
     [ "$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:$port$small")" = 200 ] ||
       small=/MutopiaProject/
