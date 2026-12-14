@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        server: [python, static-web-server, miniserve, warp, hunchentoot]
+        server: [python, static-web-server, miniserve, warp, warp-threaded, hunchentoot]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -42,7 +42,7 @@ jobs:
           tar --extract --file=pages/artifact.tar --directory=site/MutopiaProject
           rm --recursive pages
           date +%s.%N >results/start
-      - if: matrix.server == 'warp' || matrix.server == 'hunchentoot'
+      - if: matrix.server != 'python' && matrix.server != 'static-web-server' && matrix.server != 'miniserve'
         uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
@@ -66,6 +66,12 @@ jobs:
               ;;
             warp)
               out=$(nix build --no-link --print-out-paths nixpkgs#haskellPackages.wai-app-static)
+              cmd=("$out/bin/warp" --docroot site --port 8000 --host 127.0.0.1)
+              ;;
+            warp-threaded)
+              # Nixpkgs links warp without -threaded, which warp 3.4 needs
+              out=$(nix build --impure --no-link --print-out-paths --expr \
+                'with (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux; haskell.lib.compose.appendConfigureFlag "--ghc-option=-threaded" haskellPackages.wai-app-static')
               cmd=("$out/bin/warp" --docroot site --port 8000 --host 127.0.0.1)
               ;;
             hunchentoot)
