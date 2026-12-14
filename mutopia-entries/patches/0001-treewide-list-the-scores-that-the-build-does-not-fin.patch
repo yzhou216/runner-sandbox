@@ -1,7 +1,7 @@
 From b376e168791e7923fb87d3f066ebecd0dc21f184 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 14 Dec 2026 08:06:59 -0800
-Subject: [PATCH 1/4] treewide: list the scores that the build does not find
+Subject: [PATCH 1/5] treewide: list the scores that the build does not find
 
 A new file named scores in the directory of 17 pieces lists the LilyPond
 files that build-aux/engrave-piece.sh of #1172 engraves, each with its

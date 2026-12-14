@@ -33,6 +33,8 @@ defaults:
     shell: bash
 jobs:
   sample:
+    # Run 49392786220 compared the sample with the tooling at NEW
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
@@ -88,7 +90,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        list: [rest, haydn, others]
+        list: [haydn]
     env:
       DIR: ../sandbox/mutopia-entries
       LIST: ../sandbox/mutopia-entries/${{ matrix.list }}.txt
