@@ -1,7 +1,7 @@
-diff --git c/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly w/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
+diff --git a/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly b/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
 index a18fa7ded..8e02acc2c 100644
---- c/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
-+++ w/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
+--- a/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
++++ b/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
 @@ -278,7 +278,7 @@ basse =    \relative do {
  
  os = {\once \override Script #'extra-offset = #'( 0 . 1 )}
@@ -41,10 +41,10 @@ index a18fa7ded..8e02acc2c 100644
    |%20
    fa mib!_\a ~
    |%21
-diff --git c/ftp/BachJS/BWV599/bwv599/bwv599.ly w/ftp/BachJS/BWV599/bwv599/bwv599.ly
+diff --git a/ftp/BachJS/BWV599/bwv599/bwv599.ly b/ftp/BachJS/BWV599/bwv599/bwv599.ly
 index 969593a19..679df1a72 100644
---- c/ftp/BachJS/BWV599/bwv599/bwv599.ly
-+++ w/ftp/BachJS/BWV599/bwv599/bwv599.ly
+--- a/ftp/BachJS/BWV599/bwv599/bwv599.ly
++++ b/ftp/BachJS/BWV599/bwv599/bwv599.ly
 @@ -207,7 +207,7 @@ left = {
  }
  
@@ -88,10 +88,10 @@ index 969593a19..679df1a72 100644
      %10
      la,1^\fermata_\a
    }
-diff --git c/ftp/BachJS/BWV609/Lobt/Lobt.ly w/ftp/BachJS/BWV609/Lobt/Lobt.ly
+diff --git a/ftp/BachJS/BWV609/Lobt/Lobt.ly b/ftp/BachJS/BWV609/Lobt/Lobt.ly
 index d43d1f00c..0b7b8cf65 100644
---- c/ftp/BachJS/BWV609/Lobt/Lobt.ly
-+++ w/ftp/BachJS/BWV609/Lobt/Lobt.ly
+--- a/ftp/BachJS/BWV609/Lobt/Lobt.ly
++++ b/ftp/BachJS/BWV609/Lobt/Lobt.ly
 @@ -164,29 +164,29 @@ basse = \relative do'
  
  
@@ -133,10 +133,10 @@ index d43d1f00c..0b7b8cf65 100644
    %10
    sol,2._\a \fermata
    \bar "|."
-diff --git c/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly w/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
+diff --git a/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly b/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
 index d5bdc4ad7..683f8a191 100644
---- c/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
-+++ w/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
+--- a/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
++++ b/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
 @@ -80,7 +80,7 @@ ofmm = {\once \override Fingering #'extra-offset = #'( 0 . -2 )}
  ofmmm = {\once \override Fingering #'extra-offset = #'( 0 . -3 )}
  
@@ -211,10 +211,10 @@ index d5bdc4ad7..683f8a191 100644
      }
      \new Staff {
        \set Staff.midiInstrument = "church organ"
-diff --git c/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+diff --git a/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly b/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
 index 8627e13b8..1cbad72c6 100644
---- c/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
-+++ w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+--- a/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
++++ b/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
 @@ -6,7 +6,7 @@
  #(set-global-staff-size 16.1)
  
@@ -242,10 +242,10 @@ index 8627e13b8..1cbad72c6 100644
    %12
    lab^\a [lab^\a] solb_\a [solb] fa [fa_\a] sib^\a [sib^\a]
    %13
-diff --git c/ftp/BachJS/BWV646/Womut/Womut.ly w/ftp/BachJS/BWV646/Womut/Womut.ly
+diff --git a/ftp/BachJS/BWV646/Womut/Womut.ly b/ftp/BachJS/BWV646/Womut/Womut.ly
 index df2c28130..11623087a 100644
---- c/ftp/BachJS/BWV646/Womut/Womut.ly
-+++ w/ftp/BachJS/BWV646/Womut/Womut.ly
+--- a/ftp/BachJS/BWV646/Womut/Womut.ly
++++ b/ftp/BachJS/BWV646/Womut/Womut.ly
 @@ -185,7 +185,7 @@ tenor = \relative do
  }
  
@@ -264,10 +264,10 @@ index df2c28130..11623087a 100644
    %8
    si2^\a r2 |
    %9
-diff --git c/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly w/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
+diff --git a/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly b/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
 index c77b5fb02..cb794ee90 100644
---- c/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
-+++ w/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
+--- a/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
++++ b/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \header {
@@ -282,37 +282,37 @@ index c77b5fb02..cb794ee90 100644
      \revert Stem #'stroke-style
      \revert Stem #'stroke-style
    }
-diff --git c/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly w/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
+diff --git a/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly b/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
 index faaa2ea1c..d8d7f8954 100644
---- c/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
-+++ w/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
+--- a/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
++++ b/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \header {
    enteredby = 	"Allen Garvin"
    maintainer = 	"Allen Garvin"
-diff --git c/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly w/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly
+diff --git a/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly b/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly
 index 24757fb10..10d1705e4 100644
---- c/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly
-+++ w/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly
+--- a/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly
++++ b/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  
  \header {
    enteredby = 	"Allen Garvin"
-diff --git c/ftp/BachJS/BWVAnh114/Minuet-xpose/Minuet-xpose.ly w/ftp/BachJS/BWVAnh114/Minuet-xpose/Minuet-xpose.ly
+diff --git a/ftp/BachJS/BWVAnh114/Minuet-xpose/Minuet-xpose.ly b/ftp/BachJS/BWVAnh114/Minuet-xpose/Minuet-xpose.ly
 index a9ff71c07..22e7490e3 100644
---- c/ftp/BachJS/BWVAnh114/Minuet-xpose/Minuet-xpose.ly
-+++ w/ftp/BachJS/BWVAnh114/Minuet-xpose/Minuet-xpose.ly
+--- a/ftp/BachJS/BWVAnh114/Minuet-xpose/Minuet-xpose.ly
++++ b/ftp/BachJS/BWVAnh114/Minuet-xpose/Minuet-xpose.ly
 @@ -1,4 +1,3 @@
 -%#(ly:set-option 'old-relative)
  %
  \version "2.14.0"
  
-diff --git c/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly w/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
+diff --git a/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly b/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
 index a07a0ab81..35e98886c 100644
---- c/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
-+++ w/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
+--- a/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
++++ b/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
 @@ -14,7 +14,7 @@ ofm = {\once \override Fingering #'extra-offset = #'( 0 . -1 )}
  offm = {\once \override Fingering #'extra-offset = #'( 0 . -2 )}
  
@@ -383,10 +383,10 @@ index a07a0ab81..35e98886c 100644
    |%24 mmm
    sol,1 \fermata
    \set Score.midiInstrument = "church organ"
-diff --git c/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly w/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
+diff --git a/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly b/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
 index 3bad2db17..acd5cde91 100644
---- c/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
-+++ w/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
+--- a/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
++++ b/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
 @@ -4,7 +4,6 @@
  %% especially in the score section.
  
@@ -395,10 +395,10 @@ index 3bad2db17..acd5cde91 100644
  \version "2.16.1"
  
  \header {
-diff --git c/ftp/GiordanoG/caromioben/caromioben.ly w/ftp/GiordanoG/caromioben/caromioben.ly
+diff --git a/ftp/GiordanoG/caromioben/caromioben.ly b/ftp/GiordanoG/caromioben/caromioben.ly
 index 59ed149a0..4683c9483 100644
---- c/ftp/GiordanoG/caromioben/caromioben.ly
-+++ w/ftp/GiordanoG/caromioben/caromioben.ly
+--- a/ftp/GiordanoG/caromioben/caromioben.ly
++++ b/ftp/GiordanoG/caromioben/caromioben.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \header{
@@ -477,10 +477,10 @@ index 59ed149a0..4683c9483 100644
    <d fis,>2)\fermata \bar "|."
  }
  
-diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
 index c772b4afb..f7441736d 100644
---- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
-+++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
 @@ -1,5 +1,6 @@
 +\version "2.26.0"
  \key sib \major
@@ -489,10 +489,10 @@ index c772b4afb..f7441736d 100644
 -\overrideBeamSettings #'Staff #'(4 . 4) #'end #'((* . (2 2)))
 +\set Staff.beatStructure = 2,2 \set Staff.beamExceptions = #'()
  s1*32 \bar "|."
-diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
 index 556ebdd0e..1afd7c879 100644
---- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
-+++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
 @@ -163,9 +163,9 @@ forcedClef =
                                 (make-ancient-or-modern-clef clef-name))))
  
@@ -506,10 +506,10 @@ index 556ebdd0e..1afd7c879 100644
       (make-music 'KeyChangeEvent
                   'pitch-alist (ly:transpose-key-alist key-alist pitch)
                   'tonic pitch)))
-diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily
 index c68874a8d..99748bae2 100644
---- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily
-+++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily
 @@ -1,9 +1,7 @@
  \version "2.13.7"
  #(use-modules (srfi srfi-39))
@@ -521,10 +521,10 @@ index c68874a8d..99748bae2 100644
                       (/ (module-ref module 'staff-height)
                          (eval 'pt module)))))
  
-diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
 index bb5a31e7a..8a2ce0c77 100644
---- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
-+++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
 @@ -301,7 +301,7 @@ opusPartSpecs =
  
  global =
@@ -534,11 +534,20 @@ index bb5a31e7a..8a2ce0c77 100644
            (global-music (ly:parser-lookup parser global-symbol)))
       (if (not (ly:music? global-music))
           (let* ((global-file (include-pathname "global")))
-diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
-index 639d877fa..07ee0ae71 100644
---- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
-+++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
-@@ -114,7 +114,7 @@
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+index 639d877fa..51e48c2d5 100644
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+@@ -98,8 +98,6 @@
+   }
+   RemoveEmptyStaffContext = \context {
+     \Staff
+-    \remove "Axis_group_engraver"
+-    \consists "Hara_kiri_engraver"
+     \override Beam #'auto-knee-gap = #'()
+     \override VerticalAxisGroup #'remove-empty = ##t
+     \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
+@@ -114,7 +112,7 @@
  }
  
  pageBreakCond =
@@ -547,7 +556,7 @@ index 639d877fa..07ee0ae71 100644
     (if (memq (*paper-size*) paper-sizes)
         (make-music 'EventChord
                     'page-marker #t
-@@ -127,7 +127,7 @@ pageBreakCond =
+@@ -127,7 +125,7 @@ pageBreakCond =
         (make-music 'Music 'void #t)))
  
  noPageBreakCond =
@@ -556,7 +565,7 @@ index 639d877fa..07ee0ae71 100644
     (if (memq (*paper-size*) paper-sizes)
         (make-music 'EventChord
                     'page-marker #t
-@@ -137,12 +137,12 @@ noPageBreakCond =
+@@ -137,12 +135,12 @@ noPageBreakCond =
         (make-music 'Music 'void #t)))
  
  whenAfour =
@@ -571,10 +580,10 @@ index 639d877fa..07ee0ae71 100644
     (if (eqv? (*paper-size*) 'letter)
         music
         (make-music 'Music 'void #t)))
-diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
 index 7641c538b..77848a9a5 100644
---- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
-+++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
 @@ -137,7 +137,7 @@
                          (label-page (and (list? table) (assoc label table)))
                          (page-number (and label-page (cdr label-page)))
@@ -584,10 +593,10 @@ index 7641c538b..77848a9a5 100644
                                           "?"))
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
-diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
 index 44434b3aa..7bfee94fe 100644
---- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
-+++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
 @@ -1,4 +1,4 @@
 -\version "2.11.57"
 +\version "2.26.0"
@@ -845,10 +854,10 @@ index 44434b3aa..7bfee94fe 100644
                                                                  'pitch pitch))
                                                    pitches))))
           (make-music 'SequentialMusic 'elements (list chord16. chord32 chord16. chord32)))))
-diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
 index ef9e007e9..6aeef0c82 100644
---- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
-+++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
 @@ -8,7 +8,7 @@
  #(use-modules (oop goops))
  #(define-class <Voice-state> ()
@@ -935,10 +944,10 @@ index ef9e007e9..6aeef0c82 100644
                     (vector->list result)))
       result))
  
-diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
-index d2a3f7e3b..87a3ddf54 100644
---- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
-+++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
+index d2a3f7e3b..e3d4e14db 100644
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
 @@ -19,7 +19,7 @@ withLyrics =
     (let ((name (symbol->string (gen-unique-context))))
       #{  <<
@@ -957,10 +966,68 @@ index d2a3f7e3b..87a3ddf54 100644
       >> #}))
  
  newHaraKiriStaff =
-diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
+@@ -55,9 +55,7 @@ newHaraKiriStaff =
+     'create-new #t
+     'property-operations '((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+-                           (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver"))
++                           (push Beam () auto-knee-gap))
+     'context-type 'Staff
+     'element music))
+ 
+@@ -69,8 +67,6 @@ newTinyHaraKiriStaff =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -2) staff-space)
+                            (assign fontSize -2))
+@@ -85,8 +81,6 @@ newSmallHaraKiriStaff =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -1) staff-space)
+                            (assign fontSize -1))
+@@ -100,9 +94,7 @@ newHaraKiriStaffB =
+     'create-new #t
+     'property-operations '((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+-                           (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver"))
++                           (push Beam () auto-knee-gap))
+     'context-type 'Staff
+     'element music))
+ 
+@@ -114,8 +106,6 @@ newTinyHaraKiriStaffB =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -2) staff-space)
+                            (assign fontSize -2))
+@@ -130,8 +120,6 @@ newSmallHaraKiriStaffB =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -1) staff-space)
+                            (assign fontSize -1))
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
 index 4ead68540..1133b05d3 100644
---- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
-+++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
 @@ -21,7 +21,6 @@
        \Score
        \override RehearsalMark #'font-size = #0
@@ -969,10 +1036,10 @@ index 4ead68540..1133b05d3 100644
      }
      \context { \Staff \remove "Page_turn_engraver" }
    }
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
 index e4ee2ae28..a96ce878d 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
 @@ -4,15 +4,15 @@
        \new Voice = "dessus" \with { autoBeaming = ##f } <<
          \global \clef "vdessus" \includeNotes "voix-dessus"
@@ -993,10 +1060,10 @@ index e4ee2ae28..a96ce878d 100644
      >>
    >>
    \layout { }
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
 index 9074fc401..52adf649b 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
 @@ -10,15 +10,15 @@
        \new Voice = "dessus" \with { autoBeaming = ##f } <<
          \global \clef "vdessus" \includeNotes "voix-dessus"
@@ -1017,10 +1084,10 @@ index 9074fc401..52adf649b 100644
      >>
      \new Staff <<
        { s2.*24 \break }
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
 index 10640d408..3194df803 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
 @@ -4,15 +4,15 @@
        \new Voice = "dessus" \with { autoBeaming = ##f } <<
          \global \clef "vdessus" \includeNotes "voix-dessus"
@@ -1041,10 +1108,10 @@ index 10640d408..3194df803 100644
      >>
    >>
    \layout { }
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
 index e50454a27..c2221ff73 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
 @@ -10,15 +10,15 @@
        \new Voice = "dessus" \with { autoBeaming = ##f } <<
          \global \clef "vdessus" \includeNotes "voix-dessus"
@@ -1065,10 +1132,10 @@ index e50454a27..c2221ff73 100644
      >>
      \new Staff <<
        { s2.*8 \break s2.*8 \break s2.*8 \break }
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
 index d157ec948..6fb053262 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
 @@ -4,22 +4,22 @@
        \new Voice = "dessus" \with { autoBeaming = ##f } <<
          \global \clef "vdessus" \includeNotes "voix-dessus"
@@ -1098,10 +1165,10 @@ index d157ec948..6fb053262 100644
      >>
    >>
    \layout { }
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
 index 6e641d5c2..3f9d305b3 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
 @@ -10,22 +10,22 @@
        \new Voice = "dessus" \with { autoBeaming = ##f } <<
          \global \clef "vdessus" \includeNotes "voix-dessus"
@@ -1131,10 +1198,10 @@ index 6e641d5c2..3f9d305b3 100644
      >>
      \new Staff <<
        { s4 s1*7 s2 s4 s4 s1*13 s2 s4 \break }
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
 index 96ec51297..537f977f0 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
 @@ -50,8 +50,8 @@
          }
        >>
@@ -1146,11 +1213,20 @@ index 96ec51297..537f977f0 100644
      \new Staff <<
        \global \clef "basse" \includeNotes "basse-continue"
        \includeFigures "chiffres"
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
-index 7ab94b9a7..ec2863a3b 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
-@@ -37,7 +37,7 @@
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
+index 7ab94b9a7..0392ad333 100644
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
+@@ -5,8 +5,6 @@
+       \override VerticalAxisGroup #'remove-empty = ##t
+       \override VerticalAxisGroup #'remove-first = ##t
+       \override Beam #'auto-knee-gap = #'()
+-      \consists "Hara_kiri_engraver"
+-      \remove "Axis_group_engraver"
+     } <<
+       \global
+       \new Voice = "libye" <<
+@@ -37,14 +35,12 @@
          }
        >>
      >>
@@ -1159,7 +1235,14 @@ index 7ab94b9a7..ec2863a3b 100644
      \new Staff = "down" \with {
        autoBeaming = ##f
        \override VerticalAxisGroup #'remove-empty = ##t
-@@ -67,8 +67,8 @@
+       \override VerticalAxisGroup #'remove-first = ##f
+       \override Beam #'auto-knee-gap = #'()
+-      \consists "Hara_kiri_engraver"
+-      \remove "Axis_group_engraver"
+     } <<
+       \global
+       \new Voice = "epaphus" <<
+@@ -67,8 +63,8 @@
          }
        >>
      >>
@@ -1170,11 +1253,20 @@ index 7ab94b9a7..ec2863a3b 100644
    >>
    \layout { }
  }
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
-index 5ac6c6ca2..cb40123c6 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
-@@ -37,7 +37,7 @@
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
+index 5ac6c6ca2..c2f7d33a8 100644
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
+@@ -5,8 +5,6 @@
+       \override VerticalAxisGroup #'remove-empty = ##t
+       \override VerticalAxisGroup #'remove-first = ##t
+       \override Beam #'auto-knee-gap = #'()
+-      \consists "Hara_kiri_engraver"
+-      \remove "Axis_group_engraver"
+     } <<
+       \global
+       \new Voice = "libye" <<
+@@ -37,14 +35,12 @@
          }
        >>
      >>
@@ -1183,7 +1275,14 @@ index 5ac6c6ca2..cb40123c6 100644
      \new Staff = "down" \with {
        autoBeaming = ##f
        \override VerticalAxisGroup #'remove-empty = ##t
-@@ -67,8 +67,8 @@
+       \override VerticalAxisGroup #'remove-first = ##f
+       \override Beam #'auto-knee-gap = #'()
+-      \consists "Hara_kiri_engraver"
+-      \remove "Axis_group_engraver"
+     } <<
+       \global
+       \new Voice = "epaphus" <<
+@@ -67,8 +63,8 @@
          }
        >>
      >>
@@ -1194,10 +1293,10 @@ index 5ac6c6ca2..cb40123c6 100644
      \new Staff <<
        \global \clef "basse" \includeNotes "basse-continue"
        \includeFigures "chiffres"
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
 index 17c8dcb60..1b206e4de 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
 @@ -8,29 +8,29 @@
          }
          \global \clef "vdessus" \includeNotes "voix-dessus"
@@ -1236,10 +1335,10 @@ index 17c8dcb60..1b206e4de 100644
      >>
    >>
    \layout { }
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
 index bcfd8b3ce..92f29c2a2 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
 @@ -10,29 +10,29 @@
        \new Voice = "dessus" \with { autoBeaming = ##f } <<
          \global \clef "vdessus" \includeNotes "voix-dessus"
@@ -1278,10 +1377,10 @@ index bcfd8b3ce..92f29c2a2 100644
      >>
      \new Staff <<
        {
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
 index 344725f7f..dd4360bd6 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
 @@ -2,8 +2,8 @@
    \new Staff <<
      \global \clef "vdessus"
@@ -1293,10 +1392,10 @@ index 344725f7f..dd4360bd6 100644
    >>
    \layout { }
  }
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
 index 041a1454d..78d9e587f 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
 @@ -10,8 +10,8 @@
      \newHaraKiriStaffB <<
        \global \clef "vdessus"
@@ -1308,10 +1407,10 @@ index 041a1454d..78d9e587f 100644
      >>
      \new Staff <<
        \global \clef "basse" \includeNotes "basse-continue"
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
 index 6ffeae04e..e096384f9 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
 @@ -35,16 +35,6 @@
  \opusTitle "Phaéton"
  \include "Lully/Opera/LWV61Phaeton/common.ily"
@@ -1329,10 +1428,10 @@ index 6ffeae04e..e096384f9 100644
  \paper {
    #(define page-breaking (if (eqv? (*part*) 'voix)
                               ly:optimal-breaking
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
 index dc44e53a8..6af461c88 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
 @@ -35,16 +35,6 @@
  \opusTitle "Phaéton"
  \include "Lully/Opera/LWV61Phaeton/common.ily"
@@ -1350,10 +1449,10 @@ index dc44e53a8..6af461c88 100644
  \paper {
    #(define page-breaking (if (eqv? (*part*) 'voix)
                               ly:optimal-breaking
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
 index 1aed79130..9c98ce1b2 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
 @@ -164,9 +164,9 @@ forcedClef =
                                 (make-ancient-or-modern-clef clef-name))))
  
@@ -1367,10 +1466,10 @@ index 1aed79130..9c98ce1b2 100644
       (make-music 'KeyChangeEvent
                   'pitch-alist (ly:transpose-key-alist key-alist pitch)
                   'tonic pitch)))
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
 index f35bd5d67..8169a2e8f 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
 @@ -1,9 +1,7 @@
  \version "2.12.2"
  #(use-modules (srfi srfi-39))
@@ -1382,10 +1481,10 @@ index f35bd5d67..8169a2e8f 100644
                       (/ (module-ref module 'staff-height)
                          (eval 'pt module)))))
  
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
 index 1e1c63a00..b44857bc6 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
 @@ -335,7 +335,7 @@ opusPartSpecs =
  
  global =
@@ -1395,10 +1494,10 @@ index 1e1c63a00..b44857bc6 100644
            (global-music (ly:parser-lookup parser global-symbol)))
       (if (not (ly:music? global-music))
           (let* ((global-file (include-pathname "global")))
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
-index b0b32ccf6..276b1034a 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+index b0b32ccf6..1f6b8de46 100644
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
 @@ -64,7 +64,6 @@
      \name Score
      \override BarNumber #'padding = #2
@@ -1407,7 +1506,16 @@ index b0b32ccf6..276b1034a 100644
      \accepts "StaffGroupNoBar"
      skipBars = ##t
    }
-@@ -114,7 +113,7 @@
+@@ -98,8 +97,6 @@
+   }
+   RemoveEmptyStaffContext = \context {
+     \Staff
+-    \remove "Axis_group_engraver"
+-    \consists "Hara_kiri_engraver"
+     \override Beam #'auto-knee-gap = #'()
+     \override VerticalAxisGroup #'remove-empty = ##t
+     \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
+@@ -114,7 +111,7 @@
  }
  
  pageBreakCond =
@@ -1416,7 +1524,7 @@ index b0b32ccf6..276b1034a 100644
     (if (memq (*paper-size*) paper-sizes)
         (make-music 'EventChord
                     'page-marker #t
-@@ -127,7 +126,7 @@ pageBreakCond =
+@@ -127,7 +124,7 @@ pageBreakCond =
         (make-music 'Music 'void #t)))
  
  noPageBreakCond =
@@ -1425,10 +1533,10 @@ index b0b32ccf6..276b1034a 100644
     (if (memq (*paper-size*) paper-sizes)
         (make-music 'EventChord
                     'page-marker #t
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
 index 7641c538b..77848a9a5 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
 @@ -137,7 +137,7 @@
                          (label-page (and (list? table) (assoc label table)))
                          (page-number (and label-page (cdr label-page)))
@@ -1438,10 +1546,10 @@ index 7641c538b..77848a9a5 100644
                                           "?"))
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
 index e353c393e..5f6374464 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
 @@ -1,4 +1,4 @@
 -\version "2.11.57"
 +\version "2.26.0"
@@ -1666,10 +1774,10 @@ index e353c393e..5f6374464 100644
     (if (not (eqv? #t (ly:get-option 'letter)))
         music
         (make-music 'Music 'void #t)))
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
 index 1a7a4deb2..8242d7ce2 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
 @@ -8,7 +8,7 @@
  #(use-modules (oop goops))
  #(define-class <Voice-state> ()
@@ -1756,10 +1864,10 @@ index 1a7a4deb2..8242d7ce2 100644
                     (vector->list result)))
       result))
  
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
-index d2a3f7e3b..87a3ddf54 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
+index d2a3f7e3b..e3d4e14db 100644
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
 @@ -19,7 +19,7 @@ withLyrics =
     (let ((name (symbol->string (gen-unique-context))))
       #{  <<
@@ -1778,10 +1886,68 @@ index d2a3f7e3b..87a3ddf54 100644
       >> #}))
  
  newHaraKiriStaff =
-diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
+@@ -55,9 +55,7 @@ newHaraKiriStaff =
+     'create-new #t
+     'property-operations '((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+-                           (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver"))
++                           (push Beam () auto-knee-gap))
+     'context-type 'Staff
+     'element music))
+ 
+@@ -69,8 +67,6 @@ newTinyHaraKiriStaff =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -2) staff-space)
+                            (assign fontSize -2))
+@@ -85,8 +81,6 @@ newSmallHaraKiriStaff =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -1) staff-space)
+                            (assign fontSize -1))
+@@ -100,9 +94,7 @@ newHaraKiriStaffB =
+     'create-new #t
+     'property-operations '((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+-                           (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver"))
++                           (push Beam () auto-knee-gap))
+     'context-type 'Staff
+     'element music))
+ 
+@@ -114,8 +106,6 @@ newTinyHaraKiriStaffB =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -2) staff-space)
+                            (assign fontSize -2))
+@@ -130,8 +120,6 @@ newSmallHaraKiriStaffB =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -1) staff-space)
+                            (assign fontSize -1))
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
 index 4ead68540..1133b05d3 100644
---- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
-+++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
 @@ -21,7 +21,6 @@
        \Score
        \override RehearsalMark #'font-size = #0
@@ -1790,10 +1956,10 @@ index 4ead68540..1133b05d3 100644
      }
      \context { \Staff \remove "Page_turn_engraver" }
    }
-diff --git c/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly w/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
+diff --git a/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly b/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
 index 35203f52f..6e1d47bfe 100644
---- c/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
-+++ w/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
+--- a/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
++++ b/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
 @@ -375,7 +375,7 @@ basse =    \relative do {
  }
  
@@ -1914,10 +2080,10 @@ index 35203f52f..6e1d47bfe 100644
      >>
    >>
    \midi {  tempoWholesPerMinute = #(ly:make-moment 50 4) }
-diff --git c/ftp/MonteverdiC/Laudate_Dominum/Laudate_Dominum.ly w/ftp/MonteverdiC/Laudate_Dominum/Laudate_Dominum.ly
+diff --git a/ftp/MonteverdiC/Laudate_Dominum/Laudate_Dominum.ly b/ftp/MonteverdiC/Laudate_Dominum/Laudate_Dominum.ly
 index e67476de2..363de7d5e 100644
---- c/ftp/MonteverdiC/Laudate_Dominum/Laudate_Dominum.ly
-+++ w/ftp/MonteverdiC/Laudate_Dominum/Laudate_Dominum.ly
+--- a/ftp/MonteverdiC/Laudate_Dominum/Laudate_Dominum.ly
++++ b/ftp/MonteverdiC/Laudate_Dominum/Laudate_Dominum.ly
 @@ -37,11 +37,11 @@ staffCanto = \new Staff  {
      \context Voice = "melodyCan" {
        \dynamicUp
@@ -2206,10 +2372,10 @@ index e67476de2..363de7d5e 100644
      s\breve.*2 |
      \time 4/4
      \tempo 4=120
-diff --git c/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly w/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly
+diff --git a/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly b/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly
 index 05f07a0c6..19fc02291 100644
---- c/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly
-+++ w/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly
+--- a/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly
++++ b/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly
 @@ -40,7 +40,7 @@ staffSopranoI = \new Staff  {
      \context Voice = "melodySopI" {
        \dynamicUp
@@ -2255,10 +2421,10 @@ index 05f07a0c6..19fc02291 100644
      g1 c, d |
      e1. c2 d1 |
      g c, d |
-diff --git c/ftp/MonteverdiC/SV268/Beatus_vir_primo/Beatus_vir_primo.ly w/ftp/MonteverdiC/SV268/Beatus_vir_primo/Beatus_vir_primo.ly
+diff --git a/ftp/MonteverdiC/SV268/Beatus_vir_primo/Beatus_vir_primo.ly b/ftp/MonteverdiC/SV268/Beatus_vir_primo/Beatus_vir_primo.ly
 index 2394323ac..8cbc281e8 100644
---- c/ftp/MonteverdiC/SV268/Beatus_vir_primo/Beatus_vir_primo.ly
-+++ w/ftp/MonteverdiC/SV268/Beatus_vir_primo/Beatus_vir_primo.ly
+--- a/ftp/MonteverdiC/SV268/Beatus_vir_primo/Beatus_vir_primo.ly
++++ b/ftp/MonteverdiC/SV268/Beatus_vir_primo/Beatus_vir_primo.ly
 @@ -115,7 +115,7 @@ staffSopranoI = \new Staff  {
        R1 |
        \time 3/2
@@ -2349,10 +2515,10 @@ index 2394323ac..8cbc281e8 100644
      s\breve. s\breve <_+>1 |
      s\breve. s\breve. |
      s\breve. s\breve. |
-diff --git c/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly w/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly
+diff --git a/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly b/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly
 index 8c13f7984..4004f882a 100644
---- c/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly
-+++ w/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly
+--- a/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly
++++ b/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly
 @@ -54,7 +54,7 @@ staffTenore = \new Staff  {
        e2. e4 |
        \time 3/1
@@ -2472,46 +2638,46 @@ index 8c13f7984..4004f882a 100644
      s\breve. |
      \time 4/4
      \tempo 4=180
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
 index eead25bc2..da7b4b762 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/cello-ii.ly w/ftp/MozartWA/KV581/k581/k581-lys/cello-ii.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/cello-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/cello-ii.ly
 index e1262b242..4c738b519 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/cello-ii.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/cello-ii.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/cello-ii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/cello-ii.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly
 index 44b75b6ab..65e4e573b 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/cello-iv.ly w/ftp/MozartWA/KV581/k581/k581-lys/cello-iv.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/cello-iv.ly b/ftp/MozartWA/KV581/k581/k581-lys/cello-iv.ly
 index b11c840b6..eec751133 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/cello-iv.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/cello-iv.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/cello-iv.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/cello-iv.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
 index 52ae342bf..2fb0d1c4a 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
@@ -2535,10 +2701,10 @@ index 52ae342bf..2fb0d1c4a 100644
      |  e16[ g c g]  c[ g e c]  b[\f d f d]  b[ g f d]
      | c4 c' c, r
    }
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
 index b1c15c015..80a9fe737 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
 @@ -1,6 +1,5 @@
  %%% -*- LilyPond -*-
  
@@ -2546,28 +2712,28 @@ index b1c15c015..80a9fe737 100644
  
  \version "2.10.10"
  
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly
 index cb4b642dc..7c00f90d7 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iv.ly w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iv.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iv.ly b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iv.ly
 index af0afba44..3d2618631 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iv.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iv.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iv.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iv.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
 index cb8606d43..0e64b1a6f 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
@@ -2582,37 +2748,37 @@ index cb8606d43..0e64b1a6f 100644
      | r8  gis![ gis gis] gis4 r
      | r8  a[ a a] a4 r
  
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly w/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly
 index a6f81b4b6..a0b39ca5e 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly
 index 17ff6674a..5256ab15a 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly w/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly b/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly
 index 2ad929b91..fed3b280b 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
 index d5220f9bd..17d6c1720 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  % -*- LilyPond -*-
@@ -2636,10 +2802,10 @@ index d5220f9bd..17d6c1720 100644
      | fis4 <a,, fis'>2\fp <a fis'>4 ~
      %% In the B & H edition the last a has no staccato mark
      | <a fis'>8 r d'-. r fis-. r a-. r
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
 index 5eb250d45..840a9bb23 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
 @@ -2,7 +2,6 @@
  
  \version "2.10.10"
@@ -2648,28 +2814,28 @@ index 5eb250d45..840a9bb23 100644
  
  violinISecondMov =  \relative fis' {
    \key d \major
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
 index 0b6d52f97..db262a5e3 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
 index 1c9a3776c..bbf5b2c1e 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
 index 3f9ef7ffb..384031d33 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
@@ -2693,19 +2859,19 @@ index 3f9ef7ffb..384031d33 100644
      | r8  c[ c c] c4 r
      | r8  dis[ dis dis] dis4 r
  
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
 index 3a33f6409..0f413f4e3 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
 index 464c91102..b351690d6 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
@@ -2720,19 +2886,19 @@ index 464c91102..b351690d6 100644
      | <a a'> <a a'> r
      | <gis' b> <gis b> <a cis>
      | <gis b> <gis b> r
-diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin2-iv.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin2-iv.ly
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iv.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iv.ly
 index 080d21555..a819e87e1 100644
---- c/ftp/MozartWA/KV581/k581/k581-lys/violin2-iv.ly
-+++ w/ftp/MozartWA/KV581/k581/k581-lys/violin2-iv.ly
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iv.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iv.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
-diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
 index 34e781dba..c56a427a7 100644
---- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
-+++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
 @@ -1,13 +1,13 @@
 +\version "2.26.0"
  \oldKey re \minor
@@ -2753,10 +2919,10 @@ index 34e781dba..c56a427a7 100644
  \partial 16 s16 s1*8 \alternatives { \grace s8 s1 } { \grace s8 s1 }
 -\bar "|:" s1*10 \alternatives s1 s1 s2 \bar "|."
 +\bar ".|:-|" s1*10 \alternatives s1 s1 s2 \bar "|."
-diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
 index 6eb318c55..f4c999522 100644
---- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
-+++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
 @@ -1,20 +1,20 @@
 +\version "2.26.0"
  <<
@@ -2786,10 +2952,10 @@ index 6eb318c55..f4c999522 100644
      s1*8
      s2. s8. \mark A s16 \bar "||" \break
      \set Score.repeatCommands = #'((volta "2.")) s2
-diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
 index b225acc8b..73d788cae 100644
---- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
-+++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
 @@ -164,9 +164,9 @@ forcedClef =
                                 (make-ancient-or-modern-clef clef-name))))
  
@@ -2803,10 +2969,10 @@ index b225acc8b..73d788cae 100644
       (make-music 'KeyChangeEvent
                   'pitch-alist (ly:transpose-key-alist key-alist pitch)
                   'tonic pitch)))
-diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily
 index c68874a8d..99748bae2 100644
---- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily
-+++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily
 @@ -1,9 +1,7 @@
  \version "2.13.7"
  #(use-modules (srfi srfi-39))
@@ -2818,10 +2984,10 @@ index c68874a8d..99748bae2 100644
                       (/ (module-ref module 'staff-height)
                          (eval 'pt module)))))
  
-diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily
 index bb5a31e7a..8a2ce0c77 100644
---- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily
-+++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily
 @@ -301,7 +301,7 @@ opusPartSpecs =
  
  global =
@@ -2831,11 +2997,20 @@ index bb5a31e7a..8a2ce0c77 100644
            (global-music (ly:parser-lookup parser global-symbol)))
       (if (not (ly:music? global-music))
           (let* ((global-file (include-pathname "global")))
-diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
-index 15445ca90..29607812c 100644
---- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
-+++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
-@@ -110,7 +110,7 @@
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
+index 15445ca90..60cbd8333 100644
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
+@@ -94,8 +94,6 @@
+   }
+   RemoveEmptyStaffContext = \context {
+     \Staff
+-    \remove "Axis_group_engraver"
+-    \consists "Hara_kiri_engraver"
+     \override Beam #'auto-knee-gap = #'()
+     \override VerticalAxisGroup #'remove-empty = ##t
+     \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
+@@ -110,7 +108,7 @@
  }
  
  pageBreakCond =
@@ -2844,7 +3019,7 @@ index 15445ca90..29607812c 100644
     (if (memq (*paper-size*) paper-sizes)
         (make-music 'EventChord
                     'page-marker #t
-@@ -123,7 +123,7 @@ pageBreakCond =
+@@ -123,7 +121,7 @@ pageBreakCond =
         (make-music 'Music 'void #t)))
  
  noPageBreakCond =
@@ -2853,7 +3028,7 @@ index 15445ca90..29607812c 100644
     (if (memq (*paper-size*) paper-sizes)
         (make-music 'EventChord
                     'page-marker #t
-@@ -133,12 +133,12 @@ noPageBreakCond =
+@@ -133,12 +131,12 @@ noPageBreakCond =
         (make-music 'Music 'void #t)))
  
  whenAfour =
@@ -2868,10 +3043,10 @@ index 15445ca90..29607812c 100644
     (if (eqv? (*paper-size*) 'letter)
         music
         (make-music 'Music 'void #t)))
-diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
 index 7641c538b..77848a9a5 100644
---- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
-+++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
 @@ -137,7 +137,7 @@
                          (label-page (and (list? table) (assoc label table)))
                          (page-number (and label-page (cdr label-page)))
@@ -2881,10 +3056,10 @@ index 7641c538b..77848a9a5 100644
                                           "?"))
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
-diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
 index 3e177e405..2e3bddaf9 100644
---- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
-+++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
 @@ -1,4 +1,4 @@
 -\version "2.11.57"
 +\version "2.26.0"
@@ -3142,10 +3317,10 @@ index 3e177e405..2e3bddaf9 100644
                                                                  'pitch pitch))
                                                    pitches))))
           (make-music 'SequentialMusic 'elements (list chord16. chord32 chord16. chord32)))))
-diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
 index ef9e007e9..6aeef0c82 100644
---- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
-+++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
 @@ -8,7 +8,7 @@
  #(use-modules (oop goops))
  #(define-class <Voice-state> ()
@@ -3232,10 +3407,10 @@ index ef9e007e9..6aeef0c82 100644
                     (vector->list result)))
       result))
  
-diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily
-index d2a3f7e3b..87a3ddf54 100644
---- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily
-+++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily
+index d2a3f7e3b..e3d4e14db 100644
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily
 @@ -19,7 +19,7 @@ withLyrics =
     (let ((name (symbol->string (gen-unique-context))))
       #{  <<
@@ -3254,10 +3429,68 @@ index d2a3f7e3b..87a3ddf54 100644
       >> #}))
  
  newHaraKiriStaff =
-diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
+@@ -55,9 +55,7 @@ newHaraKiriStaff =
+     'create-new #t
+     'property-operations '((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+-                           (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver"))
++                           (push Beam () auto-knee-gap))
+     'context-type 'Staff
+     'element music))
+ 
+@@ -69,8 +67,6 @@ newTinyHaraKiriStaff =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -2) staff-space)
+                            (assign fontSize -2))
+@@ -85,8 +81,6 @@ newSmallHaraKiriStaff =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -1) staff-space)
+                            (assign fontSize -1))
+@@ -100,9 +94,7 @@ newHaraKiriStaffB =
+     'create-new #t
+     'property-operations '((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+-                           (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver"))
++                           (push Beam () auto-knee-gap))
+     'context-type 'Staff
+     'element music))
+ 
+@@ -114,8 +106,6 @@ newTinyHaraKiriStaffB =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -2) staff-space)
+                            (assign fontSize -2))
+@@ -130,8 +120,6 @@ newSmallHaraKiriStaffB =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -1) staff-space)
+                            (assign fontSize -1))
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
 index 4ead68540..1133b05d3 100644
---- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
-+++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
 @@ -21,7 +21,6 @@
        \Score
        \override RehearsalMark #'font-size = #0
@@ -3266,10 +3499,10 @@ index 4ead68540..1133b05d3 100644
      }
      \context { \Staff \remove "Page_turn_engraver" }
    }
-diff --git c/ftp/ScheidemannH/HSpre13/HSpre13.ly w/ftp/ScheidemannH/HSpre13/HSpre13.ly
-index 865ba3574..2b8c54937 100644
---- c/ftp/ScheidemannH/HSpre13/HSpre13.ly
-+++ w/ftp/ScheidemannH/HSpre13/HSpre13.ly
+diff --git a/ftp/ScheidemannH/HSpre13/HSpre13.ly b/ftp/ScheidemannH/HSpre13/HSpre13.ly
+index 865ba3574..a01734422 100644
+--- a/ftp/ScheidemannH/HSpre13/HSpre13.ly
++++ b/ftp/ScheidemannH/HSpre13/HSpre13.ly
 @@ -3,7 +3,6 @@
  % Last changed on 2/Jan/2005
  
@@ -3278,18 +3511,23 @@ index 865ba3574..2b8c54937 100644
  \header {
    filename = "HSpre13.ly"
    title = "Praeambulum no.13 in G"
-@@ -21,7 +20,6 @@
+@@ -21,7 +20,11 @@
    lastupdated = "2005-01-02"
  
    footer = "Mutopia-2005/01/02-134"
 -  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
++  tagline = \markup \center-column {
++    \fill-line { \fromproperty #'header:footer "This music is part of the Mutopia project:" \typewriter "http://www.MutopiaProject.org/" }
++    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
++    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
++  }
  }
  
  #(set-global-staff-size 20)
-diff --git c/ftp/SzervacA/Ostia/Ostia.ly w/ftp/SzervacA/Ostia/Ostia.ly
+diff --git a/ftp/SzervacA/Ostia/Ostia.ly b/ftp/SzervacA/Ostia/Ostia.ly
 index e56b4c69c..82bad6b62 100644
---- c/ftp/SzervacA/Ostia/Ostia.ly
-+++ w/ftp/SzervacA/Ostia/Ostia.ly
+--- a/ftp/SzervacA/Ostia/Ostia.ly
++++ b/ftp/SzervacA/Ostia/Ostia.ly
 @@ -68,14 +68,14 @@
    moreInfo = "The composer has licensed this piece jointly under the GPLv3 and Creative Commons Attribution-ShareAlike 3.0 licenses, and it may be distributed under the terms of either."
  }
@@ -3337,10 +3575,10 @@ index e56b4c69c..82bad6b62 100644
    f,,\breve~ f2. a\breve (g8) r | g\breve b\breve. |
    a\breve..~ a1. | c\breve d\breve.~ | d1. a\breve..~ | a a1.~ |
    a2 a\breve... r2. | a1... b8 fis1.. gis8 a4. g2.~ |
-diff --git c/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly w/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+diff --git a/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly b/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
 index 51aad68a8..dc6761168 100644
---- c/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
-+++ w/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+--- a/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
++++ b/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
 @@ -65,7 +65,7 @@
    mutopiafooter = "Mutopia-2007/07/22-1002"
  }
@@ -3430,10 +3668,10 @@ index 51aad68a8..dc6761168 100644
    }
  }
  \score {
-diff --git c/ftp/SzervacA/Tritto/Tritto.ly w/ftp/SzervacA/Tritto/Tritto.ly
+diff --git a/ftp/SzervacA/Tritto/Tritto.ly b/ftp/SzervacA/Tritto/Tritto.ly
 index 4168c516e..4dca0aff4 100644
---- c/ftp/SzervacA/Tritto/Tritto.ly
-+++ w/ftp/SzervacA/Tritto/Tritto.ly
+--- a/ftp/SzervacA/Tritto/Tritto.ly
++++ b/ftp/SzervacA/Tritto/Tritto.ly
 @@ -84,14 +84,14 @@
    mutopiafooter = "Mutopia-2007/09/20-1036"
  }
@@ -3591,27 +3829,32 @@ index 4168c516e..4dca0aff4 100644
  vII=\context Voice=vII{\clef alto s1*1/4 s1*1/4 \w \we \wr \ws}
  vIII=\context Voice=vIII{
    \clef bass s1*1/4 s1*3/4 \transpose a d \w s4
-diff --git c/ftp/TownerDB/TrustAndObey/TrustAndObey.ly w/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
-index b8ea08d4e..229087b93 100644
---- c/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
-+++ w/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
+diff --git a/ftp/TownerDB/TrustAndObey/TrustAndObey.ly b/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
+index b8ea08d4e..c971f7a21 100644
+--- a/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
++++ b/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \header {
    filename="TrustAndObey.ly"
    enteredby = "Peter Chubb"
-@@ -21,7 +20,6 @@
+@@ -21,7 +20,11 @@
    lastupdated = "2005-01-11"
  
    footer = "Mutopia-2005/01/18-96"
 -  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
++  tagline = \markup \center-column {
++    \fill-line { \fromproperty #'header:footer "This music is part of the Mutopia project:" \typewriter "http://www.MutopiaProject.org/" }
++    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
++    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
++  }
  }
  
  % $Id: TrustAndObey.ly,v 1.7 2005/01/11 10:03:22 peterc Exp $
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Basso.ly
 index 44817ac88..a5f960cf9 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Basso.ly
 @@ -6,7 +6,7 @@
    \relative c {
      \set Score.measureLength = #(ly:make-moment 4 2)
@@ -3643,10 +3886,10 @@ index 44817ac88..a5f960cf9 100644
      c8 a c d e e f g a a, c d e4 d c h a f |
      \set Score.measureLength = #(ly:make-moment 4 4)
      e1 |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Canto.ly
 index ce0021ff7..f7ca28922 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Adoramus_te_Christe_Canto.ly
 @@ -12,7 +12,7 @@
        \autoBeamOff
        \set Score.measureLength = #(ly:make-moment 4 2)
@@ -3679,10 +3922,10 @@ index ce0021ff7..f7ca28922 100644
        e'1. e2 e1~ |
        \set Score.measureLength = #(ly:make-moment 4 4)
        e4 h h8[\melisma e,16 fis] gis[ a h gis]\melismaEnd |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Basso.ly
 index de08686a3..a83ead82e 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Basso.ly
 @@ -5,7 +5,7 @@
    \clef bass
    \relative c {
@@ -3701,10 +3944,10 @@ index de08686a3..a83ead82e 100644
      f4 g a b c d e2 f1 |
      \set Score.measureLength = #(ly:make-moment 4 1)
      f,1 f'2. f4 e2 f d1 |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Canto.ly
 index f4ba08687..7458b3ad3 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_Gaudeamus_omnes_Canto.ly
 @@ -11,7 +11,7 @@
        \dynamicUp
        \autoBeamOff
@@ -3723,10 +3966,10 @@ index f4ba08687..7458b3ad3 100644
        c2 c c1 a |
        \set Score.measureLength = #(ly:make-moment 4 1)
        r c2. c4 c1.\melisma h2\melismaEnd |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Basso.ly
 index f4c4b1c2a..17c01cb99 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Basso.ly
 @@ -4,7 +4,7 @@
    \key c \major
    \clef bass
@@ -3754,10 +3997,10 @@ index f4c4b1c2a..17c01cb99 100644
      c' c f, c1. |
      c'2 a g f1 b2 |
      g c a g c4 h a g |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Canto.ly
 index ef95c40a4..3fe66f369 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Alleluia_haec_dies_Canto.ly
 @@ -10,7 +10,7 @@
      \context Voice = "melodySop" {
        \dynamicUp
@@ -3785,10 +4028,10 @@ index ef95c40a4..3fe66f369 100644
        g'2 e f g4\melisma f e d c2\melismaEnd |
        e f g a4\melisma g f e d2\melismaEnd |
        g e f g4\melisma f e d c h\melismaEnd |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Basso.ly
 index 1fee91c63..82e250236 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Basso.ly
 @@ -4,7 +4,7 @@
    \key f \major
    \clef bass
@@ -3798,10 +4041,10 @@ index 1fee91c63..82e250236 100644
      f1 a, d |
      c f,2 f' d g |
      \set Score.measureLength = #(ly:make-moment 4 2)
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Canto.ly
 index a5edd5e96..3061f83fb 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Ave_verum_Corpus_Canto.ly
 @@ -10,7 +10,7 @@
      \context Voice = "melodySop" {
        \dynamicUp
@@ -3811,10 +4054,10 @@ index a5edd5e96..3061f83fb 100644
        c\breve f,1 |
        g a r |
        \set Score.measureLength = #(ly:make-moment 4 2)
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Basso.ly
 index 13135e893..e3973969a 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Basso.ly
 @@ -6,7 +6,7 @@
    \relative c {
      \set Score.measureLength = #(ly:make-moment 4 1)
@@ -3851,10 +4094,10 @@ index 13135e893..e3973969a 100644
      c2. g4 a e' a,2 e'1 |
      e4 a,2 f'4 e2 e4 a,2 a4 e'2 |
      e4 c2 g4 a e' e d e2 a, |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Canto.ly
 index 5f8f495db..1be5d268d 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Benedicta_sit_Sancta_Trinitas_Canto.ly
 @@ -12,7 +12,7 @@
        \autoBeamOff
        \set Score.measureLength = #(ly:make-moment 4 1)
@@ -3891,10 +4134,10 @@ index 5f8f495db..1be5d268d 100644
        e'2. d4 c h c4. c8 h4 c h2 |
        h4 c2 a4 gis2 gis4 c2 c4 h2 |
        h4 c2 h4 a h gis\melisma a2\melismaEnd gis4 a 2 |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Basso.ly
 index 211d40136..339332976 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Basso.ly
 @@ -20,7 +20,7 @@
      a4 e8 e a,4. a8 e'1 |
      cis2 d h c~ |
@@ -3922,10 +4165,10 @@ index 211d40136..339332976 100644
      a,1 a'4 g f e d c h a |
      \set Score.measureLength = #(ly:make-moment 5 1)
      e'1 e,\longa |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Canto.ly
 index 388d89369..677c65931 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Domine_ne_in_furore_tuo_Canto.ly
 @@ -26,7 +26,7 @@
        r1 e4 h8 h gis4. gis8 |
        a1 r |
@@ -3953,10 +4196,10 @@ index 388d89369..677c65931 100644
        a c4 c c\breve~\melisma |
        \set Score.measureLength = #(ly:make-moment 5 1)
        c4 h2 h16[ c d e]\melismaEnd gis,\longa |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Basso.ly
 index 5ab13674c..56e53d0cb 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Basso.ly
 @@ -5,13 +5,13 @@
    \clef bass
    \relative c' {
@@ -4001,10 +4244,10 @@ index 5ab13674c..56e53d0cb 100644
      b1 g4 a b c d e fis2 |
      \set Score.measureLength = #(ly:make-moment 4 2)
      g c, f,1 |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Canto.ly
 index a9cdcbde6..e77f18a6b 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudeant_Angeli_canentes_Canto.ly
 @@ -11,13 +11,13 @@
        \dynamicUp
        \autoBeamOff
@@ -4049,10 +4292,10 @@ index a9cdcbde6..e77f18a6b 100644
        d1 r\breve |
        \set Score.measureLength = #(ly:make-moment 4 2)
        r4 h8 h c2 a1 |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Basso.ly
 index b00c37284..dc2116238 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Basso.ly
 @@ -5,13 +5,13 @@
    \clef bass
    \relative c {
@@ -4099,10 +4342,10 @@ index b00c37284..dc2116238 100644
      g2 g d' g4 f es2 d |
      g, g d' g4 f es2 d |
      g, g f b1 f2 |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Canto.ly
 index 53fcdafb5..20416ec6c 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudent_in_caelis_Canto.ly
 @@ -11,13 +11,13 @@
        \dynamicUp
        \autoBeamOff
@@ -4149,10 +4392,10 @@ index 53fcdafb5..20416ec6c 100644
        d'4\melisma c\melismaEnd b2 a g g r |
        d'4\melisma c\melismaEnd b2 a g g r |
        g4\melisma f\melismaEnd g2 a b4\melisma c d b c2\melismaEnd |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Basso.ly
 index 232264a14..0a4557eb6 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Basso.ly
 @@ -16,11 +16,11 @@
      f\breve f1 f, f b |
      f\breve f1 b1. f2 c'1 |
@@ -4203,10 +4446,10 @@ index 232264a14..0a4557eb6 100644
      f1. f2 f1 |
      \set Score.measureLength = #(ly:make-moment 6 1)
      f,1. f2 g1 c1. c2 c1 |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Canto.ly
 index 4464006ad..a82c695ba 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Gaudete_omnes_laetamini_Canto.ly
 @@ -22,11 +22,11 @@
        c c a2 b c1 c d2 d |
        c1 c a b1. a2 g1 |
@@ -4257,10 +4500,10 @@ index 4464006ad..a82c695ba 100644
        a1. a2 a1 |
        \set Score.measureLength = #(ly:make-moment 6 1)
        c1. c2 h1 c1. c2 c1 |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Basso.ly
 index 49d4d47d8..1a930ab60 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Basso.ly
 @@ -43,7 +43,7 @@
      \time 3/2
      \set Score.measureLength = #(ly:make-moment 5 2)
@@ -4270,10 +4513,10 @@ index 49d4d47d8..1a930ab60 100644
      a f g c2. c4 c2 |
      es es f g es f |
      \set Score.measureLength = #(ly:make-moment 5 2)
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Canto.ly
 index 1d811c5aa..850dba8b4 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_dulcis_Canto.ly
 @@ -50,7 +50,7 @@
        \tempo 2=150
        \set Score.measureLength = #(ly:make-moment 5 2)
@@ -4283,10 +4526,10 @@ index 1d811c5aa..850dba8b4 100644
        c1 h2 c2. c4 c2 |
        g2 g a b1 a2 |
        \set Score.measureLength = #(ly:make-moment 5 2)
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Basso.ly
 index 28f4d5353..62604e84a 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Basso.ly
 @@ -18,7 +18,7 @@
      f,1 f' |
      b,2. d2 a c4~ |
@@ -4296,10 +4539,10 @@ index 28f4d5353..62604e84a 100644
      d2 a c1 f, |
      \set Score.measureLength = #(ly:make-moment 4 2)
      f'2 c c b4 g |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Canto.ly
 index 820856445..7264a184e 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_metuendus_est_locus_iste_Canto.ly
 @@ -24,7 +24,7 @@
        f1 c'16[\melisma a b c] d[ c d b] c8.[ b16] c[ b c a]\melismaEnd |
        b2 d a c |
@@ -4309,10 +4552,10 @@ index 820856445..7264a184e 100644
        f~ f4 f16[ g a b] g1 f |
        \set Score.measureLength = #(ly:make-moment 4 2)
        c'8.[\melisma b16] a8.[ b16] g2\melismaEnd g d'8.[\melisma c16] b8.[ c16] |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Basso.ly
 index 1839f060b..39fb47dcc 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Basso.ly
 @@ -12,7 +12,7 @@
      b, b4. a8 g4 f |
      c' a2 g4 c2 d |
@@ -4322,10 +4565,10 @@ index 1839f060b..39fb47dcc 100644
      f,2 f' e f d1 |
      \set Score.measureLength = #(ly:make-moment 4 2)
      c2 f f,1 |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Canto.ly
 index 52cbb5ad8..8c23d1412 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/O_quam_pulchra_es_amica_mea_Canto.ly
 @@ -18,7 +18,7 @@
        b1 r4 d8 c b4 a |
        g c2 b8 d a1 |
@@ -4335,10 +4578,10 @@ index 52cbb5ad8..8c23d1412 100644
        f r r |
        \set Score.measureLength = #(ly:make-moment 4 2)
        c'4 g a2 a f'4 c |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Basso.ly
 index 0876867b6..298ca5b10 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Basso.ly
 @@ -8,13 +8,13 @@
      e\breve |
      e1 dis2 e |
@@ -4373,10 +4616,10 @@ index 0876867b6..298ca5b10 100644
      e4 d8 c h a h c d2 e a,2. a'4 |
      fis2 g d a e'4 c2 h4 |
      \set Score.measureLength = #(ly:make-moment 16 2)
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Canto.ly
 index 58e13a636..847d2c5a1 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Peccavi_Canto.ly
 @@ -15,12 +15,12 @@
        r4 h8 h h4. h8 h4 h h gis16[ a h gis] |
        a8[\melisma g a h] c16[ h c h] c[ d e a,]\melismaEnd h1 |
@@ -4410,10 +4653,10 @@ index 58e13a636..847d2c5a1 100644
        h a h c d2. c4 h2 a4 e' cis2 |
        d1 r8 d a h c2 h4 e2 d8 d |
        \set Score.measureLength = #(ly:make-moment 16 2)
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Basso.ly
 index fcc6d2988..07b6a7146 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Basso.ly
 @@ -14,11 +14,11 @@
      d2 g, d'4 a8 a h2 |
      d2. e4 d2 d |
@@ -4428,10 +4671,10 @@ index fcc6d2988..07b6a7146 100644
      d1 g f |
      \set Score.measureLength = #(ly:make-moment 4 2)
      e2 d g,1 |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Canto.ly
 index 00aa247e2..4bdc75790 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Prebe_mihi_cor_fili_Canto.ly
 @@ -20,11 +20,11 @@
        a,2 g r1 |
        a2 a4 g8. g16 fis2 fis |
@@ -4446,10 +4689,10 @@ index 00aa247e2..4bdc75790 100644
        d1 r r |
        \set Score.measureLength = #(ly:make-moment 4 2)
        h'4. h8 d2. c8. h16 h4 h |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Basso.ly
 index 2fbed3bb7..35bd77a43 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Basso.ly
 @@ -14,7 +14,7 @@
      b,2 f c'1 |
      \set Score.measureLength = #(ly:make-moment 4 4)
@@ -4477,10 +4720,10 @@ index 2fbed3bb7..35bd77a43 100644
      g'1 es2 d2. d4 d2 |
      d f e g1 g2 |
      c,1 c2 c c c |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Canto.ly
 index 8d092dea6..a65e6d5f9 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Quid_vidistis_Pastores_Canto.ly
 @@ -20,7 +20,7 @@
        b2 a4 g8 f g4. g8 g2 |
        \set Score.measureLength = #(ly:make-moment 4 4)
@@ -4508,10 +4751,10 @@ index 8d092dea6..a65e6d5f9 100644
        g1 g2 a2. a4 a2 |
        d c c h1 h2 |
        c1 c2 es es es |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Basso.ly
 index f5cb5be2d..aa6a34707 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Basso.ly
 @@ -16,7 +16,7 @@
      c2 c g8 a b c d4 es |
      \set Score.measureLength = #(ly:make-moment 4 4)
@@ -4545,10 +4788,10 @@ index f5cb5be2d..aa6a34707 100644
      b, b'8 a g4 f es1 d |
      d4 a b fis g1 d' |
      \set Score.measureLength = #(ly:make-moment 4 2)
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Canto.ly
 index 2a9162435..f86ccd52b 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Recordare_Domine_Canto.ly
 @@ -22,7 +22,7 @@
        g2 g r4 d'2 c8 b |
        \set Score.measureLength = #(ly:make-moment 4 4)
@@ -4582,10 +4825,10 @@ index 2a9162435..f86ccd52b 100644
        d d2 d4 d2\melisma c\melismaEnd d1 |
        r\breve d4 a b8 b fis fis |
        \set Score.measureLength = #(ly:make-moment 4 2)
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Basso.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Basso.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Basso.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Basso.ly
 index c59761b5e..8ccfd3a35 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Basso.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Basso.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Basso.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Basso.ly
 @@ -10,7 +10,7 @@
      g4 g g es8 es es2 d |
      b2. c4 d e f g |
@@ -4631,10 +4874,10 @@ index c59761b5e..8ccfd3a35 100644
      d4 g f d c c es f g1 |
      \set Score.measureLength = #(ly:make-moment 4 2)
      c,1 g |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Canto.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Canto.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Canto.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Canto.ly
 index 0ffb2223b..f2fc2cbff 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Canto.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Canto.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Canto.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Parts/Vulnerasti_cor_meum_Canto.ly
 @@ -16,7 +16,7 @@
        R\breve |
        f'4 f f1~ f4 d8 b |
@@ -4680,10 +4923,10 @@ index 0ffb2223b..f2fc2cbff 100644
        d4 b' c d es1~ es4 d d4. d8 |
        \set Score.measureLength = #(ly:make-moment 4 2)
        c4 g e es d4. d8 d4 d' |
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
 index 3c690e781..9f31a546c 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
 @@ -43,7 +43,7 @@
  \score {
    <<
@@ -4864,10 +5107,10 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Prebe_mihi_cor_fili_Basso.ly"
    >>
-diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
+diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
 index a9a820292..c4a3d9ebe 100644
---- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
-+++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
+--- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
++++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
 @@ -387,6 +387,32 @@ bookTitle =
     (*book-title* title)
     (make-music 'Music 'void #t))
@@ -4931,37 +5174,37 @@ index a9a820292..c4a3d9ebe 100644
 -                     (markup #:rehearsal-number number
 -                             #:hspace 1
 -                             #:huge title)))
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly
 index c22107343..d6b7b0881 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
  ViolinoPrimoSpringOne =  {
    \clef violin
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly
 index d15e32b2f..67287303c 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
  ViolinoSecondoSpringOne =  {
    \clef violin
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly
 index a2081ef34..3dcb5cadf 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
  AltoViolaSpringOne =  {
    \clef alto
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly
 index f9401f628..325e320e6 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly
 @@ -1,14 +1,9 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
@@ -4977,10 +5220,10 @@ index f9401f628..325e320e6 100644
    \mark "F"
    \relative e' {
      gis16.[_"Largo e Pianissimo Sempre"^"Mormorio di frondi, e piante" a32 gis16. a32 ]   gis16.[ a32 gis16. a32 ]   gis16.[ cis32 b16. a32 ] |
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly
 index a17bc9824..62f9284b1 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly
 @@ -1,14 +1,9 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
@@ -4996,19 +5239,19 @@ index a17bc9824..62f9284b1 100644
    \mark "F"
    \relative e' {
      e16.[_"Largo e Pianissimo Sempre"^"Mormorio di fronde, e Piante" fis32 e16. fis32 ]   e16.[ fis32 e16. fis32 ]   e16.[ a32 gis16. fis32 ] |
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly
 index 56a28c46f..c18ba926a 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
  AltoViolaSpringTwo =  {
    \clef alto
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
 index 64ec6b677..9810bd8a4 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
@@ -5041,46 +5284,46 @@ index 64ec6b677..9810bd8a4 100644
      % 80
      a4. ( b4) a8	gis8. a16 gis8  gis4 a8 |
      a4. ( b4) a8	gis8. a16 b8  b8. a16 gis8 |
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly
 index b300765f3..fbb63154d 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
  ViolinoPrimoSpringThree =  {
    \clef violin
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly
 index 68d3a5f28..4cc8cbbe2 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
  ViolinoSecondoSpringThree =  {
    \clef violin
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly
 index 535ba085e..d8323440f 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
  AltoViolaSpringThree =  {
    \clef alto
-diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly
+diff --git a/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly b/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly
 index a1f8ae6ff..99bdac36c 100644
---- c/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly
-+++ w/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
  
  VioloncelloSpringThree =  {
-diff --git c/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly w/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly
+diff --git a/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly b/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly
 index 776c6a6fc..548cc9cd4 100644
---- c/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly
-+++ w/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly
+--- a/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly
++++ b/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly
 @@ -94,8 +94,6 @@ ViolinoPrincipaleSummerOne =  {
      d[( g) d( g)] 	 d[( g) d( g)] 	 d[( g) d( g)] |
      d4.\trill |
@@ -5099,10 +5342,10 @@ index 776c6a6fc..548cc9cd4 100644
      f32_"Forte"^"Vento Borea" d' c bes	a d c bes	a g f e |	% 90
      f a g f 	e a g f 	e! d cis b |
      a g f d 	f g a f 	a b cis a |
-diff --git c/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly w/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly
+diff --git a/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly b/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly
 index 02aa8de72..b8db7c172 100644
---- c/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly
-+++ w/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly
+--- a/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly
++++ b/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly
 @@ -67,8 +67,6 @@ ViolinoPrimoSummerOne =  {
      bes4 r8 |
      R4.*5 |
@@ -5121,10 +5364,10 @@ index 02aa8de72..b8db7c172 100644
      f32_"Forte"^"Venti" d' c bes	a d c bes	a g f e |  % 90
      f a g f 	e a g f 	e! d cis b |
      a g f d 	f g a f 	a b cis a |
-diff --git c/ftp/VivaldiA/O8/summer/summer-lys/summer1b.ly w/ftp/VivaldiA/O8/summer/summer-lys/summer1b.ly
+diff --git a/ftp/VivaldiA/O8/summer/summer-lys/summer1b.ly b/ftp/VivaldiA/O8/summer/summer-lys/summer1b.ly
 index b1fb7f588..9c313caa1 100644
---- c/ftp/VivaldiA/O8/summer/summer-lys/summer1b.ly
-+++ w/ftp/VivaldiA/O8/summer/summer-lys/summer1b.ly
+--- a/ftp/VivaldiA/O8/summer/summer-lys/summer1b.ly
++++ b/ftp/VivaldiA/O8/summer/summer-lys/summer1b.ly
 @@ -67,8 +67,6 @@ ViolinoSecondoSummerOne =  {
      g4 r8 |
      R4.*5 |
@@ -5143,10 +5386,10 @@ index b1fb7f588..9c313caa1 100644
      d32_"Forte"^"Venti" bes' a g	f bes a g	f e d cis |  % 90
      d f e d 	cis f e! d 	cis! b a g |
      f8	d32 e f d 	f g a f |
-diff --git c/ftp/VivaldiA/O8/summer/summer-lys/summer1c.ly w/ftp/VivaldiA/O8/summer/summer-lys/summer1c.ly
+diff --git a/ftp/VivaldiA/O8/summer/summer-lys/summer1c.ly b/ftp/VivaldiA/O8/summer/summer-lys/summer1c.ly
 index 0aaa7a5e4..78c0ff1cb 100644
---- c/ftp/VivaldiA/O8/summer/summer-lys/summer1c.ly
-+++ w/ftp/VivaldiA/O8/summer/summer-lys/summer1c.ly
+--- a/ftp/VivaldiA/O8/summer/summer-lys/summer1c.ly
++++ b/ftp/VivaldiA/O8/summer/summer-lys/summer1c.ly
 @@ -119,8 +119,6 @@ AltoViolaSummerOne =  {
      g g g g g g |
      e' e f f g g |
@@ -5156,10 +5399,10 @@ index 0aaa7a5e4..78c0ff1cb 100644
      d32 g f ees	d ees d c	bes c bes a |  % 175
      g g' f ees	d ees d c 	bes c bes a |
      g g' f ees	d ees d c 	bes c bes a |
-diff --git c/ftp/VivaldiA/O8/summer/summer-lys/summer1d.ly w/ftp/VivaldiA/O8/summer/summer-lys/summer1d.ly
+diff --git a/ftp/VivaldiA/O8/summer/summer-lys/summer1d.ly b/ftp/VivaldiA/O8/summer/summer-lys/summer1d.ly
 index 502c56e89..fbc4788b2 100644
---- c/ftp/VivaldiA/O8/summer/summer-lys/summer1d.ly
-+++ w/ftp/VivaldiA/O8/summer/summer-lys/summer1d.ly
+--- a/ftp/VivaldiA/O8/summer/summer-lys/summer1d.ly
++++ b/ftp/VivaldiA/O8/summer/summer-lys/summer1d.ly
 @@ -166,8 +166,6 @@ VioloncelloSummerOne =  {
      c c' c, c c c |
      cis cis'? cis, cis cis cis |	% top c not marked sharp
@@ -5169,10 +5412,10 @@ index 502c56e89..fbc4788b2 100644
      g,32 g' f ees	d ees d c 	bes c bes a |  % 170
      g g' f ees	d ees d c 	bes c bes a |
      g g' f ees	d ees d c 	bes c bes a |
-diff --git c/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly w/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly
+diff --git a/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly b/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly
 index 48ec2a1d6..351c11a5e 100644
---- c/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly
-+++ w/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly
+--- a/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly
++++ b/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly
 @@ -1,4 +1,3 @@
 -#(ly:set-option 'old-relative)
  \version "2.12.3"
