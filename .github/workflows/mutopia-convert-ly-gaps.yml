@@ -1,0 +1,119 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the 49 pieces of the convert-ly-gaps workstream with
+# LilyPond 2.26.0, the tooling of collection-pages of
+# MutopiaProject/MutopiaProject at a4f174ed9, and the files of these pieces
+# either as on master (the same as those of the tooling) or as on the
+# branch treewide/convert-ly-gaps, applied as
+# mutopia-convert-ly-gaps/patches/head.diff.
+#
+# Each job runs make check-pieces and check-glyphs, compares the notes of
+# the MIDI files with those that mutopiaproject.org publishes, and uploads
+# the logs, the metadata, and the MIDI files.  The job head also checks
+# that convert-ly, as the build runs it, keeps every line that the patch
+# adds, and uploads the A4 PDFs.
+name: mutopia convert-ly gaps
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia
+jobs:
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {files: master, patch: ''}
+          - {files: head, patch: head}
+    name: ${{ matrix.files }}
+    env:
+      HERE: ../sandbox/mutopia-convert-ly-gaps
+      LIST: ../sandbox/mutopia-convert-ly-gaps/pieces.txt
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - name: Apply the patch of the files
+        if: matrix.patch != ''
+        run: |
+          git apply --verbose "$HERE/patches/${{ matrix.patch }}.diff" 2>&1 | tail -n 3
+          git diff --stat | tail -n 1
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build the shell of the flake
+        run: nix develop --command lilypond --version | head -n 1
+      - name: Check that the convert-ly of the build keeps the added lines
+        if: matrix.patch != ''
+        run: nix develop --command bash "$HERE/convert-check.sh" "$LIST" logs
+      - name: Engrave the pieces
+        if: always()
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <"$LIST")
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" check-pieces check-glyphs 2>&1 |
+            tee logs/make.log
+      - name: Summarize the results
+        if: always()
+        run: |
+          mkdir -p logs
+          {
+            printf 'files %s, tooling %s\n' '${{ matrix.files }}' "$TOOLING"
+            find build/meta -name '*.json' -print0 | sort --zero-terminated | xargs --null cat |
+              jq --raw-output --slurp '
+                "\(map(select(.status == "ok")) | length) ok, \(map(select(.status != "ok")) | length) failed of \(length)",
+                (.[] | [.status, .path, .lilypond.declared, (.lilypond.converted | tostring), (.warnings | tostring), (.files.midi // "-")] | join(" "))'
+          } | tee logs/summary.txt
+          find build/logs -name '*.log' | sort | while read -r log; do
+            { grep --extended-regexp 'warning|error|Unbound|Not smart' "$log" || true; } |
+              sed --regexp-extended "s|^/[^:]*/||; s|^|${log#build/logs/}: |"
+          done >logs/warnings.txt
+          sed --regexp-extended 's/^[^:]*: //; s/^[^ ]*\.ly:[0-9]+:[0-9]+: //' logs/warnings.txt |
+            sort | uniq --count | sort --reverse --numeric-sort | tee logs/warning-counts.txt
+      - name: Compare the MIDI files with the published ones
+        if: always()
+        run: bash "$HERE/compare-midi.sh" "$LIST" . logs
+      - name: Classify the differences of the MIDI files
+        if: always()
+        run: |
+          awk -F '\t' '$2 == "different" { print $1 }' logs/midi.tsv | while read -r piece; do
+            printf '== %s\n' "$piece"
+            for old in "logs/published/$piece/files/"*.mid; do
+              base=${old##*/}
+              new=logs/new/$piece/$base
+              [[ -f $new ]] || new=$(find "logs/new/$piece" -name '*.mid' | sort | head -n 1)
+              printf -- '-- %s against %s\n' "$base" "${new##*/}"
+              python3 -I "$HERE/midi-classify.py" "$old" "$new" | head -n 60
+            done
+          done | tee logs/midi-classes.txt
+      - if: always()
+        run: |
+          mkdir -p logs build/logs build/meta dist/ftp
+          find dist/ftp \( -name '*.mid' -o -name '*-mids.zip' \) -print0 >files.list
+          if [[ '${{ matrix.files }}' == head ]]; then
+            find dist/ftp \( -name '*-a4.pdf' -o -name '*-a4-pdfs.zip' \) -print0 >>files.list
+          fi
+          tar --create --file=evidence.tar logs build/logs build/meta --null --files-from=files.list
+          ls -l evidence.tar
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.files }}
+          path: mutopia/evidence.tar
+          retention-days: 30
