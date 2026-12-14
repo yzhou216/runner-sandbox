@@ -2,12 +2,13 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Engraving of the pieces in pieces.txt at the header-text branch of the
-# fork, which leaves header values that are not text out of the metadata,
-# and at its base, the contributing branch.  The head is built twice, on
-# two runners, to compare the metadata of two builds.  Each job keeps the
-# metadata, the logs, and the catalog for comparison.  One more job runs
-# nix flake check at the head.
+# Engraving of the pieces in pieces.txt at three commits of the
+# header-text branch of the fork: the commit before the follow-ups, the
+# commit that writes the text of markups in header fields, and the head,
+# which makes the PDFs the same on every build.  The head is built twice,
+# on two runners.  Each job keeps the metadata, the logs, the catalog, the
+# SHA-256 of every file under dist/ftp, and the files of the pieces in
+# KEEP.  One more job runs nix flake check at the head.
 name: mutopia header text
 on: push
 concurrency:
@@ -15,7 +16,12 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: yzhou216/MutopiaProject
-  HEAD_SHA: 3c88ef4b3452e3b85bc27dbfcdd242553aa624c0
+  HEAD_SHA: 2f755f065c0e8bf6ed824994c24b9f44008a2aa3
+  KEEP: >-
+    DelmetP/Envoi_orgue KeyperFJ/Romance-et-Rondo
+    BachJS/BWV1046/Brandenburg1-1 Mendelssohn-BartholdyF/O115/op115_2
+    Traditional/traditioner_af_swenska_folk_dansar.1.14
+    Traditional/traditioner_af_swenska_folk_dansar.1.30
 defaults:
   run:
     shell: bash
@@ -25,14 +31,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: base
-            sha: aaf5240bdaf3eee6caf62d6a70c7090a38d42611
-          - name: fix
-            sha: ff5be08d0697739b03f7bc11ff51f2b7ab8fd1e0
+          - name: text-only
+            sha: 3c88ef4b3452e3b85bc27dbfcdd242553aa624c0
+          - name: markup
+            sha: c2f972ed89437479b682101f4973340c573bbdce
           - name: head
-            sha: 3c88ef4b3452e3b85bc27dbfcdd242553aa624c0
+            sha: 2f755f065c0e8bf6ed824994c24b9f44008a2aa3
           - name: head-again
-            sha: 3c88ef4b3452e3b85bc27dbfcdd242553aa624c0
+            sha: 2f755f065c0e8bf6ed824994c24b9f44008a2aa3
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -56,7 +62,11 @@ jobs:
           printf '%s metadata files\n' "$(find build/meta -name '*.json' | wc --lines)" | tee --append build.log
       - if: always()
         working-directory: mutopia
-        run: tar --create --file=../meta-${{ matrix.name }}.tar build.log build/meta build/logs build/catalog.json
+        run: |
+          (cd dist/ftp && find . -type f -print0 | LC_ALL=C sort --zero-terminated | xargs --null sha256sum) >dist.sha256
+          read -r -a keep <<<"$KEEP"
+          tar --create --file=../meta-${{ matrix.name }}.tar build.log build/meta build/logs build/catalog.json \
+            dist.sha256 "${keep[@]/#/dist/ftp/}"
       - if: always()
         uses: actions/upload-artifact@v7
         with:
