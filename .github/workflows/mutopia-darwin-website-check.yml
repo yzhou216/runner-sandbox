@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Failure of LilyPond on Darwin in AbtF/Vocalise1 of the Mutopia Project:
-# engravings that separate the environment, the options, and the sandbox of
-# nix build, in experiment.sh
+# engravings in the C locale, one header field at a time, and the locales
+# and Guile settings that may avoid it, in experiment.sh
 name: mutopia darwin website check
 on: push
 concurrency:
