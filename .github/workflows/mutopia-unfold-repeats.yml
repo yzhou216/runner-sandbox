@@ -1,0 +1,155 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the 46 pieces of the unfold-repeats workstream with
+# LilyPond 2.26.0, the tooling of collection-pages of
+# MutopiaProject/MutopiaProject at a4f174ed9, and the files of these pieces
+# at commits of the branch treewide/unfold-repeats, applied as the patches
+# in mutopia-unfold-repeats/patches:
+#
+#   master   the files of master, the same as those of the tooling
+#   unfold   \applyMusic #unfold-repeats replaced with \unfoldRepeats
+#
+# Each job of engrave runs make check-pieces and check-glyphs, checks that
+# the convert-ly of the build keeps \unfoldRepeats and the Scheme calls of
+# unfold-repeats, compares the notes of the MIDI files with those that
+# mutopiaproject.org publishes, and uploads the logs, the metadata, and the
+# MIDI files.  The job convert converts the files of the two horn concertos
+# that call unfold-repeats from Scheme to LilyPond 2.26.0 with convert-ly
+# and uploads the diff.
+name: mutopia unfold repeats
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Convert the files with the Scheme calls to LilyPond 2.26.0
+        run: |
+          mkdir -p logs
+          nix develop --command convert-ly --version | head -n 1 | tee logs/convert-ly-version.txt
+          dir3=ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys
+          dir4=ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys
+          # tremolo.ily declares no version; the piece declares 2.13.9
+          nix develop --command convert-ly --edit --from=2.13.9 --to=2.26.0 "$dir3/tremolo.ily" 2>&1 |
+            tee logs/convert-tremolo.txt
+          nix develop --command convert-ly --edit --to=2.26.0 "$dir4/defs.ily" 2>&1 |
+            tee logs/convert-defs.txt
+          git status --short
+          git diff -- ftp >logs/convert.diff
+          git diff --stat -- ftp
+      - if: always()
+        run: tar --create --file=evidence.tar logs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-convert
+          path: mutopia/evidence.tar
+          retention-days: 30
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        files: [master, unfold]
+    name: ${{ matrix.files }}
+    env:
+      HERE: ../sandbox/mutopia-unfold-repeats
+      LIST: ../sandbox/mutopia-unfold-repeats/pieces.txt
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - name: Apply the patch of the files
+        if: matrix.files != 'master'
+        run: |
+          git apply --verbose "$HERE/patches/${{ matrix.files }}.diff"
+          git diff --stat | tail -n 1
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build the shell of the flake
+        run: nix develop --command lilypond --version | head -n 1
+      - name: Check that convert-ly keeps the calls
+        if: matrix.files != 'master'
+        run: |
+          mkdir -p logs/convert
+          git diff --name-only | while read -r file; do
+            before=$(grep --count --extended-regexp 'unfoldRepeats|unfold-repeats' "$file" || true)
+            copy=logs/convert/${file#ftp/}
+            mkdir -p "$(dirname "$copy")"
+            cp "$file" "$copy"
+            from=$(sed -nE 's/^\s*\\version\s*"([0-9.]+)".*/\1/p;T;q' "$copy")
+            if [[ -n $from && ${from%.*} != 2.26 ]]; then
+              nix develop --command convert-ly --loglevel=WARN --edit "$copy" </dev/null 2>>logs/convert/messages.txt
+            fi
+            after=$(grep --count --extended-regexp 'unfoldRepeats|unfold-repeats' "$copy" || true)
+            kept=$(grep --count --extended-regexp '\\unfoldRepeats|unfold-repeats .\(\)' "$copy" || true)
+            printf '%s %s %s %s %s\n' "$file" "${from:-none}" "$before" "$after" "$kept"
+          done | tee logs/convert-check.txt
+          awk '$3 != $4 || $3 != $5 { bad = 1; print "changed by convert-ly: " $1 } END { exit bad }' logs/convert-check.txt
+      - name: Engrave the pieces
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <"$LIST")
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" check-pieces check-glyphs 2>&1 |
+            tee logs/make.log
+      - name: Summarize the results
+        if: always()
+        run: |
+          mkdir -p logs
+          {
+            printf 'files %s, tooling %s\n' '${{ matrix.files }}' "$TOOLING"
+            find build/meta -name '*.json' -print0 | sort --zero-terminated | xargs --null cat |
+              jq --raw-output --slurp '
+                "\(map(select(.status == "ok")) | length) ok, \(map(select(.status != "ok")) | length) failed of \(length)",
+                (.[] | [.status, .path, .lilypond.declared, (.lilypond.converted | tostring), (.warnings | tostring), (.files.midi // "-")] | join(" "))'
+          } | tee logs/summary.txt
+          find build/logs -name '*.log' | sort | while read -r log; do
+            { grep --extended-regexp 'warning|error|Unbound|Not smart' "$log" || true; } |
+              sed --regexp-extended "s|^/[^:]*/||; s|^|${log#build/logs/}: |"
+          done >logs/warnings.txt
+          sed --regexp-extended 's/^[^:]*: //; s/^[^ ]*\.ly:[0-9]+:[0-9]+: //' logs/warnings.txt |
+            sort | uniq --count | sort --reverse --numeric-sort | tee logs/warning-counts.txt
+      - name: Compare the MIDI files with the published ones
+        if: always()
+        run: bash "$HERE/compare-midi.sh" "$LIST" . logs
+      - if: always()
+        run: |
+          mkdir -p logs build/logs build/meta dist/ftp
+          find dist/ftp \( -name '*.mid' -o -name '*-mids.zip' \) -print0 >midi.list
+          tar --create --file=evidence.tar logs build/logs build/meta --null --files-from=midi.list
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.files }}
+          path: mutopia/evidence.tar
+          retention-days: 30
