@@ -1,0 +1,114 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Starting point for a session that serves a static website at a temporary
+# public URL.  Copy it to .github/workflows/<project>-<topic>.yml, rename it,
+# and replace the first steps with ones that put the site in site/, under the
+# base path it was built for, with an index.html at the top.
+# scripts/preview-url.sh prints the URL.  A later push to the branch without
+# [skip ci] cancels the preview.
+name: myproject web preview
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  # For actions/download-artifact from another run
+  actions: read
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  # Minutes the preview stays up
+  MINUTES: 60
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      # Site that a run of another public repository built for GitHub Pages
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          repository: myowner/myproject
+          run-id: 1234567890
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: pages
+      # Built for https://myowner.github.io/myproject/, so its links start
+      # with /myproject/.  A site whose first page is not index.html gets a
+      # redirect to it the same way.
+      - run: |
+          mkdir --parents site/myproject
+          tar --extract --file=pages/artifact.tar --directory=site/myproject
+          printf '<meta http-equiv="refresh" content="0; url=myproject/">\n' >site/index.html
+      - name: Serve site/ through a quick tunnel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir --parents logs
+          stamp() { echo "$(date --utc +%T) $*"; }
+          stamp "runner image $ImageOS $ImageVersion"
+          gh release download --repo static-web-server/static-web-server \
+            --pattern '*-x86_64-unknown-linux-gnu.tar.gz' --output sws.tar.gz
+          tar --extract --file=sws.tar.gz --strip-components=1 --wildcards '*/static-web-server'
+          nohup ./static-web-server --host 127.0.0.1 --port 8000 --root site \
+            >logs/server.log 2>&1 &
+          gh release download --repo cloudflare/cloudflared \
+            --pattern cloudflared-linux-amd64 --output cloudflared
+          chmod +x cloudflared
+          # Cloudflare may refuse a quick tunnel with 429, and cloudflared then
+          # exits.  Run 49328791845 of session
+          # runner-sandbox/2026-12-14-web-preview-retry got its tunnel on the
+          # third attempt.
+          url=
+          for attempt in 1 2 3 4 5; do
+            stamp "starting the tunnel, attempt $attempt"
+            nohup ./cloudflared tunnel --no-autoupdate --metrics 127.0.0.1:20241 \
+              --url http://127.0.0.1:8000 >"logs/tunnel-$attempt.log" 2>&1 &
+            # /ready answers 200 once the tunnel has a connection to Cloudflare
+            for _ in $(seq 90); do
+              curl --fail --silent --output /dev/null http://127.0.0.1:20241/ready && break
+              pgrep --exact cloudflared >/dev/null || break
+              sleep 2
+            done
+            url=$(grep --only-matching --max-count=1 'https://[a-z0-9-]*\.trycloudflare\.com' \
+              "logs/tunnel-$attempt.log") || true
+            [ -n "$url" ] && break
+            cat "logs/tunnel-$attempt.log"
+            pkill --exact cloudflared || true
+            sleep $((attempt * 10))
+          done
+          [ -n "$url" ] || exit 1
+          stamp "tunnel ready at $url"
+          # The runner's resolver may cache a lookup made before the host
+          # name existed, so ask Cloudflare's resolver directly
+          for _ in $(seq 60); do
+            curl --fail --silent --doh-url https://cloudflare-dns.com/dns-query \
+              --output /dev/null "$url/" && break
+            sleep 4
+          done
+          curl --fail --silent --show-error --doh-url https://cloudflare-dns.com/dns-query \
+            --output /dev/null "$url/"
+          stamp 'site answers through the tunnel'
+          echo "$url/" >url.txt
+      # Artifacts can be downloaded while the run is still going, unlike the
+      # job's log, so the logs so far go with the URL
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview-url
+          path: |
+            url.txt
+            logs
+      - name: Keep the preview up
+        run: |
+          for _ in $(seq "$MINUTES"); do
+            pgrep --exact cloudflared >/dev/null || { echo 'cloudflared exited'; exit 1; }
+            sleep 60
+          done
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs
+          path: logs

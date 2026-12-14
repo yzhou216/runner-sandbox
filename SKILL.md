@@ -3,14 +3,14 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 name: runner-sandbox
-description: Test on GitHub-hosted runners (GNU/Linux, Windows, and Darwin, on amd64 and aarch64), RISE RISC-V runners, and FreeBSD virtual machines through a public sandbox repository, one branch per session.  Use it whenever work needs an operating system or architecture the local machine lacks, such as building or testing on Windows, Darwin, FreeBSD, aarch64, or riscv64, reproducing a bug reported on another platform, checking a release or package before publishing, or taking screenshots, videos, or sound recordings of a program on another desktop.  Use it also, even if the user does not name the sandbox, when a long build or test run would slow a machine with little to spare, such as a laptop, or one already busy with other work, and when several tests should run at once, each in a clean environment of its own.  Skip it for work that finishes locally in a couple of minutes.
+description: Test on GitHub-hosted runners (GNU/Linux, Windows, and Darwin, on amd64 and aarch64), RISE RISC-V runners, and FreeBSD virtual machines through a public sandbox repository, one branch per session.  Use it whenever work needs an operating system or architecture the local machine lacks, such as building or testing on Windows, Darwin, FreeBSD, aarch64, or riscv64, reproducing a bug reported on another platform, checking a release or package before publishing, or taking screenshots, videos, or sound recordings of a program on another desktop.  Use it also to show a website build at a temporary public URL, such as a preview of a site before a pull request that changes it is merged, when GitHub Pages cannot serve it.  Use it also, even if the user does not name the sandbox, when a long build or test run would slow a machine with little to spare, such as a laptop, or one already busy with other work, and when several tests should run at once, each in a clean environment of its own.  Skip it for work that finishes locally in a couple of minutes.
 ---
 
 # runner-sandbox
 
 This repository is a throwaway sandbox for testing on GitHub-hosted runners.
 Its default branch holds these instructions, platform notes in `platforms/`,
-helper scripts in `scripts/`, a starting workflow in `templates/`, and two
+helper scripts in `scripts/`, starting workflows in `templates/`, and two
 workflows: one warms caches, the other reviews pull requests.  Each session
 works on its own branch, which stays as the record of what was tested and as
 an example for later sessions.
@@ -38,8 +38,8 @@ work.
 ## Rules
 
 - The repository must stay public, which keeps standard runners free.
-  Everything pushed, logged, or uploaded is public, so it must hold no
-  secrets.
+  Everything pushed, logged, uploaded, or served is public, so it must hold
+  no secrets.
 - Use standard runners or RISE's RISC-V runners.  Larger runners are billed
   even for public repositories.
 - Never commit to the default branch, merge into it, or touch another
@@ -58,10 +58,12 @@ in your user's account, as the scripts do:
 ```sh
 repo=${RUNNER_SANDBOX_REPO:-$(gh api user -q .login)/runner-sandbox}
 gh repo view "$repo" --json visibility -q .visibility
+export RUNNER_SANDBOX_REPO=$repo
 ```
 
 If that does not print `PUBLIC`, stop and ask your user for a sandbox; do not
-create or change one.
+create or change one.  The export makes the scripts use the same sandbox,
+including one your user named.
 
 1. Clone the default branch into a fresh directory and create a branch named
    `<project>/<YYYY-MM-DD>-<topic>`, with the date in UTC:
@@ -102,6 +104,10 @@ create or change one.
    git push -u origin HEAD
    scripts/follow.sh
    ```
+
+   GitHub refuses a push over HTTPS that adds or changes a workflow unless the
+   token has the `workflow` scope; `gh auth refresh --scopes workflow` adds
+   it, and a push over SSH needs none.
 
    `scripts/follow.sh [commit]` checks every `EVERY` seconds (default 60) for
    up to `WAIT` seconds (default 540, under a ten-minute command limit).  It
@@ -149,7 +155,9 @@ git push --force-with-lease origin <last-clean-commit>:<default-branch>
 
 - To reuse what an earlier run built, `actions/download-artifact` with
   `run-id: <run>` and `github-token: ${{ secrets.GITHUB_TOKEN }}` fetches its
-  artifacts, given `permissions: actions: read`.
+  artifacts, given `permissions: actions: read`.  Adding
+  `repository: <owner>/<name>` fetches them from a run of another public
+  repository, such as the project's own CI.
 
 ## Workflows
 
@@ -181,8 +189,10 @@ git push --force-with-lease origin <last-clean-commit>:<default-branch>
   drops file modes.  Artifacts uploaded with `archive: false` cannot be
   fetched with `gh run download`; use
   `gh api "repos/$repo/actions/artifacts/<id>/zip" > <file>`.
-- `cachix/install-nix-action` installs Nix on GNU/Linux and Darwin runners.
-  If a build needs more disk than a GNU/Linux runner has free, run
+- `cachix/install-nix-action` installs Nix on GNU/Linux and Darwin runners;
+  give it `github_access_token: ${{ secrets.GITHUB_TOKEN }}` so that fetching
+  flakes from GitHub does not hit the limit for anonymous API requests.  If a
+  build needs more disk than a GNU/Linux runner has free, run
   `wimpysworld/nothing-but-nix` first; otherwise skip it to save time.
 
 ## Caches
@@ -288,6 +298,65 @@ Upload captures with `actions/upload-artifact` and view them after
 video into one image per second.  On Windows and Darwin, a covered window
 shows black or stale in captures, so place windows side by side.  Each
 platform's notes show how to capture its desktop.
+
+## Web previews
+
+A job can serve a static website at a temporary public URL, so that your
+user can look at a build before it is published and you can fetch its pages.
+Start from `templates/web-preview.yml` rather than an earlier session's
+workflow; earlier preview sessions show what to put in its first steps.  It
+serves `site/` with static-web-server, a Rust program that comes as one
+binary in its GitHub releases, and opens a Cloudflare quick tunnel to it,
+which needs no account and gets a random `https://<words>.trycloudflare.com`
+host.  The job uploads the URL, with the logs so far, as the artifact
+`preview-url`, then stays up for `MINUTES` minutes.  After pushing, print the
+URL with:
+
+```sh
+scripts/preview-url.sh
+```
+
+Like `scripts/follow.sh`, it checks every `EVERY` seconds (default 20) for up
+to `WAIT` seconds (default 540) and exits 3 while the preview is still
+starting.  In two sessions the URL worked about 30 seconds and 2 minutes
+after the job started.
+
+- Put the site in `site/` under the base path it was built for, with an
+  `index.html` at the top, which the job checks.  A site built for
+  `https://<owner>.github.io/<repo>/` links to `/<repo>/`, so it goes in
+  `site/<repo>/`, and `site/index.html` redirects there.  A site whose first
+  page has another name gets a redirect to it the same way.
+- While the job runs, the URL comes only as an artifact: the API answers 404
+  for the job's log until the job ends, and a `::notice` annotation with the
+  URL was still missing 12 minutes after its step ended.
+- A push to the branch without `[skip ci]` cancels the preview, through the
+  workflow's `concurrency`.  Finish the session while the preview is up:
+  record the URL in `README.md` with the time it stops working, and give your
+  user the URL and `gh run cancel <run> --repo "$repo"` to stop it sooner.
+- Cloudflare refuses some quick tunnels with 429 "Tunnelstore request
+  failed", and cloudflared then exits.  Run 49328791845 got its tunnel on the
+  third attempt, so the template tries up to five times.
+- Quick tunnels are meant for testing, and GitHub's terms allow Actions for
+  testing a project, not for hosting it, so keep a preview up only as long as
+  someone needs it.
+- Session `runner-sandbox/2026-12-14-rust-servers` measured nine Rust static
+  servers on `ubuntu-latest`.  static-web-server passed every check and was
+  the fastest of those that did, at 45,000 to 117,000 requests a second for a
+  small page, depending on the runner's CPU.  miniserve, dufs, and
+  simple-http-server answer each request on a kept-alive connection about
+  41 ms late.  Through the quick tunnel every server delivered about
+  100 MB/s, so the server makes no difference there.  miniserve lists
+  directories without an `index.html`, which suits build outputs that are
+  not a website.
+- Session `runner-sandbox/2026-12-14-static-servers` tried other languages.
+  Python's `http.server` needs no download.  Hunchentoot (Common Lisp) and
+  the `warp` of wai-app-static (Haskell) come from Nixpkgs, took 19 and 62
+  seconds to set up, and each needed a workaround.
+- GitHub Pages in a repository of your user's account may be unreachable.
+  When the account's own site, `<user>.github.io`, has a custom domain, GitHub
+  redirects every Pages site of the account to that domain, and the server
+  behind it may not have them.  Pages in an organization's repository keep
+  their `<org>.github.io` address.
 
 ## Platforms
 
