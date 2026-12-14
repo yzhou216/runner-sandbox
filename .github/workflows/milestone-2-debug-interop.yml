@@ -4,7 +4,9 @@
 
 # The milestone-2 game's server and client against the instructor's debug
 # server and debug client, every feature played in Firefox under Xvfb by the
-# regression suite of milestone-2/2026-12-10-regression
+# regression suite of milestone-2/2026-12-10-regression.  Each snapshot in
+# snapshots/ is built and checked as in that suite, then paired with the
+# debug client (as its server) and with the debug server (as its client).
 name: milestone-2 debug interop
 on: push
 concurrency:
@@ -13,18 +15,169 @@ concurrency:
 defaults:
   run:
     shell: bash
-permissions:
-  actions: read
-  contents: read
 env:
-  # Run of milestone-2/2026-12-10-regression whose builds are reused:
-  # baseline (server 87f4def, client 37701cb) and candidate (cleanup/server
-  # 0dec6a9, cleanup/client 166bae3)
-  BUILD_RUN: 49023378763
+  CARGO_TERM_COLOR: always
   REFERENCE_URL: https://www.cs.usfca.edu/~memre/272
 jobs:
+  # The snapshots under test, one directory each in snapshots/
+  snapshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        name: List the snapshots
+        run: |
+          list=$(find snapshots -mindepth 1 -maxdepth 1 -type d -printf '%f\n' \
+            | sort | jq -Rnc '[inputs]')
+          echo "list=$list" | tee -a "$GITHUB_OUTPUT"
+
+  # The server and the WebAssembly client in the dev profile, as the course
+  # scripts build them, with the bindings from wasm-bindgen
+  build:
+    needs: snapshots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        snapshot: ${{ fromJSON(needs.snapshots.outputs.list) }}
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/milestone-2/target
+      CARGO_INCREMENTAL: 0
+      SNAPSHOT: ${{ matrix.snapshot }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the wasm32 target
+        run: rustup target add wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.115
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target
+          key: milestone-2-ubuntu-24.04-${{ github.sha }}
+          restore-keys: milestone-2-ubuntu-24.04-
+      - name: Build the server
+        working-directory: snapshots/${{ matrix.snapshot }}/server
+        run: cargo build
+      - name: Build the client
+        working-directory: snapshots/${{ matrix.snapshot }}/client
+        run: cargo build
+      - name: Generate the bindings and pack the build
+        run: |
+          pkg=$RUNNER_TEMP/build
+          mkdir -p "$pkg/site"
+          cp "$CARGO_TARGET_DIR/debug/server" "$pkg/"
+          wasm-bindgen --no-typescript --target web --out-dir "$pkg/site" \
+            --out-name client \
+            "$CARGO_TARGET_DIR/wasm32-unknown-unknown/debug/client.wasm"
+          cp "snapshots/$SNAPSHOT/site/index.html" "$pkg/site/"
+          cp "snapshots/$SNAPSHOT/server/config.json" "$pkg/"
+          ls -la "$pkg" "$pkg/site"
+          tar -C "$RUNNER_TEMP" -cf "build-$SNAPSHOT.tar" build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.snapshot }}
+          path: build-${{ matrix.snapshot }}.tar
+      - name: Record the result
+        if: always()
+        env:
+          STATUS: ${{ job.status }}
+        run: |
+          mkdir -p result
+          python3 regression/summary.py record build "$SNAPSHOT" "$STATUS" \
+            | tee result/build.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-build-${{ matrix.snapshot }}
+          path: result/
+
+  # The course CI's checks: fmt, clippy in the client's and the server's
+  # directories, and the server tests
+  checks:
+    needs: snapshots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        snapshot: ${{ fromJSON(needs.snapshots.outputs.list) }}
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/milestone-2/target
+      CARGO_INCREMENTAL: 0
+      SNAPSHOT: ${{ matrix.snapshot }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the wasm32 target
+        run: rustup target add wasm32-unknown-unknown
+      - uses: taiki-e/install-action@nextest
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            milestone-2/target
+          key: milestone-2-ubuntu-24.04-${{ github.sha }}
+          restore-keys: milestone-2-ubuntu-24.04-
+      - id: fmt
+        name: Run fmt check
+        working-directory: snapshots/${{ matrix.snapshot }}
+        run: cargo fmt --check
+      - id: clippy_server
+        name: Run Clippy - server
+        if: ${{ !cancelled() }}
+        working-directory: snapshots/${{ matrix.snapshot }}/server
+        run: cargo clippy -- -D warnings
+      - id: clippy_client
+        name: Run Clippy - client
+        if: ${{ !cancelled() }}
+        working-directory: snapshots/${{ matrix.snapshot }}/client
+        run: cargo clippy -- -D warnings
+      - id: nextest
+        name: Run server tests
+        if: ${{ !cancelled() }}
+        working-directory: snapshots/${{ matrix.snapshot }}/server
+        run: |
+          status=0
+          cargo nextest run --features test --no-fail-fast --color never 2>&1 \
+            | tee "$RUNNER_TEMP/nextest.log" || status=$?
+          summary=$(grep -E '[0-9]+ tests? run:' "$RUNNER_TEMP/nextest.log" \
+            | tail -1 | sed -E 's/^ *Summary \[[^]]*\] *//')
+          echo "summary=$summary" | tee -a "$GITHUB_OUTPUT"
+          count=$(echo "$summary" | sed -nE 's/^([0-9]+) tests? run:.*/\1/p')
+          [ "$status" -eq 0 ] && [ "${count:-0}" -ge 11 ] &&
+            echo "$summary" | grep -Eq "^$count tests? run: $count passed"
+      - name: Record the results
+        if: always()
+        env:
+          FMT: ${{ steps.fmt.outcome }}
+          CLIPPY_SERVER: ${{ steps.clippy_server.outcome }}
+          CLIPPY_CLIENT: ${{ steps.clippy_client.outcome }}
+          NEXTEST: ${{ steps.nextest.outcome }}
+          NEXTEST_SUMMARY: ${{ steps.nextest.outputs.summary }}
+        run: |
+          mkdir -p result
+          python3 regression/summary.py checks "$SNAPSHOT" | tee result/checks.json
+          cp "$RUNNER_TEMP/nextest.log" result/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-checks-${{ matrix.snapshot }}
+          path: result/
+
+  # One feature with one pair, server+client, where reference is the
+  # instructor's debug server or debug client
   play:
     name: ${{ matrix.feature }} (${{ matrix.pair.server }} server, ${{ matrix.pair.client }} client)
+    needs: build
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -32,10 +185,10 @@ jobs:
       matrix:
         pair:
           - {server: reference, client: reference}
-          - {server: reference, client: baseline}
-          - {server: reference, client: candidate}
-          - {server: baseline, client: reference}
-          - {server: candidate, client: reference}
+          - {server: reference, client: fixed-baseline}
+          - {server: reference, client: fixed-candidate}
+          - {server: fixed-baseline, client: reference}
+          - {server: fixed-candidate, client: reference}
         feature:
           - basic
           - lines-score
@@ -54,11 +207,9 @@ jobs:
         with:
           pattern: build-*
           path: builds
-          run-id: ${{ env.BUILD_RUN }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Fetch the debug server and the debug client
         run: |
-          mkdir -p reference/site out
+          mkdir -p reference out
           curl --fail --silent --show-error --location --retry 3 \
             --output reference/debug-server.gz "$REFERENCE_URL/debug-server.gz"
           curl --fail --silent --show-error --location --retry 3 \
@@ -70,25 +221,26 @@ jobs:
           ls -la reference reference/client/site
       - name: Put the pair together
         run: |
-          for snapshot in baseline candidate; do
-            mkdir -p "snap/$snapshot"
-            tar -xf "builds/build-$snapshot/build-$snapshot.tar" -C "snap/$snapshot"
-          done
+          unpack() {
+            mkdir -p "snap/$1"
+            tar -xf "builds/build-$1/build-$1.tar" -C "snap/$1"
+          }
           mkdir -p build/site
           if [ "$SERVER" = reference ]; then
             cp reference/debug-server build/server
           else
+            unpack "$SERVER"
             cp "snap/$SERVER/build/server" build/server
           fi
           chmod +x build/server
-          cp snap/baseline/build/config.json build/
+          cp snapshots/fixed-baseline/server/config.json build/
           if [ "$CLIENT" = reference ]; then
-            cp reference/client/site/index.html reference/client/site/client.js \
-              reference/client/site/client_bg.wasm build/site/
+            site=reference/client/site
           else
-            cp "snap/$CLIENT/build/site/index.html" "snap/$CLIENT/build/site/client.js" \
-              "snap/$CLIENT/build/site/client_bg.wasm" build/site/
+            unpack "$CLIENT"
+            site=snap/$CLIENT/build/site
           fi
+          cp "$site/index.html" "$site/client.js" "$site/client_bg.wasm" build/site/
           sha256sum build/server build/site/* | tee out/pair.sha256
       - name: Install dependencies
         run: |
@@ -126,9 +278,9 @@ jobs:
           name: result-${{ matrix.feature }}-${{ env.PAIR }}
           path: result/
 
-  # Pass or fail per feature and pair (server+client) in the run's summary
+  # Pass or fail per check and snapshot, and per feature and pair
   summary:
-    needs: play
+    needs: [snapshots, build, checks, play]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -140,6 +292,8 @@ jobs:
           path: results
       - name: Write the summary
         run: |
-          python3 regression/summary.py table results \
-            '["reference+reference", "reference+baseline", "reference+candidate", "baseline+reference", "candidate+reference"]' \
+          columns='["fixed-baseline", "fixed-candidate", "reference+reference",
+            "reference+fixed-baseline", "reference+fixed-candidate",
+            "fixed-baseline+reference", "fixed-candidate+reference"]'
+          python3 regression/summary.py table results "$columns" \
             | tee -a "$GITHUB_STEP_SUMMARY"
