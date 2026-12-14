@@ -74,7 +74,7 @@ global =
 
 scoreInit =
 #(define-music-function (parser location) ()
-   #{ \scoreTweak #$(*current-piece*) #})
+   (make-music 'SequentialMusic))
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Clefs
@@ -254,7 +254,7 @@ newStaffWithLyrics =
          \set Voice . autoBeaming = ##f
          $music
        >>
-       \lyricsto $name \new Lyrics $lyrics
+       \new Lyrics \lyricsto $name { $lyrics }
      >> #}))
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

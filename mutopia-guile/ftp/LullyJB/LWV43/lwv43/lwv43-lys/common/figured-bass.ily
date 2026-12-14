@@ -50,5 +50,5 @@
                     (reverse! elements))))))
    seq-music)
 
-markupfigures=#(define-music-function (parser location music) (ly:music?)
+markupfigures=#(define-music-function (music) (ly:music?)
                  (fig-seq->markup-seq music))
