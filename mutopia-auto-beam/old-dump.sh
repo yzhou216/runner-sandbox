@@ -10,10 +10,11 @@
 # and writes the beams of each entry to OUT/beams/PIECE/ENTRY.beams and the
 # messages of LilyPond to OUT/logs/PIECE/ENTRY.log.  The published PDF
 # names the LilyPond that made it: 2.4 to 2.8 are engraved with 2.8.8,
-# 2.9 and 2.10 with 2.10.33, and later ones with 2.12.3.  Files of an older
-# series are converted with the convert-ly of that binary; a file that
-# declares 2.13 is given 2.12.3.  OUT/status.tsv gets piece, published
-# version, binary, and status.
+# 2.9 and 2.10 with 2.10.33, 2.11 and 2.12 with 2.12.3, and 2.13 with
+# LPROOT/2.13.3, a 2.12.3 with the auto-beam rules of 2.13.3.  Files of an
+# older series are converted with the convert-ly of that binary; a file
+# that declares 2.13 is given 2.12.3.  OUT/status.tsv gets piece,
+# published version, binary, and status.
 
 set -o nounset -o pipefail
 
@@ -40,6 +41,7 @@ binary_for() {
   case $(series_of "$1") in
     2.4 | 2.5 | 2.6 | 2.7 | 2.8) printf '2.8.8\n' ;;
     2.9 | 2.10) printf '2.10.33\n' ;;
+    2.13) printf '2.13.3\n' ;;
     *) printf '2.12.3\n' ;;
   esac
 }

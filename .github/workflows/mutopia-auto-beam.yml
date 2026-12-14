@@ -6,9 +6,9 @@
 # Project, as published and as LilyPond 2.26.0 engraves them.
 #
 # old      engraves the pieces of master with the old LilyPond that made
-#          their published PDFs (2.8.8, 2.10.33, or 2.12.3) and prints
-#          their beams; skipped when old-run.txt names a run to take them
-#          from
+#          their published PDFs (2.8.8, 2.10.33, 2.12.3, or 2.12.3 with the
+#          auto-beam rules of 2.13.3) and prints their beams; skipped when
+#          old-run.txt names a run to take them from
 # new      engraves the pieces of the commit in commit.txt with LilyPond
 #          2.26.0 and the tooling of collection-pages at a4f174ed9, runs
 #          check-pieces and check-glyphs, prints their beams, and compares
@@ -57,6 +57,22 @@ jobs:
             ls "/opt/lp/$v" "/opt/lp/$v/bin"
             "/opt/lp/$v/bin/lilypond" --version | head -n 1
           done
+      # No binary of 2.13.3 is published; its auto-beam rules differ from
+      # those of 2.12.3 only in scm files
+      - name: Install LilyPond 2.12.3 with the auto-beam rules of 2.13.3
+        if: steps.plan.outputs.run == ''
+        run: |
+          mkdir -p /opt/lp/2.13.3
+          sh lilypond-2.12.3.sh --batch --prefix /opt/lp/2.13.3 >install-2.13.3.log 2>&1 || { cat install-2.13.3.log; exit 1; }
+          for f in auto-beam music-functions; do
+            curl --silent --show-error --fail --location --retry 3 -o "$f-2.13.3.scm" \
+              "https://gitlab.com/lilypond/lilypond/-/raw/release/2.13.3-0/scm/$f.scm"
+          done
+          python3 sandbox/mutopia-auto-beam/emulate-2.13.3.py \
+            /opt/lp/2.13.3/lilypond/usr/share/lilypond/current/scm auto-beam-2.13.3.scm music-functions-2.13.3.scm
+          diff /opt/lp/2.12.3/lilypond/usr/share/lilypond/current/scm/music-functions.scm \
+            /opt/lp/2.13.3/lilypond/usr/share/lilypond/current/scm/music-functions.scm || true
+          grep --count 'beat-grouping' /opt/lp/2.13.3/lilypond/usr/share/lilypond/current/scm/auto-beam.scm
       - name: Engrave and print the beams
         if: steps.plan.outputs.run == ''
         run: |
