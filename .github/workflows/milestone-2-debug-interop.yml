@@ -1,0 +1,145 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The milestone-2 game's server and client against the instructor's debug
+# server and debug client, every feature played in Firefox under Xvfb by the
+# regression suite of milestone-2/2026-12-10-regression
+name: milestone-2 debug interop
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+permissions:
+  actions: read
+  contents: read
+env:
+  # Run of milestone-2/2026-12-10-regression whose builds are reused:
+  # baseline (server 87f4def, client 37701cb) and candidate (cleanup/server
+  # 0dec6a9, cleanup/client 166bae3)
+  BUILD_RUN: 49023378763
+  REFERENCE_URL: https://www.cs.usfca.edu/~memre/272
+jobs:
+  play:
+    name: ${{ matrix.feature }} (${{ matrix.pair.server }} server, ${{ matrix.pair.client }} client)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        pair:
+          - {server: reference, client: reference}
+          - {server: reference, client: baseline}
+          - {server: reference, client: candidate}
+          - {server: baseline, client: reference}
+          - {server: candidate, client: reference}
+        feature:
+          - basic
+          - lines-score
+          - hard-drop
+          - hold
+          - game-over
+          - multi-client-stop
+    env:
+      FEATURE: ${{ matrix.feature }}
+      SERVER: ${{ matrix.pair.server }}
+      CLIENT: ${{ matrix.pair.client }}
+      PAIR: ${{ matrix.pair.server }}+${{ matrix.pair.client }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: build-*
+          path: builds
+          run-id: ${{ env.BUILD_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch the debug server and the debug client
+        run: |
+          mkdir -p reference/site out
+          curl --fail --silent --show-error --location --retry 3 \
+            --output reference/debug-server.gz "$REFERENCE_URL/debug-server.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output reference/debug-client.zip "$REFERENCE_URL/debug-client.zip"
+          (cd reference && sha256sum debug-server.gz debug-client.zip) \
+            | tee out/reference.sha256
+          gunzip reference/debug-server.gz
+          python3 -I -m zipfile -e reference/debug-client.zip reference/client
+          ls -la reference reference/client/site
+      - name: Put the pair together
+        run: |
+          for snapshot in baseline candidate; do
+            mkdir -p "snap/$snapshot"
+            tar -xf "builds/build-$snapshot/build-$snapshot.tar" -C "snap/$snapshot"
+          done
+          mkdir -p build/site
+          if [ "$SERVER" = reference ]; then
+            cp reference/debug-server build/server
+          else
+            cp "snap/$SERVER/build/server" build/server
+          fi
+          chmod +x build/server
+          cp snap/baseline/build/config.json build/
+          if [ "$CLIENT" = reference ]; then
+            cp reference/client/site/index.html reference/client/site/client.js \
+              reference/client/site/client_bg.wasm build/site/
+          else
+            cp "snap/$CLIENT/build/site/index.html" "snap/$CLIENT/build/site/client.js" \
+              "snap/$CLIENT/build/site/client_bg.wasm" build/site/
+          fi
+          sha256sum build/server build/site/* | tee out/pair.sha256
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xdotool ffmpeg \
+            x11-xserver-utils
+          firefox --version
+      - name: Play ${{ matrix.feature }}
+        env:
+          M2_BUILD: build
+          M2_OUT: out
+          M2_SNAPSHOT: ${{ env.PAIR }}
+        run: |
+          case $FEATURE in
+            multi-client-*)
+              python3 -u regression/multi-client.py "${FEATURE#multi-client-}" ;;
+            *) python3 -u "regression/$FEATURE.py" ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.feature }}-${{ env.PAIR }}
+          path: out/
+      - name: Record the result
+        if: always()
+        env:
+          STATUS: ${{ job.status }}
+        run: |
+          mkdir -p result
+          python3 regression/summary.py record "$FEATURE" "$PAIR" \
+            "$STATUS" out/result.json | tee result/feature.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.feature }}-${{ env.PAIR }}
+          path: result/
+
+  # Pass or fail per feature and pair (server+client) in the run's summary
+  summary:
+    needs: play
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: results
+      - name: Write the summary
+        run: |
+          python3 regression/summary.py table results \
+            '["reference+reference", "reference+baseline", "reference+candidate", "baseline+reference", "candidate+reference"]' \
+            | tee -a "$GITHUB_STEP_SUMMARY"
