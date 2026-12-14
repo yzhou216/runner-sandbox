@@ -1,0 +1,102 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the pieces that each open pull request of
+# MutopiaProject/MutopiaProject adds or changes, with piece engrave from the
+# flake of pull request 1149 (LilyPond 2.26.0), one job per pull request.
+# Each job keeps the engraved files and the LilyPond log.
+name: mutopia engrave open prs
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  REPO: https://github.com/MutopiaProject/MutopiaProject
+  PIECE_SHA: 7a1c1e7cf091806e56aa5081e88a43f717158be7
+jobs:
+  engrave:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { pr: 1169, head: 266db981ef3c7a069e5277932201ecf5b73b48c1, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1161, head: d2e67a2967e1c102b7761db256317f018d9bfaa1, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1160, head: bd65659bee2ef46f93723c2f9a063ef9f7e61c53, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1159, head: bb9d2000f82a107cce710dc2ab0caf197c12d2d8, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1158, head: beaa935fa9fd75b4c3417f03df76497a4215e72e, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1157, head: d5698b9c9e9ad529078be1c257d67d85cc07f605, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1156, head: 41baca520cdae45183cd6c27f506c6a30fcf078c, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1155, head: 27b6004ef364dfe53ce31c164392a6fa15f71ad8, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1149, head: 7a1c1e7cf091806e56aa5081e88a43f717158be7, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1146, head: a1428d25bb6e7c761b5e49f563a2937807e4742e, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1142, head: 4fec1e6ddc57a3667c6b50c1db5ca483b358ae59, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1141, head: 617d7152b60b77abad9f708e451efd83cf4ec802, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1140, head: 8c1d93f7fa3588fd2d77a999906c2276b4a232cc, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1138, head: 25bb958f15f4c2ef06ac8044e65b8fe9d17f5b90, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1132, head: a886660376b7603bf07080f7ca649c677ed54686, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1130, head: e790d3f611fb54578cc820c53d46f149debb1d72, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1129, head: 9fd8bfbd9bec422ae7a0e21f2635a2f3c9bdb9f5, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1123, head: d8202902182f6d71f05f8a4b733e4ede61e02e08, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1121, head: e38bff04129df4c170ec819a587515df234a2c42, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1114, head: af0288ec8ec3561d418e7d40ac257d8947f43860, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1113, head: 9ffd64cb9612bb392aa09c9362aa396decb00ba3, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1112, head: 594a690d5142ceb0438a5754c0efd42ceb214cfd, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1111, head: 8c6cb44387fb50ebd985fbab79bbdf9c07b7eedc, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1108, head: 84765b6a863bd70e5fe4a13ea0ed2e3f89f69bc1, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1104, head: cc59100b0d6d6ec1fed0b16ec6aacf1ed9beb84d, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1103, head: 1c5b21fee516f01c31181eb73188d8e44f28ce17, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1102, head: b0c78e3559904e985d8b5f14e5ecefdda349bcb7, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1101, head: 3f668c853132973d2c405ddc8ecc7ceba1354091, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1100, head: ac3c3c56bf3093166e7708e3ba504664e3cd408e, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1099, head: 94d0b64877957f6560c527a0c72db843b1be306d, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1098, head: d88d65d4b6d8eff26427c2095047858bb373646f, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1097, head: d0de32331ecf5cdbb599a56cccb9b5e5b4c0c9ee, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1096, head: 33f637f417a0d531cad543063ea8df637c484cac, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1093, head: a6635d775714b413e5fcde688f198133987fbd1f, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1091, head: 309626b2e44eaadadf65e71ff8564397c5ef0dda, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1088, head: 9b8cf8f46bf50c5e6c0f8e9c0ed725c6f46e4acc, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1085, head: 7637bc8883d086642c23775921068454338b3da3, base: 918971593735f2dbf4864f289767b8d59a7d950e }
+          - { pr: 1081, head: 07701caa4d51808a6a13e9ba0a14f75701181c92, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1072, head: f79582d855a80404688f1e39a3d4809f01c82c3b, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1071, head: 0add97277ec1d8cfb5189f16a0b7ede54c5a6996, base: 45adc625c23075a8930f9fb42bd737a743b9812f }
+          - { pr: 1069, head: 24b7252217ac4e05c5899593a3ee4e06eb07381a, base: 45adc625c23075a8930f9fb42bd737a743b9812f }
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch the head and the base of the pull request
+        run: |
+          git init --quiet mutopia
+          cd mutopia
+          git remote add origin "$REPO"
+          git fetch --quiet --depth 1 origin "${{ matrix.head }}" "${{ matrix.base }}"
+          git checkout --quiet --detach "${{ matrix.head }}"
+      - name: Fetch piece
+        run: nix build --out-link piece "github:MutopiaProject/MutopiaProject/$PIECE_SHA#piece"
+      - name: Engrave the pieces that the pull request adds or changes
+        run: |
+          mkdir -p out
+          cd mutopia
+          mapfile -t pieces < <(git diff --name-only --diff-filter=AMR "${{ matrix.base }}" HEAD -- '*.ly' '*.ily' |
+            sed -E 's#/[^/]*$##; s#(^|/)[^/]*-lys(/.*)?$##' | sort -u)
+          printf '%s\n' "${pieces[@]}" | tee ../out/pieces.txt
+          status=0
+          ../piece/bin/piece engrave -o ../out/engraved "${pieces[@]}" >../out/engrave.log 2>&1 || status=$?
+          cat ../out/engrave.log
+          printf 'status %s\n' "$status" | tee ../out/status.txt
+          printf 'warnings %s\n' "$(grep -ciE 'warning|error' ../out/engrave.log)" | tee --append ../out/status.txt
+          exit "$status"
+      - name: Pack the engraved files
+        if: always()
+        run: tar --create --gzip --file=pr-${{ matrix.pr }}.tar.gz out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pr-${{ matrix.pr }}
+          path: pr-${{ matrix.pr }}.tar.gz
