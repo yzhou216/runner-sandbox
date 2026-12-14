@@ -1,0 +1,82 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Preview of the Mutopia Project manual: nix build of packages.manual of the
+# flake of MutopiaProject/MutopiaProject at MUTOPIA_SHA, whose single HTML
+# file is served from this runner through a Cloudflare quick tunnel.  The
+# manual links only within its own page, so it needs no base path.
+name: mutopia manual preview
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  # Minutes the preview stays up
+  MINUTES: 60
+  MUTOPIA_SHA: a5eb26738a824825b391f87b3ee0acdf1657892c
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build the manual
+        run: |
+          mkdir --parents logs site
+          nix build --print-build-logs \
+            "github:MutopiaProject/MutopiaProject/$MUTOPIA_SHA#manual" 2>&1 |
+            tee logs/build.log
+          cp result/share/doc/mutopia/mutopia.html site/
+          printf '<meta http-equiv="refresh" content="0; url=mutopia.html">\n' >site/index.html
+          ls -l site
+      - name: Serve site/ through a quick tunnel
+        run: |
+          mkdir --parents logs
+          nohup python3 -m http.server 8000 --bind 127.0.0.1 --directory site \
+            >logs/server.log 2>&1 &
+          curl --fail --silent --show-error --location --output cloudflared \
+            https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x cloudflared
+          nohup ./cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8000 \
+            >logs/tunnel.log 2>&1 &
+          url=
+          for _ in $(seq 60); do
+            url=$(grep --only-matching --max-count=1 'https://[a-z0-9-]*\.trycloudflare\.com' logs/tunnel.log) &&
+              break
+            sleep 2
+          done
+          if [ -z "$url" ]; then
+            cat logs/tunnel.log
+            exit 1
+          fi
+          # The new host name takes a few seconds to resolve
+          for _ in $(seq 30); do
+            curl --fail --silent --output /dev/null "$url/" && break
+            sleep 4
+          done
+          curl --fail --silent --show-error --output /dev/null "$url/"
+          echo "$url/" >url.txt
+      # Artifacts can be downloaded while the run is still going
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview-url
+          path: url.txt
+      - name: Keep the preview up
+        run: |
+          for _ in $(seq "$MINUTES"); do
+            pgrep --exact cloudflared >/dev/null || { echo 'cloudflared exited'; exit 1; }
+            sleep 60
+          done
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs
+          path: logs
