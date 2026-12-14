@@ -106,6 +106,19 @@ jobs:
           pieces=$(tr '\n' ' ' <../sandbox/mutopia-auto-beam/pieces.txt)
           nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" check-pieces check-glyphs 2>&1 |
             tee ../new/make.log
+      - name: Engrave the pieces whose entry another file includes
+        if: always()
+        run: |
+          # contrapunctusXVI and XVII need the entries.diff of the failure
+          # triage, which is not part of a4f174ed9
+          patch --strip=1 --forward --input=../sandbox/mutopia-auto-beam/entries.diff
+          nix develop --command make --keep-going BUILD=build-entries DIST=dist-entries \
+            PIECES_UNDER="BachJS/BWV1080/contrapunctusXVI BachJS/BWV1080/contrapunctusXVII" check-pieces 2>&1 |
+            tee ../new/make-entries.log
+          git checkout -- build-aux/engrave-piece.sh
+          mkdir -p ../new/entries
+          cp -r build-entries/meta build-entries/logs ../new/entries/
+          cp -r dist-entries/ftp/BachJS/BWV1080/contrapunctusXVI dist-entries/ftp/BachJS/BWV1080/contrapunctusXVII dist/ftp/BachJS/BWV1080/
       - name: Print the beams
         if: always()
         run: |

@@ -25,8 +25,13 @@
 #(define (beamdump-stems beam)
    (let ((s (ly:grob-object beam 'stems)))
      (cond ((list? s) s)
-           ((and (defined? 'ly:grob-array->list) (not (null? s)))
-            (ly:grob-array->list s))
+           ((defined? 'ly:grob-array->list) (ly:grob-array->list s))
+           ((defined? 'ly:grob-array-length)
+            (let loop ((i (1- (ly:grob-array-length s))) (acc '()))
+              (if (< i 0)
+                  acc
+                  (loop (1- i) (cons (ly:grob-array-ref s i) acc)))))
+           ((list? (ly:grob-property beam 'stems)) (ly:grob-property beam 'stems))
            (else '()))))
 
 #(define (beamdump beam)
