@@ -4,17 +4,20 @@
 
 # Engraving of the pieces whose scores the rule of build-aux/engrave-piece.sh
 # does not find, with the tooling of yzhou216/MutopiaProject entries-tooling
-# (NEW, four commits on build-system at OLD).
+# (NEW, five commits on build-system at OLD).
 #
 # sample   engraves the 50 pieces of mutopia-entries/sample.txt with OLD and
 #          with NEW and compares the names of the files, the members of the
 #          archives, the metadata, and the bytes with compare.py.
 # engrave  applies the piece commits of treewide/entries from patches/ and
-#          engraves a list with check-glyphs: operas.txt, the six Sceaux
-#          editions; rest.txt, the other twelve pieces of the entries
-#          workstream and the six Japanese ones; others.txt, the pieces of
-#          other workstreams whose scores the rule now finds, with the fixes
-#          of their first errors from fix.py of the failure triage.
+#          engraves a list with check-glyphs: rest.txt, the twelve pieces of
+#          the entries workstream other than the Sceaux editions, with the
+#          six Japanese ones; haydn.txt, the six quartets of HaydnFJ/O76;
+#          others.txt, the six Sceaux editions of the entries workstream and
+#          the pieces of other workstreams whose scores the rule now finds,
+#          with the fixes of their first errors from fix.py of the failure
+#          triage.  The pieces of expected-failures.txt fail on errors of
+#          their sources.
 name: mutopia entries
 on: push
 concurrency:
@@ -24,7 +27,7 @@ env:
   PROJECT: MutopiaProject/MutopiaProject
   FORK: yzhou216/MutopiaProject
   OLD: eb85d8717c5a94bdb454acbc98e26c34092ecf53
-  NEW: 25e2a2680ef6aa5c753f39f2e2b1a2078147819f
+  NEW: 0ff49245b80e2930008919ef3284d6c395af386e
 defaults:
   run:
     shell: bash
@@ -85,7 +88,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        list: [operas, rest, others]
+        list: [rest, haydn, others]
     env:
       DIR: ../sandbox/mutopia-entries
       LIST: ../sandbox/mutopia-entries/${{ matrix.list }}.txt
