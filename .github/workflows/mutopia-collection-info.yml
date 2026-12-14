@@ -1,0 +1,163 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Collection pages of the Mutopia Project at the collection-info branch of
+# the fork, which shows collections/KEY/collection-info.dat on the page of
+# each collection and publishes the files that it links to.  The site job
+# builds one piece of each collection and the books of the collections,
+# then the whole archive from the catalog of an earlier build, each under /
+# and /MutopiaProject/, checks every collection page and its links, and
+# checks that make rebuilds the site when a file under collections/
+# changes.  The flake job runs nix flake check.
+name: mutopia collection info
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: yzhou216/MutopiaProject
+  PROJECT_SHA: defabc5477f4856ced045fd1b8f80c54d157f823
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      # One engraved piece of each collection, the smallest in the catalog,
+      # and the Haydn quartets of haystrq, which did not engrave there
+      PIECES_UNDER: >-
+        ftp/Anonymous/gimo-359
+        ftp/Anonymous/lanative
+        ftp/BachJS/BWV997/bwv997-03sarabande
+        ftp/BlakeB/Blake_op_2/Blake_op2_no_2
+        ftp/HaydnFJ/O76
+        ftp/MozartWA/KV421/k421
+        ftp/MozartWA/KV487/no10
+        ftp/SorF/O1/sor_op_1_4
+        ftp/SorF/O2/sor_op2_nr4
+        ftp/Traditional/greensleeves
+      CHECK: python3 -I ../sandbox/mutopia-collection-info/check-collections.py
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.PROJECT_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: mkdir -p logs
+      - name: Build the pieces, the books, and the site
+        run: nix develop --command make --jobs=4 site 2>&1 | grep -v '^write \|^copy ' | tee logs/small.log
+      - name: Check the collection pages under /
+        run: $CHECK dist / . | tee logs/check-small.txt
+      - name: Build and check the site under /MutopiaProject/
+        run: |
+          nix develop --command make site SITE_PATH=/MutopiaProject/ DIST=dist-path 2>&1 |
+            grep -v '^write \|^copy ' | tee logs/small-path.log
+          $CHECK dist-path /MutopiaProject/ . | tee logs/check-small-path.txt
+      # The catalog of the earlier build, with the descriptions that
+      # site/catalog.jq gives the collections
+      - name: Build the whole archive from the earlier catalog
+        run: |
+          args=()
+          for f in collections/*/collection-info.dat; do
+            key=${f#collections/}
+            args+=(--rawfile "info_${key%%/*}" "$f")
+          done
+          # shellcheck disable=SC2016
+          nix develop --command jq "${args[@]}" \
+            '.collections |= map(. + ($ARGS.named["info_" + .key] | if . then {description: .} else {} end))' \
+            ../sandbox/mutopia-collection-info/catalog.json >full-catalog.json
+          for path in / /MutopiaProject/; do
+            dist=dist-full${path//\//-}
+            nix develop --command make site CATALOG="$PWD/full-catalog.json" \
+              --old-file="$PWD/full-catalog.json" SITE_PATH="$path" DIST="${dist%-}" 2>&1 |
+              grep -v '^write \|^copy ' | tee "logs/full${path//\//-}log"
+          done
+      - name: Check the collection pages of the whole archive
+        run: |
+          status=0
+          $CHECK dist-full / . | tee logs/check-full.txt || status=1
+          $CHECK dist-full-MutopiaProject /MutopiaProject/ . | tee logs/check-full-path.txt || status=1
+          exit "$status"
+      # make --question exits 0 when the target is up to date and 1 when it
+      # would rebuild it
+      - name: Check that make rebuilds the site when collections/ changes
+        run: |
+          set -x
+          q() { nix develop --command make --question "$@"; }
+          rebuilt() {
+            if q "$@"; then
+              printf 'NOT rebuilt: %s\n' "$*"
+              return 1
+            fi
+            printf 'rebuilt: %s\n' "$*"
+          }
+          ok=0
+          q dist/index.html || { echo 'NOT up to date after the build'; ok=1; }
+          touch collections/gimo/collection-info.dat
+          rebuilt dist/index.html || ok=1
+          rebuilt build/catalog.json || ok=1
+          nix develop --command make site >/dev/null
+          q dist/index.html || ok=1
+          touch collections/mozstrq/notes-1.png
+          rebuilt dist/index.html || ok=1
+          q build/catalog.json || ok=1
+          nix develop --command make site >/dev/null
+          rm collections/lancers/collection-info.dat
+          rebuilt build/catalog.json || ok=1
+          git checkout -- collections
+          nix develop --command make site >/dev/null
+          touch collections/sorop2/sor_op2.ly
+          rebuilt build/books/sorop2/sor_op2.stamp || ok=1
+          q build/books/sorop1/boekje.stamp || ok=1
+          nix develop --command make --dry-run books | tee logs/books-dry-run.txt
+          exit "$ok"
+      - name: Render the first pages of the books
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p logs/books
+          for pdf in build/books/*/*/*.pdf; do
+            nix shell nixpkgs#poppler-utils --command pdfinfo "$pdf" | grep -E '^(Pages|Page size)' |
+              sed "s|^|${pdf##*/}: |" | tee --append logs/books/pdfinfo.txt
+            nix shell nixpkgs#poppler-utils --command pdftoppm -png -r 50 -f 1 -l 2 "$pdf" "logs/books/$(basename "$pdf" .pdf)"
+          done
+      - if: always()
+        run: |
+          tar --create --file=evidence.tar --exclude='*/ftp' --exclude='*/pagefind' --exclude='*/piece' \
+            logs build/books build/catalog.json full-catalog.json \
+            dist dist-path dist-full/collection dist-full/css dist-full-MutopiaProject/collection || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence
+          path: mutopia/evidence.tar
+          retention-days: 30
+  flake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.PROJECT_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: nix flake check --print-build-logs 2>&1 | tee flake-check.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: flake-check
+          path: mutopia/flake-check.log
+          retention-days: 30
