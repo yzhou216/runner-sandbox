@@ -3,20 +3,20 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Engravings of AbtF/Vocalise1, converted to LilyPond 2.26, that vary one
-# factor each.  Run in the shell of the Mutopia flake, from the root of the
-# sandbox, with the unwrapped LilyPond of its nixpkgs at lp-unwrapped.
+# Engravings of AbtF/Vocalise1 of the Mutopia Project that separate the
+# environment, the options of build-aux/engrave-piece.sh, and the sandbox of
+# nix build.  Run from the root of the sandbox, with the project in mutopia/.
 set -o nounset -o pipefail
 root=$PWD
 out=$root/out
 mkdir -p "$out" work
-export HOME=$root/home
 cp mutopia/ftp/AbtF/Vocalise1/Vocalise1.ly work/
-cd work
-convert-ly --loglevel=WARN --edit Vocalise1.ly
-sed --expression='s/\\with-url #"[^"]*"//g' Vocalise1.ly >no-url.ly
-sed --expression='s/№/No./' Vocalise1.ly >ascii-title.ly
-common=(--loglevel=WARNING -dno-point-and-click -dpaper-size=a4)
+fields=(title subtitle composer opus poet lyricist instrument style source
+  license licence copyright date metre meter arranger maintainer
+  maintainerEmail maintainerWeb moreInfo lastupdated footer)
+headers=()
+for field in "${fields[@]}"; do headers+=(--header="$field"); done
+common=(--loglevel=WARNING -dno-point-and-click -dpaper-size=a4 -dpreview)
 run() {
   local name=$1 rc=0
   shift
@@ -24,13 +24,25 @@ run() {
   "$@" >"$out/$name/log" 2>&1 || rc=$?
   printf '%s: exit %s\n' "$name" "$rc" >>"$out/summary.txt"
   printf '=== %s: exit %s\n' "$name" "$rc"
-  tail -n 6 "$out/$name/log"
+  grep --invert-match 'no glyph' "$out/$name/log" | tail -n 8
 }
-run default lilypond "${common[@]}" -dpreview --header=title -o "$out/default/v" Vocalise1.ly
-run no-gs-api lilypond "${common[@]}" -dpreview -dno-gs-api -o "$out/no-gs-api/v" Vocalise1.ly
-run no-preview lilypond "${common[@]}" -o "$out/no-preview/v" Vocalise1.ly
-run no-url lilypond "${common[@]}" -dpreview -o "$out/no-url/v" no-url.ly
-run ascii-title lilypond "${common[@]}" -dpreview -o "$out/ascii-title/v" ascii-title.ly
-run unwrapped "$root/lp-unwrapped/bin/lilypond" "${common[@]}" -dpreview -o "$out/unwrapped/v" Vocalise1.ly
-run debug lilypond --loglevel=DEBUG -dno-point-and-click -dpaper-size=a4 -dpreview -o "$out/debug/v" Vocalise1.ly
+shell() { nix develop ./mutopia --command "$@"; }
+shell convert-ly --loglevel=WARN --edit work/Vocalise1.ly
+cd work || exit 1
+run headers shell lilypond "${common[@]}" "${headers[@]}" -o "$out/headers/v" Vocalise1.ly
+run copyright shell lilypond "${common[@]}" --header=copyright -o "$out/copyright/v" Vocalise1.ly
+run c-locale shell env -i PATH="$PATH" HOME="$root/home-c" lilypond "${common[@]}" -o "$out/c-locale/v" Vocalise1.ly
+run c-locale-headers shell env -i PATH="$PATH" HOME="$root/home-c" lilypond "${common[@]}" "${headers[@]}" -o "$out/c-locale-headers/v" Vocalise1.ly
+cd "$root/mutopia" || exit 1
+run make-shell shell make pieces PIECES_UNDER=AbtF/Vocalise1 BUILD="$out/make-shell/build" DIST="$out/make-shell/dist"
+cp "$out/make-shell/build/logs/AbtF/Vocalise1.log" "$out/make-shell/piece.log" 2>/dev/null
+cd "$root" || exit 1
+nix config show sandbox | sed 's/^/sandbox: /' >>"$out/summary.txt"
+system=$(nix eval --impure --raw --expr builtins.currentSystem)
+run nix-build nix build --print-build-logs --out-link result --impure --expr "(((builtins.getFlake (toString ./mutopia)).packages.$system.default.override { pieces = [ \"AbtF/Vocalise1\" ]; }).overrideAttrs (o: { doCheck = false; postInstall = \"cp -r build/logs \$out/logs\n\"; }))"
+cp result/logs/AbtF/Vocalise1.log "$out/nix-build/piece.log" 2>/dev/null
+for log in "$out"/*/piece.log; do
+  printf '=== %s\n' "$log"
+  grep --invert-match 'no glyph' "$log" | head -n 12
+done
 cat "$out/summary.txt"
