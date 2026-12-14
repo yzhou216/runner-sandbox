@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Hermetic build of the Mutopia Project website: nix build of the
-# packages.default of the flake of yzhou216/MutopiaProject at BASE_SHA with
-# the patches in mutopia-patches/ applied, through mutopia-website.nix,
-# which also installs the LilyPond log and the metadata of every piece.
+# packages.default of the flake of yzhou216/MutopiaProject at BASE_SHA,
+# through mutopia-website.nix, which also installs the LilyPond log and the
+# metadata of every piece.
 name: mutopia nix full build
 on: push
 concurrency:
@@ -16,7 +16,7 @@ defaults:
     shell: bash
 env:
   BASE_REPO: https://github.com/yzhou216/MutopiaProject
-  BASE_SHA: 6ad976bd34ee4b153d84f04f5c9d76110dd3f50e
+  BASE_SHA: ea209cd314a0fa126186bb5c26a6d089c41a2540
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,14 +29,12 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Clone the fork at the base commit and apply the patches
+      - name: Clone the fork at the commit
         run: |
           git clone --quiet --no-checkout "$BASE_REPO" mutopia
           cd mutopia
           git checkout --quiet --detach "$BASE_SHA"
-          git -c user.name='Runner Sandbox' -c user.email=runner-sandbox@localhost \
-            am --quiet ../sandbox/mutopia-patches/*.patch
-          git log --format='%H %s' -4
+          git log --format='%H %s' -6
           echo "FLAKE=git+file://$PWD" >>"$GITHUB_ENV"
       - name: Record the runner
         run: |
@@ -74,7 +72,9 @@ jobs:
         run: |
           pieces=(AbtF/Vocalise1 BachJS/BWV568/bwv-568 ChopinFF/O28/Chop-28-11
             GiulianiM/O51/giuliani-o51-02 TchaikovskyPI/O35/tchai_op35
-            KopylovA/kopylov-gladsome-light SchubertF/D120/SchubertF-D120-TrostInThraenen)
+            KopylovA/kopylov-gladsome-light SchubertF/D120/SchubertF-D120-TrostInThraenen
+            BuxtehudeD/MembraJesuNostri PurcellH/Z135/JehovaQuamMulti
+            SardainL/petitefille BachJS/BWV248/Bach_BrichAn)
           (cd result/ftp && find "${pieces[@]}" -name '*-a4*') |
             tar --create --file=out/scores.tar --directory=result/ftp --files-from=-
           tar --list --verbose --file=out/scores.tar
