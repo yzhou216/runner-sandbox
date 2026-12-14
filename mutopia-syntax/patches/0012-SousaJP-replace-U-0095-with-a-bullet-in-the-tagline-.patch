@@ -1,0 +1,58 @@
+From 28b3cfa794624bf45fb43f99ad528b328b73f577 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 07:51:55 -0800
+Subject: [PATCH 12/12] SousaJP: replace U+0095 with a bullet in the tagline of
+ three marches
+
+The taglines of TheGladiator, TheInvincibleEagle, and TheLibertyBell
+hold U+0095, the bullet 0x95 of Windows-1252 read as Latin-1, which no
+font of the build draws, so make check-glyphs fails for them.  Write
+U+2022, the bullet of the same tagline in the other pieces.
+---
+ ftp/SousaJP/TheGladiator/TheGladiator.ly             | 2 +-
+ ftp/SousaJP/TheInvincibleEagle/TheInvincibleEagle.ly | 2 +-
+ ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly         | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/ftp/SousaJP/TheGladiator/TheGladiator.ly b/ftp/SousaJP/TheGladiator/TheGladiator.ly
+index 54b630c4e..57ff89ce5 100644
+--- a/ftp/SousaJP/TheGladiator/TheGladiator.ly
++++ b/ftp/SousaJP/TheGladiator/TheGladiator.ly
+@@ -17,7 +17,7 @@
+   lastupdated = "2005-10-30"
+ 
+   footer = "Mutopia-2005/11/19-623"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 }  \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
++  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ 
+ }
+ 
+diff --git a/ftp/SousaJP/TheInvincibleEagle/TheInvincibleEagle.ly b/ftp/SousaJP/TheInvincibleEagle/TheInvincibleEagle.ly
+index a1800f2fc..c0a5a3af9 100644
+--- a/ftp/SousaJP/TheInvincibleEagle/TheInvincibleEagle.ly
++++ b/ftp/SousaJP/TheInvincibleEagle/TheInvincibleEagle.ly
+@@ -17,7 +17,7 @@
+   lastupdated = "2005-10-30"
+ 
+   footer = "Mutopia-2005/11/09-624"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 }  \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
++  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ 
+ }
+ 
+diff --git a/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly b/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly
+index 59d9be51f..ee3b731de 100644
+--- a/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly
++++ b/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly
+@@ -17,7 +17,7 @@
+   lastupdated = "2005-10-30"
+ 
+   footer = "Mutopia-2005/11/09-625"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 }  \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
++  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ 
+ }
+ 
+-- 
+2.56.1
+

@@ -1,0 +1,108 @@
+From 5d3c74805f26502db747442d98b0a831afd808e6 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 04:07:48 -0800
+Subject: [PATCH 02/12] SchubertF: write the pitch of the outer \relative as
+ do'
+
+The convert-ly rule of LilyPond 2.17.15 gives a \relative without a
+pitch the pitch c', which these six pieces, written for 2.11 with
+\include "italiano.ly", do not take as a note: LilyPond 2.26 fails with
+"wrong type for argument 2.  Expecting music".  Write the pitch do',
+the same octave, in the \relative that holds the voices of the score.
+
+- D706/SchubertF-D706-Psalm23
+- D962/SchubertF-D962-TantumErgo
+- D983/SchubertF-D983A_Liebe
+- D983/SchubertF-D983B_ZumRundetanz
+- D983/SchubertF-D983C_DieNacht
+- D983/SchubertF-D983_Juenglingswonne
+---
+ .../D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly       | 2 +-
+ .../D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly | 2 +-
+ .../D983/SchubertF-D983A_Liebe/SchubertF-D983A_Liebe.ly         | 2 +-
+ .../SchubertF-D983B_ZumRundetanz.ly                             | 2 +-
+ .../D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly   | 2 +-
+ .../SchubertF-D983_Juenglingswonne.ly                           | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly b/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
+index 4a1a7c9f4..a62b7c7db 100644
+--- a/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
++++ b/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
+@@ -2167,7 +2167,7 @@ dynMidiPiano = {
+ \score {
+   <<
+     \new ChoirStaff
+-    \relative <<
++    \relative do' <<
+       \new Voice = "sopranohaut" << \notePartSopranoH \dynPartSoprano >>
+       \new Lyrics \lyricsto "sopranohaut" \poemeSopranoH
+       \new Voice = "sopranobas" << \notePartSopranoB >>
+diff --git a/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly b/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
+index adf1eb015..408f2593f 100644
+--- a/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
++++ b/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
+@@ -2319,7 +2319,7 @@ noteContra = {
+       \new Staff << \noteTromboniB \dynPartTromboniB >>
+     >>
+     \new ChoirStaff
+-    \relative <<
++    \relative do' <<
+       \new Voice = "soprano" << \noteSoprano \dynPartCoro >>
+       \new Lyrics \lyricsto "soprano" \poemeA
+ 
+diff --git a/ftp/SchubertF/D983/SchubertF-D983A_Liebe/SchubertF-D983A_Liebe.ly b/ftp/SchubertF/D983/SchubertF-D983A_Liebe/SchubertF-D983A_Liebe.ly
+index a79d72625..5efa27516 100644
+--- a/ftp/SchubertF/D983/SchubertF-D983A_Liebe/SchubertF-D983A_Liebe.ly
++++ b/ftp/SchubertF/D983/SchubertF-D983A_Liebe/SchubertF-D983A_Liebe.ly
+@@ -446,7 +446,7 @@ noteMidiBassoII = {
+ \score {
+   <<
+     \new ChoirStaff
+-    \relative <<
++    \relative do' <<
+       \new Voice = "tenoreI"   << \notePartTenoreI  \dynPartTenoreI  >>
+       \new Lyrics \lyricsto "tenoreI" \poemeI
+       \new Voice = "tenoreII"  << \notePartTenoreII \dynPartTenoreI  >>
+diff --git a/ftp/SchubertF/D983/SchubertF-D983B_ZumRundetanz/SchubertF-D983B_ZumRundetanz.ly b/ftp/SchubertF/D983/SchubertF-D983B_ZumRundetanz/SchubertF-D983B_ZumRundetanz.ly
+index 73c1be97e..07f420549 100644
+--- a/ftp/SchubertF/D983/SchubertF-D983B_ZumRundetanz/SchubertF-D983B_ZumRundetanz.ly
++++ b/ftp/SchubertF/D983/SchubertF-D983B_ZumRundetanz/SchubertF-D983B_ZumRundetanz.ly
+@@ -394,7 +394,7 @@ noteMidiBassoII = {
+ \score {
+   <<
+     \new ChoirStaff
+-    \relative <<
++    \relative do' <<
+       \new Voice = "tenoreI"   << \notePartTenoreI  \dynPartTenoreI >>
+       \new Lyrics \lyricsto "tenoreI"  \poemeI
+       \new Voice = "tenoreII"  << \notePartTenoreII \dynPartTenoreI >>
+diff --git a/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly b/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly
+index 1a59bd597..3425dc15a 100644
+--- a/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly
++++ b/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly
+@@ -700,7 +700,7 @@ dynPartBassoII = {
+ \score {
+   <<
+     \new ChoirStaff
+-    \relative <<
++    \relative do' <<
+       \new Voice = "tenoreI"   << \notePartTenoreI  \dynPartTenoreI  >>
+       \new Lyrics \lyricsto "tenoreI" \poemeI
+       \new Voice = "tenoreII"  << \notePartTenoreII \dynPartTenoreII >>
+diff --git a/ftp/SchubertF/D983/SchubertF-D983_Juenglingswonne/SchubertF-D983_Juenglingswonne.ly b/ftp/SchubertF/D983/SchubertF-D983_Juenglingswonne/SchubertF-D983_Juenglingswonne.ly
+index 6c01372b0..ce62c343d 100644
+--- a/ftp/SchubertF/D983/SchubertF-D983_Juenglingswonne/SchubertF-D983_Juenglingswonne.ly
++++ b/ftp/SchubertF/D983/SchubertF-D983_Juenglingswonne/SchubertF-D983_Juenglingswonne.ly
+@@ -553,7 +553,7 @@ noteMidiBassoII = {
+ \score {
+   <<
+     \new ChoirStaff
+-    \relative <<
++    \relative do' <<
+       \new Voice = "tenoreI"   << \notePartTenoreI  \dynPartTenoreI  >>
+       \new Lyrics \lyricsto "tenoreI" \poemeI
+       \new Voice = "tenoreII"  << \notePartTenoreII \dynPartTenoreI >>
+-- 
+2.56.1
+

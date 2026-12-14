@@ -1,0 +1,1655 @@
+From 0137f42b6e87449258a83c7db6f8a037d1483982 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 04:08:59 -0800
+Subject: [PATCH 04/12] treewide: update 22 pieces with LaTeX taglines to
+ LilyPond 2.26
+
+Run convert-ly --edit --to=2.26.0 of LilyPond 2.26.0 on each file of
+the 22 pieces whose tagline is a LaTeX string joined with +, from the
+declared version, 2.4.0 to 2.4.2.  The files of MozartWA/KV477/k477
+that declare no version are converted with --from=2.4.0 --no-version,
+as the build does in its scratch copy.  convert-ly leaves the taglines
+as they are.  No other change.
+---
+ ftp/ElveyGJ/Diademata/Diademata.ly            | 11 ++-
+ ftp/EmmettDD/bmh/bmh.ly                       | 76 +++++++++----------
+ ftp/GruberFX/stille-nacht/stille-nacht.ly     |  9 ++-
+ ftp/HastingsT/TopLady/TopLady.ly              |  7 +-
+ ftp/HattonJ/DukeSt/DukeSt.ly                  | 13 ++--
+ ftp/HaydnFJ/Austria/Austria.ly                | 11 ++-
+ ftp/HolstGT/Thaxted/Thaxted.ly                | 13 ++--
+ ftp/JarmanT/Lyngham/Lyngham.ly                | 15 ++--
+ ftp/JoplinS/eugenia/eugenia.ly                | 27 ++++---
+ .../k477/k477-lys/k477-basset-horn-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-basset-horn.ly   |  8 +-
+ .../KV477/k477/k477-lys/k477-cello-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-cello.ly         |  6 +-
+ .../KV477/k477/k477-lys/k477-clarinet-part.ly |  2 +-
+ .../KV477/k477/k477-lys/k477-clarinet.ly      |  9 +--
+ ftp/MozartWA/KV477/k477/k477-lys/k477-defs.ly |  3 +-
+ .../KV477/k477/k477-lys/k477-horn1-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-horn1.ly         |  8 +-
+ .../KV477/k477/k477-lys/k477-horn2-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-horn2.ly         |  6 +-
+ ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly | 10 ++-
+ .../KV477/k477/k477-lys/k477-oboe1-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-oboe1.ly         |  4 +-
+ .../KV477/k477/k477-lys/k477-oboe2-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-oboe2.ly         |  4 +-
+ .../KV477/k477/k477-lys/k477-score.ly         | 52 ++++++-------
+ .../KV477/k477/k477-lys/k477-viola-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-viola.ly         |  6 +-
+ .../KV477/k477/k477-lys/k477-violin1-part.ly  | 46 +++++------
+ .../KV477/k477/k477-lys/k477-violin1.ly       |  6 +-
+ .../KV477/k477/k477-lys/k477-violin2-part.ly  |  4 +-
+ .../KV477/k477/k477-lys/k477-violin2.ly       |  6 +-
+ ftp/RitterC/CRson/CRson.ly                    | 13 ++--
+ ftp/SardainL/complainte/complainte.ly         | 23 +++---
+ ftp/ScheidemannH/HSpre3/HSpre3.ly             | 11 ++-
+ ftp/ScheidemannH/HSpre4/HSpre4.ly             | 11 ++-
+ ftp/ScheidemannH/HSpre5/HSpre5.ly             |  9 ++-
+ ftp/SorF/O2/sor_op2_1/sor_op2_1.ly            | 11 ++-
+ ftp/SorF/O2/sor_op2_2/sor_op2_2.ly            | 24 +++---
+ ftp/SorF/O2/sor_op2_3/sor_op2_3.ly            | 15 ++--
+ ftp/Traditional/Foundation/Foundation.ly      |  9 ++-
+ ftp/Traditional/StColumba/StColumba.ly        | 11 ++-
+ ftp/Traditional/soldiers-joy/soldiers-joy.ly  |  9 ++-
+ ftp/WeckmannM/MWfan/MWfan.ly                  | 31 ++++----
+ 44 files changed, 311 insertions(+), 242 deletions(-)
+
+diff --git a/ftp/ElveyGJ/Diademata/Diademata.ly b/ftp/ElveyGJ/Diademata/Diademata.ly
+index 116dafc24..52e9ffc47 100644
+--- a/ftp/ElveyGJ/Diademata/Diademata.ly
++++ b/ftp/ElveyGJ/Diademata/Diademata.ly
+@@ -20,7 +20,7 @@
+   tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
+ 
+ }
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ %{
+ Words include `Crown him with many crowns'
+@@ -142,7 +142,7 @@ accomp=\chordmode {
+   f:m7 bes es
+ 
+   es2 |
+-  as es bes:sus bes4 bes4:7 |
++  as es bes:5 bes4 bes4:7 |
+   es1*2
+ }
+ 
+@@ -160,12 +160,15 @@ accomp=\chordmode {
+   >>
+   \layout {
+     %indent = 0.0 \mm
+-    %linewidth= 140.0\mm
++    %line-width= 140.0\mm
+     \context {
+       \Staff \remove "Time_signature_engraver"
+     }
+   }
++  
+   \midi {
+     \tempo 2 = 100
+-  }
++    }
++
++
+ }
+diff --git a/ftp/EmmettDD/bmh/bmh.ly b/ftp/EmmettDD/bmh/bmh.ly
+index a1a113292..c98457b05 100644
+--- a/ftp/EmmettDD/bmh/bmh.ly
++++ b/ftp/EmmettDD/bmh/bmh.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.2"
++\version "2.26.0"
+ % Oh! Boatman, Haste!
+ % Transcribed directly from the second edition for the Mutopia Project.
+ \header
+@@ -70,14 +70,14 @@
+          (cdr entry))))
+ 
+ % Used for cross staff stems in the piano part:
+-stemExtend = \once \override Stem #'length = #15
+-noFlag = \once \override Stem #'flag-style = #'no-flag
++stemExtend = \once \override Stem.length = #15
++noFlag = \once \override Flag.style = #'no-flag
+ % Used to tweak the positions of dynamics to properly centre them
+ % (the usual way of centring dynamics didn't work very well):
+-smallNudgeDynamic = \once \override DynamicText #'extra-offset = #'(0 . -0.5)
+-bigNudgeDynamic = \once \override DynamicText #'extra-offset = #'(0 . -0.8)
+-nudgeCresc = \once \override DynamicLineSpanner #'padding = #0.2
+-nudgeAfterCresc = \once \override DynamicText #'extra-offset = #'(0 . 0.4)
++smallNudgeDynamic = \once \override DynamicText.extra-offset = #'(0 . -0.5)
++bigNudgeDynamic = \once \override DynamicText.extra-offset = #'(0 . -0.8)
++nudgeCresc = \once \override DynamicLineSpanner.padding = #0.2
++nudgeAfterCresc = \once \override DynamicText.extra-offset = #'(0 . 0.4)
+ 
+ soloVerseA = \relative c'' {
+   r4 r8 bes8\p
+@@ -288,7 +288,7 @@ pianoPartUp = \relative c'' {
+   >>
+   \bigNudgeDynamic ees4^>\pp es8. es16
+   ges8^> f es4
+-  \setTextCresc \nudgeCresc
++  \crescTextCresc \nudgeCresc
+   <ees g ees'>4\< <g ees'>8. <g ees'>16
+   <g f'>8 <g ees'> <ees g bes>4
+   ees16 g c bes a bes g ees
+@@ -326,11 +326,11 @@ pianoPartUp = \relative c'' {
+   r16 \change Staff = down g \change Staff = up <bes ees>
+   \change Staff = down g \change Staff = up
+   r16 aes <bes d> aes g bes ees g
+-  \once \override DynamicText #'extra-offset = #'(-1 . 0.3)
+-  <c ees>16-|\pp ees,-| <aes ees'>-| ees-|
+-  <g ees'>-| ees-| <bes' ees>-| ees,-|
+-  <c' ees>16-| ees,-| <aes ees'>-| ees-|
+-  <g ees'>-| ees-| <bes' ees>-| ees,-|
++  \once \override DynamicText.extra-offset = #'(-1 . 0.3)
++  <c ees>16-!\pp ees,-! <aes ees'>-! ees-!
++  <g ees'>-! ees-! <bes' ees>-! ees,-!
++  <c' ees>16-! ees,-! <aes ees'>-! ees-!
++  <g ees'>-! ees-! <bes' ees>-! ees,-!
+   r16 <c' ees>-. <ees aes>-. <aes c>-. r16 <bes, ees>-. <ees g>-. <g bes>-.
+   r16 <aes, d>-. <aes d f>-. <aes d bes'>-. <g ees'>8\fermata r8
+   ees16 \change Staff = down g, bes \change Staff = up
+@@ -398,7 +398,7 @@ pianoChorusDownAB = {
+   <aes, ees aes>4 <aes, ees aes>4
+   bes,8\p r8 bes,8 r8
+   bes,4 <ees, ees>8 r8
+-  \once \override DynamicText #'transparent = ##f
++  \once \override DynamicText.transparent = ##f
+   <aes,, aes,>4\pp <aes,, aes,>4
+   ees,4 ees,4
+   <<
+@@ -472,15 +472,15 @@ pianoPartDown = {
+   aes,8 r8 <ees, ees>8 r8
+   a,4 bes,
+   bes,4 <ees, ees>8 r8
+-  <aes, aes>8-|\pp <aes c'>-| <ees bes>-| <ees g>-|
+-  <aes, aes>8-| <aes c'>-| <ees bes> <ees g>
++  <aes, aes>8-!\pp <aes c'>-! <ees bes>-! <ees g>-!
++  <aes, aes>8-! <aes c'>-! <ees bes> <ees g>
+   <aes, aes>8 <aes c'> <g, g> <g bes>
+   <f, f>8 <f bes> <ees bes>\fermata r8
+   <ees, ees>2
+   <ees, ees>2
+   <ees, ees>8 g, aes, bes,
+   ees,2
+-  \once \override DynamicText #'transparent = ##f
++  \once \override DynamicText.transparent = ##f
+   <ees,-> ees>4_\mf <ees,-> ees> ~
+   <ees, ees>4 <aes, ees>8 r8
+   bes,8 r8 bes,8 r8
+@@ -604,8 +604,8 @@ chorusPoetryC = \lyricmode {
+       \context Voice = "solo" \with {
+         \consists Ambitus_engraver
+       } {
+-        \set Staff.instrument = \markup { \center-align < "Solo" > }
+-        \set Staff.instr = "solo"
++        \set Staff.instrumentName = \markup { \center-column { "Solo" } }
++        \set Staff.shortInstrumentName = "solo"
+         \clef treble
+         \key ees \major
+         \autoBeamOff \dynamicUp
+@@ -623,15 +623,15 @@ chorusPoetryC = \lyricmode {
+       \context Lyrics = soloLyrics { s1 }
+     >>
+ 
+-    \lyricsto "solo" \context Lyrics = soloLyrics \soloPoetry
++    \context Lyrics = soloLyrics \lyricsto "solo" \soloPoetry
+ 
+     \context ChoirStaff = "chorus"  <<
+ 
+       \context Voice = FirstTenor \with {
+         \consists Ambitus_engraver
+       } {
+-        \set Staff.instrument = \markup { \center-align < "1st Tenor" > }
+-        \set Staff.instr = "T. I"
++        \set Staff.instrumentName = \markup { \center-column { "1st Tenor" } }
++        \set Staff.shortInstrumentName = "T. I"
+         \clef treble
+         \key ees \major
+         \autoBeamOff \dynamicUp
+@@ -648,11 +648,11 @@ chorusPoetryC = \lyricmode {
+       \context Voice = SecondTenor \with {
+         \consists Ambitus_engraver
+       } {
+-        \set Staff.instrument = \markup {
+-          \center-align < \caps { "Chorus" }
+-          "2nd Tenor" \caps { "Ad Libitum." } >
++        \set Staff.instrumentName = \markup {
++          \center-column { \caps { "Chorus" }
++          "2nd Tenor" \caps { "Ad Libitum." } }
+         }
+-        \set Staff.instr = "T. II"
++        \set Staff.shortInstrumentName = "T. II"
+         \clef treble
+         \key ees \major
+         \autoBeamOff \dynamicUp
+@@ -669,8 +669,8 @@ chorusPoetryC = \lyricmode {
+       \context Voice = Bass \with {
+         \consists Ambitus_engraver
+       } {
+-        \set Staff.instrument = \markup { \center-align < "Bass" > }
+-        \set Staff.instr = "B."
++        \set Staff.instrumentName = \markup { \center-column { "Bass" } }
++        \set Staff.shortInstrumentName = "B."
+         \clef bass
+         \key ees \major
+         \autoBeamOff \dynamicUp
+@@ -686,17 +686,17 @@ chorusPoetryC = \lyricmode {
+ 
+     >>
+ 
+-    \lyricsto "FirstTenor" \context Lyrics = FirstTenorLyrics \lyricmode {
++    \context Lyrics = FirstTenorLyrics \lyricsto "FirstTenor" {
+       \chorusPoetryAB
+       \chorusPoetryAB
+       \chorusPoetryC
+     }
+-    \lyricsto "SecondTenor" \context Lyrics = SecondTenorLyrics \lyricmode {
++    \context Lyrics = SecondTenorLyrics \lyricsto "SecondTenor" {
+       \chorusPoetryAB
+       \chorusPoetryAB
+       \chorusPoetryC
+     }
+-    \lyricsto "Bass" \context Lyrics = BassLyrics \lyricmode {
++    \context Lyrics = BassLyrics \lyricsto "Bass" {
+       \chorusPoetryAB
+       \chorusPoetryAB
+       \chorusPoetryC
+@@ -707,12 +707,12 @@ chorusPoetryC = \lyricmode {
+     \new PianoStaff \with {
+       % Usually fix at #7 for piano staves, but need more space
+       % for the many staff crossings, and for dynamics/articulations
+-      \override VerticalAlignment #'forced-distance = #9
++      \override VerticalAlignment.forced-distance = #9
+     } <<
+-      \set PianoStaff.instrument = \markup {
+-        \center-align < "Piano" "Forte." >
++      \set PianoStaff.instrumentName = \markup {
++        \center-column { "Piano" "Forte." }
+       }
+-      \set PianoStaff.instr = "pf."
++      \set PianoStaff.shortInstrumentName = "pf."
+       \context Staff = "up" {
+         \skip 2 * 36
+       }
+@@ -732,7 +732,7 @@ chorusPoetryC = \lyricmode {
+     % And now fill the lower staff of the piano part
+     \context Staff = "down" \context Voice = "downvoice"
+     {
+-      \override DynamicText #'transparent = ##t
++      \override DynamicText.transparent = ##t
+       \clef bass
+       \key ees \major
+       \pianoPartDown
+@@ -741,8 +741,8 @@ chorusPoetryC = \lyricmode {
+ 
+   \layout {
+     \context {
+-      \RemoveEmptyStaffContext
+-      \override RemoveEmptyVerticalGroup #'remove-first = ##f
++      \Staff \RemoveEmptyStaves
++      \override VerticalAxisGroup.remove-first = ##f
+     }
+   }
+   \midi {
+diff --git a/ftp/GruberFX/stille-nacht/stille-nacht.ly b/ftp/GruberFX/stille-nacht/stille-nacht.ly
+index 26bbf9cff..d9df868ed 100644
+--- a/ftp/GruberFX/stille-nacht/stille-nacht.ly
++++ b/ftp/GruberFX/stille-nacht/stille-nacht.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.2"
++\version "2.26.0"
+ \header {
+   title = "Stille Nacht"
+   subtitle = "Silent Night"
+@@ -56,7 +56,10 @@ filling = \relative c' {
+     { << { \melody } \\ { \filling } >> }
+   >>
+   \layout { }
++  
+   \midi {
+-    \tempo 4=60
+-  }
++    \tempo 4 = 60
++    }
++
++
+ }
+diff --git a/ftp/HastingsT/TopLady/TopLady.ly b/ftp/HastingsT/TopLady/TopLady.ly
+index db36a9a93..b2d273af0 100644
+--- a/ftp/HastingsT/TopLady/TopLady.ly
++++ b/ftp/HastingsT/TopLady/TopLady.ly
+@@ -19,7 +19,7 @@
+ }
+ 
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ line={
+   \skip 4\skip 2.*1
+@@ -141,7 +141,10 @@ lower=\context Staff=Lower <<
+   \layout{
+     indent = 0.0\mm
+   }
++  
+   \midi {
+     \tempo 4 = 100
+-  }
++    }
++
++
+ }
+diff --git a/ftp/HattonJ/DukeSt/DukeSt.ly b/ftp/HattonJ/DukeSt/DukeSt.ly
+index eb93feef5..293294d3a 100644
+--- a/ftp/HattonJ/DukeSt/DukeSt.ly
++++ b/ftp/HattonJ/DukeSt/DukeSt.ly
+@@ -45,7 +45,7 @@ including
+              many people the only time they sing is at church on Sunday.
+ %}
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ global={
+   \key d \major
+@@ -163,15 +163,18 @@ guitar = \chordmode {
+   >>
+   \layout{
+     indent = 0.0\pt
+-    linewidth = 180.0 \mm
++    line-width = 180.0 \mm
+     \context {
+       \ChordNames
+-      %		\override ChordName #'word-space = #1
+-      \override ChordName #'style = #'american
++      %		\override ChordName.word-space = #1
++      \override ChordName.style = #'american
+       chordChanges = ##t
+     }
+   }
++  
+   \midi {
+     \tempo 2 = 100
+-  }
++    }
++
++
+ }
+diff --git a/ftp/HaydnFJ/Austria/Austria.ly b/ftp/HaydnFJ/Austria/Austria.ly
+index badf6cd35..39abe22b3 100644
+--- a/ftp/HaydnFJ/Austria/Austria.ly
++++ b/ftp/HaydnFJ/Austria/Austria.ly
+@@ -26,7 +26,7 @@ Words to this tune include:
+    etc.
+ %}
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ global =  {
+   \time 4/2
+@@ -157,13 +157,16 @@ guitar = \chordmode {
+     \context {
+       \ChordNames
+       %	ChordName \override #'word-space = #1
+-      \override  ChordName #'style = #'american
++      \override  ChordName.style = #'american
+       chordChanges = ##t
+     }
+   }
++  
+   \midi {
+-    \tempo 2=80
+-  }
++    \tempo 2 = 80
++    }
++
++
+ 
+ 
+ }
+diff --git a/ftp/HolstGT/Thaxted/Thaxted.ly b/ftp/HolstGT/Thaxted/Thaxted.ly
+index bc06b2cf5..70170545c 100644
+--- a/ftp/HolstGT/Thaxted/Thaxted.ly
++++ b/ftp/HolstGT/Thaxted/Thaxted.ly
+@@ -20,7 +20,7 @@
+   tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
+ }
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ global={
+   \time 3/4
+   \key c \major
+@@ -190,7 +190,7 @@ LH=\relative c {
+     \context ChordNames {
+       \set midiInstrument = "acoustic guitar (nylon)"
+       \set chordChanges = ##t
+-      \override ChordName   #'style = #`banter
++      \override ChordName.style = #`banter
+       \guitar
+     }
+     \context Staff = "upper" <<
+@@ -202,7 +202,7 @@ LH=\relative c {
+       }
+     >>
+     \context Staff = "lower" <<
+-      \set Staff.midiInstrument = "orchestral strings"
++      \set Staff.midiInstrument = "orchestral harp"
+       \clef "F" \global
+       \LH
+     >>
+@@ -210,7 +210,10 @@ LH=\relative c {
+   \layout{
+     indent = 0.0\mm
+   }
++  
+   \midi {
+-    \tempo 4=100
+-  }
++    \tempo 4 = 100
++    }
++
++
+ }
+diff --git a/ftp/JarmanT/Lyngham/Lyngham.ly b/ftp/JarmanT/Lyngham/Lyngham.ly
+index 902db9493..68a0d16de 100644
+--- a/ftp/JarmanT/Lyngham/Lyngham.ly
++++ b/ftp/JarmanT/Lyngham/Lyngham.ly
+@@ -36,7 +36,7 @@
+ 	find).  Some sources put the composition date as 1803.
+ %}
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ global =  {
+   \set Staff.autoBeaming = ##f
+@@ -75,7 +75,7 @@ guitar=\chordmode {
+   d d d d |
+   g g g g |
+   c c c c |
+-  d:sus d:sus d d:7 |
++  d:5 d:5 d d:7 |
+   g g g g
+ }
+ 
+@@ -131,7 +131,7 @@ alto=\relative c' {
+   r4. c8 |
+   d d d d |
+   fis4.
+-  \once \override BreathingSign #'extra-offset = #'(-0.0 . -5.0)
++  \once \override BreathingSign.extra-offset = #'(-0.0 . -5.0)
+   \breathe
+   fis8 |
+   g2 ( ~ |
+@@ -201,7 +201,7 @@ bass=\relative c' {
+     \context ChordNames {
+       \set midiInstrument = "acoustic guitar (nylon)"
+       \set chordChanges = ##t
+-      \override ChordName   #'style = #`banter
++      \override ChordName.style = #`banter
+       \guitar
+     }
+     \context Staff = "upper" <<
+@@ -218,7 +218,10 @@ bass=\relative c' {
+   \layout{
+     indent = 0.0\mm
+   }
++  
+   \midi {
+-    \tempo 4=100
+-  }
++    \tempo 4 = 100
++    }
++
++
+ }
+diff --git a/ftp/JoplinS/eugenia/eugenia.ly b/ftp/JoplinS/eugenia/eugenia.ly
+index 42b5d1190..71ceca9b7 100644
+--- a/ftp/JoplinS/eugenia/eugenia.ly
++++ b/ftp/JoplinS/eugenia/eugenia.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.1"
++\version "2.26.0"
+ 
+ #(set-global-staff-size 18)
+ 
+@@ -13,11 +13,11 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+ 
+ \paper
+ {
+-  topmargin = 0.6\cm
+-  bottommargin = 1.0\cm
+-  leftmargin = 1.5\cm
+-  linewidth = 18.0\cm
+-  raggedlastbottom = ##t
++  top-margin = 0.6\cm
++  bottom-margin = 1.0\cm
++  left-margin = 1.5\cm
++  line-width = 18.0\cm
++  ragged-last-bottom = ##t
+ }
+ 
+ \header
+@@ -43,9 +43,9 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+   <<
+     \new Staff
+     {
+-      \relative
++      \relative c'
+       {
+-        \set Staff.minimumVerticalExtent = #'(-8 . 2)
++        \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-8 . 2)
+         \global
+         \intro
+         r8 r16 f g a
+@@ -127,7 +127,7 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+             {aes8 f16 g aes c8 aes16 ees aes bes aes~aes ees aes8 g16 f ees bes~bes c g8 bes16 c f bes,~bes c bes8}\\
+             {c2 <ces aes>4. <ees aes,>8 <ees bes>8. <g, ees>16~<g ees>8 ees aes8. aes16~aes8 aes}
+           >>
+-          \override Staff.VoltaBracket #'minimum-space = #6.5
++          \override Staff.VoltaBracket.minimum-space = #6.5
+         } \alternative {{<ees' g,>4~<ees g,>8 \noBeam bes,16 [(b)]} {<ees' g,>4 <ees g ees'>8 r}} \bar "|."
+       }
+     }
+@@ -136,7 +136,7 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+     {
+       \relative c
+       {
+-        \set Staff.minimumVerticalExtent = #'(-2 . 8)
++        \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-2 . 8)
+         \clef bass
+         \global
+         \intro
+@@ -203,5 +203,10 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+   >>
+ 
+   \layout {indent = 0.0\cm}
+-  \midi {\tempo 4=68}
++  
++  \midi {
++    \tempo 4 = 68
++    }
++
++
+ }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly
+index 0f47a3f8e..d4bc298d2 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly
+@@ -4,7 +4,7 @@ bassetHorn = \relative g
+   \time 2/2
+   \clef bass
+   \transposition f
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   | R1*2
+   | << { d1(-\p } { s2-\< s2-\> } >>
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly
+index 965c348b2..6b852d59b 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,9 +8,9 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup {
+-      \column < "Corno di"
+-      "bassetto in F" >
++    \set Staff.instrumentName = \markup {
++      \column { "Corno di"
++      "bassetto in F" }
+     }
+     \set Staff.midiInstrument = #"clarinet"
+ 
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-cello-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-cello-part.ly
+index 1f64a1e27..cb261ad41 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-cello-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-cello-part.ly
+@@ -3,7 +3,7 @@ cello = \relative c
+   \key c \minor
+   \clef bass
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   R1*8
+   | c1-\p
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-cello.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-cello.ly
+index 8b1d12d20..49dc135ae 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-cello.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-cello.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,8 +8,8 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Violoncello" }
+-    \set Staff.midiInstrument = #"orchestral strings"
++    \set Staff.instrumentName = \markup { "Violoncello" }
++    \set Staff.midiInstrument = #"orchestral harp"
+ 
+     \new Voice { << { \cello } { \markings } >> }
+   }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet-part.ly
+index 6222edf93..ab08edaff 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet-part.ly
+@@ -3,7 +3,7 @@ clarinet = \relative es''
+   \key d \minor
+   \time 2/2
+   \transposition bes
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   | R1*4
+   | << { c1-\p ~ } { s2-\< s2-\> } >>
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet.ly
+index 47837a993..e05ab1513 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,13 +8,12 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup
++    \set Staff.instrumentName = \markup
+     {
+-      \column
+-      <
++      \column {
+       "Clarinetto"
+       { "in B" \smaller \flat }
+-      >
++      }
+     }
+     \set Staff.midiInstrument = #"clarinet"
+ 
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-defs.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-defs.ly
+index 8297b8a84..4a60f9dd2 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-defs.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-defs.ly
+@@ -1,7 +1,6 @@
+ markings =
+ {
+-  \once \override TextScript
+-  #'extra-offset = #'(0 . 3)
++  \once \override TextScript.extra-offset = #'(0 . 3)
+ 
+   s1^\markup { \huge \bold { "Adagio." } }
+ }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1-part.ly
+index 761d6ed78..db9ed76ad 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1-part.ly
+@@ -3,7 +3,7 @@ hornI = \relative d''
+   \key a \minor
+   \time 2/2
+   \transposition es
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   R1*2
+   | << { d1-\p } { s2-\< s2-\> } >>
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly
+index c419ad20f..be58057f9 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,9 +8,9 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup {
+-      \column < "Corno I"
+-      { "in E" \smaller \flat } >
++    \set Staff.instrumentName = \markup {
++      \column { "Corno I"
++      { "in E" \smaller \flat } }
+     }
+     \set Staff.midiInstrument = #"french horn"
+ 
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2-part.ly
+index bac435608..9f979fd7f 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2-part.ly
+@@ -3,7 +3,7 @@ hornII = \relative d'
+   \clef "G_8"
+   \key c \major
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   R1*2
+   | << { d1-\p } { s2-\< s2-\> } >>
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2.ly
+index a8791c9a9..743dcc6d0 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,8 +8,8 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup {
+-      \column < "Corno II" "in C basso" >
++    \set Staff.instrumentName = \markup {
++      \column { "Corno II" "in C basso" }
+     }
+     \set Staff.midiInstrument = #"french horn"
+ 
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly
+index 16d094cc9..c06f5b41d 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly
+@@ -1,4 +1,6 @@
+-\midi
+-{
+-  \tempo 4 = 52
+-}
++
++  \midi {
++    \tempo 4 = 52
++    }
++
++
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1-part.ly
+index d69d05f04..e37d786ca 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1-part.ly
+@@ -2,7 +2,7 @@ oboeI = \relative es''
+ {
+   \key c \minor
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   << { es1(-\p } { s2-\< s2-\> } >>
+   | d4)-\! r r2
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1.ly
+index 5e91a974e..41efe97c1 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,7 +8,7 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Oboe I" }
++    \set Staff.instrumentName = \markup { "Oboe I" }
+     \set Staff.midiInstrument = #"oboe"
+ 
+     \new Voice { << { \oboeI } { \markings } >> }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2-part.ly
+index c7ce0fde2..214340fad 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2-part.ly
+@@ -2,7 +2,7 @@ oboeII = \relative es''
+ {
+   \key c \minor
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   << { c1(-\p } { s2-\< s2-\> } >>
+   | b4)-\! r r2
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2.ly
+index a2c660e78..d8f56d676 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,7 +8,7 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Oboe II" }
++    \set Staff.instrumentName = \markup { "Oboe II" }
+     \set Staff.midiInstrument = #"oboe"
+ 
+     \new Voice { << { \oboeII } { \markings } >> }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-score.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-score.ly
+index 872d2831e..4682386bf 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-score.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-score.ly
+@@ -1,5 +1,5 @@
+-\version "2.4.0"
+-\encoding "latin1"
++\version "2.26.0"
++
+ 
+ #(set-global-staff-size 15)
+ 
+@@ -24,21 +24,20 @@
+     \new StaffGroup
+     <<
+       \new Staff {
+-        \set Staff.instrument = \markup { "Oboi" }
++        \set Staff.instrumentName = \markup { "Oboi" }
+         \set Staff.midiInstrument = #"oboe"
+-        \partcombine
++        \partCombine
+         { << { \oboeI } { \markings } >> }
+         { \oboeII }
+       }
+ 
+       \new Staff {
+-        \set Staff.instrument = \markup
++        \set Staff.instrumentName = \markup
+         {
+-          \column
+-          <
++          \column {
+           "Clarinetto"
+           { "in B" \smaller \flat }
+-          >
++          }
+         }
+         \set Staff.midiInstrument = #"clarinet"
+ 
+@@ -49,14 +48,13 @@
+     \new StaffGroup
+     <<
+       \new Staff {
+-        \set Staff.instrument = \markup
++        \set Staff.instrumentName = \markup
+         {
+-          \column
+-          <
++          \column {
+           "Corno di"
+           "bassetto"
+           "in F"
+-          >
++          }
+         }
+         \set Staff.midiInstrument = #"clarinet"
+ 
+@@ -64,13 +62,12 @@
+       }
+ 
+       \new Staff {
+-        \set Staff.instrument = \markup
++        \set Staff.instrumentName = \markup
+         {
+-          \column
+-          <
++          \column {
+           "Corno I"
+           { "in E" \smaller \flat }
+-          >
++          }
+         }
+         \set Staff.midiInstrument = #"french horn"
+ 
+@@ -78,13 +75,12 @@
+       }
+ 
+       \new Staff {
+-        \set Staff.instrument = \markup
++        \set Staff.instrumentName = \markup
+         {
+-          \column
+-          <
++          \column {
+           "Corno II"
+           "in C (basso)"
+-          >
++          }
+         }
+         \set Staff.midiInstrument = #"french horn"
+ 
+@@ -97,27 +93,27 @@
+       \new GrandStaff
+       <<
+         \new Staff {
+-          \set Staff.instrument = \markup { "Violini I" }
+-          \set Staff.midiInstrument = #"orchestral strings"
++          \set Staff.instrumentName = \markup { "Violini I" }
++          \set Staff.midiInstrument = #"orchestral harp"
+           \new Voice { \violinI }
+         }
+ 
+         \new Staff {
+-          \set Staff.instrument = \markup { "Violini II" }
+-          \set Staff.midiInstrument = #"orchestral strings"
++          \set Staff.instrumentName = \markup { "Violini II" }
++          \set Staff.midiInstrument = #"orchestral harp"
+           \new Voice { \violinII }
+         }
+       >>
+ 
+       \new Staff {
+-        \set Staff.instrument = \markup { "Viola" }
+-        \set Staff.midiInstrument = #"orchestral strings"
++        \set Staff.instrumentName = \markup { "Viola" }
++        \set Staff.midiInstrument = #"orchestral harp"
+         \new Voice { \viola }
+       }
+ 
+       \new Staff {
+-        \set Staff.instrument = \markup { "Violoncello" }
+-        \set Staff.midiInstrument = #"orchestral strings"
++        \set Staff.instrumentName = \markup { "Violoncello" }
++        \set Staff.midiInstrument = #"orchestral harp"
+         \new Voice { \cello }
+       }
+     >>
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-viola-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-viola-part.ly
+index 785fb7c6c..379cb8489 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-viola-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-viola-part.ly
+@@ -3,7 +3,7 @@ viola = \relative c'
+   \key c \minor
+   \clef alto
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   R1*8
+   | c1-\p
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-viola.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-viola.ly
+index 89338a7ff..6c0edc39d 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-viola.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-viola.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,8 +8,8 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Viola" }
+-    \set Staff.midiInstrument = #"orchestral strings"
++    \set Staff.instrumentName = \markup { "Viola" }
++    \set Staff.midiInstrument = #"orchestral harp"
+ 
+     \new Voice { << { \viola } { \markings } >> }
+   }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1-part.ly
+index f614f5b68..21051e326 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1-part.ly
+@@ -2,8 +2,8 @@ violinI = \relative as'
+ {
+   \key c \minor
+   \time 2/2
+-  \override Hairpin #'minimum-length = #5
+-  \override TupletBracket #'bracket-visibility = #'if-no-beam
++  \override Hairpin.minimum-length = #5
++  \override TupletBracket.bracket-visibility = #'if-no-beam
+ 
+   R1*7
+   | r8 as(-\p g fis g d es b)
+@@ -14,15 +14,15 @@ violinI = \relative as'
+   | as(-\p g b d g b d g)
+   | as(-\f g d es) b( c) fis,( g)
+   | es4 r r2
+-  | r8 d'(-\f f) f-| f4. g32( f es d
++  | r8 d'(-\f f) f-! f4. g32( f es d
+   | es4) r r2
+-  | r8 b(-\f as') as-| as4. g32( f es d
++  | r8 b(-\f as') as-! as4. g32( f es d
+   | es4) r r2
+-  | r r8 bes!(-\f bes') bes-|
+-  | bes4 ~ bes8. g32 es bes8 bes( bes') bes-|
++  | r r8 bes!(-\f bes') bes-!
++  | bes4 ~ bes8. g32 es bes8 bes( bes') bes-!
+ 
+   % 20
+-  | bes4 ~ bes8. f32 d bes8 bes( bes') bes-|
++  | bes4 ~ bes8. f32 d bes8 bes( bes') bes-!
+   | bes8-\p bes,4 ces bes a8
+   | bes4 r r c?8.( bes16)
+   | bes4 r r c8.( bes16)
+@@ -38,26 +38,26 @@ violinI = \relative as'
+   | d8( c) r f16( d) f8( es) r e16( c)
+   | c'8( c,) r c16(-\p b) c8( es d c)
+   | b( d) r d16(-\f g,) g'8( c,) b( f')
+-  | es4 r r8 g,8( es') es-|
+-  | es4..( \times 2/3 { d32 c b } c8) c( g') g-|
+-  | g4..( \times 2/3 { f32 es d } es8) c( g') g-|
+-  | g4..( \times 2/3 { f32 es d } es4.) g,32( f es d
+-  | es4..) \tupletDown \times 2/3 { d32( c b } \tupletNeutral
+-  c8.[) c'32( d)] es8.[ \times 2/3 { f32( g a] }
+-  | bes?4.) f,32( es d c) bes8 bes'( bes') bes-|
++  | es4 r r8 g,8( es') es-!
++  | es4..( \tuplet 3/2 { d32 c b } c8) c( g') g-!
++  | g4..( \tuplet 3/2 { f32 es d } es8) c( g') g-!
++  | g4..( \tuplet 3/2 { f32 es d } es4.) g,32( f es d
++  | es4..) \tupletDown \tuplet 3/2 { d32( c b } \tupletNeutral
++  c8.[) c'32( d)] es8.[ \tuplet 3/2 { f32( g a] }
++  | bes?4.) f,32( es d c) bes8 bes'( bes') bes-!
+ 
+   % 40
+-  | bes4.. \times 2/3 { as?32( g f } g8) bes,( g') g-|
+-  | g4. es32( f g a bes4..) \times 2/3 { d,32( es f }
+-  | g4..) \tupletDown \times 2/3 { g,32( as? bes } \tupletNeutral
+-  c4..) \times 2/3 { es,32( d c }
+-  | bes4..) \times 2/3 { g''32( f es } d8)( f) f,( as)
++  | bes4.. \tuplet 3/2 { as?32( g f } g8) bes,( g') g-!
++  | g4. es32( f g a bes4..) \tuplet 3/2 { d,32( es f }
++  | g4..) \tupletDown \tuplet 3/2 { g,32( as? bes } \tupletNeutral
++  c4..) \tuplet 3/2 { es,32( d c }
++  | bes4..) \tuplet 3/2 { g''32( f es } d8)( f) f,( as)
+   | g8 es4-\p g bes des8 ~
+   | des bes4 g e c8 ~
+   | c f4 as c es8 ~
+   | es c4 a fis d8 ~
+-  | d g(-\f g') g-| g4. f32( es d c
+-  | b8) d( g) g-| g4. f32( es d c
++  | d g(-\f g') g-! g4. f32( es d c
++  | b8) d( g) g-! g4. f32( es d c
+ 
+   % 50
+   | b8) as?( g fis g d es b)
+@@ -66,9 +66,9 @@ violinI = \relative as'
+   | b(-\p c d g, as a bes b)
+   | c-\f es( f fis g as a b)
+   | c4 r r2
+-  | r8 d(-\f f) f-| f4. g32( f es d
++  | r8 d(-\f f) f-! f4. g32( f es d
+   | es4) r r2
+-  | r8 b(-\f as') as-| as4. g32( f es d
++  | r8 b(-\f as') as-! as4. g32( f es d
+   | es8) c( c') c c2 ~
+ 
+   % 60
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1.ly
+index 4e4a61151..40b05f74e 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,8 +8,8 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Violino I" }
+-    \set Staff.midiInstrument = #"orchestral strings"
++    \set Staff.instrumentName = \markup { "Violino I" }
++    \set Staff.midiInstrument = #"orchestral harp"
+ 
+     \new Voice { << { \violinI } { \markings } >> }
+   }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2-part.ly
+index 46c51fbd3..eee7f36cd 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2-part.ly
+@@ -2,7 +2,7 @@ violinII = \relative es'
+ {
+   \key c \minor
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   R1*8
+   | es1-\p
+@@ -24,7 +24,7 @@ violinII = \relative es'
+   | ges'1-\p
+   | f4 r r ges8.( f16)
+   | f4 r r ges8.( f16)
+-  | f4 \once \override TextScript #'extra-offset = #'(0 . -1.5)
++  | f4 \once \override TextScript.extra-offset = #'(0 . -1.5)
+   f(-\markup { \italic "cresc." } g! as)
+   | g-\p es2 d4
+   | es2. f8( b)
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2.ly
+index 9a94bda39..8851236ed 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,8 +8,8 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Violino II" }
+-    \set Staff.midiInstrument = #"orchestral strings"
++    \set Staff.instrumentName = \markup { "Violino II" }
++    \set Staff.midiInstrument = #"orchestral harp"
+ 
+     \new Voice { << { \violinII } { \markings } >> }
+   }
+diff --git a/ftp/RitterC/CRson/CRson.ly b/ftp/RitterC/CRson/CRson.ly
+index 30a6eb455..3b24f73b8 100644
+--- a/ftp/RitterC/CRson/CRson.ly
++++ b/ftp/RitterC/CRson/CRson.ly
+@@ -2,7 +2,7 @@
+ % convert-ly -> Lilypond 2.4.2 by Chris Sawer <chris@mutopiaproject.org>
+ % Last changed on 2/Jan/2005
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \header {
+   filename = "CRson.ly"
+@@ -485,14 +485,17 @@ bass = \context Voice = "five"  \relative c, {
+     >>
+     \context Staff = "pedal" <<
+       \global
+-      \set Staff.minimumVerticalExtent = #'(-3 . 3)
++      \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-3 . 3)
+       \bass
+     >>
+   >>
++  
+   \midi {
+-    \tempo 4=120
+-  }
++    \tempo 4 = 120
++    }
++
++
+   \layout {
+-    linewidth = 19.0\cm
++    line-width = 19.0\cm
+   }
+ }
+diff --git a/ftp/SardainL/complainte/complainte.ly b/ftp/SardainL/complainte/complainte.ly
+index 09f08ad4e..e494ba038 100644
+--- a/ftp/SardainL/complainte/complainte.ly
++++ b/ftp/SardainL/complainte/complainte.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.2"
++\version "2.26.0"
+ \include "catalan.ly"
+ #(set-global-staff-size 16)
+ 
+@@ -25,7 +25,7 @@
+ 
+ clarinette =  \relative do' {
+   \time 6/8
+-  \once\override TextScript #'extra-offset = #'(-3.5 . 2)
++  \once\override TextScript.extra-offset = #'(-3.5 . 2)
+   r4^\markup { \fontsize #2.0 Andante}
+   fad8(\mp fad4 mid8 |
+   mid4. dodd4) r8 |
+@@ -51,7 +51,7 @@ clarinette =  \relative do' {
+   mi8 mi fadd sold fad mi |
+   red8-.) r8 fadd( sold4.~ |
+   sold~ sold4) r8 |
+-  r4.\cresc sold4.( |
++  r4.\deprecatedcresc sold4.( |
+   la si |
+   mi~ mi4 re8 |
+   mid4. re |
+@@ -270,13 +270,18 @@ pianog =  \relative do {
+     >>
+   >>
+   \layout {}
+-  \midi { \tempo 8=180 }
++  
++  \midi {
++    \tempo 4. = 60
++    }
++
++
+ }
+ 
+ \paper {
+-  topmargin = 1.0\cm
+-  bottommargin = 1.0\cm
+-  leftmargin = 2.5\cm
+-  linewidth = 16.0\cm
+-  raggedbottom = ##t
++  top-margin = 1.0\cm
++  bottom-margin = 1.0\cm
++  left-margin = 2.5\cm
++  line-width = 16.0\cm
++  ragged-bottom = ##t
+ }
+diff --git a/ftp/ScheidemannH/HSpre3/HSpre3.ly b/ftp/ScheidemannH/HSpre3/HSpre3.ly
+index 6d16aec53..8f804155b 100644
+--- a/ftp/ScheidemannH/HSpre3/HSpre3.ly
++++ b/ftp/ScheidemannH/HSpre3/HSpre3.ly
+@@ -2,7 +2,7 @@
+ % convert-ly -> Lilypond 2.4.2 by Chris Sawer <chris@mutopiaproject.org>
+ % Last changed on 2/Jan/2005
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \header {
+   filename = "HSpre3.ly"
+@@ -162,12 +162,15 @@ bass = \context Voice = "four"  \relative c {
+     >>
+     \context Staff = "pedal" <<
+       \global
+-      \set Staff.minimumVerticalExtent = #'(-2 . 2)
++      \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-2 . 2)
+       \bass
+     >>
+   >>
++  
+   \midi {
+     \tempo 4 = 90
+-  }
+-  \layout { linewidth = 19.0\cm }
++    }
++
++
++  \layout { line-width = 19.0\cm }
+ }
+diff --git a/ftp/ScheidemannH/HSpre4/HSpre4.ly b/ftp/ScheidemannH/HSpre4/HSpre4.ly
+index 65b466f0a..bcfc97b37 100644
+--- a/ftp/ScheidemannH/HSpre4/HSpre4.ly
++++ b/ftp/ScheidemannH/HSpre4/HSpre4.ly
+@@ -2,7 +2,7 @@
+ % convert-ly -> Lilypond 2.4.2 by Chris Sawer <chris@mutopiaproject.org>
+ % Last changed on 2/Jan/2005
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \header {
+   filename = "HSpre4.ly"
+@@ -183,12 +183,15 @@ bass = \context Voice = "four"  \relative c {
+     >>
+     \context Staff = "pedal" <<
+       \global
+-      \set Staff.minimumVerticalExtent = #'(-2 . 2)
++      \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-2 . 2)
+       \bass
+     >>
+   >>
++  
+   \midi {
+     \tempo 4 = 90
+-  }
+-  \layout { linewidth = 19.0\cm }
++    }
++
++
++  \layout { line-width = 19.0\cm }
+ }
+diff --git a/ftp/ScheidemannH/HSpre5/HSpre5.ly b/ftp/ScheidemannH/HSpre5/HSpre5.ly
+index 532deab3a..e02db7737 100644
+--- a/ftp/ScheidemannH/HSpre5/HSpre5.ly
++++ b/ftp/ScheidemannH/HSpre5/HSpre5.ly
+@@ -2,7 +2,7 @@
+ % convert-ly -> Lilypond 2.4.2 by Chris Sawer <chris@mutopiaproject.org>
+ % Last changed on 2/Jan/2005
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \header {
+   filename = "HSpre5.ly"
+@@ -331,8 +331,11 @@ bass = \context Voice = "four"  \relative c {
+       \bass
+     >>
+   >>
++  
+   \midi {
+     \tempo 4 = 90
+-  }
+-  \layout { linewidth = 19.0\cm }
++    }
++
++
++  \layout { line-width = 19.0\cm }
+ }
+diff --git a/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly b/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly
+index f7070ca9e..ae7fce692 100644
+--- a/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly
++++ b/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly
+@@ -13,7 +13,7 @@ Enjoy this music!
+ Mark Van den Borre <mark@markvdb.be>
+ %}
+ 
+-\version "2.4.2"
++\version "2.26.0"
+ \header {
+   mutopiatitle = "Six divertissements pour la guitarre, n°1 Minuetto"
+   mutopiacomposer = "SorF"
+@@ -134,8 +134,13 @@ lowerVoice = \relative c''{
+       \lowerVoice
+     }
+   >>
+-  \midi { \tempo 4=84}
++  
++  \midi {
++    \tempo 4 = 84
++    }
++
++
+   \layout {
+-    %linewidth = 455.244096\pt
++    %line-width = 455.244096\pt
+   }
+ }
+diff --git a/ftp/SorF/O2/sor_op2_2/sor_op2_2.ly b/ftp/SorF/O2/sor_op2_2/sor_op2_2.ly
+index 312626ef2..b5078e571 100644
+--- a/ftp/SorF/O2/sor_op2_2/sor_op2_2.ly
++++ b/ftp/SorF/O2/sor_op2_2/sor_op2_2.ly
+@@ -13,7 +13,7 @@ Enjoy this music!
+ Mark Van den Borre <mark@markvdb.be>
+ %}
+ 
+-\version "2.4.2"
++\version "2.26.0"
+ \header {
+   mutopiatitle = "Six divertissements pour la guitarre, n°2 Waltz"
+   mutopiacomposer = "SorF"
+@@ -43,18 +43,19 @@ Mark Van den Borre <mark@markvdb.be>
+ 
+ % MACRO for hiding tuplet brackets and numbers
+ tupletNumbersOff = {
+-  \override TupletBracket #'bracket-visibility = ##f
+-  \override TupletBracket #'number-visibility = ##f
++  \override TupletBracket.bracket-visibility = ##f
++  \override TupletBracket.number-visibility % number-visibility is deprecated. Tune the TupletNumber instead
++ = ##f
+ }
+ 
+ upperVoice = \relative c''{
+   \tupletNumbersOff								%tweak to switch tuplet brackets and numbers off
+   \repeat volta 2 {
+-    \times 2/3 {d16[( e d])} {b8 c}|						%1
++    \tuplet 3/2 {d16[( e d])} {b8 c}|						%1
+     e4 d8|									%2
+     fis \appoggiatura g32 fis16 e fis8|						%3
+     g( b) d,| 									%4
+-    \times 2/3 {d16[( e d])} b8 c|						%5
++    \tuplet 3/2 {d16[( e d])} b8 c|						%5
+     cis( d) g|									%6
+     <d b> <c a> <b g>|								%7
+     <a fis>4 r8|									%8
+@@ -93,11 +94,11 @@ upperVoice = \relative c''{
+     g4 r8|									%32
+   }										%end 4th repeat
+ 
+-  \times 2/3 {d16[( e d])} {b8 c}|						%33 33 to 48 == 1 to 16
++  \tuplet 3/2 {d16[( e d])} {b8 c}|						%33 33 to 48 == 1 to 16
+   e4 d8|									%34
+   fis \appoggiatura g32 fis16 e fis8|						%35
+   g( b) d,| 									%36
+-  \times 2/3 {d16[ e d]} b8 c|							%37
++  \tuplet 3/2 {d16[ e d]} b8 c|							%37
+   cis( d) g|									%38
+   <d b> <c a> <b g>|								%39
+   <a fis>4 r8|									%40
+@@ -193,8 +194,13 @@ lowerVoice = \relative c''{
+       \lowerVoice
+     }
+   >>
+-  \midi { \tempo 4=84}
++  
++  \midi {
++    \tempo 4 = 84
++    }
++
++
+   \layout {
+-    %linewidth = 455.244096\pt
++    %line-width = 455.244096\pt
+   }
+ }
+diff --git a/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly b/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly
+index 98d16a66f..013758d2d 100644
+--- a/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly
++++ b/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly
+@@ -13,7 +13,7 @@ Enjoy this music!
+ Mark Van den Borre <mark@markvdb.be>
+ %}
+ 
+-\version "2.4.2"
++\version "2.26.0"
+ \header {
+   mutopiatitle = "Six divertissements pour la guitarre, n°3 Andantino"
+   mutopiacomposer = "SorF"
+@@ -89,7 +89,7 @@ upperVoiceMinoreEnding = \relative c''{
+ upperVoiceMaggiore = \relative c''{
+   \key d \major
+   \repeat volta 2 {
+-    \override Voice.TextScript #'padding = #4.0					%tweak to keep "Maggiore" from interfering with notes
++    \override Voice.TextScript.padding = #4.0					%tweak to keep "Maggiore" from interfering with notes
+     \partial 8*1 a^"Maggiore"|							%16 part 2
+     fis'[ e fis g]|								%17
+     a4. d8|									%18
+@@ -198,12 +198,12 @@ lowerVoiceMaggiore = \relative c''{
+     }
+   >>
+   \layout {
+-    %  linewidth = 455.244096\pt
++    %  line-width = 455.244096\pt
+   }
+ }
+ 
+ \score {
+-  \unfoldrepeats
++  \unfoldRepeats
+   \context Staff=upper <<
+     \time 2/4
+     \clef violin
+@@ -227,5 +227,10 @@ lowerVoiceMaggiore = \relative c''{
+       \lowerVoiceMinoreEnding
+     }
+   >>
+-  \midi { \tempo 4=84}
++  
++  \midi {
++    \tempo 4 = 84
++    }
++
++
+ }
+diff --git a/ftp/Traditional/Foundation/Foundation.ly b/ftp/Traditional/Foundation/Foundation.ly
+index 76b49ada7..fa29993a3 100644
+--- a/ftp/Traditional/Foundation/Foundation.ly
++++ b/ftp/Traditional/Foundation/Foundation.ly
+@@ -41,7 +41,7 @@
+ %}
+ 
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ global= {
+   \key g \major
+@@ -188,7 +188,7 @@ accomp=\chordmode{
+   <<
+     \context ChordNames = "top" {
+       \set ChordNames.chordChanges = ##t
+-      \override ChordName   #'style = #`banter
++      \override ChordName.style = #`banter
+       \accomp
+     }
+     \context ChoirStaff <<
+@@ -214,7 +214,10 @@ accomp=\chordmode{
+   \layout{
+     indent = 0.0\pt
+   }
++  
+   \midi {
+     \tempo 4 = 160
+-  }
++    }
++
++
+ }
+diff --git a/ftp/Traditional/StColumba/StColumba.ly b/ftp/Traditional/StColumba/StColumba.ly
+index 32cd524b7..fa645a476 100644
+--- a/ftp/Traditional/StColumba/StColumba.ly
++++ b/ftp/Traditional/StColumba/StColumba.ly
+@@ -19,7 +19,7 @@
+   tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
+ }
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ %{
+   Usual words include `The King of Love my Shepherd is',
+@@ -53,7 +53,7 @@ sop=\relative c'{
+ 
+   es8( f)|
+   g2 as4 |
+-  bes2 \times 2/3 {as8( bes  c)} |
++  bes2 \tuplet 3/2 {as8( bes  c)} |
+   bes2. | bes2
+ 
+   bes4 |
+@@ -162,7 +162,10 @@ bass=\relative c{
+   \layout {
+     indent = 0.0\mm
+   }
++  
+   \midi {
+-    \tempo 4=100
+-  }
++    \tempo 4 = 100
++    }
++
++
+ }
+diff --git a/ftp/Traditional/soldiers-joy/soldiers-joy.ly b/ftp/Traditional/soldiers-joy/soldiers-joy.ly
+index 1d7a77568..a9153f386 100644
+--- a/ftp/Traditional/soldiers-joy/soldiers-joy.ly
++++ b/ftp/Traditional/soldiers-joy/soldiers-joy.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.2"
++\version "2.26.0"
+ \header {
+   title = "Soldier's Joy"
+   piece = "Traditional"
+@@ -109,7 +109,12 @@ harmonies = \chordmode {
+     \context Staff = one \melody
+   >>
+ 
+-  \midi { \tempo 4=120 }
++  
++  \midi {
++    \tempo 4 = 120
++    }
++
++
+ 
+   \layout{ }
+ }
+diff --git a/ftp/WeckmannM/MWfan/MWfan.ly b/ftp/WeckmannM/MWfan/MWfan.ly
+index ae6a09078..16f6a568c 100644
+--- a/ftp/WeckmannM/MWfan/MWfan.ly
++++ b/ftp/WeckmannM/MWfan/MWfan.ly
+@@ -2,7 +2,7 @@
+ % convert-ly -> Lilypond 2.4.2 by Chris Sawer <chris@mutopiaproject.org>
+ % Last changed on 2/Jan/2005
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \header {
+   filename = "MWfan1.ly"
+@@ -148,11 +148,11 @@ upOne = \context Voice = "one"  \relative c'' {
+   r4 a r |
+   a  g8.[ a16] bes4~ |
+   bes2. |
+-  \times 2/3 {  g'8[ f d] } \times 2/3 {  f[ es c] } \times 2/3 {  es[ d bes] }  \times 2/3 {  d[ c a] } |
+-  \times 2/3 {  es'[ d bes] } \times 2/3 {  d[ c a] } \times 2/3 {  c[ bes g] }  \times 2/3 {  bes[ a fis] } |
+-  \times 2/3 {  g'[ f d] } \times 2/3 {  f[ es c] } \times 2/3 {  es[ d bes] }  \times 2/3 {  d[ c a] } |
+-  \times 2/3 {  c[ bes g] } \times 2/3 {  bes[ a fis] } \times 2/3 {  bes[ a fis] }  \times 2/3 {  a[ g e] } |
+-  \times 2/3 {  a[ g e] } \times 2/3 {  g[ fis d] } \times 2/3 {  g[ fis d] }  \times 2/3 {  fis[ e cis] } |
++  \tuplet 3/2 {  g'8[ f d] } \tuplet 3/2 {  f[ es c] } \tuplet 3/2 {  es[ d bes] }  \tuplet 3/2 {  d[ c a] } |
++  \tuplet 3/2 {  es'[ d bes] } \tuplet 3/2 {  d[ c a] } \tuplet 3/2 {  c[ bes g] }  \tuplet 3/2 {  bes[ a fis] } |
++  \tuplet 3/2 {  g'[ f d] } \tuplet 3/2 {  f[ es c] } \tuplet 3/2 {  es[ d bes] }  \tuplet 3/2 {  d[ c a] } |
++  \tuplet 3/2 {  c[ bes g] } \tuplet 3/2 {  bes[ a fis] } \tuplet 3/2 {  bes[ a fis] }  \tuplet 3/2 {  a[ g e] } |
++  \tuplet 3/2 {  a[ g e] } \tuplet 3/2 {  g[ fis d] } \tuplet 3/2 {  g[ fis d] }  \tuplet 3/2 {  fis[ e cis] } |
+   r8  fis16[ e]  cis[ e d cis]  fis[ e d g]  fis[ e fis g] |
+   a2~ a4 g~ |
+   g4. g8 fis4. e8 |
+@@ -383,10 +383,10 @@ downOne = \context Voice = "three"  \relative c' {
+   c  bes8.[ c16] d4~ |
+   d2. |
+   r1 |
+-  \times 2/3 {  g8[ f d] } \times 2/3 {  f[ es c] } \times 2/3 {  es[ d bes] }  \times 2/3 {  d[ c a] } |
+-  \times 2/3 {  bes[ a f] } \times 2/3 {  a[ g es] } \times 2/3 {  g[ f d] }  \times 2/3 {  f[ es c] } |
+-  \times 2/3 {  es'[ d bes] }  \times 2/3 {  d[ c a] } \times 2/3 {  d[ c a] }  \times 2/3 {  c[ bes g] } |
+-  \times 2/3 {  c[ bes g] } \times 2/3 {  bes[ a fis] } \times 2/3 {  bes[ a fis] }  \times 2/3 {  a[ g e] } |
++  \tuplet 3/2 {  g8[ f d] } \tuplet 3/2 {  f[ es c] } \tuplet 3/2 {  es[ d bes] }  \tuplet 3/2 {  d[ c a] } |
++  \tuplet 3/2 {  bes[ a f] } \tuplet 3/2 {  a[ g es] } \tuplet 3/2 {  g[ f d] }  \tuplet 3/2 {  f[ es c] } |
++  \tuplet 3/2 {  es'[ d bes] }  \tuplet 3/2 {  d[ c a] } \tuplet 3/2 {  d[ c a] }  \tuplet 3/2 {  c[ bes g] } |
++  \tuplet 3/2 {  c[ bes g] } \tuplet 3/2 {  bes[ a fis] } \tuplet 3/2 {  bes[ a fis] }  \tuplet 3/2 {  a[ g e] } |
+   r8  a16[ g]  e[ g fis e]  a[ g fis bes]  a[ g a bes] |
+   c4~  c16[ c bes a] bes2~ |
+   bes4. bes8 a4. g8 |
+@@ -648,14 +648,17 @@ bass = \context Voice = "five"  \relative c {
+     >>
+     \context Staff = "pedal" <<
+       \global
+-      \set Staff.minimumVerticalExtent = #'(-2 . 2)
++      \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-2 . 2)
+       \bass
+     >>
+   >>
++  
+   \midi {
+-    \tempo 4=90
+-  }
++    \tempo 4 = 90
++    }
++
++
+   \layout {
+-    linewidth = 19.0\cm
++    line-width = 19.0\cm
+   }
+ }
+-- 
+2.56.1
+

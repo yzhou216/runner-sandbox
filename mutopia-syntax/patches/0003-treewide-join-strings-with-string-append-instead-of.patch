@@ -1,0 +1,73 @@
+From cf06d61f28144c68c48192c89b25bc9eed3e0bb6 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 04:08:15 -0800
+Subject: [PATCH 03/12] treewide: join strings with string-append instead of +
+
+LilyPond 2.26 has no + between strings and fails with "syntax error,
+unexpected '+'".  Write the same strings with string-append: the eight
+include names of BachJS/BWV1002/partita-1, such as "1-" + \instr +
+".ly", and the poet field "Lyrics: " + \mutopiapoet of
+MozartWA/KV349/zufriedenheit and zufriedenheit-piano.  string-append is
+also valid in the declared versions, 2.24.3 and 2.16.1.
+---
+ .../partita-1-lys/solo-violin-partita-i.ly       | 16 ++++++++--------
+ .../zufriedenheit-piano-lys/header2.ly           |  2 +-
+ .../zufriedenheit/zufriedenheit-lys/header.ly    |  2 +-
+ 3 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/ftp/BachJS/BWV1002/partita-1/partita-1-lys/solo-violin-partita-i.ly b/ftp/BachJS/BWV1002/partita-1/partita-1-lys/solo-violin-partita-i.ly
+index 32e7ede8e..41ea0212a 100644
+--- a/ftp/BachJS/BWV1002/partita-1/partita-1-lys/solo-violin-partita-i.ly
++++ b/ftp/BachJS/BWV1002/partita-1/partita-1-lys/solo-violin-partita-i.ly
+@@ -5,14 +5,14 @@
+   line-width = 180.\mm
+ }
+ 
+-I = "1-" + \instr + ".ly"
+-II = "2-" + \instr + ".ly"
+-III = "3-" + \instr + ".ly"
+-IV = "4-" + \instr + ".ly"
+-V = "5-" + \instr + ".ly"
+-VI = "6-" + \instr + ".ly"
+-VII = "7-" + \instr + ".ly"
+-VIII = "8-" + \instr + ".ly"
++I = #(string-append "1-" instr ".ly")
++II = #(string-append "2-" instr ".ly")
++III = #(string-append "3-" instr ".ly")
++IV = #(string-append "4-" instr ".ly")
++V = #(string-append "5-" instr ".ly")
++VI = #(string-append "6-" instr ".ly")
++VII = #(string-append "7-" instr ".ly")
++VIII = #(string-append "8-" instr ".ly")
+ 
+ \include \I
+ \include \II
+diff --git a/ftp/MozartWA/KV349/zufriedenheit-piano/zufriedenheit-piano-lys/header2.ly b/ftp/MozartWA/KV349/zufriedenheit-piano/zufriedenheit-piano-lys/header2.ly
+index 67e3b85e3..a64f3571a 100644
+--- a/ftp/MozartWA/KV349/zufriedenheit-piano/zufriedenheit-piano-lys/header2.ly
++++ b/ftp/MozartWA/KV349/zufriedenheit-piano/zufriedenheit-piano-lys/header2.ly
+@@ -17,7 +17,7 @@
+   title = "Die Zufriedenheit"
+   subtitle = "Lied für eine Singstimme"
+   subsubtitle = "Version with piano accompaniment"
+-  poet = "Lyrics: "+\mutopiapoet
++  poet = #(string-append "Lyrics: " mutopiapoet)
+   composer = "W. A. Mozart (1756-1791)"
+   opus = "KV 349"
+ 
+diff --git a/ftp/MozartWA/KV349/zufriedenheit/zufriedenheit-lys/header.ly b/ftp/MozartWA/KV349/zufriedenheit/zufriedenheit-lys/header.ly
+index c0718f3ae..c68baccdd 100644
+--- a/ftp/MozartWA/KV349/zufriedenheit/zufriedenheit-lys/header.ly
++++ b/ftp/MozartWA/KV349/zufriedenheit/zufriedenheit-lys/header.ly
+@@ -17,7 +17,7 @@
+   title = "Die Zufriedenheit"
+   subtitle = "Lied für eine Singstimme"
+   subsubtitle = "Version with mandolin accompaniment"
+-  poet = "Lyrics: "+\mutopiapoet
++  poet = #(string-append "Lyrics: " mutopiapoet)
+   composer = "W. A. Mozart (1756-1791)"
+   opus = "KV 349"
+ 
+-- 
+2.56.1
+

@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the 43 pieces of the syntax workstream of the Mutopia
+# Project and 3 Sousa marches that lack a glyph, with LilyPond 2.26.0 and
+# the tooling of collection-pages at a4f174ed9, before and after the
+# commits in mutopia-syntax/patches, which apply to master at 386c76044.
+# Each job compares the MIDI notes of the pieces with the MIDI files that
+# mutopiaproject.org publishes.
+name: mutopia syntax
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.files }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        files: [before, after]
+    env:
+      SESSION: ../sandbox/mutopia-syntax
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the commits
+        if: matrix.files == 'after'
+        run: |
+          for patch in "$SESSION"/patches/*.patch; do
+            git apply "$patch"
+            printf 'applied %s\n' "${patch##*/}"
+          done
+          git diff --stat | tail -n 1
+      - name: Download the published MIDI files
+        run: bash "$SESSION/fetch-published.sh" "$SESSION/list.txt" ../published
+      - name: Engrave the pieces
+        continue-on-error: ${{ matrix.files == 'before' }}
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <"$SESSION/list.txt")
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" check-pieces check-glyphs 2>&1 |
+            tee logs/make.log
+      - name: Compare the MIDI notes with the published files
+        if: always()
+        continue-on-error: ${{ matrix.files == 'before' }}
+        run: python3 -I "$SESSION/compare.py" "$SESSION/list.txt" ../published dist/ftp build/meta logs
+      - if: always()
+        run: |
+          for f in build/failed.txt build/glyphs.txt; do
+            if [[ -f $f ]]; then cp -- "$f" logs/; fi
+          done
+          tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.files }}
+          path: mutopia/evidence.tar
+          retention-days: 30

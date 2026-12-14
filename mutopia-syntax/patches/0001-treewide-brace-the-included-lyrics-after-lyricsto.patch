@@ -1,0 +1,461 @@
+From d1c2c02e024ca7fc4dca2b9e5d66b216633131c1 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 04:07:32 -0800
+Subject: [PATCH 01/12] treewide: brace the included lyrics after \lyricsto
+
+LilyPond 2.26 takes only a braced block or a variable after \lyricsto,
+and fails with "syntax error, unexpected \lyricmode" on the 61 lines of
+these six pieces that follow it with an \include of a file holding
+\lyricmode { ... }.  Put each \include in braces, which is also valid in
+the declared versions, 2.10.33 to 2.12.2.
+
+- AmendolaA/Ernando
+- AriostiOA/Proserpina
+- HandelGF/HWV197/HWV197
+- ManciniF/Arianna
+- MonteverdiC/SV111/Sestina
+- PorporaN/Calcante_ed_Achille
+---
+ ftp/AmendolaA/Ernando/Ernando-lys/Ernando.ly  | 10 ++--
+ .../Proserpina/Proserpina-lys/Proserpina.ly   |  8 +--
+ .../HWV197/HWV197/HWV197-lys/HWV197.ly        | 12 ++--
+ ftp/ManciniF/Arianna/Arianna-lys/Arianna.ly   | 18 +++---
+ .../SV111/Sestina/Sestina-lys/Sestina.ly      | 60 +++++++++----------
+ .../Calcante_ed_Achille.ly                    | 14 ++---
+ 6 files changed, 61 insertions(+), 61 deletions(-)
+
+diff --git a/ftp/AmendolaA/Ernando/Ernando-lys/Ernando.ly b/ftp/AmendolaA/Ernando/Ernando-lys/Ernando.ly
+index 8122734b5..9490f629a 100644
+--- a/ftp/AmendolaA/Ernando/Ernando-lys/Ernando.ly
++++ b/ftp/AmendolaA/Ernando/Ernando-lys/Ernando.ly
+@@ -23,7 +23,7 @@
+ \score {
+   <<
+     \include "1-Rec/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "1-Rec/Lyrics.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "1-Rec/Lyrics.ly" } }
+ 
+     \include "1-Rec/BC.ly"
+   >>
+@@ -42,7 +42,7 @@
+ \score {
+   <<
+     \include "2-Aria/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "2-Aria/Lyrics.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "2-Aria/Lyrics.ly" } }
+ 
+     \include "2-Aria/BC.ly"
+   >>
+@@ -61,7 +61,7 @@
+ \score {
+   <<
+     \include "3-Rec/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "3-Rec/Lyrics.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "3-Rec/Lyrics.ly" } }
+ 
+     \include "3-Rec/BC.ly"
+   >>
+@@ -80,7 +80,7 @@
+ \score {
+   <<
+     \include "4-Aria/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "4-Aria/Lyrics.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "4-Aria/Lyrics.ly" } }
+ 
+     \include "4-Aria/BC.ly"
+   >>
+@@ -99,7 +99,7 @@
+ \score {
+   <<
+     \include "5-Rec/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "5-Rec/Lyrics.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "5-Rec/Lyrics.ly" } }
+ 
+     \include "5-Rec/BC.ly"
+   >>
+diff --git a/ftp/AriostiOA/Proserpina/Proserpina-lys/Proserpina.ly b/ftp/AriostiOA/Proserpina/Proserpina-lys/Proserpina.ly
+index a621c8fb8..3fedbc11f 100644
+--- a/ftp/AriostiOA/Proserpina/Proserpina-lys/Proserpina.ly
++++ b/ftp/AriostiOA/Proserpina/Proserpina-lys/Proserpina.ly
+@@ -22,7 +22,7 @@
+ \score {
+   <<
+     \include "1-Rec/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "1-Rec/Lyrics.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "1-Rec/Lyrics.ly" } }
+ 
+     \include "1-Rec/BC.ly"
+   >>
+@@ -41,7 +41,7 @@
+ \score {
+   <<
+     \include "2-Aria/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "2-Aria/Lyrics.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "2-Aria/Lyrics.ly" } }
+ 
+     \include "2-Aria/BC.ly"
+   >>
+@@ -60,7 +60,7 @@
+ \score {
+   <<
+     \include "3-Rec/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "3-Rec/Lyrics.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "3-Rec/Lyrics.ly" } }
+ 
+     \include "3-Rec/BC.ly"
+   >>
+@@ -79,7 +79,7 @@
+ \score {
+   <<
+     \include "4-Aria/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "4-Aria/Lyrics.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "4-Aria/Lyrics.ly" } }
+ 
+     \include "4-Aria/BC.ly"
+   >>
+diff --git a/ftp/HandelGF/HWV197/HWV197/HWV197-lys/HWV197.ly b/ftp/HandelGF/HWV197/HWV197/HWV197-lys/HWV197.ly
+index 4d47efa93..be9573527 100644
+--- a/ftp/HandelGF/HWV197/HWV197/HWV197-lys/HWV197.ly
++++ b/ftp/HandelGF/HWV197/HWV197/HWV197-lys/HWV197.ly
+@@ -23,10 +23,10 @@
+ \score {
+   <<
+     \include "Duetto-1/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Duetto-1/VerseS.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Duetto-1/VerseS.ly" } }
+ 
+     \include "Duetto-1/Alto.ly"
+-    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" \include "Duetto-1/VerseA.ly" }
++    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" { \include "Duetto-1/VerseA.ly" } }
+ 
+     \include "Duetto-1/Basso.ly"
+   >>
+@@ -42,10 +42,10 @@
+ \score {
+   <<
+     \include "Duetto-2/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Duetto-2/VerseS.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Duetto-2/VerseS.ly" } }
+ 
+     \include "Duetto-2/Alto.ly"
+-    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" \include "Duetto-2/VerseA.ly" }
++    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" { \include "Duetto-2/VerseA.ly" } }
+ 
+     \include "Duetto-2/Basso.ly"
+   >>
+@@ -64,10 +64,10 @@
+ \score {
+   <<
+     \include "Duetto-3/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Duetto-3/VerseS.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Duetto-3/VerseS.ly" } }
+ 
+     \include "Duetto-3/Alto.ly"
+-    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" \include "Duetto-3/VerseA.ly" }
++    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" { \include "Duetto-3/VerseA.ly" } }
+ 
+     \include "Duetto-3/Basso.ly"
+   >>
+diff --git a/ftp/ManciniF/Arianna/Arianna-lys/Arianna.ly b/ftp/ManciniF/Arianna/Arianna-lys/Arianna.ly
+index e53f74799..c50588831 100644
+--- a/ftp/ManciniF/Arianna/Arianna-lys/Arianna.ly
++++ b/ftp/ManciniF/Arianna/Arianna-lys/Arianna.ly
+@@ -23,7 +23,7 @@
+ \score {
+   <<
+     \include "1-Rec/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "1-Rec/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "1-Rec/Verse.ly" } }
+ 
+     \include "1-Rec/Basso.ly"
+   >>
+@@ -42,7 +42,7 @@
+ \score {
+   <<
+     \include "2-Aria/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "2-Aria/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "2-Aria/Verse.ly" } }
+ 
+     \include "2-Aria/Basso.ly"
+   >>
+@@ -62,7 +62,7 @@
+ \score {
+   <<
+     \include "3-Rec/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "3-Rec/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "3-Rec/Verse.ly" } }
+ 
+     \include "3-Rec/Basso.ly"
+   >>
+@@ -82,7 +82,7 @@
+ \score {
+   <<
+     \include "4-Aria/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "4-Aria/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "4-Aria/Verse.ly" } }
+ 
+     \include "4-Aria/Basso.ly"
+   >>
+@@ -102,7 +102,7 @@
+ \score {
+   <<
+     \include "5-Rec/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "5-Rec/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "5-Rec/Verse.ly" } }
+ 
+     \include "5-Rec/Basso.ly"
+   >>
+@@ -122,7 +122,7 @@
+ \score {
+   <<
+     \include "6-Aria/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "6-Aria/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "6-Aria/Verse.ly" } }
+ 
+     \include "6-Aria/Basso.ly"
+   >>
+@@ -142,7 +142,7 @@
+ \score {
+   <<
+     \include "7-Rec/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "7-Rec/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "7-Rec/Verse.ly" } }
+ 
+     \include "7-Rec/Basso.ly"
+   >>
+@@ -162,7 +162,7 @@
+ \score {
+   <<
+     \include "8-Aria/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "8-Aria/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "8-Aria/Verse.ly" } }
+ 
+     \include "8-Aria/Basso.ly"
+   >>
+@@ -182,7 +182,7 @@
+ \score {
+   <<
+     \include "9-Rec/Soprano.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "9-Rec/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "9-Rec/Verse.ly" } }
+ 
+     \include "9-Rec/Basso.ly"
+   >>
+diff --git a/ftp/MonteverdiC/SV111/Sestina/Sestina-lys/Sestina.ly b/ftp/MonteverdiC/SV111/Sestina/Sestina-lys/Sestina.ly
+index ae502414a..81be778cf 100644
+--- a/ftp/MonteverdiC/SV111/Sestina/Sestina-lys/Sestina.ly
++++ b/ftp/MonteverdiC/SV111/Sestina/Sestina-lys/Sestina.ly
+@@ -24,19 +24,19 @@
+ \score {
+   <<
+     \include "Incenerite_spoglie/Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Incenerite_spoglie/VerseC.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Incenerite_spoglie/VerseC.ly" } }
+ 
+     \include "Incenerite_spoglie/Quinto.ly"
+-    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" \include "Incenerite_spoglie/VerseQ.ly" }
++    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" { \include "Incenerite_spoglie/VerseQ.ly" } }
+ 
+     \include "Incenerite_spoglie/Alto.ly"
+-    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" \include "Incenerite_spoglie/VerseA.ly" }
++    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" { \include "Incenerite_spoglie/VerseA.ly" } }
+ 
+     \include "Incenerite_spoglie/Tenore.ly"
+-    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" \include "Incenerite_spoglie/VerseT.ly" }
++    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" { \include "Incenerite_spoglie/VerseT.ly" } }
+ 
+     \include "Incenerite_spoglie/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "Incenerite_spoglie/VerseB.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "Incenerite_spoglie/VerseB.ly" } }
+ 
+     \include "Incenerite_spoglie/BC.ly"
+     \include "Incenerite_spoglie/BC_fig.ly"
+@@ -56,19 +56,19 @@
+ \score {
+   <<
+     \include "Ditelo_O_fiumi/Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Ditelo_O_fiumi/VerseC.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Ditelo_O_fiumi/VerseC.ly" } }
+ 
+     \include "Ditelo_O_fiumi/Quinto.ly"
+-    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" \include "Ditelo_O_fiumi/VerseQ.ly" }
++    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" { \include "Ditelo_O_fiumi/VerseQ.ly" } }
+ 
+     \include "Ditelo_O_fiumi/Alto.ly"
+-    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" \include "Ditelo_O_fiumi/VerseA.ly" }
++    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" { \include "Ditelo_O_fiumi/VerseA.ly" } }
+ 
+     \include "Ditelo_O_fiumi/Tenore.ly"
+-    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" \include "Ditelo_O_fiumi/VerseT.ly" }
++    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" { \include "Ditelo_O_fiumi/VerseT.ly" } }
+ 
+     \include "Ditelo_O_fiumi/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "Ditelo_O_fiumi/VerseB.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "Ditelo_O_fiumi/VerseB.ly" } }
+ 
+     \include "Ditelo_O_fiumi/BC.ly"
+   >>
+@@ -87,19 +87,19 @@
+ \score {
+   <<
+     \include "Dara_la_notte/Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Dara_la_notte/VerseC.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Dara_la_notte/VerseC.ly" } }
+ 
+     \include "Dara_la_notte/Quinto.ly"
+-    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" \include "Dara_la_notte/VerseQ.ly" }
++    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" { \include "Dara_la_notte/VerseQ.ly" } }
+ 
+     \include "Dara_la_notte/Alto.ly"
+-    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" \include "Dara_la_notte/VerseA.ly" }
++    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" { \include "Dara_la_notte/VerseA.ly" } }
+ 
+     \include "Dara_la_notte/Tenore.ly"
+-    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" \include "Dara_la_notte/VerseT.ly" }
++    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" { \include "Dara_la_notte/VerseT.ly" } }
+ 
+     \include "Dara_la_notte/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "Dara_la_notte/VerseB.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "Dara_la_notte/VerseB.ly" } }
+ 
+     \include "Dara_la_notte/BC.ly"
+   >>
+@@ -118,19 +118,19 @@
+ \score {
+   <<
+     \include "Ma_te_raccoglie/Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Ma_te_raccoglie/VerseC.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Ma_te_raccoglie/VerseC.ly" } }
+ 
+     \include "Ma_te_raccoglie/Quinto.ly"
+-    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" \include "Ma_te_raccoglie/VerseQ.ly" }
++    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" { \include "Ma_te_raccoglie/VerseQ.ly" } }
+ 
+     \include "Ma_te_raccoglie/Alto.ly"
+-    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" \include "Ma_te_raccoglie/VerseA.ly" }
++    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" { \include "Ma_te_raccoglie/VerseA.ly" } }
+ 
+     \include "Ma_te_raccoglie/Tenore.ly"
+-    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" \include "Ma_te_raccoglie/VerseT.ly" }
++    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" { \include "Ma_te_raccoglie/VerseT.ly" } }
+ 
+     \include "Ma_te_raccoglie/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "Ma_te_raccoglie/VerseB.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "Ma_te_raccoglie/VerseB.ly" } }
+ 
+     \include "Ma_te_raccoglie/BC.ly"
+     \include "Ma_te_raccoglie/BC_fig.ly"
+@@ -150,19 +150,19 @@
+ \score {
+   <<
+     \include "O_chiome_dOr/Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "O_chiome_dOr/VerseC.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "O_chiome_dOr/VerseC.ly" } }
+ 
+     \include "O_chiome_dOr/Quinto.ly"
+-    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" \include "O_chiome_dOr/VerseQ.ly" }
++    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" { \include "O_chiome_dOr/VerseQ.ly" } }
+ 
+     \include "O_chiome_dOr/Alto.ly"
+-    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" \include "O_chiome_dOr/VerseA.ly" }
++    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" { \include "O_chiome_dOr/VerseA.ly" } }
+ 
+     \include "O_chiome_dOr/Tenore.ly"
+-    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" \include "O_chiome_dOr/VerseT.ly" }
++    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" { \include "O_chiome_dOr/VerseT.ly" } }
+ 
+     \include "O_chiome_dOr/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "O_chiome_dOr/VerseB.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "O_chiome_dOr/VerseB.ly" } }
+ 
+     \include "O_chiome_dOr/BC.ly"
+   >>
+@@ -181,19 +181,19 @@
+ \score {
+   <<
+     \include "Dunque_amate_reliquie/Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Dunque_amate_reliquie/VerseC.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Dunque_amate_reliquie/VerseC.ly" } }
+ 
+     \include "Dunque_amate_reliquie/Quinto.ly"
+-    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" \include "Dunque_amate_reliquie/VerseQ.ly" }
++    \context Lyrics = "lmelodyQui" \lyricmode  { \lyricsto "melodyQui" { \include "Dunque_amate_reliquie/VerseQ.ly" } }
+ 
+     \include "Dunque_amate_reliquie/Alto.ly"
+-    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" \include "Dunque_amate_reliquie/VerseA.ly" }
++    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" { \include "Dunque_amate_reliquie/VerseA.ly" } }
+ 
+     \include "Dunque_amate_reliquie/Tenore.ly"
+-    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" \include "Dunque_amate_reliquie/VerseT.ly" }
++    \context Lyrics = "lmelodyTen" \lyricmode  { \lyricsto "melodyTen" { \include "Dunque_amate_reliquie/VerseT.ly" } }
+ 
+     \include "Dunque_amate_reliquie/Basso.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "Dunque_amate_reliquie/VerseB.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "Dunque_amate_reliquie/VerseB.ly" } }
+ 
+     \include "Dunque_amate_reliquie/BC.ly"
+     \include "Dunque_amate_reliquie/BC_fig.ly"
+diff --git a/ftp/PorporaN/Calcante_ed_Achille/Calcante_ed_Achille-lys/Calcante_ed_Achille.ly b/ftp/PorporaN/Calcante_ed_Achille/Calcante_ed_Achille-lys/Calcante_ed_Achille.ly
+index b36767b48..f46877423 100644
+--- a/ftp/PorporaN/Calcante_ed_Achille/Calcante_ed_Achille-lys/Calcante_ed_Achille.ly
++++ b/ftp/PorporaN/Calcante_ed_Achille/Calcante_ed_Achille-lys/Calcante_ed_Achille.ly
+@@ -82,7 +82,7 @@ Calc = {\set Staff.forceClef = ##t \clef bass \mark "Calc:"}
+     \include "4-Rec/ViolinoII.ly"
+     \include "4-Rec/Viola.ly"
+     \include "4-Rec/Calcante.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "4-Rec/Verse.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "4-Rec/Verse.ly" } }
+     \include "4-Rec/Basso.ly"
+   >>
+ 
+@@ -103,7 +103,7 @@ Calc = {\set Staff.forceClef = ##t \clef bass \mark "Calc:"}
+     \include "5-Aria/ViolinoII.ly"
+     \include "5-Aria/Viola.ly"
+     \include "5-Aria/Calcante.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "5-Aria/Verse.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "5-Aria/Verse.ly" } }
+     \include "5-Aria/Basso.ly"
+   >>
+ 
+@@ -121,7 +121,7 @@ Calc = {\set Staff.forceClef = ##t \clef bass \mark "Calc:"}
+ \score {
+   <<
+     \include "6-Rec/Achille.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "6-Rec/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "6-Rec/Verse.ly" } }
+     \include "6-Rec/Basso.ly"
+   >>
+ 
+@@ -142,7 +142,7 @@ Calc = {\set Staff.forceClef = ##t \clef bass \mark "Calc:"}
+     \include "7-Aria/ViolinoII.ly"
+     \include "7-Aria/Viola.ly"
+     \include "7-Aria/Achille.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "7-Aria/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "7-Aria/Verse.ly" } }
+     \include "7-Aria/Basso.ly"
+   >>
+ 
+@@ -160,7 +160,7 @@ Calc = {\set Staff.forceClef = ##t \clef bass \mark "Calc:"}
+ \score {
+   <<
+     \include "8-Rec/Achille.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "8-Rec/Verse.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "8-Rec/Verse.ly" } }
+     \include "8-Rec/Basso.ly"
+   >>
+ 
+@@ -181,9 +181,9 @@ Calc = {\set Staff.forceClef = ##t \clef bass \mark "Calc:"}
+     \include "9-Duetto/ViolinoII.ly"
+     \include "9-Duetto/Viola.ly"
+     \include "9-Duetto/Achille.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "9-Duetto/VerseA.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "9-Duetto/VerseA.ly" } }
+     \include "9-Duetto/Calcante.ly"
+-    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" \include "9-Duetto/VerseC.ly" }
++    \context Lyrics = "lmelodyBas" \lyricmode  { \lyricsto "melodyBas" { \include "9-Duetto/VerseC.ly" } }
+     \include "9-Duetto/Basso.ly"
+   >>
+ 
+-- 
+2.56.1
+

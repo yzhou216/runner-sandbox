@@ -1,0 +1,32 @@
+From 8b9486adadab029c58f28323e0f738ac3ec7f791 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 07:51:47 -0800
+Subject: [PATCH 11/12] ManciniF/Arianna: remove the 3/4 auto-beam settings of
+ an aria in 6/8
+
+The bass of 4-Aria sets #(override-auto-beam-setting '(end * * 3 4) 3
+8) twice, which LilyPond 2.14 removed, so that LilyPond 2.26 fails with
+an unbound variable once the lyrics engrave.  The setting applies only
+in 3/4, and the aria is in 6/8 throughout, so it had no effect: the
+published edition of LilyPond 2.10.33 beams the bass in the default
+groups of three eighths, as LilyPond 2.26 does.  Remove the two lines.
+---
+ ftp/ManciniF/Arianna/Arianna-lys/4-Aria/Basso.ly | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/ftp/ManciniF/Arianna/Arianna-lys/4-Aria/Basso.ly b/ftp/ManciniF/Arianna/Arianna-lys/4-Aria/Basso.ly
+index 07ef4c8d1..5ba1239d7 100644
+--- a/ftp/ManciniF/Arianna/Arianna-lys/4-Aria/Basso.ly
++++ b/ftp/ManciniF/Arianna/Arianna-lys/4-Aria/Basso.ly
+@@ -3,8 +3,6 @@
+   \key c \major
+   \clef tenor
+   \relative c' {
+-    #(override-auto-beam-setting '(end * * 3 4) 3 8)
+-    #(override-auto-beam-setting '(end * * 3 4) 3 8)
+     a8. h16 c8 h a4 |
+     f' e8 d8. e16 f8 |
+     gis,4 a e |
+-- 
+2.56.1
+

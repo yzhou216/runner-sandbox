@@ -1,0 +1,46 @@
+From 2f2677e63c3bfc25920728b5009d608154c0fd41 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 07:51:29 -0800
+Subject: [PATCH 10/12] Mendelssohn-BartholdyF: add the missing = after
+ maintainerWeb
+
+LilyPond 2.26 fails on the header line maintainerWeb "..." with "syntax
+error, unexpected STRING, expecting '.' or '='".  Add the =.  The field
+is not printed.
+
+- O23/Mendelssohn-BartholdyF_op_23_No_1
+- O69/MWV60/Nunc-dimittis
+---
+ .../Mendelssohn-BartholdyF_op_23_No_1.ly                        | 2 +-
+ .../O69/MWV60/Nunc-dimittis/Nunc-dimittis.ly                    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/ftp/Mendelssohn-BartholdyF/O23/Mendelssohn-BartholdyF_op_23_No_1/Mendelssohn-BartholdyF_op_23_No_1.ly b/ftp/Mendelssohn-BartholdyF/O23/Mendelssohn-BartholdyF_op_23_No_1/Mendelssohn-BartholdyF_op_23_No_1.ly
+index 5305f48b7..812306858 100644
+--- a/ftp/Mendelssohn-BartholdyF/O23/Mendelssohn-BartholdyF_op_23_No_1/Mendelssohn-BartholdyF_op_23_No_1.ly
++++ b/ftp/Mendelssohn-BartholdyF/O23/Mendelssohn-BartholdyF_op_23_No_1/Mendelssohn-BartholdyF_op_23_No_1.ly
+@@ -15,7 +15,7 @@
+   license = "CC0-1.0"
+   maintainer = "Jonathan Scholbach"
+   maintainerEmail = "j[dot]scholbach[at]posteo[dot]de"
+-  maintainerWeb "www.jonathan-scholbach.de"
++  maintainerWeb = "www.jonathan-scholbach.de"
+   moreInfo = "This is No. 1 of Mendelssohn's op. 23 *Drei Kirchenmusiken* (MWV B 20)"
+ 
+   footer = "Mutopia-2016/06/13-2121"
+diff --git a/ftp/Mendelssohn-BartholdyF/O69/MWV60/Nunc-dimittis/Nunc-dimittis.ly b/ftp/Mendelssohn-BartholdyF/O69/MWV60/Nunc-dimittis/Nunc-dimittis.ly
+index 4e20a27d2..101211cc5 100644
+--- a/ftp/Mendelssohn-BartholdyF/O69/MWV60/Nunc-dimittis/Nunc-dimittis.ly
++++ b/ftp/Mendelssohn-BartholdyF/O69/MWV60/Nunc-dimittis/Nunc-dimittis.ly
+@@ -20,7 +20,7 @@
+   license = "CC0-1.0"
+   maintainer = "Jonathan Scholbach"
+   maintainerEmail = "j[dot]scholbach[at]posteo[dot]de"
+-  maintainerWeb "www.jonathan-scholbach.de"
++  maintainerWeb = "www.jonathan-scholbach.de"
+   moreInfo = "This is No. 1 of Mendelssohn's op. 69 (MWV 60)"
+ 
+   footer = "Mutopia-2016/10/28-2139"
+-- 
+2.56.1
+
