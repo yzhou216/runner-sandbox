@@ -65,7 +65,7 @@ jobs:
           cut -f2,3 old/status.tsv | sort | uniq --count
           cut -f4 old/status.tsv | sort | uniq --count
       - if: always() && steps.plan.outputs.run == ''
-        run: tar --create --file=old.tar old --exclude=old/pdf
+        run: tar --create --file=old.tar --exclude=old/pdf old
       - if: always() && steps.plan.outputs.run == ''
         uses: actions/upload-artifact@v7
         with:
