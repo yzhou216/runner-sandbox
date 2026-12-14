@@ -27,12 +27,13 @@ run() {
   grep --invert-match 'no glyph' "$out/$name/log" | tail -n 8
 }
 shell() { nix develop ./mutopia --command "$@"; }
+devpath=$(shell bash -c 'printf %s "$PATH"')
 shell convert-ly --loglevel=WARN --edit work/Vocalise1.ly
 cd work || exit 1
 run headers shell lilypond "${common[@]}" "${headers[@]}" -o "$out/headers/v" Vocalise1.ly
 run copyright shell lilypond "${common[@]}" --header=copyright -o "$out/copyright/v" Vocalise1.ly
-run c-locale shell env -i PATH="$PATH" HOME="$root/home-c" lilypond "${common[@]}" -o "$out/c-locale/v" Vocalise1.ly
-run c-locale-headers shell env -i PATH="$PATH" HOME="$root/home-c" lilypond "${common[@]}" "${headers[@]}" -o "$out/c-locale-headers/v" Vocalise1.ly
+run c-locale env -i PATH="$devpath" HOME="$root/home-c" lilypond "${common[@]}" -o "$out/c-locale/v" Vocalise1.ly
+run c-locale-headers env -i PATH="$devpath" HOME="$root/home-c" lilypond "${common[@]}" "${headers[@]}" -o "$out/c-locale-headers/v" Vocalise1.ly
 cd "$root/mutopia" || exit 1
 run make-shell shell make pieces PIECES_UNDER=AbtF/Vocalise1 BUILD="$out/make-shell/build" DIST="$out/make-shell/dist"
 cp "$out/make-shell/build/logs/AbtF/Vocalise1.log" "$out/make-shell/piece.log" 2>/dev/null
