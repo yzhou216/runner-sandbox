@@ -197,7 +197,7 @@ def deprecated_cresc(s):
 
 def old_relative(s):
     """Remove the old-relative option, which convert-ly refuses"""
-    return re.sub(r"(?m)^[ \t]*#\(ly:set-option\s+'old-relative\)[ \t]*\n", "", s)
+    return remove_spans(s, [m.span() for m in re.finditer(r"[#$]\(ly:set-option\s+'old-relative\s*\)", s)])
 
 
 def q_variable(s):
@@ -217,8 +217,9 @@ def markup_order(s):
     """Move each define-markup-command before the first top-level form that
     uses it as #:NAME, since Guile 2 expands the markup macro at once"""
     for _ in range(100):
-        forms = [(m.start(), sexp_end(s, m.start() + 1))
-                 for m in re.finditer(r"(?m)^#\(", s)]
+        # Top-level forms, with the assignment that a form may be the value of
+        forms = [(m.start(), sexp_end(s, m.end() - 1))
+                 for m in re.finditer(r"(?m)^(?:[A-Za-z][\w-]*\s*=\s*)?#\(", s)]
         moved = False
         for a, b in forms:
             m = re.match(r"#\(define-markup-command\s+\(([\w-]+)", s[a:b])
@@ -237,6 +238,11 @@ def markup_order(s):
     raise RuntimeError("markup_order did not settle")
 
 
+def guile_format(s):
+    """format of Guile 2 takes a destination before the format string"""
+    return re.sub(r'\(format\s+"', '(format #f "', s)
+
+
 def script_symbols(s):
     """Script and articulation names are symbols since LilyPond 2.23.6"""
     s = re.sub(r"\(assoc\s+([\w-]+)\s+default-script-alist\)",
@@ -245,7 +251,12 @@ def script_symbols(s):
     s = re.sub(r'\(assoc-ref\s+([\w-]+)\s+"([\w-]+)"\)', r"(assoc-ref \1 '\2)", s)
     s = re.sub(r'\(make-articulation\s+"([\w-]+)"\)', r"(make-articulation '\1)", s)
     s = re.sub(r"(#\(set-script-property\s+)\"([\w-]+)\"", r"\1'\2", s)
-    return re.sub(r"('articulation-type\s+)\"([\w-]+)\"", r"\1'\2", s)
+    s = re.sub(r"('articulation-type\s+)\"([\w-]+)\"", r"\1'\2", s)
+    s = re.sub(r"('articulation-type\s+)([A-Za-z][\w-]*)(?=\s*\))",
+               r"\1(if (string? \2) (string->symbol \2) \2)", s)
+    # The entries of default-script-alist are constants in Guile 2
+    return re.sub(r"#\(assoc-set!\s+\(assoc-ref\s+([\w-]*script-alist)\s+'([\w-]+)\)\s+'([\w-]+)\s+([^()\s]+)\)",
+                  r"#(set! \1 (acons '\2 (acons '\3 \4 (assoc-ref \1 '\2)) \1))", s)
 
 
 def make_moment_crash(s):
@@ -297,9 +308,25 @@ def relative_language(s):
 
 
 def lyricsto_lyricmode(s):
-    """\\lyricsto takes the \\lyricmode block of the included file itself"""
-    return re.sub(r'\\lyricmode\s*\{\s*(\\lyricsto\s*"[^"]*")\s*(\\include\s*"[^"]*")\s*\}',
-                  r"\1 \2", s)
+    """\\lyricsto "voice" must be followed by a braced block in LilyPond
+    2.26, and the included files start with \\lyricmode {"""
+    return re.sub(r'(\\lyricsto\s*"[^"]*"\s*)(\\include\s*"[^"]*")', r"\1{ \2 }", s)
+
+
+PROP_VALUE = r'(?:"(?:[^"\\]|\\.)*"|##[tf]|#\'?\((?:[^()]|\([^()]*\))*\)|#\'?[^\s{}]+|-?[\d.]+|[A-Za-z]+)'
+PROP_OP = (r"\\(?:set|override)\s+[\w.]+(?:\s*#'[\w-]+)*\s*=\s*" + PROP_VALUE
+           + r"|\\(?:unset|revert)\s+[\w.]+(?:\s*#'[\w-]+)*")
+
+
+def context_propop(s):
+    """\\new and \\context take music, which in LilyPond 2.26 a lone \\set
+    or \\override is not: put the property operation in braces"""
+    # In \layout, \context Staff \override ... is a context definition
+    s = re.sub(r"(\\layout\s*\{\s*)\\context\s+([A-Z][A-Za-z]*)\s+(" + PROP_OP + ")",
+               r"\1\\context { \\\2 \3 }", s)
+    head = (r'(\\(?:new|context)\s+[A-Za-z]+(?:\s*=\s*(?:"[^"]*"|[A-Za-z]+))?'
+            r"(?:\s*\\with\s*\{(?:[^{}]|\{[^{}]*\})*\})?)(\s+)(" + PROP_OP + ")")
+    return re.sub(head, r"\1\2{ \3 }", s)
 
 
 def make_pango(s):
@@ -355,8 +382,13 @@ def glyph_bullet(s):
 
 
 def misc(s):
-    """Single pieces: a missing = in a header"""
-    return re.sub(r'(?m)^(\s*maintainerWeb)\s+(")', r"\1 = \2", s)
+    """Single pieces: a missing = in a header, a stray y after the last },
+    an unquoted () that Guile 2 rejects, and include names whose case
+    differs from the files"""
+    s = re.sub(r'(?m)^(\s*maintainerWeb)\s+(")', r"\1 = \2", s)
+    s = re.sub(r"\}y(\s*)\Z", r"}\1", s)
+    s = re.sub(r"(=\s*)#\(\)", r"\1#'()", s)
+    return s.replace('\\include "LVB_Sonate_111_1_', '\\include "lvb_sonate_111_1_')
 
 
 GROUPS = {
@@ -369,6 +401,8 @@ GROUPS = {
     "q-variable": q_variable,
     "set-octavation": set_octavation,
     "markup-order": markup_order,
+    "guile-format": guile_format,
+    "context-propop": context_propop,
     "script-symbols": script_symbols,
     "make-moment-crash": make_moment_crash,
     "define-in-expression": define_in_expression,
@@ -393,6 +427,9 @@ MISSING_VERSION = {"HandelGF/Aylesford/09-menueti": "2.16.0"}
 # upgrade of the piece-tools branch leaves them, rather than before
 UPGRADE_FIRST = {"deprecated-cresc"}
 
+# Text crescendos that convert-ly renames for LilyPond 2.13.20, or renamed
+CRESC_RE = re.compile(r"\\(?:deprecated)?(?:end)?(?:cresc|dim)(?![A-Za-z])")
+
 VERSION_RE = re.compile(r'^(﻿)?\s*\\version\s*"(\d+(\.\d+)*)"', re.M)
 
 
@@ -416,8 +453,11 @@ def upgrade(piece, target):
         v = declared.get(path)
         extra = [] if v else [f"--from={lowest}", "--no-version"]
         if series(v or lowest) != target:
-            subprocess.run(["convert-ly", "--loglevel=WARN", "--edit", *extra, str(path)],
-                           check=True, stdin=subprocess.DEVNULL)
+            # convert-ly keeps what it converted up to a rule that fails
+            done = subprocess.run(["convert-ly", "--loglevel=WARN", "--edit", *extra, str(path)],
+                                  stdin=subprocess.DEVNULL)
+            if done.returncode:
+                print(f"convert-ly failed on {path}", file=sys.stderr)
 
 
 def main():
@@ -429,6 +469,8 @@ def main():
                              check=True).stdout
         target = series(re.search(r"(\d+\.\d+\.\d+)", out).group(1))
     for piece in pieces:
+        if target and not any(CRESC_RE.search(read(p)) for p in sources(piece)):
+            continue
         if target:
             upgrade(piece, target)
         for path in sources(piece):

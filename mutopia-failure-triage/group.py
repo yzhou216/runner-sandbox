@@ -34,9 +34,13 @@ RULES = [
     ("ottava-bar", r"Unbound variable: #\{-?[0-9]"),
     ("version", r"Invalid version string|no \\version statement"),
     ("entries", r"^no file to engrave|^LilyPond wrote no PDF"),
-    ("crash", r"LilyPond crashed"),
+    ("crash-unset-timing", r"LilyPond crashed: Segmentation fault"),
+    ("page-break-abort", r"LilyPond crashed: Aborted"),
     ("guile-underscore", r"bad use of .\_. syntactic keyword"),
     ("dotted-pair", r"\(vert \. horiz\)"),
+    ("context-propop", r"syntax error, unexpected \\(set|override)"),
+    ("guile-format", r"format: (expected a string for format string|bad destination)"),
+    ("misc", r"unexpected STRING, expecting .\.. or .=."),
 ]
 
 

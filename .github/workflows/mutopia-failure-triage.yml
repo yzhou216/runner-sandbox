@@ -12,7 +12,9 @@
 #       error with first-error.py and group.py.
 # fix   applies the fix of one group to the files of its pieces, or a patch
 #       to the tooling, with the tooling of collection-pages at 05f5ec1b7,
-#       engraves the pieces, and counts those that engrave.
+#       engraves the pieces, and counts those that engrave.  The pieces
+#       are those of the group, from lists/, and the fixes of markup-order
+#       include guile-format, the next error of six of its pieces.
 # all   applies every fix with apply-all.sh and engraves the 390 pieces in
 #       four shards.
 name: mutopia failure triage
@@ -89,7 +91,9 @@ jobs:
           - {name: old-relative, fix: old-relative}
           - {name: q-variable, fix: q-variable}
           - {name: set-octavation, fix: set-octavation}
-          - {name: markup-order, fix: markup-order}
+          - {name: markup-order, fix: markup-order guile-format}
+          - {name: guile-format, fix: guile-format}
+          - {name: context-propop, fix: context-propop}
           - {name: script-symbols, fix: script-symbols}
           - {name: make-moment-crash, fix: make-moment-crash}
           - {name: define-in-expression, fix: define-in-expression}
@@ -102,16 +106,17 @@ jobs:
           - {name: guile-underscore, fix: guile-underscore}
           - {name: dotted-pair, fix: dotted-pair}
           - {name: crash-unset-timing, fix: crash-unset-timing}
-          - {name: no-page-break, fix: no-page-break}
           - {name: misc, fix: misc}
-          - {name: entries, patch: entries}
-          - {name: glyph-cjk, patch: cjk-font}
+          - {name: entries, patch: patches/entries.diff}
+          - {name: glyph-cjk, patch: patches/cjk-font.diff}
+          - {name: glyph-cjk-noto, list: glyph-cjk, patch: patches-alt/cjk-font-noto.diff}
           - {name: glyph-bullet, fix: glyph-bullet}
     env:
       TRIAGE: ../sandbox/mutopia-failure-triage
-      LIST: ../sandbox/mutopia-failure-triage/lists/${{ matrix.name }}.txt
+      LIST: ../sandbox/mutopia-failure-triage/lists/${{ matrix.list || matrix.name }}.txt
     defaults:
       run:
+        shell: bash
         working-directory: mutopia
     steps:
       - uses: actions/checkout@v7
@@ -130,11 +135,11 @@ jobs:
           mkdir -p logs
           mapfile -t pieces <"$LIST"
           if [[ -n '${{ matrix.patch }}' ]]; then
-            patch --strip=1 --forward --input="$TRIAGE/patches/${{ matrix.patch }}.diff"
+            patch --strip=1 --forward --input="$TRIAGE/${{ matrix.patch }}"
           fi
-          if [[ -n '${{ matrix.fix }}' ]]; then
-            nix develop --command python3 -I "$TRIAGE/fix.py" '${{ matrix.fix }}' "${pieces[@]}" | tee logs/fix.txt
-          fi
+          for fix in ${{ matrix.fix }}; do
+            nix develop --command python3 -I "$TRIAGE/fix.py" "$fix" "${pieces[@]}"
+          done | tee logs/fix.txt
           git diff >logs/fix.diff
           git diff --stat | tail -n 1
       - name: Engrave the pieces
@@ -165,6 +170,7 @@ jobs:
       TRIAGE: ../sandbox/mutopia-failure-triage
     defaults:
       run:
+        shell: bash
         working-directory: mutopia
     steps:
       - uses: actions/checkout@v7

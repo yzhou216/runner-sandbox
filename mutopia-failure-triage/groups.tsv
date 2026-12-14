@@ -15,13 +15,13 @@ BachJS/BWV1002/partita-1	string-concat	error: syntax error, unexpected '+'
 BachJS/BWV1004/bwv-1004_3_sarabanda	auto-beam	Guile: Unbound variable: revert-auto-beam-setting
 BachJS/BWV1030/bwv1030	auto-beam	Guile: Unbound variable: revert-auto-beam-setting
 BachJS/BWV1041/bach-bwv1041-part-violin-solo	other	error: wrong type for argument 1.  Expecting index or markup, found (make-music (quote BarCheckEvent))
-BachJS/BWV1056/arioso	other	error: syntax error, unexpected \set
+BachJS/BWV1056/arioso	context-propop	error: syntax error, unexpected \set
 BachJS/BWV1080/contrapunctusXII	auto-beam	Guile: Unbound variable: override-auto-beam-setting
 BachJS/BWV1080/contrapunctusXVI	auto-beam	Guile: Unbound variable: override-auto-beam-setting
 BachJS/BWV1080/contrapunctusXVII	auto-beam	Guile: Unbound variable: override-auto-beam-setting
 BachJS/BWV1080/contrapunctusXVIII	entries	LilyPond wrote no PDF
 BachJS/BWV1080/rectus	auto-beam	Guile: Unbound variable: override-auto-beam-setting
-BachJS/BWV36b/bwv0036b	other	Guile: format: expected a string for format string #<X>
+BachJS/BWV36b/bwv0036b	guile-format	Guile: format: expected a string for format string #<X>
 BachJS/BWV528/SonataIV	auto-beam	Guile: Unbound variable: revert-auto-beam-setting
 BachJS/BWV542/bwv542	script-symbols	Guile: In procedure cdr: Wrong type argument in position 1 (expecting pair): #f
 BachJS/BWV544/bwv544	auto-beam	Guile: Unbound variable: revert-auto-beam-setting
@@ -104,11 +104,11 @@ CarcassiM/O60/carcassi-op60-08	deprecated-cresc	error: unknown command: `X'
 CavalliniE/CavalliniNo1	auto-beam	Guile: Unbound variable: override-auto-beam-setting
 CavalliniE/CavalliniNo3	auto-beam	Guile: Unbound variable: override-auto-beam-setting
 CharpentierMA/H490/DavidEtJonathas	entries	no file to engrave
-ChopinFF/O10/10-02-i	other	error: syntax error, unexpected \override
-ChopinFF/O10/chopin-op-10-09-wfi	other	error: syntax error, unexpected \override
+ChopinFF/O10/10-02-i	context-propop	error: syntax error, unexpected \override
+ChopinFF/O10/chopin-op-10-09-wfi	context-propop	error: syntax error, unexpected \override
 ChopinFF/O10/chp-10-01	auto-beam	Guile: Unbound variable: override-auto-beam-setting
 ChopinFF/O10/chp-10-05	auto-beam	Guile: Unbound variable: override-auto-beam-setting
-ChopinFF/O25/PS-chopin-25-02	other	error: syntax error, unexpected \override
+ChopinFF/O25/PS-chopin-25-02	context-propop	error: syntax error, unexpected \override
 ChopinFF/O28/Chop-28-17	other	Guile: No applicable method for #<X> + (2)> in call (+ 0.6521000000000008 (0 3.5 0 4 0 3 0 2))
 ChopinFF/O28/Chop-28-2	old-relative	convert-ly: Error while converting (#(ly:set-option 'old-relative))
 ChopinFF/O28/Chop-28-4a	auto-beam	Guile: Unbound variable: override-auto-beam-setting
@@ -183,7 +183,7 @@ DuyseFv/vanduyse2	auto-beam	Guile: Unbound variable: override-auto-beam-setting
 DuyseFv/vanduyse3	auto-beam	Guile: Unbound variable: override-auto-beam-setting
 DuyseFv/vanduyse4	deprecated-cresc	error: unknown command: `X'
 DuyseFv/vanduyse6	other	error: unknown command: `X'
-DvorakA/O70/DvorakSYMPH7	crash	LilyPond crashed: Segmentation fault
+DvorakA/O70/DvorakSYMPH7	crash-unset-timing	LilyPond crashed: Segmentation fault
 DvorakA/O95/Sym9	other	error: wrong type for argument 3.  Expecting pitch, found (make-music (quote NoteEvent) (quote pitch) (ly:make-pitch -1 0) (quote duration) (ly:make-duration 1 0 15))
 DykesJB/melita	layout-spacing	Guile: Unbound variable: staff-space
 DykesJB/nicaea	layout-spacing	Guile: Unbound variable: staff-space
@@ -209,8 +209,8 @@ HandelGF/Aylesford/09-menueti	version	no \version statement
 HandelGF/HWV17/giulio-cesare	markup-order	fatal error: Not a markup command: instrument-name
 HandelGF/HWV197/HWV197	lyricsto-lyricmode	error: syntax error, unexpected \lyricmode, expecting \sequential or \simultaneous or << or '{'
 HandelGF/HWV202/NineGermanArias	auto-beam	Guile: Unbound variable: default-auto-beam-settings
-HandelGF/HWV361/hwv361	crash	LilyPond crashed: Aborted
-HandelGF/HWV370/hwv370	crash	LilyPond crashed: Aborted
+HandelGF/HWV361/hwv361	page-break-abort	LilyPond crashed: Aborted
+HandelGF/HWV370/hwv370	page-break-abort	LilyPond crashed: Aborted
 HandelGF/HWV56/Messiah	make-moment-crash	convert-ly crashed: ValueError: negative shift count
 HandelGF/HWVdeest/GloriaInExcelsisDeo	auto-beam	Guile: Unbound variable: default-auto-beam-settings
 HandelGF/antioch	layout-spacing	Guile: Unbound variable: staff-space
@@ -260,11 +260,11 @@ MehulEN/Symphonie-1	removed-callbacks	Guile: Unbound variable: ly:align-interfac
 Mendelssohn-BartholdyF/O16/mendelssohn-scherzo-eminor	ottava-bar	Guile: Unbound variable: #{0|}#
 Mendelssohn-BartholdyF/O19/5.Inquietude	auto-beam	Guile: Unbound variable: override-auto-beam-setting
 Mendelssohn-BartholdyF/O20/MendelssohnOctet	deprecated-cresc	error: unknown command: `X'
-Mendelssohn-BartholdyF/O23/Mendelssohn-BartholdyF_op_23_No_1	other	error: syntax error, unexpected STRING, expecting '.' or '='
+Mendelssohn-BartholdyF/O23/Mendelssohn-BartholdyF_op_23_No_1	misc	error: syntax error, unexpected STRING, expecting '.' or '='
 Mendelssohn-BartholdyF/O36/paulus_9	deprecated-cresc	error: unknown command: `X'
 Mendelssohn-BartholdyF/O37/nr3	auto-beam	Guile: Unbound variable: override-auto-beam-setting
 Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6	q-variable	error: syntax error, unexpected CHORD_REPETITION
-Mendelssohn-BartholdyF/O69/MWV60/Nunc-dimittis	other	error: syntax error, unexpected STRING, expecting '.' or '='
+Mendelssohn-BartholdyF/O69/MWV60/Nunc-dimittis	misc	error: syntax error, unexpected STRING, expecting '.' or '='
 Mendelssohn-BartholdyF/O70/elias_32	deprecated-cresc	error: unknown command: `X'
 Mendelssohn-BartholdyF/consolation_mendelssohn	layout-spacing	Guile: Unbound variable: staff-space
 Mendelssohn-BartholdyF/mendelssohn	layout-spacing	Guile: Unbound variable: staff-space
@@ -302,7 +302,7 @@ PorporaN/Calcante_ed_Achille	lyricsto-lyricmode	error: syntax error, unexpected 
 PorporaN/Semiramide_riconosciuta	markup-order	fatal error: Not a markup command: chapter-title
 RachmaninoffS/O23/rach-prelude23-01	script-symbols	Guile: In procedure zero?: Wrong type argument in position 1: ()
 RachmaninoffS/O23/rach-prelude23-02	define-in-expression	Guile: Syntax error: definition in expression context, where definitions are not allowed, in form (define X ...)
-RachmaninoffS/O23/rach-prelude23-03	crash	LilyPond crashed: Segmentation fault
+RachmaninoffS/O23/rach-prelude23-03	crash-unset-timing	LilyPond crashed: Segmentation fault
 RachmaninoffS/O23/rach-prelude23-04	script-symbols	Guile: In procedure zero?: Wrong type argument in position 1: ()
 RachmaninoffS/O23/rach-prelude23-05	other	Guile: Throw to key `X' with args `X'.
 RachmaninoffS/O23/rach-prelude23-06	script-symbols	Guile: In procedure zero?: Wrong type argument in position 1: ()
@@ -326,7 +326,7 @@ ScheidemannH/HSpre4	string-concat	error: syntax error, unexpected '+'
 ScheidemannH/HSpre5	string-concat	error: syntax error, unexpected '+'
 SchmelzerJH/Sonataduodecima	auto-beam	Guile: Unbound variable: default-auto-beam-settings
 SchopJ/ermuntre_dich	layout-spacing	Guile: Unbound variable: staff-space
-SchubertF/D328/Erlkoenig_alt	crash	LilyPond crashed: Aborted
+SchubertF/D328/Erlkoenig_alt	page-break-abort	LilyPond crashed: Aborted
 SchubertF/D706/SchubertF-D706-Psalm23	relative-language	error: wrong type for argument 2.  Expecting music, found "X"
 SchubertF/D717/SchubertF-D717-Suleika-2	set-octavation	Guile: Unbound variable: set-octavation
 SchubertF/D733/SchubertF-D733-1-TroisMarches	set-octavation	Guile: Unbound variable: set-octavation
