@@ -1,0 +1,20 @@
+--- a/flake/lilypond.nix	2026-12-14 02:39:34.659880180 -0800
++++ b/flake/lilypond.nix	2026-12-14 02:39:45.556686248 -0800
+@@ -9,7 +9,8 @@
+       # same in the shell, in the sandbox, and on any machine.  DejaVu draws
+       # what TeX Gyre lacks, such as Cyrillic, music signs in text, and the
+       # bars of the Mutopia footer, and it is the font that many pieces
+-      # name.  The rules of Fontconfig give a font that a piece names but
++      # name.  Noto Serif CJK draws the Chinese and Japanese text that
++      # neither has.  The rules of Fontconfig give a font that a piece names but
+       # the configuration lacks, such as Georgia, a generic family, so that
+       # DejaVu draws what the replacement lacks.  50-user.conf and
+       # 51-local.conf, which read the configuration of the user and the
+@@ -28,6 +29,7 @@
+             '<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">' \
+             '<fontconfig>' \
+             '  <dir>${dejavu}</dir>' \
++            '  <dir>${pkgs.noto-fonts-cjk-serif}/share/fonts</dir>' \
+             '  <cachedir prefix="xdg">fontconfig</cachedir>'
+           for rules in ${pkgs.fontconfig.out}/etc/fonts/conf.d/*.conf; do
+             case ''${rules##*/} in

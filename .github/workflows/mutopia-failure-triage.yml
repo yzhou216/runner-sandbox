@@ -7,8 +7,14 @@
 # yzhou216/MutopiaProject (collection-pages at 05f5ec1b7 plus a deploy
 # condition).
 #
-# The job logs downloads the 16 shard archives of that run and keeps the
-# logs and the metadata of the pieces.
+# logs  downloads the 16 shard archives of that run, keeps the logs and
+#       the metadata of the pieces, and groups the failures by their first
+#       error with first-error.py and group.py.
+# fix   applies the fix of one group to the files of its pieces, or a patch
+#       to the tooling, with the tooling of collection-pages at 05f5ec1b7,
+#       engraves the pieces, and counts those that engrave.
+# all   applies every fix with apply-all.sh and engraves the 390 pieces in
+#       four shards.
 name: mutopia failure triage
 on: push
 concurrency:
@@ -16,6 +22,8 @@ concurrency:
   cancel-in-progress: true
 env:
   RUN: 49257479421
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: 05f5ec1b7f1f96d5c7712b0d58bace89191bdffd
 defaults:
   run:
     shell: bash
@@ -37,10 +45,8 @@ jobs:
           path: shards
       - name: Extract the logs and the metadata
         run: |
-          find shards -type f | sort
           mkdir -p work
           for f in shards/*/shard.tar; do
-            tar --list --file="$f" | awk -F/ '{print $1 "/" $2}' | sort -u | sed "s|^|${f}: |"
             tar --extract --file="$f" --directory=work build/logs build/meta
           done
           find work/build/logs -name '*.log' | wc -l
@@ -51,11 +57,148 @@ jobs:
             jq --raw-output 'select(.status != "ok") | .path' | sort >failed-meta.txt
           wc -l failed-meta.txt
           diff <(sort mutopia-failure-triage/failed.txt) failed-meta.txt
+      - name: Group the failures by their first error
+        run: |
+          mkdir -p out
+          python3 -I mutopia-failure-triage/first-error.py mutopia-failure-triage/failed.txt \
+            work/build/logs >out/first-errors.tsv
+          python3 -I mutopia-failure-triage/group.py out/first-errors.tsv >out/groups.tsv
+          cut -f2 out/groups.tsv | sort | uniq --count | sort --reverse --numeric-sort
+          cmp out/groups.tsv mutopia-failure-triage/groups.tsv
       - if: always()
-        run: tar --create --file=evidence.tar --directory=work build/logs build/meta
+        run: tar --create --file=evidence.tar out --directory=work build/logs build/meta
       - if: always()
         uses: actions/upload-artifact@v7
         with:
           name: evidence-logs
           path: evidence.tar
+          retention-days: 30
+  fix:
+    name: fix ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: layout-spacing, fix: layout-spacing}
+          - {name: auto-beam, fix: auto-beam}
+          - {name: unfold-repeats, fix: unfold-repeats}
+          - {name: string-concat, fix: string-concat}
+          - {name: deprecated-cresc, fix: deprecated-cresc}
+          - {name: old-relative, fix: old-relative}
+          - {name: q-variable, fix: q-variable}
+          - {name: set-octavation, fix: set-octavation}
+          - {name: markup-order, fix: markup-order}
+          - {name: script-symbols, fix: script-symbols}
+          - {name: make-moment-crash, fix: make-moment-crash}
+          - {name: define-in-expression, fix: define-in-expression}
+          - {name: relative-language, fix: relative-language}
+          - {name: lyricsto-lyricmode, fix: lyricsto-lyricmode}
+          - {name: make-pango, fix: make-pango}
+          - {name: removed-callbacks, fix: removed-callbacks}
+          - {name: ottava-bar, fix: ottava-bar}
+          - {name: version, fix: version}
+          - {name: guile-underscore, fix: guile-underscore}
+          - {name: dotted-pair, fix: dotted-pair}
+          - {name: crash-unset-timing, fix: crash-unset-timing}
+          - {name: no-page-break, fix: no-page-break}
+          - {name: misc, fix: misc}
+          - {name: entries, patch: entries}
+          - {name: glyph-cjk, patch: cjk-font}
+          - {name: glyph-bullet, fix: glyph-bullet}
+    env:
+      TRIAGE: ../sandbox/mutopia-failure-triage
+      LIST: ../sandbox/mutopia-failure-triage/lists/${{ matrix.name }}.txt
+    defaults:
+      run:
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the fix
+        run: |
+          mkdir -p logs
+          mapfile -t pieces <"$LIST"
+          if [[ -n '${{ matrix.patch }}' ]]; then
+            patch --strip=1 --forward --input="$TRIAGE/patches/${{ matrix.patch }}.diff"
+          fi
+          if [[ -n '${{ matrix.fix }}' ]]; then
+            nix develop --command python3 -I "$TRIAGE/fix.py" '${{ matrix.fix }}' "${pieces[@]}" | tee logs/fix.txt
+          fi
+          git diff >logs/fix.diff
+          git diff --stat | tail -n 1
+      - name: Engrave the pieces
+        run: |
+          pieces=$(tr '\n' ' ' <"$LIST")
+          nix develop --command make --keep-going --jobs=4 PIECES_UNDER="$pieces" check-pieces check-glyphs 2>&1 |
+            tee logs/make.log
+      - name: Summarize the results
+        if: always()
+        run: bash "$TRIAGE/summarize.sh" "$TRIAGE" "$LIST" logs
+      - if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-fix-${{ matrix.name }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+  all:
+    name: all ${{ matrix.shard }}/4
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      TRIAGE: ../sandbox/mutopia-failure-triage
+    defaults:
+      run:
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply every fix
+        run: |
+          mkdir -p logs
+          nix develop --command bash "$TRIAGE/apply-all.sh" "$TRIAGE" | tee logs/fix.txt
+          git diff >logs/fix.diff
+          git diff --stat | tail -n 1
+          awk 'NR % 4 == ${{ matrix.shard }} % 4' "$TRIAGE/failed.txt" >logs/list.txt
+          wc -l <logs/list.txt
+      - name: Engrave the pieces
+        run: |
+          pieces=$(tr '\n' ' ' <logs/list.txt)
+          nix develop --command make --keep-going --jobs=4 PIECES_UNDER="$pieces" check-pieces check-glyphs 2>&1 |
+            tee logs/make.log
+      - name: Summarize the results
+        if: always()
+        run: bash "$TRIAGE/summarize.sh" "$TRIAGE" logs/list.txt logs
+      - if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-all-${{ matrix.shard }}
+          path: mutopia/evidence.tar
           retention-days: 30
