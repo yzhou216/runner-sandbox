@@ -489,6 +489,23 @@ index c772b4afb..f7441736d 100644
 -\overrideBeamSettings #'Staff #'(4 . 4) #'end #'((* . (2 2)))
 +\set Staff.beatStructure = 2,2 \set Staff.beamExceptions = #'()
  s1*32 \bar "|."
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
+index 556ebdd0e..1afd7c879 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
+@@ -163,9 +163,9 @@ forcedClef =
+                                (make-ancient-or-modern-clef clef-name))))
+ 
+ #(define (make-key-set note key-alist)
+-   (let ((pitch (ly:music-property (car (ly:music-property
+-                                         note 'elements))
+-                                   'pitch)))
++   (let* ((elements (ly:music-property note 'elements))
++          (pitch (ly:music-property (if (pair? elements) (car elements) note)
++                                    'pitch)))
+      (make-music 'KeyChangeEvent
+                  'pitch-alist (ly:transpose-key-alist key-alist pitch)
+                  'tonic pitch)))
 diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily
 index c68874a8d..99748bae2 100644
 --- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily
@@ -567,6 +584,267 @@ index 7641c538b..77848a9a5 100644
                                           "?"))
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
+index 44434b3aa..7bfee94fe 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
+@@ -1,4 +1,4 @@
+-\version "2.11.57"
++\version "2.26.0"
+ %%% -*- Mode: scheme -*-
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+@@ -22,7 +22,7 @@ belongs to list2 under test."
+        (and (list? x) (every symbol? x))))
+ 
+ keepWithTag =
+-#(define-music-function (parser location tags music)
++#(define-music-function (tags music)
+    (symbol-or-symbols? ly:music?)
+    (if tags
+        (music-filter
+@@ -39,7 +39,7 @@ keepWithTag =
+        music))
+ 
+ tag =
+-#(define-music-function (parser location tags arg)
++#(define-music-function (tags arg)
+    (symbol-or-symbols? ly:music?)
+    "Add @var{tags} (a single tag or a list of tags) to the @code{tags} 
+ property of @var{arg}."
+@@ -55,11 +55,11 @@ property of @var{arg}."
+ %%%
+ 
+ alternatives =
+-#(define-music-function (parser location first second) (ly:music? ly:music?)
++#(define-music-function (first second) (ly:music? ly:music?)
+    #{
+      \set Score.repeatCommands = #'((volta "1."))
+      $first
+-     \bar ":|"
++     \bar ":|."
+      \set Score.repeatCommands = #'((volta #f) (volta "2."))
+      $second
+      \set Score.repeatCommands = #'((volta #f))
+@@ -71,31 +71,23 @@ alternatives =
+ %%%
+ 
+ smallNotes =
+-#(define-music-function (parser location music) (ly:music?)
+-   (let ((first-chord-already-found #f)
+-         (last-chord #f)
+-         (start-beam (make-music 'BeamEvent
+-                                 'span-direction -1))
+-         (end-beam (make-music 'BeamEvent
+-                               'span-direction 1))
+-         (note-count 0))
+-     ;; Add [ beaming directive to the first chord
+-     (music-map (lambda (event)
+-                  (cond ((eqv? (ly:music-property event 'name) 'EventChord)
+-                         (cond ((not first-chord-already-found)
+-                                ;; the first ChordEvent: add start beam
+-                                (set! first-chord-already-found #t)
+-                                (set! (ly:music-property event 'elements)
+-                                      (cons start-beam
+-                                            (ly:music-property event 'elements))))
+-                               (else (set! last-chord event))))
+-                        ((eqv? (ly:music-property event 'name) 'NoteEvent)
+-                         (set! note-count (1+ note-count))))
+-                  event)
+-                music)
+-     ;; Add ] beaming directive to the last chord
+-     (set! (ly:music-property last-chord 'elements)
+-           (cons end-beam (ly:music-property last-chord 'elements)))
++#(define-music-function (music) (ly:music?)
++   (let* ((events (extract-named-music music '(EventChord NoteEvent)))
++          (note-count (length (extract-named-music music 'NoteEvent)))
++          (add-beam
++           (lambda (event direction)
++             ;; Single notes are bare NoteEvents, which take the beam
++             ;; in their articulations
++             (let ((property (if (music-is-of-type? event 'event-chord)
++                                 'elements
++                                 'articulations)))
++               (set! (ly:music-property event property)
++                     (cons (make-music 'BeamEvent
++                                       'span-direction direction)
++                           (ly:music-property event property)))))))
++     ;; Add [ beaming directive to the first chord and ] to the last one
++     (add-beam (first events) START)
++     (add-beam (last events) STOP)
+      ;; If there are 3 notes, add a *2/3 duration factor
+      (if (= note-count 3)
+          (music-map (lambda (event)
+@@ -104,19 +96,19 @@ smallNotes =
+                                  (dot-count (ly:duration-dot-count duration))
+                                  (log (ly:duration-log duration)))
+                             (set! (ly:music-property event 'duration)
+-                                  (ly:make-duration log dot-count 2 3))))
++                                  (ly:make-duration log dot-count 2/3))))
+                       event)
+                     music)))
+    #{
+-     \override Voice.NoteHead #'font-size = #-3
+-     \override Voice.Stem #'font-size = #-3
+-     \override Voice.NoteHead #'font-size = #-3
+-     \override Voice.Accidental #'font-size = #-4
++     \override Voice.NoteHead.font-size = #-3
++     \override Voice.Stem.font-size = #-3
++     \override Voice.NoteHead.font-size = #-3
++     \override Voice.Accidental.font-size = #-4
+      $music
+-     \revert Voice.NoteHead #'font-size
+-     \revert Voice.Stem #'font-size
+-     \revert Voice.NoteHead #'font-size
+-     \revert Voice.Accidental #'font-size
++     \revert Voice.NoteHead.font-size
++     \revert Voice.Stem.font-size
++     \revert Voice.NoteHead.font-size
++     \revert Voice.Accidental.font-size
+    #})
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+@@ -125,13 +117,13 @@ smallNotes =
+ %%%
+ 
+ custosNote =
+-#(define-music-function (parser location note) (ly:music?)
++#(define-music-function (note) (ly:music?)
+    (make-music 'SequentialMusic
+                'elements (list #{
+-                 \once \override Voice.NoteHead #'stencil = #ly:text-interface::print
+-                 \once \override Voice.NoteHead #'text =
++                 \once \override Voice.NoteHead.stencil = #ly:text-interface::print
++                 \once \override Voice.NoteHead.text =
+                  #(markup #:null #:raise 0.0 #:musicglyph "custodes.mensural.u0")
+-                 \once \override Voice.Stem #'stencil = ##f #}
++                 \once \override Voice.Stem.stencil = ##f #}
+                                note)))
+ 
+ %%%
+@@ -139,54 +131,54 @@ custosNote =
+ %%%
+ 
+ forceStemLength =
+-#(define-music-function (parser location length music) (number? ly:music?)
++#(define-music-function (length music) (number? ly:music?)
+    #{
+-     \override Voice.Stem #'details = #`((lengths . (,$length))
+-                                         (beamed-lengths . (,(- $length 1.0)))
+-                                         (beamed-minimum-free-lengths . (,(- $length 1.0)))
+-                                         (beamed-extreme-minimum-free-lengths . (,(- $length 1.0)))
++     \override Voice.Stem.details = #`((lengths . (,length))
++                                         (beamed-lengths . (,(- length 1.0)))
++                                         (beamed-minimum-free-lengths . (,(- length 1.0)))
++                                         (beamed-extreme-minimum-free-lengths . (,(- length 1.0)))
+                                          (stem-shorten . (1.0 0.5)))
+      $music
+-     \revert Voice.Stem #'details
++     \revert Voice.Stem.details
+    #})
+ 
+-shiftOnce = { \once \override NoteColumn #'horizontal-shift = #1 }
++shiftOnce = { \once \override NoteColumn.horizontal-shift = #1 }
+ 
+ %%%
+ %%% Misc utilities
+ %%%
+ 
+ altKeys =
+-#(define-music-function (parser location fractions) (list?)
++#(define-music-function (fractions) (list?)
+    (let ((num1 (number->string (car fractions)))
+          (den1 (number->string (cadr fractions)))
+          (num2 (number->string (caddr fractions)))
+          (den2 (number->string (cadddr fractions))))
+      #{
+-       \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
+-       \once \override Staff.TimeSignature #'text =
++       \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
++       \once \override Staff.TimeSignature.text =
+        #(markup #:override '(baseline-skip . 0)
+-                #:number #:line (#:center-column ($num1 $den1)
++                #:number #:line (#:center-column (num1 den1)
+                                                  #:hspace 0.5
+-                                                 #:center-column ($num2 $den2)))
++                                                 #:center-column (num2 den2)))
+      #}))
+ 
+-fractionTime = \once \override Staff.TimeSignature #'style = #'numbered
+-cTime = \once \override Staff.TimeSignature #'style = #'C
+-digitTime = \once \override Staff.TimeSignature #'style = #'single-digit
++fractionTime = \once \override Staff.TimeSignature.style = #'numbered
++cTime = \once \override Staff.TimeSignature.style = #'C
++digitTime = \once \override Staff.TimeSignature.style = #'single-number
+ 
+ instrumentName =
+-#(define-music-function (parser location name) (markup?)
++#(define-music-function (name) (markup?)
+    #{ \set Staff.instrumentName = \markup \large $name #})
+ 
+ characterName =
+-#(define-music-function (parser location name) (markup?)
++#(define-music-function (name) (markup?)
+    #{ \set Staff . instrumentName = \markup \large \smallCaps $name #})
+ 
+ midiTempo =
+-#(define-music-function (parser location quater-nb-par-min) (number?)
+-   #{ \set Score . tempoWholesPerMinute =
+-      #(ly:make-moment $(/ quater-nb-par-min 4) 1 0 1) #})
++#(define-music-function (quater-nb-par-min) (number?)
++   #{ \set Score . tempoWholesPerMinuteAsMoment =
++      #(ly:make-moment (/ quater-nb-par-min 4) 1 0 1) #})
+ 
+ %%%
+ %%% On-demand hara-kiri
+@@ -205,19 +197,19 @@ revertNoHaraKiri = \unset Staff.keepAliveInterfaces
+ 
+ %%%
+ ifLetter =
+-#(define-music-function (parser location music) (ly:music?)
++#(define-music-function (music) (ly:music?)
+    (if (eqv? #t (ly:get-option 'letter))
+        music
+        (make-music 'Music 'void #t)))
+ unlessLetter =
+-#(define-music-function (parser location music) (ly:music?)
++#(define-music-function (music) (ly:music?)
+    (if (not (eqv? #t (ly:get-option 'letter)))
+        music
+        (make-music 'Music 'void #t)))
+ 
+ %%%
+ applyDurations =
+-#(define-music-function (parser location pattern music) (ly:music? ly:music?)
++#(define-music-function (pattern music) (ly:music? ly:music?)
+    "\\applyDurations { c'16. c32 } { c d e f }
+ ==>
+ { c16. d32 e16. f32 }"
+@@ -239,7 +231,7 @@ applyDurations =
+ %%%
+ %% double pointée triple x2
+ dpts =
+-#(define-music-function (parser location chords) (ly:music?)
++#(define-music-function (chords) (ly:music?)
+    (define (make-16.-32-16.-32 chord)
+      (let ((pitches '()))
+        (music-map (lambda (m)
+@@ -249,13 +241,13 @@ dpts =
+        (let ((chord16. (make-music 'EventChord
+                                    'elements (map (lambda (pitch)
+                                                     (make-music 'NoteEvent
+-                                                                'duration (ly:make-duration 4 1 1 1)
++                                                                'duration (ly:make-duration 4 1 1/1)
+                                                                 'pitch pitch))
+                                                   pitches)))
+              (chord32  (make-music 'EventChord
+                                    'elements (map (lambda (pitch)
+                                                     (make-music 'NoteEvent
+-                                                                'duration (ly:make-duration 5 0 1 1)
++                                                                'duration (ly:make-duration 5 0 1/1)
+                                                                 'pitch pitch))
+                                                   pitches))))
+          (make-music 'SequentialMusic 'elements (list chord16. chord32 chord16. chord32)))))
 diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
 index ef9e007e9..6aeef0c82 100644
 --- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
@@ -657,6 +935,28 @@ index ef9e007e9..6aeef0c82 100644
                     (vector->list result)))
       result))
  
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
+index d2a3f7e3b..87a3ddf54 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
+@@ -19,7 +19,7 @@ withLyrics =
+    (let ((name (symbol->string (gen-unique-context))))
+      #{  <<
+        \context Voice = $name \with { autoBeaming = ##f } $music
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ withRecit =
+@@ -45,7 +45,7 @@ withRecit =
+                              time-signature custos))
+          $music
+        >>
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ newHaraKiriStaff =
 diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
 index 4ead68540..1133b05d3 100644
 --- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
@@ -669,6 +969,345 @@ index 4ead68540..1133b05d3 100644
      }
      \context { \Staff \remove "Page_turn_engraver" }
    }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
+index e4ee2ae28..a96ce878d 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
+@@ -4,15 +4,15 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+   >>
+   \layout { }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
+index 9074fc401..52adf649b 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
+@@ -10,15 +10,15 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       { s2.*24 \break }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
+index 10640d408..3194df803 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
+@@ -4,15 +4,15 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+   >>
+   \layout { }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
+index e50454a27..c2221ff73 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
+@@ -10,15 +10,15 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       { s2.*8 \break s2.*8 \break s2.*8 \break }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
+index d157ec948..6fb053262 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
+@@ -4,22 +4,22 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       \new Voice = "haute-contre" \with { autoBeaming = ##f } <<
+         \global \clef "vhaute-contre" \includeNotes "voix-haute-contre"
+       >>
+-      \lyricsto "haute-contre" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "haute-contre" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles2" }
+     >>
+   >>
+   \layout { }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
+index 6e641d5c2..3f9d305b3 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
+@@ -10,22 +10,22 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "haute-contre" \with { autoBeaming = ##f } <<
+         \global \clef "vhaute-contre" \includeNotes "voix-haute-contre"
+       >>
+-      \lyricsto "haute-contre" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "haute-contre" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       { s4 s1*7 s2 s4 s4 s1*13 s2 s4 \break }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
+index 96ec51297..537f977f0 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
+@@ -50,8 +50,8 @@
+         }
+       >>
+     >>
+-    \lyricsto "libye" \new Lyrics = "lyricsDown" { \includeLyrics "paroles-libye-reduction" }
+-    \lyricsto "epaphus" \context Lyrics = "lyricsDown" { \includeLyrics "paroles-epaphus" }
++    \new Lyrics = "lyricsDown" \lyricsto "libye" { \includeLyrics "paroles-libye-reduction" }
++    \context Lyrics = "lyricsDown" \lyricsto "epaphus" { \includeLyrics "paroles-epaphus" }
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"
+       \includeFigures "chiffres"
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
+index 7ab94b9a7..ec2863a3b 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
+@@ -37,7 +37,7 @@
+         }
+       >>
+     >>
+-    \lyricsto "libye" \new Lyrics { \includeLyrics "paroles-libye-up" }
++    \new Lyrics \lyricsto "libye" { \includeLyrics "paroles-libye-up" }
+     \new Staff = "down" \with {
+       autoBeaming = ##f
+       \override VerticalAxisGroup #'remove-empty = ##t
+@@ -67,8 +67,8 @@
+         }
+       >>
+     >>
+-    \lyricsto "libye" \new Lyrics = "lyricsDown" { \includeLyrics "paroles-libye-down" }
+-    \lyricsto "epaphus" \context Lyrics = "lyricsDown" { \includeLyrics "paroles-epaphus" }
++    \new Lyrics = "lyricsDown" \lyricsto "libye" { \includeLyrics "paroles-libye-down" }
++    \context Lyrics = "lyricsDown" \lyricsto "epaphus" { \includeLyrics "paroles-epaphus" }
+   >>
+   \layout { }
+ }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
+index 5ac6c6ca2..cb40123c6 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
+@@ -37,7 +37,7 @@
+         }
+       >>
+     >>
+-    \lyricsto "libye" \new Lyrics { \includeLyrics "paroles-libye-up" }
++    \new Lyrics \lyricsto "libye" { \includeLyrics "paroles-libye-up" }
+     \new Staff = "down" \with {
+       autoBeaming = ##f
+       \override VerticalAxisGroup #'remove-empty = ##t
+@@ -67,8 +67,8 @@
+         }
+       >>
+     >>
+-    \lyricsto "libye" \new Lyrics = "lyricsDown" { \includeLyrics "paroles-libye-down" }
+-    \lyricsto "epaphus" \context Lyrics = "lyricsDown" { \includeLyrics "paroles-epaphus" }
++    \new Lyrics = "lyricsDown" \lyricsto "libye" { \includeLyrics "paroles-libye-down" }
++    \context Lyrics = "lyricsDown" \lyricsto "epaphus" { \includeLyrics "paroles-epaphus" }
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"
+       \includeFigures "chiffres"
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
+index 17c8dcb60..1b206e4de 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
+@@ -8,29 +8,29 @@
+         }
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics { \includeLyrics "paroles1" \includeLyrics "paroles1" }
+-      \lyricsto "dessus" \new Lyrics { \includeLyrics "paroles2" \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "haute-contre" \with { autoBeaming = ##f } <<
+         \global \clef "vhaute-contre" \includeNotes "voix-haute-contre"
+       >>
+-      \lyricsto "haute-contre" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "haute-contre" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "taille" \with { autoBeaming = ##f } <<
+         \global \clef "vtaille" \includeNotes "voix-taille"
+       >>
+-      \lyricsto "taille" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "taille" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "taille" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "taille" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "basse" \with { autoBeaming = ##f } <<
+         \global \clef "vbasse" \includeNotes "voix-basse"
+       >>
+-      \lyricsto "basse" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "basse" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "basse" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "basse" { \includeLyrics "paroles2" }
+     >>
+   >>
+   \layout { }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
+index bcfd8b3ce..92f29c2a2 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
+@@ -10,29 +10,29 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics { \includeLyrics "paroles1" \includeLyrics "paroles1" }
+-      \lyricsto "dessus" \new Lyrics { \includeLyrics "paroles2" \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "haute-contre" \with { autoBeaming = ##f } <<
+         \global \clef "vhaute-contre" \includeNotes "voix-haute-contre"
+       >>
+-      \lyricsto "haute-contre" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "haute-contre" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "taille" \with { autoBeaming = ##f } <<
+         \global \clef "vtaille" \includeNotes "voix-taille"
+       >>
+-      \lyricsto "taille" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "taille" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "taille" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "taille" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "basse" \with { autoBeaming = ##f } <<
+         \global \clef "vbasse" \includeNotes "voix-basse"
+       >>
+-      \lyricsto "basse" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "basse" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "basse" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "basse" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       {
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
+index 344725f7f..dd4360bd6 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
+@@ -2,8 +2,8 @@
+   \new Staff <<
+     \global \clef "vdessus"
+     \new Voice = "bergere" \with { autoBeaming = ##f } \includeNotes "bergere"
+-    \lyricsto "bergere" \new Lyrics \includeLyrics "paroles1"
+-    \lyricsto "bergere" \new Lyrics \includeLyrics "paroles2"
++    \new Lyrics \lyricsto "bergere" { \includeLyrics "paroles1" }
++    \new Lyrics \lyricsto "bergere" { \includeLyrics "paroles2" }
+   >>
+   \layout { }
+ }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
+index 041a1454d..78d9e587f 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
+@@ -10,8 +10,8 @@
+     \newHaraKiriStaffB <<
+       \global \clef "vdessus"
+       \new Voice = "bergere" \with { autoBeaming = ##f } \includeNotes "bergere"
+-      \lyricsto "bergere" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bergere" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bergere" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bergere" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"
 diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
 index 6ffeae04e..e096384f9 100644
 --- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
@@ -711,6 +1350,23 @@ index dc44e53a8..6af461c88 100644
  \paper {
    #(define page-breaking (if (eqv? (*part*) 'voix)
                               ly:optimal-breaking
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
+index 1aed79130..9c98ce1b2 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
+@@ -164,9 +164,9 @@ forcedClef =
+                                (make-ancient-or-modern-clef clef-name))))
+ 
+ #(define (make-key-set note key-alist)
+-   (let ((pitch (ly:music-property (car (ly:music-property
+-                                         note 'elements))
+-                                   'pitch)))
++   (let* ((elements (ly:music-property note 'elements))
++          (pitch (ly:music-property (if (pair? elements) (car elements) note)
++                                    'pitch)))
+      (make-music 'KeyChangeEvent
+                  'pitch-alist (ly:transpose-key-alist key-alist pitch)
+                  'tonic pitch)))
 diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
 index f35bd5d67..8169a2e8f 100644
 --- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
@@ -782,6 +1438,234 @@ index 7641c538b..77848a9a5 100644
                                           "?"))
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
+index e353c393e..5f6374464 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
+@@ -1,4 +1,4 @@
+-\version "2.11.57"
++\version "2.26.0"
+ %%% -*- Mode: scheme -*-
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+@@ -22,7 +22,7 @@ belongs to list2 under test."
+        (and (list? x) (every symbol? x))))
+ 
+ keepWithTag =
+-#(define-music-function (parser location tags music)
++#(define-music-function (tags music)
+    (symbol-or-symbols? ly:music?)
+    (if tags
+        (music-filter
+@@ -39,7 +39,7 @@ keepWithTag =
+        music))
+ 
+ tag =
+-#(define-music-function (parser location tags arg)
++#(define-music-function (tags arg)
+    (symbol-or-symbols? ly:music?)
+    "Add @var{tags} (a single tag or a list of tags) to the @code{tags} 
+ property of @var{arg}."
+@@ -55,11 +55,11 @@ property of @var{arg}."
+ %%%
+ 
+ alternatives =
+-#(define-music-function (parser location first second) (ly:music? ly:music?)
++#(define-music-function (first second) (ly:music? ly:music?)
+    #{
+      \set Score.repeatCommands = #'((volta "1."))
+      $first
+-     \bar ":|"
++     \bar ":|."
+      \set Score.repeatCommands = #'((volta #f) (volta "2."))
+      $second
+      \set Score.repeatCommands = #'((volta #f))
+@@ -71,31 +71,23 @@ alternatives =
+ %%%
+ 
+ smallNotes =
+-#(define-music-function (parser location music) (ly:music?)
+-   (let ((first-chord-already-found #f)
+-         (last-chord #f)
+-         (start-beam (make-music 'BeamEvent
+-                                 'span-direction -1))
+-         (end-beam (make-music 'BeamEvent
+-                               'span-direction 1))
+-         (note-count 0))
+-     ;; Add [ beaming directive to the first chord
+-     (music-map (lambda (event)
+-                  (cond ((eqv? (ly:music-property event 'name) 'EventChord)
+-                         (cond ((not first-chord-already-found)
+-                                ;; the first ChordEvent: add start beam
+-                                (set! first-chord-already-found #t)
+-                                (set! (ly:music-property event 'elements)
+-                                      (cons start-beam
+-                                            (ly:music-property event 'elements))))
+-                               (else (set! last-chord event))))
+-                        ((eqv? (ly:music-property event 'name) 'NoteEvent)
+-                         (set! note-count (1+ note-count))))
+-                  event)
+-                music)
+-     ;; Add ] beaming directive to the last chord
+-     (set! (ly:music-property last-chord 'elements)
+-           (cons end-beam (ly:music-property last-chord 'elements)))
++#(define-music-function (music) (ly:music?)
++   (let* ((events (extract-named-music music '(EventChord NoteEvent)))
++          (note-count (length (extract-named-music music 'NoteEvent)))
++          (add-beam
++           (lambda (event direction)
++             ;; Single notes are bare NoteEvents, which take the beam
++             ;; in their articulations
++             (let ((property (if (music-is-of-type? event 'event-chord)
++                                 'elements
++                                 'articulations)))
++               (set! (ly:music-property event property)
++                     (cons (make-music 'BeamEvent
++                                       'span-direction direction)
++                           (ly:music-property event property)))))))
++     ;; Add [ beaming directive to the first chord and ] to the last one
++     (add-beam (first events) START)
++     (add-beam (last events) STOP)
+      ;; If there are 3 notes, add a *2/3 duration factor
+      (if (= note-count 3)
+          (music-map (lambda (event)
+@@ -104,19 +96,19 @@ smallNotes =
+                                  (dot-count (ly:duration-dot-count duration))
+                                  (log (ly:duration-log duration)))
+                             (set! (ly:music-property event 'duration)
+-                                  (ly:make-duration log dot-count 2 3))))
++                                  (ly:make-duration log dot-count 2/3))))
+                       event)
+                     music)))
+    #{
+-     \override Voice.NoteHead #'font-size = #-3
+-     \override Voice.Stem #'font-size = #-3
+-     \override Voice.NoteHead #'font-size = #-3
+-     \override Voice.Accidental #'font-size = #-4
++     \override Voice.NoteHead.font-size = #-3
++     \override Voice.Stem.font-size = #-3
++     \override Voice.NoteHead.font-size = #-3
++     \override Voice.Accidental.font-size = #-4
+      $music
+-     \revert Voice.NoteHead #'font-size
+-     \revert Voice.Stem #'font-size
+-     \revert Voice.NoteHead #'font-size
+-     \revert Voice.Accidental #'font-size
++     \revert Voice.NoteHead.font-size
++     \revert Voice.Stem.font-size
++     \revert Voice.NoteHead.font-size
++     \revert Voice.Accidental.font-size
+    #})
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+@@ -125,13 +117,13 @@ smallNotes =
+ %%%
+ 
+ custosNote =
+-#(define-music-function (parser location note) (ly:music?)
++#(define-music-function (note) (ly:music?)
+    (make-music 'SequentialMusic
+                'elements (list #{
+-                 \once \override Voice.NoteHead #'stencil = #ly:text-interface::print
+-                 \once \override Voice.NoteHead #'text =
++                 \once \override Voice.NoteHead.stencil = #ly:text-interface::print
++                 \once \override Voice.NoteHead.text =
+                  #(markup #:null #:raise 0.0 #:musicglyph "custodes.mensural.u0")
+-                 \once \override Voice.Stem #'stencil = ##f #}
++                 \once \override Voice.Stem.stencil = ##f #}
+                                note)))
+ 
+ %%%
+@@ -139,54 +131,54 @@ custosNote =
+ %%%
+ 
+ forceStemLength =
+-#(define-music-function (parser location length music) (number? ly:music?)
++#(define-music-function (length music) (number? ly:music?)
+    #{
+-     \override Voice.Stem #'details = #`((lengths . (,$length))
+-                                         (beamed-lengths . (,(- $length 1.0)))
+-                                         (beamed-minimum-free-lengths . (,(- $length 1.0)))
+-                                         (beamed-extreme-minimum-free-lengths . (,(- $length 1.0)))
++     \override Voice.Stem.details = #`((lengths . (,length))
++                                         (beamed-lengths . (,(- length 1.0)))
++                                         (beamed-minimum-free-lengths . (,(- length 1.0)))
++                                         (beamed-extreme-minimum-free-lengths . (,(- length 1.0)))
+                                          (stem-shorten . (1.0 0.5)))
+      $music
+-     \revert Voice.Stem #'details
++     \revert Voice.Stem.details
+    #})
+ 
+-shiftOnce = { \once \override NoteColumn #'horizontal-shift = #1 }
++shiftOnce = { \once \override NoteColumn.horizontal-shift = #1 }
+ 
+ %%%
+ %%% Misc utilities
+ %%%
+ 
+ altKeys =
+-#(define-music-function (parser location fractions) (list?)
++#(define-music-function (fractions) (list?)
+    (let ((num1 (number->string (car fractions)))
+          (den1 (number->string (cadr fractions)))
+          (num2 (number->string (caddr fractions)))
+          (den2 (number->string (cadddr fractions))))
+      #{
+-       \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
+-       \once \override Staff.TimeSignature #'text =
++       \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
++       \once \override Staff.TimeSignature.text =
+        #(markup #:override '(baseline-skip . 0)
+-                #:number #:line (#:center-column ($num1 $den1)
++                #:number #:line (#:center-column (num1 den1)
+                                                  #:hspace 0.5
+-                                                 #:center-column ($num2 $den2)))
++                                                 #:center-column (num2 den2)))
+      #}))
+ 
+-fractionTime = \once \override Staff.TimeSignature #'style = #'numbered
+-cTime = \once \override Staff.TimeSignature #'style = #'C
+-digitTime = \once \override Staff.TimeSignature #'style = #'single-digit
++fractionTime = \once \override Staff.TimeSignature.style = #'numbered
++cTime = \once \override Staff.TimeSignature.style = #'C
++digitTime = \once \override Staff.TimeSignature.style = #'single-number
+ 
+ instrumentName =
+-#(define-music-function (parser location name) (markup?)
++#(define-music-function (name) (markup?)
+    #{ \set Staff.instrumentName = \markup \large $name #})
+ 
+ characterName =
+-#(define-music-function (parser location name) (markup?)
++#(define-music-function (name) (markup?)
+    #{ \set Staff . instrumentName = \markup \large \smallCaps $name #})
+ 
+ midiTempo =
+-#(define-music-function (parser location quater-nb-par-min) (number?)
+-   #{ \set Score . tempoWholesPerMinute =
+-      #(ly:make-moment $(/ quater-nb-par-min 4) 1 0 1) #})
++#(define-music-function (quater-nb-par-min) (number?)
++   #{ \set Score . tempoWholesPerMinuteAsMoment =
++      #(ly:make-moment (/ quater-nb-par-min 4) 1 0 1) #})
+ 
+ %%%
+ %%% On-demand hara-kiri
+@@ -205,12 +197,12 @@ revertNoHaraKiri = \unset Staff.keepAliveInterfaces
+ 
+ %%%
+ ifLetter =
+-#(define-music-function (parser location music) (ly:music?)
++#(define-music-function (music) (ly:music?)
+    (if (eqv? #t (ly:get-option 'letter))
+        music
+        (make-music 'Music 'void #t)))
+ unlessLetter =
+-#(define-music-function (parser location music) (ly:music?)
++#(define-music-function (music) (ly:music?)
+    (if (not (eqv? #t (ly:get-option 'letter)))
+        music
+        (make-music 'Music 'void #t)))
 diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
 index 1a7a4deb2..8242d7ce2 100644
 --- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
@@ -872,6 +1756,28 @@ index 1a7a4deb2..8242d7ce2 100644
                     (vector->list result)))
       result))
  
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
+index d2a3f7e3b..87a3ddf54 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
+@@ -19,7 +19,7 @@ withLyrics =
+    (let ((name (symbol->string (gen-unique-context))))
+      #{  <<
+        \context Voice = $name \with { autoBeaming = ##f } $music
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ withRecit =
+@@ -45,7 +45,7 @@ withRecit =
+                              time-signature custos))
+          $music
+        >>
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ newHaraKiriStaff =
 diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
 index 4ead68540..1133b05d3 100644
 --- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
@@ -1880,6 +2786,23 @@ index 6eb318c55..f4c999522 100644
      s1*8
      s2. s8. \mark A s16 \bar "||" \break
      \set Score.repeatCommands = #'((volta "2.")) s2
+diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
+index b225acc8b..73d788cae 100644
+--- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
+@@ -164,9 +164,9 @@ forcedClef =
+                                (make-ancient-or-modern-clef clef-name))))
+ 
+ #(define (make-key-set note key-alist)
+-   (let ((pitch (ly:music-property (car (ly:music-property
+-                                         note 'elements))
+-                                   'pitch)))
++   (let* ((elements (ly:music-property note 'elements))
++          (pitch (ly:music-property (if (pair? elements) (car elements) note)
++                                    'pitch)))
+      (make-music 'KeyChangeEvent
+                  'pitch-alist (ly:transpose-key-alist key-alist pitch)
+                  'tonic pitch)))
 diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily
 index c68874a8d..99748bae2 100644
 --- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily
@@ -1958,6 +2881,267 @@ index 7641c538b..77848a9a5 100644
                                           "?"))
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
+diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
+index 3e177e405..2e3bddaf9 100644
+--- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
+@@ -1,4 +1,4 @@
+-\version "2.11.57"
++\version "2.26.0"
+ %%% -*- Mode: scheme -*-
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+@@ -22,7 +22,7 @@ belongs to list2 under test."
+        (and (list? x) (every symbol? x))))
+ 
+ keepWithTag =
+-#(define-music-function (parser location tags music)
++#(define-music-function (tags music)
+    (symbol-or-symbols? ly:music?)
+    (if tags
+        (music-filter
+@@ -39,7 +39,7 @@ keepWithTag =
+        music))
+ 
+ tag =
+-#(define-music-function (parser location tags arg)
++#(define-music-function (tags arg)
+    (symbol-or-symbols? ly:music?)
+    "Add @var{tags} (a single tag or a list of tags) to the @code{tags} 
+ property of @var{arg}."
+@@ -55,11 +55,11 @@ property of @var{arg}."
+ %%%
+ 
+ alternatives =
+-#(define-music-function (parser location first second) (ly:music? ly:music?)
++#(define-music-function (first second) (ly:music? ly:music?)
+    #{
+      \set Score.repeatCommands = #'((volta "1."))
+      $first
+-     \bar ":|"
++     \bar ":|."
+      \set Score.repeatCommands = #'((volta #f) (volta "2."))
+      $second
+      \set Score.repeatCommands = #'((volta #f))
+@@ -71,31 +71,23 @@ alternatives =
+ %%%
+ 
+ smallNotes =
+-#(define-music-function (parser location music) (ly:music?)
+-   (let ((first-chord-already-found #f)
+-         (last-chord #f)
+-         (start-beam (make-music 'BeamEvent
+-                                 'span-direction -1))
+-         (end-beam (make-music 'BeamEvent
+-                               'span-direction 1))
+-         (note-count 0))
+-     ;; Add [ beaming directive to the first chord
+-     (music-map (lambda (event)
+-                  (cond ((eqv? (ly:music-property event 'name) 'EventChord)
+-                         (cond ((not first-chord-already-found)
+-                                ;; the first ChordEvent: add start beam
+-                                (set! first-chord-already-found #t)
+-                                (set! (ly:music-property event 'elements)
+-                                      (cons start-beam
+-                                            (ly:music-property event 'elements))))
+-                               (else (set! last-chord event))))
+-                        ((eqv? (ly:music-property event 'name) 'NoteEvent)
+-                         (set! note-count (1+ note-count))))
+-                  event)
+-                music)
+-     ;; Add ] beaming directive to the last chord
+-     (set! (ly:music-property last-chord 'elements)
+-           (cons end-beam (ly:music-property last-chord 'elements)))
++#(define-music-function (music) (ly:music?)
++   (let* ((events (extract-named-music music '(EventChord NoteEvent)))
++          (note-count (length (extract-named-music music 'NoteEvent)))
++          (add-beam
++           (lambda (event direction)
++             ;; Single notes are bare NoteEvents, which take the beam
++             ;; in their articulations
++             (let ((property (if (music-is-of-type? event 'event-chord)
++                                 'elements
++                                 'articulations)))
++               (set! (ly:music-property event property)
++                     (cons (make-music 'BeamEvent
++                                       'span-direction direction)
++                           (ly:music-property event property)))))))
++     ;; Add [ beaming directive to the first chord and ] to the last one
++     (add-beam (first events) START)
++     (add-beam (last events) STOP)
+      ;; If there are 3 notes, add a *2/3 duration factor
+      (if (= note-count 3)
+          (music-map (lambda (event)
+@@ -104,19 +96,19 @@ smallNotes =
+                                  (dot-count (ly:duration-dot-count duration))
+                                  (log (ly:duration-log duration)))
+                             (set! (ly:music-property event 'duration)
+-                                  (ly:make-duration log dot-count 2 3))))
++                                  (ly:make-duration log dot-count 2/3))))
+                       event)
+                     music)))
+    #{
+-     \override Voice.NoteHead #'font-size = #-3
+-     \override Voice.Stem #'font-size = #-3
+-     \override Voice.NoteHead #'font-size = #-3
+-     \override Voice.Accidental #'font-size = #-4
++     \override Voice.NoteHead.font-size = #-3
++     \override Voice.Stem.font-size = #-3
++     \override Voice.NoteHead.font-size = #-3
++     \override Voice.Accidental.font-size = #-4
+      $music
+-     \revert Voice.NoteHead #'font-size
+-     \revert Voice.Stem #'font-size
+-     \revert Voice.NoteHead #'font-size
+-     \revert Voice.Accidental #'font-size
++     \revert Voice.NoteHead.font-size
++     \revert Voice.Stem.font-size
++     \revert Voice.NoteHead.font-size
++     \revert Voice.Accidental.font-size
+    #})
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+@@ -125,13 +117,13 @@ smallNotes =
+ %%%
+ 
+ custosNote =
+-#(define-music-function (parser location note) (ly:music?)
++#(define-music-function (note) (ly:music?)
+    (make-music 'SequentialMusic
+                'elements (list #{
+-                 \once \override Voice.NoteHead #'stencil = #ly:text-interface::print
+-                 \once \override Voice.NoteHead #'text =
++                 \once \override Voice.NoteHead.stencil = #ly:text-interface::print
++                 \once \override Voice.NoteHead.text =
+                  #(markup #:null #:raise 0.0 #:musicglyph "custodes.mensural.u0")
+-                 \once \override Voice.Stem #'stencil = ##f #}
++                 \once \override Voice.Stem.stencil = ##f #}
+                                note)))
+ 
+ %%%
+@@ -139,54 +131,54 @@ custosNote =
+ %%%
+ 
+ forceStemLength =
+-#(define-music-function (parser location length music) (number? ly:music?)
++#(define-music-function (length music) (number? ly:music?)
+    #{
+-     \override Voice.Stem #'details = #`((lengths . (,$length))
+-                                         (beamed-lengths . (,(- $length 1.0)))
+-                                         (beamed-minimum-free-lengths . (,(- $length 1.0)))
+-                                         (beamed-extreme-minimum-free-lengths . (,(- $length 1.0)))
++     \override Voice.Stem.details = #`((lengths . (,length))
++                                         (beamed-lengths . (,(- length 1.0)))
++                                         (beamed-minimum-free-lengths . (,(- length 1.0)))
++                                         (beamed-extreme-minimum-free-lengths . (,(- length 1.0)))
+                                          (stem-shorten . (1.0 0.5)))
+      $music
+-     \revert Voice.Stem #'details
++     \revert Voice.Stem.details
+    #})
+ 
+-shiftOnce = { \once \override NoteColumn #'horizontal-shift = #1 }
++shiftOnce = { \once \override NoteColumn.horizontal-shift = #1 }
+ 
+ %%%
+ %%% Misc utilities
+ %%%
+ 
+ altKeys =
+-#(define-music-function (parser location fractions) (list?)
++#(define-music-function (fractions) (list?)
+    (let ((num1 (number->string (car fractions)))
+          (den1 (number->string (cadr fractions)))
+          (num2 (number->string (caddr fractions)))
+          (den2 (number->string (cadddr fractions))))
+      #{
+-       \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
+-       \once \override Staff.TimeSignature #'text =
++       \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
++       \once \override Staff.TimeSignature.text =
+        #(markup #:override '(baseline-skip . 0)
+-                #:number #:line (#:center-column ($num1 $den1)
++                #:number #:line (#:center-column (num1 den1)
+                                                  #:hspace 0.5
+-                                                 #:center-column ($num2 $den2)))
++                                                 #:center-column (num2 den2)))
+      #}))
+ 
+-fractionTime = \once \override Staff.TimeSignature #'style = #'numbered
+-cTime = \once \override Staff.TimeSignature #'style = #'C
+-digitTime = \once \override Staff.TimeSignature #'style = #'single-digit
++fractionTime = \once \override Staff.TimeSignature.style = #'numbered
++cTime = \once \override Staff.TimeSignature.style = #'C
++digitTime = \once \override Staff.TimeSignature.style = #'single-number
+ 
+ instrumentName =
+-#(define-music-function (parser location name) (markup?)
++#(define-music-function (name) (markup?)
+    #{ \set Staff.instrumentName = \markup \large $name #})
+ 
+ characterName =
+-#(define-music-function (parser location name) (markup?)
++#(define-music-function (name) (markup?)
+    #{ \set Staff . instrumentName = \markup \large \smallCaps $name #})
+ 
+ midiTempo =
+-#(define-music-function (parser location quater-nb-par-min) (number?)
+-   #{ \set Score . tempoWholesPerMinute =
+-      #(ly:make-moment $(/ quater-nb-par-min 4) 1 0 1) #})
++#(define-music-function (quater-nb-par-min) (number?)
++   #{ \set Score . tempoWholesPerMinuteAsMoment =
++      #(ly:make-moment (/ quater-nb-par-min 4) 1 0 1) #})
+ 
+ %%%
+ %%% On-demand hara-kiri
+@@ -205,19 +197,19 @@ revertNoHaraKiri = \unset Staff.keepAliveInterfaces
+ 
+ %%%
+ ifLetter =
+-#(define-music-function (parser location music) (ly:music?)
++#(define-music-function (music) (ly:music?)
+    (if (eqv? #t (ly:get-option 'letter))
+        music
+        (make-music 'Music 'void #t)))
+ unlessLetter =
+-#(define-music-function (parser location music) (ly:music?)
++#(define-music-function (music) (ly:music?)
+    (if (not (eqv? #t (ly:get-option 'letter)))
+        music
+        (make-music 'Music 'void #t)))
+ 
+ %%%
+ applyDurations =
+-#(define-music-function (parser location pattern music) (ly:music? ly:music?)
++#(define-music-function (pattern music) (ly:music? ly:music?)
+    "\\applyDurations { c'16. c32 } { c d e f }
+ ==>
+ { c16. d32 e16. f32 }"
+@@ -239,7 +231,7 @@ applyDurations =
+ %%%
+ %% double pointée triple x2
+ dpts =
+-#(define-music-function (parser location chords) (ly:music?)
++#(define-music-function (chords) (ly:music?)
+    (define (make-16.-32-16.-32 chord)
+      (let ((pitches '()))
+        (music-map (lambda (m)
+@@ -249,13 +241,13 @@ dpts =
+        (let ((chord16. (make-music 'EventChord
+                                    'elements (map (lambda (pitch)
+                                                     (make-music 'NoteEvent
+-                                                                'duration (ly:make-duration 4 1 1 1)
++                                                                'duration (ly:make-duration 4 1 1/1)
+                                                                 'pitch pitch))
+                                                   pitches)))
+              (chord32  (make-music 'EventChord
+                                    'elements (map (lambda (pitch)
+                                                     (make-music 'NoteEvent
+-                                                                'duration (ly:make-duration 5 0 1 1)
++                                                                'duration (ly:make-duration 5 0 1/1)
+                                                                 'pitch pitch))
+                                                   pitches))))
+          (make-music 'SequentialMusic 'elements (list chord16. chord32 chord16. chord32)))))
 diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
 index ef9e007e9..6aeef0c82 100644
 --- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
@@ -2048,6 +3232,28 @@ index ef9e007e9..6aeef0c82 100644
                     (vector->list result)))
       result))
  
+diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily
+index d2a3f7e3b..87a3ddf54 100644
+--- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/staff.ily
+@@ -19,7 +19,7 @@ withLyrics =
+    (let ((name (symbol->string (gen-unique-context))))
+      #{  <<
+        \context Voice = $name \with { autoBeaming = ##f } $music
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ withRecit =
+@@ -45,7 +45,7 @@ withRecit =
+                              time-signature custos))
+          $music
+        >>
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ newHaraKiriStaff =
 diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
 index 4ead68540..1133b05d3 100644
 --- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
