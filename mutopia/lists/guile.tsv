@@ -1,0 +1,36 @@
+piece	group	first error	after all fixes	remaining group	remaining error
+BachJS/BWV36b/bwv0036b	guile-format	Guile: format: expected a string for format string #<X>	engraved		
+BachJS/BWV542/bwv542	script-symbols	Guile: In procedure cdr: Wrong type argument in position 1 (expecting pair): #f	engraved		
+BachJS/BWV582/bwv582	script-symbols	Guile: In procedure cdr: Wrong type argument in position 1 (expecting pair): #f	engraved		
+BachJS/BWV652/bwv652	script-symbols	Guile: In procedure cdr: Wrong type argument in position 1 (expecting pair): #f	engraved		
+BachJS/BWV654/bwv654	script-symbols	Guile: In procedure cdr: Wrong type argument in position 1 (expecting pair): #f	engraved		
+BachJS/BWV660/bwv660	script-symbols	Guile: In procedure cdr: Wrong type argument in position 1 (expecting pair): #f	engraved		
+BachJS/BWV682/bwv682	script-symbols	Guile: In procedure cdr: Wrong type argument in position 1 (expecting pair): #f	engraved		
+BachJS/BWV769/bwv769	script-symbols	Guile: In procedure cdr: Wrong type argument in position 1 (expecting pair): #f	engraved		
+BachJS/BWV847/bwv847a	define-in-expression	Guile: Syntax error: definition in expression context, where definitions are not allowed, in form (define X ...)	engraved		
+BachJS/BWV848/bwv848a	define-in-expression	Guile: Syntax error: definition in expression context, where definitions are not allowed, in form (define X ...)	engraved		
+BachJS/BWV848/bwv848b	define-in-expression	Guile: Syntax error: definition in expression context, where definitions are not allowed, in form (define X ...)	engraved		
+BachJS/BWV849/bwv849b	define-in-expression	Guile: Syntax error: definition in expression context, where definitions are not allowed, in form (define X ...)	engraved		
+BachJS/BWV853/bwv853b	define-in-expression	Guile: Syntax error: definition in expression context, where definitions are not allowed, in form (define X ...)	engraved		
+BachJS/BWV855/bwv855b	define-in-expression	Guile: Syntax error: definition in expression context, where definitions are not allowed, in form (define X ...)	engraved		
+BachJS/BWV875/bwv875a	define-in-expression	Guile: Syntax error: definition in expression context, where definitions are not allowed, in form (define X ...)	engraved		
+BeethovenLv/O2/LVB_Sonate_02no1_2	guile-underscore	Guile: Syntax error: _: bad use of '_' syntactic keyword in subform (_ ...)	failed	other	error: wrong type for argument 3.  Expecting music, found (list (quote PhrasingSlur))
+ClementiM/O42/clementi-op42	markup-order	fatal error: Not a markup command: chapter-title	failed	other	Guile: Unbound variable: ly:make-simple-closure
+CouperinF/AspiratioMentisAdDeum	markup-order	fatal error: Not a markup command: invisible	engraved		
+CouperinF/DialogusInterJesumEtHominem	markup-order	fatal error: Not a markup command: invisible	engraved		
+CouperinF/PrecatioAdDeum	markup-order	fatal error: Not a markup command: invisible	engraved		
+CouperinF/SalveRegina	markup-order	fatal error: Not a markup command: invisible	engraved		
+CouperinF/SalvumMeFacDeus	markup-order	fatal error: Not a markup command: invisible	engraved		
+CouperinF/UsquequoDomine	markup-order	fatal error: Not a markup command: invisible	engraved		
+DebussyC/L117/debussy-L117-prels	guile-underscore	Guile: Syntax error: _: bad use of '_' syntactic keyword in subform (_ ...)	failed	other	error: wrong type for argument 3.  Expecting music, found (list (quote PhrasingSlur))
+HallRB/TenthRegimentMarch	define-in-expression	Guile: Syntax error: definition in expression context, where definitions are not allowed, in form (define X ...)	engraved		
+LullyJB/LWV43/lwv43	markup-order	fatal error: Not a markup command: invisible	failed	other	Guile: no code for module (scm paper-system)
+LullyJB/LWV71/lwv71	markup-order	fatal error: Not a markup command: titre	failed	other	Guile: ERROR: In procedure ly:music-property: In procedure ly:music-property: Wrong type argument in position 1 (expecting Music): #f
+PorporaN/Semiramide_riconosciuta	markup-order	fatal error: Not a markup command: chapter-title	engraved		
+RachmaninoffS/O23/rach-prelude23-01	script-symbols	Guile: In procedure zero?: Wrong type argument in position 1: ()	engraved		
+RachmaninoffS/O23/rach-prelude23-04	script-symbols	Guile: In procedure zero?: Wrong type argument in position 1: ()	engraved		
+RachmaninoffS/O23/rach-prelude23-06	script-symbols	Guile: In procedure zero?: Wrong type argument in position 1: ()	engraved		
+RameauJP/lesFetesDeRamire	markup-order	fatal error: Not a markup command: titre	engraved		
+RegerM/O42/sonate	dotted-pair	Guile: Syntax error: unknown location: source expression failed to match any pattern in form (vert . horiz)	engraved		
+RegerM/O42/sonate2	dotted-pair	Guile: Syntax error: unknown location: source expression failed to match any pattern in form (vert . horiz)	engraved		
+RegerM/O42/sonate3	dotted-pair	Guile: Syntax error: unknown location: source expression failed to match any pattern in form (vert . horiz)	engraved		

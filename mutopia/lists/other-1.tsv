@@ -1,0 +1,15 @@
+piece	group	first error	after all fixes	remaining group	remaining error
+AdamA/minuit_chretiens	other	Guile: invalid character in escape sequence: #\o	failed	other	error: syntax error, unexpected '='
+BachJS/BWV1041/bach-bwv1041-part-violin-solo	other	error: wrong type for argument 1.  Expecting index or markup, found (make-music (quote BarCheckEvent))	failed	other	error: wrong type for argument 1.  Expecting index or markup, found (make-music (quote BarCheckEvent))
+BachJS/BWV804/Bach-Duet3	other	error: Unfinished main input	failed	other	error: Unfinished main input
+BachJS/BWV854/BWV854_Praeludium_IX_rh	other	error: unknown command: `X'	failed	other	error: unknown command: `X'
+BeethovenLv/O111/lvb_sonate_111_1	other	error: cannot find file: `X'	engraved		
+BeethovenLv/O62/Coriolan	other	error: syntax error, unexpected SYMBOL, expecting '='	failed	other	error: syntax error, unexpected SYMBOL, expecting '='
+ChopinFF/O28/Chop-28-17	other	Guile: No applicable method for #<X> + (2)> in call (+ 0.6521000000000008 (0 3.5 0 4 0 3 0 2))	failed	other	Guile: No applicable method for #<X> + (2)> in call (+ 0.6521000000000008 (0 3.5 0 4 0 3 0 2))
+CouperinF/ArtDeToucherLeClavecin	other	Guile: no code for module (scm paper-system)	failed	other	Guile: no code for module (scm paper-system)
+CzernyC/Op_821/Czerny_Op_821_No_019	other	fatal error: Not a markup command: text	failed	other	fatal error: Not a markup command: text
+DonizettiG/quart18	other	error: syntax error, unexpected MUSIC_IDENTIFIER	failed	other	error: syntax error, unexpected MUSIC_IDENTIFIER
+DuyseFv/vanduyse1	other	error: syntax error, unexpected '.'	failed	other	error: syntax error, unexpected '.'
+DuyseFv/vanduyse6	other	error: unknown command: `X'	failed	other	error: unknown command: `X'
+DvorakA/O95/Sym9	other	error: wrong type for argument 3.  Expecting pitch, found (make-music (quote NoteEvent) (quote pitch) (ly:make-pitch -1 0) (quote duration) (ly:make-duration 1 0 15))	failed	other	error: wrong type for argument 3.  Expecting pitch, found (make-music (quote NoteEvent) (quote pitch) (ly:make-pitch -1 0) (quote duration) (ly:make-duration 1 0 15))
+HandelGF/HWV361/hwv361	page-break-abort	LilyPond crashed: Aborted	failed	page-break-abort	LilyPond crashed: Aborted
