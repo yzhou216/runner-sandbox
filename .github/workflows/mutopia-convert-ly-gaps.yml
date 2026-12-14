@@ -5,15 +5,18 @@
 # Engraving of the 49 pieces of the convert-ly-gaps workstream with
 # LilyPond 2.26.0, the tooling of collection-pages of
 # MutopiaProject/MutopiaProject at a4f174ed9, and the files of these pieces
-# either as on master (the same as those of the tooling) or as on the
-# branch treewide/convert-ly-gaps, applied as
-# mutopia-convert-ly-gaps/patches/head.diff.
+# either as on master (the same as those of the tooling; run 49331193715)
+# or as on the branch treewide/convert-ly-gaps, applied as
+# mutopia-convert-ly-gaps/patches/head.diff.  The job head-entries
+# engraves SousaJP/JPSFotF with patches/entries.diff of the tooling (from
+# mutopia/2026-12-14-failure-triage, PR 1172), which makes its parts the
+# entries in place of JPSFotF-lys/JPSFotF.ly, which they include.
 #
 # Each job runs make check-pieces and check-glyphs, compares the notes of
 # the MIDI files with those that mutopiaproject.org publishes, and uploads
-# the logs, the metadata, and the MIDI files.  The job head also checks
-# that convert-ly, as the build runs it, keeps every line that the patch
-# adds, and uploads the A4 PDFs.
+# the logs, the metadata, the MIDI files, and, with the patch head, the A4
+# PDFs.  The job head also checks that convert-ly, as the build runs it,
+# keeps every line that the patch adds.
 name: mutopia convert-ly gaps
 on: push
 concurrency:
@@ -34,12 +37,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {files: master, patch: ''}
-          - {files: head, patch: head}
+          - {files: head, patch: head, tooling: '', list: pieces}
+          - {files: head-entries, patch: head, tooling: entries, list: jpsfotf}
     name: ${{ matrix.files }}
     env:
       HERE: ../sandbox/mutopia-convert-ly-gaps
-      LIST: ../sandbox/mutopia-convert-ly-gaps/pieces.txt
+      LIST: ../sandbox/mutopia-convert-ly-gaps/${{ matrix.list }}.txt
     steps:
       - uses: actions/checkout@v7
         with:
@@ -54,13 +57,16 @@ jobs:
         run: |
           git apply --verbose "$HERE/patches/${{ matrix.patch }}.diff" 2>&1 | tail -n 3
           git diff --stat | tail -n 1
+      - name: Apply the patch of the tooling
+        if: matrix.tooling != ''
+        run: git apply --verbose "$HERE/patches/${{ matrix.tooling }}.diff"
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build the shell of the flake
         run: nix develop --command lilypond --version | head -n 1
       - name: Check that the convert-ly of the build keeps the added lines
-        if: matrix.patch != ''
+        if: matrix.files == 'head'
         run: nix develop --command bash "$HERE/convert-check.sh" "$LIST" logs
       - name: Engrave the pieces
         if: always()
@@ -106,7 +112,7 @@ jobs:
         run: |
           mkdir -p logs build/logs build/meta dist/ftp
           find dist/ftp \( -name '*.mid' -o -name '*-mids.zip' \) -print0 >files.list
-          if [[ '${{ matrix.files }}' == head ]]; then
+          if [[ '${{ matrix.patch }}' == head ]]; then
             find dist/ftp \( -name '*-a4.pdf' -o -name '*-a4-pdfs.zip' \) -print0 >>files.list
           fi
           tar --create --file=evidence.tar logs build/logs build/meta --null --files-from=files.list
