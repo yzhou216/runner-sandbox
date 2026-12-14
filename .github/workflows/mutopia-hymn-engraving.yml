@@ -2,22 +2,30 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Engraving of the 69 pieces of the hymnproject collection that fail with
-# the new build of the Mutopia Project, at collection-pages.  All 69 set
-# the paper variable between-system-space in a layout block, which the
-# convert-ly rule of 2.13.10 turns into an expression of staff-space, a
-# variable that only a paper block defines.  The jobs engrave the pieces as
-# they are, without that line, and updated to 2.26 with convert-ly and
-# without the line that it writes from it.  The edits stay in the checkout
-# of the runner.  Each job runs make check-pieces and uploads the logs and
-# the metadata of the pieces with a summary.
+# Engraving of the 69 hymns of the hymnproject collection and of
+# BeethovenLv/O27/moonlight with the build tooling of collection-pages of
+# MutopiaProject/MutopiaProject and the files of these pieces at each
+# commit of the treewide/hymn-layout-spacing branch of the fork:
+#
+#   master     the files of master, the same as those of collection-pages
+#   commit-1   between-system-space removed from the layout of the hymns
+#   head       also tempWholesPerMinute corrected and the system spacing
+#              removed from the layout of moonlight
+#   padding    master with only between-system-padding removed from
+#              moonlight3-a4.ly and moonlight3-let.ly
+#
+# Each job runs make check-pieces, lists the warnings of each piece,
+# compares the tempo of the MIDI file of each hymn with its source, and
+# uploads the logs and the metadata of the pieces.
 name: mutopia hymn engraving
 on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 env:
-  PROJECT: yzhou216/MutopiaProject
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: 05f5ec1b7f1f96d5c7712b0d58bace89191bdffd
+  FORK: https://github.com/yzhou216/MutopiaProject
 defaults:
   run:
     shell: bash
@@ -29,10 +37,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        edit: [none, delete, update]
-    name: hymns, edit ${{ matrix.edit }}
+        include:
+          - files: master
+            sha: ''
+            list: pieces
+          - files: commit-1
+            sha: 880dac4d6426bfc0f134d44607b65a55b686ef14
+            list: pieces
+          - files: head
+            sha: 35a9a4a6860b78566aeeaf7fc98482c8d6b49cf0
+            list: pieces
+          - files: padding
+            sha: ''
+            list: moonlight
+    name: ${{ matrix.files }}
     env:
-      SHA: 10ddb229d51c6689f92a7152c5e44b004e771fe4
+      LIST: ../sandbox/mutopia-hymn-engraving/${{ matrix.list }}.txt
     steps:
       - uses: actions/checkout@v7
         with:
@@ -40,56 +60,60 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ${{ env.PROJECT }}
-          ref: ${{ env.SHA }}
+          ref: ${{ env.TOOLING }}
           path: mutopia
+      - name: Take the files of the pieces from the fork
+        if: matrix.sha != ''
+        run: |
+          git fetch --depth=1 "$FORK" '${{ matrix.sha }}'
+          mapfile -t dirs <"$LIST"
+          git checkout FETCH_HEAD -- "${dirs[@]}"
+          git status --short | tee /dev/stderr | wc -l
+      - name: Remove only between-system-padding from moonlight
+        if: matrix.files == 'padding'
+        run: |
+          sed --in-place --regexp-extended '/^[[:space:]]*between-system-padding = #0\.1$/d' \
+            ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-{a4,let}.ly
+          git diff --stat
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build the shell of the flake
         run: nix develop --command lilypond --version | head -n 1
-      # delete: the line between-system-space = 1\mm of the 2.10.10 source
-      # update: convert-ly --edit, then the line that it writes in its place
-      - name: Edit the pieces in this checkout
-        if: matrix.edit != 'none'
-        run: |
-          mkdir -p logs
-          files=()
-          while read -r dir; do files+=("$dir"/*.ly); done <../sandbox/mutopia-hymn-engraving/hymns.txt
-          if [[ ${{ matrix.edit }} == update ]]; then
-            nix develop --command convert-ly --loglevel=WARN --edit "${files[@]}" 2>logs/convert-ly.log
-            rm --force -- "${files[@]/%/\~}"
-            sed --in-place --regexp-extended '/^[[:space:]]*obsolete-between-system-space = /d' "${files[@]}"
-          else
-            sed --in-place --regexp-extended '/^[[:space:]]*between-system-space = 1\\mm$/d' "${files[@]}"
-          fi
-          git diff >logs/edit.diff
-          git diff --stat | tail -n 1
-          git status --porcelain | wc -l
       - name: Engrave the pieces
         run: |
           mkdir -p logs
-          pieces=$(tr '\n' ' ' <../sandbox/mutopia-hymn-engraving/hymns.txt)
+          pieces=$(tr '\n' ' ' <"$LIST")
           nix develop --command make --jobs=4 PIECES_UNDER="$pieces" check-pieces 2>&1 | tee logs/make.log
       - name: Summarize the results
         if: always()
         run: |
+          mkdir -p logs
           {
-            printf 'hymns at %s, edit %s\n' "$SHA" '${{ matrix.edit }}'
+            printf 'files %s (%s), tooling %s\n' '${{ matrix.files }}' '${{ matrix.sha }}' "$TOOLING"
             find build/meta -name '*.json' -print0 | sort --zero-terminated | xargs --null cat |
               jq --raw-output --slurp '
                 "\(map(select(.status == "ok")) | length) ok, \(map(select(.status != "ok")) | length) failed of \(length)",
                 (.[] | [.status, .path, .lilypond.declared, (.lilypond.converted | tostring), (.warnings | tostring)] | join(" "))'
           } | tee logs/summary.txt
-          # First error of each failed piece
+          # Warnings and errors of each piece, without the path of the
+          # scratch copy, and the number of each across the pieces
           find build/logs -name '*.log' | sort | while read -r log; do
-            first=$(grep --max-count=1 --extended-regexp 'error|Error|ERROR' "$log" || true)
-            [[ -n $first ]] && printf '%s: %s\n' "${log#build/logs/}" "$first"
-          done | tee logs/first-errors.txt
+            { grep --extended-regexp 'warning|error|Unbound|Not smart' "$log" || true; } |
+              sed --regexp-extended "s|^/[^:]*/||; s|^|${log#build/logs/}: |"
+          done >logs/warnings.txt
+          sed --regexp-extended 's/^[^:]*: //; s/^[^ ]*\.ly:[0-9]+:[0-9]+: //' logs/warnings.txt |
+            sort | uniq --count | sort --reverse --numeric-sort | tee logs/warning-counts.txt
+      - name: Compare the MIDI tempo with the source
+        if: always() && matrix.list == 'pieces'
+        run: |
+          python3 -I ../sandbox/mutopia-hymn-engraving/midi-tempo.py \
+            ../sandbox/mutopia-hymn-engraving/hymns.txt ftp dist/ftp | tee logs/midi-tempo.txt
       - if: always()
         run: tar --create --file=evidence.tar logs build/logs build/meta
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: evidence-${{ matrix.edit }}
+          name: evidence-${{ matrix.files }}
           path: mutopia/evidence.tar
           retention-days: 30
