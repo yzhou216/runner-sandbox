@@ -541,6 +541,96 @@ index 639d877fa..07ee0ae71 100644
     (if (eqv? (*paper-size*) 'letter)
         music
         (make-music 'Music 'void #t)))
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
+index ef9e007e9..6aeef0c82 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
+@@ -8,7 +8,7 @@
+ #(use-modules (oop goops))
+ #(define-class <Voice-state> ()
+    (event-list #:init-value '() #:accessor events #:init-keyword #:events)
+-   (when-moment #:accessor when #:init-keyword #:when)
++   (when-moment #:accessor moment #:init-keyword #:when)
+    (tuning #:accessor tuning #:init-keyword #:tuning)
+    (split-index #:accessor split-index)
+    (vector-index)
+@@ -20,7 +20,7 @@
+    (spanner-state #:init-value '() #:accessor span-state))
+ 
+ #(define-method (write (x <Voice-state> ) file)
+-   (display (when x) file)
++   (display (moment x) file)
+    (display " evs = " file)
+    (display (events x) file)
+    (display " active = " file)
+@@ -43,7 +43,7 @@
+ 
+ #(define-class <Split-state> ()
+    (configuration #:init-value '() #:accessor configuration)
+-   (when-moment #:accessor when #:init-keyword #:when)
++   (when-moment #:accessor moment #:init-keyword #:when)
+    ;; voice-states are states starting with the Split-state or later
+    ;;
+    (is #:init-keyword #:voice-states #:accessor voice-states)
+@@ -51,7 +51,7 @@
+ 
+ 
+ #(define-method (write (x <Split-state> ) f)
+-   (display (when x) f)
++   (display (moment x) f)
+    (display " = " f)
+    (display (configuration x) f)
+    (if (synced? x)
+@@ -85,12 +85,12 @@ Voice-state objects
+    (define (helper ss-idx ss-list idx1 idx2)
+      (let* ((state1 (if (< idx1 (vector-length vs1)) (vector-ref vs1 idx1) #f))
+             (state2 (if (< idx2 (vector-length vs2)) (vector-ref vs2 idx2) #f))
+-            (min (cond ((and state1 state2) (moment-min (when state1) (when state2)))
+-                       (state1 (when state1))
+-                       (state2 (when state2))
++            (min (cond ((and state1 state2) (moment-min (moment state1) (moment state2)))
++                       (state1 (moment state1))
++                       (state2 (moment state2))
+                        (else #f)))
+-            (inc1 (if (and state1 (equal? min (when state1))) 1 0))
+-            (inc2 (if (and state2 (equal? min (when state2))) 1 0))
++            (inc1 (if (and state1 (equal? min (moment state1))) 1 0))
++            (inc2 (if (and state2 (equal? min (moment state2))) 1 0))
+             (ss-object (if min
+                            (make <Split-state>
+                                  #:when min
+@@ -369,7 +369,7 @@ Only set if not set previously."
+        (define (current-voice-state now-state voice-num)
+          (define vs ((if (= 1 voice-num) car cdr)
+                      (voice-states now-state)))
+-         (if (or (not vs) (equal? (when now-state) (when vs)))
++         (if (or (not vs) (equal? (moment now-state) (moment vs)))
+              vs
+              (previous-voice-state vs)))
+ 
+@@ -421,11 +421,11 @@ the mark when there are no spanners active.
+                    (put 'apart-silence)
+                    (1+ result-idx))
+                   ((and (= n2 0)
+-                        (equal? (when vs1) (when now-state))
++                        (equal? (moment vs1) (moment now-state))
+                         (null? (previous-span-state vs1)))
+                    (try-solo 'solo1 result-idx result-idx))
+                   ((and (= n1 0)
+-                        (equal? (when vs2) (when now-state))
++                        (equal? (moment vs2) (moment now-state))
+                         (null? (previous-span-state vs2)))
+                    (try-solo 'solo2 result-idx result-idx))
+ 
+@@ -444,7 +444,7 @@ the mark when there are no spanners active.
+      (analyse-a2 0)
+      (analyse-solo12 0)
+      (set! result (map
+-                   (lambda (x) (cons (when x) (configuration x)))
++                   (lambda (x) (cons (moment x) (configuration x)))
+                    (vector->list result)))
+      result))
+ 
 diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
 index 4ead68540..1133b05d3 100644
 --- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
@@ -553,6 +643,48 @@ index 4ead68540..1133b05d3 100644
      }
      \context { \Staff \remove "Page_turn_engraver" }
    }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+index 6ffeae04e..e096384f9 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+@@ -35,16 +35,6 @@
+ \opusTitle "Phaéton"
+ \include "Lully/Opera/LWV61Phaeton/common.ily"
+ 
+-\layout {
+-  \context {
+-    \Score
+-    \override VerticalAlignment #'max-stretch =
+-    #(if (eqv? (*part*) 'voix)
+-         ly:align-interface::calc-max-stretch
+-         #f)
+-  }
+-}
+-
+ \paper {
+   #(define page-breaking (if (eqv? (*part*) 'voix)
+                              ly:optimal-breaking
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+index dc44e53a8..6af461c88 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+@@ -35,16 +35,6 @@
+ \opusTitle "Phaéton"
+ \include "Lully/Opera/LWV61Phaeton/common.ily"
+ 
+-\layout {
+-  \context {
+-    \Score
+-    \override VerticalAlignment #'max-stretch =
+-    #(if (eqv? (*part*) 'voix)
+-         ly:align-interface::calc-max-stretch
+-         #f)
+-  }
+-}
+-
+ \paper {
+   #(define page-breaking (if (eqv? (*part*) 'voix)
+                              ly:optimal-breaking
 diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
 index f35bd5d67..8169a2e8f 100644
 --- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
@@ -569,10 +701,18 @@ index f35bd5d67..8169a2e8f 100644
                          (eval 'pt module)))))
  
 diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
-index b0b32ccf6..8e8e8cf28 100644
+index b0b32ccf6..276b1034a 100644
 --- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
 +++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
-@@ -114,7 +114,7 @@
+@@ -64,7 +64,6 @@
+     \name Score
+     \override BarNumber #'padding = #2
+     \override InstrumentName #'space-alist = #'((left-edge extra-space . 2.0))
+-    \override VerticalAlignment #'max-stretch = #ly:align-interface::calc-max-stretch
+     \accepts "StaffGroupNoBar"
+     skipBars = ##t
+   }
+@@ -114,7 +113,7 @@
  }
  
  pageBreakCond =
@@ -581,7 +721,7 @@ index b0b32ccf6..8e8e8cf28 100644
     (if (memq (*paper-size*) paper-sizes)
         (make-music 'EventChord
                     'page-marker #t
-@@ -127,7 +127,7 @@ pageBreakCond =
+@@ -127,7 +126,7 @@ pageBreakCond =
         (make-music 'Music 'void #t)))
  
  noPageBreakCond =
@@ -590,6 +730,96 @@ index b0b32ccf6..8e8e8cf28 100644
     (if (memq (*paper-size*) paper-sizes)
         (make-music 'EventChord
                     'page-marker #t
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
+index 1a7a4deb2..8242d7ce2 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
+@@ -8,7 +8,7 @@
+ #(use-modules (oop goops))
+ #(define-class <Voice-state> ()
+    (event-list #:init-value '() #:accessor events #:init-keyword #:events)
+-   (when-moment #:accessor when #:init-keyword #:when)
++   (when-moment #:accessor moment #:init-keyword #:when)
+    (tuning #:accessor tuning #:init-keyword #:tuning)
+    (split-index #:accessor split-index)
+    (vector-index)
+@@ -20,7 +20,7 @@
+    (spanner-state #:init-value '() #:accessor span-state))
+ 
+ #(define-method (write (x <Voice-state> ) file)
+-   (display (when x) file)
++   (display (moment x) file)
+    (display " evs = " file)
+    (display (events x) file)
+    (display " active = " file)
+@@ -43,7 +43,7 @@
+ 
+ #(define-class <Split-state> ()
+    (configuration #:init-value '() #:accessor configuration)
+-   (when-moment #:accessor when #:init-keyword #:when)
++   (when-moment #:accessor moment #:init-keyword #:when)
+    ;; voice-states are states starting with the Split-state or later
+    ;;
+    (is #:init-keyword #:voice-states #:accessor voice-states)
+@@ -51,7 +51,7 @@
+ 
+ 
+ #(define-method (write (x <Split-state> ) f)
+-   (display (when x) f)
++   (display (moment x) f)
+    (display " = " f)
+    (display (configuration x) f)
+    (if (synced? x)
+@@ -85,12 +85,12 @@ Voice-state objects
+    (define (helper ss-idx ss-list idx1 idx2)
+      (let* ((state1 (if (< idx1 (vector-length vs1)) (vector-ref vs1 idx1) #f))
+             (state2 (if (< idx2 (vector-length vs2)) (vector-ref vs2 idx2) #f))
+-            (min (cond ((and state1 state2) (moment-min (when state1) (when state2)))
+-                       (state1 (when state1))
+-                       (state2 (when state2))
++            (min (cond ((and state1 state2) (moment-min (moment state1) (moment state2)))
++                       (state1 (moment state1))
++                       (state2 (moment state2))
+                        (else #f)))
+-            (inc1 (if (and state1 (equal? min (when state1))) 1 0))
+-            (inc2 (if (and state2 (equal? min (when state2))) 1 0))
++            (inc1 (if (and state1 (equal? min (moment state1))) 1 0))
++            (inc2 (if (and state2 (equal? min (moment state2))) 1 0))
+             (ss-object (if min
+                            (make <Split-state>
+                                  #:when min
+@@ -369,7 +369,7 @@ Only set if not set previously."
+        (define (current-voice-state now-state voice-num)
+          (define vs ((if (= 1 voice-num) car cdr)
+                      (voice-states now-state)))
+-         (if (or (not vs) (equal? (when now-state) (when vs)))
++         (if (or (not vs) (equal? (moment now-state) (moment vs)))
+              vs
+              (previous-voice-state vs)))
+ 
+@@ -421,11 +421,11 @@ the mark when there are no spanners active.
+                    (put 'apart-silence)
+                    (1+ result-idx))
+                   ((and (= n2 0)
+-                        (equal? (when vs1) (when now-state))
++                        (equal? (moment vs1) (moment now-state))
+                         (null? (previous-span-state vs1)))
+                    (try-solo 'solo1 result-idx result-idx))
+                   ((and (= n1 0)
+-                        (equal? (when vs2) (when now-state))
++                        (equal? (moment vs2) (moment now-state))
+                         (null? (previous-span-state vs2)))
+                    (try-solo 'solo2 result-idx result-idx))
+ 
+@@ -444,7 +444,7 @@ the mark when there are no spanners active.
+      (analyse-a2 0)
+      (analyse-solo12 0)
+      (set! result (map
+-                   (lambda (x) (cons (when x) (configuration x)))
++                   (lambda (x) (cons (moment x) (configuration x)))
+                    (vector->list result)))
+      result))
+ 
 diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
 index 4ead68540..1133b05d3 100644
 --- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
@@ -1632,6 +1862,96 @@ index 15445ca90..29607812c 100644
     (if (eqv? (*paper-size*) 'letter)
         music
         (make-music 'Music 'void #t)))
+diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
+index ef9e007e9..6aeef0c82 100644
+--- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
+@@ -8,7 +8,7 @@
+ #(use-modules (oop goops))
+ #(define-class <Voice-state> ()
+    (event-list #:init-value '() #:accessor events #:init-keyword #:events)
+-   (when-moment #:accessor when #:init-keyword #:when)
++   (when-moment #:accessor moment #:init-keyword #:when)
+    (tuning #:accessor tuning #:init-keyword #:tuning)
+    (split-index #:accessor split-index)
+    (vector-index)
+@@ -20,7 +20,7 @@
+    (spanner-state #:init-value '() #:accessor span-state))
+ 
+ #(define-method (write (x <Voice-state> ) file)
+-   (display (when x) file)
++   (display (moment x) file)
+    (display " evs = " file)
+    (display (events x) file)
+    (display " active = " file)
+@@ -43,7 +43,7 @@
+ 
+ #(define-class <Split-state> ()
+    (configuration #:init-value '() #:accessor configuration)
+-   (when-moment #:accessor when #:init-keyword #:when)
++   (when-moment #:accessor moment #:init-keyword #:when)
+    ;; voice-states are states starting with the Split-state or later
+    ;;
+    (is #:init-keyword #:voice-states #:accessor voice-states)
+@@ -51,7 +51,7 @@
+ 
+ 
+ #(define-method (write (x <Split-state> ) f)
+-   (display (when x) f)
++   (display (moment x) f)
+    (display " = " f)
+    (display (configuration x) f)
+    (if (synced? x)
+@@ -85,12 +85,12 @@ Voice-state objects
+    (define (helper ss-idx ss-list idx1 idx2)
+      (let* ((state1 (if (< idx1 (vector-length vs1)) (vector-ref vs1 idx1) #f))
+             (state2 (if (< idx2 (vector-length vs2)) (vector-ref vs2 idx2) #f))
+-            (min (cond ((and state1 state2) (moment-min (when state1) (when state2)))
+-                       (state1 (when state1))
+-                       (state2 (when state2))
++            (min (cond ((and state1 state2) (moment-min (moment state1) (moment state2)))
++                       (state1 (moment state1))
++                       (state2 (moment state2))
+                        (else #f)))
+-            (inc1 (if (and state1 (equal? min (when state1))) 1 0))
+-            (inc2 (if (and state2 (equal? min (when state2))) 1 0))
++            (inc1 (if (and state1 (equal? min (moment state1))) 1 0))
++            (inc2 (if (and state2 (equal? min (moment state2))) 1 0))
+             (ss-object (if min
+                            (make <Split-state>
+                                  #:when min
+@@ -369,7 +369,7 @@ Only set if not set previously."
+        (define (current-voice-state now-state voice-num)
+          (define vs ((if (= 1 voice-num) car cdr)
+                      (voice-states now-state)))
+-         (if (or (not vs) (equal? (when now-state) (when vs)))
++         (if (or (not vs) (equal? (moment now-state) (moment vs)))
+              vs
+              (previous-voice-state vs)))
+ 
+@@ -421,11 +421,11 @@ the mark when there are no spanners active.
+                    (put 'apart-silence)
+                    (1+ result-idx))
+                   ((and (= n2 0)
+-                        (equal? (when vs1) (when now-state))
++                        (equal? (moment vs1) (moment now-state))
+                         (null? (previous-span-state vs1)))
+                    (try-solo 'solo1 result-idx result-idx))
+                   ((and (= n1 0)
+-                        (equal? (when vs2) (when now-state))
++                        (equal? (moment vs2) (moment now-state))
+                         (null? (previous-span-state vs2)))
+                    (try-solo 'solo2 result-idx result-idx))
+ 
+@@ -444,7 +444,7 @@ the mark when there are no spanners active.
+      (analyse-a2 0)
+      (analyse-solo12 0)
+      (set! result (map
+-                   (lambda (x) (cons (when x) (configuration x)))
++                   (lambda (x) (cons (moment x) (configuration x)))
+                    (vector->list result)))
+      result))
+ 
 diff --git c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
 index 4ead68540..1133b05d3 100644
 --- c/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
@@ -3058,6 +3378,190 @@ index 0ffb2223b..f2fc2cbff 100644
        d4 b' c d es1~ es4 d d4. d8 |
        \set Score.measureLength = #(ly:make-moment 4 2)
        c4 g e es d4. d8 d4 d' |
+diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
+index 3c690e781..9f31a546c 100644
+--- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
++++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
+@@ -43,7 +43,7 @@
+ \score {
+   <<
+     \include "Parts/O_quam_dulcis_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/O_quam_dulcis_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/O_quam_dulcis_Lyrics.ly" } }
+ 
+     \include "Parts/O_quam_dulcis_Basso.ly"
+   >>
+@@ -59,7 +59,7 @@
+ \score {
+   <<
+     \include "Parts/Alleluia_haec_dies_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Alleluia_haec_dies_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Alleluia_haec_dies_Lyrics.ly" } }
+ 
+     \include "Parts/Alleluia_haec_dies_Basso.ly"
+   >>
+@@ -75,7 +75,7 @@
+ \score {
+   <<
+     \include "Parts/Gaudete_omnes_laetamini_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Gaudete_omnes_laetamini_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Gaudete_omnes_laetamini_Lyrics.ly" } }
+ 
+     \include "Parts/Gaudete_omnes_laetamini_Basso.ly"
+   >>
+@@ -91,7 +91,7 @@
+ \score {
+   <<
+     \include "Parts/Quid_vidistis_Pastores_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Quid_vidistis_Pastores_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Quid_vidistis_Pastores_Lyrics.ly" } }
+ 
+     \include "Parts/Quid_vidistis_Pastores_Basso.ly"
+   >>
+@@ -111,7 +111,7 @@
+ \score {
+   <<
+     \include "Parts/Alleluia_Gaudeamus_omnes_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Alleluia_Gaudeamus_omnes_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Alleluia_Gaudeamus_omnes_Lyrics.ly" } }
+ 
+     \include "Parts/Alleluia_Gaudeamus_omnes_Basso.ly"
+   >>
+@@ -127,7 +127,7 @@
+ \score {
+   <<
+     \include "Parts/O_quam_pulchra_es_amica_mea_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/O_quam_pulchra_es_amica_mea_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/O_quam_pulchra_es_amica_mea_Lyrics.ly" } }
+ 
+     \include "Parts/O_quam_pulchra_es_amica_mea_Basso.ly"
+   >>
+@@ -143,7 +143,7 @@
+ \score {
+   <<
+     \include "Parts/Domine_ne_in_furore_tuo_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Domine_ne_in_furore_tuo_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Domine_ne_in_furore_tuo_Lyrics.ly" } }
+ 
+     \include "Parts/Domine_ne_in_furore_tuo_Basso.ly"
+   >>
+@@ -159,7 +159,7 @@
+ \score {
+   <<
+     \include "Parts/Si_bona_suscepimus_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Si_bona_suscepimus_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Si_bona_suscepimus_Lyrics.ly" } }
+ 
+     \include "Parts/Si_bona_suscepimus_Basso.ly"
+   >>
+@@ -175,7 +175,7 @@
+ \score {
+   <<
+     \include "Parts/Gaudeant_Angeli_canentes_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Gaudeant_Angeli_canentes_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Gaudeant_Angeli_canentes_Lyrics.ly" } }
+ 
+     \include "Parts/Gaudeant_Angeli_canentes_Basso.ly"
+   >>
+@@ -195,7 +195,7 @@
+ \score {
+   <<
+     \include "Parts/Benedicta_sit_Sancta_Trinitas_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Benedicta_sit_Sancta_Trinitas_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Benedicta_sit_Sancta_Trinitas_Lyrics.ly" } }
+ 
+     \include "Parts/Benedicta_sit_Sancta_Trinitas_Basso.ly"
+   >>
+@@ -211,7 +211,7 @@
+ \score {
+   <<
+     \include "Parts/Recordare_Domine_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Recordare_Domine_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Recordare_Domine_Lyrics.ly" } }
+ 
+     \include "Parts/Recordare_Domine_Basso.ly"
+   >>
+@@ -227,7 +227,7 @@
+ \score {
+   <<
+     \include "Parts/Peccavi_Canto.ly"
+-    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" \include "Parts/Peccavi_Lyrics.ly" }
++    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" { \include "Parts/Peccavi_Lyrics.ly" } }
+ 
+     \include "Parts/Peccavi_Basso.ly"
+   >>
+@@ -243,7 +243,7 @@
+ \score {
+   <<
+     \include "Parts/Gaudent_in_caelis_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Gaudent_in_caelis_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Gaudent_in_caelis_Lyrics.ly" } }
+ 
+     \include "Parts/Gaudent_in_caelis_Basso.ly"
+   >>
+@@ -259,7 +259,7 @@
+ \score {
+   <<
+     \include "Parts/Adoramus_te_Christe_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Adoramus_te_Christe_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Adoramus_te_Christe_Lyrics.ly" } }
+ 
+     \include "Parts/Adoramus_te_Christe_Basso.ly"
+   >>
+@@ -275,7 +275,7 @@
+ \score {
+   <<
+     \include "Parts/Ecce_Sacerdos_magnus_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Ecce_Sacerdos_magnus_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Ecce_Sacerdos_magnus_Lyrics.ly" } }
+ 
+     \include "Parts/Ecce_Sacerdos_magnus_Basso.ly"
+   >>
+@@ -291,7 +291,7 @@
+ \score {
+   <<
+     \include "Parts/Vulnerasti_cor_meum_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Vulnerasti_cor_meum_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Vulnerasti_cor_meum_Lyrics.ly" } }
+ 
+     \include "Parts/Vulnerasti_cor_meum_Basso.ly"
+   >>
+@@ -307,7 +307,7 @@
+ \score {
+   <<
+     \include "Parts/O_quam_metuendus_est_locus_iste_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/O_quam_metuendus_est_locus_iste_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/O_quam_metuendus_est_locus_iste_Lyrics.ly" } }
+ 
+     \include "Parts/O_quam_metuendus_est_locus_iste_Basso.ly"
+   >>
+@@ -323,7 +323,7 @@
+ \score {
+   <<
+     \include "Parts/Veni_Sponsa_Christi_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Veni_Sponsa_Christi_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Veni_Sponsa_Christi_Lyrics.ly" } }
+ 
+     \include "Parts/Veni_Sponsa_Christi_Basso.ly"
+   >>
+@@ -339,7 +339,7 @@
+ \score {
+   <<
+     \include "Parts/Ave_verum_Corpus_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Ave_verum_Corpus_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Ave_verum_Corpus_Lyrics.ly" } }
+ 
+     \include "Parts/Ave_verum_Corpus_Basso.ly"
+   >>
+@@ -359,7 +359,7 @@
+ \score {
+   <<
+     \include "Parts/Prebe_mihi_cor_fili_Canto.ly"
+-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Prebe_mihi_cor_fili_Lyrics.ly" }
++    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Prebe_mihi_cor_fili_Lyrics.ly" } }
+ 
+     \include "Parts/Prebe_mihi_cor_fili_Basso.ly"
+   >>
 diff --git c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
 index a9a820292..c4a3d9ebe 100644
 --- c/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily

@@ -167,7 +167,7 @@ jobs:
           git apply --reverse "$SESSION/octave.diff"
           harness=$(realpath "$SESSION/old-relative.ly")
           while read -r file line; do
-            sed --in-place "${line}i \\\\include \"$harness\"" "$file"
+            sed --in-place "${line}s|^|\\\\include \"$harness\"\\n|" "$file"
             sed --quiet "${line}p" "$file"
           done <"$SESSION/old-relative-lines.txt"
           git diff --stat | tail -n 1
@@ -181,8 +181,8 @@ jobs:
       - name: List the places where old-relative changes the reference
         if: always()
         run: |
-          grep --recursive --line-number --after-context=2 'old-relative:' build-old/logs | tee logs/old-relative-places.txt
-          grep --recursive --count 'old-relative:' build-old/logs | tee logs/old-relative-counts.txt
+          grep --recursive --line-number --after-context=2 'old-relative:' build-old/logs | tee logs/old-relative-places.txt || true
+          grep --recursive --count 'old-relative:' build-old/logs | tee logs/old-relative-counts.txt || true
       - name: Compare the MIDI with the published MIDI
         if: always()
         run: python3 -I "$SESSION/compare.py" published dist-old/ftp "$SESSION/old-relative.txt" logs/compare-old
