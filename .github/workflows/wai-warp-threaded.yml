@@ -20,13 +20,15 @@ jobs:
       matrix:
         include:
           - name: master
+            repo: yesodweb/wai
             rev: b07048cba5cd47fde6a9f2cfb4c1bc78c5054aa3
           - name: threaded
+            repo: yzhou216/wai
             rev: 0699e852fd5ac91f08bd949af34169d86ff7eede
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      REV: ${{ matrix.rev }}
+      SRC_URL: https://github.com/${{ matrix.repo }}/archive/${{ matrix.rev }}.tar.gz
     steps:
       - uses: cachix/install-nix-action@v32
         with:
@@ -34,19 +36,19 @@ jobs:
       - name: Build wai-app-static at the revision
         run: |
           mkdir --parents out
+          src=$(nix eval --impure --raw --expr 'builtins.fetchTarball (builtins.getEnv "SRC_URL")')
+          grep --after-context=6 '^Executable warp' "$src/wai-app-static/wai-app-static.cabal" | tee out/stanza
           # Dollar signs and braces in the expression belong to Nix
           # shellcheck disable=SC2016
           out=$(nix build --impure --no-link --print-out-paths --print-build-logs --expr '
             let
               pkgs = (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux;
-              rev = builtins.getEnv "REV";
-              src = builtins.fetchTarball "https://github.com/yzhou216/wai/archive/${rev}.tar.gz";
+              src = builtins.fetchTarball (builtins.getEnv "SRC_URL");
             in
             pkgs.haskell.lib.compose.dontCheck (
               pkgs.haskell.lib.compose.overrideSrc { src = "${src}/wai-app-static"; } pkgs.haskellPackages.wai-app-static
             )')
           echo "warp=$out/bin/warp" >>"$GITHUB_ENV"
-          grep --after-context=6 '^Executable warp' "$(nix eval --impure --raw --expr 'builtins.fetchTarball "https://github.com/yzhou216/wai/archive/'"$REV"'.tar.gz"')/wai-app-static/wai-app-static.cabal" | tee out/stanza
       - name: Serve a few files
         run: |
           mkdir --parents site/dir
@@ -60,10 +62,12 @@ jobs:
               --write-out "%{http_code} %{content_type} $p\n" "http://127.0.0.1:8000$p"
           done 2>&1 | tee out/requests
           # Three requests on one connection
-          curl --silent --show-error --output /dev/null --write-out '%{http_code} %{num_connects}\n' \
-            http://127.0.0.1:8000/ http://127.0.0.1:8000/dir/ http://127.0.0.1:8000/style.css 2>&1 | tee --append out/requests
+          curl --silent --show-error --write-out '%{http_code} %{num_connects}\n' \
+            --output /dev/null http://127.0.0.1:8000/ \
+            --output /dev/null http://127.0.0.1:8000/dir/ \
+            --output /dev/null http://127.0.0.1:8000/style.css 2>&1 | tee --append out/requests
           echo '--- server log'
-          head --lines=5 out/server.log
+          sort out/server.log | uniq --count
           ! grep --quiet --invert-match '^200 \|^404 ' out/requests
       - if: always()
         uses: actions/upload-artifact@v7
