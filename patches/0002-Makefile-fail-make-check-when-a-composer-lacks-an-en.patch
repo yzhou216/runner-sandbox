@@ -1,0 +1,94 @@
+From b76bb6efda4eb5fe9c471140f716f342425e1060 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 13 Dec 2026 21:41:42 -0800
+Subject: [PATCH 2/5] Makefile: fail make check when a composer lacks an entry
+
+make check-composers lists the composer directories of the pieces of the build, the first directories of their paths under ftp/, that have no table in datafiles/composers.toml, and make check runs it.  It reads build/composers.json and engraves nothing.
+---
+ Makefile                 |  2 +-
+ README.rst               |  4 +++-
+ datafiles/composers.toml |  7 ++++---
+ site/site.mk             | 16 ++++++++++++++++
+ 4 files changed, 24 insertions(+), 5 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 6587ec964..62da1c3d6 100644
+--- a/Makefile
++++ b/Makefile
+@@ -65,7 +65,7 @@ include site/site.mk
+ all: site ## Engrave every piece and build the website into $(DIST)
+ 
+ .PHONY: check
+-check: check-pieces check-glyphs ## Fail if a piece did not engrave or lacks characters
++check: check-pieces check-glyphs check-composers ## Fail if a piece did not engrave, lacks characters, or lacks the entry of its composer
+ 
+ .PHONY: install
+ install: all ## Copy $(DIST) into $(DESTDIR)$(prefix)
+diff --git a/README.rst b/README.rst
+index 5e799a9c6..1114896b9 100644
+--- a/README.rst
++++ b/README.rst
+@@ -70,7 +70,9 @@ are.  ``PIECES_UNDER=ftp/BachJS`` limits a build to the pieces under a
+ directory.  Each directory directly under ``ftp/`` is the key of a
+ composer in ``datafiles/composers.toml``, which gives the name and the
+ dates that the website shows.  ``make check`` lists the pieces that did
+-not engrave, with their logs in ``build/logs/``.
++not engrave, with their logs in ``build/logs/``, the pieces whose scores
++lack characters, and the composers that have no entry in
++``datafiles/composers.toml``.
+ 
+ ``make site`` builds the website from the metadata of the pieces and the
+ data files in ``datafiles/`` with
+diff --git a/datafiles/composers.toml b/datafiles/composers.toml
+index 2642b4624..1df1253f9 100644
+--- a/datafiles/composers.toml
++++ b/datafiles/composers.toml
+@@ -1,7 +1,8 @@
+ # Composers of the archive, one table each.  The key of a table is the
+-# directory of the composer under ftp/.  site/catalog.jq writes the name
+-# that the website shows from the fields: the name, the real name in
+-# parentheses, and the dates in parentheses.
++# directory of the composer under ftp/, and "make check-composers" fails
++# when a directory of a piece has no table here.  site/catalog.jq writes
++# the name that the website shows from the fields: the name, the real name
++# in parentheses, and the dates in parentheses.
+ #
+ # Fields, of which only name is required:
+ #
+diff --git a/site/site.mk b/site/site.mk
+index b477ae0ec..3ca6f2a64 100644
+--- a/site/site.mk
++++ b/site/site.mk
+@@ -12,6 +12,8 @@ CATALOG := $(BUILD)/catalog.json
+ COMPOSERS := $(BUILD)/composers.json
+ DATAFILES := $(addprefix datafiles/,instruments.dat styles.dat collections.dat)
+ SITE_SOURCES := $(shell find site -type f ! -name '*.mk')
++# Keys of the composers of the pieces, which are their first directories
++PIECE_COMPOSERS := $(sort $(foreach p,$(PIECES),$(firstword $(subst /, ,$(p)))))
+ 
+ $(COMPOSERS): datafiles/composers.toml
+ 	@mkdir -p -- $(@D)
+@@ -32,6 +34,20 @@ $(CATALOG): $(PIECE_META) $(COMPOSERS) $(DATAFILES) site/catalog.jq
+ .PHONY: catalog
+ catalog: $(CATALOG) ## Join the metadata of the pieces into $(CATALOG)
+ 
++# Keys of the composers go through a file, as the lists of check-pieces do.
++# jq reads the file as one line of keys separated by spaces.
++.PHONY: check-composers
++check-composers: $(COMPOSERS) ## Fail if the composer of a piece has no entry in datafiles/composers.toml, listing them
++	$(file >$(BUILD)/composers.list,$(PIECE_COMPOSERS))
++	@jq --raw-input --raw-output --slurpfile composers $(COMPOSERS) \
++	  'splits(" ") | select(length > 0 and (in($$composers[0]) | not))' \
++	  $(BUILD)/composers.list >$(BUILD)/unknown-composers.txt
++	@if [[ -s $(BUILD)/unknown-composers.txt ]]; then \
++	  printf '%s of %s composer directories have no entry in datafiles/composers.toml:\n' \
++	    "$$(wc -l <$(BUILD)/unknown-composers.txt)" '$(words $(PIECE_COMPOSERS))' >&2; \
++	  cat $(BUILD)/unknown-composers.txt >&2; exit 1; \
++	fi
++
+ .PHONY: summary
+ summary: $(CATALOG) ## Print the engraved and failed pieces as Markdown
+ 	@jq --raw-output '"## Pieces\n\n\(.count) engraved, \(.failed | length) failed:\n", (.failed[] | "- \(.)")' $(CATALOG)
+-- 
+2.56.1
+

@@ -1,0 +1,2543 @@
+From f5b557d8389e1879ba3d2f128da5e816b4cc94de Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 13 Dec 2026 21:41:34 -0800
+Subject: [PATCH 1/5] datafiles: replace composers.dat with structured
+ composers.toml
+
+datafiles/composers.toml has a table for each of the 328 composers of composers.dat, under the same key, with the fields name, real-name, born, died, born-approx, died-approx, born-alt, died-alt, living, floruit, floruit-approx, and undated, which a comment at its top documents.  site/site.mk converts it to build/composers.json with taplo, which flake/build.nix adds to the programs of the package and the shell.  site/catalog.jq writes the name of each composer from the fields, and adds the fields of the composers of the pieces to the catalog as composerDetails.
+
+The names equal those of composers.dat but for six: Claribel puts the real name in parentheses instead of brackets, GiulianoG reads "fl. c.1750" instead of "c.1750", HanonCL and KeyperFJ have an en dash instead of a hyphen and an em dash, LassusOd reads "1530/32" instead of "1530 or 1532", and VitaliF reads "c.1599" instead of "ca. 1599".
+---
+ Makefile                 |    8 +-
+ README.rst               |   13 +-
+ datafiles/composers.dat  |  656 ---------------
+ datafiles/composers.toml | 1664 ++++++++++++++++++++++++++++++++++++++
+ flake/build.nix          |    2 +
+ site/catalog.jq          |   53 +-
+ site/site.mk             |   21 +-
+ 7 files changed, 1738 insertions(+), 679 deletions(-)
+ delete mode 100644 datafiles/composers.dat
+ create mode 100644 datafiles/composers.toml
+
+diff --git a/Makefile b/Makefile
+index 3fd811499..6587ec964 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,6 +1,7 @@
+ # Build of the Mutopia Project: the engraved pieces and the website, into
+-# $(DIST), ready to deploy as static files.  It needs LilyPond, jq, zip,
+-# Haunt, and Pagefind on the PATH, which the shell of the flake provides:
++# $(DIST), ready to deploy as static files.  It needs LilyPond, jq, taplo,
++# zip, Haunt, and Pagefind on the PATH, which the shell of the flake
++# provides:
+ #
+ #   nix develop --command make --jobs="$(nproc)"
+ #
+@@ -11,7 +12,8 @@
+ # which this one includes, so that make sees one dependency graph:
+ #
+ #   ftp/ftp.mk     engraving of the pieces into $(DIST)/ftp
+-#   site/site.mk   catalog, website, and search index
++#   site/site.mk   catalog of the pieces and the data files, website, and
++#                  search index
+ #
+ # Run "make help" for the targets and variables.
+ 
+diff --git a/README.rst b/README.rst
+index 6dcb1c077..5e799a9c6 100644
+--- a/README.rst
++++ b/README.rst
+@@ -51,8 +51,8 @@ Building the archive and the website
+ 
+ The ``Makefile`` at the root engraves every piece and builds the website
+ into ``dist/``, which is deployed as static files.  It needs LilyPond, jq,
+-zip, Haunt, and Pagefind on the ``PATH``, which the shell of the flake
+-provides::
++taplo, zip, Haunt, and Pagefind on the ``PATH``, which the shell of the
++flake provides::
+ 
+     nix develop --command make --jobs="$(nproc)"
+ 
+@@ -67,10 +67,13 @@ with A4 and US letter PDFs, MIDI, the LilyPond source, and a preview of
+ each.  A piece that declares an older LilyPond version is converted with
+ ``convert-ly`` in a scratch copy, and the files in ``ftp/`` stay as they
+ are.  ``PIECES_UNDER=ftp/BachJS`` limits a build to the pieces under a
+-directory.  ``make check`` lists the pieces that did not engrave, with
+-their logs in ``build/logs/``.
++directory.  Each directory directly under ``ftp/`` is the key of a
++composer in ``datafiles/composers.toml``, which gives the name and the
++dates that the website shows.  ``make check`` lists the pieces that did
++not engrave, with their logs in ``build/logs/``.
+ 
+-``make site`` builds the website from the metadata of the pieces with
++``make site`` builds the website from the metadata of the pieces and the
++data files in ``datafiles/`` with
+ `Haunt <https://dthompson.dev/projects/haunt.html>`_ and indexes it for
+ search with `Pagefind <https://pagefind.app>`_.  ``make serve`` serves
+ ``dist/`` on ``http://localhost:8000``, and ``make install prefix=DIR``
+diff --git a/datafiles/composers.dat b/datafiles/composers.dat
+deleted file mode 100644
+index e4e4922b8..000000000
+--- a/datafiles/composers.dat
++++ /dev/null
+@@ -1,656 +0,0 @@
+-AbtF
+-F. Abt (1819–1885)
+-AdamA
+-A. Adam (1803–1856)
+-AdamsS
+-S. Adams (1844–1913)
+-AguadoD
+-D. Aguado (1784–1849)
+-AlbenizIMF
+-I. M. F. Albéniz (1860–1909)
+-AlkanCV
+-C.-V. Alkan (1813–1888)
+-AllegriG
+-G. Allegri (c.1582–1652)
+-AlyabyevA
+-A. Alyabyev (1787–1851)
+-AmendolaA
+-A. Amendola (?–?)
+-AndreJ
+-J. André (1741–1799)
+-ArbanJB
+-J.-B. Arban (1825–1889)
+-ArbeauT
+-T. Arbeau (1519–1595)
+-ArchangelskyA
+-A. Archangelsky (1846–1924)
+-AriostiOA
+-O. A. Ariosti (1666–1729)
+-ArneT
+-T. Arne (1710–1788)
+-AscherJ
+-J. Ascher (1829–1869)
+-BachCPE
+-C. P. E. Bach (1714–1788)
+-BachJS
+-J. S. Bach (1685–1750)
+-BainJLM
+-J. L. M. Bain (c.1840–1925)
+-BaltzarT
+-T. Baltzar (c.1631–1663)
+-BanchieriA
+-A. Banchieri (c.1567–1634)
+-BanisterJ
+-J. Banister (c.1624–1679)
+-BanksJK
+-J. K. Banks (1987–)
+-BarbellaE
+-E. Barbella (1718–1777)
+-BartokB
+-B. Bartók (1881–1945)
+-BeethovenLv
+-L. V. Beethoven (1770–1827)
+-BehrF
+-F. Behr (1837–1898)
+-BendaJA
+-J. A. Benda (1722–1795)
+-BenoitP
+-P. Benoit (1834–1901)
+-BishopHR
+-H. R. Bishop (1786–1855)
+-BizetG
+-G. Bizet (1838–1875)
+-BlakeB
+-B. Blake (1751–1827)
+-BlissPP
+-P. P. Bliss (1838–1876)
+-BlumenthalJ
+-J. Blumenthal (1829–1908)
+-BoismortierJBd
+-J. B. de Boismortier (1689–1755)
+-BortnianskyD
+-D. Bortniansky (1751–1825)
+-BourgeoisL
+-L. Bourgeois (c.1510–1560)
+-BradburyWB
+-W. B. Bradbury (1816–1868)
+-BrahmsJ
+-J. Brahms (1833–1897)
+-BreyC
+-C. Brey (1954–)
+-BrownCJ
+-C. J. Brown (1947–2016)
+-BruchM
+-M. Bruch (1838–1920)
+-BrucknerA
+-A. Bruckner (1824–1896)
+-BurgmullerJFF
+-J. F. F. Burgmüller (1806–1874)
+-BurnsD
+-D. Burns (1959–)
+-BuxtehudeD
+-D. Buxtehude (c.1637–1707)
+-CarcassiM
+-M. Carcassi (1792–1853)
+-CareyH
+-H. Carey (1687?–1743)
+-CarulliF
+-F. Carulli (1770–1841)
+-CaudiosoD
+-D. Caudioso (17??–?)
+-CavalliniE
+-E. Cavallini (1807–1874)
+-CecereC
+-C. Cecere (1706–1761)
+-CeresiniG
+-G. Ceresini (1584–1659)
+-ChabrierEA
+-E. A. Chabrier (1841–1894)
+-CharpentierMA
+-M.-A. Charpentier (1643–1704)
+-ChopinFF
+-F. F. Chopin (1810–1849)
+-Claribel
+-Claribel [C. A. Barnard (1830–1869)]
+-ClarkFS
+-F. S. Clark (1840–1883)
+-ClementiM
+-M. Clementi (1752–1832)
+-CocchiG
+-G. Cocchi (1712–1796)
+-ComeauO
+-O. Comeau (1924–1971)
+-CorelliA
+-A. Corelli (1653–1713)
+-CorneliusP
+-P. Cornelius (1824–1874)
+-CosteN
+-N. Coste (1805–1883)
+-CouperinF
+-F. Couperin (1668–1733)
+-CroftW
+-W. Croft (1678–1727)
+-CrottiA
+-Arcangelo Crotti (15??–1606)
+-CrugerJ
+-J. Cruger (1598–1662)
+-CzernyC
+-C. Czerny (1791–1857)
+-DandrieuJ
+-J.-F. Dandrieu (1681–1738)
+-DebussyC
+-C. Debussy (1862–1918)
+-DelmetP
+-P. Delmet (1862–1904)
+-DevienneF
+-F. Devienne (1759–1803)
+-DiabelliA
+-A. Diabelli (1781–1858)
+-DickinsonCJ
+-C. J. Dickinson (1822–1883)
+-DoaneWH
+-W. H. Doane (1832–1915)
+-DonizettiG
+-G. Donizetti (1797–1848)
+-DoonanSC
+-S. C. Doonan (1952–)
+-DowlandJ
+-J. Dowland (1563–1626)
+-DubuqueA
+-Alexandre Dubuque (1812–1898)
+-DukasP
+-P. Dukas (1865–1935)
+-DussekJL
+-J. L. Dussek (1760–1812)
+-DuyseFv
+-F. Van Duyse (1843–1910)
+-DvorakA
+-A. Dvořák (1841–1904)
+-DykesJB
+-J. B. Dykes (1823–1876)
+-EcclesH
+-H. Eccles (1670–1742)
+-ElgarE
+-E. Elgar (1857–1934)
+-EllorJ
+-J. Ellor (1819–1899)
+-ElveyGJ
+-G. J. Elvey (1816–1893)
+-EmmettDD
+-D. D. Emmett (1815–1904)
+-FarinelM
+-M. Farinel (1649–1726)
+-FaureG
+-G. Fauré (1845–1924)
+-FieldJ
+-J. Field (1782–1837)
+-FischerJKF
+-J. K. F. Fischer (1665–1746)
+-FosterSC
+-S. C. Foster (1826–1864)
+-FranckC
+-C. Franck (1822–1890)
+-FranzR
+-R. Franz (1815–1862)
+-FriedrichII
+-Friedrich II of Prussia (1712–1786)
+-FrobergerJJ
+-J. J. Froberger (1616–1667)
+-FuchsR
+-R. Fuchs (1847–1927)
+-GabelloneG
+-G. Gabellone (1727–1796)
+-GalileiV
+-V. Galilei (1520–1591)
+-GastoldiG
+-G. Gastoldi (1556–1622)
+-GauntlettHJ
+-H. J. Gauntlett (1805–1876)
+-GershwinG
+-G. Gershwin (1898–1937)
+-GervasioGB
+-G. B. Gervasio (c.1725–c.1785)
+-GesualdoC
+-C. Gesualdo (1566–1613)
+-GiardiniFd
+-Felice de Giardini (1716–1796)
+-GibbonsO
+-O. Gibbons (1583–1625)
+-GigoutE
+-E. Gigout (1844–1925)
+-GiordanoG
+-G. Giordano (1748–1798)
+-GiulianiM
+-M. Giuliani (1781–1829)
+-GiulianoG
+-G. Giuliano (c.1750)
+-GlaserCG
+-C. G. Glaser (1784–1829)
+-GlazunovA
+-A. Glazunov (1865–1936)
+-GlinkaM
+-Mikhail Glinka (1804–1857)
+-GloverCW
+-C. W. Glover (1797–1868)
+-GobbaertsL
+-L. Streabbog (J. L. Gobbaerts) (1835–1886)
+-GossJ
+-J. Goss (1800–1880)
+-GossecFJ
+-F.-J. Gossec (1734–1829)
+-GottschalkLM
+-L. M. Gottschalk (1829–1869)
+-GounodC
+-C. Gounod (1818–1893)
+-GranadosE
+-Enrique Granados (1867–1916)
+-GrandiA
+-A. Grandi (1577–1630)
+-GreiterM
+-M. Greiter (1500–1552)
+-GreatorexHW
+-H. W. Greatorex (1816–1853)
+-GriegE
+-E. Grieg (1843–1907)
+-GrignyNd
+-N. de Grigny (1672–1703)
+-GruberFX
+-F. X. Gruber (1787–1863)
+-HallRB
+-R. B. Hall (1858–1907)
+-HandelGF
+-G. F. Handel (1685–1759)
+-HanonCL
+-C. L. Hanon (1819-1900)
+-HasseJA
+-J. A. Hasse (1699–1783)
+-HastingsT
+-T. Hastings (1784–1872)
+-HattonJ
+-J. Hatton (?–1793)
+-HaydnFJ
+-F. J. Haydn (1732–1809)
+-HaydnJM
+-J. M. Haydn (1737–1806)
+-HeiseP
+-P. Heise (1830–1879)
+-HildachE
+-E. Hildach (1849–1924)
+-HolstGT
+-G. T. Holst (1874–1934)
+-HoretzkyF
+-F. Horetzky (1796–1870)
+-HorsleyCE
+-C. E. Horsley (1822–1876)
+-HughesJ
+-J. Hughes (1873–1932)
+-Hulak-ArtemovskyS
+-Semen Hulak-Artemovsky (1813–1873)
+-HullahJ
+-J. Hullah (1812–1884)
+-HumperdinckE
+-E. Humperdinck (1873–1916)
+-HunterC
+-C. Hunter (1876–1906)
+-IlievGK
+-G. K. Iliev (1977–)
+-InallsJ
+-J. Inalls (1764–1828)
+-Ippolitov-IvanovM
+-M. Ippolitov-Ivanov (1859–1935)
+-JamesJ
+-J. James (1833–1902)
+-JanequinC
+-C. Janequin (c.1485–1558)
+-JapartJ
+-J. Japart (fl. 1474–1507)
+-JarmanT
+-T. Jarman (1776–1861)
+-JeffreysJ
+-J. Jeffreys (1718–1798)
+-JohnsonD
+-D. Johnson (?–)
+-JolyD
+-D. Joly (?–1879)
+-JoplinS
+-S. Joplin (1868–1917)
+-JudeWH
+-W. H. Jude (1851–1922)
+-KeyperFJ
+-Franz Joseph Keyper (1756—1815)
+-KiallmarkGF
+-G. F. Kiallmark (1804–1887)
+-KnappPP
+-P. P. Knapp (1839–1908)
+-KnjzeF
+-F. Knjze (1784–1840)
+-KocherC
+-C. Kocher (1786–1872)
+-KoenigJB
+-J. B. Koenig (1691–1758)
+-KoppraschG
+-G. Kopprasch (c.1800–c.1833)
+-KopylovA
+-A. Kopylov (1854–1911)
+-KosenkoV
+-Viktor Kosenko (1896–1938)
+-Kruetzer
+-Kruetzer (?–?)
+-KuffnerJ
+-J. Küffner (1776–1856)
+-KuhlauF
+-F. Kuhlau (1786–1832)
+-KuhnauJ
+-J. Kuhnau (1660–1722)
+-KuhnelA
+-A. Kuhnel (1645–1700)
+-KumarR
+-R. Kumar (1988–)
+-LachnerF
+-F. Lachner (1803–1890)
+-LaloE
+-E. Lalo (1823–1892)
+-LassusOd
+-O. de Lassus (1530 or 1532–1594)
+-LaubF
+-F. Laub (1832–1875)
+-LeoL
+-L. Leo (1694–1744)
+-LisztF
+-F. Liszt (1811–1886)
+-LoeilletJB
+-J. B. Loeillet (1680–1730)
+-LottiA
+-A. Lotti (c.1667–1740)
+-LowryR
+-R. Lowry (1826–1899)
+-LullyJB
+-J. B. Lully (1632–1687)
+-LutherM
+-M. Luther (1483–1546)
+-LutkinPC
+-P. C. Lutkin (1858–1931)
+-LysenkoM
+-Mykola Lysenko (1842–1912)
+-MagnenatS
+-S. Magnenat (1980–)
+-MajorJ
+-J. Major (?–?)
+-ManciniF
+-F. Mancini (1672–1737)
+-MannAH
+-A. H. Mann (1850–1929)
+-MarcelloB
+-B. Marcello (1686–1739)
+-MarenzioL
+-L. Marenzio (1553?–1599)
+-MarshSB
+-S. B. Marsh (1798–1875)
+-MartiniGB
+-G. B. Martini (1706–1784)
+-MasonL
+-L. Mason (1792–1872)
+-MatiegkaWT
+-W. T. Matiegka (1773–1830)
+-MehulEN
+-E. N. Méhul (1763–1817)
+-Mendelssohn-BartholdyF
+-F. Mendelssohn-Bartholdy (1809–1847)
+-MercadanteS
+-S. Mercadante (1795–1870)
+-MertzJK
+-J. K. Mertz (1806–1856)
+-MessiterAH
+-A. H. Messiter (1834–1916)
+-MethfesselA
+-A. Methfessel (1785–1869)
+-MilanL
+-L. Milan (1536–1561)
+-MinkusLA
+-L. A. Minkus (1826–1917)
+-MonkWH
+-W. H. Monk (1823–1889)
+-MontePd
+-P. de Monte (1521–1603)
+-MonteverdiC
+-C. Monteverdi (1567–1643)
+-MooreT
+-T. Moore (1779–1833)
+-MorelandC
+-C. Moreland (?–?)
+-MorleyT
+-T. Morley (c.1557–1602)
+-MozartWA
+-W. A. Mozart (1756–1791)
+-MuellerAE
+-A. E. Müller (1767–1817)
+-MuellerW
+-W. Müller (1767–1835)
+-MuffatG
+-G. Muffat (1653–1704)
+-MullenJW
+-J. W. Mullen (?–?)
+-MurrayJR
+-J. R. Murray (1841–1905)
+-MussorgskyM
+-M. Mussorgsky (1839–1881)
+-NaujalisJ
+-J. Naujalis (1869–1934)
+-NeithardtA
+-A. Neithardt (1793–1861)
+-NeumarkG
+-G. Neumark (1621–1681)
+-NicolaiP
+-P. Nicolai (?–?)
+-NielsenCA
+-C. A. Nielsen (1865–1931)
+-OlsonJJ
+-Jeffrey Olson (1947–)
+-PachelbelJ
+-J. Pachelbel (1653–1706)
+-PaganiniN
+-N. Paganini (1782–1840)
+-PapezikR
+-R. Papezik (1974–)
+-PeaceAL
+-A. L. Peace (1844–1912)
+-PeaseAH
+-A. H. Pease (1838–1882)
+-PejacsevichD
+-D. Pejacsevich (1885–1923)
+-PergolesiGB
+-G. B. Pergolesi (1710–1736)
+-PezeliusJ
+-J. Pezelius (1639–1694)
+-PleyelIJ
+-I. J. Pleyel (1757–1831)
+-PorporaN
+-N. Porpora (1686–1768)
+-Powlwheel
+-Mr. Powlwheel (?–?)
+-PresJd
+-J. des Prés (c.1440–1521)
+-PriuliG
+-G. Priuli (15??–16??)
+-PurcellH
+-H. Purcell (1658–1695)
+-QuantzJJ
+-J. J. Quantz (1697–1773)
+-RachmaninoffS
+-S. Rachmaninoff (1873–1943)
+-RameauJP
+-J. P. Rameau (1683–1764)
+-Reddings
+-Mr. Reddings (?–?)
+-RednerLH
+-L. H. Redner (1830–1908)
+-RegerM
+-M. Reger (1873–1916)
+-RiedingO
+-O. Rieding (1840–1918)
+-RiesF
+-F. Ries (1784–1838)
+-Rimsky-KorsakovN
+-N. Rimsky-Korsakov (1844–1908)
+-RitterC
+-C. Ritter (1645?–1725?)
+-RoberdayF
+-F. Roberday (1624–1680)
+-RollaA
+-A. Rolla (1757–1841)
+-RootGF
+-G. F. Root (1820–1895)
+-RossiniG
+-G. Rossini (1792–1868)
+-RougetdeLisleCJ
+-C. J. Rouget de Lisle (1760–1836)
+-RoyerJNP
+-J.-N.-P. Royer (1705–1755)
+-RudorffE
+-E. Rudorff (1840–1916)
+-Saint-SaensC
+-C. Saint-Saëns (1835–1921)
+-SancesGF
+-G. F. Sances (1600–1679)
+-SantistebanGC
+-G. C. Santisteban (1866–1919)
+-SanzG
+-G. Sanz (1640–1710)
+-SardainL
+-L. Sardain (1979–)
+-SatieE
+-E. Satie (1866–1925)
+-ScarlattiD
+-D. Scarlatti (1685–1757)
+-ScheidemannH
+-H. Scheidemann (c.1595–1663)
+-SchmelzerJH
+-J. H. Schmelzer (c.1623–1680)
+-SchopJ
+-J. Schop (c.1590–c.1665)
+-SchreckG
+-G. Schreck (1849–1918)
+-SchubertF
+-F. Schubert (1797–1828)
+-SchulzJAP
+-J. A. P. Schulz (1747–1800)
+-SchumannR
+-R. Schumann (1810–1856)
+-ScottCHF
+-C. H. F. Scott (1841–1897)
+-ScriabinA
+-A. Scriabin (1872–1915)
+-SherwinWF
+-W. F. Sherwin (1826–1888)
+-SidwellA
+-A. Sidwell (1989–)
+-SilcherF
+-F. Silcher (1789–1860)
+-SittH
+-H. Sitt (1850–1922)
+-SmallwoodW
+-W. Smallwood (1831–1897)
+-SmartHT
+-H. T. Smart (1813–1879)
+-SorF
+-F. Sor (1778–1839)
+-SousaJP
+-J. P. Sousa (1854–1932)
+-Spagnoletti
+-Spagnoletti (?–?)
+-SpeerD
+-D. Speer (1636–1707)
+-SpohrL
+-L. Spohr (1784–1859)
+-StainerJ
+-J. Stainer (1840–1901)
+-StanchinskyAV
+-A. V. Stanchinsky (1888–1914)
+-StetsenkoK
+-Spyrydon Cherkasenko (1882–1922)
+-StraussF
+-F. Strauss (1822–1905)
+-StraussJJ
+-J. Strauss Jr. (1825–1899)
+-SullivanA
+-A. Sullivan (1842–1900)
+-SuterH
+-H. Suter (1870–1926)
+-SzervacA
+-A. Szervác (1973–)
+-TallisT
+-T. Tallis (1510–1585)
+-TarregaF
+-F. Tarrega (1852–1909)
+-TchaikovskyPI
+-P. I. Tchaikovsky (1840–1893)
+-TelemannGP
+-G. P. Telemann (1681–1767)
+-TeschnerM
+-M. Teschner (1584–1635)
+-TiddemanM
+-M. Tiddeman (1837–1909)
+-TitelouzeJ
+-J. Titelouze (1563–1633)
+-TourjeeLE
+-L. E. Tourjee (1858–1913)
+-TownerDB
+-D. B. Towner (1833–1896)
+-TurpinT
+-T. Turpin (1873–1922)
+-UgolinoV
+-V. Ugolino (?–?)
+-VaccaiN
+-Nicola Vaccai (1790–1848)
+-ValentiniG
+-G. Valentini (1582/83–1649)
+-ValvasensiLG
+-L. G. Valvasensi (1585–1661)
+-VeliumovA
+-A. Veliumov (?–?)
+-VerdiG
+-G. Verdi (1813–1901)
+-VictoriaTLd
+-T. L. de Victoria (1549–1611)
+-VidalPA
+-P. A. Vidal (1863–1931)
+-VinciL
+-L. Vinci (1690–1730)
+-VitaliF
+-F. Vitali (ca. 1599–1653)
+-VivaldiA
+-A. Vivaldi (1678–1741)
+-VolkmannR
+-R. Volkmann (1815–1883)
+-WadeJF
+-J. F. Wade (1711–1786)
+-WanhalJ
+-J. Wanhal (1739–1813)
+-WeckmannM
+-M. Weckmann (1621–1674)
+-WeelkesT
+-T. Weelkes (1576–1623)
+-WernerH
+-H. Werner (1800–1833)
+-WidorC
+-C. Widor (1845–1937)
+-WilliamsR
+-R. Williams (1782–1818)
+-WilliamsRH
+-R. H. Williams (1805–1876)
+-WillisRS
+-R. S. Willis (1819–1900)
+-WittCF
+-C. F. Witt (1660–1716)
+-WorrallH
+-H. Worrall (1825–1902)
+-WyethJ
+-J. Wyeth (1770–1858)
+-Yaniewicz
+-Yaniewicz (1762–1848)
+-ZanoniM
+-M. Zanoni (1964–)
+-Anonymous
+-Anonymous
+-Traditional
+-Traditional
+diff --git a/datafiles/composers.toml b/datafiles/composers.toml
+new file mode 100644
+index 000000000..2642b4624
+--- /dev/null
++++ b/datafiles/composers.toml
+@@ -0,0 +1,1664 @@
++# Composers of the archive, one table each.  The key of a table is the
++# directory of the composer under ftp/.  site/catalog.jq writes the name
++# that the website shows from the fields: the name, the real name in
++# parentheses, and the dates in parentheses.
++#
++# Fields, of which only name is required:
++#
++#   name            Name as printed, such as "J. S. Bach"
++#   real-name       Real name behind the pseudonym in name
++#   born, died      Years of birth and death, each shown as ? when missing
++#   born-approx,    Approximation of the year: "circa" for c.1582,
++#   died-approx     "uncertain" for 1687?, or "century" for 15??, whose
++#                   year is then 1500
++#   born-alt,       Other possible year, shown as 1582/83 within the same
++#   died-alt        century and as "1599 or 1601" otherwise
++#   living          True for a living composer, shown without a death year
++#   floruit         Years of activity instead of the dates, as [first, last]
++#                   or [year]
++#   floruit-approx  "circa" for fl. c.1750
++#   undated         True for a collective name, such as Anonymous, shown
++#                   without dates
++
++[AbtF]
++name = "F. Abt"
++born = 1819
++died = 1885
++
++[AdamA]
++name = "A. Adam"
++born = 1803
++died = 1856
++
++[AdamsS]
++name = "S. Adams"
++born = 1844
++died = 1913
++
++[AguadoD]
++name = "D. Aguado"
++born = 1784
++died = 1849
++
++[AlbenizIMF]
++name = "I. M. F. Albéniz"
++born = 1860
++died = 1909
++
++[AlkanCV]
++name = "C.-V. Alkan"
++born = 1813
++died = 1888
++
++[AllegriG]
++name = "G. Allegri"
++born = 1582
++born-approx = "circa"
++died = 1652
++
++[AlyabyevA]
++name = "A. Alyabyev"
++born = 1787
++died = 1851
++
++[AmendolaA]
++name = "A. Amendola"
++
++[AndreJ]
++name = "J. André"
++born = 1741
++died = 1799
++
++[ArbanJB]
++name = "J.-B. Arban"
++born = 1825
++died = 1889
++
++[ArbeauT]
++name = "T. Arbeau"
++born = 1519
++died = 1595
++
++[ArchangelskyA]
++name = "A. Archangelsky"
++born = 1846
++died = 1924
++
++[AriostiOA]
++name = "O. A. Ariosti"
++born = 1666
++died = 1729
++
++[ArneT]
++name = "T. Arne"
++born = 1710
++died = 1788
++
++[AscherJ]
++name = "J. Ascher"
++born = 1829
++died = 1869
++
++[BachCPE]
++name = "C. P. E. Bach"
++born = 1714
++died = 1788
++
++[BachJS]
++name = "J. S. Bach"
++born = 1685
++died = 1750
++
++[BainJLM]
++name = "J. L. M. Bain"
++born = 1840
++born-approx = "circa"
++died = 1925
++
++[BaltzarT]
++name = "T. Baltzar"
++born = 1631
++born-approx = "circa"
++died = 1663
++
++[BanchieriA]
++name = "A. Banchieri"
++born = 1567
++born-approx = "circa"
++died = 1634
++
++[BanisterJ]
++name = "J. Banister"
++born = 1624
++born-approx = "circa"
++died = 1679
++
++[BanksJK]
++name = "J. K. Banks"
++born = 1987
++living = true
++
++[BarbellaE]
++name = "E. Barbella"
++born = 1718
++died = 1777
++
++[BartokB]
++name = "B. Bartók"
++born = 1881
++died = 1945
++
++[BeethovenLv]
++name = "L. V. Beethoven"
++born = 1770
++died = 1827
++
++[BehrF]
++name = "F. Behr"
++born = 1837
++died = 1898
++
++[BendaJA]
++name = "J. A. Benda"
++born = 1722
++died = 1795
++
++[BenoitP]
++name = "P. Benoit"
++born = 1834
++died = 1901
++
++[BishopHR]
++name = "H. R. Bishop"
++born = 1786
++died = 1855
++
++[BizetG]
++name = "G. Bizet"
++born = 1838
++died = 1875
++
++[BlakeB]
++name = "B. Blake"
++born = 1751
++died = 1827
++
++[BlissPP]
++name = "P. P. Bliss"
++born = 1838
++died = 1876
++
++[BlumenthalJ]
++name = "J. Blumenthal"
++born = 1829
++died = 1908
++
++[BoismortierJBd]
++name = "J. B. de Boismortier"
++born = 1689
++died = 1755
++
++[BortnianskyD]
++name = "D. Bortniansky"
++born = 1751
++died = 1825
++
++[BourgeoisL]
++name = "L. Bourgeois"
++born = 1510
++born-approx = "circa"
++died = 1560
++
++[BradburyWB]
++name = "W. B. Bradbury"
++born = 1816
++died = 1868
++
++[BrahmsJ]
++name = "J. Brahms"
++born = 1833
++died = 1897
++
++[BreyC]
++name = "C. Brey"
++born = 1954
++living = true
++
++[BrownCJ]
++name = "C. J. Brown"
++born = 1947
++died = 2016
++
++[BruchM]
++name = "M. Bruch"
++born = 1838
++died = 1920
++
++[BrucknerA]
++name = "A. Bruckner"
++born = 1824
++died = 1896
++
++[BurgmullerJFF]
++name = "J. F. F. Burgmüller"
++born = 1806
++died = 1874
++
++[BurnsD]
++name = "D. Burns"
++born = 1959
++living = true
++
++[BuxtehudeD]
++name = "D. Buxtehude"
++born = 1637
++born-approx = "circa"
++died = 1707
++
++[CarcassiM]
++name = "M. Carcassi"
++born = 1792
++died = 1853
++
++[CareyH]
++name = "H. Carey"
++born = 1687
++born-approx = "uncertain"
++died = 1743
++
++[CarulliF]
++name = "F. Carulli"
++born = 1770
++died = 1841
++
++[CaudiosoD]
++name = "D. Caudioso"
++born = 1700
++born-approx = "century"
++
++[CavalliniE]
++name = "E. Cavallini"
++born = 1807
++died = 1874
++
++[CecereC]
++name = "C. Cecere"
++born = 1706
++died = 1761
++
++[CeresiniG]
++name = "G. Ceresini"
++born = 1584
++died = 1659
++
++[ChabrierEA]
++name = "E. A. Chabrier"
++born = 1841
++died = 1894
++
++[CharpentierMA]
++name = "M.-A. Charpentier"
++born = 1643
++died = 1704
++
++[ChopinFF]
++name = "F. F. Chopin"
++born = 1810
++died = 1849
++
++[Claribel]
++name = "Claribel"
++real-name = "C. A. Barnard"
++born = 1830
++died = 1869
++
++[ClarkFS]
++name = "F. S. Clark"
++born = 1840
++died = 1883
++
++[ClementiM]
++name = "M. Clementi"
++born = 1752
++died = 1832
++
++[CocchiG]
++name = "G. Cocchi"
++born = 1712
++died = 1796
++
++[ComeauO]
++name = "O. Comeau"
++born = 1924
++died = 1971
++
++[CorelliA]
++name = "A. Corelli"
++born = 1653
++died = 1713
++
++[CorneliusP]
++name = "P. Cornelius"
++born = 1824
++died = 1874
++
++[CosteN]
++name = "N. Coste"
++born = 1805
++died = 1883
++
++[CouperinF]
++name = "F. Couperin"
++born = 1668
++died = 1733
++
++[CroftW]
++name = "W. Croft"
++born = 1678
++died = 1727
++
++[CrottiA]
++name = "Arcangelo Crotti"
++born = 1500
++born-approx = "century"
++died = 1606
++
++[CrugerJ]
++name = "J. Cruger"
++born = 1598
++died = 1662
++
++[CzernyC]
++name = "C. Czerny"
++born = 1791
++died = 1857
++
++[DandrieuJ]
++name = "J.-F. Dandrieu"
++born = 1681
++died = 1738
++
++[DebussyC]
++name = "C. Debussy"
++born = 1862
++died = 1918
++
++[DelmetP]
++name = "P. Delmet"
++born = 1862
++died = 1904
++
++[DevienneF]
++name = "F. Devienne"
++born = 1759
++died = 1803
++
++[DiabelliA]
++name = "A. Diabelli"
++born = 1781
++died = 1858
++
++[DickinsonCJ]
++name = "C. J. Dickinson"
++born = 1822
++died = 1883
++
++[DoaneWH]
++name = "W. H. Doane"
++born = 1832
++died = 1915
++
++[DonizettiG]
++name = "G. Donizetti"
++born = 1797
++died = 1848
++
++[DoonanSC]
++name = "S. C. Doonan"
++born = 1952
++living = true
++
++[DowlandJ]
++name = "J. Dowland"
++born = 1563
++died = 1626
++
++[DubuqueA]
++name = "Alexandre Dubuque"
++born = 1812
++died = 1898
++
++[DukasP]
++name = "P. Dukas"
++born = 1865
++died = 1935
++
++[DussekJL]
++name = "J. L. Dussek"
++born = 1760
++died = 1812
++
++[DuyseFv]
++name = "F. Van Duyse"
++born = 1843
++died = 1910
++
++[DvorakA]
++name = "A. Dvořák"
++born = 1841
++died = 1904
++
++[DykesJB]
++name = "J. B. Dykes"
++born = 1823
++died = 1876
++
++[EcclesH]
++name = "H. Eccles"
++born = 1670
++died = 1742
++
++[ElgarE]
++name = "E. Elgar"
++born = 1857
++died = 1934
++
++[EllorJ]
++name = "J. Ellor"
++born = 1819
++died = 1899
++
++[ElveyGJ]
++name = "G. J. Elvey"
++born = 1816
++died = 1893
++
++[EmmettDD]
++name = "D. D. Emmett"
++born = 1815
++died = 1904
++
++[FarinelM]
++name = "M. Farinel"
++born = 1649
++died = 1726
++
++[FaureG]
++name = "G. Fauré"
++born = 1845
++died = 1924
++
++[FieldJ]
++name = "J. Field"
++born = 1782
++died = 1837
++
++[FischerJKF]
++name = "J. K. F. Fischer"
++born = 1665
++died = 1746
++
++[FosterSC]
++name = "S. C. Foster"
++born = 1826
++died = 1864
++
++[FranckC]
++name = "C. Franck"
++born = 1822
++died = 1890
++
++[FranzR]
++name = "R. Franz"
++born = 1815
++died = 1862
++
++[FriedrichII]
++name = "Friedrich II of Prussia"
++born = 1712
++died = 1786
++
++[FrobergerJJ]
++name = "J. J. Froberger"
++born = 1616
++died = 1667
++
++[FuchsR]
++name = "R. Fuchs"
++born = 1847
++died = 1927
++
++[GabelloneG]
++name = "G. Gabellone"
++born = 1727
++died = 1796
++
++[GalileiV]
++name = "V. Galilei"
++born = 1520
++died = 1591
++
++[GastoldiG]
++name = "G. Gastoldi"
++born = 1556
++died = 1622
++
++[GauntlettHJ]
++name = "H. J. Gauntlett"
++born = 1805
++died = 1876
++
++[GershwinG]
++name = "G. Gershwin"
++born = 1898
++died = 1937
++
++[GervasioGB]
++name = "G. B. Gervasio"
++born = 1725
++born-approx = "circa"
++died = 1785
++died-approx = "circa"
++
++[GesualdoC]
++name = "C. Gesualdo"
++born = 1566
++died = 1613
++
++[GiardiniFd]
++name = "Felice de Giardini"
++born = 1716
++died = 1796
++
++[GibbonsO]
++name = "O. Gibbons"
++born = 1583
++died = 1625
++
++[GigoutE]
++name = "E. Gigout"
++born = 1844
++died = 1925
++
++[GiordanoG]
++name = "G. Giordano"
++born = 1748
++died = 1798
++
++[GiulianiM]
++name = "M. Giuliani"
++born = 1781
++died = 1829
++
++[GiulianoG]
++name = "G. Giuliano"
++floruit = [1750]
++floruit-approx = "circa"
++
++[GlaserCG]
++name = "C. G. Glaser"
++born = 1784
++died = 1829
++
++[GlazunovA]
++name = "A. Glazunov"
++born = 1865
++died = 1936
++
++[GlinkaM]
++name = "Mikhail Glinka"
++born = 1804
++died = 1857
++
++[GloverCW]
++name = "C. W. Glover"
++born = 1797
++died = 1868
++
++[GobbaertsL]
++name = "L. Streabbog"
++real-name = "J. L. Gobbaerts"
++born = 1835
++died = 1886
++
++[GossJ]
++name = "J. Goss"
++born = 1800
++died = 1880
++
++[GossecFJ]
++name = "F.-J. Gossec"
++born = 1734
++died = 1829
++
++[GottschalkLM]
++name = "L. M. Gottschalk"
++born = 1829
++died = 1869
++
++[GounodC]
++name = "C. Gounod"
++born = 1818
++died = 1893
++
++[GranadosE]
++name = "Enrique Granados"
++born = 1867
++died = 1916
++
++[GrandiA]
++name = "A. Grandi"
++born = 1577
++died = 1630
++
++[GreiterM]
++name = "M. Greiter"
++born = 1500
++died = 1552
++
++[GreatorexHW]
++name = "H. W. Greatorex"
++born = 1816
++died = 1853
++
++[GriegE]
++name = "E. Grieg"
++born = 1843
++died = 1907
++
++[GrignyNd]
++name = "N. de Grigny"
++born = 1672
++died = 1703
++
++[GruberFX]
++name = "F. X. Gruber"
++born = 1787
++died = 1863
++
++[HallRB]
++name = "R. B. Hall"
++born = 1858
++died = 1907
++
++[HandelGF]
++name = "G. F. Handel"
++born = 1685
++died = 1759
++
++[HanonCL]
++name = "C. L. Hanon"
++born = 1819
++died = 1900
++
++[HasseJA]
++name = "J. A. Hasse"
++born = 1699
++died = 1783
++
++[HastingsT]
++name = "T. Hastings"
++born = 1784
++died = 1872
++
++[HattonJ]
++name = "J. Hatton"
++died = 1793
++
++[HaydnFJ]
++name = "F. J. Haydn"
++born = 1732
++died = 1809
++
++[HaydnJM]
++name = "J. M. Haydn"
++born = 1737
++died = 1806
++
++[HeiseP]
++name = "P. Heise"
++born = 1830
++died = 1879
++
++[HildachE]
++name = "E. Hildach"
++born = 1849
++died = 1924
++
++[HolstGT]
++name = "G. T. Holst"
++born = 1874
++died = 1934
++
++[HoretzkyF]
++name = "F. Horetzky"
++born = 1796
++died = 1870
++
++[HorsleyCE]
++name = "C. E. Horsley"
++born = 1822
++died = 1876
++
++[HughesJ]
++name = "J. Hughes"
++born = 1873
++died = 1932
++
++[Hulak-ArtemovskyS]
++name = "Semen Hulak-Artemovsky"
++born = 1813
++died = 1873
++
++[HullahJ]
++name = "J. Hullah"
++born = 1812
++died = 1884
++
++[HumperdinckE]
++name = "E. Humperdinck"
++born = 1873
++died = 1916
++
++[HunterC]
++name = "C. Hunter"
++born = 1876
++died = 1906
++
++[IlievGK]
++name = "G. K. Iliev"
++born = 1977
++living = true
++
++[InallsJ]
++name = "J. Inalls"
++born = 1764
++died = 1828
++
++[Ippolitov-IvanovM]
++name = "M. Ippolitov-Ivanov"
++born = 1859
++died = 1935
++
++[JamesJ]
++name = "J. James"
++born = 1833
++died = 1902
++
++[JanequinC]
++name = "C. Janequin"
++born = 1485
++born-approx = "circa"
++died = 1558
++
++[JapartJ]
++name = "J. Japart"
++floruit = [1474, 1507]
++
++[JarmanT]
++name = "T. Jarman"
++born = 1776
++died = 1861
++
++[JeffreysJ]
++name = "J. Jeffreys"
++born = 1718
++died = 1798
++
++[JohnsonD]
++name = "D. Johnson"
++living = true
++
++[JolyD]
++name = "D. Joly"
++died = 1879
++
++[JoplinS]
++name = "S. Joplin"
++born = 1868
++died = 1917
++
++[JudeWH]
++name = "W. H. Jude"
++born = 1851
++died = 1922
++
++[KeyperFJ]
++name = "Franz Joseph Keyper"
++born = 1756
++died = 1815
++
++[KiallmarkGF]
++name = "G. F. Kiallmark"
++born = 1804
++died = 1887
++
++[KnappPP]
++name = "P. P. Knapp"
++born = 1839
++died = 1908
++
++[KnjzeF]
++name = "F. Knjze"
++born = 1784
++died = 1840
++
++[KocherC]
++name = "C. Kocher"
++born = 1786
++died = 1872
++
++[KoenigJB]
++name = "J. B. Koenig"
++born = 1691
++died = 1758
++
++[KoppraschG]
++name = "G. Kopprasch"
++born = 1800
++born-approx = "circa"
++died = 1833
++died-approx = "circa"
++
++[KopylovA]
++name = "A. Kopylov"
++born = 1854
++died = 1911
++
++[KosenkoV]
++name = "Viktor Kosenko"
++born = 1896
++died = 1938
++
++[Kruetzer]
++name = "Kruetzer"
++
++[KuffnerJ]
++name = "J. Küffner"
++born = 1776
++died = 1856
++
++[KuhlauF]
++name = "F. Kuhlau"
++born = 1786
++died = 1832
++
++[KuhnauJ]
++name = "J. Kuhnau"
++born = 1660
++died = 1722
++
++[KuhnelA]
++name = "A. Kuhnel"
++born = 1645
++died = 1700
++
++[KumarR]
++name = "R. Kumar"
++born = 1988
++living = true
++
++[LachnerF]
++name = "F. Lachner"
++born = 1803
++died = 1890
++
++[LaloE]
++name = "E. Lalo"
++born = 1823
++died = 1892
++
++[LassusOd]
++name = "O. de Lassus"
++born = 1530
++born-alt = 1532
++died = 1594
++
++[LaubF]
++name = "F. Laub"
++born = 1832
++died = 1875
++
++[LeoL]
++name = "L. Leo"
++born = 1694
++died = 1744
++
++[LisztF]
++name = "F. Liszt"
++born = 1811
++died = 1886
++
++[LoeilletJB]
++name = "J. B. Loeillet"
++born = 1680
++died = 1730
++
++[LottiA]
++name = "A. Lotti"
++born = 1667
++born-approx = "circa"
++died = 1740
++
++[LowryR]
++name = "R. Lowry"
++born = 1826
++died = 1899
++
++[LullyJB]
++name = "J. B. Lully"
++born = 1632
++died = 1687
++
++[LutherM]
++name = "M. Luther"
++born = 1483
++died = 1546
++
++[LutkinPC]
++name = "P. C. Lutkin"
++born = 1858
++died = 1931
++
++[LysenkoM]
++name = "Mykola Lysenko"
++born = 1842
++died = 1912
++
++[MagnenatS]
++name = "S. Magnenat"
++born = 1980
++living = true
++
++[MajorJ]
++name = "J. Major"
++
++[ManciniF]
++name = "F. Mancini"
++born = 1672
++died = 1737
++
++[MannAH]
++name = "A. H. Mann"
++born = 1850
++died = 1929
++
++[MarcelloB]
++name = "B. Marcello"
++born = 1686
++died = 1739
++
++[MarenzioL]
++name = "L. Marenzio"
++born = 1553
++born-approx = "uncertain"
++died = 1599
++
++[MarshSB]
++name = "S. B. Marsh"
++born = 1798
++died = 1875
++
++[MartiniGB]
++name = "G. B. Martini"
++born = 1706
++died = 1784
++
++[MasonL]
++name = "L. Mason"
++born = 1792
++died = 1872
++
++[MatiegkaWT]
++name = "W. T. Matiegka"
++born = 1773
++died = 1830
++
++[MehulEN]
++name = "E. N. Méhul"
++born = 1763
++died = 1817
++
++[Mendelssohn-BartholdyF]
++name = "F. Mendelssohn-Bartholdy"
++born = 1809
++died = 1847
++
++[MercadanteS]
++name = "S. Mercadante"
++born = 1795
++died = 1870
++
++[MertzJK]
++name = "J. K. Mertz"
++born = 1806
++died = 1856
++
++[MessiterAH]
++name = "A. H. Messiter"
++born = 1834
++died = 1916
++
++[MethfesselA]
++name = "A. Methfessel"
++born = 1785
++died = 1869
++
++[MilanL]
++name = "L. Milan"
++born = 1536
++died = 1561
++
++[MinkusLA]
++name = "L. A. Minkus"
++born = 1826
++died = 1917
++
++[MonkWH]
++name = "W. H. Monk"
++born = 1823
++died = 1889
++
++[MontePd]
++name = "P. de Monte"
++born = 1521
++died = 1603
++
++[MonteverdiC]
++name = "C. Monteverdi"
++born = 1567
++died = 1643
++
++[MooreT]
++name = "T. Moore"
++born = 1779
++died = 1833
++
++[MorelandC]
++name = "C. Moreland"
++
++[MorleyT]
++name = "T. Morley"
++born = 1557
++born-approx = "circa"
++died = 1602
++
++[MozartWA]
++name = "W. A. Mozart"
++born = 1756
++died = 1791
++
++[MuellerAE]
++name = "A. E. Müller"
++born = 1767
++died = 1817
++
++[MuellerW]
++name = "W. Müller"
++born = 1767
++died = 1835
++
++[MuffatG]
++name = "G. Muffat"
++born = 1653
++died = 1704
++
++[MullenJW]
++name = "J. W. Mullen"
++
++[MurrayJR]
++name = "J. R. Murray"
++born = 1841
++died = 1905
++
++[MussorgskyM]
++name = "M. Mussorgsky"
++born = 1839
++died = 1881
++
++[NaujalisJ]
++name = "J. Naujalis"
++born = 1869
++died = 1934
++
++[NeithardtA]
++name = "A. Neithardt"
++born = 1793
++died = 1861
++
++[NeumarkG]
++name = "G. Neumark"
++born = 1621
++died = 1681
++
++[NicolaiP]
++name = "P. Nicolai"
++
++[NielsenCA]
++name = "C. A. Nielsen"
++born = 1865
++died = 1931
++
++[OlsonJJ]
++name = "Jeffrey Olson"
++born = 1947
++living = true
++
++[PachelbelJ]
++name = "J. Pachelbel"
++born = 1653
++died = 1706
++
++[PaganiniN]
++name = "N. Paganini"
++born = 1782
++died = 1840
++
++[PapezikR]
++name = "R. Papezik"
++born = 1974
++living = true
++
++[PeaceAL]
++name = "A. L. Peace"
++born = 1844
++died = 1912
++
++[PeaseAH]
++name = "A. H. Pease"
++born = 1838
++died = 1882
++
++[PejacsevichD]
++name = "D. Pejacsevich"
++born = 1885
++died = 1923
++
++[PergolesiGB]
++name = "G. B. Pergolesi"
++born = 1710
++died = 1736
++
++[PezeliusJ]
++name = "J. Pezelius"
++born = 1639
++died = 1694
++
++[PleyelIJ]
++name = "I. J. Pleyel"
++born = 1757
++died = 1831
++
++[PorporaN]
++name = "N. Porpora"
++born = 1686
++died = 1768
++
++[Powlwheel]
++name = "Mr. Powlwheel"
++
++[PresJd]
++name = "J. des Prés"
++born = 1440
++born-approx = "circa"
++died = 1521
++
++[PriuliG]
++name = "G. Priuli"
++born = 1500
++born-approx = "century"
++died = 1600
++died-approx = "century"
++
++[PurcellH]
++name = "H. Purcell"
++born = 1658
++died = 1695
++
++[QuantzJJ]
++name = "J. J. Quantz"
++born = 1697
++died = 1773
++
++[RachmaninoffS]
++name = "S. Rachmaninoff"
++born = 1873
++died = 1943
++
++[RameauJP]
++name = "J. P. Rameau"
++born = 1683
++died = 1764
++
++[Reddings]
++name = "Mr. Reddings"
++
++[RednerLH]
++name = "L. H. Redner"
++born = 1830
++died = 1908
++
++[RegerM]
++name = "M. Reger"
++born = 1873
++died = 1916
++
++[RiedingO]
++name = "O. Rieding"
++born = 1840
++died = 1918
++
++[RiesF]
++name = "F. Ries"
++born = 1784
++died = 1838
++
++[Rimsky-KorsakovN]
++name = "N. Rimsky-Korsakov"
++born = 1844
++died = 1908
++
++[RitterC]
++name = "C. Ritter"
++born = 1645
++born-approx = "uncertain"
++died = 1725
++died-approx = "uncertain"
++
++[RoberdayF]
++name = "F. Roberday"
++born = 1624
++died = 1680
++
++[RollaA]
++name = "A. Rolla"
++born = 1757
++died = 1841
++
++[RootGF]
++name = "G. F. Root"
++born = 1820
++died = 1895
++
++[RossiniG]
++name = "G. Rossini"
++born = 1792
++died = 1868
++
++[RougetdeLisleCJ]
++name = "C. J. Rouget de Lisle"
++born = 1760
++died = 1836
++
++[RoyerJNP]
++name = "J.-N.-P. Royer"
++born = 1705
++died = 1755
++
++[RudorffE]
++name = "E. Rudorff"
++born = 1840
++died = 1916
++
++[Saint-SaensC]
++name = "C. Saint-Saëns"
++born = 1835
++died = 1921
++
++[SancesGF]
++name = "G. F. Sances"
++born = 1600
++died = 1679
++
++[SantistebanGC]
++name = "G. C. Santisteban"
++born = 1866
++died = 1919
++
++[SanzG]
++name = "G. Sanz"
++born = 1640
++died = 1710
++
++[SardainL]
++name = "L. Sardain"
++born = 1979
++living = true
++
++[SatieE]
++name = "E. Satie"
++born = 1866
++died = 1925
++
++[ScarlattiD]
++name = "D. Scarlatti"
++born = 1685
++died = 1757
++
++[ScheidemannH]
++name = "H. Scheidemann"
++born = 1595
++born-approx = "circa"
++died = 1663
++
++[SchmelzerJH]
++name = "J. H. Schmelzer"
++born = 1623
++born-approx = "circa"
++died = 1680
++
++[SchopJ]
++name = "J. Schop"
++born = 1590
++born-approx = "circa"
++died = 1665
++died-approx = "circa"
++
++[SchreckG]
++name = "G. Schreck"
++born = 1849
++died = 1918
++
++[SchubertF]
++name = "F. Schubert"
++born = 1797
++died = 1828
++
++[SchulzJAP]
++name = "J. A. P. Schulz"
++born = 1747
++died = 1800
++
++[SchumannR]
++name = "R. Schumann"
++born = 1810
++died = 1856
++
++[ScottCHF]
++name = "C. H. F. Scott"
++born = 1841
++died = 1897
++
++[ScriabinA]
++name = "A. Scriabin"
++born = 1872
++died = 1915
++
++[SherwinWF]
++name = "W. F. Sherwin"
++born = 1826
++died = 1888
++
++[SidwellA]
++name = "A. Sidwell"
++born = 1989
++living = true
++
++[SilcherF]
++name = "F. Silcher"
++born = 1789
++died = 1860
++
++[SittH]
++name = "H. Sitt"
++born = 1850
++died = 1922
++
++[SmallwoodW]
++name = "W. Smallwood"
++born = 1831
++died = 1897
++
++[SmartHT]
++name = "H. T. Smart"
++born = 1813
++died = 1879
++
++[SorF]
++name = "F. Sor"
++born = 1778
++died = 1839
++
++[SousaJP]
++name = "J. P. Sousa"
++born = 1854
++died = 1932
++
++[Spagnoletti]
++name = "Spagnoletti"
++
++[SpeerD]
++name = "D. Speer"
++born = 1636
++died = 1707
++
++[SpohrL]
++name = "L. Spohr"
++born = 1784
++died = 1859
++
++[StainerJ]
++name = "J. Stainer"
++born = 1840
++died = 1901
++
++[StanchinskyAV]
++name = "A. V. Stanchinsky"
++born = 1888
++died = 1914
++
++[StetsenkoK]
++name = "Spyrydon Cherkasenko"
++born = 1882
++died = 1922
++
++[StraussF]
++name = "F. Strauss"
++born = 1822
++died = 1905
++
++[StraussJJ]
++name = "J. Strauss Jr."
++born = 1825
++died = 1899
++
++[SullivanA]
++name = "A. Sullivan"
++born = 1842
++died = 1900
++
++[SuterH]
++name = "H. Suter"
++born = 1870
++died = 1926
++
++[SzervacA]
++name = "A. Szervác"
++born = 1973
++living = true
++
++[TallisT]
++name = "T. Tallis"
++born = 1510
++died = 1585
++
++[TarregaF]
++name = "F. Tarrega"
++born = 1852
++died = 1909
++
++[TchaikovskyPI]
++name = "P. I. Tchaikovsky"
++born = 1840
++died = 1893
++
++[TelemannGP]
++name = "G. P. Telemann"
++born = 1681
++died = 1767
++
++[TeschnerM]
++name = "M. Teschner"
++born = 1584
++died = 1635
++
++[TiddemanM]
++name = "M. Tiddeman"
++born = 1837
++died = 1909
++
++[TitelouzeJ]
++name = "J. Titelouze"
++born = 1563
++died = 1633
++
++[TourjeeLE]
++name = "L. E. Tourjee"
++born = 1858
++died = 1913
++
++[TownerDB]
++name = "D. B. Towner"
++born = 1833
++died = 1896
++
++[TurpinT]
++name = "T. Turpin"
++born = 1873
++died = 1922
++
++[UgolinoV]
++name = "V. Ugolino"
++
++[VaccaiN]
++name = "Nicola Vaccai"
++born = 1790
++died = 1848
++
++[ValentiniG]
++name = "G. Valentini"
++born = 1582
++born-alt = 1583
++died = 1649
++
++[ValvasensiLG]
++name = "L. G. Valvasensi"
++born = 1585
++died = 1661
++
++[VeliumovA]
++name = "A. Veliumov"
++
++[VerdiG]
++name = "G. Verdi"
++born = 1813
++died = 1901
++
++[VictoriaTLd]
++name = "T. L. de Victoria"
++born = 1549
++died = 1611
++
++[VidalPA]
++name = "P. A. Vidal"
++born = 1863
++died = 1931
++
++[VinciL]
++name = "L. Vinci"
++born = 1690
++died = 1730
++
++[VitaliF]
++name = "F. Vitali"
++born = 1599
++born-approx = "circa"
++died = 1653
++
++[VivaldiA]
++name = "A. Vivaldi"
++born = 1678
++died = 1741
++
++[VolkmannR]
++name = "R. Volkmann"
++born = 1815
++died = 1883
++
++[WadeJF]
++name = "J. F. Wade"
++born = 1711
++died = 1786
++
++[WanhalJ]
++name = "J. Wanhal"
++born = 1739
++died = 1813
++
++[WeckmannM]
++name = "M. Weckmann"
++born = 1621
++died = 1674
++
++[WeelkesT]
++name = "T. Weelkes"
++born = 1576
++died = 1623
++
++[WernerH]
++name = "H. Werner"
++born = 1800
++died = 1833
++
++[WidorC]
++name = "C. Widor"
++born = 1845
++died = 1937
++
++[WilliamsR]
++name = "R. Williams"
++born = 1782
++died = 1818
++
++[WilliamsRH]
++name = "R. H. Williams"
++born = 1805
++died = 1876
++
++[WillisRS]
++name = "R. S. Willis"
++born = 1819
++died = 1900
++
++[WittCF]
++name = "C. F. Witt"
++born = 1660
++died = 1716
++
++[WorrallH]
++name = "H. Worrall"
++born = 1825
++died = 1902
++
++[WyethJ]
++name = "J. Wyeth"
++born = 1770
++died = 1858
++
++[Yaniewicz]
++name = "Yaniewicz"
++born = 1762
++died = 1848
++
++[ZanoniM]
++name = "M. Zanoni"
++born = 1964
++living = true
++
++[Anonymous]
++name = "Anonymous"
++undated = true
++
++[Traditional]
++name = "Traditional"
++undated = true
+diff --git a/flake/build.nix b/flake/build.nix
+index fd7903252..293c1d7ca 100644
+--- a/flake/build.nix
++++ b/flake/build.nix
+@@ -7,6 +7,8 @@
+       programs = [
+         config.packages.lilypond
+         pkgs.jq
++        # Converter of datafiles/composers.toml to JSON for jq
++        pkgs.taplo
+         pkgs.zip
+         # Website generator, written in Guile, and the JSON reader of
+         # site/haunt.scm.  The setup hook of guile sets GUILE_LOAD_PATH.
+diff --git a/site/catalog.jq b/site/catalog.jq
+index 9ff505be7..02dad65d4 100644
+--- a/site/catalog.jq
++++ b/site/catalog.jq
+@@ -3,16 +3,49 @@
+ # site publishes it as catalog.json for other programs.
+ #
+ # Input: an array with the metadata of each piece, as engrave-piece writes
+-# it.  Named arguments: $lilypond, and the text of the data files as
+-# $composers, $instruments, $styles, and $collections.
++# it.  Named arguments: $lilypond; $composers, an array that holds
++# datafiles/composers.toml converted to JSON, as --slurpfile reads it; and
++# the text of the other data files as $instruments, $styles, and
++# $collections.
++#
++# The catalog gives each composer the name that the website shows in
++# composers, and the fields of its entry in datafiles/composers.toml in
++# composerDetails.
+ 
+-# Data file of key and name on alternate lines, as an object
+-def pairs:
+-  split("\n") | map(select(length > 0)) as $lines
+-  | [range(0; $lines | length; 2) | {key: $lines[.], value: $lines[. + 1]}]
+-  | from_entries;
++# Year of birth or death of a composer, as the shown name writes it
++def year($side):
++  if has($side) then
++    .[$side] as $year
++    | .["\($side)-approx"] as $approx
++    | (if $approx == "century" then "\($year / 100 | floor)??" else "\($year)" end)
++      + (.["\($side)-alt"] as $alt
++        | if $alt == null then ""
++          # Last two digits of another year in the same century, as in 1582/83
++          elif ($alt / 100 | floor) == ($year / 100 | floor) then "/\($alt % 100 + 100 | tostring | .[1:])"
++          else " or \($alt)"
++          end)
++    | if $approx == "circa" then "c." + .
++      elif $approx == "uncertain" then . + "?"
++      else .
++      end
++  else
++    "?"
++  end;
+ 
+-($composers | pairs) as $names
++# Name of a composer as the website shows it, from its entry in
++# datafiles/composers.toml: the name, then the real name behind a pseudonym
++# and the dates, each in parentheses, with an en dash between the years
++def display:
++  .name
++  + (if has("real-name") then " (\(.["real-name"]))" else "" end)
++  + if .undated then ""
++    elif has("floruit") then
++      " (fl. \(if .["floruit-approx"] == "circa" then "c." else "" end)\(.floruit | map(tostring) | join("\u2013")))"
++    else " (\(year("born"))\u2013\(if .living then "" else year("died") end))"
++    end;
++
++$composers[0] as $entries
++| ($entries | map_values(display)) as $names
+ | ($collections | split("\n") | map(
+     select(length > 0)
+     | capture("^(?<key>[^:]+):\\s*(?<title>.*):(?<ids>[0-9, ]*)$")
+@@ -24,11 +57,13 @@ def pairs:
+     select(.status == "ok")
+     | . + {composer: (.path | split("/")[0]), title: (.title // .name)}
+   ) | sort_by(.path)) as $ok
++| ($ok | map(.composer) | unique) as $keys
+ | {
+     lilypond: $lilypond,
+     count: ($ok | length),
+     failed: (map(select(.status != "ok") | .path) | sort),
+-    composers: ($ok | map(.composer) | unique | map({key: ., value: ($names[.] // .)}) | from_entries),
++    composers: ($keys | map({key: ., value: ($names[.] // .)}) | from_entries),
++    composerDetails: ($keys | map(select($entries[.]) | {key: ., value: $entries[.]}) | from_entries),
+     styles: ($ok | map(.style // empty) | unique),
+     instruments: ($ok | map(.instrument // "" | split(",")[] | gsub("^\\s+|\\s+$"; "") | select(length > 0)) | unique),
+     collections: $collections,
+diff --git a/site/site.mk b/site/site.mk
+index 13aecbc20..b477ae0ec 100644
+--- a/site/site.mk
++++ b/site/site.mk
+@@ -1,21 +1,30 @@
+ # Website, included by the Makefile at the root.
+ #
+ # The catalog in $(BUILD)/catalog.json joins the metadata of the pieces
+-# with the data files.  Haunt reads it with site/haunt.scm and writes the
+-# pages into $(BUILD)/site, which replaces everything in $(DIST) but ftp/.
+-# Pagefind then indexes the piece pages for the search page.
++# with the data files in datafiles/.  taplo first converts the composers in
++# datafiles/composers.toml to JSON for jq, and the catalog gives each the
++# name that the website shows.  Haunt reads the catalog with site/haunt.scm
++# and writes the pages into $(BUILD)/site, which replaces everything in
++# $(DIST) but ftp/.  Pagefind then indexes the piece pages for the search
++# page.
+ 
+ CATALOG := $(BUILD)/catalog.json
+-DATAFILES := $(addprefix datafiles/,composers.dat instruments.dat styles.dat collections.dat)
++COMPOSERS := $(BUILD)/composers.json
++DATAFILES := $(addprefix datafiles/,instruments.dat styles.dat collections.dat)
+ SITE_SOURCES := $(shell find site -type f ! -name '*.mk')
+ 
++$(COMPOSERS): datafiles/composers.toml
++	@mkdir -p -- $(@D)
++	taplo get --file-path=$< --output-format=json >$@.tmp
++	mv -- $@.tmp $@
++
+ # The list of metadata files goes through a file, since a recipe is one
+ # argument of the shell, which Linux limits to 128 KiB
+-$(CATALOG): $(PIECE_META) $(DATAFILES) site/catalog.jq
++$(CATALOG): $(PIECE_META) $(COMPOSERS) $(DATAFILES) site/catalog.jq
+ 	@mkdir -p -- $(@D)
+ 	$(file >$@.list,$(PIECE_META))
+ 	xargs --arg-file=$@.list cat -- | jq --slurp --sort-keys --from-file site/catalog.jq \
+-	  --arg lilypond '$(LILYPOND_VERSION)' \
++	  --arg lilypond '$(LILYPOND_VERSION)' --slurpfile composers $(COMPOSERS) \
+ 	  $(foreach f,$(DATAFILES),--rawfile $(basename $(notdir $(f))) $(f)) >$@.tmp
+ 	mv -- $@.tmp $@
+ 	rm -f -- $@.list
+-- 
+2.56.1
+

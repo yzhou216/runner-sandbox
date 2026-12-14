@@ -1,0 +1,30 @@
+From 028c859ba7b9157e6a0e25e6af0680567e22341d Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Sun, 13 Dec 2026 21:44:49 -0800
+Subject: [PATCH 3/5] site: read the catalog and write the pages as UTF-8
+ whatever the locale
+
+site/haunt.scm sets %default-port-encoding to UTF-8.  In the sandbox of nix build, where the locale is C, Guile read and wrote the files as ASCII, and the pages showed each byte of a non-ASCII character as ?, such as "C.-V. Alkan (1813???1888)".
+---
+ site/haunt.scm | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/site/haunt.scm b/site/haunt.scm
+index a4673efea..9a6d56526 100644
+--- a/site/haunt.scm
++++ b/site/haunt.scm
+@@ -21,6 +21,11 @@
+              (srfi srfi-26)
+              (sxml simple))
+ 
++;; The catalog and the pages are UTF-8 whatever the locale.  Guile takes the
++;; encoding of the files it opens from the locale, which is C, and so ASCII,
++;; in the sandbox of nix build.
++(fluid-set! %default-port-encoding "UTF-8")
++
+ (define (env name default)
+   (or (getenv name) default))
+ 
+-- 
+2.56.1
+
