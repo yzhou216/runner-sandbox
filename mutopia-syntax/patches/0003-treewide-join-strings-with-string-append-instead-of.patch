@@ -1,7 +1,7 @@
 From cf06d61f28144c68c48192c89b25bc9eed3e0bb6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 14 Dec 2026 04:08:15 -0800
-Subject: [PATCH 03/14] treewide: join strings with string-append instead of +
+Subject: [PATCH 03/15] treewide: join strings with string-append instead of +
 
 LilyPond 2.26 has no + between strings and fails with "syntax error,
 unexpected '+'".  Write the same strings with string-append: the eight
