@@ -3,9 +3,13 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Engraving of the 69 pieces of the hymnproject collection that fail with
-# the new build of the Mutopia Project, and of a sample of 20 other pieces
-# of every declared LilyPond series, at each commit of the matrix.  Each
-# job runs make check-pieces on its list of pieces and uploads the logs and
+# the new build of the Mutopia Project, at collection-pages.  All 69 set
+# the paper variable between-system-space in a layout block, which the
+# convert-ly rule of 2.13.10 turns into an expression of staff-space, a
+# variable that only a paper block defines.  The jobs engrave the pieces as
+# they are, without that line, and updated to 2.26 with convert-ly and
+# without the line that it writes from it.  The edits stay in the checkout
+# of the runner.  Each job runs make check-pieces and uploads the logs and
 # the metadata of the pieces with a summary.
 name: mutopia hymn engraving
 on: push
@@ -25,11 +29,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        set: [hymns, sample]
-        commit:
-          - name: before
-            sha: 10ddb229d51c6689f92a7152c5e44b004e771fe4
-    name: ${{ matrix.set }} ${{ matrix.commit.name }}
+        edit: [none, delete, update]
+    name: hymns, edit ${{ matrix.edit }}
+    env:
+      SHA: 10ddb229d51c6689f92a7152c5e44b004e771fe4
     steps:
       - uses: actions/checkout@v7
         with:
@@ -37,23 +40,41 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ${{ env.PROJECT }}
-          ref: ${{ matrix.commit.sha }}
+          ref: ${{ env.SHA }}
           path: mutopia
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build the shell of the flake
         run: nix develop --command lilypond --version | head -n 1
+      # delete: the line between-system-space = 1\mm of the 2.10.10 source
+      # update: convert-ly --edit, then the line that it writes in its place
+      - name: Edit the pieces in this checkout
+        if: matrix.edit != 'none'
+        run: |
+          mkdir -p logs
+          files=()
+          while read -r dir; do files+=("$dir"/*.ly); done <../sandbox/mutopia-hymn-engraving/hymns.txt
+          if [[ ${{ matrix.edit }} == update ]]; then
+            nix develop --command convert-ly --loglevel=WARN --edit "${files[@]}" 2>logs/convert-ly.log
+            rm --force -- "${files[@]/%/\~}"
+            sed --in-place --regexp-extended '/^[[:space:]]*obsolete-between-system-space = /d' "${files[@]}"
+          else
+            sed --in-place --regexp-extended '/^[[:space:]]*between-system-space = 1\\mm$/d' "${files[@]}"
+          fi
+          git diff >logs/edit.diff
+          git diff --stat | tail -n 1
+          git status --porcelain | wc -l
       - name: Engrave the pieces
         run: |
           mkdir -p logs
-          pieces=$(tr '\n' ' ' <../sandbox/mutopia-hymn-engraving/${{ matrix.set }}.txt)
+          pieces=$(tr '\n' ' ' <../sandbox/mutopia-hymn-engraving/hymns.txt)
           nix develop --command make --jobs=4 PIECES_UNDER="$pieces" check-pieces 2>&1 | tee logs/make.log
       - name: Summarize the results
         if: always()
         run: |
           {
-            printf '%s at %s\n' '${{ matrix.set }}' '${{ matrix.commit.sha }}'
+            printf 'hymns at %s, edit %s\n' "$SHA" '${{ matrix.edit }}'
             find build/meta -name '*.json' -print0 | sort --zero-terminated | xargs --null cat |
               jq --raw-output --slurp '
                 "\(map(select(.status == "ok")) | length) ok, \(map(select(.status != "ok")) | length) failed of \(length)",
@@ -69,6 +90,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: evidence-${{ matrix.set }}-${{ matrix.commit.name }}
+          name: evidence-${{ matrix.edit }}
           path: mutopia/evidence.tar
           retention-days: 30
