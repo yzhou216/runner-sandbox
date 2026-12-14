@@ -1,4 +1,4 @@
-From fe62704cdde4a2b7e748712735e08c29ccaec8ba Mon Sep 17 00:00:00 2001
+From 48b67233853dd55d3392bc8ef174412b586b1c90 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 14 Dec 2026 04:10:16 -0800
 Subject: [PATCH 05/14] treewide: write the LaTeX taglines of 22 pieces as
@@ -12,6 +12,8 @@ is part of the Mutopia project:", and the address of the project spread
 across the line as \hspace{\stretch{1}} did, then the lines of each
 \makebox, centered.  As in 8ace3053f, \small text is at the normal size
 and \footnotesize text is \small.  The --- of LaTeX is \char ##x2014.
+The two license lines of the CC BY-SA taglines are broken into three,
+so that they fit the page.
 
 - 17 pieces: placed in the public domain by the maintainer
 - GruberFX/stille-nacht, Traditional/Foundation: copyright The Mutopia
@@ -21,7 +23,7 @@ and \footnotesize text is \small.  The --- of LaTeX is \char ##x2014.
 ---
  ftp/ElveyGJ/Diademata/Diademata.ly              | 6 +++++-
  ftp/EmmettDD/bmh/bmh.ly                         | 6 +++++-
- ftp/GruberFX/stille-nacht/stille-nacht.ly       | 7 ++++++-
+ ftp/GruberFX/stille-nacht/stille-nacht.ly       | 8 +++++++-
  ftp/HastingsT/TopLady/TopLady.ly                | 6 +++++-
  ftp/HattonJ/DukeSt/DukeSt.ly                    | 6 +++++-
  ftp/HaydnFJ/Austria/Austria.ly                  | 6 +++++-
@@ -34,14 +36,14 @@ and \footnotesize text is \small.  The --- of LaTeX is \char ##x2014.
  ftp/ScheidemannH/HSpre3/HSpre3.ly               | 6 +++++-
  ftp/ScheidemannH/HSpre4/HSpre4.ly               | 6 +++++-
  ftp/ScheidemannH/HSpre5/HSpre5.ly               | 6 +++++-
- ftp/SorF/O2/sor_op2_1/sor_op2_1.ly              | 7 ++++++-
- ftp/SorF/O2/sor_op2_2/sor_op2_2.ly              | 7 ++++++-
- ftp/SorF/O2/sor_op2_3/sor_op2_3.ly              | 7 ++++++-
- ftp/Traditional/Foundation/Foundation.ly        | 7 ++++++-
+ ftp/SorF/O2/sor_op2_1/sor_op2_1.ly              | 8 +++++++-
+ ftp/SorF/O2/sor_op2_2/sor_op2_2.ly              | 8 +++++++-
+ ftp/SorF/O2/sor_op2_3/sor_op2_3.ly              | 8 +++++++-
+ ftp/Traditional/Foundation/Foundation.ly        | 8 +++++++-
  ftp/Traditional/StColumba/StColumba.ly          | 6 +++++-
  ftp/Traditional/soldiers-joy/soldiers-joy.ly    | 6 +++++-
  ftp/WeckmannM/MWfan/MWfan.ly                    | 6 +++++-
- 22 files changed, 115 insertions(+), 22 deletions(-)
+ 22 files changed, 120 insertions(+), 22 deletions(-)
 
 diff --git a/ftp/ElveyGJ/Diademata/Diademata.ly b/ftp/ElveyGJ/Diademata/Diademata.ly
 index 52e9ffc47..ce1b9c3d5 100644
@@ -78,10 +80,10 @@ index c98457b05..5c2c769a2 100644
  
  % Other information:
 diff --git a/ftp/GruberFX/stille-nacht/stille-nacht.ly b/ftp/GruberFX/stille-nacht/stille-nacht.ly
-index d9df868ed..f6f146996 100644
+index d9df868ed..44e7d0428 100644
 --- a/ftp/GruberFX/stille-nacht/stille-nacht.ly
 +++ b/ftp/GruberFX/stille-nacht/stille-nacht.ly
-@@ -16,7 +16,12 @@
+@@ -16,7 +16,13 @@
    lastupdated = "2005-01-21"
  
    footer = "Mutopia-2005/01/21-521"
@@ -89,8 +91,9 @@ index d9df868ed..f6f146996 100644
 +  tagline = \markup \center-column {
 +    \fill-line { \fromproperty #'header:footer "This music is part of the Mutopia project:" \typewriter "http://www.MutopiaProject.org/" }
 +    \concat { "It has been typeset by " \fromproperty #'header:maintainer ". Copyright © The Mutopia Project & " \fromproperty #'header:maintainer " 2004." }
-+    \small "This work is licensed under the Creative Commons Attribution-ShareAlike License. To view a copy of that license visit"
-+    \line { \typewriter "http://creativecommons.org/licenses/by-sa/2.0/" \small "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA." }
++    \small "This work is licensed under the Creative Commons Attribution-ShareAlike License."
++    \small \line { "To view a copy of that license visit" \typewriter "http://creativecommons.org/licenses/by-sa/2.0/" }
++    \small "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA."
 +  }
  }
  
@@ -298,10 +301,10 @@ index e02db7737..85d5c2f62 100644
  
  #(set-global-staff-size 20)
 diff --git a/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly b/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly
-index ae7fce692..140359959 100644
+index ae7fce692..95c8b090e 100644
 --- a/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly
 +++ b/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly
-@@ -38,7 +38,12 @@ Mark Van den Borre <mark@markvdb.be>
+@@ -38,7 +38,13 @@ Mark Van den Borre <mark@markvdb.be>
    enteredby	= "Mark Van den Borre"
    license = "CC-BY-SA-4.0"
    footer = "Mutopia-2004/12/26-513"
@@ -309,17 +312,18 @@ index ae7fce692..140359959 100644
 +  tagline = \markup \center-column {
 +    \fill-line { \fromproperty #'header:footer "This music is part of the Mutopia project:" \typewriter "http://www.MutopiaProject.org/" }
 +    \concat { "It has been typeset by " \fromproperty #'header:maintainer ". Copyright © " \fromproperty #'header:maintainer " 2004." }
-+    \small "This work is licensed under the Creative Commons Attribution-ShareAlike License. To view a copy of that license visit"
-+    \line { \typewriter "http://creativecommons.org/licenses/by-sa/2.0/" \small "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA." }
++    \small "This work is licensed under the Creative Commons Attribution-ShareAlike License."
++    \small \line { "To view a copy of that license visit" \typewriter "http://creativecommons.org/licenses/by-sa/2.0/" }
++    \small "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA."
 +  }
  }
  
  upperVoice = \relative c'''{
 diff --git a/ftp/SorF/O2/sor_op2_2/sor_op2_2.ly b/ftp/SorF/O2/sor_op2_2/sor_op2_2.ly
-index b5078e571..f56cba394 100644
+index b5078e571..5cebe1c89 100644
 --- a/ftp/SorF/O2/sor_op2_2/sor_op2_2.ly
 +++ b/ftp/SorF/O2/sor_op2_2/sor_op2_2.ly
-@@ -38,7 +38,12 @@ Mark Van den Borre <mark@markvdb.be>
+@@ -38,7 +38,13 @@ Mark Van den Borre <mark@markvdb.be>
    enteredby	= "Mark Van den Borre"
    license = "CC-BY-SA-4.0"
    footer = "Mutopia-2004/12/27-514"
@@ -327,17 +331,18 @@ index b5078e571..f56cba394 100644
 +  tagline = \markup \center-column {
 +    \fill-line { \fromproperty #'header:footer "This music is part of the Mutopia project:" \typewriter "http://www.MutopiaProject.org/" }
 +    \concat { "It has been typeset by " \fromproperty #'header:maintainer ". Copyright © " \fromproperty #'header:maintainer " 2004." }
-+    \small "This work is licensed under the Creative Commons Attribution-ShareAlike License. To view a copy of that license visit"
-+    \line { \typewriter "http://creativecommons.org/licenses/by-sa/2.0/" \small "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA." }
++    \small "This work is licensed under the Creative Commons Attribution-ShareAlike License."
++    \small \line { "To view a copy of that license visit" \typewriter "http://creativecommons.org/licenses/by-sa/2.0/" }
++    \small "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA."
 +  }
  }
  
  % MACRO for hiding tuplet brackets and numbers
 diff --git a/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly b/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly
-index 013758d2d..184298545 100644
+index 013758d2d..059497866 100644
 --- a/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly
 +++ b/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly
-@@ -38,7 +38,12 @@ Mark Van den Borre <mark@markvdb.be>
+@@ -38,7 +38,13 @@ Mark Van den Borre <mark@markvdb.be>
    enteredby	= "Mark Van den Borre"
    license = "CC-BY-SA-4.0"
    footer = "Mutopia-2004/12/29-515"
@@ -345,17 +350,18 @@ index 013758d2d..184298545 100644
 +  tagline = \markup \center-column {
 +    \fill-line { \fromproperty #'header:footer "This music is part of the Mutopia project:" \typewriter "http://www.MutopiaProject.org/" }
 +    \concat { "It has been typeset by " \fromproperty #'header:maintainer ". Copyright © " \fromproperty #'header:maintainer " 2004." }
-+    \small "This work is licensed under the Creative Commons Attribution-ShareAlike License. To view a copy of that license visit"
-+    \line { \typewriter "http://creativecommons.org/licenses/by-sa/2.0/" \small "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA." }
++    \small "This work is licensed under the Creative Commons Attribution-ShareAlike License."
++    \small \line { "To view a copy of that license visit" \typewriter "http://creativecommons.org/licenses/by-sa/2.0/" }
++    \small "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA."
 +  }
  }
  
  upperVoiceEight = \relative c'' {
 diff --git a/ftp/Traditional/Foundation/Foundation.ly b/ftp/Traditional/Foundation/Foundation.ly
-index fa29993a3..6f2323b6b 100644
+index fa29993a3..bfb78edbc 100644
 --- a/ftp/Traditional/Foundation/Foundation.ly
 +++ b/ftp/Traditional/Foundation/Foundation.ly
-@@ -18,7 +18,12 @@
+@@ -18,7 +18,13 @@
    style = "Hymn"
  
    footer = "Mutopia-2005/01/18-89"
@@ -363,8 +369,9 @@ index fa29993a3..6f2323b6b 100644
 +  tagline = \markup \center-column {
 +    \fill-line { \fromproperty #'header:footer "This music is part of the Mutopia project:" \typewriter "http://www.MutopiaProject.org/" }
 +    \concat { "It has been typeset by " \fromproperty #'header:maintainer ". Copyright © The Mutopia Project & " \fromproperty #'header:maintainer " 2004." }
-+    \small "This work is licensed under the Creative Commons Attribution-ShareAlike License. To view a copy of that license visit"
-+    \line { \typewriter "http://creativecommons.org/licenses/by-sa/2.0/" \small "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA." }
++    \small "This work is licensed under the Creative Commons Attribution-ShareAlike License."
++    \small \line { "To view a copy of that license visit" \typewriter "http://creativecommons.org/licenses/by-sa/2.0/" }
++    \small "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA."
 +  }
  }
  
