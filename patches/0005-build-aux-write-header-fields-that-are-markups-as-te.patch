@@ -1,0 +1,114 @@
+From b5ca725b27fb8772955c37b3d2e7480cdbe8f6ca Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 02:54:34 -0800
+Subject: [PATCH 5/5] build-aux: write header fields that are markups as text
+
+LilyPond writes a header field that --header names with display, so a
+markup came out as the printed form of its procedures, for example
+"(#<procedure line-markup (layout props args)> ...)", and on Darwin
+printing the procedures failed with "In procedure bytevector-u8-ref:
+Argument 2 out of range".  Of 2123 pieces, 179 fields held such text:
+87 subtitle, 57 opus, 14 lyricist, 13 metre, 4 arranger, 3 license,
+and 1 composer.
+
+build-aux/header-fields.ly replaces output-scopes with a version that
+writes markups with markup->string.  engrave-piece.sh passes it with
+-dinclude-settings, and list-pieces.sh adds its hash to the stamps.
+---
+ build-aux/engrave-piece.sh |  4 +++-
+ build-aux/header-fields.ly | 28 ++++++++++++++++++++++++++++
+ build-aux/list-pieces.sh   | 14 ++++++++------
+ 3 files changed, 39 insertions(+), 7 deletions(-)
+ create mode 100644 build-aux/header-fields.ly
+
+diff --git a/build-aux/engrave-piece.sh b/build-aux/engrave-piece.sh
+index 26d49a9df..65612424c 100755
+--- a/build-aux/engrave-piece.sh
++++ b/build-aux/engrave-piece.sh
+@@ -35,6 +35,8 @@ meta=$3
+ log=$4
+ name=${piece##*/}
+ src=ftp/$piece
++# LilyPond settings that write the header fields that are markups as text
++settings=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/header-fields.ly
+ 
+ series_of() {
+   [[ $1 =~ ^[0-9]+\.[0-9]+ ]] && printf '%s\n' "${BASH_REMATCH[0]}"
+@@ -171,7 +173,7 @@ if [[ $status == ok ]]; then
+       opts=(--loglevel=WARNING -dno-point-and-click -dpaper-size="$paper")
+       if [[ $paper == a4 && -z $first ]]; then
+         # Preview and header fields from the first entry only
+-        opts+=(-dpreview "${headers[@]}")
++        opts+=(-dpreview -dinclude-settings="$settings" "${headers[@]}")
+       fi
+       tag=${paper/letter/let}
+       mkdir -p -- "$work/$tag"
+diff --git a/build-aux/header-fields.ly b/build-aux/header-fields.ly
+new file mode 100644
+index 000000000..399162f7e
+--- /dev/null
++++ b/build-aux/header-fields.ly
+@@ -0,0 +1,28 @@
++% Settings that engrave-piece.sh passes to LilyPond with -dinclude-settings.
++%
++% LilyPond writes each header field that --header names with display, so a
++% field that holds a markup comes out as the printed form of the markup's
++% procedures, and on Darwin printing them fails with an error from Guile.
++% This replaces output-scopes, which writes the fields, with a version that
++% converts markups to plain text with markup->string, as LilyPond does for
++% the metadata of a PDF.
++
++#(module-set!
++  (resolve-module '(lily))
++  'output-scopes
++  (lambda (scopes fields basename)
++    (for-each
++     (lambda (field)
++       (let ((value (ly:modules-lookup scopes field #f)))
++         (if value
++             (call-with-output-file
++              (string-append basename "." (symbol->string field))
++              (lambda (port)
++                (set-port-encoding! port "UTF-8")
++                (display (if (pair? value)
++                             (markup->string
++                              value
++                              #:props (headers-property-alist-chain scopes))
++                             value)
++                         port))))))
++     fields)))
+diff --git a/build-aux/list-pieces.sh b/build-aux/list-pieces.sh
+index f69b9ed6c..98a4c9316 100755
+--- a/build-aux/list-pieces.sh
++++ b/build-aux/list-pieces.sh
+@@ -3,11 +3,12 @@
+ #
+ # Prints the pieces under ftp/, one path relative to ftp/ per line, and
+ # writes a stamp file STAMPDIR/PIECE.stamp for each piece.  A stamp lists
+-# the SHA-256 of every file of the piece, the LilyPond version, and the hash
+-# of the engraving script, and it is rewritten only when that list changes.
+-# A piece's output depends on its stamp alone, so make rebuilds exactly the
+-# pieces whose inputs changed, whatever the modification times of the
+-# sources, which Git sets to the time of the checkout.
++# the SHA-256 of every file of the piece, the LilyPond version, and the
++# hashes of the engraving script and its LilyPond settings, and it is
++# rewritten only when that list changes.  A piece's output depends on its
++# stamp alone, so make rebuilds exactly the pieces whose inputs changed,
++# whatever the modification times of the sources, which Git sets to the
++# time of the checkout.
+ #
+ # SHARD, of the form K/N with 1 <= K <= N, keeps the pieces whose path
+ # hashes to K among N, to split a full build over N machines.  A piece stays
+@@ -32,7 +33,8 @@ here=$(dirname -- "${BASH_SOURCE[0]}")
+ 
+ # Inputs of every piece: the LilyPond version and the engraving recipe
+ common="lilypond ${LILYPOND_VERSION:?is not set; run the script from make}
+-$(sha256sum <"$here/engrave-piece.sh" | cut -d' ' -f1)  build-aux/engrave-piece.sh"
++$(sha256sum <"$here/engrave-piece.sh" | cut -d' ' -f1)  build-aux/engrave-piece.sh
++$(sha256sum <"$here/header-fields.ly" | cut -d' ' -f1)  build-aux/header-fields.ly"
+ 
+ # Hash of every file under ftp/ but hidden files, sorted by path, so that
+ # the files of each piece come together
+-- 
+2.56.1
+
