@@ -1023,10 +1023,10 @@ pedalfive = {
 
     \new Staff { \set Staff.midiInstrument = "bassoon"                   \pedalone }
   >>
-  
+
   \midi {
     \tempo 8 = 148
-    }
+  }
 
 
 }
@@ -1065,10 +1065,10 @@ pedalfive = {
 
     \new Staff { \set Staff.midiInstrument = "bassoon"                   \pedaltwo }
   >>
-  
+
   \midi {
     \tempo 4 = 68
-    }
+  }
 
 
 }
@@ -1111,10 +1111,10 @@ pedalfive = {
     \new Staff { \set Staff.midiInstrument = "pan flute"                  \pedalthree }
     \new Staff { \set Staff.midiInstrument = "flute"     \transpose c c,  \pedalthree }
   >>
-  
+
   \midi {
     \tempo 4 = 44
-    }
+  }
 
 
 }
@@ -1157,10 +1157,10 @@ pedalfive = {
     \new Staff { \set Staff.midiInstrument = "bassoon"                    \pedalfour }
     \new Staff { \set Staff.midiInstrument = "flute"     \transpose c c'  \pedalfour }
   >>
-  
+
   \midi {
     \tempo 4 = 50
-    }
+  }
 
 
 }
@@ -1224,10 +1224,10 @@ pedalfive = {
     \new Staff { \set Staff.midiInstrument = "recorder"  \transpose c c,  \pedalfive }
     \new Staff { \set Staff.midiInstrument = "recorder"  \transpose c c'  \pedalfive }
   >>
-  
+
   \midi {
     \tempo 4 = 72
-    }
+  }
 
 
 }

@@ -27,10 +27,10 @@
     #(define tweak-key (*current-piece*))
     indent = \noindent
   }
-  
+
   \midi {
     \tempo 4 = 108
-    }
+  }
 
 
 }

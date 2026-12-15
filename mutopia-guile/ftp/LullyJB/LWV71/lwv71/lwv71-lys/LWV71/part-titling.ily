@@ -44,8 +44,8 @@ air =
 #(define-music-function (name title) (string? markup?)
    (add-toc-item (*parser*) 'tocPieceMarkup title)
    (add-toplevel-markup (*parser*) (markup #:huge #:bold (rehearsal-number)
-                                       #:hspace 1
-                                       title))
+                                           #:hspace 1
+                                           title))
    (add-no-page-break (*parser*))
    (include-score (*parser*) name)
    (make-music 'Music 'void #t))
@@ -54,8 +54,8 @@ airTitre =
 #(define-music-function (name title toc-title) (string? markup? markup?)
    (add-toc-item (*parser*) 'tocPieceMarkup toc-title)
    (add-toplevel-markup (*parser*) (markup #:huge #:bold (rehearsal-number)
-                                       #:hspace 1
-                                       #:huge title))
+                                           #:hspace 1
+                                           #:huge title))
    (add-no-page-break (*parser*))
    (include-score (*parser*) name)
    (make-music 'Music 'void #t))
@@ -64,8 +64,8 @@ piece =
 #(define-music-function (name title) (string? string?)
    (add-toc-item (*parser*) 'tocPieceMarkup title)
    (add-toplevel-markup (*parser*) (markup #:huge #:bold (rehearsal-number)
-                                       #:hspace 1
-                                       #:huge (string-upper-case title)))
+                                           #:hspace 1
+                                           #:huge (string-upper-case title)))
    (add-no-page-break (*parser*))
    (include-score (*parser*) name)
    (make-music 'Music 'void #t))
@@ -73,8 +73,8 @@ piece =
 pieceNoToc =
 #(define-music-function (name title) (string? string?)
    (add-toplevel-markup (*parser*) (markup #:huge #:bold (rehearsal-number)
-                                       #:hspace 1
-                                       #:huge (string-upper-case title)))
+                                           #:hspace 1
+                                           #:huge (string-upper-case title)))
    (add-no-page-break (*parser*))
    (include-score (*parser*) name)
    (make-music 'Music 'void #t))
@@ -134,8 +134,8 @@ scene =
    (string? markup?)
    (add-toc-item (*parser*) 'tocSceneMarkup title)
    (add-odd-page-header-text (*parser*) (format #f "~a, ~a."
-                                            (string-upper-case (*current-act-title*))
-                                            (string-upper-case title)) #t)
+                                                (string-upper-case (*current-act-title*))
+                                                (string-upper-case title)) #t)
    (add-toplevel-markup (*parser*)
                         (markup #:column (#:scene (string-upper-case title))))
    (add-no-page-break (*parser*))

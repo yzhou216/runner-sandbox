@@ -22,10 +22,10 @@
     titre = "Dialogue des gens qui en musique demandent des livres"
   }
   \layout { #(define tweak-key (*current-piece*)) }
-  
+
   \midi {
     \tempo 2 = 72
-    }
+  }
 
 
 }

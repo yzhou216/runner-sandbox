@@ -92,7 +92,7 @@ spacingTweaks =
        #{
          \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
          #(list (cons 'alignment-extra-space (list-ref stretches index))
-         (cons 'next-padding (list-ref system-paddings index)))
+                (cons 'next-padding (list-ref system-paddings index)))
        #})))
 
 includeTweaks =

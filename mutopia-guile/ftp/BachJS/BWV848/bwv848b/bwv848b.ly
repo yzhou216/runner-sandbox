@@ -264,10 +264,10 @@ bass = \relative sol {
       \bass
     }
   >>
-  
+
   \midi {
     \tempo 4 = 96
-    }
+  }
 
 
   \layout { }

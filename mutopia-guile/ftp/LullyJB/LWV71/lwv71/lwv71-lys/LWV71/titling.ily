@@ -118,8 +118,8 @@ scene =
    (string? markup?)
    (add-toc-item (*parser*) 'tocSceneMarkup title)
    (add-odd-page-header-text (*parser*) (format #f "~a, ~a."
-                                            (string-upper-case (*current-act-title*))
-                                            (string-upper-case title)) #t)
+                                                (string-upper-case (*current-act-title*))
+                                                (string-upper-case title)) #t)
    (add-toplevel-markup (*parser*)
                         (markup #:column (#:scene (string-upper-case title)
                                                   #:sceneDescription description)))

@@ -32,10 +32,10 @@
     #(define tweak-key (*current-piece*))
     \context { \Staff \RemoveEmptyStaves }
   }
-  
+
   \midi {
     \tempo 4 = 132
-    }
+  }
 
 
 }
