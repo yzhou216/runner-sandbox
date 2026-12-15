@@ -55,3 +55,7 @@ fails on SousaJP/JPSFotF until the tooling takes its parts as entries.
 The last commit of the workflow engraves only DuyseFv/vanduyse4
 (`vanduyse4.txt`); restore the three jobs of the commit before it to
 engrave every piece again.
+
+The branch was then rewritten so that each file changes in one commit;
+its head c1293b0b5 has the same tree as c784743ea, which run 49534141640
+engraved for vanduyse4 and run 49487706177 for the rest.
