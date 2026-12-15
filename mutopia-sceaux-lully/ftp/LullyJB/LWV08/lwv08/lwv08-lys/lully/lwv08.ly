@@ -32,7 +32,6 @@
 
 \currentOpus #"LWV08"
 
-
 \markup \column {
   \null
   \combine \null \vspace #10
@@ -50,7 +49,6 @@
   \fill-line { \null \fontsize #3 \italic Acteurs. \null }
   \fill-line { \null \caps Amour. \null \caps "Le Temps." \null }
   \fill-line { \null \caps "La Raison." \null \caps "Le Dépis." \null }
-  \combine \null \vspace #36
 }
 
 \includeScore #"AAouverture"
