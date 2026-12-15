@@ -114,7 +114,7 @@ upper = \relative c''{
   <d fs,>4 <d fs,> <e cs> <e cs> |
   a4. fs8 d[ d d8. cs16]|
   b4 <<{<g' e,>2}\\{b,4 a}>> e'8. cs16 |
-  <<{<d d,>2}\\{fs,8[ a fs a]}>> r4 \bar "||" \mark \markup { \musicglyph #"scripts.ufermata" }
+  <<{<d d,>2}\\{fs,8[ a fs a]}>> r4\fermata \bar "||"
 
   d8. e16 |
   <fs d>4 <fs d> <fs d> <g e>8. <fs d>16 |

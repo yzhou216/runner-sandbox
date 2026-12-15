@@ -5,24 +5,29 @@
 # Engraving of the 13 pieces of the other-2 list of the Mutopia Project with
 # LilyPond 2.26.0 and the tooling of collection-pages at a4f174ed9.
 #
-# engrave      engraves the pieces of mutopia-other-2/pieces.txt with the
-#              ftp/ files of the tooling commit, which are those of master
-#              for these pieces ("master"), or with the snapshot of the fix
-#              branch in mutopia-other-2/ftp ("branch"), and compares the
-#              notes of each MIDI file with the published MIDI.  The branch
-#              job fails if check-glyphs fails or if a piece fails that
-#              mutopia-other-2/left-out.txt does not list.
-# experiments  runs LilyPond on the minimal inputs of mutopia-other-2/exp,
-#              which reproduce the assertion failure in page-breaking.cc of
-#              HWV370 and Erlkoenig_alt.
+# engrave  engraves the pieces of mutopia-other-2/pieces.txt with the
+#          snapshot of the fix branch in mutopia-other-2/ftp, compares the
+#          notes of each MIDI file with the published MIDI, and with the
+#          MIDI of the branch before the cleanup of appearance code, from
+#          the engrave-branch artifact of run 49332291171.  The job fails if
+#          check-glyphs fails, if a piece fails that
+#          mutopia-other-2/left-out.txt does not list, or if a MIDI file has
+#          other notes than before the cleanup.  Run 49332291171 also
+#          engraved master and ran the minimal inputs of
+#          mutopia-other-2/exp, which reproduce the assertion failure in
+#          page-breaking.cc of HWV370 and Erlkoenig_alt.
 name: mutopia other-2
 on: push
+permissions:
+  contents: read
+  actions: read
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+  BEFORE_RUN: 49332291171
 defaults:
   run:
     shell: bash
@@ -34,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        files: [master, branch]
+        files: [branch]
     env:
       SESSION: ../sandbox/mutopia-other-2
     defaults:
@@ -83,46 +88,36 @@ jobs:
       - name: Compare the notes with the published MIDI
         if: always()
         run: bash "$SESSION/compare.sh" "$SESSION/pieces.txt" dist logs/midi
+      - uses: actions/download-artifact@v8
+        if: always()
+        with:
+          name: engrave-branch
+          run-id: ${{ env.BEFORE_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: before
+      - name: Compare the notes with the branch before the cleanup
+        if: always()
+        run: |
+          mkdir -p before/x
+          tar --extract --file=before/evidence.tar --directory=before/x
+          status=0
+          bash "$SESSION/compare-before.sh" "$SESSION/pieces.txt" before/x/dist dist logs/before ||
+            status=$?
+          printf '%s\n' "$status" >logs/before.status
       - name: Fail if a piece lacks characters or failed without being left out
         if: matrix.files == 'branch'
         run: |
           unexpected=$(comm -23 build/failed.txt <(sort "$SESSION/left-out.txt"))
           printf '%s\n' "$unexpected" | tee logs/unexpected-failures.txt
           [[ -z $unexpected && $(cat logs/check-glyphs.status) == 0 ]]
+      - name: Fail if a MIDI file has other notes than before the cleanup
+        if: matrix.files == 'branch'
+        run: exit "$(cat logs/before.status)"
       - if: always()
         run: tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
       - if: always()
         uses: actions/upload-artifact@v7
         with:
           name: engrave-${{ matrix.files }}
-          path: mutopia/evidence.tar
-          retention-days: 30
-  experiments:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    defaults:
-      run:
-        shell: bash
-        working-directory: mutopia
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          path: sandbox
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ env.PROJECT }}
-          ref: ${{ env.TOOLING }}
-          path: mutopia
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Run the experiments
-        run: nix develop --command bash -x ../sandbox/mutopia-other-2/exp/run.sh ../sandbox/mutopia-other-2/exp logs 2>logs-trace.txt
-      - if: always()
-        run: tar --create --file=evidence.tar logs logs-trace.txt
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: experiments
           path: mutopia/evidence.tar
           retention-days: 30

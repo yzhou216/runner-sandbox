@@ -85,7 +85,6 @@
     >>
 
     \layout { \pianoLayout }
-    \header { breakbefore = ##t }
 
     \midi { \tempo 4 = 115 }
   }
@@ -117,7 +116,6 @@
     >>
 
     \layout { \pianoLayout }
-    \header { breakbefore = ##t }
 
     \midi { \tempo 4 = 70 }
   }
@@ -149,7 +147,6 @@
     >>
 
     \layout { \pianoLayout }
-    \header { breakbefore = ##t }
 
     \midi { \tempo 4 = 115 }
   }
