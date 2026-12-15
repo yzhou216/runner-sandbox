@@ -43,3 +43,11 @@ every part against the first edition (Le Cène, 1725):
   movement 1, bar 48 (violino secondo and solo) and 3 of movement 3,
   bar 70 (violino primo) a semitone higher, and 3 new bass notes in
   movement 3, bars 86 to 88, where the ties were removed.
+
+Run 49626934412 on ubuntu-latest, with the solo tremolos of movement 1,
+bars 48 to 55, written as the plain notes of the first edition, and the
+tagline back at CC BY-SA 3.0 (left for a treewide change):
+<https://github.com/yzhou216/runner-sandbox/actions/runs/49626934412>
+
+- succeeds, with the same 8 page compression warnings.  The three MIDI
+  files are byte for byte the same as those of run 49605965527.
