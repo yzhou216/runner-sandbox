@@ -870,7 +870,9 @@ scoreFingeringExerciseTwentyNine = \markup {
 
 #(define-markup-list-command (paragraph layout props args) (markup-list?)
    (interpret-markup-list layout props
-                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+                          (make-justified-lines-markup-list
+                           (cons (make-with-dimensions-markup '(0 . 2) '(0 . 0) (make-null-markup))
+                                 args))))
 
 partOneFingeringRightHand = \markuplist {
   \override-lines #'(baseline-skip . 2.5) {
