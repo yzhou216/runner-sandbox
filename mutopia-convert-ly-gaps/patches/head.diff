@@ -2759,7 +2759,7 @@ index d7238c586..1ae8fac00 100644
    s1*24
  
 diff --git a/ftp/DuyseFv/vanduyse4/vanduyse4.ly b/ftp/DuyseFv/vanduyse4/vanduyse4.ly
-index d73a8036e..897e7a093 100644
+index d73a8036e..4749524cf 100644
 --- a/ftp/DuyseFv/vanduyse4/vanduyse4.ly
 +++ b/ftp/DuyseFv/vanduyse4/vanduyse4.ly
 @@ -28,7 +28,7 @@
@@ -2807,24 +2807,6 @@ index d73a8036e..897e7a093 100644
    >>
    % 55 .. 62-
    <<
-@@ -751,7 +751,7 @@ organDown = \relative c' {
-   % 81 .. 84-
-   <<
-     {bes1 ~ | bes ~ | bes4 a g a | c bes } \\
--    { s2.\cresc s4\! | s1 | s | s2 } \\
-+    { s2. s4\cresc\! | s1 | s | s2 } \\
-     {bes,2( es | g4 f es c | f1 | bes,2) }
-   >>
-   % 84+
-@@ -760,7 +760,7 @@ organDown = \relative c' {
-   << {d4 c bes a | g1 | g2 d4 es | f g a2 |} \\ {bes4( a g f | es4 f es d | c2 ~ c2 | f1)} >>
-   % 89 .. 92-
-   <<
--    {bes1 ~ | bes ~ | bes4 a g a | c bes } \\ {s4 s2.\cresc | s1\! | s | s2 } \\
-+    {bes1 ~ | bes ~ | bes4 a g a | c bes } \\ {s4 s2. <>\cresc | s1\! | s | s2 } \\
-     {bes,2 es | g4 f es c | f1 | bes,2 }
-   >>
-   % 92+ .. 95
 @@ -816,12 +816,10 @@ organDown = \relative c' {
        \set PianoStaff.midiInstrument = "reed organ"
        \set PianoStaff.instrumentName = "Harmonium"

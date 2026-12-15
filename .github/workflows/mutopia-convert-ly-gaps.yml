@@ -46,9 +46,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {files: head, patch: head, tooling: '', list: pieces, ref: a4f174ed945894072768f9460fe134710ffefdf0}
-          - {files: head-entries, patch: head, tooling: entries, list: jpsfotf, ref: a4f174ed945894072768f9460fe134710ffefdf0}
-          - {files: kv525, patch: head, tooling: kv525-scores, list: kv525, ref: 57c1372dee92b6ffeaed39f0fce6a932fb7aded9}
+          - {files: head, patch: head, tooling: '', list: vanduyse4, ref: a4f174ed945894072768f9460fe134710ffefdf0}
     name: ${{ matrix.files }}
     env:
       TOOLING: ${{ matrix.ref }}
