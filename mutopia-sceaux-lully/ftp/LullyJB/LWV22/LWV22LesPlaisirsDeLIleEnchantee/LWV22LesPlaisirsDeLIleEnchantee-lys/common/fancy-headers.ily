@@ -90,9 +90,9 @@
                    (cons (list label text display-1st)
                          odd-label-header-table))
              (collect-music-for-book
-                                     (make-music 'Music
-                                                 'page-marker #t
-                                                 'page-label label)))))
+              (make-music 'Music
+                          'page-marker #t
+                          'page-label label)))))
    (set! add-even-page-header-text
          (lambda (parser text display-1st)
            (let ((label (gensym "header")))
@@ -100,9 +100,9 @@
                    (cons (list label text display-1st)
                          even-label-header-table))
              (collect-music-for-book
-                                     (make-music 'Music
-                                                 'page-marker #t
-                                                 'page-label label))))))
+              (make-music 'Music
+                          'page-marker #t
+                          'page-label label))))))
 
 #(define-markup-command (odd-header layout props) ()
    (header-markup-aux layout props #t))

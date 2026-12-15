@@ -101,23 +101,23 @@
 %%%
 #(define-public (add-page-break parser)
    (collect-music-for-book
-                           (make-music 'Music
-                                       'page-marker #t
-                                       'line-break-permission 'force
-                                       'page-break-permission 'force)))
+    (make-music 'Music
+                'page-marker #t
+                'line-break-permission 'force
+                'page-break-permission 'force)))
 
 #(define-public (add-no-page-break parser)
    (collect-music-for-book
-                           (make-music 'Music
-                                       'page-marker #t
-                                       'page-break-permission 'forbid)))
+    (make-music 'Music
+                'page-marker #t
+                'page-break-permission 'forbid)))
 
 #(define-public (add-toplevel-markup parser text)
    (collect-scores-for-book (list text)))
 
 #(define-public (add-toc-item parser markup-symbol text)
    (collect-music-for-book
-                           (add-toc-item! markup-symbol text)))
+    (add-toc-item! markup-symbol text)))
 
 %%%
 %%% Rehearsal numbers

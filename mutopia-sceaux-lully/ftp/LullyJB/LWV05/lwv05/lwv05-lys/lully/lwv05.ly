@@ -54,11 +54,8 @@
 
 \currentOpus #"LWV05"
 
-\pageBreakHack
-\pageBreakNext
 \includeScore "Aouverture"
 %% Premiere partie
-\pageBreakNext
 \includeScore "Bair"
 \includeScore "Cair"
 \includeScore "Dcouplet"
@@ -68,7 +65,6 @@
 \includeScore "Hamants"
 \includeScore "Isobres"
 %% Deuxième partie
-\pageBreakNext
 \includeScore "Jpaysans"
 \includeScore "Kadroits"
 \includeScore "Lsoldats"

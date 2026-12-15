@@ -2,18 +2,6 @@
 #(use-modules (srfi srfi-39) (ice-9 format))
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Paper size
-%%
-%% Default is A4
-%% -d letter or -d paper-size=letter to use letter paper size.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-#(define *use-letter-paper*
-   (make-parameter (or (ly:get-option 'letter)
-                       (equal? (format #f "~a" (ly:get-option 'paper-size))
-                               "letter"))))
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% \global auto include
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -143,10 +131,10 @@ dessusHauteContreTailleQuinteBasse =
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 firstAndSecondTime = #(define-music-function (first second) (ly:music? ly:music?)
-                        #{ \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "1." #}))
+                        #{ \set Score.repeatCommands = #'((volta "1."))
                            $first
                            \bar ":|."
-                           \set Score.repeatCommands = #`((volta #f) (volta ,#{ \markup \volta-number "2." #}))
+                           \set Score.repeatCommands = #'((volta #f) (volta "2."))
                            $second
                            \set Score.repeatCommands = #'((volta #f))
                         #})
@@ -332,58 +320,6 @@ newStaffWithLyrics =
                      (markup #:column (#:vspace 1
                                                 #:fill-line (#:italic #:fontsize 3 arg)
                                                 #:vspace 1))))
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Page breaks
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-#(define *page-break-next* (make-parameter #f))
-
-pageBreakNext =
-#(define-music-function () ()
-   (*page-break-next* #t)
-   (make-music 'SequentialMusic 'void #t))
-
-pageBreakNextAFour =
-#(define-music-function () ()
-   (if (not (*use-letter-paper*))
-       (*page-break-next* #t))
-   (make-music 'SequentialMusic 'void #t))
-
-pageBreakNextLetter =
-#(define-music-function () ()
-   (if (*use-letter-paper*)
-       (*page-break-next* #t))
-   (make-music 'SequentialMusic 'void #t))
-
-%% LilyPond reads a false breakbefore as a forbidden page break, so
-%% break-before? returns '() when no page break was requested.
-#(define (break-before?)
-   (let ((break (*page-break-next*)))
-     (*page-break-next* #f)
-     (or break '())))
-
-%% Force a page break, and start the next page with an empty markup, so
-%% that a following page break leaves that page blank.
-#(define (page-break-hack)
-   (ly:parser-parse-string (ly:parser-clone) "\\pageBreak \\markup \\null"))
-
-pageBreakHack =
-#(define-music-function () ()
-   (page-break-hack)
-   (make-music 'SequentialMusic 'void #t))
-
-pageBreakHackAFour =
-#(define-music-function () ()
-   (if (not (*use-letter-paper*))
-       (page-break-hack))
-   (make-music 'SequentialMusic 'void #t))
-
-pageBreakHackLetter =
-#(define-music-function () ()
-   (if (*use-letter-paper*)
-       (page-break-hack))
-   (make-music 'SequentialMusic 'void #t))
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Custos note heads

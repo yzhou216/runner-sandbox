@@ -7,7 +7,6 @@
       \combine \null \vspace #1
       \fill-line { "Ouverture pour le premier divertissement" }
     }
-    breakbefore = #(break-before?)
   }
   \layout { #(define tweak-key (*current-piece*)) }
   \midi { \tempo 4 = 160 }

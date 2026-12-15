@@ -56,15 +56,7 @@
   }
 }
 
-%% Paper size
-#(set-default-paper-size (if (*use-letter-paper*)
-                             "letter"
-                             "a4"))
-
 \paper {
-  %% Fill each page with as many systems as fit, as the page breaker
-  %% naive-page-breaks of the former common/page-layout.ily did
-  #(define page-breaking ly:minimal-breaking)
   obsolete-after-title-space = 0.1 \mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)
   obsolete-before-title-space = 0.1 \mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
   obsolete-between-title-space = 0.1 \mm  markup-markup-spacing.basic-distance = #(/ obsolete-between-title-space staff-space)
@@ -75,7 +67,7 @@
   ragged-last-bottom = ##t
   \include "common/titling.ily"
 
-  top-system-spacing.basic-distance = #(/ (* 5 mm) staff-space)
+  page-top-space = #(* 5 mm)
   left-margin = 15\mm
   right-margin = 15\mm
   #(define line-width (- paper-width (* 30 mm)))

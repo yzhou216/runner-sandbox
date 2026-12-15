@@ -4,12 +4,12 @@
     \clef "bass"
     \includeNotes #(*note-filename*)
     $(if (*instrument-name*)
-                    (make-music 'ContextSpeccedMusic
-                                'context-type 'Staff
-                                'element (make-music 'PropertySet
-                                                     'value (markup #:large (*instrument-name*))
-                                                     'symbol 'instrumentName))
-                    (make-music 'Music))
+         (make-music 'ContextSpeccedMusic
+                     'context-type 'Staff
+                     'element (make-music 'PropertySet
+                                          'value (markup #:large (*instrument-name*))
+                                          'symbol 'instrumentName))
+         (make-music 'Music))
     $(or (*score-extra-music*) (make-music 'Music))
     \includeFigures "chiffres"
   >>

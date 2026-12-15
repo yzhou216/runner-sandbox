@@ -32,8 +32,6 @@
 
 \currentOpus #"LWV08"
 
-\pageBreakHack
-\pageBreakHack
 
 \markup \column {
   \null
@@ -55,9 +53,7 @@
   \combine \null \vspace #36
 }
 
-\pageBreakNext
 \includeScore #"AAouverture"
-\pageBreakNextAFour
 \includeScore #"ABritournelle"
 
 \markup \column {
@@ -457,13 +453,9 @@
 
 \includeScore #"AEritournelle"
 
-%%\pageBreakNext
 \includeScore #"AFouverture"
 %%%%%%%%%%% Première entrée %%%%%%%%%%%%%
-\pageBreakNext
 \includeScore #"AGentree"
-\pageBreakNextAFour
-\pageBreakNextLetter
 \includeScore #"AHair"
 \includeScore #"AIritournelle"
 
@@ -482,7 +474,6 @@
 
 \includeScore #"AJair"
 %%%%%%%%%%% Deuxième entrée %%%%%%%%%%%%%
-\pageBreakNext
 \includeScore #"AKentree"
 \includeScore #"ALair"
 \includeScore #"AMritournelle"
@@ -500,14 +491,9 @@
 }
 
 %%%%%%%%%%% Troisième entrée %%%%%%%%%%%%%
-\pageBreakNext
 \includeScore #"ANentree"
-\pageBreakNextAFour
-\pageBreakNextLetter
 \includeScore #"AOair"
 \includeScore #"APair"
-\pageBreakNextAFour
-\pageBreakNextLetter
 \includeScore #"AQritournelle"
 
 \markup \column {
@@ -520,28 +506,16 @@
 }
 
 %%%%%%%%%%% Quatrième entrée %%%%%%%%%%%%%
-\pageBreakNext
 \includeScore #"ARentree"
-%\pageBreakNextAFour
-%\pageBreakNextLetter
 \includeScore #"ASritournelle"
 \includeScore #"ATritournelle"
-%\pageBreakNextAFour
-%\pageBreakNextLetter
 \includeScore #"AUchanson"
-%\pageBreakNextAFour
-%\pageBreakNextLetter
 \includeScore #"AVritournelle"
 \includeScore #"AWdamigelle"
-%\pageBreakNextAFour
-%\pageBreakNextLetter
 \includeScore #"AXair"
 
 %%%%%%%%%%% Cinquième entrée %%%%%%%%%%%%%
-\pageBreakNext
 \includeScore #"AYentree"
-\pageBreakNextAFour
-\pageBreakNextLetter
 \includeScore #"AZritournelle"
 
 \markup \column {
@@ -556,15 +530,10 @@
 }
 
 \includeScore #"BAair"
-\pageBreakNextAFour
-\pageBreakNextLetter
 \includeScore #"BBair"
 
 %%%%%%%%%%% Sixième entrée %%%%%%%%%%%%%
-\pageBreakNext
 \includeScore #"BCentree"
-\pageBreakNextAFour
-\pageBreakNextLetter
 \includeScore #"BDritournelle"
 
 \markup \column {
@@ -578,7 +547,6 @@
 }
 
 %%%%%%%%%%% Septième entrée %%%%%%%%%%%%%
-\pageBreakNext
 \includeScore #"BEentree"
 \includeScore #"BFritournelle"
 
@@ -594,13 +562,10 @@
   \verCourt "Se trouverait plus aisément."
 }
 
-\pageBreakNextAFour
-\pageBreakNextLetter
 \includeScore #"BGair"
 \includeScore #"BHritournelle"
 
 %%%%%%%%%%% Huitième entrée %%%%%%%%%%%%%
-\pageBreakNext
 \includeScore #"BIentree"
 \includeScore #"BJritournelle"
 
@@ -618,11 +583,8 @@
 }
 
 %%%%%%%%%%% Neuvième entrée %%%%%%%%%%%%%
-\pageBreakNext
 \includeScore #"BKentree"
 \includeScore #"BLair"
-\pageBreakNextAFour
-\pageBreakNextLetter
 \includeScore #"BMritournelle"
 
 \markup \column {
@@ -634,17 +596,12 @@
   \ver "Prévoir et prévenir les dangeureux succès,"
   \verCourt "Combien est-il de Jeans Doucets ?"
 }
-\pageBreakNextAFour
-\pageBreakNextLetter
 \includeScore #"BNair"
 
 %%%%%%%%%%% Dernière entrée %%%%%%%%%%%%%
-\pageBreakNext
 \includeScore #"BOentree"
 \includeScore #"BPgavotte"
 \includeScore #"BQsarabande"
-\pageBreakNextAFour
-\pageBreakNextLetter
 \includeScore #"BRritournelle"
 
 \markup \column {
@@ -661,8 +618,6 @@
 
 \includeScore #"BSgavotte"
 \includeScore #"BTair"
-\pageBreakNextAFour
-\pageBreakNextLetter
 \includeScore #"BUgaillarde"
 \includeScore #"BVsarabande"
 \includeScore #"BWritournelle"
