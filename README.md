@@ -33,3 +33,13 @@ changed from CC BY-SA 3.0 to CC BY-SA 4.0:
 - succeeds.  The MIDI files are again byte for byte the same as those of
   pull request 1085, and the last page of the score names the CC BY-SA 4.0
   International License with a link to by-sa/4.0.
+
+Run 49605965527 on ubuntu-latest, with the corrections from an audit of
+every part against the first edition (Le Cène, 1725):
+<https://github.com/yzhou216/runner-sandbox/actions/runs/49605965527>
+
+- succeeds, with the same 8 page compression warnings.  Against run
+  49577994673 the MIDI notes differ only where intended: 9 notes of
+  movement 1, bar 48 (violino secondo and solo) and 3 of movement 3,
+  bar 70 (violino primo) a semitone higher, and 3 new bass notes in
+  movement 3, bars 86 to 88, where the ties were removed.
