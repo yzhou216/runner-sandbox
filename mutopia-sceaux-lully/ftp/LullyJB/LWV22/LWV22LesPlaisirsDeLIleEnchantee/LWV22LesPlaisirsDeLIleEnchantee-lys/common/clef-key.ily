@@ -52,8 +52,12 @@ staffStart =
        #{
          \set Staff.vocalName = ""
          \once \override Staff.InstrumentName.self-alignment-X = #RIGHT
-         \once \override Staff.InstrumentName.self-alignment-Y = #UP
-         \once \override Staff.InstrumentName.Y-offset = #4
+         %% Middle line of the staff, where the score markup of the
+         %% incipit has the middle line of its own staff
+         \once \override Staff.InstrumentName.Y-offset =
+         #(lambda (grob)
+            (- (system-start-text::calc-y-offset grob)
+               (ly:self-alignment-interface::y-aligned-on-self grob)))
          \once \override Staff.InstrumentName.padding = #0
          \once \override Staff.InstrumentName.stencil =
          #(lambda (grob)
@@ -94,7 +98,7 @@ staffStart =
             (let ((short-text (ly:grob-property grob 'text)))
               (if (markup? short-text)
                   (set! (ly:grob-property grob 'text)
-                        (markup #:null #:raise -4.5 #:concat (short-text #:hspace 0.5)))))
+                        (markup #:null #:raise -0.5 #:concat (short-text #:hspace 0.5)))))
             (system-start-text::print grob))
        #}))
 

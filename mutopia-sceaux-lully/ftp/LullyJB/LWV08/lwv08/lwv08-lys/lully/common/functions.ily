@@ -157,9 +157,12 @@ firstAndSecondTime = #(define-music-function (first second) (ly:music? ly:music?
 
 #(define *current-opus* (make-parameter ""))
 #(define *current-piece* (make-parameter ""))
+%% Directory of the file that calls \includeScore, with a final slash
+#(define *score-directory* (make-parameter ""))
 
 #(define (include-pathname name)
-   (string-append (if (string-null? (*current-opus*))
+   (string-append (*score-directory*)
+                  (if (string-null? (*current-opus*))
                       ""
                       (string-append (*current-opus*) "/"))
                   (if (string-null? (*current-piece*))
@@ -190,7 +193,12 @@ currentOpus = #(define-music-function (name) (string?)
 
 includeScore = #(define-music-function (name) (string?)
                   (if (*include-score?*)
-                      (parameterize ((*current-piece* name))
+                      (parameterize ((*current-piece* name)
+                                     (*score-directory*
+                                      (string-append
+                                       (dirname (car (ly:input-file-line-char-column
+                                                      (*location*))))
+                                       "/")))
                         (ly:parser-parse-string (ly:parser-clone)
                                                 (string-append "\\include \""
                                                                (include-pathname "score")

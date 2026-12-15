@@ -30,7 +30,7 @@
 \include "common/common18.ily"
 \include "Lully/Opera/LWV56Psyche/personnages.ily"
 \include "Lully/Opera/LWV56Psyche/part-specs.ily"
-\setPart #(symbol->string (ly:get-option 'part))
+\setPart #(ly:get-option 'part)
 \setOpus "Lully/Opera/LWV56Psyche"
 \opusTitle "Psyché"
 
