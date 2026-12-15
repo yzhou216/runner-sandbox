@@ -5,8 +5,6 @@ violinImL = \relative c' {
   \set Staff.subdivideBeams = ##t
   \set Staff.beatBase = #1/8
   \set Staff.beatStructure = 2,2,2,2
-  \set Staff.beamMinimumSubdivision = #1/8
-  \set Staff.respectIncompleteBeams = ##t
   \key df \major
   \trCueWhile "brassmL" "brass 8vb" #DOWN c'' R1 *4 |
   s1*0^\markup\italic"con sordino"

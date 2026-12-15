@@ -116,7 +116,6 @@
     >>
 
     \layout { \pianoLayout }
-    \header { breakbefore = ##t }
 
     \midi { \tempo 4 = 40 }
   }
