@@ -4,44 +4,55 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: DavidEtJonathas and HippolyteEtAricie ported to LilyPond 2.26.0, engraved, and compared with the published MIDI
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+The branch `treewide/sceaux-2.26` of MutopiaProject/MutopiaProject
+(<https://github.com/MutopiaProject/MutopiaProject/pull/1188>, on #1183)
+ports the editions by Nicolas Sceaux of CharpentierMA/H490/DavidEtJonathas
+and RameauJP/HippolyteEtAricie to LilyPond 2.26.0.  The runs below engrave
+its files before `nix fmt`, which changes only whitespace in 10 files; the
+head of the pull request is ae4f0494b.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Files
 
-## Setup
+- `sceaux-other/ftp/`: the directories of the two pieces, which each job
+  copies over the tooling of `collection-pages` at 57c1372de (#1176).
+- `sceaux-other/midi-notes.py`, `sceaux-other/compare-midi.sh`: compare
+  the notes (onset and pitch) of each MIDI file with the published file of
+  the same name, and fail on any difference.
+- `.github/workflows/mutopia-sceaux-other.yml`: one job per piece, which
+  runs `make --keep-going PIECES_UNDER=<piece> check-pieces check-glyphs`
+  in the development shell, compares the MIDI files, and uploads the logs
+  and outputs as `evidence-<name>`.
 
-Fork this repository, then clone it into the agent's skills directory:
+## Runners
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+`ubuntu-latest` for both jobs.
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+## Outcome
 
-## Contributing
+Run 49445630984 (4706c8c) engraved the branch at 475cfec02.  Both pieces
+engraved; the MIDI comparison failed for both.  It showed the problems
+that the next five commits fix: the HippolyteEtAricie duet
+DBBhippolyteAricie missing (case of the directory name), instrument names
+and incipits piled up above the first system, every DavidEtJonathas part
+engraving the full score (`-dpart` is a string in 2.26), the title page
+repeated before each act of DavidEtJonathas, and the deprecated
+`tempoWholesPerMinuteAsMoment`.
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
+Run 49482908881 (146e08c) engraved the branch at 9970aefdd, the tree of
+ae4f0494b without the whitespace changes of `nix fmt`:
 
-## License
+- DavidEtJonathas: the score and 7 parts in A4 and letter,
+  `check-pieces` and `check-glyphs` pass, and 52 of 52 MIDI files have the
+  same notes as the published ones.  The job succeeded.
+- HippolyteEtAricie: the score in A4 and letter, `check-pieces` and
+  `check-glyphs` pass, and 96 of 105 MIDI files have the same notes.  The
+  job failed at the MIDI comparison.  In 5 files the new MIDI has one more
+  note, a pitch already sounding in the same staff.  In CGBthesee (54),
+  ECAdiane (88), EEBaricieHippolyte (91), and EFIariette (103), LilyPond
+  2.26 plays 1 or 2 grace notes that LilyPond 2.11 did not play, reports
+  "Going back in MIDI time", and plays the rest of the voice later by 1/32
+  to 77/192 of a quarter note.
 
-Licensed under `0BSD OR CC0-1.0`
+The pull request lists the page counts and the messages left.
