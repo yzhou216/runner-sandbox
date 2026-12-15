@@ -1,15 +1,14 @@
-From 89b7e6d214d7f77ee01cb224ec23fdfa60250ec9 Mon Sep 17 00:00:00 2001
+From 47a4352939312f1b4b348fbd469c271caa5ad8ff Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Mon, 14 Dec 2026 07:51:21 -0800
-Subject: [PATCH 07/15] BachJS/BWV1056/arioso: set the cello staff name and
+Subject: [PATCH 08/16] BachJS/BWV1056/arioso: set the cello staff name and
  instrument in \with
 
 \new Staff = "Violoncello" is directly followed by \set, which LilyPond
 2.26 does not take as music: it fails with "syntax error, unexpected
 \set".  Move instrumentName = Violoncello and midiInstrument = "cello"
-into the \with block of that staff, where the published edition of
-LilyPond 2.18 shows and plays them: the name before the cello staff,
-and program 42, cello, in the MIDI track of the cello.
+into the \with block of that staff, so that they still name the cello
+staff and set the instrument of its MIDI track.
 ---
  ftp/BachJS/BWV1056/arioso/arioso.ly | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)

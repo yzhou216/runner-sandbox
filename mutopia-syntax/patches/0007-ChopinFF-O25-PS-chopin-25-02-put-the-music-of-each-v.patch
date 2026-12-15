@@ -1,7 +1,7 @@
-From bb37ff0d276b914ff0600802446459f49c05994b Mon Sep 17 00:00:00 2001
+From c8b063af42cdd0320fdb18f92298bce21b041659 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Mon, 14 Dec 2026 07:50:44 -0800
-Subject: [PATCH 06/15] ChopinFF/O25/PS-chopin-25-02: put the music of each
+Date: Mon, 14 Dec 2026 23:18:00 -0800
+Subject: [PATCH 07/16] ChopinFF/O25/PS-chopin-25-02: put the music of each
  voice in braces
 
 The variables rechts and links begin with \context Voice = "rechts" or
@@ -19,18 +19,18 @@ the notes stay in the same voice, in the four score files.
  4 files changed, 16 insertions(+), 8 deletions(-)
 
 diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
-index 702b71974..924c37653 100644
+index bd4f6d6a3..1fce948bb 100644
 --- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
 +++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
-@@ -409,7 +409,7 @@ KlammerPaar = \markup {
+@@ -409,7 +409,7 @@ $(define* (Triole dx dy #:optional once)
  rechts = \relative c'{
    \set Staff.midiMinimumVolume = #-.5
    \set Staff.midiMaximumVolume = #1
 -  \context Voice = "rechts"
 +  \context Voice = "rechts" {
-   \override GrandStaff.InstrumentName #'extra-offset = #'(-1.7 . -.6)
-   \override GrandStaff.InstrumentName #'font-size = #'3
-   \set GrandStaff.instrument = \markup { \number { 14 \hspace #-1 . } }
+   \override GrandStaff.InstrumentName.extra-offset = #'(-1.7 . -.6)
+   \override GrandStaff.InstrumentName.font-size = #'3
+   \set GrandStaff.instrumentName = \markup { \number { 14 \hspace #-1 . } }
 @@ -1958,6 +1958,7 @@ rechts = \relative c'{
    ^\fermata
    \)
@@ -47,7 +47,7 @@ index 702b71974..924c37653 100644
 +  \context Voice = "links" {
    \set Staff.midiMinimumVolume = #-.5
    \set Staff.midiMaximumVolume = #1
-   \once\override Voice.DynamicText #'transparent = ##t
+   \once\override Voice.DynamicText.transparent = ##t
 @@ -3167,6 +3168,7 @@ links = \relative c{
      }
    >>
@@ -57,18 +57,18 @@ index 702b71974..924c37653 100644
  
  %%%%%%%% Ende der einzelnen Stimmen
 diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
-index 06fba7fb1..bc06ead05 100644
+index 0885edbaf..ec671de08 100644
 --- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
 +++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
-@@ -402,7 +402,7 @@ HalbExtraSpace = \once\override Score.SeparationItem #'padding = #.5
+@@ -402,7 +402,7 @@ $(define* (Triole dx dy #:optional once)
  rechts = \relative c'{
    \set Staff.midiMinimumVolume = #-.5
    \set Staff.midiMaximumVolume = #1
 -  \context Voice = "rechts"
 +  \context Voice = "rechts" {
-   \override GrandStaff.InstrumentName #'extra-offset = #'(-1.7 . -.6)
-   \override GrandStaff.InstrumentName #'font-size = #'3
-   \set GrandStaff.instrument = \markup { \number { 14 \hspace #-1 . } }
+   \override GrandStaff.InstrumentName.extra-offset = #'(-1.7 . -.6)
+   \override GrandStaff.InstrumentName.font-size = #'3
+   \set GrandStaff.instrumentName = \markup { \number { 14 \hspace #-1 . } }
 @@ -722,6 +722,7 @@ rechts = \relative c'{
    #(Akzent 0 .5 #t)
    c1^\fermata \)
@@ -85,7 +85,7 @@ index 06fba7fb1..bc06ead05 100644
 +  \context Voice = "links" {
    \set Staff.midiMinimumVolume = #-.5
    \set Staff.midiMaximumVolume = #1
-   \once\override Voice.DynamicText #'transparent = ##t
+   \once\override Voice.DynamicText.transparent = ##t
 @@ -1272,6 +1273,7 @@ links = \relative c{
      }
    >>
@@ -95,18 +95,18 @@ index 06fba7fb1..bc06ead05 100644
  
  %%%%%%%% Ende der einzelnen Stimmen
 diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
-index ed7520b2e..6846b7aad 100644
+index bb829ac24..7aed06104 100644
 --- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
 +++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
-@@ -405,7 +405,7 @@ KlammerPaar = \markup {
+@@ -405,7 +405,7 @@ $(define* (Triole dx dy #:optional once)
  rechts = \relative c'{
    \set Staff.midiMinimumVolume = #-.5
    \set Staff.midiMaximumVolume = #1
 -  \context Voice = "rechts"
 +  \context Voice = "rechts" {
-   \override GrandStaff.InstrumentName #'extra-offset = #'(-1.7 . -.6)
-   \override GrandStaff.InstrumentName #'font-size = #'3
-   \set GrandStaff.instrument = \markup { \number { 14 \hspace #-1 . } }
+   \override GrandStaff.InstrumentName.extra-offset = #'(-1.7 . -.6)
+   \override GrandStaff.InstrumentName.font-size = #'3
+   \set GrandStaff.instrumentName = \markup { \number { 14 \hspace #-1 . } }
 @@ -1954,6 +1954,7 @@ rechts = \relative c'{
    ^\fermata
    \)
@@ -123,7 +123,7 @@ index ed7520b2e..6846b7aad 100644
 +  \context Voice = "links" {
    \set Staff.midiMinimumVolume = #-.5
    \set Staff.midiMaximumVolume = #1
-   \once\override Voice.DynamicText #'transparent = ##t
+   \once\override Voice.DynamicText.transparent = ##t
 @@ -3162,6 +3163,7 @@ links = \relative c{
      }
    >>
@@ -133,18 +133,18 @@ index ed7520b2e..6846b7aad 100644
  
  %%%%%%%% Ende der einzelnen Stimmen
 diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
-index c06b00bc7..2707a8bfe 100644
+index efb9279ef..e052a1c74 100644
 --- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
 +++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
-@@ -398,7 +398,7 @@ HalbExtraSpace = \once\override Score.SeparationItem #'padding = #.5
+@@ -398,7 +398,7 @@ $(define* (Triole dx dy #:optional once)
  rechts = \relative c'{
    \set Staff.midiMinimumVolume = #-.5
    \set Staff.midiMaximumVolume = #1
 -  \context Voice = "rechts"
 +  \context Voice = "rechts" {
-   \override GrandStaff.InstrumentName #'extra-offset = #'(-1.7 . -.6)
-   \override GrandStaff.InstrumentName #'font-size = #'3
-   \set GrandStaff.instrument = \markup { \number { 14 \hspace #-1 . } }
+   \override GrandStaff.InstrumentName.extra-offset = #'(-1.7 . -.6)
+   \override GrandStaff.InstrumentName.font-size = #'3
+   \set GrandStaff.instrumentName = \markup { \number { 14 \hspace #-1 . } }
 @@ -676,6 +676,7 @@ rechts = \relative c'{
    ^\fermata
    \)
@@ -161,7 +161,7 @@ index c06b00bc7..2707a8bfe 100644
 +  \context Voice = "links" {
    \set Staff.midiMinimumVolume = #-.5
    \set Staff.midiMaximumVolume = #1
-   \once\override Voice.DynamicText #'transparent = ##t
+   \once\override Voice.DynamicText.transparent = ##t
 @@ -1139,6 +1140,7 @@ links = \relative c{
      }
    >>
