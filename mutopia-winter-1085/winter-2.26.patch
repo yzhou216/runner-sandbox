@@ -1,4 +1,4 @@
-From 2b99e6274041f8a545e7ef099be69ba346f424de Mon Sep 17 00:00:00 2001
+From 1cc2c01c8a681c75775897a5fb50295fb1b4ede0 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Tak=C3=A1cs=20Eszter=20Magdolna?= <takieszti91@gmail.com>
 Date: Tue, 15 Dec 2026 07:30:32 -0800
 Subject: [PATCH] VivaldiA/O8/winter: correct accidentals and update to
@@ -10,7 +10,8 @@ Content-Transfer-Encoding: 8bit
 Correct the accidentals against the Malipiero edition, add its IMSLP
 pages as sourceurl and sourceurltwo, and update to LilyPond 2.26.0 with
 convert-ly.  Remove the override-auto-beam-setting calls, which
-LilyPond 2.26 no longer defines.
+LilyPond 2.26 no longer defines.  Change the license in the tagline from
+CC BY-SA 3.0 to CC BY-SA 4.0, as in the license field.
 
 Based on #1085 by Takács Eszter Magdolna and Federico Bruni.
 ---
@@ -62,7 +63,7 @@ index 1e791d260..356ddd130 100644
      \context Staff = "cello" <<
        \set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
 diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
-index 1e1c38b45..f89c93f70 100644
+index 1e1c38b45..4beb217b8 100644
 --- a/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
 +++ b/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
 @@ -1,4 +1,4 @@
@@ -85,7 +86,7 @@ index 1e1c38b45..f89c93f70 100644
  
    footer = "Mutopia-2010/02/08-351"
 -  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Copyright © 2010. \hspace #0.5 Reference: \footer } } \line { \teeny \line { Licensed under the Creative Commons Attribution-ShareAlike 3.0 (Unported) License, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/by-sa/3.0" http://creativecommons.org/licenses/by-sa/3.0 } } } }
-+  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url "http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url "http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Copyright © 2010. \hspace #0.5 Reference: \footer } } \line { \teeny \line { Licensed under the Creative Commons Attribution-ShareAlike 3.0 (Unported) License, for details see: \hspace #-0.5 \with-url "http://creativecommons.org/licenses/by-sa/3.0" http://creativecommons.org/licenses/by-sa/3.0 } } } }
++  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url "http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url "http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Copyright © 2010. \hspace #0.5 Reference: \footer } } \line { \teeny \line { Licensed under the Creative Commons Attribution-ShareAlike 4.0 International License, for details see: \hspace #-0.5 \with-url "http://creativecommons.org/licenses/by-sa/4.0" http://creativecommons.org/licenses/by-sa/4.0 } } } }
  }
 diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly
 index be0c93954..85e850283 100644
