@@ -297,9 +297,6 @@ left =  {
 
 \paper {
   between-system-padding = 2\mm between-system-space = 2\mm ragged-last-bottom = ##f after-title-space = 1\mm between-title-space = 0.2\mm indent = 0\mm print-page-number = ##t
-  system-count = #(cond ((equal? paper-width (* 8.5 in)) 12)
-                        ((equal? paper-width (* 210 mm)) 14)
-                        (else #f))
 }
 \score {
   \context PianoStaff <<

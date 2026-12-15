@@ -5,10 +5,8 @@
   \key a \minor
   \set Staff.midiInstrument = "violin"
   \set subdivideBeams = ##t
-  \set Score.beamMinimumSubdivision = #1/4
-  \set respectIncompleteBeams = ##t
   \textSpannerUp
-  \override TextSpanner.bound-details.left.text = "sul G "
+  \override TextSpanner.bound-details.left.text = "sul G"
   \override TextSpanner.style = #'dotted-line
   \override TextSpanner.dash-period = #1		% the length from one dot to the other.
   \once \override TextSpanner.staff-padding = #3	% this raises it farther from the staff.

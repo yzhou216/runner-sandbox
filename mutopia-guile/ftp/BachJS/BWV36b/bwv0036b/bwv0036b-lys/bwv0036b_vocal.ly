@@ -1,7 +1,6 @@
 #(ly:set-option 'relative-includes #t)
 
 layoutStaffSize = #13.5
-#(set-global-staff-size layoutStaffSize)
 \include "common/bwv0036b.ily"
 
 \include "common/woodwindStaves.ily"
@@ -47,7 +46,6 @@ keybMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
-        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
     }
@@ -90,7 +88,6 @@ keybMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
-        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
     }
@@ -185,7 +182,6 @@ keybMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
-        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
       \context {
@@ -229,7 +225,6 @@ keybMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
-        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
     }

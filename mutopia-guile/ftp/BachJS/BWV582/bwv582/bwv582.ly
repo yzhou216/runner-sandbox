@@ -24,26 +24,12 @@
 
 #(set-default-paper-size "a4" 'landscape)
 #(set-global-staff-size 18)
-#(define script-alist default-script-alist)
-#(define set-script-property (lambda (script property value)
-                               (set! script-alist
-                                     (acons script
-                                            (acons property value (assq-ref script-alist script))
-                                            script-alist))))
-#(set-script-property 'prall 'avoid-slur 'outside)
-\layout {
-  \context {
-    \Score
-    scriptDefinitions = #script-alist
-  }
-}
-
 adjustSlash = { \once \override TextScript.extra-offset = #'( -2 . 5 ) }
 halsdown = { \stemDown \tieDown \slurDown }
 halsneutral = { \stemNeutral \tieNeutral \slurNeutral }
 halsup = { \stemUp \tieUp \slurUp}
 hideBrackets = { \override TupletBracket.bracket-visibility = ##f }
-hideTripletNumber = { \omit TupletNumber }
+hideTripletNumber = { \set tupletNumberFormatFunction = #'() }
 mmrestdown = { \once \override MultiMeasureRest.staff-position = #-2 }
 mmrestdownn = { \once \override MultiMeasureRest.staff-position = #-4 }
 mmrestup = { \once \override MultiMeasureRest.staff-position = #4 }
@@ -58,23 +44,11 @@ scriptdownn = { \once \override Script.extra-offset = #'(0 . -2.3) }
 scriptdownnn = { \once \override Script.extra-offset = #'(0 . -3.3) }
 scriptup = { \once \override Script.extra-offset = #'(0 . 1.3) }
 showBrackets = { \override TupletBracket.bracket-visibility = ##t }
-showTripletNumber = { \undo \omit TupletNumber \override TupletNumber.text = #tuplet-number::calc-denominator-text }
+showTripletNumber = { \override TupletNumber.text = #tuplet-number::calc-denominator-text }
 staffdown = { \change Staff = "left" \halsup }
 staffup = { \change Staff = "right" \halsdown }
 std = { \change Staff = "left" }
 stu = { \change Staff = "right" }
-
-triolen = {
-  \set beatBase = #1/8
-  \set beatStructure = 1,1,1,1,1,1
-  \set beamExceptions = #'()
-}
-
-duolen = {
-  \unset beatBase
-  \unset beatStructure
-  \unset beamExceptions
-}
 
 global = {
   \key c \minor
@@ -252,19 +226,19 @@ sopran = {
     %% Takt 135 =====================================================
     a8\rest g4.~ <d g>8 <d f!>
     a'8\rest g4.~ \tuplet 3/2 {
-      \showTripletNumber \tupletUp \triolen g16 f! es es d c % V 17
+      \showTripletNumber \tupletUp g16 f! es es d c % V 17
       c16 h a a h c h c d d es f es f g g as! b!
       \hideTripletNumber as16 g f f es d d es f f g as
     } h,4\prall
-    \tuplet 3/2 { \triolen c'16 b! as as g f f es d d es f f g a a h c }
+    \tuplet 3/2 { c'16 b! as as g f f es d d es f f g a a h c }
     %% Takt 140 =====================================================
     h8.*10/9 [ a16*2/3] h8 c\rest c,,\rest \stemDown \shiftOff h
     \tuplet 3/2 {
-      \shiftOff \triolen c16 d es es f g g a h h c d d es f \stemUp es f d
+      \shiftOff c16 d es es f g g a h h c d d es f \stemUp es f d
       es8*3/2 g16 f es es d c \stemNeutral c' b as as g f f es d
       d16 c h h c d d es f f g as
     } h,!8.*10/9\prall c16*2/3
-    c8 \tuplet 3/2 { \triolen g16 f es es[ d c] } \duolen c8 \stemUp c'4~ % V 18
+    c8 \tuplet 3/2 { g16 f es es[ d c] } c8 \stemUp c'4~ % V 18
     %% Takt 145 =====================================================
     c8 h16 a h8 c16 d es4~
     es8 d16 c d8 es16 f h,4~
@@ -909,23 +883,23 @@ tenor = {
     d,,4\rest es'16\rest h' c fis, s4
     d,4\rest es'16\rest h' c fis, s4                           % V 17
     \tuplet 3/2 {
-      \triolen \showTripletNumber \tupletDown
+      \showTripletNumber \tupletDown
       es16 d c c \staffdown h a
       \once \override TupletBracket.staff-padding = #-3 g a h
       \once \override TupletBracket.staff-padding = #-3 h c d \staffup c d es es f g
       \hideTripletNumber f16 g as as g f f es d d es f f g as
     } g16. f32
     es8[ \tuplet 3/2 {
-      \triolen c'16 b! as] as g f f es d d es f f g as!
+      c'16 b! as] as g f f es d d es f f g as!
       %% Takt 140 =====================================================
       g16 a h h c d d es f f g as as g f \shiftOff f es d
     }
     g4 g4\rest h,,8\rest g'~
     \tuplet 3/2 {
-      \triolen g16 f es es d c c \staffdown b! as as g f f es d d c h
+      g16 f es es d c c \staffdown b! as as g f f es d d c h
       \stemNeutral h16 a g g a h h c d d es f f g as! g as f
       es16 f d c8*3/2 g16 f es es d c
-    } \duolen c4               % V 18
+    } c4               % V 18
     %% Takt 145 =====================================================
     s2.*15
     %% Takt 160 =====================================================

@@ -41,23 +41,6 @@ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 
 tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 41 . 5.5 ) ( 43.2 . -2 ) ) }
 
 #(set-global-staff-size 18)
-#(define script-alist default-script-alist)
-#(define set-script-property (lambda (script property value)
-                               (set! script-alist
-                                     (acons script
-                                            (acons property value (assq-ref script-alist script))
-                                            script-alist))))
-#(set-script-property 'mordent    'avoid-slur 'outside)
-#(set-script-property 'prall      'avoid-slur 'outside)
-#(set-script-property 'prallprall 'avoid-slur 'outside)
-#(set-script-property 'prallprall 'avoid-slur 'outside)
-\layout {
-  \context {
-    \Score
-    scriptDefinitions = #script-alist
-  }
-}
-
 halsdown = { \stemDown \tieDown \slurDown }
 halsneutral = { \stemNeutral \tieNeutral \slurNeutral }
 halsup = { \stemUp \tieUp \slurUp}mmrestdown = { \once \override MultiMeasureRest.staff-position = #-2 }
@@ -133,7 +116,7 @@ pedalone = {
   \new Voice \relative c' {
     \globalone
     \override TupletBracket.bracket-visibility = ##f
-    \omit TupletNumber
+    \set tupletNumberFormatFunction = #'()
     \override Staff.TimeSignature.stencil = #ly:text-interface::print
     \override Staff.TimeSignature.text = \markup { \musicglyph "timesig.C44" }
     \time 12/8

@@ -20,9 +20,6 @@
 
 centermarkup = {
   \once \override TextScript #'self-alignment-X = #CENTER
-  \once \override TextScript #'X-offset =#(lambda (grob)
-                                           (+ (ly:self-alignment-interface::centered-on-x-parent grob)
-                                              (ly:self-alignment-interface::x-aligned-on-self grob)))
 }
 
 trillFour= \markup { \up-tied-lyric \finger 4 \finger 5 }

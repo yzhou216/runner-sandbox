@@ -113,7 +113,6 @@ singleStaff =
   #{
     \new Staff \with {
       \consists Mark_engraver
-      \consists Mark_tracking_translator
       \consists "Staff_collecting_engraver"
       instrumentName = #instNameMarkup
     } {

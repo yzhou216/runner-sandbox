@@ -373,18 +373,14 @@ characterMark =
                                                          (make-ver-markup m))
                                                        markups))))
 
-#(define-markup-command (invisible layout props arg) (markup?)
-   (interpret-markup layout props (make-with-color-markup white arg)))
-
-#(define-markup-command (verInv layout props arg1 arg2) (markup? markup?)
-   (interpret-markup layout props
-                     (markup #:ver #:line (#:invisible arg1 arg2))))
-
 #(define-markup-command (personnage layout props markp) (markup?)
    (interpret-markup layout props
                      (markup #:fill-line (#:null
                                           #:fontsize 2 #:italic markp
                                           #:null))))
+
+#(define-markup-command (invisible layout props arg) (markup?)
+   (interpret-markup layout props (make-with-color-markup white arg)))
 
 #(define-markup-command (texte layout props arg) (markup?)
    (interpret-markup layout props arg))

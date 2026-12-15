@@ -1,7 +1,6 @@
 \header {
   title = \markup {
     \fill-line {
-      \with-dimension #X #'(0 . 0)
       \column {
         \fontsize #3
         \override #'(font-name . "Linux Libertine O Bold")

@@ -61,34 +61,17 @@ firstAndSecondTime =
 %%%
 smallNotes =
 #(define-music-function (music) (ly:music?)
-   (let ((chords (extract-named-music music '(EventChord NoteEvent)))
-         (start-beam (make-music 'BeamEvent
-                                 'span-direction -1))
-         (end-beam (make-music 'BeamEvent
-                               'span-direction 1))
-         (note-count (length (extract-named-music music 'NoteEvent))))
-     ;; Add a beaming directive to a chord, or to a note outside of chords
-     (define (add-beam! chord beam)
-       (if (eqv? (ly:music-property chord 'name) 'EventChord)
-           (set! (ly:music-property chord 'elements)
-                 (cons beam (ly:music-property chord 'elements)))
-           (set! (ly:music-property chord 'articulations)
-                 (cons beam (ly:music-property chord 'articulations)))))
-     ;; Add [ beaming directive to the first chord
-     (add-beam! (first chords) start-beam)
-     ;; Add ] beaming directive to the last chord
-     (add-beam! (last chords) end-beam)
-     ;; If there are 3 notes, add a *2/3 duration factor
-     (if (= note-count 3)
-         (music-map (lambda (event)
-                      (if (eqv? (ly:music-property event 'name) 'NoteEvent)
-                          (let* ((duration (ly:music-property event 'duration))
-                                 (dot-count (ly:duration-dot-count duration))
-                                 (log (ly:duration-log duration)))
-                            (set! (ly:music-property event 'duration)
-                                  (ly:make-duration log dot-count 2 3))))
-                      event)
-                    music)))
+   ;; If there are 3 notes, add a *2/3 duration factor
+   (if (= (length (extract-named-music music 'NoteEvent)) 3)
+       (music-map (lambda (event)
+                    (if (eqv? (ly:music-property event 'name) 'NoteEvent)
+                        (let* ((duration (ly:music-property event 'duration))
+                               (dot-count (ly:duration-dot-count duration))
+                               (log (ly:duration-log duration)))
+                          (set! (ly:music-property event 'duration)
+                                (ly:make-duration log dot-count 2 3))))
+                    event)
+                  music))
    #{
      \override Voice.NoteHead.font-size = #-3
      \override Voice.Stem.font-size = #-3

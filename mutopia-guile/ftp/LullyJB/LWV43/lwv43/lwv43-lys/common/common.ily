@@ -55,7 +55,6 @@
   %%$  #(define page-breaking (if precomputed-number-of-lines-per-page
   %%$                             precomputed-page-breaks
   %%$                             naive-page-breaks))
-  page-breaking = #ly:minimal-breaking
 
   obsolete-after-title-space = 0.1 \mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)
   obsolete-before-title-space = 0.1 \mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)

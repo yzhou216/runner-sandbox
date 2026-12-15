@@ -60,7 +60,6 @@
       \hspace #1
       \hspace #1
       \hspace #1
-      \fill-line { \epsfile #X #42 #"scroll-top.eps" }
       \hspace #1
       \hspace #1
       \fill-line { \abs-fontsize #41 \bold "Préludes" }
@@ -71,7 +70,6 @@
       \fill-line { \abs-fontsize #22 "Livre 1" }
       \hspace #1
       \hspace #1
-      \fill-line { \epsfile #X #42 #"scroll-btm.eps" }
       \hspace #1
       \hspace #1
       \hspace #1
@@ -113,7 +111,6 @@
 }
 
 % --- Prelude 3
-\include "./L117-prel-3/L117-prel-3-lys/shapeII.ily"
 \include "./L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily"
 \bookpart {
   \tocItem \markup { "Prélude 3: Le vent dans la plaine" }

@@ -239,23 +239,16 @@ bass = \relative sol {
 
 \paper {
   obsolete-between-system-padding = 2\mm  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space) obsolete-between-system-space = 2\mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space) ragged-last-bottom = ##f obsolete-after-title-space = 1\mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space) obsolete-between-title-space = 0.2\mm  markup-markup-spacing.basic-distance = #(/ obsolete-between-title-space staff-space) indent = 0\mm print-page-number = ##t
-  letter = #(equal? paper-width (* 8.5 in))
-  system-count = #(cond ((equal? paper-width (* 8.5 in)) #f)
-                        ((equal? paper-width (* 210 mm)) 14)
-                        (else 19))
 }
 
 \score
 {
   \new PianoStaff \with {
-    \override StaffGrouper.staff-staff-spacing =
-    #(let ((d (cond (letter 11.5) (else 10.5))))
-       `((basic-distance . ,d) (minimum-distance . ,d)
-         (padding . 0) (stretchability . 0)))
+    \override VerticalAlignment.forced-distance =
+    #(cond (letter 11.5) (else 10.5))
   }
   <<
     %\accidentalStyle piano
-    \set PianoStaff.beamExceptions = #'()
     \context Staff = "one" {
       \set Staff.extraNatural = ##t
       \time 4/4

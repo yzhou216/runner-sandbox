@@ -9,7 +9,6 @@ keybStaff =
       \set PianoStaff.instrumentName = #instName
       \new Staff = "treb" \with {
         \consists Mark_engraver
-        \consists Mark_tracking_translator
         \consists "Staff_collecting_engraver"
         instrumentName = #trebInstName
       } <<
@@ -18,7 +17,6 @@ keybStaff =
       \new Dynamics { #dyn }
       \new Staff = "bass" \with {
         \consists Mark_engraver
-        \consists Mark_tracking_translator
         \consists "Staff_collecting_engraver"
         \override RehearsalMark.direction = #DOWN
         instrumentName = #bassInstName

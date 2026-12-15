@@ -22,18 +22,15 @@ cbNormal = {
 }
 
 beamEight = {
-  \set Score.beatBase = #1/8
-  \set Score.beamMinimumSubdivision = #1/8
+  \set Score.beatLength = \musicLength 8
 }
 
 beamFour = {
-  \set Score.beatBase = #1/4
-  \set Score.beamMinimumSubdivision = #1/4
+  \set Score.beatLength = \musicLength 4
 }
 
 cbDivide = {
   \set subdivideBeams = ##t
-  \set respectIncompleteBeams = ##t
 }
 
 cbNoDivide = {
@@ -42,11 +39,3 @@ cbNoDivide = {
 
 % Make a unique dynamic mark, the ffz:
 ffz = #(make-dynamic-script "ffz")
-
-% Add markup above the note and move it from the default placement:
-cbMarkUp =
-#(define-music-function (music text vert horiz) (ly:music? string? number? number?)
-   #{
-     \once \override TextScript.extra-offset = #(cons vert horiz)
-     $music \markup { $text }
-   #})

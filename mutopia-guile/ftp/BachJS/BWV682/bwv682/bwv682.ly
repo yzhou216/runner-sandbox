@@ -49,10 +49,6 @@ global = {
   \time 3/4
   \accidentalStyle default
   \override Score.MetronomeMark.transparent = ##t
-  \set beamExceptions = #'((end . ((1/8 . (6))
-                                   (1/12 . (3 3 3))
-                                   (1/24 . (3 3 3 3 3 3))
-                                   (1/32 . (8 8 8)))))
   \tupletSpan 8
   \override TupletBracket.bracket-visibility = ##f
   \tupletUp

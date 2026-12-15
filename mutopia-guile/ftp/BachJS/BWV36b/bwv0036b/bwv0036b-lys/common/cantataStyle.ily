@@ -1,7 +1,6 @@
 \paper {
   #(set-paper-size "letter")
   two-sided = ##t
-  binding-offset = 0\mm
   top-margin = 1.00\cm % 1.25
   bottom-margin = 1.25\cm % 1.5
   outer-margin = 1.5\cm

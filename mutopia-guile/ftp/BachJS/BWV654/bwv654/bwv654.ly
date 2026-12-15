@@ -39,20 +39,6 @@ global = {
 
 #(set-default-paper-size "a4" 'landscape)
 #(set-global-staff-size 18)
-#(define script-alist default-script-alist)
-#(define set-script-property (lambda (script property value)
-                               (set! script-alist
-                                     (acons script
-                                            (acons property value (assq-ref script-alist script))
-                                            script-alist))))
-#(set-script-property 'prall 'avoid-slur 'inside)
-\layout {
-  \context {
-    \Score
-    scriptDefinitions = #script-alist
-  }
-}
-
 sopran = {
   \new Voice \relative g' {
     \global

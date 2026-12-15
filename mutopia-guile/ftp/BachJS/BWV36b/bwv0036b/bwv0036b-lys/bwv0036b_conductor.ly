@@ -39,7 +39,6 @@ fluteOboeMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
-        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
     }
@@ -81,7 +80,6 @@ fluteOboeMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
-        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
     }
@@ -217,7 +215,6 @@ fluteviolinMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
-        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
       \context {
@@ -259,7 +256,6 @@ fluteoboeviolinIMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
-        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
     }

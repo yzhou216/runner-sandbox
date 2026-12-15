@@ -2,7 +2,6 @@
   \time 4/4
   \key d \minor
   \cbDivide
-  \set Score.beamMinimumSubdivision = #1/4
   \set Staff.midiInstrument = "violin"
   \repeat volta 2 {
     % This sets up the whole first section to be repeated.
@@ -60,7 +59,7 @@
     % measure 10**********************************************************************************
     cs)\ff bf!( a
     \textSpannerUp
-    \override TextSpanner.bound-details.left.text = #(markup #:italic "rit." )
+    \override TextSpanner.bound-details.left.text = "rit."
     bf\startTextSpan a) bf( c bf a) bf(\> c bf a8.) gs16--\!\stopTextSpan
 
     % ********************************************************************************************
@@ -107,9 +106,10 @@
       {
         r8. a,,='16-. a( g)
         \textSpannerDown
-        \override TextSpanner.bound-details.left.text = #(markup #:italic "poco a poco crescendo " )
+        \set crescendoText = "poco a poco crescendo"
+        \set crescendoSpanner = #'text
         \once \override TextSpanner.staff-padding = #6
-        f-.\startTextSpan g-. |
+        f-.\< g-. |
         e8 d16-.
         e-. f8 g16-.
         f-.  fs8 e!16-.
@@ -117,7 +117,7 @@
         c8 b16-. cs-.
         d8  cs16-. d-. bf8 a16-. bf-. c8 b16-.
         c-.  |
-        <c ef>8 r fs''='''8^(\stopTextSpan g16) <bf=''' bf, d,, g,>16^>\sf\arpeggio
+        <c ef>8 r fs''='''8^(\! g16) <bf=''' bf, d,, g,>16^>\sf\arpeggio
       }
     >>
     c,='''16(\f e!) <g bf,>-. <bf d,>-.
@@ -130,14 +130,13 @@
 
     % measure 18 *********************************************************************************
     \textSpannerDown
-    \override TextSpanner.bound-details.left.text = #(markup #:italic "crescendo " )
     \once \override TextSpanner.staff-padding = #4
-    bf,=''16(\startTextSpan d) <f a,>-. <a c,>-. <a c,>( <g bf,>) <g bf,>-. <e g,>-.
+    bf,=''16(\cresc d) <f a,>-. <a c,>-. <a c,>( <g bf,>) <g bf,>-. <e g,>-.
     <g bf,>( <f a,>) <f a,>-. <d f,>-. <f a,>( <e g,>) <e g,>-. <cs e,>-.
     % measure 19 *********************************************************************************
     <cs e,>( <d f,>) <e,='' cs>( <f d>) <cs a>( <d bf>)
     <a cs,>( <bf d,>) <fs a,>(^\markup { \italic rit. } <g bf,>)
-    <a c,>-- <g bf,>--\stopTextSpan <bf d,>(\ff\> <a c,>) <a c,>-- <g bf,>--\!
+    <a c,>-- <g bf,>--\! <bf d,>(\ff\> <a c,>) <a c,>-- <g bf,>--\!
 
     % ********************************************************************************************
     % line 9 (bottom) ****************************************************************************
@@ -433,7 +432,7 @@
   % measure 49 *********************************************************************************
   cs='16*2/3([_\markup { \italic sempre \dynamic ff } e bf a
   \textSpannerUp
-  \override TextSpanner.bound-details.left.text = "rit. "
+  \override TextSpanner.bound-details.left.text = "rit."
   c \startTextSpan bf)] \beamFour a16( bf c bf) a16( \< cs e gs a) \! gs( \> a g) \! \stopTextSpan |
   % measure 50 *********************************************************************************
   \bar "||" \key d \major
@@ -473,8 +472,9 @@
       s16 \pp a,='-. a( g) fs!-. g-. a( g) fs-. g-. |
       % measure 54 (lower voice) *******************************************************************
       \textSpannerDown
-      \override TextSpanner.bound-details.left.text = "poco a poco crescendo"
-      e8\startTextSpan d16 e fs8 e16 fs g8 fs16 g a8 gs16 a |
+      \set crescendoText = "poco a poco crescendo"
+      \set crescendoSpanner = #'text
+      e8\< d16 e fs8 e16 fs g8 fs16 g a8 gs16 a |
       % measure 55 (lower voice) *******************************************************************
       b8 as16 b
       \override NoteHead.transparent = ##t
@@ -482,7 +482,7 @@
       \override Beam.transparent = ##t
       fs4*3 |
       % measure 56 (lower voice) *******************************************************************
-      e4*3 e16*3 e16\stopTextSpan
+      e4*3 e16*3 e16\!
       \override NoteHead.transparent = ##f
       \override Stem.transparent = ##f
       \override Beam.transparent = ##f

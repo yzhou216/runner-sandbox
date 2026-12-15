@@ -9,8 +9,6 @@
   \key a \major
   \set Staff.midiInstrument = "soprano sax"
   \set subdivideBeams = ##t
-  \set beamMinimumSubdivision = #1/8
-  \set respectIncompleteBeams = ##t
   <a'=' fs>8.(\< \p ^\markup { \italic espress. } <gs cs,>16 <fs a,>8) \! |
   <es gs,>4( <fs a,>8) |
   <gs b,>8.( <a cs,>16

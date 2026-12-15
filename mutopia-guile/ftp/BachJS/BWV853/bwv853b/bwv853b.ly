@@ -367,16 +367,11 @@ bass = \relative do {
 \paper {
   between-system-padding = 2\mm between-system-space = 2\mm ragged-last-bottom = ##f after-title-space = 1\mm between-title-space = 0.2\mm indent = 0\mm print-page-number = ##t
   %#(if (equal? paper-width (* 8.5 in)) (define system-count 13))
-  system-count = #(if (equal? paper-width (* 210 mm)) 19 #f)
 }
 
 \score {
   {
-    \new PianoStaff \with {
-      \override StaffGrouper.staff-staff-spacing =
-      #'((basic-distance . 11) (minimum-distance . 11)
-         (padding . 0) (stretchability . 0))
-    }
+    \new PianoStaff \with { \override VerticalAlignment #'forced-distance = #11 }
     <<
       \context Staff = "one" {
         #(set-accidental-style 'modern)

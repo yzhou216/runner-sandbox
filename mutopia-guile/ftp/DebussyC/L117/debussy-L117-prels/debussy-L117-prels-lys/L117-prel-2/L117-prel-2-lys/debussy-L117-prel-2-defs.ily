@@ -12,15 +12,11 @@ subGroupEighth = {
   \set subdivideBeams = ##t
   \set beatBase = #1/8
   \set beatStructure = 2,2
-  \set beamMinimumSubdivision = #1/8
-  \set respectIncompleteBeams = ##t
 }
 subGroupThirtySecond = {
   \set subdivideBeams = ##t
   \set beatBase = #1/32
   \set beatStructure = 8,8
-  \set beamMinimumSubdivision = #1/32
-  \set respectIncompleteBeams = ##t
 }
 subGroupOff = {
   \set subdivideBeams = ##f

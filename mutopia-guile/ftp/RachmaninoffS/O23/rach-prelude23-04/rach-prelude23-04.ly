@@ -126,24 +126,7 @@ moveDyn =
     \once \override DynamicText.extra-offset = #real
   #})
 
-% Default tenuto hides inside slur, pushing slurs outwards and prevent
-% staves to be compacted. And padding is too small, so it can stick
-% very close to beams.
-#(define my-script-alist (list-copy default-script-alist))
-#(set! my-script-alist
-       (acons 'tenutoalt
-              (acons 'avoid-slur 'outside
-                     (acons 'quantize-position #f
-                            (acons 'padding 0.4
-                                   (assq-ref default-script-alist 'tenuto))))
-              my-script-alist))
-
-#(set! my-script-alist
-       (acons 'tenuto
-              (acons 'padding 0.4 (assq-ref my-script-alist 'tenuto))
-              my-script-alist))
-
-tenutoAlt = #(make-articulation 'tenutoalt)
+tenutoAlt = #(make-articulation 'tenuto)
 
 % better midi contrast, default volume isn't apparent
 #(define (myMidiVolume dynamic)
@@ -745,7 +728,6 @@ Dynamics = {
   \layout {
     \context {
       \Score
-      scriptDefinitions = #my-script-alist
       \omit TupletBracket
       \omit TupletNumber
       \override TupletBracket.avoid-slur = #'ignore

@@ -108,8 +108,6 @@ oH = \once \omit Hairpin
 subBeam = {
   \once \set subdivideBeams = ##t
   \once \set beatBase = #1/8
-  \once \set beamMinimumSubdivision = #1/8
-  \once \set respectIncompleteBeams = ##t
 }
 
 barLinePad = {
@@ -145,24 +143,7 @@ moveDyn =
     \once \override DynamicText.extra-offset = #real
   #})
 
-% Default tenuto hides inside slur, pushing slurs outwards and prevent
-% staves to be compacted. And padding is too small, so it can stick
-% very close to beams.
-#(define my-script-alist (list-copy default-script-alist))
-#(set! my-script-alist
-       (acons 'tenutoalt
-              (acons 'avoid-slur 'outside
-                     (acons 'quantize-position #f
-                            (acons 'padding 0.4
-                                   (assq-ref default-script-alist 'tenuto))))
-              my-script-alist))
-
-#(set! my-script-alist
-       (acons 'tenuto
-              (acons 'padding 0.4 (assq-ref my-script-alist 'tenuto))
-              my-script-alist))
-
-tenutoAlt = #(make-articulation 'tenutoalt)
+tenutoAlt = #(make-articulation 'tenuto)
 
 
 %-------- The following funcs are for slur shape tuning
@@ -842,7 +823,6 @@ Dynamics = {
   \layout {
     \context {
       \Score
-      scriptDefinitions = #my-script-alist
       \omit TupletBracket
       \override TupletBracket.avoid-slur = #'ignore
       \override DynamicTextSpanner.font-size = 0
