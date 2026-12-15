@@ -13,9 +13,10 @@ LilyPond 2.26.0: 11 refer to a variable named `q`, 11 set
 convert-ly crashes in rule 2.25.3.  The branch `treewide/pitch` of
 MutopiaProject/MutopiaProject
 (<https://github.com/MutopiaProject/MutopiaProject/pull/1185>) fixes them
-and the later errors of the same pieces in 32 commits.  The last,
-0d8f6f132, runs `nix fmt` and changes only whitespace, so the runs
-below engrave the commit before it, f56f6befe.
+and the later errors of the same pieces in 30 commits, one per piece, at
+2f23f60f6.  It follows doc/engraving.texi (#1174): code that only sets
+the appearance of the page and fails in LilyPond 2.26 is removed, and
+the Sceaux editions follow #1188 at 3fede5ec0.
 
 ## Files
 
@@ -28,7 +29,8 @@ below engrave the commit before it, f56f6befe.
 - `engrave-sceaux.sh`, `sceaux-main.txt`: engrave the main file of each
   edition as its own Makefile does, after convert-ly as the build runs it.
   `engrave-sceaux-parts.sh`, `sceaux-parts.txt`: the same for the parts
-  that the `scores` files of #1183 list.
+  that the `scores` files of #1183 list, and for the main file of
+  PremierLivre with `-dpaper-size=letter`.
 - `download-midi.sh`, `compare.py`, `midi-notes.py`: fetch the published
   MIDI files and compare the notes (onset and pitch) of each file with the
   new ones; `known-differences.txt` lists the pieces whose differences are
@@ -57,7 +59,8 @@ with the first three jobs, and run 49443528232 the Sceaux parts at the same
 head, all 21 with status 0.  The two commits after it write the volta
 numbers of the Sceaux editions with `\volta-number`.
 
-Run 49445411392 engraved the head of the pull request, f56f6befe, with all
+Run 49445411392 engraved f56f6befe, the head of the pull request before
+the removal of appearance code (0d8f6f132 only adds whitespace), with all
 four jobs:
 
 - 27 of 27 pieces engrave with `make check-pieces check-glyphs`; on master
@@ -87,6 +90,35 @@ four jobs:
   and each note only in the new MIDI is one of these runs at its new time
   or a pitch already sounding.  The build tooling does not find these
   editions (#1183 adds their `scores` files).
+
+Run 49533378336 engraved 7b1ca6ad7, the branch with the appearance code
+removed: 27 of 27 pieces engrave with `make check-pieces check-glyphs`,
+and the 27 pieces and the 3 Sceaux main files have the same MIDI notes
+as run 49445411392.  Its 21 parts all reported that the part was not
+defined for the opus and engraved the full score, since `-dpart` is a
+string in LilyPond 2.26.
+
+Run 49538839811 engraved the tree of 2f23f60f6 without the `\dpts` fix
+of Messiah, with the Sceaux editions aligned with #1188:
+
+- 27 of 27 pieces engrave with `make check-pieces check-glyphs`, and the
+  3 Sceaux main files with status 0.  The 27 pieces and the 3 main files
+  have the same MIDI notes as run 49445411392, and the comparison with
+  the published MIDI gives the results above.
+- LWV61Phaeton prints its title page on page 1 only; run 49533378336
+  repeated it on pages 5, 7, 36, 61, 86, 107, and 139.
+- With `-dpart` read as a symbol, the parts engrave their own music, and
+  the keyboard and vocal-keyboard parts of Messiah stop at `\dpts` in
+  BBairAlto: "Wrong type argument in position 1 (expecting Music):
+  #<unspecified>".  `music-map` of LilyPond 2.26 applies
+  `recompute-music-length` to the value of its function, and the function
+  of `\dpts` returned that of `set!`.
+
+Run 49540234660 engraved the parts with the tree of 2f23f60f6, in which
+the function of `\dpts` returns the music: the 21 parts and the letter
+score of PremierLivre engrave with status 0, the parts have 4 to 243
+pages, and PremierLivre-let.pdf has pages of 612 x 792 pts
+(`logs/pages.txt`).
 
 ## convert-ly crash in rule 2.25.3 (report for LilyPond, not filed)
 
