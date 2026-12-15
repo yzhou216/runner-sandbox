@@ -1,0 +1,257 @@
+diff --git a/Makefile b/Makefile
+index 5aa9c7ed9..67880b3eb 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,7 +1,7 @@
+ # Build of the Mutopia Project: the engraved pieces and the website, into
+ # $(DIST), ready to deploy as static files.  It needs LilyPond, jq,
+-# dhall-to-json, zip, Haunt, and Pagefind on the PATH, which the shell of
+-# the flake provides:
++# dhall-to-json, zip, Haunt, Pagefind, and makeinfo on the PATH, which the
++# shell of the flake provides:
+ #
+ #   nix develop --command make --jobs="$(nproc)"
+ #
+@@ -12,6 +12,7 @@
+ # which this one includes, so that make sees one dependency graph:
+ #
+ #   ftp/ftp.mk     engraving of the pieces into $(DIST)/ftp
++#   doc/doc.mk     manual, as Info and HTML
+ #   site/site.mk   catalog of the pieces and the data files, website, and
+ #                  search index
+ #
+@@ -67,6 +68,7 @@ endif
+ endif
+ 
+ include ftp/ftp.mk
++include doc/doc.mk
+ include site/site.mk
+ 
+ .PHONY: all
+diff --git a/README.md b/README.md
+index 387dd067b..22ddb8b12 100644
+--- a/README.md
++++ b/README.md
+@@ -9,4 +9,5 @@ This repository holds the LilyPond source of every piece and the tooling that
+ engraves the pieces and builds the website.  To contribute, read
+ [doc/contributing.texi](doc/contributing.texi).  The rest of the
+ [manual](doc/mutopia.texi), written in Texinfo, covers the development
+-environment and the build, and `nix build .#manual` builds it as Info and HTML.
++environment and the build.  The website publishes it at `manual/`, and
++`nix develop --command make manual` builds it as Info and HTML.
+diff --git a/doc/building.texi b/doc/building.texi
+index c2780ca52..32b36ff8d 100644
+--- a/doc/building.texi
++++ b/doc/building.texi
+@@ -3,7 +3,7 @@
+ 
+ The @file{Makefile} at the root engraves every piece and builds the
+ website into @file{dist/}, which is deployed as static files.  It needs
+-LilyPond, jq, dhall-to-json, zip, Haunt, and Pagefind on the
++LilyPond, jq, dhall-to-json, zip, Haunt, Pagefind, and makeinfo on the
+ @env{PATH}, which the shell of the flake provides (@pxref{Shell}):
+ 
+ @example
+@@ -82,8 +82,9 @@ composers that have no entry in @file{datafiles/composers.dhall}.
+ @samp{make site} builds the website from the metadata of the pieces and
+ the data files in @file{datafiles/} with
+ @uref{https://dthompson.dev/projects/haunt.html, Haunt}, and indexes it
+-for search with @uref{https://pagefind.app/, Pagefind}.
+-@samp{make serve} serves @file{dist/} on @url{http://localhost:8000},
++for search with @uref{https://pagefind.app/, Pagefind}.  The website
++includes this manual as one HTML page at @file{manual/}
++(@pxref{Manual}).  @samp{make serve} serves @file{dist/} on @url{http://localhost:8000},
+ and @samp{make install prefix=@var{dir}} copies it into @var{dir}.
+ @samp{make help} lists the targets and variables.
+ 
+diff --git a/doc/development.texi b/doc/development.texi
+index 4fa164f81..126a60b44 100644
+--- a/doc/development.texi
++++ b/doc/development.texi
+@@ -45,8 +45,8 @@ as @file{.gitattributes} sets.
+ 
+ @samp{nix flake check} fails if a file is not formatted or if ShellCheck
+ finds a problem in a shell script.  It also engraves a short score to
+-check that LilyPond finds its fonts, tests @command{lint-commits}, builds
+-this manual, and builds five pieces and the website around them.  CI
++check that LilyPond finds its fonts, tests @command{lint-commits}, and
++builds five pieces and the website around them, with this manual.  CI
+ runs it on GNU/Linux and macOS for each pull request and each push to
+ master.
+ 
+@@ -56,7 +56,9 @@ request, as described in @ref{Commit messages}.
+ @node Manual
+ @section Manual
+ 
+-This manual is written in Texinfo, in @file{doc/}.
+-@samp{nix build .#manual} builds it as Info and HTML into
+-@file{result/}, and @samp{info result/share/info/mutopia.info} reads it.
+-The shell provides @command{makeinfo} and @command{info} too.
++This manual is written in Texinfo, in @file{doc/}.  @samp{make manual}
++builds it as Info and HTML into @file{build/manual/}, and
++@samp{info --file=build/manual/mutopia.info} reads it.  @samp{make site}
++publishes the HTML page on the website at @file{manual/}
++(@pxref{Website}).  makeinfo only warns of some problems, such as a
++node that no menu lists, so the build fails on any warning.
+diff --git a/doc/doc.mk b/doc/doc.mk
+new file mode 100644
+index 000000000..9246bae28
+--- /dev/null
++++ b/doc/doc.mk
+@@ -0,0 +1,22 @@
++# Manual, included by the Makefile at the root.
++#
++# makeinfo converts doc/mutopia.texi and the files it includes to Info and
++# to one HTML page in $(BUILD)/manual, which the website publishes as
++# manual/index.html.  makeinfo only warns of some problems, such as a node
++# that no menu lists, so the rules fail on any warning.
++
++MANUAL_SOURCES := $(wildcard doc/*.texi)
++# Outputs, without the extension of their format
++MANUAL := $(BUILD)/manual/mutopia
++
++# Link of the Top node of the HTML page to the home page of the website.
++# In Info, the Up pointer of the Top node must stay (dir).
++$(MANUAL).html: MAKEINFO_FLAGS := -c TOP_NODE_UP_URL=../ -c 'TOP_NODE_UP=Mutopia Project'
++
++$(MANUAL).info $(MANUAL).html: $(MANUAL).%: $(MANUAL_SOURCES)
++	@mkdir -p -- $(@D)
++	if ! makeinfo --$* --no-split $(MAKEINFO_FLAGS) --output=$@ doc/mutopia.texi 2>$@.log || \
++	  [ -s $@.log ]; then cat -- $@.log >&2; exit 1; fi
++
++.PHONY: manual
++manual: $(MANUAL).info $(MANUAL).html ## Build the manual as Info and HTML into $(BUILD)/manual
+diff --git a/flake/build.nix b/flake/build.nix
+index f842fdb22..693387855 100644
+--- a/flake/build.nix
++++ b/flake/build.nix
+@@ -17,6 +17,9 @@
+         pkgs.haunt
+         # Search index of the website
+         pkgs.pagefind
++        # makeinfo, which converts the manual in doc/ to Info and HTML, and
++        # the info reader that texinfo leaves out, for the shell
++        pkgs.texinfoInteractive
+       ];
+ 
+       # Engraved archive and website, built by the Makefile at the root
+@@ -40,6 +43,7 @@
+                 ../Makefile
+                 ../build-aux
+                 ../datafiles
++                ../doc
+                 ../site
+                 ../ftp/ftp.mk
+               ]
+@@ -79,7 +83,8 @@
+ 
+       # Build of a few pieces that cover a single file, -lys directories,
+       # several scores, conversion from an older LilyPond, the Mutopia
+-      # footer, and Cyrillic lyrics, with the website around them
++      # footer, and Cyrillic lyrics, with the website and the manual around
++      # them
+       checks.website = website.override {
+         pieces = [
+           "AbtF/Vocalise1"
+diff --git a/flake/manual.nix b/flake/manual.nix
+deleted file mode 100644
+index ed88ff7d3..000000000
+--- a/flake/manual.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib, ... }:
+-{
+-  perSystem =
+-    { pkgs, ... }:
+-    let
+-      # Manual in doc/, as Info and HTML.  makeinfo warns of a broken
+-      # reference or menu without failing, so the build fails on any
+-      # warning.
+-      manual = pkgs.stdenvNoCC.mkDerivation {
+-        name = "mutopia-manual";
+-
+-        src = lib.fileset.toSource {
+-          root = ../doc;
+-          fileset = lib.fileset.fileFilter (file: file.hasExt "texi") ../doc;
+-        };
+-
+-        nativeBuildInputs = [ pkgs.texinfo ];
+-
+-        __structuredAttrs = true;
+-        strictDeps = true;
+-
+-        buildPhase = ''
+-          runHook preBuild
+-          for format in info html; do
+-            if ! makeinfo --"$format" --no-split --output="mutopia.$format" mutopia.texi 2>warnings ||
+-              [ -s warnings ]; then
+-              cat warnings >&2
+-              exit 1
+-            fi
+-          done
+-          runHook postBuild
+-        '';
+-
+-        installPhase = ''
+-          runHook preInstall
+-          install -D --mode=644 mutopia.info "$out/share/info/mutopia.info"
+-          install -D --mode=644 mutopia.html "$out/share/doc/mutopia/mutopia.html"
+-          runHook postInstall
+-        '';
+-      };
+-    in
+-    {
+-      packages.manual = manual;
+-      checks.manual = manual;
+-
+-      # makeinfo, and the info reader that texinfo leaves out
+-      shell.packages = [ pkgs.texinfoInteractive ];
+-    };
+-}
+diff --git a/site/haunt.scm b/site/haunt.scm
+index 9a6d56526..496bbadfa 100644
+--- a/site/haunt.scm
++++ b/site/haunt.scm
+@@ -92,7 +92,8 @@
+                         (a (@ (href ,(url "style/"))) "Styles")
+                         (a (@ (href ,(url "collection/"))) "Collections")
+                         (a (@ (href ,(url "latest/"))) "Latest")
+-                        (a (@ (href ,(url "search/"))) "Search")))
++                        (a (@ (href ,(url "search/"))) "Search")
++                        (a (@ (href ,(url "manual/"))) "Manual")))
+            (main ,@body)
+            (footer (@ (class "site"))
+                    (p "Sheet music from the Mutopia Project, typeset with "
+diff --git a/site/site.mk b/site/site.mk
+index d40cc4bfb..f8b3f0dfe 100644
+--- a/site/site.mk
++++ b/site/site.mk
+@@ -5,9 +5,9 @@
+ # site/composers.dhall, which converts the composers in
+ # datafiles/composers.dhall to JSON for jq, and the catalog gives each the
+ # name that the website shows.  Haunt reads the catalog with site/haunt.scm
+-# and writes the pages into $(BUILD)/site, which replaces everything in
+-# $(DIST) but ftp/.  Pagefind then indexes the piece pages for the search
+-# page.
++# and writes the pages into $(BUILD)/site, with the HTML manual from
++# doc/doc.mk at manual/, which replaces everything in $(DIST) but ftp/.
++# Pagefind then indexes the piece pages for the search page.
+ 
+ CATALOG := $(BUILD)/catalog.json
+ COMPOSERS := $(BUILD)/composers.json
+@@ -48,12 +48,14 @@ summary: $(CATALOG) ## Print the engraved and failed pieces as Markdown
+ 	@jq --raw-output '"## Pieces\n\n\(.count) engraved, \(.failed | length) failed:\n", (.failed[] | "- \(.)")' $(CATALOG)
+ 
+ # The home page stands for the whole site
+-$(DIST)/index.html: $(CATALOG) $(SITE_SOURCES)
++$(DIST)/index.html: $(CATALOG) $(SITE_SOURCES) $(MANUAL).html
+ 	rm -rf -- $(BUILD)/site
+ 	CATALOG=$(CATALOG) OUT=$(BUILD)/site SITE_URL='$(SITE_URL)' \
+ 	  SITE_PATH='$(SITE_PATH)' FTP_URL='$(FTP_URL)' \
+ 	  haunt build --config=site/haunt.scm
+ 	cp -- $(CATALOG) $(BUILD)/site/catalog.json
++	mkdir -p -- $(BUILD)/site/manual
++	cp -- $(MANUAL).html $(BUILD)/site/manual/index.html
+ 	mkdir -p -- $(DIST)
+ 	find $(DIST) -mindepth 1 -maxdepth 1 ! -name ftp -exec rm -rf -- {} +
+ 	cp -r -- $(BUILD)/site/. $(DIST)/

@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Manual of the Mutopia Project on its website: build-system with
+# manual-site.patch, which builds doc/ with make and publishes the HTML at
+# manual/, through the flake checks and the shell
+name: mutopia manual site
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  # build-system of MutopiaProject/MutopiaProject
+  SHA: c45f1cc82f3eab951c15198930bd88aae9b509c6
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch the project and apply the patch
+        run: |
+          git init --quiet mutopia
+          git -C mutopia fetch --quiet --depth=1 https://github.com/MutopiaProject/MutopiaProject "$SHA"
+          git -C mutopia checkout --quiet FETCH_HEAD
+          git -C mutopia apply --index "$PWD/manual-site.patch"
+          git -C mutopia status --short
+          mkdir -p out
+      - name: Website check, with the manual
+        working-directory: mutopia
+        run: |
+          system=$(nix eval --impure --raw --expr builtins.currentSystem)
+          nix build --print-build-logs ".#checks.$system.website" --out-link ../website
+          test -s ../website/manual/index.html
+          grep --only-matching '<nav[^>]*>.*</nav>' ../website/index.html | tee ../out/nav.html
+          grep --quiet 'href="/manual/">Manual</a>' ../out/nav.html
+          grep --only-matching '<a href="../" rel="up">[^<]*</a>' ../website/manual/index.html
+          cp ../website/manual/index.html ../out/manual.html
+      - name: Flake check
+        working-directory: mutopia
+        run: nix flake check --print-build-logs 2>&1 | tee ../out/flake-check.log
+      - name: make manual in the shell
+        working-directory: mutopia
+        run: |
+          nix develop --command make manual 2>&1 | tee ../out/make-manual.log
+          nix develop --command info --file=build/manual/mutopia.info --output=- Top | sed -n '1,20p'
+          cp build/manual/mutopia.info ../out/
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.os }}
+          path: out
