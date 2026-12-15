@@ -4,44 +4,56 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: engrave the 35 pieces of the Guile list with LilyPond 2.26.0
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+This session engraved the 35 pieces of `mutopia/lists/guile.tsv` (branch
+`mutopia/2026-12-14-fix-plan`) with LilyPond 2.26.0 and the build tooling of
+MutopiaProject#1176, for the pull request
+<https://github.com/MutopiaProject/MutopiaProject/pull/1189>.  The last run
+used collection-pages at 844f1415d; the earlier runs used a4f174ed9.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+`mutopia-guile/` holds the piece list, a snapshot of the piece directories of
+the branch, and `compare-midi.py`.  The last snapshot comes from the merge of
+treewide/guile into collection-pages, as that removes the Makefile links of the
+Rachmaninoff preludes, which the build of 844f1415d cannot follow.  The workflow
+`.github/workflows/mutopia-guile.yml` checks out MutopiaProject at the tooling
+commit, copies the snapshot over it, runs `make check-pieces check-glyphs` in
+the Nix development shell, compares the engraved MIDI with the published MIDI,
+and uploads the logs, metadata, and outputs as the `evidence-*` artifacts.
 
-## Setup
+## Runners
 
-Fork this repository, then clone it into the agent's skills directory:
+One `ubuntu-latest` job per set of files, with Nix from
+cachix/install-nix-action.
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+## Outcome
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+At 9bc48fcc4 of treewide/guile, merged into collection-pages at 844f1415d
+(run 49538339643):
 
-## Contributing
+- All 35 pieces engrave, and check-glyphs passes.
+- The MIDI notes, compared by onset and pitch, of all 389 engraved MIDI files
+  are the same as in run 49485199914, the version of the branch before the
+  appearance code was removed.
+- Against the published MIDI files, 14 pieces have the same notes, 19 differ,
+  and Clementi and debussy-L117-prels have no engraved MIDI.
+- On master, all 35 pieces fail (run 49447828451).
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
+## Runs
 
-## License
+| Run | Result | Files |
+|---|---|---|
+| 49329646146 | failure | first fixes of the 35 pieces |
+| 49331615004 | failure | format, lyricsto, clef examples, image paths |
+| 49390413670 | failure | lyricsto order, scoreTweak, lwv43 page breaking |
+| 49393048801 | failure | lwv71 conversion and smallNotes |
+| 49395135178 | success | Hara_kiri_engraver, figured bass accidentals |
+| 49443198517 | success | Clementi paragraph indent |
+| 49444953814 | success | bwv0036b conversion |
+| 49447828451 | failure | master, which fails as expected, and the branch, which engraved |
+| 49485199914 | success | branch with the ported appearance code |
+| 49534225704 | success | branch without the added appearance code, as in the pull request |
+| 49536931354 | failure | the same with the tooling at 844f1415d, which fails on the Makefile links of the Rachmaninoff preludes |
+| 49538339643 | success | the same with the tooling at 844f1415d, from the merge into collection-pages |
 
-Licensed under `0BSD OR CC0-1.0`
+Runs are at `https://github.com/yzhou216/runner-sandbox/actions/runs/<run>`.
