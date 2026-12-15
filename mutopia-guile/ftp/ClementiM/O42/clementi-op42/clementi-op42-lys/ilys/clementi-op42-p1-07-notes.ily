@@ -452,9 +452,11 @@ inlineScoreTiedMinimCrotchetQuaver = \markup {
 }
 
 #(define-markup-list-command (paragraph layout props args) (markup-list?)
+   #:properties ((word-space))
    (interpret-markup-list layout props
                           (make-justified-lines-markup-list
-                           (cons (make-with-dimensions-markup '(0 . 2) '(0 . 0) (make-null-markup))
+                           (cons (make-with-dimensions-markup (cons 0 (- 2 word-space)) '(0 . 0)
+                                                              (make-null-markup))
                                  args))))
 
 partOneValueOfNotes = \markuplist {
