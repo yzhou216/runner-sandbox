@@ -25,3 +25,11 @@ beaming lines removed):
   pull request 1085 in run 49569354249.  8 warnings, all for page
   compression.  The score has 21 pages, the solo part 6, the other parts
   3 or 4.
+
+Run 49577994673 on ubuntu-latest, with the tagline of `winter-header.ly`
+changed from CC BY-SA 3.0 to CC BY-SA 4.0:
+<https://github.com/yzhou216/runner-sandbox/actions/runs/49577994673>
+
+- succeeds.  The MIDI files are again byte for byte the same as those of
+  pull request 1085, and the last page of the score names the CC BY-SA 4.0
+  International License with a link to by-sa/4.0.
