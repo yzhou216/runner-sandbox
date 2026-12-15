@@ -67,3 +67,7 @@ LilyPond 2.26.  Both jobs succeeded:
 
 The LilyPond messages are the same in the last two runs.  The pull
 request lists them.
+
+The pull request now has one commit per piece, b6d47fc34 and 012f45701,
+in which each file changes once.  The tree of 012f45701 is the tree of
+3fede5ec0, which run 49486975455 engraved.
