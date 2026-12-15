@@ -4637,18 +4637,6 @@ index 76de36eb6..86027dfa9 100644
  #(set-global-staff-size 20)
  \header {
    title             = "Menuet I"
-diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
-index 4ead68540..1133b05d3 100644
---- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
-+++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
-@@ -21,7 +21,6 @@
-       \Score
-       \override RehearsalMark #'font-size = #0
-       \override MetronomeMark #'font-size = #-1
--      %%\override SpacingSpanner #'common-shortest-duration = #(ly:make-moment 1 0)
-     }
-     \context { \Staff \remove "Page_turn_engraver" }
-   }
 diff --git a/ftp/HaydnFJ/tantum_ergo/tantum_ergo.ly b/ftp/HaydnFJ/tantum_ergo/tantum_ergo.ly
 index e439404be..39a411923 100644
 --- a/ftp/HaydnFJ/tantum_ergo/tantum_ergo.ly
@@ -7395,18 +7383,6 @@ index e6e21113d..2e24ec203 100644
          g,4 d e f\fermata g |
          ges,4 ees f ges\fermata f\fermata |
          \time 6/4 aes,4 f g aes2. |
-diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
-index 4ead68540..1133b05d3 100644
---- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
-+++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
-@@ -21,7 +21,6 @@
-       \Score
-       \override RehearsalMark #'font-size = #0
-       \override MetronomeMark #'font-size = #-1
--      %%\override SpacingSpanner #'common-shortest-duration = #(ly:make-moment 1 0)
-     }
-     \context { \Staff \remove "Page_turn_engraver" }
-   }
 diff --git a/ftp/MartiniGB/Gavotte/Gavotte.ly b/ftp/MartiniGB/Gavotte/Gavotte.ly
 index 6493a3f9d..6e80546cd 100644
 --- a/ftp/MartiniGB/Gavotte/Gavotte.ly
@@ -11420,18 +11396,6 @@ index 38934165f..8db27c23b 100644
  
        \new Staff {
          \set Staff.instrumentName = "Petite Flûte"
-diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
-index 4ead68540..1133b05d3 100644
---- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
-+++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/templates/score-silence.ily
-@@ -21,7 +21,6 @@
-       \Score
-       \override RehearsalMark #'font-size = #0
-       \override MetronomeMark #'font-size = #-1
--      %%\override SpacingSpanner #'common-shortest-duration = #(ly:make-moment 1 0)
-     }
-     \context { \Staff \remove "Page_turn_engraver" }
-   }
 diff --git a/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Header.ily b/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Header.ily
 index b9c2c88cd..7ee8ef142 100644
 --- a/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Header.ily

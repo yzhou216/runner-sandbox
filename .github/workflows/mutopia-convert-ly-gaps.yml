@@ -20,12 +20,7 @@
 # file of the branch treewide/entries (PR 1183) as
 # patches/kv525-scores.diff, with the files of the branch and, in run
 # 49397766938, with those of the branch before the commit that names the
-# part books (patches/kv525-before.diff).  The job sceaux engraves
-# HandelGF/HWV56/Messiah, LullyJB/LWV61/LWV61Phaeton, and
-# RoyerJNP/PremierLivre with the same tooling, their scores files from
-# treewide/entries, and the change of patches/all-entries.diff, as
-# patches/sceaux-tooling.diff, to show what remains after the fix of the
-# crash of convert-ly; it uploads no PDFs.
+# part books (patches/kv525-before.diff).
 #
 # Each job runs make check-pieces and check-glyphs, compares the notes of
 # the MIDI files with those that mutopiaproject.org publishes, and uploads
@@ -54,7 +49,6 @@ jobs:
           - {files: head, patch: head, tooling: '', list: pieces, ref: a4f174ed945894072768f9460fe134710ffefdf0}
           - {files: head-entries, patch: head, tooling: entries, list: jpsfotf, ref: a4f174ed945894072768f9460fe134710ffefdf0}
           - {files: kv525, patch: head, tooling: kv525-scores, list: kv525, ref: 57c1372dee92b6ffeaed39f0fce6a932fb7aded9}
-          - {files: sceaux, patch: head, tooling: sceaux-tooling, list: sceaux, ref: 57c1372dee92b6ffeaed39f0fce6a932fb7aded9}
     name: ${{ matrix.files }}
     env:
       TOOLING: ${{ matrix.ref }}
@@ -128,10 +122,7 @@ jobs:
       - if: always()
         run: |
           mkdir -p logs build/logs build/meta dist/ftp
-          find dist/ftp \( -name '*.mid' -o -name '*-mids.zip' \) -print0 >files.list
-          if [[ '${{ matrix.files }}' != sceaux ]]; then
-            find dist/ftp \( -name '*-a4.pdf' -o -name '*-a4-pdfs.zip' \) -print0 >>files.list
-          fi
+          find dist/ftp \( -name '*.mid' -o -name '*-mids.zip' -o -name '*-a4.pdf' -o -name '*-a4-pdfs.zip' \) -print0 >files.list
           tar --create --file=evidence.tar logs build/logs build/meta --null --files-from=files.list
           ls -l evidence.tar
       - if: always()
