@@ -51,3 +51,19 @@ tagline back at CC BY-SA 3.0 (left for a treewide change):
 
 - succeeds, with the same 8 page compression warnings.  The three MIDI
   files are byte for byte the same as those of run 49605965527.
+
+Run 49629446539 on ubuntu-latest, five variants that each remove some
+layout code before the build (`mutopia-winter-1085/variants/`), with
+lilypond run on each file to name the file of a warning:
+<https://github.com/yzhou216/runner-sandbox/actions/runs/49629446539>
+
+| Variant | Warnings | Score pages |
+| --- | ---: | ---: |
+| base | 8, all in the score | 21 |
+| no-ragged, `\paper { ragged-bottom = ##t }` removed | 0 | 21 |
+| no-staffsize, `set-global-staff-size 18` removed | 4 | 25 |
+| sonnet, layout code of the sonnet voices removed | 8 | 21 |
+| all of the above, `\noBreak` and spacing overrides removed | 2 | 25 |
+
+The MIDI files of no-ragged are byte for byte those of base.  Pull
+request 1192 removes `ragged-bottom` in its own commit.
