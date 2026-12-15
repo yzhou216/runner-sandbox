@@ -1,10 +1,10 @@
-# Mutopia VivaldiA/O8/winter: master fails and pull request 1085 engraves with LilyPond 2.26.0
+# Mutopia VivaldiA/O8/winter: pull request 1085 rebased on master and updated to LilyPond 2.26.0 engraves with the same MIDI
 
 The job builds the piece with `piece build`, as CI does, from the flake at
-the tip of piece-tools (131699ccc), once as master has it and once with
-`ftp/VivaldiA/O8/winter` taken from `pull/1085/head`.
+the tip of piece-tools (131699ccc).
 
-Run 49569354249 on ubuntu-latest:
+Run 49569354249 on ubuntu-latest, with the piece as master has it and as
+`pull/1085/head` has it:
 <https://github.com/yzhou216/runner-sandbox/actions/runs/49569354249>
 
 - master: fails.  `winter3*.ly` call `override-auto-beam-setting`, which
@@ -15,5 +15,13 @@ Run 49569354249 on ubuntu-latest:
   `tupletSpannerDuration`, set as a moment where 2.26 takes a rational, and
   the rest for page compression.
 
-The artifacts `winter-master` and `winter-pr1085` hold the build logs and
-the engraved files.
+Run 49576915668 on ubuntu-latest, with `mutopia-winter-1085/winter-2.26.patch`
+(pull request 1085 merged into master with both sides formatted by
+`nix fmt`, master's license field, convert-ly to 2.26.0, and the translated
+beaming lines removed):
+<https://github.com/yzhou216/runner-sandbox/actions/runs/49576915668>
+
+- succeeds.  The three MIDI files are byte for byte the same as those of
+  pull request 1085 in run 49569354249.  8 warnings, all for page
+  compression.  The score has 21 pages, the solo part 6, the other parts
+  3 or 4.
