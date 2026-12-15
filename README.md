@@ -9,40 +9,59 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 The 13 pieces of the `other-2` workstream
 ([mutopia-other-2/pieces.txt](mutopia-other-2/pieces.txt)) fail with
 LilyPond 2.26.0 for unrelated reasons.  The fixes are on the branch
-`treewide/other-2` of MutopiaProject/MutopiaProject, one commit for each of
-12 pieces, draft pull request
-<https://github.com/MutopiaProject/MutopiaProject/pull/1180>.
-HaydnFJ/O76/op76-n1 is left out: the build takes its sed templates
-`part_template.ly` and `score_template.ly` as entries, and the files of the
-quartets are in `op76-n1-lys/1` to `op76-n1-lys/6`.
+`treewide/other-2` of MutopiaProject/MutopiaProject, draft pull request
+<https://github.com/MutopiaProject/MutopiaProject/pull/1180>, head
+76d83aae1: one commit for each of 12 pieces, and for Erlkoenig_alt a
+mechanical convert-ly commit before its fix.  HaydnFJ/O76/op76-n1 is left
+out: the build takes its sed templates `part_template.ly` and
+`score_template.ly` as entries, and the files of the quartets are in
+`op76-n1-lys/1` to `op76-n1-lys/6`.
+
+The branch follows `doc/engraving.texi` of the contributing branch
+(#1174): it adds no appearance code and deletes appearance code that fails
+in 2.26 instead of translating it.  The previous head, 7f1c06f58, moved the page
+breaks of HWV370 to `breakbefore`, set the cresc. and decresc. texts of
+Erlkoenig_alt with `\once`, wrote the horetzky56 fermata as a
+`\musicglyph` mark, rebuilt the lower fermatas of pictures with `\mark`
+and a patched multi-mark engraver, and replaced `BogenKurve` in
+Titelouze-Conditor with `TiePosition`.  76d83aae1 removes the page breaks,
+writes `\cresc` and `\decresc`, puts the fermata on the rest, removes the
+lower fermatas with the multi-mark engraver, and removes the
+`BogenKurve` call.
 
 The workflow [mutopia-other-2.yml](.github/workflows/mutopia-other-2.yml)
-checks out the tooling of collection-pages (#1176) at a4f174ed9 and
-engraves the pieces in the shell of the flake with the `ftp/` files of
-master or with the snapshot of the branch in `mutopia-other-2/ftp`, runs
-`check-pieces` and `check-glyphs`, and compares the notes of each MIDI file
-with the one that mutopiaproject.org publishes, with
-[compare.sh](mutopia-other-2/compare.sh) and `midi-notes.py` (from
-`mutopia/2026-12-14-midi-compare`).  The `experiments` job runs LilyPond on
-the minimal inputs of [mutopia-other-2/exp](mutopia-other-2/exp).  Every
-job ran on `ubuntu-latest`, three jobs a run.
+checks out the tooling of collection-pages (#1176) at a4f174ed9, engraves
+the snapshot of the branch in `mutopia-other-2/ftp` in the shell of the
+flake, and runs `check-pieces` and `check-glyphs`.  It compares the notes
+of each MIDI file with the one that mutopiaproject.org publishes, with
+[compare.sh](mutopia-other-2/compare.sh), and with the MIDI of 7f1c06f58
+from the artifact of run 49332291171, with
+[compare-before.sh](mutopia-other-2/compare-before.sh).  Both use
+`midi-notes.py` (from `mutopia/2026-12-14-midi-compare`).  The minimal
+inputs of the crash are in [mutopia-other-2/exp](mutopia-other-2/exp).
+Every job ran on `ubuntu-latest`, at most three jobs a run.
 
 ## Runs
 
-- 49283051981: master, an earlier state of the branch, and the first experiments,
-  which showed that the `\pageBreak` at the start of a score crashes
-  HWV370 and Erlkoenig_alt, and tried three variants of each piece.
-- 49332291171: master and the branch at 7f1c06f58, and the minimal inputs
-  below.  The run fails as a whole because every piece fails on master; the
-  branch job, which fails only for a piece that `left-out.txt` does not
-  list or for `check-glyphs`, passed.
+- 49283051981: master, an earlier state of the branch, and the first
+  experiments, which showed that the `\pageBreak` at the start of a score
+  crashes HWV370 and Erlkoenig_alt.
+- 49332291171: master, the branch at 7f1c06f58, and the minimal inputs
+  below.  The run fails as a whole because every piece fails on master;
+  the branch job passed.
+- 49487721710: 76d83aae1, failed before the comparison, since the `path`
+  of `actions/download-artifact` is relative to the workspace.
+- 49488082008: 76d83aae1, passed.  `check-glyphs` passes, `check-pieces`
+  fails only for op76-n1, and all 43 MIDI files have the same note events
+  as those of 7f1c06f58.
 
-| Files | Engraved | Same MIDI notes as published |
-|---|---|---|
-| master | 0 of 13 | no MIDI |
-| 7f1c06f58 | 12 of 13 | 8 of 12 |
+| Files | Run | Engraved | Same MIDI notes as published |
+|---|---|---|---|
+| master | 49332291171 | 0 of 13 | no MIDI |
+| 7f1c06f58 | 49332291171 | 12 of 13 | 8 of 12 |
+| 76d83aae1 | 49488082008 | 12 of 13 | 8 of 12 |
 
-The four pieces whose MIDI differs:
+The four pieces whose MIDI differs from the published MIDI:
 
 - HandelGF/HWV370/hwv370: HWV370-score-1.mid has one more note, the c' of
   voice 1 on beat 2 of bar 5, while voice 2 holds the same c'.  LilyPond
@@ -105,7 +124,5 @@ title, without the `\pageBreak`, with 17 notes, or with the `\pageBreak`
 after the first note, LilyPond engraves the input.  LilyPond 2.27.5 and
 2.27.6, run locally, engrave it on one page.
 
-HWV370 and Erlkoenig_alt avoid the crash on the branch: HWV370 replaces
-its page breaks at the start of movements with `breakbefore = ##t` in the
-`\header` of the scores, and Erlkoenig_alt drops a `\pageBreak` at the start
-of its only score.
+HWV370 and Erlkoenig_alt avoid the crash on the branch by removing their
+page breaks at the start of a score, with nothing in their place.
