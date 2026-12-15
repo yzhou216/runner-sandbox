@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# VivaldiA/O8/winter of the Mutopia Project as master has it and as pull
+# request 1085 has it, engraved with the LilyPond 2.26 of the flake at the
+# tip of piece-tools through piece build, as CI builds pieces.  Master
+# calls override-auto-beam-setting, which LilyPond 2.26 no longer defines.
+name: mutopia winter 1085
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  # Tip of piece-tools
+  BASE: 131699ccc54eb1fb1dc906040485e091835cb696
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia
+jobs:
+  winter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [master, pr1085]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: MutopiaProject/MutopiaProject
+          ref: ${{ env.BASE }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Take winter from the pull request
+        if: matrix.version == 'pr1085'
+        run: |
+          git fetch --no-tags origin pull/1085/head
+          git checkout FETCH_HEAD -- ftp/VivaldiA/O8/winter
+          git status --short
+          grep --recursive --line-number 'version\|auto-beam\|beatStructure' ftp/VivaldiA/O8/winter/winter-lys/winter3.ly
+      - name: Build the piece
+        run: |
+          set -o pipefail
+          nix develop --command piece build ftp/VivaldiA/O8/winter 2>&1 | tee ../build.log
+      - if: always()
+        run: |
+          echo "warnings: $(grep --count --ignore-case warning ../build.log)"
+          grep --ignore-case --extended-regexp 'error|warning' ../build.log | sort | uniq --count | sort --reverse --numeric-sort | head -40
+          mkdir --parents ../out && cp ../build.log ../out/ && cp --recursive engraved ../out/ 2>/dev/null; ls --recursive ../out | head -60
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: winter-${{ matrix.version }}
+          path: out
