@@ -13,8 +13,9 @@ LilyPond 2.26.0: 11 refer to a variable named `q`, 11 set
 convert-ly crashes in rule 2.25.3.  The branch `treewide/pitch` of
 MutopiaProject/MutopiaProject
 (<https://github.com/MutopiaProject/MutopiaProject/pull/1185>) fixes them
-and the later errors of the same pieces in 31 commits, ending at
-f56f6befe.
+and the later errors of the same pieces in 32 commits.  The last,
+0d8f6f132, runs `nix fmt` and changes only whitespace, so the runs
+below engrave the commit before it, f56f6befe.
 
 ## Files
 
