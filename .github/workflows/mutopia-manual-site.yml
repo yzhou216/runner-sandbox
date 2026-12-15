@@ -4,7 +4,9 @@
 
 # Manual of the Mutopia Project on its website: build-system with
 # manual-site.patch, which has make site build doc/ with doc/Makefile and
-# publish the HTML at manual/, through the flake checks and the shell
+# publish the HTML at manual/, and piece-tools, the top of the stack, with
+# the same commits rebased, in manual-site-top.patch, through the flake
+# checks and the shell
 name: mutopia manual site
 on: push
 concurrency:
@@ -13,16 +15,25 @@ concurrency:
 defaults:
   run:
     shell: bash
-env:
-  # build-system of MutopiaProject/MutopiaProject
-  SHA: 7e010791a72642d8ec93ce9ea7f301659ca19c2e
 jobs:
   check:
     strategy:
       fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest]
+        # Branches of MutopiaProject/MutopiaProject
+        base:
+          - name: build-system
+            sha: 7e010791a72642d8ec93ce9ea7f301659ca19c2e
+            patch: manual-site.patch
+          - name: piece-tools
+            sha: 17d1025a27c1b7de243d54b8c76754fbcabb3980
+            patch: manual-site-top.patch
+    name: check (${{ matrix.base.name }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    env:
+      SHA: ${{ matrix.base.sha }}
+      PATCH: ${{ matrix.base.patch }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
@@ -34,7 +45,7 @@ jobs:
           git init --quiet mutopia
           git -C mutopia fetch --quiet --depth=1 https://github.com/MutopiaProject/MutopiaProject "$SHA"
           git -C mutopia checkout --quiet FETCH_HEAD
-          git -C mutopia apply --index "$PWD/manual-site.patch"
+          git -C mutopia apply --index "$PWD/$PATCH"
           git -C mutopia status --short
           mkdir -p out
       - name: Website check, with the manual
@@ -60,5 +71,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: out-${{ matrix.os }}
+          name: out-${{ matrix.base.name }}-${{ matrix.os }}
           path: out
