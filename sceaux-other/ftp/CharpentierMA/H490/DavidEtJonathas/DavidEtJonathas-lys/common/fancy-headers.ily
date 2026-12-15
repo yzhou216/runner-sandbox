@@ -92,9 +92,9 @@
                    (cons (list label text display-1st)
                          odd-label-header-table))
              (add-music
-                        (make-music 'Music
-                                    'page-marker #t
-                                    'page-label label)))))
+              (make-music 'Music
+                          'page-marker #t
+                          'page-label label)))))
    (set! in-music-add-odd-page-header-text
          (lambda (text display-1st)
            (let ((label (gensym "header")))
@@ -112,9 +112,9 @@
                    (cons (list label text display-1st)
                          even-label-header-table))
              (add-music
-                        (make-music 'Music
-                                    'page-marker #t
-                                    'page-label label)))))
+              (make-music 'Music
+                          'page-marker #t
+                          'page-label label)))))
    (set! in-music-add-even-page-header-text
          (lambda (text display-1st)
            (let ((label (gensym "header")))

@@ -7,16 +7,22 @@
 # LilyPond 2.26.  Each job puts the files of the branch
 # treewide/sceaux-2.26 (sceaux-other/ftp) in a checkout of the tooling of
 # collection-pages at 57c1372de, engraves the piece with make check-pieces
-# check-glyphs, and compares its MIDI files with the published ones.
+# check-glyphs, and compares its MIDI files with the MIDI files of run
+# 49482908881, before the cleanup of the appearance code, and with the
+# published ones, for information.
 name: mutopia sceaux other
 on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+permissions:
+  actions: read
+  contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: 57c1372dee92b6ffeaed39f0fce6a932fb7aded9
   FTP: https://www.mutopiaproject.org/ftp
+  OLD_RUN: 49482908881
 defaults:
   run:
     shell: bash
@@ -76,10 +82,21 @@ jobs:
           grep --ignore-case 'warning\|error' "build/logs/$PIECE.log" | sed -E 's/^[^ ]*:[0-9]+:[0-9]+: //' | sort | uniq --count | sort --reverse --numeric-sort | head -n 80
       - name: Compare the MIDI with the published MIDI
         if: always()
+        continue-on-error: true
         run: |
           mkdir -p built/mid
           unzip -q -j -d built/mid "dist/ftp/$PIECE/$NAME-mids.zip"
           bash "$SESSION/compare-midi.sh" published/mid built/mid 2>&1 | tee logs/midi.txt
+      - name: Compare the MIDI with the MIDI before the cleanup
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p old/mid
+          gh run download "$OLD_RUN" --repo "$GITHUB_REPOSITORY" --name "evidence-$NAME" --dir old
+          tar --extract --file=old/evidence.tar --directory=old "dist/ftp/$PIECE/$NAME-mids.zip"
+          unzip -q -j -d old/mid "old/dist/ftp/$PIECE/$NAME-mids.zip"
+          bash "$SESSION/compare-midi.sh" old/mid built/mid 2>&1 | tee logs/midi-old.txt
       - if: always()
         run: tar --create --file=evidence.tar logs build/logs build/meta "dist/ftp/$PIECE"
       - if: always()

@@ -53,10 +53,10 @@ property of @var{arg}."
 alternatives =
 #(define-music-function (first second) (ly:music? ly:music?)
    #{
-     \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "1." #}))
+     \set Score.repeatCommands = #'((volta "1."))
      $first
      \bar ":|."
-     \set Score.repeatCommands = #`((volta #f) (volta ,#{ \markup \volta-number "2." #}))
+     \set Score.repeatCommands = #'((volta #f) (volta "2."))
      $second
      \set Score.repeatCommands = #'((volta #f))
    #})
@@ -68,22 +68,30 @@ alternatives =
 
 smallNotes =
 #(define-music-function (music) (ly:music?)
-   (let* ((events (extract-named-music music '(EventChord NoteEvent)))
-          (note-count (length (extract-named-music music 'NoteEvent)))
-          (add-beam
-           (lambda (event direction)
-             ;; Single notes are bare NoteEvents, which take the beam
-             ;; in their articulations
-             (let ((property (if (music-is-of-type? event 'event-chord)
-                                 'elements
-                                 'articulations)))
-               (set! (ly:music-property event property)
-                     (cons (make-music 'BeamEvent
-                                       'span-direction direction)
-                           (ly:music-property event property)))))))
-     ;; Add [ beaming directive to the first chord and ] to the last one
-     (add-beam (first events) START)
-     (add-beam (last events) STOP)
+   (let ((first-chord-already-found #f)
+         (last-chord #f)
+         (start-beam (make-music 'BeamEvent
+                                 'span-direction -1))
+         (end-beam (make-music 'BeamEvent
+                               'span-direction 1))
+         (note-count 0))
+     ;; Add [ beaming directive to the first chord
+     (music-map (lambda (event)
+                  (cond ((eqv? (ly:music-property event 'name) 'EventChord)
+                         (cond ((not first-chord-already-found)
+                                ;; the first ChordEvent: add start beam
+                                (set! first-chord-already-found #t)
+                                (set! (ly:music-property event 'elements)
+                                      (cons start-beam
+                                            (ly:music-property event 'elements))))
+                               (else (set! last-chord event))))
+                        ((eqv? (ly:music-property event 'name) 'NoteEvent)
+                         (set! note-count (1+ note-count))))
+                  event)
+                music)
+     ;; Add ] beaming directive to the last chord
+     (set! (ly:music-property last-chord 'elements)
+           (cons end-beam (ly:music-property last-chord 'elements)))
      ;; If there are 3 notes, add a *2/3 duration factor
      (if (= note-count 3)
          (music-map (lambda (event)
@@ -92,7 +100,7 @@ smallNotes =
                                  (dot-count (ly:duration-dot-count duration))
                                  (log (ly:duration-log duration)))
                             (set! (ly:music-property event 'duration)
-                                  (ly:make-duration log dot-count 2/3))))
+                                  (ly:make-duration log dot-count 2 3))))
                       event)
                     music)))
    #{
@@ -130,10 +138,10 @@ forceStemLength =
 #(define-music-function (length music) (number? ly:music?)
    #{
      \override Voice.Stem.details = #`((lengths . (,length))
-                                         (beamed-lengths . (,(- length 1.0)))
-                                         (beamed-minimum-free-lengths . (,(- length 1.0)))
-                                         (beamed-extreme-minimum-free-lengths . (,(- length 1.0)))
-                                         (stem-shorten . (1.0 0.5)))
+                                       (beamed-lengths . (,(- length 1.0)))
+                                       (beamed-minimum-free-lengths . (,(- length 1.0)))
+                                       (beamed-extreme-minimum-free-lengths . (,(- length 1.0)))
+                                       (stem-shorten . (1.0 0.5)))
      $music
      \revert Voice.Stem.details
    #})
@@ -153,8 +161,8 @@ altKeys =
        \once \override Staff.TimeSignature.text =
        #(markup #:override '(baseline-skip . 0)
                 #:number #:line (#:center-column (num1 den1)
-                                                #:hspace 0.5
-                                                #:center-column (num2 den2)))
+                                                 #:hspace 0.5
+                                                 #:center-column (num2 den2)))
      #}))
 
 fractionTime = \once \override Staff.TimeSignature.style = #'numbered

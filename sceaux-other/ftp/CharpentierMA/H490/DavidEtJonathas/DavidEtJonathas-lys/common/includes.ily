@@ -152,9 +152,9 @@
 
 #(define-public (include-score parser name)
    (add-music
-              (make-music 'Music
-                          'page-marker #t
-                          'page-label (string->symbol name)))
+    (make-music 'Music
+                'page-marker #t
+                'page-label (string->symbol name)))
    (parameterize ((*piece* name))
      (ly:parser-parse-string
       (ly:parser-clone)
@@ -183,9 +183,9 @@
                                     score-filename
                                     from-templates)
    (add-music
-              (make-music 'Music
-                          'page-marker #t
-                          'page-label (string->symbol name)))
+    (make-music 'Music
+                'page-marker #t
+                'page-label (string->symbol name)))
    (parameterize ((*piece* name))
      (ly:parser-parse-string
       (ly:parser-clone)
