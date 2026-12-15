@@ -45,7 +45,13 @@ last runs are `\version` lines and conversions such as `\times` to
 | 49397766938 | branch, KV525 before and after | KV525 score `-4.pdf` before, `eine-kleine-nachtmusik-mvt1.pdf` after, same MIDI |
 | 49443530572 | cancelled | three pieces of another agent, dropped |
 | 49444997701 | branch at 5e0404ac3 | 48 of 49, JPSFotF with entries, KV525 with scores; check-glyphs passes; 26 of 49 same MIDI notes |
+| 49487706177 | branch after the removal of appearance code | 48 of 49, JPSFotF with entries, KV525 with scores; check-glyphs passes; MIDI notes of all 247 files the same as in 49444997701 |
+| 49534141640 | vanduyse4 at c784743ea | engraves without the unterminated crescendo warnings; MIDI notes the same as in 49444997701 |
 
 Each failing step of the last run is a comparison step that reports MIDI
 differences, which the pull request explains, or the make step, which
 fails on SousaJP/JPSFotF until the tooling takes its parts as entries.
+
+The last commit of the workflow engraves only DuyseFv/vanduyse4
+(`vanduyse4.txt`); restore the three jobs of the commit before it to
+engrave every piece again.
