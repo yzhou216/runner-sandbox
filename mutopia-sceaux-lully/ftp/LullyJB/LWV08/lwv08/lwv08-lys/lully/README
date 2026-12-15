@@ -2,7 +2,7 @@ To make an A4 PDF score:
 $ lilypond lwv05.ly
 
 To make a letter PDF score:
-$ lilypond -dpaper-size=letter -o lwv05letter lwv05.ly
+$ lilypond -d letter -o lwv05letter lwv05.ly
 
 To use "modern" clefs (ie only G and F clefs), add the "-d modern-clefs"
 option.

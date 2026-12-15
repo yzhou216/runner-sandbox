@@ -2,6 +2,18 @@
 #(use-modules (srfi srfi-39) (ice-9 format))
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Paper size
+%%
+%% Default is A4
+%% -d letter or -d paper-size=letter to use letter paper size.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+#(define *use-letter-paper*
+   (make-parameter (or (ly:get-option 'letter)
+                       (equal? (format #f "~a" (ly:get-option 'paper-size))
+                               "letter"))))
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% \global auto include
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

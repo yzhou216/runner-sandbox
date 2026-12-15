@@ -2,16 +2,32 @@
 %%%
 %%% Author: Nicolas Sceaux <nicolas.sceaux@free.fr>
 %%%
+%% Paper size
 #(use-modules (srfi srfi-39))
+#(define-public *paper-size* (make-parameter 'a4))
+
+%%% Paper size options:
+%%% letter: Letter book option
+%%% hardcover: Hardcover 210x273 book option
+%%% otherwise: the paper-size option, A4 by default
+
+#(set! paper-alist
+       (cons '("hardcover" . (cons (* 209.55 mm) (* 273.1 mm)))
+             paper-alist))
+
+#(cond ((ly:get-option 'letter) (*paper-size* 'letter))
+       ((ly:get-option 'hardcover) (*paper-size* 'hardcover))
+       (else (*paper-size* (let ((size (ly:get-option 'paper-size)))
+                             (if (symbol? size) size (string->symbol size))))))
+
+#(set-default-paper-size (symbol->string (*paper-size*)))
+
 
 \paper {
   %% Page breaking
   #(define page-breaking ly:minimal-breaking)
-  page-limit-inter-system-space = ##t
-  page-limit-inter-system-space-factor = 1.4
 
   %% Margins, line width
-  page-top-space = #(* 5 mm)
   left-margin = 12\mm
   right-margin = 12\mm
   #(define line-width (- paper-width (* 24 mm)))
@@ -191,3 +207,26 @@
     \name StaffGroupNoBracket
   }
 }
+
+pageBreakCond =
+#(define-music-function (location parser paper-sizes) (list?)
+   (if (memq (*paper-size*) paper-sizes)
+       (make-music 'EventChord
+                   'page-marker #t
+                   'line-break-permission 'force
+                   'page-break-permission 'force
+                   'elements (list (make-music 'LineBreakEvent
+                                               'break-permission 'force)
+                                   (make-music 'PageBreakEvent
+                                               'break-permission 'force)))
+       (make-music 'Music 'void #t)))
+
+noPageBreakCond =
+#(define-music-function (location parser paper-sizes) (list?)
+   (if (memq (*paper-size*) paper-sizes)
+       (make-music 'EventChord
+                   'page-marker #t
+                   'page-break-permission 'forbid
+                   'elements (list (make-music 'PageBreakEvent
+                                               'break-permission '())))
+       (make-music 'Music 'void #t)))
