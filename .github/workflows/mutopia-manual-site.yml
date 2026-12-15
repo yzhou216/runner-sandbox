@@ -54,7 +54,7 @@ jobs:
         working-directory: mutopia
         run: |
           nix develop --command make manual 2>&1 | tee ../out/make-manual.log
-          nix develop --command info --file=build/manual/mutopia.info --output=- Top | sed -n '1,20p'
+          nix develop --command info --file=build/manual/mutopia.info --output=- | sed -n '1,20p'
           cp build/manual/mutopia.info ../out/
       - if: always()
         uses: actions/upload-artifact@v7
