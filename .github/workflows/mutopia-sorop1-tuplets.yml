@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# The sorop1 book of the Mutopia Project before and after the removal of
+# its \omit TupletNumber lines.  The job engraves both versions with the
+# LilyPond of the flake, then engraves them again with event-listener.ly,
+# which writes the music events of each context to .notes files, and
+# fails if the events differ or if either version fails to engrave.
+name: mutopia sorop1 tuplets
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  # Tip of collection-pages after the removal
+  NEW: 844f1415de0def6a73b5c3ebef94dfb843ca5a76
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia
+jobs:
+  sorop1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: MutopiaProject/MutopiaProject
+          ref: ${{ env.NEW }}
+          path: mutopia
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave both versions
+        run: |
+          for v in OLD NEW; do
+            mkdir -p "../out/$v/plain" "../out/$v/events"
+            if [ "$v" = OLD ]; then
+              # Version at 148d2bd81, the tip before the removal
+              cp ../sandbox/mutopia-sorop1-tuplets/boekje-old.ly "../out/$v/plain/boekje.ly"
+            else
+              cp collections/sorop1/boekje.ly "../out/$v/plain/boekje.ly"
+            fi
+            { echo '\include "event-listener.ly"'; cat "../out/$v/plain/boekje.ly"; } >"../out/$v/events/boekje.ly"
+            for kind in plain events; do
+              (cd "../out/$v/$kind" && nix develop "$GITHUB_WORKSPACE/mutopia" --command lilypond boekje.ly) >"../out/$v-$kind.log" 2>&1
+              ls -l "../out/$v/$kind"
+            done
+          done
+      - name: Compare the events and the warnings
+        run: |
+          cd ../out
+          ls OLD/events/*.notes
+          diff -r -x '*.pdf' -x '*.ly' OLD/events NEW/events
+          for v in OLD NEW; do echo "$v warnings: $(grep -c -i warning "$v-plain.log")"; done
+          diff <(grep -i warning OLD-plain.log | sed 's/^[^:]*:[0-9]*:[0-9]*: //' | sort) \
+            <(grep -i warning NEW-plain.log | sed 's/^[^:]*:[0-9]*:[0-9]*: //' | sort) || true
+      - if: always()
+        run: tar -cf ../out.tar -C .. out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out.tar
