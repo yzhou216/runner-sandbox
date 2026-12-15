@@ -40,6 +40,8 @@ while IFS= read -r file; do
   while IFS= read -r p; do
     [[ -n $p && $file == ftp/$p/* ]] && piece=$p
   done <"$list"
+  # File of a piece of another list
+  [[ -n $piece ]] || continue
   declared=$(find "ftp/$piece" -type f \( -name '*.ly' -o -name '*.ily' -o -name '*.lyi' \) ! -name '.*' -print0 |
     xargs -r --null sed -nE "s/${version_re}.*/\\2/p" | sort -uV)
   lowest=${declared%%$'\n'*}

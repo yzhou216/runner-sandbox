@@ -1,0 +1,58 @@
+diff --git a/build-aux/engrave-piece.sh b/build-aux/engrave-piece.sh
+index d45514caf..eeab25925 100755
+--- a/build-aux/engrave-piece.sh
++++ b/build-aux/engrave-piece.sh
+@@ -275,7 +275,7 @@ if [[ $status == ok ]]; then
+         SOURCE_DATE_EPOCH=$epoch TMPDIR=$work/tmp \
+           lilypond "${opts[@]}" "${extra[@]}" --output="$work/$tag/$output" "$file" </dev/null) 2>>"$log"; then
+         status=failed
+-        break 2
++        continue 2
+       fi
+     done
+     [[ -n $first || ! -f $work/a4/$output.pdf ]] || first=$output
+diff --git a/ftp/HandelGF/HWV56/Messiah/scores b/ftp/HandelGF/HWV56/Messiah/scores
+new file mode 100644
+index 000000000..f419230b3
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/scores
+@@ -0,0 +1,15 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++Haendel/Oratorio/Messiah/main.ly Messiah -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-violino1 -dpart=violino1 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-violino2 -dpart=violino2 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-violino3 -dpart=violino3 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-viola -dpart=viola -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-oboe1 -dpart=oboe1 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-oboe2 -dpart=oboe2 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part.ly Messiah-bassi -dpart=bassi -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-tromba.ly Messiah-tromba1 -dpart=tromba1 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-tromba.ly Messiah-tromba2 -dpart=tromba2 -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-tympani.ly Messiah-tympani -dpart=tympani -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-vocal.ly Messiah-vocal -dpart=vocal -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-keyboard.ly Messiah-keyboard -dpart=keyboard -dinclude-settings=Messiah-header.ly
++Haendel/Oratorio/Messiah/part-vocal-keyboard.ly Messiah-vocal-keyboard -dpart=vocal-keyboard -dinclude-settings=Messiah-header.ly
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/scores b/ftp/LullyJB/LWV61/LWV61Phaeton/scores
+new file mode 100644
+index 000000000..00455081d
+--- /dev/null
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/scores
+@@ -0,0 +1,10 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++Lully/Opera/LWV61Phaeton/main.ly LWV61Phaeton -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-dessus1 -dpart=dessus1 -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-dessus2 -dpart=dessus2 -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-haute-contre -dpart=haute-contre -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-taille -dpart=taille -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-quinte -dpart=quinte -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-basse -dpart=basse -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part.ly LWV61Phaeton-voix -dpart=voix -dinclude-settings=LWV61Phaeton-header.ly
++Lully/Opera/LWV61Phaeton/part-bc.ly LWV61Phaeton-basse-continue -dpart=basse-continue -dinclude-settings=LWV61Phaeton-header.ly
+diff --git a/ftp/RoyerJNP/PremierLivre/scores b/ftp/RoyerJNP/PremierLivre/scores
+new file mode 100644
+index 000000000..f9da2b7e5
+--- /dev/null
++++ b/ftp/RoyerJNP/PremierLivre/scores
+@@ -0,0 +1,2 @@
++# Scores that build-aux/engrave-piece.sh engraves: file, output name, options
++PancraceRoyer/PremierLivre/main.ly PremierLivre -dinclude-settings=PremierLivre-header.ly
