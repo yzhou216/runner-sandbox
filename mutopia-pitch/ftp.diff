@@ -597,6 +597,20 @@ index 7641c538b..77848a9a5 100644
                                           "?"))
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
+index 44434b3aa..93a79cf35 100644
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
+@@ -244,7 +244,8 @@ dpts =
+      (let ((pitches '()))
+        (music-map (lambda (m)
+                     (if (eqv? (ly:music-property m 'name) 'NoteEvent)
+-                        (set! pitches (cons (ly:music-property m 'pitch) pitches))))
++                        (set! pitches (cons (ly:music-property m 'pitch) pitches)))
++                    m)
+                   chord)
+        (let ((chord16. (make-music 'EventChord
+                                    'elements (map (lambda (pitch)
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
 index ef9e007e9..6aeef0c82 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
