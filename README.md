@@ -10,11 +10,12 @@ The 43 pieces of the `syntax` workstream (`mutopia/lists/syntax.tsv` of
 <https://github.com/yzhou216/runner-sandbox/tree/mutopia/2026-12-14-fix-plan>)
 fail with LilyPond 2.26.0 on a syntax error, and SousaJP/TheGladiator,
 TheInvincibleEagle, and TheLibertyBell fail `make check-glyphs` on U+0095
-in their taglines.  The fixes are the 16 commits of the branch
+in their taglines.  The fixes are the 32 commits of the branch
 `treewide/syntax` of MutopiaProject/MutopiaProject, draft pull request
 <https://github.com/MutopiaProject/MutopiaProject/pull/1181>, head
-7958103c2.  They follow doc/engraving.texi (#1174) and add no appearance
-code apart from the output of convert-ly on code the pieces already had.
+cea390b27.  Each file changes in one commit.  They follow
+doc/engraving.texi (#1174) and add no appearance code apart from the output
+of convert-ly on code the pieces already had.
 
 [mutopia-syntax/list.txt](mutopia-syntax/list.txt) holds the 46 pieces, and
 [mutopia-syntax/patches](mutopia-syntax/patches) the commits as
@@ -45,6 +46,10 @@ pitch with `compare.py` and `midi-notes.py`.  Every job ran on
   files of the `after` job are the same as in 49393345235 by
   `midi-notes.py`.  The only new warnings are two over-full pages of
   PS-chopin-25-02, compressed.
+
+The 32 commits of cea390b27 regroup those 16 by piece, so that each file
+changes in one commit.  Their tree is the same as that of 7958103c2, and
+they were not engraved again.
 
 Each run fails as a whole because the `after` job fails at the MIDI step,
 where 19 pieces differ; its engraving step succeeds.  The numbers of

@@ -1,8 +1,8 @@
-From 4556a0095721f919bcb2eeeda4617358fd4d4edf Mon Sep 17 00:00:00 2001
+From b39aa3e8ffe9037087aa50f84c8d38ba0054a74c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Mon, 14 Dec 2026 23:18:27 -0800
-Subject: [PATCH 10/16] ChopinFF/O10/chopin-op-10-09-wfi: remove the italic
- override from \layout
+Date: Tue, 15 Dec 2026 04:06:54 -0800
+Subject: [PATCH 05/32] ChopinFF/O10/chopin-op-10-09-wfi: remove the italic
+ override in \layout
 
 In \layout, \context Staff followed by \override TextScript
 #'font-shape = #'italic is a syntax error in LilyPond 2.26: "unexpected

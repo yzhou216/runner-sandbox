@@ -1,0 +1,77 @@
+From 3d443e48fd093b1c42e6b37ee0e24087b213dfd5 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 15 Dec 2026 04:06:56 -0800
+Subject: [PATCH 29/32] Traditional/Foundation: update to LilyPond 2.26
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Foundation.ly declares LilyPond 2.4.0, and its tagline is a LaTeX string
+joined with + to the header fields footer and maintainer, which LilyPond
+2.26 cannot parse.
+
+- Run convert-ly --edit --to=2.26.0 of LilyPond 2.26.0 on the file, from
+  the declared version.  It leaves the tagline as it is.
+- Write the tagline as a markup column with the same text, without font
+  sizes, typewriter type, or spacing: the footer, "This music is part of
+  the Mutopia project:", and the address of the project, then "It has
+  been typeset by" the maintainer, "Copyright © The Mutopia Project &"
+  the maintainer "2004.", and the license, CC BY-SA 2.0, with its
+  address and the postal address of Creative Commons, in three lines.
+- Format the file with nix fmt, as e8ecb06c0 did for the tree, which the
+  treefmt check of the flake requires.  It changes only whitespace.
+---
+ ftp/Traditional/Foundation/Foundation.ly | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/ftp/Traditional/Foundation/Foundation.ly b/ftp/Traditional/Foundation/Foundation.ly
+index 76b49ada7..99415e07f 100644
+--- a/ftp/Traditional/Foundation/Foundation.ly
++++ b/ftp/Traditional/Foundation/Foundation.ly
+@@ -18,7 +18,13 @@
+   style = "Hymn"
+ 
+   footer = "Mutopia-2005/01/18-89"
+-  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\thefooter\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset by " + \maintainer + ". Copyright \\copyright \\ The Mutopia Project \\& "+ \maintainer + " 2004.} \\makebox[188mm][c]{\\footnotesize This work is licensed under the Creative Commons Attribution-ShareAlike License. To view a copy of that license visit} \\makebox[188mm][c]{\\texttt{http://creativecommons.org/licenses/by-sa/2.0/} \\footnotesize or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA.}}}"
++  tagline = \markup \center-column {
++    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
++    \concat { "It has been typeset by " \fromproperty #'header:maintainer ". Copyright © The Mutopia Project & " \fromproperty #'header:maintainer " 2004." }
++    "This work is licensed under the Creative Commons Attribution-ShareAlike License."
++    \line { "To view a copy of that license visit" "http://creativecommons.org/licenses/by-sa/2.0/" }
++    "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA."
++  }
+ }
+ 
+ %{
+@@ -41,7 +47,7 @@
+ %}
+ 
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ global= {
+   \key g \major
+@@ -188,7 +194,7 @@ accomp=\chordmode{
+   <<
+     \context ChordNames = "top" {
+       \set ChordNames.chordChanges = ##t
+-      \override ChordName   #'style = #`banter
++      \override ChordName.style = #`banter
+       \accomp
+     }
+     \context ChoirStaff <<
+@@ -214,7 +220,10 @@ accomp=\chordmode{
+   \layout{
+     indent = 0.0\pt
+   }
++
+   \midi {
+     \tempo 4 = 160
+   }
++
++
+ }
+-- 
+2.56.1
+

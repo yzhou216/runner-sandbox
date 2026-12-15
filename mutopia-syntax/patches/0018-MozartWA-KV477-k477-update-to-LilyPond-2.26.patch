@@ -1,0 +1,667 @@
+From 5d609f5b5aa6bf30ea746fb154dcc0c8d246db88 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 15 Dec 2026 04:06:55 -0800
+Subject: [PATCH 18/32] MozartWA/KV477/k477: update to LilyPond 2.26
+
+The files of the piece declare LilyPond 2.4.0 or no version, and the
+tagline in k477-lys/k477-header.ly is a LaTeX string joined with + to
+the header fields footer and maintainer, which LilyPond 2.26 cannot
+parse.
+
+- Run convert-ly --edit --to=2.26.0 of LilyPond 2.26.0 on the files of
+  k477-lys: from 2.4.0 on the 11 that declare it, and with --from=2.4.0
+  --no-version on those that declare no version, as the build does in
+  its scratch copy.  It changes 23 files and leaves the tagline as it
+  is.
+- Write the tagline as a markup column with the same text, without font
+  sizes, typewriter type, or spacing: the footer, "This music is part of
+  the Mutopia project:", and the address of the project, then "It has
+  been typeset and placed in the public domain by" the maintainer, and
+  "Unrestricted modification and redistribution is permitted and
+  encouraged---copy this music and share it!", where the --- of LaTeX is
+  \char ##x2014.
+- Format the files with nix fmt, as e8ecb06c0 did for the tree, which
+  the treefmt check of the flake requires.  It changes only whitespace,
+  in five files.
+---
+ .../k477/k477-lys/k477-basset-horn-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-basset-horn.ly   | 10 +--
+ .../KV477/k477/k477-lys/k477-cello-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-cello.ly         |  6 +-
+ .../KV477/k477/k477-lys/k477-clarinet-part.ly |  2 +-
+ .../KV477/k477/k477-lys/k477-clarinet.ly      | 13 ++--
+ ftp/MozartWA/KV477/k477/k477-lys/k477-defs.ly |  3 +-
+ .../KV477/k477/k477-lys/k477-header.ly        |  6 +-
+ .../KV477/k477/k477-lys/k477-horn1-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-horn1.ly         | 10 +--
+ .../KV477/k477/k477-lys/k477-horn2-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-horn2.ly         |  6 +-
+ ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly |  4 +-
+ .../KV477/k477/k477-lys/k477-oboe1-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-oboe1.ly         |  4 +-
+ .../KV477/k477/k477-lys/k477-oboe2-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-oboe2.ly         |  4 +-
+ .../KV477/k477/k477-lys/k477-score.ly         | 70 +++++++++----------
+ .../KV477/k477/k477-lys/k477-viola-part.ly    |  2 +-
+ .../KV477/k477/k477-lys/k477-viola.ly         |  6 +-
+ .../KV477/k477/k477-lys/k477-violin1-part.ly  | 46 ++++++------
+ .../KV477/k477/k477-lys/k477-violin1.ly       |  6 +-
+ .../KV477/k477/k477-lys/k477-violin2-part.ly  |  4 +-
+ .../KV477/k477/k477-lys/k477-violin2.ly       |  6 +-
+ 24 files changed, 111 insertions(+), 109 deletions(-)
+
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly
+index 0f47a3f8e..d4bc298d2 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly
+@@ -4,7 +4,7 @@ bassetHorn = \relative g
+   \time 2/2
+   \clef bass
+   \transposition f
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   | R1*2
+   | << { d1(-\p } { s2-\< s2-\> } >>
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly
+index 965c348b2..1b8a47718 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,9 +8,11 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup {
+-      \column < "Corno di"
+-      "bassetto in F" >
++    \set Staff.instrumentName = \markup {
++      \column {
++        "Corno di"
++        "bassetto in F"
++      }
+     }
+     \set Staff.midiInstrument = #"clarinet"
+ 
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-cello-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-cello-part.ly
+index 1f64a1e27..cb261ad41 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-cello-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-cello-part.ly
+@@ -3,7 +3,7 @@ cello = \relative c
+   \key c \minor
+   \clef bass
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   R1*8
+   | c1-\p
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-cello.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-cello.ly
+index 8b1d12d20..49dc135ae 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-cello.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-cello.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,8 +8,8 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Violoncello" }
+-    \set Staff.midiInstrument = #"orchestral strings"
++    \set Staff.instrumentName = \markup { "Violoncello" }
++    \set Staff.midiInstrument = #"orchestral harp"
+ 
+     \new Voice { << { \cello } { \markings } >> }
+   }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet-part.ly
+index 6222edf93..ab08edaff 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet-part.ly
+@@ -3,7 +3,7 @@ clarinet = \relative es''
+   \key d \minor
+   \time 2/2
+   \transposition bes
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   | R1*4
+   | << { c1-\p ~ } { s2-\< s2-\> } >>
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet.ly
+index 47837a993..ddacd967a 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-clarinet.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,13 +8,12 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup
++    \set Staff.instrumentName = \markup
+     {
+-      \column
+-      <
+-      "Clarinetto"
+-      { "in B" \smaller \flat }
+-      >
++      \column {
++        "Clarinetto"
++        { "in B" \smaller \flat }
++      }
+     }
+     \set Staff.midiInstrument = #"clarinet"
+ 
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-defs.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-defs.ly
+index 8297b8a84..4a60f9dd2 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-defs.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-defs.ly
+@@ -1,7 +1,6 @@
+ markings =
+ {
+-  \once \override TextScript
+-  #'extra-offset = #'(0 . 3)
++  \once \override TextScript.extra-offset = #'(0 . 3)
+ 
+   s1^\markup { \huge \bold { "Adagio." } }
+ }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-header.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-header.ly
+index 370e83a2d..c5b7b00c1 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-header.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-header.ly
+@@ -17,5 +17,9 @@
+   lastupdated = "2004-10-31"
+ 
+   footer = "Mutopia-2004/10/31-448"
+-  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
++  tagline = \markup \center-column {
++    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
++    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
++    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
++  }
+ }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1-part.ly
+index 761d6ed78..db9ed76ad 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1-part.ly
+@@ -3,7 +3,7 @@ hornI = \relative d''
+   \key a \minor
+   \time 2/2
+   \transposition es
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   R1*2
+   | << { d1-\p } { s2-\< s2-\> } >>
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly
+index c419ad20f..1bd996be4 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,9 +8,11 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup {
+-      \column < "Corno I"
+-      { "in E" \smaller \flat } >
++    \set Staff.instrumentName = \markup {
++      \column {
++        "Corno I"
++        { "in E" \smaller \flat }
++      }
+     }
+     \set Staff.midiInstrument = #"french horn"
+ 
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2-part.ly
+index bac435608..9f979fd7f 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2-part.ly
+@@ -3,7 +3,7 @@ hornII = \relative d'
+   \clef "G_8"
+   \key c \major
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   R1*2
+   | << { d1-\p } { s2-\< s2-\> } >>
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2.ly
+index a8791c9a9..743dcc6d0 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn2.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,8 +8,8 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup {
+-      \column < "Corno II" "in C basso" >
++    \set Staff.instrumentName = \markup {
++      \column { "Corno II" "in C basso" }
+     }
+     \set Staff.midiInstrument = #"french horn"
+ 
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly
+index 16d094cc9..8882189ec 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly
+@@ -1,4 +1,4 @@
+-\midi
+-{
++
++\midi {
+   \tempo 4 = 52
+ }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1-part.ly
+index d69d05f04..e37d786ca 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1-part.ly
+@@ -2,7 +2,7 @@ oboeI = \relative es''
+ {
+   \key c \minor
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   << { es1(-\p } { s2-\< s2-\> } >>
+   | d4)-\! r r2
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1.ly
+index 5e91a974e..41efe97c1 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe1.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,7 +8,7 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Oboe I" }
++    \set Staff.instrumentName = \markup { "Oboe I" }
+     \set Staff.midiInstrument = #"oboe"
+ 
+     \new Voice { << { \oboeI } { \markings } >> }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2-part.ly
+index c7ce0fde2..214340fad 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2-part.ly
+@@ -2,7 +2,7 @@ oboeII = \relative es''
+ {
+   \key c \minor
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   << { c1(-\p } { s2-\< s2-\> } >>
+   | b4)-\! r r2
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2.ly
+index a2c660e78..d8f56d676 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-oboe2.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,7 +8,7 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Oboe II" }
++    \set Staff.instrumentName = \markup { "Oboe II" }
+     \set Staff.midiInstrument = #"oboe"
+ 
+     \new Voice { << { \oboeII } { \markings } >> }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-score.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-score.ly
+index 872d2831e..8adee11be 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-score.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-score.ly
+@@ -1,5 +1,5 @@
+-\version "2.4.0"
+-\encoding "latin1"
++\version "2.26.0"
++
+ 
+ #(set-global-staff-size 15)
+ 
+@@ -24,21 +24,20 @@
+     \new StaffGroup
+     <<
+       \new Staff {
+-        \set Staff.instrument = \markup { "Oboi" }
++        \set Staff.instrumentName = \markup { "Oboi" }
+         \set Staff.midiInstrument = #"oboe"
+-        \partcombine
++        \partCombine
+         { << { \oboeI } { \markings } >> }
+         { \oboeII }
+       }
+ 
+       \new Staff {
+-        \set Staff.instrument = \markup
++        \set Staff.instrumentName = \markup
+         {
+-          \column
+-          <
+-          "Clarinetto"
+-          { "in B" \smaller \flat }
+-          >
++          \column {
++            "Clarinetto"
++            { "in B" \smaller \flat }
++          }
+         }
+         \set Staff.midiInstrument = #"clarinet"
+ 
+@@ -49,14 +48,13 @@
+     \new StaffGroup
+     <<
+       \new Staff {
+-        \set Staff.instrument = \markup
++        \set Staff.instrumentName = \markup
+         {
+-          \column
+-          <
+-          "Corno di"
+-          "bassetto"
+-          "in F"
+-          >
++          \column {
++            "Corno di"
++            "bassetto"
++            "in F"
++          }
+         }
+         \set Staff.midiInstrument = #"clarinet"
+ 
+@@ -64,13 +62,12 @@
+       }
+ 
+       \new Staff {
+-        \set Staff.instrument = \markup
++        \set Staff.instrumentName = \markup
+         {
+-          \column
+-          <
+-          "Corno I"
+-          { "in E" \smaller \flat }
+-          >
++          \column {
++            "Corno I"
++            { "in E" \smaller \flat }
++          }
+         }
+         \set Staff.midiInstrument = #"french horn"
+ 
+@@ -78,13 +75,12 @@
+       }
+ 
+       \new Staff {
+-        \set Staff.instrument = \markup
++        \set Staff.instrumentName = \markup
+         {
+-          \column
+-          <
+-          "Corno II"
+-          "in C (basso)"
+-          >
++          \column {
++            "Corno II"
++            "in C (basso)"
++          }
+         }
+         \set Staff.midiInstrument = #"french horn"
+ 
+@@ -97,27 +93,27 @@
+       \new GrandStaff
+       <<
+         \new Staff {
+-          \set Staff.instrument = \markup { "Violini I" }
+-          \set Staff.midiInstrument = #"orchestral strings"
++          \set Staff.instrumentName = \markup { "Violini I" }
++          \set Staff.midiInstrument = #"orchestral harp"
+           \new Voice { \violinI }
+         }
+ 
+         \new Staff {
+-          \set Staff.instrument = \markup { "Violini II" }
+-          \set Staff.midiInstrument = #"orchestral strings"
++          \set Staff.instrumentName = \markup { "Violini II" }
++          \set Staff.midiInstrument = #"orchestral harp"
+           \new Voice { \violinII }
+         }
+       >>
+ 
+       \new Staff {
+-        \set Staff.instrument = \markup { "Viola" }
+-        \set Staff.midiInstrument = #"orchestral strings"
++        \set Staff.instrumentName = \markup { "Viola" }
++        \set Staff.midiInstrument = #"orchestral harp"
+         \new Voice { \viola }
+       }
+ 
+       \new Staff {
+-        \set Staff.instrument = \markup { "Violoncello" }
+-        \set Staff.midiInstrument = #"orchestral strings"
++        \set Staff.instrumentName = \markup { "Violoncello" }
++        \set Staff.midiInstrument = #"orchestral harp"
+         \new Voice { \cello }
+       }
+     >>
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-viola-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-viola-part.ly
+index 785fb7c6c..379cb8489 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-viola-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-viola-part.ly
+@@ -3,7 +3,7 @@ viola = \relative c'
+   \key c \minor
+   \clef alto
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   R1*8
+   | c1-\p
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-viola.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-viola.ly
+index 89338a7ff..6c0edc39d 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-viola.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-viola.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,8 +8,8 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Viola" }
+-    \set Staff.midiInstrument = #"orchestral strings"
++    \set Staff.instrumentName = \markup { "Viola" }
++    \set Staff.midiInstrument = #"orchestral harp"
+ 
+     \new Voice { << { \viola } { \markings } >> }
+   }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1-part.ly
+index f614f5b68..21051e326 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1-part.ly
+@@ -2,8 +2,8 @@ violinI = \relative as'
+ {
+   \key c \minor
+   \time 2/2
+-  \override Hairpin #'minimum-length = #5
+-  \override TupletBracket #'bracket-visibility = #'if-no-beam
++  \override Hairpin.minimum-length = #5
++  \override TupletBracket.bracket-visibility = #'if-no-beam
+ 
+   R1*7
+   | r8 as(-\p g fis g d es b)
+@@ -14,15 +14,15 @@ violinI = \relative as'
+   | as(-\p g b d g b d g)
+   | as(-\f g d es) b( c) fis,( g)
+   | es4 r r2
+-  | r8 d'(-\f f) f-| f4. g32( f es d
++  | r8 d'(-\f f) f-! f4. g32( f es d
+   | es4) r r2
+-  | r8 b(-\f as') as-| as4. g32( f es d
++  | r8 b(-\f as') as-! as4. g32( f es d
+   | es4) r r2
+-  | r r8 bes!(-\f bes') bes-|
+-  | bes4 ~ bes8. g32 es bes8 bes( bes') bes-|
++  | r r8 bes!(-\f bes') bes-!
++  | bes4 ~ bes8. g32 es bes8 bes( bes') bes-!
+ 
+   % 20
+-  | bes4 ~ bes8. f32 d bes8 bes( bes') bes-|
++  | bes4 ~ bes8. f32 d bes8 bes( bes') bes-!
+   | bes8-\p bes,4 ces bes a8
+   | bes4 r r c?8.( bes16)
+   | bes4 r r c8.( bes16)
+@@ -38,26 +38,26 @@ violinI = \relative as'
+   | d8( c) r f16( d) f8( es) r e16( c)
+   | c'8( c,) r c16(-\p b) c8( es d c)
+   | b( d) r d16(-\f g,) g'8( c,) b( f')
+-  | es4 r r8 g,8( es') es-|
+-  | es4..( \times 2/3 { d32 c b } c8) c( g') g-|
+-  | g4..( \times 2/3 { f32 es d } es8) c( g') g-|
+-  | g4..( \times 2/3 { f32 es d } es4.) g,32( f es d
+-  | es4..) \tupletDown \times 2/3 { d32( c b } \tupletNeutral
+-  c8.[) c'32( d)] es8.[ \times 2/3 { f32( g a] }
+-  | bes?4.) f,32( es d c) bes8 bes'( bes') bes-|
++  | es4 r r8 g,8( es') es-!
++  | es4..( \tuplet 3/2 { d32 c b } c8) c( g') g-!
++  | g4..( \tuplet 3/2 { f32 es d } es8) c( g') g-!
++  | g4..( \tuplet 3/2 { f32 es d } es4.) g,32( f es d
++  | es4..) \tupletDown \tuplet 3/2 { d32( c b } \tupletNeutral
++  c8.[) c'32( d)] es8.[ \tuplet 3/2 { f32( g a] }
++  | bes?4.) f,32( es d c) bes8 bes'( bes') bes-!
+ 
+   % 40
+-  | bes4.. \times 2/3 { as?32( g f } g8) bes,( g') g-|
+-  | g4. es32( f g a bes4..) \times 2/3 { d,32( es f }
+-  | g4..) \tupletDown \times 2/3 { g,32( as? bes } \tupletNeutral
+-  c4..) \times 2/3 { es,32( d c }
+-  | bes4..) \times 2/3 { g''32( f es } d8)( f) f,( as)
++  | bes4.. \tuplet 3/2 { as?32( g f } g8) bes,( g') g-!
++  | g4. es32( f g a bes4..) \tuplet 3/2 { d,32( es f }
++  | g4..) \tupletDown \tuplet 3/2 { g,32( as? bes } \tupletNeutral
++  c4..) \tuplet 3/2 { es,32( d c }
++  | bes4..) \tuplet 3/2 { g''32( f es } d8)( f) f,( as)
+   | g8 es4-\p g bes des8 ~
+   | des bes4 g e c8 ~
+   | c f4 as c es8 ~
+   | es c4 a fis d8 ~
+-  | d g(-\f g') g-| g4. f32( es d c
+-  | b8) d( g) g-| g4. f32( es d c
++  | d g(-\f g') g-! g4. f32( es d c
++  | b8) d( g) g-! g4. f32( es d c
+ 
+   % 50
+   | b8) as?( g fis g d es b)
+@@ -66,9 +66,9 @@ violinI = \relative as'
+   | b(-\p c d g, as a bes b)
+   | c-\f es( f fis g as a b)
+   | c4 r r2
+-  | r8 d(-\f f) f-| f4. g32( f es d
++  | r8 d(-\f f) f-! f4. g32( f es d
+   | es4) r r2
+-  | r8 b(-\f as') as-| as4. g32( f es d
++  | r8 b(-\f as') as-! as4. g32( f es d
+   | es8) c( c') c c2 ~
+ 
+   % 60
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1.ly
+index 4e4a61151..40b05f74e 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin1.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,8 +8,8 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Violino I" }
+-    \set Staff.midiInstrument = #"orchestral strings"
++    \set Staff.instrumentName = \markup { "Violino I" }
++    \set Staff.midiInstrument = #"orchestral harp"
+ 
+     \new Voice { << { \violinI } { \markings } >> }
+   }
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2-part.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2-part.ly
+index 46c51fbd3..eee7f36cd 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2-part.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2-part.ly
+@@ -2,7 +2,7 @@ violinII = \relative es'
+ {
+   \key c \minor
+   \time 2/2
+-  \override Staff.Hairpin #'minimum-length = #5
++  \override Staff.Hairpin.minimum-length = #5
+ 
+   R1*8
+   | es1-\p
+@@ -24,7 +24,7 @@ violinII = \relative es'
+   | ges'1-\p
+   | f4 r r ges8.( f16)
+   | f4 r r ges8.( f16)
+-  | f4 \once \override TextScript #'extra-offset = #'(0 . -1.5)
++  | f4 \once \override TextScript.extra-offset = #'(0 . -1.5)
+   f(-\markup { \italic "cresc." } g! as)
+   | g-\p es2 d4
+   | es2. f8( b)
+diff --git a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2.ly
+index 9a94bda39..8851236ed 100644
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2.ly
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-violin2.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \include "k477-header.ly"
+ \include "k477-defs.ly"
+@@ -8,8 +8,8 @@
+   \new Staff {
+     \set Score.skipBars = ##t
+ 
+-    \set Staff.instrument = \markup { "Violino II" }
+-    \set Staff.midiInstrument = #"orchestral strings"
++    \set Staff.instrumentName = \markup { "Violino II" }
++    \set Staff.midiInstrument = #"orchestral harp"
+ 
+     \new Voice { << { \violinII } { \markings } >> }
+   }
+-- 
+2.56.1
+

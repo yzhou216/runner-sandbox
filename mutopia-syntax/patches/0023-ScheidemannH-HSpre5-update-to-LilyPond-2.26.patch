@@ -1,0 +1,66 @@
+From 9ff8b0039a6d69c42ef9bdf9f07ea80ad58184cf Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 15 Dec 2026 04:06:55 -0800
+Subject: [PATCH 23/32] ScheidemannH/HSpre5: update to LilyPond 2.26
+
+HSpre5.ly declares LilyPond 2.4.0, and its tagline is a LaTeX string
+joined with + to the header fields footer and maintainer, which LilyPond
+2.26 cannot parse.
+
+- Run convert-ly --edit --to=2.26.0 of LilyPond 2.26.0 on the file, from
+  the declared version.  It leaves the tagline as it is.
+- Write the tagline as a markup column with the same text, without font
+  sizes, typewriter type, or spacing: the footer, "This music is part of
+  the Mutopia project:", and the address of the project, then "It has
+  been typeset and placed in the public domain by" the maintainer, and
+  "Unrestricted modification and redistribution is permitted and
+  encouraged---copy this music and share it!", where the --- of LaTeX is
+  \char ##x2014.
+- Format the file with nix fmt, as e8ecb06c0 did for the tree, which the
+  treefmt check of the flake requires.  It changes only whitespace.
+---
+ ftp/ScheidemannH/HSpre5/HSpre5.ly | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/ftp/ScheidemannH/HSpre5/HSpre5.ly b/ftp/ScheidemannH/HSpre5/HSpre5.ly
+index 532deab3a..bb0b3dfcd 100644
+--- a/ftp/ScheidemannH/HSpre5/HSpre5.ly
++++ b/ftp/ScheidemannH/HSpre5/HSpre5.ly
+@@ -2,7 +2,7 @@
+ % convert-ly -> Lilypond 2.4.2 by Chris Sawer <chris@mutopiaproject.org>
+ % Last changed on 2/Jan/2005
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ \header {
+   filename = "HSpre5.ly"
+@@ -21,7 +21,11 @@
+   lastupdated = "2005-01-02"
+ 
+   footer = "Mutopia-2005/01/02-112"
+-  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
++  tagline = \markup \center-column {
++    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
++    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
++    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
++  }
+ }
+ 
+ #(set-global-staff-size 20)
+@@ -331,8 +335,11 @@ bass = \context Voice = "four"  \relative c {
+       \bass
+     >>
+   >>
++
+   \midi {
+     \tempo 4 = 90
+   }
+-  \layout { linewidth = 19.0\cm }
++
++
++  \layout { line-width = 19.0\cm }
+ }
+-- 
+2.56.1
+

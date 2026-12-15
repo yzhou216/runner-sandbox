@@ -1,0 +1,92 @@
+From 0effb088d858a0642e433ad621c0a96ced112818 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 15 Dec 2026 04:06:55 -0800
+Subject: [PATCH 14/32] JarmanT/Lyngham: update to LilyPond 2.26
+
+Lyngham.ly declares LilyPond 2.4.0, and its tagline is a LaTeX string
+joined with + to the header fields footer and maintainer, which LilyPond
+2.26 cannot parse.
+
+- Run convert-ly --edit --to=2.26.0 of LilyPond 2.26.0 on the file, from
+  the declared version.  It leaves the tagline as it is.
+- Write the tagline as a markup column with the same text, without font
+  sizes, typewriter type, or spacing: the footer, "This music is part of
+  the Mutopia project:", and the address of the project, then "It has
+  been typeset and placed in the public domain by" the maintainer, and
+  "Unrestricted modification and redistribution is permitted and
+  encouraged---copy this music and share it!", where the --- of LaTeX is
+  \char ##x2014.
+- Format the file with nix fmt, as e8ecb06c0 did for the tree, which the
+  treefmt check of the flake requires.  It changes only whitespace.
+---
+ ftp/JarmanT/Lyngham/Lyngham.ly | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/ftp/JarmanT/Lyngham/Lyngham.ly b/ftp/JarmanT/Lyngham/Lyngham.ly
+index 902db9493..03fc2ab61 100644
+--- a/ftp/JarmanT/Lyngham/Lyngham.ly
++++ b/ftp/JarmanT/Lyngham/Lyngham.ly
+@@ -18,7 +18,11 @@
+   lastmodified = "2005/Jan/23"
+ 
+   footer = "Mutopia-2005/01/23-178"
+-  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
++  tagline = \markup \center-column {
++    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
++    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
++    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
++  }
+ }
+ 
+ %{
+@@ -36,7 +40,7 @@
+ 	find).  Some sources put the composition date as 1803.
+ %}
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ global =  {
+   \set Staff.autoBeaming = ##f
+@@ -75,7 +79,7 @@ guitar=\chordmode {
+   d d d d |
+   g g g g |
+   c c c c |
+-  d:sus d:sus d d:7 |
++  d:5 d:5 d d:7 |
+   g g g g
+ }
+ 
+@@ -131,7 +135,7 @@ alto=\relative c' {
+   r4. c8 |
+   d d d d |
+   fis4.
+-  \once \override BreathingSign #'extra-offset = #'(-0.0 . -5.0)
++  \once \override BreathingSign.extra-offset = #'(-0.0 . -5.0)
+   \breathe
+   fis8 |
+   g2 ( ~ |
+@@ -201,7 +205,7 @@ bass=\relative c' {
+     \context ChordNames {
+       \set midiInstrument = "acoustic guitar (nylon)"
+       \set chordChanges = ##t
+-      \override ChordName   #'style = #`banter
++      \override ChordName.style = #`banter
+       \guitar
+     }
+     \context Staff = "upper" <<
+@@ -218,7 +222,10 @@ bass=\relative c' {
+   \layout{
+     indent = 0.0\mm
+   }
++
+   \midi {
+-    \tempo 4=100
++    \tempo 4 = 100
+   }
++
++
+ }
+-- 
+2.56.1
+

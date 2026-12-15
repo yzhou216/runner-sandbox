@@ -1,0 +1,61 @@
+From 431bd22a29c6da0cd27ed58ef4d0055e22902b86 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 15 Dec 2026 04:06:55 -0800
+Subject: [PATCH 10/32] HastingsT/TopLady: update to LilyPond 2.26
+
+TopLady.ly declares LilyPond 2.4.0, and its tagline is a LaTeX string
+joined with + to the header fields footer and maintainer, which LilyPond
+2.26 cannot parse.
+
+- Run convert-ly --edit --to=2.26.0 of LilyPond 2.26.0 on the file, from
+  the declared version.  It leaves the tagline as it is.
+- Write the tagline as a markup column with the same text, without font
+  sizes, typewriter type, or spacing: the footer, "This music is part of
+  the Mutopia project:", and the address of the project, then "It has
+  been typeset and placed in the public domain by" the maintainer, and
+  "Unrestricted modification and redistribution is permitted and
+  encouraged---copy this music and share it!", where the --- of LaTeX is
+  \char ##x2014.
+- Format the file with nix fmt, as e8ecb06c0 did for the tree, which the
+  treefmt check of the flake requires.  It changes only whitespace.
+---
+ ftp/HastingsT/TopLady/TopLady.ly | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/ftp/HastingsT/TopLady/TopLady.ly b/ftp/HastingsT/TopLady/TopLady.ly
+index db36a9a93..269d79486 100644
+--- a/ftp/HastingsT/TopLady/TopLady.ly
++++ b/ftp/HastingsT/TopLady/TopLady.ly
+@@ -14,12 +14,16 @@
+   lastupdated = "2004-11-30"
+ 
+   footer = "Mutopia-2004/11/30-196"
+-  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
++  tagline = \markup \center-column {
++    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
++    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
++    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
++  }
+ 
+ }
+ 
+ 
+-\version "2.4.0"
++\version "2.26.0"
+ 
+ line={
+   \skip 4\skip 2.*1
+@@ -141,7 +145,10 @@ lower=\context Staff=Lower <<
+   \layout{
+     indent = 0.0\mm
+   }
++
+   \midi {
+     \tempo 4 = 100
+   }
++
++
+ }
+-- 
+2.56.1
+

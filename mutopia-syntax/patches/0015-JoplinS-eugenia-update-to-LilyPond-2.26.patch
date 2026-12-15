@@ -1,0 +1,109 @@
+From 002dd20f59f994fcfc336236126ff2c6e6783e92 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 15 Dec 2026 04:06:55 -0800
+Subject: [PATCH 15/32] JoplinS/eugenia: update to LilyPond 2.26
+
+eugenia.ly declares LilyPond 2.4.1, and its tagline is a LaTeX string
+joined with + to the header fields footer and maintainer, which LilyPond
+2.26 cannot parse.
+
+- Run convert-ly --edit --to=2.26.0 of LilyPond 2.26.0 on the file, from
+  the declared version.  It leaves the tagline as it is.
+- Write the tagline as a markup column with the same text, without font
+  sizes, typewriter type, or spacing: the footer, "This music is part of
+  the Mutopia project:", and the address of the project, then "It has
+  been typeset and placed in the public domain by" the maintainer, and
+  "Unrestricted modification and redistribution is permitted and
+  encouraged---copy this music and share it!", where the --- of LaTeX is
+  \char ##x2014.
+- Format the file with nix fmt, as e8ecb06c0 did for the tree, which the
+  treefmt check of the flake requires.  It changes only whitespace.
+---
+ ftp/JoplinS/eugenia/eugenia.ly | 33 +++++++++++++++++++++------------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
+
+diff --git a/ftp/JoplinS/eugenia/eugenia.ly b/ftp/JoplinS/eugenia/eugenia.ly
+index 42b5d1190..e9fd821e1 100644
+--- a/ftp/JoplinS/eugenia/eugenia.ly
++++ b/ftp/JoplinS/eugenia/eugenia.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.1"
++\version "2.26.0"
+ 
+ #(set-global-staff-size 18)
+ 
+@@ -13,11 +13,11 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+ 
+ \paper
+ {
+-  topmargin = 0.6\cm
+-  bottommargin = 1.0\cm
+-  leftmargin = 1.5\cm
+-  linewidth = 18.0\cm
+-  raggedlastbottom = ##t
++  top-margin = 0.6\cm
++  bottom-margin = 1.0\cm
++  left-margin = 1.5\cm
++  line-width = 18.0\cm
++  ragged-last-bottom = ##t
+ }
+ 
+ \header
+@@ -34,7 +34,11 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+   lastupdated = "2004-11-15"
+ 
+   footer = "Mutopia-2004/11/15-496"
+-  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
++  tagline = \markup \center-column {
++    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
++    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
++    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
++  }
+ }
+ 
+ \score
+@@ -43,9 +47,9 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+   <<
+     \new Staff
+     {
+-      \relative
++      \relative c'
+       {
+-        \set Staff.minimumVerticalExtent = #'(-8 . 2)
++        \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-8 . 2)
+         \global
+         \intro
+         r8 r16 f g a
+@@ -127,7 +131,7 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+             {aes8 f16 g aes c8 aes16 ees aes bes aes~aes ees aes8 g16 f ees bes~bes c g8 bes16 c f bes,~bes c bes8}\\
+             {c2 <ces aes>4. <ees aes,>8 <ees bes>8. <g, ees>16~<g ees>8 ees aes8. aes16~aes8 aes}
+           >>
+-          \override Staff.VoltaBracket #'minimum-space = #6.5
++          \override Staff.VoltaBracket.minimum-space = #6.5
+         } \alternative {{<ees' g,>4~<ees g,>8 \noBeam bes,16 [(b)]} {<ees' g,>4 <ees g ees'>8 r}} \bar "|."
+       }
+     }
+@@ -136,7 +140,7 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+     {
+       \relative c
+       {
+-        \set Staff.minimumVerticalExtent = #'(-2 . 8)
++        \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-2 . 8)
+         \clef bass
+         \global
+         \intro
+@@ -203,5 +207,10 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+   >>
+ 
+   \layout {indent = 0.0\cm}
+-  \midi {\tempo 4=68}
++
++  \midi {
++    \tempo 4 = 68
++  }
++
++
+ }
+-- 
+2.56.1
+

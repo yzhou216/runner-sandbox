@@ -1,0 +1,66 @@
+From cd089e28a09ee3562c4f08b98a2b5525f7108af1 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 15 Dec 2026 04:06:55 -0800
+Subject: [PATCH 09/32] GruberFX/stille-nacht: update to LilyPond 2.26
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+stille-nacht.ly declares LilyPond 2.4.2, and its tagline is a LaTeX
+string joined with + to the header fields footer and maintainer, which
+LilyPond 2.26 cannot parse.
+
+- Run convert-ly --edit --to=2.26.0 of LilyPond 2.26.0 on the file, from
+  the declared version.  It leaves the tagline as it is.
+- Write the tagline as a markup column with the same text, without font
+  sizes, typewriter type, or spacing: the footer, "This music is part of
+  the Mutopia project:", and the address of the project, then "It has
+  been typeset by" the maintainer, "Copyright © The Mutopia Project &"
+  the maintainer "2004.", and the license, CC BY-SA 2.0, with its
+  address and the postal address of Creative Commons, in three lines.
+- Format the file with nix fmt, as e8ecb06c0 did for the tree, which the
+  treefmt check of the flake requires.  It changes only whitespace.
+---
+ ftp/GruberFX/stille-nacht/stille-nacht.ly | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/ftp/GruberFX/stille-nacht/stille-nacht.ly b/ftp/GruberFX/stille-nacht/stille-nacht.ly
+index 26bbf9cff..568aef4ea 100644
+--- a/ftp/GruberFX/stille-nacht/stille-nacht.ly
++++ b/ftp/GruberFX/stille-nacht/stille-nacht.ly
+@@ -1,4 +1,4 @@
+-\version "2.4.2"
++\version "2.26.0"
+ \header {
+   title = "Stille Nacht"
+   subtitle = "Silent Night"
+@@ -16,7 +16,13 @@
+   lastupdated = "2005-01-21"
+ 
+   footer = "Mutopia-2005/01/21-521"
+-  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\thefooter\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset by " + \maintainer + ". Copyright \\copyright \\ The Mutopia Project \\& "+ \maintainer + " 2004.} \\makebox[188mm][c]{\\footnotesize This work is licensed under the Creative Commons Attribution-ShareAlike License. To view a copy of that license visit} \\makebox[188mm][c]{\\texttt{http://creativecommons.org/licenses/by-sa/2.0/} \\footnotesize or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA.}}}"
++  tagline = \markup \center-column {
++    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
++    \concat { "It has been typeset by " \fromproperty #'header:maintainer ". Copyright © The Mutopia Project & " \fromproperty #'header:maintainer " 2004." }
++    "This work is licensed under the Creative Commons Attribution-ShareAlike License."
++    \line { "To view a copy of that license visit" "http://creativecommons.org/licenses/by-sa/2.0/" }
++    "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA."
++  }
+ }
+ 
+ melody = \relative c'' {
+@@ -56,7 +62,10 @@ filling = \relative c' {
+     { << { \melody } \\ { \filling } >> }
+   >>
+   \layout { }
++
+   \midi {
+-    \tempo 4=60
++    \tempo 4 = 60
+   }
++
++
+ }
+-- 
+2.56.1
+
