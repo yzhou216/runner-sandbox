@@ -40,7 +40,7 @@ layoutStaffSize = #16.5
       }
       \new Lyrics \lyricsto "tenorsnippet" { \tenorLyrics }
       \new Staff = "main" <<
-        \compressFullBarRests
+        \compressEmptyMeasures
         \new Voice { \continuoMusic }
         \new FiguredBass \contFigBass
         \new NullVoice \globalMarksBreaks
@@ -70,7 +70,7 @@ layoutStaffSize = #16.5
       }
       \new Lyrics \lyricsto "altosnippet" { \altoLyrics }
       \new Staff = "main" <<
-        \compressFullBarRests
+        \compressEmptyMeasures
         \new Voice { \continuoMusic }
         \new FiguredBass \contFigBass
         \new NullVoice \globalMarksBreaks
@@ -105,7 +105,7 @@ layoutStaffSize = #16.5
       }
       \new Lyrics \lyricsto "sopranosnippet" { \sopranoLyrics }
       \new Staff = "main" <<
-        \compressFullBarRests
+        \compressEmptyMeasures
         \new Voice { \continuoMusic }
         \new FiguredBass \contFigBass
         \new NullVoice \globalMarksBreaks
@@ -131,7 +131,7 @@ music = << \continuoMusic \continuoMarks >>
     <<
       \set Score.tempoHideNote = ##t
       \new Staff = "main" <<
-        \compressFullBarRests
+        \compressEmptyMeasures
         \new Voice { \continuoMusic }
         \new FiguredBass \contFigBass
         \context NullVoice = "figBassWarning" \figBassWarning

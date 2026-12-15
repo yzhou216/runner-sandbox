@@ -5,6 +5,7 @@ sopranoStaff =
   #{
     \new Staff \with {
       \consists Mark_engraver
+      \consists Mark_tracking_translator
       \consists "Staff_collecting_engraver"
       instrumentName = #sopranoMarkup
       midiInstrument = #"voice oohs"
@@ -23,6 +24,7 @@ altoStaff =
   #{
     \new Staff \with {
       \consists Mark_engraver
+      \consists Mark_tracking_translator
       \consists "Staff_collecting_engraver"
       instrumentName = #altoMarkup
       midiInstrument = #"voice oohs"
@@ -41,6 +43,7 @@ tenorStaff =
   #{
     \new Staff \with {
       \consists Mark_engraver
+      \consists Mark_tracking_translator
       \consists "Staff_collecting_engraver"
       instrumentName = #tenorMarkup
       midiInstrument = #"voice oohs"
@@ -59,6 +62,7 @@ bassStaff =
   #{
     \new Staff \with {
       \consists Mark_engraver
+      \consists Mark_tracking_translator
       \consists "Staff_collecting_engraver"
       instrumentName = #bassMarkup
       midiInstrument = #"voice oohs"

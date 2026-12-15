@@ -40,7 +40,7 @@ instInfoThree = \instInfo
     <<
       \set Score.tempoHideNote = ##t
       \new Staff = "main" <<
-        \compressFullBarRests
+        \compressEmptyMeasures
         \new Voice { \violinIIMusic }
         \new NullVoice \globalMarksBreaks
       >>

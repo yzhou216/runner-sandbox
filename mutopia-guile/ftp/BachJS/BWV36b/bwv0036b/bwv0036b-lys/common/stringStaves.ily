@@ -5,6 +5,7 @@ violinIStaff =
   #{
     \new Staff \with {
       \consists Mark_engraver
+      \consists Mark_tracking_translator
       \consists "Staff_collecting_engraver"
       instrumentName = #violinIMarkup
       midiInstrument = #"violin"
@@ -21,6 +22,7 @@ violinSoloStaff =
   #{
     \new Staff \with {
       \consists Mark_engraver
+      \consists Mark_tracking_translator
       \consists "Staff_collecting_engraver"
       instrumentName = #violinSoloMarkup
       midiInstrument = #"violin"
@@ -37,6 +39,7 @@ violinIIStaff =
   #{
     \new Staff \with {
       \consists Mark_engraver
+      \consists Mark_tracking_translator
       \consists "Staff_collecting_engraver"
       instrumentName = #violinIIMarkup
       midiInstrument = #"violin"
@@ -53,6 +56,7 @@ violaStaff =
   #{
     \new Staff \with {
       \consists Mark_engraver
+      \consists Mark_tracking_translator
       \consists "Staff_collecting_engraver"
       instrumentName = #violaMarkup
       midiInstrument = #"viola"

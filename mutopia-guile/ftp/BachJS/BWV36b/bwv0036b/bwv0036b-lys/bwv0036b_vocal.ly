@@ -47,6 +47,7 @@ keybMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
+        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
     }
@@ -89,6 +90,7 @@ keybMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
+        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
     }
@@ -183,6 +185,7 @@ keybMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
+        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
       \context {
@@ -226,6 +229,7 @@ keybMarkup = \markup {
       \context {
         \Score
         \remove "Mark_engraver"
+        \remove Mark_tracking_translator
         \remove "Staff_collecting_engraver"
       }
     }
