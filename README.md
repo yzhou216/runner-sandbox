@@ -29,13 +29,14 @@ file with the one that mutopiaproject.org publishes, with
 | 49389851991 | branch at 334a00609, and a probe job | 14 of 14 engraved.  Probe: reduction of HWV361-violin.ly to 12 lines that still abort, in 1129 runs |
 | 49391375213 | branch at ee99ec150 | cancelled by the next push |
 | 49391678703 | branch at 6c36f4849 | 14 of 14 engraved, check-glyphs passes, 7 of 14 pieces with the same notes as the published MIDI in every file |
+| 49487278585 | branch at bb1ae4a65, after the removal of the appearance code that the branch wrote, following doc/engraving.texi of the `contributing` branch | 14 of 14 engraved, check-glyphs passes, the note events of all 61 MIDI files the same as at 6c36f4849, 7 of 14 pieces with the same notes as the published MIDI in every file |
 
 The `evidence-branch` and `evidence-master` artifacts hold the make log,
 the LilyPond log and metadata of each piece, `dist/ftp` of the pieces, and
 `logs/midi.txt`, `logs/midi.tsv`, and `logs/notes/` of the comparison.
 The `evidence-probe` artifacts hold the inputs and outputs of the probes.
 
-## Notes that differ from the published MIDI at 6c36f4849
+## Notes that differ from the published MIDI at 6c36f4849 and bb1ae4a65
 
 - BWV1041: the build engraves bach-bwv1041-part-violin-solo.ly, which has
   no `\midi`; bach-bwv1041-midi.ly has the same notes as the published
@@ -67,7 +68,4 @@ the start of a score with a title, fixed in LilyPond 2.27.5 and not in
 2.26, so no new report is needed.  The reduction of run 49389851991 ends
 with a top-level markup followed by a score that begins with
 `\pageBreak`, as in that issue.  The fix branch removes the two page
-breaks and sets `breakbefore = ##t` in the `\header` of movement III, as
-pull request 1180 does for HandelGF/HWV370/hwv370; the score keeps its 8
-pages and the violin part its 4, with the page breaks of the published
-edition.
+breaks.
