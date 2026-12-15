@@ -4,7 +4,7 @@
 
 # Engraving of the 35 pieces of the guile workstream of the Mutopia Project,
 # which fail with LilyPond 2.26.0 on Scheme code that Guile 2 rejects or
-# reads differently, with the tooling of collection-pages at a4f174ed9.
+# reads differently, with the tooling of collection-pages at 844f1415d.
 #
 # engrave  engraves the pieces with the files of MutopiaProject at the
 #          tooling commit (master), or with the files of the fix branch
@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+  TOOLING: 844f1415de0def6a73b5c3ebef94dfb843ca5a76
 defaults:
   run:
     shell: bash
