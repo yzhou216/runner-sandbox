@@ -8,7 +8,7 @@
   \set Score.beamMinimumSubdivision = #1/4
   \set respectIncompleteBeams = ##t
   \textSpannerUp
-  \override TextSpanner.edge-text = #'("sul G " . "")
+  \override TextSpanner.bound-details.left.text = "sul G "
   \override TextSpanner.style = #'dotted-line
   \override TextSpanner.dash-period = #1		% the length from one dot to the other.
   \once \override TextSpanner.staff-padding = #3	% this raises it farther from the staff.
@@ -27,7 +27,7 @@
   ds16\>( e32 fs) e8--\! b'16(_\markup { \italic più \dynamic p } e,) a(\< g)\! |
   g(\> fs) e( ds) e8--\!\stopTextSpan <e b' e>16.[\downbow \ff <e d'! e>32--] |
 
-  \revert TextSpanner.edge-text
+  \revert TextSpanner.bound-details.left.text
   \revert TextSpanner.style
 
   % measure 9 **********************************************************************************
@@ -153,7 +153,7 @@
     {
       a'='8
       \textSpannerUp
-      \override TextSpanner.edge-text = #'("rit." . "")
+      \override TextSpanner.bound-details.left.text = "rit."
       \once \override TextSpanner.staff-padding = #3.2
       a32([ \startTextSpan fs g a)] a8 a32([ fs g32. a64)]\stopTextSpan |
     }

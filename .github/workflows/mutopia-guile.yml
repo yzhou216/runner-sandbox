@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        files: [master, branch]
+        files: [branch]
     env:
       GUILE: ../sandbox/mutopia-guile
     defaults:

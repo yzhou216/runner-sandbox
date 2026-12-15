@@ -60,7 +60,7 @@
     % measure 10**********************************************************************************
     cs)\ff bf!( a
     \textSpannerUp
-    \override TextSpanner.edge-text = #(cons (markup #:italic "rit." ) "")
+    \override TextSpanner.bound-details.left.text = #(markup #:italic "rit." )
     bf\startTextSpan a) bf( c bf a) bf(\> c bf a8.) gs16--\!\stopTextSpan
 
     % ********************************************************************************************
@@ -107,7 +107,7 @@
       {
         r8. a,,='16-. a( g)
         \textSpannerDown
-        \override TextSpanner.edge-text = #(cons (markup #:italic "poco a poco crescendo " ) "" )
+        \override TextSpanner.bound-details.left.text = #(markup #:italic "poco a poco crescendo " )
         \once \override TextSpanner.staff-padding = #6
         f-.\startTextSpan g-. |
         e8 d16-.
@@ -130,7 +130,7 @@
 
     % measure 18 *********************************************************************************
     \textSpannerDown
-    \override TextSpanner.edge-text = #(cons (markup #:italic "crescendo " ) "" )
+    \override TextSpanner.bound-details.left.text = #(markup #:italic "crescendo " )
     \once \override TextSpanner.staff-padding = #4
     bf,=''16(\startTextSpan d) <f a,>-. <a c,>-. <a c,>( <g bf,>) <g bf,>-. <e g,>-.
     <g bf,>( <f a,>) <f a,>-. <d f,>-. <f a,>( <e g,>) <e g,>-. <cs e,>-.
@@ -433,7 +433,7 @@
   % measure 49 *********************************************************************************
   cs='16*2/3([_\markup { \italic sempre \dynamic ff } e bf a
   \textSpannerUp
-  \override TextSpanner.edge-text = #'("rit. " . "")
+  \override TextSpanner.bound-details.left.text = "rit. "
   c \startTextSpan bf)] \beamFour a16( bf c bf) a16( \< cs e gs a) \! gs( \> a g) \! \stopTextSpan |
   % measure 50 *********************************************************************************
   \bar "||" \key d \major
@@ -473,7 +473,7 @@
       s16 \pp a,='-. a( g) fs!-. g-. a( g) fs-. g-. |
       % measure 54 (lower voice) *******************************************************************
       \textSpannerDown
-      \override TextSpanner.edge-text = #'("poco a poco crescendo" . "")
+      \override TextSpanner.bound-details.left.text = "poco a poco crescendo"
       e8\startTextSpan d16 e fs8 e16 fs g8 fs16 g a8 gs16 a |
       % measure 55 (lower voice) *******************************************************************
       b8 as16 b

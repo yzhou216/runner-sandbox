@@ -248,8 +248,10 @@ bass = \relative sol {
 \score
 {
   \new PianoStaff \with {
-    \override VerticalAlignment.forced-distance =
-    #(cond (letter 11.5) (else 10.5))
+    \override StaffGrouper.staff-staff-spacing =
+    #(let ((d (cond (letter 11.5) (else 10.5))))
+       `((basic-distance . ,d) (minimum-distance . ,d)
+         (padding . 0) (stretchability . 0)))
   }
   <<
     %\accidentalStyle piano

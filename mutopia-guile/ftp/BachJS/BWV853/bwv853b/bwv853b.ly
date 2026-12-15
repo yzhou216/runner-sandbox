@@ -372,7 +372,11 @@ bass = \relative do {
 
 \score {
   {
-    \new PianoStaff \with { \override VerticalAlignment #'forced-distance = #11 }
+    \new PianoStaff \with {
+      \override StaffGrouper.staff-staff-spacing =
+      #'((basic-distance . 11) (minimum-distance . 11)
+         (padding . 0) (stretchability . 0))
+    }
     <<
       \context Staff = "one" {
         #(set-accidental-style 'modern)

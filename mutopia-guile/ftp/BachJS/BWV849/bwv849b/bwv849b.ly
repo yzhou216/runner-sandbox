@@ -734,7 +734,11 @@ bass = \relative do \context Staff = "two" \new Voice {
 }
 
 \score {
-  \context PianoStaff \with { \override VerticalAlignment #'forced-distance = #10.5 }
+  \context PianoStaff \with {
+    \override StaffGrouper.staff-staff-spacing =
+    #'((basic-distance . 10.5) (minimum-distance . 10.5)
+       (padding . 0) (stretchability . 0))
+  }
   <<
     %#(set-accidental-style 'piano)
 
