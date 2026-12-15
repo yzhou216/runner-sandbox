@@ -11,8 +11,9 @@ The 13 pieces of the `other-2` workstream
 LilyPond 2.26.0 for unrelated reasons.  The fixes are on the branch
 `treewide/other-2` of MutopiaProject/MutopiaProject, draft pull request
 <https://github.com/MutopiaProject/MutopiaProject/pull/1180>, head
-76d83aae1: one commit for each of 12 pieces, and for Erlkoenig_alt a
-mechanical convert-ly commit before its fix.  HaydnFJ/O76/op76-n1 is left
+19f1c9955: one commit for each of 12 pieces, with each file changed in
+one commit only.  It has the same tree as 76d83aae1, in which
+Erlkoenig_alt had two commits.  HaydnFJ/O76/op76-n1 is left
 out: the build takes its sed templates `part_template.ly` and
 `score_template.ly` as entries, and the files of the quartets are in
 `op76-n1-lys/1` to `op76-n1-lys/6`.
