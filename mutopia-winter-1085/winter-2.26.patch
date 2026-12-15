@@ -18,7 +18,7 @@ index 1e791d260..356ddd130 100644
      \context Staff = "cello" <<
        \set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
 diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
-index 1e1c38b45..f89c93f70 100644
+index 1e1c38b45..08295c78e 100644
 --- a/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
 +++ b/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
 @@ -1,4 +1,4 @@
@@ -27,16 +27,15 @@ index 1e1c38b45..f89c93f70 100644
  \header {
    title = "L'Inverno  /  Winter"
    subtitle = "Il Cimento dell' Armonia e dell' Inventione -- Concerto IV"
-@@ -11,6 +11,8 @@
+@@ -11,6 +11,7 @@
    mutopiainstrument = "Violin, String"
    date = "1725"
    source = "Performers' Facsimiles"
 +  sourceurl = "https://imslp.org/wiki/Violin_Concerto_in_F_minor%2C_RV_297_(Vivaldi%2C_Antonio)"
-+  sourceurltwo = "https://ks15.imslp.org/files/imglnks/usimg/5/57/IMSLP747644-PMLP126435-00._Concerto_for_Violin_in_F_minor,_RV297_-_Conductor_Score.pdf"
    style = "Baroque"
    license = "CC-BY-SA-4.0"
    maintainer = "Anonymous" % John Williams (don't say it...)
-@@ -18,5 +20,5 @@
+@@ -18,5 +19,5 @@
    lastupdated = "2010-01-31"
  
    footer = "Mutopia-2010/02/08-351"

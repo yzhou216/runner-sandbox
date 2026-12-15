@@ -5,7 +5,9 @@
 # VivaldiA/O8/winter of the Mutopia Project with pull request 1085 rebased
 # on master and updated to LilyPond 2.26.0, from winter-2.26.patch,
 # engraved with the LilyPond 2.26 of the flake at the tip of piece-tools
-# through piece build, as CI builds pieces.
+# through piece build, as CI builds pieces.  Each variant script removes
+# some layout code first, to find the cause of the page compression
+# warnings; lilypond then runs on each file to name the file of a warning.
 name: mutopia winter 1085
 on: push
 concurrency:
@@ -22,6 +24,10 @@ jobs:
   winter:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [base, no-ragged, no-staffsize, sonnet, all]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -34,23 +40,32 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Apply the update to LilyPond 2.26
+      - name: Apply the update to LilyPond 2.26 and the variant
         run: |
           git apply --index ../sandbox/mutopia-winter-1085/winter-2.26.patch
+          bash ../sandbox/mutopia-winter-1085/variants/${{ matrix.variant }}.sh
           git status --short
       - name: Build the piece
         run: |
           set -o pipefail
           nix develop --command piece build ftp/VivaldiA/O8/winter 2>&1 | tee ../build.log
+      - name: Name the file of each warning
+        if: always()
+        run: |
+          mkdir --parents ../out/ly
+          cd ftp/VivaldiA/O8/winter/winter-lys
+          for f in winter-score winter-solo winter-violin1 winter-violin2 winter-viola winter-cello; do
+            echo "== $f"
+            nix develop --command lilypond --loglevel=WARN --output="$GITHUB_WORKSPACE/out/ly/$f" "$f.ly" 2>&1 | grep --invert-match 'is dirty' || true
+          done 2>&1 | tee "$GITHUB_WORKSPACE/warnings.log"
       - if: always()
         run: |
-          mkdir --parents ../out
-          cp ../build.log ../out/
+          cp ../build.log ../warnings.log ../out/ || true
           cp --recursive engraved ../out/ || true
           grep --ignore-case 'warning' ../build.log | sed 's/^.*engraved-winter> //' | sort | uniq --count || true
           ls --recursive ../out
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: winter-2.26
+          name: winter-${{ matrix.variant }}
           path: out
