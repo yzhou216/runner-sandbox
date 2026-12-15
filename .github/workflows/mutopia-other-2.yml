@@ -94,7 +94,7 @@ jobs:
           name: engrave-branch
           run-id: ${{ env.BEFORE_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: before
+          path: mutopia/before
       - name: Compare the notes with the branch before the cleanup
         if: always()
         run: |
