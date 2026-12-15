@@ -1,0 +1,170 @@
+%%% -*- Mode: scheme -*-
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%
+%%% Tagging commands
+%%%
+
+#(use-modules (srfi srfi-1))
+#(define* (has-some-member? list1 list2 #:key (test eqv?))
+   "Return a true value iif there exists an element of list1 that also 
+belongs to list2 under test."
+   (if (null? list1)
+       #f
+       (or (member (car list1) list2 test)
+           (has-some-member? (cdr list1) list2 #:test test))))
+
+#(define (symbol-or-symbols? x)
+   (or (null? x)
+       (symbol? x)
+       (and (list? x) (every symbol? x))))
+
+keepWithTag =
+#(define-music-function (tags music)
+   (symbol-or-symbols? ly:music?)
+   (music-filter
+    (lambda (m)
+      (let ((m.tags (ly:music-property m 'tags)))
+        (cond ((symbol? tags)
+               (or (null? m.tags) (memq tags m.tags)))
+              ((null? tags)
+               (null? m.tags))
+              ((list? tags)
+               (or (null? m.tags) (has-some-member? tags m.tags)))
+              (else #t))))
+    music))
+
+tag =
+#(define-music-function (tags arg)
+   (symbol-or-symbols? ly:music?)
+   "Add @var{tags} (a single tag or a list of tags) to the @code{tags} 
+property of @var{arg}."
+   (set! (ly:music-property arg 'tags)
+         (if (symbol? tags)
+             (cons tags (ly:music-property arg 'tags))
+             (append tags (ly:music-property arg 'tags))))
+   arg)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%
+%%% Repeat with alternatives
+%%%
+
+alternatives =
+#(define-music-function (first second) (ly:music? ly:music?)
+   #{
+     \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "1." #}))
+     $first
+     \bar ":|."
+     \set Score.repeatCommands = #`((volta #f) (volta ,#{ \markup \volta-number "2." #}))
+     $second
+     \set Score.repeatCommands = #'((volta #f))
+   #})
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%
+%%% smaller notes
+%%%
+
+smallNotes =
+#(define-music-function (music) (ly:music?)
+   (let* ((events (extract-named-music music '(EventChord NoteEvent)))
+          (note-count (length (extract-named-music music 'NoteEvent)))
+          (add-beam
+           (lambda (event direction)
+             ;; Single notes are bare NoteEvents, which take the beam
+             ;; in their articulations
+             (let ((property (if (music-is-of-type? event 'event-chord)
+                                 'elements
+                                 'articulations)))
+               (set! (ly:music-property event property)
+                     (cons (make-music 'BeamEvent
+                                       'span-direction direction)
+                           (ly:music-property event property)))))))
+     ;; Add [ beaming directive to the first chord and ] to the last one
+     (add-beam (first events) START)
+     (add-beam (last events) STOP)
+     ;; If there are 3 notes, add a *2/3 duration factor
+     (if (= note-count 3)
+         (music-map (lambda (event)
+                      (if (eqv? (ly:music-property event 'name) 'NoteEvent)
+                          (let* ((duration (ly:music-property event 'duration))
+                                 (dot-count (ly:duration-dot-count duration))
+                                 (log (ly:duration-log duration)))
+                            (set! (ly:music-property event 'duration)
+                                  (ly:make-duration log dot-count 2/3))))
+                      event)
+                    music)))
+   #{
+     \override Voice.NoteHead.font-size = #-3
+     \override Voice.Stem.font-size = #-3
+     \override Voice.NoteHead.font-size = #-3
+     \override Voice.Accidental.font-size = #-4
+     $music
+     \revert Voice.NoteHead.font-size
+     \revert Voice.Stem.font-size
+     \revert Voice.NoteHead.font-size
+     \revert Voice.Accidental.font-size
+   #})
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%
+%%% Custos note heads
+%%%
+
+custosNote =
+#(define-music-function (note) (ly:music?)
+   (make-music 'SequentialMusic
+               'elements (list #{
+                 \once \override Voice.NoteHead.stencil = #ly:text-interface::print
+                 \once \override Voice.NoteHead.text =
+                 #(markup #:null #:raise 0.0 #:musicglyph "custodes.mensural.u0")
+                 \once \override Voice.Stem.stencil = ##f #}
+                               note)))
+
+%%%
+%%% Note formatting tweaks
+%%%
+
+forceStemLength =
+#(define-music-function (length music) (number? ly:music?)
+   #{
+     \override Voice.Stem.details = #`((lengths . (,length))
+                                         (beamed-lengths . (,(- length 1.0)))
+                                         (beamed-minimum-free-lengths . (,(- length 1.0)))
+                                         (beamed-extreme-minimum-free-lengths . (,(- length 1.0)))
+                                         (stem-shorten . (1.0 0.5)))
+     $music
+     \revert Voice.Stem.details
+   #})
+
+%%%
+%%% Misc utilities
+%%%
+
+altKeys =
+#(define-music-function (fractions) (list?)
+   (let ((num1 (number->string (car fractions)))
+         (den1 (number->string (cadr fractions)))
+         (num2 (number->string (caddr fractions)))
+         (den2 (number->string (cadddr fractions))))
+     #{
+       \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
+       \once \override Staff.TimeSignature.text =
+       #(markup #:override '(baseline-skip . 0)
+                #:number #:line (#:center-column (num1 den1)
+                                                #:hspace 0.5
+                                                #:center-column (num2 den2)))
+     #}))
+
+fractionTime = \once \override Staff.TimeSignature.style = #'numbered
+cTime = \once \override Staff.TimeSignature.style = #'C
+digitTime = \once \override Staff.TimeSignature.style = #'single-number
+
+instrumentName =
+#(define-music-function (name) (markup?)
+   #{ \set Staff.instrumentName = \markup \large $name #})
+
+characterName =
+#(define-music-function (name) (markup?)
+   #{ \set Staff . instrumentName = \markup \large \smallCaps $name #})

@@ -1,0 +1,90 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Port of two editions of Nicolas Sceaux in the Mutopia Project,
+# CharpentierMA/H490/DavidEtJonathas and RameauJP/HippolyteEtAricie, to
+# LilyPond 2.26.  Each job puts the files of the branch
+# treewide/sceaux-2.26 (sceaux-other/ftp) in a checkout of the tooling of
+# collection-pages at 57c1372de, engraves the piece with make check-pieces
+# check-glyphs, and compares its MIDI files with the published ones.
+name: mutopia sceaux other
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: 57c1372dee92b6ffeaed39f0fce6a932fb7aded9
+  FTP: https://www.mutopiaproject.org/ftp
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - piece: CharpentierMA/H490/DavidEtJonathas
+            name: DavidEtJonathas
+          - piece: RameauJP/HippolyteEtAricie
+            name: HippolyteEtAricie
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SESSION: ../sandbox/sceaux-other
+      PIECE: ${{ matrix.piece }}
+      NAME: ${{ matrix.name }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the ported files in place
+        run: |
+          mkdir -p logs
+          rm -rf -- "ftp/$PIECE"
+          cp -r -- "$SESSION/ftp/$PIECE" "ftp/$PIECE"
+          git add --all -- "ftp/$PIECE"
+          git diff --cached --stat | tail -n 1
+      - name: Download the published MIDI
+        run: |
+          mkdir -p published/mid
+          curl --fail --silent --show-error --location --output "published/$NAME-mids.zip" "$FTP/$PIECE/$NAME-mids.zip"
+          unzip -q -j -d published/mid "published/$NAME-mids.zip"
+          find published/mid -type f | wc -l
+      - name: Engrave
+        run: |
+          nix develop --command make --keep-going PIECES_UNDER="$PIECE" check-pieces check-glyphs 2>&1 | tee logs/make.log
+      - name: Show the messages of LilyPond
+        if: always()
+        run: |
+          jq . "build/meta/$PIECE.json" | head -n 40
+          grep --ignore-case --count 'warning\|error' "build/logs/$PIECE.log" || true
+          grep --ignore-case 'warning\|error' "build/logs/$PIECE.log" | sed -E 's/^[^ ]*:[0-9]+:[0-9]+: //' | sort | uniq --count | sort --reverse --numeric-sort | head -n 80
+      - name: Compare the MIDI with the published MIDI
+        if: always()
+        run: |
+          mkdir -p built/mid
+          unzip -q -j -d built/mid "dist/ftp/$PIECE/$NAME-mids.zip"
+          bash "$SESSION/compare-midi.sh" published/mid built/mid 2>&1 | tee logs/midi.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta "dist/ftp/$PIECE"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.name }}
+          path: mutopia/evidence.tar
+          retention-days: 30
