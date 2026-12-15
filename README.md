@@ -28,8 +28,8 @@ cachix/install-nix-action.
 
 ## Outcome
 
-At 9bc48fcc4 of treewide/guile, merged into collection-pages at 844f1415d
-(run 49538339643):
+At e5707c059 of treewide/guile, merged into collection-pages at 844f1415d
+(run 49540445904):
 
 - All 35 pieces engrave, and check-glyphs passes.
 - The MIDI notes, compared by onset and pitch, of all 389 engraved MIDI files
@@ -52,8 +52,9 @@ At 9bc48fcc4 of treewide/guile, merged into collection-pages at 844f1415d
 | 49444953814 | success | bwv0036b conversion |
 | 49447828451 | failure | master, which fails as expected, and the branch, which engraved |
 | 49485199914 | success | branch with the ported appearance code |
-| 49534225704 | success | branch without the added appearance code, as in the pull request |
+| 49534225704 | success | branch without the added appearance code |
 | 49536931354 | failure | the same with the tooling at 844f1415d, which fails on the Makefile links of the Rachmaninoff preludes |
 | 49538339643 | success | the same with the tooling at 844f1415d, from the merge into collection-pages |
+| 49540445904 | success | the same with the LilyPond files reformatted with ly reformat, as in the pull request |
 
 Runs are at `https://github.com/yzhou216/runner-sandbox/actions/runs/<run>`.
