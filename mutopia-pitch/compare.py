@@ -15,7 +15,9 @@ and summary.tsv, with one line per piece: the piece, its status (same,
 different, or missing), and the files that differ or lack a partner.  The
 summary goes to standard output as well.  The status is 1 when a piece
 is not the same, unless the piece is listed in the file named by the
-environment variable KNOWN, as a difference that is explained.
+environment variable KNOWN, as a difference that is explained.  The
+environment variable OLD_LABEL names PUBLISHED in the output, by default
+"published".
 """
 
 import importlib.util
@@ -81,6 +83,7 @@ def main(argv):
     known = set()
     if os.environ.get("KNOWN"):
         known = set(pathlib.Path(os.environ["KNOWN"]).read_text().split())
+    label = os.environ.get("OLD_LABEL", "published")
     out.mkdir(parents=True, exist_ok=True)
     scratch = out / ".scratch.mid"
     lines = []
@@ -90,17 +93,17 @@ def main(argv):
         notes = []
         if not old_files or not new_files:
             status = "missing"
-            notes.append(f"published {len(old_files)}, new {len(new_files)} MIDI files")
+            notes.append(f"{label} {len(old_files)}, new {len(new_files)} MIDI files")
         else:
             status = "same"
             for name in sorted(old_files.keys() | new_files.keys()):
                 if name not in new_files or name not in old_files:
                     status = "different"
-                    notes.append(f"{name} only {'published' if name in old_files else 'new'}")
+                    notes.append(f"{name} only {label if name in old_files else 'new'}")
                     continue
                 text, same = compare(notes_of(old_files[name], scratch),
                                      notes_of(new_files[name], scratch),
-                                     "published", "new")
+                                     label, "new")
                 target = out / piece / f"{name}.txt"
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(text)
@@ -117,7 +120,7 @@ def main(argv):
     (out / "summary.tsv").write_text(summary)
     sys.stdout.write(summary)
     same = sum(1 for line in lines if line.split("\t")[1] == "same")
-    print(f"{same} of {len(lines)} pieces have the same notes as the published MIDI")
+    print(f"{same} of {len(lines)} pieces have the same notes as the {label} MIDI")
     return 1 if failed else 0
 
 

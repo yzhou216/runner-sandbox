@@ -8,11 +8,14 @@
 #
 # engrave       applies mutopia-pitch/ftp.diff, the changes of the branch
 #               treewide/pitch under ftp/, engraves the pieces of
-#               pieces.txt, and compares their MIDI with the published MIDI.
+#               pieces.txt, and compares their MIDI with the published MIDI
+#               and with the MIDI of run BEFORE_RUN, the branch before the
+#               cleanup of appearance code.
 # sceaux        the same for the three editions of Nicolas Sceaux, whose
 #               main files the tooling does not find, engraved as their own
 #               Makefiles do.
-# old-relative  engraves the old-relative pieces with the fixes of
+# old-relative  runs only with [old-relative] in the commit message, and
+#               engraves the old-relative pieces with the fixes of
 #               ftp.diff, but with the octave marks of octave.diff taken
 #               back and an \include of old-relative.ly in place of each
 #               option line (old-relative-lines.txt), so that the
@@ -30,9 +33,13 @@ on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+permissions:
+  actions: read
+  contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+  BEFORE_RUN: 49445411392
 defaults:
   run:
     shell: bash
@@ -76,6 +83,14 @@ jobs:
         run: |
           KNOWN=$SESSION/known-differences.txt \
             python3 -I "$SESSION/compare.py" published dist/ftp "$SESSION/pieces.txt" logs/compare
+      - name: Compare the MIDI with the branch before the cleanup
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-engrave --dir before
+          tar --extract --file=before/evidence.tar --directory=before dist
+          OLD_LABEL=before python3 -I "$SESSION/compare.py" before/dist/ftp dist/ftp "$SESSION/pieces.txt" logs/compare-before
       - if: always()
         run: |
           tar --create --file=evidence.tar logs build/logs build/meta \
@@ -138,6 +153,14 @@ jobs:
       - name: Compare the MIDI with the published MIDI
         if: always()
         run: python3 -I "$SESSION/compare.py" published sceaux/midi "$SESSION/sceaux.txt" logs/compare
+      - name: Compare the MIDI with the branch before the cleanup
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-sceaux --dir before
+          tar --extract --file=before/evidence.tar --directory=before sceaux/midi
+          OLD_LABEL=before python3 -I "$SESSION/compare.py" before/sceaux/midi sceaux/midi "$SESSION/sceaux.txt" logs/compare-before
       - if: always()
         run: tar --create --file=evidence.tar logs sceaux build/logs build/meta
       - if: always()
@@ -147,7 +170,7 @@ jobs:
           path: mutopia/evidence.tar
           retention-days: 30
   old-relative:
-    if: ${{ !contains(github.event.head_commit.message, '[parts only]') }}
+    if: ${{ contains(github.event.head_commit.message, '[old-relative]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:

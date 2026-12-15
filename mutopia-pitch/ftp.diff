@@ -265,7 +265,7 @@ index df2c28130..11623087a 100644
    si2^\a r2 |
    %9
 diff --git a/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly b/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
-index c77b5fb02..cb794ee90 100644
+index c77b5fb02..d3648287b 100644
 --- a/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
 +++ b/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
 @@ -1,4 +1,3 @@
@@ -273,15 +273,18 @@ index c77b5fb02..cb794ee90 100644
  \header {
    enteredby = 	"Allen Garvin"
    maintainer = 	"Allen Garvin"
-@@ -35,7 +34,7 @@ voiceone =  \relative c' {
+@@ -34,10 +33,7 @@ voiceone =  \relative c' {
+   a'8[ b cis16\mordent d] |					% bar 4
    cis8[\prall
    \grace {
-     \override Stem   #'stroke-style = #"grace"
+-    \override Stem   #'stroke-style = #"grace"
 -    \override Stem   #'stroke-style = #() b
-+    \override Stem   #'stroke-style = #'() b
-     \revert Stem #'stroke-style
-     \revert Stem #'stroke-style
+-    \revert Stem #'stroke-style
+-    \revert Stem #'stroke-style
++    b
    }
+ 
+   a cis16 d] |						% bar 5
 diff --git a/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly b/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
 index faaa2ea1c..d8d7f8954 100644
 --- a/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
@@ -478,16 +481,14 @@ index 59ed149a0..4683c9483 100644
  }
  
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
-index c772b4afb..f7441736d 100644
+index c772b4afb..8e727d03a 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
 +++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
-@@ -1,5 +1,6 @@
-+\version "2.26.0"
+@@ -1,5 +1,4 @@
  \key sib \major
  \time 4/4
  \tempo "Largo" \midiTempo #68
 -\overrideBeamSettings #'Staff #'(4 . 4) #'end #'((* . (2 2)))
-+\set Staff.beatStructure = 2,2 \set Staff.beamExceptions = #'()
  s1*32 \bar "|."
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
 index 556ebdd0e..1afd7c879 100644
@@ -535,7 +536,7 @@ index bb5a31e7a..8a2ce0c77 100644
       (if (not (ly:music? global-music))
           (let* ((global-file (include-pathname "global")))
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
-index 639d877fa..51e48c2d5 100644
+index 639d877fa..cc282f03a 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
 +++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
 @@ -98,8 +98,6 @@
@@ -547,39 +548,44 @@ index 639d877fa..51e48c2d5 100644
      \override Beam #'auto-knee-gap = #'()
      \override VerticalAxisGroup #'remove-empty = ##t
      \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
-@@ -114,7 +112,7 @@
+@@ -112,37 +110,3 @@
+     \override StaffSymbol #'staff-space = #(magstep -2)
+   }
  }
- 
- pageBreakCond =
+-
+-pageBreakCond =
 -#(define-music-function (location parser paper-sizes) (list?)
-+#(define-music-function (parser location paper-sizes) (list?)
-    (if (memq (*paper-size*) paper-sizes)
-        (make-music 'EventChord
-                    'page-marker #t
-@@ -127,7 +125,7 @@ pageBreakCond =
-        (make-music 'Music 'void #t)))
- 
- noPageBreakCond =
+-   (if (memq (*paper-size*) paper-sizes)
+-       (make-music 'EventChord
+-                   'page-marker #t
+-                   'line-break-permission 'force
+-                   'page-break-permission 'force
+-                   'elements (list (make-music 'LineBreakEvent
+-                                               'break-permission 'force)
+-                                   (make-music 'PageBreakEvent
+-                                               'break-permission 'force)))
+-       (make-music 'Music 'void #t)))
+-
+-noPageBreakCond =
 -#(define-music-function (location parser paper-sizes) (list?)
-+#(define-music-function (parser location paper-sizes) (list?)
-    (if (memq (*paper-size*) paper-sizes)
-        (make-music 'EventChord
-                    'page-marker #t
-@@ -137,12 +135,12 @@ noPageBreakCond =
-        (make-music 'Music 'void #t)))
- 
- whenAfour =
+-   (if (memq (*paper-size*) paper-sizes)
+-       (make-music 'EventChord
+-                   'page-marker #t
+-                   'page-break-permission 'forbid
+-                   'elements (list (make-music 'PageBreakEvent
+-                                               'break-permission '())))
+-       (make-music 'Music 'void #t)))
+-
+-whenAfour =
 -#(define-music-function (location parser music) (ly:music?)
-+#(define-music-function (parser location music) (ly:music?)
-    (if (eqv? (*paper-size*) 'a4)
-        music
-        (make-music 'Music 'void #t)))
- whenLetter =
+-   (if (eqv? (*paper-size*) 'a4)
+-       music
+-       (make-music 'Music 'void #t)))
+-whenLetter =
 -#(define-music-function (location parser music) (ly:music?)
-+#(define-music-function (parser location music) (ly:music?)
-    (if (eqv? (*paper-size*) 'letter)
-        music
-        (make-music 'Music 'void #t)))
+-   (if (eqv? (*paper-size*) 'letter)
+-       music
+-       (make-music 'Music 'void #t)))
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
 index 7641c538b..77848a9a5 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
@@ -594,55 +600,13 @@ index 7641c538b..77848a9a5 100644
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
-index 44434b3aa..4fadf9e32 100644
+index 44434b3aa..d85b8a65e 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
 +++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
-@@ -1,4 +1,4 @@
--\version "2.11.57"
-+\version "2.26.0"
- %%% -*- Mode: scheme -*-
- 
- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-@@ -22,7 +22,7 @@ belongs to list2 under test."
-        (and (list? x) (every symbol? x))))
- 
- keepWithTag =
--#(define-music-function (parser location tags music)
-+#(define-music-function (tags music)
-    (symbol-or-symbols? ly:music?)
-    (if tags
-        (music-filter
-@@ -39,7 +39,7 @@ keepWithTag =
-        music))
- 
- tag =
--#(define-music-function (parser location tags arg)
-+#(define-music-function (tags arg)
-    (symbol-or-symbols? ly:music?)
-    "Add @var{tags} (a single tag or a list of tags) to the @code{tags} 
- property of @var{arg}."
-@@ -55,12 +55,12 @@ property of @var{arg}."
- %%%
- 
- alternatives =
--#(define-music-function (parser location first second) (ly:music? ly:music?)
-+#(define-music-function (first second) (ly:music? ly:music?)
-    #{
--     \set Score.repeatCommands = #'((volta "1."))
-+     \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "1." #}))
-      $first
--     \bar ":|"
--     \set Score.repeatCommands = #'((volta #f) (volta "2."))
-+     \bar ":|."
-+     \set Score.repeatCommands = #`((volta #f) (volta ,#{ \markup \volta-number "2." #}))
-      $second
-      \set Score.repeatCommands = #'((volta #f))
-    #})
-@@ -71,31 +71,23 @@ alternatives =
- %%%
+@@ -72,30 +72,12 @@ alternatives =
  
  smallNotes =
--#(define-music-function (parser location music) (ly:music?)
+ #(define-music-function (parser location music) (ly:music?)
 -   (let ((first-chord-already-found #f)
 -         (last-chord #f)
 -         (start-beam (make-music 'BeamEvent
@@ -651,7 +615,8 @@ index 44434b3aa..4fadf9e32 100644
 -                               'span-direction 1))
 -         (note-count 0))
 -     ;; Add [ beaming directive to the first chord
--     (music-map (lambda (event)
++   (let ((note-count 0))
+      (music-map (lambda (event)
 -                  (cond ((eqv? (ly:music-property event 'name) 'EventChord)
 -                         (cond ((not first-chord-already-found)
 -                                ;; the first ChordEvent: add start beam
@@ -662,32 +627,17 @@ index 44434b3aa..4fadf9e32 100644
 -                               (else (set! last-chord event))))
 -                        ((eqv? (ly:music-property event 'name) 'NoteEvent)
 -                         (set! note-count (1+ note-count))))
--                  event)
--                music)
++                  (if (eqv? (ly:music-property event 'name) 'NoteEvent)
++                      (set! note-count (1+ note-count)))
+                   event)
+                 music)
 -     ;; Add ] beaming directive to the last chord
 -     (set! (ly:music-property last-chord 'elements)
 -           (cons end-beam (ly:music-property last-chord 'elements)))
-+#(define-music-function (music) (ly:music?)
-+   (let* ((events (extract-named-music music '(EventChord NoteEvent)))
-+          (note-count (length (extract-named-music music 'NoteEvent)))
-+          (add-beam
-+           (lambda (event direction)
-+             ;; Single notes are bare NoteEvents, which take the beam
-+             ;; in their articulations
-+             (let ((property (if (music-is-of-type? event 'event-chord)
-+                                 'elements
-+                                 'articulations)))
-+               (set! (ly:music-property event property)
-+                     (cons (make-music 'BeamEvent
-+                                       'span-direction direction)
-+                           (ly:music-property event property)))))))
-+     ;; Add [ beaming directive to the first chord and ] to the last one
-+     (add-beam (first events) START)
-+     (add-beam (last events) STOP)
       ;; If there are 3 notes, add a *2/3 duration factor
       (if (= note-count 3)
           (music-map (lambda (event)
-@@ -104,19 +96,19 @@ smallNotes =
+@@ -104,7 +86,7 @@ smallNotes =
                                   (dot-count (ly:duration-dot-count duration))
                                   (log (ly:duration-log duration)))
                              (set! (ly:music-property event 'duration)
@@ -696,167 +646,6 @@ index 44434b3aa..4fadf9e32 100644
                        event)
                      music)))
     #{
--     \override Voice.NoteHead #'font-size = #-3
--     \override Voice.Stem #'font-size = #-3
--     \override Voice.NoteHead #'font-size = #-3
--     \override Voice.Accidental #'font-size = #-4
-+     \override Voice.NoteHead.font-size = #-3
-+     \override Voice.Stem.font-size = #-3
-+     \override Voice.NoteHead.font-size = #-3
-+     \override Voice.Accidental.font-size = #-4
-      $music
--     \revert Voice.NoteHead #'font-size
--     \revert Voice.Stem #'font-size
--     \revert Voice.NoteHead #'font-size
--     \revert Voice.Accidental #'font-size
-+     \revert Voice.NoteHead.font-size
-+     \revert Voice.Stem.font-size
-+     \revert Voice.NoteHead.font-size
-+     \revert Voice.Accidental.font-size
-    #})
- 
- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-@@ -125,13 +117,13 @@ smallNotes =
- %%%
- 
- custosNote =
--#(define-music-function (parser location note) (ly:music?)
-+#(define-music-function (note) (ly:music?)
-    (make-music 'SequentialMusic
-                'elements (list #{
--                 \once \override Voice.NoteHead #'stencil = #ly:text-interface::print
--                 \once \override Voice.NoteHead #'text =
-+                 \once \override Voice.NoteHead.stencil = #ly:text-interface::print
-+                 \once \override Voice.NoteHead.text =
-                  #(markup #:null #:raise 0.0 #:musicglyph "custodes.mensural.u0")
--                 \once \override Voice.Stem #'stencil = ##f #}
-+                 \once \override Voice.Stem.stencil = ##f #}
-                                note)))
- 
- %%%
-@@ -139,54 +131,54 @@ custosNote =
- %%%
- 
- forceStemLength =
--#(define-music-function (parser location length music) (number? ly:music?)
-+#(define-music-function (length music) (number? ly:music?)
-    #{
--     \override Voice.Stem #'details = #`((lengths . (,$length))
--                                         (beamed-lengths . (,(- $length 1.0)))
--                                         (beamed-minimum-free-lengths . (,(- $length 1.0)))
--                                         (beamed-extreme-minimum-free-lengths . (,(- $length 1.0)))
-+     \override Voice.Stem.details = #`((lengths . (,length))
-+                                         (beamed-lengths . (,(- length 1.0)))
-+                                         (beamed-minimum-free-lengths . (,(- length 1.0)))
-+                                         (beamed-extreme-minimum-free-lengths . (,(- length 1.0)))
-                                          (stem-shorten . (1.0 0.5)))
-      $music
--     \revert Voice.Stem #'details
-+     \revert Voice.Stem.details
-    #})
- 
--shiftOnce = { \once \override NoteColumn #'horizontal-shift = #1 }
-+shiftOnce = { \once \override NoteColumn.horizontal-shift = #1 }
- 
- %%%
- %%% Misc utilities
- %%%
- 
- altKeys =
--#(define-music-function (parser location fractions) (list?)
-+#(define-music-function (fractions) (list?)
-    (let ((num1 (number->string (car fractions)))
-          (den1 (number->string (cadr fractions)))
-          (num2 (number->string (caddr fractions)))
-          (den2 (number->string (cadddr fractions))))
-      #{
--       \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
--       \once \override Staff.TimeSignature #'text =
-+       \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
-+       \once \override Staff.TimeSignature.text =
-        #(markup #:override '(baseline-skip . 0)
--                #:number #:line (#:center-column ($num1 $den1)
-+                #:number #:line (#:center-column (num1 den1)
-                                                  #:hspace 0.5
--                                                 #:center-column ($num2 $den2)))
-+                                                 #:center-column (num2 den2)))
-      #}))
- 
--fractionTime = \once \override Staff.TimeSignature #'style = #'numbered
--cTime = \once \override Staff.TimeSignature #'style = #'C
--digitTime = \once \override Staff.TimeSignature #'style = #'single-digit
-+fractionTime = \once \override Staff.TimeSignature.style = #'numbered
-+cTime = \once \override Staff.TimeSignature.style = #'C
-+digitTime = \once \override Staff.TimeSignature.style = #'single-number
- 
- instrumentName =
--#(define-music-function (parser location name) (markup?)
-+#(define-music-function (name) (markup?)
-    #{ \set Staff.instrumentName = \markup \large $name #})
- 
- characterName =
--#(define-music-function (parser location name) (markup?)
-+#(define-music-function (name) (markup?)
-    #{ \set Staff . instrumentName = \markup \large \smallCaps $name #})
- 
- midiTempo =
--#(define-music-function (parser location quater-nb-par-min) (number?)
--   #{ \set Score . tempoWholesPerMinute =
--      #(ly:make-moment $(/ quater-nb-par-min 4) 1 0 1) #})
-+#(define-music-function (quater-nb-par-min) (number?)
-+   #{ \set Score . tempoWholesPerMinuteAsMoment =
-+      #(ly:make-moment (/ quater-nb-par-min 4) 1 0 1) #})
- 
- %%%
- %%% On-demand hara-kiri
-@@ -205,19 +197,19 @@ revertNoHaraKiri = \unset Staff.keepAliveInterfaces
- 
- %%%
- ifLetter =
--#(define-music-function (parser location music) (ly:music?)
-+#(define-music-function (music) (ly:music?)
-    (if (eqv? #t (ly:get-option 'letter))
-        music
-        (make-music 'Music 'void #t)))
- unlessLetter =
--#(define-music-function (parser location music) (ly:music?)
-+#(define-music-function (music) (ly:music?)
-    (if (not (eqv? #t (ly:get-option 'letter)))
-        music
-        (make-music 'Music 'void #t)))
- 
- %%%
- applyDurations =
--#(define-music-function (parser location pattern music) (ly:music? ly:music?)
-+#(define-music-function (pattern music) (ly:music? ly:music?)
-    "\\applyDurations { c'16. c32 } { c d e f }
- ==>
- { c16. d32 e16. f32 }"
-@@ -239,7 +231,7 @@ applyDurations =
- %%%
- %% double pointée triple x2
- dpts =
--#(define-music-function (parser location chords) (ly:music?)
-+#(define-music-function (chords) (ly:music?)
-    (define (make-16.-32-16.-32 chord)
-      (let ((pitches '()))
-        (music-map (lambda (m)
-@@ -249,13 +241,13 @@ dpts =
-        (let ((chord16. (make-music 'EventChord
-                                    'elements (map (lambda (pitch)
-                                                     (make-music 'NoteEvent
--                                                                'duration (ly:make-duration 4 1 1 1)
-+                                                                'duration (ly:make-duration 4 1 1/1)
-                                                                 'pitch pitch))
-                                                   pitches)))
-              (chord32  (make-music 'EventChord
-                                    'elements (map (lambda (pitch)
-                                                     (make-music 'NoteEvent
--                                                                'duration (ly:make-duration 5 0 1 1)
-+                                                                'duration (ly:make-duration 5 0 1/1)
-                                                                 'pitch pitch))
-                                                   pitches))))
-          (make-music 'SequentialMusic 'elements (list chord16. chord32 chord16. chord32)))))
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
 index ef9e007e9..6aeef0c82 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
@@ -1498,7 +1287,7 @@ index 1e1c63a00..b44857bc6 100644
       (if (not (ly:music? global-music))
           (let* ((global-file (include-pathname "global")))
 diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
-index b0b32ccf6..1f6b8de46 100644
+index b0b32ccf6..e53ff42d4 100644
 --- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
 +++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
 @@ -64,7 +64,6 @@
@@ -1518,24 +1307,33 @@ index b0b32ccf6..1f6b8de46 100644
      \override Beam #'auto-knee-gap = #'()
      \override VerticalAxisGroup #'remove-empty = ##t
      \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
-@@ -114,7 +111,7 @@
+@@ -112,26 +109,3 @@
+     \override StaffSymbol #'staff-space = #(magstep -2)
+   }
  }
- 
- pageBreakCond =
+-
+-pageBreakCond =
 -#(define-music-function (location parser paper-sizes) (list?)
-+#(define-music-function (parser location paper-sizes) (list?)
-    (if (memq (*paper-size*) paper-sizes)
-        (make-music 'EventChord
-                    'page-marker #t
-@@ -127,7 +124,7 @@ pageBreakCond =
-        (make-music 'Music 'void #t)))
- 
- noPageBreakCond =
+-   (if (memq (*paper-size*) paper-sizes)
+-       (make-music 'EventChord
+-                   'page-marker #t
+-                   'line-break-permission 'force
+-                   'page-break-permission 'force
+-                   'elements (list (make-music 'LineBreakEvent
+-                                               'break-permission 'force)
+-                                   (make-music 'PageBreakEvent
+-                                               'break-permission 'force)))
+-       (make-music 'Music 'void #t)))
+-
+-noPageBreakCond =
 -#(define-music-function (location parser paper-sizes) (list?)
-+#(define-music-function (parser location paper-sizes) (list?)
-    (if (memq (*paper-size*) paper-sizes)
-        (make-music 'EventChord
-                    'page-marker #t
+-   (if (memq (*paper-size*) paper-sizes)
+-       (make-music 'EventChord
+-                   'page-marker #t
+-                   'page-break-permission 'forbid
+-                   'elements (list (make-music 'PageBreakEvent
+-                                               'break-permission '())))
+-       (make-music 'Music 'void #t)))
 diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
 index 7641c538b..77848a9a5 100644
 --- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
@@ -1550,55 +1348,13 @@ index 7641c538b..77848a9a5 100644
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
 diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
-index e353c393e..b0549d4f9 100644
+index e353c393e..ea7501f6f 100644
 --- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
 +++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
-@@ -1,4 +1,4 @@
--\version "2.11.57"
-+\version "2.26.0"
- %%% -*- Mode: scheme -*-
- 
- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-@@ -22,7 +22,7 @@ belongs to list2 under test."
-        (and (list? x) (every symbol? x))))
- 
- keepWithTag =
--#(define-music-function (parser location tags music)
-+#(define-music-function (tags music)
-    (symbol-or-symbols? ly:music?)
-    (if tags
-        (music-filter
-@@ -39,7 +39,7 @@ keepWithTag =
-        music))
- 
- tag =
--#(define-music-function (parser location tags arg)
-+#(define-music-function (tags arg)
-    (symbol-or-symbols? ly:music?)
-    "Add @var{tags} (a single tag or a list of tags) to the @code{tags} 
- property of @var{arg}."
-@@ -55,12 +55,12 @@ property of @var{arg}."
- %%%
- 
- alternatives =
--#(define-music-function (parser location first second) (ly:music? ly:music?)
-+#(define-music-function (first second) (ly:music? ly:music?)
-    #{
--     \set Score.repeatCommands = #'((volta "1."))
-+     \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "1." #}))
-      $first
--     \bar ":|"
--     \set Score.repeatCommands = #'((volta #f) (volta "2."))
-+     \bar ":|."
-+     \set Score.repeatCommands = #`((volta #f) (volta ,#{ \markup \volta-number "2." #}))
-      $second
-      \set Score.repeatCommands = #'((volta #f))
-    #})
-@@ -71,31 +71,23 @@ alternatives =
- %%%
+@@ -72,30 +72,12 @@ alternatives =
  
  smallNotes =
--#(define-music-function (parser location music) (ly:music?)
+ #(define-music-function (parser location music) (ly:music?)
 -   (let ((first-chord-already-found #f)
 -         (last-chord #f)
 -         (start-beam (make-music 'BeamEvent
@@ -1607,7 +1363,8 @@ index e353c393e..b0549d4f9 100644
 -                               'span-direction 1))
 -         (note-count 0))
 -     ;; Add [ beaming directive to the first chord
--     (music-map (lambda (event)
++   (let ((note-count 0))
+      (music-map (lambda (event)
 -                  (cond ((eqv? (ly:music-property event 'name) 'EventChord)
 -                         (cond ((not first-chord-already-found)
 -                                ;; the first ChordEvent: add start beam
@@ -1618,32 +1375,17 @@ index e353c393e..b0549d4f9 100644
 -                               (else (set! last-chord event))))
 -                        ((eqv? (ly:music-property event 'name) 'NoteEvent)
 -                         (set! note-count (1+ note-count))))
--                  event)
--                music)
++                  (if (eqv? (ly:music-property event 'name) 'NoteEvent)
++                      (set! note-count (1+ note-count)))
+                   event)
+                 music)
 -     ;; Add ] beaming directive to the last chord
 -     (set! (ly:music-property last-chord 'elements)
 -           (cons end-beam (ly:music-property last-chord 'elements)))
-+#(define-music-function (music) (ly:music?)
-+   (let* ((events (extract-named-music music '(EventChord NoteEvent)))
-+          (note-count (length (extract-named-music music 'NoteEvent)))
-+          (add-beam
-+           (lambda (event direction)
-+             ;; Single notes are bare NoteEvents, which take the beam
-+             ;; in their articulations
-+             (let ((property (if (music-is-of-type? event 'event-chord)
-+                                 'elements
-+                                 'articulations)))
-+               (set! (ly:music-property event property)
-+                     (cons (make-music 'BeamEvent
-+                                       'span-direction direction)
-+                           (ly:music-property event property)))))))
-+     ;; Add [ beaming directive to the first chord and ] to the last one
-+     (add-beam (first events) START)
-+     (add-beam (last events) STOP)
       ;; If there are 3 notes, add a *2/3 duration factor
       (if (= note-count 3)
           (music-map (lambda (event)
-@@ -104,19 +96,19 @@ smallNotes =
+@@ -104,7 +86,7 @@ smallNotes =
                                   (dot-count (ly:duration-dot-count duration))
                                   (log (ly:duration-log duration)))
                              (set! (ly:music-property event 'duration)
@@ -1652,134 +1394,6 @@ index e353c393e..b0549d4f9 100644
                        event)
                      music)))
     #{
--     \override Voice.NoteHead #'font-size = #-3
--     \override Voice.Stem #'font-size = #-3
--     \override Voice.NoteHead #'font-size = #-3
--     \override Voice.Accidental #'font-size = #-4
-+     \override Voice.NoteHead.font-size = #-3
-+     \override Voice.Stem.font-size = #-3
-+     \override Voice.NoteHead.font-size = #-3
-+     \override Voice.Accidental.font-size = #-4
-      $music
--     \revert Voice.NoteHead #'font-size
--     \revert Voice.Stem #'font-size
--     \revert Voice.NoteHead #'font-size
--     \revert Voice.Accidental #'font-size
-+     \revert Voice.NoteHead.font-size
-+     \revert Voice.Stem.font-size
-+     \revert Voice.NoteHead.font-size
-+     \revert Voice.Accidental.font-size
-    #})
- 
- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-@@ -125,13 +117,13 @@ smallNotes =
- %%%
- 
- custosNote =
--#(define-music-function (parser location note) (ly:music?)
-+#(define-music-function (note) (ly:music?)
-    (make-music 'SequentialMusic
-                'elements (list #{
--                 \once \override Voice.NoteHead #'stencil = #ly:text-interface::print
--                 \once \override Voice.NoteHead #'text =
-+                 \once \override Voice.NoteHead.stencil = #ly:text-interface::print
-+                 \once \override Voice.NoteHead.text =
-                  #(markup #:null #:raise 0.0 #:musicglyph "custodes.mensural.u0")
--                 \once \override Voice.Stem #'stencil = ##f #}
-+                 \once \override Voice.Stem.stencil = ##f #}
-                                note)))
- 
- %%%
-@@ -139,54 +131,54 @@ custosNote =
- %%%
- 
- forceStemLength =
--#(define-music-function (parser location length music) (number? ly:music?)
-+#(define-music-function (length music) (number? ly:music?)
-    #{
--     \override Voice.Stem #'details = #`((lengths . (,$length))
--                                         (beamed-lengths . (,(- $length 1.0)))
--                                         (beamed-minimum-free-lengths . (,(- $length 1.0)))
--                                         (beamed-extreme-minimum-free-lengths . (,(- $length 1.0)))
-+     \override Voice.Stem.details = #`((lengths . (,length))
-+                                         (beamed-lengths . (,(- length 1.0)))
-+                                         (beamed-minimum-free-lengths . (,(- length 1.0)))
-+                                         (beamed-extreme-minimum-free-lengths . (,(- length 1.0)))
-                                          (stem-shorten . (1.0 0.5)))
-      $music
--     \revert Voice.Stem #'details
-+     \revert Voice.Stem.details
-    #})
- 
--shiftOnce = { \once \override NoteColumn #'horizontal-shift = #1 }
-+shiftOnce = { \once \override NoteColumn.horizontal-shift = #1 }
- 
- %%%
- %%% Misc utilities
- %%%
- 
- altKeys =
--#(define-music-function (parser location fractions) (list?)
-+#(define-music-function (fractions) (list?)
-    (let ((num1 (number->string (car fractions)))
-          (den1 (number->string (cadr fractions)))
-          (num2 (number->string (caddr fractions)))
-          (den2 (number->string (cadddr fractions))))
-      #{
--       \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
--       \once \override Staff.TimeSignature #'text =
-+       \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
-+       \once \override Staff.TimeSignature.text =
-        #(markup #:override '(baseline-skip . 0)
--                #:number #:line (#:center-column ($num1 $den1)
-+                #:number #:line (#:center-column (num1 den1)
-                                                  #:hspace 0.5
--                                                 #:center-column ($num2 $den2)))
-+                                                 #:center-column (num2 den2)))
-      #}))
- 
--fractionTime = \once \override Staff.TimeSignature #'style = #'numbered
--cTime = \once \override Staff.TimeSignature #'style = #'C
--digitTime = \once \override Staff.TimeSignature #'style = #'single-digit
-+fractionTime = \once \override Staff.TimeSignature.style = #'numbered
-+cTime = \once \override Staff.TimeSignature.style = #'C
-+digitTime = \once \override Staff.TimeSignature.style = #'single-number
- 
- instrumentName =
--#(define-music-function (parser location name) (markup?)
-+#(define-music-function (name) (markup?)
-    #{ \set Staff.instrumentName = \markup \large $name #})
- 
- characterName =
--#(define-music-function (parser location name) (markup?)
-+#(define-music-function (name) (markup?)
-    #{ \set Staff . instrumentName = \markup \large \smallCaps $name #})
- 
- midiTempo =
--#(define-music-function (parser location quater-nb-par-min) (number?)
--   #{ \set Score . tempoWholesPerMinute =
--      #(ly:make-moment $(/ quater-nb-par-min 4) 1 0 1) #})
-+#(define-music-function (quater-nb-par-min) (number?)
-+   #{ \set Score . tempoWholesPerMinuteAsMoment =
-+      #(ly:make-moment (/ quater-nb-par-min 4) 1 0 1) #})
- 
- %%%
- %%% On-demand hara-kiri
-@@ -205,12 +197,12 @@ revertNoHaraKiri = \unset Staff.keepAliveInterfaces
- 
- %%%
- ifLetter =
--#(define-music-function (parser location music) (ly:music?)
-+#(define-music-function (music) (ly:music?)
-    (if (eqv? #t (ly:get-option 'letter))
-        music
-        (make-music 'Music 'void #t)))
- unlessLetter =
--#(define-music-function (parser location music) (ly:music?)
-+#(define-music-function (music) (ly:music?)
-    (if (not (eqv? #t (ly:get-option 'letter)))
-        music
-        (make-music 'Music 'void #t)))
 diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
 index 1a7a4deb2..8242d7ce2 100644
 --- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
@@ -2681,32 +2295,128 @@ index b11c840b6..eec751133 100644
  
  \version "2.10.10"
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
-index 52ae342bf..2fb0d1c4a 100644
+index 52ae342bf..6a4278bea 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
-@@ -1,4 +1,3 @@
+@@ -1,14 +1,13 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
- \version "2.10.10"
-@@ -225,7 +224,7 @@ clarinetFirstMov =  \relative g {
-     #'extra-offset = #'(0.0 . 1.0)
-     | e4.(\trill  d16[  e)] f4.(\trill  e16[  f)]
-     | g4.(\trill  f16[  g)] a4.(\trill  g16[  a)]
--    | b4.(\trill\cresc  a16[  b)] c4 r
-+    | b4.(\trill  a16[  b)] c4 r
-     \revert Script
-     #'extra-offset
-     | r8  a,,[\parentF f a]  c[ f a c]
-@@ -244,7 +243,7 @@ clarinetFirstMov =  \relative g {
-     >>
+-\version "2.10.10"
++\version "2.26.0"
+ 
+ clarinetFirstMov =  \relative g {
+   \key c \major
+   \clef violin
+ 
+   \noTupletBracket
+-  \set tupletSpannerDuration = #(ly:make-moment 1 4)
++  \tupletSpan 4
+ 
+   \repeat volta 2 {
+     R1*6
+@@ -23,9 +22,9 @@ clarinetFirstMov =  \relative g {
      | c4 r r2
      | R1
--    | a'2.(\cresc  f8.[  d16)]
-+    | a'2.(  f8.[  d16)]
-     |  e16[ g c g]  c[ g e c]  b[\f d f d]  b[ g f d]
-     | c4 c' c, r
-   }
+     | r8 \grace {
+-      \override Stem   #'stroke-style = #"grace"
++      \override Flag.stroke-style = #"grace"
+       \cue d'32
+-      \revert Stem #'stroke-style
++      \revert Flag.stroke-style
+     }
+     c16[( b]  c8[ d]  e[ \< f fis  g\!)]
+ 
+@@ -41,16 +40,16 @@ clarinetFirstMov =  \relative g {
+ 
+ %%% 35
+     | r8 \grace {
+-      \override Stem   #'stroke-style = #"grace"
++      \override Flag.stroke-style = #"grace"
+       \cue e32
+-      \revert Stem #'stroke-style
++      \revert Flag.stroke-style
+     }
+     d16[( cis]  d8[ e]  fis[ g a  b)]
+     | c1
+     | r8 \grace {
+-      \override Stem   #'stroke-style = #"grace"
++      \override Flag.stroke-style = #"grace"
+       \cue e,32
+-      \revert Stem #'stroke-style
++      \revert Flag.stroke-style
+     }
+     d16[( cis]  d8[ e]  fis[ g a  b)]
+     | c1 ~
+@@ -146,14 +145,14 @@ clarinetFirstMov =  \relative g {
+ %%% 120
+     | d4( e f  d)
+     | b2(  c)
+-    | a4(  c) \times 2/3 {  g8[ c e]  g[ c e,] }
++    | a4(  c) \tuplet 3/2 {  g8[ c e]  g[ c e,] }
+     | g2( f4.\trill  e16[  f)]
+     | e4 r r2
+     | R1
+     | r8 \grace {
+-      \override Stem   #'stroke-style = #"grace"
++      \override Flag.stroke-style = #"grace"
+       \cue d32
+-      \revert Stem #'stroke-style
++      \revert Flag.stroke-style
+     }
+     c16[(\p b]  c8[ d]  e[ f fis  g)]
+     |  a[( g fis g]  fis[ g a  b)]
+@@ -168,17 +167,17 @@ clarinetFirstMov =  \relative g {
+ 
+ %%% 140
+     | r8 \grace {
+-      \override Stem   #'stroke-style = #"grace"
++      \override Flag.stroke-style = #"grace"
+       \cue a'32
+-      \revert Stem #'stroke-style
++      \revert Flag.stroke-style
+     }
+     g16[( fis]  g8[ a]  b[ c d  e)]
+     | << f! \context Voice = "x" { s4 \> s2  s4\! } >>
+     | R1
+     | r8 \grace {
+-      \override Stem   #'stroke-style = #"grace"
++      \override Flag.stroke-style = #"grace"
+       g32[( f  e)]
+-      \revert Stem #'stroke-style
++      \revert Flag.stroke-style
+     }
+     f8[( \> as g]  f[ es d  c\!)]
+     |  b16[ a g \< a]  b[ c d  es\!]  f[ g \> as g]  f[ es d  c\!]
+@@ -221,23 +220,21 @@ clarinetFirstMov =  \relative g {
+ %%% 180
+     | b4.(  c8) b( a4  b8)
+     | a( g4  a8) g( f4  g8)
+-    \override Script
+-    #'extra-offset = #'(0.0 . 1.0)
++    \override Script.extra-offset = #'(0.0 . 1.0)
+     | e4.(\trill  d16[  e)] f4.(\trill  e16[  f)]
+     | g4.(\trill  f16[  g)] a4.(\trill  g16[  a)]
+     | b4.(\trill\cresc  a16[  b)] c4 r
+-    \revert Script
+-    #'extra-offset
+-    | r8  a,,[\parentF f a]  c[ f a c]
++    \revert Script.extra-offset
++    | r8  a,,[\!\parentF f a]  c[ f a c]
+     |  f[ a c a]  f[ c a f]
+     | r  c[ a fis]  a[ c es fis]
+     |  a[ c es fis]  a[ b c
+-    \once \override Beam   #'direction = #-1 fis,,,]
++    \once \override Beam.direction = #-1 fis,,,]
+     | g4 r r2
+ 
+ %%% 190
+     |  g8[ a16 b]  c[ d e! f!]  g8[ a16 b]  c[ d e f]
+-    | \times 2/3 {  g8[ c b]  bes[ a as]  g[ fis f]  e[ d c] }
++    | \tuplet 3/2 {  g8[ c b]  bes[ a as]  g[ fis f]  e[ d c] }
+     | <<
+       d1\f\startTrillSpan
+       { s2. s8\stopTrillSpan \tiny \stemUp c16[ d] \stemNeutral \normalsize }
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
 index b1c15c015..80a9fe737 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
@@ -2736,24 +2446,39 @@ index af0afba44..3d2618631 100644
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/defs.ly b/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+index e3498856a..b0ad0e4e5 100644
+--- a/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+@@ -37,7 +37,6 @@ lowerDynamics = \once \override DynamicText
+ LowerDynamics = \once \override DynamicText
+ #'extra-offset = #'(0 . -1.5)
+ 
+-cresc = #'(italic "cresc.")
+ decresc = #'(italic "decresc.")
+ staccato = #'(italic "staccato")
+ legato = #'(italic "legato")
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
-index cb8606d43..0e64b1a6f 100644
+index cb8606d43..0a4e9e226 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
-@@ -1,4 +1,3 @@
+@@ -1,14 +1,13 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
- \version "2.10.10"
-@@ -74,7 +73,7 @@ violaFirstMov =  \relative cis {
-         | \oneVoice d,)
-       }
-     >> g4 g g g8 ~
--    | \lowerText  g[\cresc g g g] g4 r
-+    | \lowerText  g[ g g g] g4 r
-     | r8  gis![ gis gis] gis4 r
-     | r8  a[ a a] a4 r
+-\version "2.10.10"
++\version "2.26.0"
  
+ violaFirstMov =  \relative cis {
+   \key a \major
+   \clef alto
+ 
+   \noTupletBracket
+-  \set tupletSpannerDuration = #(ly:make-moment 1 4)
++  \tupletSpan 4
+ 
+   \repeat volta 2 {
+     \lowerDynamics cis2(\p e
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly
 index a6f81b4b6..a0b39ca5e 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly
@@ -2782,32 +2507,91 @@ index 2ad929b91..fed3b280b 100644
  
  \version "2.10.10"
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
-index d5220f9bd..17d6c1720 100644
+index d5220f9bd..91fa96f87 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
-@@ -1,4 +1,3 @@
+@@ -1,14 +1,13 @@
 -#(ly:set-option 'old-relative)
  % -*- LilyPond -*-
  
- \version "2.10.10"
-@@ -85,7 +84,7 @@ violinIFirstMov =  \relative e'' {
-     | e e4 e e e8(
-     |  d) d4 d d d8 ~
-     | d f4 f f f8(
--    | \lowerText   e)[\cresc e e e] e4 r
-+    | \lowerText   e)[ e e e] e4 r
-     | r8  e[ e e] e4 r
-     | r8  fis![ fis fis] fis4 r
+-\version "2.10.10"
++\version "2.26.0"
  
-@@ -263,7 +262,7 @@ violinIFirstMov =  \relative e'' {
-     |  gis,[( a b  cis)]  fis,[( gis a  b)]
-     | e,4 r r2
-     | R1
--    | r8  e[(\cresc e' d]  cis[ e a  g)]
-+    | r8  e[( e' d]  cis[ e a  g)]
-     | fis4 <a,, fis'>2\fp <a fis'>4 ~
-     %% In the B & H edition the last a has no staccato mark
-     | <a fis'>8 r d'-. r fis-. r a-. r
+ violinIFirstMov =  \relative e'' {
+   \key a \major
+   \clef violin
+ 
+   \noTupletBracket
+-  \set tupletSpannerDuration = #(ly:make-moment 1 4)
++  \tupletSpan 4
+ 
+   \repeat volta 2 {
+     e2(\p cis
+@@ -51,16 +50,16 @@ violinIFirstMov =  \relative e'' {
+     |  b8[(  ais)] ais4(-. ais-.  ais)-.
+     | b4 r r2
+     | r8 \grace {
+-      \override Stem   #'stroke-style = #"grace"
++      \override Flag.stroke-style = #"grace"
+       b32[( a  gis)]
+-      \revert Stem #'stroke-style
++      \revert Flag.stroke-style
+     }
+     \stemUp  a8[( c b]  a[ g fis  e)]
+     | dis4 r r2
+     | r8 \grace {
+-      \override Stem   #'stroke-style = #"grace"
++      \override Flag.stroke-style = #"grace"
+       b'32[( a  gis)]
+-      \revert Stem #'stroke-style
++      \revert Flag.stroke-style
+     }
+     a8[( c b]  a[ g fis  e)]
+     | dis4 \stemNeutral r a' r
+@@ -113,9 +112,9 @@ violinIFirstMov =  \relative e'' {
+     | fis  e)
+     | fis4( gis a  fis)
+     | e2 \grace {
+-      \override Stem   #'stroke-style = #"grace"
++      \override Flag.stroke-style = #"grace"
+       gis8
+-      \revert Stem #'stroke-style
++      \revert Flag.stroke-style
+     }
+     \raiseScript  fis8.[(\f\trill e16 fis8.  gis16)]
+     | e4 <b gis'> <b e> r
+@@ -138,9 +137,9 @@ violinIFirstMov =  \relative e'' {
+     | c4 g''( e  c') ~
+     |  c8.[(  b16)] d2  f,8.[(^\markup
+     {
+-      \center-align {
++      \center-column {
+         \tiny \natural
+-        \musicglyph #"scripts.trill"
++        \musicglyph "scripts.trill"
+       }
+     } e32  f)]
+     | e4 g2 g4 ~
+@@ -203,15 +202,15 @@ violinIFirstMov =  \relative e'' {
+ %%% 140
+     | e4 r r2
+     | r8 \grace {
+-      \override Stem   #'stroke-style = #"grace"
++      \override Flag.stroke-style = #"grace"
+       e'32[( d  cis)]
+-      \revert Stem #'stroke-style
++      \revert Flag.stroke-style
+     }
+     d8[( \> f  e\!]  d[ c b  a)]
+     |  gis8[ \grace {
+-      \override Stem   #'stroke-style = #"grace"
++      \override Flag.stroke-style = #"grace"
+       \cue fis'!32
+-      \revert Stem #'stroke-style
++      \revert Flag.stroke-style
+     }
+     e16( dis]  e8[ fis]  gis[ a b  cis)]
+     | d1 ~
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
 index 5eb250d45..840a9bb23 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
@@ -2839,14 +2623,26 @@ index 1c9a3776c..bbf5b2c1e 100644
  
  \version "2.10.10"
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
-index 3f9ef7ffb..384031d33 100644
+index 3f9ef7ffb..0b04a9638 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
-@@ -1,4 +1,3 @@
+@@ -1,14 +1,13 @@
 -#(ly:set-option 'old-relative)
  %%% -*- LilyPond -*-
  
- \version "2.10.10"
+-\version "2.10.10"
++\version "2.26.0"
+ 
+ violinIIFirstMov =  \relative cis'' {
+   \key a \major
+   \clef violin
+ 
+   \noTupletBracket
+-  \set tupletSpannerDuration = #(ly:make-moment 1 4)
++  \tupletSpan 4
+ 
+   \repeat volta 2 {
+     cis2(\p a
 @@ -64,7 +63,7 @@ violinIIFirstMov =  \relative cis'' {
      | <b e>
      | <cis fis>
@@ -2856,15 +2652,6 @@ index 3f9ef7ffb..384031d33 100644
      | << { a4( gis2  fis4) } \\ b,1 >>
      | e8 b4\pp b b b8 ~
      | b b4 b b b8(
-@@ -76,7 +75,7 @@ violinIIFirstMov =  \relative cis'' {
-     |  c) c4 c c c8 ~
-     | c c4 c c c8(
-     |  b) <b d>4 <b d> <b d> <b d>8(
--    | \lowerText   c)[\cresc c c c] c4 r
-+    | \lowerText   c)[ c c c] c4 r
-     | r8  c[ c c] c4 r
-     | r8  dis[ dis dis] dis4 r
- 
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
 index 3a33f6409..0f413f4e3 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
@@ -2902,13 +2689,10 @@ index 080d21555..a819e87e1 100644
  
  \version "2.10.10"
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
-index 34e781dba..c56a427a7 100644
+index 34e781dba..891eb0433 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
 +++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
-@@ -1,13 +1,13 @@
-+\version "2.26.0"
- \oldKey re \minor
- \newKey sol \minor
+@@ -3,11 +3,6 @@
  \tempo "Marqué"
  \midiTempo #48
  \time 4/4
@@ -2917,22 +2701,14 @@ index 34e781dba..c56a427a7 100644
 -   ((1 . 8) . (2 2 2 2))
 -   ((1 . 16) . (4 4 4 4))
 -   ((1 . 32) . (8 8 8 8)))
-+\set Staff.beamExceptions =
-+#'((end . ((1/8 . (2 2 2 2))
-+            (1/16 . (4 4 4 4))
-+            (1/32 . (8 8 8 8)))))
  
  \partial 16 s16 s1*8 \alternatives { \grace s8 s1 } { \grace s8 s1 }
--\bar "|:" s1*10 \alternatives s1 s1 s2 \bar "|."
-+\bar ".|:-|" s1*10 \alternatives s1 s1 s2 \bar "|."
+ \bar "|:" s1*10 \alternatives s1 s1 s2 \bar "|."
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
-index 6eb318c55..bb5f45c6a 100644
+index 6eb318c55..fbda6043e 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
 +++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
-@@ -1,34 +1,34 @@
-+\version "2.26.0"
- <<
-   {
+@@ -3,11 +3,6 @@
      \oldKey re \minor
      \newKey do \minor
      \time 2/2
@@ -2941,103 +2717,25 @@ index 6eb318c55..bb5f45c6a 100644
 -       ((1 . 8) . (4 4))
 -       ((1 . 16) . (4 4 4 4))
 -       ((1 . 32) . (8 8 8 8)))
-+    \set Staff.beamExceptions =
-+    #'((end . ((1/8 . (4 4))
-+                (1/16 . (4 4 4 4))
-+                (1/32 . (8 8 8 8)))))
      \midiTempo #132
      \tempo "Fièrement"
      s1
--    \once \override Score . RehearsalMark #'outside-staff-priority = #50
--    \once \override Score . RehearsalMark #'self-alignment-X = #LEFT
-+    \once \override Score.RehearsalMark.outside-staff-priority = #50
-+    \once \override Score.RehearsalMark.self-alignment-X = #LEFT
-     \mark \markup { A \small { Toujours deux fois le rondeau } }
--    \bar "|:" \grace s8 s1*8 \alternatives { s1 \bar ":|:" \break } s1
-+    \bar ".|:-|" \grace s8 s1*8 \alternatives { s1 \bar ":..:" \break } s1
-     s1*8
-     s2. s8. \mark A s16 \bar "||" \break
--    \set Score.repeatCommands = #'((volta "2.")) s2
-+    \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2
-     \set Score.repeatCommands = #'((volta #f)) s2
-     s1*19
-     s2. s8. \mark A s16 \bar "||" \break
-     \keys do \major
--    \set Score.repeatCommands = #'((volta "2.")) s2
-+    \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2
-     \set Score.repeatCommands = #'((volta #f)) s2
-     s1*24
-     \oldKey re \minor
-     \newKey do \minor
-     s2. s8. \mark A s16 \bar "||" \break
--    \set Score.repeatCommands = #'((volta "2.")) s2
-+    \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2
-     \set Score.repeatCommands = #'((volta #f)) s2
+@@ -33,15 +28,4 @@
      s1*60
      s2. s8. \mark A s16 \bar "|."
-diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/global.ily
-index 6df081ee1..d293023d0 100644
---- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/global.ily
-+++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/global.ily
-@@ -1,13 +1,14 @@
-+\version "2.26.0"
- \oldKey sol \minor
- \newKey do \minor
- \time 2/2
- \midiTempo #80
- \partial 2 s2
--\bar "|:" \mark "A" \grace s8 s1*11 \alternatives { s1*2 \break } s1*2
-+\bar ".|:-|" \mark "A" \grace s8 s1*11 \alternatives { s1*2 \break } s1*2
- s1*11 s2. s8. \mark "A" s16 \bar "||" \break
--\set Score.repeatCommands = #'((volta "2.")) s1
-+\set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s1
- \set Score.repeatCommands = #'((volta #f))
- s1*20 s2. s8. \mark "A" s16 \bar "||" \break
--\set Score.repeatCommands = #'((volta "2.")) s1
-+\set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s1
- \set Score.repeatCommands = #'((volta #f))
- s1*5 s2 \bar "|."
-diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/global.ily
-index 5b7d5ac20..8c99ae993 100644
---- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/global.ily
-+++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/global.ily
-@@ -1,13 +1,14 @@
-+\version "2.26.0"
- \keys re \major
- \time 3/4
- \tempo "Tendrement"
- \midiTempo #92
--\once \override Score  .RehearsalMark #'break-align-symbols = #'(time-signature)
-+\once \override Score.RehearsalMark.break-align-symbols = #'(time-signature)
- \mark "A" s2.*18 \alternatives s2. s2.
- s2.*16 s2 s8. \mark A s16 \bar "||"
--\set Score.repeatCommands = #'((volta "2.")) s2.
-+\set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2.
- \set Score.repeatCommands = #'((volta #f))
- s2.*27 s2 s8. \mark A s16 \bar "||"
--\set Score.repeatCommands = #'((volta "2.")) s2.
-+\set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2.
- \set Score.repeatCommands = #'((volta #f))
- s4 \tempo "Lentement" s2 s2. \bar "|."
-diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/global.ily
-index 009164bcb..bb3111404 100644
---- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/global.ily
-+++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/global.ily
-@@ -1,11 +1,12 @@
-+\version "2.26.0"
- \oldKey re \minor
- \newKey sol \minor
- \time 3/4
- \midiTempo #48
- \partial 4 s4 \mark "A" s2.*10
--\bar "|:" \mark "B" \grace s8 s2.*6 \alternatives s2. s2.
-+\bar ".|:-|" \mark "B" \grace s8 s2.*6 \alternatives s2. s2.
- s2.*11 s2 s8 \mark "A" s8 \bar "||" \break
--\set Score.repeatCommands = #'((volta "2.")) s2.
-+\set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2.
- \set Score.repeatCommands = #'((volta #f))
- s2.*14 s2 s8 \mark "B" s8 \bar "|."
- \markDownEnd \mark \markup \smaller \override #'(line-width . 40) \justify {
+   }
+-  \whenLetter {
+-    s1*41 \pageBreak
+-    s1*26 \pageBreak
+-    s1*21 \pageBreak
+-    s1*20 \pageBreak
+-  }
+-  \whenAfour {
+-    s1*44 \pageBreak
+-    s1*32 \pageBreak
+-    s1*26 \pageBreak
+-  }
+ >>
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
 index b225acc8b..73d788cae 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
@@ -3084,7 +2782,7 @@ index bb5a31e7a..8a2ce0c77 100644
       (if (not (ly:music? global-music))
           (let* ((global-file (include-pathname "global")))
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
-index 15445ca90..60cbd8333 100644
+index 15445ca90..77f87cfb6 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
 +++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
 @@ -94,8 +94,6 @@
@@ -3096,39 +2794,44 @@ index 15445ca90..60cbd8333 100644
      \override Beam #'auto-knee-gap = #'()
      \override VerticalAxisGroup #'remove-empty = ##t
      \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
-@@ -110,7 +108,7 @@
+@@ -108,37 +106,3 @@
+     \override StaffSymbol #'staff-space = #(magstep -2)
+   }
  }
- 
- pageBreakCond =
+-
+-pageBreakCond =
 -#(define-music-function (location parser paper-sizes) (list?)
-+#(define-music-function (parser location paper-sizes) (list?)
-    (if (memq (*paper-size*) paper-sizes)
-        (make-music 'EventChord
-                    'page-marker #t
-@@ -123,7 +121,7 @@ pageBreakCond =
-        (make-music 'Music 'void #t)))
- 
- noPageBreakCond =
+-   (if (memq (*paper-size*) paper-sizes)
+-       (make-music 'EventChord
+-                   'page-marker #t
+-                   'line-break-permission 'force
+-                   'page-break-permission 'force
+-                   'elements (list (make-music 'LineBreakEvent
+-                                               'break-permission 'force)
+-                                   (make-music 'PageBreakEvent
+-                                               'break-permission 'force)))
+-       (make-music 'Music 'void #t)))
+-
+-noPageBreakCond =
 -#(define-music-function (location parser paper-sizes) (list?)
-+#(define-music-function (parser location paper-sizes) (list?)
-    (if (memq (*paper-size*) paper-sizes)
-        (make-music 'EventChord
-                    'page-marker #t
-@@ -133,12 +131,12 @@ noPageBreakCond =
-        (make-music 'Music 'void #t)))
- 
- whenAfour =
+-   (if (memq (*paper-size*) paper-sizes)
+-       (make-music 'EventChord
+-                   'page-marker #t
+-                   'page-break-permission 'forbid
+-                   'elements (list (make-music 'PageBreakEvent
+-                                               'break-permission '())))
+-       (make-music 'Music 'void #t)))
+-
+-whenAfour =
 -#(define-music-function (location parser music) (ly:music?)
-+#(define-music-function (parser location music) (ly:music?)
-    (if (eqv? (*paper-size*) 'a4)
-        music
-        (make-music 'Music 'void #t)))
- whenLetter =
+-   (if (eqv? (*paper-size*) 'a4)
+-       music
+-       (make-music 'Music 'void #t)))
+-whenLetter =
 -#(define-music-function (location parser music) (ly:music?)
-+#(define-music-function (parser location music) (ly:music?)
-    (if (eqv? (*paper-size*) 'letter)
-        music
-        (make-music 'Music 'void #t)))
+-   (if (eqv? (*paper-size*) 'letter)
+-       music
+-       (make-music 'Music 'void #t)))
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
 index 7641c538b..77848a9a5 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
@@ -3143,55 +2846,13 @@ index 7641c538b..77848a9a5 100644
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
-index 3e177e405..1568f8504 100644
+index 3e177e405..b8f679769 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
 +++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
-@@ -1,4 +1,4 @@
--\version "2.11.57"
-+\version "2.26.0"
- %%% -*- Mode: scheme -*-
- 
- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-@@ -22,7 +22,7 @@ belongs to list2 under test."
-        (and (list? x) (every symbol? x))))
- 
- keepWithTag =
--#(define-music-function (parser location tags music)
-+#(define-music-function (tags music)
-    (symbol-or-symbols? ly:music?)
-    (if tags
-        (music-filter
-@@ -39,7 +39,7 @@ keepWithTag =
-        music))
- 
- tag =
--#(define-music-function (parser location tags arg)
-+#(define-music-function (tags arg)
-    (symbol-or-symbols? ly:music?)
-    "Add @var{tags} (a single tag or a list of tags) to the @code{tags} 
- property of @var{arg}."
-@@ -55,12 +55,12 @@ property of @var{arg}."
- %%%
- 
- alternatives =
--#(define-music-function (parser location first second) (ly:music? ly:music?)
-+#(define-music-function (first second) (ly:music? ly:music?)
-    #{
--     \set Score.repeatCommands = #'((volta "1."))
-+     \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "1." #}))
-      $first
--     \bar ":|"
--     \set Score.repeatCommands = #'((volta #f) (volta "2."))
-+     \bar ":|."
-+     \set Score.repeatCommands = #`((volta #f) (volta ,#{ \markup \volta-number "2." #}))
-      $second
-      \set Score.repeatCommands = #'((volta #f))
-    #})
-@@ -71,31 +71,23 @@ alternatives =
- %%%
+@@ -72,30 +72,12 @@ alternatives =
  
  smallNotes =
--#(define-music-function (parser location music) (ly:music?)
+ #(define-music-function (parser location music) (ly:music?)
 -   (let ((first-chord-already-found #f)
 -         (last-chord #f)
 -         (start-beam (make-music 'BeamEvent
@@ -3200,7 +2861,8 @@ index 3e177e405..1568f8504 100644
 -                               'span-direction 1))
 -         (note-count 0))
 -     ;; Add [ beaming directive to the first chord
--     (music-map (lambda (event)
++   (let ((note-count 0))
+      (music-map (lambda (event)
 -                  (cond ((eqv? (ly:music-property event 'name) 'EventChord)
 -                         (cond ((not first-chord-already-found)
 -                                ;; the first ChordEvent: add start beam
@@ -3211,32 +2873,17 @@ index 3e177e405..1568f8504 100644
 -                               (else (set! last-chord event))))
 -                        ((eqv? (ly:music-property event 'name) 'NoteEvent)
 -                         (set! note-count (1+ note-count))))
--                  event)
--                music)
++                  (if (eqv? (ly:music-property event 'name) 'NoteEvent)
++                      (set! note-count (1+ note-count)))
+                   event)
+                 music)
 -     ;; Add ] beaming directive to the last chord
 -     (set! (ly:music-property last-chord 'elements)
 -           (cons end-beam (ly:music-property last-chord 'elements)))
-+#(define-music-function (music) (ly:music?)
-+   (let* ((events (extract-named-music music '(EventChord NoteEvent)))
-+          (note-count (length (extract-named-music music 'NoteEvent)))
-+          (add-beam
-+           (lambda (event direction)
-+             ;; Single notes are bare NoteEvents, which take the beam
-+             ;; in their articulations
-+             (let ((property (if (music-is-of-type? event 'event-chord)
-+                                 'elements
-+                                 'articulations)))
-+               (set! (ly:music-property event property)
-+                     (cons (make-music 'BeamEvent
-+                                       'span-direction direction)
-+                           (ly:music-property event property)))))))
-+     ;; Add [ beaming directive to the first chord and ] to the last one
-+     (add-beam (first events) START)
-+     (add-beam (last events) STOP)
       ;; If there are 3 notes, add a *2/3 duration factor
       (if (= note-count 3)
           (music-map (lambda (event)
-@@ -104,19 +96,19 @@ smallNotes =
+@@ -104,7 +86,7 @@ smallNotes =
                                   (dot-count (ly:duration-dot-count duration))
                                   (log (ly:duration-log duration)))
                              (set! (ly:music-property event 'duration)
@@ -3245,167 +2892,6 @@ index 3e177e405..1568f8504 100644
                        event)
                      music)))
     #{
--     \override Voice.NoteHead #'font-size = #-3
--     \override Voice.Stem #'font-size = #-3
--     \override Voice.NoteHead #'font-size = #-3
--     \override Voice.Accidental #'font-size = #-4
-+     \override Voice.NoteHead.font-size = #-3
-+     \override Voice.Stem.font-size = #-3
-+     \override Voice.NoteHead.font-size = #-3
-+     \override Voice.Accidental.font-size = #-4
-      $music
--     \revert Voice.NoteHead #'font-size
--     \revert Voice.Stem #'font-size
--     \revert Voice.NoteHead #'font-size
--     \revert Voice.Accidental #'font-size
-+     \revert Voice.NoteHead.font-size
-+     \revert Voice.Stem.font-size
-+     \revert Voice.NoteHead.font-size
-+     \revert Voice.Accidental.font-size
-    #})
- 
- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-@@ -125,13 +117,13 @@ smallNotes =
- %%%
- 
- custosNote =
--#(define-music-function (parser location note) (ly:music?)
-+#(define-music-function (note) (ly:music?)
-    (make-music 'SequentialMusic
-                'elements (list #{
--                 \once \override Voice.NoteHead #'stencil = #ly:text-interface::print
--                 \once \override Voice.NoteHead #'text =
-+                 \once \override Voice.NoteHead.stencil = #ly:text-interface::print
-+                 \once \override Voice.NoteHead.text =
-                  #(markup #:null #:raise 0.0 #:musicglyph "custodes.mensural.u0")
--                 \once \override Voice.Stem #'stencil = ##f #}
-+                 \once \override Voice.Stem.stencil = ##f #}
-                                note)))
- 
- %%%
-@@ -139,54 +131,54 @@ custosNote =
- %%%
- 
- forceStemLength =
--#(define-music-function (parser location length music) (number? ly:music?)
-+#(define-music-function (length music) (number? ly:music?)
-    #{
--     \override Voice.Stem #'details = #`((lengths . (,$length))
--                                         (beamed-lengths . (,(- $length 1.0)))
--                                         (beamed-minimum-free-lengths . (,(- $length 1.0)))
--                                         (beamed-extreme-minimum-free-lengths . (,(- $length 1.0)))
-+     \override Voice.Stem.details = #`((lengths . (,length))
-+                                         (beamed-lengths . (,(- length 1.0)))
-+                                         (beamed-minimum-free-lengths . (,(- length 1.0)))
-+                                         (beamed-extreme-minimum-free-lengths . (,(- length 1.0)))
-                                          (stem-shorten . (1.0 0.5)))
-      $music
--     \revert Voice.Stem #'details
-+     \revert Voice.Stem.details
-    #})
- 
--shiftOnce = { \once \override NoteColumn #'horizontal-shift = #1 }
-+shiftOnce = { \once \override NoteColumn.horizontal-shift = #1 }
- 
- %%%
- %%% Misc utilities
- %%%
- 
- altKeys =
--#(define-music-function (parser location fractions) (list?)
-+#(define-music-function (fractions) (list?)
-    (let ((num1 (number->string (car fractions)))
-          (den1 (number->string (cadr fractions)))
-          (num2 (number->string (caddr fractions)))
-          (den2 (number->string (cadddr fractions))))
-      #{
--       \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
--       \once \override Staff.TimeSignature #'text =
-+       \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
-+       \once \override Staff.TimeSignature.text =
-        #(markup #:override '(baseline-skip . 0)
--                #:number #:line (#:center-column ($num1 $den1)
-+                #:number #:line (#:center-column (num1 den1)
-                                                  #:hspace 0.5
--                                                 #:center-column ($num2 $den2)))
-+                                                 #:center-column (num2 den2)))
-      #}))
- 
--fractionTime = \once \override Staff.TimeSignature #'style = #'numbered
--cTime = \once \override Staff.TimeSignature #'style = #'C
--digitTime = \once \override Staff.TimeSignature #'style = #'single-digit
-+fractionTime = \once \override Staff.TimeSignature.style = #'numbered
-+cTime = \once \override Staff.TimeSignature.style = #'C
-+digitTime = \once \override Staff.TimeSignature.style = #'single-number
- 
- instrumentName =
--#(define-music-function (parser location name) (markup?)
-+#(define-music-function (name) (markup?)
-    #{ \set Staff.instrumentName = \markup \large $name #})
- 
- characterName =
--#(define-music-function (parser location name) (markup?)
-+#(define-music-function (name) (markup?)
-    #{ \set Staff . instrumentName = \markup \large \smallCaps $name #})
- 
- midiTempo =
--#(define-music-function (parser location quater-nb-par-min) (number?)
--   #{ \set Score . tempoWholesPerMinute =
--      #(ly:make-moment $(/ quater-nb-par-min 4) 1 0 1) #})
-+#(define-music-function (quater-nb-par-min) (number?)
-+   #{ \set Score . tempoWholesPerMinuteAsMoment =
-+      #(ly:make-moment (/ quater-nb-par-min 4) 1 0 1) #})
- 
- %%%
- %%% On-demand hara-kiri
-@@ -205,19 +197,19 @@ revertNoHaraKiri = \unset Staff.keepAliveInterfaces
- 
- %%%
- ifLetter =
--#(define-music-function (parser location music) (ly:music?)
-+#(define-music-function (music) (ly:music?)
-    (if (eqv? #t (ly:get-option 'letter))
-        music
-        (make-music 'Music 'void #t)))
- unlessLetter =
--#(define-music-function (parser location music) (ly:music?)
-+#(define-music-function (music) (ly:music?)
-    (if (not (eqv? #t (ly:get-option 'letter)))
-        music
-        (make-music 'Music 'void #t)))
- 
- %%%
- applyDurations =
--#(define-music-function (parser location pattern music) (ly:music? ly:music?)
-+#(define-music-function (pattern music) (ly:music? ly:music?)
-    "\\applyDurations { c'16. c32 } { c d e f }
- ==>
- { c16. d32 e16. f32 }"
-@@ -239,7 +231,7 @@ applyDurations =
- %%%
- %% double pointée triple x2
- dpts =
--#(define-music-function (parser location chords) (ly:music?)
-+#(define-music-function (chords) (ly:music?)
-    (define (make-16.-32-16.-32 chord)
-      (let ((pitches '()))
-        (music-map (lambda (m)
-@@ -249,13 +241,13 @@ dpts =
-        (let ((chord16. (make-music 'EventChord
-                                    'elements (map (lambda (pitch)
-                                                     (make-music 'NoteEvent
--                                                                'duration (ly:make-duration 4 1 1 1)
-+                                                                'duration (ly:make-duration 4 1 1/1)
-                                                                 'pitch pitch))
-                                                   pitches)))
-              (chord32  (make-music 'EventChord
-                                    'elements (map (lambda (pitch)
-                                                     (make-music 'NoteEvent
--                                                                'duration (ly:make-duration 5 0 1 1)
-+                                                                'duration (ly:make-duration 5 0 1/1)
-                                                                 'pitch pitch))
-                                                   pitches))))
-          (make-music 'SequentialMusic 'elements (list chord16. chord32 chord16. chord32)))))
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
 index ef9e007e9..6aeef0c82 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
@@ -3589,7 +3075,7 @@ index 4ead68540..1133b05d3 100644
      \context { \Staff \remove "Page_turn_engraver" }
    }
 diff --git a/ftp/ScheidemannH/HSpre13/HSpre13.ly b/ftp/ScheidemannH/HSpre13/HSpre13.ly
-index 865ba3574..a01734422 100644
+index 865ba3574..67f289770 100644
 --- a/ftp/ScheidemannH/HSpre13/HSpre13.ly
 +++ b/ftp/ScheidemannH/HSpre13/HSpre13.ly
 @@ -3,7 +3,6 @@
@@ -3605,9 +3091,9 @@ index 865ba3574..a01734422 100644
  
    footer = "Mutopia-2005/01/02-134"
 -  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
-+  tagline = \markup \center-column {
-+    \fill-line { \fromproperty #'header:footer "This music is part of the Mutopia project:" \typewriter "http://www.MutopiaProject.org/" }
-+    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
++  tagline = \markup \column {
++    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
++    \line { "It has been typeset and placed in the public domain by" \concat { \fromproperty #'header:maintainer "." } }
 +    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
 +  }
  }
@@ -3919,7 +3405,7 @@ index 4168c516e..4dca0aff4 100644
  vIII=\context Voice=vIII{
    \clef bass s1*1/4 s1*3/4 \transpose a d \w s4
 diff --git a/ftp/TownerDB/TrustAndObey/TrustAndObey.ly b/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
-index b8ea08d4e..c971f7a21 100644
+index b8ea08d4e..230c9173e 100644
 --- a/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
 +++ b/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
 @@ -1,4 +1,3 @@
@@ -3932,9 +3418,9 @@ index b8ea08d4e..c971f7a21 100644
  
    footer = "Mutopia-2005/01/18-96"
 -  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
-+  tagline = \markup \center-column {
-+    \fill-line { \fromproperty #'header:footer "This music is part of the Mutopia project:" \typewriter "http://www.MutopiaProject.org/" }
-+    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
++  tagline = \markup \column {
++    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
++    \line { "It has been typeset and placed in the public domain by" \concat { \fromproperty #'header:maintainer "." } }
 +    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
 +  }
  }
