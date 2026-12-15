@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraves the four Lully editions of Nicolas Sceaux of the Mutopia
+# Project, one job per piece, with LilyPond 2.26.0 and the tooling of
+# collection-pages at 57c1372de, from the snapshot of the pieces of the
+# LullyJB/sceaux-2.26 branch in mutopia-sceaux-lully/ftp, and compares
+# the notes of their MIDI with those that mutopiaproject.org publishes.
+name: mutopia sceaux-lully
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: 57c1372dee92b6ffeaed39f0fce6a932fb7aded9
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.piece }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        piece:
+          - LullyJB/LWV05/lwv05
+          - LullyJB/LWV08/lwv08
+          - LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee
+          - LullyJB/LWV56/lwv56
+    env:
+      SESSION: ../sandbox/mutopia-sceaux-lully
+      PIECE: ${{ matrix.piece }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the files of the piece in place
+        run: |
+          rm -rf -- "ftp/$PIECE"
+          cp -a -- "$SESSION/ftp/$PIECE" "ftp/$PIECE"
+          printf '%s\n' "$PIECE" >piece.txt
+          git status --short | tail -n 20
+      - name: Engrave the piece
+        run: |
+          mkdir -p logs
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" \
+            check-pieces check-glyphs 2>&1 | tee logs/make.log
+      - name: Compare the notes with the published MIDI
+        if: always()
+        run: bash "$SESSION/compare-midi.sh" piece.txt logs | tee logs/midi.txt
+      - if: always()
+        run: |
+          tar --create --file=evidence.tar --ignore-failed-read logs build/logs build/meta \
+            "dist/ftp/$PIECE"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ strategy.job-index }}
+          path: mutopia/evidence.tar
+          retention-days: 30
