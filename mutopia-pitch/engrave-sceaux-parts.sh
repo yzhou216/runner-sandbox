@@ -11,7 +11,8 @@
 # -dinclude-settings, whose header file the build writes.  The files are
 # converted with convert-ly in a scratch copy first, as
 # engrave-sceaux.sh does, and each part is engraved with lilypond from
-# NAME-lys.  The messages go to OUT/logs/PIECE.log.
+# NAME-lys.  The messages go to OUT/logs/PIECE.log and the scores to
+# OUT/pdf/PIECE/.
 
 set -o errexit -o nounset -o pipefail
 
@@ -55,5 +56,7 @@ while read -r part_piece file output options; do
   printf '%s %s: lilypond took %s s, status %s\n' "$piece" "$output" "$((SECONDS - start))" "$part_status" |
     tee --append "$log"
 done <"$parts"
+mkdir -p -- "$out/pdf/$piece"
+find "$work/out" -maxdepth 1 -name '*.pdf' -exec cp -- {} "$out/pdf/$piece/" \;
 rm -rf -- "$work"
 exit "$status"

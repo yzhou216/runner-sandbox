@@ -25,7 +25,9 @@
 #               runs convert-ly on the inputs that crash it.
 # sceaux-parts  engraves the parts of the three editions of Nicolas Sceaux
 #               that the scores files of MutopiaProject#1183 list
-#               (sceaux-parts.txt), with the fixes of ftp.diff.
+#               (sceaux-parts.txt), with the fixes of ftp.diff, and the
+#               main file of PremierLivre with -dpaper-size=letter, and
+#               lists the pages and the paper size of each score.
 #
 # A commit message with [parts only] runs only sceaux-parts.
 name: mutopia pitch
@@ -274,8 +276,15 @@ jobs:
       - name: Show the errors
         if: always()
         run: find sceaux/logs -name '*.log' -exec grep --with-filename --line-number --ignore-case 'error\|fatal' {} + || true
+      - name: Show the pages and the paper size of each score
+        if: always()
+        run: |
+          nix shell nixpkgs#poppler-utils --command bash -c '
+            find sceaux/pdf -name "*.pdf" | sort | while read -r f; do
+              printf "%s: %s\n" "$f" "$(pdfinfo "$f" | sed -nE "s/^(Pages|Page size): +//p" | paste --serial --delimiters=" ")"
+            done' | tee logs/pages.txt
       - if: always()
-        run: tar --create --file=evidence.tar sceaux/logs
+        run: tar --create --file=evidence.tar logs sceaux/logs sceaux/pdf
       - if: always()
         uses: actions/upload-artifact@v7
         with:

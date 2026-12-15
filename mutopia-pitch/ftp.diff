@@ -523,10 +523,20 @@ index c68874a8d..99748bae2 100644
                          (eval 'pt module)))))
  
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
-index bb5a31e7a..8a2ce0c77 100644
+index bb5a31e7a..e6ad9431e 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
 +++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
-@@ -301,7 +301,7 @@ opusPartSpecs =
+@@ -286,7 +286,8 @@ opusPartSpecs =
+                                (cons silence-specs opus-specs)
+                                opus-specs)))
+      (*opus-part-specs* full-opus-specs))
+-   (let* ((name (ly:get-option 'part))
++   (let* ((name (let ((part (ly:get-option 'part)))
++                  (if (string? part) (string->symbol part) part)))
+           (spec (assoc name (*opus-part-specs*))))
+      (cond (spec
+             (*part* name)
+@@ -301,7 +302,7 @@ opusPartSpecs =
  
  global =
  #(define-music-function (parser location) ()
@@ -536,9 +546,35 @@ index bb5a31e7a..8a2ce0c77 100644
       (if (not (ly:music? global-music))
           (let* ((global-file (include-pathname "global")))
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
-index 639d877fa..cc282f03a 100644
+index 639d877fa..99568b7f1 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
 +++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+@@ -8,7 +8,7 @@
+ %%% Paper size options:
+ %%% letter: Letter book option
+ %%% hardcover: Hardcover 210x273 book option
+-%%% otherwise: A4
++%%% otherwise: the paper-size option, A4 by default
+ 
+ #(set! paper-alist
+        (cons '("hardcover" . (cons (* 209.55 mm) (* 273.1 mm)))
+@@ -16,14 +16,14 @@
+ 
+ #(cond ((ly:get-option 'letter) (*paper-size* 'letter))
+        ((ly:get-option 'hardcover) (*paper-size* 'hardcover))
+-       (else (*paper-size* 'a4)))
++       (else (*paper-size* (let ((size (ly:get-option 'paper-size)))
++                             (if (symbol? size) size (string->symbol size))))))
+ 
+ #(set-default-paper-size (symbol->string (*paper-size*)))
+ 
+ 
+ \paper {
+   %% Margins, line width
+-  page-top-space = #(* 5 mm)
+   left-margin = 12\mm
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))
 @@ -98,8 +98,6 @@
    }
    RemoveEmptyStaffContext = \context {
@@ -548,44 +584,6 @@ index 639d877fa..cc282f03a 100644
      \override Beam #'auto-knee-gap = #'()
      \override VerticalAxisGroup #'remove-empty = ##t
      \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
-@@ -112,37 +110,3 @@
-     \override StaffSymbol #'staff-space = #(magstep -2)
-   }
- }
--
--pageBreakCond =
--#(define-music-function (location parser paper-sizes) (list?)
--   (if (memq (*paper-size*) paper-sizes)
--       (make-music 'EventChord
--                   'page-marker #t
--                   'line-break-permission 'force
--                   'page-break-permission 'force
--                   'elements (list (make-music 'LineBreakEvent
--                                               'break-permission 'force)
--                                   (make-music 'PageBreakEvent
--                                               'break-permission 'force)))
--       (make-music 'Music 'void #t)))
--
--noPageBreakCond =
--#(define-music-function (location parser paper-sizes) (list?)
--   (if (memq (*paper-size*) paper-sizes)
--       (make-music 'EventChord
--                   'page-marker #t
--                   'page-break-permission 'forbid
--                   'elements (list (make-music 'PageBreakEvent
--                                               'break-permission '())))
--       (make-music 'Music 'void #t)))
--
--whenAfour =
--#(define-music-function (location parser music) (ly:music?)
--   (if (eqv? (*paper-size*) 'a4)
--       music
--       (make-music 'Music 'void #t)))
--whenLetter =
--#(define-music-function (location parser music) (ly:music?)
--   (if (eqv? (*paper-size*) 'letter)
--       music
--       (make-music 'Music 'void #t)))
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
 index 7641c538b..77848a9a5 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
@@ -599,53 +597,6 @@ index 7641c538b..77848a9a5 100644
                                           "?"))
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
-diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
-index 44434b3aa..d85b8a65e 100644
---- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
-+++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
-@@ -72,30 +72,12 @@ alternatives =
- 
- smallNotes =
- #(define-music-function (parser location music) (ly:music?)
--   (let ((first-chord-already-found #f)
--         (last-chord #f)
--         (start-beam (make-music 'BeamEvent
--                                 'span-direction -1))
--         (end-beam (make-music 'BeamEvent
--                               'span-direction 1))
--         (note-count 0))
--     ;; Add [ beaming directive to the first chord
-+   (let ((note-count 0))
-      (music-map (lambda (event)
--                  (cond ((eqv? (ly:music-property event 'name) 'EventChord)
--                         (cond ((not first-chord-already-found)
--                                ;; the first ChordEvent: add start beam
--                                (set! first-chord-already-found #t)
--                                (set! (ly:music-property event 'elements)
--                                      (cons start-beam
--                                            (ly:music-property event 'elements))))
--                               (else (set! last-chord event))))
--                        ((eqv? (ly:music-property event 'name) 'NoteEvent)
--                         (set! note-count (1+ note-count))))
-+                  (if (eqv? (ly:music-property event 'name) 'NoteEvent)
-+                      (set! note-count (1+ note-count)))
-                   event)
-                 music)
--     ;; Add ] beaming directive to the last chord
--     (set! (ly:music-property last-chord 'elements)
--           (cons end-beam (ly:music-property last-chord 'elements)))
-      ;; If there are 3 notes, add a *2/3 duration factor
-      (if (= note-count 3)
-          (music-map (lambda (event)
-@@ -104,7 +86,7 @@ smallNotes =
-                                  (dot-count (ly:duration-dot-count duration))
-                                  (log (ly:duration-log duration)))
-                             (set! (ly:music-property event 'duration)
--                                  (ly:make-duration log dot-count 2 3))))
-+                                  (ly:make-duration log dot-count 2/3))))
-                       event)
-                     music)))
-    #{
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
 index ef9e007e9..6aeef0c82 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
@@ -1242,10 +1193,32 @@ index dc44e53a8..6af461c88 100644
    #(define page-breaking (if (eqv? (*part*) 'voix)
                               ly:optimal-breaking
 diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
-index 1aed79130..9c98ce1b2 100644
+index 1aed79130..35c23accc 100644
 --- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
 +++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
-@@ -164,9 +164,9 @@ forcedClef =
+@@ -52,8 +52,6 @@ staffStart =
+        #{
+          \set Staff.vocalName = ""
+          \once \override Staff.InstrumentName #'self-alignment-X = #RIGHT
+-         \once \override Staff.InstrumentName #'self-alignment-Y = #UP
+-         \once \override Staff.InstrumentName #'Y-offset = #4
+          \once \override Staff.InstrumentName #'padding = #0
+          \once \override Staff.InstrumentName #'stencil =
+          #(lambda (grob)
+@@ -89,12 +87,6 @@ staffStart =
+                     (ly:output-def-set-variable! layout 'ragged-right #f)
+                     (ly:score-add-output-def! score layout)
+                     (set! (ly:grob-property grob 'long-text) (markup #:score score)))))
+-            ;; hack. Why are Staff.InstrumentName overrides permanent,
+-            ;; even with \once, and non re-overridable?
+-            (let ((short-text (ly:grob-property grob 'text)))
+-              (if (markup? short-text)
+-                  (set! (ly:grob-property grob 'text)
+-                        (markup #:null #:raise -4.5 #:concat (short-text #:hspace 0.5)))))
+             (ly:system-start-text::print grob))
+        #}))
+ 
+@@ -164,9 +156,9 @@ forcedClef =
                                 (make-ancient-or-modern-clef clef-name))))
  
  #(define (make-key-set note key-alist)
@@ -1274,10 +1247,34 @@ index f35bd5d67..8169a2e8f 100644
                          (eval 'pt module)))))
  
 diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
-index 1e1c63a00..b44857bc6 100644
+index 1e1c63a00..87ab3d397 100644
 --- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
 +++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
-@@ -335,7 +335,7 @@ opusPartSpecs =
+@@ -88,6 +88,13 @@
+ %%%
+ 
+ #(define (toplevel-bookpart-handler parser book-part)
++   ;; LilyPond 2.26 prints the book title at the start of every
++   ;; bookpart: hide it in the bookparts after the first one
++   (if (and (pair? (ly:parser-lookup parser 'toplevel-bookparts))
++            (not (module? (ly:book-header book-part))))
++       (let ((header (make-module)))
++         (module-define! header 'title #f)
++         (ly:book-set-header! book-part header)))
+    (map (lambda (score)
+           (ly:book-add-score! book-part score))
+         (reverse! (ly:parser-lookup parser 'toplevel-scores)))
+@@ -320,7 +327,8 @@ opusPartSpecs =
+                                (cons silence-specs opus-specs)
+                                opus-specs)))
+      (*opus-part-specs* full-opus-specs))
+-   (let* ((name (ly:get-option 'part))
++   (let* ((name (let ((part (ly:get-option 'part)))
++                  (if (string? part) (string->symbol part) part)))
+           (spec (assoc name (*opus-part-specs*))))
+      (cond (spec
+             (*part* name)
+@@ -335,7 +343,7 @@ opusPartSpecs =
  
  global =
  #(define-music-function (parser location) ()
@@ -1287,10 +1284,41 @@ index 1e1c63a00..b44857bc6 100644
       (if (not (ly:music? global-music))
           (let* ((global-file (include-pathname "global")))
 diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
-index b0b32ccf6..e53ff42d4 100644
+index b0b32ccf6..1b5a8f255 100644
 --- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
 +++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
-@@ -64,7 +64,6 @@
+@@ -8,7 +8,7 @@
+ %%% Paper size options:
+ %%% letter: Letter book option
+ %%% hardcover: Hardcover 210x273 book option
+-%%% otherwise: A4
++%%% otherwise: the paper-size option, A4 by default
+ 
+ #(set! paper-alist
+        (cons '("hardcover" . (cons (* 209.55 mm) (* 273.1 mm)))
+@@ -16,7 +16,8 @@
+ 
+ #(cond ((ly:get-option 'letter) (*paper-size* 'letter))
+        ((ly:get-option 'hardcover) (*paper-size* 'hardcover))
+-       (else (*paper-size* 'a4)))
++       (else (*paper-size* (let ((size (ly:get-option 'paper-size)))
++                             (if (symbol? size) size (string->symbol size))))))
+ 
+ #(set-default-paper-size (symbol->string (*paper-size*)))
+ 
+@@ -24,11 +25,8 @@
+ \paper {
+   %% Page breaking
+   #(define page-breaking ly:minimal-breaking)
+-  page-limit-inter-system-space = ##t
+-  page-limit-inter-system-space-factor = 1.4
+ 
+   %% Margins, line width
+-  page-top-space = #(* 5 mm)
+   left-margin = 12\mm
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))
+@@ -64,7 +62,6 @@
      \name Score
      \override BarNumber #'padding = #2
      \override InstrumentName #'space-alist = #'((left-edge extra-space . 2.0))
@@ -1298,7 +1326,7 @@ index b0b32ccf6..e53ff42d4 100644
      \accepts "StaffGroupNoBar"
      skipBars = ##t
    }
-@@ -98,8 +97,6 @@
+@@ -98,8 +95,6 @@
    }
    RemoveEmptyStaffContext = \context {
      \Staff
@@ -1307,33 +1335,6 @@ index b0b32ccf6..e53ff42d4 100644
      \override Beam #'auto-knee-gap = #'()
      \override VerticalAxisGroup #'remove-empty = ##t
      \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
-@@ -112,26 +109,3 @@
-     \override StaffSymbol #'staff-space = #(magstep -2)
-   }
- }
--
--pageBreakCond =
--#(define-music-function (location parser paper-sizes) (list?)
--   (if (memq (*paper-size*) paper-sizes)
--       (make-music 'EventChord
--                   'page-marker #t
--                   'line-break-permission 'force
--                   'page-break-permission 'force
--                   'elements (list (make-music 'LineBreakEvent
--                                               'break-permission 'force)
--                                   (make-music 'PageBreakEvent
--                                               'break-permission 'force)))
--       (make-music 'Music 'void #t)))
--
--noPageBreakCond =
--#(define-music-function (location parser paper-sizes) (list?)
--   (if (memq (*paper-size*) paper-sizes)
--       (make-music 'EventChord
--                   'page-marker #t
--                   'page-break-permission 'forbid
--                   'elements (list (make-music 'PageBreakEvent
--                                               'break-permission '())))
--       (make-music 'Music 'void #t)))
 diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
 index 7641c538b..77848a9a5 100644
 --- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
@@ -2705,7 +2706,7 @@ index 34e781dba..891eb0433 100644
  \partial 16 s16 s1*8 \alternatives { \grace s8 s1 } { \grace s8 s1 }
  \bar "|:" s1*10 \alternatives s1 s1 s2 \bar "|."
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
-index 6eb318c55..fbda6043e 100644
+index 6eb318c55..a02a69ff8 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
 +++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
 @@ -3,11 +3,6 @@
@@ -2720,22 +2721,6 @@ index 6eb318c55..fbda6043e 100644
      \midiTempo #132
      \tempo "Fièrement"
      s1
-@@ -33,15 +28,4 @@
-     s1*60
-     s2. s8. \mark A s16 \bar "|."
-   }
--  \whenLetter {
--    s1*41 \pageBreak
--    s1*26 \pageBreak
--    s1*21 \pageBreak
--    s1*20 \pageBreak
--  }
--  \whenAfour {
--    s1*44 \pageBreak
--    s1*32 \pageBreak
--    s1*26 \pageBreak
--  }
- >>
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
 index b225acc8b..73d788cae 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
@@ -2769,10 +2754,20 @@ index c68874a8d..99748bae2 100644
                          (eval 'pt module)))))
  
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily
-index bb5a31e7a..8a2ce0c77 100644
+index bb5a31e7a..e6ad9431e 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily
 +++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/includes.ily
-@@ -301,7 +301,7 @@ opusPartSpecs =
+@@ -286,7 +286,8 @@ opusPartSpecs =
+                                (cons silence-specs opus-specs)
+                                opus-specs)))
+      (*opus-part-specs* full-opus-specs))
+-   (let* ((name (ly:get-option 'part))
++   (let* ((name (let ((part (ly:get-option 'part)))
++                  (if (string? part) (string->symbol part) part)))
+           (spec (assoc name (*opus-part-specs*))))
+      (cond (spec
+             (*part* name)
+@@ -301,7 +302,7 @@ opusPartSpecs =
  
  global =
  #(define-music-function (parser location) ()
@@ -2782,9 +2777,35 @@ index bb5a31e7a..8a2ce0c77 100644
       (if (not (ly:music? global-music))
           (let* ((global-file (include-pathname "global")))
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
-index 15445ca90..77f87cfb6 100644
+index 15445ca90..cd0f960c0 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
 +++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/layout.ily
+@@ -8,7 +8,7 @@
+ %%% Paper size options:
+ %%% letter: Letter book option
+ %%% hardcover: Hardcover 210x273 book option
+-%%% otherwise: A4
++%%% otherwise: the paper-size option, A4 by default
+ 
+ #(set! paper-alist
+        (cons '("hardcover" . (cons (* 209.55 mm) (* 273.1 mm)))
+@@ -16,14 +16,14 @@
+ 
+ #(cond ((ly:get-option 'letter) (*paper-size* 'letter))
+        ((ly:get-option 'hardcover) (*paper-size* 'hardcover))
+-       (else (*paper-size* 'a4)))
++       (else (*paper-size* (let ((size (ly:get-option 'paper-size)))
++                             (if (symbol? size) size (string->symbol size))))))
+ 
+ #(set-default-paper-size (symbol->string (*paper-size*)))
+ 
+ 
+ \paper {
+   %% Margins, line width
+-  page-top-space = #(* 5 mm)
+   left-margin = 12\mm
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))
 @@ -94,8 +94,6 @@
    }
    RemoveEmptyStaffContext = \context {
@@ -2794,44 +2815,6 @@ index 15445ca90..77f87cfb6 100644
      \override Beam #'auto-knee-gap = #'()
      \override VerticalAxisGroup #'remove-empty = ##t
      \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
-@@ -108,37 +106,3 @@
-     \override StaffSymbol #'staff-space = #(magstep -2)
-   }
- }
--
--pageBreakCond =
--#(define-music-function (location parser paper-sizes) (list?)
--   (if (memq (*paper-size*) paper-sizes)
--       (make-music 'EventChord
--                   'page-marker #t
--                   'line-break-permission 'force
--                   'page-break-permission 'force
--                   'elements (list (make-music 'LineBreakEvent
--                                               'break-permission 'force)
--                                   (make-music 'PageBreakEvent
--                                               'break-permission 'force)))
--       (make-music 'Music 'void #t)))
--
--noPageBreakCond =
--#(define-music-function (location parser paper-sizes) (list?)
--   (if (memq (*paper-size*) paper-sizes)
--       (make-music 'EventChord
--                   'page-marker #t
--                   'page-break-permission 'forbid
--                   'elements (list (make-music 'PageBreakEvent
--                                               'break-permission '())))
--       (make-music 'Music 'void #t)))
--
--whenAfour =
--#(define-music-function (location parser music) (ly:music?)
--   (if (eqv? (*paper-size*) 'a4)
--       music
--       (make-music 'Music 'void #t)))
--whenLetter =
--#(define-music-function (location parser music) (ly:music?)
--   (if (eqv? (*paper-size*) 'letter)
--       music
--       (make-music 'Music 'void #t)))
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
 index 7641c538b..77848a9a5 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
@@ -2845,53 +2828,6 @@ index 7641c538b..77848a9a5 100644
                                           "?"))
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
-diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
-index 3e177e405..b8f679769 100644
---- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
-+++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
-@@ -72,30 +72,12 @@ alternatives =
- 
- smallNotes =
- #(define-music-function (parser location music) (ly:music?)
--   (let ((first-chord-already-found #f)
--         (last-chord #f)
--         (start-beam (make-music 'BeamEvent
--                                 'span-direction -1))
--         (end-beam (make-music 'BeamEvent
--                               'span-direction 1))
--         (note-count 0))
--     ;; Add [ beaming directive to the first chord
-+   (let ((note-count 0))
-      (music-map (lambda (event)
--                  (cond ((eqv? (ly:music-property event 'name) 'EventChord)
--                         (cond ((not first-chord-already-found)
--                                ;; the first ChordEvent: add start beam
--                                (set! first-chord-already-found #t)
--                                (set! (ly:music-property event 'elements)
--                                      (cons start-beam
--                                            (ly:music-property event 'elements))))
--                               (else (set! last-chord event))))
--                        ((eqv? (ly:music-property event 'name) 'NoteEvent)
--                         (set! note-count (1+ note-count))))
-+                  (if (eqv? (ly:music-property event 'name) 'NoteEvent)
-+                      (set! note-count (1+ note-count)))
-                   event)
-                 music)
--     ;; Add ] beaming directive to the last chord
--     (set! (ly:music-property last-chord 'elements)
--           (cons end-beam (ly:music-property last-chord 'elements)))
-      ;; If there are 3 notes, add a *2/3 duration factor
-      (if (= note-count 3)
-          (music-map (lambda (event)
-@@ -104,7 +86,7 @@ smallNotes =
-                                  (dot-count (ly:duration-dot-count duration))
-                                  (log (ly:duration-log duration)))
-                             (set! (ly:music-property event 'duration)
--                                  (ly:make-duration log dot-count 2 3))))
-+                                  (ly:make-duration log dot-count 2/3))))
-                       event)
-                     music)))
-    #{
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
 index ef9e007e9..6aeef0c82 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/reduction.ily
