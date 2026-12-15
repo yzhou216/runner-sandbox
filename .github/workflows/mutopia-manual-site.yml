@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Manual of the Mutopia Project on its website: build-system with
-# manual-site.patch, which builds doc/ with make and publishes the HTML at
-# manual/, through the flake checks and the shell
+# manual-site.patch, which has make site build doc/ with doc/Makefile and
+# publish the HTML at manual/, through the flake checks and the shell
 name: mutopia manual site
 on: push
 concurrency:
@@ -15,7 +15,7 @@ defaults:
     shell: bash
 env:
   # build-system of MutopiaProject/MutopiaProject
-  SHA: c45f1cc82f3eab951c15198930bd88aae9b509c6
+  SHA: 7e010791a72642d8ec93ce9ea7f301659ca19c2e
 jobs:
   check:
     strategy:
@@ -45,17 +45,18 @@ jobs:
           test -s ../website/manual/index.html
           grep --only-matching '<nav[^>]*>.*</nav>' ../website/index.html | tee ../out/nav.html
           grep --quiet 'href="/manual/">Manual</a>' ../out/nav.html
-          grep --only-matching '<a href="../" rel="up">[^<]*</a>' ../website/manual/index.html
           cp ../website/manual/index.html ../out/manual.html
       - name: Flake check
         working-directory: mutopia
         run: nix flake check --print-build-logs 2>&1 | tee ../out/flake-check.log
-      - name: make manual in the shell
+      - name: make site in the shell, with one piece
         working-directory: mutopia
         run: |
-          nix develop --command make manual 2>&1 | tee ../out/make-manual.log
-          nix develop --command info --file=build/manual/mutopia.info --output=- | sed -n '1,20p'
-          cp build/manual/mutopia.info ../out/
+          nix develop --command make site PIECES_UNDER=BachJS/BWV776/bach-invention-05 2>&1 |
+            tee ../out/make-site.log
+          cmp doc/mutopia.html dist/manual/index.html
+          grep --quiet 'href="/manual/">Manual</a>' dist/index.html
+          cmp dist/manual/index.html ../out/manual.html
       - if: always()
         uses: actions/upload-artifact@v7
         with:
