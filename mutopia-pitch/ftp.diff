@@ -594,7 +594,7 @@ index 7641c538b..77848a9a5 100644
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
-index 44434b3aa..7bfee94fe 100644
+index 44434b3aa..4fadf9e32 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
 +++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
 @@ -1,4 +1,4 @@
@@ -621,20 +621,23 @@ index 44434b3aa..7bfee94fe 100644
     (symbol-or-symbols? ly:music?)
     "Add @var{tags} (a single tag or a list of tags) to the @code{tags} 
  property of @var{arg}."
-@@ -55,11 +55,11 @@ property of @var{arg}."
+@@ -55,12 +55,12 @@ property of @var{arg}."
  %%%
  
  alternatives =
 -#(define-music-function (parser location first second) (ly:music? ly:music?)
 +#(define-music-function (first second) (ly:music? ly:music?)
     #{
-      \set Score.repeatCommands = #'((volta "1."))
+-     \set Score.repeatCommands = #'((volta "1."))
++     \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "1." #}))
       $first
 -     \bar ":|"
+-     \set Score.repeatCommands = #'((volta #f) (volta "2."))
 +     \bar ":|."
-      \set Score.repeatCommands = #'((volta #f) (volta "2."))
++     \set Score.repeatCommands = #`((volta #f) (volta ,#{ \markup \volta-number "2." #}))
       $second
       \set Score.repeatCommands = #'((volta #f))
+    #})
 @@ -71,31 +71,23 @@ alternatives =
  %%%
  
@@ -1547,7 +1550,7 @@ index 7641c538b..77848a9a5 100644
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
 diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
-index e353c393e..5f6374464 100644
+index e353c393e..b0549d4f9 100644
 --- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
 +++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
 @@ -1,4 +1,4 @@
@@ -1574,20 +1577,23 @@ index e353c393e..5f6374464 100644
     (symbol-or-symbols? ly:music?)
     "Add @var{tags} (a single tag or a list of tags) to the @code{tags} 
  property of @var{arg}."
-@@ -55,11 +55,11 @@ property of @var{arg}."
+@@ -55,12 +55,12 @@ property of @var{arg}."
  %%%
  
  alternatives =
 -#(define-music-function (parser location first second) (ly:music? ly:music?)
 +#(define-music-function (first second) (ly:music? ly:music?)
     #{
-      \set Score.repeatCommands = #'((volta "1."))
+-     \set Score.repeatCommands = #'((volta "1."))
++     \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "1." #}))
       $first
 -     \bar ":|"
+-     \set Score.repeatCommands = #'((volta #f) (volta "2."))
 +     \bar ":|."
-      \set Score.repeatCommands = #'((volta #f) (volta "2."))
++     \set Score.repeatCommands = #`((volta #f) (volta ,#{ \markup \volta-number "2." #}))
       $second
       \set Score.repeatCommands = #'((volta #f))
+    #})
 @@ -71,31 +71,23 @@ alternatives =
  %%%
  
@@ -2920,10 +2926,10 @@ index 34e781dba..c56a427a7 100644
 -\bar "|:" s1*10 \alternatives s1 s1 s2 \bar "|."
 +\bar ".|:-|" s1*10 \alternatives s1 s1 s2 \bar "|."
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
-index 6eb318c55..f4c999522 100644
+index 6eb318c55..bb5f45c6a 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
 +++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
-@@ -1,20 +1,20 @@
+@@ -1,34 +1,34 @@
 +\version "2.26.0"
  <<
    {
@@ -2951,7 +2957,87 @@ index 6eb318c55..f4c999522 100644
 +    \bar ".|:-|" \grace s8 s1*8 \alternatives { s1 \bar ":..:" \break } s1
      s1*8
      s2. s8. \mark A s16 \bar "||" \break
-     \set Score.repeatCommands = #'((volta "2.")) s2
+-    \set Score.repeatCommands = #'((volta "2.")) s2
++    \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2
+     \set Score.repeatCommands = #'((volta #f)) s2
+     s1*19
+     s2. s8. \mark A s16 \bar "||" \break
+     \keys do \major
+-    \set Score.repeatCommands = #'((volta "2.")) s2
++    \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2
+     \set Score.repeatCommands = #'((volta #f)) s2
+     s1*24
+     \oldKey re \minor
+     \newKey do \minor
+     s2. s8. \mark A s16 \bar "||" \break
+-    \set Score.repeatCommands = #'((volta "2.")) s2
++    \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2
+     \set Score.repeatCommands = #'((volta #f)) s2
+     s1*60
+     s2. s8. \mark A s16 \bar "|."
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/global.ily
+index 6df081ee1..d293023d0 100644
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/global.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/global.ily
+@@ -1,13 +1,14 @@
++\version "2.26.0"
+ \oldKey sol \minor
+ \newKey do \minor
+ \time 2/2
+ \midiTempo #80
+ \partial 2 s2
+-\bar "|:" \mark "A" \grace s8 s1*11 \alternatives { s1*2 \break } s1*2
++\bar ".|:-|" \mark "A" \grace s8 s1*11 \alternatives { s1*2 \break } s1*2
+ s1*11 s2. s8. \mark "A" s16 \bar "||" \break
+-\set Score.repeatCommands = #'((volta "2.")) s1
++\set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s1
+ \set Score.repeatCommands = #'((volta #f))
+ s1*20 s2. s8. \mark "A" s16 \bar "||" \break
+-\set Score.repeatCommands = #'((volta "2.")) s1
++\set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s1
+ \set Score.repeatCommands = #'((volta #f))
+ s1*5 s2 \bar "|."
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/global.ily
+index 5b7d5ac20..8c99ae993 100644
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/global.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/global.ily
+@@ -1,13 +1,14 @@
++\version "2.26.0"
+ \keys re \major
+ \time 3/4
+ \tempo "Tendrement"
+ \midiTempo #92
+-\once \override Score  .RehearsalMark #'break-align-symbols = #'(time-signature)
++\once \override Score.RehearsalMark.break-align-symbols = #'(time-signature)
+ \mark "A" s2.*18 \alternatives s2. s2.
+ s2.*16 s2 s8. \mark A s16 \bar "||"
+-\set Score.repeatCommands = #'((volta "2.")) s2.
++\set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2.
+ \set Score.repeatCommands = #'((volta #f))
+ s2.*27 s2 s8. \mark A s16 \bar "||"
+-\set Score.repeatCommands = #'((volta "2.")) s2.
++\set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2.
+ \set Score.repeatCommands = #'((volta #f))
+ s4 \tempo "Lentement" s2 s2. \bar "|."
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/global.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/global.ily
+index 009164bcb..bb3111404 100644
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/global.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/global.ily
+@@ -1,11 +1,12 @@
++\version "2.26.0"
+ \oldKey re \minor
+ \newKey sol \minor
+ \time 3/4
+ \midiTempo #48
+ \partial 4 s4 \mark "A" s2.*10
+-\bar "|:" \mark "B" \grace s8 s2.*6 \alternatives s2. s2.
++\bar ".|:-|" \mark "B" \grace s8 s2.*6 \alternatives s2. s2.
+ s2.*11 s2 s8 \mark "A" s8 \bar "||" \break
+-\set Score.repeatCommands = #'((volta "2.")) s2.
++\set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "2." #})) s2.
+ \set Score.repeatCommands = #'((volta #f))
+ s2.*14 s2 s8 \mark "B" s8 \bar "|."
+ \markDownEnd \mark \markup \smaller \override #'(line-width . 40) \justify {
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
 index b225acc8b..73d788cae 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
@@ -3057,7 +3143,7 @@ index 7641c538b..77848a9a5 100644
                          (page-stencil (interpret-markup layout props page-markup))
                          (gap (- (interval-length x-ext)
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
-index 3e177e405..2e3bddaf9 100644
+index 3e177e405..1568f8504 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
 +++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
 @@ -1,4 +1,4 @@
@@ -3084,20 +3170,23 @@ index 3e177e405..2e3bddaf9 100644
     (symbol-or-symbols? ly:music?)
     "Add @var{tags} (a single tag or a list of tags) to the @code{tags} 
  property of @var{arg}."
-@@ -55,11 +55,11 @@ property of @var{arg}."
+@@ -55,12 +55,12 @@ property of @var{arg}."
  %%%
  
  alternatives =
 -#(define-music-function (parser location first second) (ly:music? ly:music?)
 +#(define-music-function (first second) (ly:music? ly:music?)
     #{
-      \set Score.repeatCommands = #'((volta "1."))
+-     \set Score.repeatCommands = #'((volta "1."))
++     \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "1." #}))
       $first
 -     \bar ":|"
+-     \set Score.repeatCommands = #'((volta #f) (volta "2."))
 +     \bar ":|."
-      \set Score.repeatCommands = #'((volta #f) (volta "2."))
++     \set Score.repeatCommands = #`((volta #f) (volta ,#{ \markup \volta-number "2." #}))
       $second
       \set Score.repeatCommands = #'((volta #f))
+    #})
 @@ -71,31 +71,23 @@ alternatives =
  %%%
  
