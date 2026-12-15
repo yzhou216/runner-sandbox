@@ -1,7 +1,7 @@
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter-cello.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter-cello.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-cello.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-cello.ly
 index 1e791d260..356ddd130 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter-cello.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter-cello.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter-cello.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter-cello.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -17,10 +17,10 @@ index 1e791d260..356ddd130 100644
      % part=cello
      \context Staff = "cello" <<
        \set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
-index 1e1c38b45..4beb217b8 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
+index 1e1c38b45..f89c93f70 100644
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter-header.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -41,12 +41,12 @@ index 1e1c38b45..4beb217b8 100644
  
    footer = "Mutopia-2010/02/08-351"
 -  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Copyright © 2010. \hspace #0.5 Reference: \footer } } \line { \teeny \line { Licensed under the Creative Commons Attribution-ShareAlike 3.0 (Unported) License, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/by-sa/3.0" http://creativecommons.org/licenses/by-sa/3.0 } } } }
-+  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url "http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url "http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Copyright © 2010. \hspace #0.5 Reference: \footer } } \line { \teeny \line { Licensed under the Creative Commons Attribution-ShareAlike 4.0 International License, for details see: \hspace #-0.5 \with-url "http://creativecommons.org/licenses/by-sa/4.0" http://creativecommons.org/licenses/by-sa/4.0 } } } }
++  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url "http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url "http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Copyright © 2010. \hspace #0.5 Reference: \footer } } \line { \teeny \line { Licensed under the Creative Commons Attribution-ShareAlike 3.0 (Unported) License, for details see: \hspace #-0.5 \with-url "http://creativecommons.org/licenses/by-sa/3.0" http://creativecommons.org/licenses/by-sa/3.0 } } } }
  }
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly
 index be0c93954..85e850283 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -107,10 +107,10 @@ index be0c93954..85e850283 100644
    }
  
  
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter-solo.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter-solo.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-solo.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-solo.ly
 index eeed0edd2..609060e02 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter-solo.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter-solo.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter-solo.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter-solo.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -135,10 +135,10 @@ index eeed0edd2..609060e02 100644
      \new Staff = "solo"
      \with { \consists Mark_engraver }
      <<
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter-sonnet.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter-sonnet.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-sonnet.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-sonnet.ly
 index f01fdb271..05572e2be 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter-sonnet.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter-sonnet.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter-sonnet.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter-sonnet.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -171,10 +171,10 @@ index f01fdb271..05572e2be 100644
    % mark "F" : measure 1
    s4.^\markup {"Caminar Sopra'l giaccio,"}
    s4.*23
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter-viola.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter-viola.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-viola.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-viola.ly
 index 3d4441509..179c74fe1 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter-viola.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter-viola.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter-viola.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter-viola.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -190,10 +190,10 @@ index 3d4441509..179c74fe1 100644
      % part=viola
      \context Staff = "viola" <<
        \set Staff.instrumentName = \markup { \column { "Alto" "Viola" } }
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter-violin1.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter-violin1.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-violin1.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-violin1.ly
 index 4a74f4ec6..d8bbcf5f7 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter-violin1.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter-violin1.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter-violin1.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter-violin1.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -209,10 +209,10 @@ index 4a74f4ec6..d8bbcf5f7 100644
      % part=1violin
      \context Staff = "violinone" <<
        \set Staff.instrumentName = \markup { \column { "Violino" "Primo" } }
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter-violin2.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter-violin2.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-violin2.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-violin2.ly
 index d3175c032..8b8a60d9c 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter-violin2.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter-violin2.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter-violin2.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter-violin2.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -228,10 +228,10 @@ index d3175c032..8b8a60d9c 100644
      % part=2violin
      \context Staff = "violintwo" <<
        \set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter1.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter1.ly
-index 7f887bf43..ba3cc173f 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter1.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter1.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter1.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter1.ly
+index 7f887bf43..ca9ef450a 100644
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter1.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter1.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -286,19 +286,65 @@ index 7f887bf43..ba3cc173f 100644
      g8 ( b! d  f) |
    }
    \newSpacingSection
-@@ -159,7 +159,7 @@ ViolinoPrincipaleWinterOne =  {
+@@ -159,38 +159,38 @@ ViolinoPrincipaleWinterOne =  {
      <<
        \context Voice = VA {
          \stemUp \voiceOne
 -        des2:32 g2: |
-+        d2:32 g2: |
-         g: f: |
+-        g: f: |
++        d2 g2 |
++        g f |
          % 50
-         f: ees: |
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter1a.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter1a.ly
+-        f: ees: |
+-        des: c:  |
+-        bes: aes: |
+-        g: f:  |
++        f ees |
++        des c |
++        bes aes |
++        g f |
+       }
+       \context Voice = VB {
+         \stemDown \voiceTwo
+-        bes2:32 ~ bes: |
+-        aes: ~ aes: |
++        bes2 ~ bes |
++        aes ~ aes |
+         % 50
+-        g: c: ~ |
+-        c4: bes2: aes4: ~ |
+-        aes4: g2: f4: ~ |
+-        f4: ees2: des!4: |
++        g c ~ |
++        c4 bes2 aes4 ~ |
++        aes4 g2 f4 ~ |
++        f4 ees2 des!4 |
+       }
+     >> |
+     <<
+       \context Voice = VA {
+         \stemUp \voiceOne
+-        e!8:32 e: f: f: g: g: aes: aes: |  % I wish the tremelo looked better
++        e!8 e f f g g aes aes |
+         % 55
+-        bes: bes: aes: aes: g: g: f: f: |
++        bes bes aes aes g g f f |
+         e!4 s
+       }
+       \context Voice = VB {
+         \stemDown \voiceTwo
+-        c2:32 ~ c2:32 ~ |
++        c2 ~ c2 ~ |
+         % 55
+-        c1:32 |
++        c1 |
+         c16[_"Tutti" g'32 g g g g g ]	g16 g g g
+       }
+     >>
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter1a.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter1a.ly
 index df70f1be9..3ba341dd3 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter1a.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter1a.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter1a.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter1a.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -323,10 +369,10 @@ index df70f1be9..3ba341dd3 100644
      g4 r4 r2 |
      % 45
      R1*2 |
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter1b.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter1b.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter1b.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter1b.ly
 index cbdb41d77..6804aa507 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter1b.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter1b.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter1b.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter1b.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -342,20 +388,20 @@ index cbdb41d77..6804aa507 100644
      g g g g 	g g g g 	f f f f 	f f f f |
      f f f f 	f f f f 	ees ees ees ees 	ees ees ees ees |
      % 50
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter1c.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter1c.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter1c.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter1c.ly
 index 54698b161..0c76d14a5 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter1c.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter1c.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter1c.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter1c.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
  AltoViolaWinterOne =  {
    \clef alto
    \key f \minor
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter1d.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter1d.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter1d.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter1d.ly
 index 12b8241de..521d527c3 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter1d.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter1d.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter1d.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter1d.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -371,20 +417,20 @@ index 12b8241de..521d527c3 100644
      c-. \(  c\)-. c-. \(  c\)-. 	c-. \(  c\)-. c-. \(  c\)-. |
      c-. \(  c\)-. c-. \(  c\)-. 	c32^"Venti" c c c	c c c c 	c c c c 	c c c c |
      f4 r 	f32 f f f	f f f f 	f f f f 	f f f f |
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter1f.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter1f.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter1f.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter1f.ly
 index 402164529..72148c7ac 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter1f.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter1f.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter1f.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter1f.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
  
  FiguredBassWinterOne =
  \figuremode {
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter2.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter2.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter2.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter2.ly
 index 772fe8f74..95e032a4d 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter2.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter2.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter2.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter2.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -400,40 +446,40 @@ index 772fe8f74..95e032a4d 100644
      c4.\trill bes8 bes4 r |
      bes8 f'16 ees	d8 c16 bes	c8 f,	r f |
      % 10
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter2a.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter2a.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter2a.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter2a.ly
 index 2eb22889a..ec2c8a295 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter2a.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter2a.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter2a.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter2a.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
  ViolinoPrimoWinterTwo =  {
    \clef violin
    \key ees \major
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter2b.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter2b.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter2b.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter2b.ly
 index 7d9d90a3e..81f008893 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter2b.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter2b.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter2b.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter2b.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
  ViolinoSecondoWinterTwo =  {
    \clef violin
    \key ees \major
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter2c.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter2c.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter2c.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter2c.ly
 index c6357bd30..54b27240d 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter2c.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter2c.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter2c.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter2c.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
  AltoViolaWinterTwo =  {
    \clef alto
    \key ees \major
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter2d.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter2d.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter2d.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter2d.ly
 index f280f382d..2a633da64 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter2d.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter2d.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter2d.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter2d.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -449,20 +495,20 @@ index f280f382d..2a633da64 100644
      bes bes bes bes 	ees ees ees ees |
      d d d d 	c c c c |
      bes bes bes bes 	aes aes a a |
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter2f.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter2f.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter2f.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter2f.ly
 index aa4aa359d..e579f5a23 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter2f.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter2f.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter2f.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter2f.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
  
  FiguredBassWinterTwo =
  \figuremode {
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter3.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter3.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter3.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter3.ly
 index bf97b616f..bf1bda217 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter3.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter3.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter3.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter3.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -554,10 +600,10 @@ index bf97b616f..bf1bda217 100644
      aes aes aes aes	aes aes aes aes	aes aes aes aes |
      aes bes c bes	aes bes aes g	f g f ees |
      des des des des	des des des des	des des des des |
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter3a.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter3a.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter3a.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter3a.ly
 index f1395f426..614306581 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter3a.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter3a.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter3a.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter3a.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -606,10 +652,10 @@ index f1395f426..614306581 100644
      ees4 r8 |
      R4.*3 |
      f32 f f f 	f f f f 	f f f f |
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter3b.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter3b.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter3b.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter3b.ly
 index 898230f8e..014ba07bf 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter3b.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter3b.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter3b.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter3b.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -668,10 +714,10 @@ index 898230f8e..014ba07bf 100644
      ees4 r8
      R4.*3
      des32 des des des 	des des des des 	des des des des |
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter3c.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter3c.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter3c.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter3c.ly
 index 4aff9d905..3fce28d9b 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter3c.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter3c.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter3c.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter3c.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -748,10 +794,10 @@ index 4aff9d905..3fce28d9b 100644
      c'32 c c c	c c c c 	c c c c |
      c4 r8 |
      R4. |
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter3d.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter3d.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter3d.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter3d.ly
 index 986b8ed99..fd6fa3b55 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter3d.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter3d.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter3d.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter3d.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
@@ -785,10 +831,10 @@ index 986b8ed99..fd6fa3b55 100644
      ees'4 r8 |
      R4.*3
      bes32^"Venti" bes bes bes 	bes bes bes bes 	bes bes bes bes |
-diff --git c/ftp/VivaldiA/O8/winter/winter-lys/winter3f.ly w/ftp/VivaldiA/O8/winter/winter-lys/winter3f.ly
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter3f.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter3f.ly
 index 7f59f583b..83d338cda 100644
---- c/ftp/VivaldiA/O8/winter/winter-lys/winter3f.ly
-+++ w/ftp/VivaldiA/O8/winter/winter-lys/winter3f.ly
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter3f.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter3f.ly
 @@ -1,4 +1,4 @@
 -\version "2.12.3"
 +\version "2.26.0"
