@@ -1,47 +1,19 @@
-<!--
-SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+# Mutopia VivaldiA/O8/winter: master fails and pull request 1085 engraves with LilyPond 2.26.0
 
-SPDX-License-Identifier: 0BSD OR CC0-1.0
--->
+The job builds the piece with `piece build`, as CI does, from the flake at
+the tip of piece-tools (131699ccc), once as master has it and once with
+`ftp/VivaldiA/O8/winter` taken from `pull/1085/head`.
 
-# runner-sandbox
+Run 49569354249 on ubuntu-latest:
+<https://github.com/yzhou216/runner-sandbox/actions/runs/49569354249>
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+- master: fails.  `winter3*.ly` call `override-auto-beam-setting`, which
+  LilyPond 2.26 no longer defines, and `winter3c.ly` has syntax errors
+  (unexpected MUSIC_IDENTIFIER).
+- pull request 1085: succeeds and writes the score, the five parts, and
+  three MIDI files.  It declares 2.24.3.  13 warnings: 4 for
+  `tupletSpannerDuration`, set as a moment where 2.26 takes a rational, and
+  the rest for page compression.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
-
-## Setup
-
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+The artifacts `winter-master` and `winter-pr1085` hold the build logs and
+the engraved files.
