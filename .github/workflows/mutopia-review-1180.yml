@@ -64,6 +64,9 @@ jobs:
             rm -rf -- "ftp/$piece"
             cp -r -- "$VARIANT/ftp/$piece" "ftp/$piece"
           done
+          # Makefiles of master that link to the publication scripts, which
+          # the tooling removed
+          find ftp -xtype l -print -delete
           git status --short
       - name: Engrave the pieces
         run: |
@@ -81,7 +84,8 @@ jobs:
         if: always()
         run: |
           while IFS= read -r piece; do
-            jq --raw-output '"\(.status) \(.warnings) \(.path) \(.files | tostring)"' "build/meta/$piece.json"
+            jq --raw-output '"\(.status) \(.warnings) \(.path) \(.files | tostring)"' "build/meta/$piece.json" ||
+              printf 'missing %s\n' "$piece"
           done <"$VARIANT/pieces.txt" | tee logs/status.txt
           while IFS= read -r piece; do
             printf '== %s\n' "$piece"
