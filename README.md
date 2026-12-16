@@ -31,7 +31,7 @@ master in the snapshots.
 | fan-b | Fantasia | remove the Dynamics and PianoStaff context definitions of the layout |
 | fan-c | Fantasia | remove the extra-offset overrides of the Dynamics context |
 | fan-d | Fantasia | remove the two `\break` of Fantasia.ly |
-| hwv-a | hwv370 | remove `forced-distance` and the `number-visibility` overrides |
+| hwv-a | hwv370 | remove `forced-distance`, `tupletNum`, `noTupletNum`, and the use of `\noTupletNum` |
 | tit-a | Titelouze-Conditor_alme_siderum-1er_verset | remove `forced-distance` |
 | final | all 13 | the pull request at 8240dc212 (tree of fe697192e) |
 
@@ -63,6 +63,6 @@ master in the snapshots.
 
 ## Outcome
 
-The pull request was rebuilt with cleanup commits for HWV370 (rach-a,
-hwv-a), Fantasia (fan-b), rach-prelude23-05 (rach-a), and Titelouze
-(tit-a), and pushed as 8240dc212.
+The pull request was rebuilt with cleanup commits for HWV370 (hwv-a),
+Fantasia (fan-b), rach-prelude23-05 (rach-a), and Titelouze (tit-a),
+and pushed as 8240dc212.
