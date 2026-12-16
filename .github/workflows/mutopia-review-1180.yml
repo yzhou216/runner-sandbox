@@ -37,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [head, rach-a, rach-b, rach-c, fan-a, fan-b, fan-c, fan-d, hwv-a, tit-a]
+        variant: [final]
     env:
       SESSION: ../sandbox/mutopia-review-1180
       VARIANT: ../sandbox/mutopia-review-1180/variants/${{ matrix.variant }}
@@ -93,7 +93,7 @@ jobs:
               sed -E 's#^[^ ]*/([^/ ]+:[0-9]+:[0-9]+:)#\1#' | sort | uniq -c || true
           done <"$VARIANT/pieces.txt" | tee logs/warnings.txt
       - name: Compare the notes with the published MIDI
-        if: always() && matrix.variant == 'head'
+        if: always() && matrix.variant == 'head' || matrix.variant == 'final'
         run: bash "$SESSION/compare.sh" "$VARIANT/pieces.txt" dist logs/midi
       - uses: actions/download-artifact@v8
         if: always()
