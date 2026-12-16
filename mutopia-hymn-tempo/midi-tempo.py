@@ -8,18 +8,19 @@ Usage: midi-tempo.py PIECES FTP DIST
 
 For each piece directory in the file PIECES, reads the tempo in the Q:
 field of the ABC source that its .ly file under FTP keeps in comments, the
-tempo that its \\midi block sets with (ly:make-moment N D), N/D whole notes
-a minute, and the tempo events (FF 51 03) of the MIDI files of the piece
-under DIST.  Prints one line for each piece with the three tempos in
-quarter notes a minute, and exits with status 1 unless every MIDI file of
-every piece has the tempo of the Q: field and the .ly file sets the same.
+tempo that its \\midi block sets with (ly:make-moment N D) or
+(ly:make-moment N/D), N/D whole notes a minute, and the tempo events
+(FF 51 03) of the MIDI files of the piece under DIST.  Prints one line for
+each piece with the three tempos in quarter notes a minute, and exits with
+status 1 unless every MIDI file of every piece has the tempo of the Q:
+field and the .ly file sets the same.
 """
 
 import pathlib
 import re
 import sys
 
-MOMENT = re.compile(r"tempo?WholesPerMinute\s*=\s*#\(ly:make-moment\s+(\d+)\s+(\d+)\s*\)")
+MOMENT = re.compile(r"tempo?WholesPerMinute\s*=\s*#\(ly:make-moment\s+(\d+)(?:\s+|/)(\d+)\s*\)")
 ABC = re.compile(r"^%Q:1/4=(\d+)\s*$", re.MULTILINE)
 
 

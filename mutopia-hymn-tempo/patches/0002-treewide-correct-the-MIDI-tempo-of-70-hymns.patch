@@ -1,4 +1,4 @@
-From fdbf2db5a1791cf1590b951ee7429d8428bea85f Mon Sep 17 00:00:00 2001
+From 7554d1b988534dbfb105891dbb1ece850b8fc137 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 03:50:38 -0800
 Subject: [PATCH 2/2] treewide: correct the MIDI tempo of 70 hymns
@@ -7,10 +7,10 @@ Correct tempWholesPerMinute to tempoWholesPerMinute in the \midi blocks
 of the same 69 pieces, the only files with the misspelling.  LilyPond
 2.26.0 warns that the property tempWholesPerMinute does not exist and
 writes their MIDI files at its default tempo of 60 quarter notes a
-minute.  Set tempoWholesPerMinute to 70 in the empty \midi block of
-Traditional/greensleeves, where 5cbbc083b replaced the misspelled line
-with the empty block.  The tempos, 50 to 158 quarter notes a minute,
-match the Q: field of the ABC source at the end of each file.
+minute.  In Traditional/greensleeves, where 5cbbc083b replaced the
+misspelled line with an empty \midi block, set the tempo in that block
+to 70 quarter notes a minute.  The tempos, 50 to 158 quarter notes a
+minute, match the Q: field of the ABC source at the end of each file.
 ---
  ftp/Anonymous/dundee/dundee.ly                                  | 2 +-
  ftp/Anonymous/ellacombe/ellacombe.ly                            | 2 +-
@@ -865,7 +865,7 @@ index d3eab9ddd..2b6f1581a 100644
      \context {
        \Score
 diff --git a/ftp/Traditional/greensleeves/greensleeves.ly b/ftp/Traditional/greensleeves/greensleeves.ly
-index 36b90df38..b836a9e87 100644
+index 36b90df38..25dc8dea1 100644
 --- a/ftp/Traditional/greensleeves/greensleeves.ly
 +++ b/ftp/Traditional/greensleeves/greensleeves.ly
 @@ -46,7 +46,7 @@ Bass = { { \key g \major e8 e4 fis8 g4 g8 d4 d8 d4 dis8 e4 e8 c4 c8 b,4. b,4 e8
@@ -873,7 +873,7 @@ index 36b90df38..b836a9e87 100644
      >>
    >>
 -  \midi { }
-+  \midi { \context { \Score tempoWholesPerMinute = #(ly:make-moment 70 4) } }
++  \midi { \context { \Score tempoWholesPerMinute = #(ly:make-moment 70/4) } }
    \layout {
      \context {
        \Score
