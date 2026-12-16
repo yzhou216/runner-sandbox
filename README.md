@@ -32,3 +32,26 @@ before it, b376e1687 to 0e40837db.
 - `compare`: the 44 MIDI files of k130 have the same notes in the two
   trees.  The A4 PDFs have no "cresc." text before the review and 4 in the
   score, 2 in the first violin part, and 2 in the second after it.
+
+## Variants of vivaldi-o3
+
+[49754686779](https://github.com/yzhou216/runner-sandbox/actions/runs/49754686779),
+from `.github/workflows/mutopia-review-1183-vivaldi.yml`, engraves
+VivaldiA/O3/vivaldi-o3 with the commits of `patches-new/` and the patches
+of `mutopia-review-1183-vivaldi/`: `base` without a patch,
+`time-signature` without `\override Score.TimeSignature.stencil = ##f` at
+`2/notes3.ily:5`, `text-directions` with `-"..."` in place of the 276
+`_"..."` texts, and `both`.  A `lilypond` wrapper writes its arguments to
+the log of the piece before each run.
+
+- In all four, the warnings "compressing over-full page by 1.7
+  staff-spaces" and "page 34 has been compressed" come from the letter run
+  of `1/score.ly`, and no other warning remains.  Neither change clears the
+  compressed page.
+- `compare`: the 180 MIDI files of each variant have the same notes as
+  `base`, and each score has the same number of pages.
+- The staff gaps of the PDFs of 49707728762, measured with pymupdf, agree:
+  page 34 of the letter `1/score.pdf` has gaps of 19.4 pt, below the
+  smallest gap of every other page of that score (22.0 pt), while page 34
+  of the other ten scores of 34 pages or more has none below its other
+  pages.
