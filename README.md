@@ -4,44 +4,45 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: review of #1178, the 46 pieces engrave with LilyPond 2.26.0 and the same MIDI after removing the layout code that 12 of them warn about
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Review of the pull request
+<https://github.com/MutopiaProject/MutopiaProject/pull/1178>
+(`treewide/unfold-repeats`), engraved with LilyPond 2.26.0 and the tooling
+of collection-pages at 11009e078 on `ubuntu-latest`.  The workflow
+[mutopia-review-1178.yml](.github/workflows/mutopia-review-1178.yml) applies
+a patch from [mutopia-review-1178/patches](mutopia-review-1178/patches), the
+diff of `ftp/` from master (386c76044) to the files engraved, runs
+`make check-pieces check-glyphs`, and compares the notes of the MIDI files
+with those that mutopiaproject.org publishes (`compare-midi.sh` and
+`midi-notes.py` from `mutopia/2026-12-14-unfold-repeats`).
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Run 49701402729: layout variants
 
-## Setup
+The 13 pieces whose layout LilyPond warns about at b6aac8e64, the head of
+the pull request, with parts of their layout code removed:
 
-Fork this repository, then clone it into the agent's skills directory:
+| Variant | Removed | Warnings left |
+|---|---|---|
+| head | nothing | compressed pages in op149-10, op149-14, op149-21, KV495; forced-distance in O163; programming error in op129 |
+| rb | `ragged-bottom` of op149-10 and op149-14, `forced-distance` of O163 | none of those |
+| p21 | `\paper` and `\layout` spacing of op149-21 | none |
+| kv-paper | `\paper` block of Score.ly of KV495 | none |
+| kv-size, kv-break | kv-paper and the staff size, or the page breaks | none |
+| op129-paper, -beam, -hide, -all | `\paper`, staff size, overrides, `Beam.positions`, `\RemoveEmptyStaves` | the programming error, 4 times |
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+The MIDI files of every variant are byte for byte those of head, and the
+PDF files of O163 without `forced-distance` too.
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+## Run 49705172139: the 46 pieces
 
-## Contributing
+| Files | Engraved | Same MIDI notes as published |
+|---|---|---|
+| master | 0 of 46 | no MIDI |
+| head, b6aac8e64 | 46 of 46 | 44 of 46 |
+| after, e16edf1ec (b6aac8e64 with rb, p21, and kv-paper) | 46 of 46 | 44 of 46 |
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+The jobs fail at the comparison with the published MIDI because of the two
+horn concertos, which #1178 explains; master also fails at engraving.  The
+MIDI files of after are byte for byte those of head, and only the two
+Score.pdf of KV495 differ among its PDF files (A4 41 pages in place of 42).
