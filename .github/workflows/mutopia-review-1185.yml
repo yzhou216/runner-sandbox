@@ -25,6 +25,13 @@
 #               of each score.
 #
 # A commit message with [parts only] runs only sceaux-parts.
+#
+# experiment    runs only with [experiment] in the commit message, and then
+#               alone: engraves copies of VivaldiA/O8/summer without the
+#               overrides and \noBreak of summer-sonnet.ly (summer-v1),
+#               without the global staff size of summer-score.ly (summer-v2),
+#               and without both (summer-v3), beside an unchanged copy
+#               (summer-v0), to find what makes its pages over-full.
 name: mutopia review 1185
 on: push
 concurrency:
@@ -42,7 +49,7 @@ defaults:
     shell: bash
 jobs:
   engrave:
-    if: ${{ !contains(github.event.head_commit.message, '[parts only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[parts only]') && !contains(github.event.head_commit.message, '[experiment]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -99,7 +106,7 @@ jobs:
           path: mutopia/evidence.tar
           retention-days: 30
   sceaux:
-    if: ${{ !contains(github.event.head_commit.message, '[parts only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[parts only]') && !contains(github.event.head_commit.message, '[experiment]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
@@ -234,6 +241,7 @@ jobs:
           path: mutopia/evidence.tar
           retention-days: 30
   sceaux-parts:
+    if: ${{ !contains(github.event.head_commit.message, '[experiment]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -284,5 +292,59 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: evidence-sceaux-parts
+          path: mutopia/evidence.tar
+          retention-days: 30
+  experiment:
+    if: ${{ contains(github.event.head_commit.message, '[experiment]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SESSION: ../sandbox/mutopia-review-1185
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the fixes and make the copies
+        run: |
+          git apply --index "$SESSION/ftp.diff"
+          dir=ftp/VivaldiA/O8
+          for v in v0 v1 v2 v3; do
+            cp --recursive "$dir/summer" "$dir/summer-$v"
+          done
+          for v in v1 v3; do
+            sed --in-place --expression='/outside-staff-priority/d' --expression='/\\noBreak/d' \
+              "$dir/summer-$v/summer-lys/summer-sonnet.ly"
+          done
+          for v in v2 v3; do
+            sed --in-place --expression='/set-global-staff-size/d' "$dir/summer-$v/summer-lys/summer-score.ly"
+          done
+          for v in v1 v2 v3; do
+            diff --recursive --unified "$dir/summer-v0" "$dir/summer-$v" || true
+          done
+      - name: Engrave the copies
+        run: |
+          nix develop --command make --keep-going --jobs="$(nproc)" \
+            PIECES_UNDER="VivaldiA/O8/summer-v0 VivaldiA/O8/summer-v1 VivaldiA/O8/summer-v2 VivaldiA/O8/summer-v3" \
+            check-pieces 2>&1 | tee make.log
+      - if: always()
+        run: grep --recursive --with-filename --ignore-case 'warning\|error' build/logs || true
+      - if: always()
+        run: tar --create --file=evidence.tar make.log build/logs build/meta dist/ftp/VivaldiA/O8
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-experiment
           path: mutopia/evidence.tar
           retention-days: 30
