@@ -17,7 +17,7 @@ import pathlib
 import re
 import sys
 
-temp = re.compile(r"^/\S*?/tmp\.[^/]+/ly/")
+temp = re.compile(r"/\S*?/tmp\.[^/]+/(ly/)?")
 
 
 def lines(path):
