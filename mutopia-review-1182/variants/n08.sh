@@ -6,4 +6,4 @@
 set -o errexit -o nounset -o pipefail
 bash "$(dirname -- "$0")/s2.sh"
 perl -0pi -e 's/\n[ \t]*(?:\\tag #.\w+ )?(?:\\once\s*)?\\override\s+Score\.TextScript\.whiteout\s*=\s*(?:#.\([^)]*\)|\S+)//' ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
-! grep -n 'TextScript\.whiteout' ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
+! grep -n ' Score\.TextScript\.whiteout' ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily

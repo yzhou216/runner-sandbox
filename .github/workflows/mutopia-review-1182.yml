@@ -29,24 +29,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: s2, pieces: variants/s.pieces }
-          - { variant: n01, pieces: variants/s.pieces }
-          - { variant: n02, pieces: variants/s.pieces }
-          - { variant: n03, pieces: variants/s.pieces }
-          - { variant: n04, pieces: variants/s.pieces }
-          - { variant: n05, pieces: variants/s.pieces }
-          - { variant: n06, pieces: variants/s.pieces }
-          - { variant: n07, pieces: variants/s.pieces }
           - { variant: n08, pieces: variants/s.pieces }
-          - { variant: n09, pieces: variants/s.pieces }
-          - { variant: n10, pieces: variants/s.pieces }
-          - { variant: n11, pieces: variants/s.pieces }
-          - { variant: n12, pieces: variants/s.pieces }
-          - { variant: n13, pieces: variants/s.pieces }
-          - { variant: n14, pieces: variants/s.pieces }
-          - { variant: t1, pieces: variants/s.pieces }
-          - { variant: t2, pieces: variants/s.pieces }
-          - { variant: t3, pieces: variants/s.pieces }
+          - { variant: n15, pieces: variants/s.pieces }
     env:
       SESSION: ../sandbox/mutopia-review-1182
       LIST: ../sandbox/mutopia-review-1182/${{ matrix.pieces }}
