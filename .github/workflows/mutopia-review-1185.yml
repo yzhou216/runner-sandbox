@@ -11,11 +11,14 @@
 #               rewritten branch under ftp/, engraves the pieces of
 #               pieces.txt, and compares their MIDI with the published MIDI
 #               and with the MIDI of run BEFORE_RUN, the head of the pull
-#               request before the review (2f23f60f6 without the \dpts fix,
-#               which only the Messiah keyboard parts use).
+#               request at the start of the session (4b6cc8e8c, run
+#               BEFORE_RUN), and the velocities of MozartWA/KV581/k581 with
+#               those of that run (velocities.py).
 # sceaux        the same for the three editions of Nicolas Sceaux, whose
 #               main files the tooling does not find, engraved as their own
-#               Makefiles do.
+#               Makefiles do; also compares each MIDI file byte for byte
+#               with that of run BEFORE_RUN and counts the warnings about
+#               tempoWholesPerMinuteAsMoment.
 # old-relative  runs only with [old-relative] in the commit message; see
 #               the session mutopia/2026-12-14-pitch.
 # sceaux-parts  engraves the parts of the three editions of Nicolas Sceaux
@@ -32,6 +35,14 @@
 #               without the global staff size of summer-score.ly (summer-v2),
 #               and without both (summer-v3), beside an unchanged copy
 #               (summer-v0), to find what makes its pages over-full.
+# variants      runs only with [variants] in the commit message: one job per
+#               variant of BachJS/BWV599/bwv599 that bwv599-variants.py
+#               makes, each without one kind of appearance code, to find
+#               the code behind its rest collisions; variants-midi then
+#               compares the MIDI of each variant with the unchanged one.
+# grace         runs only with [variants] in the commit message: engraves
+#               the files of grace/, bars 26 and 27 of La Majestueuse with
+#               and without appoggiature, and prints their MIDI notes.
 name: mutopia review 1185
 on: push
 concurrency:
@@ -43,7 +54,7 @@ permissions:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
-  BEFORE_RUN: 49538839811
+  BEFORE_RUN: 49709742707
 defaults:
   run:
     shell: bash
@@ -93,8 +104,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-engrave --dir before
-          tar --extract --file=before/evidence.tar --directory=before dist
+          tar --extract --file=before/evidence.tar --directory=before dist build/logs
           OLD_LABEL=before python3 -I "$SESSION/compare.py" before/dist/ftp dist/ftp "$SESSION/pieces.txt" logs/compare-before
+      - name: Compare the velocities of k581 with the branch before
+        if: always()
+        run: python3 -I "$SESSION/velocities.py" before/dist/ftp dist/ftp MozartWA/KV581/k581 | tee logs/k581-velocities.txt
+      - name: Count the warnings of k581 and bwv599
+        if: always()
+        run: |
+          for piece in MozartWA/KV581/k581 BachJS/BWV599/bwv599; do
+            for log in "before/build/logs/$piece.log" "build/logs/$piece.log"; do
+              printf '%s: %s warnings, %s "Ignoring non-music expression", %s rest collisions\n' "$log" \
+                "$(grep --count 'warning' "$log" || true)" \
+                "$(grep --count 'Ignoring non-music expression' "$log" || true)" \
+                "$(grep --count 'cannot resolve rest collision' "$log" || true)"
+            done
+          done | tee logs/warning-counts.txt
       - if: always()
         run: |
           tar --create --file=evidence.tar logs build/logs build/meta \
@@ -163,8 +188,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-sceaux --dir before
-          tar --extract --file=before/evidence.tar --directory=before sceaux/midi
+          tar --extract --file=before/evidence.tar --directory=before sceaux/midi sceaux/logs
           OLD_LABEL=before python3 -I "$SESSION/compare.py" before/sceaux/midi sceaux/midi "$SESSION/sceaux.txt" logs/compare-before
+      - name: Compare the MIDI files byte for byte and count the tempo warnings
+        if: always()
+        run: |
+          (cd before/sceaux/midi && find . -name '*.mid' | sort) >logs/midi-files.txt
+          while read -r f; do
+            if cmp --quiet "before/sceaux/midi/$f" "sceaux/midi/$f"; then
+              echo "same: $f"
+            else
+              echo "different: $f"
+            fi
+          done <logs/midi-files.txt >logs/compare-bytes.txt
+          grep '^different' logs/compare-bytes.txt || true
+          printf '%s of %s MIDI files identical byte for byte\n' "$(grep --count '^same' logs/compare-bytes.txt || true)" \
+            "$(wc --lines <logs/midi-files.txt)" | tee --append logs/compare-bytes.txt
+          for log in before/sceaux/logs/*/*.log before/sceaux/logs/*/*/*.log sceaux/logs/*/*.log sceaux/logs/*/*/*.log; do
+            if [[ -e $log ]]; then
+              printf '%s: %s\n' "$log" "$(grep --count tempoWholesPerMinuteAsMoment "$log" || true)"
+            fi
+          done | tee logs/tempo-warnings.txt
       - if: always()
         run: tar --create --file=evidence.tar logs sceaux build/logs build/meta
       - if: always()
@@ -279,6 +323,14 @@ jobs:
       - name: Show the errors
         if: always()
         run: find sceaux/logs -name '*.log' -exec grep --with-filename --line-number --ignore-case 'error\|fatal' {} + || true
+      - name: Count the tempo warnings
+        if: always()
+        run: |
+          for log in sceaux/logs/*/*.log sceaux/logs/*/*/*.log; do
+            if [[ -e $log ]]; then
+              printf '%s: %s\n' "$log" "$(grep --count tempoWholesPerMinuteAsMoment "$log" || true)"
+            fi
+          done | tee logs/tempo-warnings.txt
       - name: Show the pages and the paper size of each score
         if: always()
         run: |
@@ -347,4 +399,135 @@ jobs:
         with:
           name: evidence-experiment
           path: mutopia/evidence.tar
+          retention-days: 30
+  variants:
+    if: ${{ contains(github.event.head_commit.message, '[variants]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [head, extra-offset, hshift, stems, ties, shift, rests, system-count, all]
+    env:
+      SESSION: ../sandbox/mutopia-review-1185
+      VARIANT: ${{ matrix.variant }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the fixes and the variant
+        run: |
+          git apply --index "$SESSION/ftp.diff"
+          python3 -I "$SESSION/bwv599-variants.py" "$VARIANT" ftp/BachJS/BWV599/bwv599/bwv599.ly
+          git diff
+      - name: Engrave the variant
+        run: |
+          nix develop --command make --keep-going PIECES_UNDER=BachJS/BWV599/bwv599 \
+            check-pieces 2>&1 | tee make.log
+      - name: List the warnings
+        if: always()
+        run: |
+          log=build/logs/BachJS/BWV599/bwv599.log
+          grep --line-number --after-context=2 'warning\|error' "$log" | tee warnings.txt || true
+          printf '%s: %s warnings, %s rest collisions\n' "$VARIANT" \
+            "$(grep --count 'warning' "$log" || true)" \
+            "$(grep --count 'cannot resolve rest collision' "$log" || true)" | tee --append warnings.txt
+          grep 'cannot resolve rest collision' "$log" | sort | uniq --count | tee --append warnings.txt || true
+      - if: always()
+        run: |
+          mkdir -p "variants/$VARIANT"
+          tar --create --file="variants/$VARIANT/evidence.tar" make.log warnings.txt build/logs build/meta \
+            ftp/BachJS/BWV599/bwv599 dist/ftp/BachJS/BWV599/bwv599
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-variant-${{ matrix.variant }}
+          path: mutopia/variants/${{ matrix.variant }}/evidence.tar
+          retention-days: 30
+  variants-midi:
+    needs: variants
+    if: ${{ always() && contains(github.event.head_commit.message, '[variants]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: evidence-variant-*
+          path: variants
+      - name: Compare the MIDI of each variant with the unchanged piece
+        run: |
+          for d in variants/evidence-variant-*; do
+            v=${d#variants/evidence-variant-}
+            mkdir -p "x/$v"
+            tar --extract --file="$d/evidence.tar" --directory="x/$v" dist warnings.txt
+          done
+          echo BachJS/BWV599/bwv599 >list.txt
+          for d in x/*; do
+            v=${d#x/}
+            [[ $v == head ]] && continue
+            echo "== $v"
+            OLD_LABEL="head" python3 -I sandbox/mutopia-review-1185/compare.py x/head/dist/ftp "$d/dist/ftp" list.txt "compare/$v" || true
+          done | tee compare.txt
+          tail --lines=3 x/*/warnings.txt | tee warnings.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-variants-midi
+          path: |
+            compare.txt
+            warnings.txt
+            compare
+          retention-days: 30
+  grace:
+    if: ${{ contains(github.event.head_commit.message, '[variants]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SESSION: ../sandbox/mutopia-review-1185
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the files of grace/ and print their MIDI notes
+        run: |
+          mkdir -p grace
+          for f in "$SESSION"/grace/*.ly; do
+            name=$(basename "$f" .ly)
+            nix develop --command lilypond --loglevel=WARNING --output="grace/$name" "$f" 2>"grace/$name.log"
+            echo "== $name: $(nix develop --command lilypond --version | head --lines=1)"
+            cat "grace/$name.log"
+            python3 -I "$SESSION/midi-notes.py" "grace/$name.midi" | tee "grace/$name.txt"
+          done
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-grace
+          path: mutopia/grace
           retention-days: 30
