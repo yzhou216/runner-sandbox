@@ -4,44 +4,25 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# MutopiaProject: engrave the pieces of open pull requests with LilyPond 2.26.0
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+`.github/workflows/mutopia-engrave-open-prs.yml` engraves, on
+`ubuntu-latest`, the pieces that each open pull request of
+<https://github.com/MutopiaProject/MutopiaProject> adds or changes.  It uses
+`piece engrave` from the flake of pull request 1149, with one matrix job per
+pull request, and uploads the engraved files and the LilyPond log.  The
+matrix pins each pull request's head and its merge base with `master`.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+Runs, one per audit round:
 
-## Setup
+| Round | Run | Pull requests |
+|---|---|---|
+| 1 | 49199481908 | all open |
+| 2 | 49400406588, 49447375354 | fixed after round 1 |
+| 3 | 49605880411, 49607678901 | 21 fixed after round 2 |
+| 4 | 49804308398 | 13 fixed after round 3 |
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+In each round, the jobs for 1091 (BrahmsJ/O102) and 1140 (OziE) fail
+because the piece list also names subdirectories without an entry file
+("no file to engrave").  The pieces themselves engrave; 1091 keeps 40
+"MIDI channel wrapped around" warnings from its own source.
