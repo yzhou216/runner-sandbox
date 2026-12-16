@@ -1,0 +1,1989 @@
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes1.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes1.ily
+index 3cad88e6b..96137a296 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes1.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes1.ily
+@@ -4,11 +4,11 @@ pMarkings = {\tempo "Allegro" \time 4/4 \key d \major s1*85 \bar "||"}
+ incmidi = "midi1.ily"
+ 
+ violinI = \relative c''' {
+-  a4_"Solo" r8 a8 d d d d |
++  a4-"Solo" r8 a8 d d d d |
+   d cis16 b a b g a fis4 r8 fis |
+   b b b b b a16 g fis g e fis |
+   d4 r8 e fis16 g e g fis g e g |
+-  fis g e g fis e fis d cis8 e_"Tutti" a4 ~|
++  fis g e g fis e fis d cis8 e-"Tutti" a4 ~|
+   a8 g16 fis g8 g g\trill fis d' r |
+   d r cis r cis r b r |
+   b r a r a r g r |
+@@ -27,23 +27,23 @@ violinI = \relative c''' {
+   e16 d e fis g8 fis e16 d cis b a4 |
+   R1 |
+   r2 r8 r16 e' a e cis a' |
+-  a(_"Solo" g e) g g( cis, a) g' g( fis d) fis b fis d b' |
++  a(-"Solo" g e) g g( cis, a) g' g( fis d) fis b fis d b' |
+   b( a fis) a a( dis, b) a' a( g e) b c( b c) e |
+   ais( gis ais) fis b fis d b' cis,( b cis) b' cis,( b cis) ais' |
+   %31
+-  b_"Tutti" fis e fis d fis e fis cis fis e fis cis fis e fis |
++  b-"Tutti" fis e fis d fis e fis cis fis e fis cis fis e fis |
+   d fis\p e fis d fis e fis cis fis e fis cis fis e fis |
+   d-"Solo e Forte" b' a b g a fis g e4 r4 |
+-  a8_"Tutti" a a a g4 r |
++  a8-"Tutti" a a a g4 r |
+   g r g8 g g g |
+-  fis16_"Solo" a g a fis g e fis d4 r4 |
+-  g8_"Tutti" g g g g4 r4 |
++  fis16-"Solo" a g a fis g e fis d4 r4 |
++  g8-"Tutti" g g g g4 r4 |
+   g4 r4 fis8 fis e e |
+-  d16(_"Solo" cis b cis d) g fis g e( d cis d e) a g a |
++  d16(-"Solo" cis b cis d) g fis g e( d cis d e) a g a |
+   fis( e d e fis) b a b g( fis g a g) a b a |
+   %41
+   gis( fis gis a gis) a b gis a( gis a b a) b cis b |
+-  ais( gis ais b ais) b cis ais b8 b, r16 b'_"Tutti" b fis |
++  ais( gis ais b ais) b cis ais b8 b, r16 b'-"Tutti" b fis |
+   g( fis) g8 r16 a a e fis( e) fis8 r16 g g d |
+   e( d) e8 r16 fis fis cis d( cis) d8 r16 e e b |
+   cis( b) cis8 r16 d d a b8 a gis4 |
+@@ -56,7 +56,7 @@ violinI = \relative c''' {
+   b r b r a r a r |
+   gis r gis r fis r fis r |
+   gis r a r a r gis r |
+-  a,16_"Solo" b a b a b a b a gis a b a b gis a |
++  a,16-"Solo" b a b a b a b a gis a b a b gis a |
+   b cis b cis b cis b cis b a b cis b cis a b |
+   cis d cis d cis d cis d cis b cis d cis d b cis |
+   d e d e d e d e d cis d e d e cis d |
+@@ -65,7 +65,7 @@ violinI = \relative c''' {
+   %61
+   cis4 r4 r2 |
+   R1 |
+-  r8 e_"Tutti" e e a a a a |
++  r8 e-"Tutti" e e a a a a |
+   a\trill gis r gis gis\trill fis fis fis |
+   fis\trill e r e e\trill d d d |
+   d\trill cis r4 r2 |
+@@ -75,13 +75,13 @@ violinI = \relative c''' {
+   g r fis r fis r e r |
+   %71
+   e r d r d r cis r |
+-  d16_"Solo" d cis d a d cis d a e' d e a, e' d e |
++  d16-"Solo" d cis d a d cis d a e' d e a, e' d e |
+   a, fis' e fis a, fis' e fis a, g' fis g a, g' fis g |
+   a, a' g a a, b' a b a, cis' b cis a, d' cis d |
+   a4 r4 r2 |
+-  a16(_"Soli e Piano" g fis) g a g a fis b( a g) a b a b g |
++  a16(-"Soli e Piano" g fis) g a g a fis b( a g) a b a b g |
+   a4 r r2 |
+-  a16_"Soli e Piano" b a b a b a b g a g a g a g a |
++  a16-"Soli e Piano" b a b a b a b g a g a g a g a |
+   fis4 r16 a\f g a d,4 r |
+   r r16 d cis d fis,4 r4 |
+   %81
+@@ -94,10 +94,10 @@ violinI = \relative c''' {
+ 
+ violinII = \relative c''' {
+   R1 |
+-  r2 a4_"Solo" r8 a |
++  r2 a4-"Solo" r8 a |
+   d d d d d cis16 b a b g a |
+   fis4 r8 cis8 d16 e cis e d e cis e |
+-  d e cis e d cis d b a8 e'_"Tutti" a4 ~|
++  d e cis e d cis d b a8 e'-"Tutti" a4 ~|
+   a8 g16 fis g8 g g\trill fis d r |
+   e r e r d r d r |
+   cis r cis r b r b r |
+@@ -108,7 +108,7 @@ violinII = \relative c''' {
+   r4 d8\p r e r e r |
+   d r d r cis r cis r |
+   b r b r cis r d r |
+-  d r cis r d16_"Solo e Forte" d, e fis g a b cis |
++  d r cis r d16-"Solo e Forte" d, e fis g a b cis |
+   d a b cis d fis, g a a, a' g a fis g e fis |
+   %21
+   d a' g a fis g e fis d fis e d a' cis b a |
+@@ -120,11 +120,11 @@ violinII = \relative c''' {
+   %31
+   r16 fis e fis d fis e fis cis fis e fis cis fis e fis |
+   d fis\p e fis d fis e fis cis fis e fis cis fis e fis |
+-  d4 r4 e16_"Solo e Forte" g fis g e fis d e |
+-  cis8 e_"Tutti" e e e4 r |
++  d4 r4 e16-"Solo e Forte" g fis g e fis d e |
++  cis8 e-"Tutti" e e e4 r |
+   e r e8 e e e |
+-  d4 r d16_"Solo" fis e fis d e cis d |
+-  b8 d_"Tutti" d d e4 r |
++  d4 r d16-"Solo" fis e fis d e cis d |
++  b8 d-"Tutti" d d e4 r |
+   e r cis8 cis cis cis |
+   r4 r r2 |
+   %40
+@@ -132,7 +132,7 @@ violinII = \relative c''' {
+   r16 b' b g e( d) e8 r16 a a e d( cis) d8 |
+   r16 g g e cis( b) cis8 r16 fis fis d b( a) b8 |
+   r16 e e cis a( gis) a8 r fis'4 eis8 |
+-  fis16_"Solo e Piano" cis cis fis fis cis cis fis gis cis, cis gis' gis cis, cis gis' |
++  fis16-"Solo e Piano" cis cis fis fis cis cis fis gis cis, cis gis' gis cis, cis gis' |
+   a cis, cis a' a cis, cis a' gis cis, cis gis' gis cis, cis gis' |
+   a cis, cis a' a cis, cis a' gis8 cis, r4 |
+   R1*2 |
+@@ -143,17 +143,17 @@ violinII = \relative c''' {
+   d r cis r b r b r |
+   cis4 r r2 |
+   R1 |
+-  a16_"Solo" b a b a b a b a gis a b a b gis a |
++  a16-"Solo" b a b a b a b a gis a b a b gis a |
+   b cis b cis b cis b cis b a b cis b cis a b |
+   cis( b a) b cis( b a) b cis( b a) b cis d cis d |
+   b( a gis) a b( a gis) a b( a gis) a b cis b cis |
+   %61
+   a4 r4 r2 |
+   R1 |
+-  r2 r8 a_"Tutti" a a |
++  r2 r8 a-"Tutti" a a |
+   e' e e e e\trill d r8 d |
+   d\trill cis cis cis cis\trill b b b |
+-  b\trill a a16_"Solo" b cis d e( d cis) d e fis g a |
++  b\trill a a16-"Solo" b cis d e( d cis) d e fis g a |
+   g( fis e) fis g b a g fis( e d) e fis g a fis |
+   b8 e,16 d e fis g e a8 d,16 cis d e fis d |
+   g8 cis,16 b cis d e cis fis8 b,16 a b cis d b |
+@@ -162,13 +162,13 @@ violinII = \relative c''' {
+   cis8 fis,16 e fis g a fis e d e fis g a b cis |
+   d4 r r2 |
+   R1*3 |
+-  fis16(_"Soli e Piano" e d) e fis e fis d g( fis e) fis g fis g e |
++  fis16(-"Soli e Piano" e d) e fis e fis d g( fis e) fis g fis g e |
+   fis4 r r2 |
+-  fis16_"Soli e Piano" g fis g fis g fis g e fis e fis e fis e fis |
++  fis16-"Soli e Piano" g fis g fis g fis g e fis e fis e fis e fis |
+   d4 r r r16 fis\f e fis |
+   a,4 r r r16 a g a |
+   %81
+-  d,4_"Tutti" d''8 r d r cis r |
++  d,4-"Tutti" d''8 r d r cis r |
+   cis r b r b r a r |
+   a r g r g r fis r |
+   fis r e r e r d r |
+@@ -182,7 +182,7 @@ violinIII = \relative c'' {
+   d r cis r cis r b r |
+   b r a r a r g r |
+   g r fis r e r e r |
+-  d16_"Solo" e d e d e d e d cis d e d e cis d |
++  d16-"Solo" e d e d e d e d cis d e d e cis d |
+   %11
+   e fis e fis e fis e fis e d e fis e fis d e |
+   fis g fis g fis g fis g fis e fis g fis g e fis |
+@@ -197,7 +197,7 @@ violinIII = \relative c'' {
+   R1*3 |
+   r2 r4 r8 fis |
+   e16 d e fis g8 fis e16 d e fis g8 fis |
+-  e16 d e fis g8 fis e16 d cis b a8_"Soli e Piano" fis' |
++  e16 d e fis g8 fis e16 d cis b a8-"Soli e Piano" fis' |
+   e16 d e fis g8 fis e16 d e fis g8 fis |
+   e16 d e fis g8 fis e16 d cis b a4 |
+   R1*3 |
+@@ -205,10 +205,10 @@ violinIII = \relative c'' {
+   r16 fis' e fis d fis e fis cis fis e fis cis fis e fis |
+   d fis\p e fis d fis e fis cis fis e fis cis fis e fis |
+   d4 r b'\f r |
+-  a8 a a a g16 g_"Solo" fis g e fis d e |
+-  cis4 r g'8_"Tutti" g g g |
++  a8 a a a g16 g-"Solo" fis g e fis d e |
++  cis4 r g'8-"Tutti" g g g |
+   fis4 r fis r |
+-  g8 g g g g16 g_"Solo" fis g e fis d e |
++  g8 g g g g16 g-"Solo" fis g e fis d e |
+   cis4 r fis8 fis e e |
+   d4 r r2 |
+   R1*2 |
+@@ -219,7 +219,7 @@ violinIII = \relative c'' {
+   a( gis) a8 r16 a a fis b8 a gis4 |
+   fis8\p fis fis fis eis eis eis eis |
+   fis fis fis fis eis eis eis eis |
+-  fis fis fis fis eis16 cis'_"Solo e Forte" b cis gis cis b cis |
++  fis fis fis fis eis16 cis'-"Solo e Forte" b cis gis cis b cis |
+   a4 r4 r16 b' a b fis b a b |
+   gis4 r r16 a gis a e a gis a |
+   %51
+@@ -230,9 +230,9 @@ violinIII = \relative c'' {
+   a4 r r2 |
+   R1*5 |
+   %61
+-  e16(_"Soli e Piano" d cis) d e( d cis) d e( d cis) d e fis e fis |
++  e16(-"Soli e Piano" d cis) d e( d cis) d e( d cis) d e fis e fis |
+   d( cis b) cis d( cis b) cis d( cis b) cis d e d e |
+-  cis8 e_"Tutti e Forte" e e a a a a |
++  cis8 e-"Tutti e Forte" e e a a a a |
+   a\trill gis r gis gis\trill fis fis fis |
+   fis\trill e r e e\trill d d d |
+   d\trill cis r4 r2 |
+@@ -244,11 +244,11 @@ violinIII = \relative c'' {
+   e r d r d r cis r |
+   d4 r r2 |
+   R1*2 |
+-  a'16(_"Soli" g fis) g a g a fis b( a g) a b a b g |
++  a'16(-"Soli" g fis) g a g a fis b( a g) a b a b g |
+   a4 r r2 |
+-  a16_"Soli" b a b a b a b g a g a g a g a |
++  a16-"Soli" b a b a b a b g a g a g a g a |
+   fis4 r r2 |
+-  r16 a_"Solo" g a fis4 r2 |
++  r16 a-"Solo" g a fis4 r2 |
+   r16 d cis d a4 r2 |
+   %81
+   r4 d8 r e r e r |
+@@ -268,7 +268,7 @@ violinIV = \relative c'' {
+   d4 r r2 |
+   %11
+   R1 |
+-  d16_"Solo" e d e d e d e d cis d e d e cis d |
++  d16-"Solo" e d e d e d e d cis d e d e cis d |
+   e fis e fis e fis e fis e d e fis e fis d e |
+   fis( e d) e fis( e d) e fis( e d) e fis g fis g |
+   e( d cis) d e( d cis) d e( d cis) d e fis e fis |
+@@ -280,7 +280,7 @@ violinIV = \relative c'' {
+   R1*3 |
+   r2 r4 r8 d |
+   cis16 b cis d e8 d cis16 b cis d e8 d |
+-  cis16 b cis d e8 d cis4 r8 d_"Soli e Piano" |
++  cis16 b cis d e8 d cis4 r8 d-"Soli e Piano" |
+   cis16 b cis d e8 d cis16 b cis d e8 d |
+   cis16 b cis d e8 d cis4 r |
+   R1*3 |
+@@ -289,10 +289,10 @@ violinIV = \relative c'' {
+   d fis\p e fis d fis e fis cis fis e fis cis fis e fis |
+   d4 r g\f r |
+   e8 e e e e4 r |
+-  g16_"Solo" e d e cis d b cis a8 e'_"Tutti" e e |
++  g16-"Solo" e d e cis d b cis a8 e'-"Tutti" e e |
+   d4 r fis r |
+   d8 d d d e4 r |
+-  g16_"Solo" e d e cis d b cis ais8 cis_"Tutti" cis cis |
++  g16-"Solo" e d e cis d b cis ais8 cis-"Tutti" cis cis |
+   b4 r r2 |
+   R1*3 |
+   %43
+@@ -312,9 +312,9 @@ violinIV = \relative c'' {
+   cis4 r r2 |
+   R1*5 |
+   %61
+-  cis16(_"Soli e Piano" b a) b cis( b a) b cis( b a) b cis d cis d |
++  cis16(-"Soli e Piano" b a) b cis( b a) b cis( b a) b cis d cis d |
+   b( a gis) a b( a gis) a b( a gis) a b cis b cis |
+-  a4 r r8 a_"Tutti e Forte" a a |
++  a4 r r8 a-"Tutti e Forte" a a |
+   e' e e e e\trill d r d |
+   d\trill cis cis cis cis\trill b b b |
+   b\trill a r4 r2 |
+@@ -326,14 +326,14 @@ violinIV = \relative c'' {
+   fis r fis r e r e r |
+   d4 r r2 |
+   R1*2 |
+-  fis'16(_"Soli" e d) e fis e fis d g( fis e) fis g fis g e |
++  fis'16(-"Soli" e d) e fis e fis d g( fis e) fis g fis g e |
+   fis4 r r2 |
+-  fis16_"Soli" g fis g fis g fis g e fis e fis e fis e fis |
++  fis16-"Soli" g fis g fis g fis g e fis e fis e fis e fis |
+   d4 r r2 |
+-  r2 r16 fis_"Solo" e fis d4 |
++  r2 r16 fis-"Solo" e fis d4 |
+   r2 r16 a g a fis4 |
+   %81
+-  r4 d''8_"Tutti" r d r cis r |
++  r4 d''8-"Tutti" r d r cis r |
+   cis r b r b r a r |
+   a r g r g r fis r |
+   fis r e r e r d r |
+@@ -475,24 +475,24 @@ violaII = \relative c' {
+ cello = \relative c {
+   R1*4 |
+   r2 a8 b cis a |
+-  b a b cis d d, fis'16_"Solo" e fis d |
++  b a b cis d d, fis'16-"Solo" e fis d |
+   g fis g e a b a g fis e fis d g a g fis |
+   e d e cis fis g fis e d cis d b e fis g e |
+   a b cis a d, e fis d g fis g e a g a a, |
+   d4 r r2 |
+   %11
+   R1*5 |
+-  r4 fis16_"Solo e Piano" e fis d g fis g e a b a g |
++  r4 fis16-"Solo e Piano" e fis d g fis g e a b a g |
+   fis e fis d g a g fis e d e cis fis g fis e |
+   d cis d b e fis g e a b cis a d, e fis d |
+-  g fis g e a g a a, d2_"Tutti" ~ |
++  g fis g e a g a a, d2-"Tutti" ~ |
+   d1 ~|
+   %21
+   d1 ~|
+   d1 ~|
+   d2 ~ d8 d16 e fis8 d |
+   a' a, r d a' a, r d |
+-  a' a, r d_"Soli e Piano" a' a16 g fis8 d |
++  a' a, r d-"Soli e Piano" a' a16 g fis8 d |
+   a' a, r d a' a, r d |
+   a' a, r d a' a, r4 |
+   r8 cis'8\f a cis d d, r4 |
+@@ -521,11 +521,11 @@ cello = \relative c {
+   fis ais, b dis |
+   e gis, a cis |
+   %51
+-  d dis e a16_"Solo" b cis a |
++  d dis e a16-"Solo" b cis a |
+   d cis d b e fis e d cis b cis a d e d cis |
+   b a b gis cis d cis b a gis a fis b cis d b |
+   e, fis gis e a b cis a d cis d b e d e e, |
+-  a,4 r a'_"Tutti" r |
++  a,4 r a'-"Tutti" r |
+   gis r e r |
+   a, r a' r |
+   b r e, r |
+@@ -576,7 +576,7 @@ bass = <<
+     r4 fis'8\p r g r a r |
+     fis r g r e r fis r |
+     d r e r a, r d r |
+-    g, r a r d2_"Tasto Solo" ~|
++    g, r a r d2-"Tasto Solo" ~|
+     d1 ~|
+     %21
+     d1 ~|
+@@ -634,7 +634,7 @@ bass = <<
+     cis r d r b r e r |
+     %71
+     a, r b r g r a r |
+-    d1_"Tasto Solo" ~|
++    d1-"Tasto Solo" ~|
+     d ~|
+     d ~|
+     d ~|
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes2.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes2.ily
+index 3a36d80b1..6c5ef3359 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes2.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes2.ily
+@@ -11,7 +11,7 @@ violinI = \relative c'' {
+   ais,8. cis16 e,8. g16 cis,8. e16 |
+   ais,4\fermata r8 r16 cis' d8. ais16 |
+   b8. eis,16 fis4 fis |
+-  fis'16(_"Soli" e) fis( g) fis( e) fis( g) fis( g) e( fis) |
++  fis'16(-"Soli" e) fis( g) fis( e) fis( g) fis( g) e( fis) |
+   g( fis) g( a) g( fis) g( a) g( a) g( fis) |
+   e( d) e( fis) e( d) e( fis) e( fis) d( e) |
+   %11
+@@ -19,12 +19,12 @@ violinI = \relative c'' {
+   d( cis) d( e) d( cis) d( e) d( e) cis( d) |
+   e( d) e( fis) e( d) e( fis) e( fis) e( d) |
+   cis( b) cis( d) cis( b) cis( d) cis( d) b( cis) |
+-  d4_"Tutti" b, r8 r16 b' |
++  d4-"Tutti" b, r8 r16 b' |
+   b4 b, r8 r16 b' |
+   d8. gis,16 b8. eis,16 gis8. b,16 |
+   b4\fermata r8 r16 a' gis8. eis16 |
+   fis8. bis16 cis4 cis, |
+-  a''16(_"Soli" g) a( b) a( g) a( b) a( g) a( fis) |
++  a''16(-"Soli" g) a( b) a( g) a( b) a( g) a( fis) |
+   %21
+   g( fis) g( a) g( fis) g( a) g( fis) g( e) |
+   fis( e) fis( g) fis( e) fis( g) fis( e) fis( d) |
+@@ -42,7 +42,7 @@ violinI = \relative c'' {
+   ais,( fis) fis( cis') cis( ais) ais( e') e( cis) cis( ais') |
+   ais4. fis8 b fis |
+   e d cis4.\trill b8 |
+-  b4_"Tutti" b, r8 r16 b' |
++  b4-"Tutti" b, r8 r16 b' |
+   ais4 ais, r8 r16 a' |
+   gis4 gis, r8 r16 g' |
+   fis4 r8 r16 cis' d8. e16 |
+@@ -61,7 +61,7 @@ violinII = \relative c'' {
+   ais,8. cis16 e,8. g16 cis,8. e16 |
+   ais,4\fermata r8 r16 cis' d8. ais16 |
+   b8. eis,16  fis4 fis |
+-  d'8_"Soli" d d d d d |
++  d'8-"Soli" d d d d d |
+   e16( d) e( fis) e( d) e( fis) e( fis) e( d) |
+   cis8 cis cis cis cis cis |
+   %11
+@@ -69,19 +69,19 @@ violinII = \relative c'' {
+   b8 b b b b b |
+   cis16( b) cis( d) cis( b) cis( d) cis( d) cis( b) |
+   ais8 ais ais ais ais ais |
+-  b4_"Tutti" b, r8 r16 b' |
++  b4-"Tutti" b, r8 r16 b' |
+   b4 b, r8 r16 b' |
+   d8. gis,16 b8. eis,16 gis8. b,16 |
+   b4\fermata r8 r16 a' gis8. eis16 |
+   fis8. bis16 cis4 cis, |
+-  fis'16(_"Soli" e) fis( g) fis( e) fis( g) fis( e) fis( d) |
++  fis'16(-"Soli" e) fis( g) fis( e) fis( g) fis( e) fis( d) |
+   %21
+   e( d) e( fis) e( d) e( fis) e( d) e( cis) |
+   d( cis) d( e) d( cis) d( e) d( cis) d( b) |
+   cis( b) cis( d) cis( b) cis( d) cis( b) cis( ais) |
+   b4 r r |
+   R2.*11 |
+-  b4_"Tutti" b, r8 r16 b' |
++  b4-"Tutti" b, r8 r16 b' |
+   ais4 ais, r8 r16 a'16 |
+   gis4 gis, r8 r16 g' |
+   fis4 r8 r16 cis'16 d8. e16 |
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily
+index 9c9d30248..521eb987b 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily
+@@ -16,7 +16,7 @@ violinI = \relative c''' {
+     e a,\f b cis d e fis g a |
+     %11
+     fis e d cis a d e, d' cis |
+-    d a'_"Solo" g fis( e) d b'( a) g |
++    d a'-"Solo" g fis( e) d b'( a) g |
+     a fis e d a' g fis( g) a |
+     g e d cis a' g a e g |
+     fis4. r4 r8 r4 r8
+@@ -30,9 +30,9 @@ violinI = \relative c''' {
+     a a' gis fis gis e d e cis |
+     b e, fis gis a b cis d e |
+     b e,\p fis gis a b cis d e |
+-    b e,_"Forte" fis gis a b cis d e |
++    b e,-"Forte" fis gis a b cis d e |
+     cis b a gis e a b, a' gis |
+-    a a'_"Solo" b fis( g a) fis( g a) |
++    a a'-"Solo" b fis( g a) fis( g a) |
+     c,( b c) a'( g a) c,( b c) |
+     b b' a g( a b) g( a b) |
+     %31
+@@ -53,7 +53,7 @@ violinI = \relative c''' {
+     e cis' a e a e cis e cis
+   } |
+   a4\trill r r |
+-  a''_"Tutti e Piano" r r |
++  a''-"Tutti e Piano" r r |
+   a r r |
+   a r r |
+   a r r |
+@@ -77,7 +77,7 @@ violinI = \relative c''' {
+   fis4 r r |
+   R2.*10 |
+   \tuplet 3/2 {
+-    fis8(_"Solo" d) e fis( g) a b( a) b |
++    fis8(-"Solo" d) e fis( g) a b( a) b |
+     e,( cis) d e( fis) g a( g) a |
+     d,( b) cis d( e) fis g( fis) g |
+     cis,( a) b cis( d) e fis( e) fis |
+@@ -89,7 +89,7 @@ violinI = \relative c''' {
+   \tuplet 3/2 {
+     r8 a' g fis g e d e cis |
+     b b' a g a fis e fis d |
+-    cis e_"Solo" d cis( b a) g( fis g) |
++    cis e-"Solo" d cis( b a) g( fis g) |
+     %91
+     g( e' d) cis( b a) g( fis g) |
+     g( e' d) cis( b a) g'( f e)
+@@ -101,7 +101,7 @@ violinI = \relative c''' {
+     g( f e) f( e d) es( d cis) |
+     d( c b) c( bes a) bes( a g) |
+     a( g f) d( f e) f( e d) |
+-    a4 e''8_"Tutti" a e d cis d e |
++    a4 e''8-"Tutti" a e d cis d e |
+     cis a b cis d e fis g a |
+     %101
+     e a, b cis d e fis g a |
+@@ -128,12 +128,12 @@ violinII = \relative c''' {
+   d4 r r |
+   R2.*2 |
+   \tuplet 3/2 {
+-    a'8(_"Soli" g a) a( g a) a( b a) |
++    a'8(-"Soli" g a) a( g a) a( b a) |
+     g( fis g) g( fis g) g( a g) |
+     fis( e fis) fis( e fis) fis( g fis) |
+     e( d e) e( d e) e( fis e) |
+     d( cis d) d( cis d) d( e d) |
+-    cis e_"Tutti" d cis d b a b gis |
++    cis e-"Tutti" d cis d b a b gis |
+     %21
+     fis fis' e d e cis b cis a |
+     gis gis' fis e fis d cis d b |
+@@ -173,7 +173,7 @@ violinII = \relative c''' {
+   b4 ~ \tuplet 3/2 {b4 b8} a4 |
+   \tuplet 3/2 {gis4 fis8} eis4\trill ~ \tuplet 3/2 {eis4 fis8} |
+   \tuplet 3/2 {
+-    fis(_"Solo" g a) fis( e fis) e( dis e) |
++    fis(-"Solo" g a) fis( e fis) e( dis e) |
+     dis( e fis) dis( e fis) dis( e fis) |
+     g( a b) e,( fis e) d( cis d) |
+     cis( d e) cis( d e) cis( d e) |
+@@ -219,10 +219,10 @@ violinII = \relative c''' {
+ violinIII = \relative c''' {
+   \tupletSpan 4
+   \tuplet 3/2 {
+-    r8 a_"Solo" g fis( e) d b'( a) g |
++    r8 a-"Solo" g fis( e) d b'( a) g |
+     a fis e d a' g fis( g) a |
+     g e d cis a' g a( e) g |
+-    fis a_"Tutti" g fis g e d e cis |
++    fis a-"Tutti" g fis g e d e cis |
+     b b' a g a fis e fis d |
+     cis cis' b a b g fis g e |
+     d d' cis b cis a g a fis |
+@@ -235,12 +235,12 @@ violinIII = \relative c''' {
+   d4 r r |
+   R2.*2 |
+   \tuplet 3/2 {
+-    fis8(_"Soli" e fis) fis( e fis) fis( g fis) |
++    fis8(-"Soli" e fis) fis( e fis) fis( g fis) |
+     e( d e) e( d e) e( fis e) |
+     d( cis d) d( cis d) d( e d) |
+     cis( b cis) cis( b cis) cis( d cis) |
+     b( a b) b( a b) b( cis b) |
+-    a e'_"Tutti" d cis d b a b gis |
++    a e'-"Tutti" d cis d b a b gis |
+     %21
+     fis fis' e d e cis b cis a |
+     gis gis' fis e fis d cis d b |
+@@ -288,7 +288,7 @@ violinIII = \relative c''' {
+   fis4 r r |
+   R2.*5 |
+   \tuplet 3/2 {
+-    a,8_"Solo" b cis d a d d a d |
++    a,8-"Solo" b cis d a d d a d |
+     %71
+     b cis d e b e e b e |
+     cis d e fis cis fis fis cis fis |
+@@ -366,7 +366,7 @@ violinIV = \relative c''' {
+   cis r r |
+   cis r r |
+   \tuplet 3/2 {
+-    cis8_"Solo e Piano" a' gis a cis, a' a cis, a' |
++    cis8-"Solo e Piano" a' gis a cis, a' a cis, a' |
+     a d, a' a d, a' a d, a' |
+     a e a a e a a e a |
+     a fis a a fis a a fis a |
+@@ -379,7 +379,7 @@ violinIV = \relative c''' {
+   } |
+   a4\trill r r |
+   \tuplet 3/2 {
+-    r4 d'8_"Tutti e Forte" d4 d8 d4 d8 |
++    r4 d'8-"Tutti e Forte" d4 d8 d4 d8 |
+     d e cis b cis a g a fis |
+     e4 e'8 e4 e8 e4 e8 |
+     e fis d cis d b a b g |
+@@ -392,7 +392,7 @@ violinIV = \relative c''' {
+   fis4 r r |
+   R2.*15 |
+   \tuplet 3/2 {
+-    r8 e_"Solo" d cis( b a) g'( fis e) |
++    r8 e-"Solo" d cis( b a) g'( fis e) |
+     fis( g a) a( g fis) e( fis d) |
+     %81
+     cis( e d) cis( b a) g'( fis e) |
+@@ -402,7 +402,7 @@ violinIV = \relative c''' {
+     d f, d' d f, d' d f, d' |
+     d e, d' d e, d' d e, d' |
+     cis e, cis' cis e, cis' cis e, cis' |
+-    d a'_"Tutti" g fis g e d e cis |
++    d a'-"Tutti" g fis g e d e cis |
+     b b' a g a fis e fis d
+   } |
+   cis4 r r |
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes1.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes1.ily
+index f912b93f3..0790c4913 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes1.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes1.ily
+@@ -13,10 +13,10 @@ violinI = \relative c'' {
+   es'8 es es es d d d d |
+   es es es es cis cis d d |
+   c! c c' c c c bes\p bes |
+-  a a a a bes4 r8 bes16._"Soli e Piano" a32 |
++  a a a a bes4 r8 bes16.-"Soli e Piano" a32 |
+   %11
+   bes4 ~ bes16.( a32) bes16.( a32) a16.( bes32) c16.( bes32) a16.( c32) bes16.( a32) |
+-  bes4 ~ bes16.( a32) bes16.( c32) a8 d, g_"Tutti e Forte" g |
++  bes4 ~ bes16.( a32) bes16.( c32) a8 d, g-"Tutti e Forte" g |
+   g g fis fis g2\fermata |
+ }
+ 
+@@ -30,10 +30,10 @@ violinII = \relative c'' {
+   d d c c c c bes bes |
+   bes bes g' g g g f f |
+   fis fis fis fis g g g\p g |
+-  g g fis fis g4 r8 g16._"Soli e Piano" fis32 |
++  g g fis fis g4 r8 g16.-"Soli e Piano" fis32 |
+   %11
+   g4 ~ g16.( fis32) g16.( a32) fis16.( g32) a16.( g32) fis16.( a32) g16.( fis32) |
+-  g4 ~ g16.( fis32) g16.( a32) fis4 bes8_"Tutti e Forte" bes |
++  g4 ~ g16.( fis32) g16.( a32) fis4 bes8-"Tutti e Forte" bes |
+   a a a a bes2\fermata |
+ }
+ 
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes2.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes2.ily
+index 4113ae994..a975a84f2 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes2.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes2.ily
+@@ -39,14 +39,14 @@ tuttiIII = \relative c' {
+ violinI = \relative c'' {
+   \tuttiI
+   f16 f f f fis fis fis fis g8 bes, d, a'' |
+-  bes16(_"Soli" a bes) c bes c a c bes16( a bes) c bes c a c |
++  bes16(-"Soli" a bes) c bes c a c bes16( a bes) c bes c a c |
+   %11
+   c( bes c) d c d bes d c( bes c) d c d bes c |
+   d( c d) es d es c es d( c d) es d( c d) es |
+   c( bes c) d c( bes c) d bes( a bes) c bes( a bes) c |
+-  a8 d4 c8 bes g4_"Tutti e Piano" f8 |
++  a8 d4 c8 bes g4-"Tutti e Piano" f8 |
+   \tuttiII
+-  g8 bes, d, a'' bes16(_"Soli e Piano" a bes) c bes c a c |
++  g8 bes, d, a'' bes16(-"Soli e Piano" a bes) c bes c a c |
+   %21
+   bes( a bes) c bes c a bes c( bes c) d c d bes d |
+   c( bes c) d c d bes c d( c d) es d es c es |
+@@ -60,10 +60,10 @@ violinI = \relative c'' {
+   g( a bes) a g bes a g fis(\f g a) g fis a g fis |
+   %31
+   g( a bes) a g f e d cis b a8 r a'16 g |
+-  f8 e16 d cis8.\trill d16 d8_"Tutti" c16 bes a g f e |
++  f8 e16 d cis8.\trill d16 d8-"Tutti" c16 bes a g f e |
+   \tuttiIII
+   %41
+-  d''8 f, a, cis' d16 d,_"Solo" d f f d d f |
++  d''8 f, a, cis' d16 d,-"Solo" d f f d d f |
+   f d d f f d d f a8 a a a |
+   a a a a f16 d d f f d d f |
+   f d d f f d d f bes8 bes bes bes |
+@@ -80,18 +80,18 @@ violinI = \relative c'' {
+   e cis cis e e cis cis e d8 d d d |
+   d d d d d16 a a d d a a d |
+   d a a d d a a d cis8 cis cis cis |
+-  cis? cis cis cis d d4_"Tutti" c8 |
++  cis? cis cis cis d d4-"Tutti" c8 |
+   b e4 d8 cis f4 e8 |
+   d g4 f8 e a4 g8 |
+   fis d g4 ~ g8 bes, d, fis' |
+   %61
+-  g f!16_"Solo" es d c bes a g a bes c d es fis g |
++  g f!16-"Solo" es d c bes a g a bes c d es fis g |
+   fis8 d r16 g16 f g es d c bes a8 f' |
+   d bes, r16 es'16 d es c bes a g fis8 d' |
+   bes g, d'''\p f, f\trill e c' es, |
+   es?\trill d bes' d, d\trill c a' c, |
+   c\trill bes g' bes, a\f g' d, fis' |
+-  g4_"Tutti Pianissimo" r8 g g4 r8 f |
++  g4-"Tutti Pianissimo" r8 g g4 r8 f |
+   f4 r8 es es4 r8 d |
+   d4 r8 g\f a, g' d, fis' |
+   g1\fermata |
+@@ -100,14 +100,14 @@ violinI = \relative c'' {
+ violinII = \relative c'' {
+   \tuttiI
+   f16 f f f fis fis fis fis g8 bes, d, fis' |
+-  g16(_"Soli" fis g) a g a fis a g( fis g) a g a fis g |
++  g16(-"Soli" fis g) a g a fis a g( fis g) a g a fis g |
+   %11
+   a( g a) bes a bes g bes a( g a) bes a bes g a |
+   bes( a bes) c bes c a c bes( a bes) c bes( a bes) c |
+   a( g a) bes a( g a) bes g( fis g) a g( fis g) a |
+-  fis( e fis) g fis g a fis g8 g4_"Tutti e Piano" f8 |
++  fis( e fis) g fis g a fis g8 g4-"Tutti e Piano" f8 |
+   \tuttiII
+-  g8 bes, d, fis' g16(_"Soli e Piano" fis g) a g a fis a |
++  g8 bes, d, fis' g16(-"Soli e Piano" fis g) a g a fis a |
+   %21
+   g( fis g) a g a fis g a( g a) bes a bes g bes |
+   a( g a) bes a bes g a bes( a bes) c bes c a c |
+@@ -119,7 +119,7 @@ violinII = \relative c'' {
+   \tuttiIII
+   %41
+   d''8 f, a, cis' d4 r |
+-  r2 e,16_"Solo" cis cis e e cis cis e |
++  r2 e,16-"Solo" cis cis e e cis cis e |
+   e cis cis e e cis cis e a8 a a a |
+   a a a a f16 d d f f d d f |
+   f d d f f d d f bes8 bes bes bes |
+@@ -135,7 +135,7 @@ violinII = \relative c'' {
+   g g g g f16 a, a f' f a, a f' |
+   f a, a f' f a, a f' e8 e e e |
+   e e e e e16 a, a e' e a, a e' |
+-  e a, a e' e a, a e' f8 d4_"Tutti" c8 |
++  e a, a e' e a, a e' f8 d4-"Tutti" c8 |
+   b e4 d8 cis f4 e8 |
+   d g4 f8 e a4 g8 |
+   fis d g4 ~ g8 bes, d, fis' |
+@@ -145,7 +145,7 @@ violinII = \relative c'' {
+   r4 r8 g\p g4 r8 f |
+   f4 r8 es es4 r8 d |
+   d4 r8 g\f a, g' d, fis' |
+-  g4 d'8_"Solo e Piano" f, f\trill e c' es, |
++  g4 d'8-"Solo e Piano" f, f\trill e c' es, |
+   es?\trill d bes' d, d\trill c a' c, |
+   c\trill bes g' bes,\f a g' d, fis' |
+   g1\fermata |
+@@ -448,7 +448,7 @@ cello = \relative c' {
+   \bassituttiI
+   %24
+   R1 |
+-  r16 d_"Solo" bes d g,,8 d'' es c,, es''16( d) es( d) |
++  r16 d-"Solo" bes d g,,8 d'' es c,, es''16( d) es( d) |
+   c( bes) a( g) f8 c' d bes, d'16( c) d( c) |
+   bes( a) g( f) es8 bes' c a, r c' |
+   d16 d, d d' d d, d d' c d, d c' c d, d c' |
+@@ -456,7 +456,7 @@ cello = \relative c' {
+   bes d, d bes' bes d, d bes' a\f d, d a' a d, d a' |
+   %31
+   bes d, d bes' bes d, d bes' a8 a,16 b cis b cis a |
+-  d8_"Tutti" g a a, d4 r |
++  d8-"Tutti" g a a, d4 r |
+   \bassituttiII
+ }
+ 
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily
+index f0df1351b..203033286 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily
+@@ -18,7 +18,7 @@ violinI = \relative c''' {
+     g4 g8. a16 g8. a16 |
+     f8. g16 c,4.\trill bes8 |
+     bes2. |
+-    bes'4_"Soli e Piano" a8. bes16 a8. bes16 |
++    bes'4-"Soli e Piano" a8. bes16 a8. bes16 |
+     %11
+     g4 g8. a16 g8. a16 |
+     f8. g16 c,4.\trill bes8 |
+@@ -29,7 +29,7 @@ violinI = \relative c''' {
+   c4 r r8 r16 cis\f |
+   cis4 r r8 r16 d\p |
+   d4 r r |
+-  d'8(_"Soli" c) bes( a) g( f) |
++  d'8(-"Soli" c) bes( a) g( f) |
+   bes( a) g( f) e( d) |
+   %21
+   g( f) e( d) cis( b) |
+@@ -51,7 +51,7 @@ violinI = \relative c''' {
+   d4. c8 bes8. a16 |
+   bes8. c16 a4.\trill g8 |
+   g2. |
+-  bes'4_"Soli e Piano" bes8. a16 bes8. a16 |
++  bes'4-"Soli e Piano" bes8. a16 bes8. a16 |
+   a4 a8. bes16 a8. bes16 |
+   %41
+   g4 g8. a16 g8. a16 |
+@@ -75,7 +75,7 @@ violinII = \relative c'' {
+     es4 es8. f16 es8. f16 |
+     d8. bes16 a4.\trill bes8 |
+     bes2. |
+-    g'4 f8._"Soli e Piano" g16 f8. g16 |
++    g'4 f8.-"Soli e Piano" g16 f8. g16 |
+     %11
+     es4 es8. f16 es8. f16 |
+     d8. bes16 a4.\trill bes8 |
+@@ -87,7 +87,7 @@ violinII = \relative c'' {
+   e4 r r8 r16 a,\p |
+   a4 r r |
+   R2. |
+-  d'8(_"Soli" c) bes( a) g( f) |
++  d'8(-"Soli" c) bes( a) g( f) |
+   %21
+   bes( a) g( f) e( d) |
+   cis2 r8 r16 d\f |
+@@ -108,7 +108,7 @@ violinII = \relative c'' {
+   bes4. a8 g8. fis16 |
+   g8. a16 fis4.\trill g8 |
+   g2. |
+-  g'4_"Soli e Piano" g8. a16 g8. a16 |
++  g'4-"Soli e Piano" g8. a16 g8. a16 |
+   f4 f8. g16 f8. g16 |
+   %41
+   es4 es8. f16 es8. es16 |
+@@ -275,7 +275,7 @@ violaII = \relative c' {
+   e4 r r |
+   R2.*3 |
+   %22
+-  r4 r r8 r16 b'_"Tutti" |
++  r4 r r8 r16 b'-"Tutti" |
+   a4 a r8 r16 a\p |
+   a4 r4 r8 r16 a\f |
+   g4 g r8 r16 g\p |
+@@ -309,7 +309,7 @@ cello = \relative c' {
+     es\f f4. f8 |
+     g4 a4. a8 |
+     bes8. es,16 f4 f, |
+-    bes bes'8._"Soli e Piano" a16 g8. f16 |
++    bes bes'8.-"Soli e Piano" a16 g8. f16 |
+     es4 f4. f8 |
+     %11
+     g4 a4. a8 |
+@@ -321,11 +321,11 @@ cello = \relative c' {
+   c4 r r8 r16 a\f |
+   a4 r r8 r16 d\p |
+   d4 r r |
+-  g2._"Soli" ~
++  g2.-"Soli" ~
+   g ~
+   %21
+   g |
+-  a2 r8 r16 gis_"Tutti" %? |
++  a2 r8 r16 gis-"Tutti" %? |
+   a4 a, r8 r16 a\p |
+   d4 r r8 r16 fis\f |
+   g4 g, r8 r16 g\p |
+@@ -342,7 +342,7 @@ cello = \relative c' {
+   c4 fis,4. fis8 |
+   g2 g,4 |
+   c d d, |
+-  g d'8._"Soli e Piano" c16 bes8. a16 |
++  g d'8.-"Soli e Piano" c16 bes8. a16 |
+   g4 c,4. c8 |
+   f4 bes,4. bes8 |
+   %41
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes4.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes4.ily
+index 85b4c2e03..92b57f4d6 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes4.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes4.ily
+@@ -22,18 +22,18 @@ tuttiI = \relative c''' {
+ violinI = \relative c'' {
+   \tuttiI
+   %13
+-  a4 d8 bes8. c16 a8 bes'(_"Soli" c) a bes( d) c |
++  a4 d8 bes8. c16 a8 bes'(-"Soli" c) a bes( d) c |
+   d( c) d bes4 d8 bes4 a8 bes( c) bes |
+   a( g) a fis4. f8. g16 f8 f4 f8 |
+   as4. ~ as8( g f) g( f es) es4(\trill d8) |
+   c2. es8. f16 es8 es4 es8 |
+   g4. ~ g8( f es) f( es d) d4(\trill c8) |
+-  bes4. r8 d_"Tutti" c bes a g b4. |
++  bes4. r8 d-"Tutti" c bes a g b4. |
+   c cis d4 d,8 r g' f |
+   %21
+   es( d c) e4. f fis |
+   g4 d8 es( d cis) d4. es8( d cis) |
+-  d( c bes) a( bes g) fis e d r a''_"Solo" g |
++  d( c bes) a( bes g) fis e d r a''-"Solo" g |
+   \repeat unfold 4 {fis( a g)} |
+   a4. ~ a8( g fis) bes4. ~ bes8( a g) |
+   c( bes c) a( bes c) bes( a bes) g( a bes) |
+@@ -49,8 +49,8 @@ violinI = \relative c'' {
+   f( e) f bes4 f8 es( d es) d( cis d) |
+   cis( a b) cis( b a) e'( a, b) cis( b a) |
+   g'4. ~ g4 a,8 f'( e) d( a c) cis |
+-  d(_"Tutti" c) bes a4 g8 f e d r r f' |
+-  e4 d8 f( e) d cis b a r g'_"Soli" f |
++  d(-"Tutti" c) bes a4 g8 f e d r r f' |
++  e4 d8 f( e) d cis b a r g'-"Soli" f |
+   e( g f) e( g f) e( g f) e( f g) |
+   %41
+   f( e f) r r f bes4 bes8 bes4 bes8 |
+@@ -65,13 +65,13 @@ violinI = \relative c'' {
+   fis'( e) d g( fis) g r4 r8 g( fis) g |
+   %51
+   r4 r8 g( fis) g g( fis) g fis( e) fis? |
+-  g(_"Tutti" f) es d4 c8 bes a g r r bes' |
++  g(-"Tutti" f) es d4 c8 bes a g r r bes' |
+   a4 d8 bes( a) g fis e d r r fis |
+   g( fis) g g,4 g'8 g4.\trill fis |
+   f8( e) f f,4 f'8 f4.\trill e |
+   es8( d) es es,4 es'8 es4.\trill d |
+   d8( c) d d,4 d'8 d4.\trill c |
+-  c8( bes) c c,4 c'8 bes a g bes'(_"Soli" c) bes |
++  c8( bes) c c,4 c'8 bes a g bes'(-"Soli" c) bes |
+   a( bes) a bes(\p c) bes a( bes) a bes(\f c) bes |
+   a( c bes) a(\p c bes) a( c bes) a(\f c bes) |
+   %61
+@@ -92,13 +92,13 @@ violinI = \relative c'' {
+ violinII = \relative c'' {
+   \tuttiI
+   %13
+-  a4 bes8 g8. a16 fis8 g'(_"Soli" a) fis g( bes) a |
++  a4 bes8 g8. a16 fis8 g'(-"Soli" a) fis g( bes) a |
+   bes( a) bes g4 bes8 g4 fis8 g( a) g |
+   fis( e) fis d4. d8. es16 d8 d4 d8 |
+   f4. ~ f8( es d) es( d c) c4(\trill b8) |
+   c2. c8. d16 c8 c4 c8 |
+   es4. ~ es8( d c) d( c bes) bes4(\trill a8) |
+-  bes4. r8 d_"Tutti" c bes a g b4. |
++  bes4. r8 d-"Tutti" c bes a g b4. |
+   c cis d4 d,8 r g' f |
+   %21
+   es( d c) e4. f fis |
+@@ -110,7 +110,7 @@ violinII = \relative c'' {
+   es4.\f r4 r8 d4. r4 r8 |
+   R1.*9 |
+   d8( c) bes a4 g8 f e d r r f' |
+-  e4 d8 f( e) d cis b a r e'_"Soli" d |
++  e4 d8 f( e) d cis b a r e'-"Soli" d |
+   cis( e d) cis( e d) cis( e d) cis( d e) |
+   %41
+   d( cis d) r r d f( e) f d4 f8 |
+@@ -125,13 +125,13 @@ violinII = \relative c'' {
+   c4. bes g'8( fis) g r4 r8 |
+   %51
+   g( fis) g r4 r8 bes,( a) bes a4 a8 |
+-  g'(_"Tutti" f) es d4 c8 bes a g r r bes' |
++  g'(-"Tutti" f) es d4 c8 bes a g r r bes' |
+   a4 d8 bes( a) g fis e d r4 r8 |
+   r2. d8( cis) d d,4 d'8 |
+   d( c) d d,4 d'8 d4.\trill c |
+   c8( bes) c c,4 c'8 c4.\trill bes |
+   bes8( a) bes bes,4 bes'8 bes4.\trill a |
+-  a8( g) a a,4 a'8 g4. g'8(_"Soli" a) g |
++  a8( g) a a,4 a'8 g4. g'8(-"Soli" a) g |
+   fis( g) fis g(\p a) g fis( g) fis g(\f a) g |
+   fis( a g) fis(\p a g) fis( a g) fis(\f a g) |
+   %61
+@@ -440,12 +440,12 @@ bassiII = \relative c' {
+ cello = \relative c {
+   \bassiI
+   %23
+-  fis4 g8 cis,4. d r8 c'_"Solo" bes |
++  fis4 g8 cis,4. d r8 c'-"Solo" bes |
+   \repeat unfold 4 {a( c bes)} |
+   c4. ~ c8( bes a) d4. d8( c bes) |
+   es( d es) c( d es) d( c d) bes( c d) |
+   es(\p d es) c( d es) d( c d) bes( c d) |
+-  es(\f d es) c( d es) d4. a4._"Tutti" |
++  es(\f d es) c( d es) d4. a4.-"Tutti" |
+   \bassiII
+ }
+ 
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes1.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes1.ily
+index 686350bb9..98ac9f54a 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes1.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes1.ily
+@@ -16,18 +16,18 @@ violinI = \relative c''' {
+   a\trill g r16 g a b c d e fis g8 b, |
+   %11
+   b\trill a r16 a b c d e fis g a8 c, |
+-  b16_"Solo" g' fis g d g fis g e g fis g e g fis g |
++  b16-"Solo" g' fis g d g fis g e g fis g e g fis g |
+   d g\p fis g d g fis g e g fis g e g fis g |
+   d g\f fis g d g fis g c, g' fis g c, g' fis g |
+   b, g' fis g b, g' fis g a, g' fis g a, fis' e fis |
+-  g8_"Tutti" fis16 e d8 c b g b d |
++  g8-"Tutti" fis16 e d8 c b g b d |
+   g4 a b8 a16 b g8 b |
+   a16 d a d a d a d b8 d r b\p |
+   a16 d a d a d a d b8 d r b\f |
+   a16 g a b g fis g a fis a fis a fis a fis a |
+   %21
+   e a e a e a e a fis\p a fis a fis a fis a |
+-  e a e a e a e a fis_"Solo e Forte" a g a fis e d cis |
++  e a e a e a e a fis-"Solo e Forte" a g a fis e d cis |
+   b b' a b g fis e d cis e d e cis d b cis |
+   a cis b cis a cis b cis a d cis d a d cis d |
+   b d cis d b d cis d b e d e b e d e |
+@@ -35,7 +35,7 @@ violinI = \relative c''' {
+   d fis e fis d fis e fis d g fis g d g fis g |
+   cis, a b cis d e fis g a d, e fis g a b cis |
+   d4 r16 d, cis d fis, d' cis d e, cis' b cis |
+-  d8_"Tutti" cis16 b a8 g fis d fis a |
++  d8-"Tutti" cis16 b a8 g fis d fis a |
+   %31
+   d4 e fis8 e16 fis d8 fis |
+   e16 a e a e a e a fis8 a r fis\p |
+@@ -43,7 +43,7 @@ violinI = \relative c''' {
+   g16 fis g e g fis g e gis fis gis e gis fis gis e |
+   a gis a e a gis a e ais gis ais fis ais gis ais fis |
+   b8 b, d fis b a16 g fis8 e |
+-  d4 cis b16 b'_"Solo" a b fis b a b |
++  d4 cis b16 b'-"Solo" a b fis b a b |
+   g b a b g b a b e, a g a e a g a |
+   fis a g a fis a g a d, g fis g d g fis g |
+   e g fis g e g fis g cis, fis e fis cis fis e fis |
+@@ -52,18 +52,18 @@ violinI = \relative c''' {
+   b b, a b d, b' a b e, b' a b e, b' a b |
+   fis b a b fis b a b g b a b g b a b |
+   d, b' a b d, b' a b e, b' a b e, b' a b |
+-  fis b a b fis8 ais b_"Tutti" ais16 g fis8 e |
++  fis b a b fis8 ais b-"Tutti" ais16 g fis8 e |
+   d b d fis b4 cis |
+   d8 cis16 d b4 d8 cis16 b a8 g |
+   fis d fis a d4 e |
+   fis8 e16 fis d4 g8 fis16 e d8 c |
+   b g b d g4 a |
+   %51
+-  b8 a16 b g8 d e16_"Solo" g fis g e g fis g |
++  b8 a16 b g8 d e16-"Solo" g fis g e g fis g |
+   d g fis g d g fis g e g fis g e g fis g |
+   d g fis g d g fis g c, g' fis g c, g' fis g |
+   b, g' fis g b, g' fis g a, g' fis g a, fis' e fis |
+-  g4 r16 d,_"Tutti" e fis g a b c d8 f, |
++  g4 r16 d,-"Tutti" e fis g a b c d8 f, |
+   f\trill e r16 e fis g a b cis d e8 g, |
+   g\trill fis r16 fis g a b c d e fis8 a, |
+   a\trill g r16 g a b c d e fis g8 b, |
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes2.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes2.ily
+index c85a9b284..4545b720b 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes2.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes2.ily
+@@ -5,37 +5,37 @@ incmidi = "midi2.ily"
+ 
+ violinI = \relative c'' {
+   e4-! e-! e-! |
+-  e16(_"Solo" b a b) g'( e dis e) b'( g fis e) |
+-  dis4_"Tutti" dis dis |
+-  dis16(_"Solo" b a b) fis'( b, a b) a'( b, a b) |
+-  e4_"Tutti" e e |
+-  e16(_"Solo" g fis e) b'( g fis e) b'( gis fis e) |
+-  d4_"Tutti" d d |
++  e16(-"Solo" b a b) g'( e dis e) b'( g fis e) |
++  dis4-"Tutti" dis dis |
++  dis16(-"Solo" b a b) fis'( b, a b) a'( b, a b) |
++  e4-"Tutti" e e |
++  e16(-"Solo" g fis e) b'( g fis e) b'( gis fis e) |
++  d4-"Tutti" d d |
+   d16( cis d b') gis( d cis d) b'( d, c b) |
+-  c4_"Tutti" c c |
+-  c16(_"Solo" e c b a e a c) e( a, c e) |
++  c4-"Tutti" c c |
++  c16(-"Solo" e c b a e a c) e( a, c e) |
+   %11
+-  ais4_"Tutti" ais ais |
+-  b16(_"Solo" fis d cis b d cis b) fis'( d cis b) |
++  ais4-"Tutti" ais ais |
++  b16(-"Solo" fis d cis b d cis b) fis'( d cis b) |
+   b'( g fis e) b'( g fis e) b'( g fis e) |
+   ais( fis e cis ais fis e fis) ais( cis e ais) |
+-  b4_"Tutti" b b |
++  b4-"Tutti" b b |
+   a a a |
+-  gis16(_"Solo" d) d( b') b( d,) d( gis) gis( b) a( gis) |
+-  a4_"Tutti" a a |
++  gis16(-"Solo" d) d( b') b( d,) d( gis) gis( b) a( gis) |
++  a4-"Tutti" a a |
+   g g g |
+-  fis16(_"Solo" d) d( a') a( d,) d( fis) fis( a) g( fis) |
++  fis16(-"Solo" d) d( a') a( d,) d( fis) fis( a) g( fis) |
+   %21
+   b( dis,) dis( fis) fis( b,) b( fis') fis( a) a( fis) |
+   g( e) e( f) f( gis) gis( a) a( ais) ais( b) |
+   b4 ~ b16( b, a b) a'( b, a b) |
+   g'8 fis16 e dis4.\trill e8 |
+-  e4_"Tutti" e e |
+-  gis8 b_"Solo" b16( a gis fis e d c b) |
++  e4-"Tutti" e e |
++  gis8 b-"Solo" b16( a gis fis e d c b) |
+   c8 e e16( d c b a g fis e) |
+   dis'( b a b) fis'( b, a b) a'( b, a b) |
+   g'8 fis16 e dis4.\trill e8 |
+-  e4_"Tutti" g g |
++  e4-"Tutti" g g |
+   %31
+   fis fis fis |
+   e2.\fermata |
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes3.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes3.ily
+index 305495806..9df6dc382 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes3.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes3.ily
+@@ -199,7 +199,7 @@ tuttiBV = \relative c'' {
+ violinI = \relative c''' {
+   \tuttiAI
+   \repeat volta 2 {
+-    r16 g16_"Solo Forte" fis e d c |
++    r16 g16-"Solo Forte" fis e d c |
+     b( a g) a b c |
+     d( c b) c d e |
+     f( e d) e f g |
+@@ -230,8 +230,8 @@ violinI = \relative c''' {
+     %41
+     g8. fis16 e8 |
+     fis b, dis |
+-    <<\tuttiAII s8_"Tutti">>
+-    b16 b'_"Solo" b b b b |
++    <<\tuttiAII s8-"Tutti">>
++    b16 b'-"Solo" b b b b |
+     b, b' b b b b |
+     b, a' a a a a |
+     b, a' a a a a |
+@@ -266,8 +266,8 @@ violinI = \relative c''' {
+     g16( fis e) g fis e |
+     d cis b8 b'\f |
+     d, cis4\trill |
+-    <<\tuttiAIII s8_"Tutti">>
+-    c16(_"Solo" b c) fis g a |
++    <<\tuttiAIII s8-"Tutti">>
++    c16(-"Solo" b c) fis g a |
+     c,( b c) fis g a |
+     %111
+     c,( b c) fis g a |
+@@ -278,8 +278,8 @@ violinI = \relative c''' {
+     b,( d) g |
+     a,( d) g |
+     a,( d) fis |
+-    <<\tuttiAIV s16_"Tutti">>
+-    r16 g_"Solo e Forte" fis g d g |
++    <<\tuttiAIV s16-"Tutti">>
++    r16 g-"Solo e Forte" fis g d g |
+     e g fis e a8 |
+     r16 a g a e a |
+     fis a g fis b8 |
+@@ -290,7 +290,7 @@ violinI = \relative c''' {
+     a c b a d8 |
+     r16 d c d a d |
+     b4 r8 |
+-    <<\tuttiAV s8_"Tutti">>
++    <<\tuttiAV s8-"Tutti">>
+   }
+ }
+ 
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes1.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes1.ily
+index 4a914c70c..7b9e6b9f8 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes1.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes1.ily
+@@ -27,7 +27,7 @@ tuttiBI = \relative c'' {
+ }
+ 
+ tuttiAII = \relative c'' {
+-  s4 e8._"Tutti" g16 fis8. e16 |
++  s4 e8.-"Tutti" g16 fis8. e16 |
+   fis4 b r |
+   e, a,8. g'16 fis8. e16 |
+   dis4. cis8 b4 |
+@@ -37,7 +37,7 @@ tuttiAII = \relative c'' {
+ }
+ 
+ tuttiBII = \relative c'' {
+-  e4_"Tutti" b r8 r16 c |
++  e4-"Tutti" b r8 r16 c |
+   c4 b r |
+   b a r8 r16 a |
+   b2. |
+@@ -50,7 +50,7 @@ tuttiBII = \relative c'' {
+ }
+ 
+ tuttiAIII = \relative c''' {
+-  b4_"Tutti e Forte" b4. b8 |
++  b4-"Tutti e Forte" b4. b8 |
+   b4 a4. a8 |
+   a4. b8 g8. fis16 |
+   g8. a16 fis4.\trill e8 |
+@@ -64,7 +64,7 @@ tuttiAIII = \relative c''' {
+ }
+ 
+ tuttiBIII = \relative c''' {
+-  g4_"Tutti e Forte" g4. g8 |
++  g4-"Tutti e Forte" g4. g8 |
+   g4 fis4. fis8 |
+   fis4. g8 e8. dis16 |
+   e8. fis16 dis4.\trill e8 |
+@@ -79,7 +79,7 @@ tuttiBIII = \relative c''' {
+ 
+ violinI = \relative c'' {
+   \tuttiAI
+-  b8._"Solo e Forte" cis16 dis8. e16 fis8. gis16 |
++  b8.-"Solo e Forte" cis16 dis8. e16 fis8. gis16 |
+   a2. |
+   %11
+   gis ~|
+@@ -96,7 +96,7 @@ violinI = \relative c'' {
+   d8. e16 fis8. g16 a8. b16 |
+   c2. |
+   <<b4 \tuttiAII>>
+-  b,8.(_"Solo" d16) d8.( fis16) fis8.( c16) |
++  b,8.(-"Solo" d16) d8.( fis16) fis8.( c16) |
+   %31
+   c8.( a16) a8.( fis'16) fis8.( g16) |
+   g8.( e16) e8.( b16) b8.( c16) |
+@@ -105,7 +105,7 @@ violinI = \relative c'' {
+   g'8. e16 dis4.\trill e8 |
+   e4 r r |
+   R2.*3 |
+-  g4_"Soli e Piano" g8. a16 b8. g16 |
++  g4-"Soli e Piano" g8. a16 b8. g16 |
+   %41
+   fis4 fis8. g16 a8. fis16 |
+   g4 g8. a16 b8. g16 |
+@@ -116,7 +116,7 @@ violinI = \relative c'' {
+ violinII = \relative c'' {
+   \tuttiBI
+   %11
+-  e,8._"Solo e Forte" fis16 gis8. a16 b8. cis16 |
++  e,8.-"Solo e Forte" fis16 gis8. a16 b8. cis16 |
+   d2. |
+   cis2. ~|
+   cis2 r4 |
+@@ -130,7 +130,7 @@ violinII = \relative c'' {
+   fis2. ~|
+   fis |
+   \tuttiBII
+-  g4_"Solo" g8. a16 b8. g16 |
++  g4-"Solo" g8. a16 b8. g16 |
+   fis4 fis8. g16 a8. fis16 |
+   g4 g8. a16 b8. g16 |
+   fis8. g16 e8. g16 fis4 |
+@@ -142,7 +142,7 @@ violinII = \relative c'' {
+ violinIII = \relative c'' {
+   \tuttiAI
+   R2. |
+-  b8._"Solo e Forte" cis16 dis8. e16 fis8. dis16 |
++  b8.-"Solo e Forte" cis16 dis8. e16 fis8. dis16 |
+   %11
+   e2. ~|
+   e2. ~|
+@@ -161,7 +161,7 @@ violinIII = \relative c'' {
+   b,4 r r |
+   %31
+   R2.*9 |
+-  e4_"Soli e Piano" e8. fis16 g8. e16 |
++  e4-"Soli e Piano" e8. fis16 g8. e16 |
+   %41
+   dis4 dis8. e16 fis8. dis16 |
+   e4 e8. fis16 g8. e16 |
+@@ -173,7 +173,7 @@ violinIV = \relative c' {
+   \tuttiBI
+   %11
+   R2. |
+-  e8._"Solo e Forte" fis16 gis8. a16 b8. gis16 |
++  e8.-"Solo e Forte" fis16 gis8. a16 b8. gis16 |
+   a2. ~|
+   a ~|
+   a |
+@@ -186,7 +186,7 @@ violinIV = \relative c' {
+   d2. |
+   a' |
+   \tuttiBII |
+-  e4_"Soli" e8. fis16 g8. e16 |
++  e4-"Soli" e8. fis16 g8. e16 |
+   dis4 dis8. e16 fis8. dis16 |
+   e4 e8. fis16 g8. e16 |
+   dis8. e16 cis8. e16 dis4 |
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes2.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes2.ily
+index e667fe734..655f0ce56 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes2.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes2.ily
+@@ -69,7 +69,7 @@ tuttiAII = \relative c''' {
+ }
+ 
+ tuttiBII = \relative c'' {
+-  d4._"Tutti" e8 |
++  d4.-"Tutti" e8 |
+   cis4. d8 |
+   ais4. ais8 |
+   b2 |
+@@ -117,7 +117,7 @@ tuttiAIV = \relative c''' {
+ }
+ 
+ tuttiBIII = \relative c'' {
+-  e8_"Tutti e Forte" e e fis16 e |
++  e8-"Tutti e Forte" e e fis16 e |
+   dis8 cis16 dis e8 fis16 e |
+   dis8 cis16 dis e8 fis16 e |
+   dis8 r e r |
+@@ -132,7 +132,7 @@ tuttiBIII = \relative c'' {
+ 
+ violinI = \relative c'' {
+   \tuttiAI
+-  r16 b_"Solo" cis dis |
++  r16 b-"Solo" cis dis |
+   e fis g a b8 d, |
+   d f16( e) f( e) d( cis) |
+   d8 e16( d) e( d) c( b) |
+@@ -142,9 +142,9 @@ violinI = \relative c'' {
+   c e16( d) e( d) c( b) |
+   c8 d16( c) d( c) b( a) |
+   b8 g g
+-  <<\tuttiAII s8_"Tutti">>
++  <<\tuttiAII s8-"Tutti">>
+   R2*4 |
+-  r4 r16 fis'_"Solo" g a |
++  r4 r16 fis'-"Solo" g a |
+   b fis g a b a g fis |
+   g a b g e8 b' |
+   %41
+@@ -161,8 +161,8 @@ violinI = \relative c'' {
+   %51
+   e4 r |
+   R2*10 |
+-  fis8_"Tutti" \tuttiAIII |
+-  b,16_"Solo" b c d e fis g a |
++  fis8-"Tutti" \tuttiAIII |
++  b,16-"Solo" b c d e fis g a |
+   b b, cis dis e fis g a |
+   b b, cis dis e fis g a |
+   b b, dis fis b a gis fis |
+@@ -170,37 +170,37 @@ violinI = \relative c'' {
+   %81
+   \repeat unfold 4 {a4 r4} |
+   \repeat unfold 4 {fis4 r4} |
+-  g16 g,_"Solo" a b c d e fis |
++  g16 g,-"Solo" a b c d e fis |
+   g g, b d g fis e d |
+   %91
+   e a, b c d e fis g |
+   a a, cis e a g fis e |
+   fis b, cis d e fis g a |
+   b b, dis fis b a g fis |
+-  g8 b_"Tutti" b c |
++  g8 b-"Tutti" b c |
+   a a a b |
+   g g g a |
+   fis fis16 g a8 g |
+   fis fis16 g a8 g |
+   fis b, b4 |
+   %101
+-  b'8_"Soli e Piano" b b c |
++  b'8-"Soli e Piano" b b c |
+   a a a b |
+   g g g a |
+   fis fis16 g a8 g |
+   fis fis16 g a8 g |
+   fis b, b4 |
+-  b'8_"Tutti e Forte" e, e b' |
++  b'8-"Tutti e Forte" e, e b' |
+   c dis, e a |
+   g4 fis |
+-  e8_"Soli" g16 a b8 a |
++  e8-"Soli" g16 a b8 a |
+   %111
+   g fis16 g a8 g |
+   fis g16 a b8 a |
+   g fis16 g a8 g |
+   fis4 r |
+   R2*3 |
+-  fis8_"Soli" fis16 e fis8 fis |
++  fis8-"Soli" fis16 e fis8 fis |
+   g fis16 e fis8 fis |
+   g fis16 e fis8 fis |
+   %121
+@@ -211,18 +211,18 @@ violinI = \relative c'' {
+   e r |
+   R2*6 |
+   %132
+-  g8 <<\tuttiAIV s8_"Tutti">>
++  g8 <<\tuttiAIV s8-"Tutti">>
+ }
+ 
+ violinII = \relative c'' {
+   \tuttiBI
+-  e16_"Solo" g fis e dis e cis dis |
++  e16-"Solo" g fis e dis e cis dis |
+   e g fis g e g fis e |
+   dis e cis dis b4 |
+   R2*26 |
+   %62
+   \tuttiBII
+-  e16_"Solo" e, fis gis a b c d |
++  e16-"Solo" e, fis gis a b c d |
+   e e, fis gis a b c d |
+   e e, fis gis a b c d |
+   e e, gis b e d cis b |
+@@ -240,23 +240,23 @@ violinII = \relative c'' {
+   dis dis16 e fis8 e |
+   dis2 |
+   %101
+-  g8_"Soli e Piano" g g a |
++  g8-"Soli e Piano" g g a |
+   fis fis fis g |
+   e e e fis |
+   dis dis16 e fis8 e |
+   dis dis16 e fis8 e |
+   dis2 |
+-  g4._"Tutti e Forte" g8 |
++  g4.-"Tutti e Forte" g8 |
+   a fis g e |
+   e4 dis |
+-  e8 e16_"Soli" fis g8 fis |
++  e8 e16-"Soli" fis g8 fis |
+   %111
+   e dis16 e fis8 e |
+   dis e16 fis g8 fis |
+   e dis16 e fis8 e |
+   dis4 r |
+   R2*3 |
+-  dis8 dis16_"Soli" cis dis8 dis |
++  dis8 dis16-"Soli" cis dis8 dis |
+   e dis16 cis dis8 dis |
+   e dis16 cis dis8 dis |
+   %121
+@@ -278,7 +278,7 @@ violinIII = \relative c''' {
+   \tuttiAII |
+   R2*17 |
+   %51
+-  g16_"Solo" a b g e8 b' |
++  g16-"Solo" a b g e8 b' |
+   c8. b16 a g fis e |
+   fis g a fis d8 a' |
+   b8. a16 g fis e d |
+@@ -290,7 +290,7 @@ violinIII = \relative c''' {
+   ais fis fis ais b d,d b' |
+   %61
+   b cis, cis b' ais fis fis ais |
+-  b8_"Tutti" \tuttiAIII |
++  b8-"Tutti" \tuttiAIII |
+   b,4 r |
+   b' r |
+   b r |
+@@ -300,7 +300,7 @@ violinIII = \relative c''' {
+   gis r |
+   gis r |
+   %81
+-  a16_"Solo" a, b cis d e fis g |
++  a16-"Solo" a, b cis d e fis g |
+   a a, b cis d e fis g |
+   a a, b cis d e fis g |
+   a a, cis e a g fis e |
+@@ -324,13 +324,13 @@ violinIII = \relative c''' {
+   g4 fis e r |
+   %110
+   R2*3 |
+-  fis8_"Soli e Piano" g16 a b8 a |
++  fis8-"Soli e Piano" g16 a b8 a |
+   g fis16 g a8 g |
+   fis g16 a b8 a |
+   g fis16 g a8 g |
+   fis4 r |
+   R2*6 |
+-  g8_"Soli e Piano" fis16 e fis8 fis |
++  g8-"Soli e Piano" fis16 e fis8 fis |
+   g fis16 e fis8 fis |
+   g fis16 e fis8 fis |
+   g g gis gis |
+@@ -338,14 +338,14 @@ violinIII = \relative c''' {
+   b b, e a |
+   %131
+   g4 fis |
+-  e8 <<\tuttiAIV s8_"Tutti e Forte">>
++  e8 <<\tuttiAIV s8-"Tutti e Forte">>
+ }
+ 
+ violinIV = \relative c'' {
+   \tuttiBI |
+   e4 r |
+   R2*2 |
+-  e16_"Solo" g fis e dis e cis dis |
++  e16-"Solo" g fis e dis e cis dis |
+   e g fis g e g fis e |
+   dis e cis dis b4 |
+   %39
+@@ -353,7 +353,7 @@ violinIV = \relative c'' {
+   \tuttiBII |
+   \repeat unfold 8 {e4 r} |
+   %85
+-  d16_"Solo" d, e fis g a b c |
++  d16-"Solo" d, e fis g a b c |
+   d d, e fis g a b c |
+   d d, e fis g a b c |
+   d d, fis a d c b a |
+@@ -373,13 +373,13 @@ violinIV = \relative c'' {
+   e r |
+   %111
+   R2*3 |
+-  dis8_"Soli e Piano" e16 fis g8 fis |
++  dis8-"Soli e Piano" e16 fis g8 fis |
+   e dis16 e fis8 e |
+   dis e16 fis g8 fis |
+   e dis16 e fis8 e |
+   dis4 r |
+   R2*6 |
+-  e8_"Soli e Piano" dis16 cis dis8 dis |
++  e8-"Soli e Piano" dis16 cis dis8 dis |
+   e dis16 cis dis8 dis |
+   e dis16 cis dis8 dis |
+   e e e e |
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes4.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes4.ily
+index eafeeeb84..6700a1fd5 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes4.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes4.ily
+@@ -169,13 +169,13 @@ tuttiBIII = \relative c''' {
+ 
+ violinI = \relative c'' {
+   \tuttiAI |
+-  e16_"Solo" b e g fis e |
++  e16-"Solo" b e g fis e |
+   fis b, fis' a g fis |
+   g b, g' b a g |
+   fis e dis cis b8 |
+   R4.*4 |
+   %32
+-  r16 g'_"Solo" g a b g |
++  r16 g'-"Solo" g a b g |
+   c e, e fis g a |
+   fis( g a) g a fis |
+   b d, d e fis g |
+@@ -190,8 +190,8 @@ violinI = \relative c'' {
+   e'( cis) cis( g') g( e) |
+   ais( fis) fis( ais) ais( b) |
+   b d, cis8.\trill b16 |
+-  b8_"Tutti" \tuttiAII |
+-  b'16_"Solo" a g fis e d |
++  b8-"Tutti" \tuttiAII |
++  b'16-"Solo" a g fis e d |
+   c8 a'4 ~|
+   a16 g fis e d c |
+   b8 g'4 ~|
+@@ -216,7 +216,7 @@ violinI = \relative c'' {
+ 
+ violinII = \relative c'' {
+   \tuttiBI |
+-  b16 b'_"Solo" a g fis e |
++  b16 b'-"Solo" a g fis e |
+   d g fis e d cis |
+   b fis b d cis b |
+   cis fis, cis' e d cis |
+@@ -230,7 +230,7 @@ violinII = \relative c'' {
+   R4.*4 |
+   \tuttiBII
+   R4. |
+-  e16_"Solo" d c b a g |
++  e16-"Solo" d c b a g |
+   fis8 d'4 ~|
+   d16 c b a g fis |
+   e8 c'4 ~|
+@@ -256,7 +256,7 @@ violinIII = \relative c'' {
+   \tuttiAI |
+   e4 r8 |
+   R4.*3 |
+-  e16_"Solo" b e g fis e |
++  e16-"Solo" b e g fis e |
+   fis b, fis' a g fis |
+   g b, g' b a g |
+   %31
+@@ -264,7 +264,7 @@ violinIII = \relative c'' {
+   R4.*14 |
+   d8 \tuttiAII |
+   R4.*7 |
+-  b'16_"Solo e Piano" a g fis e d |
++  b'16-"Solo e Piano" a g fis e d |
+   %101
+   c8 a'4 ~|
+   a16 g fis e d c |
+@@ -295,7 +295,7 @@ violinIV = \relative c'' {
+   fis e dis cis b8 |
+   \tuttiBII |
+   R4.*8 |
+-  e16_"Solo e Piano" d c b a g |
++  e16-"Solo e Piano" d c b a g |
+   fis8 d'4 ~|
+   d16 c b a g fis |
+   e8 c'4 ~|
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes1.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes1.ily
+index 3057bd498..b172ee5d9 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes1.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes1.ily
+@@ -42,29 +42,29 @@ tuttiIII = \relative c'' {
+ 
+ violinI = \relative c''' {
+   \tuttiI |
+-  a16_"Solo" e a cis a e a cis a e a cis a e a cis |
++  a16-"Solo" e a cis a e a cis a e a cis a e a cis |
+   %11
+   \repeat unfold 4 {b e, b' d} |
+   \repeat unfold 4 {cis e, cis' e} |
+   \repeat unfold 4 {d e, d' fis} |
+   \repeat unfold 4 {e( d e) fis} |
+   \repeat unfold 4 {d( cis d) e} |
+-  cis2\trill ~ cis4 r8 a,_"Tutti" |
++  cis2\trill ~ cis4 r8 a,-"Tutti" |
+   \tuttiII |
+-  a'16_"Solo e Piano" e a cis a e a cis a e a cis a e a cis |
++  a'16-"Solo e Piano" e a cis a e a cis a e a cis a e a cis |
+   \repeat unfold 4 {b e, b' d} |
+   \repeat unfold 4 {cis e, cis' e} |
+   \repeat unfold 4 {d e, d' fis} |
+   \repeat unfold 4 {e( d e) fis} |
+   \repeat unfold 4 {d( cis d) e} |
+   %31
+-  cis2\fermata e,16_"Solo e Forte" a gis a e a gis a |
++  cis2\fermata e,16-"Solo e Forte" a gis a e a gis a |
+   fis e fis gis fis gis a gis fis b a b fis b a b |
+   gis fis gis a gis a b a gis cis b cis gis cis b cis |
+   a gis a b a b cis b a d cis d a d cis d |
+   b a b cis b cis d cis b e d e b e d e |
+   \repeat unfold 3 {cis e cis e cis e cis e b e b e b e b e} |
+-  cis4 r8 a,_"Tutti" gis fis e d |
++  cis4 r8 a,-"Tutti" gis fis e d |
+   cis b a a' gis fis e d |
+   %41
+   cis b a e' d cis b a |
+@@ -72,7 +72,7 @@ violinI = \relative c''' {
+   fis4 r8 fis b b b a |
+   gis4 r8 gis cis cis cis b |
+   a4 r8 a a r gis r |
+-  fis r fis r e16_"Solo" gis b gis e gis b gis |
++  fis r fis r e16-"Solo" gis b gis e gis b gis |
+   e gis b gis e gis fis e fis b, dis fis b b, dis fis |
+   b b, dis fis b a gis fis gis e gis b e, gis b gis |
+   e gis b gis e gis fis e fis b, dis fis b b, dis fis |
+@@ -80,9 +80,9 @@ violinI = \relative c''' {
+   %51
+   a a, cis e a, cis b a d a d fis a, d fis a, |
+   gis e gis b e b cis d cis a cis e a e fis g |
+-  fis d fis a b fis gis! a gis_"Tutti" e e gis gis e e gis |
++  fis d fis a b fis gis! a gis-"Tutti" e e gis gis e e gis |
+   a a, a a a' a, a a gis' e e gis gis e e gis |
+-  a a, a a a' a, a a gis'_"Solo" e gis b e, gis fis e |
++  a a, a a a' a, a a gis'-"Solo" e gis b e, gis fis e |
+   \repeat unfold 2 {a e cis e a e cis a' gis e gis b e, gis fis e} |
+   a b gis a fis gis e fis dis fis e fis d e cis d |
+   b d cis d b cis a b gis8 b16 a gis8 fis16 e |
+@@ -94,7 +94,7 @@ violinI = \relative c''' {
+   b'8 fis16 e dis8 cis16 b a'8 fis16 e dis8 cis16 b |
+   gis' b a b gis a fis gis e gis fis gis e fis d e |
+   cis( b cis) a'-! cis,( b cis) a'-! b,( a b) a'-! b,( a b) a'-! |
+-  b,( a b) gis'-! b,( a b) gis'-! a_"Tutti" a, a a a' a, a a |
++  b,( a b) gis'-! b,( a b) gis'-! a-"Tutti" a, a a a' a, a a |
+   \repeat unfold 2 {gis' e e gis gis e e gis a a, a a a' a, a a} |
+   %70
+   \repeat unfold 16 {a' a, a a} |
+@@ -144,20 +144,20 @@ violinII = \relative c' {
+   a4 r r2 |
+   %11
+   R1 |
+-  a''16-1_"Solo" e a cis a e a cis a e a cis a e a cis |
++  a''16-1-"Solo" e a cis a e a cis a e a cis a e a cis |
+   b-2 e, b' d b e, b' d b e, b' d b e, b' d |
+   \repeat unfold 4 {cis( b cis) d} |
+   \repeat unfold 4 {b( a b) cis} |
+-  a2\trill ~ a4 r8 a,_"Tutti" |
++  a2\trill ~ a4 r8 a,-"Tutti" |
+   \tuttiII |
+   a4 r r2 |
+   R1 |
+-  a'16_"Solo e Piano" e a cis a e a cis a e a cis a e a cis |
++  a'16-"Solo e Piano" e a cis a e a cis a e a cis a e a cis |
+   \repeat unfold 4 {b e, b' d} |
+   \repeat unfold 4 {cis( b cis) d} |
+   \repeat unfold 4 {b( a b) cis} |
+   %31
+-  a2\trill\fermata e8_"Tutti e Pianissimo" \tuttiB |
++  a2\trill\fermata e8-"Tutti e Pianissimo" \tuttiB |
+ }
+ 
+ violinIII = \relative c' {
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes2.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes2.ily
+index 4619b9bca..73f35bec2 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes2.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes2.ily
+@@ -4,7 +4,7 @@ pMarkings = {\tempo "Largo" \time 4/4 \key a \major s1*12 \bar "||"}
+ incmidi = "midi2.ily"
+ 
+ violinI = \relative c'' {
+-  r4 r8 cis16_"Solo e Cantabile" d e( fis e a) e( fis e a) |
++  r4 r8 cis16-"Solo e Cantabile" d e( fis e a) e( fis e a) |
+   d,( e d b') d,( gis b d,) cis b a8 r a'16 a, |
+   b32( cis b e) gis,( a gis b) e,( fis e gis) b( d e b) cis( b a e') cis( b a a') cis,( b a e') a( fis gis e) |
+   dis4 ~ dis16 b dis fis a4 ~ a16 b, dis fis |
+@@ -20,7 +20,7 @@ violinI = \relative c'' {
+ }
+ 
+ violinII = \relative c'' {
+-  cis8_"Piano e Spiccato" cis cis cis cis cis cis cis |
++  cis8-"Piano e Spiccato" cis cis cis cis cis cis cis |
+   b b b b cis cis, cis cis |
+   b b b b cis cis cis cis' |
+   fis, fis fis fis fis fis fis b |
+@@ -40,7 +40,7 @@ violinIII = \violinII
+ violinIV = \violinII
+ 
+ violaI = \relative c'' {
+-  a8_"Piano e Spiccato" a a a a a a a |
++  a8-"Piano e Spiccato" a a a a a a a |
+   a a gis gis a a, a a |
+   gis gis gis gis a a a a |
+   \repeat unfold 8 {b} |
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes3.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes3.ily
+index eb3e19c4c..249a2b6e6 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes3.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes3.ily
+@@ -125,28 +125,28 @@ tuttiBIII = \relative c'' {
+ 
+ violinI = \relative c'' {
+   \tuttiAI |
+-  e16_"Solo e Forte" fis e fis e fis e fis e fis e fis |
++  e16-"Solo e Forte" fis e fis e fis e fis e fis e fis |
+   \repeat unfold 6 {d e} |
+   %11
+   \repeat unfold 6 {cis d} |
+   \repeat unfold 6 {b cis} |
+   a8 \tuttiAII |
+-  a_"Solo" a16 b cis8 cis16 d e8 fis16 gis |
++  a-"Solo" a16 b cis8 cis16 d e8 fis16 gis |
+   a a, b cis d e fis gis a8 cis, |
+   b16 e, fis gis a b cis d e8 b |
+   cis4 r r |
+   %30
+   R2.*2 |
+   r8 \motifA |
+-  e16_"Solo" fis e fis e fis e fis e fis e fis |
++  e16-"Solo" fis e fis e fis e fis e fis e fis |
+   \repeat unfold 6 {d e} |
+   cis8 a' e cis a cis' |
+   \repeat unfold 6 {b16 cis} |
+   \repeat unfold 6 {a b} |
+   %41
+-  gis8_"Tutti" \transpose a e' \motifA |
++  gis8-"Tutti" \transpose a e' \motifA |
+   b8 <<s\p \transpose a e' \motifA>> |
+-  b16 b_"Solo e Forte" a b gis a fis gis e fis d e |
++  b16 b-"Solo e Forte" a b gis a fis gis e fis d e |
+   cis4 r r |
+   %51
+   r16 a' gis a fis gis e fis d e cis d |
+@@ -155,9 +155,9 @@ violinI = \relative c'' {
+   a4 r r |
+   r16 fis' e fis d e cis d b cis a b |
+   gis4 r r |
+-  r8 <<s_"Tutti" \tuttiAIII>> |
++  r8 <<s-"Tutti" \tuttiAIII>> |
+   %71
+-  fis'16(_"Solo" gis a) gis fis gis a gis fis gis fis e |
++  fis'16(-"Solo" gis a) gis fis gis a gis fis gis fis e |
+   dis fis dis fis b, fis' dis fis b, fis' dis fis |
+   gis( a b) a gis a b a gis fis e d |
+   cis e cis e a, e' cis e a, e' cis e |
+@@ -165,14 +165,14 @@ violinI = \relative c'' {
+   d( e fis) e d e fis e d cis b a |
+   b( cis d) cis b cis d cis b a gis fis |
+   gis( fis e) fis gis a b cis d b cis d |
+-  cis8 <<s_"Tutti" \motifA>> |
+-  e16_"Soli e Piano" fis e fis e fis e fis e fis e fis |
++  cis8 <<s-"Tutti" \motifA>> |
++  e16-"Soli e Piano" fis e fis e fis e fis e fis e fis |
+   \repeat unfold 6 {d e} |
+-  cis8 e_"Tutti e Forte" a e cis a' |
++  cis8 e-"Tutti e Forte" a e cis a' |
+   fis d fis a b fis |
+   gis e a e cis a' |
+   b, a' b, a' b, gis' |
+-  a,16 a'_"Solo" a a b, a' a a cis, a' a a |
++  a,16 a'-"Solo" a a b, a' a a cis, a' a a |
+   d, a' a a cis, a' a a b, a' a a |
+   %91
+   a, a' a a b, a' a a cis, a' a a |
+@@ -181,12 +181,12 @@ violinI = \relative c'' {
+   R2. |
+   a'4 r r |
+   R2. |
+-  a16_"Solo" a, cis e a a, cis e a a, cis e |
++  a16-"Solo" a, cis e a a, cis e a a, cis e |
+   a4 r r |
+   r16 a gis fis e a gis fis e d cis b |
+   a4 r r |
+   %101
+-  <<s8_"Tutti" \tuttiAIV>> |
++  <<s8-"Tutti" \tuttiAIV>> |
+ }
+ 
+ violinII = \relative c'' {
+@@ -195,27 +195,27 @@ violinII = \relative c'' {
+   cis r r |
+   R2. |
+   %11
+-  e16_"Solo e Forte" fis e fis e fis e fis e fis e fis |
++  e16-"Solo e Forte" fis e fis e fis e fis e fis e fis |
+   \repeat unfold 6 {d e} |
+   cis4 \tuttiBI |
+   R2.*2 |
+-  a8_"Solo" a16 b cis8 cis16 d e8 fis16 gis |
++  a8-"Solo" a16 b cis8 cis16 d e8 fis16 gis |
+   a a, b cis d e fis gis a8 cis, |
+   %31
+   b16 e, fis gis a b cis d e8 b |
+   cis4 \motifB |
+   cis r r |
+   R2. |
+-  e16_"Solo" fis e fis e fis e fis e fis e fis |
++  e16-"Solo" fis e fis e fis e fis e fis e fis |
+   \repeat unfold 6 {d e} |
+   cis8 a' e cis a cis' |
+   %41
+-  b4_"Tutti" \transpose e b {
++  b4-"Tutti" \transpose e b {
+     \motifB |
+     cis'' <<s\p \motifB>>
+   } |
+   gis4 r r |
+-  r16 e_"Solo e Forte" d e cis d b cis a b gis a |
++  r16 e-"Solo e Forte" d e cis d b cis a b gis a |
+   %51
+   fis4 r r |
+   r16 d' cis d b cis a b gis a fis gis |
+@@ -223,13 +223,13 @@ violinII = \relative c'' {
+   r16 cis' b cis a b gis a fis gis e fis |
+   d4 r r |
+   r16 b' a b gis a fis gis e fis d e |
+-  cis4 <<s_"Tutti" \motifB>> |
++  cis4 <<s-"Tutti" \motifB>> |
+   %61
+   \tuttiBII
+   %83
+-  cis'16_"Soli e Piano" d cis d cis d cis d cis d cis d |
++  cis'16-"Soli e Piano" d cis d cis d cis d cis d cis d |
+   \repeat unfold 6 {b cis} |
+-  a8 e'_"Tutti e Forte" a e cis a' |
++  a8 e'-"Tutti e Forte" a e cis a' |
+   fis d fis a b fis |
+   gis e a e cis a' |
+   b, a' b, a' b, gis' |
+@@ -243,11 +243,11 @@ violinII = \relative c'' {
+   a, a' a a b, a' a a cis, a' a a |
+   d, a' a a cis, a' a a b, a' a a |
+   a,4 r r |
+-  a'16_"Solo" a, cis e a a, cis e a a, cis e |
++  a'16-"Solo" a, cis e a a, cis e a a, cis e |
+   a,4 r r |
+   r16 a gis fis e a gis fis e d cis b |
+   %101
+-  a4 <<s_"Tutti" \tuttiBIII>> |
++  a4 <<s-"Tutti" \tuttiBIII>> |
+ }
+ 
+ violinIII = \relative c'' {
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes1.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes1.ily
+index 3e53d91c9..39d630ee6 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes1.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes1.ily
+@@ -44,7 +44,7 @@ tuttiIII = \relative c'' {
+ }
+ 
+ violinI = \relative c'' {
+-  \tuttiI r8 e_"Solo" |
++  \tuttiI r8 e-"Solo" |
+   a a a a a c16 b a8 c16 b |
+   a8 c16 b a8 g16 f e8 d16 c b8 e |
+   c a a e' e g16 f e8 e |
+@@ -54,10 +54,10 @@ violinI = \relative c'' {
+   g f16 e d8 d a' f16 e d8 d |
+   g( b,) c( e,) f c' g, b' |
+   %21
+-  c4 r8 e_"Tutti e Piano" e c16 d e8 e |
++  c4 r8 e-"Tutti e Piano" e c16 d e8 e |
+   e c16 d e8 e e f16 g a8 g16 f |
+   e8 d16 c b8 e c a a e' |
+-  e16(_"Solo e Forte" a, b a) e'( a, b a) a'( a, b a) e'( a, b a) |
++  e16(-"Solo e Forte" a, b a) e'( a, b a) a'( a, b a) e'( a, b a) |
+   a'( a, b a) e'( a, b a) g'( a, b a) e'( a, b a) |
+   g'( a, b a) e'( a, b a) f'( a, b a) d( a b a) |
+   f'( a, b a) d( a b a) f'8 a16 g f8 f |
+@@ -69,7 +69,7 @@ violinI = \relative c'' {
+   dis,8 b r e e g16 fis e8 e |
+   a g16 fis e8 e b' g16 fis e8 e |
+   c' dis, e g, a e' b, dis' |
+-  e4 r8 <<s_"Tutti" \tuttiII>> r e_"Solo" |
++  e4 r8 <<s-"Tutti" \tuttiII>> r e-"Solo" |
+   b' a16 g fis e dis fis e8 e, r b''16 c |
+   d8 d d d e, b'16 c d8 d |
+   e, b'16 c d8 c16 b c8 a, a a'16 b |
+@@ -83,9 +83,9 @@ violinI = \relative c'' {
+   d( b a gis) e'( d c b) c8 a a, c'16 d |
+   \repeat unfold 2 {e8 fis16 gis a8 gis16 fis e8 a,, a c'16 d} |
+   e8 d16 c b( a) gis b a8 a, a e'' |
+-  a_"Tutti" a a a a c16 b a8 c16 b |
++  a-"Tutti" a a a a c16 b a8 c16 b |
+   a8 c16 b a8 g16 f e8 d16 c b8 gis' |
+-  a16(_"Solo" c, b a) e'( c b a) a'( c, b a) e'( c b a) |
++  a16(-"Solo" c, b a) e'( c b a) a'( c, b a) e'( c b a) |
+   %61
+   a'( cis, b a) e'( cis b a) a'( cis, b a) a'( g fis e) |
+   fis( fis, e d) a'( fis e d) d'( fis, e d) a'( fis e d) |
+@@ -94,15 +94,15 @@ violinI = \relative c'' {
+   e( g f e) c'( g f e) c'( a g f) d'( a g fis) |
+   d'( b a g) e'( b a gis) e'( c b a) f'( c b a) |
+   f'( d c b) g'( d c b) g'( e d c) a'( e d cis) |
+-  a'( fis e d) b'( a gis fis) gis e,_"Tutti" gis b d8 d |
++  a'( fis e d) b'( a gis fis) gis e,-"Tutti" gis b d8 d |
+   d16 e, gis b d8 d d16 e, gis b d8 e |
+   c b16 a f'8 e16 d e8 a e, gis' |
+   %71
+-  a4 r8 e_"Solo" a16( g a) e a( g a) e |
++  a4 r8 e-"Solo" a16( g a) e a( g a) e |
+   fis( e d) e fis g a fis g( fis g) d g( f g) d |
+   e( d c) d e f g e f( e f) c f( e f) c |
+   d( c b) c d e f d e( d e) b e( d e) b |
+-  <<s_"Tutti" \tuttiIII>> |
++  <<s-"Tutti" \tuttiIII>> |
+ }
+ 
+ violinII = \relative c' {
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes3.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes3.ily
+index 2de112e59..204a53d66 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes3.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes3.ily
+@@ -73,7 +73,7 @@ tuttiIII = \relative c'' {
+ 
+ violinI = \relative c''' {
+   \tuttiI |
+-  a8 e_"Solo" a16 c b d |
++  a8 e-"Solo" a16 c b d |
+   %31
+   c8 r b r |
+   a4 r8 a |
+@@ -95,12 +95,12 @@ violinI = \relative c''' {
+   dis, b dis fis a b a b |
+   dis, b dis fis a b a b |
+   g8 fis16 e dis8. e16 |
+-  e8 b_"Tutti" e fis |
++  e8 b-"Tutti" e fis |
+   %51
+   g r fis r |
+   e b\p e fis |
+   g r fis r |
+-  e4 r8 b_"Solo e Forte" |
++  e4 r8 b-"Solo e Forte" |
+   g'16 a g a g a g a |
+   g8 fis16( g) a( g) fis( e) |
+   fis g fis g fis g fis g |
+@@ -108,8 +108,8 @@ violinI = \relative c''' {
+   e fis e fis e fis e fis |
+   e8 dis16( e) fis( e) dis( cis) |
+   %61
+-  dis8 cis16 dis b8 b'_"Tutti" |
+-  \tuttiII e8 e,_"Solo" |
++  dis8 cis16 dis b8 b'-"Tutti" |
++  \tuttiII e8 e,-"Solo" |
+   %71
+   a a16 b c8 c16 d |
+   e8 e, e e |
+@@ -130,46 +130,46 @@ violinI = \relative c''' {
+   b g d g b g d g |
+   b g d g b g d b' |
+   %91
+-  c8 <<s_"Tutti" \tuttiIII>>
+-  gis16_"Solo" e gis e b' e, gis e |
++  c8 <<s-"Tutti" \tuttiIII>>
++  gis16-"Solo" e gis e b' e, gis e |
+   b' e, gis e b' e, gis e |
+   %111
+   a e e e a e e e |
+   b' e, e e b' e, e e |
+   c' e, e e c' e, e e |
+   d' e, e e d' e, e e |
+-  e'8 e,_"Tutti" a b |
++  e'8 e,-"Tutti" a b |
+   c r b r |
+   a4 r8 a |
+   g f e d |
+   c b a b |
+   c r d r |
+   %121
+-  e4 r8 e_"Solo" |
++  e4 r8 e-"Solo" |
+   c'16 d c d c d c d |
+   c8 b16( c) d( c) b( a) |
+   b c b c b c b c |
+   b8 a16( b) c( b) a( gis) |
+   a b a b a b a b |
+-  gis8_"Tutti" fis16 gis a8 b16 a |
++  gis8-"Tutti" fis16 gis a8 b16 a |
+   gis8 fis16 gis a8 b16 a |
+   gis8 fis16 e f8 e16 d |
+-  e a_"Solo" gis a e8 f |
++  e a-"Solo" gis a e8 f |
+   %131
+   e16 a gis a e8 f |
+-  e_"Tutti" d16 e f8 f |
++  e-"Tutti" d16 e f8 f |
+   e d16 e f8 f |
+   e fis16 g a8 a16 b |
+   c8 c16 d e8 e, |
+   f e a c, |
+   b a' b, gis' |
+-  a e_"Solo" a a |
++  a e-"Solo" a a |
+   gis16 fis e fis g8 a |
+   fis16 e d e f8 g |
+   %141
+   e16 d c d e8 f |
+   d16 c b c d8 e |
+-  c16_"Tutti" a c e a8 c, |
++  c16-"Tutti" a c e a8 c, |
+   b a' b, gis' |
+   a2\fermata |
+ }

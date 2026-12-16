@@ -15,7 +15,10 @@
 # compare      compares the MIDI notes and the "cresc." texts of k130 in
 #              the two trees with compare.sh.
 name: mutopia review-1183
-on: push
+on:
+  push:
+    paths:
+      - mutopia-review-1183/**
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true

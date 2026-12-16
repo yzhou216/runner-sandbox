@@ -1,0 +1,12 @@
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily
+index f0df1351b..b3f1f2aaa 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily
+@@ -2,7 +2,6 @@
+ 
+ pMarkings = {
+   \tempo "Larghetto" \time 3/4 \key d \minor s2.*13
+-  \override Score.TimeSignature.stencil = ##f
+   \time 1/16 s16 \time 3/4 s2.*34 \bar "||"
+ }
+ incmidi = "midi3.ily"
