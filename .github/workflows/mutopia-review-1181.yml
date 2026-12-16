@@ -114,9 +114,13 @@ jobs:
           WRAP=$wrap PIECES=$pieces nix develop --command bash -c \
             'PATH=$WRAP:$PATH make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces' 2>&1 |
             tee logs/make.log || true
+          # Same lilypond as above, whose hash is part of the stamps of the
+          # pieces, so that these targets do not engrave them again
           for target in check-pieces check-glyphs; do
             status=0
-            nix develop --command make PIECES_UNDER="$pieces" "$target" 2>&1 |
+            # shellcheck disable=SC2016
+            WRAP=$wrap PIECES=$pieces TARGET=$target nix develop --command bash -c \
+              'PATH=$WRAP:$PATH make PIECES_UNDER="$PIECES" "$TARGET"' 2>&1 |
               tee "logs/$target.log" || status=$?
             printf '%s\n' "$status" >"logs/$target.status"
           done
