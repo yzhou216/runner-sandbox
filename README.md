@@ -36,11 +36,16 @@ master in the snapshots.
 | final | all 13 | the pull request at 8240dc212 (tree of fe697192e) |
 | split | all 13 | the pull request at a9a506078: final without the two paper settings of Erlkoenig_alt.ly |
 | hwv370-violin-master | hwv370 | master 37e804ce2, with a `scores` file that lists only HWV370-violin.ly |
+| padding | all 13 | the pull request at d394c212e: split with `between-system-padding` of Erlkoenig_alt.ly kept, as convert-ly writes it; 8240dc212 without `system-system-spacing = #0.1` |
 
 From run 49748427567 on, the engrave job compares the MIDI notes with
 those of 8240dc212, the engrave-final artifact of run 49705143777, and the
 hwv370-violin job engraves variant hwv370-violin-master and fails unless
 LilyPond aborts on the assertion of LilyPond issue 6175.
+
+From run 49804336598 on, the engrave job also compares each MIDI file
+byte for byte with that of a9a506078, the engrave-split artifact of run
+49748427567, with `compare-bytes.sh`, and the hwv370-violin job is gone.
 
 ## Runs
 
@@ -77,6 +82,16 @@ LilyPond aborts on the assertion of LilyPond issue 6175.
   - hwv370-violin-master: HWV370-violin.ly of master, engraved on its
     own, aborts with "page-breaking.cc:1125: ... Assertion `my_index ==
     0' failed", and the piece has no files.
+- 49804336598, after a third review: the engrave job succeeded.
+  - padding: 12 of 13 engraved, only op76-n1 fails, check-glyphs
+    passes.  The 43 MIDI files are byte for byte identical to those of
+    a9a506078 and have the same notes as 8240dc212.  Against the
+    published MIDI, 8 of the 12 pieces are the same, and the warnings
+    are those of final.  Erlkoenig_alt has no warnings and 7 pages for
+    A4 and letter.  Between the bottom staff line of one system and the
+    top line of the next, measured with pymupdf, its systems are 6.4 to
+    19.4 staff spaces apart for A4 and 5.5 to 14.3 for letter, against
+    7.0 to 19.4 and 6.6 to 15.4 for split and 2.4 to 5.6 for final.
 
 ## Outcome
 
@@ -90,3 +105,11 @@ score, convert-ly, rewrite six crescendos and decrescendos), with the
 paper settings removed before convert-ly, and the pull request was pushed
 as a9a506078 (variant split).  Its MIDI notes match 8240dc212, and master's
 HWV370-violin.ly alone aborts on the assertion of issue 6175.
+
+After a third review, the first Erlkoenig_alt commit removes only
+`between-system-spacing`, and convert-ly translates
+`between-system-padding` in the update commit.  The pull request was
+pushed as d394c212e (variant padding).  The experiments job of run
+49283051981 of session mutopia/2026-12-14-other-2 (`hwv370-a`) shows that
+LilyPond 2.26.0 writes all eight MIDI files of master's HWV370 before it
+aborts, with the same notes as d394c212e.
