@@ -55,3 +55,31 @@ the log of the piece before each run.
   smallest gap of every other page of that score (22.0 pt), while page 34
   of the other ten scores of 34 pages or more has none below its other
   pages.
+
+## Variants of vivaldi-o3 and k130
+
+[49867162740](https://github.com/yzhou216/runner-sandbox/actions/runs/49867162740),
+from `.github/workflows/mutopia-review-1183-variants.yml`, engraves
+VivaldiA/O3/vivaldi-o3 and MozartWA/KV130/k130 with the commits of
+`patches-new/`, each as it is (`base`) and with one patch of
+`mutopia-review-1183-variants/`.  The `time-signature` variant of
+49754686779 changes `2/notes3.ily`, which `1/score.ly` does not include.
+
+- vivaldi-o3 `tuplet-span`, without the eight `\tupletSpan 4` of
+  `1/notes3.ily`: the letter `1/score.ly` compresses page 34 by 2.3
+  staff-spaces, where `base` compresses it by 1.7, and page 40 by 4.5,
+  and the A4 `1/score.ly` compresses page 28 by 0.6.  The smallest staff
+  gaps, measured with pymupdf, are 19.22 pt on page 34 of the letter
+  score (19.39 pt in `base`), 18.53 pt on its page 40 (22.55 pt), and
+  19.74 pt on page 28 of the A4 score (25.06 pt).  The 180 MIDI files
+  have the same notes as `base`, and every PDF has the same page count.
+- k130 `beams`, without the manual beams of
+  `\tuplet 3/2 { g16[( bes d)] }` at `flute1-ii.ly:26` and
+  `flute2-ii.ly:28`, which `\partcombine` combines at
+  `k130-score.ly:133`: "already have a beam" moves from
+  `flute2-ii.ly:28:31` to `:28:45`, the `[` of `f,8[ e]`, and "already
+  have slur" from `:28:32` to `:28:31`.  The 44 MIDI files have the same
+  notes as `base`.
+- In `base`, page 34 of the letter `1/score.pdf` of vivaldi-o3 has 15
+  staff gaps: four of 19.39 pt and the others 20.82 to 33.25 pt.  The
+  smallest gap on any other page is 22.03 pt, on page 35.
