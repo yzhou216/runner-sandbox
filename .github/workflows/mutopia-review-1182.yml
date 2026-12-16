@@ -29,8 +29,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: n08, pieces: variants/s.pieces }
-          - { variant: n15, pieces: variants/s.pieces }
+          - { variant: t4, pieces: variants/s.pieces }
+          - { variant: t5, pieces: variants/s.pieces }
     env:
       SESSION: ../sandbox/mutopia-review-1182
       LIST: ../sandbox/mutopia-review-1182/${{ matrix.pieces }}
