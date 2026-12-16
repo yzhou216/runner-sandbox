@@ -4,44 +4,31 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: review of pull request 1183 (treewide/entries), engraved with the build of #1172 and LilyPond 2.26.0
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Engraving on `ubuntu-latest` of the pieces of
+[MutopiaProject/MutopiaProject#1183](https://github.com/MutopiaProject/MutopiaProject/pull/1183)
+that engrave with it alone, with the build of #1172 (`build-system` at
+8851d8244, `make check-pieces check-glyphs`).  The commits of the branch
+come in as patches: `patches-new/` holds the five commits after the review,
+9b35d7302 to 3619299a8 on master at 37e804ce2, and `patches-old/` the five
+before it, b376e1687 to 0e40837db.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Run
 
-## Setup
+[49707728762](https://github.com/yzhou216/runner-sandbox/actions/runs/49707728762):
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- `engrave new`: VivaldiA/O3/vivaldi-o3, MozartWA/KV130/k130,
+  HandelGF/hallelujah, and HaydnFJ/O76/op76-n1 to op76-n6 engrave, and
+  `check-glyphs` passes.  The names of their PDFs and MIDI files match the
+  published archives, with the PDFs in an archive named without `-a4` and
+  `-let`, except the `Trombone.mid` of HandelGF/hallelujah, whose source the
+  branch removes.  MozartWA/KV525/eine-kleine-nachtmusik-mvt1 fails alone on
+  `\deprecatedcresc` and engraves with the KV525 changes of a0334f842 of
+  #1186, with the published names.
+- `engrave old`: MozartWA/KV130/k130 before the review.  LilyPond ignores
+  the four `<>\cresc` of the violins ("Ignoring non-music expression"),
+  since `defs.ly` defines `cresc` as a markup.
+- `compare`: the 44 MIDI files of k130 have the same notes in the two
+  trees.  The A4 PDFs have no "cresc." text before the review and 4 in the
+  score, 2 in the first violin part, and 2 in the second after it.
