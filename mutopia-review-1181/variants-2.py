@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Usage: python3 -I variants-2.py REPO COMMIT OUT
+# Usage: python3 -I variants-2.py REPO COMMIT OUT [BASE]
 #
 # Writes one directory OUT/NAME per variant of the second review of
 # MutopiaProject/MutopiaProject#1181, each with a pieces.txt and the files
@@ -10,6 +10,10 @@
 # ChopinFF/O25/PS-chopin-25-02 or ChopinFF/O10/chopin-op-10-09-wfi removed.
 # The variant head holds both pieces as they are.  Each edit must match:
 # the script fails if it changes nothing in a file.
+#
+# Given BASE, the name of a variant of PS-chopin-25-02 such as ps-slur, it
+# writes instead the variant BASE and each other variant of that piece on
+# top of it, as OUT/BASE+NAME.
 
 import pathlib
 import re
@@ -28,6 +32,7 @@ PS_FILES = [
 ]
 
 repo, commit, out = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
+base = sys.argv[4] if len(sys.argv) > 4 else None
 
 
 def snapshot(piece):
@@ -165,8 +170,15 @@ def write(name, pieces, edit=None, edited=()):
     (root / "pieces.txt").write_text("".join(p + "\n" for p in pieces))
 
 
-write("head", [W09, PS])
-for name, edit in PS_VARIANTS.items():
-    write(name, [PS], edit, tuple(PS_FILES))
-for name, edit in W09_VARIANTS.items():
-    write(name, [W09], edit, ("chopin-op-10-09-wfi.ly",))
+if base is None:
+    write("head", [W09, PS])
+    for name, edit in PS_VARIANTS.items():
+        write(name, [PS], edit, tuple(PS_FILES))
+    for name, edit in W09_VARIANTS.items():
+        write(name, [W09], edit, ("chopin-op-10-09-wfi.ly",))
+else:
+    first = PS_VARIANTS[base]
+    write(base, [PS], first, tuple(PS_FILES))
+    for name, edit in PS_VARIANTS.items():
+        if name != base:
+            write(f"{base}+{name}", [PS], lambda text, edit=edit: edit(first(text)), tuple(PS_FILES))

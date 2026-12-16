@@ -8,7 +8,8 @@
 # pieces engraved with a lilypond wrapper that writes "== lilypond ARGS"
 # before each run.  Prints one line per run and message: the paper of the
 # run (a4 or let, from its output directory), the score, the count, and
-# the message with the directory of its file left out.
+# the message with the directory of its file left out.  Messages before
+# the first run, such as those of convert-ly, count under "? ?".
 
 import collections
 import re
@@ -20,13 +21,20 @@ for log in sys.argv[1:]:
     print("==", log)
     counts = collections.Counter()
     run = ("?", "?")
+    pending = False
     with open(log, encoding="utf-8", errors="replace") as lines:
         for line in lines:
             line = line.rstrip("\n")
             if line.startswith("== lilypond "):
+                pending = True
+            if pending:
+                # Arguments of the run, over several lines when they hold
+                # the text of --evaluate
                 output = re.search(r"--output=\S*/(a4|let)/(\S+)", line)
-                run = output.groups() if output else ("?", line)
-                counts[run + ("(run)",)] += 0
+                if output:
+                    run = output.groups()
+                    counts[run + ("(run)",)] += 0
+                    pending = False
             elif MESSAGE.search(line):
                 message = re.sub(r"^\S*/([^/ ]+:[0-9]+:[0-9]+:)", r"\1", line)
                 counts[run + (message,)] += 1
