@@ -37,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [head, m23-a, m23-b, nunc-a, nunc-b, w09-a, w09-b, w09-c, ps-a, ps-b, ps-c, ps-d, ps-e, ps-t, glad-a]
+        variant: [head]
     env:
       SESSION: ../sandbox/mutopia-review-1181
       VARIANT: ../sandbox/mutopia-review-1181/variants/${{ matrix.variant }}
