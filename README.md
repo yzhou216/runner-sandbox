@@ -31,9 +31,10 @@ ABC source kept in comments at the end of each file and the tempo the
 
 ## Outcome
 
-Run 49709472339, with the patches above (run 49708275362 had the same
-results with `(ly:make-moment 70 4)` in greensleeves and the tooling at
-0995ba90c):
+Run 49709472339, with the patches above.  Run 49708275362, with
+`(ly:make-moment 70 4)` in greensleeves and the tooling at 0995ba90c, had
+the same table and no Fontconfig message.
+
 
 | Job      | Patches | Engraved | Warnings                | MIDI tempo as in the `Q:` field |
 | -------- | ------- | -------- | ----------------------- | ------------------------------- |
