@@ -133,6 +133,8 @@ STEPS = {
     "eagle": lambda: sousa("TheInvincibleEagle"),
     "liberty": lambda: sousa("TheLibertyBell"),
     "ps-tuplets": ps_tuplets,
+    "ps-hide": lambda: ps_tuplets(("TriolenZahlWeg", "TriolenZahl"), (), keep_keile=True),
+    "ps-dir": lambda: ps_tuplets(("TriolenZahlOben", "TriolenZahlUnten"), ()),
     "t-hide": lambda: ps_tuplets(("TriolenZahlWeg", "TriolenZahl"), ()),
     "t-hide-keile": lambda: ps_tuplets(("TriolenZahlWeg", "TriolenZahl"), (), keep_keile=True),
     "t-bracket": lambda: ps_tuplets(("KlammerWeg",), ()),

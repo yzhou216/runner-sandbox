@@ -162,6 +162,8 @@ global = {
 %%%%%%%%%   Beginn des Definitionsteils   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                                       %
 %
+KlammerWeg = \override TupletBracket.bracket-visibility = ##f
+TriolenZahlWeg = \override TupletNumber.transparent = ##t
 %
 HalbeSpanner = \tupletSpan 2
 ViertelSpanner = \tupletSpan 4
@@ -282,6 +284,27 @@ $(define* (BogenKurve dy #:optional once)
    (mus:override 'Bottom 'Slur 'height-limit dy once))
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%  KlammerZahl verschieben  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#(use-modules (ice-9 optargs))
+#(define*-public (mus:make-context context element #:key id (operations '()))
+   "Base function for building ContextSpeccedMusic objects."
+   (apply make-music (append (list 'ContextSpeccedMusic
+                                   'property-operations operations
+                                   'context-type context
+                                   'element element)
+                             (if id (list 'context-id id) '()))))
+#(define*-public (mus:override context layout property val #:optional once)
+   (mus:make-context context (make-music 'OverrideProperty
+                                         'once once
+                                         'grob-property property
+                                         'grob-value val
+                                         'symbol layout)))
+$(define* (KlammerZahl dx dy #:optional once)
+   (mus:override 'Bottom 'TupletBracket 'extra-offset (cons dx dy) once))
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%  Finger verschieben  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -344,6 +367,27 @@ $(define* (Dynamik dx dy #:optional once)
 $(define* (Akzent dx dy #:optional once)
    (mus:override 'Bottom 'Script 'extra-offset (cons dx dy) once))
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%  Triole verschieben  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#(use-modules (ice-9 optargs))
+#(define*-public (mus:make-context context element #:key id (operations '()))
+   "Base function for building ContextSpeccedMusic objects."
+   (apply make-music (append (list 'ContextSpeccedMusic
+                                   'property-operations operations
+                                   'context-type context
+                                   'element element)
+                             (if id (list 'context-id id) '()))))
+#(define*-public (mus:override context layout property val #:optional once)
+   (mus:make-context context (make-music 'OverrideProperty
+                                         'once once
+                                         'grob-property property
+                                         'grob-value val
+                                         'symbol layout)))
+$(define* (Triole dx dy #:optional once)
+   (mus:override 'Bottom 'TupletNumber 'extra-offset (cons dx dy) once))
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                                       %
 %%%%%%%%%   Ende des Definitionsteils   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -381,7 +425,7 @@ rechts = \relative c'{
     \p
     (
     % _______________ % Auftakt __ >
-    \ViertelSpanner
+    \KlammerWeg\ViertelSpanner
     \tuplet 3/2 {
       \override Fingering.avoid-slur = #'inside
       #(Text -9.5 -.4 #t)
@@ -397,6 +441,7 @@ rechts = \relative c'{
       _1%F
       es%N
       des%N
+      #(Triole 0 1.6 #t)
       c%N
       -1%F
       des%N
@@ -405,6 +450,7 @@ rechts = \relative c'{
       h!%N
       -1%F
       _2%F
+      #(Triole 0 1.6 #t)
       c%N
       -2%F
       _1%F
@@ -1911,7 +1957,7 @@ keile = \relative c'{
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   s4
   \tuplet 3/2 {
-    \ViertelSpanner
+    \TriolenZahlWeg\KlammerWeg\ViertelSpanner
     \hideNotes
     g8
     \unHideNotes
@@ -2184,16 +2230,18 @@ links = \relative c{
     \once\override Voice.DynamicText.transparent = ##t
     r4^\ppp
     % _______________ % Auftakt __ >
-    \HalbeSpanner
+    \KlammerWeg\HalbeSpanner
     \tuplet 3/2 {
       \override Slur.ratio = #'1
       #(BogenKurve 4 #f)
+      #(KlammerZahl .3 -.5 #f)
       e%N
       (
       g'%N
       c,%N
       _2%F
       )
+      #(KlammerZahl .3 -.4 #t)
       b!%N
       _3%F
       (
@@ -2207,6 +2255,7 @@ links = \relative c{
       c,%N
       _2%F
       )
+      #(KlammerZahl .3 -.4 #t)
       as%N
       _4%F
       (
@@ -2214,8 +2263,10 @@ links = \relative c{
       c,%N
       )
       % _______________ % Takt  2 __ >
+      #(Triole 0 2 #t)
       \override Slur.ratio = #'.25
       #(BogenKurve 3 #f)
+      #(KlammerZahl -1 -6 #t)
       \clef violin
       g%N
       (
@@ -2224,6 +2275,8 @@ links = \relative c{
       e,%N
       _2%F
       )
+      #(Triole 0 1 #t)
+      #(KlammerZahl -.5 -6 #f)
       des!%N
       _3%F
       (
@@ -2232,11 +2285,13 @@ links = \relative c{
       e,%N
       )
       % _______________ % Takt  3 __ >
+      #(Triole 0 1.6 #t)
       as,%N
       (
       as'%N
       f%N
       )
+      #(Triole 0 1 #t)
       c%N
       _4%F
       (
@@ -2246,6 +2301,7 @@ links = \relative c{
       % _______________ % Takt  4 __ >
       \override Slur.ratio = #'1
       #(BogenKurve 4 #f)
+      #(KlammerZahl -.2 -.3 #f)
       \clef bass
       b,,%N
       (
@@ -2253,6 +2309,7 @@ links = \relative c{
       g,%N
       _2%F
       )
+      #(KlammerZahl .3 -.3 #t)
       f%N
       _3%F
       (
@@ -2265,6 +2322,7 @@ links = \relative c{
       c'%N
       as%N
       )
+      #(KlammerZahl .3 -.3 #t)
       f%N
       _3%F
       (
@@ -2278,6 +2336,7 @@ links = \relative c{
       e'%N
       b%N
       )
+      #(KlammerZahl .3 -.3 #t)
       g%N
       _4%F
       (
@@ -2439,7 +2498,7 @@ links = \relative c{
     r%N
     r2%N
     % _______________ % Takt 19 __ >
-    \HalbeSpanner
+    \KlammerWeg\HalbeSpanner
     \tuplet 3/2 {
       #(Bogen 0 -.4 #f)
       e,4%N
@@ -2826,7 +2885,7 @@ links = \relative c{
     % _______________ % Takt 49 __ >
     r1
     % _______________ % Takt 50 __ >
-    \HalbeSpanner
+    \KlammerWeg\HalbeSpanner
     \tuplet 3/2 {
       #(Bogen 0 -.4 #f)
       e,4%N

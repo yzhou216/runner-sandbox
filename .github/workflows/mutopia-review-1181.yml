@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [head, t-hide, t-hide-keile, t-bracket, t-dir, t-offset, t-all-keile]
+        variant: [head]
     env:
       SESSION: ../sandbox/mutopia-review-1181
       VARIANT: ../sandbox/mutopia-review-1181/variants/${{ matrix.variant }}
