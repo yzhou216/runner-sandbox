@@ -11,13 +11,14 @@
 # engraves them, lists the warnings of each piece, compares the notes of
 # each MIDI file with the MIDI of 8240dc212 (the engrave-final artifact of
 # run 49705143777), and, for the variants that list every piece, with the
-# published MIDI.  It fails if a piece fails that left-out.txt does not
-# list, if check-glyphs fails, or if a MIDI file has other notes than at
-# 8240dc212.
+# published MIDI.  It also compares each MIDI file byte for byte with that
+# of a9a506078 (the engrave-split artifact of run 49748427567).  It fails if
+# a piece fails that left-out.txt does not list, if check-glyphs fails, if a
+# MIDI file has other notes than at 8240dc212, or if a MIDI file differs
+# from that of a9a506078.
 #
-# The hwv370-violin job engraves HWV370-violin.ly of master on its own,
-# through a scores file in the snapshot of variant hwv370-violin-master,
-# and fails unless LilyPond aborts on the assertion of LilyPond issue 6175.
+# The hwv370-violin job of run 49748427567, which engraved
+# HWV370-violin.ly of master on its own, is in the history of this file.
 name: mutopia review 1180
 on: push
 permissions:
@@ -31,6 +32,8 @@ env:
   TOOLING: 11009e0787684f396473d658295f580027c7cdf4
   BEFORE_RUN: 49705143777
   BEFORE_ARTIFACT: engrave-final
+  BYTES_RUN: 49748427567
+  BYTES_ARTIFACT: engrave-split
 defaults:
   run:
     shell: bash
@@ -42,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [split]
+        variant: [padding]
     env:
       SESSION: ../sandbox/mutopia-review-1180
       VARIANT: ../sandbox/mutopia-review-1180/variants/${{ matrix.variant }}
@@ -116,6 +119,22 @@ jobs:
           bash "$SESSION/compare-before.sh" "$VARIANT/pieces.txt" before/x/dist dist logs/before ||
             status=$?
           printf '%s\n' "$status" >logs/before.status
+      - uses: actions/download-artifact@v8
+        if: always()
+        with:
+          name: ${{ env.BYTES_ARTIFACT }}
+          run-id: ${{ env.BYTES_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mutopia/split
+      - name: Compare the MIDI files byte for byte with a9a506078
+        if: always()
+        run: |
+          mkdir -p split/x
+          tar --extract --file=split/evidence.tar --directory=split/x
+          status=0
+          bash "$SESSION/compare-bytes.sh" "$VARIANT/pieces.txt" split/x/dist dist logs/bytes ||
+            status=$?
+          printf '%s\n' "$status" >logs/bytes.status
       - name: Fail if a piece lacks characters or failed without being left out
         run: |
           unexpected=$(comm -23 build/failed.txt <(sort "$SESSION/left-out.txt"))
@@ -123,6 +142,8 @@ jobs:
           [[ -z $unexpected && $(cat logs/check-glyphs.status) == 0 ]]
       - name: Fail if a MIDI file has other notes than at 8240dc212
         run: exit "$(cat logs/before.status)"
+      - name: Fail if a MIDI file differs from that of a9a506078
+        run: exit "$(cat logs/bytes.status)"
       - if: always()
         run: |
           mkdir -p dist/ftp
@@ -131,53 +152,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: engrave-${{ matrix.variant }}
-          path: mutopia/evidence.tar
-          retention-days: 30
-  hwv370-violin:
-    name: engrave HWV370-violin.ly of master
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    env:
-      VARIANT: ../sandbox/mutopia-review-1180/variants/hwv370-violin-master
-      PIECE: HandelGF/HWV370/hwv370
-    defaults:
-      run:
-        shell: bash
-        working-directory: mutopia
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          path: sandbox
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ env.PROJECT }}
-          ref: ${{ env.TOOLING }}
-          path: mutopia
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Use the files of master, with HWV370-violin.ly as the only score
-        run: |
-          rm -rf -- "ftp/$PIECE"
-          cp -r -- "$VARIANT/ftp/$PIECE" "ftp/$PIECE"
-          find ftp -xtype l -print -delete
-          git status --short
-          cat "ftp/$PIECE/scores"
-      - name: Engrave it
-        run: |
-          mkdir -p logs
-          nix develop --command make PIECES_UNDER="$PIECE" pieces 2>&1 | tee logs/make.log || true
-          jq . "build/meta/$PIECE.json" | tee logs/meta.json
-          cat "build/logs/$PIECE.log"
-      - name: Fail unless LilyPond aborted on the assertion of issue 6175
-        run: |
-          grep --fixed-strings "Assertion \`my_index == 0' failed" "build/logs/$PIECE.log"
-          jq --exit-status '.status == "failed" and .files == {}' "build/meta/$PIECE.json"
-      - if: always()
-        run: tar --create --file=evidence.tar logs build/logs build/meta
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: hwv370-violin-master
           path: mutopia/evidence.tar
           retention-days: 30
