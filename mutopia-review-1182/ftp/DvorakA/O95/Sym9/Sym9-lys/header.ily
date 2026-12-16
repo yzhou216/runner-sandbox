@@ -38,10 +38,7 @@ commonConductor = {
   \tag #'part \override Score.RehearsalMark.extra-spacing-width = #'(0 . 0)
   \tag #'part \override Score.Hairpin.to-barline =##f
   \tag #'part \compressEmptyMeasures
-  \tag #'part \override Score.NonMusicalPaperColumn.page-break-permission
-  = ##f
   \override Score.Hairpin.minimum-length = #4
-  \override Score.TextScript.whiteout = ##t
   \override Score.CombineTextScript.whiteout = ##t
   \override Score.RehearsalMark.padding = #2.0
   \set Score.rehearsalMarkFormatter = #format-mark-box-numbers
@@ -57,9 +54,7 @@ stopSlurSpan = {}
 %stopSlurSpan = #(make-span-event 'SlurEvent STOP)
 
 % Page breaks for parts are in the .notes.ly files
-% Breaks for the score are in percussion.notes.ly
 partPageBreak = \tag #'part \pageBreak
-scoreBreak = \tag #'score \break
 
 inE = <<
   \tag#'part \mark "in E"

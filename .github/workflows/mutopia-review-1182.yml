@@ -5,9 +5,10 @@
 # Engraves pieces of MutopiaProject pull request 1182 with LilyPond 2.26.0
 # and the tooling of collection-pages at TOOLING.  Each job of the matrix
 # puts the files of its pieces in place, master at MASTER or the snapshot
-# in mutopia-review-1182/ftp, runs variants/VARIANT.sh on them if there is
-# one, engraves them with make check-pieces check-glyphs, and compares the
-# notes of their MIDI with those that mutopiaproject.org publishes.
+# in mutopia-review-1182/ftp, deletes dangling symbolic links, runs
+# variants/VARIANT.sh on them if there is one, engraves them with make
+# check-pieces check-glyphs, and compares the notes of their MIDI with
+# those that mutopiaproject.org publishes.
 name: mutopia review-1182
 on: push
 concurrency:
@@ -29,8 +30,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: t4, pieces: variants/s.pieces }
-          - { variant: t5, pieces: variants/s.pieces }
+          - { variant: master, pieces: pieces.txt }
+          - { variant: branch, pieces: pieces.txt }
     env:
       SESSION: ../sandbox/mutopia-review-1182
       LIST: ../sandbox/mutopia-review-1182/${{ matrix.pieces }}
@@ -65,6 +66,12 @@ jobs:
               cp -a -- "$SESSION/ftp/$p" "ftp/$p"
             done
           fi
+          # Symbolic links whose targets collection-pages removed, such as
+          # the Makefile of Czerny_Op_821_No_019, which cp --dereference of
+          # build-aux/engrave-piece.sh cannot copy
+          for p in "${pieces[@]}"; do
+            find "ftp/$p" -xtype l -print -delete
+          done
           variant=$SESSION/variants/${{ matrix.variant }}.sh
           if [[ -f $variant ]]; then
             bash -x "$variant"
