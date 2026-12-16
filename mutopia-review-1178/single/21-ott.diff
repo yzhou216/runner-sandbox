@@ -1,0 +1,29 @@
+diff --git a/ftp/DiabelliA/O149/op149-21/op149-21.ly b/ftp/DiabelliA/O149/op149-21/op149-21.ly
+index 08b0c2c65..56e28c467 100644
+--- a/ftp/DiabelliA/O149/op149-21/op149-21.ly
++++ b/ftp/DiabelliA/O149/op149-21/op149-21.ly
+@@ -48,7 +48,6 @@ primoUp =  {
+   \clef treble
+   \key a \major
+   \relative c''' {
+-    \override Score.OttavaBracket   #'padding = #2
+     \ottava #1
+     \accidentalStyle "modern"
+     \set fingeringOrientations = #'(left)
+@@ -258,12 +257,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {

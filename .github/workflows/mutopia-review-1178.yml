@@ -4,35 +4,33 @@
 
 # Review of MutopiaProject/MutopiaProject#1178 (treewide/unfold-repeats):
 # engraving with LilyPond 2.26.0 and the tooling of collection-pages.  Each
-# patch in mutopia-review-1178/patches is the diff of ftp/ from master
-# (386c76044) to the files engraved.
+# patch is the diff of ftp/ from master (386c76044) to the files engraved.
 #
-# Run 49701402729 (commit fb1a9df) engraved the pieces whose layout
-# LilyPond warns about, at the head of the pull request and with some of
-# their layout code removed:
+# Run 49701402729 (commit fb1a9df) engraved layout variants at b6aac8e64,
+# and run 49705172139 (commit 4ab7b2d) the 46 pieces at master, b6aac8e64,
+# and e16edf1ec.
 #
-#   head         b6aac8e64, the head of the pull request
-#   rb           also ragged-bottom removed from op149-10 and op149-14, and
-#                the forced-distance overrides from the 8 pieces of O163
-#   p21          also the \paper and \layout spacing of op149-21 removed
-#   kv-paper     also the \paper block of Score.ly of KV495 removed
-#   kv-size      kv-paper and set-global-staff-size of Score.ly
-#   kv-break     kv-paper and the two \pageBreak of Score.ly
-#   op129-paper  also the \paper block, the staff size, and the
-#                RehearsalMark and StaffGrouper overrides of op129 removed
-#   op129-beam   also the Beam.positions override of pD.ly removed
-#   op129-hide   also \RemoveEmptyStaves removed
-#   op129-all    the three op129 variants together
+# This commit engraves one-removal variants of the four pieces whose
+# layout LilyPond warns about.  Each keep-* job engraves a piece as
+# 567a39023 with 14084a171 has it (op149-10, op149-14, op149-21 with all of
+# their layout code, KV495 with the \paper block of Score.ly), and each
+# other job removes exactly one setting from one piece:
 #
-# This commit engraves the 46 pieces as master has them (an empty patch),
-# at b6aac8e64 (head), and at the rewritten branch (after), e16edf1ec:
-# the same files as b6aac8e64 with the removals of rb, p21, and kv-paper.
+#   10-msp, 14-msp, 21-msp  markup-system-spacing #'padding = #4
+#   10-sgp, 14-sgp, 21-sgp  StaffGrouper staff-staff-spacing padding
+#   10-sgd, 14-sgd          StaffGrouper staff-staff-spacing basic-distance
+#   10-ssd, 14-ssd          SpacingSpanner base-shortest-duration
+#   10-pb, 14-pb            the \pageBreak at the end of secondoUp
+#   21-ott                  the OttavaBracket padding override of primoUp
+#   kv-rlb                  ragged-last-bottom = ##f of Score.ly
+#   kv-si                   short-indent = 5\mm of Score.ly
+#   kv-size                 set-global-staff-size 16 of Score.ly
+#   kv-pb1, kv-pb2          the first or the second \pageBreak of Score.ly
 #
-# Each job checks that convert-ly, as the build runs it, keeps every line
-# that the patch adds, runs make check-pieces and check-glyphs, compares the notes of
-# the MIDI files with those that mutopiaproject.org publishes, counts the
-# pages of each PDF, and uploads the logs, the metadata, the MIDI files,
-# and the PDF files.
+# A lilypond wrapper writes its arguments to the log of the piece before
+# each run, so that each warning shows the score and paper size it comes
+# from.  The compare job checks that the MIDI files of each variant are
+# byte for byte those of its keep-* job.
 name: mutopia review 1178
 on: push
 concurrency:
@@ -52,14 +50,32 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {files: master, list: all}
-          - {files: head, list: all}
-          - {files: after, list: all}
-    name: ${{ matrix.files }}
+        variant:
+          - keep-10
+          - 10-msp
+          - 10-sgp
+          - 10-sgd
+          - 10-ssd
+          - 10-pb
+          - keep-14
+          - 14-msp
+          - 14-sgp
+          - 14-sgd
+          - 14-ssd
+          - 14-pb
+          - keep-21
+          - 21-msp
+          - 21-sgp
+          - 21-ott
+          - keep-kv
+          - kv-rlb
+          - kv-si
+          - kv-size
+          - kv-pb1
+          - kv-pb2
+    name: ${{ matrix.variant }}
     env:
-      HERE: ../sandbox/mutopia-review-1178
-      LIST: ../sandbox/mutopia-review-1178/lists/${{ matrix.list }}.txt
+      HERE: ../sandbox/mutopia-review-1178/single/${{ matrix.variant }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -71,68 +87,58 @@ jobs:
           path: mutopia
       - name: Apply the patch of the files
         run: |
-          patch=$HERE/patches/${{ matrix.files }}.diff
-          if [[ -s $patch ]]; then git apply --verbose "$patch"; fi
+          git apply --verbose "$HERE.diff"
           git diff --stat | tail -n 1
+          while read -r piece; do
+            find "ftp/$piece" -xtype l -print -delete
+          done <"$HERE.txt"
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build the shell of the flake
         run: nix develop --command lilypond --version | head -n 1
-      - name: Check that the convert-ly of the build keeps the added lines
-        if: matrix.files != 'master'
-        run: |
-          mkdir -p logs/convert
-          git diff --name-only | while read -r file; do
-            copy=logs/convert/${file#ftp/}
-            mkdir -p "$(dirname "$copy")"
-            cp "$file" "$copy"
-            from=$(sed -nE 's/^\s*\\version\s*"([0-9.]+)".*/\1/p;T;q' "$copy")
-            if [[ -n $from && ${from%.*} != 2.26 ]]; then
-              nix develop --command convert-ly --loglevel=WARN --edit "$copy" </dev/null 2>>logs/convert/messages.txt
-            fi
-            added=0
-            missing=0
-            while IFS= read -r line; do
-              added=$((added + 1))
-              if ! grep --quiet --line-regexp --fixed-strings -- "$line" "$copy"; then
-                missing=$((missing + 1))
-                printf 'not kept in %s: %s\n' "$file" "$line" >&2
-              fi
-            done < <(git diff --unified=0 -- "$file" | sed -n 's/^+\([^+]\)/\1/p')
-            printf '%s %s %s %s\n' "$file" "${from:-none}" "$added" "$missing"
-          done | tee logs/convert-check.txt
-          awk '$4 != 0 { bad = 1 } END { exit bad }' logs/convert-check.txt
-      - name: Engrave the pieces
+      - name: Engrave the piece
         run: |
           mkdir -p logs
-          pieces=$(tr '\n' ' ' <"$LIST")
-          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" check-pieces check-glyphs 2>&1 |
+          wrap=$RUNNER_TEMP/wrap
+          mkdir -p "$wrap"
+          # shellcheck disable=SC2016
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'printf "== lilypond %s\n" "$*" >&2' \
+            'PATH=${PATH#*:} exec lilypond "$@"' >"$wrap/lilypond"
+          chmod +x "$wrap/lilypond"
+          PIECES=$(tr '\n' ' ' <"$HERE.txt")
+          export PIECES
+          # shellcheck disable=SC2016
+          WRAP=$wrap nix develop --command bash -c \
+            'PATH=$WRAP:$PATH make --keep-going PIECES_UNDER="$PIECES" check-pieces check-glyphs' 2>&1 |
             tee logs/make.log
-      - name: Summarize the results
+      - name: Place the warnings
         if: always()
         run: |
           mkdir -p logs
-          {
-            printf 'files %s, tooling %s\n' '${{ matrix.files }}' "$TOOLING"
-            find build/meta -name '*.json' -print0 | sort --zero-terminated | xargs --null cat |
-              jq --raw-output --slurp '
-                "\(map(select(.status == "ok")) | length) ok, \(map(select(.status != "ok")) | length) failed of \(length)",
-                (.[] | [.status, .path, .lilypond.declared, (.lilypond.converted | tostring), (.warnings | tostring), (.files.midi // "-")] | join(" "))'
-          } | tee logs/summary.txt
-          find build/logs -name '*.log' | sort | while read -r log; do
-            { grep --extended-regexp 'warning|error|Unbound|Not smart' "$log" || true; } |
-              sed --regexp-extended "s|^/[^:]*/||; s|^|${log#build/logs/}: |"
-          done | tee logs/warnings.txt
+          while read -r piece; do
+            log=build/logs/$piece.log
+            printf '%s\n' "$piece"
+            awk '/^== lilypond / { run = $0; next } /warning|error/ { print run; print "  " $0 }' "$log" |
+              sed -E 's#^== lilypond .*--output=[^ ]*/(a4|let)/([^ ]*) .*#  \1 \2#'
+            printf '  compressed pages: %s\n' "$(grep -c 'has been compressed' "$log" || true)"
+          done <"$HERE.txt" | tee logs/warnings.txt
       - name: Count the pages of the PDF files
         if: always()
         run: |
-          find dist/ftp -name '*.pdf' | sort | while read -r pdf; do
-            printf '%s %s\n' "$(nix shell nixpkgs#poppler-utils --command pdfinfo "$pdf" | sed -n 's/^Pages: *//p')" "${pdf#dist/ftp/}"
+          find dist/ftp -name '*.pdf' -o -name '*-pdfs.zip' | sort | while read -r file; do
+            case $file in
+              *.zip)
+                dir=$(mktemp -d)
+                unzip -q "$file" -d "$dir"
+                find "$dir" -name '*.pdf' | sort | while read -r pdf; do
+                  printf '%s %s:%s\n' "$(nix shell nixpkgs#poppler-utils --command pdfinfo "$pdf" | sed -n 's/^Pages: *//p')" "${file#dist/ftp/}" "${pdf#"$dir"/}"
+                done
+                ;;
+              *) printf '%s %s\n' "$(nix shell nixpkgs#poppler-utils --command pdfinfo "$file" | sed -n 's/^Pages: *//p')" "${file#dist/ftp/}" ;;
+            esac
           done | tee logs/pages.txt
-      - name: Compare the MIDI files with the published ones
-        if: always()
-        run: bash "$HERE/compare-midi.sh" "$LIST" . logs
       - if: always()
         run: |
           mkdir -p logs build/logs build/meta dist/ftp
@@ -141,6 +147,62 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: evidence-${{ matrix.files }}
+          name: evidence-${{ matrix.variant }}
           path: mutopia/evidence.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: evidence-*
+      - name: Compare the MIDI files with those of the keep job
+        run: |
+          for dir in evidence-*; do
+            mkdir -p "x/${dir#evidence-}"
+            tar --extract --file="$dir/evidence.tar" --directory="x/${dir#evidence-}"
+          done
+          # MIDI files of a variant, one per line, as NAME.mid with its checksum
+          sums() {
+            find "x/$1/dist/ftp" -name '*.mid' -o -name '*-mids.zip' | sort | while read -r file; do
+              case $file in
+                *.zip) unzip -p "$file" | sha256sum | sed "s|-\$|${file##*/}|" ;;
+                *) (cd "$(dirname "$file")" && sha256sum "$(basename "$file")") ;;
+              esac
+            done
+          }
+          for dir in x/*; do
+            variant=${dir#x/}
+            case $variant in
+              keep-*) continue ;;
+              10-*) keep='keep-10' ;;
+              14-*) keep='keep-14' ;;
+              21-*) keep='keep-21' ;;
+              kv-*) keep='keep-kv' ;;
+            esac
+            if [[ -n $(sums "$keep") && $(sums "$variant") == "$(sums "$keep")" ]]; then
+              printf '%s: MIDI files the same as %s\n' "$variant" "$keep"
+            else
+              printf '%s: MIDI files differ from %s\n' "$variant" "$keep"
+            fi
+          done | tee compare.txt
+          ! grep --quiet differ compare.txt
+      - name: Summarize the warnings
+        if: always()
+        run: |
+          for dir in x/*; do
+            printf '== %s\n' "${dir#x/}"
+            grep -E '^  (a4|let) |compressed|compressing|ragged' "$dir/logs/warnings.txt" || true
+          done | tee -a compare.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compare
+          path: compare.txt
           retention-days: 30

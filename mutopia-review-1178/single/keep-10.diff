@@ -1,0 +1,21 @@
+diff --git a/ftp/DiabelliA/O149/op149-10/op149-10.ly b/ftp/DiabelliA/O149/op149-10/op149-10.ly
+index 88c57cf28..1f0a2e8d0 100644
+--- a/ftp/DiabelliA/O149/op149-10/op149-10.ly
++++ b/ftp/DiabelliA/O149/op149-10/op149-10.ly
+@@ -326,12 +326,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
