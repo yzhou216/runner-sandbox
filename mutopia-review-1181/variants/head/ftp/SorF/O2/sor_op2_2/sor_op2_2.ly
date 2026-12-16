@@ -47,15 +47,13 @@ Mark Van den Borre <mark@markvdb.be>
   }
 }
 
-% MACRO for hiding tuplet brackets and numbers
+% MACRO for hiding tuplet brackets
 tupletNumbersOff = {
   \override TupletBracket.bracket-visibility = ##f
-  \override TupletBracket.number-visibility % number-visibility is deprecated. Tune the TupletNumber instead
-  = ##f
 }
 
 upperVoice = \relative c''{
-  \tupletNumbersOff								%tweak to switch tuplet brackets and numbers off
+  \tupletNumbersOff								%tweak to switch tuplet brackets off
   \repeat volta 2 {
     \tuplet 3/2 {d16[( e d])} {b8 c}|						%1
     e4 d8|									%2

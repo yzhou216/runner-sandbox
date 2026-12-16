@@ -11,9 +11,11 @@
 # them, lists the warnings of each piece, compares the notes of each MIDI
 # file with the MIDI of cea390b27 (the evidence-after artifact of run
 # 49487172474, which engraved 7958103c2, the same tree), and, for the
-# head variant, with the published MIDI.  It fails if a piece fails that
-# left-out.txt does not list, if check-glyphs fails, or if a MIDI file has
-# other notes than at cea390b27.
+# head variant, with the published MIDI, and compares each MIDI file byte
+# for byte with that of e11df9776 (the engrave-head artifact of run
+# 49706933486).  It fails if a piece fails that left-out.txt does not list,
+# if check-glyphs fails, if a MIDI file has other notes than at cea390b27,
+# or if a MIDI file differs from that of e11df9776.
 name: mutopia review 1181
 on: push
 permissions:
@@ -26,6 +28,7 @@ env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: 11009e0787684f396473d658295f580027c7cdf4
   BEFORE_RUN: 49487172474
+  HEAD_RUN: 49706933486
 defaults:
   run:
     shell: bash
@@ -37,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [head]
+        variant: [head, t-hide, t-hide-keile, t-bracket, t-dir, t-offset, t-all-keile]
     env:
       SESSION: ../sandbox/mutopia-review-1181
       VARIANT: ../sandbox/mutopia-review-1181/variants/${{ matrix.variant }}
@@ -111,6 +114,22 @@ jobs:
           bash "$SESSION/compare-before.sh" "$VARIANT/pieces.txt" before/x/dist dist logs/before ||
             status=$?
           printf '%s\n' "$status" >logs/before.status
+      - uses: actions/download-artifact@v8
+        if: always()
+        with:
+          name: engrave-head
+          run-id: ${{ env.HEAD_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mutopia/e11df9776
+      - name: Compare the MIDI files with e11df9776 byte for byte
+        if: always()
+        run: |
+          mkdir -p e11df9776/x
+          tar --extract --file=e11df9776/evidence.tar --directory=e11df9776/x
+          status=0
+          bash "$SESSION/compare-bytes.sh" "$VARIANT/pieces.txt" e11df9776/x/dist dist logs/bytes ||
+            status=$?
+          printf '%s\n' "$status" >logs/bytes.status
       - name: Fail if a piece lacks characters or failed without being left out
         run: |
           unexpected=$(comm -23 build/failed.txt <(sort "$SESSION/left-out.txt"))
@@ -118,6 +137,8 @@ jobs:
           [[ -z $unexpected && $(cat logs/check-glyphs.status) == 0 ]]
       - name: Fail if a MIDI file has other notes than at cea390b27
         run: exit "$(cat logs/before.status)"
+      - name: Fail if a MIDI file differs from that of e11df9776
+        run: exit "$(cat logs/bytes.status)"
       - if: always()
         run: |
           mkdir -p dist/ftp

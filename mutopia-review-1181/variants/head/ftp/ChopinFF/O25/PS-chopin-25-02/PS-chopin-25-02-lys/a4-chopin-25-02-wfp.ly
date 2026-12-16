@@ -164,23 +164,14 @@ global = {
 %%%%%%%%%   Beginn des Definitionsteils   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                                       %
 %
-TriolenZahlOben = \override TupletBracket.direction = #1
-TriolenZahlUnten = \override TupletBracket.direction = #-1
-KlammerWeg = \override TupletBracket.bracket-visibility = ##f
-TriolenZahlWeg = \override TupletNumber.transparent = ##t
-TriolenZahl = \override TupletNumber.transparent = ##f
 %
 HalbeSpanner = \tupletSpan 2
 ViertelSpanner = \tupletSpan 4
-ViertelBalken = \set Staff.beatLength = \musicLength 4
 %
 oben = \change Staff = up
 unten = \change Staff = down
 %
 OKTAVA = \markup { \bold\fontsize #3.5 \italic "8" }
-%
-Extraspace = \once\override Score.SeparationItem.padding = #.2
-HalbExtraSpace = \once\override Score.SeparationItem.padding = #.5
 %
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -288,27 +279,6 @@ $(define* (BogenKurve dy #:optional once)
    (mus:override 'Bottom 'Slur 'height-limit dy once))
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%  KlammerZahl verschieben  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-#(use-modules (ice-9 optargs))
-#(define*-public (mus:make-context context element #:key id (operations '()))
-   "Base function for building ContextSpeccedMusic objects."
-   (apply make-music (append (list 'ContextSpeccedMusic
-                                   'property-operations operations
-                                   'context-type context
-                                   'element element)
-                             (if id (list 'context-id id) '()))))
-#(define*-public (mus:override context layout property val #:optional once)
-   (mus:make-context context (make-music 'OverrideProperty
-                                         'once once
-                                         'grob-property property
-                                         'grob-value val
-                                         'symbol layout)))
-$(define* (KlammerZahl dx dy #:optional once)
-   (mus:override 'Bottom 'TupletBracket 'extra-offset (cons dx dy) once))
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%  Finger verschieben  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -371,27 +341,6 @@ $(define* (Dynamik dx dy #:optional once)
 $(define* (Akzent dx dy #:optional once)
    (mus:override 'Bottom 'Script 'extra-offset (cons dx dy) once))
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%  Triole verschieben  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-#(use-modules (ice-9 optargs))
-#(define*-public (mus:make-context context element #:key id (operations '()))
-   "Base function for building ContextSpeccedMusic objects."
-   (apply make-music (append (list 'ContextSpeccedMusic
-                                   'property-operations operations
-                                   'context-type context
-                                   'element element)
-                             (if id (list 'context-id id) '()))))
-#(define*-public (mus:override context layout property val #:optional once)
-   (mus:make-context context (make-music 'OverrideProperty
-                                         'once once
-                                         'grob-property property
-                                         'grob-value val
-                                         'symbol layout)))
-$(define* (Triole dx dy #:optional once)
-   (mus:override 'Bottom 'TupletNumber 'extra-offset (cons dx dy) once))
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                                       %
 %%%%%%%%%   Ende des Definitionsteils   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -425,19 +374,16 @@ rechts = \relative c'{
     \once\override Voice.DynamicText.transparent = ##t
     c'4 \p (
     % _______________ % Auftakt __ >
-    \KlammerWeg\ViertelBalken\ViertelSpanner\TriolenZahlOben
+    \ViertelSpanner
     \tuplet 3/2 {
       \override Fingering.avoid-slur = #'inside
       #(Text -9.5 -.5 #t)
       c8
       -\markup { \dynamic p \italic { molto \hspace #'-.04 legato } }
       des h c es des
-      #(Triole 0 .6 #t)
       c des h!
-      #(Triole 0 1 #t)
       c fis g
       % _______________ % Takt  1 __ >
-      \TriolenZahlWeg
       c, des h c es des c des h
       #(Text 1.6 1.8 #t)
       c as' f
@@ -566,7 +512,6 @@ rechts = \relative c'{
       % Vor dem folgenden h sollte ein Auflösungszeichen stehen:
       h c fis g
       % _______________ % Takt 51 __ >
-      \TriolenZahlWeg
       c, des h c es des c des h
       #(Text 1.6 1.8 #t)
       c as' f
@@ -688,7 +633,6 @@ rechts = \relative c'{
       \grace %                                           % no-midi
       es %                                               % no-midi
       ( %                                                % no-midi
-      \Extraspace %                                      % no-midi
       <<
         {
           %                                             % no-midi
@@ -699,7 +643,6 @@ rechts = \relative c'{
         } {
           %                                              % no-midi
           s16 %                                              % no-midi
-          \Extraspace %                                      % no-midi
           \set fontSize = #-2 %                              % no-midi
           \grace %                                           % no-midi
           c8 %                                               % no-midi
@@ -737,7 +680,7 @@ keile = \relative c'{
   \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details #'((fixed-alignment-extra-space . -3))
   s4
   \tuplet 3/2 {
-    \TriolenZahlWeg\KlammerWeg\ViertelBalken\ViertelSpanner
+    \ViertelSpanner
     \hideNotes
     g8
     \unHideNotes
@@ -1011,59 +954,43 @@ links = \relative c{
     \once\override Voice.DynamicText.transparent = ##t
     r4^\ppp
     % _______________ % Auftakt __ >
-    \KlammerWeg\ViertelBalken\HalbeSpanner\TriolenZahlOben
+    \HalbeSpanner
     \tuplet 3/2 {
       \override Slur.ratio = #'1
       #(BogenKurve 4 #f)
-      #(KlammerZahl .3 -.5 #f)
       e ( g' c,)
-      #(KlammerZahl .3 -.4 #t)
       b!  ( g' c,)
       % _______________ % Takt  1 __ >
       f, ( as' c,)
-      #(KlammerZahl .3 -.4 #t)
       as ( as' c,)
       % _______________ % Takt  2 __ >
-      \TriolenZahlUnten
-      #(Triole 0 2 #t)
       \override Slur.ratio = #'.25
       #(BogenKurve 3 #f)
-      #(KlammerZahl -1 -6 #t)
       \clef violin
       g (
       \once\override Stem.direction = #1
       b' e,)
-      #(Triole 0 1 #t)
-      #(KlammerZahl -.5 -6 #f)
       des! (
       \once\override Stem.direction = #1
       b' e,)
       % _______________ % Takt  3 __ >
-      #(Triole 0 1.6 #t)
       as, ( as' f)
-      #(Triole 0 1 #t)
       c ( as' f)
       % _______________ % Takt  4 __ >
-      \TriolenZahlOben
       \override Slur.ratio = #'1
       #(BogenKurve 4 #f)
-      #(KlammerZahl -.2 -.3 #f)
       \clef bass
       b,, ( des' g,)
-      #(KlammerZahl .3 -.3 #t)
       f ( des' g,)
       % _______________ % Takt  5 __ >
       c, ( c' as)
-      #(KlammerZahl .3 -.3 #t)
       f ( c' as)
       % _______________ % Takt  6 __ >
       #(Bogen 0 .2 #t)
       c, ( e' b)
-      #(KlammerZahl .3 -.3 #t)
       g ( e' b)
       % _______________ % Takt  7 __ >
       \override TupletNumber.avoid-slur = #'outside
-      \TriolenZahlWeg
       #(Bogen 0 -.3 #f)
       f ( f' c) as ( f' des)
       % _______________ % Takt  8 __ >
@@ -1106,7 +1033,7 @@ links = \relative c{
     % _______________ % Takt 18 __ >
     e) r r2
     % _______________ % Takt 19 __ >
-    \KlammerWeg\ViertelBalken\HalbeSpanner\TriolenZahlOben
+    \HalbeSpanner
     \tuplet 3/2 {
       #(Bogen 0 -.4 #f)
       e,4 ( g' c,) b ( g' c,)
@@ -1194,7 +1121,7 @@ links = \relative c{
     % _______________ % Takt 49 __ >
     r1
     % _______________ % Takt 50 __ >
-    \KlammerWeg\ViertelBalken\HalbeSpanner\TriolenZahlOben
+    \HalbeSpanner
     \tuplet 3/2 {
       #(Bogen 0 -.4 #f)
       e,4 ( g' c,) b ( g' c,)
@@ -1220,7 +1147,6 @@ links = \relative c{
       % _______________ % Takt 56 __ >
       c, ( e' b) g ( e' b)
       % _______________ % Takt 57 __ >
-      \TriolenZahlWeg
       f ( f' c) as ( f' des)
       % _______________ % Takt 58 __ >
       #(Bogen 0 -.4 #f)
@@ -1252,7 +1178,6 @@ links = \relative c{
       f, ( as' c,) b ( g' des)
     }
     % _______________ % Takt 67 __ >
-    \HalbExtraSpace
     <<
       {
         \tieNeutral
@@ -1295,10 +1220,6 @@ links = \relative c{
   >>
   \layout{
     \context { \Score \override SpacingSpanner.spacing-increment = #1.4 }
-    \context {
-      \PianoStaff
-      \override VerticalAlignment.forced-distance = #15.6
-    }
   }
   \midi {
     \tempo 2=112
