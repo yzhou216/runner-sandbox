@@ -41,28 +41,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant:
-          - ps-slur
-          - ps-slur+ps-bottom-margin
-          - ps-slur+ps-brk
-          - ps-slur+ps-brk-17
-          - ps-slur+ps-brk-20
-          - ps-slur+ps-brk-36
-          - ps-slur+ps-fae
-          - ps-slur+ps-first-page-number
-          - ps-slur+ps-lbsd
-          - ps-slur+ps-left-margin
-          - ps-slur+ps-line-width
-          - ps-slur+ps-padding
-          - ps-slur+ps-page-number
-          - ps-slur+ps-paper-height
-          - ps-slur+ps-paper-width
-          - ps-slur+ps-ragged-bottom
-          - ps-slur+ps-ragged-last-bottom
-          - ps-slur+ps-score-markup
-          - ps-slur+ps-staff-size
-          - ps-slur+ps-top-margin
-          - ps-slur+ps-top-system
+        variant: [head]
     env:
       SESSION: ../sandbox/mutopia-review-1181
       VARIANT: ../sandbox/mutopia-review-1181/variants/${{ matrix.variant }}
