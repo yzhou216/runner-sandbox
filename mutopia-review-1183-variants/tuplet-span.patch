@@ -1,0 +1,68 @@
+diff --git a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily
+index 9c9d30248..320f41543 100644
+--- a/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily
++++ b/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily
+@@ -4,7 +4,6 @@ pMarkings = {\tempo "Allegro" \time 3/4 \key d \major s2.*104 \bar "|."}
+ incmidi = "midi3.ily"
+ 
+ violinI = \relative c''' {
+-  \tupletSpan 4
+   R2.*3 |
+   \tuplet 3/2 {
+     r8 a g fis g e d e cis |
+@@ -112,7 +111,6 @@ violinI = \relative c''' {
+ }
+ 
+ violinII = \relative c''' {
+-  \tupletSpan 4
+   R2.*3 |
+   \tuplet 3/2 {
+     r8 a g fis g e d e cis |
+@@ -217,7 +215,6 @@ violinII = \relative c''' {
+ }
+ 
+ violinIII = \relative c''' {
+-  \tupletSpan 4
+   \tuplet 3/2 {
+     r8 a_"Solo" g fis( e) d b'( a) g |
+     a fis e d a' g fis( g) a |
+@@ -327,7 +324,6 @@ violinIII = \relative c''' {
+ }
+ 
+ violinIV = \relative c''' {
+-  \tupletSpan 4
+   R2.*3 |
+   \tuplet 3/2 {
+     r8 a g fis g e d e cis |
+@@ -420,7 +416,6 @@ violinIV = \relative c''' {
+ }
+ 
+ violaI = \relative c'' {
+-  \tupletSpan 4
+   R2.*3 |
+   a4 r a |
+   d, r b' |
+@@ -490,7 +485,6 @@ violaI = \relative c'' {
+ }
+ 
+ violaII = \relative c' {
+-  \tupletSpan 4
+   R2.*3 |
+   fis4 r d |
+   d r e |
+@@ -560,7 +554,6 @@ violaII = \relative c' {
+ }
+ 
+ cello = \relative c {
+-  \tupletSpan 4
+   d2 g4 |
+   fis2 d4 |
+   e a, cis |
+@@ -680,7 +673,6 @@ cello = \relative c {
+ bass = <<
+ 
+   \relative c {
+-    \tupletSpan 4
+     d2 g4 |
+     fis2 d4 |
+     e a, cis |
