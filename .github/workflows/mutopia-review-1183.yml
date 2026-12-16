@@ -1,0 +1,108 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1183 (treewide/entries) with the
+# build of #1172 (build-system at TOOLING).
+#
+# engrave new  applies the rewritten commits of the branch from
+#              patches-new/ and engraves pieces-new.txt with check-pieces
+#              and check-glyphs, then MozartWA/KV525/eine-kleine-nachtmusik-mvt1
+#              alone, which fails without #1186, and again with the KV525
+#              changes of a0334f842 of #1186 from kv525-1186.patch.
+# engrave old  applies the commits of the branch before the review, at
+#              0e40837db, from patches-old/ and engraves MozartWA/KV130/k130.
+# compare      compares the MIDI notes and the "cresc." texts of k130 in
+#              the two trees with compare.sh.
+name: mutopia review-1183
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: 8851d824467f15bec1f1980c47edf576d37810ec
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.tree }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [new, old]
+    env:
+      DIR: ../sandbox/mutopia-review-1183
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the commits
+        run: |
+          mkdir -p logs
+          git apply --index "$DIR/patches-${{ matrix.tree }}"/*.patch
+          git diff --cached --stat | tee logs/changes.txt
+      - name: Engrave the pieces
+        run: |
+          pieces=$(tr '\n' ' ' <"$DIR/pieces-${{ matrix.tree }}.txt")
+          nix develop --command make --keep-going --jobs=4 PIECES_UNDER="$pieces" check-pieces check-glyphs 2>&1 |
+            tee logs/make.log
+      - name: Engrave KV525 without and with the changes of #1186
+        if: matrix.tree == 'new'
+        run: |
+          piece=MozartWA/KV525/eine-kleine-nachtmusik-mvt1
+          if nix develop --command make PIECES_UNDER="$piece" check-pieces >logs/kv525-alone.log 2>&1; then
+            echo "kv525 alone: engraved" | tee logs/kv525.txt
+          else
+            echo "kv525 alone: failed" | tee logs/kv525.txt
+          fi
+          cp "build/logs/$piece.log" logs/kv525-alone-lilypond.log
+          git apply --index "$DIR/kv525-1186.patch"
+          nix develop --command make PIECES_UNDER="$piece" check-pieces check-glyphs 2>&1 | tee logs/kv525-1186.log
+          echo "kv525 with #1186: engraved" | tee -a logs/kv525.txt
+      - name: Pack the results
+        if: always()
+        run: tar --create --ignore-failed-read --file=results.tar logs build/logs build/meta build/glyphs.txt dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.tree }}
+          path: mutopia/results.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: results-*
+      - name: Compare k130 of the two trees
+        run: |
+          for tree in new old; do
+            mkdir -p "$tree" && tar --extract --file="results-$tree/results.tar" --directory="$tree"
+          done
+          sudo apt-get install --yes --quiet poppler-utils >/dev/null
+          bash mutopia-review-1183/compare.sh old new | tee compare.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compare
+          path: compare.txt
+          retention-days: 30

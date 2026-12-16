@@ -1,0 +1,95 @@
+From b9404a1c45efe76b08916ec323ceef39eec3b574 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 08:07:00 -0800
+Subject: [PATCH 3/5] MozartWA/KV130/k130: replace \deprecatedcresc with \cresc
+
+LilyPond 2.26 no longer has \deprecatedcresc, which convert-ly wrote in
+2014 for -\cresc, a "cresc." markup that defs.ly defines.  Write it as
+<>\cresc, which starts the text crescendo at the next note, as
+\deprecatedcresc did, in violin1-i.ly, violin2-i.ly, violin1-iii.ly, and
+violin2-iii.ly.  Remove the two definitions of cresc in defs.ly, which
+no file uses otherwise, so that \cresc is the text crescendo of LilyPond
+and not a markup, which LilyPond ignores there.
+---
+ ftp/MozartWA/KV130/k130/k130-lys/defs.ly        | 2 --
+ ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly   | 2 +-
+ ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly | 2 +-
+ ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly   | 2 +-
+ ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly | 2 +-
+ 5 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/defs.ly b/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+index 6ad6038a9..dffc53f5c 100644
+--- a/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+@@ -34,7 +34,6 @@ lowerDynamics = \once \override DynamicText.extra-offset = #'(0 . -1.0)
+ 
+ LowerDynamics = \once \override DynamicText.extra-offset = #'(0 . -1.5)
+ 
+-cresc = #'(italic "cresc.")
+ decresc = #'(italic "decresc.")
+ staccato = #'(italic "staccato")
+ legato = #'(italic "legato")
+@@ -130,7 +129,6 @@ parentShift = \once \override TextScript.extra-offset = #'(-1.0 . 0.0)
+ 
+ ParentShift = \once \override TextScript.extra-offset = #'(-1.5 . 0.0)
+ 
+-cresc = \markup { \large { \italic cresc. } }
+ decresc = \markup { \large { \italic decresc. } }
+ 
+ % General markings and annotations for each movement
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly b/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+index e71816c28..f564fb1ec 100644
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+@@ -41,7 +41,7 @@ violinIFirstMov =  \relative f'' {
+     | f2\p es
+     | d4 r r f'8( d)
+     | \grace { c8 } bes4 a8 bes g4 c
+-    | \LowerText a4:16\deprecatedcresc bes8: c: d: e: f: g:
++    | \LowerText a4:16 <>\cresc bes8: c: d: e: f: g:
+     | a2: a:
+ 
+     % 20
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly b/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly
+index cbc98d1d2..176234d25 100644
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly
+@@ -62,7 +62,7 @@ violinIThirdMov =  \relative c'' {
+     | gis'2.\p
+     | a
+     | b
+-    | c8( b) c(\deprecatedcresc b) c( b)
++    | c8( b) c( <>\cresc b) c( b)
+     | c4\f e, d\trill
+     | c2
+   }
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly b/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
+index 262ce0142..9361bab00 100644
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
+@@ -26,7 +26,7 @@ violinIIFirstMov =  \relative f' {
+     | c8\p c4 c c c8
+     | bes bes4 bes bes d8
+     | <g, e'>8 <g e'>4 <g e'> <g e'> <g e'>8
+-    | f'4:\deprecatedcresc g8: a: bes:\f c: d: e:
++    | f'4: <>\cresc g8: a: bes:\f c: d: e:
+     | f2: f:
+ 
+     % 20
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly b/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly
+index 6efbb4cd3..f98337c36 100644
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly
+@@ -58,7 +58,7 @@ violinIIThirdMov =  \relative c' {
+     | r d'\p d
+     | r c c
+     | r d d
+-    | es8( d) es(\deprecatedcresc d) es( d)
++    | es8( d) es( <>\cresc d) es( d)
+     | e!4\f c b\trill
+     | c2
+   }
+-- 
+2.56.1
+

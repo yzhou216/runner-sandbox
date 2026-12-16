@@ -1,0 +1,29 @@
+From 3619299a8c81597448904a7ebe3270b30216b587 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 14 Dec 2026 13:14:28 -0800
+Subject: [PATCH 5/5] HaydnFJ/O76/op76-n1: replace \deprecatedcresc with \cresc
+
+LilyPond 2.26 no longer has \deprecatedcresc, which 1/iv-violoncello.ily
+sets before the triplets of bar 46, where the other three parts have
+\cresc.  \cresc on g, the first note of the triplets, starts the text
+crescendo where \deprecatedcresc did.
+---
+ ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/1/iv-violoncello.ily | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/1/iv-violoncello.ily b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/1/iv-violoncello.ily
+index a77c3e786..12eebe545 100644
+--- a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/1/iv-violoncello.ily
++++ b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/1/iv-violoncello.ily
+@@ -56,7 +56,7 @@ celloFourthMov =  \relative e, {
+     | \tuplet 3/2 { bes,[ d f] bes[-> a g] f[ es d] c[\p bes a] }
+     | \tuplet 3/2 { bes[ c bes] a[ c f] bes,[ c bes] a[ c f] }
+     | \tuplet 3/2 { bes,[ d f] bes[-> a g] f[ es d] c[ bes a] }
+-    | \deprecatedcresc \tuplet 3/2 { g[ bes d] g[ f es] d[ c bes] a![ g f] }
++    | \tuplet 3/2 { g[\cresc bes d] g[ f es] d[ c bes] a![ g f] }
+     | \tuplet 3/2 { es[ g bes] es[ d c] bes[ as g] f[ es d] }
+     | \tuplet 3/2 { c[ es g] c[ es g] c[ d c] bes[ c bes] }
+     | a2\f bes
+-- 
+2.56.1
+

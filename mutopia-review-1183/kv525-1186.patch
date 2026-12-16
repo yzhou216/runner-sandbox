@@ -1,0 +1,546 @@
+diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/cello.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/cello.ly
+index f0b59d8f6..a93837a24 100644
+--- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/cello.ly
++++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/cello.ly
+@@ -1,11 +1,11 @@
+-\version "2.10.0"
++\version "2.26.0"
+ 
+ \include "functions.ly"
+ 
+ cello = \new Voice {
+   \set Staff.midiInstrument = "cello"
+-  \set Score.markFormatter = #format-mark-box-barnumbers
+-  \override MultiMeasureRest #'expand-limit = 1
++  \set Score.rehearsalMarkFormatter = #format-mark-box-barnumbers
++  \override MultiMeasureRest.expand-limit = 1
+ 
+   \clef bass
+   \key g \major
+@@ -35,9 +35,9 @@ cello = \new Voice {
+       c4 c d d
+       g8\sf g g g g\p g g g %% sforzando
+       g\sf g g g g\p g g g
+-      g g g g \cresc g g g g
++      g g g g g\cresc g g g
+       g g fis fis g g e e
+-      \endcresc d1\f
++      d1\!\f
+       d
+       d8 e fis e d e fis d
+       g a b a g a b gis
+@@ -125,9 +125,9 @@ cello = \new Voice {
+     c4 c d d
+     g8\sf g g g g\p g g g %% sforzando
+     g\sf g g g g\p g g g
+-    g g g g \cresc g g g g
++    g g g g g\cresc g g g
+     g g fis fis g g e e
+-    \endcresc d1\f
++    d1\!\f
+     d
+     d8 d d d d d d d
+     d d d d d4 r
+@@ -179,6 +179,7 @@ cello = \new Voice {
+ }
+ 
+ \book {
++  \bookOutputName "cello"
+   \header {
+     \include "headers.ly"
+     instrument = "Cello & Double Bass"
+@@ -191,7 +192,7 @@ cello = \new Voice {
+     \layout {}
+   }
+   \paper {
+-    #(layout-set-staff-size (* 6 mm))
++    #(layout-set-absolute-staff-size (* 6 mm))
+     ragged-bottom = ##f
+     ragged-last-bottom = ##f
+   }
+diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/eine-kleine-nachtmusik-mvt1.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/eine-kleine-nachtmusik-mvt1.ly
+index 8ef6b47dc..d6f051f47 100644
+--- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/eine-kleine-nachtmusik-mvt1.ly
++++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/eine-kleine-nachtmusik-mvt1.ly
+@@ -1,4 +1,4 @@
+-\version "2.10.0"
++\version "2.26.0"
+ 
+ \include "violin1.ly"
+ \include "violin2.ly"
+@@ -26,7 +26,7 @@ mvtOne = \new StaffGroup <<
+     \layout {}
+   }
+   \paper {
+-    #(layout-set-staff-size (* 4.4 mm))
++    #(layout-set-absolute-staff-size (* 4.4 mm))
+     %%system-count = 20 %% can't do this for letter
+     ragged-bottom = ##f
+     ragged-last-bottom = ##f
+@@ -37,7 +37,7 @@ mvtOne = \new StaffGroup <<
+   \score {
+     \iftop \unfoldRepeats \withmidi \mvtOne
+     \midi {
+-      \context { \Score tempoWholesPerMinute = #(ly:make-moment 144 4) }
++      \tempo 4 = 144
+     }
+   }
+ }
+diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/functions.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/functions.ly
+index d3d8d2e4f..142848fb0 100644
+--- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/functions.ly
++++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/functions.ly
+@@ -1,11 +1,11 @@
+-\version "2.10.0"
++\version "2.26.0"
+ 
+ %% Common music functions
+ 
+ %% Creates a staff with the supplied name and voice context
+-namedStaff = #(define-music-function (parser location name music) (string? ly:music?) #{
++namedStaff = #(define-music-function (name music) (string? ly:music?) #{
+   \new Staff {
+-    \set Staff.instrumentName = #$name
++    \set Staff.instrumentName = #name
+     $music
+   }
+                 #})
+@@ -13,8 +13,8 @@ namedStaff = #(define-music-function (parser location name music) (string? ly:mu
+ %% Are we in a toplevel file?
+ %#(define istop (lambda (parser location) (let* (
+ #(define (istop parser location) (let* (
+-                                         (filename (car (ly:input-file-line-char-column location)))
+-                                         (output (ly:parser-output-name parser))
++                                         (filename (basename (car (ly:input-file-line-char-column location))))
++                                         (output (ly:parser-output-name))
+                                          (outlen (string-length output)))
+                                    (or
+                                     (string=? filename output)
+@@ -27,27 +27,27 @@ namedStaff = #(define-music-function (parser location name music) (string? ly:mu
+                                    ))
+ 
+ %% Returns the music expression only if this is the toplevel file
+-iftop = #(define-music-function (parser location music) (ly:music?)
+-           (if (istop parser location) music (make-music 'SequentialMusic 'void #t)))
++iftop = #(define-music-function (music) (ly:music?)
++           (if (istop (*parser*) (*location*)) music (make-music 'SequentialMusic 'void #t)))
+ 
+ %% Returns the music expression only if this is not the toplevel file
+-ifntop = #(define-music-function (parser location music) (ly:music?)
+-            (if (istop parser location) (make-music 'SequentialMusic 'void #t) music))
++ifntop = #(define-music-function (music) (ly:music?)
++            (if (istop (*parser*) (*location*)) (make-music 'SequentialMusic 'void #t) music))
+ 
+ %% Tags the music expression with #'midi
+-ifmidi = #(define-music-function (parser location music) (ly:music?)
++ifmidi = #(define-music-function (music) (ly:music?)
+             #{ \tag #'midi $music #})
+ 
+ %% Filters out music tagged with #'midi
+-nomidi = #(define-music-function (parser location music) (ly:music?)
++nomidi = #(define-music-function (music) (ly:music?)
+             #{ \removeWithTag #'midi $music #})
+ 
+ %% Tags the music expression with #'nmidi
+-ifnmidi = #(define-music-function (parser location music) (ly:music?)
++ifnmidi = #(define-music-function (music) (ly:music?)
+              #{ \tag #'nmidi $music #})
+ 
+ %% Filters out music tagged with #'nmidi
+-withmidi = #(define-music-function (parser location music) (ly:music?)
++withmidi = #(define-music-function (music) (ly:music?)
+               #{ \removeWithTag #'nmidi $music #})
+ 
+ %% Tags music expression A with #'nmidi and the music expression B with #'midi
+@@ -56,5 +56,5 @@ withmidi = #(define-music-function (parser location music) (ly:music?)
+ %% programming error: minimise_least_squares ():  Nothing to minimise
+ %% and the music from point onwards is not laid out correctly.
+ %% (might have something to do with the extra open slur in the midi-only part)
+-ifemidi = #(define-music-function (parser location musicA musicB) (ly:music? ly:music?)
++ifemidi = #(define-music-function (musicA musicB) (ly:music? ly:music?)
+              #{ \tag #'nmidi $musicA \tag #'midi $musicB #})
+diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/headers.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/headers.ly
+index 71d4f96ed..3b72c0533 100644
+--- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/headers.ly
++++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/headers.ly
+@@ -1,4 +1,4 @@
+-\version "2.10.0"
++\version "2.26.0"
+ \include "mutopiaheaders.ly"
+ title = "Eine kleine Nachtmusik"
+ subtitle = "Movement 1"
+diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/mutopiaheaders.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/mutopiaheaders.ly
+index 355bed3ed..07586de11 100644
+--- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/mutopiaheaders.ly
++++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/mutopiaheaders.ly
+@@ -1,4 +1,4 @@
+-\version "2.10.0"
++\version "2.26.0"
+ mutopiatitle = "Eine kleine Nachtmusik (1st movement)"
+ mutopiacomposer = "MozartWA"
+ mutopiaopus = "KV 525"
+@@ -11,4 +11,4 @@ maintainer = "Anonymous"
+ maintainerEmail = "gnomino@hotmail.com"
+ lastupdated = "2006-12-31"
+ footer = "Mutopia-2007/01/01-900"
+-tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
++tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url "http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url "http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url "http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/viola.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/viola.ly
+index 10f851be5..4775092ad 100644
+--- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/viola.ly
++++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/viola.ly
+@@ -1,11 +1,11 @@
+-\version "2.10.0"
++\version "2.26.0"
+ 
+ \include "functions.ly"
+ 
+ viola = \new Voice {
+   \set Staff.midiInstrument = "viola"
+-  \set Score.markFormatter = #format-mark-box-barnumbers
+-  \override MultiMeasureRest #'expand-limit = 1
++  \set Score.rehearsalMarkFormatter = #format-mark-box-barnumbers
++  \override MultiMeasureRest.expand-limit = 1
+ 
+   \clef alto
+   \key g \major
+@@ -35,9 +35,9 @@ viola = \new Voice {
+       c,4 c8 c a4 a8 a
+       g\sf g g g g\p g g g %% sforzando
+       g\sf g g g g\p g g g
+-      g g' g g \cresc g g a a
++      g g' g g g\cresc g a a
+       g g fis fis g g e e
+-      \endcresc \repeat tremolo 8 <a d,>16\f \repeat tremolo 8 <a e> %% forte
++      <>\! \repeat tremolo 8 <a d,>16\f \repeat tremolo 8 <a e> %% forte
+       \repeat tremolo 8 <a d,> \repeat tremolo 8 <a e>
+       fis8 g a g fis g a fis
+       b a g a b a gis b
+@@ -126,9 +126,9 @@ viola = \new Voice {
+     c,4 c8 c a4 a8 a
+     g\sf g g g g\p g g g %% sforzando
+     g\sf g g g g\p g g g
+-    g g' g g \cresc g g a a
++    g g' g g g\cresc g a a
+     g g fis fis g g e e
+-    \endcresc \repeat tremolo 8 <a d,>16\f \repeat tremolo 8 <a e> %% forte
++    <>\! \repeat tremolo 8 <a d,>16\f \repeat tremolo 8 <a e> %% forte
+     \repeat tremolo 8 <a d,> \repeat tremolo 8 <a e>
+     \repeat tremolo 4 <a d,> \repeat tremolo 4 <a e> \repeat tremolo 4 <a d,> \repeat tremolo 4 <a e>
+     <a d,>8 d,, d d d4 r
+@@ -180,6 +180,7 @@ viola = \new Voice {
+ }
+ 
+ \book {
++  \bookOutputName "viola"
+   \header {
+     \include "headers.ly"
+     instrument = "Viola"
+@@ -192,7 +193,7 @@ viola = \new Voice {
+     \layout {}
+   }
+   \paper {
+-    #(layout-set-staff-size (* 6 mm))
++    #(layout-set-absolute-staff-size (* 6 mm))
+     ragged-bottom = ##f
+     ragged-last-bottom = ##f
+   }
+diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin1.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin1.ly
+index a90be6c51..783ceec86 100644
+--- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin1.ly
++++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin1.ly
+@@ -1,11 +1,11 @@
+-\version "2.10.0"
++\version "2.26.0"
+ 
+ \include "functions.ly"
+ 
+ violinOne = \new Voice {
+   \set Staff.midiInstrument = "violin"
+-  \set Score.markFormatter = #format-mark-box-barnumbers
+-  \override MultiMeasureRest #'expand-limit = 1
++  \set Score.rehearsalMarkFormatter = #format-mark-box-barnumbers
++  \override MultiMeasureRest.expand-limit = 1
+ 
+   \clef treble
+   \key g \major
+@@ -35,9 +35,9 @@ violinOne = \new Voice {
+       b( a) a-. a-. g( fis e fis)
+       <g g,>2~\sf <g g,>8 \ifemidi { g16\p\trill( } { a32\p( g } fis32 g a8 fis) %% sforzando
+       b2~\sf b8 \ifemidi { b16\p\trill( } { c32\p( b } a32 b c8 a)
+-      \repeat tremolo 8 d16 \cresc \repeat tremolo 4 e \repeat tremolo 4 fis
++      \repeat tremolo 8 d16 <>\cresc \repeat tremolo 4 e \repeat tremolo 4 fis
+       \repeat tremolo 4 g \repeat tremolo 4 a \repeat tremolo 4 b \repeat tremolo 4 cis
+-      \endcresc d4.\f a8 cis8.( a16) cis8.( a16) %% \forte
++      d4.\!\f a8 cis8.( a16) cis8.( a16) %% \forte
+       d4.( a8) cis8.( a16) cis8.( a16)
+       d8 <d fis,>4 <d fis,> <d fis,> <<
+         { d8~ d }
+@@ -49,32 +49,32 @@ violinOne = \new Voice {
+       %% secondary theme
+ 
+       \break \mark \default
+-      a'4.\p( \times 2/3 { g16 fis e } d8) r b' r
++      a'4.\p( \tuplet 3/2 { g16 fis e } d8) r b' r
+       g r e r a r r4
+-      fis4.( \times 2/3 { e16 d cis } b8)  r g' r
++      fis4.( \tuplet 3/2 { e16 d cis } b8)  r g' r
+       fis2( e4) r
+       r8 a-. a-. a-. a-. a-. a-. a-.
+       a-. a-. a-. a-. a-. a-. b-. cis-.
+       cis( d) r b b( a) r cis,
+       d4 r8 a'-. d( cis b a)
+-      \ifemidi { \pitchedTrill b\trill( cis } \times 2/3 { b16 cis b } a8) r a-. a-. a-. a-. a-.
+-      \ifemidi { \pitchedTrill b\trill( cis } \times 2/3 { b16 cis b } a8) r a d( cis b a)
+-      \ifemidi { \pitchedTrill b\trill( cis } \times 2/3 { b16 cis b } a8) r a-. a-. a-. a-. a-.
+-      \ifemidi { \pitchedTrill b\trill( cis } \times 2/3 { b16 cis b } a8) r4 <b b,>4.\f \times 2/3 { a16( g fis }
+-      g4) r <a a,>4. \times 2/3 { g16( fis e }
++      \ifemidi { \pitchedTrill b\trill( cis } \tuplet 3/2 { b16 cis b } a8) r a-. a-. a-. a-. a-.
++      \ifemidi { \pitchedTrill b\trill( cis } \tuplet 3/2 { b16 cis b } a8) r a d( cis b a)
++      \ifemidi { \pitchedTrill b\trill( cis } \tuplet 3/2 { b16 cis b } a8) r a-. a-. a-. a-. a-.
++      \ifemidi { \pitchedTrill b\trill( cis } \tuplet 3/2 { b16 cis b } a8) r4 <b b,>4.\f \tuplet 3/2 { a16( g fis }
++      g4) r <a a,>4. \tuplet 3/2 { g16( fis e }
+       fis4) r b8( cis16 d cis8) b-.
+       b( a) fis-. a-. a( g) fis-. e-.
+       d4 r8 a'\p d( cis b a)
+-      \ifemidi { \pitchedTrill b\trill( cis } \times 2/3 { b16 cis b } a8) r a-. a-. a-. a-. a-.
+-      \ifemidi { \pitchedTrill b\trill( cis } \times 2/3 { b16 cis b } a8) r a d( cis b a)
+-      \ifemidi { \pitchedTrill b\trill( cis } \times 2/3 { b16 cis b } a8) r a-. a-. a-. a-. a-.
+-      \ifemidi { \pitchedTrill b\trill( cis } \times 2/3 { b16 cis b } a8) r4 <b b,>4.\f \times 2/3 { a16( g fis }
+-      g4) r <a a,>4. \times 2/3 { g16( fis e }
++      \ifemidi { \pitchedTrill b\trill( cis } \tuplet 3/2 { b16 cis b } a8) r a-. a-. a-. a-. a-.
++      \ifemidi { \pitchedTrill b\trill( cis } \tuplet 3/2 { b16 cis b } a8) r a d( cis b a)
++      \ifemidi { \pitchedTrill b\trill( cis } \tuplet 3/2 { b16 cis b } a8) r a-. a-. a-. a-. a-.
++      \ifemidi { \pitchedTrill b\trill( cis } \tuplet 3/2 { b16 cis b } a8) r4 <b b,>4.\f \tuplet 3/2 { a16( g fis }
++      g4) r <a a,>4. \tuplet 3/2 { g16( fis e }
+       fis4) r b8( cis16 d cis8) b-.
+       b( a) fis-. a-. a( g) fis-. e-.
+-      d a b cis d-. d-. \ifemidi { e\trill( } \times 2/3 { e16 fis e } d16 e %% tutti
+-      fis8) cis d e fis fis \ifemidi { g\trill( } \times 2/3 { g16 a g } fis16 g
+-      a8) a \ifemidi { ais\trill( } \times 2/3 { ais16 b ais } gis16 ais b4) r
++      d a b cis d-. d-. \ifemidi { e\trill( } \tuplet 3/2 { e16 fis e } d16 e %% tutti
++      fis8) cis d e fis fis \ifemidi { g\trill( } \tuplet 3/2 { g16 a g } fis16 g
++      a8) a \ifemidi { ais\trill( } \tuplet 3/2 { ais16 b ais } gis16 ais b4) r
+       b,4.\p( e8) d( cis b a)
+       d r fis r d r r4
+ 
+@@ -89,16 +89,16 @@ violinOne = \new Voice {
+     a fis dis fis b,4 r
+ 
+     r r8 g'8\p c( b a g)
+-    \ifemidi { a\trill( } \times 2/3 { a16 b a } g8) r g-. g-. g-. g-. g-.
+-    \ifemidi { a\trill( } \times 2/3 { a16 b a } g8) r g c( b a g)
+-    \ifemidi { a\trill( } \times 2/3 { a16 b a } g8) r g g g g g
+-    \ifemidi { a\trill( } \times 2/3 { a16 b a } g8) r g c( b a g)
+-    \ifemidi { a\trill( } \times 2/3 { a16 b a } gis8) r gis gis gis gis gis
+-    \ifemidi { b\trill( } \times 2/3 { b16 c b } a8) r a c( bes a g)
+-    \ifemidi { g\trill( } \times 2/3 { g16 a g } fis8) r fis fis fis fis fis
+-    \ifemidi { a\trill( } \times 2/3 { a16 b a } g8) r es g( f es d)
+-    \ifemidi { d\trill( } \times 2/3 { d16 e d } cis8) r cis cis cis cis cis
+-    \ifemidi { e\trill( } \times 2/3 { e16 fis e } d8) r d,\f( e fis g a %% forte
++    \ifemidi { a\trill( } \tuplet 3/2 { a16 b a } g8) r g-. g-. g-. g-. g-.
++    \ifemidi { a\trill( } \tuplet 3/2 { a16 b a } g8) r g c( b a g)
++    \ifemidi { a\trill( } \tuplet 3/2 { a16 b a } g8) r g g g g g
++    \ifemidi { a\trill( } \tuplet 3/2 { a16 b a } g8) r g c( b a g)
++    \ifemidi { a\trill( } \tuplet 3/2 { a16 b a } gis8) r gis gis gis gis gis
++    \ifemidi { b\trill( } \tuplet 3/2 { b16 c b } a8) r a c( bes a g)
++    \ifemidi { g\trill( } \tuplet 3/2 { g16 a g } fis8) r fis fis fis fis fis
++    \ifemidi { a\trill( } \tuplet 3/2 { a16 b a } g8) r es g( f es d)
++    \ifemidi { d\trill( } \tuplet 3/2 { d16 e d } cis8) r cis cis cis cis cis
++    \ifemidi { e\trill( } \tuplet 3/2 { e16 fis e } d8) r d,\f( e fis g a %% forte
+     c bes) r fis( g a bes cis
+     e d) r d\p( e fis g a
+     bes4 b c cis)
+@@ -128,9 +128,9 @@ violinOne = \new Voice {
+     b( a) a-. a-. g( fis e fis)
+     <g g,>2~\sf <g g,>8 \ifemidi { g16\p\trill( } { a32\p( g } fis32 g a8 fis) %% sforzando
+     b2~\sf b8 \ifemidi { b16\p\trill( } { c32\p( b } a32 b c8 a)
+-    \repeat tremolo 8 d16 \cresc \repeat tremolo 4 e \repeat tremolo 4 fis
++    \repeat tremolo 8 d16 <>\cresc \repeat tremolo 4 e \repeat tremolo 4 fis
+     \repeat tremolo 4 g \repeat tremolo 4 a \repeat tremolo 4 b \repeat tremolo 4 cis
+-    \endcresc d4.\f a8 cis8.( a16) cis8.( a16) %% \forte
++    d4.\!\f a8 cis8.( a16) cis8.( a16) %% \forte
+     d4.( a8) cis8.( a16) cis8.( a16)
+     d8-. a-. cis-. a-. d-. a-. cis-. a-.
+     d d,, d d d4 r
+@@ -138,32 +138,32 @@ violinOne = \new Voice {
+     %% secondary theme
+ 
+     \break \mark \default
+-    d'4.\p( \times 2/3 { c16 b a } g8) r e' r
++    d'4.\p( \tuplet 3/2 { c16 b a } g8) r e' r
+     c r a r d r r4
+-    b'4.( \times 2/3 { a16 g fis } e8)  r c' r
++    b'4.( \tuplet 3/2 { a16 g fis } e8)  r c' r
+     b2( a4) r
+     r8 d-. d-. d-. d-. d-. d-. d-.
+     d-. d-. d-. d-. d( c a fis)
+     fis( g) r e e( d) r fis,
+     g4 r8 d'-. g( fis e d)
+-    \ifemidi { e\trill( } \times 2/3 { e16 fis e } d8) r d-. d-. d-. d-. d-.
+-    \ifemidi { e\trill( } \times 2/3 { e16 fis e } d8) r d g( fis e d)
+-    \ifemidi { e\trill( } \times 2/3 { e16 fis e } d8) r d-. d-. d-. d-. d-.
+-    \ifemidi { e\trill( } \times 2/3 { e16 fis e } d8) r4 <e e,>4.\f \times 2/3 { d16( c b }
+-    c4) r <d d,>4. \times 2/3 { c16( b a }
++    \ifemidi { e\trill( } \tuplet 3/2 { e16 fis e } d8) r d-. d-. d-. d-. d-.
++    \ifemidi { e\trill( } \tuplet 3/2 { e16 fis e } d8) r d g( fis e d)
++    \ifemidi { e\trill( } \tuplet 3/2 { e16 fis e } d8) r d-. d-. d-. d-. d-.
++    \ifemidi { e\trill( } \tuplet 3/2 { e16 fis e } d8) r4 <e e,>4.\f \tuplet 3/2 { d16( c b }
++    c4) r <d d,>4. \tuplet 3/2 { c16( b a }
+     b4) r e8( fis16 g fis8) e-.
+     e( d) b-. d-. d( c) b-. a-.
+     g4 r8 d'-. g( fis e d)
+-    \ifemidi { e\trill( } \times 2/3 { e16 fis e } d8) r d-. d-. d-. d-. d-.
+-    \ifemidi { e\trill( } \times 2/3 { e16 fis e } d8) r d g( fis e d)
+-    \ifemidi { e\trill( } \times 2/3 { e16 fis e } d8) r d-. d-. d-. d-. d-.
+-    \ifemidi { e\trill( } \times 2/3 { e16 fis e } d8) r4 e'4.\f \times 2/3 { d16( c b }
+-    c4) r <d d,>4. \times 2/3 { c16( b a }
++    \ifemidi { e\trill( } \tuplet 3/2 { e16 fis e } d8) r d-. d-. d-. d-. d-.
++    \ifemidi { e\trill( } \tuplet 3/2 { e16 fis e } d8) r d g( fis e d)
++    \ifemidi { e\trill( } \tuplet 3/2 { e16 fis e } d8) r d-. d-. d-. d-. d-.
++    \ifemidi { e\trill( } \tuplet 3/2 { e16 fis e } d8) r4 e'4.\f \tuplet 3/2 { d16( c b }
++    c4) r <d d,>4. \tuplet 3/2 { c16( b a }
+     b4) r e,8( fis16 g fis8) e-.
+     d-. g-. b-. d-. d( c) b-. a-.
+-    g d, e fis g g \ifemidi { a\trill( } \times 2/3 { a16 b a } g16 a %% tutti
+-    b8) fis g a b b \ifemidi { c\trill( } \times 2/3 { c16 d c } b16 c
+-    d8) d \ifemidi { dis\trill( } \times 2/3 { dis16 e dis } cis16 dis e4) r
++    g d, e fis g g \ifemidi { a\trill( } \tuplet 3/2 { a16 b a } g16 a %% tutti
++    b8) fis g a b b \ifemidi { c\trill( } \tuplet 3/2 { c16 d c } b16 c
++    d8) d \ifemidi { dis\trill( } \tuplet 3/2 { dis16 e dis } cis16 dis e4) r
+     e,4.\p( a8) g( fis e d)
+     d'( cis c b d cis c b)
+     e,4.( a8) g( fis e d)
+@@ -182,6 +182,7 @@ violinOne = \new Voice {
+ }
+ 
+ \book {
++  \bookOutputName "violin1"
+   \header {
+     \include "headers.ly"
+     instrument = "Violin 1"
+@@ -194,7 +195,7 @@ violinOne = \new Voice {
+     \layout {}
+   }
+   \paper {
+-    #(layout-set-staff-size (* 6 mm))
++    #(layout-set-absolute-staff-size (* 6 mm))
+     ragged-bottom = ##f
+     ragged-last-bottom = ##f
+   }
+diff --git a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin2.ly b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin2.ly
+index bd6bdbc58..839f87808 100644
+--- a/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin2.ly
++++ b/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1-lys/violin2.ly
+@@ -1,11 +1,11 @@
+-\version "2.10.0"
++\version "2.26.0"
+ 
+ \include "functions.ly"
+ 
+ violinTwo = \new Voice {
+   \set Staff.midiInstrument = "violin"
+-  \set Score.markFormatter = #format-mark-box-barnumbers
+-  \override MultiMeasureRest #'expand-limit = 1
++  \set Score.rehearsalMarkFormatter = #format-mark-box-barnumbers
++  \override MultiMeasureRest.expand-limit = 1
+ 
+   \clef treble
+   \key g \major
+@@ -35,9 +35,9 @@ violinTwo = \new Voice {
+       e4 e8 e c4 c8 c
+       b2~\sf b8 \ifemidi { b16\p\trill( } { c32\p b } a32 b c8 a) %% sforzando
+       g'2~\sf g8 \ifemidi { g16\p\trill( } { a32\p g } fis32 g a8 fis)
+-      \repeat tremolo 8 b16 \cresc \repeat tremolo 8 c
++      \repeat tremolo 8 b16 <>\cresc \repeat tremolo 8 c
+       \repeat tremolo 4 b \repeat tremolo 8 d \repeat tremolo 4 g
+-      \endcresc \repeat tremolo 8 fis\f \repeat tremolo 8 g %% forte
++      <>\! \repeat tremolo 8 fis\f \repeat tremolo 8 g %% forte
+       \repeat tremolo 8 fis \repeat tremolo 8 g
+       <fis d>8 <fis d>4 <fis d> <fis d> <fis d>8~(
+       <e d>) <e d>4 <e d> <e d> <e d>8
+@@ -47,11 +47,11 @@ violinTwo = \new Voice {
+       %% secondary theme
+ 
+       \break \mark \default
+-      a4.\p( \times 2/3 { g16 fis e } d8) r b' r
++      a4.\p( \tuplet 3/2 { g16 fis e } d8) r b' r
+       g r e r a r r4
+-      fis4.( \times 2/3 { e16 d cis } b8)  r g' r
++      fis4.( \tuplet 3/2 { e16 d cis } b8)  r g' r
+       fis2( e4) r
+-      a4.( \times 2/3 { g16 fis e } d8) r b' r
++      a4.( \tuplet 3/2 { g16 fis e } d8) r b' r
+       g r e r a r g r
+       g( fis) r g' g( fis) r g,
+       fis fis g g a a fis fis
+@@ -70,9 +70,9 @@ violinTwo = \new Voice {
+       e4) r <e a,>2(
+       d8) fis-. g-. a-. g( a16 b a8) g-.
+       g( fis) d-. fis-. fis( e) d-. cis-.
+-      d a b cis d-. d-. \ifemidi { e\trill( } \times 2/3 { e16 fis e } d16 e %% tutti
+-      fis8) cis d e fis fis \ifemidi { g\trill( } \times 2/3 { g16 a g } fis16 g
+-      a8) a \ifemidi { ais\trill( } \times 2/3 { ais16 b ais } gis16 ais b4) r
++      d a b cis d-. d-. \ifemidi { e\trill( } \tuplet 3/2 { e16 fis e } d16 e %% tutti
++      fis8) cis d e fis fis \ifemidi { g\trill( } \tuplet 3/2 { g16 a g } fis16 g
++      a8) a \ifemidi { ais\trill( } \tuplet 3/2 { ais16 b ais } gis16 ais b4) r
+       g,1\p(
+       fis8) r a r fis r r4
+ 
+@@ -126,9 +126,9 @@ violinTwo = \new Voice {
+     e4 e8 e c4 c8 c
+     b2~\sf b8 \ifemidi { b16\p\trill( } { c32\p b } a32 b c8 a) %% sforzando
+     g'2~\sf g8 \ifemidi { g16\p\trill( } { a32\p g } fis32 g a8 fis)
+-    \repeat tremolo 8 b16 \cresc \repeat tremolo 8 c
++    \repeat tremolo 8 b16 <>\cresc \repeat tremolo 8 c
+     \repeat tremolo 4 b \repeat tremolo 8 d \repeat tremolo 4 g
+-    \endcresc \repeat tremolo 8 fis\f \repeat tremolo 8 g %% forte
++    <>\! \repeat tremolo 8 fis\f \repeat tremolo 8 g %% forte
+     \repeat tremolo 8 fis \repeat tremolo 8 g
+     \repeat tremolo 4 fis \repeat tremolo 4 g \repeat tremolo 4 fis \repeat tremolo 4 g
+     fis8 d, d d d4 r
+@@ -136,11 +136,11 @@ violinTwo = \new Voice {
+     %% secondary theme
+ 
+     \break \mark \default
+-    d4.\p( \times 2/3 { c16 b a } g8) r e' r
++    d4.\p( \tuplet 3/2 { c16 b a } g8) r e' r
+     c r a r d r r4
+-    b'4.( \times 2/3 { a16 g fis } e8)  r c' r
++    b'4.( \tuplet 3/2 { a16 g fis } e8)  r c' r
+     b2( a4) r
+-    d4.( \times 2/3 { c16 b a } g8) r e' r
++    d4.( \tuplet 3/2 { c16 b a } g8) r e' r
+     c r a r d r c r
+     c( b) r c c( b) r c,
+     b b c c d d b b
+@@ -159,9 +159,9 @@ violinTwo = \new Voice {
+     a4) r  a2(
+     g8) b,-. c-. d-. c( d16 e d8) c-.
+     b-. d-. g-. b-. b( a) g-. fis-.
+-    g d, e fis g g \ifemidi { a\trill( } \times 2/3 { a16 b a } g16 a %% tutti
+-    b8) fis g a b b \ifemidi { c\trill( } \times 2/3 { c16 d c } b16 c
+-    d8) d \ifemidi { dis\trill( } \times 2/3 { dis16 e dis } cis16 dis e4) r
++    g d, e fis g g \ifemidi { a\trill( } \tuplet 3/2 { a16 b a } g16 a %% tutti
++    b8) fis g a b b \ifemidi { c\trill( } \tuplet 3/2 { c16 d c } b16 c
++    d8) d \ifemidi { dis\trill( } \tuplet 3/2 { dis16 e dis } cis16 dis e4) r
+     c,1\p(
+     b4) r r2
+     c1(
+@@ -180,6 +180,7 @@ violinTwo = \new Voice {
+ }
+ 
+ \book {
++  \bookOutputName "violin2"
+   \header {
+     \include "headers.ly"
+     instrument = "Violin 2"
+@@ -192,7 +193,7 @@ violinTwo = \new Voice {
+     \layout {}
+   }
+   \paper {
+-    #(layout-set-staff-size (* 6 mm))
++    #(layout-set-absolute-staff-size (* 6 mm))
+     ragged-bottom = ##f
+     ragged-last-bottom = ##f
+   }
