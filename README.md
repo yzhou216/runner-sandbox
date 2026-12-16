@@ -34,6 +34,13 @@ master in the snapshots.
 | hwv-a | hwv370 | remove `forced-distance`, `tupletNum`, `noTupletNum`, and the use of `\noTupletNum` |
 | tit-a | Titelouze-Conditor_alme_siderum-1er_verset | remove `forced-distance` |
 | final | all 13 | the pull request at 8240dc212 (tree of fe697192e) |
+| split | all 13 | the pull request at a9a506078: final without the two paper settings of Erlkoenig_alt.ly |
+| hwv370-violin-master | hwv370 | master 37e804ce2, with a `scores` file that lists only HWV370-violin.ly |
+
+From run 49748427567 on, the engrave job compares the MIDI notes with
+those of 8240dc212, the engrave-final artifact of run 49705143777, and the
+hwv370-violin job engraves variant hwv370-violin-master and fails unless
+LilyPond aborts on the assertion of LilyPond issue 6175.
 
 ## Runs
 
@@ -60,9 +67,26 @@ master in the snapshots.
   described in the pull request.  The remaining warnings are the HWV370
   bar checks (8 each) and the Fantasia slur (10) and beam slope (2)
   warnings.
+- 49748427567, after a second review: both jobs succeeded.
+  - split: 12 of 13 engraved, only op76-n1 fails, check-glyphs passes.
+    The 43 MIDI files have the same notes as 8240dc212.  Against the
+    published MIDI, 8 of the 12 pieces are the same, as for final, and
+    the warnings are those of final.  Erlkoenig_alt has 7 pages for A4
+    and letter, with the default space between systems; at 8240dc212,
+    `system-system-spacing = #0.1` left almost none.
+  - hwv370-violin-master: HWV370-violin.ly of master, engraved on its
+    own, aborts with "page-breaking.cc:1125: ... Assertion `my_index ==
+    0' failed", and the piece has no files.
 
 ## Outcome
 
 The pull request was rebuilt with cleanup commits for HWV370 (hwv-a),
 Fantasia (fan-b), rach-prelude23-05 (rach-a), and Titelouze (tit-a),
 and pushed as 8240dc212.
+
+After a second review, Erlkoenig_alt was split into four commits (remove
+the two paper spacing settings, remove the page break at the start of the
+score, convert-ly, rewrite six crescendos and decrescendos), with the
+paper settings removed before convert-ly, and the pull request was pushed
+as a9a506078 (variant split).  Its MIDI notes match 8240dc212, and master's
+HWV370-violin.ly alone aborts on the assertion of issue 6175.
