@@ -3,7 +3,7 @@
 % SPDX-License-Identifier: 0BSD OR CC0-1.0
 %
 % Bars 26 and 27 of the right hand of La Majestueuse
-% (RoyerJNP/PremierLivre, LaMajestueuse/score.ily, lines 49 and 50),
+% (RoyerJNP/PremierLivre, LaMajestueuse/score.ily, lines 59 and 60),
 % variant appoggiatura, with a left hand that strikes each downbeat.
 \version "2.26.0"
 \language "italiano"
