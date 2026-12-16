@@ -121,10 +121,10 @@ cueWhile =
 %  use this as \trCueWhile "violin1" "strings" #UP d, R1
 trCueWhile =
 #(define-music-function
-  (instrument name dir pitch music)
+  (instrument name dir mc music)
   (string? string? ly:dir? ly:pitch? ly:music?)
   #{
-    \transposedCueDuring $instrument #dir #pitch {
+    \transposedCueDuring $instrument #dir $mc {
       \once \override TextScript.direction = $dir
       \tag #'part s1*0-\markup { \tiny $name }
       $music

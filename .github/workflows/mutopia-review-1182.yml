@@ -4,11 +4,12 @@
 
 # Engraves pieces of MutopiaProject pull request 1182 with LilyPond 2.26.0
 # and the tooling of collection-pages at TOOLING.  Each job of the matrix
-# puts the files of its pieces in place, master at MASTER or the snapshot
-# in mutopia-review-1182/ftp, deletes dangling symbolic links, runs
-# variants/VARIANT.sh on them if there is one, engraves them with make
-# check-pieces check-glyphs, and compares the notes of their MIDI with
-# those that mutopiaproject.org publishes.
+# puts the files of its pieces in place, those of OLD or the snapshot in
+# mutopia-review-1182/ftp, deletes dangling symbolic links, engraves them
+# with make check-pieces check-glyphs, and compares the notes of their MIDI
+# with those that mutopiaproject.org publishes.  The compare job then
+# compares the two builds: the warnings of LilyPond, the note events of
+# each MIDI file, and the pages of each PDF.
 name: mutopia review-1182
 on: push
 concurrency:
@@ -17,7 +18,7 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: 0995ba90c8cafa4a26154b1a21e4fa7aadf04be4
-  MASTER: 37e804ce2a0c9cda49a1a489128dd9b7a8bb3e67
+  OLD: b8c5f7cda6f07b0c56348b45e9b41bddd668d4d0
 defaults:
   run:
     shell: bash
@@ -29,12 +30,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { variant: master, pieces: pieces.txt }
-          - { variant: branch, pieces: pieces.txt }
+        variant: [old, new]
     env:
       SESSION: ../sandbox/mutopia-review-1182
-      LIST: ../sandbox/mutopia-review-1182/${{ matrix.pieces }}
+      LIST: ../sandbox/mutopia-review-1182/pieces.txt
     defaults:
       run:
         shell: bash
@@ -54,8 +53,8 @@ jobs:
       - name: Put the files of the pieces in place
         run: |
           mapfile -t pieces <"$LIST"
-          if [[ '${{ matrix.variant }}' == master ]]; then
-            git fetch --depth=1 origin "$MASTER"
+          if [[ '${{ matrix.variant }}' == old ]]; then
+            git fetch --depth=1 origin "$OLD"
             for p in "${pieces[@]}"; do
               rm -rf -- "ftp/$p"
               git checkout FETCH_HEAD -- "ftp/$p"
@@ -72,10 +71,6 @@ jobs:
           for p in "${pieces[@]}"; do
             find "ftp/$p" -xtype l -print -delete
           done
-          variant=$SESSION/variants/${{ matrix.variant }}.sh
-          if [[ -f $variant ]]; then
-            bash -x "$variant"
-          fi
           git status --short | tail -n 40
           git diff --stat | tail -n 5
       - name: Engrave the pieces
@@ -98,4 +93,36 @@ jobs:
         with:
           name: evidence-${{ matrix.variant }}
           path: mutopia/evidence.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/download-artifact@v7
+        with:
+          path: artifacts
+      - name: Install pdftoppm
+        run: sudo apt-get install --yes --no-install-recommends poppler-utils
+      - name: Compare the builds
+        run: |
+          for v in old new; do
+            mkdir -p "build-$v"
+            tar --extract --file="artifacts/evidence-$v/evidence.tar" --directory="build-$v"
+          done
+          bash sandbox/mutopia-review-1182/compare-builds.sh build-old build-new \
+            sandbox/mutopia-review-1182/pieces.txt compare | tee compare.txt
+      - if: always()
+        run: |
+          mv compare.txt compare/ || true
+          tar --create --file=compare.tar --exclude=compare/unpacked compare
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compare
+          path: compare.tar
           retention-days: 30
