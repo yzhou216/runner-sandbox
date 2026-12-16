@@ -1,0 +1,100 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraves pieces of MutopiaProject pull request 1182 with LilyPond 2.26.0
+# and the tooling of collection-pages at TOOLING.  Each job of the matrix
+# puts the files of its pieces in place, master at MASTER or the snapshot
+# in mutopia-review-1182/ftp, runs variants/VARIANT.sh on them if there is
+# one, engraves them with make check-pieces check-glyphs, and compares the
+# notes of their MIDI with those that mutopiaproject.org publishes.
+name: mutopia review-1182
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: 0995ba90c8cafa4a26154b1a21e4fa7aadf04be4
+  MASTER: 37e804ce2a0c9cda49a1a489128dd9b7a8bb3e67
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { variant: branch, pieces: pieces.txt }
+          - { variant: b1, pieces: variants/b.pieces }
+          - { variant: b2, pieces: variants/b.pieces }
+          - { variant: b3, pieces: variants/b.pieces }
+          - { variant: s1, pieces: variants/s.pieces }
+          - { variant: s2, pieces: variants/s.pieces }
+          - { variant: s3, pieces: variants/s.pieces }
+          - { variant: s4, pieces: variants/s.pieces }
+    env:
+      SESSION: ../sandbox/mutopia-review-1182
+      LIST: ../sandbox/mutopia-review-1182/${{ matrix.pieces }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the files of the pieces in place
+        run: |
+          mapfile -t pieces <"$LIST"
+          if [[ '${{ matrix.variant }}' == master ]]; then
+            git fetch --depth=1 origin "$MASTER"
+            for p in "${pieces[@]}"; do
+              rm -rf -- "ftp/$p"
+              git checkout FETCH_HEAD -- "ftp/$p"
+            done
+          else
+            for p in "${pieces[@]}"; do
+              rm -rf -- "ftp/$p"
+              cp -a -- "$SESSION/ftp/$p" "ftp/$p"
+            done
+          fi
+          variant=$SESSION/variants/${{ matrix.variant }}.sh
+          if [[ -f $variant ]]; then
+            bash -x "$variant"
+          fi
+          git status --short | tail -n 40
+          git diff --stat | tail -n 5
+      - name: Engrave the pieces
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <"$LIST")
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" \
+            check-pieces check-glyphs 2>&1 | tee logs/make.log
+      - name: Compare the notes with the published MIDI
+        if: always()
+        run: bash "$SESSION/compare-midi.sh" "$LIST" logs | tee logs/midi.txt
+      - if: always()
+        run: |
+          mapfile -t pieces <"$LIST"
+          git diff >logs/variant.diff || true
+          tar --create --file=evidence.tar --ignore-failed-read logs build/logs build/meta \
+            "${pieces[@]/#/dist/ftp/}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.variant }}
+          path: mutopia/evidence.tar
+          retention-days: 30
