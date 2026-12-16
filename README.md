@@ -6,4 +6,63 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Mutopia Project: review of pull request 1180 (treewide/other-2), engraving and MIDI with LilyPond 2.26
 
-Session in progress.
+Review of <https://github.com/MutopiaProject/MutopiaProject/pull/1180>.
+Each job of `.github/workflows/mutopia-review-1180.yml` runs on
+ubuntu-latest (x86_64-linux) with LilyPond 2.26.0 and the tooling of
+collection-pages (MutopiaProject/MutopiaProject#1176) at 11009e078.  It
+engraves the snapshot of one variant under
+`mutopia-review-1180/variants/VARIANT/ftp`, lists the warnings of each
+piece, and compares the note events (onset and pitch) of each MIDI file
+with those of 19f1c9955, the head of the pull request before the review,
+from the engrave-branch artifact of run 49488082008.  The variants `head`
+and `final` also compare with the published MIDI.  The tooling has no
+per-piece Makefile, so the job deletes the dangling Makefile links of
+master in the snapshots.
+
+## Variants
+
+| Variant | Pieces | Change against `head` |
+|---|---|---|
+| head | all 13 | none: the rebuilt branch before the cleanup commits |
+| rach-a | rach-prelude23-05 | remove `page-count = #6` |
+| rach-b | rach-prelude23-05 | rach-a, and remove `\breaks` from the score |
+| rach-c | rach-prelude23-05 | rach-b, and remove the `\break` of the dynamics |
+| fan-a | Fantasia | remove `forced-distance` of PianoStaff |
+| fan-b | Fantasia | remove the Dynamics and PianoStaff context definitions of the layout |
+| fan-c | Fantasia | remove the extra-offset overrides of the Dynamics context |
+| fan-d | Fantasia | remove the two `\break` of Fantasia.ly |
+| hwv-a | hwv370 | remove `forced-distance` and the `number-visibility` overrides |
+| tit-a | Titelouze-Conditor_alme_siderum-1er_verset | remove `forced-distance` |
+| final | all 13 | the pull request at 8240dc212 (tree of fe697192e) |
+
+## Runs
+
+- 49701945809: the head and rach jobs failed at the copy of the snapshot,
+  on the dangling Makefile links of master.  The fan, hwv-a, and tit-a
+  jobs succeeded.
+- 49702553858: all jobs succeeded.  Every variant has the same MIDI notes
+  as 19f1c9955.
+  - head: 12 of 13 engraved, only HaydnFJ/O76/op76-n1 fails, check-glyphs
+    passes.  Fantasia compresses pages 3, 9, and 13 of the A4 score and
+    13 of the 17 pages of the letter score.
+  - rach-a: no warnings, 7 pages for A4 and letter.  rach-b and rach-c:
+    no warnings, 6 pages for A4 and 7 for letter.
+  - fan-b: only "already have slur" (10) and the beam slope warning (2),
+    16 pages for A4 and 17 for letter.  fan-a, fan-c, and fan-d still
+    compress pages.
+  - hwv-a: only the bar check warnings at line 13 of HWV370-violin-2.ly
+    and HWV370-violin-4.ly (8 each).
+  - tit-a: no warnings.
+- 49705143777, variant final: 12 of 13 engraved, only op76-n1 fails,
+  check-glyphs passes.  The 43 MIDI files have the same notes as
+  19f1c9955.  Against the published MIDI, 8 of the 12 pieces are the
+  same; HWV370, Fantasia, rach-prelude23-05, and Erlkoenig_alt differ, as
+  described in the pull request.  The remaining warnings are the HWV370
+  bar checks (8 each) and the Fantasia slur (10) and beam slope (2)
+  warnings.
+
+## Outcome
+
+The pull request was rebuilt with cleanup commits for HWV370 (rach-a,
+hwv-a), Fantasia (fan-b), rach-prelude23-05 (rach-a), and Titelouze
+(tit-a), and pushed as 8240dc212.
