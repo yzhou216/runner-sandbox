@@ -2754,6 +2754,18 @@ index 6eb318c55..a02a69ff8 100644
      \midiTempo #132
      \tempo "Fièrement"
      s1
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly
+index 04a8af2b2..2d6918adf 100644
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly
+@@ -98,7 +98,6 @@
+   \includeScore "LaSensible"
+ }
+ \bookpart {
+-  \paper { page-count = 1 }
+   \piece "La Marche des Scythes"
+   \includeScore "LaMarcheDesScythes"
+ }
 diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
 index b225acc8b..73d788cae 100644
 --- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/clef-key.ily
