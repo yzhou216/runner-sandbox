@@ -8,24 +8,33 @@
 # MIDI.
 #
 # engrave       applies mutopia-review-1185/ftp.diff, the changes of the
-#               rewritten branch under ftp/, engraves the pieces of
-#               pieces.txt, and compares their MIDI with the published MIDI
-#               and with the MIDI of run BEFORE_RUN, the head of the pull
-#               request at the start of the session (4b6cc8e8c, run
-#               BEFORE_RUN), and the velocities of MozartWA/KV581/k581 with
-#               those of that run (velocities.py).
+#               rewritten branch under ftp/, deletes the dangling links of
+#               the pieces, engraves the pieces of pieces.txt, and compares
+#               their MIDI with the published MIDI and with the MIDI of run
+#               BEFORE_RUN, the head of the pull request before this
+#               rewrite (d1098ff2a), the velocities of MozartWA/KV581/k581
+#               with those of that run (velocities.py), the warnings of each
+#               piece (warnings.py), and the staff positions on each page
+#               of each score (layout.py).
 # sceaux        the same for the three editions of Nicolas Sceaux, whose
 #               main files the tooling does not find, engraved as their own
 #               Makefiles do; also compares each MIDI file byte for byte
 #               with that of run BEFORE_RUN and counts the warnings about
-#               tempoWholesPerMinuteAsMoment.
+#               tempoWholesPerMinuteAsMoment; compares the warnings and the
+#               staff positions of the scores with run BEFORE_RUN.
 # old-relative  runs only with [old-relative] in the commit message; see
 #               the session mutopia/2026-12-14-pitch.
 # sceaux-parts  engraves the parts of the three editions of Nicolas Sceaux
 #               that the scores files of MutopiaProject#1183 list
 #               (sceaux-parts.txt), and the main file of PremierLivre with
 #               -dpaper-size=letter, and lists the pages and the paper size
-#               of each score.
+#               of each score; compares the warnings and the staff
+#               positions of the scores with run BEFORE_RUN.
+# ragged        engraves VivaldiA/O8/spring and summer as the branch has
+#               them, with ragged-bottom, beside copies without it
+#               (spring-norb, summer-norb), with a lilypond wrapper that
+#               names each run in the log, and measures the gaps between
+#               the staves of each page of their scores (layout.py gaps).
 #
 # A commit message with [parts only] runs only sceaux-parts.
 #
@@ -54,7 +63,7 @@ permissions:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
-  BEFORE_RUN: 49709742707
+  BEFORE_RUN: 49753310407
 defaults:
   run:
     shell: bash
@@ -86,6 +95,11 @@ jobs:
           mkdir -p logs
           git apply --index "$SESSION/ftp.diff"
           git diff --cached --stat | tail -n 1
+      - name: Delete the dangling links of the pieces
+        run: |
+          while read -r p; do
+            find "ftp/$p" -xtype l -print -delete
+          done < <(cut --delimiter=" " --fields=1 "$SESSION/pieces.txt" | sort --unique)
       - name: Download the published MIDI
         run: bash "$SESSION/download-midi.sh" "$SESSION/pieces.txt" published
       - name: Engrave the pieces
@@ -120,6 +134,14 @@ jobs:
                 "$(grep --count 'cannot resolve rest collision' "$log" || true)"
             done
           done | tee logs/warning-counts.txt
+      - name: Compare the warnings with the branch before
+        if: always()
+        run: python3 -I "$SESSION/warnings.py" before/build/logs build/logs "$SESSION/pieces.txt" | tee logs/compare-warnings.txt
+      - name: Compare the staff positions of the scores with the branch before
+        if: always()
+        run: |
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            python3 -I "$SESSION/layout.py" compare before/dist/ftp dist/ftp "$SESSION/pieces.txt" | tee logs/compare-layout.txt
       - if: always()
         run: |
           tar --create --file=evidence.tar logs build/logs build/meta \
@@ -157,6 +179,11 @@ jobs:
           mkdir -p logs
           git apply --index "$SESSION/ftp.diff"
           git diff --cached --stat | tail -n 1
+      - name: Delete the dangling links of the pieces
+        run: |
+          while read -r p; do
+            find "ftp/$p" -xtype l -print -delete
+          done < <(cut --delimiter=" " --fields=1 "$SESSION/sceaux.txt" | sort --unique)
       - name: Download the published MIDI
         run: bash "$SESSION/download-midi.sh" "$SESSION/sceaux.txt" published
       - name: Check that the tooling finds no file to engrave
@@ -188,7 +215,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-sceaux --dir before
-          tar --extract --file=before/evidence.tar --directory=before sceaux/midi sceaux/logs
+          tar --extract --file=before/evidence.tar --directory=before sceaux/midi sceaux/logs sceaux/pdf
           OLD_LABEL=before python3 -I "$SESSION/compare.py" before/sceaux/midi sceaux/midi "$SESSION/sceaux.txt" logs/compare-before
       - name: Compare the MIDI files byte for byte and count the tempo warnings
         if: always()
@@ -209,6 +236,12 @@ jobs:
               printf '%s: %s\n' "$log" "$(grep --count tempoWholesPerMinuteAsMoment "$log" || true)"
             fi
           done | tee logs/tempo-warnings.txt
+      - name: Compare the warnings and the staff positions with the branch before
+        if: always()
+        run: |
+          python3 -I "$SESSION/warnings.py" before/sceaux/logs sceaux/logs "$SESSION/sceaux.txt" | tee logs/compare-warnings.txt
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            python3 -I "$SESSION/layout.py" compare before/sceaux/pdf sceaux/pdf "$SESSION/sceaux.txt" | tee logs/compare-layout.txt
       - if: always()
         run: tar --create --file=evidence.tar logs sceaux build/logs build/meta
       - if: always()
@@ -311,6 +344,11 @@ jobs:
           mkdir -p logs
           git apply --index "$SESSION/ftp.diff"
           git diff --cached --stat | tail -n 1
+      - name: Delete the dangling links of the pieces
+        run: |
+          while read -r p; do
+            find "ftp/$p" -xtype l -print -delete
+          done < <(cut --delimiter=" " --fields=1 "$SESSION/sceaux.txt" | sort --unique)
       - name: Engrave the parts
         run: |
           nix develop --command bash -c '
@@ -338,12 +376,100 @@ jobs:
             find sceaux/pdf -name "*.pdf" | sort | while read -r f; do
               printf "%s: %s\n" "$f" "$(pdfinfo "$f" | sed -nE "s/^(Pages|Page size): +//p" | paste --serial --delimiters=" ")"
             done' | tee logs/pages.txt
+      - name: Compare the warnings and the staff positions with the branch before
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-sceaux-parts --dir before
+          tar --extract --file=before/evidence.tar --directory=before logs/pages.txt sceaux/logs sceaux/pdf
+          diff before/logs/pages.txt logs/pages.txt && echo "pages and paper sizes as in run $BEFORE_RUN"
+          python3 -I "$SESSION/warnings.py" before/sceaux/logs sceaux/logs "$SESSION/sceaux.txt" | tee logs/compare-warnings.txt
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            python3 -I "$SESSION/layout.py" compare before/sceaux/pdf sceaux/pdf "$SESSION/sceaux.txt" | tee logs/compare-layout.txt
       - if: always()
         run: tar --create --file=evidence.tar logs sceaux/logs sceaux/pdf
       - if: always()
         uses: actions/upload-artifact@v7
         with:
           name: evidence-sceaux-parts
+          path: mutopia/evidence.tar
+          retention-days: 30
+  ragged:
+    if: ${{ !contains(github.event.head_commit.message, '[parts only]') && !contains(github.event.head_commit.message, '[experiment]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SESSION: ../sandbox/mutopia-review-1185
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the fixes and make the copies without ragged-bottom
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          dir=ftp/VivaldiA/O8
+          for p in spring summer; do
+            find "$dir/$p" -xtype l -print -delete
+            cp --recursive "$dir/$p" "$dir/$p-norb"
+            python3 -I - "$dir/$p-norb/$p-lys/$p-score.ly" <<'EOF'
+          import sys
+          path = sys.argv[1]
+          text = open(path).read()
+          block = "\\paper {\n  ragged-bottom = ##t\n}\n"
+          assert text.count(block) == 1
+          open(path, "w").write(text.replace(block, ""))
+          EOF
+            diff --recursive --unified "$dir/$p" "$dir/$p-norb" || true
+          done
+      - name: Engrave the pieces and the copies
+        run: |
+          mkdir -p wrap
+          printf '%s\n' '#!/usr/bin/env bash' 'echo "== lilypond $*" >&2' 'PATH=${PATH#*:} exec lilypond "$@"' >wrap/lilypond
+          chmod +x wrap/lilypond
+          nix develop --command bash -c 'PATH=$PWD/wrap:$PATH make --keep-going --jobs="$(nproc)" \
+            PIECES_UNDER="VivaldiA/O8/spring VivaldiA/O8/spring-norb VivaldiA/O8/summer VivaldiA/O8/summer-norb" \
+            check-pieces' 2>&1 | tee logs/make.log
+      - name: List the warnings of each run
+        if: always()
+        run: |
+          for p in spring spring-norb summer summer-norb; do
+            echo "== $p"
+            grep 'warning\|error\|^== lilypond' "build/logs/VivaldiA/O8/$p.log" || true
+          done | tee logs/warnings.txt
+      - name: Measure the gaps between the staves of the scores
+        if: always()
+        run: |
+          mkdir -p scores
+          for p in spring spring-norb summer summer-norb; do
+            for paper in a4 let; do
+              mkdir -p "scores/$p-$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' \
+                "dist/ftp/VivaldiA/O8/$p/$p-$paper-pdfs.zip" "scores/$p-$paper"
+            done
+          done
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            python3 -I "$SESSION/layout.py" gaps 22.4 scores/*/*-score.pdf | tee logs/gaps.txt
+          grep '^==\|^compressed' logs/gaps.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta scores dist/ftp/VivaldiA/O8
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-ragged
           path: mutopia/evidence.tar
           retention-days: 30
   experiment:
