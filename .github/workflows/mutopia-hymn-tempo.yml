@@ -1,0 +1,102 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the 70 hymns of the hymnproject collection with the build
+# tooling of collection-pages of MutopiaProject/MutopiaProject and the files
+# of these pieces at each commit of the two patches of pull request #1177,
+# made on master:
+#
+#   master     the files of master, the same as those of collection-pages
+#   commit-1   between-system-space removed from the layout of 69 hymns
+#   head       also the MIDI tempo of the 70 hymns corrected
+#
+# Each job runs make check-pieces, lists the warnings of each piece,
+# compares the tempo of the MIDI files of each hymn with its .ly file and
+# with the Q: field of its ABC source, and uploads the logs and the
+# metadata of the pieces.
+name: mutopia hymn tempo
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: 0995ba90c8cafa4a26154b1a21e4fa7aadf04be4
+  LIST: ../sandbox/mutopia-hymn-tempo/hymns.txt
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia
+jobs:
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - files: master
+            patches: 0
+          - files: commit-1
+            patches: 1
+          - files: head
+            patches: 2
+    name: ${{ matrix.files }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - name: Apply the patches of the pull request
+        run: |
+          mapfile -t patches < <(find ../sandbox/mutopia-hymn-tempo/patches -name '*.patch' | sort | head -n '${{ matrix.patches }}')
+          for patch in "${patches[@]}"; do
+            git apply --index -- "$patch"
+          done
+          printf '%s patches applied, %s files changed\n' "${#patches[@]}" "$(git diff --cached --name-only | wc -l)"
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build the shell of the flake
+        run: nix develop --command lilypond --version | head -n 1
+      - name: Engrave the pieces
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <"$LIST")
+          nix develop --command make --jobs=4 PIECES_UNDER="$pieces" check-pieces 2>&1 | tee logs/make.log
+      - name: Summarize the results
+        if: always()
+        run: |
+          mkdir -p logs
+          {
+            printf 'files %s (%s patches), tooling %s\n' '${{ matrix.files }}' '${{ matrix.patches }}' "$TOOLING"
+            find build/meta -name '*.json' -print0 | sort --zero-terminated | xargs --null cat |
+              jq --raw-output --slurp '
+                "\(map(select(.status == "ok")) | length) ok, \(map(select(.status != "ok")) | length) failed of \(length)",
+                (.[] | [.status, .path, .lilypond.declared, (.lilypond.converted | tostring), (.warnings | tostring)] | join(" "))'
+          } | tee logs/summary.txt
+          # Warnings and errors of each piece, without the path of the
+          # scratch copy, and the number of each across the pieces
+          find build/logs -name '*.log' | sort | while read -r log; do
+            { grep --extended-regexp 'warning|error|Unbound|Not smart' "$log" || true; } |
+              sed --regexp-extended "s|^/[^:]*/||; s|^|${log#build/logs/}: |"
+          done >logs/warnings.txt
+          sed --regexp-extended 's/^[^:]*: //; s/^[^ ]*\.ly:[0-9]+:[0-9]+: //' logs/warnings.txt |
+            sort | uniq --count | sort --reverse --numeric-sort | tee logs/warning-counts.txt
+      - name: Compare the MIDI tempo with the source
+        if: always()
+        run: |
+          python3 -I ../sandbox/mutopia-hymn-tempo/midi-tempo.py "$LIST" ftp dist/ftp | tee logs/midi-tempo.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.files }}
+          path: mutopia/evidence.tar
+          retention-days: 30
