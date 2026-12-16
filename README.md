@@ -35,7 +35,6 @@ Run 49709472339, with the patches above.  Run 49708275362, with
 `(ly:make-moment 70 4)` in greensleeves and the tooling at 0995ba90c, had
 the same table and no Fontconfig message.
 
-
 | Job      | Patches | Engraved | Warnings                | MIDI tempo as in the `Q:` field |
 | -------- | ------- | -------- | ----------------------- | ------------------------------- |
 | master   | none    | 1 of 70  | 1 in each failed piece  | 0 of 70                         |
