@@ -27,6 +27,9 @@ STEPS = [
     ('collection/', 'Collections'),
 ]
 SCREEN = (1920, 1080)
+# Point of the page beside the column of text, where the pointer rests on no
+# link
+REST = (1290, 950)
 
 out = sys.argv[1]
 t0 = time.monotonic()
@@ -97,9 +100,9 @@ with sync_playwright() as p:
     page = next(pg for pg in browser.contexts[0].pages if pg.url.startswith(SITE))
     page.wait_for_load_state('load')
     note('loaded ' + page.url)
-    glide(400, 500)
+    glide(*REST)
     show_network_panel(page)
-    glide(400, 500)
+    glide(*REST)
     time.sleep(1.5)
     shot('00-start')
     for i, (target, label) in enumerate(STEPS, 1):
