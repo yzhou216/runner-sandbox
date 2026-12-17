@@ -4,44 +4,38 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: every piece engraved with and without the retry for compressed pages (MutopiaProject#1206)
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+`.github/workflows/mutopia-compressed-pages.yml` engraves every piece of
+MutopiaProject at `piece-tools` (1f92aa077, MutopiaProject#1149) with
+LilyPond 2.26.0 on `ubuntu-latest`, in the 16 shards of its Pages workflow:
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+- `old`: the tree as it is.
+- `new`: with `mutopia-compressed-pages/0001-compressed-pages.patch`, the
+  commit of `compressed-pages` (MutopiaProject#1206).  When LilyPond
+  compresses pages of a score, `engrave_spaced` engraves it again for that
+  paper size with `page-breaking-system-system-spacing.padding` set
+  through `-dinclude-settings`, and keeps the run with the fewest
+  compressed pages.
 
-## Setup
+`mutopia-compressed-pages/collect.sh` keeps the checksums of every
+published file, the logs and metadata, and the PDFs of the pieces with
+compressed pages.  `mutopia-compressed-pages/compare.sh` compares the two
+builds and fails if a piece engraves in one only, or if the files of a
+piece that `new` did not engrave again differ.
 
-Fork this repository, then clone it into the agent's skills directory:
+## Runs
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- [50143631978](https://github.com/yzhou216/runner-sandbox/actions/runs/50143631978),
+  paddings 4, 6, and 8: compressed pages 158 in 77 pieces before, 65 in 33
+  after; the files of 46 pieces change, all engraved again, and their PDFs
+  go from 1390 to 1470 pages.  `GriegE/O46/Dans_l_antre_du_roi_de_la_montagne`
+  goes from 4 A4 pages (2 compressed) to 6, with 3 systems on pages 3
+  and 4, and its letter edition needs only padding 1.5.
+- [50147572796](https://github.com/yzhou216/runner-sandbox/actions/runs/50147572796),
+  paddings 2, 3, 4, 6, and 8: the same 1814 pieces engrave in both, 314
+  fail in both, compressed pages 158 in 77 pieces before and 65 in 33
+  after, the files of the same 46 pieces change, and their PDFs go from
+  1390 to 1450 pages, 17 of them with the same page count.  The slowest
+  shard took 19 minutes; `HandelGF/HWV17/giulio-cesare`, whose 2
+  compressed pages stay, took 620 s instead of 218 s.
