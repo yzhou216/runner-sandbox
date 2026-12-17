@@ -23,15 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { pr: 1081, head: cde5bc4627bfb4910e4c09adf0a183958e68a459, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1091, head: 9231795a8a76da1c0e31eb8e22e3efe6a66ecf38, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1098, head: d0db56a8fbb1602393c5e2faa207842856ec85a5, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1100, head: c1290a59ecbebd04f70f7b8554246cbe7c4fa513, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1101, head: 51715dcc719de6e4ff79f3172491d76804ad69e6, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1104, head: 6ac4a47a039a48e6bf7ddc4e8e60a7cfd98539d4, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1132, head: d4e84f26458b8237ad2a3734c43a85f0ef28a9b9, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1140, head: dafc1ff0199f042c695674d3fc797c78388722ce, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1159, head: dde36b68f475479980c40d99f28f0d5fc93bd415, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1129, head: 2789fd0a805ef00a11f87bed886652c372e15589, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
