@@ -1,4 +1,4 @@
-From 071bc7773d5caa1e799c96fe368f95d2d2222535 Mon Sep 17 00:00:00 2001
+From 446406042d134053517e6ab52ef046accbe6210b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 17 Dec 2026 11:48:32 -0800
 Subject: [PATCH] treewide: engrave a score again when LilyPond compresses its
@@ -13,14 +13,11 @@ can then get more systems than fit, which LilyPond compresses with
 Add engrave_spaced to build-aux/piece-files.sh.  When LilyPond
 compresses pages of a score, it engraves the score again for that paper
 size with a -dinclude-settings file that sets
-page-breaking-system-system-spacing.padding to 4, 6, and 8 in turn,
-until no page is compressed, and keeps the run with the fewest
+page-breaking-system-system-spacing.padding to 2, 3, 4, 6, and 8 in
+turn, until no page is compressed, and keeps the run with the fewest
 compressed pages.  The log names the padding of a score engraved again.
 build-aux/engrave-piece.sh, build-aux/engrave-book.sh, and the piece
 command use it.  The books now depend on build-aux/piece-files.sh.
-
-Compressed pages of ChopinFF/O25/PS-chopin-25-02, O10/chp-10-05, and
-O28/Chop-28-4a, with the sources of #1201: 9, 2, and 1 before, 0 after.
 ---
  build-aux/engrave-book.sh  | 27 +++++++++++----
  build-aux/engrave-piece.sh | 33 ++++++++++++------
@@ -148,7 +145,7 @@ index a986ca50a..0fed53bbe 100755
          break 2
        fi
 diff --git a/build-aux/piece-files.sh b/build-aux/piece-files.sh
-index 995f84bfd..5e1f11eaf 100644
+index 995f84bfd..7a4b64765 100644
 --- a/build-aux/piece-files.sh
 +++ b/build-aux/piece-files.sh
 @@ -1,8 +1,10 @@
@@ -182,7 +179,7 @@ index 995f84bfd..5e1f11eaf 100644
 +# raised from the padding of 1 of system-system-spacing to each of
 +# page_paddings in turn, until no page is compressed.  The run with the
 +# fewest compressed pages, the earliest of a tie, is kept.
-+page_paddings=(4 6 8)
++page_paddings=(2 3 4 6 8)
 +
 +# Runs COMMAND with ARGUMENTS, which runs LilyPond on one score and passes
 +# on further options to it, and runs it again while LilyPond compresses
@@ -243,7 +240,7 @@ index 25a4cb298..5e1a0a250 100644
  	@build-aux/engrave-book.sh $(1) $(BOOKS_DIR)/$(1) $$@ $(BOOKS_DIR)/$(1).log $(LY)
  endef
 diff --git a/doc/building.texi b/doc/building.texi
-index 4c590d353..10b84d02a 100644
+index 4c590d353..e040953cc 100644
 --- a/doc/building.texi
 +++ b/doc/building.texi
 @@ -67,6 +67,20 @@ The @file{-lys} directory of a piece can be a symbolic link to that of
@@ -258,7 +255,7 @@ index 4c590d353..10b84d02a 100644
 +these better, a score whose pages it compresses is engraved again for
 +that paper size with a file of @option{-dinclude-settings} that raises
 +the padding of @code{page-breaking-system-system-spacing}, which only
-+the page breaks follow, to 4, 6, and 8 in turn, until no page is
++the page breaks follow, to 2, 3, 4, 6, and 8 in turn, until no page is
 +compressed.  The run with the fewest compressed pages, the earliest of a
 +tie, is published, and the log of the piece names its padding.
 +@file{build-aux/piece-files.sh} gives the paddings, and @samp{piece
