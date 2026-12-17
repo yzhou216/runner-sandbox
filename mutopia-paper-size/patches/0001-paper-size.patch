@@ -646,7 +646,7 @@ index 4aa1d990d..3e4641b7f 100644
  halsdown      = { \stemDown \tieDown \slurDown }
  shifttieupp   = { \once \override Tie.extra-offset = #'( 0 . 0.9 ) }
 diff --git a/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly b/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
-index e89ca0a23..8da30d2b0 100644
+index e89ca0a23..84020ece9 100644
 --- a/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
 +++ b/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
 @@ -2,7 +2,6 @@
@@ -657,14 +657,6 @@ index e89ca0a23..8da30d2b0 100644
  #(set-global-staff-size 16.1)
  
  a = \rtoe
-@@ -171,7 +170,6 @@ titre = "Ich ruf zu Dir, Herr Jesus Christ "
-   head-separation = 0\mm
-   between-system-space = 0.1\cm
-   between-system-padding = #0
--  system-count = #4
-   tagline = ##f
-   print-page-number = ##f
-   print-first-page-number = ##f
 diff --git a/ftp/BachJS/BWV641/bwv641/bwv641.ly b/ftp/BachJS/BWV641/bwv641/bwv641.ly
 index e63b73ed1..6cfcf67ef 100644
 --- a/ftp/BachJS/BWV641/bwv641/bwv641.ly
