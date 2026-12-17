@@ -3,9 +3,6 @@
 \version "2.19.60"
 \language "english"
 
-% Function: shapeSlur.  Used to control slurs that cross line breaks
-\include "ShapeSlur.ily"
-
 \header {
   title = "Prélude"
   composer = "Frederic Chopin (1810-1849)"
