@@ -41,6 +41,7 @@ conductormL = \relative c {
   \set Score.tempoWholesPerMinute = #60/4
   \tempo "Meno"
   s1*12
+  \scoreBreak
   \mark \default \barNumberCheck#FourmL
   \set Score.subdivideBeams = ##f
   s1*11  \bar "||"

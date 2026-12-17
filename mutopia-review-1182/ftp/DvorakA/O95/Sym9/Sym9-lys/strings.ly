@@ -50,6 +50,7 @@
 \paper {
   system-system-spacing.basic-distance = #18
   score-markup-spacing.basic-distance = #20
+  page-breaking-system-system-spacing.basic-distance = #12
 }
 #(define output-suffix "Violin1")
 #(define output-count 0)

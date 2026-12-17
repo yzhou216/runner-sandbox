@@ -13,7 +13,7 @@ conductormA = \relative c {
   \tag#'score \tempo "Adagio" 4 = 63
   <<
     s1*23
-    \tag#'score {s1*8 s1*14 s1 }
+    \tag#'score {s1*8 \scoreBreak s1*14 \scoreBreak s1 }
   >>
   \once\override Score.RehearsalMark.break-visibility
   = #begin-of-line-invisible
@@ -35,12 +35,14 @@ conductormA = \relative c {
       s2*35
       \tag#'score {
         s2*15
+        \scoreBreak
         \grace s8 % synchronize with Violin's grace note
         s2*20
       }
     >>
     \mark \default \barNumberCheck#rehearsalOne
     s2*18
+    \scoreBreak
     \mark \default \barNumberCheck#rehearsalTwo
     s2*14
     \mark \default \barNumberCheck#rehearsalThree
@@ -52,6 +54,7 @@ conductormA = \relative c {
       s2*28
       \tag#'score {
         s2*22
+        \scoreBreak
         \grace s8 % synchronize with Violins' grace note
         s2*6
       }
@@ -74,6 +77,7 @@ conductormA = \relative c {
     s2*31
     \tag#'score {
       s2*26
+      \scoreBreak
       s2*5
     }
   >>
@@ -81,7 +85,7 @@ conductormA = \relative c {
   <<
     s2*34
     \tag#'score {
-      s2*16
+      s2*16 %\scoreBreak
       s2*18
     }
   >>
@@ -98,7 +102,7 @@ conductormA = \relative c {
   <<
     s2*26
     \tag#'score {
-      s2*22 s2*4
+      s2*22 \scoreBreak s2*4
     }
   >>
   \mark \default \barNumberCheck#rehearsalThirteen \bar "||"

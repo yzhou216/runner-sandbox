@@ -67,6 +67,7 @@
 \paper {
   system-system-spacing.basic-distance = #18
   score-markup-spacing.basic-distance = #20
+  page-breaking-system-system-spacing.basic-distance = #12
 }
 #(define output-suffix "Horn1")
 #(define output-count 0)
@@ -134,6 +135,7 @@
           \large{ "  (Movement I starts on page" \page-ref #'mA "0" "?" ".)" }
         }
       }
+      \layout { system-count = 5 }
     }
   } %}
   %%{S
@@ -173,6 +175,7 @@
           \large{ "  (Movement I starts on page" \page-ref #'mA "0" "?" ".)" }
         }
       }
+      \layout { system-count = 5 }
     }
   } %}
   %%{S
@@ -212,6 +215,7 @@
           \large{ "  (Movement I starts on page" \page-ref #'mA "0" "?" ".)" }
         }
       }
+      \layout { system-count = 5 }
     }
   } %}
   %%{S
@@ -251,6 +255,7 @@
           \large{ "  (Movement I starts on page" \page-ref #'mA "0" "?" ".)" }
         }
       }
+      \layout { system-count = 5 }
     }
   } %}
   %%{S
@@ -292,6 +297,7 @@
     \paper { bookTitleMarkup = "" } \score {
       \keepWithTag #'part \new Staff << \tromboneImL \conductormL >>
       \header { piece = \markup\huge"Movement II" }
+      \layout { system-count = 5 }
     } \markup\huge{"Movement III Tacet"}
   } %}
   %%{F
@@ -337,6 +343,7 @@
           \large{ "  (Movement I starts on page" \page-ref #'mA "0" "?" ".)" }
         }
       }
+      \layout { system-count = 5 }
     } \markup\huge{"Movement III Tacet"}
   } %}
 %%%{F

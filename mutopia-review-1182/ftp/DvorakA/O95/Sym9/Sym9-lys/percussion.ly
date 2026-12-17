@@ -51,6 +51,7 @@
   #(layout-set-staff-size 20)
   system-system-spacing.basic-distance = #18
   score-markup-spacing.basic-distance = #20
+  page-breaking-system-system-spacing.basic-distance = #12
 }
 #(define output-suffix "Timpani")
 #(define output-count 0)
@@ -66,6 +67,7 @@
     \paper { bookTitleMarkup = "" } \score {
       \keepWithTag #'part \new Staff << \timpanimL \conductormL >>
       \header { piece = \markup\huge"Movement II" }
+      \layout { system-count = 5 }
     }
   } %}
   \bookpart {
@@ -106,6 +108,7 @@
       \keepWithTag #'part \new Staff \with { instrumentName = #"Cymbal" }
       << \cymbalmF \conductormF >>
       \header {piece = \markup\huge"Movement IV"}
+      \layout { system-count = 4 }
     }
   } %}
 }
