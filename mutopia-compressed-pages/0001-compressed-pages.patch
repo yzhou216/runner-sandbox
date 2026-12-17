@@ -1,0 +1,334 @@
+From 071bc7773d5caa1e799c96fe368f95d2d2222535 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Thu, 17 Dec 2026 11:48:32 -0800
+Subject: [PATCH] treewide: engrave a score again when LilyPond compresses its
+ pages
+
+LilyPond chooses page breaks from an estimate of the height of each
+system that puts a slur 0.5 staff spaces above its highest note head
+(lily/slur.cc, Slur::pure_height) and leaves out tuplet numbers.  Pages
+can then get more systems than fit, which LilyPond compresses with
+"compressing over-full page".
+
+Add engrave_spaced to build-aux/piece-files.sh.  When LilyPond
+compresses pages of a score, it engraves the score again for that paper
+size with a -dinclude-settings file that sets
+page-breaking-system-system-spacing.padding to 4, 6, and 8 in turn,
+until no page is compressed, and keeps the run with the fewest
+compressed pages.  The log names the padding of a score engraved again.
+build-aux/engrave-piece.sh, build-aux/engrave-book.sh, and the piece
+command use it.  The books now depend on build-aux/piece-files.sh.
+
+Compressed pages of ChopinFF/O25/PS-chopin-25-02, O10/chp-10-05, and
+O28/Chop-28-4a, with the sources of #1201: 9, 2, and 1 before, 0 after.
+---
+ build-aux/engrave-book.sh  | 27 +++++++++++----
+ build-aux/engrave-piece.sh | 33 ++++++++++++------
+ build-aux/piece-files.sh   | 69 +++++++++++++++++++++++++++++++++++---
+ collections/collections.mk |  2 +-
+ doc/building.texi          | 29 ++++++++++++----
+ flake/piece.sh             | 15 ++++++---
+ 6 files changed, 141 insertions(+), 34 deletions(-)
+
+diff --git a/build-aux/engrave-book.sh b/build-aux/engrave-book.sh
+index 671f1069f..3bd899041 100755
+--- a/build-aux/engrave-book.sh
++++ b/build-aux/engrave-book.sh
+@@ -10,7 +10,9 @@
+ # LilyPond takes the score files that the book names from LYDIR, where
+ # engrave-piece.sh keeps the copy of each piece that it compiled, and
+ # includes catalog/composers.ily, with the options of engrave-piece.sh, so
+-# that a piece comes out in the book as in its own PDFs.
++# that a piece comes out in the book as in its own PDFs.  A book whose
++# pages LilyPond compresses is engraved again as engrave-piece.sh engraves
++# such a score.
+ #
+ # It then writes the metadata of the book to META and the messages of
+ # LilyPond to LOG.  The metadata is an association list for Guile's read,
+@@ -43,6 +45,22 @@ scheme_string() {
+   printf '"%s"' "${text//\"/\\\"}"
+ }
+ 
++# Function that engraves a book again when LilyPond compresses its pages,
++# as engrave-piece.sh engraves a score
++# shellcheck source=build-aux/piece-files.sh
++source "$(dirname -- "${BASH_SOURCE[0]}")/piece-files.sh"
++
++# LilyPond on the book for the paper size of the loop below, with the
++# options OPTION... too, as engrave_spaced runs it
++engrave_book() (
++  cd -- "collections/$key" &&
++    SOURCE_DATE_EPOCH=$epoch TMPDIR=$work/tmp \
++      lilypond --loglevel=WARNING --define-default=no-point-and-click \
++      --define-default=random-seed="$seed" --define-default=paper-size="$paper" "$@" \
++      --include="$lydir" --include="$catalog" --define-default=include-settings=composers.ily \
++      --output="$work/$tag/$key" book.ly </dev/null
++)
++
+ work=$(mktemp --directory)
+ trap 'rm --recursive --force -- "$work"' EXIT
+ mkdir --parents -- "$work/out" "$work/tmp" "$(dirname -- "$meta")" "$(dirname -- "$log")"
+@@ -68,12 +86,7 @@ if [[ $status == ok ]]; then
+     # Directory of its own, since LilyPond writes the MIDI files of the
+     # scores beside the PDF
+     mkdir -- "$work/$tag"
+-    if ! (cd -- "collections/$key" &&
+-      SOURCE_DATE_EPOCH=$epoch TMPDIR=$work/tmp \
+-        lilypond --loglevel=WARNING --define-default=no-point-and-click \
+-        --define-default=random-seed="$seed" --define-default=paper-size="$paper" \
+-        --include="$lydir" --include="$catalog" --define-default=include-settings=composers.ily \
+-        --output="$work/$tag/$key" book.ly </dev/null) 2>>"$log"; then
++    if ! engrave_spaced "$log" "$key ($paper)" engrave_book; then
+       status=failed
+       break
+     fi
+diff --git a/build-aux/engrave-piece.sh b/build-aux/engrave-piece.sh
+index a986ca50a..0fed53bbe 100755
+--- a/build-aux/engrave-piece.sh
++++ b/build-aux/engrave-piece.sh
+@@ -42,6 +42,11 @@
+ # the catalog.  The piece fails when the catalog lacks such a key, or when
+ # no file has such a line for it.
+ #
++# A score whose pages LilyPond compresses, since it underestimates the
++# height of the systems, is engraved again with a larger padding of
++# page-breaking-system-system-spacing, as engrave_spaced in piece-files.sh
++# describes.
++#
+ # It then writes the metadata of the piece to META and the messages of
+ # LilyPond to LOG.  The metadata is an association list for Guile's read,
+ # with the path, name, and status of the piece, the LilyPond versions,
+@@ -72,8 +77,9 @@ lydir=$5
+ name=${piece##*/}
+ src=ftp/$piece
+ 
+-# Functions that find the LilyPond files, versions, and scores of a piece,
+-# which the piece command of the flake shares
++# Functions that find the LilyPond files, versions, and scores of a piece
++# and engrave a score again when LilyPond compresses its pages, which the
++# piece command of the flake shares
+ # shellcheck source=build-aux/piece-files.sh
+ source "$(dirname -- "${BASH_SOURCE[0]}")/piece-files.sh"
+ 
+@@ -303,6 +309,19 @@ while IFS= read -r field; do
+   headers+=(--header="$field")
+ done < <(printf '%s\n' "${!header_names[@]}" | LC_ALL=C sort)
+ 
++# LilyPond on the score file in root for the paper size of the loop below,
++# with the options OPTION... too, as engrave_spaced runs it.  LilyPond
++# includes the files of -dinclude-settings in the reverse of their order,
++# so the catalog comes after the options of the score, to be included
++# first, and a composer that a file of the score sets takes its place.
++# Own TMPDIR, so that pieces engraved in parallel share no temporary file.
++engrave_score() (
++  cd -- "$root" &&
++    SOURCE_DATE_EPOCH=$epoch TMPDIR=$work/tmp \
++      lilypond "${opts[@]}" "${extra[@]}" "$@" --include="$catalog" --define-default=include-settings=composers.ily \
++      --output="$work/$tag/$output" "$file" </dev/null
++)
++
+ # First score that LilyPond writes a PDF of, or else the first score,
+ # which gives the preview and the header fields.  Every score writes its
+ # header fields, for the composers that it took from the catalog.
+@@ -334,15 +353,7 @@ if [[ $status == ok ]]; then
+       tag=${paper/letter/let}
+       mkdir --parents -- "$(dirname -- "$work/$tag/$output")"
+       [[ $paper != a4 ]] || mapfile -t before < <(find "$work/a4" -name '*.header' | LC_ALL=C sort)
+-      # LilyPond includes the files of -dinclude-settings in the reverse of
+-      # their order, so the catalog comes after the options of the score,
+-      # to be included first, and a composer that a file of the score sets
+-      # takes its place.  Own TMPDIR, so that pieces engraved in parallel
+-      # share no temporary file.
+-      if ! (cd -- "$root" &&
+-        SOURCE_DATE_EPOCH=$epoch TMPDIR=$work/tmp \
+-          lilypond "${opts[@]}" "${extra[@]}" --include="$catalog" --define-default=include-settings=composers.ily \
+-          --output="$work/$tag/$output" "$file" </dev/null) 2>>"$log"; then
++      if ! engrave_spaced "$log" "$output ($paper)" engrave_score; then
+         status=failed
+         break 2
+       fi
+diff --git a/build-aux/piece-files.sh b/build-aux/piece-files.sh
+index 995f84bfd..5e1f11eaf 100644
+--- a/build-aux/piece-files.sh
++++ b/build-aux/piece-files.sh
+@@ -1,8 +1,10 @@
+ # shellcheck shell=bash
+-# Functions that find the LilyPond files, versions, and scores of a piece,
+-# which build-aux/engrave-piece.sh and the piece command of the flake
+-# source, so that both engrave the same scores.  It only defines functions
+-# and the pattern of a \version statement.
++# Functions that find the LilyPond files, versions, and scores of a piece
++# and engrave a score again when LilyPond compresses its pages, which
++# build-aux/engrave-piece.sh, build-aux/engrave-book.sh, and the piece
++# command of the flake source, so that they engrave the same scores in the
++# same way.  It only defines functions, the paddings of engrave_spaced, and
++# the pattern of a \version statement.
+ 
+ bom=$'\xef\xbb\xbf'
+ version_re="^(${bom})?[[:space:]]*\\\\version[[:space:]]*\"([0-9]+(\\.[0-9]+)*)\""
+@@ -87,3 +89,62 @@ contained() {
+     [[ $option == -d?* ]] || return 1
+   done
+ }
++
++# LilyPond chooses the page breaks of a score from an estimate of the
++# height of each system, then lays out each page with the real heights.
++# The estimate puts a slur half a staff space above its highest note head
++# and leaves out the numbers of tuplets, so that a page can get more
++# systems than fit, which LilyPond then compresses with the warning
++# "compressing over-full page".  Until LilyPond estimates them better, a
++# score whose pages it compresses is engraved again with the padding of
++# page-breaking-system-system-spacing, which only the page breaks follow,
++# raised from the padding of 1 of system-system-spacing to each of
++# page_paddings in turn, until no page is compressed.  The run with the
++# fewest compressed pages, the earliest of a tie, is kept.
++page_paddings=(4 6 8)
++
++# Runs COMMAND with ARGUMENTS, which runs LilyPond on one score and passes
++# on further options to it, and runs it again while LilyPond compresses
++# pages, as the comment above describes.  It appends the messages of the
++# run that it keeps to LOG, and a line that names the padding of that run
++# after LABEL when it is not the default, and fails when a run fails.
++engrave_spaced() {
++  local log=$1 label=$2 tmp padding count fewest='' best='' status=0
++  shift 2
++  tmp=$(mktemp --directory)
++  for padding in '' "${page_paddings[@]}"; do
++    spaced_run "$tmp" "$padding" "$@" || {
++      status=$?
++      break
++    }
++    count=$(grep --count 'has been compressed' -- "$tmp/messages") || true
++    if [[ -z $fewest ]] || ((count < fewest)); then
++      fewest=$count best=$padding
++    fi
++    ((count > 0)) || break
++  done
++  # Kept run again, unless it was the last
++  if ((status == 0)) && [[ $best != "$padding" ]]; then
++    spaced_run "$tmp" "$best" "$@" || status=$?
++  fi
++  cat -- "$tmp/messages" >>"$log"
++  if ((status == 0)) && [[ -n $best ]]; then
++    printf '%s: engraved again with page-breaking-system-system-spacing.padding = %s for compressed pages\n' \
++      "$label" "$best" >>"$log"
++  fi
++  rm --recursive --force -- "$tmp"
++  return "$status"
++}
++
++# COMMAND with ARGUMENTS and, unless PADDING is empty, the option that
++# includes a file setting the padding of page-breaking-system-system-spacing
++# to PADDING, with its messages in TMP/messages
++spaced_run() {
++  local tmp=$1 padding=$2 hint=()
++  shift 2
++  if [[ -n $padding ]]; then
++    printf '\\paper { page-breaking-system-system-spacing.padding = #%s }\n' "$padding" >"$tmp/padding.ily"
++    hint=(--define-default=include-settings="$tmp/padding.ily")
++  fi
++  "$@" "${hint[@]}" 2>"$tmp/messages"
++}
+diff --git a/collections/collections.mk b/collections/collections.mk
+index 25a4cb298..5e1a0a250 100644
+--- a/collections/collections.mk
++++ b/collections/collections.mk
+@@ -36,7 +36,7 @@ endif
+ BOOK_META := $(BOOKS:%=$(BOOKS_DIR)/%.scm)
+ 
+ define book-rule
+-$(BOOKS_DIR)/$(1).scm: collections/$(1)/book.ly collections/book.ily build-aux/engrave-book.sh \
++$(BOOKS_DIR)/$(1).scm: collections/$(1)/book.ly collections/book.ily build-aux/engrave-book.sh build-aux/piece-files.sh \
+ 		       $(patsubst %,$(META)/%.scm,$(call book-pieces,$(1)))
+ 	@build-aux/engrave-book.sh $(1) $(BOOKS_DIR)/$(1) $$@ $(BOOKS_DIR)/$(1).log $(LY)
+ endef
+diff --git a/doc/building.texi b/doc/building.texi
+index 4c590d353..10b84d02a 100644
+--- a/doc/building.texi
++++ b/doc/building.texi
+@@ -67,6 +67,20 @@ The @file{-lys} directory of a piece can be a symbolic link to that of
+ another piece, so that the pieces of an opus share one copy of their
+ sources, and the @file{scores} file of each names its own scores.
+ 
++LilyPond chooses the page breaks of a score from an estimate of the
++height of each system, which puts a slur half a staff space above its
++highest note head and leaves out the numbers of tuplets, so that a page
++can get more systems than fit.  LilyPond then compresses the page, with
++the warning @samp{compressing over-full page}.  Until LilyPond estimates
++these better, a score whose pages it compresses is engraved again for
++that paper size with a file of @option{-dinclude-settings} that raises
++the padding of @code{page-breaking-system-system-spacing}, which only
++the page breaks follow, to 4, 6, and 8 in turn, until no page is
++compressed.  The run with the fewest compressed pages, the earliest of a
++tie, is published, and the log of the piece names its padding.
++@file{build-aux/piece-files.sh} gives the paddings, and @samp{piece
++engrave} engraves the scores in the same way (@pxref{Piece command}).
++
+ A piece with one score publishes @file{@var{X}-a4.pdf},
+ @file{@var{X}-let.pdf}, and @file{@var{X}.mid}, and a piece with several
+ publishes @file{@var{X}-a4-pdfs.zip}, @file{@var{X}-let-pdfs.zip}, and
+@@ -182,13 +196,14 @@ a score that gives MIDI only is left out.  The book sets no paper size.
+ @file{@var{key}-let.pdf}, with @option{-dpaper-size=a4} and
+ @option{-dpaper-size=letter}.  LilyPond takes the score files from the
+ copies in @file{build/ly/}, after any conversion, and includes
+-@file{catalog/composers.ily}, as for the pieces.  make engraves a book
+-again when one of its pieces is engraved again or when the book,
+-@file{collections/book.ily}, or the script changes, and leaves out a
+-book whose pieces are not all in the build, as with @code{PIECES_UNDER}.
+-@samp{make check} lists the books that did not engrave, with their logs
+-in @file{build/books/}, and in a build of every piece, the books that
+-name a score file of no piece.
++@file{catalog/composers.ily}, as for the pieces.  A book whose pages
++LilyPond compresses is engraved again as a score is (@pxref{Pieces}).
++make engraves a book again when one of its pieces is engraved again or
++when the book, @file{collections/book.ily}, or the scripts change, and
++leaves out a book whose pieces are not all in the build, as with
++@code{PIECES_UNDER}.  @samp{make check} lists the books that did not
++engrave, with their logs in @file{build/books/}, and in a build of every
++piece, the books that name a score file of no piece.
+ 
+ To engrave one book, @code{PIECES_UNDER} names the directories of its
+ pieces:
+diff --git a/flake/piece.sh b/flake/piece.sh
+index e0be9977b..02aecafc0 100755
+--- a/flake/piece.sh
++++ b/flake/piece.sh
+@@ -32,8 +32,9 @@ upgrade  Convert the LilyPond files of each piece to LilyPond $series with
+ EOF
+ }
+ 
+-# Functions that find the LilyPond files, versions, and scores of a piece,
+-# as build-aux/engrave-piece.sh finds them
++# Functions that find the LilyPond files, versions, and scores of a piece
++# and engrave a score again when LilyPond compresses its pages, as
++# build-aux/engrave-piece.sh does
+ # shellcheck source=build-aux/piece-files.sh
+ source "$PIECE_FILES"
+ 
+@@ -105,6 +106,13 @@ build_piece() {
+   printf 'built %s\n' "$piece"
+ }
+ 
++# LilyPond on the score file in dir of engrave_piece, with the options
++# OPTION... too, as engrave_spaced runs it
++engrave_score() (
++  cd -- "$dir" &&
++    lilypond --loglevel=WARNING "${extra[@]}" "$@" "${catalog[@]}" --output="$out/$output" "$file" </dev/null
++)
++
+ # Engraving of a piece into its directory under the output directory, with
+ # the composers of the catalog for a header that gives only the key of its
+ # composer, as make engraves it
+@@ -123,8 +131,7 @@ engrave_piece() {
+       continue
+     fi
+     mkdir --parents -- "$(dirname -- "$out/$output")"
+-    if ! (cd -- "$dir" &&
+-      lilypond --loglevel=WARNING "${extra[@]}" "${catalog[@]}" --output="$out/$output" "$file" </dev/null); then
++    if ! engrave_spaced /dev/stderr "$piece: $output" engrave_score; then
+       status=1
+     fi
+   done <<<"$scores"
+-- 
+2.56.1
+
