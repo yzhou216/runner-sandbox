@@ -168,10 +168,18 @@ index 6f5a01fd8..ad8ce5995 100644
  
  \paper {
 diff --git a/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly b/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
-index 8e02acc2c..192b5f77e 100644
+index 8e02acc2c..d3c66492f 100644
 --- a/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
 +++ b/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
-@@ -67,7 +67,6 @@ global = {
+@@ -54,7 +54,6 @@ e = { \once \override TextScript #'font-name = #"Emmentaler"}
+   top-margin = 4.00
+   head-separation = 0\mm
+   page-top-space = 0\mm
+-  system-count = 7
+   ragged-bottom=##f
+   ragged-last-bottom=##f
+   tagline= ##f
+@@ -67,7 +66,6 @@ global = {
    \set Staff.midiInstrument = "church organ"
  }
  
@@ -192,10 +200,18 @@ index fddf7ba53..6de3a8783 100644
  adjustSlash = { \once \override TextScript.extra-offset = #'( -2 . 5 ) }
  halsdown = { \stemDown \tieDown \slurDown }
 diff --git a/ftp/BachJS/BWV599/bwv599/bwv599.ly b/ftp/BachJS/BWV599/bwv599/bwv599.ly
-index 679df1a72..20c4219ce 100644
+index 679df1a72..b4c5074db 100644
 --- a/ftp/BachJS/BWV599/bwv599/bwv599.ly
 +++ b/ftp/BachJS/BWV599/bwv599/bwv599.ly
-@@ -50,7 +50,6 @@ global = {
+@@ -38,7 +38,6 @@ offm = {\once \override Fingering #'extra-offset = #'( 0 . -2 )}
+ 
+ \paper {
+   between-system-space = 2.5\cm
+-  system-count = 3
+   top-margin = 0.5\cm
+   bottom-margin =0.5 \cm
+   tagline= ##t
+@@ -50,7 +49,6 @@ global = {
    \key la \minor
    \time 4/4
  }
@@ -461,10 +477,18 @@ index 307c7e628..391cbb7ec 100644
  
  halsup        = { \stemUp \tieUp \slurUp }
 diff --git a/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly b/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
-index 683f8a191..85dbc5821 100644
+index 683f8a191..24c9290e2 100644
 --- a/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
 +++ b/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
-@@ -33,7 +33,6 @@
+@@ -17,7 +17,6 @@
+ 
+ \paper {
+   print-page-number = ##f
+-  system-count = 3
+   between-system-padding = 4\mm
+   between-system-space = 20\mm
+   indent = 2\cm
+@@ -33,7 +32,6 @@
  }
  
  
@@ -622,7 +646,7 @@ index 4aa1d990d..3e4641b7f 100644
  halsdown      = { \stemDown \tieDown \slurDown }
  shifttieupp   = { \once \override Tie.extra-offset = #'( 0 . 0.9 ) }
 diff --git a/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly b/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
-index 1cbad72c6..8839055f6 100644
+index 1cbad72c6..5d797133d 100644
 --- a/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
 +++ b/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
 @@ -2,7 +2,6 @@
@@ -633,6 +657,14 @@ index 1cbad72c6..8839055f6 100644
  #(set-global-staff-size 16.1)
  
  a = \rtoe
+@@ -171,7 +170,6 @@ titre = "Ich ruf zu Dir, Herr Jesus Christ "
+   head-separation = 0\mm
+   between-system-space = 0.1\cm
+   between-system-padding = #0
+-  system-count = #4
+   tagline = ##f
+   print-page-number = ##f
+   print-first-page-number = ##f
 diff --git a/ftp/BachJS/BWV641/bwv641/bwv641.ly b/ftp/BachJS/BWV641/bwv641/bwv641.ly
 index e63b73ed1..6cfcf67ef 100644
 --- a/ftp/BachJS/BWV641/bwv641/bwv641.ly
@@ -683,10 +715,16 @@ index c3c1aa45f..3a9a3446e 100644
  
  halsup        = { \stemUp \tieUp \slurUp }
 diff --git a/ftp/BachJS/BWV646/Womut/Womut.ly b/ftp/BachJS/BWV646/Womut/Womut.ly
-index 11623087a..ea46fbc39 100644
+index 11623087a..01a038ae1 100644
 --- a/ftp/BachJS/BWV646/Womut/Womut.ly
 +++ b/ftp/BachJS/BWV646/Womut/Womut.ly
-@@ -48,7 +48,6 @@
+@@ -42,13 +42,11 @@
+   raggedbottom=##f
+   raggedlastbottom=##f
+   tagline= ##t
+-  system-count = 8
+   print-page-number = ##f
+ }
  
  \version "2.10.10"
  
@@ -11133,9 +11171,18 @@ diff --git a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly b/ftp/Chop
 similarity index 99%
 rename from ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
 rename to ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01.ly
-index 38ea12754..900613aec 100644
+index 38ea12754..1124932cf 100644
 --- a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
 +++ b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01.ly
+@@ -25,7 +25,7 @@
+ footer = #(strftime "Mutopia-%Y/%B/%d-xxx" (localtime (current-time)))
+ 
+ \header {
+-  filename      =       "chp-10-01-a4.ly"
++  filename      =       "chp-10-01.ly"
+   title         =       \markup \fontsize #1 { Etüde C-Dur }
+   composer      =       \markup \large { "Frédéric Chopin (1810 - 1849)" }
+   opus          =       \markup \center-column { \fontsize #-11 " " \normalsize "Opus 10 Nr. 1" }
 @@ -51,15 +51,12 @@ footer = #(strftime "Mutopia-%Y/%B/%d-xxx" (localtime (current-time)))
  \include "deutsch.ly"
  #(set-global-staff-size 20)
@@ -15155,9 +15202,18 @@ diff --git a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly b/ftp/Chop
 similarity index 99%
 rename from ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
 rename to ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05.ly
-index 158326c11..ea82cfeef 100644
+index 158326c11..aa36fa6c3 100644
 --- a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
 +++ b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05.ly
+@@ -53,7 +53,7 @@
+ footer = #(strftime "Mutopia-%Y/%B/%d-xxx" (localtime (current-time)))
+ 
+ \header {
+-  filename      =       "chp-10-05-a4.ly"
++  filename      =       "chp-10-05.ly"
+   title         =       \markup \fontsize #1 { Etüde Ges-Dur }
+   subtitle      =       "„Schwarze Tasten“"
+   composer      =       \markup \large { "Frédéric Chopin (1810 - 1849)" }
 @@ -82,14 +82,11 @@ footer = #(strftime "Mutopia-%Y/%B/%d-xxx" (localtime (current-time)))
  \include "deutsch.ly"
  #(set-global-staff-size 20)
@@ -15177,9 +15233,18 @@ diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-2
 similarity index 99%
 rename from ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
 rename to ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/PS-chopin-25-02-i.ly
-index 823a270af..fbb7a44c7 100644
+index 823a270af..09fda547e 100644
 --- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
 +++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/PS-chopin-25-02-i.ly
+@@ -99,7 +99,7 @@ footer = #(strftime "Mutopia-%Y/%B/%d-xxx" (localtime (current-time)))
+ \version "2.26.0"
+ 
+ \header {
+-  filename      =       "a4-PS-chopin-25-02-i.ly"
++  filename      =       "PS-chopin-25-02-i.ly"
+   title         =       \markup \fontsize #1 { "Etüde f-moll" }
+   %subsubtitle   =       \lastupdated
+   composer      =       \markup \large\caps { "Frédéric Chopin (1810 - 1849)" }
 @@ -136,7 +136,6 @@ global = {
  
  #(set-global-staff-size 18)
@@ -15201,9 +15266,18 @@ diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-0
 similarity index 99%
 rename from ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
 rename to ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/chopin-25-02-wfp.ly
-index aa46bde26..0986c6a30 100644
+index aa46bde26..61c07cf9e 100644
 --- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
 +++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/chopin-25-02-wfp.ly
+@@ -99,7 +99,7 @@ footer = #(strftime "Mutopia-%Y/%B/%d-xxx" (localtime (current-time)))
+ \version "2.26.0"
+ 
+ \header {
+-  filename      =       "a4-chopin-25-02-wfp.ly"
++  filename      =       "chopin-25-02-wfp.ly"
+   title         =       \markup \fontsize #1 { "Etüde f-moll" }
+   %subsubtitle   =       \lastupdated
+   composer      =       \markup \large\caps { "Frédéric Chopin (1810 - 1849)" }
 @@ -136,7 +136,6 @@ global = {
  
  #(set-global-staff-size 19.8)
@@ -20252,9 +20326,18 @@ diff --git a/ftp/ChopinFF/O28/Chop-28-4a/Chop-28-4a-lys/chp-28-04-a4.ly b/ftp/Ch
 similarity index 99%
 rename from ftp/ChopinFF/O28/Chop-28-4a/Chop-28-4a-lys/chp-28-04-a4.ly
 rename to ftp/ChopinFF/O28/Chop-28-4a/Chop-28-4a-lys/chp-28-04.ly
-index 7924a81c4..67b5d3864 100644
+index 7924a81c4..3e31cbc98 100644
 --- a/ftp/ChopinFF/O28/Chop-28-4a/Chop-28-4a-lys/chp-28-04-a4.ly
 +++ b/ftp/ChopinFF/O28/Chop-28-4a/Chop-28-4a-lys/chp-28-04.ly
+@@ -3,7 +3,7 @@
+ footer = #(strftime "Mutopia-%Y/%B/%d-xxx" (localtime (current-time)))
+ 
+ \header {
+-  filename      =       "chp-28-04-a4.ly"
++  filename      =       "chp-28-04.ly"
+   title         =       \markup \fontsize #1 { Prélude e-moll }
+   composer      =       \markup \large { "Frédéric Chopin (1810 - 1849)" }
+   opus          =       \markup \center-column { \fontsize #-11 " " \normalsize "Opus 28 Nr. 4" }
 @@ -31,7 +31,6 @@ footer = #(strftime "Mutopia-%Y/%B/%d-xxx" (localtime (current-time)))
  \include "deutsch.ly"
  #(set-global-staff-size 20)
@@ -25479,10 +25562,17 @@ index 6cbb2181c..030f356ed 100644
  
  \paper {
 diff --git a/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly b/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
-index 6e1d47bfe..873a45c84 100644
+index 6e1d47bfe..727f442cc 100644
 --- a/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
 +++ b/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
-@@ -44,7 +44,6 @@ al = {} te = {} ba = {} nu = {}
+@@ -37,14 +37,12 @@ al = {} te = {} ba = {} nu = {}
+   top-margin = 2\mm
+   head-separation = 0\mm
+   page-top-space = 0\mm
+-  system-count = 6
+   ragged-bottom=##f
+   ragged-last-bottom=##f
+   tagline= ##f
  
  }
  
@@ -26139,10 +26229,18 @@ index 3ca9f9e62..496778b76 100644
  \include "common/misc-commands.ily"
  \include "common/include-commands.ily"
 diff --git a/ftp/RegerM/O135a/reger_grosser_gott_wir_loben_dich/reger_grosser_gott_wir_loben_dich.ly b/ftp/RegerM/O135a/reger_grosser_gott_wir_loben_dich/reger_grosser_gott_wir_loben_dich.ly
-index 0c60cddba..095495397 100644
+index 0c60cddba..cbc6f38f7 100644
 --- a/ftp/RegerM/O135a/reger_grosser_gott_wir_loben_dich/reger_grosser_gott_wir_loben_dich.ly
 +++ b/ftp/RegerM/O135a/reger_grosser_gott_wir_loben_dich/reger_grosser_gott_wir_loben_dich.ly
-@@ -39,7 +39,6 @@ tempoMark = #(define-music-function (parser location markp) (string?)
+@@ -24,7 +24,6 @@ tempoMark = #(define-music-function (parser location markp) (string?)
+                   \mark \markup { \bold $markp } #})
+ 
+ \paper {
+-  system-count = #3
+   pagetopspace = #0.0
+   top-margin= #5.2
+   bottom-margin= #5.5
+@@ -39,7 +38,6 @@ tempoMark = #(define-music-function (parser location markp) (string?)
    indent = 0.0\cm
  }
  
@@ -26201,17 +26299,19 @@ index f5cb45b85..b55f23c3c 100644
    %margin
    top-margin = 10 \mm
 diff --git a/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly b/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
-index a62b7c7db..7fcf197e4 100644
+index a62b7c7db..b1168aae1 100644
 --- a/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
 +++ b/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
-@@ -13,7 +13,6 @@
+@@ -13,9 +13,7 @@
  \include "italiano.ly"
  
  \paper {
 -  #(set-paper-size "a4" 'landscape)
    %#(set-paper-size "letter" 'landscape)
-   line-width = 250\mm
+-  line-width = 250\mm
    oddHeaderMarkup  = \markup \fill-line {
+     " " { \italic "♫  Franz Schubert: Psalm 23 (D 706)  ♫" }  \fromproperty #'page:page-number-string
+   }
 diff --git a/ftp/SchumannR/O28/romanze-op28-2/romanze-op28-2-lys/schumann-romanze-op28-2-letter.ly b/ftp/SchumannR/O28/romanze-op28-2/romanze-op28-2-lys/schumann-romanze-op28-2-letter.ly
 deleted file mode 100644
 index b342d29cd..000000000
