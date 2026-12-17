@@ -1,0 +1,173 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the pieces of MutopiaProject/MutopiaProject#1181
+# (treewide/syntax) with LilyPond 2.26.0 and the tooling of
+# collection-pages (#1176) at 00955a7d7, for the fixes of its review.
+#
+# Each variant is a directory mutopia-fix-1181/variants/VARIANT with a
+# pieces.txt and a snapshot of those pieces under ftp/.  The job engraves
+# them with a lilypond wrapper that writes the arguments of each run to the
+# log of the piece, lists the warnings of each piece and of each run,
+# compares the notes of each MIDI file with the MIDI of cea390b27 (the
+# evidence-after artifact of run 49487172474, which engraved 7958103c2,
+# the same tree), and compares each MIDI file byte for byte with that of
+# d763cd65d (the engrave-head artifact of run 49929548129, which engraved
+# the previous head of the pull request).  It fails if a piece fails that
+# left-out.txt does not list, if check-glyphs fails, if a MIDI file has
+# other notes than at cea390b27, or if a MIDI file differs from that of
+# d763cd65d.
+name: mutopia fix 1181
+on: push
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: 00955a7d78fc67731705287b86a063b869a6020a
+  BEFORE_RUN: 49487172474
+  HEAD_RUN: 49929548129
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [old, s-a, s-b, s-c, s-d, head, e-dir, e-slur, e-fae, e-y10, e-y4, e-y7]
+    env:
+      SESSION: ../sandbox/mutopia-fix-1181
+      VARIANT: ../sandbox/mutopia-fix-1181/variants/${{ matrix.variant }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Use the files of the variant
+        run: |
+          mapfile -t pieces <"$VARIANT/pieces.txt"
+          for piece in "${pieces[@]}"; do
+            rm -rf -- "ftp/$piece"
+            cp -r -- "$VARIANT/ftp/$piece" "ftp/$piece"
+          done
+          # Makefiles of master that link to the publication scripts, which
+          # the tooling removed
+          find ftp -xtype l -print -delete
+          git status --short
+      - name: Engrave the pieces
+        run: |
+          mkdir -p logs
+          wrap=$PWD/../wrap
+          mkdir -p "$wrap"
+          # shellcheck disable=SC2016
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'printf "== lilypond %s\n" "$*" >&2' \
+            'PATH=${PATH#*:} exec lilypond "$@"' >"$wrap/lilypond"
+          chmod +x "$wrap/lilypond"
+          pieces=$(tr '\n' ' ' <"$VARIANT/pieces.txt")
+          # shellcheck disable=SC2016
+          WRAP=$wrap PIECES=$pieces nix develop --command bash -c \
+            'PATH=$WRAP:$PATH make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces' 2>&1 |
+            tee logs/make.log || true
+          # Same lilypond as above, whose hash is part of the stamps of the
+          # pieces, so that these targets do not engrave them again
+          for target in check-pieces check-glyphs; do
+            status=0
+            # shellcheck disable=SC2016
+            WRAP=$wrap PIECES=$pieces TARGET=$target nix develop --command bash -c \
+              'PATH=$WRAP:$PATH make PIECES_UNDER="$PIECES" "$TARGET"' 2>&1 |
+              tee "logs/$target.log" || status=$?
+            printf '%s\n' "$status" >"logs/$target.status"
+          done
+      - name: List the status and the warnings of each piece
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            if [[ -f build/meta/$piece.scm ]]; then
+              printf '%s %s %s\n' "$piece" \
+                "$(sed --quiet --regexp-extended 's/^ \(status \. (.*)\)$/\1/p' "build/meta/$piece.scm")" \
+                "$(sed --quiet --regexp-extended 's/^ \(warnings \. (.*)\)$/\1/p' "build/meta/$piece.scm")"
+            else
+              printf 'missing %s\n' "$piece"
+            fi
+          done <"$VARIANT/pieces.txt" | tee logs/status.txt
+          while IFS= read -r piece; do
+            printf '== %s\n' "$piece"
+            grep -E 'warning|error|Assertion' "build/logs/$piece.log" |
+              sed -E 's#^[^ ]*/([^/ ]+:[0-9]+:[0-9]+:)#\1#' | sort | uniq -c || true
+          done <"$VARIANT/pieces.txt" | tee logs/warnings.txt
+          sed 's#^#build/logs/#; s#$#.log#' "$VARIANT/pieces.txt" |
+            xargs python3 -I "$SESSION/place-warnings.py" | tee logs/runs.txt
+      - name: Compare the notes with the published MIDI
+        if: always() && matrix.variant == 'full'
+        run: bash "$SESSION/compare.sh" "$VARIANT/pieces.txt" dist logs/midi
+      - uses: actions/download-artifact@v8
+        if: always()
+        with:
+          name: evidence-after
+          run-id: ${{ env.BEFORE_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mutopia/before
+      - name: Compare the notes with cea390b27
+        if: always()
+        run: |
+          mkdir -p before/x
+          tar --extract --file=before/evidence.tar --directory=before/x
+          status=0
+          bash "$SESSION/compare-before.sh" "$VARIANT/pieces.txt" before/x/dist dist logs/before ||
+            status=$?
+          printf '%s\n' "$status" >logs/before.status
+      - uses: actions/download-artifact@v8
+        if: always()
+        with:
+          name: engrave-head
+          run-id: ${{ env.HEAD_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mutopia/d763cd65d
+      - name: Compare the MIDI files with d763cd65d byte for byte
+        if: always()
+        run: |
+          mkdir -p d763cd65d/x
+          tar --extract --file=d763cd65d/evidence.tar --directory=d763cd65d/x
+          status=0
+          bash "$SESSION/compare-bytes.sh" "$VARIANT/pieces.txt" d763cd65d/x/dist dist logs/bytes ||
+            status=$?
+          printf '%s\n' "$status" >logs/bytes.status
+      - name: Fail if a piece lacks characters or failed without being left out
+        run: |
+          unexpected=$(comm -23 build/failed.txt <(sort "$SESSION/left-out.txt"))
+          printf '%s\n' "$unexpected" | tee logs/unexpected-failures.txt
+          [[ -z $unexpected && $(cat logs/check-glyphs.status) == 0 ]]
+      - name: Fail if a MIDI file has other notes than at cea390b27
+        run: exit "$(cat logs/before.status)"
+      - name: Fail if a MIDI file differs from that of d763cd65d
+        run: exit "$(cat logs/bytes.status)"
+      - if: always()
+        run: |
+          mkdir -p dist/ftp
+          tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: engrave-${{ matrix.variant }}
+          path: mutopia/evidence.tar
+          retention-days: 30
