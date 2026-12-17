@@ -4,44 +4,52 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# mutopia-prefetch: video of Chromium prefetching the Mutopia sandbox site on hover, with the Network panel of DevTools
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+The Mutopia website of the build-system pull request
+(<https://github.com/MutopiaProject/MutopiaProject/pull/1172>) holds
+speculation rules that prefetch a page of the site when the pointer rests on
+a link to it.  This session records Chromium on
+<https://runner-sandbox.github.io/MutopiaProject/>, deployed from
+`collection-pages` at ba911bca7, with DevTools docked at the right on the
+Network panel, while the X pointer rests on four links for 3 seconds each and
+clicks them.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+- `mutopia-prefetch/record.sh` starts the recorder and Chromium under Xvfb at
+  1920x1080, with a profile whose DevTools preferences dock DevTools at the
+  right, open the Network panel, and keep the log across navigations.
+- `mutopia-prefetch/drive.py` finds each link through the remote debugging
+  port, moves the X pointer to it with xdotool, so that Chromium sees a real
+  hover, and logs the `deliveryType` of each page that opens.  It also opens
+  the Network panel through the command menu of DevTools.
 
-## Setup
+## Results
 
-Fork this repository, then clone it into the agent's skills directory:
+Run 49997365529 on `ubuntu-24.04`, Chromium 158.0.8127.0, gives
+`out/prefetch.mp4` (50 s) and screenshots in the artifact `prefetch-video`.
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+| Link | Page | `deliveryType` |
+| --- | --- | --- |
+| Composers | `composer/` | `navigational-prefetch` |
+| J. S. Bach | `composer/BachJS/` | `navigational-prefetch` |
+| Invention No. 5 | `piece/BachJS/BWV776/bach-invention-05/` | `navigational-prefetch` |
+| Collections | `collection/` | `navigational-prefetch` |
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+On each hover the Network panel adds a row of type `prefetch` whose
+initiator is the current page.  After the click, the document has the size
+`(prefetch cache)`, and the stylesheet and script come from the memory
+cache.  The preview of the piece is fetched after the click, since a
+prefetch fetches only the HTML.
 
-## Contributing
+Run 49997365529 rests the pointer beside the text.  Run 49996988723 rested it
+on a link of the home page, which Chromium prefetched as well.
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
+## Runner notes
 
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- The Chromium of `ubuntu-24.04` exits with "No usable sandbox!" since
+  AppArmor restricts unprivileged user namespaces (run 49996527184).
+  `sudo sysctl --write kernel.apparmor_restrict_unprivileged_userns=0`
+  before starting it lets its sandbox work, without `--no-sandbox` and the
+  warning bar that comes with it.
+- Recent Chromium calls the "Preserve log" checkbox "Keep log"; the DevTools
+  preference `network-log.preserve-log` still sets it.
