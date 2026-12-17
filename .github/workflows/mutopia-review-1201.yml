@@ -44,18 +44,18 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Keep the 15 pieces
-        working-directory: mutopia-paper-size/tree
-        run: |
-          grep --invert-match --line-regexp --fixed-strings --file=../../mutopia-review-1201/pieces.txt ../pieces.txt |
-            while IFS= read -r piece; do rm -rf -- "ftp/$piece"; done
-          while IFS= read -r piece; do test -d "ftp/$piece"; done <../../mutopia-review-1201/pieces.txt
       - name: Apply the pull request
         if: matrix.tree != 'old'
         run: git apply --directory=mutopia-paper-size/tree mutopia-paper-size/patches/0001-paper-size.patch
       - name: Apply the fix
         if: matrix.tree == 'fix'
         run: git apply --directory=mutopia-paper-size/tree mutopia-review-1201/patches/0002-reset-settings.patch
+      - name: Keep the 15 pieces
+        working-directory: mutopia-paper-size/tree
+        run: |
+          grep --invert-match --line-regexp --fixed-strings --file=../../mutopia-review-1201/pieces.txt ../pieces.txt |
+            while IFS= read -r piece; do rm -rf -- "ftp/$piece"; done
+          while IFS= read -r piece; do test -d "ftp/$piece"; done <../../mutopia-review-1201/pieces.txt
       - name: Engrave the pieces
         working-directory: mutopia-paper-size/tree
         run: |
