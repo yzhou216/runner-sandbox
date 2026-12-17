@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+name: mutopia prefetch video
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia-prefetch
+jobs:
+  # Chromium on the Mutopia sandbox site with the Network panel of DevTools,
+  # recorded under Xvfb while the pointer rests on links and clicks them
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xdotool ffmpeg
+          python3 -m venv venv
+          venv/bin/pip install --quiet playwright==1.64.0
+      - name: Start Xvfb
+        run: |
+          Xvfb :99 -screen 0 1920x1080x24 &
+          echo DISPLAY=:99 >> "$GITHUB_ENV"
+      - name: Record
+        run: ./record.sh
+      - name: Summary
+        if: always()
+        run: |
+          {
+            printf '```\n'
+            cat out/version.txt out/actions.log 2>/dev/null || true
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: prefetch-video
+          path: mutopia-prefetch/out/
