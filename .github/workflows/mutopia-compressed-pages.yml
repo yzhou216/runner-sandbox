@@ -3,18 +3,28 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Every piece of MutopiaProject at piece-tools (MutopiaProject#1149),
-# engraved with LilyPond 2.26.0 in the 16 shards of its Pages workflow:
+# engraved in the 16 shards of its Pages workflow in five trees, with the
+# patches of mutopia-compressed-pages/:
 #
-# old  the tree as it is
-# new  with mutopia-compressed-pages/0001-compressed-pages.patch, which
-#      engraves a score again with a larger
-#      page-breaking-system-system-spacing.padding when LilyPond
-#      compresses its pages
+# old     LilyPond 2.26.0, the tree as it is
+# new     LilyPond 2.26.0 with the retry of 0001-compressed-pages.patch
+#         (MutopiaProject#1206), which engraves a score again with a
+#         larger page-breaking-system-system-spacing.padding when
+#         LilyPond compresses its pages
+# dev     LilyPond 2.27.6, with 0002-lilypond-2.27.6.patch
+# mr      LilyPond 2.27.6 with the merge request of
+#         0003-lilypond-tuplet-mr.patch, which estimates the height of
+#         tuplets and note columns for page breaking
+# mr-new  mr with the retry of new
 #
-# compare  compare.sh lists the status of the pieces, the compressed
-#          pages and paddings, the seconds, and the pieces whose published
-#          files differ, and fails if a piece engraves in one tree only or
-#          if the files of a piece that new did not engrave again differ.
+# The lilypond job builds LilyPond 2.27.6, with and without the merge
+# request, once, and passes it to the shards as a binary cache.
+#
+# compare  compare.sh compares pairs of trees: the status of the
+#          pieces, the compressed pages and paddings, the pages of the
+#          PDFs, the seconds, and the pieces whose published files
+#          differ, and fails if the retry changes a piece that it did not
+#          engrave again.
 name: mutopia compressed-pages
 on:
   push:
@@ -28,17 +38,47 @@ defaults:
   run:
     shell: bash
 env:
-  # piece-tools at 1f92aa077
-  MUTOPIA_SHA: 1f92aa0777fb46b6e36c4efdb34f8aa58cdd855c
+  # piece-tools at 9fa853fff, the parent of compressed-pages
+  MUTOPIA_SHA: 9fa853ffff7539fdc81248838a63397d31637666
 jobs:
+  lilypond:
+    name: lilypond ${{ matrix.tree }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [dev, mr]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check out MutopiaProject
+        run: bash mutopia-compressed-pages/checkout.sh ${{ matrix.tree }}
+      - name: Build LilyPond
+        run: |
+          nix build --print-build-logs ./mutopia#lilypond
+          ./result/bin/lilypond --version | head -1
+      - name: Copy LilyPond to a binary cache
+        run: |
+          nix copy --to "file://$PWD/cache?compression=zstd" ./mutopia#lilypond
+          tar --create --file=cache.tar cache
+          du --summarize --human-readable cache.tar
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lilypond-${{ matrix.tree }}
+          path: cache.tar
+          retention-days: 7
   engrave:
     name: engrave ${{ matrix.tree }} ${{ matrix.shard }}
+    needs: lilypond
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix:
-        tree: [old, new]
+        tree: [old, new, dev, mr, mr-new]
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - uses: actions/checkout@v7
@@ -46,24 +86,29 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Check out MutopiaProject
+        run: bash mutopia-compressed-pages/checkout.sh ${{ matrix.tree }}
+      - if: matrix.tree != 'old' && matrix.tree != 'new'
+        uses: actions/download-artifact@v7
+        with:
+          name: lilypond-${{ matrix.tree == 'dev' && 'dev' || 'mr' }}
+      - name: Copy LilyPond from the binary cache
+        if: matrix.tree != 'old' && matrix.tree != 'new'
         run: |
-          git init --quiet mutopia
-          git -C mutopia fetch --quiet --depth 1 https://github.com/MutopiaProject/MutopiaProject "$MUTOPIA_SHA"
-          git -C mutopia checkout --quiet FETCH_HEAD
-      - name: Apply the retry for compressed pages
-        if: matrix.tree == 'new'
-        run: |
-          git -C mutopia apply "$PWD/mutopia-compressed-pages/0001-compressed-pages.patch"
-          git -C mutopia status --short
+          tar --extract --file=cache.tar
+          nix copy --no-check-sigs --from "file://$PWD/cache" ./mutopia#lilypond
+          rm --recursive --force cache cache.tar
       - name: Engrave the pieces
         working-directory: mutopia
         run: |
+          nix develop --command lilypond --version | head -1
           nix develop --command make --keep-going --jobs="$(nproc)" SHARD=${{ matrix.shard }}/16 pieces 2>&1 |
             tee make.log | { grep --invert-match '^engraved ' || true; }
       - name: Collect the results
         if: always()
         working-directory: mutopia
-        run: bash ../mutopia-compressed-pages/collect.sh ${{ matrix.shard }} results.tar
+        run: |
+          nix shell --inputs-from . nixpkgs#qpdf nixpkgs#unzip --command \
+            bash ../mutopia-compressed-pages/collect.sh ${{ matrix.shard }} results.tar ../mutopia-compressed-pages/pieces.txt
       - if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -82,17 +127,31 @@ jobs:
           pattern: results-*
       - name: Unpack the results
         run: |
-          for tree in old new; do
+          for tree in old new dev mr mr-new; do
             mkdir -p "$tree"
             for tar in results-"$tree"-*/results.tar; do
               tar --extract --file="$tar" --directory="$tree"
             done
           done
-      - name: Compare the two trees
-        run: bash mutopia-compressed-pages/compare.sh old new | tee compare.txt
+      - name: Compare the trees
+        run: |
+          status=0
+          for pair in 'old new --retry' 'old dev' 'dev mr' 'new mr' 'mr mr-new --retry' 'new mr-new'; do
+            read -r -a args <<<"$pair"
+            name=${args[0]}-${args[1]}
+            bash mutopia-compressed-pages/compare.sh "${args[@]}" >"compare-$name.txt" || status=1
+            sed --quiet '1,/^== Status/p' "compare-$name.txt"
+            printf '%s\n' "$name" >>pairs.txt
+          done
+          exit "$status"
+      - name: Pack the comparisons
+        if: always()
+        run: |
+          mapfile -t pairs <pairs.txt
+          tar --create --file=compare.tar compare-*.txt "${pairs[@]}"
       - if: always()
         uses: actions/upload-artifact@v7
         with:
           name: compare
-          path: compare.txt
+          path: compare.tar
           retention-days: 30

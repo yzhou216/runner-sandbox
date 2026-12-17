@@ -1,0 +1,43 @@
+From 9bd453b79c0dd6e4a18e270966c40b282a7e8f7a Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Thu, 17 Dec 2026 13:36:19 -0800
+Subject: [PATCH] flake: patch LilyPond with tuplet-pure-height
+
+---
+ flake/lilypond.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/flake/lilypond.nix b/flake/lilypond.nix
+index cff575c6f..54fe56838 100644
+--- a/flake/lilypond.nix
++++ b/flake/lilypond.nix
+@@ -2,13 +2,25 @@
+   perSystem =
+     { pkgs, ... }:
+     let
+-      # LilyPond 2.27.6, the latest development release, which nixpkgs lacks
++      # LilyPond 2.27.6, the latest development release, which nixpkgs
++      # lacks, with the commits of tuplet-pure-height, which estimate the
++      # height of note columns and tuplets for page breaking
+       unwrapped = pkgs.lilypond-unstable.overrideAttrs {
+         version = "2.27.6";
+         src = pkgs.fetchurl {
+           url = "https://lilypond.org/download/sources/v2.27/lilypond-2.27.6.tar.gz";
+           hash = "sha256-4xXSbp3li/FoNrMd2hGr7XBrE2cGuSoyzbnYdj4sPaQ=";
+         };
++        patches = [
++          (pkgs.fetchpatch {
++            url = "https://gitlab.com/yiyuz/lilypond/-/commit/9b9cd1570abc801c2f4ab63780192599e45ea668.patch";
++            hash = "sha256-lDhwp7QX/OJubY0ffS8LCizR8Y+8k7smcTXf8kn6Urg=";
++          })
++          (pkgs.fetchpatch {
++            url = "https://gitlab.com/yiyuz/lilypond/-/commit/11b2b78ee7273edf0e05c1201ff746b09277af50.patch";
++            hash = "sha256-6AyXRqe6y5R5yPfqI2BQrPMZBR4zoQHSQOSZD8lKplA=";
++          })
++        ];
+       };
+ 
+       inherit (unwrapped) version;
+-- 
+2.56.1
+

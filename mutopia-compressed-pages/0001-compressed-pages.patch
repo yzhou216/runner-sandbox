@@ -1,4 +1,4 @@
-From 446406042d134053517e6ab52ef046accbe6210b Mon Sep 17 00:00:00 2001
+From bdc29ac1ccdfaa795ffc04a370ba990fd29e8786 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 17 Dec 2026 11:48:32 -0800
 Subject: [PATCH] treewide: engrave a score again when LilyPond compresses its
@@ -18,6 +18,10 @@ turn, until no page is compressed, and keeps the run with the fewest
 compressed pages.  The log names the padding of a score engraved again.
 build-aux/engrave-piece.sh, build-aux/engrave-book.sh, and the piece
 command use it.  The books now depend on build-aux/piece-files.sh.
+
+In a build of every piece, compressed pages go from 158 in 77 pieces to
+65 in 33, the files of 46 pieces change, and their PDFs go from 1390 to
+1450 pages.
 ---
  build-aux/engrave-book.sh  | 27 +++++++++++----
  build-aux/engrave-piece.sh | 33 ++++++++++++------

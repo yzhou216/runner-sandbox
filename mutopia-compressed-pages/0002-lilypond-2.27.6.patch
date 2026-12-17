@@ -1,0 +1,52 @@
+From ede0c01d58810ce76ed1d506c2b1bbc12464b408 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Thu, 17 Dec 2026 13:32:50 -0800
+Subject: [PATCH] flake: engrave with LilyPond 2.27.6
+
+---
+ flake/lilypond.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/flake/lilypond.nix b/flake/lilypond.nix
+index 90eaf2302..cff575c6f 100644
+--- a/flake/lilypond.nix
++++ b/flake/lilypond.nix
+@@ -2,7 +2,16 @@
+   perSystem =
+     { pkgs, ... }:
+     let
+-      inherit (pkgs.lilypond) version;
++      # LilyPond 2.27.6, the latest development release, which nixpkgs lacks
++      unwrapped = pkgs.lilypond-unstable.overrideAttrs {
++        version = "2.27.6";
++        src = pkgs.fetchurl {
++          url = "https://lilypond.org/download/sources/v2.27/lilypond-2.27.6.tar.gz";
++          hash = "sha256-4xXSbp3li/FoNrMd2hGr7XBrE2cGuSoyzbnYdj4sPaQ=";
++        };
++      };
++
++      inherit (unwrapped) version;
+ 
+       # Font configuration of LilyPond, which leaves out the fonts and the
+       # configuration of the host and the user, so that a score engraves the
+@@ -40,13 +49,13 @@
+       # provides, which changes the width of lyrics and markup and so the
+       # spacing of the music.
+       lilypond = pkgs.symlinkJoin {
+-        inherit (pkgs.lilypond) name version;
+-        meta = pkgs.lilypond.meta // {
++        inherit (unwrapped) name version;
++        meta = unwrapped.meta // {
+           outputsToInstall = [ "out" ]; # Manual pages included
+         };
+         paths = [
+-          pkgs.lilypond
+-          pkgs.lilypond.man
++          unwrapped
++          unwrapped.man
+         ];
+         nativeBuildInputs = [ pkgs.makeWrapper ];
+         postBuild = ''
+-- 
+2.56.1
+
