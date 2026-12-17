@@ -176,9 +176,12 @@ flags the same 96 pages of 16 pieces in final and in run 49805988601, none
 of them below the minimum gaps.  On these pages,
 [bridges-r8.py](mutopia-review-1178/bridges-r8.py), run locally, finds ink
 that joins two staves, with the bar lines masked out, only in a cross-staff
-beam on page 5 of the letter score of beethoven_rondo_op129; it finds none
-on the over-full pages of keep-kv and keep-21 of run 49802766867 either,
-whose staff and system gaps gaps-r8.py does flag below the minimum.
+beam on page 5 of the letter score of beethoven_rondo_op129.  Neither
+script finds every over-full page: on the over-full A4 pages of keep-kv
+and keep-21 of run 49802766867, bridges-r8.py finds no such ink, and
+gaps-r8.py flags the staff and system gaps of keep-kv below the minimum
+but those of keep-21 only below the natural gaps.  The warning of
+LilyPond shows an over-full page.
 
 | Piece | File | Paper | Natural gaps, pt | Compressed pages: smallest gaps, pt |
 |---|---|---|---|---|
