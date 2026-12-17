@@ -25,6 +25,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends xvfb xdotool ffmpeg
           python3 -m venv venv
           venv/bin/pip install --quiet playwright==1.64.0
+          # Unprivileged user namespaces for the sandbox of Chromium, which
+          # AppArmor restricts on Ubuntu 24.04
+          sudo sysctl --write kernel.apparmor_restrict_unprivileged_userns=0
       - name: Start Xvfb
         run: |
           Xvfb :99 -screen 0 1920x1080x24 &
