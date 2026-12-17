@@ -1,0 +1,20 @@
+--- /tmp/claude-1000/-home-yiyu--t3-worktrees-MutopiaProject-t3-11970f07-1b4c5220945bbe09/1a2ea95c-e5be-4ead-a302-69f497fbc7f6/scratchpad/var/rach-e/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly.orig	2026-12-17 06:29:45.011934634 -0800
++++ /tmp/claude-1000/-home-yiyu--t3-worktrees-MutopiaProject-t3-11970f07-1b4c5220945bbe09/1a2ea95c-e5be-4ead-a302-69f497fbc7f6/scratchpad/var/rach-e/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly	2026-12-17 06:29:45.014934594 -0800
+@@ -774,13 +774,13 @@
+   \unset Score.tempoHideNote
+   \tempo "Tempo I."
+   \set Score.tempoWholesPerMinute = #(ly:make-moment 108 4)
+-  s1\f | s2 s\cresc |\break
++  s1\f | s2 s\cresc |
+   s1*2 | \dyn -1.5 s1\ff |
+-  s1 | s\f | s | \break | s1*3 |\break
+-  s1\f | \noBreak
++  s1 | s\f | s |  | s1*3 |
++  s1\f | 
+   \once \override DynamicText.Y-offset = -4
+   \dyn #'(0.3 . 0)
+-  s8\ff \dyn -1 s\p \< s2. | \noBreak s1\! |
++  s8\ff \dyn -1 s\p \< s2. |  s1\! |
+ 
+   % page 6 | m. 72 - 86
+   s2\ff s8 s\< s s\! | s2 s8 s\< s s\!|  s1 | s |

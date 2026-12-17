@@ -1,0 +1,18 @@
+--- /tmp/claude-1000/-home-yiyu--t3-worktrees-MutopiaProject-t3-11970f07-1b4c5220945bbe09/1a2ea95c-e5be-4ead-a302-69f497fbc7f6/scratchpad/var/trav-a/ftp/VerdiG/Traviata_13/Traviata_13.ly.orig	2026-12-17 06:29:45.345930128 -0800
++++ /tmp/claude-1000/-home-yiyu--t3-worktrees-MutopiaProject-t3-11970f07-1b4c5220945bbe09/1a2ea95c-e5be-4ead-a302-69f497fbc7f6/scratchpad/var/trav-a/ftp/VerdiG/Traviata_13/Traviata_13.ly	2026-12-17 06:29:45.349930074 -0800
+@@ -48,7 +48,6 @@
+   bes4 r b r |
+   c r r2\fermata | % 1.5 - 20
+   \bar "||"
+-  \pageBreak
+   \key aes \major
+   \time 6/8
+   \grace {s8} s2.^\markup{\line {\bold "Allegro agitato. ("\note {4} #1 \bold " = 88)"}} |
+@@ -346,7 +345,6 @@
+   <g c e g>8\f <g c e g>16 <g c e g> <g c e g>8 <g c e g> <g c e g>\noBeam g-3 fis g |
+   << {a2..-5 g8\fermata} \\ {<f d b>4 r r2_\fermata} >> | % 13.5 - 293
+   \bar "|."
+-  \pageBreak
+   \key ees \major
+   \time 2/4
+   \override TextSpanner.bound-details.left.text = "con 8ª ad libitum "

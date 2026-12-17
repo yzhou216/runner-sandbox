@@ -1,0 +1,212 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the pieces of MutopiaProject/MutopiaProject#1180
+# (treewide/other-2) after its fourth review, with LilyPond 2.26.0 and the
+# tooling of collection-pages (MutopiaProject/MutopiaProject#1176) at
+# 00955a7d7.
+#
+# Each variant is a directory mutopia-fix-1180/variants/VARIANT with a
+# pieces.txt, a snapshot of those pieces under ftp/, and, for a layout
+# variant, change.diff, its change against the variant new.  The engrave
+# job engraves them with a lilypond wrapper that writes its arguments to
+# the log of the piece before each run, so that each warning shows the
+# score and paper size it comes from.  It lists the status and the
+# warnings of each piece and the pages of each PDF, and compares the notes
+# of each MIDI file and its bytes with those of d394c212e (the
+# engrave-padding artifact of run 49804336598), and, for the variant new,
+# the notes with the published MIDI.  A variant with an abort.txt expects
+# each piece that it lists to abort on the assertion of LilyPond issue
+# 6175, and skips the MIDI checks.
+name: mutopia fix 1180
+on: push
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: 00955a7d78fc67731705287b86a063b869a6020a
+  BEFORE_RUN: 49804336598
+  BEFORE_ARTIFACT: engrave-padding
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        variant:
+          - new
+          - hwv-b1
+          - hwv-b2
+          - hwv-b4
+          - hwv-v4
+          - hwv-pb-p2
+          - hwv-pb-p3
+          - hwv-pb-p4
+          - hwv-pb-v3
+          - fan-e1
+          - fan-e2
+          - rach-d
+          - rach-e
+          - rach-f
+          - rach-g
+          - rach-h
+          - erl-a
+          - erl-b
+          - erl-c
+          - trav-a
+          - trav-b
+          - trav-c
+          - trav-d
+    env:
+      SESSION: ../sandbox/mutopia-fix-1180
+      VARIANT: ../sandbox/mutopia-fix-1180/variants/${{ matrix.variant }}
+    defaults:
+      run:
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Use the files of the variant
+        run: |
+          mapfile -t pieces <"$VARIANT/pieces.txt"
+          for piece in "${pieces[@]}"; do
+            rm -rf -- "ftp/$piece"
+            cp -r -- "$VARIANT/ftp/$piece" "ftp/$piece"
+          done
+          # Makefiles of master that link to the publication scripts,
+          # which the tooling removed
+          find ftp -xtype l -print -delete
+          git status --short
+      - name: Engrave the pieces
+        run: |
+          mkdir -p logs
+          wrap=$RUNNER_TEMP/wrap
+          mkdir -p "$wrap"
+          # shellcheck disable=SC2016
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'printf "== lilypond %s\n" "$*" >&2' \
+            'PATH=${PATH#*:} exec lilypond "$@"' >"$wrap/lilypond"
+          chmod +x "$wrap/lilypond"
+          PIECES=$(tr '\n' ' ' <"$VARIANT/pieces.txt")
+          export PIECES
+          # shellcheck disable=SC2016
+          WRAP=$wrap nix develop --command bash -c \
+            'PATH=$WRAP:$PATH make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces' 2>&1 |
+            tee logs/make.log || true
+          for target in check-pieces check-glyphs; do
+            status=0
+            nix develop --command make PIECES_UNDER="$PIECES" "$target" 2>&1 |
+              tee "logs/$target.log" || status=$?
+            printf '%s\n' "$status" >"logs/$target.status"
+          done
+      - name: List the status and the warnings of each piece
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            meta=build/meta/$piece.scm
+            if [[ -f $meta ]]; then
+              printf '%s %s warnings=%s\n' \
+                "$(sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta")" "$piece" \
+                "$(sed --quiet 's/^ (warnings \. \([0-9]*\))$/\1/p' "$meta")"
+            else
+              printf 'missing %s\n' "$piece"
+            fi
+          done <"$VARIANT/pieces.txt" | tee logs/status.txt
+          # Paper size and output name of each run, then its messages
+          while IFS= read -r piece; do
+            log=build/logs/$piece.log
+            [[ -f $log ]] || continue
+            awk -v piece="$piece" '
+              /^== lilypond / { paper = ""; out = ""; inrun = 1 }
+              inrun && match($0, /paper-size=[a-z0-9]+/) { paper = substr($0, RSTART + 11, RLENGTH - 11) }
+              inrun && match($0, /--output=[^ ]*/) { out = substr($0, RSTART + 9, RLENGTH - 9); sub(/.*\//, "", out); inrun = 0; next }
+              inrun { next }
+              /warning|error|Assertion|Not smart/ { print piece ": " paper " " out ": " $0 }
+            ' "$log"
+          done <"$VARIANT/pieces.txt" | sed --regexp-extended 's|: /[^:]*/([^/:]+:[0-9]+:)|: \1|' |
+            tee logs/warnings.txt
+      - name: Count the pages of the PDF files
+        if: always()
+        run: |
+          find dist/ftp -name '*.pdf' -o -name '*-pdfs.zip' | sort | while read -r file; do
+            case $file in
+              *.zip)
+                dir=$(mktemp -d)
+                unzip -q "$file" -d "$dir"
+                find "$dir" -name '*.pdf' | sort | while read -r pdf; do
+                  printf '%s %s:%s\n' "$(nix shell nixpkgs#poppler-utils --command pdfinfo "$pdf" | sed -n 's/^Pages: *//p')" "${file#dist/ftp/}" "${pdf#"$dir"/}"
+                done
+                ;;
+              *) printf '%s %s\n' "$(nix shell nixpkgs#poppler-utils --command pdfinfo "$file" | sed -n 's/^Pages: *//p')" "${file#dist/ftp/}" ;;
+            esac
+          done | tee logs/pages.txt
+      - name: Compare the notes with the published MIDI
+        if: always() && matrix.variant == 'new'
+        run: bash "$SESSION/compare.sh" "$VARIANT/pieces.txt" dist logs/midi
+      - uses: actions/download-artifact@v8
+        if: always()
+        with:
+          name: ${{ env.BEFORE_ARTIFACT }}
+          run-id: ${{ env.BEFORE_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mutopia/before
+      - name: Compare the MIDI files with those of d394c212e
+        if: always()
+        run: |
+          mkdir -p before/x
+          tar --extract --file=before/evidence.tar --directory=before/x
+          status=0
+          bash "$SESSION/compare-before.sh" "$VARIANT/pieces.txt" before/x/dist dist logs/before ||
+            status=$?
+          printf '%s\n' "$status" >logs/before.status
+          status=0
+          bash "$SESSION/compare-bytes.sh" "$VARIANT/pieces.txt" before/x/dist dist logs/bytes ||
+            status=$?
+          printf '%s\n' "$status" >logs/bytes.status
+      - name: Fail if a piece failed unexpectedly or lacks characters
+        run: |
+          expected=$(sort -u "$SESSION/left-out.txt" "$VARIANT/abort.txt" 2>/dev/null || sort -u "$SESSION/left-out.txt")
+          unexpected=$(comm -23 build/failed.txt <(printf '%s\n' "$expected"))
+          printf '%s\n' "$unexpected" | tee logs/unexpected-failures.txt
+          [[ -z $unexpected && $(cat logs/check-glyphs.status) == 0 ]]
+      - name: Fail unless each piece of abort.txt aborts on the assertion
+        if: hashFiles(format('sandbox/mutopia-fix-1180/variants/{0}/abort.txt', matrix.variant)) != ''
+        run: |
+          while IFS= read -r piece; do
+            grep --fixed-strings "Assertion \`my_index == 0' failed" "build/logs/$piece.log" |
+              tee -a logs/abort.txt
+            grep --quiet --line-regexp --fixed-strings -- "$piece" build/failed.txt
+          done <"$VARIANT/abort.txt"
+      - name: Fail if a MIDI file has other notes than at d394c212e
+        if: hashFiles(format('sandbox/mutopia-fix-1180/variants/{0}/abort.txt', matrix.variant)) == ''
+        run: exit "$(cat logs/before.status)"
+      - if: always()
+        run: |
+          mkdir -p dist/ftp build/logs build/meta
+          [[ -f build/failed.txt ]] || : >build/failed.txt
+          tar --create --file=evidence.tar logs build/logs build/meta build/failed.txt dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: engrave-${{ matrix.variant }}
+          path: mutopia/evidence.tar
+          retention-days: 30

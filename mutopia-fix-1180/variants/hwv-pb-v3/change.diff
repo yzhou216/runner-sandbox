@@ -1,0 +1,11 @@
+--- /tmp/claude-1000/-home-yiyu--t3-worktrees-MutopiaProject-t3-11970f07-1b4c5220945bbe09/1a2ea95c-e5be-4ead-a302-69f497fbc7f6/scratchpad/var/hwv-pb-v3/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-violin-3.ly.orig	2026-12-17 06:29:44.818937237 -0800
++++ /tmp/claude-1000/-home-yiyu--t3-worktrees-MutopiaProject-t3-11970f07-1b4c5220945bbe09/1a2ea95c-e5be-4ead-a302-69f497fbc7f6/scratchpad/var/hwv-pb-v3/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-violin-3.ly	2026-12-17 06:29:44.821937196 -0800
+@@ -9,6 +9,8 @@
+   % \set Staff.minimumVerticalExtent = #'(-7 . 7)
+   \once \override TextScript #'padding = #4
+ 
++  \tag #'vllayout \pageBreak
++
+   | d'4^\markup { \hspace #-13 \large \bold "Largo" } e f g a bes
+   | cis,2 d~ d8 d e f
+   | g g a bes bes bes a g g g f e

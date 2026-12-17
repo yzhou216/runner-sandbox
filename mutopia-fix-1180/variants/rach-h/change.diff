@@ -1,0 +1,10 @@
+--- /tmp/claude-1000/-home-yiyu--t3-worktrees-MutopiaProject-t3-11970f07-1b4c5220945bbe09/1a2ea95c-e5be-4ead-a302-69f497fbc7f6/scratchpad/var/rach-h/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly.orig	2026-12-17 06:29:45.153932719 -0800
++++ /tmp/claude-1000/-home-yiyu--t3-worktrees-MutopiaProject-t3-11970f07-1b4c5220945bbe09/1a2ea95c-e5be-4ead-a302-69f497fbc7f6/scratchpad/var/rach-h/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly	2026-12-17 06:29:45.157932665 -0800
+@@ -818,7 +818,6 @@
+       \omit TupletBracket
+       \override DynamicTextSpanner.style = #'none
+       \mergeDifferentlyHeadedOn \mergeDifferentlyDottedOn
+-      \override StaffGrouper.staff-staff-spacing.basic-distance = 11
+       \override DynamicLineSpanner.staff-padding = #3.5
+ 
+     }
