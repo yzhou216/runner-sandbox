@@ -32,4 +32,19 @@ SEGMENTS=12 bash mp/gen-chain.sh .github/workflows/mutopia-riscv-flake-check.yml
 
 ## Runs
 
-Running.
+| Run | Commit | Result |
+| --- | --- | --- |
+| 50032958615 | 9d7a9ae | Running.  Job 1 started at 10:38 UTC on Dec 17 (4 cores, 15 GiB, 73 GB free).  Nix installed and the plan evaluated in about 4 minutes.  The xgcc stage of the stdenv builds as root outside the sandbox: perl, libxcrypt and then gcc's C++ (cc1plus from 11:25) ran, with at most 2.7 GB of job memory by 11:44 |
+
+## Checking
+
+```sh
+repo=yzhou216/runner-sandbox
+gh run view 50032958615 -R "$repo"
+gh api "repos/$repo/commits/9d7a9ae/check-runs" \
+  -q '.check_runs[] | select(.name | test("memory")) | .name, .output.summary'
+gh run download 50032958615 -R "$repo" -n logs-native-1 -D logs
+```
+
+To carry on from a run that stopped, generate the workflow under a new file
+name with `FROM=<run>` and push it.
