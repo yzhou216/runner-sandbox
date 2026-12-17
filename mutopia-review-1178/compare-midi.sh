@@ -50,8 +50,15 @@ while IFS= read -r piece; do
   report=$out/midi/$piece.txt
   mkdir -p -- "$(dirname -- "$report")"
   : >"$report"
-  status=$(jq --raw-output '.status // "missing"' "$meta" 2>/dev/null || printf 'missing')
-  midi=$(jq --raw-output '.files.midi // ""' "$meta" 2>/dev/null || true)
+  if [[ -f $mutopia/build/meta/$piece.scm ]]; then
+    # Metadata of the tooling from 00955a7d7 on, an association list
+    meta=$mutopia/build/meta/$piece.scm
+    status=$(sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta")
+    midi=$(grep --only-matching '(midi \. "[^"]*")' "$meta" | sed 's/^(midi \. "\(.*\)")$/\1/' || true)
+  else
+    status=$(jq --raw-output '.status // "missing"' "$meta" 2>/dev/null || printf 'missing')
+    midi=$(jq --raw-output '.files.midi // ""' "$meta" 2>/dev/null || true)
+  fi
   if [[ $status != ok ]]; then
     printf '%s\tnot engraved\t%s\n' "$piece" "$status" >>"$out/midi.tsv"
     continue

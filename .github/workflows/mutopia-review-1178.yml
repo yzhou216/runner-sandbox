@@ -12,16 +12,24 @@
 # e16edf1ec, and run 49802766867 (commit 66f39cf) one-removal variants of
 # op149-10, op149-14, op149-21, and KV495.
 #
-# This commit engraves the 46 pieces at 6cbe266ba (after, the same files as
-# e16edf1ec) and at the rewritten branch (new), 81d8f394f.  Each job checks
-# that convert-ly, as the build runs it, keeps every line that the patch
-# adds, runs make check-pieces and check-glyphs, compares the notes of the
-# MIDI files with those that mutopiaproject.org publishes, counts the pages
-# of each PDF, and uploads the logs, the metadata, the MIDI files, and the
-# PDF files.  A lilypond wrapper writes its arguments to the log of each
-# piece before each run, so that each warning shows the score and paper
-# size it comes from.  The compare job checks that the MIDI files of new
-# are byte for byte those of after.
+# Run 49805988601 (commit 46da2df) engraved the 46 pieces at 6cbe266ba and
+# at 81d8f394f.
+#
+# This commit engraves the 46 pieces with the tooling of collection-pages at
+# 00955a7d7: before has the files of 720f13b6d, the head of the pull request
+# before this round, and final those of the rewritten branch, which adds the
+# removal of foot-separation from op149-23.  Each patch is the diff of ftp/
+# from 37e804ce2, the base of the pull request.  Each job checks that
+# convert-ly, as the build runs it, keeps every line that the patch adds,
+# runs make check-pieces and check-glyphs, compares the notes of the MIDI
+# files with those that mutopiaproject.org publishes, counts the pages of
+# each PDF, and uploads the logs, the metadata, the MIDI files, and the PDF
+# files.  A lilypond wrapper writes its arguments to the log of each piece
+# before each run, so that each warning shows the score and paper size it
+# comes from.  The compare job compares the MIDI and PDF files of final
+# with those of before and the MIDI files with those of the new job of run
+# 49805988601, and measures the gaps between the staves of every page of
+# final with gaps-r8.py.
 name: mutopia review 1178
 on: push
 concurrency:
@@ -29,7 +37,8 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: 11009e0787684f396473d658295f580027c7cdf4
+  TOOLING: 00955a7d78fc67731705287b86a063b869a6020a
+  RUN7: 49805988601
 defaults:
   run:
     shell: bash
@@ -41,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        files: [after, new]
+        files: [before, final]
     name: ${{ matrix.files }}
     env:
       HERE: ../sandbox/mutopia-review-1178
@@ -57,7 +66,7 @@ jobs:
           path: mutopia
       - name: Apply the patch of the files
         run: |
-          git apply --verbose "$HERE/patches/${{ matrix.files }}.diff"
+          git apply --verbose "$HERE/patches/r8-${{ matrix.files }}.diff"
           git diff --stat | tail -n 1
           while read -r piece; do
             find "ftp/$piece" -xtype l -print -delete
@@ -113,10 +122,16 @@ jobs:
           mkdir -p logs
           {
             printf 'files %s, tooling %s\n' '${{ matrix.files }}' "$TOOLING"
-            find build/meta -name '*.json' -print0 | sort --zero-terminated | xargs --null cat |
-              jq --raw-output --slurp '
-                "\(map(select(.status == "ok")) | length) ok, \(map(select(.status != "ok")) | length) failed of \(length)",
-                (.[] | [.status, .path, .lilypond.declared, (.lilypond.converted | tostring), (.warnings | tostring), (.files.midi // "-")] | join(" "))'
+            find build/meta -name '*.scm' | sort | while read -r meta; do
+              printf '%s %s %s warnings=%s\n' \
+                "$(sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta")" \
+                "$(sed --quiet 's/^((path \. "\(.*\)")$/\1/p' "$meta")" \
+                "$(grep --only-matching '(declared \. "[^"]*") (engraved \. "[^"]*") (converted \. #[tf])' "$meta")" \
+                "$(sed --quiet 's/^ (warnings \. \([0-9]*\))$/\1/p' "$meta")"
+            done >summary-lines.txt
+            printf '%s ok, %s failed of %s\n' "$(grep --count '^ok ' summary-lines.txt)" \
+              "$(grep --count --invert-match '^ok ' summary-lines.txt)" "$(wc --lines <summary-lines.txt)"
+            cat summary-lines.txt
           } | tee logs/summary.txt
       - name: Place the warnings
         if: always()
@@ -127,7 +142,7 @@ jobs:
             [[ -f $log ]] || continue
             awk -v piece="$piece" '
               /^== lilypond / { paper = ""; out = ""; inrun = 1 }
-              inrun && match($0, /-dpaper-size=[a-z0-9]+/) { paper = substr($0, RSTART + 13, RLENGTH - 13) }
+              inrun && match($0, /paper-size=[a-z0-9]+/) { paper = substr($0, RSTART + 11, RLENGTH - 11) }
               inrun && match($0, /--output=[^ ]*/) { out = substr($0, RSTART + 9, RLENGTH - 9); sub(/.*\//, "", out); inrun = 0; next }
               inrun { next }
               /warning|error|Unbound|Not smart/ { print piece ": " paper " " out ": " $0 }
@@ -167,22 +182,38 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
     defaults:
       run:
         working-directory: .
     steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
       - uses: actions/download-artifact@v7
         with:
           pattern: evidence-*
-      - name: Compare the MIDI files of new with those of after
+      - uses: actions/download-artifact@v7
+        with:
+          name: evidence-new
+          path: run7
+          run-id: ${{ env.RUN7 }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Unpack the evidence
         run: |
-          for files in after new; do
+          for files in before final; do
             mkdir -p "x/$files"
             tar --extract --file="evidence-$files/evidence.tar" --directory="x/$files"
           done
-          # Checksum of each MIDI file, and of the members of each -mids.zip
+          mkdir -p x/run7
+          tar --extract --file=run7/evidence.tar --directory=x/run7
+      - name: Compare the MIDI and PDF files
+        run: |
+          # Checksum of each file of a kind, and of the members of each zip of it
           sums() {
-            (cd "x/$1/dist/ftp" && find . -name '*.mid' -o -name '*-mids.zip' | sort | while read -r file; do
+            (cd "x/$1/dist/ftp" && find . -name "*.$2" -o -name "*-$3.zip" | sort | while read -r file; do
               case $file in
                 *.zip) unzip -Z1 "$file" | sort | while read -r member; do
                   printf '%s  %s:%s\n' "$(unzip -p "$file" "$member" | sha256sum | cut --delimiter=' ' --fields=1)" "$file" "$member"
@@ -191,32 +222,67 @@ jobs:
               esac
             done)
           }
-          sums after >after.sums
-          sums new >new.sums
-          printf '%s MIDI files in after, %s in new\n' "$(wc -l <after.sums)" "$(wc -l <new.sums)" | tee compare.txt
-          if [[ -s after.sums ]] && cmp after.sums new.sums; then
-            echo 'The MIDI files of new are byte for byte those of after' | tee -a compare.txt
-          else
-            diff after.sums new.sums | tee -a compare.txt
-            exit 1
-          fi
+          status=0
+          for files in before final run7; do
+            sums "$files" mid mids >"$files.mid.sums"
+            sums "$files" pdf pdfs >"$files.pdf.sums"
+          done
+          {
+            printf '%s MIDI files in run7, %s in before, %s in final\n' \
+              "$(wc -l <run7.mid.sums)" "$(wc -l <before.mid.sums)" "$(wc -l <final.mid.sums)"
+            printf '%s PDF files in run7, %s in before, %s in final\n' \
+              "$(wc -l <run7.pdf.sums)" "$(wc -l <before.pdf.sums)" "$(wc -l <final.pdf.sums)"
+            # The PDF files may differ from those of run 7, which used the
+            # tooling at 11009e078; any other difference fails the step
+            for pair in before:final run7:final; do
+              a=${pair%%:*}
+              b=${pair#*:}
+              for kind in mid pdf; do
+                if [[ -s $a.$kind.sums ]] && cmp --quiet "$a.$kind.sums" "$b.$kind.sums"; then
+                  echo "== The $kind files of $b are byte for byte those of $a"
+                else
+                  echo "== The $kind files that differ between $a and $b"
+                  diff "$a.$kind.sums" "$b.$kind.sums" || true
+                  [[ $pair == run7:final && $kind == pdf ]] || status=1
+                fi
+              done
+            done
+          } >compare.txt
+          cat compare.txt
+          exit "$status"
       - name: Compare the warnings and page counts
         if: always()
         run: |
           {
-            echo '== warnings of after that new lacks'
-            diff <(sort x/after/logs/warnings.txt) <(sort x/new/logs/warnings.txt) | sed -n 's/^< //p'
-            echo '== warnings of new that after lacks'
-            diff <(sort x/after/logs/warnings.txt) <(sort x/new/logs/warnings.txt) | sed -n 's/^> //p'
-            echo '== page counts that differ'
-            diff x/after/logs/pages.txt x/new/logs/pages.txt || true
+            echo '== warnings of before that final lacks'
+            diff <(sort x/before/logs/warnings.txt) <(sort x/final/logs/warnings.txt) | sed -n 's/^< //p'
+            echo '== warnings of final that before lacks'
+            diff <(sort x/before/logs/warnings.txt) <(sort x/final/logs/warnings.txt) | sed -n 's/^> //p'
+            echo '== page counts that differ between before and final'
+            diff x/before/logs/pages.txt x/final/logs/pages.txt || true
+            echo '== page counts that differ between run7 and final'
+            diff x/run7/logs/pages.txt x/final/logs/pages.txt || true
           } | tee -a compare.txt
+      - uses: cachix/install-nix-action@v32
+        if: always()
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Measure the gaps between the staves
+        if: always()
+        run: |
+          for files in final run7; do
+            nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' \
+              --command python3 -I sandbox/mutopia-review-1178/gaps-r8.py sandbox/mutopia-review-1178/gaps-r8.conf "x/$files/dist/ftp" >"gaps-$files.tsv"
+          done
+          grep --invert-match 'ok$' gaps-final.tsv | tee gaps-final-flagged.tsv
+          diff gaps-run7.tsv gaps-final.tsv | tee gaps-diff.txt || true
       - if: always()
         uses: actions/upload-artifact@v7
         with:
           name: compare
           path: |
             compare.txt
-            after.sums
-            new.sums
+            *.sums
+            gaps-*.tsv
+            gaps-diff.txt
           retention-days: 30
