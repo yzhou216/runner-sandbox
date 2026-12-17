@@ -9,16 +9,18 @@
 #
 # Each variant is a directory mutopia-fix-1180/variants/VARIANT with a
 # pieces.txt, a snapshot of those pieces under ftp/, and, for a layout
-# variant, change.diff, its change against the variant new.  The engrave
-# job engraves them with a lilypond wrapper that writes its arguments to
-# the log of the piece before each run, so that each warning shows the
-# score and paper size it comes from.  It lists the status and the
-# warnings of each piece and the pages of each PDF, and compares the notes
-# of each MIDI file and its bytes with those of d394c212e (the
-# engrave-padding artifact of run 49804336598), and, for the variant new,
-# the notes with the published MIDI.  A variant with an abort.txt expects
-# each piece that it lists to abort on the assertion of LilyPond issue
-# 6175, and skips the MIDI checks.
+# variant, change.diff, its change against the variant new.  Run
+# 50076881715 engraved new and 22 layout variants; final is the head of
+# the pull request after them.  The engrave job engraves them with a
+# lilypond wrapper that writes its arguments to the log of the piece
+# before each run, so that each warning shows the score and paper size it
+# comes from.  It lists the status and the warnings of each piece and the
+# pages of each PDF, and compares the notes of each MIDI file and its
+# bytes with those of d394c212e (the engrave-padding artifact of run
+# 49804336598), and, for the variants new and final, the notes with the
+# published MIDI.  A variant with an abort.txt expects each piece that it
+# lists to abort on the assertion of LilyPond issue 6175, and skips the
+# MIDI checks.
 name: mutopia fix 1180
 on: push
 permissions:
@@ -43,30 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant:
-          - new
-          - hwv-b1
-          - hwv-b2
-          - hwv-b4
-          - hwv-v4
-          - hwv-pb-p2
-          - hwv-pb-p3
-          - hwv-pb-p4
-          - hwv-pb-v3
-          - fan-e1
-          - fan-e2
-          - rach-d
-          - rach-e
-          - rach-f
-          - rach-g
-          - rach-h
-          - erl-a
-          - erl-b
-          - erl-c
-          - trav-a
-          - trav-b
-          - trav-c
-          - trav-d
+        variant: [final]
     env:
       SESSION: ../sandbox/mutopia-fix-1180
       VARIANT: ../sandbox/mutopia-fix-1180/variants/${{ matrix.variant }}
@@ -108,16 +87,19 @@ jobs:
           chmod +x "$wrap/lilypond"
           PIECES=$(tr '\n' ' ' <"$VARIANT/pieces.txt")
           export PIECES
+          # The checks run with the wrapper too, since the stamps of the
+          # pieces record the hash of the lilypond on the PATH, and make
+          # would otherwise engrave every piece again without it.
           # shellcheck disable=SC2016
-          WRAP=$wrap nix develop --command bash -c \
-            'PATH=$WRAP:$PATH make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces' 2>&1 |
-            tee logs/make.log || true
-          for target in check-pieces check-glyphs; do
-            status=0
-            nix develop --command make PIECES_UNDER="$PIECES" "$target" 2>&1 |
-              tee "logs/$target.log" || status=$?
-            printf '%s\n' "$status" >"logs/$target.status"
-          done
+          WRAP=$wrap nix develop --command bash -c '
+            set -o pipefail
+            PATH=$WRAP:$PATH
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces 2>&1 | tee logs/make.log
+            for target in check-pieces check-glyphs; do
+              status=0
+              make PIECES_UNDER="$PIECES" "$target" 2>&1 | tee "logs/$target.log" || status=$?
+              printf "%s\n" "$status" >"logs/$target.status"
+            done' || true
       - name: List the status and the warnings of each piece
         if: always()
         run: |
@@ -160,7 +142,7 @@ jobs:
             esac
           done | tee logs/pages.txt
       - name: Compare the notes with the published MIDI
-        if: always() && matrix.variant == 'new'
+        if: always() && (matrix.variant == 'new' || matrix.variant == 'final')
         run: bash "$SESSION/compare.sh" "$VARIANT/pieces.txt" dist logs/midi
       - uses: actions/download-artifact@v8
         if: always()
