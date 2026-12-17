@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Milestones of the riscv64-linux build of MutopiaProject's flake checks, one
+# workflow step each, in order.  Each line reads
+#
+#   <name> <mode> <max-jobs> <cores>: <argument>...
+#
+# with the modes
+#
+#   root   Nixpkgs attributes, built as root outside the sandbox
+#   drv    Derivations of the checks' build closure whose name (the part
+#          after the hash, without .drv) matches one of the extended regular
+#          expressions
+#   check  Flake checks of MutopiaProject for riscv64-linux
+#   flake  nix flake check of MutopiaProject
+#
+# The stdenv's final gcc links its compilers proper at once, each up to
+# about 4.6 GB, which runs the 15 GiB board out of memory with -j4, so it
+# and gfortran build with two cores.
+xgcc root 1 4: stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv
+glibc root 1 4: stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv
+gcc root 1 2: stdenv.__bootPackages.stdenv.__bootPackages.stdenv
+stdenv root 1 2: stdenv
+python drv 4 1: perl-5[.0-9]* python3-3[.0-9]*
+guile drv 2 2: guile-3[.0-9]*
+gfortran drv 1 2: gfortran-[.0-9]*
+llvm-21 drv 1 4: llvm-21[.0-9]*
+llvm-20 drv 1 4: llvm-20[.0-9]* clang-20[.0-9]*
+ghc-910 drv 1 4: ghc-9\.10[.0-9]*
+ghc-912 drv 1 4: ghc-9\.12[.0-9]*
+llvm-23 drv 1 4: llvm-23[.0-9]* clang-23[.0-9]*
+rustc drv 1 4: rustc-1[.0-9]* cargo-1[.0-9]*
+go drv 2 2: go-1[.0-9]*
+openjdk drv 1 4: openjdk-headless-[.0-9+]*
+texlive drv 2 2: texlive-bin-2025 texlive-bin-big-2025
+lilypond drv 2 2: lilypond-2[.0-9]*
+check-lilypond check 2 2: lilypond
+check-manual check 2 2: manual
+check-lint-commits check 2 2: lint-commits
+check-treefmt check 2 2: treefmt
+flake-check flake 2 2: check
