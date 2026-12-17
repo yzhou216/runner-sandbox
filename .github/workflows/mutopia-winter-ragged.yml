@@ -1,0 +1,134 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# VivaldiA/O8/winter as master f0ea24846 has it, without ragged-bottom
+# since 2af1c3486, beside a copy with ragged-bottom restored (winter-rb),
+# engraved with the tooling of collection-pages at a4f174ed9 (#1176) and
+# LilyPond 2.26.0, as the job ragged of mutopia/2026-12-16-review-1185 did
+# for spring and summer.  The job lists the warnings of each LilyPond run,
+# compares the MIDI files, and measures the gaps between the staves of
+# every A4 and letter PDF (gaps.py).
+name: mutopia winter ragged-bottom
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+  # Tree of ftp/VivaldiA/O8/winter at master f0ea24846 and at 2af1c3486
+  WINTER_TREE: a87096ef3075a14fc1eba7313baa70f90cc2f112
+  # winter-score.ly before 2af1c3486, with ragged-bottom
+  SCORE_BLOB: 85e8502834d05f2a3d4cd65f7b320bfd89bd3a03
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SESSION: ../sandbox/mutopia-winter-ragged
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put winter as master has it and make the copy with ragged-bottom
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/winter.diff"
+          tree=$(git rev-parse "$(git write-tree):ftp/VivaldiA/O8/winter")
+          printf 'tree of winter: %s\n' "$tree"
+          [[ $tree == "$WINTER_TREE" ]]
+          dir=ftp/VivaldiA/O8
+          find "$dir/winter" -xtype l -print -delete
+          cp --recursive "$dir/winter" "$dir/winter-rb"
+          sed 's|VivaldiA/O8/winter/|VivaldiA/O8/winter-rb/|g' "$SESSION/ragged-bottom.diff" |
+            git apply --reverse --verbose
+          blob=$(git hash-object "$dir/winter-rb/winter-lys/winter-score.ly")
+          printf 'winter-rb/winter-lys/winter-score.ly: %s\n' "$blob"
+          [[ $blob == "$SCORE_BLOB" ]]
+          diff --recursive --unified "$dir/winter" "$dir/winter-rb" | tee logs/copy.diff || true
+      - name: Engrave the piece and the copy
+        run: |
+          mkdir -p wrap
+          cp "$SESSION/lilypond" wrap/lilypond
+          # shellcheck disable=SC2016
+          nix develop --command bash -c 'PATH=$PWD/wrap:$PATH make --keep-going --jobs="$(nproc)" \
+            PIECES_UNDER="VivaldiA/O8/winter VivaldiA/O8/winter-rb" check-pieces' 2>&1 | tee logs/make.log
+      - name: List the warnings of each run
+        if: always()
+        run: |
+          for p in winter winter-rb; do
+            echo "== $p"
+            grep 'warning\|error\|^== lilypond' "build/logs/VivaldiA/O8/$p.log" || true
+          done | tee logs/warnings.txt
+      - name: Compare the MIDI files
+        if: always()
+        run: |
+          for p in winter winter-rb; do
+            mkdir -p "midi/$p"
+            python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' \
+              "dist/ftp/VivaldiA/O8/$p/$p-mids.zip" "midi/$p"
+          done
+          ls -l midi/*
+          status=0
+          for f in midi/winter-rb/*.mid; do
+            b=${f##*/}
+            echo "== $b"
+            if cmp "$f" "midi/winter/$b"; then echo "same bytes"; fi
+            python3 -I "$SESSION/midi-notes.py" "$f" "midi/winter/$b" || status=1
+          done >logs/midi.txt 2>&1 || status=1
+          cat logs/midi.txt
+          exit "$status"
+      - name: Measure the gaps between the staves
+        if: always()
+        run: |
+          for p in winter winter-rb; do
+            for paper in a4 let; do
+              mkdir -p "scores/$p-$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' \
+                "dist/ftp/VivaldiA/O8/$p/$p-$paper-pdfs.zip" "scores/$p-$paper"
+            done
+          done
+          ls -l scores/*
+          # shellcheck disable=SC2016
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            bash -c '
+              python3 -I "$SESSION/gaps.py" gaps scores/*/*.pdf >logs/gaps.txt
+              for paper in a4 let; do
+                for f in scores/winter-$paper/*.pdf; do
+                  python3 -I "$SESSION/gaps.py" compare "scores/winter-rb-$paper/${f##*/}" "$f"
+                done
+              done >logs/compare.txt'
+          grep '^==\|^compressed' logs/gaps.txt
+          cat logs/compare.txt
+      - name: Show the spacing defaults of LilyPond
+        if: always()
+        run: |
+          cp "$SESSION/defaults.ly" logs/defaults.ly
+          nix develop --command bash -c 'lilypond --version | head --lines=1; cd logs && lilypond --loglevel=WARNING defaults.ly' 2>&1 |
+            tee logs/defaults.txt
+      - if: always()
+        run: tar --create --ignore-failed-read --file=evidence.tar logs build/logs build/meta scores midi dist/ftp/VivaldiA/O8
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-winter-ragged
+          path: mutopia/evidence.tar
+          retention-days: 30

@@ -1,0 +1,14 @@
+diff --git a/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly b/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly
+index 85e850283..724e9ceb7 100644
+--- a/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly
++++ b/ftp/VivaldiA/O8/winter/winter-lys/winter-score.ly
+@@ -24,9 +24,6 @@
+ % part=x
+ %% score-only settings
+ #(set-global-staff-size 18)  % or bigger paper for score?
+-\paper {
+-  ragged-bottom = ##t
+-}
+ % end
+ 
+ \score {
