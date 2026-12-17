@@ -1,0 +1,106 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject#1201: the 15 pieces of
+# mutopia-review-1201/pieces.txt engraved with the build of #1172 from
+# mutopia-paper-size/tree (master with the open fix pull requests merged).
+#
+# old  the tree as it is
+# new  with mutopia-paper-size/patches/0001-paper-size.patch, the changes
+#      of the pull request
+# fix  with mutopia-review-1201/patches/0002-reset-settings.patch as well,
+#      which deletes the margin, indent, and line width settings that the
+#      removed paper size calls used to reset, and two system counts of
+#      BWV 36b tuned for letter
+#
+# compare  margins.sh measures the margins of every page of every PDF and
+#          counts the layout warnings, and fails if fix has more pages cut
+#          off or more failed line breaking than old, or a top or bottom
+#          margin under 9.5 mm and under that of old.
+name: mutopia review-1201
+on:
+  push:
+    paths:
+      - mutopia-review-1201/**
+      - .github/workflows/mutopia-review-1201.yml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.tree }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [old, new, fix]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Keep the 15 pieces
+        working-directory: mutopia-paper-size/tree
+        run: |
+          grep --invert-match --line-regexp --fixed-strings --file=../../mutopia-review-1201/pieces.txt ../pieces.txt |
+            while IFS= read -r piece; do rm -rf -- "ftp/$piece"; done
+          while IFS= read -r piece; do test -d "ftp/$piece"; done <../../mutopia-review-1201/pieces.txt
+      - name: Apply the pull request
+        if: matrix.tree != 'old'
+        run: git apply --directory=mutopia-paper-size/tree mutopia-paper-size/patches/0001-paper-size.patch
+      - name: Apply the fix
+        if: matrix.tree == 'fix'
+        run: git apply --directory=mutopia-paper-size/tree mutopia-review-1201/patches/0002-reset-settings.patch
+      - name: Engrave the pieces
+        working-directory: mutopia-paper-size/tree
+        run: |
+          mkdir -p logs
+          nix develop --command make --keep-going --jobs=4 pieces 2>&1 | tee logs/make.log
+      - name: Pack the results
+        if: always()
+        working-directory: mutopia-paper-size/tree
+        run: tar --create --ignore-failed-read --file=results.tar logs build/logs build/meta dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.tree }}
+          path: mutopia-paper-size/tree/results.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: results-*
+      - name: Measure the margins
+        run: |
+          for tree in old new fix; do
+            mkdir -p "$tree"
+            tar --extract --file="results-$tree/results.tar" --directory="$tree"
+          done
+          sudo apt-get install --yes --quiet poppler-utils ghostscript unzip >/dev/null
+          bash mutopia-review-1201/margins.sh mutopia-review-1201/pieces.txt old new fix | tee margins.txt
+          # Pieces of fix with more pages cut off or more failed line
+          # breaking than old, or a top or bottom margin under 9.5 mm and
+          # under that of old
+          awk 'NR > 1 && NF >= 13 {
+                 k = $1 " " $2
+                 if ($3 == "old") { cut[k] = $10; brk[k] = $11; top[k] = $6; bot[k] = $7 }
+                 if ($3 == "fix" && ($10 > cut[k] || $11 > brk[k] || ($6 < 9.5 && $6 < top[k] - 0.05) || ($7 < 9.5 && $7 < bot[k] - 0.05))) { print "fix: " $0; bad = 1 }
+               }
+               END { exit bad }' margins.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: margins
+          path: margins.txt
+          retention-days: 30

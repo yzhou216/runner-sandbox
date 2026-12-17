@@ -1,0 +1,235 @@
+diff --git i/ftp/BachJS/BWV1046/Brandenburg1-2/Brandenburg1-2-lys/notes.ly w/ftp/BachJS/BWV1046/Brandenburg1-2/Brandenburg1-2-lys/notes.ly
+index 934bbea..711ef6d 100644
+--- i/ftp/BachJS/BWV1046/Brandenburg1-2/Brandenburg1-2-lys/notes.ly
++++ w/ftp/BachJS/BWV1046/Brandenburg1-2/Brandenburg1-2-lys/notes.ly
+@@ -45,8 +45,6 @@ global = { }
+   page-top-space = #1.5
+   head-separation = #1.5
+   foot-separation = #1.5
+-  bottom-margin = #2
+-  top-margin = #2
+ }
+ 
+ CornoOneNotes = \new Voice {
+diff --git i/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087.ly w/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087.ly
+index dd09e6a..bd708ed 100644
+--- i/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087.ly
++++ w/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087.ly
+@@ -2,8 +2,6 @@
+ 
+ \paper {
+   page-top-space = #0.0
+-  indent = 0.0
+-  line-width = 18.0\cm
+   ragged-bottom = ##t
+   ragged-last-bottom = ##f
+ }
+diff --git i/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087_alto.ly w/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087_alto.ly
+index 2978625..c155277 100644
+--- i/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087_alto.ly
++++ w/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087_alto.ly
+@@ -2,8 +2,6 @@
+ 
+ \paper {
+   page-top-space = #0.0
+-  indent = 0.0
+-  line-width = 18.0\cm
+   ragged-bottom = ##t
+   ragged-last-bottom = ##f
+ }
+diff --git i/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087_quartet.ly w/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087_quartet.ly
+index ff5d882..66dcdf2 100644
+--- i/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087_quartet.ly
++++ w/ftp/BachJS/BWV1087/14-canons-bwv-1087/14-canons-bwv-1087-lys/14-canons-bwv-1087_quartet.ly
+@@ -2,8 +2,6 @@
+ 
+ \paper {
+   page-top-space = #0.0
+-  indent = 0.0
+-  line-width = 18.0\cm
+   ragged-bottom = ##t
+   ragged-last-bottom = ##f
+ }
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
+index 66ca1d4..0540a91 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
+@@ -22,7 +22,6 @@ layoutStaffSize = #16.5
+ \include "parts/bwv0036b_02.ily"
+ \bookpart {
+   \paper {
+-    system-count = #5
+   }
+   \score {
+     \header { piece = \pieceName }
+@@ -87,7 +86,6 @@ layoutStaffSize = #16.5
+ \include "parts/bwv0036b_06.ily"
+ \bookpart {
+   \paper {
+-    system-count = #5
+   }
+   \score {
+     \header { piece = \pieceName }
+diff --git i/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly w/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
+index d3c6649..52fb7a8 100644
+--- i/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
++++ w/ftp/BachJS/BWV549/BWV549prelude/BWV549prelude.ly
+@@ -51,7 +51,6 @@ e = { \once \override TextScript #'font-name = #"Emmentaler"}
+ %}
+ 
+ \paper {
+-  top-margin = 4.00
+   head-separation = 0\mm
+   page-top-space = 0\mm
+   ragged-bottom=##f
+diff --git i/ftp/BachJS/BWV599/bwv599/bwv599.ly w/ftp/BachJS/BWV599/bwv599/bwv599.ly
+index b4c5074..887dce8 100644
+--- i/ftp/BachJS/BWV599/bwv599/bwv599.ly
++++ w/ftp/BachJS/BWV599/bwv599/bwv599.ly
+@@ -38,8 +38,6 @@ offm = {\once \override Fingering #'extra-offset = #'( 0 . -2 )}
+ 
+ \paper {
+   between-system-space = 2.5\cm
+-  top-margin = 0.5\cm
+-  bottom-margin =0.5 \cm
+   tagline= ##t
+ }
+ 
+diff --git i/ftp/BachJS/BWV609/Lobt/Lobt.ly w/ftp/BachJS/BWV609/Lobt/Lobt.ly
+index bf97835..97586cb 100644
+--- i/ftp/BachJS/BWV609/Lobt/Lobt.ly
++++ w/ftp/BachJS/BWV609/Lobt/Lobt.ly
+@@ -26,8 +26,6 @@
+ 
+ \paper {
+   between-system-space = 1.0\cm
+-  top-margin = 0.0\cm
+-  bottom-margin = 1.0 \cm
+   raggedbottom=##f
+   raggedlastbottom=##f
+   tagline= ##t
+diff --git i/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly w/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
+index 24c9290..8b6f057 100644
+--- i/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
++++ w/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
+@@ -19,12 +19,9 @@
+   print-page-number = ##f
+   between-system-padding = 4\mm
+   between-system-space = 20\mm
+-  indent = 2\cm
+   head-separation = 0\mm
+   foot-separation = 4\mm
+   page-top-space = 0\mm
+-  bottom-margin = 6\mm
+-  top-margin = 1\mm
+   foot-separation = -8\mm
+   tagline = ##t
+   ragged-bottom = ##f
+diff --git i/ftp/BachJS/BWV646/Womut/Womut.ly w/ftp/BachJS/BWV646/Womut/Womut.ly
+index 01a038a..1bd84e2 100644
+--- i/ftp/BachJS/BWV646/Womut/Womut.ly
++++ w/ftp/BachJS/BWV646/Womut/Womut.ly
+@@ -37,8 +37,6 @@
+ 
+ \paper {
+   between-system-space = 1.0\cm
+-  top-margin = 0.0\cm
+-  bottom-margin = 1.0 \cm
+   raggedbottom=##f
+   raggedlastbottom=##f
+   tagline= ##t
+diff --git i/ftp/BachJS/BWV751/bwv751/bwv751.ly w/ftp/BachJS/BWV751/bwv751/bwv751.ly
+index 8ce16ac..6581fa7 100644
+--- i/ftp/BachJS/BWV751/bwv751/bwv751.ly
++++ w/ftp/BachJS/BWV751/bwv751/bwv751.ly
+@@ -25,7 +25,6 @@
+ #(set-global-staff-size 20)
+ 
+ \paper {
+-  top-margin = 8\mm                              %-minimum: 8 mm
+   top-markup-spacing.basic-distance = #6         %-dist. from bottom of top margin to the first markup/title
+   markup-system-spacing.basic-distance = #5      %-dist. from header/title to first system
+   top-system-spacing.basic-distance = #12        %-dist. from top margin to system in pages with no titles
+diff --git i/ftp/BachJS/BWV944/bwv-944-1/bwv-944-1.ly w/ftp/BachJS/BWV944/bwv-944-1/bwv-944-1.ly
+index 18bf29a..4d7bb72 100644
+--- i/ftp/BachJS/BWV944/bwv-944-1/bwv-944-1.ly
++++ w/ftp/BachJS/BWV944/bwv-944-1/bwv-944-1.ly
+@@ -3,7 +3,6 @@
+ \paper {
+   page-top-space = #0.0
+   %indent = 0.0
+-  line-width = 18.0\cm
+   ragged-bottom = ##f
+   ragged-last-bottom = ##f
+ }
+diff --git i/ftp/BuxtehudeD/Wv208/buxtehude_Wv208_nun_bitten_wir/buxtehude_Wv208_nun_bitten_wir.ly w/ftp/BuxtehudeD/Wv208/buxtehude_Wv208_nun_bitten_wir/buxtehude_Wv208_nun_bitten_wir.ly
+index 42ad150..78d998e 100644
+--- i/ftp/BuxtehudeD/Wv208/buxtehude_Wv208_nun_bitten_wir/buxtehude_Wv208_nun_bitten_wir.ly
++++ w/ftp/BuxtehudeD/Wv208/buxtehude_Wv208_nun_bitten_wir/buxtehude_Wv208_nun_bitten_wir.ly
+@@ -19,8 +19,6 @@
+ }
+ 
+ \paper {
+-  top-margin= #5.2
+-  bottom-margin= #9.5
+   between-system-padding = #0.2
+   between-system-space = #0.3
+   after-title-space = #0.1
+diff --git i/ftp/BuxtehudeD/Wv209/buxtehude_Wv209_nun_bitten_wir/buxtehude_Wv209_nun_bitten_wir.ly w/ftp/BuxtehudeD/Wv209/buxtehude_Wv209_nun_bitten_wir/buxtehude_Wv209_nun_bitten_wir.ly
+index acd7f33..a3e6223 100644
+--- i/ftp/BuxtehudeD/Wv209/buxtehude_Wv209_nun_bitten_wir/buxtehude_Wv209_nun_bitten_wir.ly
++++ w/ftp/BuxtehudeD/Wv209/buxtehude_Wv209_nun_bitten_wir/buxtehude_Wv209_nun_bitten_wir.ly
+@@ -19,8 +19,6 @@
+ }
+ 
+ \paper {
+-  top-margin= #5.2
+-  bottom-margin= #9.5
+   between-system-padding = #0.2
+   between-system-space = #0.3
+   after-title-space = #0.1
+diff --git i/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly w/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
+index 727f442..2d004e2 100644
+--- i/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
++++ w/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
+@@ -34,7 +34,6 @@ al = {} te = {} ba = {} nu = {}
+ 
+ \paper {
+   %annotate-spacing = ##t
+-  top-margin = 2\mm
+   head-separation = 0\mm
+   page-top-space = 0\mm
+   ragged-bottom=##f
+diff --git i/ftp/RegerM/O135a/reger_grosser_gott_wir_loben_dich/reger_grosser_gott_wir_loben_dich.ly w/ftp/RegerM/O135a/reger_grosser_gott_wir_loben_dich/reger_grosser_gott_wir_loben_dich.ly
+index cbc6f38..2baca7e 100644
+--- i/ftp/RegerM/O135a/reger_grosser_gott_wir_loben_dich/reger_grosser_gott_wir_loben_dich.ly
++++ w/ftp/RegerM/O135a/reger_grosser_gott_wir_loben_dich/reger_grosser_gott_wir_loben_dich.ly
+@@ -25,8 +25,6 @@ tempoMark = #(define-music-function (parser location markp) (string?)
+ 
+ \paper {
+   pagetopspace = #0.0
+-  top-margin= #5.2
+-  bottom-margin= #5.5
+   between-system-padding = #0.1
+   between-system-space = #0.1
+   after-title-space = #0.1
+diff --git i/ftp/SchumannR/O28/romanze-op28-2/romanze-op28-2-lys/schumann-romanze-op28-2.ly w/ftp/SchumannR/O28/romanze-op28-2/romanze-op28-2-lys/schumann-romanze-op28-2.ly
+index 3536dfa..0cd9765 100644
+--- i/ftp/SchumannR/O28/romanze-op28-2/romanze-op28-2-lys/schumann-romanze-op28-2.ly
++++ w/ftp/SchumannR/O28/romanze-op28-2/romanze-op28-2-lys/schumann-romanze-op28-2.ly
+@@ -21,7 +21,6 @@
+ }
+ 
+ \paper {
+-  top-margin = 8\mm
+   top-markup-spacing.basic-distance = #6
+   % add space between composer/opus markup and first staff
+   markup-system-spacing #'padding = #5
+@@ -29,7 +28,6 @@
+   markup-markup-spacing #'padding = #1.2
+   last-bottom-spacing.basic-distance = #12
+   top-system-spacing.basic-distance = #12
+-  bottom-margin = 6\mm
+ }
+ 
+ #(set-global-staff-size 16)
