@@ -2,22 +2,25 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Review of MutopiaProject#1201: the 15 pieces of
-# mutopia-review-1201/pieces.txt engraved with the build of #1172 from
-# mutopia-paper-size/tree (master with the open fix pull requests merged).
+# Retest of MutopiaProject#1201 after the review: the 178 pieces of
+# mutopia-paper-size/pieces.txt engraved with the build of #1172 from
+# mutopia-paper-size/tree (master with the open fix pull requests merged),
+# in four shards.
 #
 # old  the tree as it is
-# new  with mutopia-paper-size/patches/0001-paper-size.patch, the changes
-#      of the pull request
-# fix  with mutopia-review-1201/patches/0002-reset-settings.patch as well,
-#      which deletes the margin, indent, and line width settings that the
-#      removed paper size calls used to reset, and two system counts of
-#      BWV 36b tuned for letter
+# fix  with mutopia-paper-size/patches/0001-paper-size.patch, the pull
+#      request as first opened, and mutopia-review-1201/patches/0002-fix.patch,
+#      the fixes of the review: the margin, indent, and line width
+#      settings that the removed paper size calls used to reset, the
+#      -dpaper-size=letter and hardcover options, the A5 pocket score of
+#      DvorakA/O70/DvorakSYMPH7, the A4 layout code of 5 Chopin pieces,
+#      and the system counts of BWV 36b and ragged-bottom of BWV 1087
 #
-# compare  margins.sh measures the margins of every page of every PDF and
-#          counts the layout warnings, and fails if fix has more pages cut
-#          off or more failed line breaking than old, or a top or bottom
-#          margin under 9.5 mm and under that of old.
+# compare  compare.sh compares status, page sizes, MIDI files, and
+#          warnings; margins.sh measures the margins of every page of
+#          every PDF and counts the layout warnings, and fails if fix has
+#          more pages cut off or more failed line breaking than old, or a
+#          top or bottom margin under 9.5 mm and under that of old.
 name: mutopia review-1201
 on:
   push:
@@ -32,35 +35,31 @@ defaults:
     shell: bash
 jobs:
   engrave:
-    name: engrave ${{ matrix.tree }}
+    name: engrave ${{ matrix.tree }} ${{ matrix.shard }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        tree: [old, new, fix]
+        tree: [old, fix]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Apply the pull request
-        if: matrix.tree != 'old'
-        run: git apply --directory=mutopia-paper-size/tree mutopia-paper-size/patches/0001-paper-size.patch
-      - name: Apply the fix
+      - name: Apply the pull request and the fixes
         if: matrix.tree == 'fix'
-        run: git apply --directory=mutopia-paper-size/tree mutopia-review-1201/patches/0002-reset-settings.patch
-      - name: Keep the 15 pieces
-        working-directory: mutopia-paper-size/tree
         run: |
-          grep --invert-match --line-regexp --fixed-strings --file=../../mutopia-review-1201/pieces.txt ../pieces.txt |
-            while IFS= read -r piece; do rm -rf -- "ftp/$piece"; done
-          while IFS= read -r piece; do test -d "ftp/$piece"; done <../../mutopia-review-1201/pieces.txt
+          git apply --directory=mutopia-paper-size/tree mutopia-paper-size/patches/0001-paper-size.patch
+          git apply --directory=mutopia-paper-size/tree mutopia-review-1201/patches/0002-fix.patch
+          git status --short | wc -l
       - name: Engrave the pieces
         working-directory: mutopia-paper-size/tree
         run: |
           mkdir -p logs
-          nix develop --command make --keep-going --jobs=4 pieces 2>&1 | tee logs/make.log
+          nix develop --command make --keep-going --jobs=4 SHARD=${{ matrix.shard }}/4 pieces 2>&1 |
+            tee logs/make.log
       - name: Pack the results
         if: always()
         working-directory: mutopia-paper-size/tree
@@ -68,27 +67,34 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: results-${{ matrix.tree }}
+          name: results-${{ matrix.tree }}-${{ matrix.shard }}
           path: mutopia-paper-size/tree/results.tar
           retention-days: 30
   compare:
     needs: engrave
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
         with:
           pattern: results-*
-      - name: Measure the margins
+      - name: Unpack the results
         run: |
-          for tree in old new fix; do
+          for tree in old fix; do
             mkdir -p "$tree"
-            tar --extract --file="results-$tree/results.tar" --directory="$tree"
+            for shard in 1 2 3 4; do
+              tar --extract --file="results-$tree-$shard/results.tar" --directory="$tree"
+            done
           done
-          sudo apt-get install --yes --quiet poppler-utils ghostscript unzip >/dev/null
-          bash mutopia-review-1201/margins.sh mutopia-review-1201/pieces.txt old new fix | tee margins.txt
+          sudo apt-get install --yes --quiet poppler-utils ghostscript qpdf unzip >/dev/null
+      - name: Compare the two trees
+        run: bash mutopia-paper-size/compare.sh old fix mutopia-paper-size/pieces.txt | tee compare.txt
+      - name: Measure the margins
+        if: always()
+        run: |
+          bash mutopia-review-1201/margins.sh mutopia-paper-size/pieces.txt old fix | tee margins.txt
           # Pieces of fix with more pages cut off or more failed line
           # breaking than old, or a top or bottom margin under 9.5 mm and
           # under that of old
@@ -101,6 +107,8 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: margins
-          path: margins.txt
+          name: compare
+          path: |
+            compare.txt
+            margins.txt
           retention-days: 30
