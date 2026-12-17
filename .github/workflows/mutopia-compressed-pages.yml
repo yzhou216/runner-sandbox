@@ -59,7 +59,7 @@ jobs:
       - name: Build LilyPond
         run: |
           nix build --print-build-logs ./mutopia#lilypond
-          ./result/bin/lilypond --version | head -1
+          ./result/bin/lilypond --version | sed --quiet 1p
       - name: Copy LilyPond to a binary cache
         run: |
           nix copy --to "file://$PWD/cache?compression=zstd" ./mutopia#lilypond
@@ -99,9 +99,15 @@ jobs:
           rm --recursive --force cache cache.tar
       - name: Engrave the pieces
         working-directory: mutopia
+        # LilyPond 2.27.6 takes more memory than the runner has on
+        # ChopinFF/O52/ballade-4, which then stops the runner (run
+        # 50165222138), so each process may take 6 GiB of virtual memory,
+        # which fails that piece alone
         run: |
-          nix develop --command lilypond --version | head -1
-          nix develop --command make --keep-going --jobs="$(nproc)" SHARD=${{ matrix.shard }}/16 pieces 2>&1 |
+          nix develop --command lilypond --version | sed --quiet 1p
+          # shellcheck disable=SC2016
+          nix develop --command bash -c 'ulimit -v 6291456 -c 0 && make --keep-going --jobs="$(nproc)" SHARD=$1/16 pieces' \
+            bash ${{ matrix.shard }} 2>&1 |
             tee make.log | { grep --invert-match '^engraved ' || true; }
       - name: Collect the results
         if: always()
