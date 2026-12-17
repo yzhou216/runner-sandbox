@@ -244,7 +244,8 @@ dpts =
      (let ((pitches '()))
        (music-map (lambda (m)
                     (if (eqv? (ly:music-property m 'name) 'NoteEvent)
-                        (set! pitches (cons (ly:music-property m 'pitch) pitches))))
+                        (set! pitches (cons (ly:music-property m 'pitch) pitches)))
+                    m)
                   chord)
        (let ((chord16. (make-music 'EventChord
                                    'elements (map (lambda (pitch)
