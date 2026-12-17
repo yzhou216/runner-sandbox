@@ -23,11 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { pr: 1091, head: 7f2e823e0fcf486198b77e5635162bda013d4754, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1101, head: 2f6abb7cb4fd0b0eec3880c485095520f9d422a3, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1104, head: 21e84a07d56e16af457448f47aac7369f12338fc, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1129, head: 84bb5837db64b25ee666744ff8e70c1ce8c686e2, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
-          - { pr: 1132, head: 20a58a7ef154f2ae640654e8a3284e494c6fce3b, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
+          - { pr: 1140, head: dc233e03b2c96ee1638f44dcf7a7a04a2f072ccf, base: 2ad1a8d8706474a639af364805ce4f3482995838 }
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
