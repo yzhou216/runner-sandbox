@@ -21,7 +21,11 @@ new=("$@")
 cd "$WT"
 [[ -z $(git status --porcelain) ]] || { echo "worktree not clean"; exit 1; }
 git switch -q --detach "$base"
-((${#old[@]})) && "$PY" -I "$SP/tools/ed.py" "$P" "${old[@]}" | tr '\n' ' '
+# y:KEY=BAR,... ops go to ps-edit.py, the others to ed.py
+yops=() eops=()
+for op in "${old[@]}"; do [[ $op == y:* ]] && yops+=("$op") || eops+=("$op"); done
+((${#yops[@]})) && "$PY" -I "$SP/tools/ps-edit.py" "$P" "${yops[@]}" | tr '\n' ' '
+((${#eops[@]})) && "$PY" -I "$SP/tools/ed.py" "$P" "${eops[@]}" | tr '\n' ' '
 bash "$SP/tools/ps-update.sh" "$P"
 nix fmt -- "$P"/*.ly >/dev/null 2>&1
 if ((${#new[@]})); then

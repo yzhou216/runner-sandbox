@@ -1,7 +1,3 @@
-# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
-#
-# SPDX-License-Identifier: 0BSD OR CC0-1.0
-
 # Usage: python3 -I ps-edit.py DIR OP...
 #
 # Applies edits to the four score files of PS-chopin-25-02 in DIR, in the
