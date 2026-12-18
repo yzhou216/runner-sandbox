@@ -15,6 +15,7 @@
 #   t:BAR          remove the call of Text before the text of BAR in keile
 #   d:BAR          remove the call of Dynamik before the dynamic of BAR in keile
 #   s              remove every DynamicTextSpanner extra-offset override in keile
+#   k              remove every call of Keil in keile
 import re, sys
 
 names = {"a4w": "a4-chopin-25-02-wfp.ly", "lw": "letter-chopin-25-02-wfp.ly",
@@ -80,6 +81,16 @@ for op in sys.argv[2:]:
         for name in names.values():
             pat = r"^[ \t]*\\override DynamicTextSpanner(?:\.extra-offset| #'extra-offset) = [^\n]*\n"
             in_keile(name, lambda k, pat=pat: sub(pat, "", k, k.count("DynamicTextSpanner.extra-offset") + k.count("DynamicTextSpanner #'extra-offset"), f"{name} s"))
+    elif op == "k":
+        for name in names.values():
+            def fn(k, name=name):
+                n = k.count("#(Keil ")
+                k = re.sub(r"^[ \t]*#\(Keil [-.0-9]+ [-.0-9]+ #[tf]\)\n", "", k, flags=re.M)
+                k = re.sub(r"#\(Keil [-.0-9]+ [-.0-9]+ #[tf]\) ", "", k)
+                if "#(Keil " in k or n == 0:
+                    sys.exit(f"{name} k: left Keil calls")
+                return k
+            in_keile(name, fn)
     else:
         sys.exit(f"bad op {op}")
     print("applied", op)
