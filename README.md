@@ -92,6 +92,9 @@ page only when `ragged-bottom` is set or the page is over-full.
 | kv-pb2 | second `\pageBreak` of Score.ly | as keep-kv |
 
 The MIDI files of every job are byte for byte those of its keep-* job.
+Measured again with
+[gaps-r8.py](mutopia-review-1178/gaps-r8.py) as for run 50076196859,
+every job has the same compressed pages.
 
 ## Run 49805988601: the 46 pieces at 6cbe266ba and at the rewritten branch
 
