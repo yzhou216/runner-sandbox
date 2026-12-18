@@ -35,8 +35,8 @@ the `e-` jobs are `head` without one change.
 | Job | Change from `head` | Warnings of PS-chopin-25-02 |
 |---|---|---|
 | s-a, s-b | earlier states | page 1 of the wfp files compressed by 1.8 (A4) and 5.7 (letter), 1840 programming errors |
-| s-c | earlier state | as s-a |
-| s-d | earlier state | page 1 compressed as s-a, no programming errors |
+| s-c | earlier state | page 1 compressed by 0.2 (A4) and 4.3 (letter), 1840 programming errors |
+| s-d | earlier state | page 1 compressed by 4.7 (A4) and 8.9 (letter), no programming errors |
 | head | none | page 2 of letter-chopin-25-02-wfp.ly compressed by 0.2 |
 | e-dir | without 8efec87dc | none |
 | e-fae | without 1101a703c | as head; PDFs identical to head |
