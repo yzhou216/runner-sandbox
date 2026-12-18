@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject#1185 at f0ef88e65: engraves CDairBass and
+# BLchorus of HandelGF/HWV56/Messiah, and CDAepaphusLibye and AABtroupe of
+# LullyJB/LWV61/LWV61Phaeton, each alone, with LilyPond 2.26.0 from the
+# tooling of collection-pages at a4f174ed9, as the branch has them (head)
+# and with the Hara_kiri_engraver and Axis_group_engraver lines of the
+# staff functions put back (both), only the Axis_group_engraver line
+# (axis), or only the Hara_kiri_engraver line (consists).
+name: mutopia review 1185 hara-kiri
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
+  HEAD_SHA: f0ef88e65ab9cb1491af01e208ba91c7d195df81
+defaults:
+  run:
+    shell: bash
+jobs:
+  harakiri:
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [messiah, phaeton]
+        variant: [head, both, axis, consists]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: tooling
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave
+        run: |
+          nix develop ./tooling --command bash -x sandbox/mutopia-review-1185-harakiri/test.sh \
+            ${{ matrix.edition }} ${{ matrix.variant }} out 2> out-trace.log
+          cat out/status.txt
+      - if: always()
+        run: tar --create --file=evidence.tar out out-trace.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.edition }}-${{ matrix.variant }}
+          path: evidence.tar
