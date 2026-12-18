@@ -42,10 +42,10 @@ index a18fa7ded..8e02acc2c 100644
    fa mib!_\a ~
    |%21
 diff --git a/ftp/BachJS/BWV599/bwv599/bwv599.ly b/ftp/BachJS/BWV599/bwv599/bwv599.ly
-index 969593a19..679df1a72 100644
+index f693a9629..03330468b 100644
 --- a/ftp/BachJS/BWV599/bwv599/bwv599.ly
 +++ b/ftp/BachJS/BWV599/bwv599/bwv599.ly
-@@ -207,7 +207,7 @@ left = {
+@@ -205,7 +205,7 @@ left = {
  }
  
  a = \rtoe
@@ -54,7 +54,7 @@ index 969593a19..679df1a72 100644
  
  pedal = {
    \override Script #'script-priority = #1
-@@ -215,25 +215,25 @@ pedal = {
+@@ -213,25 +213,25 @@ pedal = {
    \time 4/4
    \clef "bass"
    \relative la, {
@@ -89,10 +89,10 @@ index 969593a19..679df1a72 100644
      la,1^\fermata_\a
    }
 diff --git a/ftp/BachJS/BWV609/Lobt/Lobt.ly b/ftp/BachJS/BWV609/Lobt/Lobt.ly
-index d43d1f00c..0b7b8cf65 100644
+index 36a4f2ecf..3e8dd5000 100644
 --- a/ftp/BachJS/BWV609/Lobt/Lobt.ly
 +++ b/ftp/BachJS/BWV609/Lobt/Lobt.ly
-@@ -164,29 +164,29 @@ basse = \relative do'
+@@ -163,29 +163,29 @@ basse = \relative do'
  
  
  a = \rtoe
@@ -254,10 +254,10 @@ index 8627e13b8..e89ca0a23 100644
        \new Staff = "dessus"   \choral
        \new Staff {      \clef "bass"  \altop }
 diff --git a/ftp/BachJS/BWV646/Womut/Womut.ly b/ftp/BachJS/BWV646/Womut/Womut.ly
-index df2c28130..11623087a 100644
+index 06650e8b7..fb326467b 100644
 --- a/ftp/BachJS/BWV646/Womut/Womut.ly
 +++ b/ftp/BachJS/BWV646/Womut/Womut.ly
-@@ -185,7 +185,7 @@ tenor = \relative do
+@@ -184,7 +184,7 @@ tenor = \relative do
  }
  
  a = \rtoe
@@ -266,7 +266,7 @@ index df2c28130..11623087a 100644
  
  pieds = \relative do {
    \clef bass
-@@ -206,7 +206,7 @@ pieds = \relative do {
+@@ -205,7 +205,7 @@ pieds = \relative do {
    %6
    r2 r4 mi4_\a |
    %7
@@ -276,7 +276,7 @@ index df2c28130..11623087a 100644
    si2^\a r2 |
    %9
 diff --git a/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly b/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
-index c77b5fb02..d3648287b 100644
+index 4f984fd0b..58e9d4e5a 100644
 --- a/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
 +++ b/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
 @@ -1,4 +1,3 @@
@@ -284,7 +284,7 @@ index c77b5fb02..d3648287b 100644
  \header {
    enteredby = 	"Allen Garvin"
    maintainer = 	"Allen Garvin"
-@@ -34,10 +33,7 @@ voiceone =  \relative c' {
+@@ -32,10 +31,7 @@ voiceone =  \relative c' {
    a'8[ b cis16\mordent d] |					% bar 4
    cis8[\prall
    \grace {
@@ -297,7 +297,7 @@ index c77b5fb02..d3648287b 100644
  
    a cis16 d] |						% bar 5
 diff --git a/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly b/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
-index faaa2ea1c..d8d7f8954 100644
+index 2bda53d56..2a34f6995 100644
 --- a/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
 +++ b/ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
 @@ -1,4 +1,3 @@
@@ -306,7 +306,7 @@ index faaa2ea1c..d8d7f8954 100644
    enteredby = 	"Allen Garvin"
    maintainer = 	"Allen Garvin"
 diff --git a/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly b/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly
-index 24757fb10..10d1705e4 100644
+index acd135a05..8702ebe10 100644
 --- a/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly
 +++ b/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly
 @@ -1,4 +1,3 @@
@@ -324,7 +324,7 @@ index a9ff71c07..22e7490e3 100644
  \version "2.14.0"
  
 diff --git a/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly b/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
-index a07a0ab81..35e98886c 100644
+index 5d1911637..7318b5c6f 100644
 --- a/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
 +++ b/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
 @@ -14,7 +14,7 @@ ofm = {\once \override Fingering #'extra-offset = #'( 0 . -1 )}
@@ -2416,10 +2416,10 @@ index e67476de2..363de7d5e 100644
      \time 4/4
      \tempo 4=120
 diff --git a/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly b/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly
-index 05f07a0c6..19fc02291 100644
+index fc333e7ce..d7e4e70a4 100644
 --- a/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly
 +++ b/ftp/MonteverdiC/SV260/Et_resurrexit/Et_resurrexit.ly
-@@ -40,7 +40,7 @@ staffSopranoI = \new Staff  {
+@@ -39,7 +39,7 @@ staffSopranoI = \new Staff  {
      \context Voice = "melodySopI" {
        \dynamicUp
        \autoBeamOff
@@ -2428,7 +2428,7 @@ index 05f07a0c6..19fc02291 100644
        h2\melisma c4 d e d c h a2\melismaEnd d4 c |
        h2 g r c4 h a1 |
        g r r |
-@@ -105,7 +105,7 @@ staffSopranoII = \new Staff  {
+@@ -104,7 +104,7 @@ staffSopranoII = \new Staff  {
      \context Voice = "melodySopII" {
        \dynamicUp
        \autoBeamOff
@@ -2437,7 +2437,7 @@ index 05f07a0c6..19fc02291 100644
        g2\melisma a4 h c h a g fis2\melismaEnd g4 a |
        g2 e r a4 g fis1 |
        g r r |
-@@ -167,7 +167,7 @@ staffViolinoI = \new Staff {
+@@ -166,7 +166,7 @@ staffViolinoI = \new Staff {
    \key c \major
    \clef treble
    \relative c'' {
@@ -2446,7 +2446,7 @@ index 05f07a0c6..19fc02291 100644
      R\breve.*2 |
      h2 c4 d e d c h a2 d4 c |
      h2 g r f'4 e d1 |
-@@ -223,7 +223,7 @@ staffViolinoII = \new Staff {
+@@ -222,7 +222,7 @@ staffViolinoII = \new Staff {
    \key c \major
    \clef treble
    \relative c'' {
@@ -2455,7 +2455,7 @@ index 05f07a0c6..19fc02291 100644
      R\breve.*2 |
      g2 a4 h c h a g fis2 g4 a |
      g2 e r a4 c h2. a8 h |
-@@ -279,7 +279,7 @@ staffBC = \new Staff {
+@@ -278,7 +278,7 @@ staffBC = \new Staff {
    \key c \major
    \clef bass
    \relative c' {
@@ -2559,10 +2559,10 @@ index 2394323ac..8cbc281e8 100644
      s\breve. s\breve. |
      s\breve. s\breve. |
 diff --git a/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly b/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly
-index 8c13f7984..4004f882a 100644
+index 2578708c9..7a87a2d95 100644
 --- a/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly
 +++ b/ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium/Ecce_sacrum_paratum_convivium.ly
-@@ -54,7 +54,7 @@ staffTenore = \new Staff  {
+@@ -53,7 +53,7 @@ staffTenore = \new Staff  {
        e2. e4 |
        \time 3/1
        \tempo 1=180
@@ -2571,7 +2571,7 @@ index 8c13f7984..4004f882a 100644
        d\breve a1 |
        \set Score.measureLength = #(ly:make-moment 6 1)
        fis1 d a' fis d d' |
-@@ -67,7 +67,7 @@ staffTenore = \new Staff  {
+@@ -66,7 +66,7 @@ staffTenore = \new Staff  {
        h1 h h2 c d1 d\breve |
        \time 2/2
        \tempo 4=180
@@ -2580,7 +2580,7 @@ index 8c13f7984..4004f882a 100644
        d1 e2. e4 d1 |
        \set Score.measureLength = #(ly:make-moment 4 2)
        r4 a a4. g8 h2 h4 d |
-@@ -84,7 +84,7 @@ staffTenore = \new Staff  {
+@@ -83,7 +83,7 @@ staffTenore = \new Staff  {
        a d c h\breve a1 |
        g\breve g1 r e' c |
        f f e d\breve e1 |
@@ -2589,7 +2589,7 @@ index 8c13f7984..4004f882a 100644
        c\breve c1 |
        \time 4/4
        \tempo 4=180
-@@ -92,7 +92,7 @@ staffTenore = \new Staff  {
+@@ -91,7 +91,7 @@ staffTenore = \new Staff  {
        c1 |
        \time 3/1
        \tempo 1=180
@@ -2598,7 +2598,7 @@ index 8c13f7984..4004f882a 100644
        r1 g e |
        \time 3/1
        \tempo 1=180
-@@ -102,7 +102,7 @@ staffTenore = \new Staff  {
+@@ -101,7 +101,7 @@ staffTenore = \new Staff  {
        a d c h\breve a1 |
        g1. g2 f f e1. e2 e1 |
        r c' a d1. c2 c h |
@@ -2607,7 +2607,7 @@ index 8c13f7984..4004f882a 100644
        h1. h2 c1 |
        \time 4/4
        \tempo 4=180
-@@ -194,7 +194,7 @@ staffBasso = \new Staff  {
+@@ -193,7 +193,7 @@ staffBasso = \new Staff  {
      a'2. a4 |
      \time 3/1
      \tempo 1=180
@@ -2616,7 +2616,7 @@ index 8c13f7984..4004f882a 100644
      d,\breve d1 |
      \set Score.measureLength = #(ly:make-moment 6 1)
      d\breve d1 d\breve d1 |
-@@ -207,7 +207,7 @@ staffBasso = \new Staff  {
+@@ -206,7 +206,7 @@ staffBasso = \new Staff  {
      h\breve a1 g\breve. |
      \time 2/2
      \tempo 4=180
@@ -2625,7 +2625,7 @@ index 8c13f7984..4004f882a 100644
      fis'1 a2. a4 d,1 |
      \set Score.measureLength = #(ly:make-moment 4 2)
      d g, |
-@@ -224,7 +224,7 @@ staffBasso = \new Staff  {
+@@ -223,7 +223,7 @@ staffBasso = \new Staff  {
      f1 d\breve g f1 |
      e\breve d1 c\breve f1 |
      d\breve. g\breve e1 |
@@ -2634,7 +2634,7 @@ index 8c13f7984..4004f882a 100644
      f\breve e1 |
      \time 4/4
      \tempo 4=180
-@@ -239,7 +239,7 @@ staffBasso = \new Staff  {
+@@ -238,7 +238,7 @@ staffBasso = \new Staff  {
      f d\breve g f1 |
      e\breve d1 c\breve h1 |
      a\breve a'1 d,\breve r1 |
@@ -2643,7 +2643,7 @@ index 8c13f7984..4004f882a 100644
      g\breve e1 |
      \time 4/4
      f2 e |
-@@ -321,12 +321,12 @@ BC = \new FiguredBass {
+@@ -320,12 +320,12 @@ BC = \new FiguredBass {
      <_+>2. s4 |
      \time 3/1
      \tempo 1=180
@@ -2658,7 +2658,7 @@ index 8c13f7984..4004f882a 100644
      s\breve <_+>1 |
      \set Score.measureLength = #(ly:make-moment 4 2)
      <_+>1 s1 |
-@@ -340,19 +340,19 @@ BC = \new FiguredBass {
+@@ -339,19 +339,19 @@ BC = \new FiguredBass {
      s\longa. <_+>\breve s1 |
      \set Score.measureLength = #(ly:make-moment 6 1)
      s\longa.*4 |
@@ -3813,7 +3813,7 @@ index 4ead68540..1133b05d3 100644
      \context { \Staff \remove "Page_turn_engraver" }
    }
 diff --git a/ftp/ScheidemannH/HSpre13/HSpre13.ly b/ftp/ScheidemannH/HSpre13/HSpre13.ly
-index 865ba3574..67f289770 100644
+index 7e09d8f9d..c799086dd 100644
 --- a/ftp/ScheidemannH/HSpre13/HSpre13.ly
 +++ b/ftp/ScheidemannH/HSpre13/HSpre13.ly
 @@ -3,7 +3,6 @@
@@ -3824,7 +3824,7 @@ index 865ba3574..67f289770 100644
  \header {
    filename = "HSpre13.ly"
    title = "Praeambulum no.13 in G"
-@@ -21,7 +20,11 @@
+@@ -20,7 +19,11 @@
    lastupdated = "2005-01-02"
  
    footer = "Mutopia-2005/01/02-134"
@@ -4143,7 +4143,7 @@ index 4168c516e..4dca0aff4 100644
  vIII=\context Voice=vIII{
    \clef bass s1*1/4 s1*3/4 \transpose a d \w s4
 diff --git a/ftp/TownerDB/TrustAndObey/TrustAndObey.ly b/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
-index b8ea08d4e..230c9173e 100644
+index 37d3eeaa1..3f1ebb475 100644
 --- a/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
 +++ b/ftp/TownerDB/TrustAndObey/TrustAndObey.ly
 @@ -1,4 +1,3 @@
@@ -4151,7 +4151,7 @@ index b8ea08d4e..230c9173e 100644
  \header {
    filename="TrustAndObey.ly"
    enteredby = "Peter Chubb"
-@@ -21,7 +20,11 @@
+@@ -20,7 +19,11 @@
    lastupdated = "2005-01-11"
  
    footer = "Mutopia-2005/01/18-96"
@@ -5237,10 +5237,10 @@ index 0ffb2223b..f2fc2cbff 100644
        \set Score.measureLength = #(ly:make-moment 4 2)
        c4 g e es d4. d8 d4 d' |
 diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
-index 3c690e781..9f31a546c 100644
+index 81b9dbd3f..42976d550 100644
 --- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
 +++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/Score.ly
-@@ -43,7 +43,7 @@
+@@ -42,7 +42,7 @@
  \score {
    <<
      \include "Parts/O_quam_dulcis_Canto.ly"
@@ -5249,7 +5249,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/O_quam_dulcis_Basso.ly"
    >>
-@@ -59,7 +59,7 @@
+@@ -58,7 +58,7 @@
  \score {
    <<
      \include "Parts/Alleluia_haec_dies_Canto.ly"
@@ -5258,7 +5258,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Alleluia_haec_dies_Basso.ly"
    >>
-@@ -75,7 +75,7 @@
+@@ -74,7 +74,7 @@
  \score {
    <<
      \include "Parts/Gaudete_omnes_laetamini_Canto.ly"
@@ -5267,7 +5267,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Gaudete_omnes_laetamini_Basso.ly"
    >>
-@@ -91,7 +91,7 @@
+@@ -90,7 +90,7 @@
  \score {
    <<
      \include "Parts/Quid_vidistis_Pastores_Canto.ly"
@@ -5276,7 +5276,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Quid_vidistis_Pastores_Basso.ly"
    >>
-@@ -111,7 +111,7 @@
+@@ -110,7 +110,7 @@
  \score {
    <<
      \include "Parts/Alleluia_Gaudeamus_omnes_Canto.ly"
@@ -5285,7 +5285,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Alleluia_Gaudeamus_omnes_Basso.ly"
    >>
-@@ -127,7 +127,7 @@
+@@ -126,7 +126,7 @@
  \score {
    <<
      \include "Parts/O_quam_pulchra_es_amica_mea_Canto.ly"
@@ -5294,7 +5294,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/O_quam_pulchra_es_amica_mea_Basso.ly"
    >>
-@@ -143,7 +143,7 @@
+@@ -142,7 +142,7 @@
  \score {
    <<
      \include "Parts/Domine_ne_in_furore_tuo_Canto.ly"
@@ -5303,7 +5303,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Domine_ne_in_furore_tuo_Basso.ly"
    >>
-@@ -159,7 +159,7 @@
+@@ -158,7 +158,7 @@
  \score {
    <<
      \include "Parts/Si_bona_suscepimus_Canto.ly"
@@ -5312,7 +5312,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Si_bona_suscepimus_Basso.ly"
    >>
-@@ -175,7 +175,7 @@
+@@ -174,7 +174,7 @@
  \score {
    <<
      \include "Parts/Gaudeant_Angeli_canentes_Canto.ly"
@@ -5321,7 +5321,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Gaudeant_Angeli_canentes_Basso.ly"
    >>
-@@ -195,7 +195,7 @@
+@@ -194,7 +194,7 @@
  \score {
    <<
      \include "Parts/Benedicta_sit_Sancta_Trinitas_Canto.ly"
@@ -5330,7 +5330,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Benedicta_sit_Sancta_Trinitas_Basso.ly"
    >>
-@@ -211,7 +211,7 @@
+@@ -210,7 +210,7 @@
  \score {
    <<
      \include "Parts/Recordare_Domine_Canto.ly"
@@ -5339,7 +5339,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Recordare_Domine_Basso.ly"
    >>
-@@ -227,7 +227,7 @@
+@@ -226,7 +226,7 @@
  \score {
    <<
      \include "Parts/Peccavi_Canto.ly"
@@ -5348,7 +5348,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Peccavi_Basso.ly"
    >>
-@@ -243,7 +243,7 @@
+@@ -242,7 +242,7 @@
  \score {
    <<
      \include "Parts/Gaudent_in_caelis_Canto.ly"
@@ -5357,7 +5357,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Gaudent_in_caelis_Basso.ly"
    >>
-@@ -259,7 +259,7 @@
+@@ -258,7 +258,7 @@
  \score {
    <<
      \include "Parts/Adoramus_te_Christe_Canto.ly"
@@ -5366,7 +5366,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Adoramus_te_Christe_Basso.ly"
    >>
-@@ -275,7 +275,7 @@
+@@ -274,7 +274,7 @@
  \score {
    <<
      \include "Parts/Ecce_Sacerdos_magnus_Canto.ly"
@@ -5375,7 +5375,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Ecce_Sacerdos_magnus_Basso.ly"
    >>
-@@ -291,7 +291,7 @@
+@@ -290,7 +290,7 @@
  \score {
    <<
      \include "Parts/Vulnerasti_cor_meum_Canto.ly"
@@ -5384,7 +5384,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Vulnerasti_cor_meum_Basso.ly"
    >>
-@@ -307,7 +307,7 @@
+@@ -306,7 +306,7 @@
  \score {
    <<
      \include "Parts/O_quam_metuendus_est_locus_iste_Canto.ly"
@@ -5393,7 +5393,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/O_quam_metuendus_est_locus_iste_Basso.ly"
    >>
-@@ -323,7 +323,7 @@
+@@ -322,7 +322,7 @@
  \score {
    <<
      \include "Parts/Veni_Sponsa_Christi_Canto.ly"
@@ -5402,7 +5402,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Veni_Sponsa_Christi_Basso.ly"
    >>
-@@ -339,7 +339,7 @@
+@@ -338,7 +338,7 @@
  \score {
    <<
      \include "Parts/Ave_verum_Corpus_Canto.ly"
@@ -5411,7 +5411,7 @@ index 3c690e781..9f31a546c 100644
  
      \include "Parts/Ave_verum_Corpus_Basso.ly"
    >>
-@@ -359,7 +359,7 @@
+@@ -358,7 +358,7 @@
  \score {
    <<
      \include "Parts/Prebe_mihi_cor_fili_Canto.ly"

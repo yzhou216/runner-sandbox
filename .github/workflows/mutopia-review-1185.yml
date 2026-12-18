@@ -3,16 +3,16 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Review of MutopiaProject#1185 (treewide/pitch): the fixes of the 30
-# pieces at the head of the fourth review, engraved with the tooling of
-# collection-pages at a4f174ed9 and compared with the published MIDI and
-# with run BEFORE_RUN, which engraved the head before it (88119ad22).
+# pieces, engraved with the tooling of collection-pages at TOOLING
+# (MutopiaProject#1176) and compared with the published MIDI and with run
+# BEFORE_RUN.  ftp.diff holds the changes of the branch under ftp/,
+# merged onto TOOLING.
 #
 # engrave       applies mutopia-review-1185/ftp.diff, the changes of the
 #               rewritten branch under ftp/, deletes the dangling links of
 #               the pieces, engraves the pieces of pieces.txt, and compares
 #               their MIDI with the published MIDI and with the MIDI of run
-#               BEFORE_RUN, the head of the pull request before this
-#               rewrite (88119ad22), the velocities of MozartWA/KV581/k581
+#               BEFORE_RUN, the velocities of MozartWA/KV581/k581
 #               and BachJS/BWV774/bach-invention-03 with those of that run
 #               (velocities.py), the warnings of each
 #               piece (warnings.py), and the staff positions on each page
@@ -63,8 +63,8 @@ permissions:
   contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: a4f174ed945894072768f9460fe134710ffefdf0
-  BEFORE_RUN: 49925482348
+  TOOLING: d94bb86f5223ab24230821e3b3b9368785344fae
+  BEFORE_RUN: 50075542192
 defaults:
   run:
     shell: bash
@@ -194,7 +194,7 @@ jobs:
           pieces=$(tr '\n' ' ' <"$SESSION/sceaux.txt")
           nix develop --command make --keep-going --jobs=3 PIECES_UNDER="$pieces" pieces 2>&1 | tee logs/make.log
           for piece in $pieces; do
-            printf '%s: %s\n' "$piece" "$(jq --raw-output .status "build/meta/$piece.json")"
+            printf '%s: %s\n' "$piece" "$(sed --quiet --regexp-extended 's/^ *\(status \. (.*)\)$/\1/p' "build/meta/$piece.scm")"
             cat "build/logs/$piece.log"
           done | tee logs/tooling.txt
       - name: Engrave the main files
