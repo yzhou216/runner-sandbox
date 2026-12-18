@@ -15,6 +15,9 @@
 #   t:BAR          remove the call of Text before the text of BAR in keile
 #   d:BAR          remove the call of Dynamik before the dynamic of BAR in keile
 #   s              remove every DynamicTextSpanner extra-offset override in keile
+#   sx:KEY=DX/DY;. remove the DynamicTextSpanner extra-offset overrides of keile
+#                  with these offsets from one file
+#   OP@KEY,KEY     apply t, d, or s to these files only
 #   k              remove every call of Keil in keile
 #   dpp            remove the call of Dynamik before the pp of the last bars
 #   paren          remove the call of Text before the parenthesis of bar 1 (i files)
@@ -56,6 +59,9 @@ def bar_line(bar):
     return r"(?:[ \t]*#\(Keil [^)]*\)\n)*[ \t]*s\^\\[pf] [^\n]*% Takt +" + str(bar) + r"\n"
 
 for op in sys.argv[2:]:
+    # OP@KEY,KEY applies a t, d, or s edit to those files only
+    op, _, keys = op.partition("@")
+    targets = [names[k] for k in keys.split(",")] if keys else list(names.values())
     if op.startswith("y:"):
         key, bars = op[2:].split("=")
         name = names[key]
@@ -71,18 +77,27 @@ for op in sys.argv[2:]:
             in_keile(name, fn)
     elif op.startswith("t:"):
         bar = int(op[2:])
-        for name in names.values():
+        for name in targets:
             pat = r"^[ \t]*#\(Text [-.0-9]+ [-.0-9]+ #[tf]\)\n(?=" + follow[bar] + ")"
             in_keile(name, lambda k, pat=pat: sub(pat, "", k, 1, f"{name} t {bar}"))
     elif op.startswith("d:"):
         bar = int(op[2:])
-        for name in names.values():
+        for name in targets:
             pat = r"^[ \t]*#\(Dynamik [-.0-9]+ [-.0-9]+ #[tf]\)\n(?=" + bar_line(bar) + ")"
             in_keile(name, lambda k, pat=pat: sub(pat, "", k, 1, f"{name} d {bar}"))
     elif op == "s":
-        for name in names.values():
+        for name in targets:
             pat = r"^[ \t]*\\override DynamicTextSpanner(?:\.extra-offset| #'extra-offset) = [^\n]*\n"
             in_keile(name, lambda k, pat=pat: sub(pat, "", k, k.count("DynamicTextSpanner.extra-offset") + k.count("DynamicTextSpanner #'extra-offset"), f"{name} s"))
+    elif op.startswith("sx:"):
+        # sx:KEY=DX/DY;DX/DY removes the overrides with those offsets
+        key, values = op[3:].split("=")
+        name = names[key]
+        for v in values.split(";"):
+            dx, dy = v.split("/")
+            pat = (r"^[ \t]*\\override DynamicTextSpanner(?:\.extra-offset| #'extra-offset) = #'\("
+                   + re.escape(dx) + r" \. " + re.escape(dy) + r"\)\n")
+            in_keile(name, lambda k, pat=pat: sub(pat, "", k, 1, f"{name} sx {v}"))
     elif op == "dpp":
         for name in names.values():
             pat = r"^[ \t]*#\(Dynamik [-.0-9]+ [-.0-9]+ #t\)[ \t%]*% no-midi\n(?=(?:[^\n]*\n){0,3}?[^\n]*-\\pp\b)"
