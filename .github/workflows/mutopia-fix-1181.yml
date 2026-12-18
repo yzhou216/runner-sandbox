@@ -14,11 +14,11 @@
 # compares the notes of each MIDI file with the MIDI of cea390b27 (the
 # evidence-after artifact of run 49487172474, which engraved 7958103c2,
 # the same tree), and compares each MIDI file byte for byte with that of
-# d763cd65d (the engrave-head artifact of run 49929548129, which engraved
+# c03538658 (the engrave-full artifact of run 50188584855, which engraved
 # the previous head of the pull request).  It fails if a piece fails that
 # left-out.txt does not list, if check-glyphs fails, if a MIDI file has
 # other notes than at cea390b27, or if a MIDI file differs from that of
-# d763cd65d.
+# c03538658.
 name: mutopia fix 1181
 on: push
 permissions:
@@ -29,9 +29,9 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: 034e8f0a47ff28aa61799c01edc17962f9085ca4
+  TOOLING: 0462a084e01ca1f3f31eed9234c846f1ed855fd6
   BEFORE_RUN: 49487172474
-  HEAD_RUN: 49929548129
+  HEAD_RUN: 50188584855
 defaults:
   run:
     shell: bash
@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [x, x-keep38]
+        variant: [final]
     env:
       SESSION: ../sandbox/mutopia-fix-1181
       VARIANT: ../sandbox/mutopia-fix-1181/variants/${{ matrix.variant }}
@@ -119,7 +119,7 @@ jobs:
           sed 's#^#build/logs/#; s#$#.log#' "$VARIANT/pieces.txt" |
             xargs python3 -I "$SESSION/place-warnings.py" | tee logs/runs.txt
       - name: Compare the notes with the published MIDI
-        if: always() && matrix.variant == 'full'
+        if: always() && matrix.variant == 'final'
         run: bash "$SESSION/compare.sh" "$VARIANT/pieces.txt" dist logs/midi
       - uses: actions/download-artifact@v8
         if: always()
@@ -140,17 +140,17 @@ jobs:
       - uses: actions/download-artifact@v8
         if: always()
         with:
-          name: engrave-head
+          name: engrave-full
           run-id: ${{ env.HEAD_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: mutopia/d763cd65d
-      - name: Compare the MIDI files with d763cd65d byte for byte
+          path: mutopia/c03538658
+      - name: Compare the MIDI files with c03538658 byte for byte
         if: always()
         run: |
-          mkdir -p d763cd65d/x
-          tar --extract --file=d763cd65d/evidence.tar --directory=d763cd65d/x
+          mkdir -p c03538658/x
+          tar --extract --file=c03538658/evidence.tar --directory=c03538658/x
           status=0
-          bash "$SESSION/compare-bytes.sh" "$VARIANT/pieces.txt" d763cd65d/x/dist dist logs/bytes ||
+          bash "$SESSION/compare-bytes.sh" "$VARIANT/pieces.txt" c03538658/x/dist dist logs/bytes ||
             status=$?
           printf '%s\n' "$status" >logs/bytes.status
       - name: Fail if a piece lacks characters or failed without being left out
@@ -160,7 +160,7 @@ jobs:
           [[ -z $unexpected && $(cat logs/check-glyphs.status) == 0 ]]
       - name: Fail if a MIDI file has other notes than at cea390b27
         run: exit "$(cat logs/before.status)"
-      - name: Fail if a MIDI file differs from that of d763cd65d
+      - name: Fail if a MIDI file differs from that of c03538658
         run: exit "$(cat logs/bytes.status)"
       - if: always()
         run: |
