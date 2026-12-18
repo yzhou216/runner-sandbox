@@ -142,7 +142,6 @@ global = {
   %annotate-spacing = ##t
   top-margin = .6\cm                  % A4
   %head-separation = .1\cm             % A4
-  obsolete-page-top-space = .8\cm  top-system-spacing.basic-distance = #(/ obsolete-page-top-space staff-space)              % A4
   left-margin = 1\cm                  % A4
   line-width = 19.3\cm                % A4
   paper-width = 21\cm                 % A4
@@ -716,6 +715,8 @@ keile = \relative c'{
     s s           s s s       s s s       s s s             % Takt  1
     s s s         s s s       s s s       s s s             % Takt  2
     s^\< s s      s s s       s s s       s s \! s          % Takt  3
+    \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
+    #'((Y-offset . 46.5)) % mit Zeilen-Korrektur
     %#'((fixed-alignment-extra-space . -8.5))                  % ohne Zeilen-Korrektur
     s^\> s s      s s s       s s s       s s s             % Takt  4
     s s s         s s s       s s s       s s \! s          % Takt  5

@@ -80,6 +80,22 @@ for op in sys.argv[2:]:
                               + m.group(1) + "\\once\\override TextScript.outside-staff-priority = #200\n"
                               + m.group(1) + m.group(2))
             texts[name] = sub(pat, repl, texts[name], 1, f"{name} po")
+    elif op in ("rb", "rlb", "top", "bt", "brk", "si", "brk36", "tm", "bm"):
+        # Removals from the wfp files (old syntax)
+        pats = {
+            "rb": (r"^[ \t]*ragged-bottom=##f[^\n]*\n", 1),
+            "rlb": (r"^[ \t]*ragged-last-bottom=##f[^\n]*\n", 1),
+            "top": (r"^[ \t]*page-top-space = [^\n]*\n", 1),
+            "bt": (r"^[ \t]*before-title-space = [^\n]*\n", 1),
+            "brk": (r"^[ \t]*\\break[ \t]*\n", 3),
+            "brk36": (r"^[ \t]*\\break[ \t]*\n(?=[ \t]*(?:%[^\n]*\n[ \t]*)*(?:#\(Text [-.0-9 #tf]+\)\n[ \t]*)?s2\^\\markup \{\n)", 1),
+            "tm": (r"^[ \t]*top-margin = [^\n]*\n", 1),
+            "bm": (r"^[ \t]*bottom-margin = [^\n]*\n", 1),
+            "si": (r"^[ \t]*\\layout\{\n[ \t]*\\context \{ \\Score \\override SpacingSpanner #'spacing-increment = #1\.4 \}\n[ \t]*\}\n", 1),
+        }
+        pat, n = pats[op]
+        for name in (names["a4w"], names["lw"]):
+            texts[name] = sub(pat, "", texts[name], n, f"{name} {op}")
     else:
         sys.exit(f"bad op {op}")
     print("applied", op)
