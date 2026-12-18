@@ -13,7 +13,8 @@ Engraving of PS-chopin-25-02 variants and of the 46 pieces of
 (#1176) is at 00955a7d78fc67731705287b86a063b869a6020a in the first three
 runs, at 034e8f0a47ff28aa61799c01edc17962f9085ca4 in runs 50188584855 to
 50232545617, and at 0462a084e01ca1f3f31eed9234c846f1ed855fd6, its head,
-in the last two.  Each directory `mutopia-fix-1181/variants/NAME` holds the piece
+in the last two.  Each directory `mutopia-fix-1181/variants/NAME` holds
+the piece
 directories of one job.  `mutopia-fix-1181/make-variant.sh` wrote the
 PS-chopin-25-02 variants: the piece at a commit, with commits reverted or
 `Y-offset` entries removed (`ps-variant-edit.py`), updated with
