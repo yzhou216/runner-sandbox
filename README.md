@@ -4,48 +4,39 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# Mutopia Project: fourth review of treewide/pitch (MutopiaProject#1185) at f0ef88e65, engraved with LilyPond 2.26.0 and compared with run 49925482348 of the head before, 88119ad22
+# Mutopia Project: fifth review of treewide/pitch (MutopiaProject#1185) at 66a9f6535, engraved with LilyPond 2.26.0 and the tooling of #1176 at d94bb86f5, compared with f0ef88e65 engraved the same way
 
-The fourth review of <https://github.com/MutopiaProject/MutopiaProject/pull/1185>
-rewrites `treewide/pitch` from 44 to 49 commits (head f0ef88e65):
+The fifth review of <https://github.com/MutopiaProject/MutopiaProject/pull/1185>
+rewrites `treewide/pitch` in place, 49 commits (head 66a9f6535, before
+f0ef88e65):
 
-- BachJS/BWV774/bach-invention-03: the removal of the `stroke-style`
-  overrides of the grace note of bar 5 is a commit of its own
-  (763e9ecc4), before the update.
-- HandelGF/HWV56/Messiah: 965878782 also removes the `\layout` block of
-  part-reduction.ly, which sets `VerticalAlignment.max-stretch`.
-- The Sceaux editions: the paper size from `-dpaper-size` in
-  common/layout.ily is a commit of its own in each edition (f94284a52,
-  d95dbca96, ac69fc612), and the messages of the updates of Messiah,
-  Phaeton, and PremierLivre say which edits are in code the edition
-  does not run.  The Messiah update also says that LilyPond 2.26 crashes
-  in CDairBass with the lines of `Hara_kiri_engraver` and
-  `Axis_group_engraver`, which a local engraving of CDairBass alone
-  shows (status 139, status 0 without them).
-- MozartWA/KV581/k581: 3d5aafafa marks the cello p in place of f in bar
-  115 of the first movement; 21168c21d gives (sf) to violin 2 and (sfp)
-  to the viola in bar 114, and rfz to the viola in bar 120 of the third
-  movement, as the Breitkopf und Härtel source (IMSLP #19932) has them.
-
-The tree of f0ef88e65 differs from that of 88119ad22 in five files: the
-part-reduction.ly of Messiah and the cello-i.ly, viola-i.ly,
-violin2-i.ly, and viola-iii.ly of k581.  04cc29cab, pushed before it,
-has the same tree and differs only in the message of the Messiah update.
-The sessions `mutopia/2026-12-16-review-1185` and
-`mutopia/2026-12-14-pitch` hold the earlier runs; the scripts are copied
-from the first into `mutopia-review-1185/`.
+- HandelGF/HWV56/Messiah: the update (e05ea7902) also converts `-dpart`
+  to a symbol in Haendel/Oratorio/Messiah/common.ily, where it chooses
+  the page breaking and the global staff size, so that the vocal,
+  vocal-keyboard, and keyboard parts have the staff size 16 and the
+  vocal and vocal-keyboard parts optimal breaking.
+- MozartWA/KV581/k581: the six corrections of the dynamics after the
+  source are one commit in the old syntax (b00136bba), now with the (sf)
+  of the first eighth of violin 2 and the viola in bar 115; the
+  restoration of defs.ly (43d46984d) only converts; c1addddc3 removes
+  the `\lowerText` before the `\cresc` of bar 57.
+- The messages of the paper-size commits, of the updates of the Sceaux
+  editions, of the PremierLivre beams, and of spring and summer.
 
 ## Files
 
-- `mutopia-review-1185/ftp.diff`: `git diff --binary 37e804ce2 04cc29cab
-  -- ftp`, which each job applies to the tooling of `collection-pages` at
-  a4f174ed9 (#1176).  Its 144 files have the same blobs at a4f174ed9 and
-  at master 37e804ce2.
-- `.github/workflows/mutopia-review-1185.yml`: the workflow of
-  `mutopia/2026-12-16-review-1185`, comparing with run 49925482348
-  (`BEFORE_RUN`), with the velocities of bach-invention-03 compared as
-  well as those of k581.
-- The other files are those of `mutopia/2026-12-16-review-1185`.
+- `mutopia-review-1185/ftp.diff`: the changes of the branch under ftp/,
+  `git diff --binary 37e804ce2 66a9f6535 -- ftp` applied to the tree of
+  MutopiaProject d94bb86f5 with `git apply --3way`, as a diff from
+  d94bb86f5.  12 of its 144 files differ between 37e804ce2 and
+  d94bb86f5 in the header fields `mutopiatitle` and `mutopiaopus` only
+  (838c8aa59); the patch applies cleanly.
+- `.github/workflows/mutopia-review-1185.yml`: the workflow of the
+  fourth review with `TOOLING` d94bb86f5, the status of a piece read
+  from its metadata in Scheme (`build/meta/PIECE.scm`), and `BEFORE_RUN`
+  the run of the same tooling on f0ef88e65.
+- `mutopia-review-1185/sceaux-parts.txt`: also the main files of
+  Messiah and Phaeton with `-dpaper-size=letter`.
 
 ## Runners
 
@@ -53,32 +44,32 @@ ubuntu-latest, with Nix and LilyPond 2.26.0 from the flake of the tooling.
 
 ## Runs
 
-- 50075542192 (a647bf9, tree of 04cc29cab and f0ef88e65): 27 of 27
-  pieces engrave with `make check-pieces check-glyphs`, which passes.  Their MIDI notes are
-  those of run 49925482348, and 20 have the published notes, the other 7
-  being the known differences.  Velocities differ only in k581: in
-  k581-cello.mid and the cello of k581-score.mid, 7 notes at quarter
-  notes 457 to 465 go from 86 to 71 and 19 at 468 to 492 from 82 to 67;
-  in k581-violin2.mid and violin 2 of k581-score.mid, the 2 notes at 452
-  and 456 go from 97 to 127.  The viola changes, (sfp) and rfz, change
-  no velocity, since LilyPond 2.26 gives sfp, fp, and rfz no volume.
-  bach-invention-03 has the same notes and velocities.  The warnings of
-  24 pieces are those of run 49925482348; BWV549prelude, bwv599, and
-  Lobt each add a "Fontconfig error: No writable cache directories".
-  The staff positions are the same on every page of 82 of 84 PDFs; the
-  k581 score differs on A4 page 17 and letter page 18, which hold bar 120
-  of the third movement, by -0.82 to 2.04 pt on A4 page 17, and engrave
-  fails at this comparison.  bach-invention-03 shows no slash on the
-  grace note of bar 5 in A4 or letter.  sceaux engraves the 3 main files
-  with status 0, the MIDI notes of run 49925482348, 140 of 140 MIDI files
-  the same byte for byte, the same warnings (81, 103, 24), and the same
-  staff positions on 193, 153, and 33 pages; it fails at the comparison
-  with the published MIDI as before.  sceaux-parts passes: the same
-  pages and paper sizes, the same staff positions in its 22 scores, and
-  the same warnings (808, 1189, 17).  ragged measures the same gaps as
-  run 49925482348.
+- 50231540516 (e15ce3e, tree of f0ef88e65 on d94bb86f5), compared with
+  run 50075542192 (the same tree with the tooling at a4f174ed9): the
+  MIDI notes and velocities of the 73 MIDI files of the 27 pieces, the
+  140 MIDI files of the Sceaux editions, and the staff positions of
+  every score are the same.  The warnings are the same but for bwv599,
+  whose lines are 2 lower after 838c8aa59, and BWV549prelude and Lobt,
+  which lose a "Fontconfig error: No writable cache directories".  The
+  letter main files of Messiah and Phaeton engrave on 197 and 159 letter
+  pages.  sceaux fails at the comparison with the published MIDI as
+  before, and sceaux-parts at its comparison, since run 50075542192 had
+  no letter main files of Messiah and Phaeton.
+- 50271513465 (e314006, tree of 66a9f6535 on d94bb86f5), compared with
+  run 50231540516: the same MIDI notes; velocities differ only for the
+  viola note at quarter note 456 of k581 (66 to 88, in k581-viola.mid
+  and k581-score.mid), with the new (sf) of bar 115.  The staff
+  positions differ only on A4 page 6 of the k581 score (from bar
+  115) and in the vocal, keyboard, and vocal-keyboard parts of Messiah,
+  which now have a staff space of 3.98 pt in place of 4.48 pt, as in
+  the published PDFs, and 92, 73, and 187 pages in place of 121, 79, and
+  243.  The vocal and vocal-keyboard parts lose their 67 programming
+  errors "found a page-turnable place which was not breakable" each;
+  the other warnings are the same.  ragged measures the same gaps.
+  engrave and sceaux-parts fail at their comparison of staff positions,
+  and sceaux at the comparison with the published MIDI, as expected.
 
 ## Outcome
 
-The pull request was pushed at 04cc29cab and then at f0ef88e65, and its
-description was updated with these results.
+The pull request was pushed at 66a9f6535 and its description updated
+with these results.
