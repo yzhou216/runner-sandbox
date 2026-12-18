@@ -204,7 +204,7 @@ dessus = \relative do {
   %25
   \zzm \zzp
   %n cf. § 5.10.6 pour les hampes de notes sur deux portées.
-  \zzn << \pb \stemUp  \once \override Stem #`length = #22 fa4 \once \override Stem #`flag-style = #`no-flag sol4 \\ \pd \stemUp si4  re4  >> <<\pd si'4\rest \\ \pb s4 >>
+  \zzn << \pb \stemUp  \once \override Stem #`length = #22 fa4 sol4 \\ \pd \stemUp si4  re4  >> <<\pd si'4\rest \\ \pb s4 >>
   % XX
   << \pb \stemUp \once \override Stem #`length = #22 <mi,, sol>4 \\ \pd \stemUp do'4 >> r4 <do sol' do>4 ~ <do sol' do>8. [ <do sol' si>16]
   % XXX
@@ -301,7 +301,6 @@ basse = \relative do, {
 \score {
   <<
     \context Voice = melodie {
-      \override Score.InstrumentName #'space-alist = #'((left-edge extra-space . 3.0))
       \set Staff.instrument = #"CHANT."
       \autoBeamOff
       \melodie

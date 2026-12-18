@@ -2,19 +2,18 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Engraves variants of pieces of MutopiaProject pull request 1182 with
-# LilyPond 2.26.0 and the tooling of collection-pages at TOOLING.  Each job
-# of the matrix puts the files of its pieces in place from the snapshot in
-# mutopia-review-1182/ftp, deletes dangling symbolic links, runs
-# mutopia-review-1182/variants/VARIANT.sh on them, engraves them with make
-# check-pieces check-glyphs, and compares the notes of their MIDI with
-# those that mutopiaproject.org publishes.  A lilypond wrapper writes its
-# arguments to the log of the piece before each run, so that each warning
-# shows the paper size and output it comes from.  A job whose pieces
-# include BWV1041 also engraves bach-bwv1041-midi.ly, which the build does
-# not, and compares its notes with the published MIDI.  The compare job
-# then compares each variant with BASE: the warnings of LilyPond, the note
-# events of each MIDI file, and the pages of each PDF.
+# Engraves the 14 pieces of MutopiaProject pull request 1182 with
+# LilyPond 2.26.0 and the tooling of collection-pages at TOOLING.  The
+# engrave job puts the files of the pieces in place from the snapshot in
+# mutopia-review-1182/ftp, deletes dangling symbolic links, engraves them
+# with make check-pieces check-glyphs, and compares the notes of their MIDI
+# with those that mutopiaproject.org publishes.  A lilypond wrapper writes
+# its arguments to the log of the piece before each run, so that each
+# warning shows the paper size and output it comes from.  It also engraves
+# bach-bwv1041-midi.ly of BWV1041, which the build does not, and compares
+# its notes with the published MIDI.  The compare job compares the build
+# with the build of PREV_RUN: the warnings of LilyPond, the note events of
+# each MIDI file, and the pages of each PDF.
 name: mutopia review-1182
 on: push
 concurrency:
@@ -23,7 +22,8 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: 00955a7d78fc67731705287b86a063b869a6020a
-  BASE: k0
+  # Run of the branch at 0778deb0f, engraved with the tooling at 0995ba90c
+  PREV_RUN: 50069164804
 defaults:
   run:
     shell: bash
@@ -36,26 +36,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: k0, pieces: variants/k.pieces }
-          - { variant: g1, pieces: variants/s.pieces }
-          - { variant: g2, pieces: variants/s.pieces }
-          - { variant: g3, pieces: variants/s.pieces }
-          - { variant: g4, pieces: variants/s.pieces }
-          - { variant: z9, pieces: variants/s.pieces }
-          - { variant: cp, pieces: variants/c.pieces }
-          - { variant: ct6, pieces: variants/c.pieces }
-          - { variant: ct1a, pieces: variants/c.pieces }
-          - { variant: ct5, pieces: variants/c.pieces }
-          - { variant: ct3a, pieces: variants/c.pieces }
-          - { variant: ct10, pieces: variants/c.pieces }
-          - { variant: ct3b, pieces: variants/c.pieces }
-          - { variant: ct1b, pieces: variants/c.pieces }
-          - { variant: ct1c, pieces: variants/c.pieces }
-          - { variant: zc, pieces: variants/c.pieces }
-          - { variant: zmf, pieces: variants/a.pieces }
-          - { variant: zms, pieces: variants/a.pieces }
-          - { variant: zd1, pieces: variants/d1.pieces }
-          - { variant: zd6, pieces: variants/d6.pieces }
+          - { variant: final, pieces: pieces.txt }
     env:
       SESSION: ../sandbox/mutopia-review-1182
       LIST: ../sandbox/mutopia-review-1182/${{ matrix.pieces }}
@@ -88,7 +69,6 @@ jobs:
           for p in "${pieces[@]}"; do
             find "ftp/$p" -xtype l -print -delete
           done
-          bash -x "$SESSION/variants/${{ matrix.variant }}.sh"
       - name: Engrave the pieces
         run: |
           mkdir -p logs
@@ -111,7 +91,7 @@ jobs:
           mapfile -t pieces <"$LIST"
           for p in "${pieces[@]}"; do
             awk -v piece="$p" '
-              /^== lilypond / { paper = $0; sub(/.*-dpaper-size=/, "", paper); sub(/ .*/, "", paper); out = ""; want = 1 }
+              /^== lilypond / { paper = $0; sub(/.*paper-size=/, "", paper); sub(/ .*/, "", paper); out = ""; want = 1 }
               want && /--output=/ { out = $0; sub(/.*--output=/, "", out); sub(/ .*/, "", out); sub(/.*\/(a4|let)\//, "", out); want = 0; next }
               /^== lilypond / || want { next }
               /[Ww][Aa][Rr][Nn][Ii][Nn][Gg]|error/ { print piece "\t" paper "\t" out "\t" $0 }' "build/logs/$p.log"
@@ -155,6 +135,9 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -162,29 +145,26 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           path: artifacts
+      - uses: actions/download-artifact@v7
+        with:
+          name: evidence-new
+          path: artifacts/evidence-prev
+          run-id: ${{ env.PREV_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install pdftoppm
         run: sudo apt-get install --yes --no-install-recommends poppler-utils
-      - name: Compare each variant with the base
+      - name: Compare the build with the build of the previous run
         run: |
-          mkdir -p compare
-          for a in artifacts/evidence-*; do
-            v=${a#artifacts/evidence-}
+          for v in prev final; do
             mkdir -p "build-$v"
-            tar --extract --file="$a/evidence.tar" --directory="build-$v"
+            tar --extract --file="artifacts/evidence-$v/evidence.tar" --directory="build-$v"
           done
-          # The differences are the results; a piece that did not engrave
-          # shows as such in compare.tsv
-          for dir in build-*; do
-            v=${dir#build-}
-            [[ $v == "$BASE" ]] && continue
-            printf '== %s against %s\n' "$v" "$BASE"
-            bash sandbox/mutopia-review-1182/compare-builds.sh "build-$BASE" "$dir" \
-              "$dir/logs/pieces.txt" "compare/$v" || printf 'a piece of %s or %s did not engrave\n' "$v" "$BASE"
-          done | tee compare.txt
+          bash sandbox/mutopia-review-1182/compare-builds.sh build-prev build-final \
+            sandbox/mutopia-review-1182/pieces.txt compare | tee compare.txt
       - if: always()
         run: |
           mv compare.txt compare/ || true
-          tar --create --file=compare.tar --exclude='compare/*/unpacked' compare
+          tar --create --file=compare.tar --exclude=compare/unpacked compare
       - if: always()
         uses: actions/upload-artifact@v7
         with:
