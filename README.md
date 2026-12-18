@@ -101,7 +101,12 @@ Variants of run 50227658092, against `final` at f3ec644c3:
   - tj-sub: LilyPond 2.26.0 breaks the inner beam of the groups of four
     sixteenths at the end of bars 2 and 4 and of four thirty-seconds in
     bars 17 and 18 of No. 6 in the middle; final beams them without a
-    break, as the published score does.  Same MIDI.
+    break, as the published score does.  tj-sub also breaks the
+    sixteenth beam at the eighth in the group of a sixteenth triplet, a
+    dotted sixteenth, and a thirty-second in bar 1 and in the groups of
+    a dotted sixteenth, a thirty-second, and a sixteenth triplet in bars
+    17 to 25, as the published score and 9da50109a do; final beams these
+    groups without the break.  Same MIDI.
   - titel-hs, titel-fs, titel-hf, veni-y1, veni-y2, veni-y12, hwv-mve:
     the PDF, MIDI, and preview files are byte for byte the same as those
     of final.  titel-hs and titel-hf add the convert-ly message "Not
@@ -121,3 +126,6 @@ After the next review, the pull request was pushed as f3ec644c3: the
 `breaks` of rach-prelude23-05 are back, since its letter page 3 is
 compressed without a warning and without overlapping ink, and the beam
 subdivision code of two-jews.ly is removed after variant tj-sub.
+Then only the message of the commit that removes it changed, to name
+the beam breaks of bars 1 and 17 to 25 that it loses, and the pull
+request was pushed as cd3b76af4, with the same tree as f3ec644c3.
