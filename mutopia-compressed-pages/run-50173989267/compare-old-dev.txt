@@ -1,0 +1,186 @@
+== dev against old
+
+== Pieces
+old: 2128 pieces, 1814 ok, 314 failed, 15630 seconds, 10503 warnings, 158 compressed pages in 77 pieces, 9704 A4 and 10017 letter pages
+dev: 2128 pieces, 1804 ok, 324 failed, 15846 seconds, 11119 warnings, 168 compressed pages in 78 pieces, 9620 A4 and 9943 letter pages
+
+== Status that differs
+624c624
+< BrahmsJ/O94/brahms-sapphische-ode	ok
+---
+> BrahmsJ/O94/brahms-sapphische-ode	failed
+662c662
+< BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut	ok
+---
+> BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut	failed
+742c742
+< ChopinFF/O28/Chop-28-17	failed
+---
+> ChopinFF/O28/Chop-28-17	ok
+762c762
+< ChopinFF/O52/ballade-4	ok
+---
+> ChopinFF/O52/ballade-4	failed
+779c779
+< CorneliusP/cornelius-ein-ton	ok
+---
+> CorneliusP/cornelius-ein-ton	failed
+891c891
+< DvorakA/O55/dvorak-als-die-alte-mutter	ok
+---
+> DvorakA/O55/dvorak-als-die-alte-mutter	failed
+923c923
+< FranzR/O5/franz-gute-nacht	ok
+---
+> FranzR/O5/franz-gute-nacht	failed
+1106c1106
+< HandelGF/HWV361/hwv361	failed
+---
+> HandelGF/HWV361/hwv361	ok
+1110c1110
+< HandelGF/HWV370/hwv370	failed
+---
+> HandelGF/HWV370/hwv370	ok
+1158c1158
+< HildachE/O13/hildach-im-volkston	ok
+---
+> HildachE/O13/hildach-im-volkston	failed
+1304c1304
+< LaloE/lalo-lesclave	ok
+---
+> LaloE/lalo-lesclave	failed
+1534c1534
+< MullenJW/afterwards	ok
+---
+> MullenJW/afterwards	failed
+1611,1613c1611,1613
+< Rimsky-KorsakovN/O11/rimsky-korsakov-op11-1	ok
+< Rimsky-KorsakovN/O11/rimsky-korsakov-op11-2	ok
+< Rimsky-KorsakovN/O11/rimsky-korsakov-op11-3	ok
+---
+> Rimsky-KorsakovN/O11/rimsky-korsakov-op11-1	failed
+> Rimsky-KorsakovN/O11/rimsky-korsakov-op11-2	failed
+> Rimsky-KorsakovN/O11/rimsky-korsakov-op11-3	failed
+1678c1678
+< SchubertF/D328/Erlkoenig_alt	failed
+---
+> SchubertF/D328/Erlkoenig_alt	ok
+1977,1978c1977,1978
+< Traditional/JPM096-Echigo-Jishi-hiragana	ok
+< Traditional/JPM096-Echigo-Jishi-katakana	ok
+---
+> Traditional/JPM096-Echigo-Jishi-hiragana	failed
+> Traditional/JPM096-Echigo-Jishi-katakana	failed
+
+== Pieces with compressed pages or scores engraved again: compressed pages old dev, seconds old dev, padding of each score in dev
+BachJS/BWV1001/bwv-1001_2                            2   2      7      5  
+BachJS/BWV1005/bwv-1005_1                            1   1      3      3  
+BachJS/BWV1041/bach-bwv1041-part-violin-solo         1   1      8     11  
+BachJS/BWV565/ToccataFugue                           1   1     12     10  
+BachJS/BWV582/Passacaglia                            3   3     51     55  
+BachJS/BWV608/In_dulci_jubilo                        1   1      5      5  
+BachJS/BWV656/bwv656                                10   9     18     14  
+BachJS/BWV814/french-suite-3                         4   4      9      8  
+BachJS/BWV903/bwv903fan                              1   1      7      8  
+BachJS/BWV988/bwv-988-guitar                         8   8     82     88  
+BachJS/BWV988/bwv-988-v02                            1   1      2      3  
+BachJS/BWV988/bwv-988-v09                            1   1      2      3  
+BachJS/BWV988/bwv-988-v16                            1   1      3      4  
+BachJS/BWV988/bwv-988-v28                            1   1      5      4  
+BeethovenLv/O10/lvb_sonate_10no2_1                   0   1     10      7  
+BeethovenLv/O131/quartet_o131                        1   1     88     73  
+BeethovenLv/O37/Concerto_No3                         1   1     47     43  
+BeethovenLv/O61/violin_concerto_1                    1   1     79     59  
+BeethovenLv/O61/violin_concerto_2                    1   1      9     11  
+BeethovenLv/O61/violin_concerto_3                    1   1     49     52  
+BeethovenLv/O67/Symphony5_1                          2   2     49     31  
+BeethovenLv/O69/Cellosonata_No3_1                    1   1     23     22  
+BeethovenLv/O69/Cellosonata_No3_2                    1   1     13     15  
+BeethovenLv/O69/Cellosonata_No3_3                    1   0     18     12  
+BeethovenLv/O76/Six_Variations_Opus76                1   1     10     11  
+BeethovenLv/O81b/beethoven_sextet                    4   4     16     10  
+BoismortierJBd/O52/Premier_Balet_de_Village          1   1     17     17  
+BrahmsJ/O40/BrahmsHornTrio                           3   3     82     67  
+CarcassiM/O1/carcassi-op1n01                         1   1      9      6  
+CarcassiM/O26/carcassi-op26-04                       1   1      5      4  
+ChopinFF/B130/TroisNouvellesEtudes_Chopin_n1         2   2      5      4  
+ChopinFF/O10/chopin-op-10-09-wfi                     1   1      3      3  
+ChopinFF/O23/chopin-op23-ballade-1                   4   4     23     23  
+ChopinFF/O25/chopin-op-25-01                         1   1      9     10  
+ChopinFF/O27/chopin-nocturne-8                       1   1      7      9  
+ChopinFF/O28/Chop-28-3                               1   1      4      5  
+ChopinFF/O28/Chop-28-5                               1   1      4      3  
+ChopinFF/O28/Chop-28-9                               1   1      5      3  
+ChopinFF/O69/w10-h-moll-cfi                          1   1      7      5  
+ChopinFF/O72/nocturne_in_e_minor                     2   2      5      7  
+ChopinFF/O9/nocturne_in_b-flat_minor                 2   2      4      4  
+CzernyC/O840/op840-2                                 1   1      8      4  
+CzernyC/O840/op840-5                                 1   1      6      7  
+DevienneF/O70/Devienne                               1   1      5      6  
+DvorakA/O4/dvorak-o4                                 2   2     37     32  
+DvorakA/O70/DvorakSYMPH7                             0  14     47    205  
+GriegE/O46/Dans_l_antre_du_roi_de_la_montagne        3   3      5      7  
+GriegE/O58/Hjemkomst                                 4   4      3      5  
+HandelGF/HWV17/giulio-cesare                         2   2    158    194  
+HandelGF/HWV40/SignorSignorLasciateFarAMe            2   2      4      5  
+KoppraschG/O6/KoppraschEtudesOp6                     1   1     42     36  
+LachnerF/psalm42                                     2   2      5      4  
+LaubF/O7/romanze                                     4   4     14     22  
+LisztF/S.172/liszt-consolation-no3                   1   1      6      5  
+Mendelssohn-BartholdyF/O23/Mendelssohn-BartholdyF_op_23_No_1   1   1      7      8  
+MozartWA/KV229/divertimento                          2   2     28     34  
+MozartWA/KV265/guitar-duo-complete                   5   5     18     14  
+MozartWA/KV527/NotteEGiorno                          5   5      4      7  
+MozartWA/KV594/Fantasia                              3   3      6      8  
+RachmaninoffS/O23/rach-prelude23-02                  3   3     10     10  
+RachmaninoffS/O23/rach-prelude23-03                  3   3     11     10  
+RachmaninoffS/O3/rach-prelude-op3-no2                1   1      5      6  
+RegerM/O138/nachtlied                                4   4      4      3  
+Rimsky-KorsakovN/O11/rimsky-korsakov-op11-1          4   1      5      3  
+SardainL/petitefille                                 4   4     25     27  
+SchubertF/D686B/SchubertF-D686B-Fruehlingsglaube     2   2      4      5  
+SchubertF/D703/SchubertF-D703-Quartettsatz           3   3     18     15  
+SchubertF/D839/SchubertF-D839_AveMaria               1   1      6      6  
+SchubertF/D899/SchubertF-D899-1-Impromptu            1   1     12     16  
+SchubertF/D935/SchubertF-D935-3-Impromptu            3   3     13     12  
+ScriabinA/O11/Scriabin_prelude_op11no1               2   2      2      3  
+ScriabinA/O16/scriabine-op16-no1                     2   2      4      4  
+SorF/O6/sorf-op6n07                                  1   1      7      7  
+StetsenkoK/OiChohoTyDube                             1   1      3      4  
+TchaikovskyPI/O59/dumka                              1   1     11     15  
+Traditional/no11Noring                               1   1      4      4  
+VerdiG/Traviata_14                                   5   5      7      7  
+VerdiG/Traviata_18                                   1   1      7      5  
+VidalPA/boije_835_Vidal_Paul_Air_Des_Folies_DEspagnes   1   1      5      5  
+
+== Pieces whose pages differ: A4 old dev, letter old dev
+AguadoD/O4/AguadoOp4No2                               1    2     1    2
+BachJS/BWV656/bwv656                                 12   12    12   13
+BeethovenLv/O37/Concerto_No3                        103  102   103  102
+BeethovenLv/O69/Cellosonata_No3_3                    16   16    17   18
+BurgmullerJFF/ploermel                               10    9    10   10
+CavalliniE/CavalliniNo8                               3    2     3    2
+HandelGF/HWV17/giulio-cesare                        149  148   151  151
+Mendelssohn-BartholdyF/O37/nr1                       10    9    10   10
+MozartWA/KV458/k458                                  61   60    65   65
+SousaJP/KingCotton                                    5    4     5    4
+10 pieces, A4 pages 370 to 364, letter pages 377 to 377
+
+== 1818 pieces whose published files differ, listed in old-dev/differ.txt
+
+== Slowest 15 pieces of dev: seconds dev old
+MozartWA/KV250/kv250                                  354    342
+MehulEN/Symphonie-1                                   245    233
+Mendelssohn-BartholdyF/O42/wie_der_hirsch_schreit     237    183
+DvorakA/O70/DvorakSYMPH7                              205     47
+HandelGF/HWV17/giulio-cesare                          194    158
+HandelGF/HWV56/Messiah                                171    164
+LullyJB/LWV56/lwv56                                   159    114
+RameauJP/HippolyteEtAricie                            150    108
+LullyJB/LWV71/lwv71                                   148    176
+LullyJB/LWV61/LWV61Phaeton                            143    145
+BuxtehudeD/MembraJesuNostri                           140    202
+CharpentierMA/H490/DavidEtJonathas                    133    158
+MozartWA/KV465/k465                                   113     90
+MozartWA/KV622/MozartK622                             103     95
+MozartWA/KV464/k464                                    98     78

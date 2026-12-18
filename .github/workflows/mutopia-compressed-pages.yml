@@ -133,9 +133,10 @@ jobs:
           pattern: results-*
       - name: Unpack the results
         run: |
+          # Shards by number, as results-mr-* also matches results-mr-new-*
           for tree in old new dev mr mr-new; do
             mkdir -p "$tree"
-            for tar in results-"$tree"-*/results.tar; do
+            for tar in results-"$tree"-[0-9]*/results.tar; do
               tar --extract --file="$tar" --directory="$tree"
             done
           done
