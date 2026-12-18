@@ -16,6 +16,8 @@
 #   d:BAR          remove the call of Dynamik before the dynamic of BAR in keile
 #   s              remove every DynamicTextSpanner extra-offset override in keile
 #   k              remove every call of Keil in keile
+#   dpp            remove the call of Dynamik before the pp of the last bars
+#   paren          remove the call of Text before the parenthesis of bar 1 (i files)
 import re, sys
 
 names = {"a4w": "a4-chopin-25-02-wfp.ly", "lw": "letter-chopin-25-02-wfp.ly",
@@ -81,6 +83,14 @@ for op in sys.argv[2:]:
         for name in names.values():
             pat = r"^[ \t]*\\override DynamicTextSpanner(?:\.extra-offset| #'extra-offset) = [^\n]*\n"
             in_keile(name, lambda k, pat=pat: sub(pat, "", k, k.count("DynamicTextSpanner.extra-offset") + k.count("DynamicTextSpanner #'extra-offset"), f"{name} s"))
+    elif op == "dpp":
+        for name in names.values():
+            pat = r"^[ \t]*#\(Dynamik [-.0-9]+ [-.0-9]+ #t\)[ \t%]*% no-midi\n(?=(?:[^\n]*\n){0,3}?[^\n]*-\\pp\b)"
+            texts[name] = sub(pat, "", texts[name], 1, f"{name} dpp")
+    elif op == "paren":
+        for name in ("a4-PS-chopin-25-02-i.ly", "letter-PS-chopin-25-02-i.ly"):
+            pat = r"^[ \t]*#\(Text -\.4 1\.8 #t\)\n(?=[ \t]*#\(Dynamik 0 -2\.5 #t\)\n)"
+            texts[name] = sub(pat, "", texts[name], 1, f"{name} paren")
     elif op == "k":
         for name in names.values():
             def fn(k, name=name):
