@@ -1,0 +1,88 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Usage: python3 -I ed.py DIR OP...
+#
+# Edits the four score files of PS-chopin-25-02 in DIR.  Each OP fails
+# unless it matches exactly the expected number of times.
+#
+#   k     remove every call of Keil and the block that defines Keil (old
+#         syntax: before the update)
+#   num   remove \hspace #-1 from the markup of the instrument name
+#   pp    add a commented \once\override DynamicText.self-alignment-X =
+#         #LEFT before the note of the pp of bar 68 (new syntax)
+#   mt    remove the call of Text before the markup "p molto legato" of the
+#         first note of bar 1 (i files)
+#   mv    attach the markup "p molto legato" to the upbeat instead of the
+#         first note of bar 1 and remove its call of Text (i files, new
+#         syntax)
+#   po    add a commented \once\override TextScript.outside-staff-priority
+#         = #200 before the upbeat (i files, new syntax)
+import re, sys
+
+names = {"a4w": "a4-chopin-25-02-wfp.ly", "lw": "letter-chopin-25-02-wfp.ly",
+         "a4i": "a4-PS-chopin-25-02-i.ly", "li": "letter-PS-chopin-25-02-i.ly"}
+ifiles = [names["a4i"], names["li"]]
+d = sys.argv[1]
+texts = {n: open(f"{d}/{n}", encoding="utf-8").read() for n in names.values()}
+
+def sub(pattern, repl, text, expected, what):
+    new, n = re.subn(pattern, repl, text, flags=re.M)
+    if n != expected:
+        sys.exit(f"{what}: matched {n} times, expected {expected}")
+    return new
+
+keil_count = {names["a4w"]: 28, names["lw"]: 29, names["a4i"]: 28, names["li"]: 29}
+
+for op in sys.argv[2:]:
+    if op == "k":
+        for name, t in texts.items():
+            n = t.count("#(Keil ")
+            if n != keil_count[name] + 0:
+                sys.exit(f"{name} k: {n} calls")
+            own = len(re.findall(r"^[ \t]*#\(Keil [-.0-9]+ [-.0-9]+ #[tf]\)\n", t, flags=re.M))
+            t = re.sub(r"^[ \t]*#\(Keil [-.0-9]+ [-.0-9]+ #[tf]\)\n", "", t, flags=re.M)
+            t = sub(r"#\(Keil [-.0-9]+ [-.0-9]+ #[tf]\) ", "", t, n - own, f"{name} k inline")
+            # Definition block: header, the helper definitions, Keil, footer, and the % after it
+            t = sub(r"^%+\n%+  Keil verschieben  %+\n%+\n(?:[^%\n].*\n)*?"
+                    r"#\(define\* \(Keil dx dy #:optional once\)\n.*\n%+\n%\n",
+                    "", t, 1, f"{name} k def")
+            if "Keil" in t:
+                sys.exit(f"{name} k: Keil left")
+            texts[name] = t
+    elif op == "num":
+        for name, t in texts.items():
+            texts[name] = sub(r"(\\markup \{ \\number \{ 14) \\hspace #-1( \. \} \})", r"\1\2", t, 1, f"{name} num")
+    elif op == "pp":
+        for name, t in texts.items():
+            pat = r"^([ \t]*)(#\(Dynamik [-.0-9]+ [-.0-9]+ #t\)[ \t%]*% no-midi\n)(?=[ \t]*c2[ %N-]*(?:\\pp)?)"
+            repl = (r"\1\2\1% Without this override, the pp touches the arpeggio.\n"
+                    r"\1\\once\\override DynamicText.self-alignment-X = #LEFT % no-midi\n")
+            texts[name] = sub(pat, repl, t, 1, f"{name} pp")
+    elif op in ("mt", "mv"):
+        for name in ifiles:
+            t = texts[name]
+            markup = "-\\markup { \\dynamic p \\italic { molto \\hspace #'-.04 legato } }"
+            pat = (r"^[ \t]*#\(Text -9\.5 -\.4 #t\)\n([ \t]*c8%N\n[ \t]*-2%F\n[ \t]*_1%F\n)"
+                   + (r"[ \t]*" + re.escape(markup) + r"\n" if op == "mv" else ""))
+            t = sub(pat, r"\1", t, 1, f"{name} {op}")
+            if op == "mv":
+                pat = (r"^([ \t]*)(_\\markup \{ \\fontsize #'-2 \\musicglyph \"accidentals\.leftparen\" \}\n)"
+                       r"(?=[ \t]*\\p\n[ \t]*\(\n[ \t]*% _+ % Auftakt)")
+                t = sub(pat, lambda m: m.group(1) + m.group(2) + m.group(1) + markup + "\n", t, 1, f"{name} mv add")
+            texts[name] = t
+    elif op == "po":
+        for name in ifiles:
+            pat = r"^([ \t]*)(c'4%N\n[ \t]*-3%F\n[ \t]*_2%F\n[ \t]*_\\markup \{ \\fontsize #'-2 \\musicglyph \"accidentals\.leftparen\" \}\n)"
+            repl = lambda m: (m.group(1) + "% Without this override, the hidden p pushes the parenthesis onto\n"
+                              + m.group(1) + '% "molto".\n'
+                              + m.group(1) + "\\once\\override TextScript.outside-staff-priority = #200\n"
+                              + m.group(1) + m.group(2))
+            texts[name] = sub(pat, repl, texts[name], 1, f"{name} po")
+    else:
+        sys.exit(f"bad op {op}")
+    print("applied", op)
+
+for n, t in texts.items():
+    open(f"{d}/{n}", "w", encoding="utf-8").write(t)

@@ -15,4 +15,4 @@ for f in "${files[@]}"; do
   "$CL" --edit --to=2.26.0 "$f" 2>>"${LOG:-/dev/null}"
   rm -f "$f~"
 done
-nix shell nixpkgs#python3 --command python3 -I "$here/ps-edits.py" "${files[@]}"
+nix shell nixpkgs#python3 --command python3 -I "$here/${EDITS:-ps-edits.py}" "${files[@]}"

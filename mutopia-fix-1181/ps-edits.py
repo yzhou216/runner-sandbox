@@ -32,4 +32,10 @@ for path in sys.argv[1:]:
     text = once(r"\\deprecateddim\b", r"\\dim", text, path)
     text = once(r"^cresc = \\markup \{ \\italic cresc\. \}\n", "", text, path, flags=re.M)
     text = once(r"^dim = \\markup \{ \\italic dim\. \}\n", "", text, path, flags=re.M)
+    # The text crescendos "scen" of bar 40 and "smorz." of bar 47 apply to
+    # one crescendo each, as in LilyPond 2.8; the next crescendos are
+    # hairpins
+    for bar, line in ((41, r"s s s +s s\^\\< s +s s s +s s s +% Takt 41\n"),
+                      (49, r"s\^\\< s +s s s +% Takt 49\n")):
+        text = once(r"^([ \t]*)(%s)" % line, r"\1\\crescHairpin\n\1\2", text, path, flags=re.M)
     open(path, "w", encoding="utf-8").write(text)
