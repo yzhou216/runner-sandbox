@@ -144,7 +144,8 @@ jobs:
           path: sandbox
       - uses: actions/download-artifact@v7
         with:
-          path: artifacts
+          name: evidence-final
+          path: artifacts/evidence-final
       - uses: actions/download-artifact@v7
         with:
           name: evidence-new
