@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [full, no-fae, g-i5, g-all]
+        variant: [u, u-t, u-t2, u-d, u-s, u-all]
     env:
       SESSION: ../sandbox/mutopia-fix-1181
       VARIANT: ../sandbox/mutopia-fix-1181/variants/${{ matrix.variant }}
