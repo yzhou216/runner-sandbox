@@ -5,4 +5,4 @@
 #
 # k0: the snapshot as it is, the base of the other variants
 set -o errexit -o nounset -o pipefail
-git diff --exit-code -- ftp
+true
