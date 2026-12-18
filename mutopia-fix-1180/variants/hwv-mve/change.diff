@@ -1,0 +1,10 @@
+--- a/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-layout.ly
++++ b/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-layout.ly
+@@ -9,7 +9,6 @@
+     \alias Voice % So that \cresc works, for example.
+     \consists "Output_property_engraver"
+ 
+-    minimumVerticalExtent = #'(-3 . 1.5)
+     pedalSustainStrings = #'("Ped." "*Ped." "*")
+     pedalUnaCordaStrings = #'("una corda" "" "tre corde")
+ 

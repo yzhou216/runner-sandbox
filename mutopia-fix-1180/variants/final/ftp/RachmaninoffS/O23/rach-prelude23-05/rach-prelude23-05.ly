@@ -696,6 +696,16 @@ LHtwo = \relative c {
 
 %------------ Dynamics
 
+breaks = {
+  \repeat unfold 8 { s1 \noPageBreak } s2 |
+  \repeat unfold 6 { s1 \noPageBreak } s2 \pageBreak |
+  \repeat unfold 18 { s1 \noPageBreak } \pageBreak |
+  \repeat unfold 10 { s1 \noPageBreak } \pageBreak |
+  \repeat unfold 12 { s1 \noPageBreak } \pageBreak |
+  \repeat unfold 15 { s1 \noPageBreak } \pageBreak |
+  \repeat unfold 12 { s1 \noPageBreak }
+}
+
 % tempo, bar lines and dynamics
 dynamics = {
   % page 1 | m. 1 - 16
@@ -792,6 +802,7 @@ dynamics = {
     >>
     \new Dynamics <<
       \dynamics
+      \breaks
     >>
     \new Staff = "mg" <<
       \clef bass \key g \minor

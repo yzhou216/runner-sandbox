@@ -1,0 +1,10 @@
+--- a/ftp/TitelouzeJ/Veni_Creator-1er_verset/Veni_Creator-1er_verset.ly
++++ b/ftp/TitelouzeJ/Veni_Creator-1er_verset/Veni_Creator-1er_verset.ly
+@@ -30,6 +30,7 @@
+ 
+ staffUp = {
+   \context Staff = "up"   \stemDown\tieDown
++  \override Staff.VerticalAxisGroup #'minimum-Y-extent = #'(-1 . 1)
+ }
+ staffDown = {
+   \context Staff = "down"   \stemUp\tieUp

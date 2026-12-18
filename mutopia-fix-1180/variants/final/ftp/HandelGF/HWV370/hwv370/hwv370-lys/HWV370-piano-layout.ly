@@ -9,6 +9,7 @@ pianoLayout = \layout {
     \alias Voice % So that \cresc works, for example.
     \consists "Output_property_engraver"
 
+    minimumVerticalExtent = #'(-3 . 1.5)
     pedalSustainStrings = #'("Ped." "*Ped." "*")
     pedalUnaCordaStrings = #'("una corda" "" "tre corde")
 

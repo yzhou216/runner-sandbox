@@ -327,7 +327,6 @@ upper = \relative c'' {
   a g r4 d'8 c r4 |
   e4..( d16) d4 r |
   \override TextSpanner.bound-details.left.text = "con 8ª "
-  \override TextSpanner.bound-details.left-broken.text = ##f
   \override TextSpanner.dash-period = #1.0
   \override TextSpanner.dash-fraction = #0.3
   \override TextSpanner.padding = #2
@@ -735,7 +734,6 @@ lower = \relative c {
   \key ees \major
   \time 2/4
   \override TextSpanner.bound-details.left.text = "con 8ª ad libitum "
-  \override TextSpanner.bound-details.left-broken.text = ##f
   \override TextSpanner.dash-period = #1.0
   \override TextSpanner.dash-fraction = #0.3
   \override TextSpanner.padding = #2
