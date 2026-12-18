@@ -509,6 +509,37 @@ index c772b4afb..8e727d03a 100644
  \tempo "Largo" \midiTempo #68
 -\overrideBeamSettings #'Staff #'(4 . 4) #'end #'((* . (2 2)))
  s1*32 \bar "|."
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
+index 81c70a557..8cecc7eea 100644
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
+@@ -11,14 +11,20 @@
+ }
+ \paper {
+   tocTitle = "CONTENTS"
+-  #(define page-breaking (cond ((eqv? #f (ly:get-option 'part)) ly:optimal-breaking)
+-                               ((memq (ly:get-option 'part) '(vocal vocal-keyboard)) ly:optimal-breaking)
+-                               (else ly:page-turn-breaking)))
++  #(define page-breaking
++     (let* ((part (ly:get-option 'part))
++            (part (if (string? part) (string->symbol part) part)))
++       (cond ((eqv? #f part) ly:optimal-breaking)
++             ((memq part '(vocal vocal-keyboard)) ly:optimal-breaking)
++             (else ly:page-turn-breaking))))
+ }
+ 
+-#(set-global-staff-size (cond ((eqv? #f (ly:get-option 'part)) 14)
+-                              ((memq (ly:get-option 'part) '(vocal vocal-keyboard keyboard)) 16)
+-                              (else 18)))
++#(set-global-staff-size
++  (let* ((part (ly:get-option 'part))
++         (part (if (string? part) (string->symbol part) part)))
++    (cond ((eqv? #f part) 14)
++          ((memq part '(vocal vocal-keyboard keyboard)) 16)
++          (else 18))))
+ #(ly:set-option 'non-incipit #t)
+ #(ly:set-option 'use-rehearsal-numbers #t)
+ 
 diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-reduction.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-reduction.ly
 index be0b4fb88..ffaaa1566 100644
 --- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-reduction.ly
@@ -2940,7 +2971,7 @@ index e3498856a..725856061 100644
  parentDecresc = #'(columns (upright "(") (italic "decresc.") (upright ")"))
  
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
-index cb8606d43..545469e3a 100644
+index cb8606d43..0eb5ab350 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
 @@ -1,14 +1,13 @@
@@ -2960,7 +2991,16 @@ index cb8606d43..545469e3a 100644
  
    \repeat volta 2 {
      \lowerDynamics cis2(\p e
-@@ -137,10 +136,10 @@ violaFirstMov =  \relative cis {
+@@ -74,7 +73,7 @@ violaFirstMov =  \relative cis {
+         | \oneVoice d,)
+       }
+     >> g4 g g g8 ~
+-    | \lowerText  g[\cresc g g g] g4 r
++    |  g[\cresc g g g] g4 r
+     | r8  gis![ gis gis] gis4 r
+     | r8  a[ a a] a4 r
+ 
+@@ -137,12 +136,11 @@ violaFirstMov =  \relative cis {
      | cis,1\sfp
      | <fis a>\fp ~
      | <fis a>
@@ -2969,12 +3009,15 @@ index cb8606d43..545469e3a 100644
      |  c16[( e c  a)]  a[( c a  e)]  e[( a e  c)]  c[( e c  a)]
 -    | b1(\parentFP
 -    |  c)(\parentFP
+-    % The B & H edition has a (sf on) the next b
+-    |  b8)  e8[-.\p e-. e-.]  e[-. e-. e-. e-.]
 +    | b1(-\parenthesize \fp
 +    |  c)(-\parenthesize \sfp
-     % The B & H edition has a (sf on) the next b
-     |  b8)  e8[-.\p e-. e-.]  e[-. e-. e-. e-.]
++    |  b8)-\parenthesize \sf  e8[-.\p e-. e-.]  e[-. e-. e-. e-.]
      | r  e[ e e]  e[ e e e]
-@@ -230,7 +229,7 @@ violaFirstMov =  \relative cis {
+     | r  e[ e e]  e[ e e e]
+     | e2( e,
+@@ -230,7 +228,7 @@ violaFirstMov =  \relative cis {
      | d8 r fis'-. r a-. r d-. r
      | r4 dis2(\fp  c8) r
      | a-. r fis-. r dis-. r fis-. r
@@ -3023,7 +3066,7 @@ index 2ad929b91..fed3b280b 100644
  
  \version "2.10.10"
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
-index d5220f9bd..d8464a51d 100644
+index d5220f9bd..eaefc1601 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
 @@ -1,14 +1,13 @@
@@ -3064,6 +3107,15 @@ index d5220f9bd..d8464a51d 100644
      }
      a8[( c b]  a[ g fis  e)]
      | dis4 \stemNeutral r a' r
+@@ -85,7 +84,7 @@ violinIFirstMov =  \relative e'' {
+     | e e4 e e e8(
+     |  d) d4 d d d8 ~
+     | d f4 f f f8(
+-    | \lowerText   e)[\cresc e e e] e4 r
++    |  e)[\cresc e e e] e4 r
+     | r8  e[ e e] e4 r
+     | r8  fis![ fis fis] fis4 r
+ 
 @@ -113,9 +112,9 @@ violinIFirstMov =  \relative e'' {
      | fis  e)
      | fis4( gis a  fis)
@@ -3162,7 +3214,7 @@ index 1c9a3776c..bbf5b2c1e 100644
  
  \version "2.10.10"
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
-index 3f9ef7ffb..9f9fc8c6d 100644
+index 3f9ef7ffb..29828cbff 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
 @@ -1,14 +1,13 @@
@@ -3191,7 +3243,16 @@ index 3f9ef7ffb..9f9fc8c6d 100644
      | << { a4( gis2  fis4) } \\ b,1 >>
      | e8 b4\pp b b b8 ~
      | b b4 b b b8(
-@@ -150,10 +149,10 @@ violinIIFirstMov =  \relative cis'' {
+@@ -76,7 +75,7 @@ violinIIFirstMov =  \relative cis'' {
+     |  c) c4 c c c8 ~
+     | c c4 c c c8(
+     |  b) <b d>4 <b d> <b d> <b d>8(
+-    | \lowerText   c)[\cresc c c c] c4 r
++    |  c)[\cresc c c c] c4 r
+     | r8  c[ c c] c4 r
+     | r8  dis[ dis dis] dis4 r
+ 
+@@ -150,12 +149,11 @@ violinIIFirstMov =  \relative cis'' {
      |  dis'16[( fis dis  a)]  a[( dis a  fis)]
      fis[( a fis  dis)]  dis[( fis dis  a)]
      | b4 r r2
@@ -3200,11 +3261,14 @@ index 3f9ef7ffb..9f9fc8c6d 100644
      |  gis16[( b gis  e)]  e[( gis e  b)]
      b[( e b  gis)]  gis[( b gis  e)]
 -    | a1(\parentSFP
+-%%% In the B & H score the first gis has a (sf)
+-    |   gis8)[ gis-.\p gis-. gis-.]  gis[-. gis-. gis-. gis-.]
 +    | a1(-\parenthesize \sf
- %%% In the B & H score the first gis has a (sf)
-     |   gis8)[ gis-.\p gis-. gis-.]  gis[-. gis-. gis-. gis-.]
++    |   gis8)[-\parenthesize \sf gis-.\p gis-. gis-.]  gis[-. gis-. gis-. gis-.]
      | r <fis a>-[ <fis a> <fis a>-] <fis a>-[ <fis a> <fis a> <fis a>-]
-@@ -242,7 +241,7 @@ violinIIFirstMov =  \relative cis'' {
+     | r <gis b>-[ <gis b> <gis b>-] <gis b>-[ <gis b> <gis b> <gis b>-]
+     | a2( e
+@@ -242,7 +240,7 @@ violinIIFirstMov =  \relative cis'' {
      | d8 r a'-. r d-. r fis-. r
      | r4 a2(\fp  fis8) r
      | dis r a r a r c, r
