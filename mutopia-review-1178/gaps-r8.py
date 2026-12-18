@@ -5,15 +5,28 @@
 # Measure the gaps between the staves of LilyPond PDF files and compare
 # them with the natural and minimum gaps of each piece.
 #
-# Usage: gaps.py CONFIG ROOT
+# Usage: gaps-r8.py CONFIG ROOT
 #
-# CONFIG has lines "PIECE KIND=NAT/MIN ..." with KIND staff (staves whose
-# bar lines connect), group (staves of one system whose bar lines do not
-# connect), and system, and NAT and MIN in staff spaces between the
-# reference points (staff centres); a line "default ..." gives the values
-# for pieces that are not listed.  ROOT is the dist/ftp directory of a
-# build.  Each PDF file under ROOT, and each one in a -pdfs.zip, is
-# measured.  The output has one line per page.
+# CONFIG has lines "PIECE KIND=NAT/MIN ... [brace=NAMES,NAMES...]" with
+# KIND staff (staves whose bar lines connect), group (staves of one system
+# whose bar lines do not connect, and the staff below the last staff of a
+# brace), system (systems of one score), and movement (the last system of
+# a score and the first one of the next score, with no title between them,
+# which score-system-spacing spaces), and NAT and MIN in staff spaces
+# between the reference points (staff centres); a line "default ..." gives
+# the values for pieces that are not listed.  brace lists the instrument
+# names of the staves that a brace joins inside a staff group, each entry
+# as NAME|NAME for the full and the short name of one staff, with "_" for
+# a space.  ROOT is the
+# dist/ftp directory of a build.  Each PDF file under ROOT, and each one in
+# a -pdfs.zip, is measured.  The output has one line per page.
+#
+# A system whose staves start more than 1 pt right of the leftmost staff
+# start of its file begins a score.  The gap above it is a title gap, which
+# is reported and not compared, when text starts within 2 pt of that
+# leftmost staff start between the two systems, as the piece header of
+# scoreTitleMarkup does, and a movement gap otherwise.  Positions are
+# compared unrounded.
 import io
 import re
 import sys
@@ -23,6 +36,7 @@ from pathlib import Path
 import pymupdf
 
 STAFF_HEIGHT = 4  # staff spaces between the outer lines of a staff
+TOLERANCE = 0.02  # pt
 
 
 def load_config(path):
@@ -31,9 +45,13 @@ def load_config(path):
         line = line.split("#", 1)[0].split()
         if not line:
             continue
-        kinds = {}
+        kinds = {"brace": []}
         for item in line[1:]:
             kind, values = item.split("=")
+            if kind == "brace":
+                kinds["brace"] = [set(name.replace("_", " ") for name in entry.split("|"))
+                                  for entry in values.split(",")]
+                continue
             nat, mn = values.split("/")
             kinds[kind] = (float(nat), float(mn))
         conf[line[0]] = kinds
@@ -61,14 +79,18 @@ def lines_of(page):
 
 
 def staves_of(hor):
-    # Five equally spaced thin lines of the same horizontal extent
+    # Five equally spaced thin lines of the same horizontal extent, at
+    # their unrounded positions
     by_extent = {}
     for x0, x1, y, w in hor:
         if w < 0.8:
-            by_extent.setdefault((round(x0, 1), round(x1, 1)), set()).add(round(y, 2))
+            by_extent.setdefault((round(x0, 1), round(x1, 1)), []).append(y)
     staves = []
-    for (x0, x1), ys in by_extent.items():
-        ys = sorted(ys)
+    for (x0, x1), found in by_extent.items():
+        ys = []
+        for y in sorted(found):
+            if not ys or y - ys[-1] > 0.005:
+                ys.append(y)
         i = 0
         while i + 4 < len(ys):
             d = [ys[i + k + 1] - ys[i + k] for k in range(4)]
@@ -93,26 +115,66 @@ def kind_of(a, b, ver):
     return "group"
 
 
+def spans_of(page):
+    return [(s["bbox"], "".join(c["c"] for c in s["chars"]).strip())
+            for b in page.get_text("rawdict")["blocks"] for l in b.get("lines", [])
+            for s in l["spans"] if "emmentaler" not in s["font"].lower()]
+
+
+def name_of(staff, spans):
+    names = [t for (x0, y0, x1, y1), t in spans
+             if t and x1 <= staff["x0"] + 1 and staff["top"] - 2 <= (y0 + y1) / 2 <= staff["bottom"] + 2]
+    return names[-1] if names else ""
+
+
+def braced(name, braces):
+    return any(name in entry for entry in braces)
+
+
+def gaps_of(pages, kinds):
+    # pages: list of (page, hor, ver, staves); yields per page the gaps
+    # as (kind, gap) pairs
+    left = min((s["x0"] for _, _, _, staves in pages for s in staves), default=0)
+    for page, hor, ver, staves in pages:
+        spans = spans_of(page)
+        found = []
+        for a, b in zip(staves, staves[1:]):
+            kind = kind_of(a, b, ver)
+            if kind != "system":
+                if kinds["brace"] and braced(name_of(a, spans), kinds["brace"]) \
+                        and not braced(name_of(b, spans), kinds["brace"]):
+                    kind = "group"
+            elif b["x0"] > left + 1:
+                title = any(abs(x0 - left) < 2 and y0 > a["bottom"] and y1 < b["top"]
+                            for (x0, y0, x1, y1), t in spans if t)
+                kind = "title" if title else "movement"
+            found.append((kind, b["top"] - a["bottom"]))
+        yield found
+
+
 def measure(doc, kinds):
-    for number, page in enumerate(doc, 1):
+    pages = []
+    for page in doc:
         hor, ver = lines_of(page)
-        staves = staves_of(hor)
+        pages.append((page, hor, ver, staves_of(hor)))
+    for number, ((page, hor, ver, staves), found) in enumerate(zip(pages, gaps_of(pages, kinds)), 1):
         if not staves:
             yield number, None, {}, []
             continue
         # Staff space of staff size 20 or 16, from the measured line distance
         ss = (5 if staves[0]["ss"] > 4.5 else 4) * 72 / 72.27
         gaps = {}
-        for a, b in zip(staves, staves[1:]):
-            kind = kind_of(a, b, ver)
-            gaps.setdefault(kind, []).append(b["top"] - a["bottom"])
+        for kind, gap in found:
+            gaps.setdefault(kind, []).append(gap)
         mins = {k: min(v) for k, v in gaps.items()}
         flags = []
         for k, g in mins.items():
+            if k == "title":
+                continue
             nat, mn = kinds[k]
-            if g < (nat - STAFF_HEIGHT) * ss - 0.02:
+            if g < (nat - STAFF_HEIGHT) * ss - TOLERANCE:
                 flags.append(f"{k}<nat")
-            if g < (mn - STAFF_HEIGHT) * ss - 0.02:
+            if g < (mn - STAFF_HEIGHT) * ss - TOLERANCE:
                 flags.append(f"{k}<min")
         yield number, ss, mins, flags
 
@@ -135,15 +197,17 @@ def main():
     root = Path(sys.argv[2])
     for name, doc in pdfs(root):
         piece = str(name).split(":")[0].rsplit("/", 1)[0]
-        kinds = conf.get(piece, conf["default"])
+        kinds = {**conf["default"], **conf.get(piece, {})}
         paper = "a4" if re.search(r"-a4[.-]", str(name)) else "letter"
         for number, ss, mins, flags in measure(doc, kinds):
             if ss is None:
                 print(f"{piece}\t{name}\t{paper}\t{number}/{len(doc)}\t-\t-\t-")
                 continue
-            gaps = " ".join(f"{k}={v:.2f}/{(kinds[k][0] - STAFF_HEIGHT) * ss:.2f}"
+            gaps = " ".join(f"{k}={v:.3f}/{(kinds[k][0] - STAFF_HEIGHT) * ss:.3f}" if k != "title"
+                            else f"{k}={v:.3f}/-"
                             for k, v in sorted(mins.items()))
             print(f"{piece}\t{name}\t{paper}\t{number}/{len(doc)}\t{ss / (72 / 72.27):.3f}\t{gaps}\t{' '.join(flags) or 'ok'}")
 
 
-main()
+if __name__ == "__main__":
+    main()

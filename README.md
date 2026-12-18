@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# Mutopia Project: review of #1178, the 46 pieces engrave with LilyPond 2.26.0 and the same MIDI, one-removal variants find the spacing settings that compress pages of 4 of them, and 96 pages of 16 pieces stay compressed without a warning
+# Mutopia Project: review of #1178, the 46 pieces engrave with LilyPond 2.26.0 and the same MIDI, one-removal variants find the spacing settings that compress pages of 4 of them, 95 pages of 16 pieces stay compressed without a warning, and bar lines strike through 44 texts
 
 Review of the pull request
 <https://github.com/MutopiaProject/MutopiaProject/pull/1178>
@@ -167,13 +167,26 @@ of the catalog above the title; the page counts and the warnings are the
 same.  No log has "compressing over-full page".
 
 [gaps-r8.py](mutopia-review-1178/gaps-r8.py) measures the smallest staff,
-staff-group, and system gap of every page of every PDF file and flags a
-page where one lies more than 0.02 pt below the natural gap, the
+staff-group, system, and movement gap of every page of every PDF file and
+flags a page where one lies more than 0.02 pt below the natural gap, the
 `basic-distance` of its spacing, or its `minimum-distance` where larger,
 less the 4 staff spaces of a staff, which
-[gaps-r8.conf](mutopia-review-1178/gaps-r8.conf) gives for each piece.  It
-flags the same 96 pages of 16 pieces in final and in run 49805988601, none
-of them below the minimum gaps.  On these pages,
+[gaps-r8.conf](mutopia-review-1178/gaps-r8.conf) gives for each piece.  A
+movement gap lies between the last system of a score and the first system
+of the next score with no title between them, which `score-system-spacing`
+spaces, as in the parts of KV447 and KV495 and the score of KV447.  The gap
+below the last staff of the GrandStaff of the violins in the scores of
+KV447 and KV495 is a staff-group gap, which `staffgroup-staff-spacing`
+spaces.  Gaps across the title of a score, the piece header of O149 and
+O163, are left out.  After the run, the script was corrected to subtract
+unrounded positions and to measure these movement and staff-group gaps, and
+run again locally on the PDF files of the run.  It flags the same 95 pages
+of 16 pieces in final, in before, and in run 49805988601, none of them
+below the minimum gaps ([gaps-final.tsv](mutopia-review-1178/results/gaps-final.tsv)).
+The version of the run flagged 96: it rounded positions to 0.01 pt before
+subtracting, which put the smallest gap of page 2 of the letter part
+Bass.pdf of KV495, 39.839 pt against a natural 39.851, more than 0.02 pt
+below.  On the 95 pages,
 [bridges-r8.py](mutopia-review-1178/bridges-r8.py), run locally, finds ink
 that joins two staves, with the bar lines masked out, only in a cross-staff
 beam on page 5 of the letter score of beethoven_rondo_op129.  Neither
@@ -183,49 +196,57 @@ gaps-r8.py flags the staff and system gaps of keep-kv below the minimum
 but those of keep-21 only below the natural gaps.  The warning of
 LilyPond shows an over-full page.
 
+[textbars-r8.py](mutopia-review-1178/textbars-r8.py), run locally, finds 44
+texts that a bar line or a span bar strikes through, on 33 pages of 10
+pieces, the same in final, in before, and in run 49805988601
+([textbars-final.tsv](mutopia-review-1178/results/textbars-final.tsv)), and
+a rendering of each confirms it.  The keep-14 and keep-kv jobs of run
+49802766867 have the same ones in op149-14 and KV495, those of KV495 on A4
+pages 30, 31, 37, and 41 of 42.
+
 | Piece | File | Paper | Natural gaps, pt | Compressed pages: smallest gaps, pt |
 |---|---|---|---|---|
 | BeethovenLv/O129/beethoven_rondo_op129 | beethoven_rondo_op129-a4.pdf | A4 | staff 31.88, system 43.84 | 1: staff 31.88, system 34.66 (of 10) |
-| BeethovenLv/O129/beethoven_rondo_op129 | beethoven_rondo_op129-let.pdf | letter | staff 31.88, system 43.84 | 1: staff 31.88, system 43.49; 2: staff 31.88, system 42.07; 3: staff 31.88, system 41.04; 4: staff 31.88, system 42.38; 5: staff 31.88, system 41.58; 6: staff 31.88, system 41.33; 7: staff 31.88, system 40.46; 8: staff 31.88, system 42.07; 9: staff 31.88, system 41.31; 10: staff 31.88, system 41.31 (of 10) |
-| DiabelliA/O149/diabeli.op149.1 | diabeli.op149.1-a4.pdf | A4 | staff 79.70, system 89.66 | 1: staff 50.55, system 76.21; 2: staff 50.55, system 76.22 (of 2) |
+| BeethovenLv/O129/beethoven_rondo_op129 | beethoven_rondo_op129-let.pdf | letter | staff 31.88, system 43.84 | 1: staff 31.88, system 43.49; 2: staff 31.88, system 42.08; 3: staff 31.88, system 41.04; 4: staff 31.88, system 42.39; 5: staff 31.88, system 41.59; 6: staff 31.88, system 41.33; 7: staff 31.88, system 40.47; 8: staff 31.88, system 42.08; 9: staff 31.88, system 41.31; 10: staff 31.88, system 41.31 (of 10) |
+| DiabelliA/O149/diabeli.op149.1 | diabeli.op149.1-a4.pdf | A4 | staff 79.70, system 89.66 | 1: staff 50.55, system 76.21; 2: staff 50.55, system 76.21 (of 2) |
 | DiabelliA/O149/diabeli.op149.1 | diabeli.op149.1-let.pdf | letter | staff 79.70, system 89.66 | 1: staff 43.01, system 72.73; 2: staff 43.01, system 72.73 (of 2) |
-| DiabelliA/O149/diabeli.op149.2 | diabeli.op149.2-a4.pdf | A4 | staff 79.70, system 89.66 | 1: staff 49.23, system 75.60; 2: staff 49.24, system 75.61 (of 2) |
-| DiabelliA/O149/diabeli.op149.2 | diabeli.op149.2-let.pdf | letter | staff 79.70, system 89.66 | 1: staff 72.82, system 86.49; 2: staff 72.82, system 86.49 (of 2) |
-| DiabelliA/O149/op149-16 | op149-16-a4.pdf | A4 | staff 24.91, system 39.85 | 2: staff 33.49, system 30.66; 3: staff 33.55, system 33.35 (of 3) |
+| DiabelliA/O149/diabeli.op149.2 | diabeli.op149.2-a4.pdf | A4 | staff 79.70, system 89.66 | 1: staff 49.24, system 75.60; 2: staff 49.24, system 75.60 (of 2) |
+| DiabelliA/O149/diabeli.op149.2 | diabeli.op149.2-let.pdf | letter | staff 79.70, system 89.66 | 1: staff 72.83, system 86.49; 2: staff 72.83, system 86.49 (of 2) |
+| DiabelliA/O149/op149-16 | op149-16-a4.pdf | A4 | staff 24.91, system 39.85 | 2: staff 33.49, system 30.66; 3: staff 33.55, system 33.34 (of 3) |
 | DiabelliA/O149/op149-17 | op149-17-let.pdf | letter | staff 24.91, system 39.85 | 2: staff 54.63, system 37.59 (of 3) |
-| DiabelliA/O149/op149-20 | op149-20-a4.pdf | A4 | staff 59.78, system 39.85 | 1: staff 49.66, system 35.36; 2: staff 49.67 (of 2) |
-| DiabelliA/O149/op149-20 | op149-20-let.pdf | letter | staff 59.78, system 39.85 | 1: staff 38.92, system 30.58; 2: staff 41.43 (of 2) |
+| DiabelliA/O149/op149-20 | op149-20-a4.pdf | A4 | staff 59.78, system 39.85 | 1: staff 49.67, system 35.36; 2: staff 49.67 (of 2) |
+| DiabelliA/O149/op149-20 | op149-20-let.pdf | letter | staff 59.78, system 39.85 | 1: staff 38.91, system 30.58; 2: staff 41.43 (of 2) |
 | DiabelliA/O149/op149-22 | op149-22-let.pdf | letter | staff 24.91, system 39.85 | 1: staff 33.87, system 38.17 (of 2) |
-| DiabelliA/O149/op149-23 | op149-23-a4.pdf | A4 | staff 49.81, system 39.85 | 1: staff 39.91, system 34.19; 2: staff 40.86, system 34.20 (of 2) |
-| DiabelliA/O149/op149-23 | op149-23-let.pdf | letter | staff 49.81, system 39.85 | 1: staff 49.33, system 39.58; 2: staff 46.41, system 37.90 (of 2) |
-| DiabelliA/O149/op149-25 | op149-25-let.pdf | letter | staff 24.91, system 39.85 | 1: staff 40.86, system 32.75; 2: staff 40.85, system 32.75 (of 2) |
-| DiabelliA/O149/op149-3 | op149-3-a4.pdf | A4 | staff 79.70, system 89.66 | 1: staff 50.74, system 76.29; 2: staff 41.25, system 71.91; 3: staff 41.25, system 71.92 (of 3) |
-| DiabelliA/O149/op149-3 | op149-3-let.pdf | letter | staff 79.70, system 89.66 | 1: staff 40.93, system 71.76; 2: staff 32.34, system 67.80; 3: staff 39.22, system 67.81 (of 3) |
+| DiabelliA/O149/op149-23 | op149-23-a4.pdf | A4 | staff 49.81, system 39.85 | 1: staff 39.91, system 34.19; 2: staff 40.85, system 34.19 (of 2) |
+| DiabelliA/O149/op149-23 | op149-23-let.pdf | letter | staff 49.81, system 39.85 | 1: staff 49.34, system 39.58; 2: staff 46.41, system 37.91 (of 2) |
+| DiabelliA/O149/op149-25 | op149-25-let.pdf | letter | staff 24.91, system 39.85 | 1: staff 40.85, system 32.76; 2: staff 40.85, system 32.76 (of 2) |
+| DiabelliA/O149/op149-3 | op149-3-a4.pdf | A4 | staff 79.70, system 89.66 | 1: staff 50.74, system 76.30; 2: staff 41.25, system 71.92; 3: staff 41.25, system 71.92 (of 3) |
+| DiabelliA/O149/op149-3 | op149-3-let.pdf | letter | staff 79.70, system 89.66 | 1: staff 40.93, system 71.77; 2: staff 32.34, system 67.80; 3: staff 39.22, system 67.80 (of 3) |
 | DiabelliA/O149/op149-4 | op149-4-a4.pdf | A4 | staff 69.74, system 89.66 | 1: staff 52.13, system 80.06; 2: staff 33.63, system 69.97 (of 2) |
-| DiabelliA/O149/op149-4 | op149-4-let.pdf | letter | staff 69.74, system 89.66 | 2: staff 47.53, system 77.55 (of 2) |
-| DiabelliA/O149/op149-7 | op149-7-a4.pdf | A4 | staff 24.91, system 39.85 | 2: staff 40.86, system 38.08 (of 4) |
+| DiabelliA/O149/op149-4 | op149-4-let.pdf | letter | staff 69.74, system 89.66 | 2: staff 47.54, system 77.55 (of 2) |
+| DiabelliA/O149/op149-7 | op149-7-a4.pdf | A4 | staff 24.91, system 39.85 | 2: staff 40.85, system 38.07 (of 4) |
 | DiabelliA/O149/op149-7 | op149-7-let.pdf | letter | staff 24.91, system 39.85 | 1: staff 37.48, system 33.95; 2: staff 40.85, system 30.94 (of 4) |
-| DiabelliA/O163/diabeli.op163.s1-1 | diabeli.op163.s1-1-a4.pdf | A4 | staff 24.91, system 39.85 | 2: staff 18.89, system 28.55; 3: staff 25.27, system 28.80 (of 3) |
-| DiabelliA/O163/diabeli.op163.s1-2 | diabeli.op163.s1-2-let.pdf | letter | staff 24.91, system 39.85 | 3: staff 25.41, system 31.96; 4: staff 36.06, system 31.96 (of 4) |
-| MozartWA/KV447/MozartHornConcerto3 | clarinet2.pdf | A4 | system 39.85 | 1: system 39.82 (of 3) |
-| MozartWA/KV447/MozartHornConcerto3 | horn.pdf | A4 | system 39.85 | 1: system 38.78; 3: system 38.09 (of 4) |
-| MozartWA/KV447/MozartHornConcerto3 | horn_f.pdf | A4 | system 39.85 | 1: system 33.92; 2: system 37.31 (of 4) |
-| MozartWA/KV447/MozartHornConcerto3 | score.pdf | A4 | staff 19.93, staff group 25.90, system 31.88 | 9: staff 19.52, staff group 25.40, system 31.08 (of 37) |
-| MozartWA/KV447/MozartHornConcerto3 | viola.pdf | A4 | system 39.85 | 1: system 35.84; 2: system 34.91; 3: system 38.50; 4: system 38.71; 5: system 39.79; 6: system 36.86 (of 6) |
-| MozartWA/KV447/MozartHornConcerto3 | violin1.pdf | A4 | system 39.85 | 3: system 38.46 (of 7) |
-| MozartWA/KV447/MozartHornConcerto3 | violin2.pdf | A4 | system 39.85 | 3: system 38.69 (of 7) |
-| MozartWA/KV447/MozartHornConcerto3 | horn.pdf | letter | system 39.85 | 1: system 36.18; 2: system 38.86; 3: system 38.09 (of 4) |
-| MozartWA/KV447/MozartHornConcerto3 | horn_f.pdf | letter | system 39.85 | 1: system 33.95; 2: system 34.32; 3: system 38.89 (of 4) |
-| MozartWA/KV447/MozartHornConcerto3 | score.pdf | letter | staff 19.93, staff group 25.90, system 31.88 | 4: staff 17.39, staff group 22.73, system 26.81; 7: staff 18.66, staff group 24.31, system 29.34; 9: staff 16.56, staff group 21.70, system 25.17 (of 36) |
-| MozartWA/KV447/MozartHornConcerto3 | violin1.pdf | letter | system 39.85 | 1: system 37.03; 3: system 39.20 (of 7) |
-| MozartWA/KV447/MozartHornConcerto3 | violin2.pdf | letter | system 39.85 | 1: system 36.04; 3: system 38.40 (of 7) |
-| MozartWA/KV495/MozartHornConcerto4 | Bass.pdf | A4 | system 39.85 | 1: system 39.70 (of 6) |
-| MozartWA/KV495/MozartHornConcerto4 | Score.pdf | A4 | staff 19.93, staff group 25.90, system 31.88 | 9: staff 18.76, staff group 24.45, system 29.56; 12: staff 18.66, staff group 24.33, system 29.36; 19: staff 19.80, staff group 25.75, system 31.63; 20: staff 19.52, staff group 25.40, system 31.08 (of 41) |
-| MozartWA/KV495/MozartHornConcerto4 | Violin2.pdf | A4 | system 39.85 | 1: system 39.35; 2: system 35.46; 3: system 35.04; 4: system 38.43; 5: system 38.17; 6: system 38.65 (of 7) |
-| MozartWA/KV495/MozartHornConcerto4 | Bass.pdf | letter | system 39.85 | 2: system 39.83; 4: system 38.84 (of 6) |
-| MozartWA/KV495/MozartHornConcerto4 | Horn.pdf | letter | system 39.85 | 4: system 39.47 (of 6) |
-| MozartWA/KV495/MozartHornConcerto4 | HornInF.pdf | letter | system 39.85 | 4: system 39.47 (of 6) |
-| MozartWA/KV495/MozartHornConcerto4 | Score.pdf | letter | staff 19.93, staff group 25.90, system 31.88 | 9: staff 16.45, staff group 21.56, system 24.93; 12: staff 16.42, staff group 21.53, system 24.88 (of 41) |
-| MozartWA/KV495/MozartHornConcerto4 | Viola.pdf | letter | system 39.85 | 5: system 38.89 (of 7) |
-| MozartWA/KV495/MozartHornConcerto4 | Violin1.pdf | letter | system 39.85 | 5: system 39.53 (of 8) |
-| MozartWA/KV495/MozartHornConcerto4 | Violin2.pdf | letter | system 39.85 | 1: system 39.77 (of 8) |
+| DiabelliA/O163/diabeli.op163.s1-1 | diabeli.op163.s1-1-a4.pdf | A4 | staff 24.91, system 39.85 | 2: staff 18.89, system 28.55; 3: staff 25.27, system 28.79 (of 3) |
+| DiabelliA/O163/diabeli.op163.s1-2 | diabeli.op163.s1-2-let.pdf | letter | staff 24.91, system 39.85 | 3: staff 25.41, system 31.96; 4: staff 36.05, system 31.96 (of 4) |
+| MozartWA/KV447/MozartHornConcerto3 | clarinet2.pdf | A4 | system 39.85, movement 49.81 | 1: system 39.82 (of 3) |
+| MozartWA/KV447/MozartHornConcerto3 | horn.pdf | A4 | system 39.85, movement 49.81 | 1: system 38.78; 3: system 38.10, movement 47.18 (of 4) |
+| MozartWA/KV447/MozartHornConcerto3 | horn_f.pdf | A4 | system 39.85, movement 49.81 | 1: system 33.92; 2: system 37.32, movement 46.02 (of 4) |
+| MozartWA/KV447/MozartHornConcerto3 | score.pdf | A4 | staff 19.93, staff group 25.90, system 31.88, movement 39.85 | 9: staff 19.53, staff group 25.41, system 31.09 (of 37) |
+| MozartWA/KV447/MozartHornConcerto3 | viola.pdf | A4 | system 39.85, movement 49.81 | 1: system 35.84; 2: system 34.92; 3: system 38.51, movement 47.80; 4: system 38.72, movement 48.12; 5: system 39.79; 6: system 36.86 (of 6) |
+| MozartWA/KV447/MozartHornConcerto3 | violin1.pdf | A4 | system 39.85, movement 49.81 | 3: system 38.46, movement 47.73 (of 7) |
+| MozartWA/KV447/MozartHornConcerto3 | violin2.pdf | A4 | system 39.85, movement 49.81 | 3: system 38.69 (of 7) |
+| MozartWA/KV447/MozartHornConcerto3 | horn.pdf | letter | system 39.85, movement 49.81 | 1: system 36.18; 2: system 38.86, movement 48.33; 3: system 38.09, movement 47.17 (of 4) |
+| MozartWA/KV447/MozartHornConcerto3 | horn_f.pdf | letter | system 39.85, movement 49.81 | 1: system 33.95; 2: system 34.32, movement 41.52; 3: system 38.88, movement 48.37 (of 4) |
+| MozartWA/KV447/MozartHornConcerto3 | score.pdf | letter | staff 19.93, staff group 25.90, system 31.88, movement 39.85 | 4: staff 17.39, staff group 22.74, system 26.82; 7: staff 18.66, staff group 24.32, system 29.35; 9: staff 16.57, staff group 21.71, system 25.17 (of 36) |
+| MozartWA/KV447/MozartHornConcerto3 | violin1.pdf | letter | system 39.85, movement 49.81 | 1: system 37.04; 3: system 39.20, movement 48.84 (of 7) |
+| MozartWA/KV447/MozartHornConcerto3 | violin2.pdf | letter | system 39.85, movement 49.81 | 1: system 36.05; 3: system 38.40, movement 47.64 (of 7) |
+| MozartWA/KV495/MozartHornConcerto4 | Bass.pdf | A4 | system 39.85, movement 49.81 | 1: system 39.70 (of 6) |
+| MozartWA/KV495/MozartHornConcerto4 | Score.pdf | A4 | staff 19.93, staff group 25.90, system 31.88 | 9: staff 18.77, staff group 24.45, system 29.56; 12: staff 18.67, staff group 24.33, system 29.36; 19: staff 19.80, staff group 25.75, system 31.64; 20: staff 19.52, staff group 25.40, system 31.08 (of 41) |
+| MozartWA/KV495/MozartHornConcerto4 | Violin2.pdf | A4 | system 39.85, movement 49.81 | 1: system 39.35; 2: system 35.47; 3: system 35.04; 4: system 38.44, movement 47.70; 5: system 38.18, movement 47.30; 6: system 38.66 (of 7) |
+| MozartWA/KV495/MozartHornConcerto4 | Bass.pdf | letter | system 39.85, movement 49.81 | 4: system 38.84, movement 48.30 (of 6) |
+| MozartWA/KV495/MozartHornConcerto4 | Horn.pdf | letter | system 39.85, movement 49.81 | 4: system 39.47, movement 49.25 (of 6) |
+| MozartWA/KV495/MozartHornConcerto4 | HornInF.pdf | letter | system 39.85, movement 49.81 | 4: system 39.47, movement 49.25 (of 6) |
+| MozartWA/KV495/MozartHornConcerto4 | Score.pdf | letter | staff 19.93, staff group 25.90, system 31.88 | 9: staff 16.45, staff group 21.56, system 24.93; 12: staff 16.43, staff group 21.53, system 24.88 (of 41) |
+| MozartWA/KV495/MozartHornConcerto4 | Viola.pdf | letter | system 39.85, movement 49.81 | 5: system 38.90, movement 48.38 (of 7) |
+| MozartWA/KV495/MozartHornConcerto4 | Violin1.pdf | letter | system 39.85, movement 49.81 | 5: system 39.53, movement 49.34 (of 8) |
+| MozartWA/KV495/MozartHornConcerto4 | Violin2.pdf | letter | system 39.85, movement 49.81 | 1: system 39.77 (of 8) |
