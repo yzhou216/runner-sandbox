@@ -4,7 +4,8 @@
 
 # Engraving of the pieces of MutopiaProject/MutopiaProject#1181
 # (treewide/syntax) with LilyPond 2.26.0 and the tooling of
-# collection-pages (#1176) at 00955a7d7, for the fixes of its review.
+# collection-pages (#1176) at the commit TOOLING names, for the fixes of
+# its review.
 #
 # Each variant is a directory mutopia-fix-1181/variants/VARIANT with a
 # pieces.txt and a snapshot of those pieces under ftp/.  The job engraves
@@ -28,7 +29,7 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: 00955a7d78fc67731705287b86a063b869a6020a
+  TOOLING: 034e8f0a47ff28aa61799c01edc17962f9085ca4
   BEFORE_RUN: 49487172474
   HEAD_RUN: 49929548129
 defaults:
@@ -42,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [g-y63, g-c2, g-c3, g-c4, g-i1, g-i2, g-i3, g-i4]
+        variant: [full, no-fae, g-i5, g-all]
     env:
       SESSION: ../sandbox/mutopia-fix-1181
       VARIANT: ../sandbox/mutopia-fix-1181/variants/${{ matrix.variant }}
