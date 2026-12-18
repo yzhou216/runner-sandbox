@@ -23,9 +23,23 @@ unpack() {
   python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$1" "$2"
 }
 
+# Status of a piece in a build: ok or failed from its metadata, which
+# build/meta/PIECE.scm holds since the tooling at e0407b29e and
+# build/meta/PIECE.json before, or missing
+status_of() {
+  local meta=$1/build/meta/$2
+  if [[ -f $meta.scm ]]; then
+    grep --quiet --line-regexp ' (status . ok)' "$meta.scm" && printf ok || printf failed
+  elif [[ -f $meta.json ]]; then
+    jq --raw-output .status "$meta.json"
+  else
+    printf missing
+  fi
+}
+
 while IFS= read -r piece; do
   name=${piece##*/}
-  status=$(jq --raw-output .status "build/meta/$piece.json" 2>/dev/null || printf 'missing')
+  status=$(status_of . "$piece")
   pub=$out/published/$piece new=$out/new/$piece
   mkdir -p -- "$pub" "$new" "$out/notes/$piece"
   url=https://www.mutopiaproject.org/ftp/$piece/$name

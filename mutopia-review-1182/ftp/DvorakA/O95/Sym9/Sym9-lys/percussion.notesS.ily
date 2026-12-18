@@ -14,7 +14,7 @@ conductormS = \relative c {
     \mark \default
     \barNumberCheck#OnemS
     s2.*11
-  }
+  }\scoreBreak
   s2.*8
   \bar "||"
   \tag#'score \tempo "Poco Sostenuto"
@@ -22,6 +22,7 @@ conductormS = \relative c {
   \once\override Staff.MultiMeasureRest.minimum-length = #14
   \set Score.tempoWholesPerMinute = #200/4
   s2.*31
+  \scoreBreak
   \mark \default \tempo "a tempo"
   %\once\override Staff.MultiMeasureRest.minimum-length = #12
   \set Score.tempoWholesPerMinute = #240/4
@@ -37,6 +38,7 @@ conductormS = \relative c {
   \mark \default
   \barNumberCheck#FourmS
   s2.*22
+  \scoreBreak
   % Some instruments have alternate endings.
   % Include an alternate ending in every music stream,
   %  so that cue notes appear at consistent times,

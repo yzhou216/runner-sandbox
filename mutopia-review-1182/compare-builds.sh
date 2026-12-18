@@ -47,13 +47,27 @@ warnings_of() {
     sed -E 's#^/[^ ]*/ly/[^/]*/##; s#:[0-9]+(:[0-9]+)?: #: #' | sort || true
 }
 
+# Status of a piece in a build: ok or failed from its metadata, which
+# build/meta/PIECE.scm holds since the tooling at e0407b29e and
+# build/meta/PIECE.json before, or missing
+status_of() {
+  local meta=$1/build/meta/$2
+  if [[ -f $meta.scm ]]; then
+    grep --quiet --line-regexp ' (status . ok)' "$meta.scm" && printf ok || printf failed
+  elif [[ -f $meta.json ]]; then
+    jq --raw-output .status "$meta.json"
+  else
+    printf missing
+  fi
+}
+
 record() {
   printf '%s\t%s\t%s\t%s\n' "$@" >>"$out/compare.tsv"
 }
 
 while IFS= read -r piece; do
-  s_old=$(jq --raw-output .status "$old/build/meta/$piece.json" 2>/dev/null || printf 'missing')
-  s_new=$(jq --raw-output .status "$new/build/meta/$piece.json" 2>/dev/null || printf 'missing')
+  s_old=$(status_of "$old" "$piece")
+  s_new=$(status_of "$new" "$piece")
   record "$piece" status - "old $s_old, new $s_new"
   if [[ $s_old != ok || $s_new != ok ]]; then
     status=1
