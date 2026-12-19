@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving with LilyPond 2.16.2 of ChopinFF/O10/chopin-op-10-09-wfi and
+# ChopinFF/O10/10-02-i, which declare 2.16.1, at the base BASE of
+# MutopiaProject/MutopiaProject#1181, and of the test files of
+# mutopia-review-1181f/test216, to learn what the \layout line that
+# 1b0e8ce62 removes and the fingering override that 383f8abe5 removes do in
+# the declared version.  It lists the exit status and the warnings of each
+# file and the font of each text span of each PDF.
+name: mutopia review 1181f 2.16
+on: push
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  BASE: 37e804ce2a0c9cda49a1a489128dd9b7a8bb3e67
+  INSTALLER: https://lilypond.org/download/binaries/linux-64/lilypond-2.16.2-1.linux-64.sh
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave with LilyPond 2.16.2
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - name: Install LilyPond 2.16.2
+        run: |
+          curl --fail --location --silent --show-error --output lilypond.sh "$INSTALLER"
+          sha256sum lilypond.sh
+          sh lilypond.sh --batch --prefix "$PWD/lp"
+          lp/bin/lilypond --version | head -1
+      - name: Fetch the two pieces at the base
+        run: |
+          mkdir -p base out
+          for f in ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly ChopinFF/O10/10-02-i/10-02-i.ly; do
+            curl --fail --location --silent --show-error --output "base/${f##*/}" \
+              "https://raw.githubusercontent.com/$PROJECT/$BASE/ftp/$f"
+          done
+          sha256sum base/*.ly
+      - name: Engrave
+        run: |
+          for f in base/*.ly sandbox/mutopia-review-1181f/test216/*.ly; do
+            b=$(basename "$f" .ly)
+            status=0
+            lp/bin/lilypond --output="out/$b" "$f" >"out/$b.log" 2>&1 || status=$?
+            printf '%s exit %s\n' "$b" "$status" | tee --append out/status.txt
+            grep --extended-regexp 'error|warning' "out/$b.log" || true
+          done
+          ls -l out
+      - name: List the fonts of the text of each PDF
+        if: always()
+        run: |
+          python3 -m venv venv
+          venv/bin/pip install --quiet pymupdf
+          venv/bin/python -I sandbox/mutopia-review-1181f/fonts.py out/*.pdf | tee out/fonts.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lilypond-2.16.2
+          path: out
+          retention-days: 30
