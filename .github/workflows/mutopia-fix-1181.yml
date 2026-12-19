@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [z-c0, z-c0-rlb, z-c0-top, z-c0-bt, z-c0-brk, z-c0-brk36, z-c0-si, z-c0-tm, z-c0-bm]
+        variant: [z-d, z-d-kk, z-d-ks, z-d-kd, z-d-kt, z-d-kp, z-d-ky1, z-d-ky17, z-bf, z-bf0, z-d-kb]
     env:
       SESSION: ../sandbox/mutopia-fix-1181
       VARIANT: ../sandbox/mutopia-fix-1181/variants/${{ matrix.variant }}

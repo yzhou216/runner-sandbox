@@ -9,7 +9,7 @@
 #
 #   k     remove every call of Keil and the block that defines Keil (old
 #         syntax: before the update)
-#   num   remove \hspace #-1 from the markup of the instrument name
+#   num   write the instrument name 14 \hspace #-1 . as 14.
 #   pp    add a commented \once\override DynamicText.self-alignment-X =
 #         #LEFT before the note of the pp of bar 68 (new syntax)
 #   mt    remove the call of Text before the markup "p molto legato" of the
@@ -17,6 +17,10 @@
 #   mv    attach the markup "p molto legato" to the upbeat instead of the
 #         first note of bar 1 and remove its call of Text (i files, new
 #         syntax)
+#   mtw   remove the call of Text before the markup "p molto legato" of the
+#         first note of bar 1 (wfp files)
+#   pc    remove the call of Text before the markup "poco a poco cresc." of
+#         bar 36 (the three files that keep it)
 #   po    add a commented \once\override TextScript.outside-staff-priority
 #         = #200 before the upbeat (i files, new syntax)
 import re, sys
@@ -53,7 +57,7 @@ for op in sys.argv[2:]:
             texts[name] = t
     elif op == "num":
         for name, t in texts.items():
-            texts[name] = sub(r"(\\markup \{ \\number \{ 14) \\hspace #-1( \. \} \})", r"\1\2", t, 1, f"{name} num")
+            texts[name] = sub(r"(\\markup \{ \\number \{ 14) \\hspace #-1 (\. \} \})", r"\1\2", t, 1, f"{name} num")
     elif op == "pp":
         for name, t in texts.items():
             pat = r"^([ \t]*)(#\(Dynamik [-.0-9]+ [-.0-9]+ #t\)[ \t%]*% no-midi\n)(?=[ \t]*c2[ %N-]*(?:\\pp)?)"
@@ -72,6 +76,14 @@ for op in sys.argv[2:]:
                        r"(?=[ \t]*\\p\n[ \t]*\(\n[ \t]*% _+ % Auftakt)")
                 t = sub(pat, lambda m: m.group(1) + m.group(2) + m.group(1) + markup + "\n", t, 1, f"{name} mv add")
             texts[name] = t
+    elif op == "mtw":
+        for name in (names["a4w"], names["lw"]):
+            pat = r"^[ \t]*#\(Text -9\.5 -\.[56] #t\)\n(?=[ \t]*c8\n[ \t]*-\\markup \{ \\dynamic p )"
+            texts[name] = sub(pat, "", texts[name], 1, f"{name} mtw")
+    elif op == "pc":
+        for name in (names["lw"], names["a4i"], names["li"]):
+            pat = r"^[ \t]*#\(Text 0 2\.[68] #t\)\n(?=[ \t]*s2\^\\markup \{\n[ \t]*\\italic \{\n[ \t]*poco )"
+            texts[name] = sub(pat, "", texts[name], 1, f"{name} pc")
     elif op == "po":
         for name in ifiles:
             pat = r"^([ \t]*)(c'4%N\n[ \t]*-3%F\n[ \t]*_2%F\n[ \t]*_\\markup \{ \\fontsize #'-2 \\musicglyph \"accidentals\.leftparen\" \}\n)"
