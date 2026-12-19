@@ -35,6 +35,10 @@
 #         in a4-chopin-25-02-wfp.ly and of bar 47 in the i files (old
 #         syntax)
 #   ksy   put back the override of bar 48 in a4-PS-chopin-25-02-i.ly
+#   fo    remove the calls of Finger that move the left fingerings of bar
+#         68 one staff space left (i files, old syntax)
+#   ar    attach \arpeggio to the chord f' as of bar 68 that the bass part
+#         moves to the upper staff (i files, old syntax)
 #   po    add a commented \once\override TextScript.outside-staff-priority
 #         = #200 before the upbeat (i files, new syntax)
 import re, sys
@@ -155,6 +159,16 @@ for op in sys.argv[2:]:
                               + m.group(1) + "\\once\\override TextScript.outside-staff-priority = #200\n"
                               + m.group(1) + m.group(2))
             texts[name] = sub(pat, repl, texts[name], 1, f"{name} po")
+    elif op == "fo":
+        for name in ifiles:
+            t = sub(r"^[ \t]*#\(Finger -1 0 #t\)\n", "", texts[name], 1, f"{name} fo bass")
+            texts[name] = sub(r"^[ \t]*#\(Finger -1 \.2 #t\)\n", "", t, 1, f"{name} fo treble")
+    elif op == "ar":
+        for name in ifiles:
+            pat = (r"^([ \t]*)(\\oben \\tieDown\n[ \t]*\\set fingeringOrientations = #'\(left\)\n"
+                   r"(?:[ \t]*#\(Finger -1 \.2 #t\)\n)?"
+                   r"[ \t]*<f'%N\n[ \t]*-1%F\n[ \t]*as%N\n[ \t]*-2%F\n[ \t]*>\n)")
+            texts[name] = sub(pat, r"\1\2\1\\arpeggio\n", texts[name], 1, f"{name} ar")
     elif op in ("rb", "rlb", "top", "bt", "brk", "si", "brk36", "tm", "bm"):
         # Removals from the wfp files (old syntax)
         pats = {

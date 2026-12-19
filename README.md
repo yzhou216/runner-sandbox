@@ -12,25 +12,35 @@ Engraving of PS-chopin-25-02 variants and of the 46 pieces of
 `.github/workflows/mutopia-fix-1181.yml`; the tooling of collection-pages
 (#1176) is at 00955a7d78fc67731705287b86a063b869a6020a in the first three
 runs, at 034e8f0a47ff28aa61799c01edc17962f9085ca4 in runs 50188584855 to
-50232545617, and at 0462a084e01ca1f3f31eed9234c846f1ed855fd6, its head,
-in the last two.  Each directory `mutopia-fix-1181/variants/NAME` holds
-the piece
-directories of one job.  `mutopia-fix-1181/make-variant.sh` wrote the
-PS-chopin-25-02 variants: the piece at a commit, with commits reverted or
+50232545617, at 0462a084e01ca1f3f31eed9234c846f1ed855fd6 in runs
+50272024717 and 50272519188, and at
+f1901d782ff0d3b93003fb665008d3002278d06f, the head of #1176 on
+2026-12-18, from run 50325418144 on.  Each directory
+`mutopia-fix-1181/variants/NAME` holds the piece directories of one job.
+
+`mutopia-fix-1181/make-variant.sh` wrote the PS-chopin-25-02 variants of
+the first runs: the piece at a commit, with commits reverted or
 `Y-offset` entries removed (`ps-variant-edit.py`), updated with
 `ps-update.sh` (convert-ly and `ps-edits.py`) and formatted with nix fmt.
 `mutopia-fix-1181/mk.sh` wrote the later variants: the piece at
 c03538658 with the edits of `ps-edit.py`, which removes `Y-offset`
 entries and the offsets of texts, text crescendos, dynamics, and hairpins
-in either syntax.  `mutopia-fix-1181/rebuild.sh` rebuilt the branch as
-c03538658 and `mutopia-fix-1181/rebuild-x.sh` as 2a01ead38.  Each job
-compares the notes of each MIDI file with those of cea390b27 (run
-49487172474) and each MIDI file byte for byte with that of d763cd65d (run
-49929548129), or, in the last two runs, with that of c03538658 (run
-50188584855).  Every
-job of every run below passes both comparisons.  Gaps are distances
-between staves measured in the PDFs with pymupdf; the A4 and letter runs
-give the same PDFs of PS-chopin-25-02, which sets its own paper size.
+in either syntax.  From run 50325418144 on, `mutopia-fix-1181/mkvar.sh`
+wrote the variants: the piece at a commit before the update, with
+commits reverted and the edits of `ed.py`, updated and formatted.
+`mutopia-fix-1181/rebuild.sh` rebuilt the branch as c03538658,
+`mutopia-fix-1181/rebuild-x.sh` as 2a01ead38, and
+`mutopia-fix-1181/rebuild2.sh` as 9b9afaa3c, whose tree is that of
+209a39040 and 89fd35106.
+
+Each job compares the notes of each MIDI file with those of cea390b27
+(run 49487172474) and each MIDI file byte for byte with that of d763cd65d
+(run 49929548129), with that of c03538658 (run 50188584855) in runs
+50272024717 and 50272519188, and with that of 2a01ead38 (run
+50272024717) from run 50325418144 on.  Every job of every run below
+passes both comparisons.  Gaps are distances between staves measured in
+the PDFs with pymupdf; the A4 and letter runs give the same PDFs of
+PS-chopin-25-02, which sets its own paper size.
 
 ## Runs
 
@@ -147,3 +157,64 @@ bar 1 on "molto" in the i files.
 success.  `y` is PS-chopin-25-02 at 681c59ba8, before the removal of
 `fixed-alignment-extra-space`, updated; its PDFs are those of `u`, byte
 for byte.
+
+From run 50325418144 on, the variants are PS-chopin-25-02 at 30cc62859
+or at a later commit of the rebuilt branch, before the update, built
+with `mkvar.sh`.
+
+<https://github.com/yzhou216/runner-sandbox/actions/runs/50325418144>,
+success.  `z-k` is the piece without the 114 calls of Keil, `z-h` is
+`z-k` with `\crescHairpin` before bars 41 and 49 in the update, and
+`z-pp`, `z-mt`, `z-mv`, `z-po`, and `z-num` are `z-h` with the edit of
+`ed.py` of that name.  The branch takes the removal of Keil, the
+`\crescHairpin` edit, `pp`, `mt`, and `num`; `z-po` is the alternative
+for the parenthesis of bar 1.
+
+<https://github.com/yzhou216/runner-sandbox/actions/runs/50327468778>,
+success.  `z-hy` is `z-h` without the `Y-offset` entries of page 1 of the
+wfp files, `z-hy9` without all nine `Y-offset` entries that 681c59ba8
+keeps, and `z-c` a candidate head.  The branch keeps these entries.
+
+<https://github.com/yzhou216/runner-sandbox/actions/runs/50381641311>,
+success.  `z-c0` is `z-c` with the `Y-offset` entry of bar 63 of the wfp
+files kept, and the other jobs `z-c0` without one setting of the wfp
+files: `ragged-last-bottom` (`z-c0-rlb`), the top space (`z-c0-top`),
+the space before the title (`z-c0-bt`), the three `\break`s
+(`z-c0-brk`) or the one before bar 36 (`z-c0-brk36`), the
+`spacing-increment` of SpacingSpanner (`z-c0-si`), and the top or bottom
+margin (`z-c0-tm`, `z-c0-bm`).  Without the `\break` before bar 36,
+LilyPond compresses no page, and the branch removes it in 19a61fd12.
+
+<https://github.com/yzhou216/runner-sandbox/actions/runs/50423032793>,
+success.  `z-d` is the candidate without the calls of Text of bars 1 and
+36 and with 14. as one word, and each `z-d-k` job `z-d` with one earlier
+removal kept: the calls of Keil (`kk`), the DynamicTextSpanner overrides
+(`ks`), the calls of Dynamik (`kd`) or Text (`kt`),
+`between-system-padding` (`kp`), the `Y-offset` of bar 10 (`ky1`) or of
+the 17 systems (`ky17`), and the `\break` before bar 36 (`kb`).  `z-bf`
+and `z-bf0` are the piece at bf53c2927 and at its parent, after and
+before the removal of the avoid-slur override, updated.
+
+<https://github.com/yzhou216/runner-sandbox/actions/runs/50453440133>,
+success.  `g-final` is the 46 pieces at the rebuilt head without
+913748be0, `e-fin` its PS-chopin-25-02, and each other `e-` job `e-fin`
+with one change undone, as the commit messages of the pull request
+describe.
+
+<https://github.com/yzhou216/runner-sandbox/actions/runs/50455132461>,
+success.  The same for the rebuilt head that keeps the `Y-offset`
+entries of bar 63 of the wfp files and the call of Text of bar 36 in
+a4-PS-chopin-25-02-i.ly, with `e-kd3` and `e-kfae` added.
+
+<https://github.com/yzhou216/runner-sandbox/actions/runs/50458009352>,
+success.  The same for the head 209a39040, with the calls of Finger of
+bar 68 removed and `\arpeggio` attached to f' as' in the i files, and
+`e-kf` and `e-ka` added.  All 46 pieces engrave, `make check-glyphs` and
+`make check-pieces` pass, all 144 MIDI files have the notes of
+cea390b27 and are identical to those of 2a01ead38, and the warnings are
+those of run 50272024717; PS-chopin-25-02 has none, no page of it is
+compressed, its staves of adjacent systems are 44.0 to 110.2 points
+apart, and no text, dynamic, hairpin, or fingering prints on a note,
+stem, beam, staff line, bar line, slur, or arpeggio.  The commit
+messages of the PS-chopin-25-02 commits of the pull request cite the
+`e-` jobs of this run.

@@ -5,9 +5,10 @@
 # Usage: rebuild2.sh
 # Rebuilds treewide/syntax from bf53c2927 in the worktree (detached HEAD):
 # the PS-chopin-25-02 removals with 913748be0 left out, the new removals,
-# the regenerated update, the pp override, and the 34 later commits.  A
-# message file in msg2/ replaces the message of its commit.  The update's
-# files are cached in update-cache/; delete it to regenerate them.
+# the bar 68 fingering commits, the regenerated update, the pp override,
+# and the 34 later commits.  A message file in msg2/ replaces the message
+# of its commit.  The update's files are cached in update-cache/; delete
+# it to regenerate them.
 set -euo pipefail
 SP=/tmp/claude-1000/-home-yiyu--t3-worktrees-MutopiaProject-t3-2bdfbc3c-a9ba479d4c9f97fd/a62c1cf0-c976-4edb-a5fc-ba6a0de69723/scratchpad
 WT=/home/yiyu/.t3/worktrees/MutopiaProject/t3-2bdfbc3c-a9ba479d4c9f97fd
@@ -56,6 +57,8 @@ new k k
 new brk brk36
 new num num
 new ph ph
+new fo fo
+new ar ar
 
 # Update
 if [[ ! -d $SP/update-cache ]]; then
