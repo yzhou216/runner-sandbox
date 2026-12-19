@@ -1,0 +1,10 @@
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly	2026-12-18 17:09:03.000000000 -0800
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly	2026-12-19 03:31:32.491040905 -0800
+@@ -349,7 +349,6 @@
+   \key ees \major
+   \time 2/4
+   \override TextSpanner.bound-details.left.text = "con 8ª ad libitum "
+-  \once\override TextScript.padding = #-1
+   c4->-1_\markup{\dynamic f "Velocissimo."}\startTextSpan d8-> ees-> |
+   \noBreak
+   c4-> d8-> ees-> |

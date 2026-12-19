@@ -11,7 +11,9 @@
 # unpacked into a directory of the same name), log (the build log of the
 # piece), meta, and warnings.txt.  A STATE is a commit, whose piece
 # directory replaces that of the checkout, or rev-COMMIT, the piece
-# directory of HEAD_SHA with the change of COMMIT to it reverted by patch.
+# directory of HEAD_SHA with the change of COMMIT to it reverted by patch,
+# or p-NAME, the piece directory of HEAD_SHA with patches/NAME.diff of the
+# session directory SESSION applied.
 # It then compares each state with the one before it file by file and
 # writes OUT/changes.txt.  The lilypond of the PATH must be the wrapper
 # that prints its arguments, as in the workflow.
@@ -33,6 +35,9 @@ for state in "$@"; do
     git checkout "${HEAD_SHA:?}" -- "ftp/$piece"
     git show --format= "${state#rev-}" -- "ftp/$piece" |
       patch --reverse --strip=1 --fuzz=3 --no-backup-if-mismatch | tee "$dir/patch.txt"
+  elif [[ $state == p-* ]]; then
+    git checkout "${HEAD_SHA:?}" -- "ftp/$piece"
+    patch --strip=1 --no-backup-if-mismatch <"${SESSION:?}/patches/${state#p-}.diff" | tee "$dir/patch.txt"
   else
     git checkout "$state" -- "ftp/$piece"
   fi

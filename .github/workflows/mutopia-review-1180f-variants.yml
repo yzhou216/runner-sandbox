@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Variants of the review of MutopiaProject/MutopiaProject#1180 at
+# d59b04b4c, with LilyPond 2.26.0 and the tooling of collection-pages
+# (MutopiaProject/MutopiaProject#1176) at df3e94724.  Each job engraves
+# one piece at the head and with one patch of mutopia-review-1180f/patches
+# applied, with states.sh, compares each state with the one before it file
+# by file, and scans the PDFs of each state for collisions.
+name: mutopia review 1180f variants
+on:
+  push:
+    paths:
+      - mutopia-review-1180f/states.sh
+      - mutopia-review-1180f/patches/**
+      - .github/workflows/mutopia-review-1180f-variants.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: df3e947245f599eecf6abd2f9e1c26134ae92107
+  HEAD_SHA: d59b04b4c33c29d0e86c2fe87121b12a113ca62f
+  BEFORE_RUN: 50451027411
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.numpy p.scipy p.fonttools])
+defaults:
+  run:
+    shell: bash
+jobs:
+  states:
+    name: states ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: trav-var
+            piece: VerdiG/Traviata_13
+            states: d59b04b4c p-trav-vel d59b04b4c p-trav-tsp
+          - name: fan-var
+            piece: MozartWA/KV594/Fantasia
+            states: d59b04b4c p-fan-smorz
+    env:
+      SESSION: ../sandbox/mutopia-review-1180f
+    defaults:
+      run:
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave each state
+        env:
+          PIECE: ${{ matrix.piece }}
+          STATES: ${{ matrix.states }}
+        run: |
+          git fetch --depth=40 origin "$HEAD_SHA"
+          find ftp -xtype l -print -delete
+          wrap=$RUNNER_TEMP/wrap
+          mkdir -p "$wrap"
+          # shellcheck disable=SC2016
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'printf "== lilypond %s\n" "$*" >&2' \
+            'PATH=${PATH#*:} exec lilypond "$@"' >"$wrap/lilypond"
+          chmod +x "$wrap/lilypond"
+          # shellcheck disable=SC2016
+          WRAP=$wrap nix develop --command bash -c '
+            PATH=$WRAP:$PATH
+            read -ra states <<<"$STATES"
+            bash "$SESSION/states.sh" "$PIECE" states "${states[@]}"'
+      - name: Scan the PDFs of each state for collisions
+        if: always()
+        run: |
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PYENV" --command bash -c '
+            for dir in states/*/; do
+              mapfile -t pdfs < <(find "$dir/dist" -maxdepth 1 \( -name "*.pdf" -o -name "*-pdfs.zip" \) | LC_ALL=C sort)
+              for f in "${pdfs[@]}"; do
+                python3 -I "$SESSION/tools/scan.py" "$dir/scan-$(basename "$f").tsv" "$f" || echo "scan failed: $f"
+              done
+              ((${#pdfs[@]} == 0)) || python3 -I "$SESSION/tools/gaps.py" "${pdfs[@]}" >"$dir/gaps.txt" || echo "gaps failed"
+            done'
+          wc -l states/*/scan-*.tsv || true
+      - if: always()
+        run: tar --create --file=states.tar --exclude='*.zip.d' states
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: states-${{ matrix.name }}
+          path: mutopia/states.tar
+          retention-days: 30

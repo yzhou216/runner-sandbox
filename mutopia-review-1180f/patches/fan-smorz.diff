@@ -1,0 +1,10 @@
+--- a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly	2026-12-18 17:09:03.000000000 -0800
++++ b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly	2026-12-19 03:31:32.529040231 -0800
+@@ -39,6 +39,6 @@
+ 
+ secondoDynamicsiii = {
+   s4\p s2 | s2.*3 | \setTextCresc s4\< s2 | s s4\!\f |
+-  s2.*17 | \setTextCresc s2.\< | s2.*3 | s2.\!\f | s2.\p | s2.*6 | s-"smorzando" |
++  s2.*17 | \setTextCresc s2.\< | s2.*3 | s2.\!\f | s2.\p | s2.*6 | s2.-"smorzando" |
+   s2.
+ }

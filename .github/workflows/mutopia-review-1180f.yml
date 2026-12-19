@@ -16,7 +16,13 @@
 # each state with the one before it file by file, and scans the PDFs of
 # each state for collisions.
 name: mutopia review 1180f
-on: push
+on:
+  push:
+    paths-ignore:
+      - README.md
+      - mutopia-review-1180f/states.sh
+      - mutopia-review-1180f/patches/**
+      - .github/workflows/mutopia-review-1180f-variants.yml
 permissions:
   contents: read
   actions: read
