@@ -4,6 +4,73 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
+# Mutopia Project: seventh review of treewide/pitch (MutopiaProject#1185) at a402f8250, engraved with LilyPond 2.26.0 and the tooling of #1176 at df3e94724, compared with 7b7e884ec, with variants of the k581 offsets
+
+The seventh review of <https://github.com/MutopiaProject/MutopiaProject/pull/1185>
+rewrites `treewide/pitch` in place, 53 commits (head a402f8250, before
+7b7e884ec), all in MozartWA/KV581/k581:
+
+- 78ab705a2, in place of f1b143d1b: 34 corrections after the source
+  (24 dynamics and 10 hairpins), with the start or end of 8 hairpins
+  moved to where the source has them and the decrescendo of violin 1
+  in bar 143 ending on the last eighth of its whole note.
+- 651fa1d70 (new): "senza replica" after the two "M.D.C.", after pages
+  16 and 17 of the source.
+- c4049b8eb (new): removes the `\LowerText` and the `extra-offset` of
+  "p con sordino".
+- b8cb0dd85 (new): removes the `extra-offset` of the rehearsal marks of
+  the third movement, with which "M.D.C. senza replica" touched a slur,
+  a p, and an f of the system above in the parts.
+- cf5af1eff (new): the p of "p dolce" and "p con sordino" and the f of
+  "f senza sordino" as dynamics.
+
+## Seventh review
+
+- `mutopia-review-1185/ftp.diff`: the tree of a402f8250 under ftp/,
+  applied to the tree of df3e94724, which differs from 941f9ab09 under
+  ftp/ only in ftp/ftp.mk; `ftp-control.diff`: the tree of 7b7e884ec,
+  the same way.
+- `.github/workflows/mutopia-review-1185.yml`: `TOOLING` df3e94724,
+  `BEFORE_RUN` 50453893688; the engrave job is a matrix over the new
+  tree and the control tree; job sordino engraves k581 beside copies
+  with and without the offsets of "p con sordino"
+  (`sordino-variants.py`) and lists the contacts of the words
+  (`sordino-contacts.py`); job menuetto engraves k581 beside a copy
+  with the offset of the marks put back (`menuetto-variant.py`),
+  compares their MIDI byte for byte and their staff positions, lists
+  the positions of the marks, and scans the 12 PDFs of each for
+  collisions.
+
+Runs:
+
+- 50482596574 (9fa124a, tree of 6f40ee4c9, before b8cb0dd85): engrave
+  (control) passes, with the tree of 7b7e884ec on df3e94724 the same as
+  run 50453893688.  The collision scan of the new tree found "M.D.C.
+  senza replica" across a slur in the A4 clarinet part (page 5) and a p
+  in the viola parts (page 4), which led to b8cb0dd85.
+- 50511144955 (35c5b38, tree of a402f8250): the MIDI notes of the 27
+  pieces are those of run 50453893688; velocities differ in 11 MIDI
+  files of k581, each from a change of the review; the 140 Sceaux MIDI
+  files are identical byte for byte.  Staff positions differ only in
+  the k581 scores (A4 pages 3, 7, 9, 11, and 13; letter pages 3, 8, 10,
+  13, and 15), clarinet parts (A4 page 5, letter pages 6 and 7), and
+  violin 1 parts (pages 1 and 4), each traced to a commit with local
+  engravings.  The same warnings but for one "Fontconfig error: No
+  writable cache directories" each in BWV549prelude, Lobt, and
+  ChristlagMut (control: BWV549prelude).  No new collision; no k581
+  score page is compressed.  sordino: with the offsets, 16 and 21
+  contacts on A4 page 9 and 16 and 19 on letter page 10; none without.
+  menuetto: with the offset, one contact each in the A4 clarinet part,
+  the viola parts, and the violin 1 parts; none without, with the same
+  staff positions and MIDI files.  engrave (new) fails at its
+  comparison of staff positions and sceaux at the comparison with the
+  published MIDI, as expected; engrave (control), sordino, menuetto,
+  sceaux-parts, and ragged pass.
+
+The pull request was pushed at 6f40ee4c9 (CI: lint 50482677748, check
+50482677743, passed) and then at a402f8250, and its description updated
+with these results; CI (lint 50511159934, check 50511159942) passed.
+
 # Mutopia Project: sixth review of treewide/pitch (MutopiaProject#1185) at 7b7e884ec, engraved with LilyPond 2.26.0 and the tooling of #1176 at 941f9ab09, compared with 66a9f6535, with a collision scan of k581
 
 The sixth review of <https://github.com/MutopiaProject/MutopiaProject/pull/1185>
