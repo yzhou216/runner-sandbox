@@ -16,6 +16,9 @@
 # each MIDI file byte for byte with that of 2a01ead38 (engrave-final of run
 # 50272024717), and, for the variant head, compares the notes with the MIDI
 # files that mutopiaproject.org publishes.
+#
+# Run 50507333032 engraved the variants head, r-f1, r-f2, and r-y11 from
+# commit 6064822.
 name: mutopia review 1181f
 on: push
 permissions:
@@ -41,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [head, r-f1, r-f2, r-y11]
+        variant: [r-k7]
     env:
       SESSION: ../sandbox/mutopia-review-1181f
       VARIANT: ../sandbox/mutopia-review-1181f/variants/${{ matrix.variant }}
