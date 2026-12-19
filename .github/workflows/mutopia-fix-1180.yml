@@ -5,7 +5,7 @@
 # Engraving of the pieces of MutopiaProject/MutopiaProject#1180
 # (treewide/other-2) after its fifth review, with LilyPond 2.26.0 and the
 # tooling of collection-pages (MutopiaProject/MutopiaProject#1176) at
-# 941f9ab09.
+# c53184fe2.
 #
 # Each variant is a directory mutopia-fix-1180/variants/VARIANT with a
 # pieces.txt, a snapshot of those pieces under ftp/, and, for a layout
@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: 941f9ab09799f7f9cad2a3bf67bd8e3a406253b8
+  TOOLING: c53184fe29f61f0ddf9a770de0050efa1fef51d9
   BEFORE_RUN: 50227658092
   BEFORE_ARTIFACT: engrave-final
 defaults:
@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [final, trav-fing, trav-text, hor-f1, hor-f2, erl-tn, erl-mf, erl-p, rach-dim, rach-ff, rach-mdx, rach-mdy, rach-pppx, rach-pppd, rach-ffy, rach-ffd, rach-acc, rach-s476, rach-s607, rach-s619, rach-s621, pict-sf, pict-sf2, pict-texty, pict-slur2, pict-tie, pict-octtie, pict-slur-brio, pict-slur-molto, pict-shift]
+        variant: [final]
     env:
       SESSION: ../sandbox/mutopia-fix-1180
       VARIANT: ../sandbox/mutopia-fix-1180/variants/${{ matrix.variant }}
