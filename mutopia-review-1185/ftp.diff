@@ -2713,7 +2713,7 @@ index 2578708c9..7a87a2d95 100644
      \time 4/4
      \tempo 4=180
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
-index eead25bc2..b673fa093 100644
+index eead25bc2..ed6e97091 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
 @@ -1,4 +1,3 @@
@@ -2721,6 +2721,17 @@ index eead25bc2..b673fa093 100644
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
+@@ -95,8 +94,8 @@ celloFirstMov =  \relative a, {
+ 
+ %%% 70
+     |  e[ e e e]  e[ e e e]
+-    | e4 e, gis'2( \<
+-    | a  b\!
++    | e4 e, << gis'2( { s4 s4 \< } >>
++    | << a2 { s4 s4\! } >>  b2
+     | cis  dis)
+     | e4(  cis) b2
+     | R1
 @@ -130,7 +129,7 @@ celloFirstMov =  \relative a, {
      | e!1\fp ~
      | e
@@ -2793,7 +2804,7 @@ index b11c840b6..eec751133 100644
  
  \version "2.10.10"
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
-index 52ae342bf..b141d41f0 100644
+index 52ae342bf..7624558c4 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
 @@ -1,14 +1,13 @@
@@ -2813,7 +2824,7 @@ index 52ae342bf..b141d41f0 100644
  
    \repeat volta 2 {
      R1*6
-@@ -23,9 +22,9 @@ clarinetFirstMov =  \relative g {
+@@ -23,11 +22,11 @@ clarinetFirstMov =  \relative g {
      | c4 r r2
      | R1
      | r8 \grace {
@@ -2823,8 +2834,11 @@ index 52ae342bf..b141d41f0 100644
 -      \revert Stem #'stroke-style
 +      \revert Flag.stroke-style
      }
-     c16[( b]  c8[ d]  e[ \< f fis  g\!)]
+-    c16[( b]  c8[ d]  e[ \< f fis  g\!)]
++    c16[( b]  c8[ d] \<  e[ f fis  g\!)]
  
+ %%% 20
+     |  a[( g fis g]  fis[ g a  b)]
 @@ -41,16 +40,16 @@ clarinetFirstMov =  \relative g {
  
  %%% 35
@@ -2846,6 +2860,15 @@ index 52ae342bf..b141d41f0 100644
      }
      d16[( cis]  d8[ e]  fis[ g a  b)]
      | c1 ~
+@@ -69,7 +68,7 @@ clarinetFirstMov =  \relative g {
+     | c!4(  bes) r8  d[( g  d)]
+     | f!4(  es4.)  es8[( f  g)]
+     | bes4(  as4.) \<  as8[( bes  c\!)]
+-    | c4(\sf  bes4.) \>  f8[( bes  as\!)]
++    | c4(\sf << bes4.) { s4 s8 \> } >>  f8[( bes  as\!)]
+     | fis4(  g) r8  d[( es  f)]
+     | g2 ~  g8[ es( f  g)]
+     | a!2 \< ~  a8[ fis(  g\!  a)]
 @@ -80,7 +79,7 @@ clarinetFirstMov =  \relative g {
      | b4 r r2
      |  g,,8[ a16 b]  c[ d e fis]  g[ a b c]  d[ e fis g]
@@ -2873,7 +2896,7 @@ index 52ae342bf..b141d41f0 100644
      }
      c16[(\p b]  c8[ d]  e[ f fis  g)]
      |  a[( g fis g]  fis[ g a  b)]
-@@ -168,17 +167,17 @@ clarinetFirstMov =  \relative g {
+@@ -168,19 +167,19 @@ clarinetFirstMov =  \relative g {
  
  %%% 140
      | r8 \grace {
@@ -2893,8 +2916,20 @@ index 52ae342bf..b141d41f0 100644
 -      \revert Stem #'stroke-style
 +      \revert Flag.stroke-style
      }
-     f8[( \> as g]  f[ es d  c\!)]
+-    f8[( \> as g]  f[ es d  c\!)]
++    f8[( \> as g]  f[ es\! d  c)]
      |  b16[ a g \< a]  b[ c d  es\!]  f[ g \> as g]  f[ es d  c\!]
+     |  b[ a g \< a]  b[ c d  es\!]  f[ g \> as g]  f[ es d  c\!]
+     |  b16[ g\f b d]  f[ d f d]  b[ g b d]  f[ d f d]
+@@ -195,7 +194,7 @@ clarinetFirstMov =  \relative g {
+     | f!4(  es) r8  es[ es es]
+ 
+ %%% 160
+-    | << { es2 ~  es8[( e f  des)] } \context Voice = "x" { s2 \< s8  s4.\! } >>
++    | << { es2 ~  es8[( e f  des)] } \context Voice = "x" { s4. \< s8\! s2 } >>
+     | b!4(  c) r8  c[ c c]
+     | c2 ~  c8[ c'( b  bes)]
+     | g4(  as) r8  as[ as as]
 @@ -221,23 +220,21 @@ clarinetFirstMov =  \relative g {
  %%% 180
      | b4.(  c8) b( a4  b8)
@@ -2925,7 +2960,7 @@ index 52ae342bf..b141d41f0 100644
        d1\f\startTrillSpan
        { s2. s8\stopTrillSpan \tiny \stemUp c16[ d] \stemNeutral \normalsize }
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
-index b1c15c015..80a9fe737 100644
+index b1c15c015..86356cc06 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
 @@ -1,6 +1,5 @@
@@ -2935,6 +2970,15 @@ index b1c15c015..80a9fe737 100644
  
  \version "2.10.10"
  
+@@ -113,7 +112,7 @@ clarinetSecondMov =  \relative c'' {
+   | r4 r32  d,,[( e f]  g[ a bes c]  d[ e fis g]  a[ bes c  d)]
+   | r4 r32  c,,[( d e]  f[ g a b]  c[ d e f!]  g[ a b  c)]
+   | r4 r32  b,,[( \< c d]  e[ f g  a\!]  b16[ c32 d]  e[ f g  a)]
+-  | bes4\f ~  bes16[( \> a c bes]  a[ g f  e\!)]
++  | bes4\f ~  bes16[( \> a c bes]  a[ g f\!  e)]
+ 
+ %%% 50
+   |  g[( fis a g]  f[ e d  c)]  b[( c d  c)]
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly
 index cb4b642dc..392abfe2e 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly
@@ -2972,7 +3016,7 @@ index af0afba44..3d2618631 100644
  
  \version "2.10.10"
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/defs.ly b/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
-index e3498856a..ef40d70f0 100644
+index e3498856a..8e4b98d47 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
 @@ -37,11 +37,6 @@ lowerDynamics = \once \override DynamicText
@@ -3007,6 +3051,24 @@ index e3498856a..ef40d70f0 100644
  parentShift = \once \override TextScript
  #'extra-offset = #'(-1.0 . 0.0)
  
+@@ -157,7 +139,7 @@ markingsIIIbis =  {
+   \bar ":|:"
+   \once \override Score.RehearsalMark #'break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark #'self-alignment-X = #right
+-  \mark \markup { \large \bold "M.D.C." }
++  \mark \markup { \large \bold "M.D.C." \italic "senza replica" }
+ 
+   s4
+   \skip2.*50
+@@ -166,7 +148,7 @@ markingsIIIbis =  {
+   \bar ":|"
+   \once \override Score.RehearsalMark #'break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark #'self-alignment-X = #right
+-  \mark \markup { \large \bold "M.D.C." }
++  \mark \markup { \large \bold "M.D.C." \italic "senza replica" }
+ }
+ 
+ markingsIV =  {
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
 index cb8606d43..4e930cb82 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
@@ -3091,7 +3153,7 @@ index cb8606d43..4e930cb82 100644
  %%% 190
      | R1*2
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly
-index a6f81b4b6..a0b39ca5e 100644
+index a6f81b4b6..345fe6f9f 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/viola-ii.ly
 @@ -1,4 +1,3 @@
@@ -3099,6 +3161,17 @@ index a6f81b4b6..a0b39ca5e 100644
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
+@@ -63,8 +62,8 @@ violaSecondMov =  \relative a {
+   | e r e(
+   | fis  e) e' ~
+   | e d2 ~
+-  | d8 r g,,4( \<  bes4)
+-  |  e,2\!\f r4
++  | d8 r g,,4( \<  bes4\!)
++  |  e,2\f r4
+ 
+ %%% 50
+   | R2.
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly
 index 17ff6674a..9046375d1 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly
@@ -3141,7 +3214,7 @@ index 2ad929b91..fed3b280b 100644
  
  \version "2.10.10"
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
-index d5220f9bd..600ef5535 100644
+index d5220f9bd..78943588f 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
 @@ -1,14 +1,13 @@
@@ -3191,7 +3264,7 @@ index d5220f9bd..600ef5535 100644
      | r8  e[ e e] e4 r
      | r8  fis![ fis fis] fis4 r
  
-@@ -96,7 +95,7 @@ violinIFirstMov =  \relative e'' {
+@@ -96,10 +95,10 @@ violinIFirstMov =  \relative e'' {
      e)[ b( cis dis]  e[ fis gis  a)]
      |  b8[(  gis) e'-. e-.]  e[(  b) gis-. e-.] \stemNeutral
      | <<
@@ -3199,7 +3272,11 @@ index d5220f9bd..600ef5535 100644
 +      dis1\startTrillSpan
        { s2. s8\stopTrillSpan \tiny \stemUp cis16[ dis] \stemNeutral \normalsize }
      >>
-     | e4 r b_\markup { \dynamic p \italic dolce } b
+-    | e4 r b_\markup { \dynamic p \italic dolce } b
++    | e4 r b\p_\markup { \italic dolce } b
+     | cis4.( dis8  e[ dis cis  b)]
+     |  b[( a]  gis4) r b
+     | r cis r dis
 @@ -113,9 +112,9 @@ violinIFirstMov =  \relative e'' {
      | fis  e)
      | fis4( gis a  fis)
@@ -3224,7 +3301,7 @@ index d5220f9bd..600ef5535 100644
        }
      } e32  f)]
      | e4 g2 g4 ~
-@@ -203,19 +202,19 @@ violinIFirstMov =  \relative e'' {
+@@ -203,18 +202,18 @@ violinIFirstMov =  \relative e'' {
  %%% 140
      | e4 r r2
      | r8 \grace {
@@ -3244,12 +3321,10 @@ index d5220f9bd..600ef5535 100644
      }
      e16( dis]  e8[ fis]  gis[ a b  cis)]
 -    | d1 ~
--    | d4 r a,2(\fp
-+    | d1\> ~
-+    | d4\! r a,2(\fp
++    | << d1\> ~ { s2.. s8\! } >>
+     | d4 r a,2(\fp
      |  gis4) r d2\fp ~
      | d4  gis'8[-.\f gis-.] gis4-.  b8[-. b-.]
-     | b4-.  d8[-. d-.] d4 r
 @@ -269,7 +268,7 @@ violinIFirstMov =  \relative e'' {
      | <a fis'>8 r d'-. r fis-. r a-. r
      | r4 c2(\fp  a8) r
@@ -3260,7 +3335,7 @@ index d5220f9bd..600ef5535 100644
  %%% 190
      |  a8[  e) cis'-. cis-.]  cis[(  a) e'-. e-.]
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
-index 5eb250d45..3a1c37f61 100644
+index 5eb250d45..906374221 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
 @@ -2,7 +2,6 @@
@@ -3271,6 +3346,15 @@ index 5eb250d45..3a1c37f61 100644
  
  violinISecondMov =  \relative fis' {
    \key d \major
+@@ -11,7 +10,7 @@ violinISecondMov =  \relative fis' {
+   \noTupletBracket
+   \set tupletSpannerDuration = #(ly:make-moment 1 8)
+ 
+-  \LowerText  fis8[(_\markup { \dynamic p \italic { con sordino } }
++  fis8[(\p_\markup { \italic { con sordino } }
+   d fis d fis  d)]
+   | g[( d g d g  d)]
+   | g[( e  g) g( fis  e)]
 @@ -83,8 +82,8 @@ violinISecondMov =  \relative fis' {
    | a4 r r
    | b'2.(
@@ -3283,7 +3367,7 @@ index 5eb250d45..3a1c37f61 100644
  %%% 50
    | R2.
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
-index 0b6d52f97..a2dcf8a7a 100644
+index 0b6d52f97..02ffcc7ac 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
 @@ -1,4 +1,3 @@
@@ -3291,6 +3375,15 @@ index 0b6d52f97..a2dcf8a7a 100644
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
+@@ -11,7 +10,7 @@ violinIThirdMov =  \relative cis'' {
+   \set tupletSpannerDuration = #(ly:make-moment 1 4)
+ 
+   \repeat volta 2 {
+-    cis4-\markup { \dynamic f \italic { senza sordino } }
++    cis4\f-\markup { \italic { senza sordino } }
+     | cis2(  b4)
+     | a4-. r gis-.\p
+     | a-. a(-.  a)-.
 @@ -219,11 +218,11 @@ violinIThirdMov =  \relative cis'' {
      |  b[ d fis d cis  ais)]
      |  b[( d]  fis4) r
@@ -3409,7 +3502,7 @@ index 3f9ef7ffb..1a03f4877 100644
  %%% 190
      |  cis8[  a) a'-. a-.]  a[(  e) cis'-. cis-.]
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
-index 3a33f6409..0f413f4e3 100644
+index 3a33f6409..9b7caf096 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
 @@ -1,4 +1,3 @@
@@ -3417,8 +3510,28 @@ index 3a33f6409..0f413f4e3 100644
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
+@@ -10,9 +9,7 @@ violinIISecondMov =  \relative a {
+   \noTupletBracket
+   \set tupletSpannerDuration = #(ly:make-moment 1 8)
+ 
+-  \once \override TextScript
+-  #'extra-offset = #'(0 . -3.5)
+-  d8[(_\markup { \dynamic p \italic { con sordino } }
++  d8[(\p_\markup { \italic { con sordino } }
+   a d a d  a)]
+   |  d[( b d b d  b)]
+   |  e[( b  e) e( d  cis)]
+@@ -68,7 +65,7 @@ violinIISecondMov =  \relative a {
+   | cis!4 a''2 ~
+   | a4 g2 ~
+   | g4 fis2 ~
+-  | fis8 \< fis,4 e  d8\!
++  | fis8 fis,4 \< e  d8\!
+   | cis2\f r4
+ 
+ %%% 50
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
-index 464c91102..d7d6199e6 100644
+index 464c91102..25ac28f4d 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
 @@ -1,4 +1,3 @@
@@ -3426,6 +3539,15 @@ index 464c91102..d7d6199e6 100644
  %%% -*- LilyPond -*-
  
  \version "2.10.10"
+@@ -11,7 +10,7 @@ violinIIThirdMov =  \relative a' {
+   \set tupletSpannerDuration = #(ly:make-moment 1 4)
+ 
+   \repeat volta 2 {
+-    \lowerText a4-\markup { \dynamic f \italic { senza sordino } }
++    \lowerText a4\f-\markup { \italic { senza sordino } }
+     | a2(  gis4)
+     | a r \lowerDynamics d,(\p
+     |  cis) a(  fis')
 @@ -139,7 +138,7 @@ violinIIThirdMov =  \relative a' {
  
    \repeat volta 2 {

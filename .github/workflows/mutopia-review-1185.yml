@@ -8,8 +8,11 @@
 # BEFORE_RUN.  ftp.diff holds the changes of the branch under ftp/,
 # merged onto TOOLING.
 #
-# engrave       applies mutopia-review-1185/ftp.diff, the changes of the
-#               rewritten branch under ftp/, deletes the dangling links of
+# engrave       one job for each tree: new applies mutopia-review-1185/ftp.diff,
+#               the changes of the rewritten branch under ftp/, and control
+#               ftp-control.diff, those of the branch before, which run
+#               BEFORE_RUN engraved with the tooling before TOOLING; deletes
+#               the dangling links of
 #               the pieces, engraves the pieces of pieces.txt, and compares
 #               their MIDI with the published MIDI and with the MIDI of run
 #               BEFORE_RUN, the velocities of MozartWA/KV581/k581
@@ -36,6 +39,11 @@
 #               (spring-norb, summer-norb), with a lilypond wrapper that
 #               names each run in the log, and measures the gaps between
 #               the staves of each page of their scores (layout.py gaps).
+# sordino       engraves k581 as ftp.diff has it beside two copies with bar 1
+#               of the second movement as sordino-variants.py writes it, with
+#               the offsets of "p con sordino" (k581-offsets) and without them
+#               (k581-nooffsets), scans the scores for collisions, and lists
+#               the contacts of the words "con sordino" (sordino-contacts.py).
 #
 # A commit message with [parts only] runs only sceaux-parts.
 #
@@ -63,8 +71,8 @@ permissions:
   contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: 941f9ab09799f7f9cad2a3bf67bd8e3a406253b8
-  BEFORE_RUN: 50271513465
+  TOOLING: df3e947245f599eecf6abd2f9e1c26134ae92107
+  BEFORE_RUN: 50453893688
 defaults:
   run:
     shell: bash
@@ -73,8 +81,13 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, '[parts only]') && !contains(github.event.head_commit.message, '[experiment]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [new, control]
     env:
       SESSION: ../sandbox/mutopia-review-1185
+      DIFF: ${{ matrix.tree == 'control' && 'ftp-control.diff' || 'ftp.diff' }}
     defaults:
       run:
         shell: bash
@@ -94,7 +107,7 @@ jobs:
       - name: Apply the fixes
         run: |
           mkdir -p logs
-          git apply --index "$SESSION/ftp.diff"
+          git apply --index "$SESSION/$DIFF"
           git diff --cached --stat | tail -n 1
       - name: Delete the dangling links of the pieces
         run: |
@@ -178,7 +191,84 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: evidence-engrave
+          name: evidence-engrave${{ matrix.tree == 'control' && '-control' || '' }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+  sordino:
+    if: ${{ !contains(github.event.head_commit.message, '[parts only]') && !contains(github.event.head_commit.message, '[experiment]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SESSION: ../sandbox/mutopia-review-1185
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the fixes and make the variants of k581
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          dir=ftp/MozartWA/KV581
+          find "$dir/k581" -xtype l -print -delete
+          for v in offsets nooffsets; do
+            cp --recursive "$dir/k581" "$dir/k581-$v"
+          done
+          python3 -I "$SESSION/sordino-variants.py" "$dir"
+          for v in offsets nooffsets; do
+            diff --recursive --unified "$dir/k581" "$dir/k581-$v" || true
+          done | tee logs/variants.diff
+      - name: Engrave k581 and the variants
+        run: |
+          nix develop --command make --keep-going --jobs="$(nproc)" \
+            PIECES_UNDER="MozartWA/KV581/k581 MozartWA/KV581/k581-offsets MozartWA/KV581/k581-nooffsets" \
+            check-pieces 2>&1 | tee logs/make.log
+      - name: Scan the scores for collisions and list the contacts of con sordino
+        if: always()
+        run: |
+          mkdir -p logs/collide scores
+          for v in k581 k581-offsets k581-nooffsets; do
+            for paper in a4 let; do
+              mkdir -p "scores/$v/$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' \
+                "dist/ftp/MozartWA/KV581/$v/$v-$paper-pdfs.zip" "scores/$v/$paper"
+            done
+          done
+          find scores -name '*.pdf' | sort
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])' --command bash -c '
+            set -o errexit -o pipefail
+            for v in k581 k581-offsets k581-nooffsets; do
+              for paper in a4 let; do
+                python3 -I "$SESSION/collide.py" logs/collide "scores/$v/$paper/k581-score.pdf"
+                mv logs/collide/k581-score.pdf.tsv "logs/collide/$v-$paper.tsv"
+              done
+            done
+            python3 -I "$SESSION/sordino-contacts.py" scores logs/collide' | tee logs/sordino.txt
+          wc -l logs/collide/*.tsv
+      - name: List the warnings
+        if: always()
+        run: |
+          for v in k581 k581-offsets k581-nooffsets; do
+            echo "== $v"
+            grep 'warning\|error' "build/logs/MozartWA/KV581/$v.log" || true
+          done | tee logs/warnings.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta scores dist/ftp/MozartWA/KV581
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-sordino
           path: mutopia/evidence.tar
           retention-days: 30
   sceaux:
