@@ -1,0 +1,282 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1180 (treewide/other-2) at
+# d59b04b4c, with LilyPond 2.26.0 and the tooling of collection-pages
+# (MutopiaProject/MutopiaProject#1176) at df3e94724.
+#
+# The head job engraves the 13 piece directories of d59b04b4c, lists the
+# status, the warnings, and the pages of each piece, compares the MIDI
+# notes with the published MIDI, compares every file of dist/ftp byte for
+# byte with the engrave-final artifact of run 50451027411, and runs the
+# collision scan (tools/scan.py) and the gap measurement (tools/gaps.py and
+# tools/judge.py) on the PDFs.  Each states job engraves one piece at each
+# commit of the pull request that changes it, with states.sh, and compares
+# each state with the one before it file by file, and scans the PDFs of
+# each state for collisions.
+name: mutopia review 1180f
+on: push
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: df3e947245f599eecf6abd2f9e1c26134ae92107
+  HEAD_SHA: d59b04b4c33c29d0e86c2fe87121b12a113ca62f
+  BEFORE_RUN: 50451027411
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.numpy p.scipy p.fonttools])
+defaults:
+  run:
+    shell: bash
+jobs:
+  head:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SESSION: ../sandbox/mutopia-review-1180f
+    defaults:
+      run:
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Use the piece directories of the head
+        run: |
+          git fetch --depth=40 origin "$HEAD_SHA"
+          mapfile -t pieces <"$SESSION/pieces.txt"
+          for piece in "${pieces[@]}"; do
+            [[ -n $piece ]] || exit 1
+            rm -rf -- "ftp/$piece"
+            git checkout "$HEAD_SHA" -- "ftp/$piece"
+          done
+          # Makefiles of master that link to the publication scripts,
+          # which the tooling removed
+          find ftp -xtype l -print -delete
+          git status --short
+          git diff --stat --cached "$HEAD_SHA" -- "${pieces[@]/#/ftp/}" | tail -1
+      - name: Engrave the pieces
+        run: |
+          mkdir -p logs
+          wrap=$RUNNER_TEMP/wrap
+          mkdir -p "$wrap"
+          # shellcheck disable=SC2016
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'printf "== lilypond %s\n" "$*" >&2' \
+            'PATH=${PATH#*:} exec lilypond "$@"' >"$wrap/lilypond"
+          chmod +x "$wrap/lilypond"
+          PIECES=$(tr '\n' ' ' <"$SESSION/pieces.txt")
+          export PIECES
+          # shellcheck disable=SC2016
+          WRAP=$wrap nix develop --command bash -c '
+            set -o pipefail
+            PATH=$WRAP:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces 2>&1 | tee logs/make.log
+            for target in check-pieces check-glyphs; do
+              status=0
+              make PIECES_UNDER="$PIECES" "$target" 2>&1 | tee "logs/$target.log" || status=$?
+              printf "%s\n" "$status" >"logs/$target.status"
+            done' || true
+      - name: List the status and the warnings of each piece
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            meta=build/meta/$piece.scm
+            if [[ -f $meta ]]; then
+              printf '%s %s warnings=%s\n' \
+                "$(sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta")" "$piece" \
+                "$(sed --quiet 's/^ (warnings \. \([0-9]*\))$/\1/p' "$meta")"
+            else
+              printf 'missing %s\n' "$piece"
+            fi
+          done <"$SESSION/pieces.txt" | tee logs/status.txt
+          while IFS= read -r piece; do
+            log=build/logs/$piece.log
+            [[ -f $log ]] || continue
+            awk -v piece="$piece" '
+              /^== lilypond / { paper = ""; out = ""; inrun = 1 }
+              inrun && match($0, /paper-size=[a-z0-9]+/) { paper = substr($0, RSTART + 11, RLENGTH - 11) }
+              inrun && match($0, /--output=[^ ]*/) { out = substr($0, RSTART + 9, RLENGTH - 9); sub(/.*\//, "", out); inrun = 0; next }
+              inrun { next }
+              /warning|error|Assertion|Not smart|programming/ { print piece ": " paper " " out ": " $0 }
+            ' "$log"
+          done <"$SESSION/pieces.txt" | sed --regexp-extended 's|: /[^:]*/([^/:]+:[0-9]+:)|: \1|' |
+            tee logs/warnings.txt
+      - name: Count the pages of the PDF files
+        if: always()
+        run: |
+          find dist/ftp -name '*.pdf' -o -name '*-pdfs.zip' | sort | while read -r file; do
+            case $file in
+              *.zip)
+                dir=$(mktemp -d)
+                unzip -q "$file" -d "$dir"
+                find "$dir" -name '*.pdf' | sort | while read -r pdf; do
+                  printf '%s %s:%s\n' "$(nix shell nixpkgs#poppler-utils --command pdfinfo "$pdf" | sed -n 's/^Pages: *//p')" "${file#dist/ftp/}" "${pdf#"$dir"/}"
+                done
+                ;;
+              *) printf '%s %s\n' "$(nix shell nixpkgs#poppler-utils --command pdfinfo "$file" | sed -n 's/^Pages: *//p')" "${file#dist/ftp/}" ;;
+            esac
+          done | tee logs/pages.txt
+      - name: Compare the notes with the published MIDI
+        if: always()
+        run: bash "$SESSION/compare.sh" "$SESSION/pieces.txt" dist logs/midi
+      - uses: actions/download-artifact@v8
+        if: always()
+        with:
+          name: engrave-final
+          run-id: ${{ env.BEFORE_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mutopia/before
+      - name: Compare every file with those of run 50451027411
+        if: always()
+        run: |
+          mkdir -p before/x
+          tar --extract --file=before/evidence.tar --directory=before/x
+          (cd before/x/dist/ftp && find . -type f | LC_ALL=C sort) >logs/files-before.txt
+          (cd dist/ftp && find . -type f | LC_ALL=C sort) >logs/files-after.txt
+          LC_ALL=C sort -u logs/files-before.txt logs/files-after.txt | while IFS= read -r f; do
+            if [[ ! -f before/x/dist/ftp/$f ]]; then r=new
+            elif [[ ! -f dist/ftp/$f ]]; then r=gone
+            elif cmp --quiet -- "before/x/dist/ftp/$f" "dist/ftp/$f"; then r=same
+            else r=differs; fi
+            printf '%s %s\n' "$r" "$f"
+          done | tee logs/bytes-all.txt | grep -v '^same ' || true
+          printf 'same: %s of %s\n' "$(grep -c '^same ' logs/bytes-all.txt)" "$(wc -l <logs/bytes-all.txt)"
+          bash "$SESSION/compare-bytes.sh" "$SESSION/pieces.txt" before/x/dist dist logs/bytes || true
+      - name: Scan the PDFs for collisions and measure the gaps
+        if: always()
+        run: |
+          mkdir -p logs/scan
+          mapfile -t pdfs < <(find dist/ftp -name '*.pdf' -o -name '*-pdfs.zip' | LC_ALL=C sort)
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PYENV" --command bash -c '
+            for f in "$@"; do
+              python3 -I "$SESSION/tools/scan.py" "logs/scan/$(basename "$f").tsv" "$f" || echo "scan failed: $f"
+            done
+            python3 -I "$SESSION/tools/gaps.py" "$@" >logs/gaps.txt || echo "gaps failed"
+            python3 -I "$SESSION/tools/judge.py" logs/gaps.txt >logs/judge.txt || echo "judge failed"
+          ' bash "${pdfs[@]}"
+          wc -l logs/scan/*.tsv
+          cat logs/judge.txt
+      - if: always()
+        run: |
+          mkdir -p dist/ftp build/logs build/meta
+          [[ -f build/failed.txt ]] || : >build/failed.txt
+          tar --create --file=evidence.tar logs build/logs build/meta build/failed.txt dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: review-head
+          path: mutopia/evidence.tar
+          retention-days: 30
+      - name: Fail if a piece failed unexpectedly or lacks characters
+        run: |
+          unexpected=$(comm -23 build/failed.txt <(sort -u "$SESSION/left-out.txt"))
+          printf '%s\n' "$unexpected"
+          [[ -z $unexpected && $(cat logs/check-glyphs.status) == 0 ]]
+
+  states:
+    name: states ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: hwv
+            piece: HandelGF/HWV370/hwv370
+            states: 37e804ce2 8047fe8f4 c60dc6d30
+          - name: hor56
+            piece: HoretzkyF/horetzky56
+            states: d59b04b4c rev-9f3d9e0b1
+          - name: fan
+            piece: MozartWA/KV594/Fantasia
+            states: 8e84986c0 ca53e7dbe 30dba80ed
+          - name: pict
+            piece: MussorgskyM/pictures-at-an-exhibition
+            states: abf476136 7df74db62 14b63607e 83bfd20a1 abb869279 b4435eec8
+          - name: rach
+            piece: RachmaninoffS/O23/rach-prelude23-05
+            states: 10442d708 4e4aa24e6 c9fc9a2cf 64bbacf65 a6e1b198f 8fa8ea381
+          - name: erl
+            piece: SchubertF/D328/Erlkoenig_alt
+            states: 37e804ce2 d997ddcd8 662ef45fe 93cd58012 b95c259f3 6ad05c1bb ac64ad829 8277d8517
+          - name: trav
+            piece: VerdiG/Traviata_13
+            states: 38bd02743 7649eae37 d59b04b4c
+          - name: tit
+            piece: TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset
+            states: 786aae849 5979da850 1cb4ee3c8
+          - name: veni
+            piece: TitelouzeJ/Veni_Creator-1er_verset
+            states: cfc6b0af6 c2a94b98d
+    env:
+      SESSION: ../sandbox/mutopia-review-1180f
+    defaults:
+      run:
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave each state
+        env:
+          PIECE: ${{ matrix.piece }}
+          STATES: ${{ matrix.states }}
+        run: |
+          git fetch --depth=40 origin "$HEAD_SHA"
+          find ftp -xtype l -print -delete
+          wrap=$RUNNER_TEMP/wrap
+          mkdir -p "$wrap"
+          # shellcheck disable=SC2016
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'printf "== lilypond %s\n" "$*" >&2' \
+            'PATH=${PATH#*:} exec lilypond "$@"' >"$wrap/lilypond"
+          chmod +x "$wrap/lilypond"
+          # shellcheck disable=SC2016
+          WRAP=$wrap nix develop --command bash -c '
+            PATH=$WRAP:$PATH
+            read -ra states <<<"$STATES"
+            bash "$SESSION/states.sh" "$PIECE" states "${states[@]}"'
+      - name: Scan the PDFs of each state for collisions
+        if: always()
+        run: |
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PYENV" --command bash -c '
+            for dir in states/*/; do
+              mapfile -t pdfs < <(find "$dir/dist" -maxdepth 1 \( -name "*.pdf" -o -name "*-pdfs.zip" \) | LC_ALL=C sort)
+              for f in "${pdfs[@]}"; do
+                python3 -I "$SESSION/tools/scan.py" "$dir/scan-$(basename "$f").tsv" "$f" || echo "scan failed: $f"
+              done
+              ((${#pdfs[@]} == 0)) || python3 -I "$SESSION/tools/gaps.py" "${pdfs[@]}" >"$dir/gaps.txt" || echo "gaps failed"
+            done'
+          wc -l states/*/scan-*.tsv || true
+      - if: always()
+        run: tar --create --file=states.tar --exclude='*.zip.d' states
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: states-${{ matrix.name }}
+          path: mutopia/states.tar
+          retention-days: 30
