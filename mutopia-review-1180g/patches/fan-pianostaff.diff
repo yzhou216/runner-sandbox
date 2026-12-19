@@ -1,0 +1,16 @@
+--- a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/Fantasia.ly
++++ b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/Fantasia.ly
+@@ -61,7 +61,12 @@
+       }
+     >> %end Staff "secondo"
+   >> %end GrandStaff
+-  \layout { }
++  \layout {
++    \context {
++      \PianoStaff
++      \accepts Dynamics
++    }
++  }
+   \midi {
+     \context {
+       \type "Performer_group_performer"
