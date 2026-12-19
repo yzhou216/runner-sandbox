@@ -20,6 +20,7 @@
 # Run 50507333032 engraved the variants head, r-f1, r-f2, and r-y11 from
 # commit 6064822.
 # Run 50510891601 engraved the variant r-k7 from commit b0d9ad0.
+# Run 50512193677 engraved the variant r-fp from commit 91c238b.
 name: mutopia review 1181f
 on: push
 permissions:
@@ -45,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [r-fp]
+        variant: [r-it]
     env:
       SESSION: ../sandbox/mutopia-review-1181f
       VARIANT: ../sandbox/mutopia-review-1181f/variants/${{ matrix.variant }}
