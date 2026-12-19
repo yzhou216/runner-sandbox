@@ -3054,7 +3054,6 @@ links = \relative c{
       {
         \tieNeutral
         \set fingeringOrientations = #'(left)
-        #(Finger -1 0 #t)
         <f,%N
         -5%F
         c'%N
@@ -3069,12 +3068,12 @@ links = \relative c{
       } \\ {
         \oben \tieDown
         \set fingeringOrientations = #'(left)
-        #(Finger -1 .2 #t)
         <f'%N
         -1%F
         as%N
         -2%F
         >
+        \arpeggio
         ~
         <f%N
         as>%N

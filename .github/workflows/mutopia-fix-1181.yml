@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [g-final, e-fin, e-kk, e-kb, e-kn, e-kh, e-ks, e-ksx, e-ksy, e-kd, e-kd3, e-kt, e-kt2, e-ky1, e-ky17, e-kfae, e-kpp]
+        variant: [g-final, e-fin, e-kk, e-kb, e-kn, e-kh, e-ks, e-ksx, e-ksy, e-kd, e-kd3, e-kt, e-kt2, e-ky1, e-ky17, e-kfae, e-kpp, e-kf, e-ka]
     env:
       SESSION: ../sandbox/mutopia-fix-1181
       VARIANT: ../sandbox/mutopia-fix-1181/variants/${{ matrix.variant }}
