@@ -762,6 +762,7 @@ keile = \relative c'{
     s^\> s s      s s s       s s s       s \! s s          % Takt 34
     #(Dynamik .5 3.4 #t)
     s^\p s s      s s s       s s s       s s s             % Takt 35
+    #(Text 0 3.3 #t)
     s2^\markup {
       \italic {
         poco \hspace #8 a
@@ -769,7 +770,6 @@ keile = \relative c'{
       }
     } s s             % Takt 36
     s8 s s        s s s       s
-    #(Text 0 3.3 #t)
     s^\< s    s s s             % Takt 37
     s s s \!      s^\> s s    s s s       s s s \!          % Takt 38
     \crescTextCresc
@@ -814,6 +814,8 @@ keile = \relative c'{
     #(Text 1 2.2 #t)
     s^\markup { \italic poco \hspace #1 \dynamic rfz }
     s s         s s s       s s s       s s s             % Takt 62
+    \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
+    #'((Y-offset . 86.6)) % mit Zeilen-Korrektur
     %#'((fixed-alignment-extra-space . -7))                  % ohne Zeilen-Korrektur
     s s s         s^\> s s    s s s       s s \! s          % Takt 63
     s^\p s s      s s s       s s s       s s s             % Takt 64

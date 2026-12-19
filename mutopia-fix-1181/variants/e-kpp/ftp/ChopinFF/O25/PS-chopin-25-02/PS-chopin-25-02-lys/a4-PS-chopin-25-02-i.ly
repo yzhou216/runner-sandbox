@@ -1999,6 +1999,7 @@ keile = \relative c'{
     #(Dynamik .5 3.4 #t)
     s^\p s s      s s s       s s s       s s s             % Takt 35
     \break
+    #(Text 0 2.8 #t)
     s2^\markup {
       \italic {
         poco a

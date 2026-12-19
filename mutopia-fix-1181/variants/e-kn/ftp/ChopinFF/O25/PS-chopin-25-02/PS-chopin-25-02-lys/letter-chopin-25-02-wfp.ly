@@ -769,6 +769,8 @@ keile = \relative c'{
     #(Text 1 2 #t)
     s^\markup { \italic poco \hspace #1 \dynamic rfz }
     s s         s s s       s s s       s s s             % Takt 62
+    \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
+    #'((Y-offset . 83.9)) % mit Zeilen-Korrektur
     %#'((fixed-alignment-extra-space . -7))                  % ohne Zeilen-Korrektur
     s s s         s^\> s s    s s s       s s \! s          % Takt 63
     s^\p s s      s s s       s s s       s s s             % Takt 64

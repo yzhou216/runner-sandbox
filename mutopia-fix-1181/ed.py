@@ -20,7 +20,13 @@
 #   mtw   remove the call of Text before the markup "p molto legato" of the
 #         first note of bar 1 (wfp files)
 #   pc    remove the call of Text before the markup "poco a poco cresc." of
-#         bar 36 (the three files that keep it)
+#         bar 36 (letter files)
+#   y63   put back the Y-offset entry of bar 63 that 681c59ba8 removes
+#         (wfp files)
+#   fae63 remove fixed-alignment-extra-space from the entry of bar 63
+#         (wfp files)
+#   d4    put back the calls of Dynamik before bars 16, 43, 45, and 64
+#         (wfp files, old syntax); d3 leaves out bar 45
 #   t1819 put back the calls of Text before s^\cresc of bar 18 and s^\dim
 #         of bar 19 (old syntax)
 #   ph    remove the three \hspace #8 from "poco a poco cresc." of bar 36
@@ -88,11 +94,24 @@ for op in sys.argv[2:]:
         for name in (names["a4w"], names["lw"]):
             pat = r"^[ \t]*#\(Text -9\.5 -\.[56] #t\)\n(?=[ \t]*c8\n[ \t]*-\\markup \{ \\dynamic p )"
             texts[name] = sub(pat, "", texts[name], 1, f"{name} mtw")
+    elif op == "y63":
+        for name, y in ((names["a4w"], "86.6"), (names["lw"], "83.9")):
+            pat = (r"^([ \t]*)(%#'\(\(fixed-alignment-extra-space \. -7\)\) +% ohne Zeilen-Korrektur\n"
+                   r"(?:[ \t]*#\(Keil [^\n]*\n)?[ \t]*s s s +s\^\\> s s +s s s +s s \\! s +% Takt 63\n)")
+            repl = lambda m, y=y: (
+                m.group(1) + '\\overrideProperty #"Score.NonMusicalPaperColumn" #\'line-break-system-details\n'
+                + m.group(1) + "#'((fixed-alignment-extra-space . -7) (Y-offset . " + y + ")) % mit Zeilen-Korrektur\n"
+                + m.group(1) + m.group(2))
+            texts[name] = sub(pat, repl, texts[name], 1, f"{name} y63")
+    elif op == "fae63":
+        for name in (names["a4w"], names["lw"]):
+            texts[name] = sub(r"#'\(\(fixed-alignment-extra-space \. -7\) \(Y-offset \. (86\.6|83\.9)\)\) % mit",
+                              r"#'((Y-offset . \1)) % mit", texts[name], 1, f"{name} fae63")
     elif op == "pc":
-        for name in (names["lw"], names["a4i"], names["li"]):
+        for name in (names["lw"], names["li"]):
             pat = r"^[ \t]*#\(Text 0 2\.[68] #t\)\n(?=[ \t]*s2\^\\markup \{\n[ \t]*\\italic \{\n[ \t]*poco )"
             texts[name] = sub(pat, "", texts[name], 1, f"{name} pc")
-    elif op == "d4":
+    elif op in ("d4", "d3"):
         # Calls of Dynamik before bars 16, 43, 45, and 64 (wfp files)
         lines = {16: r"s\^\\p s s +s s s +s s s +s s s +% Takt 16\n",
                  43: r"s\^\\f s s +s\^\\< s s +s \\! s s +s s s +% Takt 43\n",
@@ -101,6 +120,8 @@ for op in sys.argv[2:]:
         calls = {names["a4w"]: {16: ".5 2.9 #f", 43: ".5 3.3 #t", 45: "0 4 #t", 64: "0 3 #t"},
                  names["lw"]: {16: ".5 2.9 #f", 43: ".5 2.7 #t", 45: "0 3 #t", 64: "0 3 #t"}}
         for name, c in calls.items():
+            if op == "d3":
+                c = {k: a for k, a in c.items() if k != 45}
             for bar, args in c.items():
                 texts[name] = sub(r"^([ \t]*)(%s)" % lines[bar], r"\1#(Dynamik %s)\n\1\2" % args,
                                   texts[name], 1, f"{name} d4 {bar}")

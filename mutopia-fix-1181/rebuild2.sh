@@ -33,9 +33,19 @@ new() {
   GIT_AUTHOR_DATE="Fri Dec 18 12:00:00 2026 -0800" git commit -q -F "$M/$name.txt"
 }
 
+# Run ed.py ops and amend the last commit with msg2/$1.txt
+amend() {
+  local name=$1; shift
+  "$PY" -I "$SP/tools/ed.py" "$P" "$@" >/dev/null
+  git add -A "$P"
+  git commit -q --amend -F "$M/$name.txt"
+}
+
 pick y1 05de5a246
-pick y17 681c59ba8
-pick fae 0cd3dcc8e
+git cherry-pick 681c59ba8 >/dev/null
+amend y17 y63
+git cherry-pick 0cd3dcc8e >/dev/null
+amend fae fae63
 git cherry-pick 65a9afe24 >/dev/null
 "$PY" -I "$SP/tools/ed.py" "$P" mt mtw pc >/dev/null
 git add -A "$P"
@@ -50,7 +60,7 @@ new ph ph
 # Update
 if [[ ! -d $SP/update-cache ]]; then
   bash "$SP/tools/ps-update.sh" "$P"
-  nix fmt -- "$P"/*.ly >/dev/null 2>&1
+  /nix/store/ld3551xk16glmfnzfvl25yxsi2jaw8ng-treefmt/bin/treefmt "$P"/*.ly >/dev/null 2>&1
   mkdir "$SP/update-cache"
   cp "$P"/*.ly "$SP/update-cache/"
 else
