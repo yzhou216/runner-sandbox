@@ -465,7 +465,6 @@ LHone = \relative c, {
 
   % page 4
   \once \offset X-offset -5 TextScript
-  \once \override TextScript.extra-offset = #'(0 . -1.25)
   g4---\markup \italic "m.d." \merge fis8-- \md g-- a4.-- a16( c |
   <d, b' d>2--) r8 d'-- es-- f-- |
   g4 \mg \merge g, ~ g8 \merge a-- \merge b-- \merge c-- \md |
@@ -604,7 +603,6 @@ LHtwo = \relative c {
     \shape #'((0 . 1) (0 . 2) (-2 . 0) (0 . 0)) Slur
     cis,,,( a' g' a g' a) |
     d,,,( a' d g a d)
-    \shape #'((0 . 0) (0 . 0) (-5 . -2) (0 . 0)) Slur
     fis,( a d fis e fis
     e d e d a d) a( g e) b'( g e) |
 
@@ -715,7 +713,6 @@ dynamics = {
   s1 |
   \once \offset X-offset #0.3 DynamicText
   s8\f
-  \dyn #'(8 . 6.8)
   s\dim s2. | s1 |
   s4. s8\p \< s4 s8\! s\> | s8 s\! s4 s\dim s |
   \time 2/4
@@ -757,7 +754,6 @@ dynamics = {
   \dyn -2 s2\mf s8 s\> s s\! |
   \dyn -2 s4\p  s\< s\! s |
   s16 s8\> s32 s\! s4 s2-\markup "dim. e rit." |
-  \once \offset X-offset -4 DynamicText
   \dyn #'(4.5 . -5)
   s1\ppp | s2 s |
   \tempo \markup \italic "poco a poco accelerando e cresc. al Tempo I"

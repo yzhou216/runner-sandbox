@@ -37,7 +37,7 @@ pianoDynPart = {
   s1*2
   %44-47
   \pinceD s2.\decr \tuplet 3/2 { s4 s8\! }
-  \dynamD s1\mf
+  s1\mf
   \dynamD s1\p
   s1
   %48-55
@@ -85,7 +85,7 @@ pianoDynPart = {
   \dynamD \pinceD s2\ff\decr s4 \tuplet 3/2 { s4 s8\! }
   s1*2
   %115-122
-  \dynamD s1\p
+  s1\p
   s1
   \dynamD s1\pp
   s1*5

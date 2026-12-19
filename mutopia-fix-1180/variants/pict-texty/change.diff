@@ -1,0 +1,21 @@
+diff --git a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
+index 6b955b9..13e3274 100644
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
+@@ -39,7 +39,6 @@ pdim = \markup { \dynamic "p" \italic "dim." }
+ forceShiftBack = \override NoteColumn.force-hshift = #-1.2
+ forceShiftOn = \override NoteColumn.force-hshift = #1.2
+ forceShiftOff = \override NoteColumn.force-hshift = #0
+-adjustTextY = \once \override TextScript.Y-offset = #-6
+ 
+ slurAdjustOne = \shape #'((0.0 . 0.0) (0.0 . 0.5) (0.0 . 0.5) (-1.0 . 1.0)) Slur
+ slurAdjustTwo = \shape #'(
+@@ -83,7 +82,7 @@ upper = \relative c' {
+   >>
+   |
+   <<
+-    { \forceShiftBack \adjustTextY cs'2. _\pocoCresc | \forceShiftOn d2 ( a'4 ) }
++    { \forceShiftBack cs'2. _\pocoCresc | \forceShiftOn d2 ( a'4 ) }
+     \\
+     { <a ^~ f ^~ a, _~ >2. | q }
+   >>

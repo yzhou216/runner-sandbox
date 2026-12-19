@@ -1,0 +1,12 @@
+diff --git a/ftp/HoretzkyF/horetzky56/horetzky56.ly b/ftp/HoretzkyF/horetzky56/horetzky56.ly
+index bb6a333..e92490b 100644
+--- a/ftp/HoretzkyF/horetzky56/horetzky56.ly
++++ b/ftp/HoretzkyF/horetzky56/horetzky56.ly
+@@ -143,7 +143,6 @@ lower = \relative c' {
+   \override Staff.NoteCollision.merge-differently-headed = ##t
+   \set fingeringOrientations = #'(left)
+   \partial 16*5 r16 r4 |
+-  \once \override DynamicText.extra-offset = #'(-2.5 . 2.0)
+   d2_\f a |
+   d8[ fs a d] d,4 fs |
+   g s2 <g a,>4 |

@@ -1,0 +1,30 @@
+diff --git a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily
+index 51cd1dc..f7ff79f 100644
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily
+@@ -16,7 +16,6 @@ forceShiftOn = \override NoteColumn.force-hshift = #1.2
+ forceShiftOff = \override NoteColumn.force-hshift = #0
+ adjustSf = \once \override DynamicText.X-offset = #-1.8
+ adjustSfTwo = \once \override DynamicText.X-offset = #0.7
+-adjustSlur = \shape #'((0 . 0) (0 . 0) (0 . 0.5) (0 . 0.5)) Slur
+ 
+ su = \change Staff = "up"
+ sd = \change Staff = "down"
+@@ -109,7 +108,7 @@ upperAllegroMolto = \relative c' {
+   \barNumberCheck #184
+   | <ef' ef'>8 [ <d d'> <bf bf'> <g g'> ]
+   | ef4 ( d8 ) r
+-  | << { \adjustSlur <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
++  | << { <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
+   \ottava #1
+   | \sd \clef treble g'''16 \su g' \sd d, \su d' \sd ef, \su ef' \sd b, \su b'
+   | \sd c,16 \su c' \sd g, \su g' \sd af, \su af' \sd d,, \su d'
+@@ -230,7 +229,7 @@ lowerAllegroMolto = \relative c {
+   \barNumberCheck #184
+   | <ef ef'>8 [ <d d'> <bf bf'> <g g'> ]
+   | <ef ef'>4 ( <d d'>8 ) r
+-  | << { \adjustSlur <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
++  | << { <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
+   | s2 * 25
+ }
+ 

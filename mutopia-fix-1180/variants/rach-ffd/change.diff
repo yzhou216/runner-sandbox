@@ -1,0 +1,12 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly b/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+index 5aef42a..80f9b63 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+@@ -779,7 +779,6 @@ dynamics = {
+   s1 | s\f | s | \break | s1*3 |\break
+   s1\f | \noBreak
+   \once \override DynamicText.Y-offset = -4
+-  \dyn #'(0.3 . 0)
+   s8\ff \dyn -1 s\p \< s2. | \noBreak s1\! |
+ 
+   % page 6 | m. 72 - 86

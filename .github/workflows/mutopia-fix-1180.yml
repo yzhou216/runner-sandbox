@@ -3,20 +3,21 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Engraving of the pieces of MutopiaProject/MutopiaProject#1180
-# (treewide/other-2) after its fourth review, with LilyPond 2.26.0 and the
+# (treewide/other-2) after its fifth review, with LilyPond 2.26.0 and the
 # tooling of collection-pages (MutopiaProject/MutopiaProject#1176) at
-# 034e8f0a4.
+# 941f9ab09.
 #
 # Each variant is a directory mutopia-fix-1180/variants/VARIANT with a
 # pieces.txt, a snapshot of those pieces under ftp/, and, for a layout
-# variant, change.diff, its change against the variant final, the head of
-# the pull request after the review.  The engrave job engraves them with a
-# lilypond wrapper that writes its arguments to the log of the piece
-# before each run, so that each warning shows the score and paper size it
-# comes from.  It lists the status and the warnings of each piece and the
-# pages of each PDF, and compares the notes of each MIDI file and its
-# bytes with those of 9da50109a, the head before the review (the
-# engrave-final artifact of run 50130958868), and, for the variant final,
+# variant, change.diff, its change against cd3b76af4, the head of the pull
+# request before the review, from which it removes one piece of
+# appearance code.  The variant final is the head after the review.  The
+# engrave job engraves them with a lilypond wrapper that writes its
+# arguments to the log of the piece before each run, so that each warning
+# shows the score and paper size it comes from.  It lists the status and
+# the warnings of each piece and the pages of each PDF, and compares the
+# notes of each MIDI file and its bytes with those of cd3b76af4 (the
+# engrave-final artifact of run 50227658092), and, for the variant final,
 # the notes with the published MIDI.  A variant with an abort.txt expects
 # each piece that it lists to abort on the assertion of LilyPond issue
 # 6175, and skips the MIDI checks.
@@ -30,8 +31,8 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: 034e8f0a47ff28aa61799c01edc17962f9085ca4
-  BEFORE_RUN: 50130958868
+  TOOLING: 941f9ab09799f7f9cad2a3bf67bd8e3a406253b8
+  BEFORE_RUN: 50227658092
   BEFORE_ARTIFACT: engrave-final
 defaults:
   run:
@@ -44,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [final, tj-sub, titel-hs, titel-fs, titel-hf, veni-y1, veni-y2, veni-y12, hwv-mve]
+        variant: [final, trav-fing, trav-text, hor-f1, hor-f2, erl-tn, erl-mf, erl-p, rach-dim, rach-ff, rach-mdx, rach-mdy, rach-pppx, rach-pppd, rach-ffy, rach-ffd, rach-acc, rach-s476, rach-s607, rach-s619, rach-s621, pict-sf, pict-sf2, pict-texty, pict-slur2, pict-tie, pict-octtie, pict-slur-brio, pict-slur-molto, pict-shift]
     env:
       SESSION: ../sandbox/mutopia-fix-1180
       VARIANT: ../sandbox/mutopia-fix-1180/variants/${{ matrix.variant }}
@@ -150,7 +151,7 @@ jobs:
           run-id: ${{ env.BEFORE_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: mutopia/before
-      - name: Compare the MIDI files with those of 9da50109a
+      - name: Compare the MIDI files with those of cd3b76af4
         if: always()
         run: |
           mkdir -p before/x
@@ -177,7 +178,7 @@ jobs:
               tee -a logs/abort.txt
             grep --quiet --line-regexp --fixed-strings -- "$piece" build/failed.txt
           done <"$VARIANT/abort.txt"
-      - name: Fail if a MIDI file has other notes than at 9da50109a
+      - name: Fail if a MIDI file has other notes than at cd3b76af4
         if: hashFiles(format('sandbox/mutopia-fix-1180/variants/{0}/abort.txt', matrix.variant)) == ''
         run: exit "$(cat logs/before.status)"
       - if: always()

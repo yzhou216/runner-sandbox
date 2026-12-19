@@ -1,0 +1,12 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly b/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+index 5aef42a..105ad5e 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+@@ -616,7 +616,6 @@ LHtwo = \relative c {
+     d,( a' g') d'( c g) es'( c g) f'( c g) |
+ 
+     % page 4
+-    \shape #'((0 . -1) (0 . 1) (0 . 0) (0 . 0)) Slur
+     d,( a' g'a b cis) fis( cis b g a, d,) ~
+     \shape #'((0 . 1) (1 . 0) (-2 . 0) (0 . 0)) Slur
+     d( a' d d a' d c a d, d d, d') |

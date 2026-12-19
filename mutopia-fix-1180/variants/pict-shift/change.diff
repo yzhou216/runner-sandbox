@@ -1,0 +1,15 @@
+diff --git a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ly b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ly
+index 5c596aa..17547ef 100644
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ly
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ly
+@@ -78,8 +78,8 @@ upper = \relative c'' {
+   >>
+ 
+   \barNumberCheck #8
+-  | r8 << { cf16 ( \f f ) } \\ { \forceShiftOn <af, cf>8 } >>
+-  r8 << { cf16 ( \f f ) } \\ { \forceShiftOn <af, cf>8 } >>
++  | r8 << { cf16 ( \f f ) } \\ { <af, cf>8 } >>
++  r8 << { cf16 ( \f f ) } \\ { <af, cf>8 } >>
+   cf16 ( bf ) cf ( bf ) cf ( bf ) cf ( f )
+   | bf,16-. a-. c-. bf-. ef-. d-. f-. ef-.
+   fs-. g-. c \sf ( bf af g f ef )

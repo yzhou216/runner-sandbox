@@ -1,0 +1,30 @@
+diff --git a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
+index f8bc54c..fcaf4e4 100644
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
+@@ -12,7 +12,6 @@ forceShiftOn = \override NoteColumn.force-hshift = #1.2
+ forceShiftOff = \override NoteColumn.force-hshift = #0
+ adjustSf = \once \override DynamicText.X-offset = #-1.8
+ adjustSfTwo = \once \override DynamicText.X-offset = #0.7
+-adjustSlur = \shape #'((0 . 0) (0 . 0) (0 . 0.5) (0 . 0.5)) Slur
+ 
+ su = \change Staff = "up"
+ sd = \change Staff = "down"
+@@ -120,7 +119,7 @@ upperAllegroBrio = \relative c' {
+   \barNumberCheck #72
+   | <ef' ef'>8 [ <d d'> <bf bf'> <g g'> ]
+   | ef4 ( d8 ) r
+-  | << { \adjustSlur <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
++  | << { <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
+   | \ottava #1 \sd g'''16 \su g' \sd d, \su d' \sd ef, \su ef' \sd b, \su b'
+   | \sd c,16 \su c' \sd g, \su g' \sd af, \su af' \sd d,, \su d'
+   | \ottava #0 \sd ef,16 \su ef' \sd b, \su b' \sd c, \su c' \sd g, \su g'
+@@ -228,7 +227,7 @@ lowerAllegroBrio = \relative c, {
+   | << { r4 <g' g'>8 <d d'> } \\ { <e e,>4.-^ r8 } >>
+   | <ef ef'>8 [ <d d'> <bf bf'> <g g'> ]
+   | <ef ef'>4 ( <d d'>8 ) r
+-  | << { \adjustSlur <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
++  | << { <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
+   \clef treble
+   | s2 * 5
+ 

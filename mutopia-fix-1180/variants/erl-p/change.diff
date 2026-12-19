@@ -1,0 +1,13 @@
+diff --git a/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly b/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly
+index 4e9391d..4776765 100644
+--- a/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly
++++ b/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly
+@@ -85,7 +85,7 @@ pianoDynPart = {
+   \dynamD \pinceD s2\ff\decr s4 \tuplet 3/2 { s4 s8\! }
+   s1*2
+   %115-122
+-  \dynamD s1\p
++  s1\p
+   s1
+   \dynamD s1\pp
+   s1*5

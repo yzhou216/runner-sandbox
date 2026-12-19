@@ -1,0 +1,21 @@
+diff --git a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
+index f8bc54c..089672b 100644
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
+@@ -11,7 +11,6 @@ cres = \markup { \large { \italic "cresc." } }
+ forceShiftOn = \override NoteColumn.force-hshift = #1.2
+ forceShiftOff = \override NoteColumn.force-hshift = #0
+ adjustSf = \once \override DynamicText.X-offset = #-1.8
+-adjustSfTwo = \once \override DynamicText.X-offset = #0.7
+ adjustSlur = \shape #'((0 . 0) (0 . 0) (0 . 0.5) (0 . 0.5)) Slur
+ 
+ su = \change Staff = "up"
+@@ -45,7 +44,7 @@ upperAllegroBrio = \relative c' {
+   | << { a8 [ d bf-^ \sf ef ] } \\ { s4 bf8 r } >>
+   | << { g8 [ _\cres c af-^ \sf df ] } \\ { s4 af8 r } >>
+   | << { a8-^ [ \sf d bf-^ \sf ef ] } \\ { a,8 r bf r } >>
+-  | << { g8 [ \mf \cresc c \adjustSfTwo af-^ \sf df ] } \\ { s4 af8 r } >>
++  | << { g8 [ \mf \cresc c af-^ \sf df ] } \\ { s4 af8 r } >>
+   | << { a8 [ d bf-^ \sf ef ] } \\ { s4 bf8 r } >>
+   | << { g8 [ c af-^ \sf df ] } \\ { s4 af8 r } >>
+ 

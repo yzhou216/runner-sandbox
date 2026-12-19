@@ -1,0 +1,33 @@
+diff --git a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+index f1b3af3..b68f96c 100644
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+@@ -17,10 +17,6 @@ noDash = \override DynamicTextSpanner.dash-period = #-1.0
+ staffUp = \change Staff = "up"
+ staffDown = \change Staff = "down"
+ 
+-adjustOctaveTie =
+-\shapeTieColumn #'(
+-                    ( () )
+-                    ( ((-0.5 . -0.5) (0 . -1) (0 . -1.5) (.7 . -1.7)) ) )
+ 
+ lastFermatUp = {
+   \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+@@ -329,7 +325,7 @@ allegroLower = \relative c {
+     }
+     \new Voice {
+       \voiceThree \tieAdjust \acciaccatura { \slurDown \tieDown <ef,, ef' ~>8 }
+-      \shiftOff <ef ef'>1 ~ \adjustOctaveTie | \shiftOn q1
++      \shiftOff <ef ef'>1 ~ | \shiftOn q1
+     }
+   >>
+   <<
+@@ -344,7 +340,7 @@ allegroLower = \relative c {
+     }
+     \new Voice {
+       \voiceThree \tieAdjust \acciaccatura { \slurDown \tieDown <ef,, ef' ~>8 }
+-      \shiftOff <ef ef'>1 ~ \adjustOctaveTie | \shiftOn q1
++      \shiftOff <ef ef'>1 ~ | \shiftOn q1
+     }
+   >>
+   \break

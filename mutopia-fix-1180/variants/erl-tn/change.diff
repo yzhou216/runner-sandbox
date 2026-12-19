@@ -1,0 +1,29 @@
+diff --git a/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C2PianoBasNotes.include.pianoBasNoteABC.ly b/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C2PianoBasNotes.include.pianoBasNoteABC.ly
+index c84878c..9a85d5d 100644
+--- a/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C2PianoBasNotes.include.pianoBasNoteABC.ly
++++ b/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C2PianoBasNotes.include.pianoBasNoteABC.ly
+@@ -11,10 +11,10 @@ pianoBasNoteA = \relative do {
+   \clef "bass_8"
+   R1
+   \LLstemUp
+-  \tuplet 3/2 { sol8([ la sib] } \nombreNoletH \tuplet 3/2 { do[ re mib]) } re4-! sib-!
++  \tuplet 3/2 { sol8([ la sib] } \tuplet 3/2 { do[ re mib]) } re4-! sib-!
+   sol-! r r2
+   %4
+-  \tuplet 3/2 { sol8([ la sib] } \nombreNoletH \tuplet 3/2 { do[ re mib]) } re4-! sib-!
++  \tuplet 3/2 { sol8([ la sib] } \tuplet 3/2 { do[ re mib]) } re4-! sib-!
+   sol-! r r2
+   <do,do'>2. <dod dod'>4
+   <re re'>1
+diff --git a/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly b/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly
+index 66e2225..427dd19 100644
+--- a/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly
++++ b/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly
+@@ -81,7 +81,6 @@ pinceMontante = \once \override Hairpin.rotation = #'(15 -1 0)
+ ppAdLib = \markup { \fontsize #-2 \line { \bold \italic ( \dynamic pp ) } }
+ 
+ % CACHER LE NOMBRE OU LE CROCHET D'UN NOLET
+-nombreNoletH  = \once \override TupletNumber.extra-offset = #'(0 . 1.5)
+ noletSansNombre  = \override TupletNumber.transparent = ##t
+ noletSansCrochet = \override TupletBracket.transparent = ##t
+ 
