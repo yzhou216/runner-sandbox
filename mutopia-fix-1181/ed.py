@@ -21,6 +21,14 @@
 #         first note of bar 1 (wfp files)
 #   pc    remove the call of Text before the markup "poco a poco cresc." of
 #         bar 36 (the three files that keep it)
+#   t1819 put back the calls of Text before s^\cresc of bar 18 and s^\dim
+#         of bar 19 (old syntax)
+#   ph    remove the three \hspace #8 from "poco a poco cresc." of bar 36
+#         (a4-PS-chopin-25-02-i.ly)
+#   ksx   put back the override of DynamicTextSpanner extra-offset of bar 48
+#         in a4-chopin-25-02-wfp.ly and of bar 47 in the i files (old
+#         syntax)
+#   ksy   put back the override of bar 48 in a4-PS-chopin-25-02-i.ly
 #   po    add a commented \once\override TextScript.outside-staff-priority
 #         = #200 before the upbeat (i files, new syntax)
 import re, sys
@@ -84,6 +92,40 @@ for op in sys.argv[2:]:
         for name in (names["lw"], names["a4i"], names["li"]):
             pat = r"^[ \t]*#\(Text 0 2\.[68] #t\)\n(?=[ \t]*s2\^\\markup \{\n[ \t]*\\italic \{\n[ \t]*poco )"
             texts[name] = sub(pat, "", texts[name], 1, f"{name} pc")
+    elif op == "d4":
+        # Calls of Dynamik before bars 16, 43, 45, and 64 (wfp files)
+        lines = {16: r"s\^\\p s s +s s s +s s s +s s s +% Takt 16\n",
+                 43: r"s\^\\f s s +s\^\\< s s +s \\! s s +s s s +% Takt 43\n",
+                 45: r"s\^\\p s s +s\^\\< s s +s s \\! s +s s s +% Takt 45\n",
+                 64: r"s\^\\p s s +s s s +s s s +s s s +% Takt 64\n"}
+        calls = {names["a4w"]: {16: ".5 2.9 #f", 43: ".5 3.3 #t", 45: "0 4 #t", 64: "0 3 #t"},
+                 names["lw"]: {16: ".5 2.9 #f", 43: ".5 2.7 #t", 45: "0 3 #t", 64: "0 3 #t"}}
+        for name, c in calls.items():
+            for bar, args in c.items():
+                texts[name] = sub(r"^([ \t]*)(%s)" % lines[bar], r"\1#(Dynamik %s)\n\1\2" % args,
+                                  texts[name], 1, f"{name} d4 {bar}")
+    elif op == "t1819":
+        for name, t in texts.items():
+            t = sub(r"^([ \t]*)(s\^\\cresc s s +s s s +s s s +s s s +% Takt 18\n)",
+                    r"\1#(Text 0 2.8 #f)\n\1\2", t, 1, f"{name} t18")
+            texts[name] = sub(r"^([ \t]*)(s s s +s s\^\\dim s +s s s +s s s +% Takt 19\n)",
+                              r"\1#(Text 0 2 #f)\n\1\2", t, 1, f"{name} t19")
+    elif op == "ph":
+        n = names["a4i"]
+        texts[n] = sub(r"^([ \t]*)poco \\hspace #8 a\n([ \t]*)\\hspace #8 poco \\hspace #8 cresc\.\n",
+                       r"\1poco a\n\2poco cresc.\n", texts[n], 1, f"{n} ph")
+    elif op in ("ksx", "ksy"):
+        p48 = r"^(.*s\^\\< s s +% Takt 47\n)([ \t]*)(s s s +s s s +s s s +s s s +% Takt 48\n)"
+        o48 = r"\1\2\\override DynamicTextSpanner #'extra-offset = #'(0 . -3.3)\n\2\3"
+        if op == "ksx":
+            texts[names["a4w"]] = sub(p48, o48, texts[names["a4w"]], 1, "a4w ksx")
+            for n, v, dp in ((names["a4i"], "3.8", "11"), (names["li"], "4.3", "10")):
+                pat = (r"^([ \t]*)(\\setTextCresc\n)"
+                       r"(?=[ \t]*\\override DynamicTextSpanner #'dash-period = #'%s\n)" % dp)
+                repl = r"\1\2\1\\override DynamicTextSpanner #'extra-offset = #'(0 . %s)\n" % v
+                texts[n] = sub(pat, repl, texts[n], 1, f"{n} ksx")
+        else:
+            texts[names["a4i"]] = sub(p48, o48, texts[names["a4i"]], 1, "a4i ksy")
     elif op == "po":
         for name in ifiles:
             pat = r"^([ \t]*)(c'4%N\n[ \t]*-3%F\n[ \t]*_2%F\n[ \t]*_\\markup \{ \\fontsize #'-2 \\musicglyph \"accidentals\.leftparen\" \}\n)"

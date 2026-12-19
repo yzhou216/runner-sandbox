@@ -10,6 +10,8 @@ set -euo pipefail
 SP=/tmp/claude-1000/-home-yiyu--t3-worktrees-MutopiaProject-t3-2bdfbc3c-a9ba479d4c9f97fd/a62c1cf0-c976-4edb-a5fc-ba6a0de69723/scratchpad
 WT=/home/yiyu/.t3/worktrees/MutopiaProject/t3-2bdfbc3c-a9ba479d4c9f97fd
 PY=/nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/bin/python3
+# treefmt of the flake, as nix fmt runs it (nix eval --raw .#formatter.x86_64-linux)
+TF=/nix/store/ld3551xk16glmfnzfvl25yxsi2jaw8ng-treefmt/bin/treefmt
 PIECE=ChopinFF/O25/PS-chopin-25-02
 P=ftp/$PIECE/PS-chopin-25-02-lys
 V=$SP/sb/mutopia-fix-1181/variants
@@ -27,11 +29,11 @@ for op in "${old[@]}"; do [[ $op == y:* ]] && yops+=("$op") || eops+=("$op"); do
 ((${#yops[@]})) && "$PY" -I "$SP/tools/ps-edit.py" "$P" "${yops[@]}" | tr '\n' ' '
 ((${#eops[@]})) && "$PY" -I "$SP/tools/ed.py" "$P" "${eops[@]}" | tr '\n' ' '
 bash "$SP/tools/ps-update.sh" "$P"
-nix fmt -- "$P"/*.ly >/dev/null 2>&1
+"$TF" "$P"/*.ly >/dev/null 2>&1
 if ((${#new[@]})); then
   "$PY" -I "$SP/tools/ed.py" "$P" "${new[@]}" | tr '\n' ' '
   cp -r "$P" "$SP/prefmt-$name"
-  nix fmt -- "$P"/*.ly >/dev/null 2>&1
+  "$TF" "$P"/*.ly >/dev/null 2>&1
   diff -r "$SP/prefmt-$name" "$P" >"$SP/fmtdiff-$name.txt" || echo "(fmt changed the new edits, see fmtdiff-$name.txt)"
   rm -rf -- "$SP/prefmt-$name"
 fi
