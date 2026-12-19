@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# Mutopia Project: pull request 1180 (treewide/other-2) after its reviews, engraving, layout variants, MIDI, and collisions with LilyPond 2.26
+# Mutopia Project: pull request 1180 (treewide/other-2) after its reviews, engraving, layout and collision variants, MIDI, and collision scans with LilyPond 2.26
 
 Session for <https://github.com/MutopiaProject/MutopiaProject/pull/1180>,
 branched from `mutopia/2026-12-16-review-1180`, whose `mutopia-review-1180`
@@ -12,13 +12,15 @@ directory records the earlier runs.  Each job of
 `.github/workflows/mutopia-fix-1180.yml` runs on ubuntu-latest
 (x86_64-linux) with LilyPond 2.26.0 and the tooling of collection-pages
 (MutopiaProject/MutopiaProject#1176), at 00955a7d7 for runs 50076881715
-and 50130958868 and at 034e8f0a4 for run 50227658092.  It engraves the
+and 50130958868, at 034e8f0a4 for run 50227658092, at 941f9ab09 for run
+50451027411, and at c53184fe2 for run 50455104172.  It engraves the
 snapshot of one variant under `mutopia-fix-1180/variants/VARIANT/ftp`,
 lists the status and warnings of each piece and the pages of each PDF, and
 compares the notes and the bytes of each MIDI file with those of the head
 before the review: d394c212e (engrave-padding artifact of run
-49804336598) for the first two runs, and 9da50109a (engrave-final
-artifact of run 50130958868) for run 50227658092.  The variants new and
+49804336598) for the first two runs, 9da50109a (engrave-final artifact
+of run 50130958868) for run 50227658092, and cd3b76af4 (engrave-final
+artifact of run 50227658092) for the later runs.  The variants new and
 final also compare the notes with the published MIDI.
 
 `mutopia-fix-1180/gaps` has, for each variant, the output of
@@ -28,7 +30,26 @@ gap more than 0.05 staff spaces below its default value.  For run
 50227658092, `gaps/final.overlap.txt` is the output of `tools/overlap.py`
 on the PDFs of final: the glyphs of one staff whose outline boxes overlap
 those of the next staff, and the area of ink that each pair has in
-common.
+common.  `gaps/final.txt` and `gaps/final.judge.txt` are now those of
+run 50451027411.
+
+`mutopia-fix-1180/collisions` has the collision scans of the later runs.
+`tools/scan.py` draws each class of object of a PDF on a raster of its
+own, 6 pixels per point, and lists where two classes that should not
+touch share at least 0.15 square points of ink, and where two glyphs of
+different text runs do; `collisions/final` has its output for the PDFs of
+final of run 50451027411, which are the same files as those of run
+50455104172.  `tools/sites.py` groups the hits of local builds of the same
+files with point-and-click links into sites, with the bars from a log of
+the bar of each grob (`tools/barlog.ily`, included with
+`-dinclude-settings`) and the appearance code at each linked line;
+`collisions/sites.txt` is its output.  `tools/vcmp.py` compares the scan
+of a variant with that of cd3b76af4; `collisions/variants` has its output
+for each variant of run 50451027411, "gone" for collisions of cd3b76af4
+that the variant lacks and "new" for those it adds.  `tools/variants.py`
+makes these variants, `tools/sheet.py` and `tools/anchor.py` crop sites
+from the new and the published PDFs for viewing.  These tools need
+Python with pymupdf, numpy, scipy, fontTools, and Pillow.
 
 ## Variants
 
@@ -60,6 +81,35 @@ Variants of run 50227658092, against `final` at f3ec644c3:
 | titel-hs, titel-fs, titel-hf | Titelouze-Conditor_alme_siderum-1er_verset | put back `head-separation`, `foot-separation`, or both |
 | veni-y1, veni-y2, veni-y12 | Veni_Creator-1er_verset | put back the first, the second, or both `minimum-Y-extent` overrides |
 | hwv-mve | hwv370 | remove `minimumVerticalExtent` from the Dynamics context of pianoLayout |
+
+Variants of run 50451027411, against cd3b76af4, each removing one piece
+of appearance code at a collision; `final` is the pull request at
+d59b04b4c:
+
+| Variant | Pieces | Change against cd3b76af4 | Result |
+|---|---|---|---|
+| hor-f1, hor-f2 | horetzky56 | remove the DynamicText extra-offset before the f of bar 1 or of bar 19 | removes the f on the bar line and staff line, or on the staff line; in 9f3d9e0b1 |
+| pict-sf | pictures-at-an-exhibition | remove `adjustSf`, sf cresc. sf of bar 15 of No. 9 | removes the sf on the bar line; in 14b63607e |
+| pict-sf2 | pictures-at-an-exhibition | remove `adjustSfTwo`, sf of bar 21 of No. 9 | cresc. further into the sf; kept |
+| pict-texty | pictures-at-an-exhibition | remove `adjustTextY`, bar 17 of Catacombae | the text still on the bar line; kept |
+| pict-slur2 | pictures-at-an-exhibition | remove `slurAdjustTwo`, bar 15 of Catacombae | removes the slur on the dot; in 83bfd20a1 |
+| pict-tie | pictures-at-an-exhibition | remove `tieAdjust`, bars 22, 23, 26, 28 of The Great Gate of Kiev | removes the ties on note heads; in abb869279 |
+| pict-octtie | pictures-at-an-exhibition | remove `adjustOctaveTie` | adds two note heads on ties; kept |
+| pict-slur-brio, pict-slur-molto | pictures-at-an-exhibition | remove `adjustSlur` of baba-allegro-brio.ily or baba-allegro-molto.ily | the flat still on the slur; kept |
+| pict-shift | pictures-at-an-exhibition | remove the `\forceShiftOn` of bar 8 of Limoges | no change; kept |
+| rach-dim | rach-prelude23-05 | remove `\dyn #'(8 . 6.8)`, dim. of bar 5 | removes the dim. on a staff line; in c9fc9a2cf |
+| rach-s607 | rach-prelude23-05 | remove the `\shape` of the slur of bar 41 | removes the slur across the sharp; in 64bbacf65 |
+| rach-mdy | rach-prelude23-05 | remove the TextScript extra-offset, m.d. of bar 45 | removes the m.d. on the staff line and flat; in a6e1b198f |
+| rach-pppx | rach-prelude23-05 | remove the X-offset of the ppp of bar 50 | removes the ppp on the bar line; in 8fa8ea381 |
+| rach-mdx | rach-prelude23-05 | remove the X-offset of the m.d. of bar 45 | the m.d. on a tenuto; kept |
+| rach-pppd | rach-prelude23-05 | remove `\dyn #'(4.5 . -5)`, ppp of bar 50 | the ppp further on the bar line; kept |
+| rach-ff | rach-prelude23-05 | remove the X-offset of the ff of bar 25 | the ff on the bar line and an accent, letter page 3 compressed with a warning; kept |
+| rach-ffy, rach-ffd | rach-prelude23-05 | remove the Y-offset or `\dyn #'(0.3 . 0)` of the ff of bar 70 | the collisions move with the system, or no change; kept |
+| rach-acc | rach-prelude23-05 | remove the Script `staff-padding` of the accent of bar 70 | the accent on a rest; kept |
+| rach-s476, rach-s619, rach-s621 | rach-prelude23-05 | remove the `\shape` of the slur of bar 49, 45, or 46 | no change, no change, or another natural on a slur; kept |
+| erl-tn | Erlkoenig_alt | remove `nombreNoletH`, bars 2 and 4 | removes the 3 on the beam, the 3 touches the staff line; in 93cd58012 |
+| erl-mf, erl-p | Erlkoenig_alt | remove the `dynamD` of the mf of bar 45 or the p of bar 115 | removes the dynamic on the slur; in b95c259f3 |
+| trav-text, trav-fing | Traviata_13 | remove the TextScript or the Fingering extra-offset of bar 21 | removes the pp on the bar line, or the fingerings on the note heads; in 7649eae37 |
 
 ## Runs
 
@@ -115,6 +165,25 @@ Variants of run 50227658092, against `final` at f3ec644c3:
     which the build put only into the source archive; it is removed from
     the branch.
 
+- 50451027411, tooling 941f9ab09: all 30 jobs succeeded.
+  - final (d59b04b4c): 12 of 13 engraved, only op76-n1 fails,
+    check-glyphs passes.  The 43 MIDI files are byte for byte the same as
+    at cd3b76af4, and the warnings are the same.  Compressed pages: as in
+    run 50227658092.  The collision scan of its PDFs is in
+    `collisions/final`, its sites in `collisions/sites.txt`.
+  - Each of the 29 variants has the same MIDI files as cd3b76af4, and its
+    PDFs have the glyph positions of the local build that
+    `collisions/variants` compares.  Only rach-ff adds a warning:
+    "compressing over-full page by 0.3 staff-spaces" and "page 3 has
+    been compressed" for the letter score.
+- 50455104172, tooling c53184fe2, variant final only: succeeded.  12 of 13
+  engraved, only op76-n1 fails, check-glyphs passes.  Its PDF, MIDI,
+  preview, and archive files are byte for byte the same as those of
+  final of run 50451027411; only logs and engraving times in the
+  metadata differ.  The 43 MIDI files are byte for byte the same as at
+  cd3b76af4, and against the published MIDI, 8 of the 12 pieces are the
+  same.
+
 ## Outcome
 
 The pull request was pushed as 9da50109a, with the `breaks` of
@@ -129,3 +198,12 @@ subdivision code of two-jews.ly is removed after variant tj-sub.
 Then only the message of the commit that removes it changed, to name
 the beam breaks of bars 1 and 17 to 25 that it loses, and the pull
 request was pushed as cd3b76af4, with the same tree as f3ec644c3.
+
+After the fifth review, the pull request was pushed as d59b04b4c, with
+11 commits that remove the appearance code that variants of run
+50451027411 show to cause collisions, each before the update commit of
+its piece: 9f3d9e0b1 (hor-f1, hor-f2), 14b63607e (pict-sf), 83bfd20a1
+(pict-slur2), abb869279 (pict-tie), c9fc9a2cf (rach-dim), 64bbacf65
+(rach-s607), a6e1b198f (rach-mdy), 8fa8ea381 (rach-pppx), 93cd58012
+(erl-tn), b95c259f3 (erl-mf, erl-p), and 7649eae37 (trav-text,
+trav-fing).  The code of the other variants stays.
