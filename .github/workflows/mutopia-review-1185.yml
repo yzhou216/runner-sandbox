@@ -44,6 +44,12 @@
 #               the offsets of "p con sordino" (k581-offsets) and without them
 #               (k581-nooffsets), scans the scores for collisions, and lists
 #               the contacts of the words "con sordino" (sordino-contacts.py).
+# menuetto      engraves k581 as ftp.diff has it beside a copy with the
+#               offset of the marks of the third movement that
+#               menuetto-variant.py puts back (k581-menuetto-offset),
+#               compares their MIDI byte for byte and their staff
+#               positions, lists the positions of the marks, and scans
+#               the scores and parts for collisions.
 #
 # A commit message with [parts only] runs only sceaux-parts.
 #
@@ -269,6 +275,114 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: evidence-sordino
+          path: mutopia/evidence.tar
+          retention-days: 30
+  menuetto:
+    if: ${{ !contains(github.event.head_commit.message, '[parts only]') && !contains(github.event.head_commit.message, '[experiment]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SESSION: ../sandbox/mutopia-review-1185
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the fixes and make the variant of k581
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          dir=ftp/MozartWA/KV581
+          find "$dir/k581" -xtype l -print -delete
+          cp --recursive "$dir/k581" "$dir/k581-menuetto-offset"
+          python3 -I "$SESSION/menuetto-variant.py" "$dir"
+          diff --recursive --unified "$dir/k581" "$dir/k581-menuetto-offset" | tee logs/variant.diff || true
+      - name: Engrave k581 and the variant
+        run: |
+          nix develop --command make --keep-going --jobs="$(nproc)" \
+            PIECES_UNDER="MozartWA/KV581/k581 MozartWA/KV581/k581-menuetto-offset" \
+            check-pieces 2>&1 | tee logs/make.log
+      - name: Compare the MIDI files byte for byte
+        if: always()
+        run: |
+          for v in k581 k581-menuetto-offset; do
+            mkdir -p "midi/$v"
+            python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' \
+              "dist/ftp/MozartWA/KV581/$v/$v-mids.zip" "midi/$v"
+          done
+          (cd midi/k581 && find . -name '*.mid' | sort) >logs/midi-files.txt
+          while read -r f; do
+            if cmp --quiet "midi/k581/$f" "midi/k581-menuetto-offset/$f"; then
+              echo "same: $f"
+            else
+              echo "different: $f"
+            fi
+          done <logs/midi-files.txt | tee logs/compare-midi.txt
+          diff <(cd midi/k581 && find . -name '*.mid' | sort) <(cd midi/k581-menuetto-offset && find . -name '*.mid' | sort)
+      - name: Scan the scores and parts for collisions, compare the staff positions, and list the marks
+        if: always()
+        run: |
+          mkdir -p logs/collide scores cmp/k581/k581 cmp/k581-menuetto-offset/k581
+          for v in k581 k581-menuetto-offset; do
+            for paper in a4 let; do
+              mkdir -p "scores/$v/$paper"
+              zip=dist/ftp/MozartWA/KV581/$v/$v-$paper-pdfs.zip
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$zip" "scores/$v/$paper"
+              cp "$zip" "cmp/$v/k581/k581-$paper-pdfs.zip"
+            done
+          done
+          find scores -name '*.pdf' | sort
+          echo k581 >cmp/list.txt
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])' --command bash -c '
+            set -o errexit -o pipefail
+            for v in k581 k581-menuetto-offset; do
+              for paper in a4 let; do
+                for pdf in scores/$v/$paper/*.pdf; do
+                  python3 -I "$SESSION/collide.py" logs/collide "$pdf"
+                  mv "logs/collide/$(basename "$pdf").tsv" "logs/collide/$v-$paper-$(basename "$pdf").tsv"
+                done
+              done
+            done
+            python3 -I "$SESSION/layout.py" compare cmp/k581-menuetto-offset cmp/k581 cmp/list.txt | tee logs/compare-layout.txt || true
+            python3 -I - scores <<'"'"'PY'"'"' | tee logs/marks.txt
+          import pathlib, sys
+          import pymupdf
+          for pdf in sorted(pathlib.Path(sys.argv[1]).rglob("*.pdf")):
+              marks = [(n + 1, w[4], round(w[0], 1), round(w[3], 1))
+                       for n, page in enumerate(pymupdf.open(pdf))
+                       for w in page.get_text("words") if w[4] in ("Menuetto.", "Trio", "M.D.C.")]
+              print(pdf, marks)
+          PY
+          '
+          for f in logs/collide/k581-menuetto-offset-*.tsv; do
+            g=logs/collide/k581-${f#logs/collide/k581-menuetto-offset-}
+            echo "== $(basename "$g" .tsv): $(wc --lines <"$f") with the offset, $(wc --lines <"$g") without"
+            diff <(cut --fields=2,3,6 "$f" | sort) <(cut --fields=2,3,6 "$g" | sort) || true
+          done | tee logs/collide-diff.txt
+      - name: List the warnings
+        if: always()
+        run: |
+          for v in k581 k581-menuetto-offset; do
+            echo "== $v"
+            grep 'warning\|error' "build/logs/MozartWA/KV581/$v.log" || true
+          done | tee logs/warnings.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta scores dist/ftp/MozartWA/KV581
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-menuetto
           path: mutopia/evidence.tar
           retention-days: 30
   sceaux:

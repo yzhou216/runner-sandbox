@@ -3016,7 +3016,7 @@ index af0afba44..3d2618631 100644
  
  \version "2.10.10"
 diff --git a/ftp/MozartWA/KV581/k581/k581-lys/defs.ly b/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
-index e3498856a..8e4b98d47 100644
+index e3498856a..04eb50e63 100644
 --- a/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
 +++ b/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
 @@ -37,11 +37,6 @@ lowerDynamics = \once \override DynamicText
@@ -3051,7 +3051,15 @@ index e3498856a..8e4b98d47 100644
  parentShift = \once \override TextScript
  #'extra-offset = #'(-1.0 . 0.0)
  
-@@ -157,7 +139,7 @@ markingsIIIbis =  {
+@@ -128,7 +110,6 @@ markingsII =  {
+ }
+ 
+ markingsIII =  {
+-  \override Score.RehearsalMark #'extra-offset = #'(0.0 . 1.5)
+   \mark \markup { \large \bold "Menuetto." }
+   s4
+   \skip2.*7
+@@ -157,7 +138,7 @@ markingsIIIbis =  {
    \bar ":|:"
    \once \override Score.RehearsalMark #'break-visibility = #begin-of-line-invisible
    \once \override Score.RehearsalMark #'self-alignment-X = #right
@@ -3060,7 +3068,7 @@ index e3498856a..8e4b98d47 100644
  
    s4
    \skip2.*50
-@@ -166,7 +148,7 @@ markingsIIIbis =  {
+@@ -166,7 +147,7 @@ markingsIIIbis =  {
    \bar ":|"
    \once \override Score.RehearsalMark #'break-visibility = #begin-of-line-invisible
    \once \override Score.RehearsalMark #'self-alignment-X = #right
