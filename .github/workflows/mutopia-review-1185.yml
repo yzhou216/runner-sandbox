@@ -145,6 +145,32 @@ jobs:
         run: |
           nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
             python3 -I "$SESSION/layout.py" compare before/dist/ftp dist/ftp "$SESSION/pieces.txt" | tee logs/compare-layout.txt
+      - name: Scan the k581 scores for collisions and measure their gaps
+        if: always()
+        run: |
+          mkdir -p logs/collide-before logs/collide-now k581/before k581/now
+          for side in before now; do
+            dir=dist/ftp/MozartWA/KV581/k581
+            [[ $side == now ]] || dir=before/$dir
+            for z in "$dir"/*-pdfs.zip; do
+              paper=$(basename "$z" -pdfs.zip)
+              mkdir -p "k581/$side/$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "k581/$side/$paper"
+            done
+          done
+          find k581 -name '*.pdf' | sort
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])' --command bash -c '
+            set -o errexit -o pipefail
+            for side in before now; do
+              for z in $(find "k581/$side" -name "*.pdf" | sort); do
+                python3 -I "$SESSION/collide.py" "logs/collide-$side" "$z"
+                paper=$(basename "$(dirname "$z")")
+                mv "logs/collide-$side/$(basename "$z").tsv" "logs/collide-$side/$paper-$(basename "$z").tsv"
+              done
+              python3 -I "$SESSION/layout.py" gaps 17.25 k581/$side/*/k581-score.pdf >"logs/k581-gaps-$side.txt"
+            done'
+          wc -l logs/collide-before/*.tsv logs/collide-now/*.tsv
+          grep "^==\|^compressed" logs/k581-gaps-before.txt logs/k581-gaps-now.txt
       - if: always()
         run: |
           tar --create --file=evidence.tar logs build/logs build/meta \
