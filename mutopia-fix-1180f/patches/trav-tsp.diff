@@ -1,0 +1,18 @@
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly	2026-12-18 17:09:03.000000000 -0800
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly	2026-12-19 03:31:32.511040550 -0800
+@@ -329,7 +329,6 @@
+   \override TextSpanner.bound-details.left.text = "con 8ª "
+   \override TextSpanner.dash-period = #1.0
+   \override TextSpanner.dash-fraction = #0.3
+-  \override TextSpanner.padding = #2
+   d4\startTextSpan e8. f16 a4..-> g16 | % 13.2 - 280
+   c,4.\( e16 d c4\) r |
+   d4_\markup{\italic "animato."} e8. f16 e4..-> d16 |
+@@ -736,7 +735,6 @@
+   \override TextSpanner.bound-details.left.text = "con 8ª ad libitum "
+   \override TextSpanner.dash-period = #1.0
+   \override TextSpanner.dash-fraction = #0.3
+-  \override TextSpanner.padding = #2
+   c4->-4\startTextSpan d8-> ees-> |
+   c4-> d8-> ees-> |
+   c4-> d8-> ees-> |
