@@ -19,7 +19,11 @@
 # every file of the build byte for byte with that of variant final of run
 # BASE_RUN (81cd48a21 with the same tooling), and every member of each
 # archive that differs, and compares the notes with the MIDI files that
-# mutopiaproject.org publishes.
+# mutopiaproject.org publishes.  A variant with a directory
+# mutopia-fix-1181h/variants/VARIANT engraves the pieces of its pieces.txt
+# from the snapshot, with its files under ftp/ in place of those of the
+# snapshot, and its build is compared with those pieces of run BASE_RUN and
+# of variant final of run FINAL_RUN (f1ed675cb with the same tooling).
 name: mutopia fix 1181h
 on: push
 permissions:
@@ -32,6 +36,7 @@ env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: ced93cfb17f53075114cbd4e4e7d9d9505da7047
   BASE_RUN: 50652835463
+  FINAL_RUN: 50685285169
   BEFORE_RUN: 49487172474
   HEAD_RUN: 50272024717
 defaults:
@@ -45,11 +50,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [final]
+        variant: [nb17, nb36]
     env:
       SESSION: ../sandbox/mutopia-fix-1181h
       VARIANT: ${{ matrix.variant }}
-      PIECES: ../sandbox/mutopia-fix-1181h/pieces.txt
     defaults:
       run:
         shell: bash
@@ -66,6 +70,13 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: List the pieces of the variant
+        run: |
+          if [[ -f $SESSION/variants/$VARIANT/pieces.txt ]]; then
+            printf 'PIECES=%s\n' "$SESSION/variants/$VARIANT/pieces.txt" >>"$GITHUB_ENV"
+          else
+            printf 'PIECES=%s\n' "$SESSION/pieces.txt" >>"$GITHUB_ENV"
+          fi
       - name: Use the pieces of the snapshot
         run: |
           mapfile -t pieces <"$PIECES"
@@ -78,6 +89,7 @@ jobs:
           git add --all -- ftp
           status=0
           while read -r piece tree; do
+            grep --quiet --line-regexp --fixed-strings -- "$piece" "$PIECES" || continue
             got=$(git write-tree --prefix="ftp/$piece/")
             if [[ $got != "$tree" ]]; then
               printf 'tree of %s is %s, not %s\n' "$piece" "$got" "$tree"
@@ -87,6 +99,9 @@ jobs:
           printf 'trees of %s pieces checked against %s: status %s\n' \
             "$(wc -l <"$SESSION/trees.txt")" "$(cat "$SESSION/head-commit.txt")" "$status"
           ((status == 0))
+          if [[ -d $SESSION/variants/$VARIANT/ftp ]]; then
+            cp -r -- "$SESSION/variants/$VARIANT/ftp/." ftp/
+          fi
           find ftp -xtype l -print -delete
           git status --short | head -400
           git log -1 --format='tooling %H %s'
@@ -174,33 +189,48 @@ jobs:
           run-id: ${{ env.BASE_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: mutopia/baserun
-      - name: Compare every file of the build with run ${{ env.BASE_RUN }} byte for byte
+      - uses: actions/download-artifact@v8
+        if: always()
+        with:
+          name: engrave-final
+          run-id: ${{ env.FINAL_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mutopia/finalrun
+      - name: Compare every file of the build with runs ${{ env.BASE_RUN }} and ${{ env.FINAL_RUN }} byte for byte
         if: always()
         run: |
-          mkdir -p baserun/x
-          tar --extract --file=baserun/evidence.tar --directory=baserun/x
-          status=0
-          diff --recursive --brief baserun/x/dist/ftp dist/ftp | tee logs/base-run.txt || status=$?
-          find dist/ftp -type f | wc -l | tee logs/base-run-count.txt
-          printf '%s\n' "$status" >logs/base-run.status
-          # Members of each archive that differs
-          : >logs/base-run-members.txt
-          sed --quiet 's#^Files baserun/x/dist/ftp/\(.*\.zip\) and dist/ftp/.* differ$#\1#p' logs/base-run.txt |
-            while IFS= read -r zip; do
-              old=../members/old/$zip new=../members/new/$zip
-              mkdir -p -- "$old" "$new"
-              unzip -q -o -d "$old" "baserun/x/dist/ftp/$zip"
-              unzip -q -o -d "$new" "dist/ftp/$zip"
-              printf '== %s\n' "$zip"
-              diff --recursive --brief "$old" "$new" || true
-            done | tee logs/base-run-members.txt
+          # Files of the pieces that differ from those of run directory $1,
+          # and the members of each archive that differs
+          compare() {
+            local run=$1 status=0 piece zip old new
+            mkdir -p "$run/x"
+            tar --extract --file="$run/evidence.tar" --directory="$run/x"
+            : >"logs/$run.txt"
+            while IFS= read -r piece; do
+              diff --recursive --brief "$run/x/dist/ftp/$piece" "dist/ftp/$piece" >>"logs/$run.txt" || status=1
+            done <"$PIECES"
+            cat "logs/$run.txt"
+            printf '%s\n' "$status" >"logs/$run.status"
+            sed --quiet "s#^Files $run/x/dist/ftp/\(.*\.zip\) and dist/ftp/.* differ\$#\1#p" "logs/$run.txt" |
+              while IFS= read -r zip; do
+                old=../members/$run/old/$zip new=../members/$run/new/$zip
+                mkdir -p -- "$old" "$new"
+                unzip -q -o -d "$old" "$run/x/dist/ftp/$zip"
+                unzip -q -o -d "$new" "dist/ftp/$zip"
+                printf '== %s\n' "$zip"
+                diff --recursive --brief "$old" "$new" || true
+              done | tee "logs/$run-members.txt"
+          }
+          compare baserun
+          compare finalrun
       - name: Record the results
         if: always()
         run: |
           printf 'failed: %s\n' "$(cat build/failed.txt 2>/dev/null | tr '\n' ' ')"
-          printf 'check-glyphs %s, check-pieces %s, notes vs cea390b27 %s, bytes vs 2a01ead38 %s, files vs run %s %s\n' \
+          printf 'check-glyphs %s, check-pieces %s, notes vs cea390b27 %s, bytes vs 2a01ead38 %s, files vs run %s %s, vs run %s %s\n' \
             "$(cat logs/check-glyphs.status)" "$(cat logs/check-pieces.status)" \
-            "$(cat logs/before.status)" "$(cat logs/bytes.status)" "$BASE_RUN" "$(cat logs/base-run.status)"
+            "$(cat logs/before.status)" "$(cat logs/bytes.status)" \
+            "$BASE_RUN" "$(cat logs/baserun.status)" "$FINAL_RUN" "$(cat logs/finalrun.status)"
           mkdir -p dist/ftp
           tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
       - if: always()
