@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
 # Usage: python3 -I fae-comments.py DIR
 # Removes from the four score files of PS-chopin-25-02 in DIR (old syntax)
 # the comment lines that concern only fixed-alignment-extra-space: the

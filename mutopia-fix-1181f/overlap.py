@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
 # Usage: python3 -I overlap.py REF.pdf VAR.pdf
 # For each page, attributes each glyph and drawing of VAR to a system (a
 # pair of staves) by finding it in REF, where the systems are spaced
