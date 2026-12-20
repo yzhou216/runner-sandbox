@@ -26,8 +26,8 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: 41b7e30a67b6d2303ba777662c1ea3087c1025d8
-  PR_HEAD: 9b9afaa3cfe4bba985eafc6ab7e7ac8a932b8f21
+  TOOLING: ee7e93cc0a8457e0355555872201f9f18e70aa82
+  PR_HEAD: f7b56c11ab44c4f5e5cedd7f7393a9b8834bd614
   BEFORE_RUN: 49487172474
   HEAD_RUN: 50272024717
 defaults:
@@ -41,7 +41,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [n-head, n-ka, n-kpp, n-kf, n-kfae, n-y39, n-ss]
+        variant: [final]
     env:
       SESSION: ../sandbox/mutopia-fix-1181f
       VARIANT: ../sandbox/mutopia-fix-1181f/variants/${{ matrix.variant }}
