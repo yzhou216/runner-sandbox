@@ -35,6 +35,8 @@ on:
       - .github/workflows/mutopia-review-1185e-events.yml
       - mutopia-review-1185e/events.ly
       - mutopia-review-1185e/k581-markings.py
+      - .github/workflows/mutopia-review-1185e-turns.yml
+      - mutopia-review-1185e/k581-turns.py
       - README.md
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

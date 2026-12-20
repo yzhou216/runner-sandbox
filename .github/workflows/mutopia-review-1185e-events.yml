@@ -13,7 +13,13 @@
 #         marks of the fourth movement (k581-markings.py), scans their
 #         PDFs for collisions, and compares their staff positions.
 name: mutopia review 1185e events
-on: push
+on:
+  push:
+    paths-ignore:
+      - .github/workflows/mutopia-review-1185e-events.yml
+      - .github/workflows/mutopia-review-1185e-turns.yml
+      - mutopia-review-1185e/k581-turns.py
+      - README.md
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true

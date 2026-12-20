@@ -1,0 +1,109 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fifth independent review of MutopiaProject#1185 (treewide/pitch) at
+# a402f8250, third workflow, with the tooling of collection-pages at
+# TOOLING (MutopiaProject#1176, head 41b7e30a6).
+#
+# k581turn  engraves k581 and k581-noturn, without the \raiseScript of the
+#           turns of bars 25 and 75 of the second movement in
+#           violin1-ii.ly (k581-turns.py), scans the scores and violin 1
+#           parts for collisions, and compares their staff positions.
+name: mutopia review 1185e turns
+on:
+  push:
+    paths-ignore:
+      - README.md
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: 41b7e30a67b6d2303ba777662c1ea3087c1025d8
+defaults:
+  run:
+    shell: bash
+jobs:
+  k581turn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SESSION: ../sandbox/mutopia-review-1185e
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the fixes and make the variant of k581
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          dir=ftp/MozartWA/KV581
+          find "$dir/k581" -xtype l -print -delete
+          cp --recursive "$dir/k581" "$dir/k581-noturn"
+          python3 -I "$SESSION/k581-turns.py" "$dir"
+          diff --recursive --unified "$dir/k581" "$dir/k581-noturn" | tee logs/variants.diff || true
+      - name: Engrave k581 and k581-noturn
+        run: |
+          nix develop --command make --keep-going --jobs="$(nproc)" \
+            PIECES_UNDER="MozartWA/KV581/k581 MozartWA/KV581/k581-noturn" \
+            check-pieces 2>&1 | tee logs/make.log
+      - name: List the warnings
+        if: always()
+        run: |
+          for v in k581 k581-noturn; do
+            echo "== $v"
+            grep --ignore-case 'warning\|error' "build/logs/MozartWA/KV581/$v.log" || true
+          done | tee logs/warnings.txt
+      - name: Scan the scores and violin 1 parts and compare the staff positions
+        if: always()
+        run: |
+          mkdir -p logs/collide scores
+          for v in k581 k581-noturn; do
+            for paper in a4 let; do
+              mkdir -p "scores/$v/$paper" "cmp/$v/k581"
+              zip=dist/ftp/MozartWA/KV581/$v/$v-$paper-pdfs.zip
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$zip" "scores/$v/$paper"
+              cp "$zip" "cmp/$v/k581/k581-$paper-pdfs.zip"
+            done
+          done
+          echo k581 >cmp/list.txt
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])' --command bash -c '
+            set -o errexit -o pipefail
+            for v in k581 k581-noturn; do
+              for paper in a4 let; do
+                for pdf in scores/$v/$paper/k581-score.pdf scores/$v/$paper/k581-violin1.pdf; do
+                  python3 -I "$SESSION/collide.py" logs/collide "$pdf"
+                  mv "logs/collide/$(basename "$pdf").tsv" "logs/collide/$v-$paper-$(basename "$pdf").tsv"
+                done
+              done
+            done
+            echo "== k581-noturn against k581"
+            python3 -I "$SESSION/layout.py" compare cmp/k581-noturn cmp/k581 cmp/list.txt | tee logs/compare-layout.txt || true'
+          for f in logs/collide/k581-noturn-*.tsv; do
+            g=logs/collide/k581-${f#logs/collide/k581-noturn-}
+            echo "== $(basename "$f" .tsv): $(wc --lines <"$f") in k581-noturn, $(wc --lines <"$g") in k581"
+            diff <(cut --fields=2,3,5,6 "$f" | sort) <(cut --fields=2,3,5,6 "$g" | sort) || true
+          done | tee logs/collide-diff.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs build/logs scores
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-k581turn
+          path: mutopia/evidence.tar
+          retention-days: 30
