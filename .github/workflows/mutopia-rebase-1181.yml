@@ -19,8 +19,11 @@
 # HEAD_RUN), compares every file of the build with that of run FINAL_RUN
 # (OLD_HEAD with the tooling of #1176 at b792a972), and, for the variant
 # final, compares the notes with the MIDI files that mutopiaproject.org
-# publishes.  The job compare then compares the builds of the two variants
-# with each other and with variant at of run AT_RUN.
+# publishes.  A variant with a directory mutopia-rebase-1181/variants/VARIANT
+# engraves the pieces of its pieces.txt from the snapshot, with its files
+# under ftp/ in place of those of the snapshot.  The job compare then
+# compares the builds of the variants of the run with each other, with
+# variant at of run AT_RUN, and with variant final of run BASE_RUN.
 name: mutopia rebase 1181
 on: push
 permissions:
@@ -35,6 +38,7 @@ env:
   OLD_HEAD: 4239ddc6f053f76cc9ac3565b22044000a519abb
   FINAL_RUN: 50621746142
   AT_RUN: 50622774600
+  BASE_RUN: 50652835463
   BEFORE_RUN: 49487172474
   HEAD_RUN: 50272024717
 defaults:
@@ -48,10 +52,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [final, old]
+        variant: [kp]
     env:
       SESSION: ../sandbox/mutopia-rebase-1181
-      PIECES: ../sandbox/mutopia-rebase-1181/pieces.txt
       VARIANT: ${{ matrix.variant }}
     defaults:
       run:
@@ -69,6 +72,13 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: List the pieces of the variant
+        run: |
+          if [[ -f $SESSION/variants/$VARIANT/pieces.txt ]]; then
+            printf 'PIECES=%s\n' "$SESSION/variants/$VARIANT/pieces.txt" >>"$GITHUB_ENV"
+          else
+            printf 'PIECES=%s\n' "$SESSION/pieces.txt" >>"$GITHUB_ENV"
+          fi
       - name: Use the pieces of the variant
         run: |
           mapfile -t pieces <"$PIECES"
@@ -85,10 +95,11 @@ jobs:
               cp -r -- "$SESSION/head/ftp/$piece/." "ftp/$piece/"
             fi
           done
-          if [[ $VARIANT == final ]]; then
+          if [[ $VARIANT != old ]]; then
             git add --all -- ftp
             status=0
             while read -r piece tree; do
+              grep --quiet --line-regexp --fixed-strings -- "$piece" "$PIECES" || continue
               got=$(git write-tree --prefix="ftp/$piece/")
               if [[ $got != "$tree" ]]; then
                 printf 'tree of %s is %s, not %s\n' "$piece" "$got" "$tree"
@@ -98,6 +109,9 @@ jobs:
             printf 'trees of %s pieces checked against %s: status %s\n' \
               "$(wc -l <"$SESSION/trees.txt")" "$(cat "$SESSION/head-commit.txt")" "$status"
             ((status == 0))
+          fi
+          if [[ -d $SESSION/variants/$VARIANT/ftp ]]; then
+            cp -r -- "$SESSION/variants/$VARIANT/ftp/." ftp/
           fi
           find ftp -xtype l -print -delete
           git status --short | head -400
@@ -225,19 +239,33 @@ jobs:
           run-id: ${{ env.AT_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: at
-      - name: Compare the variants with each other and with variant at
+      - uses: actions/download-artifact@v8
+        with:
+          name: engrave-final
+          run-id: ${{ env.BASE_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: base
+      - name: Compare the variants with each other, with variant at, and with run ${{ env.BASE_RUN }}
         run: |
-          for d in this/engrave-final this/engrave-old at; do
+          for d in this/engrave-* at base; do
             mkdir -p "$d/x"
             tar --extract --file="$d/evidence.tar" --directory="$d/x"
           done
           mkdir -p logs
           status=0
-          diff --recursive --brief this/engrave-old/x/dist/ftp this/engrave-final/x/dist/ftp |
-            tee logs/final-vs-old.txt || status=1
-          diff --recursive --brief at/x/dist/ftp/ChopinFF/O25/PS-chopin-25-02 \
-            this/engrave-final/x/dist/ftp/ChopinFF/O25/PS-chopin-25-02 |
-            tee logs/final-vs-at.txt || status=1
+          if [[ -d this/engrave-final && -d this/engrave-old ]]; then
+            diff --recursive --brief this/engrave-old/x/dist/ftp this/engrave-final/x/dist/ftp |
+              tee logs/final-vs-old.txt || status=1
+          fi
+          for d in this/engrave-*; do
+            v=${d#this/engrave-}
+            diff --recursive --brief at/x/dist/ftp/ChopinFF/O25/PS-chopin-25-02 \
+              "$d/x/dist/ftp/ChopinFF/O25/PS-chopin-25-02" |
+              tee "logs/$v-vs-at.txt" || status=1
+            diff --recursive --brief base/x/dist/ftp/ChopinFF/O25/PS-chopin-25-02 \
+              "$d/x/dist/ftp/ChopinFF/O25/PS-chopin-25-02" |
+              tee "logs/$v-vs-base.txt" || status=1
+          done
           printf 'differences: %s\n' "$status"
       - uses: actions/upload-artifact@v7
         with:
