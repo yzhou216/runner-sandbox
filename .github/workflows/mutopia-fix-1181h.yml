@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [nb17, nb36]
+        variant: [nb17d]
     env:
       SESSION: ../sandbox/mutopia-fix-1181h
       VARIANT: ${{ matrix.variant }}
