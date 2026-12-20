@@ -28,7 +28,7 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: b792a972196f4825f174c47e59e4c0022a622bb4
-  FINAL_RUN: 50594416372
+  FINAL_RUN: 50621746142
   PR_HEAD: 4239ddc6f053f76cc9ac3565b22044000a519abb
   BEFORE_RUN: 49487172474
   HEAD_RUN: 50272024717
@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [final]
+        variant: [at]
     env:
       SESSION: ../sandbox/mutopia-fix-1181g
       VARIANT: ../sandbox/mutopia-fix-1181g/variants/${{ matrix.variant }}
@@ -163,23 +163,23 @@ jobs:
           name: engrave-final
           run-id: ${{ env.FINAL_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: mutopia/review1181g
-      - name: Compare every file of the build with run 50594416372 byte for byte
+          path: mutopia/finalrun
+      - name: Compare every file of the build with run ${{ env.FINAL_RUN }} byte for byte
         if: always()
         run: |
-          mkdir -p review1181g/x
-          tar --extract --file=review1181g/evidence.tar --directory=review1181g/x
+          mkdir -p finalrun/x
+          tar --extract --file=finalrun/evidence.tar --directory=finalrun/x
           status=0
-          diff --recursive --brief review1181g/x/dist/ftp dist/ftp | tee logs/final-run.txt || status=$?
+          diff --recursive --brief finalrun/x/dist/ftp dist/ftp | tee logs/final-run.txt || status=$?
           find dist/ftp -type f | wc -l | tee logs/final-run-count.txt
           printf '%s\n' "$status" >logs/final-run.status
       - name: Record the results
         if: always()
         run: |
           printf 'failed: %s\n' "$(cat build/failed.txt 2>/dev/null | tr '\n' ' ')"
-          printf 'check-glyphs %s, check-pieces %s, notes vs cea390b27 %s, bytes vs 2a01ead38 %s, files vs run 50594416372 %s\n' \
+          printf 'check-glyphs %s, check-pieces %s, notes vs cea390b27 %s, bytes vs 2a01ead38 %s, files vs run %s %s\n' \
             "$(cat logs/check-glyphs.status)" "$(cat logs/check-pieces.status)" \
-            "$(cat logs/before.status)" "$(cat logs/bytes.status)" "$(cat logs/final-run.status)"
+            "$(cat logs/before.status)" "$(cat logs/bytes.status)" "$FINAL_RUN" "$(cat logs/final-run.status)"
           mkdir -p dist/ftp
           tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
       - if: always()
