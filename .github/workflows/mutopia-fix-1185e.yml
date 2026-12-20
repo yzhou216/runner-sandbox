@@ -2,12 +2,13 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Fifth independent review of MutopiaProject#1185 (treewide/pitch) at
-# a402f8250: the fixes of the 30 pieces, engraved with LilyPond 2.26.0 and
-# the tooling of collection-pages at TOOLING (MutopiaProject#1176, head
-# 41b7e30a6), and compared with run BEFORE_RUN, which engraved the same
-# tree with the tooling at df3e94724.  ftp.diff holds the changes of the
-# branch under ftp/, merged onto TOOLING.
+# Fixes of the review of MutopiaProject#1185 (treewide/pitch) on the
+# session branch mutopia/2026-12-19-review-1185e: the 30 pieces at the new
+# head, engraved with LilyPond 2.26.0 and the tooling of collection-pages
+# at TOOLING (MutopiaProject#1176, head 3b264e4d0), and compared with run
+# BEFORE_RUN, which engraved a402f8250 with the tooling at 41b7e30a6.
+# ftp.diff holds the changes of the branch under ftp/, merged onto
+# TOOLING.
 #
 # engrave       deletes the dangling links of the pieces, engraves the
 #               pieces of pieces.txt, and compares their MIDI with the
@@ -15,28 +16,23 @@
 #               k581 and bach-invention-03, the warnings, and the staff
 #               positions of each score, and scans every PDF of k581 for
 #               collisions.
-# k581var       engraves k581 beside three copies: k581-nocorr, without the
-#               changes of meaning of the branch (nocorr.diff: 78ab705a2,
-#               651fa1d70, 9f6d3d8fd, cf5af1eff, and 2290cd17f reverted
-#               onto a402f8250), k581-nolower, without the \lowerText of
-#               "f senza sordino" of violin 2, and k581-crescl, with the
-#               \lowerText of the cresc. of bar 57 (k581-variants.py);
-#               scans the PDFs of k581, k581-nolower, and k581-crescl, and
-#               compares the staff positions with k581.
+# k581var       dumps the dynamics, hairpins, text scripts, and marks of
+#               each part of k581 with events.ly, after convert-ly 2.26.0;
+#               engraves k581 beside two copies, each with one piece of
+#               appearance code that the branch removes put back
+#               (k581-variants.py): k581-markiv, with the extra-offset of
+#               the marks of the fourth movement, and k581-raise, with the
+#               \raiseScript of the turns of bars 25 and 75 of the second
+#               movement; scans the PDFs of the three, and compares the
+#               staff positions of the copies with k581.
 # sceaux        the three editions of Nicolas Sceaux, engraved as their
 #               Makefiles do, compared with run BEFORE_RUN.
 # sceaux-parts  their parts, compared with run BEFORE_RUN.
 # ragged        spring and summer with and without ragged-bottom.
-name: mutopia review 1185e
+name: mutopia fix 1185e
 on:
   push:
     paths-ignore:
-      - .github/workflows/mutopia-review-1185e.yml
-      - .github/workflows/mutopia-review-1185e-events.yml
-      - mutopia-review-1185e/events.ly
-      - mutopia-review-1185e/k581-markings.py
-      - .github/workflows/mutopia-review-1185e-turns.yml
-      - mutopia-review-1185e/k581-turns.py
       - README.md
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -46,8 +42,8 @@ permissions:
   contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: 41b7e30a67b6d2303ba777662c1ea3087c1025d8
-  BEFORE_RUN: 50511144955
+  TOOLING: 3b264e4d0c8e24dd6b31ee4fa3b3015c26099fc0
+  BEFORE_RUN: 50540700758
 defaults:
   run:
     shell: bash
@@ -56,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      SESSION: ../sandbox/mutopia-review-1185e
+      SESSION: ../sandbox/mutopia-fix-1185e
       DIFF: ftp.diff
     defaults:
       run:
@@ -168,7 +164,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      SESSION: ../sandbox/mutopia-review-1185e
+      SESSION: ../sandbox/mutopia-fix-1185e
     defaults:
       run:
         shell: bash
@@ -191,31 +187,54 @@ jobs:
           git apply --index "$SESSION/ftp.diff"
           dir=ftp/MozartWA/KV581
           find "$dir/k581" -xtype l -print -delete
-          for v in nocorr nolower crescl; do
+          for v in markiv raise; do
             cp --recursive "$dir/k581" "$dir/k581-$v"
           done
-          git apply "$SESSION/nocorr.diff"
           python3 -I "$SESSION/k581-variants.py" "$dir"
-          for v in nocorr nolower crescl; do
+          for v in markiv raise; do
             diff --recursive --unified "$dir/k581" "$dir/k581-$v" || true
           done | tee logs/variants.diff
+      - name: Dump the events of the parts of k581
+        run: |
+          settings=$(realpath "$SESSION/events.ly")
+          nix develop --command bash -c '
+            set -o errexit -o pipefail
+            lilypond --version | head -n 1
+            d=ev/k581
+            mkdir -p "$d"
+            cp --recursive --dereference "ftp/MozartWA/KV581/k581/k581-lys/." "$d"
+            for f in "$d"/*.ly; do
+              if ! grep --quiet "^\\\\version \"2\\.26" "$f"; then
+                convert-ly --loglevel=WARN --edit "$f"
+                rm --force -- "$f~"
+              fi
+            done
+            grep --with-filename "^\\\\version" "$d"/*.ly
+            for p in clarinet violin1 violin2 viola cello; do
+              (cd "$d" && lilypond --loglevel=WARNING -dinclude-settings="$1" -dno-print-pages \
+                --output="out-$p" "k581-$p.ly") >"logs/events-k581-$p.txt" 2>"logs/events-k581-$p.log"
+              printf "k581 %s: %s events, %s marks\n" "$p" \
+                "$(grep --count "^EV" "logs/events-k581-$p.txt" || true)" \
+                "$(grep --count "^MK" "logs/events-k581-$p.txt" || true)"
+            done' bash "$settings" | tee logs/events-counts.txt
       - name: Engrave k581 and the variants
+        if: always()
         run: |
           nix develop --command make --keep-going --jobs="$(nproc)" \
-            PIECES_UNDER="MozartWA/KV581/k581 MozartWA/KV581/k581-nocorr MozartWA/KV581/k581-nolower MozartWA/KV581/k581-crescl" \
+            PIECES_UNDER="MozartWA/KV581/k581 MozartWA/KV581/k581-markiv MozartWA/KV581/k581-raise" \
             check-pieces 2>&1 | tee logs/make.log
       - name: List the warnings
         if: always()
         run: |
-          for v in k581 k581-nocorr k581-nolower k581-crescl; do
+          for v in k581 k581-markiv k581-raise; do
             echo "== $v"
             grep --ignore-case 'warning\|error' "build/logs/MozartWA/KV581/$v.log" || true
           done | tee logs/warnings.txt
-      - name: Scan every PDF of k581 and k581-nolower for collisions and compare the staff positions
+      - name: Scan every PDF of k581 and the variants for collisions and compare the staff positions
         if: always()
         run: |
           mkdir -p logs/collide scores
-          for v in k581 k581-nocorr k581-nolower k581-crescl; do
+          for v in k581 k581-markiv k581-raise; do
             for paper in a4 let; do
               mkdir -p "scores/$v/$paper" "cmp/$v/k581"
               zip=dist/ftp/MozartWA/KV581/$v/$v-$paper-pdfs.zip
@@ -226,7 +245,7 @@ jobs:
           echo k581 >cmp/list.txt
           nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])' --command bash -c '
             set -o errexit -o pipefail
-            for v in k581 k581-nolower k581-crescl; do
+            for v in k581 k581-markiv k581-raise; do
               for paper in a4 let; do
                 for pdf in scores/$v/$paper/*.pdf; do
                   python3 -I "$SESSION/collide.py" logs/collide "$pdf"
@@ -234,19 +253,35 @@ jobs:
                 done
               done
             done
-            for v in k581-nocorr k581-nolower k581-crescl; do
+            for v in k581-markiv k581-raise; do
               echo "== $v against k581"
               python3 -I "$SESSION/layout.py" compare cmp/$v cmp/k581 cmp/list.txt || true
             done | tee logs/compare-layout.txt'
-          for v in k581-nolower k581-crescl; do
+          for v in k581-markiv k581-raise; do
             for f in logs/collide/$v-*.tsv; do
               g=logs/collide/k581-${f#logs/collide/$v-}
               echo "== $(basename "$f" .tsv): $(wc --lines <"$f") in $v, $(wc --lines <"$g") in k581"
               diff <(cut --fields=2,3,6 "$f" | sort) <(cut --fields=2,3,6 "$g" | sort) || true
             done
           done | tee logs/collide-diff.txt
+      - name: Compare the MIDI of the variants with k581
+        if: always()
+        run: |
+          mkdir -p midi/k581
+          python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' \
+            dist/ftp/MozartWA/KV581/k581/k581-mids.zip midi/k581
+          for v in k581-markiv k581-raise; do
+            echo "== $v"
+            mkdir -p "midi/$v"
+            python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' \
+              "dist/ftp/MozartWA/KV581/$v/$v-mids.zip" "midi/$v"
+            diff <(cd midi/k581 && find . -type f | sort) <(cd "midi/$v" && find . -type f | sort) || true
+            (cd midi/k581 && find . -type f | sort) | while read -r f; do
+              if cmp --quiet "midi/k581/$f" "midi/$v/$f"; then echo "same: $f"; else echo "different: $f"; fi
+            done
+          done | tee logs/compare-midi.txt
       - if: always()
-        run: tar --create --file=evidence.tar logs build/logs build/meta scores dist/ftp/MozartWA/KV581
+        run: tar --create --file=evidence.tar logs build/logs build/meta scores ev dist/ftp/MozartWA/KV581
       - if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -257,7 +292,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
-      SESSION: ../sandbox/mutopia-review-1185e
+      SESSION: ../sandbox/mutopia-fix-1185e
     defaults:
       run:
         shell: bash
@@ -354,7 +389,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      SESSION: ../sandbox/mutopia-review-1185e
+      SESSION: ../sandbox/mutopia-fix-1185e
     defaults:
       run:
         shell: bash
@@ -431,7 +466,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      SESSION: ../sandbox/mutopia-review-1185e
+      SESSION: ../sandbox/mutopia-fix-1185e
     defaults:
       run:
         shell: bash
