@@ -4,47 +4,60 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# Mutopia Project: pull request 1181 (treewide/syntax) rebased onto master ced93cfb1, engraved with LilyPond 2.26.0 and the build of master
+# Mutopia Project: pull request 1181 (treewide/syntax) with the alternative fingerings of PS-chopin-25-02 in \parenthesize, engraved with LilyPond 2.26.0 and the build of master
 
 Engraving, on `ubuntu-latest` with LilyPond 2.26.0 and the build of
 master of <https://github.com/MutopiaProject/MutopiaProject> at
 ced93cfb17f53075114cbd4e4e7d9d9505da7047, which engraves the pieces
 itself, of the 46 pieces of the earlier records of
-<https://github.com/MutopiaProject/MutopiaProject/pull/1181>: the 44
-pieces of the pull request and MozartWA/KV349/zufriedenheit and
-zufriedenheit-piano, which master engraves since a7a4cb420.  The
+<https://github.com/MutopiaProject/MutopiaProject/pull/1181>.  The
 workflow and the scripts come from the branch
-mutopia/2026-12-20-fix-1181g.
+mutopia/2026-12-20-rebase-1181.
 
-`mutopia-rebase-1181/head` is a snapshot of the piece directories of
-cec4358a7, the rebased head with the commit that removes
-`#(Text -1 -.6 #t)` before "a tempo" of bar 58 from the two wfp files
-of ChopinFF/O25/PS-chopin-25-02.  The job checks the Git tree of each
-piece directory against `trees.txt`.  The pull request was pushed as
-81cd48a21070d5e4456c2cdeb176db0fe0e3392f, whose tree is that of
-cec4358a7: only the message of that commit differs.
+`mutopia-fix-1181h/head` is a snapshot of the piece directories of
+f1ed675cb79a316fe275ffda4cdb9a80804db61d, a local rewrite of 81cd48a21
+whose update ff20ed6ee (now b34cbd846) writes the alternative fingerings
+of bars 18, 43, 45, and 63 of the two i files of
+ChopinFF/O25/PS-chopin-25-02 as `-\parenthesize _1` and removes the
+markup KlammerPaar, the four calls `#(Text -.4 2 #t)` before it, and its
+definition.  Only the tree of PS-chopin-25-02 differs from that of
+81cd48a21.  It was not pushed to the pull request.
 
 ## Runs
 
-- 50652835463 (cc5aa36): variant final, the snapshot, and variant old,
-  the pieces of 4239ddc6f, the head before the rebase, both on master
-  ced93cfb1.  Every piece engraves, and `check-glyphs` and
-  `check-pieces` pass.  Every MIDI file is identical to that of
-  2a01ead38 and has the notes of cea390b27.  Variant old gives each of
-  the 230 files of run 50621746142 (4239ddc6f with the tooling of #1176
-  at b792a972) byte for byte.  Variant final differs from it in six
-  files: the three archives of PS-chopin-25-02, whose PDFs differ only
-  in a4-chopin-25-02-wfp.pdf and letter-chopin-25-02-wfp.pdf, the same
-  byte for byte as those of variant at of run 50622774600; the source
-  archives of the two KV349 songs (poet field of a7a4cb420); and the
-  published StColumba.ly (`mutopiatitle = \title` removed by
-  a7a4cb420).  The warnings are those of run 50621746142.
-- 50654752696 (123e831): variant kp, PS-chopin-25-02 of the snapshot
-  without the four `#(Text -.4 2 #t)` before `\KlammerPaar` (bars 18,
-  43, 45, and 63) in the two i files.  The engrave job succeeded; the
-  compare job failed because download-artifact extracts a single
-  matching artifact without a subdirectory, and the comparison was
-  made locally.  Only the eight parentheses of each i file move: they
-  no longer touch the beams, and print below the alternative
-  fingerings instead of around them.  The MIDI files are those of the
-  snapshot.
+- 50685285169 (e781f83): variant final, the snapshot.  Every piece
+  engraves, `check-glyphs` and `check-pieces` pass, every MIDI file is
+  identical to that of 2a01ead38 and has the notes of cea390b27.  Of the
+  230 files of variant final of run 50652835463 (81cd48a21), only the
+  three archives of PS-chopin-25-02 differ: its sources, in the two i
+  files, and the A4 and letter archives of PDFs, in
+  a4-PS-chopin-25-02-i.pdf and letter-PS-chopin-25-02-i.pdf.  The four
+  fingerings print in parentheses.  a4-PS-chopin-25-02-i.pdf keeps its
+  pages and gains only the parentheses.  letter-PS-chopin-25-02-i.pdf
+  takes 4 pages instead of 5, and LilyPond compresses pages 1, 3, and
+  4 by 8.0, 14.1, and 9.1 staff spaces, 12 warnings in the two runs:
+  on these pages 59 marks touch something against 8 before, among them
+  the parenthesized 2 of bars 43 and 45 on hairpins.
+- 50685997563 (f07f381): variants nb17 and nb36, the snapshot without
+  the `\break` before bar 17 or before bar 36 of
+  letter-PS-chopin-25-02-i.ly.  Both engrave PS-chopin-25-02 without
+  warnings, on 5 pages, with the MIDI files of the snapshot.  nb17 keeps
+  the line and page breaks of run 50652835463; nb36 changes the line
+  breaks after bar 32.  In both, the p of bar 45, which
+  `#(Dynamik 0 4.4 #t)` raises 4.4 staff spaces, prints on the beam of
+  the treble staff.
+- 50688965773 (25aa4c9): variant nb17d, nb17 without
+  `#(Dynamik 0 4.4 #t)` before the p of bar 45.  PS-chopin-25-02
+  engraves without warnings, on 5 pages with the line and page breaks
+  of run 50652835463, with the MIDI files of the snapshot.  Measured on
+  ink against run 50652835463, letter-PS-chopin-25-02-i.pdf differs
+  only in the four parenthesized fingerings, which keep at least 2.40
+  points from beams, 4.43 from stems, and 2.20 from other lines, and in
+  the p of bar 45, which prints 2.6 points further right and 2.5 points
+  higher, clear of the beam.  The same as nb17d of a local LilyPond
+  2.26.0, whose scan is identical.
+
+The ink scans of `inkscan.py` and `parens.py` of the session (kept
+outside this branch) render the text alone and each class of drawing
+alone at 8 or 10 pixels per point and measure the distance from the
+connected ink of each mark to each.
