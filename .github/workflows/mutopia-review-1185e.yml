@@ -28,7 +28,14 @@
 # sceaux-parts  their parts, compared with run BEFORE_RUN.
 # ragged        spring and summer with and without ragged-bottom.
 name: mutopia review 1185e
-on: push
+on:
+  push:
+    paths-ignore:
+      - .github/workflows/mutopia-review-1185e.yml
+      - .github/workflows/mutopia-review-1185e-events.yml
+      - mutopia-review-1185e/events.ly
+      - mutopia-review-1185e/k581-markings.py
+      - README.md
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
