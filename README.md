@@ -44,7 +44,7 @@ at a402f8250 (53 commits on 37e804ce2), with the tooling of
 - <https://github.com/yzhou216/runner-sandbox/actions/runs/50568017613>:
   the event dump matches each correction of the pull request; the head
   parts have no warning, k581-nocorr has 25 "Ignoring non-music
-  expression".  Without the `extra-offset` of markingsIV, 16 contacts
+  expression".  Without the `extra-offset` of markingsIV, 15 contacts
   of "Var. I" to "Var. IV" with slurs, clefs, an f, and the page number
   go away, in the A4 score (page 20), the A4 and letter violin 2 parts
   (page 4), the letter clarinet part (page 6), and the letter cello
