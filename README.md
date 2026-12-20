@@ -4,53 +4,58 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# Mutopia Project: independent review of treewide/pitch (MutopiaProject#1185) at a402f8250, engraved with LilyPond 2.26.0 and the tooling of #1176 at 41b7e30a6, with an event dump of k581 and variants of its offsets
+# Mutopia Project: treewide/pitch (MutopiaProject#1185) at 2b98cb87e, engraved with LilyPond 2.26.0 and the tooling of #1176 at 3b264e4d0, with variants of the k581 offsets that it removes
 
-Review of <https://github.com/MutopiaProject/MutopiaProject/pull/1185>
-at a402f8250 (53 commits on 37e804ce2), with the tooling of
+Engraving of <https://github.com/MutopiaProject/MutopiaProject/pull/1185>
+at 2b98cb87e (55 commits on 37e804ce2), after the fixes of the fourth
+review, with the tooling of
 <https://github.com/MutopiaProject/MutopiaProject/pull/1176> at
-41b7e30a6.  All jobs run on `ubuntu-latest`.
+3b264e4d0, compared with run 50540700758 of
+`mutopia/2026-12-19-review-1185e`, which engraved a402f8250 with the
+tooling at 41b7e30a6.  All jobs run on `ubuntu-latest`.
 
 ## Files
 
-- `mutopia-review-1185e/ftp.diff`: the tree of a402f8250 under ftp/,
-  applied to the tree of 41b7e30a6.
-- `mutopia-review-1185e/nocorr.diff`: 78ab705a2, 651fa1d70, 9f6d3d8fd,
-  cf5af1eff, and 2290cd17f reverted onto a402f8250 (copy k581-nocorr).
-- `.github/workflows/mutopia-review-1185e.yml`: jobs engrave, k581var,
-  sceaux, sceaux-parts, and ragged, compared with run 50511144955.
-- `.github/workflows/mutopia-review-1185e-events.yml` and `events.ly`:
-  the dynamics, hairpins, text scripts, and marks of each part of k581
-  and k581-nocorr, after convert-ly 2.26.0; copy k581-nomarkiv
-  (`k581-markings.py`) without the `extra-offset` of the marks of the
-  fourth movement.
-- `.github/workflows/mutopia-review-1185e-turns.yml`: copy
-  k581-noturn (`k581-turns.py`) without the `\raiseScript` of the turns
-  of bars 25 and 75 of the second movement in violin1-ii.ly.
+- `mutopia-fix-1185e/ftp.diff`: the tree of 2b98cb87e under ftp/,
+  applied to the tree of 3b264e4d0
+  (`git diff 3b264e4d0 $(git merge-tree --write-tree 3b264e4d0 2b98cb87e) -- ftp`).
+  The commit that adds it names db67abef3, which has the same tree as
+  2b98cb87e; only commit messages differ.
+- `mutopia-fix-1185e/k581-variants.py`: copies of k581 that put back
+  what 2b98cb87e removes: k581-markiv, the `extra-offset` of the marks
+  of markingsIV in defs.ly, and k581-raise, the two `\raiseScript`
+  before the turns of bars 25 and 75 of the second movement in
+  violin1-ii.ly.
+- `.github/workflows/mutopia-fix-1185e.yml`: jobs engrave, k581var
+  (event dump, variants, contacts, layout, MIDI), sceaux, sceaux-parts,
+  and ragged.
 
 ## Runs
 
-- <https://github.com/yzhou216/runner-sandbox/actions/runs/50540700758>:
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/50594933420>:
   engrave, k581var, sceaux-parts, and ragged pass; sceaux fails only at
   its comparison with the published MIDI (Messiah and PremierLivre, as
-  the pull request describes).  Against run 50511144955 (tooling
-  df3e94724): the same MIDI notes and velocities, the same staff
-  positions in all 84 PDFs of the pieces, the 3 Sceaux scores, and the
-  24 part scores, the 140 Sceaux MIDI files byte for byte, the same k581
-  contacts, and the same warnings but one "Fontconfig error" fewer each
-  in BWV549prelude, Lobt, and ChristlagMut.  The `\lowerText` of
-  "f senza sordino" of violin 2 moves the words 3.4 pt down and changes
-  no contact; the words cross the bar line with and without it.
-- <https://github.com/yzhou216/runner-sandbox/actions/runs/50568017613>:
-  the event dump matches each correction of the pull request; the head
-  parts have no warning, k581-nocorr has 25 "Ignoring non-music
-  expression".  Without the `extra-offset` of markingsIV, 15 contacts
-  of "Var. I" to "Var. IV" with slurs, clefs, an f, and the page number
-  go away, in the A4 score (page 20), the A4 and letter violin 2 parts
-  (page 4), the letter clarinet part (page 6), and the letter cello
-  part (page 4); the staff positions of all 12 PDFs are the same.
-- <https://github.com/yzhou216/runner-sandbox/actions/runs/50569888028>:
-  without the two `\raiseScript`, the 8 contacts of the turns with
-  slurs go away (A4 score pages 10 and 13, letter score pages 11 and
-  14, page 3 of both violin 1 parts); the staff positions are the same.
-- Run 50569887937 (events again) was cancelled.
+  the pull request describes).  Against run 50540700758:
+  - The same MIDI notes for the 27 pieces and the 140 Sceaux MIDI files
+    byte for byte.  The velocities differ only in 4 files of the first
+    movement of k581 (the clarinet, violin 1, and cello parts and the
+    score), from the cello crescendo ending on b,4 in bar 39, the
+    `\cresc` of the cello in bar 57, the clarinet crescendo ending on
+    fis''8 in bar 72, and the violin 1 decrescendo of bar 143 ending on
+    its tied note in bar 144.
+  - The same staff positions in all 84 PDFs of the pieces, the 3 Sceaux
+    scores, and the 24 part scores, with the same page counts.
+  - The same warnings, but one "Fontconfig error" more each in
+    BWV549prelude and bwv599; k581 and the variants have none.
+  - The event dump of k581 differs only in the 4 changes above.
+  - Contacts of k581: 15 fewer of "Var. I" to "Var. IV" (A4 score
+    page 20, both violin 2 parts page 4, letter clarinet part page 6,
+    letter cello part page 4) and 8 fewer of the turns with their slurs
+    (A4 score pages 10 and 13, letter score pages 11 and 14, both
+    violin 1 parts page 3).  k581-markiv and k581-raise have exactly
+    these contacts back, the staff positions of k581, and its 24 MIDI
+    files byte for byte.  On page 3 of both scores, the scan reports
+    other touching chord noteheads that did not move, since the cello
+    cresc. changes how the PDF groups glyphs into text spans.
+  - The same compressed pages: spring A4 12, 13, 21, 23, summer A4 1,
+    13, summer letter 6, 12, 15, and none in k581.
