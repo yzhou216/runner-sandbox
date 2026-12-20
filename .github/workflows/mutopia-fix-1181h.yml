@@ -2,29 +2,25 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Engraving of MutopiaProject/MutopiaProject#1181 (treewide/syntax) after
-# its rebase onto master, with LilyPond 2.26.0 and the build of master at
-# TOOLING, which engraves the pieces itself.
+# Engraving of MutopiaProject/MutopiaProject#1181 (treewide/syntax) with
+# the alternative fingerings of PS-chopin-25-02 in \parenthesize, with
+# LilyPond 2.26.0 and the build of master at TOOLING, which engraves the
+# pieces itself.
 #
 # The job checks out master at TOOLING and replaces the directory of each
-# piece of mutopia-rebase-1181/pieces.txt: for the variant final, with the
-# snapshot in mutopia-rebase-1181/head of the new head, whose commit
-# head-commit.txt names, after which the Git tree of each piece directory
-# must be the one that trees.txt lists; for the variant old, with the piece
-# directories of OLD_HEAD, the head before the rebase.  It engraves them
-# with a lilypond wrapper that writes the arguments of each run to the log
-# of the piece, lists the warnings, compares the notes of each MIDI file
-# with the MIDI of cea390b27 (evidence-after of run BEFORE_RUN) and each
-# MIDI file byte for byte with that of 2a01ead38 (engrave-final of run
-# HEAD_RUN), compares every file of the build with that of run FINAL_RUN
-# (OLD_HEAD with the tooling of #1176 at b792a972), and, for the variant
-# final, compares the notes with the MIDI files that mutopiaproject.org
-# publishes.  A variant with a directory mutopia-rebase-1181/variants/VARIANT
-# engraves the pieces of its pieces.txt from the snapshot, with its files
-# under ftp/ in place of those of the snapshot.  The job compare then
-# compares the builds of the variants of the run with each other, with
-# variant at of run AT_RUN, and with variant final of run BASE_RUN.
-name: mutopia rebase 1181
+# piece of mutopia-fix-1181h/pieces.txt with the snapshot in
+# mutopia-fix-1181h/head of the new head, whose commit head-commit.txt
+# names, after which the Git tree of each piece directory must be the one
+# that trees.txt lists.  It engraves them with a lilypond wrapper that
+# writes the arguments of each run to the log of the piece, lists the
+# warnings, compares the notes of each MIDI file with the MIDI of
+# cea390b27 (evidence-after of run BEFORE_RUN) and each MIDI file byte for
+# byte with that of 2a01ead38 (engrave-final of run HEAD_RUN), compares
+# every file of the build byte for byte with that of variant final of run
+# BASE_RUN (81cd48a21 with the same tooling), and every member of each
+# archive that differs, and compares the notes with the MIDI files that
+# mutopiaproject.org publishes.
+name: mutopia fix 1181h
 on: push
 permissions:
   contents: read
@@ -35,9 +31,6 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: ced93cfb17f53075114cbd4e4e7d9d9505da7047
-  OLD_HEAD: 4239ddc6f053f76cc9ac3565b22044000a519abb
-  FINAL_RUN: 50621746142
-  AT_RUN: 50622774600
   BASE_RUN: 50652835463
   BEFORE_RUN: 49487172474
   HEAD_RUN: 50272024717
@@ -52,10 +45,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [kp]
+        variant: [final]
     env:
-      SESSION: ../sandbox/mutopia-rebase-1181
+      SESSION: ../sandbox/mutopia-fix-1181h
       VARIANT: ${{ matrix.variant }}
+      PIECES: ../sandbox/mutopia-fix-1181h/pieces.txt
     defaults:
       run:
         shell: bash
@@ -72,47 +66,27 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: List the pieces of the variant
-        run: |
-          if [[ -f $SESSION/variants/$VARIANT/pieces.txt ]]; then
-            printf 'PIECES=%s\n' "$SESSION/variants/$VARIANT/pieces.txt" >>"$GITHUB_ENV"
-          else
-            printf 'PIECES=%s\n' "$SESSION/pieces.txt" >>"$GITHUB_ENV"
-          fi
-      - name: Use the pieces of the variant
+      - name: Use the pieces of the snapshot
         run: |
           mapfile -t pieces <"$PIECES"
-          if [[ $VARIANT == old ]]; then
-            git fetch --depth 1 origin "$OLD_HEAD"
-          fi
           for piece in "${pieces[@]}"; do
             [[ -n $piece ]] || continue
             rm -rf -- "ftp/$piece"
-            if [[ $VARIANT == old ]]; then
-              git checkout FETCH_HEAD -- "ftp/$piece"
-            else
-              mkdir -p -- "ftp/$piece"
-              cp -r -- "$SESSION/head/ftp/$piece/." "ftp/$piece/"
-            fi
+            mkdir -p -- "ftp/$piece"
+            cp -r -- "$SESSION/head/ftp/$piece/." "ftp/$piece/"
           done
-          if [[ $VARIANT != old ]]; then
-            git add --all -- ftp
-            status=0
-            while read -r piece tree; do
-              grep --quiet --line-regexp --fixed-strings -- "$piece" "$PIECES" || continue
-              got=$(git write-tree --prefix="ftp/$piece/")
-              if [[ $got != "$tree" ]]; then
-                printf 'tree of %s is %s, not %s\n' "$piece" "$got" "$tree"
-                status=1
-              fi
-            done <"$SESSION/trees.txt"
-            printf 'trees of %s pieces checked against %s: status %s\n' \
-              "$(wc -l <"$SESSION/trees.txt")" "$(cat "$SESSION/head-commit.txt")" "$status"
-            ((status == 0))
-          fi
-          if [[ -d $SESSION/variants/$VARIANT/ftp ]]; then
-            cp -r -- "$SESSION/variants/$VARIANT/ftp/." ftp/
-          fi
+          git add --all -- ftp
+          status=0
+          while read -r piece tree; do
+            got=$(git write-tree --prefix="ftp/$piece/")
+            if [[ $got != "$tree" ]]; then
+              printf 'tree of %s is %s, not %s\n' "$piece" "$got" "$tree"
+              status=1
+            fi
+          done <"$SESSION/trees.txt"
+          printf 'trees of %s pieces checked against %s: status %s\n' \
+            "$(wc -l <"$SESSION/trees.txt")" "$(cat "$SESSION/head-commit.txt")" "$status"
+          ((status == 0))
           find ftp -xtype l -print -delete
           git status --short | head -400
           git log -1 --format='tooling %H %s'
@@ -159,7 +133,7 @@ jobs:
           sed 's#^#build/logs/#; s#$#.log#' "$PIECES" |
             xargs python3 -I "$SESSION/place-warnings.py" | tee logs/runs.txt
       - name: Compare the notes with the published MIDI
-        if: always() && matrix.variant == 'final'
+        if: always()
         run: bash "$SESSION/compare.sh" "$PIECES" dist logs/midi
       - uses: actions/download-artifact@v8
         if: always()
@@ -197,25 +171,36 @@ jobs:
         if: always()
         with:
           name: engrave-final
-          run-id: ${{ env.FINAL_RUN }}
+          run-id: ${{ env.BASE_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: mutopia/finalrun
-      - name: Compare every file of the build with run ${{ env.FINAL_RUN }} byte for byte
+          path: mutopia/baserun
+      - name: Compare every file of the build with run ${{ env.BASE_RUN }} byte for byte
         if: always()
         run: |
-          mkdir -p finalrun/x
-          tar --extract --file=finalrun/evidence.tar --directory=finalrun/x
+          mkdir -p baserun/x
+          tar --extract --file=baserun/evidence.tar --directory=baserun/x
           status=0
-          diff --recursive --brief finalrun/x/dist/ftp dist/ftp | tee logs/final-run.txt || status=$?
-          find dist/ftp -type f | wc -l | tee logs/final-run-count.txt
-          printf '%s\n' "$status" >logs/final-run.status
+          diff --recursive --brief baserun/x/dist/ftp dist/ftp | tee logs/base-run.txt || status=$?
+          find dist/ftp -type f | wc -l | tee logs/base-run-count.txt
+          printf '%s\n' "$status" >logs/base-run.status
+          # Members of each archive that differs
+          : >logs/base-run-members.txt
+          sed --quiet 's#^Files baserun/x/dist/ftp/\(.*\.zip\) and dist/ftp/.* differ$#\1#p' logs/base-run.txt |
+            while IFS= read -r zip; do
+              old=../members/old/$zip new=../members/new/$zip
+              mkdir -p -- "$old" "$new"
+              unzip -q -o -d "$old" "baserun/x/dist/ftp/$zip"
+              unzip -q -o -d "$new" "dist/ftp/$zip"
+              printf '== %s\n' "$zip"
+              diff --recursive --brief "$old" "$new" || true
+            done | tee logs/base-run-members.txt
       - name: Record the results
         if: always()
         run: |
           printf 'failed: %s\n' "$(cat build/failed.txt 2>/dev/null | tr '\n' ' ')"
           printf 'check-glyphs %s, check-pieces %s, notes vs cea390b27 %s, bytes vs 2a01ead38 %s, files vs run %s %s\n' \
             "$(cat logs/check-glyphs.status)" "$(cat logs/check-pieces.status)" \
-            "$(cat logs/before.status)" "$(cat logs/bytes.status)" "$FINAL_RUN" "$(cat logs/final-run.status)"
+            "$(cat logs/before.status)" "$(cat logs/bytes.status)" "$BASE_RUN" "$(cat logs/base-run.status)"
           mkdir -p dist/ftp
           tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
       - if: always()
@@ -223,52 +208,4 @@ jobs:
         with:
           name: engrave-${{ matrix.variant }}
           path: mutopia/evidence.tar
-          retention-days: 30
-  compare:
-    needs: engrave
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: engrave-*
-          path: this
-      - uses: actions/download-artifact@v8
-        with:
-          name: engrave-at
-          run-id: ${{ env.AT_RUN }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: at
-      - uses: actions/download-artifact@v8
-        with:
-          name: engrave-final
-          run-id: ${{ env.BASE_RUN }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: base
-      - name: Compare the variants with each other, with variant at, and with run ${{ env.BASE_RUN }}
-        run: |
-          for d in this/engrave-* at base; do
-            mkdir -p "$d/x"
-            tar --extract --file="$d/evidence.tar" --directory="$d/x"
-          done
-          mkdir -p logs
-          status=0
-          if [[ -d this/engrave-final && -d this/engrave-old ]]; then
-            diff --recursive --brief this/engrave-old/x/dist/ftp this/engrave-final/x/dist/ftp |
-              tee logs/final-vs-old.txt || status=1
-          fi
-          for d in this/engrave-*; do
-            v=${d#this/engrave-}
-            diff --recursive --brief at/x/dist/ftp/ChopinFF/O25/PS-chopin-25-02 \
-              "$d/x/dist/ftp/ChopinFF/O25/PS-chopin-25-02" |
-              tee "logs/$v-vs-at.txt" || status=1
-            diff --recursive --brief base/x/dist/ftp/ChopinFF/O25/PS-chopin-25-02 \
-              "$d/x/dist/ftp/ChopinFF/O25/PS-chopin-25-02" |
-              tee "logs/$v-vs-base.txt" || status=1
-          done
-          printf 'differences: %s\n' "$status"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: compare
-          path: logs
           retention-days: 30

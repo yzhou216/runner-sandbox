@@ -3,8 +3,9 @@
 % Um eine etwas bessere midi-Ausgabe zu erzeugen, kann man folgendes tun:
 %   1. alle Zeilen, die mit "% no-midi" enden, auskommentieren.
 %   2. alle Zeilen, die mit "% MIDI" enden, einkommentieren.
+% Die so erzeugte Datei "letter-PS-chopin-25-02-i.midi" sollte man dann unter
 % Die anschlie�end durch die �bersetzung mit lilypond erzeugte Datei
-% "a4-PS-chopin-25-02-i.midi"
+% "letter-PS-chopin-25-02-i.midi"
 % sollte man dann unter einem anderen Namen, z.B.
 % "midi-PS-chopin-op-25-02-i.midi",
 % speichern, bevor man die Schritte 1. und 2. wieder raeckgaengig macht,
@@ -22,7 +23,7 @@
 %   1. outcomment all lines, which end with "% no-midi".
 %   2. incomment all lines, which end with "% MIDI".
 % After compiling again with lilypond the generated file
-% "a4-PS-chopin-25-02-i.midi"
+% "letter-PS-chopin-25-02-i.midi"
 % should be copied under another name, par example
 % "midi-PS-chopin-op-25-02-i.midi",
 % before doing step 1 and 2 vice versa to get the correct score again.
@@ -65,10 +66,10 @@ footer = #(strftime "Mutopia-%Y/%B/%d-xxx" (localtime (current-time)))
 \version "2.26.0"
 
 \header {
-  filename      =       "a4-PS-chopin-25-02-i.ly"
+  filename      =       "letter-PS-chopin-25-02-i.ly"
   title         =       \markup \fontsize #1 { "Etüde f-moll" }
   %subsubtitle   =       \lastupdated
-  composer      =       \markup \large\caps { "Frédéric Chopin (1810 - 1849)" }
+  composer      =       \markup \large { "Frédéric Chopin (1810 - 1849)" }
   opus          =       \markup \center-column { \fontsize #-11 " " \normalsize "Opus 25 Nr. 2" }
   enteredby     =       "Roland Goretzki"
 
@@ -100,30 +101,27 @@ global = {
   \bar "|."
 }
 
-#(set-global-staff-size 18)
+#(set-global-staff-size 20)
 
-#(set-default-paper-size "a4")          % A4
+#(set-default-paper-size "letter")      % letter
 \paper{
-  % A4
-  %annotate-spacing = ##t
-  top-margin = .6\cm                  % A4
-  %head-separation = .1\cm             % A4
-  obsolete-page-top-space = .8\cm  top-system-spacing.basic-distance = #(/ obsolete-page-top-space staff-space)              % A4
-  left-margin = 1\cm                  % A4
-  line-width = 19.3\cm                % A4
-  paper-width = 21\cm                 % A4
-  paper-height = 29.7\cm              % A4
-  obsolete-before-title-space = 0\cm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)           % A4
-  %obsolete-after-title-space = 1\cm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)           % A4
-  print-first-page-number = ##f        % A4
-  print-page-number = ##t             % A4
-  %obsolete-between-system-space = 1\cm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)        % A4
-  obsolete-between-system-padding = #.8  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)        % A4
-  ragged-bottom=##f                   % A4
-  ragged-last-bottom=##f              % A4
-  bottom-margin = .6\cm               % A4
-  %oddFooterMarkup = \markup { \fromproperty #'header:subsubtitle }
-}                                       % A4
+  % letter
+  top-margin = .6\cm                  % letter
+  obsolete-page-top-space = .8\cm  top-system-spacing.basic-distance = #(/ obsolete-page-top-space staff-space)              % letter
+  left-margin = 1\cm                  % letter
+  line-width = 19.79\cm               % letter
+  paper-width = 8.5\in                % letter
+  paper-height = 11\in                % letter
+  obsolete-before-title-space = 0\cm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)           % letter
+  %obsolete-after-title-space = 1\cm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)           % letter
+  print-first-page-number = ##f        % letter
+  print-page-number = ##t             % letter
+  %obsolete-between-system-space = 1\cm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)        % letter
+  obsolete-between-system-padding = #.7  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)        % letter
+  ragged-bottom=##f                   % letter
+  ragged-last-bottom=##f              % letter
+  bottom-margin = .6\cm               % letter
+}                                       % letter
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -142,15 +140,8 @@ ViertelSpanner = \tupletSpan 4
 oben = \change Staff = up
 unten = \change Staff = down
 %
-OKTAVA = \markup { \bold\fontsize #3.5 \italic "8" }
-%
 KlammerR = \markup { \fontsize #'-2 \musicglyph "accidentals.rightparen" }
 KlammerL = \markup { \fontsize #'-2 \musicglyph "accidentals.leftparen" }
-KlammerPaar = \markup {
-  \fontsize #'-2 {
-    \musicglyph "accidentals.leftparen" \hspace #1 \musicglyph "accidentals.rightparen"
-  }
-}
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%  Text verschieben  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -756,8 +747,7 @@ rechts = \relative c'{
       b%N
       c%N
       -4%F
-      _1%F
-      _\KlammerPaar
+      -\parenthesize _1%F
       des%N
       -3%F
       c%N
@@ -1273,8 +1263,7 @@ rechts = \relative c'{
       -1%F
       g'%N
       -5%F
-      _2%F
-      _\KlammerPaar
+      -\parenthesize _2%F
       as%N
       -3%F
       b!%N
@@ -1311,8 +1300,7 @@ rechts = \relative c'{
       -1%F
       g'%N
       -5%F
-      _2%F
-      _\KlammerPaar
+      -\parenthesize _2%F
       as%N
       -3%F
       b!%N
@@ -1707,8 +1695,7 @@ rechts = \relative c'{
       -1%F
       f%N
       -5%F
-      _4%F
-      _\KlammerPaar
+      -\parenthesize _4%F
       des%N
       -3%F
       b%N
@@ -1919,13 +1906,9 @@ keile = \relative c'{
     s^\> s s      s s s       s s s       s s s             % Takt  4
     s s s         s s s       s s s       s s \! s          % Takt  5
     s s s         s s s       s s s       s s s             % Takt  6
-    \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
-    #'((Y-offset . 80.5)) % mit Zeilen-Korrektur
     s^\< s s      s s s       s s s       s s \! s          % Takt  7
     s^\> s s      s s s       s s s       s s \! s          % Takt  8
     s s s         s s s       s s s       s s s             % Takt  9
-    \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
-    #'((Y-offset . 109)) % mit Zeilen-Korrektur
     s s s         s s s       s s s       s s s             % Takt 10
     s^\< s s      s s s       s s s       s s \! s          % Takt 11
     s s^\> s      s s s       s s s       s s s             % Takt 12
@@ -1957,19 +1940,18 @@ keile = \relative c'{
     #(Dynamik .5 3.4 #t)
     s^\p s s      s s s       s s s       s s s             % Takt 35
     \break
-    #(Text 0 2.8 #t)
     s2^\markup {
       \italic {
-        poco a
-        poco cresc.
+        poco \hspace #7.2 a
+        \hspace #7.2 poco \hspace #7.2 cresc.
       }
-    } s s             % Takt 36
+    } s s         % Takt 36
     s8 s s        s s s       s
     s^\< s    s s s             % Takt 37
     s s s \!      s^\> s s    s s s       s s s \!          % Takt 38
     \crescTextCresc
     \set crescendoText = \markup { \raise #'-.5 \italic "cre" \hspace #3 }
-    \override DynamicTextSpanner.dash-period = #'8
+    \override DynamicTextSpanner.dash-period = #'7
     \override DynamicTextSpanner.dash-fraction = #'.1
     s s s         s s s       s^\< s s    s s s \!          % Takt 39
     \crescTextCresc
@@ -1982,11 +1964,11 @@ keile = \relative c'{
     #(Dynamik .5 2.7 #t)
     s^\f s s      s^\< s s    s \! s s    s s s             % Takt 43
     s^\> s s      s s s       s s s       s s \! s          % Takt 44
-    #(Dynamik 0 2.4 #t)
+    #(Dynamik 0 4.4 #t)
     s^\p s s      s^\< s s    s s \! s    s s s             % Takt 45
     s^\> s s      s s \! s    s s s       s s s             % Takt 46
     \crescTextCresc
-    \override DynamicTextSpanner.dash-period = #'11
+    \override DynamicTextSpanner.dash-period = #'10
     \set crescendoText = \markup { \raise #-.5 \italic "smorz." \hspace #1 }
     s s s         s s s       s s s       s^\< s s          % Takt 47
     s s s         s s s       s s s       s s s             % Takt 48
@@ -2006,7 +1988,7 @@ keile = \relative c'{
     s s s         s s s       s s s       s s s             % Takt 59
     s s s         s s s       s s s       s s s             % Takt 60
     s^\< s s      s s s       s s s       s s \! s          % Takt 61
-    #(Text 1 2.2 #t)
+    #(Text 1 2.8 #t)
     s^\markup { \italic poco \hspace #1 \dynamic rfz }
     s s         s s s       s s s       s s s             % Takt 62
     s s s         s^\> s s    s s s       s s \! s          % Takt 63
@@ -2014,10 +1996,11 @@ keile = \relative c'{
     s^\p s s      s s s       s s s       s s s             % Takt 64
     s s s         s s s       s s s       s s s             % Takt 65
     \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
-    #'((Y-offset . 127)) % mit Zeilen-Korrektur
+    #'((Y-offset . 97.5)) % mit Zeilen-Korrektur
     \crescTextCresc
-    \override DynamicTextSpanner.dash-period = #'9.3
-    \set crescendoText = \markup { \raise #-.5 { \italic "dim." \hspace #.5 } }
+    \override DynamicTextSpanner.dash-period = #'8.4
+    \override DynamicTextSpanner.dash-fraction = #'.13
+    \set crescendoText = \markup { \raise #-.5 { \italic "dim." \hspace #.3 } }
     s s s         s s s       s s s       s^\< s s          % Takt 66
     s s s         s s s       s s s       s s s \!          % Takt 67
   }
@@ -3064,7 +3047,7 @@ links = \relative c{
     >>
   >>
   \layout{
-    \context { \Score \override SpacingSpanner.spacing-increment = #1.4 }
+    \context { \Score \override SpacingSpanner.spacing-increment = #1.2 }
   }
   \midi {
     \tempo 2=112
