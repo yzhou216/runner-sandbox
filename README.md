@@ -47,7 +47,8 @@ dc08d79ce.  All jobs run on `ubuntu-latest`.
   ced93cfb1, with the build of master at ced93cfb1.  engrave fails at
   its comparison of staff positions with 50652989524, where k581,
   spring, and summer differ on the pages of the changes of this
-  revision; the other jobs pass.
+  revision, and sceaux at its comparison with the published MIDI,
+  where Messiah and PremierLivre differ as before; the other jobs pass.
 - 50863486207 (709d6fa): the tree of 96fe2660a, 63 commits on master
   3484351eb, with the build of master at 3484351eb, and the new entries
   job, which engraves the three editions of Nicolas Sceaux with the
