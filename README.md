@@ -31,12 +31,13 @@ tree as d02faf200.
   with the `\break` before bar 17.  PS-chopin-25-02 engraves, and
   LilyPond compresses pages 1, 3, and 4 of letter-PS-chopin-25-02-i.ly
   by 8.0, 14.1, and 9.1 staff spaces, 12 warnings in the A4 and letter
-  runs.  The score takes 4 pages, and 58 texts and fingerings touch
-  staff lines, stems, beams, slurs, or other lines, against 8, all
-  fingerings of bars 67 and 68, in nb17d.  Its PDFs are those of
-  f1ed675cb (run 50685285169) except letter-PS-chopin-25-02-i.pdf,
-  which differs on ink only in the p of bar 45.  The MIDI files are
-  those of 2a01ead38.
+  runs.  The score takes 4 pages, and 40 texts and fingerings are in
+  contact with notes, staff lines, stems, beams, slurs, or other ink,
+  and 49 within 0.5 points of it, against 4 in contact and 8 within 0.5
+  points, all fingerings of bars 67 and 68, in nb17d.  Its PDFs are
+  those of f1ed675cb (run 50685285169) except
+  letter-PS-chopin-25-02-i.pdf, which differs on ink only in the p of
+  bar 45.  The MIDI files are those of 2a01ead38.
 - 50720648973 (04fbef8): variant final, the snapshot of 007587d02.
 - 50722382011 (8e4db8b): variant final, the snapshot of d02faf200.  Every
   piece engraves, `check-glyphs` and `check-pieces` pass, every MIDI
@@ -52,10 +53,15 @@ tree as d02faf200.
   `\parenthesize` instead of the markup KlammerPaar, the staves of the
   systems that hold bars 18, 43, 45, and 63 are 2.5 to 10.1 points
   closer, the other systems of those pages move up or down by up to
-  10.1 points, and in letter-PS-chopin-25-02-i.pdf the p of bar 45
-  takes the offset of bar 16.  Every other glyph and drawing is in
-  place relative to its staff.
+  7.1 points in letter-PS-chopin-25-02-i.pdf (bars 39 to 41, page 3)
+  and 6.1 points in a4-PS-chopin-25-02-i.pdf (bars 60 to 62, page 4),
+  and in letter-PS-chopin-25-02-i.pdf the p of bar 45 takes the offset
+  of bar 16.  Every other glyph and drawing is in place relative to its
+  staff.
 
 The ink scans (kept outside this branch) render each class of drawing
 and the glyphs alone at 8 or 10 pixels per point and measure the
-distance from the ink of each mark and each hairpin line to each.
+distance from the ink of each mark and each hairpin line to each.  The
+contact counts and the system moves above are measured instead between
+the glyph outlines of the embedded fonts and the vector paths of the
+PDFs, as minimum distances in points; a mark at 0 points is in contact.
