@@ -84,7 +84,7 @@
   d32\( ( e f8) d16-.\) b32-1( c d8) b16-.\downbow |
   c16\upbow g-1 a\< b c g d' g, |
   e'16 b-1 c d e\! c fis c |
-  \posScriptA g'16\f g,-1 b d g4\( ~ |
+  g'16\f g,-1 b d g4\( ~ |
   g16 c,_1-.\) e g c4\( ~ |
   c16 c,-.\) f a c4\( ~ |
   \mbreak
@@ -148,7 +148,7 @@
 
   % 90
   a16-4-. e( dis e) b'-. e,( dis e)\! |
-  \adjBeamA cis'16-.\f a,(\p gis a) cis-. a( gis a ) |
+  cis'16-.\f a,(\p gis a) cis-. a( gis a ) |
   d16-.-4\< a( gis a) e'-.^[ a,( gis a)]\! |
   e'16-.\f d,\p ( cis d) fis-. d( cis d) |
   g16-.-4 d( cis d) a'-. d,( cis d) |
@@ -202,9 +202,9 @@
   c16\f a' c,( b c) e\open a e |
   f16 a d,( c d) f a b, |
   c8-. a'-. b,-. gis'-. |
-  a4-- r16 \fingerNoStaffPad a,,-2\p( gis a) |
-  c16-4 a( gis a) cis16-4 a( gis a) \undo\fingerNoStaffPad |
-  \scrNoPad d16_\open^\scrFingerFourPar \fingerNoPad a(-2 gis a) e'16-2 a,( gis a) |
+  a4-- r16 a,,-2\p( gis a) |
+  c16-4 a( gis a) cis16-4 a( gis a) |
+  d16_\open-\parenthesize-4 \fingerNoPad a(-2 gis a) e'16-2 a,( gis a) |
   f'16-3 d-2( cis d) fis d( cis d) |
   \mbreak
 

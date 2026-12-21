@@ -85,14 +85,14 @@
   \mbreak
   | g8\(( b) fis-.\) g( dis) e-4 b( e g)
   %55
-  | a,\open( cis e\open)_\scrFingerOnePar g-3(_\scrII cis) e-. \fingerLeft <g,-3>-.^\scrII\( a16( g f! e\))
+  | a,\open( cis e\open)_\scrFingerOnePar g-3(_\scrII cis) e-. <g,-3>-.^\scrII\( a16( g f! e\))
   | \undo\fingerUnderSlur f8\(( a) e-.-2\) f( cis-1) d-1 a\open( d-1 f)
   | g,-1( b d) f( b) d-. f,-.-3\( g16( f e d\))
   \mbreak
   | e8( g d) e( g) b b4( c8)
   | f,-2( a e) f( a) b-. b4( c8)
   %60
-  | \posScriptE <g-3>2.\downbow_\scrCresc\( ~ g4. ~
+  | <g-3>2.\downbow_\scrCresc\( ~ g4. ~
   | g4 g,8^.-2\) e'-3( d) c-. g'4_4--( g,8_1^.)
   | g'2.\downbow\( ~ g4. ~
   | g4 g,8^.\) c4 e8\downbow fis\upbow( g a\open)
@@ -109,7 +109,7 @@
   %70
   | e-3( d e) c( d e) g,( c e)
   | d( c d) b-1( c d) g,_1-2( d'f)
-  | \posScriptF e(-3\>( d e) c( e g) bes\p( a g)
+  | e(-3\>( d e) c( e g) bes\p( a g)
   | a( g a) e\open( f g) a,\open([ e'-2)] g
   \mbreak
   | f8( e f) d( fis a) c( b a)
@@ -144,7 +144,7 @@
   | a8-3( g f) e-4( d c) b( c d)
   | c( b c) a( b c) e,( a_4\open c)
   | b( a b) gis(\> a-4) b e,\upbow( b' d)\!
-  | <<{ c8 s4. }\\{ a8^(\p e c a^[ c e)] }>> a\open( b c)
+  | <<{ c8 s4. }\\{ a8(\p e c a^[ c e)] }>> a\open( b c)
   %95
   | \appoggiatura d8 c4\trill( b8) dis4.\( ~ dis4 e8\)
   \mPageBreak
@@ -186,9 +186,9 @@
   | b8( a b)\startTextSpan gis( a-4 b) e,( b'\stopTextSpan e)
   %120
   | c8( b c) a\open( c-1 e) a( g fis-1)
-  | g4.\( ~ g8 fis( e)\) \posScriptG b'4--_2( b8-.)
+  | g4.\( ~ g8 fis( e)\) b'4--_2( b8-.)
   \mbreak
-  | b8( a b) g-4( fis) e-.\open \posScriptG b'4--_2( b8-.)
+  | b8( a b) g-4( fis) e-.\open b'4--_2( b8-.)
   | \repeat unfold 3 { b4--( b8-.) }
   | b8( a b) g4--_4( e8-._\open) fis4--_1( gis8-.)
   %125
@@ -206,7 +206,7 @@
   | b4--( g8^.) f'4.\( ~ f4 d8-.\)
   | e4--( g8-.) e4 b8-3\downbow c\upbow( gis a\open)
   %135
-  | d8-2( c d) b'4-- gis8-. \posScriptG a4_1--\upbow( b8-.)
+  | d8-2( c d) b'4-- gis8-. a4_1--\upbow( b8-.)
   | e,8-2( d e) a,\open( c-2 e-4) g!( f e\open)
   \mbreak
   | f8-3( e f) d( f a-1) a-2( bes d,)

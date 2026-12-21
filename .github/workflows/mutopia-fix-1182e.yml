@@ -37,35 +37,7 @@ jobs:
       matrix:
         include:
           - { variant: master, pieces: pieces.txt }
-          - { variant: bpa, pieces: variants/b.pieces }
-          - { variant: bab, pieces: variants/b.pieces }
-          - { variant: bns, pieces: variants/b.pieces }
-          - { variant: bnp, pieces: variants/b.pieces }
-          - { variant: bpb, pieces: variants/b.pieces }
-          - { variant: bpd, pieces: variants/b.pieces }
-          - { variant: bpe1, pieces: variants/b.pieces }
-          - { variant: bpe, pieces: variants/b.pieces }
-          - { variant: bpf, pieces: variants/b.pieces }
-          - { variant: bpg, pieces: variants/b.pieces }
-          - { variant: bsl, pieces: variants/b.pieces }
-          - { variant: bfp, pieces: variants/b.pieces }
-          - { variant: bsu, pieces: variants/b.pieces }
-          - { variant: c0, pieces: variants/c.pieces }
-          - { variant: c1, pieces: variants/c.pieces }
-          - { variant: c2, pieces: variants/c.pieces }
-          - { variant: c3, pieces: variants/c.pieces }
-          - { variant: c4, pieces: variants/c.pieces }
-          - { variant: c5, pieces: variants/c.pieces }
-          - { variant: ms1, pieces: variants/m.pieces }
-          - { variant: ch1, pieces: variants/ch.pieces }
-          - { variant: chA, pieces: variants/ch.pieces }
-          - { variant: chE, pieces: variants/ch.pieces }
-          - { variant: chF, pieces: variants/ch.pieces }
-          - { variant: chH, pieces: variants/ch.pieces }
-          - { variant: chI, pieces: variants/ch.pieces }
-          - { variant: chK, pieces: variants/ch.pieces }
-          - { variant: chS, pieces: variants/ch.pieces }
-          - { variant: sv3, pieces: variants/s.pieces }
+          - { variant: final, pieces: pieces.txt }
     env:
       SESSION: ../sandbox/mutopia-fix-1182e
       LIST: ../sandbox/mutopia-fix-1182e/${{ matrix.pieces }}

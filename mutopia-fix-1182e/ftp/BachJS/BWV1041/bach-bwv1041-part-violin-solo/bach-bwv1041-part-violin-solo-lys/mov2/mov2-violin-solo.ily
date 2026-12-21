@@ -22,7 +22,7 @@
   | g4\f r r2
   | R1
   \mbreak
-  | \fingerLeft \posScriptB <bes,-2>\upbow\p\< ~ \tuplet 3/2 { bes16[\! a-3\( g] f \scriptUnderSlur e\open d\) cis\([\> bes a\open] g f e\)]\! f_\([ d f-1] a\)\< cis-- d---1  } f4\! ~
+  | \fingerLeft <bes,-2>\upbow\p\< ~ \tuplet 3/2 { bes16[\! a-3\( g] f \scriptUnderSlur e\open d\) cis\([\> bes a\open] g f e\)]\! f_\([ d f-1] a\)\< cis-- d---1  } f4\! ~
   | \tuplet 3/2 { f16\p[ g_2^\scrII\( a] bes a g\) f-3( e d) } e8~ \tuplet 3/2 { e16[ f-2\( g] a g f\) ees-3( d cis) } d8 ~
   \mbreak
   %20
@@ -35,7 +35,7 @@
   %25
   | \tuplet 3/2 { c16-2\([ e d] c\) b-- a-- g!\( fis g\) } g8 ~ \tuplet 3/2 { g16[ \stopTextSpan a,--\open b---1] cis( \fingerUnderSlur d-1 e) f( a) d-- } f,8 ~
   \mbreak
-  | \tuplet 3/2 { f16[ \fingerNoPad gis---1^\scrI_2_\scrII a---2] b( a b) d,(_2 c d) } b'16._\scrI[ d,32] \tuplet 3/2 { \undo\fingerUnderSlur d16-3( c b) } c8 ~ \tuplet 3/2 { c16[ e--\open fis---1] gis!( a-1 b) }
+  | \tuplet 3/2 { f16[ gis---1^\scrI_2_\scrII a---2] b( a b) d,(_2 c d) } b'16._\scrI[ d,32] \tuplet 3/2 { \undo\fingerUnderSlur d16-3( c b) } c8 ~ \tuplet 3/2 { c16[ e--\open fis---1] gis!( a-1 b) }
   | c4 ~ \tuplet 3/2 { c16 b-- a-- } bes8 ~ \tuplet 3/2 { bes16 a---2 gis---1 } a8-1 ~ \tuplet 3/2 { a16[ g-- f!--] e( dis e) }
   | \tuplet 3/2 { d'16([ c b]) } c16. a32 b8.\trill_( a16) a4 r
   \mark \default
@@ -44,7 +44,7 @@
   %30
   | r2 \tuplet 3/2 { r16 <e,-1>\p\upbow\( d e[ a-2 b\)] c_\([ a gis] a\) c-- d-- }
   | ees1\< ~
-  | \tuplet 3/2 { ees16\>[ d-3\( c] bes \undo\scriptUnderSlur a\open g\) fis\!\([ ees d\open] c bes a\) bes\([ g \fingerNoStaffPad bes-1] d\) fis!( g-1 bes)[ g_( bes] d) fis---1_\scrII g-- }
+  | \tuplet 3/2 { ees16\>[ d-3\( c] bes \undo\scriptUnderSlur a\open g\) fis\!\([ ees d\open] c bes a\) bes\([ g bes-1] d\) fis!( g-1 bes)[ g_( bes] d) fis---1_\scrII g-- }
   \mbreak
   | aes1\< ~
   | \tuplet 3/2 { aes16\>[ g-4\( f!] ees d c\) b!\([ aes g\!] f ees d\) ees\([ c ees] g\) b-- c--\< } ees!4 ~
@@ -53,7 +53,7 @@
   \mbreak
   | \tuplet 3/2 { c16[ bes'( aes)] c,--\( aes'( g)\) b,!--\([ g'( f)\)] c--\( f-3( ees)\) d( fis g) } g,8 r4
   | R1*2
-  \mark \default \undo \fingerNoStaffPad \revFingerNoStaffPad
+  \mark \default
   | a4-4\p ~ \tuplet 3/2 {  a16[ f\( e] f a-1 d\) } d8\(^[ g,^\scrTrillPar-2] ~ \tuplet 3/2 { g16\)[ e\(-1 d] e g-1 c\) }
   \mbreak
   %40
@@ -62,9 +62,9 @@
   | \tuplet 3/2 { f'!( e! d) } g16.[ c,32-1] d8.\trill( c16) c4 r4
   | R1
   \mbreak
-  | r2 \tuplet 3/2 { \undo \hideTupletNumber \tupletUp r16\mf \posScriptC g[_3^\downbow\( a\open_\scrOpen] \posScriptD b c_1 d \hideTupletNumber e\) c\( d \scriptUnderSlur e\open_1[ f g\)] }
+  | r2 \tuplet 3/2 { \undo \hideTupletNumber \tupletUp r16\mf \posScriptC g[_3^\downbow\( a\open_\scrOpen] b c_1 d \hideTupletNumber e\) c\( d \scriptUnderSlur e\open_1[ f g\)] }
   %45
-  | \tuplet 3/2 { a\(\f[ f g] a\) b---2_1 c-- d([ c b)] a-3_4( g f) g\([ e f] g\) \fingerNoStaffPad a---1_4 b-- c([ b a)] g(-4 f e) }
-  | \tuplet 3/2 { f([ e d)] e-3( d c) } << { \stemDown \fingerNoStaffPad b8.-1\trill c16\upbow c2\downbow } \\ { s8 s8\> s4 s4\! } >>
+  | \tuplet 3/2 { a\(\f[ f g] a\) b---2_1 c-- d([ c b)] a-3_4( g f) g\([ e f] g\) a---1_4 b-- c([ b a)] g(-4 f e) }
+  | \tuplet 3/2 { f([ e d)] e-3( d c) } << { \stemDown b8.-1\trill c16\upbow c2\downbow } \\ { s8 s8\> s4 s4\! } >>
   |\bar "|."
 }
