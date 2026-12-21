@@ -6,8 +6,8 @@
 # fifth review: the 30 pieces engraved with LilyPond 2.26.0 and the build
 # of master at TOOLING, with ftp.diff, the changes of the branch under ftp/,
 # applied to it, which gives the tree of the new head.  Compared with run
-# BEFORE_RUN, the review of the head before, which engraved its tree with
-# the tooling of MutopiaProject#1176 at e76437c93.
+# BEFORE_RUN, which engraved the same tree with the build of master at
+# 3484351eb; run 50652989524 was the review of the head before.
 #
 # engrave       engraves the pieces of pieces.txt and compares the MIDI,
 #               velocities, warnings, and staff positions with BEFORE_RUN
@@ -21,7 +21,7 @@
 # sceaux        the three editions of Nicolas Sceaux, as in BEFORE_RUN.
 # entries       the three editions with the build of master and the files
 #               that MutopiaProject#1183 adds for them (entries.diff); compares
-#               the MIDI with the published MIDI and with the main files
+#               the MIDI with the published MIDI and with the entries job
 #               of BEFORE_RUN, and counts the programming errors.
 # sceaux-parts  their parts and letter main files, as in BEFORE_RUN.
 # pnc-pieces    the pieces again with point-and-click links, keeping the
@@ -46,8 +46,8 @@ permissions:
   contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: 3484351ebf1ccc8568f4bef35ccd9e0469b4e6f8
-  BEFORE_RUN: 50652989524
+  TOOLING: dc08d79cea1b613e18b7f4e6aac024491021c31e
+  BEFORE_RUN: 50863486207
 defaults:
   run:
     shell: bash
@@ -407,16 +407,17 @@ jobs:
         run: |
           KNOWN=$SESSION/sceaux-known.txt \
             python3 -I "$SESSION/compare.py" published dist/ftp "$SESSION/sceaux.txt" logs/compare
-      - name: Compare the MIDI with the main files of the head before
+      - name: Compare the MIDI with the entries job of the run before
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-sceaux --dir before
-          tar --extract --file=before/evidence.tar --directory=before sceaux/midi sceaux/logs
+          gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-entries --dir before
+          tar --extract --file=before/evidence.tar --directory=before dist build/logs
           KNOWN=$SESSION/sceaux-known-before.txt OLD_LABEL=before \
-            python3 -I "$SESSION/compare.py" before/sceaux/midi dist/ftp "$SESSION/sceaux.txt" logs/compare-before
-          python3 -I "$SESSION/midibytes.py" before/sceaux/midi dist/ftp "$SESSION/sceaux.txt" | tee logs/compare-midi-bytes.txt
+            python3 -I "$SESSION/compare.py" before/dist/ftp dist/ftp "$SESSION/sceaux.txt" logs/compare-before
+          python3 -I "$SESSION/midibytes.py" before/dist/ftp dist/ftp "$SESSION/sceaux.txt" | tee logs/compare-midi-bytes.txt
+          python3 -I "$SESSION/warnings.py" before/build/logs build/logs "$SESSION/sceaux.txt" | tee logs/compare-warnings.txt
       - name: Measure the gaps of every score in staff spaces
         if: always()
         run: |
