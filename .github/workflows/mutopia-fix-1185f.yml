@@ -19,6 +19,10 @@
 #               summer with and without ragged-bottom; scans their PDFs for
 #               collisions and compares the contacts, MIDI, and warnings.
 # sceaux        the three editions of Nicolas Sceaux, as in BEFORE_RUN.
+# entries       the three editions with the build of master and the files
+#               that MutopiaProject#1183 adds for them (entries.diff); compares
+#               the MIDI with the published MIDI and with the main files
+#               of BEFORE_RUN, and counts the programming errors.
 # sceaux-parts  their parts and letter main files, as in BEFORE_RUN.
 # pnc-pieces    the pieces again with point-and-click links, keeping the
 #               converted copies of the build, and the gaps.
@@ -42,7 +46,7 @@ permissions:
   contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: ced93cfb17f53075114cbd4e4e7d9d9505da7047
+  TOOLING: 3484351ebf1ccc8568f4bef35ccd9e0469b4e6f8
   BEFORE_RUN: 50652989524
 defaults:
   run:
@@ -302,7 +306,9 @@ jobs:
         run: find sceaux/logs -name '*.log' -exec grep --with-filename --line-number --ignore-case 'error\|fatal' {} + || true
       - name: Compare the MIDI with the published MIDI
         if: always()
-        run: python3 -I "$SESSION/compare.py" published sceaux/midi "$SESSION/sceaux.txt" logs/compare
+        run: |
+          KNOWN=$SESSION/sceaux-known.txt \
+            python3 -I "$SESSION/compare.py" published sceaux/midi "$SESSION/sceaux.txt" logs/compare
       - name: Compare the MIDI with the head before
         if: always()
         env:
@@ -310,7 +316,8 @@ jobs:
         run: |
           gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-sceaux --dir before
           tar --extract --file=before/evidence.tar --directory=before sceaux/midi sceaux/logs sceaux/pdf
-          OLD_LABEL=before python3 -I "$SESSION/compare.py" before/sceaux/midi sceaux/midi "$SESSION/sceaux.txt" logs/compare-before
+          KNOWN=$SESSION/sceaux-known-before.txt OLD_LABEL=before \
+            python3 -I "$SESSION/compare.py" before/sceaux/midi sceaux/midi "$SESSION/sceaux.txt" logs/compare-before
       - name: Compare the MIDI files byte for byte and count the tempo warnings
         if: always()
         run: |
@@ -342,6 +349,102 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: evidence-sceaux
+          path: mutopia/evidence.tar
+          retention-days: 30
+  entries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SESSION: ../sandbox/mutopia-fix-1185f
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the branch and the files of MutopiaProject#1183
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          git apply --index "$SESSION/entries.diff"
+          git diff --cached --stat | tail -n 1
+          git write-tree | tee logs/tree.txt
+      - name: Delete the dangling links of the pieces
+        run: |
+          while read -r p; do
+            find "ftp/$p" -xtype l -print -delete
+          done <"$SESSION/sceaux.txt"
+      - name: Download the published MIDI
+        run: bash "$SESSION/download-midi.sh" "$SESSION/sceaux.txt" published
+      - name: Engrave the pieces with the build of master
+        run: |
+          pieces=$(tr '\n' ' ' <"$SESSION/sceaux.txt")
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" \
+            check-pieces check-glyphs 2>&1 | tee logs/make.log
+      - name: Count the programming errors and warnings
+        if: always()
+        run: |
+          find build/logs -name '*.log' | sort | while read -r log; do
+            printf '%s\t%s\t%s\t%s\n' "$log" \
+              "$(grep --count 'Going back in MIDI time' "$log" || true)" \
+              "$(grep --count 'programming error' "$log" || true)" \
+              "$(grep --count --ignore-case 'warning' "$log" || true)"
+          done | tee logs/errors.tsv
+          find build/logs -name '*.log' -exec grep --with-filename --line-number 'programming error' {} + \
+            | tee logs/programming-errors.txt || true
+      - name: Compare the MIDI with the published MIDI
+        if: always()
+        run: |
+          KNOWN=$SESSION/sceaux-known.txt \
+            python3 -I "$SESSION/compare.py" published dist/ftp "$SESSION/sceaux.txt" logs/compare
+      - name: Compare the MIDI with the main files of the head before
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-sceaux --dir before
+          tar --extract --file=before/evidence.tar --directory=before sceaux/midi sceaux/logs
+          KNOWN=$SESSION/sceaux-known-before.txt OLD_LABEL=before \
+            python3 -I "$SESSION/compare.py" before/sceaux/midi dist/ftp "$SESSION/sceaux.txt" logs/compare-before
+          python3 -I "$SESSION/midibytes.py" before/sceaux/midi dist/ftp "$SESSION/sceaux.txt" | tee logs/compare-midi-bytes.txt
+      - name: Measure the gaps of every score in staff spaces
+        if: always()
+        run: |
+          mkdir -p allpdf
+          while read -r p; do
+            for z in "dist/ftp/$p"/*-pdfs.zip; do
+              [[ -e $z ]] || continue
+              paper=$(basename "$z" -pdfs.zip); paper=${paper##*-}
+              mkdir -p "allpdf/$p/$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "allpdf/$p/$paper"
+            done
+            for f in "dist/ftp/$p"/*.pdf; do
+              [[ -e $f ]] || continue
+              paper=$(basename "$f" .pdf); paper=${paper##*-}
+              mkdir -p "allpdf/$p/$paper"
+              cp -- "$f" "allpdf/$p/$paper/"
+            done
+          done <"$SESSION/sceaux.txt"
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            bash -c 'python3 -I "$SESSION/gaps.py" $(find allpdf -name "*.pdf" | sort)' | tee logs/gaps-all.txt
+      - if: always()
+        run: |
+          tar --create --file=evidence.tar logs build/logs build/meta \
+            $(sed 's|^|dist/ftp/|' "$SESSION/sceaux.txt" | xargs -r ls -d 2>/dev/null)
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-entries
           path: mutopia/evidence.tar
           retention-days: 30
   sceaux-parts:
