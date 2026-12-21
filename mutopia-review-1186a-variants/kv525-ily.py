@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
-"""Move the music of each KV525 part into PART.ily (see kv525-ily.sh)."""
+"""Move the music of each KV525 part into PART.ily (see kv525-ily.sh and kv525-ily26.sh)."""
 import pathlib
 import sys
 
@@ -23,7 +23,10 @@ for part in ["violin1", "violin2", "viola", "cello"]:
     book = sep + book
     assert book.count("\\iftop {") == 1
     book = book.replace("\\iftop {", "{")
-    ly.write_text(f'\\version "2.10.0"\n\n\\include "{part}.ily"\n\n' + book)
+    book = book.replace(f'  \\bookOutputName "{part}"\n', "")
+    version = text.splitlines()[0]
+    assert version.startswith("\\version ")
+    ly.write_text(f'{version}\n\n\\include "{part}.ily"\n\n' + book)
     edit(d / "eine-kleine-nachtmusik-mvt1.ly", f'\\include "{part}.ly"', f'\\include "{part}.ily"')
 edit(d / "eine-kleine-nachtmusik-mvt1.ly", "\\iftop \\nomidi \\mvtOne", "\\nomidi \\mvtOne")
 edit(d / "eine-kleine-nachtmusik-mvt1.ly", "\\iftop \\unfoldRepeats", "\\unfoldRepeats")

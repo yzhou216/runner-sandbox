@@ -34,7 +34,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [base, kv525-ily, suleika-dynamics, noapp, french-ragged, d733-paper]
+        # Run 50866483725 ran base, kv525-ily, suleika-dynamics, noapp,
+        # french-ragged, and d733-paper.
+        variant: [kv525-ily26]
     env:
       SESSION: ${{ github.workspace }}/sandbox/mutopia-review-1186a
       VARIANTS: ${{ github.workspace }}/sandbox/mutopia-review-1186a-variants
