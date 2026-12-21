@@ -31,7 +31,7 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   MASTER: ced93cfb17f53075114cbd4e4e7d9d9505da7047
-  HEAD_SHA: c45dac3dccdea67f386e5b2b370c6f6278bbaa7c
+  HEAD_SHA: a3336b336a61a0b31951622c65264969fc5bca3c
   OLD_RUN: '50539482340'
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.numpy p.scipy p.fonttools])
 defaults:
