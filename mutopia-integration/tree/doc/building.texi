@@ -1,0 +1,310 @@
+@c SPDX-License-Identifier: GFDL-1.3-or-later
+@node Building
+@chapter Building the archive and the website
+
+The @file{Makefile} at the root engraves every piece and builds the
+website into @file{dist/}, which is deployed as static files.  It needs
+LilyPond, zip, Guile, Haunt, Pagefind, makeinfo, and po4a with gettext
+on the @env{PATH}, and miniserve for @samp{make serve}, which the shell
+of the flake provides (@pxref{Shell}):
+
+@example
+nix develop --command make --jobs="$(nproc)"
+@end example
+
+@samp{nix build} runs the same Makefile in the Nix sandbox and installs
+the website into @file{result/}.  It engraves every piece each time,
+where make reuses the pieces of earlier builds.
+
+@menu
+* Pieces::                      Engraving the pieces.
+* Books::                       Engraving the books of the collections.
+* Website::                     Building the website.
+* Deployment::                  How CI deploys the website.
+@end menu
+
+@node Pieces
+@section Pieces
+
+@samp{make pieces} engraves the pieces under @file{ftp/} into
+@file{dist/ftp/}, with A4 and US letter PDFs, MIDI, the LilyPond source,
+and a preview of each.  A piece that declares an older LilyPond version
+is converted with @command{convert-ly} in a scratch copy, and the files
+in @file{ftp/} stay as they are.  The copy that LilyPond compiled,
+converted or not, stays in @file{build/ly/}.  make engraves a piece
+again only when its files, LilyPond, the engraving scripts,
+@file{catalog/composers.ily} and the @file{catalog/schema.scm} that it
+loads, or the names that @file{catalog/composers.scm} gives its
+composers change, whatever the modification times of the files.  It
+reads the files of the working tree, so that an untracked file in the
+directory of a piece, such as a log, goes into the published archive of
+its sources, where @samp{nix build} sees only the files that Git tracks.
+
+The scores of a piece are the files that LilyPond runs on: each
+@file{.ly} file at the top of the piece or of its @file{-lys} directory,
+or in the @file{parts} directory of either, whose name no
+@code{\include} of the piece gives, other than a header such as
+@file{Mutopia-Header.ly}.  LilyPond runs on each in its own directory.
+@file{@var{X}/@var{X}.ly} or @file{@var{X}/@var{X}-lys/@var{X}.ly} for a
+piece directory @var{X} comes first, then the files at the top, then
+those in @file{parts}, and the first gives the preview of the piece and
+its header fields.  The output of each score takes the name of its file
+without @file{.ly}, and two scores with the same name fail the piece.  A
+file meant only to be included, such as the music of one movement, takes
+the extension @file{.ily}, so that it never becomes a score.
+
+A piece that gives one PDF of each paper size publishes
+@file{@var{X}-a4.pdf} and @file{@var{X}-let.pdf}, and one that gives
+several publishes @file{@var{X}-a4-pdfs.zip} and
+@file{@var{X}-let-pdfs.zip}, in which the files take the names of their
+scores.  The MIDI is likewise @file{@var{X}.mid} or
+@file{@var{X}-mids.zip}.  The source is @file{@var{X}.ly} when it is the
+only file of the piece, or else @file{@var{X}-lys.zip} with every file
+of the piece.  The preview, @file{@var{X}-preview.png}, shows the first
+system of music of the first score that gives a PDF, with the titles and
+markups above it on its page, and leaves out the pages before it, such
+as a title page or a table of contents, and every later movement.  A
+piece that has a @file{preview.png} or @file{preview.svg} of its own
+publishes it as @file{@var{X}-preview.png} or @file{@var{X}-preview.svg}
+instead.  The first score that gives a PDF also gives the metadata of
+the piece.
+
+@code{PIECES_UNDER} limits a build to the pieces under a directory.  To
+engrave one piece and fail if LilyPond fails on it:
+
+@example
+nix develop --command \
+  make PIECES_UNDER=ftp/BachJS/BWV776/bach-invention-05 check-pieces
+@end example
+
+Each directory directly under @file{ftp/} is the key of a composer in
+@file{catalog/composers.scm}, which gives the name that the scores print
+and the short name and the dates that the website shows, in the form
+that @file{catalog/schema.scm} describes.  A piece names its composer by
+that key in the @code{mutopiacomposer} field of its header, and it fails
+when a file sets this field to a key that the catalog lacks, even if the
+piece sets @code{composer}.  For a piece whose files set no
+@code{composer} field, LilyPond includes @file{catalog/composers.ily}
+before each score, which gives each header the name from the catalog.  A
+piece that sets @code{composer}, as in the header of a @code{\bookpart},
+keeps a header that it leaves without one, such as that of a cover page,
+as it is.
+
+The fields whose names begin with @code{mutopia} serve the archive and
+the website, which reads them from the sources in the repository.  The
+published source of a piece leaves out each line that sets such a field
+to a string, unless a file of the piece refers to the field, as in
+@code{title = \mutopiatitle}.  Its @code{mutopiacomposer} line becomes
+@code{composer = "@var{name}"} when a score took the name from the
+catalog, so that the source compiles without the catalog.
+
+Each typesetter has an entry in @file{catalog/typesetters.scm}, with the
+name that the website shows and their website, in the form that
+@file{catalog/schema.scm} describes.  The @code{maintainer} field of a
+piece names its typesetters, separated by commas, @samp{and}, or
+@samp{&}, and the website matches each to an entry by its name or one of
+its other spellings.
+
+The website files each piece under its instruments and styles, which
+@file{catalog/instruments.scm} and @file{catalog/styles.scm} list with
+the names that it shows, in the form that @file{catalog/schema.scm}
+describes.  The @code{mutopiainstrument} and @code{mutopiastyle} fields
+of a piece, or @code{instrument} and @code{style} where those are empty,
+name them in free text, and a piece takes each instrument or style whose
+name or other spelling appears in the field, plurals included.  A piece
+for @samp{Voice (SATB) and Organ or Piano} is filed under Voice, Organ,
+and Piano.
+
+Each collection has an entry in @file{catalog/collections.scm}, with the
+title that the website shows, the Mutopia IDs of its pieces, and its
+description, if it has one, in the form that @file{catalog/schema.scm}
+describes.
+
+@samp{make check} lists the pieces that did not engrave, with their logs
+in @file{build/logs/}, the pieces whose scores lack characters, the
+composers that have no entry in @file{catalog/composers.scm}, the pieces
+that name a typesetter who has none in @file{catalog/typesetters.scm},
+and the pieces whose instrument or style field matches no entry in
+@file{catalog/instruments.scm} or @file{catalog/styles.scm}.  make stops
+at the first of these checks that fails, and @samp{make --keep-going
+check} runs them all.
+
+@node Books
+@section Books
+
+A collection with a file @file{collections/@var{key}/book.ly} has a
+book, a LilyPond book of score files of its pieces, which the page of
+the collection publishes as A4 and US letter PDFs.  The book includes
+@file{collections/book.ily}, gives the title of the PDF, which a browser
+shows, in the @code{pdftitle} field of a @code{\header} at the top
+level, opens with a @code{\bookpart} that holds its title page and any
+front matter, and names each score file with @code{\piece} and its path
+relative to @file{ftp/}, as @file{collections/sorop2/book.ly} begins:
+
+@example
+\version "2.26.0"
+\include "../book.ily"
+
+\header @{
+  pdftitle = "Six divertissements pour la guitare, Opus 2"
+@}
+
+\bookpart @{
+  \header @{
+    title = "Six divertissements pour la guitare"
+    subtitle = "Opus 2"
+    composer = "Fernando Sor"
+    tagline = ##f
+  @}
+  \markup \null
+@}
+
+\piece "SorF/O2/sor_op2_1/sor_op2_1.ly"
+\piece "SorF/O2/sor_op2_2/sor_op2_2.ly"
+@dots{}
+@end example
+
+A book names score files rather than pieces, so that it can take the
+score of a piece without its parts.  Each score file starts on a new
+page with the titles of its header, and the page numbers run on through
+the book.  The footer of each score file shows the copyright of its
+header on its first page and the tagline on its last.  Of the
+@code{\paper} settings of a score file only the staff size is kept, and
+a score that gives MIDI only is left out.  The book sets no paper size.
+
+@samp{make books} engraves each book with
+@file{build-aux/engrave-book.sh} into
+@file{build/books/@var{key}/@var{key}-a4.pdf} and
+@file{@var{key}-let.pdf}, with @option{--define-default=paper-size=a4}
+and @option{--define-default=paper-size=letter}.  LilyPond takes the
+score files from the copies in @file{build/ly/}, after any conversion,
+and includes @file{catalog/composers.ily}, as for a piece whose files
+set no @code{composer} field.  make engraves a book again when one of
+its pieces is engraved again or when the book,
+@file{collections/book.ily}, or the script changes, and leaves out a
+book whose pieces are not all in the build, as with @code{PIECES_UNDER}.
+@samp{make check} lists the books that did not engrave, with their logs
+in @file{build/books/}, and in a build of every piece, the books that
+name a score file of no piece.
+
+To engrave one book, @code{PIECES_UNDER} names the directories of its
+pieces:
+
+@example
+nix develop --command make PIECES_UNDER=ftp/SorF/O1 books
+@end example
+
+Once make has engraved its pieces, LilyPond also compiles a book by hand
+in its directory, or from @file{ftp/} with @option{--include=../../ftp}
+when its pieces need no conversion:
+
+@example
+cd collections/sorop1
+lilypond --include=../../build/ly --include=../../catalog \
+  --define-default=include-settings=composers.ily \
+  --define-default=paper-size=a4 book.ly
+@end example
+
+@node Website
+@section Website
+
+@samp{make site} builds the website from the metadata of the pieces, the
+composers, the typesetters, the instruments, the styles, and the
+collections in @file{catalog/}, the files of the collections in
+@file{collections/}, and the books with
+@uref{https://dthompson.dev/projects/haunt.html, Haunt}, and indexes it
+for search with @uref{https://pagefind.app/, Pagefind}.
+
+The page of a collection shows its description.  The files of
+@file{collections/@var{key}} but its book, the files that LilyPond
+writes for the book, and hidden files go beside the English page, where
+the relative links of the description lead from the page in every
+language.  In place of each other LilyPond file goes an SVG image of the
+same name, which LilyPond engraves from it and crops to the music, for
+the description to show, as the notes of mozstrq show their bars.  The
+PDFs of the book of the collection go there too, and the page links them
+between the description and the pieces (@pxref{Books}).
+
+@samp{make serve} serves @file{dist/} with miniserve on
+@url{http://localhost:8000}, or on another port with @samp{make serve
+SERVE_PORT=@var{port}}, and @samp{make install prefix=@var{dir}} copies
+it into @var{dir}.  @code{SITE_URL} is the scheme and host of the site,
+which the links of the feed and the links in the head of each page to
+its translations give, and @code{SITE_PATH} the path of the site under
+its host, ending with a slash, such as @samp{/MutopiaProject/} for a
+project site on GitHub Pages.  The ids of the feed and its entries do
+not depend on them, so that they stay when the site moves.  @samp{make
+help} lists the targets and the variables.
+
+The search page finds pieces, composers, instruments, styles,
+collections, or typesetters, with a link to each of these categories
+that gives the number of its results.  It filters the pieces by
+composer, instrument, style, and typesetter, and lists the other
+categories by their number of pieces.  The address of the page holds the
+search, as in @samp{search/?q=bach&type=composer}.  The results follow
+the words as they are typed, so the search page has no button, and the
+address follows the results.  As the words are typed, the browser
+suggests the names of the composers, instruments, styles, and
+collections that have pages, from a @code{datalist} in the page.  The
+form of the home page has a button, which opens the search page.
+Pagefind indexes the pages of each language apart, and the search page
+of a language finds the pages in that language.
+
+Each page holds speculation rules, with which a browser that supports
+them, such as Chrome, fetches a page of the site when the pointer rests
+on a link to it, so that the page opens faster.  The rules match only
+the addresses that end with a slash, which the pages have and the files
+of the pieces do not.
+
+The scripts in @file{site/static/js/} are free software under the GNU
+General Public License, version 3 or later, as GNU recommends for
+JavaScript in
+@uref{https://www.gnu.org/software/librejs/free-your-javascript.html,
+Setting Your JavaScript Free}, with a copy of the license in
+@file{site/static/js/COPYING}.  Each opens and closes with the
+@code{@@license} comments that
+@uref{https://www.gnu.org/software/librejs/, GNU LibreJS} reads.  The
+page @file{javascript/}, which the footer of every page links to, lists
+them with the two scripts of Pagefind that the search page loads, which
+are under the Expat license, as JavaScript Web Labels, so that LibreJS
+runs every script of the website.
+
+The website has each page in every language that @file{site/haunt.scm}
+lists: in English at the top of the site, and in another language under
+its directory, such as @file{zh-cn/}.  Beside the theme button, the
+header of every page has a menu of the languages, which links to the
+page in each.  The text of the pages goes through @code{translate},
+which takes the translation from @file{site/translations/@var{lang}.scm}
+and leaves the text in English where it has none, and
+@code{translate-nodes} puts links into a translated sentence.  The names
+of the instruments and the styles go through @code{translate} too, and
+so does each message of @file{site/static/js/search.js}, which the
+script takes from a data attribute of the search page.  The other data
+of the catalog, such as the titles of the pieces and the names of the
+composers, stays as it is.
+
+The website includes this manual as one HTML page at @file{manual/} in
+each language.  After @file{doc/Makefile} builds and checks the manual
+and its translations (@pxref{Manual}), @file{site/haunt.scm} runs
+@command{makeinfo} on the translation of each language, or on the
+English manual for a language without one, and puts the body of its
+HTML, which @command{makeinfo} writes as XML, in the layout of the other
+pages.
+
+@node Deployment
+@section Deployment
+
+On every pull request and every push to master, CI splits the pieces
+over 16 jobs by a hash of their paths, as @samp{make SHARD=@var{k}/16}
+does.  Each job keeps the stamps, the metadata, the logs, the engraved
+pieces, and the copies that LilyPond compiled of its share in a cache,
+so that it engraves only the pieces that changed, removes the outputs of
+deleted pieces with @samp{make prune}, and passes its output on with
+@samp{make pack}.  A pull request starts from the cache of master and
+saves none.  One more job runs @samp{make unpack} on the outputs of all
+of them, then @samp{make site}, which engraves the books as well,
+@samp{make summary}, and @samp{make --keep-going check}, and the run
+fails if a check fails.  On master, a last job then deploys @file{dist/}
+to GitHub Pages.  The job @code{result} passes only when every other job
+of the build passed, for branch protection to require.  The source of
+GitHub Pages in the settings of the repository is GitHub Actions.
