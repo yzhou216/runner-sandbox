@@ -9,7 +9,9 @@
 # that the build wrote to DIST/ftp/PIECE with the MIDI file of the same name
 # that mutopiaproject.org publishes, with midi-notes.py, and writes one line
 # per file to OUT/midi.tsv (piece, file, result) and the full comparison to
-# OUT/diff/PIECE/FILE.txt.
+# OUT/diff/PIECE/FILE.txt.  A published NAME-all.mid or NAME-all-N.mid is
+# compared as NAME.mid or NAME-N.mid, the names of the files of a score
+# NAME-all.ly renamed NAME.ly, each listed in OUT/renamed.tsv.
 set -o errexit -o nounset -o pipefail
 
 here=$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")
@@ -36,6 +38,15 @@ while IFS= read -r piece; do
   elif [[ -f $dist/ftp/$piece/$name-mids.zip ]]; then
     unzip_to "$dist/ftp/$piece/$name-mids.zip" "$new"
   fi
+  # Published MIDI of a score NAME-all.ly, as of the whole cycle of
+  # pictures-at-an-exhibition, compared as that of NAME.ly, its new name
+  for file in "$pub/$name"-all.mid "$pub/$name"-all-*.mid; do
+    [[ -f $file ]] || continue
+    to=${file##*/}
+    to=$name${to#"$name"-all}
+    printf '%s\tpublished %s compared as %s\n' "$piece" "${file##*/}" "$to" | tee -a "$out/renamed.tsv"
+    mv -- "$file" "$pub/$to"
+  done
   while IFS= read -r file; do
     if [[ ! -f $pub/$file ]]; then
       result='not published'
