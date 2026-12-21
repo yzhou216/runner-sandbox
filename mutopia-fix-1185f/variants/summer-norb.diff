@@ -1,0 +1,12 @@
+--- a/ftp/VivaldiA/O8/summer-norb/summer-lys/summer-score.ly
++++ b/ftp/VivaldiA/O8/summer-norb/summer-lys/summer-score.ly
+@@ -22,9 +22,6 @@
+ % part=x
+ %% score-only settings
+ #(set-global-staff-size 18)  % or bigger paper for score?
+-\paper {
+-  ragged-bottom = ##t
+-}
+ % end
+ 
+ \score {

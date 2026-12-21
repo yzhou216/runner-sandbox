@@ -4,44 +4,35 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: final build of treewide/pitch (MutopiaProject#1185) after the fifth review, with master's build, variants, and a collision scan of every PDF
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Final build of <https://github.com/MutopiaProject/MutopiaProject/pull/1185>
+after the fixes of the review on `mutopia/2026-12-20-review-1185f`:
+the 62 commits of `fix-1185f2` on master ced93cfb1, engraved with
+LilyPond 2.26.0 and the build of master at ced93cfb1, compared with run
+50652989524 of `mutopia/2026-12-20-review-1185f`, which engraved the
+head before, 2b98cb87e, with the tooling of
+<https://github.com/MutopiaProject/MutopiaProject/pull/1176> at
+e76437c93.  All jobs run on `ubuntu-latest`.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Files
 
-## Setup
+- `mutopia-fix-1185f/ftp.diff`: the changes of the branch under ftp/,
+  `git diff ced93cfb1 HEAD -- ftp`; nothing outside ftp/ differs, so
+  ced93cfb1 with it applied has the tree of the head, 591e442ca.
+- `mutopia-fix-1185f/variants.txt` and `mutopia-fix-1185f/variants/`:
+  copies of the pieces that this revision changes, each with the code
+  that it removes restored (`-v`, `-stems`), spring with ragged-bottom
+  (`-rb`), and summer without it (`-norb`).
+- `mutopia-fix-1185f/variants-scan.sh`: scans the pieces and the
+  variants and compares their contacts with `cdiff.py` and `rows.py`.
+- `mutopia-fix-1185f/pnc.sh`: point-and-click in master's
+  `build-aux/engrave-piece.sh`, which also keeps the converted copy of
+  each piece in `build/ly`.
+- `mutopia-fix-1185f/midibytes.py`: compares the MIDI files of two
+  engravings byte for byte.
+- `mutopia-fix-1185f/scan.py`, `collide.py`, `rotscan.py`, `gaps.py`,
+  `layout.py`, `compare.py`, `velocities.py`, `warnings.py`: as in
+  `mutopia/2026-12-20-review-1185f`.
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+## Runs
