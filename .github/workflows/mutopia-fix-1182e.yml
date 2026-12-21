@@ -11,9 +11,10 @@
 # those that mutopiaproject.org publishes.  A lilypond wrapper writes its
 # arguments to the log of the piece before each run, so that each warning
 # shows the paper size and output it comes from.  The compare job then
-# compares the final build with the evidence-final artifact of PREV_RUN,
-# and the eq variant with the final build: the warnings of LilyPond, the
-# note events of each MIDI file, and the pages of each PDF.
+# compares each variant with its base, as mutopia-fix-1182e/variants/pairs.txt
+# lists them, where the base prev is the evidence-final artifact of
+# PREV_RUN: the warnings of LilyPond, the note events of each MIDI file,
+# and the pages of each PDF.
 name: mutopia fix-1182e
 on: push
 concurrency:
@@ -22,7 +23,7 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: ced93cfb17f53075114cbd4e4e7d9d9505da7047
-  PREV_RUN: 50272097324
+  PREV_RUN: 50806734658
 defaults:
   run:
     shell: bash
@@ -35,8 +36,36 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: final, pieces: pieces.txt }
-          - { variant: eq, pieces: variants/m.pieces }
+          - { variant: master, pieces: pieces.txt }
+          - { variant: bpa, pieces: variants/b.pieces }
+          - { variant: bab, pieces: variants/b.pieces }
+          - { variant: bns, pieces: variants/b.pieces }
+          - { variant: bnp, pieces: variants/b.pieces }
+          - { variant: bpb, pieces: variants/b.pieces }
+          - { variant: bpd, pieces: variants/b.pieces }
+          - { variant: bpe1, pieces: variants/b.pieces }
+          - { variant: bpe, pieces: variants/b.pieces }
+          - { variant: bpf, pieces: variants/b.pieces }
+          - { variant: bpg, pieces: variants/b.pieces }
+          - { variant: bsl, pieces: variants/b.pieces }
+          - { variant: bfp, pieces: variants/b.pieces }
+          - { variant: bsu, pieces: variants/b.pieces }
+          - { variant: c0, pieces: variants/c.pieces }
+          - { variant: c1, pieces: variants/c.pieces }
+          - { variant: c2, pieces: variants/c.pieces }
+          - { variant: c3, pieces: variants/c.pieces }
+          - { variant: c4, pieces: variants/c.pieces }
+          - { variant: c5, pieces: variants/c.pieces }
+          - { variant: ms1, pieces: variants/m.pieces }
+          - { variant: ch1, pieces: variants/ch.pieces }
+          - { variant: chA, pieces: variants/ch.pieces }
+          - { variant: chE, pieces: variants/ch.pieces }
+          - { variant: chF, pieces: variants/ch.pieces }
+          - { variant: chH, pieces: variants/ch.pieces }
+          - { variant: chI, pieces: variants/ch.pieces }
+          - { variant: chK, pieces: variants/ch.pieces }
+          - { variant: chS, pieces: variants/ch.pieces }
+          - { variant: sv3, pieces: variants/s.pieces }
     env:
       SESSION: ../sandbox/mutopia-fix-1182e
       LIST: ../sandbox/mutopia-fix-1182e/${{ matrix.pieces }}
@@ -60,6 +89,7 @@ jobs:
         run: |
           mapfile -t pieces <"$LIST"
           for p in "${pieces[@]}"; do
+            [ -n "$p" ] || continue
             rm -rf -- "ftp/$p"
             cp -a -- "$SESSION/ftp/$p" "ftp/$p"
           done
@@ -155,20 +185,19 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install pdftoppm
         run: sudo apt-get install --yes --no-install-recommends poppler-utils
-      - name: Compare the build with that of the previous run, and eq with the build
+      - name: Compare each variant with its base
         run: |
-          for v in prev final eq; do
+          mkdir -p build-prev
+          tar --extract --file=artifacts/evidence-prev/evidence.tar --directory=build-prev
+          while read -r v base list; do
             mkdir -p "build-$v"
-            tar --extract --file="artifacts/evidence-$v/evidence.tar" --directory="build-$v"
-          done
-          {
-            printf '== final against prev\n'
-            bash sandbox/mutopia-fix-1182e/compare-builds.sh build-prev build-final \
-              sandbox/mutopia-fix-1182e/pieces.txt compare/final || printf 'a piece did not engrave\n'
-            printf '== eq against final\n'
-            bash sandbox/mutopia-fix-1182e/compare-builds.sh build-final build-eq \
-              sandbox/mutopia-fix-1182e/variants/m.pieces compare/eq || printf 'a piece did not engrave\n'
-          } | tee compare.txt
+            tar --extract --file="artifacts/evidence-$v/evidence.tar" --directory="build-$v" || true
+          done <sandbox/mutopia-fix-1182e/variants/pairs.txt
+          while read -r v base list <&3; do
+            printf '== %s against %s\n' "$v" "$base"
+            bash sandbox/mutopia-fix-1182e/compare-builds.sh "build-$base" "build-$v" \
+              "sandbox/mutopia-fix-1182e/$list" "compare/$v" </dev/null || printf 'a piece did not engrave\n'
+          done 3<sandbox/mutopia-fix-1182e/variants/pairs.txt | tee compare.txt
       - if: always()
         run: |
           mkdir -p compare
