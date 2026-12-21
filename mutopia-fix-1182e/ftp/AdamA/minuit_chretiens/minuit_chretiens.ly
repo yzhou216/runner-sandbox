@@ -197,7 +197,7 @@ dessus = \relative do {
   %22
   \zzn \zzl
   %23
-  << { \pb \override Stem #'transparent = ##t \once \override TextScript #'extra-offset = #'(0.0 . +10.5) mi2^\markup{\italic {cresc.}} } \\ \times 2/3 {\stemUp \pb \once \override NoteHead #'transparent = ##t mi8 ([ \pd do'8 \pb sol8 \pd mi'8 do8 \pb sol8 ]) } >>
+  << { \pb \override Stem #'transparent = ##t mi2 } \\ \times 2/3 {\stemUp \pb \once \override NoteHead #'transparent = ##t mi8 ([ \pd do'8^\markup{\italic {cresc.}} \pb sol8 \pd mi'8 do8 \pb sol8 ]) } >>
   \zzn
   %24
   \zzq \zzq
@@ -257,7 +257,7 @@ basse = \relative do, {
   %15
   << {\stemDown \slurDown do'4 (sol4 do4) r4} \\ {do,2 ~ do4 s4} >>
   %16
-  \appoggiatura{ \once \override TextScript #'extra-offset = #'(0.0 . +4.0) la16^\markup{\dynamic f}  [ mi'16]} <la, la'>1
+  \appoggiatura{ la16^\f  [ mi'16]} <la, la'>1
   %17
   \appoggiatura{mi16 [ si'16]} <mi, mi'>1
   %18

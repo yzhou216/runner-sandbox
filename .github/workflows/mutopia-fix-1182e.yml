@@ -11,8 +11,9 @@
 # those that mutopiaproject.org publishes.  A lilypond wrapper writes its
 # arguments to the log of the piece before each run, so that each warning
 # shows the paper size and output it comes from.  The compare job then
-# compares each variant with BASE: the warnings of LilyPond, the note
-# events of each MIDI file, and the pages of each PDF.
+# compares the final build with the evidence-final artifact of PREV_RUN,
+# and the eq variant with the final build: the warnings of LilyPond, the
+# note events of each MIDI file, and the pages of each PDF.
 name: mutopia fix-1182e
 on: push
 concurrency:
@@ -21,7 +22,7 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: ced93cfb17f53075114cbd4e4e7d9d9505da7047
-  BASE: e0
+  PREV_RUN: 50272097324
 defaults:
   run:
     shell: bash
@@ -34,20 +35,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { variant: e0, pieces: variants/e.pieces }
-          - { variant: ef0, pieces: variants/m.pieces }
-          - { variant: ef1, pieces: variants/m.pieces }
-          - { variant: ef2, pieces: variants/m.pieces }
-          - { variant: ec1, pieces: variants/m.pieces }
-          - { variant: ec2, pieces: variants/m.pieces }
-          - { variant: ec3, pieces: variants/m.pieces }
-          - { variant: es, pieces: variants/m.pieces }
-          - { variant: es7, pieces: variants/m.pieces }
-          - { variant: es9, pieces: variants/m.pieces }
-          - { variant: emf, pieces: variants/m.pieces }
-          - { variant: ept, pieces: variants/c.pieces }
-          - { variant: eua, pieces: variants/c.pieces }
-          - { variant: ehf, pieces: variants/h.pieces }
+          - { variant: final, pieces: pieces.txt }
+          - { variant: eq, pieces: variants/m.pieces }
     env:
       SESSION: ../sandbox/mutopia-fix-1182e
       LIST: ../sandbox/mutopia-fix-1182e/${{ matrix.pieces }}
@@ -147,6 +136,9 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -155,27 +147,31 @@ jobs:
         with:
           pattern: evidence-*
           path: artifacts
+      - uses: actions/download-artifact@v7
+        with:
+          name: evidence-final
+          path: artifacts/evidence-prev
+          run-id: ${{ env.PREV_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install pdftoppm
         run: sudo apt-get install --yes --no-install-recommends poppler-utils
-      - name: Compare each variant with the base
+      - name: Compare the build with that of the previous run, and eq with the build
         run: |
-          mkdir -p compare
-          for a in artifacts/evidence-*; do
-            v=${a#artifacts/evidence-}
+          for v in prev final eq; do
             mkdir -p "build-$v"
-            tar --extract --file="$a/evidence.tar" --directory="build-$v"
+            tar --extract --file="artifacts/evidence-$v/evidence.tar" --directory="build-$v"
           done
-          # The differences are the results; a piece that did not engrave
-          # shows as such in compare.tsv
-          for dir in build-*; do
-            v=${dir#build-}
-            [[ $v == "$BASE" ]] && continue
-            printf '== %s against %s\n' "$v" "$BASE"
-            bash sandbox/mutopia-fix-1182e/compare-builds.sh "build-$BASE" "$dir" \
-              "$dir/logs/pieces.txt" "compare/$v" || printf 'a piece of %s or %s did not engrave\n' "$v" "$BASE"
-          done | tee compare.txt
+          {
+            printf '== final against prev\n'
+            bash sandbox/mutopia-fix-1182e/compare-builds.sh build-prev build-final \
+              sandbox/mutopia-fix-1182e/pieces.txt compare/final || printf 'a piece did not engrave\n'
+            printf '== eq against final\n'
+            bash sandbox/mutopia-fix-1182e/compare-builds.sh build-final build-eq \
+              sandbox/mutopia-fix-1182e/variants/m.pieces compare/eq || printf 'a piece did not engrave\n'
+          } | tee compare.txt
       - if: always()
         run: |
+          mkdir -p compare
           mv compare.txt compare/ || true
           tar --create --file=compare.tar --exclude='compare/*/unpacked' compare
       - if: always()
