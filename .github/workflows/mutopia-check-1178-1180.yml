@@ -1,0 +1,158 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Check of MutopiaProject/MutopiaProject#1178 (treewide/unfold-repeats) and
+# #1180 (treewide/other-2) against the build of master.  Each job merges the
+# head of one pull request into master (ced93cfb1), checks that the merge
+# has the tree of a local git merge-tree, and engraves the pieces that the
+# pull request touches with master's own build (build-aux/engrave-piece.sh
+# through make, LilyPond 2.26.0 of the flake, A4 and letter).  A lilypond
+# wrapper only prints its arguments to the log of each piece before each
+# run, so that each message shows the score and paper size it comes from.
+# compare.sh then compares status, warnings, pages, MIDI note events, and
+# the bytes of every file with the last final run that the description of
+# the pull request names: the final job of run 50076196859 for #1178 and
+# the head job of run 50539482340 for #1180.  For #1178, each PDF file that
+# differs is also compared with the 81d8f394f job of run 49805988601 (run 7
+# of its description), before the tooling of #1176 printed the composer of
+# the catalog on page 1.
+name: mutopia check 1178 1180
+on:
+  push:
+    paths-ignore:
+      - README.md
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  MASTER: ced93cfb17f53075114cbd4e4e7d9d9505da7047
+defaults:
+  run:
+    shell: bash
+jobs:
+  merge:
+    name: merge ${{ matrix.pr }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pr: '1178'
+            head: 3b6945db170d23c0268a13b67a0a5b8f197d6880
+            tree: c9e40af7b727590884ab1a1482c0d5e08123ede1
+            old_run: '50076196859'
+            old_name: evidence-final
+            third_run: '49805988601'
+            third_name: evidence-new
+          - pr: '1180'
+            head: 200b6cbe096c963e348cc0a6a55bf83670cfa5df
+            tree: 2ddb92d2589b3bb61660d12987953bc49ec36db1
+            old_run: '50539482340'
+            old_name: review-head
+            third_run: ''
+            third_name: ''
+    env:
+      SESSION: ../sandbox/mutopia-check-1178-1180
+      LIST: ../sandbox/mutopia-check-1178-1180/pieces-${{ matrix.pr }}.txt
+      HEAD_SHA: ${{ matrix.head }}
+      TREE: ${{ matrix.tree }}
+    defaults:
+      run:
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.MASTER }}
+          fetch-depth: 100
+          path: mutopia
+      - name: Merge the head of the pull request into master
+        run: |
+          git fetch --no-tags --depth=100 origin "$HEAD_SHA"
+          git -c user.name=check -c user.email=check@invalid merge --no-ff --no-edit "$HEAD_SHA"
+          git log -3 --format='%H %P %s'
+          tree=$(git rev-parse 'HEAD^{tree}')
+          printf 'merged tree %s, expected %s\n' "$tree" "$TREE"
+          [[ $tree == "$TREE" ]]
+          find ftp -xtype l -print | tee ../dangling.txt
+          [[ ! -s ../dangling.txt ]]
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the pieces with the build of master
+        run: |
+          mkdir -p logs
+          wrap=$RUNNER_TEMP/wrap
+          mkdir -p "$wrap"
+          # shellcheck disable=SC2016
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'printf "== lilypond %s\n" "$*" >&2' \
+            'PATH=${PATH#*:} exec lilypond "$@"' >"$wrap/lilypond"
+          chmod +x "$wrap/lilypond"
+          PIECES=$(tr '\n' ' ' <"$LIST")
+          export PIECES
+          # shellcheck disable=SC2016
+          WRAP=$wrap nix develop --command bash -c '
+            set -o pipefail
+            PATH=$WRAP:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces 2>&1 | tee logs/make.log
+            for target in check-pieces check-glyphs; do
+              status=0
+              make PIECES_UNDER="$PIECES" "$target" 2>&1 | tee "logs/$target.log" || status=$?
+              printf "%s\n" "$status" >"logs/$target.status"
+            done' || true
+          printf 'check-pieces %s, check-glyphs %s\n' "$(cat logs/check-pieces.status)" "$(cat logs/check-glyphs.status)"
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ matrix.old_name }}
+          run-id: ${{ matrix.old_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mutopia/oldrun
+      - uses: actions/download-artifact@v8
+        if: matrix.third_run != ''
+        with:
+          name: ${{ matrix.third_name }}
+          run-id: ${{ matrix.third_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mutopia/thirdrun
+      - name: Compare with run ${{ matrix.old_run }}
+        run: |
+          mkdir -p old third
+          tar --extract --file=oldrun/evidence.tar --directory=old
+          third=()
+          if [[ -f thirdrun/evidence.tar ]]; then
+            tar --extract --file=thirdrun/evidence.tar --directory=third
+            third=(third)
+          fi
+          nix shell nixpkgs#poppler-utils --command \
+            bash "$SESSION/compare.sh" "$LIST" . old logs/compare "${third[@]}"
+      - name: Record the results
+        if: always()
+        run: |
+          mkdir -p logs build/logs build/meta dist/ftp
+          # Unpacked copies, which dist/ftp and the old artifact hold
+          rm -rf logs/compare/new/x logs/compare/old/x logs/compare/third/x
+          tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
+          tar --create --file=report.tar --exclude='logs/compare/*/notes' logs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.pr }}
+          path: mutopia/report.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.pr }}
+          path: mutopia/evidence.tar
+          retention-days: 30
