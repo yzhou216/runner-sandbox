@@ -3,8 +3,9 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Final run of MutopiaProject/MutopiaProject#1180 (treewide/other-2) after
-# the movements of MussorgskyM/pictures-at-an-exhibition moved into .ily
-# files and the branch was rebased onto master ced93cfb1.  The head job
+# pictures-at-an-exhibition-all.ly of MussorgskyM/pictures-at-an-exhibition
+# was renamed pictures-at-an-exhibition.ly, before its movements moved into
+# .ily files, on master ced93cfb1.  The head job
 # takes the commits of the branch from mutopia-fix-1180g/head.bundle onto
 # master, checks out the head, and engraves the 13 pieces of
 # mutopia-fix-1180g/pieces.txt with master's own build
@@ -14,9 +15,13 @@
 # paper size it comes from.  The job then lists the status, the warnings,
 # and the pages of each piece, compares the MIDI notes with the published
 # MIDI (published.sh), compares status, warnings, pages, MIDI note events,
-# and the bytes of every file with the head job of run 50539482340
-# (compare.sh), and runs the collision scan (tools/scan.py) and the gap
-# measurement (tools/gaps.py and tools/judge.py) on the PDFs.
+# and the bytes of every file with the head job of run 50867168516
+# (compare.sh), compares the files of pictures-at-an-exhibition across the
+# rename with run 50867168516 and, for the whole cycle, its preview, and
+# its header fields, with the merge 1180 job of run 50807243268, which
+# engraved the whole cycle alone (renamed.py), and runs the collision scan
+# (tools/scan.py) and the gap measurement (tools/gaps.py and
+# tools/judge.py) on the PDFs.
 name: mutopia fix 1180g
 on:
   push:
@@ -31,8 +36,9 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   MASTER: ced93cfb17f53075114cbd4e4e7d9d9505da7047
-  HEAD_SHA: a3336b336a61a0b31951622c65264969fc5bca3c
-  OLD_RUN: '50539482340'
+  HEAD_SHA: c251863cb0baf196e52e4c088372436d140b0f5c
+  OLD_RUN: '50867168516'
+  ALL_RUN: '50807243268'
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.numpy p.scipy p.fonttools])
 defaults:
   run:
@@ -60,7 +66,7 @@ jobs:
       - name: Check out the head from the bundle
         run: |
           git bundle verify "$SESSION/head.bundle"
-          git fetch --no-tags "$SESSION/head.bundle" fix-1180g
+          git fetch --no-tags "$SESSION/head.bundle" fix-1180h
           printf 'bundle head %s, expected %s\n' "$(git rev-parse FETCH_HEAD)" "$HEAD_SHA"
           [[ $(git rev-parse FETCH_HEAD) == "$HEAD_SHA" ]]
           git checkout --quiet "$HEAD_SHA"
@@ -141,17 +147,30 @@ jobs:
       - uses: actions/download-artifact@v8
         if: always()
         with:
-          name: review-head
+          name: final-head
           run-id: ${{ env.OLD_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: mutopia/oldrun
-      - name: Compare with run 50539482340
+      - name: Compare with run 50867168516
         if: always()
         run: |
           mkdir -p old
           tar --extract --file=oldrun/evidence.tar --directory=old
           nix shell nixpkgs#poppler-utils --command \
             bash "$SESSION/compare.sh" "$LIST" . old logs/compare
+      - uses: actions/download-artifact@v8
+        if: always()
+        with:
+          name: evidence-1180
+          run-id: ${{ env.ALL_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mutopia/allrun
+      - name: Compare pictures-at-an-exhibition across the rename
+        if: always()
+        run: |
+          mkdir -p all
+          tar --extract --file=allrun/evidence.tar --directory=all
+          python3 -I "$SESSION/renamed.py" . old all | tee logs/renamed.txt
       - name: Scan the PDFs for collisions and measure the gaps
         if: always()
         run: |
@@ -167,7 +186,7 @@ jobs:
           ' bash "${pdfs[@]}"
           wc -l logs/scan/*.tsv
           cat logs/judge.txt
-      - name: Compare the scans with those of run 50539482340
+      - name: Compare the scans with those of run 50867168516
         if: always()
         run: |
           for f in logs/scan/*.tsv; do
