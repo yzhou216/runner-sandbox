@@ -1,0 +1,145 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Variants of the merge of MutopiaProject/MutopiaProject#1186 with master
+# ced93cfb1, engraved with LilyPond 2.26.0 and the build of master in the
+# A4 and letter runs, with point-and-click on.  Each variant script in
+# mutopia-review-1186a-variants changes the tree of the merge and names
+# its pieces; the job lists the files, warnings, staff gaps, and margins
+# of each piece and scans every page for collisions.
+name: mutopia review 1186a variants
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-review-1186a-variants.yml
+      - mutopia-review-1186a-variants/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  MASTER: ced93cfb17f53075114cbd4e4e7d9d9505da7047
+  PDFPY: '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])'
+defaults:
+  run:
+    shell: bash
+jobs:
+  variant:
+    name: ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [base, kv525-ily, suleika-dynamics, noapp, french-ragged]
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-review-1186a
+      VARIANTS: ${{ github.workspace }}/sandbox/mutopia-review-1186a-variants
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.MASTER }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Make the tree of the variant
+        run: |
+          mkdir -p logs
+          {
+            bash "$SESSION/merge.sh" merge
+            bash -x "$VARIANTS/${{ matrix.variant }}.sh"
+            bash "$SESSION/pnc.sh"
+            while IFS= read -r p; do find "ftp/$p" -xtype l -print -delete; done <../pieces.txt
+          } 2>&1 | tee logs/tree.txt
+      - name: Engrave the pieces
+        run: |
+          pieces=$(tr '\n' ' ' <../pieces.txt)
+          # shellcheck disable=SC2016
+          PIECES=$pieces nix develop --command bash -c '
+            bash "$SESSION/wrap.sh" "$RUNNER_TEMP/wrap"
+            export PATH=$RUNNER_TEMP/wrap:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces
+            for target in check-pieces check-glyphs; do
+              status=0
+              make PIECES_UNDER="$PIECES" "$target" || status=$?
+              printf "%s %s\n" "$target" "$status" | tee --append logs/checks.txt
+            done' 2>&1 | tee logs/make.log
+      - name: List the status, files, and warnings of each piece
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            printf '== %s\n' "$piece"
+            if [[ -f build/meta/$piece.scm ]]; then
+              grep -E '^ \((status|warnings|files|lilypond) ' "build/meta/$piece.scm" || true
+            else
+              printf 'missing meta\n'
+            fi
+            ls -l "dist/ftp/$piece" || true
+            if [[ -f build/logs/$piece.log ]]; then
+              awk '/^### run / { run = $3 " " $4; next } /warning|error|Assertion|compress|ERROR|failed/ { print run ": " $0 }' \
+                "build/logs/$piece.log" | sed -E 's|file=[^ ]*/|file=|' | sort | uniq -c
+            fi
+          done <../pieces.txt | tee logs/warnings.txt
+      - name: Measure and scan every PDF
+        if: always()
+        run: |
+          mkdir -p allpdf out
+          while IFS= read -r p; do
+            for z in "dist/ftp/$p"/*-pdfs.zip; do
+              [[ -e $z ]] || continue
+              paper=$(basename "$z" -pdfs.zip); paper=${paper##*-}
+              mkdir -p "allpdf/$p/$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "allpdf/$p/$paper"
+            done
+            for f in "dist/ftp/$p"/*.pdf; do
+              [[ -e $f ]] || continue
+              paper=$(basename "$f" .pdf); paper=${paper##*-}
+              mkdir -p "allpdf/$p/$paper"
+              cp -- "$f" "allpdf/$p/$paper/"
+            done
+          done <../pieces.txt
+          find allpdf -name '*.pdf' | sort >logs/pdfs.txt
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PDFPY" --command bash -c '
+            set -o errexit -o pipefail
+            xargs --arg-file=logs/pdfs.txt python3 -I "$SESSION/gaps.py" | tee logs/gaps.txt
+            xargs --arg-file=logs/pdfs.txt python3 -I "$SESSION/overfull.py" | tee logs/overfull.txt
+            i=0
+            while IFS= read -r path; do
+              n=$(python3 -I -c "import sys, pymupdf; print(pymupdf.open(sys.argv[1]).page_count)" "$path")
+              for ((first = 1; first <= n; first += 4)); do
+                i=$((i + 1)); last=$((first + 3 > n ? n : first + 3))
+                printf "%s\0%s\0%s\0%s\0%s\0" "out/$i.tsv" "${path#allpdf/}" "$path" "$first" "$last"
+              done
+            done <logs/pdfs.txt | xargs --null --no-run-if-empty --max-args=5 --max-procs="$(nproc)" python3 -I "$SESSION/scan.py"
+            cat out/*.tsv >logs/scan.tsv 2>/dev/null || : >logs/scan.tsv
+            wc -l logs/scan.tsv'
+      - name: Record the results
+        if: always()
+        run: |
+          files=()
+          while IFS= read -r piece; do
+            for f in "dist/ftp/$piece" "build/logs/$piece.log" "build/meta/$piece.scm" "build/ly/$piece"; do
+              [[ -e $f ]] && files+=("$f")
+            done
+          done <../pieces.txt
+          tar --create --file=evidence.tar logs "${files[@]}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: variant-${{ matrix.variant }}
+          path: mutopia/evidence.tar
+          retention-days: 30
