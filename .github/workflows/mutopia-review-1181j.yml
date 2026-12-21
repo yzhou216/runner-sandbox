@@ -8,7 +8,8 @@
 #
 # Variant head engraves the 46 pieces of mutopia-review-1181j/pieces.txt;
 # the other variants change the checkout with variant.sh and engrave
-# ChopinFF/O25/PS-chopin-25-02 only.  Each job lists the status and the
+# ChopinFF/O25/PS-chopin-25-02 only, or ChopinFF/O10/chopin-op-10-09-wfi
+# for wfi-*.  Each job lists the status and the
 # warnings of each piece and compares each file of the build byte for byte
 # with variant final of run FINAL_RUN.
 name: mutopia review 1181j
@@ -34,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [head, a4i-nb17, a4i-nd45]
+        variant: [wfi-19]
     env:
       SESSION: ../sandbox/mutopia-review-1181j
       VARIANT: ${{ matrix.variant }}
@@ -60,6 +61,8 @@ jobs:
           bash "$SESSION/variant.sh" "$VARIANT"
           if [[ $VARIANT == head ]]; then
             cp -- "$SESSION/pieces.txt" ../pieces.txt
+          elif [[ $VARIANT == wfi-* ]]; then
+            printf '%s\n' ChopinFF/O10/chopin-op-10-09-wfi >../pieces.txt
           else
             printf '%s\n' ChopinFF/O25/PS-chopin-25-02 >../pieces.txt
           fi
