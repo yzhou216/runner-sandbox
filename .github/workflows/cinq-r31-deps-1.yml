@@ -17,23 +17,6 @@ env:
   CINQ_SHARE_DIR: ''
   CARGO_TERM_COLOR: never
 jobs:
-  msrv:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        rust: ['1.92.0', '1.99.1']
-    steps:
-      - uses: actions/checkout@v7
-      - run: sudo apt-get update -q && sudo apt-get install -yq pkg-config libasound2-dev libjack-jackd2-dev libdbus-1-dev libxkbcommon-dev libwayland-dev
-      - run: rustup toolchain install ${{ matrix.rust }} --profile minimal --no-self-update
-      - run: cargo +${{ matrix.rust }} check --locked --all-targets 2>&1 | tee ../check-${{ matrix.rust }}.log
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: msrv-${{ matrix.rust }}
-          path: check-*.log
   bump:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -41,10 +24,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {crate: resvg, from: '0.50', to: '0.51'}
           - {crate: itertools, from: '0.15', to: '0.16'}
-          - {crate: if-addrs, from: '0.15', to: '0.16'}
-          - {crate: mp4-atom, from: '0.17', to: '0.18'}
     steps:
       - uses: actions/checkout@v7
       - run: sudo apt-get update -q && sudo apt-get install -yq pkg-config libasound2-dev libjack-jackd2-dev libdbus-1-dev libxkbcommon-dev libwayland-dev
@@ -53,7 +33,7 @@ jobs:
           sed -i -E 's/^(${{ matrix.crate }} = (\{ version = )?")${{ matrix.from }}"/\1${{ matrix.to }}"/' Cargo.toml
           git diff --stat
           git diff Cargo.toml
-          cargo update -p ${{ matrix.crate }} 2>&1 | tee ../bump-${{ matrix.crate }}.log
+          cargo update -p ${{ matrix.crate }}@${{ matrix.from }}.0 2>&1 | tee ../bump-${{ matrix.crate }}.log
           cargo tree -d --target all -e normal,build,dev 2>/dev/null | grep -E '^[a-z]' | sort -u >> ../bump-${{ matrix.crate }}.log
           cargo check --locked --all-targets 2>&1 | tee -a ../bump-${{ matrix.crate }}.log
       - if: always()
@@ -61,16 +41,3 @@ jobs:
         with:
           name: bump-${{ matrix.crate }}
           path: bump-*.log
-  timings:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v7
-      - run: sudo apt-get update -q && sudo apt-get install -yq pkg-config libasound2-dev libjack-jackd2-dev libdbus-1-dev libxkbcommon-dev libwayland-dev
-      - run: rustup toolchain install 1.99.1 --profile minimal --no-self-update && rustup default 1.99.1
-      - run: nproc && cargo build --locked --all-targets --timings 2>&1 | tail -5
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: timings
-          path: cinq/target/cargo-timings/cargo-timing.html
