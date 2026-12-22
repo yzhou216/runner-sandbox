@@ -1,0 +1,131 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Variants for the review of MutopiaProject pull request 1189.
+#
+# engrave  engraves a variant tree (variant.sh) with the build of the
+#          tree, in the locale of the matrix entry:
+#          staffsize  bwv0036b with its staff size calls kept
+#          head       Rameau, Porpora, Clementi, and lwv71 at the head in
+#                     the C locale, as the Nix sandbox of CI runs
+#          pre-fix    lwv71 before 4416236bd in the C locale
+name: mutopia review 1189a variants
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-review-1189a-variants.yml
+      - mutopia-review-1189a/variant.sh
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  PDFPY: '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])'
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.variant }} ${{ matrix.list }} ${{ matrix.locale }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { variant: staffsize, list: v36, locale: C.UTF-8 }
+          - { variant: head, list: vloc, locale: C }
+          - { variant: pre-fix, list: v71, locale: C }
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-review-1189a
+      VARIANT: ${{ matrix.variant }}
+      LIST: ${{ matrix.list }}
+      LOC: ${{ matrix.locale }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Make the tree
+        run: |
+          mkdir -p logs
+          bash "$SESSION/variant.sh" "$VARIANT" | tee logs/tree.txt
+          cp -- "$SESSION/pieces-$LIST.txt" ../pieces.txt
+          while IFS= read -r p; do find "ftp/$p" -xtype l -print -delete; done <../pieces.txt
+      - name: Engrave the pieces
+        run: |
+          pieces=$(tr '\n' ' ' <../pieces.txt)
+          # shellcheck disable=SC2016
+          LC_ALL=$LOC LANG=$LOC PIECES=$pieces nix develop --command bash -c '
+            export LC_ALL=$LOC LANG=$LOC
+            locale
+            bash "$SESSION/wrap.sh" "$RUNNER_TEMP/wrap"
+            export PATH=$RUNNER_TEMP/wrap:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces
+            for target in check-pieces check-glyphs; do
+              status=0
+              make PIECES_UNDER="$PIECES" "$target" || status=$?
+              printf "%s %s\n" "$target" "$status" | tee --append logs/checks.txt
+            done' 2>&1 | tee logs/make.log
+      - name: List the status and warnings of each piece
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            printf '== %s\n' "$piece"
+            if [[ -f build/meta/$piece.scm ]]; then
+              grep -E '^ \((status|warnings|files|lilypond) ' "build/meta/$piece.scm" || true
+            else
+              printf 'missing meta\n'
+            fi
+            if [[ -f build/logs/$piece.log ]]; then
+              awk '/^### run / { run = $3 " " $4; next } /warning|error|Assertion|compress|ERROR|failed|Wrong|Throw/ { print run ": " $0 }' \
+                "build/logs/$piece.log" | sed -E 's|file=[^ ]*/|file=|' | sort | uniq -c
+            fi
+          done <../pieces.txt | tee logs/warnings.txt
+      - name: Measure the staff sizes, gaps, and margins
+        if: always() && matrix.variant == 'staffsize'
+        run: |
+          mkdir -p allpdf
+          while IFS= read -r p; do
+            for z in "dist/ftp/$p"/*-pdfs.zip; do
+              [[ -e $z ]] || continue
+              paper=$(basename "$z" -pdfs.zip); paper=${paper##*-}
+              mkdir -p "allpdf/$p/$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "allpdf/$p/$paper"
+            done
+          done <../pieces.txt
+          find allpdf -name '*.pdf' | sort >logs/pdfs.txt
+          nix shell --impure --expr "$PDFPY" --command bash -c '
+            xargs --arg-file=logs/pdfs.txt python3 -I "$SESSION/staffsize.py" "$SESSION/gaps.py" | tee logs/staffsize.txt
+            xargs --arg-file=logs/pdfs.txt python3 -I "$SESSION/gaps.py" | tee logs/gaps.txt
+            xargs --arg-file=logs/pdfs.txt python3 -I "$SESSION/overfull.py" | tee logs/overfull.txt'
+      - name: Record the results
+        if: always()
+        run: |
+          files=()
+          while IFS= read -r piece; do
+            for f in "dist/ftp/$piece" "build/logs/$piece.log" "build/meta/$piece.scm"; do
+              [[ -e $f ]] && files+=("$f")
+            done
+          done <../pieces.txt
+          tar --create --file=evidence.tar logs "${files[@]}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: variant-${{ matrix.variant }}-${{ matrix.list }}
+          path: mutopia/evidence.tar
+          retention-days: 30
