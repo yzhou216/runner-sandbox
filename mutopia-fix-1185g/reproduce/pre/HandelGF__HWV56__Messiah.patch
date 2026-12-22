@@ -1,0 +1,283 @@
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
+index 93460040a..0c9c4c89f 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
++++ i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
+@@ -13,9 +13,12 @@
+   tocTitle = "CONTENTS"
+ }
+ 
+-#(set-global-staff-size (cond ((eqv? #f (ly:get-option 'part)) 14)
+-                              ((memq (ly:get-option 'part) '(vocal vocal-keyboard keyboard)) 16)
+-                              (else 18)))
++#(set-global-staff-size
++  (let* ((part (ly:get-option 'part))
++         (part (if (string? part) (string->symbol part) part)))
++    (cond ((eqv? #f part) 14)
++          ((memq part '(vocal vocal-keyboard keyboard)) 16)
++          (else 18))))
+ #(ly:set-option 'non-incipit #t)
+ #(ly:set-option 'use-rehearsal-numbers #t)
+ 
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
+index 556ebdd0e..1afd7c879 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
++++ i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/clef-key.ily
+@@ -163,9 +163,9 @@ forcedClef =
+                                (make-ancient-or-modern-clef clef-name))))
+ 
+ #(define (make-key-set note key-alist)
+-   (let ((pitch (ly:music-property (car (ly:music-property
+-                                         note 'elements))
+-                                   'pitch)))
++   (let* ((elements (ly:music-property note 'elements))
++          (pitch (ly:music-property (if (pair? elements) (car elements) note)
++                                    'pitch)))
+      (make-music 'KeyChangeEvent
+                  'pitch-alist (ly:transpose-key-alist key-alist pitch)
+                  'tonic pitch)))
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily
+index 3c4f03277..3f184601b 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily
++++ i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/common.ily
+@@ -1,9 +1,7 @@
+ \version "2.13.7"
+ #(use-modules (srfi srfi-39))
+ #(define-public *staff-size*
+-   (make-parameter (let ((module (ly:output-def-scope
+-                                  (ly:parser-lookup (eval 'parser (current-module))
+-                                                    '$defaultpaper))))
++   (make-parameter (let ((module (ly:output-def-scope $defaultpaper)))
+                      (/ (module-ref module 'staff-height)
+                         (eval 'pt module)))))
+ 
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+index bb5a31e7a..e6ad9431e 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
++++ i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+@@ -286,7 +286,8 @@ opusPartSpecs =
+                                (cons silence-specs opus-specs)
+                                opus-specs)))
+      (*opus-part-specs* full-opus-specs))
+-   (let* ((name (ly:get-option 'part))
++   (let* ((name (let ((part (ly:get-option 'part)))
++                  (if (string? part) (string->symbol part) part)))
+           (spec (assoc name (*opus-part-specs*))))
+      (cond (spec
+             (*part* name)
+@@ -301,7 +302,7 @@ opusPartSpecs =
+ 
+ global =
+ #(define-music-function (parser location) ()
+-   (let* ((global-symbol (string->symbol (format "global~a~a" (*opus*) (*piece*))))
++   (let* ((global-symbol (string->symbol (format #f "global~a~a" (*opus*) (*piece*))))
+           (global-music (ly:parser-lookup parser global-symbol)))
+      (if (not (ly:music? global-music))
+          (let* ((global-file (include-pathname "global")))
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+index 88852fe59..99568b7f1 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
++++ i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+@@ -98,8 +98,6 @@
+   }
+   RemoveEmptyStaffContext = \context {
+     \Staff
+-    \remove "Axis_group_engraver"
+-    \consists "Hara_kiri_engraver"
+     \override Beam #'auto-knee-gap = #'()
+     \override VerticalAxisGroup #'remove-empty = ##t
+     \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
+index 864597d92..c6a70db31 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
++++ i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
+@@ -137,7 +137,7 @@
+                         (label-page (and (list? table) (assoc label table)))
+                         (page-number (and label-page (cdr label-page)))
+                         (page-markup (if page-number
+-                                         (markup #:concat ((format "~a" page-number) next))
++                                         (markup #:concat ((format #f "~a" page-number) next))
+                                          "?"))
+                         (page-stencil (interpret-markup layout props page-markup))
+                         (gap (- (interval-length x-ext)
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
+index ef9e007e9..6aeef0c82 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
++++ i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/reduction.ily
+@@ -8,7 +8,7 @@
+ #(use-modules (oop goops))
+ #(define-class <Voice-state> ()
+    (event-list #:init-value '() #:accessor events #:init-keyword #:events)
+-   (when-moment #:accessor when #:init-keyword #:when)
++   (when-moment #:accessor moment #:init-keyword #:when)
+    (tuning #:accessor tuning #:init-keyword #:tuning)
+    (split-index #:accessor split-index)
+    (vector-index)
+@@ -20,7 +20,7 @@
+    (spanner-state #:init-value '() #:accessor span-state))
+ 
+ #(define-method (write (x <Voice-state> ) file)
+-   (display (when x) file)
++   (display (moment x) file)
+    (display " evs = " file)
+    (display (events x) file)
+    (display " active = " file)
+@@ -43,7 +43,7 @@
+ 
+ #(define-class <Split-state> ()
+    (configuration #:init-value '() #:accessor configuration)
+-   (when-moment #:accessor when #:init-keyword #:when)
++   (when-moment #:accessor moment #:init-keyword #:when)
+    ;; voice-states are states starting with the Split-state or later
+    ;;
+    (is #:init-keyword #:voice-states #:accessor voice-states)
+@@ -51,7 +51,7 @@
+ 
+ 
+ #(define-method (write (x <Split-state> ) f)
+-   (display (when x) f)
++   (display (moment x) f)
+    (display " = " f)
+    (display (configuration x) f)
+    (if (synced? x)
+@@ -85,12 +85,12 @@ Voice-state objects
+    (define (helper ss-idx ss-list idx1 idx2)
+      (let* ((state1 (if (< idx1 (vector-length vs1)) (vector-ref vs1 idx1) #f))
+             (state2 (if (< idx2 (vector-length vs2)) (vector-ref vs2 idx2) #f))
+-            (min (cond ((and state1 state2) (moment-min (when state1) (when state2)))
+-                       (state1 (when state1))
+-                       (state2 (when state2))
++            (min (cond ((and state1 state2) (moment-min (moment state1) (moment state2)))
++                       (state1 (moment state1))
++                       (state2 (moment state2))
+                        (else #f)))
+-            (inc1 (if (and state1 (equal? min (when state1))) 1 0))
+-            (inc2 (if (and state2 (equal? min (when state2))) 1 0))
++            (inc1 (if (and state1 (equal? min (moment state1))) 1 0))
++            (inc2 (if (and state2 (equal? min (moment state2))) 1 0))
+             (ss-object (if min
+                            (make <Split-state>
+                                  #:when min
+@@ -369,7 +369,7 @@ Only set if not set previously."
+        (define (current-voice-state now-state voice-num)
+          (define vs ((if (= 1 voice-num) car cdr)
+                      (voice-states now-state)))
+-         (if (or (not vs) (equal? (when now-state) (when vs)))
++         (if (or (not vs) (equal? (moment now-state) (moment vs)))
+              vs
+              (previous-voice-state vs)))
+ 
+@@ -421,11 +421,11 @@ the mark when there are no spanners active.
+                    (put 'apart-silence)
+                    (1+ result-idx))
+                   ((and (= n2 0)
+-                        (equal? (when vs1) (when now-state))
++                        (equal? (moment vs1) (moment now-state))
+                         (null? (previous-span-state vs1)))
+                    (try-solo 'solo1 result-idx result-idx))
+                   ((and (= n1 0)
+-                        (equal? (when vs2) (when now-state))
++                        (equal? (moment vs2) (moment now-state))
+                         (null? (previous-span-state vs2)))
+                    (try-solo 'solo2 result-idx result-idx))
+ 
+@@ -444,7 +444,7 @@ the mark when there are no spanners active.
+      (analyse-a2 0)
+      (analyse-solo12 0)
+      (set! result (map
+-                   (lambda (x) (cons (when x) (configuration x)))
++                   (lambda (x) (cons (moment x) (configuration x)))
+                    (vector->list result)))
+      result))
+ 
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
+index d2a3f7e3b..e3d4e14db 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
++++ i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/staff.ily
+@@ -19,7 +19,7 @@ withLyrics =
+    (let ((name (symbol->string (gen-unique-context))))
+      #{  <<
+        \context Voice = $name \with { autoBeaming = ##f } $music
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ withRecit =
+@@ -45,7 +45,7 @@ withRecit =
+                              time-signature custos))
+          $music
+        >>
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ newHaraKiriStaff =
+@@ -55,9 +55,7 @@ newHaraKiriStaff =
+     'create-new #t
+     'property-operations '((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+-                           (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver"))
++                           (push Beam () auto-knee-gap))
+     'context-type 'Staff
+     'element music))
+ 
+@@ -69,8 +67,6 @@ newTinyHaraKiriStaff =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -2) staff-space)
+                            (assign fontSize -2))
+@@ -85,8 +81,6 @@ newSmallHaraKiriStaff =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -1) staff-space)
+                            (assign fontSize -1))
+@@ -100,9 +94,7 @@ newHaraKiriStaffB =
+     'create-new #t
+     'property-operations '((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+-                           (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver"))
++                           (push Beam () auto-knee-gap))
+     'context-type 'Staff
+     'element music))
+ 
+@@ -114,8 +106,6 @@ newTinyHaraKiriStaffB =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -2) staff-space)
+                            (assign fontSize -2))
+@@ -130,8 +120,6 @@ newSmallHaraKiriStaffB =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -1) staff-space)
+                            (assign fontSize -1))
+diff --git c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
+index 4ead68540..1133b05d3 100644
+--- c/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
++++ i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/templates/score-silence.ily
+@@ -21,7 +21,6 @@
+       \Score
+       \override RehearsalMark #'font-size = #0
+       \override MetronomeMark #'font-size = #-1
+-      %%\override SpacingSpanner #'common-shortest-duration = #(ly:make-moment 1 0)
+     }
+     \context { \Staff \remove "Page_turn_engraver" }
+   }

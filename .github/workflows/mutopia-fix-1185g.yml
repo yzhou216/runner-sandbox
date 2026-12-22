@@ -1,0 +1,1067 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Final build of MutopiaProject#1185 (treewide/pitch) after the fixes of the
+# sixth review, on its base treewide/other-1 (MutopiaProject#1182) at
+# TOOLING: the 27 pieces and the three editions of Nicolas Sceaux engraved
+# with LilyPond 2.26.0 and the build at TOOLING, with ftp.diff, the changes
+# of the branch under ftp/, applied to it, which gives the tree of the
+# head.  series.bundle holds the commits of the branch on TOOLING.
+# Compared with run BEFORE_RUN, the final build of the head before.
+#
+# engrave          engraves the pieces of pieces.txt and compares the MIDI,
+#                  velocities, warnings, and staff positions with
+#                  BEFORE_RUN and the published MIDI; also measures the gaps
+#                  of every score of the pieces in staff spaces.
+# variants         engraves, with point-and-click, the eight organ pieces
+#                  beside copies without the commit that writes each pedal
+#                  mark for its foot (-dir), and Lobt beside a copy without
+#                  its \textLengthOn (-notl) (variants.txt, variants/*.diff);
+#                  scans their PDFs for collisions, compares the contacts,
+#                  MIDI, and warnings, and compares the side of each toe and
+#                  heel mark with the published PDFs (ped.py, pedsides.py).
+# sceaux           the three editions, as in BEFORE_RUN.
+# entries          the three editions with the build at TOOLING and the
+#                  files that MutopiaProject#1183 adds for them (entries.diff);
+#                  compares the MIDI with the published MIDI and with the
+#                  entries job of BEFORE_RUN, and counts the messages.
+# sceaux-variants  the entries tree with each variant of sx-variants/, which
+#                  restores what a commit of the branch removes, built for
+#                  the editions that it changes.
+# sceaux-compare   compares each variant with the entries job (sxcompare.py).
+# sceaux-parts     their parts and letter main files, as in BEFORE_RUN.
+# pnc-pieces       the pieces again with point-and-click links, keeping the
+#                  converted copies of the build, and the gaps.
+# pnc-sceaux       the editions and parts again with point-and-click links.
+# scan             scans every page of the PDFs of pnc-pieces and pnc-sceaux
+#                  for collisions (collide.py), each contact with the source
+#                  lines of the links that meet it (scan.py), in 16 shards.
+# rotscan          scans the landscape pieces, whose music LilyPond 2.26
+#                  draws sideways on portrait pages, after turning each page,
+#                  and measures their gaps (rotscan.py).
+# reproduce        makes each update commit of the branch again from its
+#                  parent with piece upgrade (reproduce.sh).
+# ci-pieces        runs the pieces job of CI on the head, piece build
+#                  --changed TOOLING in the Nix sandbox, then piece build of
+#                  the three editions with the files of MutopiaProject#1183.
+# minimal-*        engraves the files of minimal/ with LilyPond 2.26.0 and
+#                  the binaries 2.10.33 and 2.12.3 of lilypond.org.
+name: mutopia fix 1185g
+on:
+  push:
+    paths-ignore:
+      - README.md
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  actions: read
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: c4e8ea3c9ef8eed55d5e521e5b68951afa71ad41
+  BEFORE_RUN: 50921538818
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SESSION: ../sandbox/mutopia-fix-1185g
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the branch
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          git diff --cached --stat | tail -n 1
+          git write-tree | tee logs/tree.txt
+      - name: Delete the dangling links of the pieces
+        run: |
+          while read -r p; do
+            find "ftp/$p" -xtype l -print -delete
+          done < <(cut --delimiter=" " --fields=1 "$SESSION/pieces.txt" | sort --unique)
+      - name: Download the published MIDI
+        run: bash "$SESSION/download-midi.sh" "$SESSION/pieces.txt" published
+      - name: Engrave the pieces
+        run: |
+          pieces=$(tr '\n' ' ' <"$SESSION/pieces.txt")
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" \
+            check-pieces check-glyphs 2>&1 | tee logs/make.log
+      - name: Compare the MIDI with the published MIDI
+        if: always()
+        run: |
+          KNOWN=$SESSION/known-differences.txt \
+            python3 -I "$SESSION/compare.py" published dist/ftp "$SESSION/pieces.txt" logs/compare
+      - name: Compare the MIDI with the head before
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-engrave --dir before
+          tar --extract --file=before/evidence.tar --directory=before dist build/logs
+          OLD_LABEL=before python3 -I "$SESSION/compare.py" before/dist/ftp dist/ftp "$SESSION/pieces.txt" logs/compare-before
+      - name: Compare every MIDI file byte for byte with the head before
+        if: always()
+        run: |
+          python3 -I "$SESSION/midibytes.py" before/dist/ftp dist/ftp "$SESSION/pieces.txt" | tee logs/compare-midi-bytes.txt
+      - name: Compare the velocities of the pieces with changed MIDI
+        if: always()
+        run: |
+          for piece in $(awk -F '\t' '$1 == "different" { print $2 }' logs/compare-midi-bytes.txt | sort --unique); do
+            echo "== $piece"
+            python3 -I "$SESSION/velocities.py" before/dist/ftp dist/ftp "$piece" || true
+          done | tee logs/velocities.txt
+      - name: Compare the warnings with the head before
+        if: always()
+        run: python3 -I "$SESSION/warnings.py" before/build/logs build/logs "$SESSION/pieces.txt" | tee logs/compare-warnings.txt
+      - name: Compare the staff positions of the scores with the head before
+        if: always()
+        run: |
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            python3 -I "$SESSION/layout.py" compare before/dist/ftp dist/ftp "$SESSION/pieces.txt" | tee logs/compare-layout.txt
+      - name: Measure the gaps of every score in staff spaces
+        if: always()
+        run: |
+          mkdir -p allpdf
+          while read -r p; do
+            for z in "dist/ftp/$p"/*-pdfs.zip; do
+              [[ -e $z ]] || continue
+              paper=$(basename "$z" -pdfs.zip); paper=${paper##*-}
+              mkdir -p "allpdf/$p/$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "allpdf/$p/$paper"
+            done
+            for f in "dist/ftp/$p"/*.pdf; do
+              [[ -e $f ]] || continue
+              paper=$(basename "$f" .pdf); paper=${paper##*-}
+              mkdir -p "allpdf/$p/$paper"
+              cp -- "$f" "allpdf/$p/$paper/"
+            done
+          done <"$SESSION/pieces.txt"
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            bash -c 'python3 -I "$SESSION/gaps.py" $(find allpdf -name "*.pdf" | sort)' | tee logs/gaps-all.txt
+      - if: always()
+        run: |
+          tar --create --file=evidence.tar logs build/logs build/meta \
+            $(sed 's|^|dist/ftp/|' "$SESSION/pieces.txt" | xargs -r ls -d 2>/dev/null)
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-engrave
+          path: mutopia/evidence.tar
+          retention-days: 30
+  variants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SESSION: ../sandbox/mutopia-fix-1185g
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the branch, turn on point-and-click, and make the variants
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          bash "$SESSION/pnc.sh"
+          while read -r piece variant kind; do
+            find "ftp/$piece" -xtype l -print -delete
+            cp --recursive "ftp/$piece" "ftp/$piece-$variant"
+            git apply --verbose "$SESSION/variants/${piece##*/}-$variant.diff"
+            diff --recursive --unified "ftp/$piece" "ftp/$piece-$variant" || true
+          done <"$SESSION/variants.txt" 2>&1 | tee logs/variants.diff
+      - name: Engrave the pieces and the variants
+        run: |
+          pieces=$(awk '{ print $1; print $1 "-" $2 }' "$SESSION/variants.txt" | sort --unique | tr '\n' ' ')
+          echo "$pieces"
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" \
+            check-pieces 2>&1 | tee logs/make.log
+      - name: List the warnings
+        if: always()
+        run: |
+          for p in $(awk '{ print $1; print $1 "-" $2 }' "$SESSION/variants.txt" | sort --unique); do
+            echo "== $p: $(grep --count 'warning' "build/logs/$p.log" || true) warnings"
+            grep --ignore-case 'warning\|error' "build/logs/$p.log" || true
+          done | tee logs/warnings.txt
+      - name: Scan the PDFs for collisions and compare the variants with the pieces
+        if: always()
+        run: |
+          mkdir -p pdf
+          for p in $(awk '{ print $1; print $1 "-" $2 }' "$SESSION/variants.txt" | sort --unique); do
+            for z in "dist/ftp/$p"/*-pdfs.zip; do
+              [[ -e $z ]] || continue
+              paper=$(basename "$z" -pdfs.zip); paper=${paper##*-}
+              mkdir -p "pdf/$p/$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "pdf/$p/$paper"
+            done
+            for f in "dist/ftp/$p"/*.pdf; do
+              [[ -e $f ]] || continue
+              paper=$(basename "$f" .pdf); paper=${paper##*-}
+              mkdir -p "pdf/$p/$paper"
+              cp -- "$f" "pdf/$p/$paper/"
+            done
+          done
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])' --command \
+            bash "$SESSION/variants-scan.sh" "$SESSION" 2>&1 | tee logs/variants-scan.txt
+      - name: Compare the MIDI of the variants with the pieces
+        if: always()
+        run: |
+          while read -r piece variant kind; do
+            for p in "$piece" "$piece-$variant"; do
+              mkdir -p "midi/$p"
+              for z in "dist/ftp/$p"/*-mids.zip; do
+                [[ -e $z ]] && python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "midi/$p"
+              done
+              for f in "dist/ftp/$p"/*.mid; do
+                [[ -e $f ]] && cp -- "$f" "midi/$p/"
+              done
+            done
+            echo "== $piece-$variant"
+            (cd "midi/$piece" && find . -type f | sort) | while read -r f; do
+              g=midi/$piece-$variant/${f/\/${piece##*/}./\/${piece##*/}-$variant.}
+              if cmp --quiet "midi/$piece/$f" "$g"; then echo "same: $f"; else echo "different: $f ($g)"; fi
+            done
+          done <"$SESSION/variants.txt" | tee logs/compare-midi.txt
+      - name: Compare the side of each toe and heel mark with the published PDFs
+        if: always()
+        run: |
+          mkdir -p pub
+          while read -r piece variant kind; do
+            [[ $variant == dir ]] || continue
+            name=${piece##*/}
+            for paper in a4 let; do
+              curl --silent --fail --location --retry 3 --user-agent runner-sandbox \
+                --output "pub/$name-$paper.pdf" "https://www.mutopiaproject.org/ftp/$piece/$name-$paper.pdf"
+            done
+          done <"$SESSION/variants.txt"
+          ls -l pub
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])' --command bash -c '
+            set -o errexit -o pipefail
+            heads=() dirs=()
+            while read -r piece variant kind; do
+              [[ $variant == dir ]] || continue
+              mapfile -t -O "${#heads[@]}" heads < <(find "pdf/$piece" -name "*.pdf" | sort)
+              mapfile -t -O "${#dirs[@]}" dirs < <(find "pdf/$piece-dir" -name "*.pdf" | sort)
+            done <"$SESSION/variants.txt"
+            python3 -I "$SESSION/ped.py" "$SESSION/collide.py" pub/*.pdf >logs/ped-published.tsv
+            python3 -I "$SESSION/ped.py" "$SESSION/collide.py" "${heads[@]}" >logs/ped-head.tsv
+            python3 -I "$SESSION/ped.py" "$SESSION/collide.py" "${dirs[@]}" | sed "s/-dir\([-/]\)/\1/g" >logs/ped-dir.tsv
+            wc -l logs/ped-*.tsv
+            echo "== head against the published PDFs"
+            python3 -I "$SESSION/pedsides.py" logs/ped-published.tsv logs/ped-head.tsv | tee logs/pedsides-head.txt
+            echo "== without the commit that writes each mark for its foot, against the published PDFs"
+            python3 -I "$SESSION/pedsides.py" logs/ped-published.tsv logs/ped-dir.tsv | tee logs/pedsides-dir.txt || true'
+      - if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta build/ly pdf scans pub
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-variants
+          path: mutopia/evidence.tar
+          retention-days: 30
+  sceaux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SESSION: ../sandbox/mutopia-fix-1185g
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the branch
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          git diff --cached --stat | tail -n 1
+      - name: Delete the dangling links of the pieces
+        run: |
+          while read -r p; do
+            find "ftp/$p" -xtype l -print -delete
+          done < <(cut --delimiter=" " --fields=1 "$SESSION/sceaux.txt" | sort --unique)
+      - name: Download the published MIDI
+        run: bash "$SESSION/download-midi.sh" "$SESSION/sceaux.txt" published
+      - name: Check that the tooling finds no file to engrave
+        run: |
+          pieces=$(tr '\n' ' ' <"$SESSION/sceaux.txt")
+          nix develop --command make --keep-going --jobs=3 PIECES_UNDER="$pieces" pieces 2>&1 | tee logs/make.log
+          for piece in $pieces; do
+            printf '%s: %s\n' "$piece" "$(sed --quiet --regexp-extended 's/^ *\(status \. (.*)\)$/\1/p' "build/meta/$piece.scm")"
+            cat "build/logs/$piece.log"
+          done | tee logs/tooling.txt
+      - name: Engrave the main files
+        run: |
+          nix develop --command bash -c '
+            status=0
+            while read -r piece main; do
+              bash "$SESSION/engrave-sceaux.sh" "$piece" "$main" sceaux &
+            done <"$SESSION/sceaux-main.txt"
+            for job in $(jobs -p); do wait "$job" || status=1; done
+            exit "$status"'
+      - name: Show the errors
+        if: always()
+        run: find sceaux/logs -name '*.log' -exec grep --with-filename --line-number --ignore-case 'error\|fatal' {} + || true
+      - name: Compare the MIDI with the published MIDI
+        if: always()
+        run: |
+          KNOWN=$SESSION/sceaux-known.txt \
+            python3 -I "$SESSION/compare.py" published sceaux/midi "$SESSION/sceaux.txt" logs/compare
+      - name: Compare the MIDI with the head before
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-sceaux --dir before
+          tar --extract --file=before/evidence.tar --directory=before sceaux/midi sceaux/logs sceaux/pdf
+          KNOWN=$SESSION/sceaux-known-before.txt OLD_LABEL=before \
+            python3 -I "$SESSION/compare.py" before/sceaux/midi sceaux/midi "$SESSION/sceaux.txt" logs/compare-before
+      - name: Compare the MIDI files byte for byte and count the tempo warnings
+        if: always()
+        run: |
+          (cd before/sceaux/midi && find . -name '*.mid' | sort) >logs/midi-files.txt
+          while read -r f; do
+            if cmp --quiet "before/sceaux/midi/$f" "sceaux/midi/$f"; then
+              echo "same: $f"
+            else
+              echo "different: $f"
+            fi
+          done <logs/midi-files.txt >logs/compare-bytes.txt
+          grep '^different' logs/compare-bytes.txt || true
+          printf '%s of %s MIDI files identical byte for byte\n' "$(grep --count '^same' logs/compare-bytes.txt || true)" \
+            "$(wc --lines <logs/midi-files.txt)" | tee --append logs/compare-bytes.txt
+          for log in before/sceaux/logs/*/*.log before/sceaux/logs/*/*/*.log sceaux/logs/*/*.log sceaux/logs/*/*/*.log; do
+            if [[ -e $log ]]; then
+              printf '%s: %s\n' "$log" "$(grep --count tempoWholesPerMinuteAsMoment "$log" || true)"
+            fi
+          done | tee logs/tempo-warnings.txt
+      - name: Compare the warnings and the staff positions with the head before
+        if: always()
+        run: |
+          python3 -I "$SESSION/warnings.py" before/sceaux/logs sceaux/logs "$SESSION/sceaux.txt" | tee logs/compare-warnings.txt
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            python3 -I "$SESSION/layout.py" compare before/sceaux/pdf sceaux/pdf "$SESSION/sceaux.txt" | tee logs/compare-layout.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs sceaux build/logs build/meta
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-sceaux
+          path: mutopia/evidence.tar
+          retention-days: 30
+  entries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SESSION: ../sandbox/mutopia-fix-1185g
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the branch and the files of MutopiaProject#1183
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          git apply --index "$SESSION/entries.diff"
+          git diff --cached --stat | tail -n 1
+          git write-tree | tee logs/tree.txt
+      - name: Delete the dangling links of the pieces
+        run: |
+          while read -r p; do
+            find "ftp/$p" -xtype l -print -delete
+          done <"$SESSION/sceaux.txt"
+      - name: Download the published MIDI
+        run: bash "$SESSION/download-midi.sh" "$SESSION/sceaux.txt" published
+      - name: Engrave the pieces with the build of master
+        run: |
+          pieces=$(tr '\n' ' ' <"$SESSION/sceaux.txt")
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" \
+            check-pieces check-glyphs 2>&1 | tee logs/make.log
+      - name: Count the programming errors and warnings
+        if: always()
+        run: |
+          {
+            printf 'log\tback in MIDI time\tpage-turnable\tloose column\tover-full\tprogramming errors\twarnings\n'
+            find build/logs -name '*.log' | sort | while read -r log; do
+              printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$log" \
+                "$(grep --count 'Going back in MIDI time' "$log" || true)" \
+                "$(grep --count 'found a page-turnable place which was not breakable' "$log" || true)" \
+                "$(grep --count 'Loose column does not have right side to attach to' "$log" || true)" \
+                "$(grep --count 'compressing over-full page' "$log" || true)" \
+                "$(grep --count 'programming error' "$log" || true)" \
+                "$(grep --count --ignore-case 'warning' "$log" || true)"
+            done
+          } | tee logs/errors.tsv
+          find build/logs -name '*.log' -exec grep --with-filename --line-number 'programming error' {} + \
+            | tee logs/programming-errors.txt || true
+      - name: Compare the MIDI with the published MIDI
+        if: always()
+        run: |
+          KNOWN=$SESSION/sceaux-known.txt \
+            python3 -I "$SESSION/compare.py" published dist/ftp "$SESSION/sceaux.txt" logs/compare
+      - name: Compare the MIDI with the entries job of the run before
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-entries --dir before
+          tar --extract --file=before/evidence.tar --directory=before dist build/logs
+          KNOWN=$SESSION/sceaux-known-before.txt OLD_LABEL=before \
+            python3 -I "$SESSION/compare.py" before/dist/ftp dist/ftp "$SESSION/sceaux.txt" logs/compare-before
+          python3 -I "$SESSION/midibytes.py" before/dist/ftp dist/ftp "$SESSION/sceaux.txt" | tee logs/compare-midi-bytes.txt
+          python3 -I "$SESSION/warnings.py" before/build/logs build/logs "$SESSION/sceaux.txt" | tee logs/compare-warnings.txt
+      - name: Measure the gaps of every score in staff spaces
+        if: always()
+        run: |
+          mkdir -p allpdf
+          while read -r p; do
+            for z in "dist/ftp/$p"/*-pdfs.zip; do
+              [[ -e $z ]] || continue
+              paper=$(basename "$z" -pdfs.zip); paper=${paper##*-}
+              mkdir -p "allpdf/$p/$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "allpdf/$p/$paper"
+            done
+            for f in "dist/ftp/$p"/*.pdf; do
+              [[ -e $f ]] || continue
+              paper=$(basename "$f" .pdf); paper=${paper##*-}
+              mkdir -p "allpdf/$p/$paper"
+              cp -- "$f" "allpdf/$p/$paper/"
+            done
+          done <"$SESSION/sceaux.txt"
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            bash -c 'python3 -I "$SESSION/gaps.py" $(find allpdf -name "*.pdf" | sort)' | tee logs/gaps-all.txt
+      - if: always()
+        run: |
+          tar --create --file=evidence.tar logs build/logs build/meta \
+            $(sed 's|^|dist/ftp/|' "$SESSION/sceaux.txt" | xargs -r ls -d 2>/dev/null)
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-entries
+          path: mutopia/evidence.tar
+          retention-days: 30
+  sceaux-parts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SESSION: ../sandbox/mutopia-fix-1185g
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the branch
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          git diff --cached --stat | tail -n 1
+      - name: Delete the dangling links of the pieces
+        run: |
+          while read -r p; do
+            find "ftp/$p" -xtype l -print -delete
+          done < <(cut --delimiter=" " --fields=1 "$SESSION/sceaux.txt" | sort --unique)
+      - name: Engrave the parts
+        run: |
+          nix develop --command bash -c '
+            status=0
+            for piece in $(cut --delimiter=" " --fields=1 "$SESSION/sceaux-parts.txt" | sort --unique); do
+              bash "$SESSION/engrave-sceaux-parts.sh" "$piece" "$SESSION/sceaux-parts.txt" sceaux &
+            done
+            for job in $(jobs -p); do wait "$job" || status=1; done
+            exit "$status"'
+      - name: Show the errors
+        if: always()
+        run: find sceaux/logs -name '*.log' -exec grep --with-filename --line-number --ignore-case 'error\|fatal' {} + || true
+      - name: Count the tempo warnings
+        if: always()
+        run: |
+          for log in sceaux/logs/*/*.log sceaux/logs/*/*/*.log; do
+            if [[ -e $log ]]; then
+              printf '%s: %s\n' "$log" "$(grep --count tempoWholesPerMinuteAsMoment "$log" || true)"
+            fi
+          done | tee logs/tempo-warnings.txt
+      - name: Show the pages and the paper size of each score
+        if: always()
+        run: |
+          nix shell nixpkgs#poppler-utils --command bash -c '
+            find sceaux/pdf -name "*.pdf" | sort | while read -r f; do
+              printf "%s: %s\n" "$f" "$(pdfinfo "$f" | sed -nE "s/^(Pages|Page size): +//p" | paste --serial --delimiters=" ")"
+            done' | tee logs/pages.txt
+      - name: Compare the warnings and the staff positions with the head before
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-sceaux-parts --dir before
+          tar --extract --file=before/evidence.tar --directory=before logs/pages.txt sceaux/logs sceaux/pdf
+          diff before/logs/pages.txt logs/pages.txt && echo "pages and paper sizes as in run $BEFORE_RUN"
+          python3 -I "$SESSION/warnings.py" before/sceaux/logs sceaux/logs "$SESSION/sceaux.txt" | tee logs/compare-warnings.txt
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            python3 -I "$SESSION/layout.py" compare before/sceaux/pdf sceaux/pdf "$SESSION/sceaux.txt" | tee logs/compare-layout.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs sceaux/logs sceaux/pdf
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-sceaux-parts
+          path: mutopia/evidence.tar
+          retention-days: 30
+  pnc-pieces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SESSION: ../sandbox/mutopia-fix-1185g
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the branch, turn on point-and-click, and keep the converted copies
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          bash "$SESSION/pnc.sh"
+          while read -r p; do
+            find "ftp/$p" -xtype l -print -delete
+          done < <(cut --delimiter=" " --fields=1 "$SESSION/pieces.txt" | sort --unique)
+      - name: Engrave the pieces
+        run: |
+          pieces=$(tr '\n' ' ' <"$SESSION/pieces.txt")
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" \
+            check-pieces 2>&1 | tee logs/make.log
+      - name: Extract the PDFs and measure their gaps
+        if: always()
+        run: |
+          mkdir -p pdf
+          while read -r p; do
+            for z in "dist/ftp/$p"/*-pdfs.zip; do
+              [[ -e $z ]] || continue
+              paper=$(basename "$z" -pdfs.zip); paper=${paper##*-}
+              mkdir -p "pdf/$p/$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "pdf/$p/$paper"
+            done
+            for f in "dist/ftp/$p"/*.pdf; do
+              [[ -e $f ]] || continue
+              paper=$(basename "$f" .pdf); paper=${paper##*-}
+              mkdir -p "pdf/$p/$paper"
+              cp -- "$f" "pdf/$p/$paper/"
+            done
+          done <"$SESSION/pieces.txt"
+          find pdf -name '*.pdf' | sort | tee logs/pdfs.txt | wc -l
+          find build/ly -name '*.ly' | wc -l
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            bash -c 'python3 -I "$SESSION/gaps.py" $(cat logs/pdfs.txt)' | tee logs/gaps.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs pdf build/ly build/logs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-pnc-pieces
+          path: mutopia/evidence.tar
+          retention-days: 30
+  pnc-sceaux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SESSION: ../sandbox/mutopia-fix-1185g
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the branch and make scripts with point-and-click that keep the converted files
+        run: |
+          mkdir -p logs pnc
+          git apply --index "$SESSION/ftp.diff"
+          while read -r p; do
+            find "ftp/$p" -xtype l -print -delete
+          done < <(cut --delimiter=" " --fields=1 "$SESSION/sceaux.txt" | sort --unique)
+          for s in engrave-sceaux.sh engrave-sceaux-parts.sh; do
+            sed --expression='s/-dno-point-and-click/-dpoint-and-click/' \
+              --expression='s|^rm -rf -- "\$work"$|mkdir -p -- "$out/ly/$piece" \&\& cp -r -- "$dir/." "$out/ly/$piece/" \&\& rm -rf -- "$work"|' \
+              "$SESSION/$s" >"pnc/$s"
+            diff "$SESSION/$s" "pnc/$s" || true
+            test "$(grep --count 'dpoint-and-click' "pnc/$s")" = 1
+            test "$(grep --count 'out/ly' "pnc/$s")" = 1
+          done
+      - name: Engrave the main files and the parts
+        run: |
+          nix develop --command bash -c '
+            status=0
+            while read -r piece main; do
+              bash pnc/engrave-sceaux.sh "$piece" "$main" sceaux-main &
+            done <"$SESSION/sceaux-main.txt"
+            for piece in $(cut --delimiter=" " --fields=1 "$SESSION/sceaux-parts.txt" | sort --unique); do
+              bash pnc/engrave-sceaux-parts.sh "$piece" "$SESSION/sceaux-parts.txt" sceaux-parts &
+            done
+            for job in $(jobs -p); do wait "$job" || status=1; done
+            exit "$status"'
+      - name: Measure the gaps
+        if: always()
+        run: |
+          find sceaux-main/pdf sceaux-parts/pdf -name '*.pdf' | sort | tee logs/pdfs.txt | wc -l
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
+            bash -c 'python3 -I "$SESSION/gaps.py" $(cat logs/pdfs.txt)' | tee logs/gaps.txt
+      - if: always()
+        run: tar --create --file=evidence.tar logs sceaux-main sceaux-parts
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-pnc-sceaux
+          path: mutopia/evidence.tar
+          retention-days: 30
+  scan:
+    needs: [pnc-pieces, pnc-sceaux]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1185g
+      SHARDS: 16
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: evidence-pnc-*
+          path: in
+      - name: Extract the PDFs
+        run: |
+          for t in in/*/evidence.tar; do
+            d=x/$(basename "$(dirname "$t")")
+            mkdir -p "$d"
+            tar --extract --file="$t" --directory="$d"
+          done
+          find x -name '*.pdf' | sort >pdfs.txt
+          wc -l pdfs.txt
+      - name: Scan the pages of this shard
+        run: |
+          mkdir -p out
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])' --command bash -c '
+            set -o errexit -o pipefail
+            python3 -I - pdfs.txt "$SHARDS" "${{ matrix.shard }}" >ranges.txt <<'"'"'PY'"'"'
+          import sys, pymupdf
+          paths = open(sys.argv[1]).read().split()
+          shards, shard = int(sys.argv[2]), int(sys.argv[3])
+          k = 0
+          for path in paths:
+              n = pymupdf.open(path).page_count
+              for first in range(1, n + 1, 6):
+                  if k % shards == shard:
+                      print(path, first, min(first + 5, n))
+                  k += 1
+          PY
+            wc -l ranges.txt
+            i=0
+            while read -r path first last; do
+              i=$((i + 1))
+              label=${path#x/}
+              printf "%s\0%s\0%s\0%s\0%s\0" "out/$i.tsv" "$label" "$path" "$first" "$last"
+            done <ranges.txt | xargs --null --max-args=5 --max-procs="$(nproc)" python3 -I "$SESSION/scan.py"
+            cat out/*.tsv >"scan-${{ matrix.shard }}.tsv" || : >"scan-${{ matrix.shard }}.tsv"
+            wc -l "scan-${{ matrix.shard }}.tsv"'
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scan-${{ matrix.shard }}
+          path: |
+            scan-${{ matrix.shard }}.tsv
+            ranges.txt
+          retention-days: 30
+  rotscan:
+    needs: [pnc-pieces]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1185g
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v7
+        with:
+          name: evidence-pnc-pieces
+          path: in
+      - name: Scan the turned pages of the landscape pieces and measure their gaps
+        run: |
+          mkdir -p x out
+          tar --extract --file=in/evidence.tar --directory=x pdf
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])' --command bash -c '
+            set -o errexit -o pipefail
+            cd x
+            while read -r p; do
+              n=${p//\//_}
+              python3 -I "$SESSION/rotscan.py" "$SESSION/collide.py" "$SESSION/gaps.py" "../out/$n.tsv" $(find "pdf/$p" -name "*.pdf" | sort) &
+            done <"$SESSION/landscape.txt"
+            for job in $(jobs -p); do wait "$job"; done
+            cd ..
+            wc -l out/*.tsv
+            for g in out/*.gaps; do echo "== $g"; cat "$g"; done'
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rotscan
+          path: out
+          retention-days: 30
+  sceaux-variants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: messiah-pt
+            pieces: HandelGF/HWV56/Messiah
+          - variant: messiah-nulls
+            pieces: HandelGF/HWV56/Messiah
+          - variant: phaeton-pt
+            pieces: LullyJB/LWV61/LWV61Phaeton
+          - variant: phaeton-bar
+            pieces: LullyJB/LWV61/LWV61Phaeton
+          - variant: upcase
+            pieces: HandelGF/HWV56/Messiah LullyJB/LWV61/LWV61Phaeton RoyerJNP/PremierLivre
+    env:
+      SESSION: ../sandbox/mutopia-fix-1185g
+      PIECES: ${{ matrix.pieces }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply the branch, the files of MutopiaProject#1183, and the variant
+        run: |
+          mkdir -p logs
+          git apply --index "$SESSION/ftp.diff"
+          git apply --index "$SESSION/entries.diff"
+          git apply --index --verbose "$SESSION/sx-variants/${{ matrix.variant }}.diff"
+          git diff --cached --stat HEAD | tail -n 1
+          for p in $PIECES; do
+            find "ftp/$p" -xtype l -print -delete
+          done
+      - name: Engrave the pieces with the build at TOOLING
+        run: |
+          nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" \
+            check-pieces 2>&1 | tee logs/make.log
+      - if: always()
+        run: |
+          tar --create --file=evidence.tar logs build/logs build/meta \
+            $(for p in $PIECES; do ls -d "dist/ftp/$p" 2>/dev/null; done)
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-sv-${{ matrix.variant }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+  sceaux-compare:
+    needs: [entries, sceaux-variants]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1185g
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: evidence-*
+          path: in
+      - name: Compare each variant with the entries job
+        run: |
+          for name in entries sv-messiah-pt sv-messiah-nulls sv-phaeton-pt sv-phaeton-bar sv-upcase; do
+            mkdir -p "x/$name"
+            tar --extract --file="in/evidence-$name/evidence.tar" --directory="x/$name" build/logs dist
+          done
+          mkdir -p out
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command bash -c '
+            set -o errexit -o pipefail
+            status=0
+            while read -r name pieces; do
+              echo "=== $name"
+              python3 -I "$SESSION/sxcompare.py" x/entries "x/sv-$name" $pieces | tee "out/$name.txt" || status=1
+            done <<LIST
+          messiah-pt HandelGF/HWV56/Messiah
+          messiah-nulls HandelGF/HWV56/Messiah
+          phaeton-pt LullyJB/LWV61/LWV61Phaeton
+          phaeton-bar LullyJB/LWV61/LWV61Phaeton
+          upcase HandelGF/HWV56/Messiah LullyJB/LWV61/LWV61Phaeton RoyerJNP/PremierLivre
+          LIST
+            exit "$status"'
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sceaux-compare
+          path: out
+          retention-days: 30
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1185g
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build piece and the formatter of the flake at TOOLING
+        run: |
+          mkdir -p ../logs
+          nix build .#piece --out-link ../piece-tool
+          nix build .#formatter.x86_64-linux --out-link ../fmt-tool
+          readlink ../piece-tool ../fmt-tool | tee ../logs/tools.txt
+      - name: Make each update commit of the branch again
+        run: |
+          git fetch --quiet "$SESSION/series.bundle" regen-1185g
+          head=$(git rev-parse FETCH_HEAD)
+          git log --oneline "$TOOLING..$head" | tee ../logs/series.txt | wc -l
+          git checkout --quiet --detach "$head"
+          bash "$SESSION/reproduce.sh" "$SESSION" "$TOOLING" "$head" ../piece-tool/bin/piece \
+            ../fmt-tool/bin/treefmt ../logs/reproduce | tee ../logs/reproduce.txt
+      - if: always()
+        run: rm -rf -- ../logs/reproduce/eng
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reproduce
+          path: logs
+          retention-days: 30
+  ci-pieces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1185g
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: sandbox = true
+      - name: Check out the head
+        run: |
+          mkdir -p ../logs
+          git fetch --quiet "$SESSION/series.bundle" regen-1185g
+          git checkout --quiet --detach FETCH_HEAD
+          git rev-parse HEAD 'HEAD^{tree}' | tee ../logs/head.txt
+      - name: Run the pieces job of CI, piece build --changed TOOLING
+        run: |
+          set +o errexit
+          nix run .#piece -- build --changed "$TOOLING" 2>&1 | tee ../logs/ci-pieces.log
+          printf 'status %s\n' "${PIPESTATUS[0]}" | tee --append ../logs/ci-pieces.log
+          printf 'built: %s\n' "$(grep --count '^built ' ../logs/ci-pieces.log)"
+          grep 'nix build failed\|no file to engrave\|skipped' ../logs/ci-pieces.log
+          exit 0
+      - name: Build the three editions with the files of MutopiaProject#1183
+        run: |
+          git apply --index "$SESSION/entries.diff"
+          git -c user.name=sandbox -c user.email=sandbox@localhost commit --quiet \
+            --message='scratch merge of the score files of MutopiaProject#1183'
+          nix run .#piece -- build ftp/HandelGF/HWV56/Messiah ftp/LullyJB/LWV61/LWV61Phaeton \
+            ftp/RoyerJNP/PremierLivre 2>&1 | tee ../logs/entries-build.log
+          find engraved -type f | sort | tee ../logs/entries-files.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-pieces
+          path: logs
+          retention-days: 30
+  minimal-old:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [2.10.33-1, 2.12.3-1]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install LilyPond ${{ matrix.version }} of lilypond.org
+        run: |
+          curl --silent --fail --location --retry 3 --output lilypond.sh \
+            "https://lilypond.org/download/binaries/linux-64/lilypond-${{ matrix.version }}.linux-64.sh"
+          sh lilypond.sh --batch --prefix "$HOME/lily" 2>&1 | tail -n 5
+      - name: Engrave the minimal files
+        run: |
+          version=${{ matrix.version }}
+          version=${version%-*}
+          mkdir -p out
+          "$HOME/lily/bin/lilypond" --version | head -n 1 | tee out/version.txt
+          for f in mutopia-fix-1185g/minimal/*.ly; do
+            n=$(basename "$f" .ly)
+            sed "s/^\\\\version \"[0-9.]*\"/\\\\version \"$version\"/" "$f" >"out/$n.ly"
+            (cd out && "$HOME/lily/bin/lilypond" -o "$n" "$n.ly" >"$n.log" 2>&1) || echo "lilypond failed on $n"
+            printf '%s: page-turnable %s, loose column %s\n' "$n" \
+              "$(grep --count 'page-turnable place which was not breakable' "out/$n.log" || true)" \
+              "$(grep --count 'Loose column does not have right side' "out/$n.log" || true)"
+          done | tee out/counts.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: minimal-${{ matrix.version }}
+          path: out
+          retention-days: 30
+  minimal-current:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the minimal files with LilyPond 2.26.0
+        working-directory: mutopia
+        run: |
+          mkdir -p ../out
+          nix develop --command lilypond --version | head -n 1 | tee ../out/version.txt
+          for f in ../sandbox/mutopia-fix-1185g/minimal/*.ly; do
+            n=$(basename "$f" .ly)
+            sed 's/^\\version "[0-9.]*"/\\version "2.26.0"/' "$f" >"../out/$n.ly"
+            (cd ../out && nix develop ../mutopia --command lilypond -o "$n" "$n.ly" >"$n.log" 2>&1) || echo "lilypond failed on $n"
+            printf '%s: page-turnable %s, loose column %s\n' "$n" \
+              "$(grep --count 'page-turnable place which was not breakable' "../out/$n.log" || true)" \
+              "$(grep --count 'Loose column does not have right side' "../out/$n.log" || true)"
+          done | tee ../out/counts.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: minimal-2.26.0
+          path: out
+          retention-days: 30

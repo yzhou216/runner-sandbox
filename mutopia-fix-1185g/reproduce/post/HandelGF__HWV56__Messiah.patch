@@ -1,0 +1,22 @@
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/music-commands.ily
+@@ -185,8 +185,7 @@
+ 
+ midiTempo =
+ #(define-music-function (quater-nb-par-min) (number?)
+-   #{ \set Score . tempoWholesPerMinuteAsMoment =
+-      #(ly:make-moment (/ quater-nb-par-min 4) 1 0 1) #})
++   #{ \set Score.tempoWholesPerMinute = #(/ quater-nb-par-min 4) #})
+ 
+ %%%
+ %%% On-demand hara-kiri
+@@ -244,7 +243,8 @@
+      (let ((pitches '()))
+        (music-map (lambda (m)
+                     (if (eqv? (ly:music-property m 'name) 'NoteEvent)
+-                        (set! pitches (cons (ly:music-property m 'pitch) pitches))))
++                        (set! pitches (cons (ly:music-property m 'pitch) pitches)))
++                    m)
+                   chord)
+        (let ((chord16. (make-music 'EventChord
+                                    'elements (map (lambda (pitch)

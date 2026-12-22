@@ -1,0 +1,70 @@
+--- a/ftp/BachJS/BWV639/Ich_ruf_zu_dir2-dir/Ich_ruf_zu_dir2.ly
++++ b/ftp/BachJS/BWV639/Ich_ruf_zu_dir2-dir/Ich_ruf_zu_dir2.ly
+@@ -5,6 +5,9 @@
+ #(set-default-paper-size "a4" 'landscape)
+ #(set-global-staff-size 16.1)
+ 
++a = \rtoe
++qq = \lheel
++
+ global = {  \key fa \minor   \time 4/4 }
+ 
+ choral = \relative do'' {
+@@ -103,40 +106,40 @@
+   \global
+   \clef "bass"
+   \repeat volta 2 {
+-    \partial 4 \once \override TextScript.extra-offset = #'(-4 . 0)  fa8\ltoe ^\markup\tiny\italic{"sempre staccato"} fa
++    \partial 4 \once \override TextScript.extra-offset = #'(-4 . 0)  fa8_\a ^\markup\tiny\italic{"sempre staccato"} fa
+ 
+     %1
+-    fa'\rtoe [ fa ] fa\rtoe [ mi!\ltoe ] fa\rtoe [ fa ] fa mib!\rtoe
++    fa'^\a [ fa ] fa^\a [ mi!_\a ] fa^\a [ fa ] fa mib!^\a
+     %2
+-    reb\ltoe [ reb ] reb [ reb ] do\ltoe [ do\ltoe ] fa\rtoe fa\ltoe
++    reb_\a [ reb ] reb [ reb ] do_\a [ do_\a ] fa^\a fa_\a
+     %3
+-    do'\rtoe [ do ] do [ do ] do [ do ] sib\rtoe la\ltoe
++    do'^\a [ do ] do [ do ] do [ do ] sib^\a la_\a
+     %4
+-    sib\rtoe [ lab!\rtoe ] sol\rheel [ fa\ltoe ]
++    sib^\a [ lab!^\a ] sol^\qq [ fa_\a ]
+   }
+   \alternative {
+-    {     mi!\ltoe [ do\ltoe ] }
+-    {  mi!\ltoe [ fa\rtoe ] do\ltoe do\ltoe }
++    {     mi!_\a [ do_\a ] }
++    {  mi!_\a [ fa^\a ] do_\a do_\a }
+   }
+-  reb\ltoe [ reb ] mib\ltoe [ mib\ltoe ] lab\rtoe [ mib\ltoe ] fa\rtoe reb\ltoe
++  reb_\a [ reb ] mib_\a [ mib_\a ] lab^\a [ mib_\a ] fa^\a reb_\a
+   %6
+-  mib\rtoe [ do\ltoe ] reb\ltoe [ mib\rtoe ] lab,\ltoe [ lab\ltoe ] mi!\ltoe mi\ltoe
++  mib^\a [ do_\a ] reb_\a [ mib^\a ] lab,_\a [ lab_\a ] mi!_\a mi_\a
+   %7
+-  fa\ltoe [ fa\ltoe ] fa'\rtoe [ fa\rtoe ] fa\rtoe [ mi!\ltoe ] fa\rtoe reb\ltoe
++  fa_\a [ fa_\a ] fa'^\a [ fa^\a ] fa^\a [ mi!_\a ] fa^\a reb_\a
+   %8
+-  sib\ltoe [ sol\ltoe ] do\rtoe [ do\ltoe ] reb!\ltoe [ reb] reb [reb\ltoe ]
++  sib_\a [ sol_\a ] do^\a [ do_\a ] reb!_\a [ reb] reb [reb_\a ]
+   %9
+-  re!\ltoe [ re\ltoe] mib\rtoe [mib\rtoe ] la,!\ltoe [ la] si\ltoe [si ]
++  re!_\a [ re_\a] mib^\a [mib^\a ] la,!_\a [ la] si_\a [si ]
+   %10
+-  do\rtoe [ do\rtoe] sib!\ltoe [sib ] lab [ lab] sol [sol\ltoe ]
++  do^\a [ do^\a] sib!_\a [sib ] lab [ lab] sol [sol_\a ]
+   %11
+-  fa\lheel [fa\lheel] mib\ltoe [mib\ltoe] re!\ltoe [re] mib [mib\ltoe]
++  fa_\qq [fa_\qq] mib_\a [mib_\a] re!_\a [re] mib [mib_\a]
+   %12
+-  lab\rtoe [lab\rtoe] solb\ltoe [solb] fa [fa\ltoe] sib\rtoe [sib\rtoe]
++  lab^\a [lab^\a] solb_\a [solb] fa [fa_\a] sib^\a [sib^\a]
+   %13
+-  sib\rtoe [ lab\ltoe ] lab\ltoe [ sol\ltoe ] sol\ltoe [ fa\ltoe ] reb'\rtoe [ reb\rtoe ]
++  sib^\a [ lab_\a ] lab_\a [ sol_\a ] sol_\a [ fa_\a ] reb'^\a [ reb^\a ]
+   %14
+-  \partial 2. si\ltoe [ si\ltoe ] do\rtoe [ do\rtoe ] fa,4\ltoe
++  \partial 2. si_\a [ si_\a ] do^\a [ do^\a ] fa,4_\a
+ }
+ 
+ titre = "Ich ruf zu Dir, Herr Jesus Christ "

@@ -1,0 +1,75 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
+index c6a70db31..77848a9a5 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/markup.ily
+@@ -208,8 +208,18 @@
+           (group-by-2 (string->list lower-case-accented-string) (list)))
+          (upper-case-accented-chars
+           (group-by-2 (string->list upper-case-accented-string) (list))))
+-     ;; Guile 2 and later upcase accented letters themselves
+-     (set! string-upper-case string-upcase)
++     (set! string-upper-case
++           (lambda (str)
++             (define (replace-chars str froms tos)
++               (if (null? froms)
++                   str
++                   (replace-chars (regexp-substitute/global #f (car froms) str
++                                                            'pre (car tos) 'post)
++                                  (cdr froms)
++                                  (cdr tos))))
++             (string-upcase (replace-chars str
++                                           lower-case-accented-chars
++                                           upper-case-accented-chars))))
+      (set! accented-char-upper-case?
+            (lambda (char1 char2)
+              (member (string char1 char2) upper-case-accented-chars string=?)))
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
+index c6a70db31..77848a9a5 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
+@@ -208,8 +208,18 @@
+           (group-by-2 (string->list lower-case-accented-string) (list)))
+          (upper-case-accented-chars
+           (group-by-2 (string->list upper-case-accented-string) (list))))
+-     ;; Guile 2 and later upcase accented letters themselves
+-     (set! string-upper-case string-upcase)
++     (set! string-upper-case
++           (lambda (str)
++             (define (replace-chars str froms tos)
++               (if (null? froms)
++                   str
++                   (replace-chars (regexp-substitute/global #f (car froms) str
++                                                            'pre (car tos) 'post)
++                                  (cdr froms)
++                                  (cdr tos))))
++             (string-upcase (replace-chars str
++                                           lower-case-accented-chars
++                                           upper-case-accented-chars))))
+      (set! accented-char-upper-case?
+            (lambda (char1 char2)
+              (member (string char1 char2) upper-case-accented-chars string=?)))
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
+index c6a70db31..77848a9a5 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
+@@ -208,8 +208,18 @@
+           (group-by-2 (string->list lower-case-accented-string) (list)))
+          (upper-case-accented-chars
+           (group-by-2 (string->list upper-case-accented-string) (list))))
+-     ;; Guile 2 and later upcase accented letters themselves
+-     (set! string-upper-case string-upcase)
++     (set! string-upper-case
++           (lambda (str)
++             (define (replace-chars str froms tos)
++               (if (null? froms)
++                   str
++                   (replace-chars (regexp-substitute/global #f (car froms) str
++                                                            'pre (car tos) 'post)
++                                  (cdr froms)
++                                  (cdr tos))))
++             (string-upcase (replace-chars str
++                                           lower-case-accented-chars
++                                           upper-case-accented-chars))))
+      (set! accented-char-upper-case?
+            (lambda (char1 char2)
+              (member (string char1 char2) upper-case-accented-chars string=?)))

@@ -1,0 +1,28 @@
+diff --git c/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly i/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
+index ee501cd29..3ab92f0e5 100644
+--- c/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
++++ i/ftp/BachJS/BWV625/ChristlagMut/ChristlagMut.ly
+@@ -295,19 +295,19 @@ pedale = \relative do {
+       <<
+         \context Staff = dessus <<
+           \new Voice
+-          \set Staff.midiInstrument = "oboe" \choral
++          { \set Staff.midiInstrument = "oboe" } \choral
+           \new Voice
+-          \set Staff.midiInstrument = "church organ" \alto
++          { \set Staff.midiInstrument = "church organ" } \alto
+         >>
+         \context Staff = basse {
+           \new Voice
+-          \set Staff.midiInstrument = "church organ" \tenor
++          { \set Staff.midiInstrument = "church organ" } \tenor
+         }
+       >>
+     }
+     \context Staff = pedal {
+       \context Voice
+-      \set Staff.midiInstrument = "church organ"\pedale
++      { \set Staff.midiInstrument = "church organ" }\pedale
+     }
+     \new Staff {
+       \set Staff.midiInstrument = "church organ"

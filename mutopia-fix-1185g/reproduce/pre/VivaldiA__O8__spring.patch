@@ -1,0 +1,126 @@
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly i/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly
+index c22107343..d6b7b0881 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly
++++ i/ftp/VivaldiA/O8/spring/spring-lys/spring1a.ly
+@@ -1,4 +1,3 @@
+-#(ly:set-option 'old-relative)
+ \version "2.12.3"
+ ViolinoPrimoSpringOne =  {
+   \clef violin
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly i/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly
+index d15e32b2f..67287303c 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly
++++ i/ftp/VivaldiA/O8/spring/spring-lys/spring1b.ly
+@@ -1,4 +1,3 @@
+-#(ly:set-option 'old-relative)
+ \version "2.12.3"
+ ViolinoSecondoSpringOne =  {
+   \clef violin
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly i/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly
+index a2081ef34..3dcb5cadf 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly
++++ i/ftp/VivaldiA/O8/spring/spring-lys/spring1c.ly
+@@ -1,4 +1,3 @@
+-#(ly:set-option 'old-relative)
+ \version "2.12.3"
+ AltoViolaSpringOne =  {
+   \clef alto
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly i/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly
+index c7c23bede..325e320e6 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly
++++ i/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly
+@@ -1,4 +1,3 @@
+-#(ly:set-option 'old-relative)
+ \version "2.12.3"
+ ViolinoPrimoSpringTwo =  {
+   \clef violin
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly i/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly
+index c045b0805..62f9284b1 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly
++++ i/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly
+@@ -1,4 +1,3 @@
+-#(ly:set-option 'old-relative)
+ \version "2.12.3"
+ ViolinoSecondoSpringTwo =  {
+   \clef violin
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly i/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly
+index 56a28c46f..c18ba926a 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly
++++ i/ftp/VivaldiA/O8/spring/spring-lys/spring2c.ly
+@@ -1,4 +1,3 @@
+-#(ly:set-option 'old-relative)
+ \version "2.12.3"
+ AltoViolaSpringTwo =  {
+   \clef alto
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly i/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
+index 64ec6b677..9810bd8a4 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
++++ i/ftp/VivaldiA/O8/spring/spring-lys/spring3.ly
+@@ -1,4 +1,3 @@
+-#(ly:set-option 'old-relative)
+ \version "2.12.3"
+ ViolinoPrincipaleSpringThree =  {
+   \clef violin
+@@ -35,7 +34,7 @@ ViolinoPrincipaleSpringThree =  {
+     <<
+       \context Voice = "soloup" { \stemUp cis4. }
+       \context Voice = "solodown" { \stemDown e,8._"Tutti" fis16 e8 }
+-    >> e,4 fis8
++    >> e4 fis8
+     fis4. ( gis4) fis8 |
+     e8. fis16 e8 e4 fis8	fis4. ( gis4) fis8 |
+     e8. fis16 gis8 gis8. fis16 e8	e4.\trill dis4. |
+@@ -92,7 +91,7 @@ ViolinoPrincipaleSpringThree =  {
+         gis8 fis e  gis fis e
+       }
+     >>
+-    b8 gis b  b16 ( cis  dis8) e-| |
++    b'8 gis b  b16 ( cis  dis8) e-| |
+     b8 gis b  b16 ( cis  dis8) e-|	a, fis a  a16 ( b  cis8) dis-| |
+     % 50
+     a fis a  a16 ( b  cis8) dis-|	gis, e gis  gis16 ( a  b8) cis-| |
+@@ -134,7 +133,7 @@ ViolinoPrincipaleSpringThree =  {
+       \context Voice = "solodown" { \stemDown b,4. }
+     >>
+     \key e \major
+-    gis8._"Tutti" a16 gis8  gis4 a8 |
++    gis'8._"Tutti" a16 gis8  gis4 a8 |
+     % 80
+     a4. ( b4) a8	gis8. a16 gis8  gis4 a8 |
+     a4. ( b4) a8	gis8. a16 b8  b8. a16 gis8 |
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly i/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly
+index b300765f3..fbb63154d 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly
++++ i/ftp/VivaldiA/O8/spring/spring-lys/spring3a.ly
+@@ -1,4 +1,3 @@
+-#(ly:set-option 'old-relative)
+ \version "2.12.3"
+ ViolinoPrimoSpringThree =  {
+   \clef violin
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly i/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly
+index 68d3a5f28..4cc8cbbe2 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly
++++ i/ftp/VivaldiA/O8/spring/spring-lys/spring3b.ly
+@@ -1,4 +1,3 @@
+-#(ly:set-option 'old-relative)
+ \version "2.12.3"
+ ViolinoSecondoSpringThree =  {
+   \clef violin
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly i/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly
+index 535ba085e..d8323440f 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly
++++ i/ftp/VivaldiA/O8/spring/spring-lys/spring3c.ly
+@@ -1,4 +1,3 @@
+-#(ly:set-option 'old-relative)
+ \version "2.12.3"
+ AltoViolaSpringThree =  {
+   \clef alto
+diff --git c/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly i/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly
+index a1f8ae6ff..99bdac36c 100644
+--- c/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly
++++ i/ftp/VivaldiA/O8/spring/spring-lys/spring3d.ly
+@@ -1,4 +1,3 @@
+-#(ly:set-option 'old-relative)
+ \version "2.12.3"
+ 
+ VioloncelloSpringThree =  {

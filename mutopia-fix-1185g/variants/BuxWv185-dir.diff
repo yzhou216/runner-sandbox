@@ -1,0 +1,82 @@
+--- a/ftp/BuxtehudeD/Wv185/BuxWv185-dir/BuxWv185.ly
++++ b/ftp/BuxtehudeD/Wv185/BuxWv185-dir/BuxWv185.ly
+@@ -13,6 +13,9 @@
+ ofm = {\once \override Fingering.extra-offset = #'( 0 . -1 )}
+ offm = {\once \override Fingering.extra-offset = #'( 0 . -2 )}
+ 
++a = \rtoe
++qq = \lheel
++
+ global = {
+   \key sol \minor   %\override Score.Fingering.color = #white
+   \override Score.Fingering.font-size = #-3
+@@ -192,49 +195,49 @@
+   |%1 mmm
+   r2 r4 sol
+   |%2 mmm
+-  sol'2 mib\ltoe
++  sol'2 mib_\a
+   |%3 mmm
+-  re\lheel mib4\rtoe do\lheel
++  re_\qq mib4^\a do_\qq
+   |%4 mmm
+-  sib4.\ltoe do8\lheel re2\rtoe
++  sib4._\a do8_\qq re2^\a
+   |%5 mmm
+-  r2 mib\ltoe
++  r2 mib_\a
+   |%6 mmm
+-  fa4 fa\rheel sol4.\rtoe fa8\rheel
++  fa4 fa^\qq sol4.^\a fa8^\qq
+   |%7 mmm
+-  mib\ltoe re\lheel do\ltoe sib\rtoe la4\ltoe sib\rtoe
++  mib_\a re_\qq do_\a sib^\a la4_\a sib^\a
+   |%8 mmm
+-  mib,\ltoe fa\lheel sol2\ltoe
++  mib,_\a fa_\qq sol2_\a
+   |%9 mmm
+-  la2.\ltoe la4
++  la2._\a la4
+   |%10 mmm
+   sib la sol2
+   |%11 mmm
+-  la4 sib\rtoe mib,\ltoe fa\lheel
++  la4 sib^\a mib,_\a fa_\qq
+   |%12 mmm
+-  sib2\rtoe r2
++  sib2^\a r2
+   |%13 mmm
+-  r2 r4 sol'\ltoe
++  r2 r4 sol'_\a
+   |%14 mmm
+-  sib8\rtoe sib la\rheel sib  do4\rheel sib\rtoe
++  sib8^\a sib la^\qq sib  do4^\qq sib^\a
+   |%15 mmm
+-  sol\ltoe la\rheel sib2\rtoe~
++  sol_\a la^\qq sib2^\a~
+   |%16 mmm
+-  sib4 la\rheel sib\rtoe re,\ltoe
++  sib4 la^\qq sib^\a re,_\a
+   |%17 mmm
+-  mib\rtoe mi\rheel fa\rtoe fa,\ltoe
++  mib^\a mi^\qq fa^\a fa,_\a
+   |%18 mmm
+-  sib2\rtoe r
++  sib2^\a r
+   |%19 mmm
+   R1
+   |%20 mmm
+-  r4 sol'\rtoe fa8\rheel sol\rtoe fa\rheel mib\ltoe
++  r4 sol'^\a fa8^\qq sol^\a fa^\qq mib_\a
+   |%21 mmm
+-  re4\lheel sol\rtoe mib\ltoe fa\rtoe
++  re4_\qq sol^\a mib_\a fa^\a
+   |%22 mmm
+-  re\ltoe mib\rtoe do\ltoe re\rtoe
++  re_\a mib^\a do_\a re^\a
+   |%23 mmm
+-  sib4.\ltoe do8\lheel re2\rtoe
++  sib4._\a do8_\qq re2^\a
+   |%24 mmm
+   sol,1 \fermata
+   \set Score.midiInstrument = "church organ"

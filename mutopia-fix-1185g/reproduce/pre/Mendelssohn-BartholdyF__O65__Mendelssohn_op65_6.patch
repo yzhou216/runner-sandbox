@@ -1,0 +1,29 @@
+diff --git c/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly i/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
+index 5b39d0c7f..3e42ecc74 100644
+--- c/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
++++ i/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
+@@ -490,18 +490,18 @@ pieds =    \relative do {
+     \new PianoStaff {
+       <<
+         \context Staff = dessus <<
+-          \new Voice  \set Staff.midiInstrument = "oboe" \soprano
+-          \new Voice  \set Staff.midiInstrument = "church organ" \alto
++          \new Voice  { \set Staff.midiInstrument = "oboe" } \soprano
++          \new Voice  { \set Staff.midiInstrument = "church organ" } \alto
+         >>
+         \context Staff = gauche <<
+-          \new Voice \set Staff.midiInstrument = "church organ" \tenor
+-          \new Voice \set Staff.midiInstrument = "church organ" \basse
++          \new Voice { \set Staff.midiInstrument = "church organ" } \tenor
++          \new Voice { \set Staff.midiInstrument = "church organ" } \basse
+         >>
+       >>
+     }
+     \context Staff = pedal <<
+-      \new Voice \set Staff.midiInstrument = "church organ" \pieds
+-      \new Voice  \set Staff.midiInstrument = "clarinet" \transpose do' do \pieds
++      \new Voice { \set Staff.midiInstrument = "church organ" } \pieds
++      \new Voice  { \set Staff.midiInstrument = "clarinet" } \transpose do' do \pieds
+     >>
+   >>
+   \midi {  tempoWholesPerMinute = #(ly:make-moment 50 4) }

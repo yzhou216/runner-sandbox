@@ -1,0 +1,12 @@
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
+@@ -185,8 +185,7 @@
+ 
+ midiTempo =
+ #(define-music-function (quater-nb-par-min) (number?)
+-   #{ \set Score . tempoWholesPerMinuteAsMoment =
+-      #(ly:make-moment (/ quater-nb-par-min 4) 1 0 1) #})
++   #{ \set Score.tempoWholesPerMinute = #(/ quater-nb-par-min 4) #})
+ 
+ %%%
+ %%% On-demand hara-kiri

@@ -1,0 +1,62 @@
+--- a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
+@@ -223,7 +223,7 @@
+     \override Script.extra-offset = #'(0.0 . 1.0)
+     | e4.(\trill  d16[  e)] f4.(\trill  e16[  f)]
+     | g4.(\trill  f16[  g)] a4.(\trill  g16[  a)]
+-    | b4.(\trill\deprecatedcresc  a16[  b)] c4 r
++    | b4.(\trill\cresc  a16[  b)] c4 r
+     \revert Script.extra-offset
+     | r8  a,,[-\parenthesize \f f a]  c[ f a c]
+     |  f[ a c a]  f[ c a f]
+@@ -241,7 +241,7 @@
+     >>
+     | c4 r r2
+     | R1
+-    | a'2.(\deprecatedcresc  f8.[  d16)]
++    | a'2.(\cresc  f8.[  d16)]
+     |  e16[ g c g]  c[ g e c]  b[\f d f d]  b[ g f d]
+     | c4 c' c, r
+   }
+--- a/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
+@@ -73,7 +73,7 @@
+         | \oneVoice d,)
+       }
+     >> g4 g g g8 ~
+-    | \lowerText  g[\deprecatedcresc g g g] g4 r
++    | \lowerText  g[\cresc g g g] g4 r
+     | r8  gis![ gis gis] gis4 r
+     | r8  a[ a a] a4 r
+ 
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
+@@ -84,7 +84,7 @@
+     | e e4 e e e8(
+     |  d) d4 d d d8 ~
+     | d f4 f f f8(
+-    | \lowerText   e)[\deprecatedcresc e e e] e4 r
++    | \lowerText   e)[\cresc e e e] e4 r
+     | r8  e[ e e] e4 r
+     | r8  fis![ fis fis] fis4 r
+ 
+@@ -262,7 +262,7 @@
+     |  gis,[( a b  cis)]  fis,[( gis a  b)]
+     | e,4 r r2
+     | R1
+-    | r8  e[(\deprecatedcresc e' d]  cis[ e a  g)]
++    | r8  e[(\cresc e' d]  cis[ e a  g)]
+     | fis4 <a,, fis'>2\fp <a fis'>4 ~
+     %% In the B & H edition the last a has no staccato mark
+     | <a fis'>8 r d'-. r fis-. r a-. r
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+@@ -75,7 +75,7 @@
+     |  c) c4 c c c8 ~
+     | c c4 c c c8(
+     |  b) <b d>4 <b d> <b d> <b d>8(
+-    | \lowerText   c)[\deprecatedcresc c c c] c4 r
++    | \lowerText   c)[\cresc c c c] c4 r
+     | r8  c[ c c] c4 r
+     | r8  dis[ dis dis] dis4 r
+ 

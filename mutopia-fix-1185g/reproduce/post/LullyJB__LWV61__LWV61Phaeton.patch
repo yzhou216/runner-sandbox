@@ -1,0 +1,21 @@
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
+@@ -86,7 +86,7 @@
+                                  (dot-count (ly:duration-dot-count duration))
+                                  (log (ly:duration-log duration)))
+                             (set! (ly:music-property event 'duration)
+-                                  (ly:make-duration log dot-count 2 3))))
++                                  (ly:make-duration log dot-count 2/3))))
+                       event)
+                     music)))
+    #{
+@@ -167,8 +167,7 @@
+ 
+ midiTempo =
+ #(define-music-function (quater-nb-par-min) (number?)
+-   #{ \set Score . tempoWholesPerMinuteAsMoment =
+-      #(ly:make-moment (/ quater-nb-par-min 4) 1 0 1) #})
++   #{ \set Score.tempoWholesPerMinute = #(/ quater-nb-par-min 4) #})
+ 
+ %%%
+ %%% On-demand hara-kiri

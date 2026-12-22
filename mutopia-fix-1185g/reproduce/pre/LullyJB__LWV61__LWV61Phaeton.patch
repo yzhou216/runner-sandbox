@@ -1,0 +1,698 @@
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
+index e4ee2ae28..a96ce878d 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score-voix.ily
+@@ -4,15 +4,15 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+   >>
+   \layout { }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
+index 9074fc401..52adf649b 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AABtroupe/score.ily
+@@ -10,15 +10,15 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       { s2.*24 \break }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
+index 10640d408..3194df803 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score-voix.ily
+@@ -4,15 +4,15 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+   >>
+   \layout { }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
+index e50454a27..c2221ff73 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AADtroupe/score.ily
+@@ -10,15 +10,15 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       { s2.*8 \break s2.*8 \break s2.*8 \break }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
+index d157ec948..6fb053262 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score-voix.ily
+@@ -4,22 +4,22 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       \new Voice = "haute-contre" \with { autoBeaming = ##f } <<
+         \global \clef "vhaute-contre" \includeNotes "voix-haute-contre"
+       >>
+-      \lyricsto "haute-contre" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "haute-contre" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles2" }
+     >>
+   >>
+   \layout { }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
+index 6e641d5c2..3f9d305b3 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AAIbourree/score.ily
+@@ -10,22 +10,22 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "bas-dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bas-dessus" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "haute-contre" \with { autoBeaming = ##f } <<
+         \global \clef "vhaute-contre" \includeNotes "voix-haute-contre"
+       >>
+-      \lyricsto "haute-contre" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "haute-contre" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       { s4 s1*7 s2 s4 s4 s1*13 s2 s4 \break }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
+index 96ec51297..537f977f0 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-basse-continue.ily
+@@ -50,8 +50,8 @@
+         }
+       >>
+     >>
+-    \lyricsto "libye" \new Lyrics = "lyricsDown" { \includeLyrics "paroles-libye-reduction" }
+-    \lyricsto "epaphus" \context Lyrics = "lyricsDown" { \includeLyrics "paroles-epaphus" }
++    \new Lyrics = "lyricsDown" \lyricsto "libye" { \includeLyrics "paroles-libye-reduction" }
++    \context Lyrics = "lyricsDown" \lyricsto "epaphus" { \includeLyrics "paroles-epaphus" }
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"
+       \includeFigures "chiffres"
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
+index 7ab94b9a7..0392ad333 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score-voix.ily
+@@ -5,8 +5,6 @@
+       \override VerticalAxisGroup #'remove-empty = ##t
+       \override VerticalAxisGroup #'remove-first = ##t
+       \override Beam #'auto-knee-gap = #'()
+-      \consists "Hara_kiri_engraver"
+-      \remove "Axis_group_engraver"
+     } <<
+       \global
+       \new Voice = "libye" <<
+@@ -37,14 +35,12 @@
+         }
+       >>
+     >>
+-    \lyricsto "libye" \new Lyrics { \includeLyrics "paroles-libye-up" }
++    \new Lyrics \lyricsto "libye" { \includeLyrics "paroles-libye-up" }
+     \new Staff = "down" \with {
+       autoBeaming = ##f
+       \override VerticalAxisGroup #'remove-empty = ##t
+       \override VerticalAxisGroup #'remove-first = ##f
+       \override Beam #'auto-knee-gap = #'()
+-      \consists "Hara_kiri_engraver"
+-      \remove "Axis_group_engraver"
+     } <<
+       \global
+       \new Voice = "epaphus" <<
+@@ -67,8 +63,8 @@
+         }
+       >>
+     >>
+-    \lyricsto "libye" \new Lyrics = "lyricsDown" { \includeLyrics "paroles-libye-down" }
+-    \lyricsto "epaphus" \context Lyrics = "lyricsDown" { \includeLyrics "paroles-epaphus" }
++    \new Lyrics = "lyricsDown" \lyricsto "libye" { \includeLyrics "paroles-libye-down" }
++    \context Lyrics = "lyricsDown" \lyricsto "epaphus" { \includeLyrics "paroles-epaphus" }
+   >>
+   \layout { }
+ }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
+index 5ac6c6ca2..c2f7d33a8 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/CDAepaphusLibye/score.ily
+@@ -5,8 +5,6 @@
+       \override VerticalAxisGroup #'remove-empty = ##t
+       \override VerticalAxisGroup #'remove-first = ##t
+       \override Beam #'auto-knee-gap = #'()
+-      \consists "Hara_kiri_engraver"
+-      \remove "Axis_group_engraver"
+     } <<
+       \global
+       \new Voice = "libye" <<
+@@ -37,14 +35,12 @@
+         }
+       >>
+     >>
+-    \lyricsto "libye" \new Lyrics { \includeLyrics "paroles-libye-up" }
++    \new Lyrics \lyricsto "libye" { \includeLyrics "paroles-libye-up" }
+     \new Staff = "down" \with {
+       autoBeaming = ##f
+       \override VerticalAxisGroup #'remove-empty = ##t
+       \override VerticalAxisGroup #'remove-first = ##f
+       \override Beam #'auto-knee-gap = #'()
+-      \consists "Hara_kiri_engraver"
+-      \remove "Axis_group_engraver"
+     } <<
+       \global
+       \new Voice = "epaphus" <<
+@@ -67,8 +63,8 @@
+         }
+       >>
+     >>
+-    \lyricsto "libye" \new Lyrics = "lyricsDown" { \includeLyrics "paroles-libye-down" }
+-    \lyricsto "epaphus" \context Lyrics = "lyricsDown" { \includeLyrics "paroles-epaphus" }
++    \new Lyrics = "lyricsDown" \lyricsto "libye" { \includeLyrics "paroles-libye-down" }
++    \context Lyrics = "lyricsDown" \lyricsto "epaphus" { \includeLyrics "paroles-epaphus" }
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"
+       \includeFigures "chiffres"
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
+index 17c8dcb60..1b206e4de 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score-voix.ily
+@@ -8,29 +8,29 @@
+         }
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics { \includeLyrics "paroles1" \includeLyrics "paroles1" }
+-      \lyricsto "dessus" \new Lyrics { \includeLyrics "paroles2" \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "haute-contre" \with { autoBeaming = ##f } <<
+         \global \clef "vhaute-contre" \includeNotes "voix-haute-contre"
+       >>
+-      \lyricsto "haute-contre" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "haute-contre" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "taille" \with { autoBeaming = ##f } <<
+         \global \clef "vtaille" \includeNotes "voix-taille"
+       >>
+-      \lyricsto "taille" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "taille" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "taille" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "taille" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "basse" \with { autoBeaming = ##f } <<
+         \global \clef "vbasse" \includeNotes "voix-basse"
+       >>
+-      \lyricsto "basse" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "basse" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "basse" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "basse" { \includeLyrics "paroles2" }
+     >>
+   >>
+   \layout { }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
+index bcfd8b3ce..92f29c2a2 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAFairChoeur/score.ily
+@@ -10,29 +10,29 @@
+       \new Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+-      \lyricsto "dessus" \new Lyrics { \includeLyrics "paroles1" \includeLyrics "paroles1" }
+-      \lyricsto "dessus" \new Lyrics { \includeLyrics "paroles2" \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "haute-contre" \with { autoBeaming = ##f } <<
+         \global \clef "vhaute-contre" \includeNotes "voix-haute-contre"
+       >>
+-      \lyricsto "haute-contre" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "haute-contre" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "taille" \with { autoBeaming = ##f } <<
+         \global \clef "vtaille" \includeNotes "voix-taille"
+       >>
+-      \lyricsto "taille" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "taille" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "taille" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "taille" { \includeLyrics "paroles2" }
+     >>
+     \newHaraKiriStaffB <<
+       \new Voice = "basse" \with { autoBeaming = ##f } <<
+         \global \clef "vbasse" \includeNotes "voix-basse"
+       >>
+-      \lyricsto "basse" \new Lyrics { \includeLyrics "paroles1" }
+-      \lyricsto "basse" \new Lyrics { \includeLyrics "paroles2" }
++      \new Lyrics \lyricsto "basse" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "basse" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       {
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
+index 344725f7f..dd4360bd6 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score-voix.ily
+@@ -2,8 +2,8 @@
+   \new Staff <<
+     \global \clef "vdessus"
+     \new Voice = "bergere" \with { autoBeaming = ##f } \includeNotes "bergere"
+-    \lyricsto "bergere" \new Lyrics \includeLyrics "paroles1"
+-    \lyricsto "bergere" \new Lyrics \includeLyrics "paroles2"
++    \new Lyrics \lyricsto "bergere" { \includeLyrics "paroles1" }
++    \new Lyrics \lyricsto "bergere" { \includeLyrics "paroles2" }
+   >>
+   \layout { }
+ }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
+index 041a1454d..78d9e587f 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/FDCair/score.ily
+@@ -10,8 +10,8 @@
+     \newHaraKiriStaffB <<
+       \global \clef "vdessus"
+       \new Voice = "bergere" \with { autoBeaming = ##f } \includeNotes "bergere"
+-      \lyricsto "bergere" \new Lyrics \includeLyrics "paroles1"
+-      \lyricsto "bergere" \new Lyrics \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bergere" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bergere" { \includeLyrics "paroles2" }
+     >>
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+index bcd344813..64c6b4426 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+@@ -35,16 +35,6 @@
+ \opusTitle "Phaéton"
+ \include "Lully/Opera/LWV61Phaeton/common.ily"
+ 
+-\layout {
+-  \context {
+-    \Score
+-    \override VerticalAlignment #'max-stretch =
+-    #(if (eqv? (*part*) 'voix)
+-         ly:align-interface::calc-max-stretch
+-         #f)
+-  }
+-}
+-
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \paper { #(define page-breaking ly:minimal-breaking) }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+index fc9b2e473..5bb4f65d2 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+@@ -35,16 +35,6 @@
+ \opusTitle "Phaéton"
+ \include "Lully/Opera/LWV61Phaeton/common.ily"
+ 
+-\layout {
+-  \context {
+-    \Score
+-    \override VerticalAlignment #'max-stretch =
+-    #(if (eqv? (*part*) 'voix)
+-         ly:align-interface::calc-max-stretch
+-         #f)
+-  }
+-}
+-
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \paper { #(define page-breaking ly:minimal-breaking) }
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
+index 1a4351476..35c23accc 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
+@@ -156,9 +156,9 @@ forcedClef =
+                                (make-ancient-or-modern-clef clef-name))))
+ 
+ #(define (make-key-set note key-alist)
+-   (let ((pitch (ly:music-property (car (ly:music-property
+-                                         note 'elements))
+-                                   'pitch)))
++   (let* ((elements (ly:music-property note 'elements))
++          (pitch (ly:music-property (if (pair? elements) (car elements) note)
++                                    'pitch)))
+      (make-music 'KeyChangeEvent
+                  'pitch-alist (ly:transpose-key-alist key-alist pitch)
+                  'tonic pitch)))
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
+index f35bd5d67..8169a2e8f 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
+@@ -1,9 +1,7 @@
+ \version "2.12.2"
+ #(use-modules (srfi srfi-39))
+ #(define-public *staff-size*
+-   (make-parameter (let ((module (ly:output-def-scope
+-                                  (ly:parser-lookup (eval 'parser (current-module))
+-                                                    '$defaultpaper))))
++   (make-parameter (let ((module (ly:output-def-scope $defaultpaper)))
+                      (/ (module-ref module 'staff-height)
+                         (eval 'pt module)))))
+ 
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
+index 1e1c63a00..87ab3d397 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
+@@ -88,6 +88,13 @@
+ %%%
+ 
+ #(define (toplevel-bookpart-handler parser book-part)
++   ;; LilyPond 2.26 prints the book title at the start of every
++   ;; bookpart: hide it in the bookparts after the first one
++   (if (and (pair? (ly:parser-lookup parser 'toplevel-bookparts))
++            (not (module? (ly:book-header book-part))))
++       (let ((header (make-module)))
++         (module-define! header 'title #f)
++         (ly:book-set-header! book-part header)))
+    (map (lambda (score)
+           (ly:book-add-score! book-part score))
+         (reverse! (ly:parser-lookup parser 'toplevel-scores)))
+@@ -320,7 +327,8 @@ opusPartSpecs =
+                                (cons silence-specs opus-specs)
+                                opus-specs)))
+      (*opus-part-specs* full-opus-specs))
+-   (let* ((name (ly:get-option 'part))
++   (let* ((name (let ((part (ly:get-option 'part)))
++                  (if (string? part) (string->symbol part) part)))
+           (spec (assoc name (*opus-part-specs*))))
+      (cond (spec
+             (*part* name)
+@@ -335,7 +343,7 @@ opusPartSpecs =
+ 
+ global =
+ #(define-music-function (parser location) ()
+-   (let* ((global-symbol (string->symbol (format "global~a~a" (*opus*) (*piece*))))
++   (let* ((global-symbol (string->symbol (format #f "global~a~a" (*opus*) (*piece*))))
+           (global-music (ly:parser-lookup parser global-symbol)))
+      (if (not (ly:music? global-music))
+          (let* ((global-file (include-pathname "global")))
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+index 20a69c483..1b5a8f255 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+@@ -62,7 +62,6 @@
+     \name Score
+     \override BarNumber #'padding = #2
+     \override InstrumentName #'space-alist = #'((left-edge extra-space . 2.0))
+-    \override VerticalAlignment #'max-stretch = #ly:align-interface::calc-max-stretch
+     \accepts "StaffGroupNoBar"
+     skipBars = ##t
+   }
+@@ -96,8 +95,6 @@
+   }
+   RemoveEmptyStaffContext = \context {
+     \Staff
+-    \remove "Axis_group_engraver"
+-    \consists "Hara_kiri_engraver"
+     \override Beam #'auto-knee-gap = #'()
+     \override VerticalAxisGroup #'remove-empty = ##t
+     \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
+index 864597d92..c6a70db31 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
+@@ -137,7 +137,7 @@
+                         (label-page (and (list? table) (assoc label table)))
+                         (page-number (and label-page (cdr label-page)))
+                         (page-markup (if page-number
+-                                         (markup #:concat ((format "~a" page-number) next))
++                                         (markup #:concat ((format #f "~a" page-number) next))
+                                          "?"))
+                         (page-stencil (interpret-markup layout props page-markup))
+                         (gap (- (interval-length x-ext)
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
+index 1a7a4deb2..8242d7ce2 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/reduction.ily
+@@ -8,7 +8,7 @@
+ #(use-modules (oop goops))
+ #(define-class <Voice-state> ()
+    (event-list #:init-value '() #:accessor events #:init-keyword #:events)
+-   (when-moment #:accessor when #:init-keyword #:when)
++   (when-moment #:accessor moment #:init-keyword #:when)
+    (tuning #:accessor tuning #:init-keyword #:tuning)
+    (split-index #:accessor split-index)
+    (vector-index)
+@@ -20,7 +20,7 @@
+    (spanner-state #:init-value '() #:accessor span-state))
+ 
+ #(define-method (write (x <Voice-state> ) file)
+-   (display (when x) file)
++   (display (moment x) file)
+    (display " evs = " file)
+    (display (events x) file)
+    (display " active = " file)
+@@ -43,7 +43,7 @@
+ 
+ #(define-class <Split-state> ()
+    (configuration #:init-value '() #:accessor configuration)
+-   (when-moment #:accessor when #:init-keyword #:when)
++   (when-moment #:accessor moment #:init-keyword #:when)
+    ;; voice-states are states starting with the Split-state or later
+    ;;
+    (is #:init-keyword #:voice-states #:accessor voice-states)
+@@ -51,7 +51,7 @@
+ 
+ 
+ #(define-method (write (x <Split-state> ) f)
+-   (display (when x) f)
++   (display (moment x) f)
+    (display " = " f)
+    (display (configuration x) f)
+    (if (synced? x)
+@@ -85,12 +85,12 @@ Voice-state objects
+    (define (helper ss-idx ss-list idx1 idx2)
+      (let* ((state1 (if (< idx1 (vector-length vs1)) (vector-ref vs1 idx1) #f))
+             (state2 (if (< idx2 (vector-length vs2)) (vector-ref vs2 idx2) #f))
+-            (min (cond ((and state1 state2) (moment-min (when state1) (when state2)))
+-                       (state1 (when state1))
+-                       (state2 (when state2))
++            (min (cond ((and state1 state2) (moment-min (moment state1) (moment state2)))
++                       (state1 (moment state1))
++                       (state2 (moment state2))
+                        (else #f)))
+-            (inc1 (if (and state1 (equal? min (when state1))) 1 0))
+-            (inc2 (if (and state2 (equal? min (when state2))) 1 0))
++            (inc1 (if (and state1 (equal? min (moment state1))) 1 0))
++            (inc2 (if (and state2 (equal? min (moment state2))) 1 0))
+             (ss-object (if min
+                            (make <Split-state>
+                                  #:when min
+@@ -369,7 +369,7 @@ Only set if not set previously."
+        (define (current-voice-state now-state voice-num)
+          (define vs ((if (= 1 voice-num) car cdr)
+                      (voice-states now-state)))
+-         (if (or (not vs) (equal? (when now-state) (when vs)))
++         (if (or (not vs) (equal? (moment now-state) (moment vs)))
+              vs
+              (previous-voice-state vs)))
+ 
+@@ -421,11 +421,11 @@ the mark when there are no spanners active.
+                    (put 'apart-silence)
+                    (1+ result-idx))
+                   ((and (= n2 0)
+-                        (equal? (when vs1) (when now-state))
++                        (equal? (moment vs1) (moment now-state))
+                         (null? (previous-span-state vs1)))
+                    (try-solo 'solo1 result-idx result-idx))
+                   ((and (= n1 0)
+-                        (equal? (when vs2) (when now-state))
++                        (equal? (moment vs2) (moment now-state))
+                         (null? (previous-span-state vs2)))
+                    (try-solo 'solo2 result-idx result-idx))
+ 
+@@ -444,7 +444,7 @@ the mark when there are no spanners active.
+      (analyse-a2 0)
+      (analyse-solo12 0)
+      (set! result (map
+-                   (lambda (x) (cons (when x) (configuration x)))
++                   (lambda (x) (cons (moment x) (configuration x)))
+                    (vector->list result)))
+      result))
+ 
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
+index d2a3f7e3b..e3d4e14db 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/staff.ily
+@@ -19,7 +19,7 @@ withLyrics =
+    (let ((name (symbol->string (gen-unique-context))))
+      #{  <<
+        \context Voice = $name \with { autoBeaming = ##f } $music
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ withRecit =
+@@ -45,7 +45,7 @@ withRecit =
+                              time-signature custos))
+          $music
+        >>
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ newHaraKiriStaff =
+@@ -55,9 +55,7 @@ newHaraKiriStaff =
+     'create-new #t
+     'property-operations '((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+-                           (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver"))
++                           (push Beam () auto-knee-gap))
+     'context-type 'Staff
+     'element music))
+ 
+@@ -69,8 +67,6 @@ newTinyHaraKiriStaff =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -2) staff-space)
+                            (assign fontSize -2))
+@@ -85,8 +81,6 @@ newSmallHaraKiriStaff =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #f remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -1) staff-space)
+                            (assign fontSize -1))
+@@ -100,9 +94,7 @@ newHaraKiriStaffB =
+     'create-new #t
+     'property-operations '((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+-                           (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver"))
++                           (push Beam () auto-knee-gap))
+     'context-type 'Staff
+     'element music))
+ 
+@@ -114,8 +106,6 @@ newTinyHaraKiriStaffB =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -2) staff-space)
+                            (assign fontSize -2))
+@@ -130,8 +120,6 @@ newSmallHaraKiriStaffB =
+     'property-operations `((push VerticalAxisGroup #t remove-empty)
+                            (push VerticalAxisGroup #t remove-first)
+                            (push Beam () auto-knee-gap)
+-                           (consists "Hara_kiri_engraver")
+-                           (remove "Axis_group_engraver")
+                            (remove "Page_turn_engraver")
+                            (push StaffSymbol ,(magstep -1) staff-space)
+                            (assign fontSize -1))
+diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
+index 4ead68540..1133b05d3 100644
+--- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
++++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/templates/score-silence.ily
+@@ -21,7 +21,6 @@
+       \Score
+       \override RehearsalMark #'font-size = #0
+       \override MetronomeMark #'font-size = #-1
+-      %%\override SpacingSpanner #'common-shortest-duration = #(ly:make-moment 1 0)
+     }
+     \context { \Staff \remove "Page_turn_engraver" }
+   }
