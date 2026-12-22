@@ -1,0 +1,669 @@
+From 713b111e6486b46ac6529603850cdebb88a88bad Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 22 Dec 2026 13:58:32 -0800
+Subject: [PATCH] site: play the MIDI files of the pieces in the browser
+
+Give the MIDI download of a piece page with a single .mid file a button
+that plays it.  site/wasm/src/player.rs loads the SoundFont, once for
+the page, with a progress bar, and the MIDI file, and rustysynth 1.3.8
+synthesizes the music in buffers of 4096 frames 1.5 seconds ahead of
+the audio context, which plays them one after another.  The button
+switches to Stop, which disconnects the output.  The pieces whose MIDI
+files come in a zip have no button.
+
+The shell and the build of the flake set SOUNDFONT to GeneralUser GS
+2.0.3, which the site serves at audio/GeneralUser-GS.sf2.  A build
+without SOUNDFONT has no play buttons.
+---
+ Makefile                    |   6 +-
+ flake/build.nix             |   6 +
+ site/haunt.scm              |  29 ++-
+ site/site.mk                |   6 +-
+ site/translations/zh_CN.scm |   3 +
+ site/wasm/Cargo.lock        |   7 +
+ site/wasm/Cargo.toml        |  21 +++
+ site/wasm/src/lib.rs        |   4 +-
+ site/wasm/src/player.rs     | 360 ++++++++++++++++++++++++++++++++++++
+ 9 files changed, 436 insertions(+), 6 deletions(-)
+ create mode 100644 site/wasm/src/player.rs
+
+diff --git a/Makefile b/Makefile
+index 4c676aea9..b67bfb7d4 100644
+--- a/Makefile
++++ b/Makefile
+@@ -57,6 +57,10 @@ FTP_URL ?= $(SITE_PATH)ftp
+ ifeq ($(origin SOURCE_URL),undefined)
+ SOURCE_URL := $(shell build-aux/source-url.sh)
+ endif
++# SoundFont with which the play buttons of the piece pages synthesize the
++# MIDI files, served under audio/, or empty for no play buttons.  The
++# shell of the flake sets it to GeneralUser GS.
++SOUNDFONT ?=
+ # Engrave only the pieces whose paths hash to the Kth of N shares, as K/N
+ SHARD ?= 1/1
+ # Directory that "make install" copies $(DIST) into, below DESTDIR
+@@ -123,4 +127,4 @@ help: ## Show the targets and variables
+ 	@printf 'Targets:\n'
+ 	@sed --quiet --regexp-extended 's/^([a-z-]+):.*## (.*)/  \1\t\2/p' $(MAKEFILE_LIST) | expand --tabs=21
+ 	@printf '\nVariables, with their values:\n'
+-	@$(foreach v,DIST BUILD SITE_URL SITE_PATH FTP_URL SOURCE_URL SHARD PIECES_UNDER SHARDS SERVE_PORT prefix LILYPOND_VERSION,printf '  %-19s%s\n' '$(v)' '$($(v))';)
++	@$(foreach v,DIST BUILD SITE_URL SITE_PATH FTP_URL SOURCE_URL SOUNDFONT SHARD PIECES_UNDER SHARDS SERVE_PORT prefix LILYPOND_VERSION,printf '  %-19s%s\n' '$(v)' '$($(v))';)
+diff --git a/flake/build.nix b/flake/build.nix
+index 29719a477..c6ea730c9 100644
+--- a/flake/build.nix
++++ b/flake/build.nix
+@@ -7,6 +7,10 @@
+       # sandbox, where it cannot download them
+       cargoDeps = pkgs.rustPlatform.importCargoLock { lockFile = ../site/wasm/Cargo.lock; };
+ 
++      # SoundFont with which the play buttons of the website synthesize the
++      # MIDI files
++      soundfont = "${pkgs.soundfont-generaluser-gs}/share/soundfonts/GeneralUser-GS.sf2";
++
+       # Programs that the Makefile at the root runs
+       programs = [
+         config.packages.lilypond
+@@ -75,6 +79,7 @@
+           nativeBuildInputs = programs ++ [ pkgs.rustPlatform.cargoSetupHook ];
+           inherit cargoDeps;
+           cargoRoot = "site/wasm";
++          env.SOUNDFONT = soundfont;
+ 
+           __structuredAttrs = true;
+           strictDeps = true;
+@@ -147,5 +152,6 @@
+         pkgs.miniserve
+         pkgs.clippy
+       ];
++      shell.env.SOUNDFONT = soundfont;
+     };
+ }
+diff --git a/site/haunt.scm b/site/haunt.scm
+index 08187e4b4..16a4c5ae7 100644
+--- a/site/haunt.scm
++++ b/site/haunt.scm
+@@ -13,6 +13,8 @@
+ ;;;   SITE_PATH         path of the site under its host, ending with a slash
+ ;;;   FTP_URL           prefix of the links to the files of the pieces
+ ;;;   PAGEFIND_VERSION  version of Pagefind, for the source of its scripts
++;;;   SOUNDFONT         SoundFont of the play buttons of the MIDI files, or
++;;;                     empty for no play buttons
+ 
+ (use-modules (haunt artifact)
+              (haunt builder assets)
+@@ -41,6 +43,11 @@
+ ;; Prefix of the links to the files of the repository on its forge, or
+ ;; empty for no such links
+ (define source-url (env "SOURCE_URL" ""))
++;; SoundFont that the play buttons synthesize the MIDI files with, which
++;; the site serves under audio/, or #f for a build without one
++(define soundfont
++  (let ((file (env "SOUNDFONT" "")))
++    (and (not (string-null? file)) file)))
+ 
+ ;; Catalog of the pieces, an association list
+ (define catalog
+@@ -476,6 +483,19 @@ their licenses."))
+              ,(translate "raw")))
+         '())))
+ 
++;; Button that plays the MIDI file of PIECE, after a space, for a single
++;; file in a build with a SoundFont.  site/wasm/src/player.rs shows it.
++(define (play-button piece)
++  (if (and soundfont (string-suffix? ".mid" (ref (ref piece 'files) 'midi)))
++      `(" " (button (@ (type "button") (hidden "")
++                       (data-midi ,(file-url piece 'midi))
++                       (data-sounds ,(url "audio" (basename soundfont)))
++                       (data-play ,(translate "Play"))
++                       (data-stop ,(translate "Stop"))
++                       (data-loading ,(translate "Loading the sounds")))
++                    ,(translate "Play")))
++      '()))
++
+ (define license-names
+   '(("CC0-1.0" . "Public domain (CC0 1.0)")
+     ("CC-BY-4.0" . "Creative Commons Attribution 4.0")
+@@ -612,7 +632,8 @@ their licenses."))
+                                     ,(translate (cdr kind)))
+                                  " " ,(ref (ref piece 'files) (car kind))
+                                  ", " ,(size-text (ref sizes (car kind)))
+-                                 ,@(if (eq? (car kind) 'source) (raw-source piece) '()))))
++                                 ,@(if (eq? (car kind) 'source) (raw-source piece) '())
++                                 ,@(if (eq? (car kind) 'midi) (play-button piece) '()))))
+                      download-labels)))
+              (section
+               (h2 (@ (data-pagefind-ignore "")) ,(translate "Details"))
+@@ -1093,5 +1114,11 @@ its source."))
+                                                         "/" file)
+                                          (string-append "js/" file)))
+                     '("mutopia.js" "mutopia_bg.wasm" "mutopia-source.tar.gz")))
++             ;; SoundFont of the play buttons
++             (lambda (site posts)
++               (if soundfont
++                   (list (verbatim-artifact soundfont
++                                            (string-append "audio/" (basename soundfont))))
++                   '()))
+              (static-directory "site/static/css" "css")
+              (static-directory "site/static/js" "js"))))
+diff --git a/site/site.mk b/site/site.mk
+index 1efba58b2..6dc12aebf 100644
+--- a/site/site.mk
++++ b/site/site.mk
+@@ -70,7 +70,7 @@ LILYPOND_VARS := $(BUILD)/lilypond.vars
+ EMACS_VARS := $(BUILD)/emacs.vars
+ RUST_VARS := $(BUILD)/rust.vars
+ catalog_vars := $(LILYPOND_VERSION) $(PIECES) $(BOOKS)
+-site_vars := $(SITE_URL) $(SITE_PATH) $(FTP_URL) $(SOURCE_URL)
++site_vars := $(SITE_URL) $(SITE_PATH) $(FTP_URL) $(SOURCE_URL) $(SOUNDFONT)
+ lilypond_vars := $(LILYPOND_VERSION) $(LILYPOND_HASH)
+ emacs_vars := $(shell emacs --version 2>/dev/null | sed --quiet 1p)
+ rust_vars := $(shell rustc --version 2>/dev/null) $(shell wasm-bindgen --version 2>/dev/null) \
+@@ -223,12 +223,12 @@ SEARCHED := piece,composer,instrument,style,collection,typesetter
+ # engraved.  doc/po/ changes when a translation of the manual comes or
+ # goes.
+ $(DIST)/index.html: $(CATALOG) $(MODUS_CSS) $(WASM_FILES) $(WASM_SOURCE) \
+-		    $(SITE_VARS) $(SITE_SOURCES) $(SITE_DIRS) $(MANUAL_HTML) doc/po/. \
++		    $(SITE_VARS) $(SITE_SOURCES) $(SITE_DIRS) $(MANUAL_HTML) doc/po/. $(SOUNDFONT) \
+ 		    $(COLLECTION_FILES) $(COLLECTION_IMAGES) $(COLLECTION_DIRS)
+ 	rm --recursive --force -- $(BUILD)/site
+ 	CATALOG=$(CATALOG) MODUS_CSS=$(MODUS_CSS) WASM=$(WASM) OUT=$(BUILD)/site \
+ 	  SITE_URL='$(SITE_URL)' SITE_PATH='$(SITE_PATH)' FTP_URL='$(FTP_URL)' \
+-	  SOURCE_URL='$(SOURCE_URL)' PAGEFIND_VERSION='$(PAGEFIND_VERSION)' \
++	  SOURCE_URL='$(SOURCE_URL)' PAGEFIND_VERSION='$(PAGEFIND_VERSION)' SOUNDFONT='$(SOUNDFONT)' \
+ 	  haunt build --config=site/haunt.scm
+ 	$(foreach f,$(COLLECTION_FILES) $(COLLECTION_IMAGES),mkdir --parents -- $(call page-dir,$(f)) && cp -- $(f) $(call page-dir,$(f));)
+ 	$(foreach k,$(BOOKS),[[ ! -d $(BOOKS_DIR)/$(k) ]] || \
+diff --git a/site/translations/zh_CN.scm b/site/translations/zh_CN.scm
+index 92f22c73e..241d69cda 100644
+--- a/site/translations/zh_CN.scm
++++ b/site/translations/zh_CN.scm
+@@ -48,6 +48,9 @@ to download, print, copy, perform, and modify."
+  ("PDF, US letter" . "PDF（US Letter）")
+  ("LilyPond source" . "LilyPond 源文件")
+  ("raw" . "纯文本")
++ ("Play" . "播放")
++ ("Stop" . "停止")
++ ("Loading the sounds" . "正在加载音色")
+  (" (~a)" . "（~a）")
+  ("Details" . "详细信息")
+  ("Opus" . "作品号")
+diff --git a/site/wasm/Cargo.lock b/site/wasm/Cargo.lock
+index 5f3718a4b..fc1cb9a23 100644
+--- a/site/wasm/Cargo.lock
++++ b/site/wasm/Cargo.lock
+@@ -55,6 +55,7 @@ version = "0.0.0"
+ dependencies = [
+  "futures-util",
+  "js-sys",
++ "rustysynth",
+  "serde",
+  "serde-wasm-bindgen",
+  "wasm-bindgen",
+@@ -92,6 +93,12 @@ version = "1.0.23"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+ 
++[[package]]
++name = "rustysynth"
++version = "1.3.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fa4bcfea87b1b7f7a4c3eecc18934a88943b0cd3c16b69965aed94ffa4868954"
++
+ [[package]]
+ name = "serde"
+ version = "1.0.230"
+diff --git a/site/wasm/Cargo.toml b/site/wasm/Cargo.toml
+index ceea604f4..8092dbd37 100644
+--- a/site/wasm/Cargo.toml
++++ b/site/wasm/Cargo.toml
+@@ -16,6 +16,8 @@ futures-util = { version = "0.3", default-features = false, features = [
+   "alloc",
+ ] }
+ js-sys = "0.3"
++# Synthesizer of the MIDI files
++rustysynth = "1.3"
+ serde = { version = "1", features = ["derive"] }
+ serde-wasm-bindgen = "0.6"
+ # Version of wasm-bindgen-cli in flake/build.nix, which reads the output
+@@ -26,12 +28,22 @@ wasm-bindgen-futures = "0.4"
+ [dependencies.web-sys]
+ version = "0.3"
+ features = [
++  "AudioBuffer",
++  "AudioBufferSourceNode",
++  "AudioContext",
++  "AudioDestinationNode",
++  "AudioNode",
++  "AudioParam",
++  "AudioScheduledSourceNode",
++  "BaseAudioContext",
+   "CssStyleDeclaration",
+   "Document",
+   "Element",
+   "Event",
+   "EventTarget",
+   "FormData",
++  "GainNode",
++  "Headers",
+   "History",
+   "HtmlAnchorElement",
+   "HtmlButtonElement",
+@@ -40,11 +52,16 @@ features = [
+   "HtmlInputElement",
+   "HtmlOListElement",
+   "HtmlOptionElement",
++  "HtmlProgressElement",
+   "HtmlSelectElement",
+   "Location",
+   "MediaQueryList",
+   "NodeList",
++  "ReadableStream",
++  "ReadableStreamDefaultReader",
++  "Response",
+   "Storage",
++  "Text",
+   "UrlSearchParams",
+   "Window",
+   "console",
+@@ -56,3 +73,7 @@ codegen-units = 1
+ lto = true
+ opt-level = "z"
+ panic = "abort"
++
++# Fastest synthesizer, which plays in real time
++[profile.release.package.rustysynth]
++opt-level = 3
+diff --git a/site/wasm/src/lib.rs b/site/wasm/src/lib.rs
+index a8779a673..337fa05c5 100644
+--- a/site/wasm/src/lib.rs
++++ b/site/wasm/src/lib.rs
+@@ -3,10 +3,11 @@
+ //! Scripts of the website of the Mutopia Project, compiled to WebAssembly.
+ //! site/static/js/site.js loads the module and calls [`start`], which runs
+ //! the theme button of the header once the browser has parsed the page,
+-//! and the search on the search page.
++//! the play buttons of the MIDI files, and the search on the search page.
+ 
+ mod dom;
+ mod pagefind;
++mod player;
+ mod search;
+ mod theme;
+ 
+@@ -20,6 +21,7 @@ use wasm_bindgen::prelude::*;
+ pub fn start(import: Function) -> Result<(), JsValue> {
+     dom::when_parsed(move |document| {
+         dom::report(theme::start(&document));
++        dom::report(player::start(&document));
+         if document.get_element_by_id("search-form").is_some() {
+             wasm_bindgen_futures::spawn_local(async move {
+                 dom::report(search::start(document, import).await);
+diff --git a/site/wasm/src/player.rs b/site/wasm/src/player.rs
+new file mode 100644
+index 000000000..65495eac6
+--- /dev/null
++++ b/site/wasm/src/player.rs
+@@ -0,0 +1,360 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++
++//! Player of the MIDI file of a piece.  When the visitor presses the play
++//! button, the page loads the SoundFont of the site, once for every file,
++//! and the MIDI file, and rustysynth synthesizes the music a little ahead
++//! of the time at which the browser plays it, in buffers that the browser
++//! plays one after another without a gap.  A progress bar after the button
++//! shows the load of the SoundFont.  The labels of the button, in the
++//! language of the page, are its data-play and data-stop attributes, and
++//! the label of the progress bar its data-loading attribute.
++
++use std::cell::{Cell, RefCell};
++use std::rc::Rc;
++use std::sync::Arc;
++
++use js_sys::{Function, Promise, Reflect, Uint8Array};
++use rustysynth::{MidiFile, MidiFileSequencer, SoundFont, Synthesizer, SynthesizerSettings};
++use wasm_bindgen::prelude::*;
++use wasm_bindgen_futures::{JsFuture, future_to_promise, spawn_local};
++use web_sys::{
++    AudioContext, Document, GainNode, HtmlButtonElement, HtmlProgressElement,
++    ReadableStreamDefaultReader, Response, Window,
++};
++
++use crate::dom;
++
++/// Seconds of music synthesized ahead of the time at which the browser
++/// plays it
++const AHEAD: f64 = 1.5;
++
++/// Frames of each buffer
++const FRAMES: usize = 4096;
++
++/// Pause between two checks of the music synthesized ahead, in
++/// milliseconds
++const PAUSE: i32 = 100;
++
++/// Seconds of sound after the last event of the file, in which the notes
++/// fade
++const TAIL: f64 = 2.0;
++
++/// Gain of the music, which rustysynth synthesizes at a low level to leave
++/// room for many voices
++const GAIN: f32 = 2.0;
++
++/// Players of the page, which play one file at a time
++struct Player {
++    window: Window,
++    document: Document,
++    /// Audio context, made at the first press, since a browser starts
++    /// one only after an action of the visitor
++    context: RefCell<Option<AudioContext>>,
++    /// Load of the SoundFont, which the presses during it share
++    loading: RefCell<Option<Promise>>,
++    sound_font: RefCell<Option<Arc<SoundFont>>>,
++    /// Number of the latest press, so that a file that loads after
++    /// another press plays nothing
++    latest: Cell<u32>,
++    playing: RefCell<Option<Playing>>,
++}
++
++/// File that plays or loads, with the button that started it
++struct Playing {
++    button: HtmlButtonElement,
++    playback: Option<Playback>,
++}
++
++/// Music of a file that plays
++struct Playback {
++    sequencer: MidiFileSequencer,
++    /// Node that the buffers play through, which a stop disconnects
++    output: GainNode,
++    /// Timer that synthesizes the music ahead
++    timer: i32,
++    /// Time of the audio context at which the next buffer starts
++    next: f64,
++    /// Time at which the sound ends, once the file has ended
++    end: Option<f64>,
++}
++
++/// Starts the play buttons of `document`, which it shows
++pub fn start(document: &Document) -> Result<(), JsValue> {
++    let buttons: Vec<HtmlButtonElement> = dom::all(document, "button[data-midi]")?;
++    if buttons.is_empty() {
++        return Ok(());
++    }
++    let player = Rc::new(Player {
++        window: web_sys::window().ok_or("no window")?,
++        document: document.clone(),
++        context: RefCell::new(None),
++        loading: RefCell::new(None),
++        sound_font: RefCell::new(None),
++        latest: Cell::new(0),
++        playing: RefCell::new(None),
++    });
++    let tick: Function = Closure::<dyn FnMut()>::new({
++        let player = Rc::clone(&player);
++        move || dom::report(player.tick())
++    })
++    .into_js_value()
++    .unchecked_into();
++    buttons.into_iter().try_for_each(|button| {
++        dom::listen(&button, "click", {
++            let player = Rc::clone(&player);
++            let tick = tick.clone();
++            let button = button.clone();
++            move |_| player.press(&button, &tick)
++        })?;
++        button.set_hidden(false);
++        Ok(())
++    })
++}
++
++impl Player {
++    /// Stops the file that plays, and plays the file of `button` unless
++    /// it was that one
++    fn press(self: &Rc<Self>, button: &HtmlButtonElement, tick: &Function) {
++        let same = self
++            .playing
++            .borrow()
++            .as_ref()
++            .is_some_and(|playing| &playing.button == button);
++        self.stop();
++        if !same {
++            dom::report(self.load(button, tick));
++        }
++    }
++
++    fn stop(&self) {
++        self.latest.set(self.latest.get() + 1);
++        if let Some(playing) = self.playing.take() {
++            label(&playing.button, "play");
++            if let Some(playback) = playing.playback {
++                self.window.clear_interval_with_handle(playback.timer);
++                // Buffers that are already scheduled play into nothing
++                let _ = playback.output.disconnect();
++            }
++        }
++    }
++
++    /// Audio context of the page, which the first press makes
++    fn context(&self) -> Result<AudioContext, JsValue> {
++        let existing = self.context.borrow().clone();
++        let context = match existing {
++            Some(context) => context,
++            None => {
++                let context = AudioContext::new()?;
++                *self.context.borrow_mut() = Some(context.clone());
++                context
++            }
++        };
++        let _ = context.resume()?;
++        Ok(context)
++    }
++
++    /// Loads the file of `button` and plays it, with `tick` as the timer
++    /// that synthesizes it ahead
++    fn load(self: &Rc<Self>, button: &HtmlButtonElement, tick: &Function) -> Result<(), JsValue> {
++        let context = self.context()?;
++        label(button, "stop");
++        *self.playing.borrow_mut() = Some(Playing {
++            button: button.clone(),
++            playback: None,
++        });
++        let run = self.latest.get();
++        let player = Rc::clone(self);
++        let button = button.clone();
++        let tick = tick.clone();
++        spawn_local(async move {
++            if let Err(error) = player.play(run, &button, &context, &tick).await {
++                if player.latest.get() == run {
++                    player.stop();
++                }
++                dom::report(Err(error));
++            }
++        });
++        Ok(())
++    }
++
++    async fn play(
++        self: &Rc<Self>,
++        run: u32,
++        button: &HtmlButtonElement,
++        context: &AudioContext,
++        tick: &Function,
++    ) -> Result<(), JsValue> {
++        let sound_font = self.sound_font(button).await?;
++        let midi = fetch(&self.window, &dom::data(button, "midi"), None).await?;
++        if self.latest.get() != run {
++            return Ok(());
++        }
++        let midi =
++            Arc::new(MidiFile::new(&mut midi.as_slice()).map_err(|error| error.to_string())?);
++        let settings = SynthesizerSettings::new(context.sample_rate() as i32);
++        let synthesizer =
++            Synthesizer::new(&sound_font, &settings).map_err(|error| error.to_string())?;
++        let mut sequencer = MidiFileSequencer::new(synthesizer);
++        sequencer.play(&midi, false);
++        let output = context.create_gain()?;
++        output.gain().set_value(GAIN);
++        output.connect_with_audio_node(&context.destination())?;
++        let timer = self
++            .window
++            .set_interval_with_callback_and_timeout_and_arguments_0(tick, PAUSE)?;
++        if let Some(playing) = self.playing.borrow_mut().as_mut() {
++            playing.playback = Some(Playback {
++                sequencer,
++                output,
++                timer,
++                next: context.current_time() + 0.1,
++                end: None,
++            });
++        }
++        self.tick()
++    }
++
++    /// SoundFont of the site, which the first press loads with a
++    /// progress bar after `button`
++    async fn sound_font(
++        self: &Rc<Self>,
++        button: &HtmlButtonElement,
++    ) -> Result<Arc<SoundFont>, JsValue> {
++        let existing = self.loading.borrow().clone();
++        let loading = match existing {
++            Some(loading) => loading,
++            None => {
++                let loading = self.load_sound_font(button)?;
++                *self.loading.borrow_mut() = Some(loading.clone());
++                loading
++            }
++        };
++        if let Err(error) = JsFuture::from(loading).await {
++            // The next press tries again
++            self.loading.take();
++            return Err(error);
++        }
++        self.sound_font
++            .borrow()
++            .clone()
++            .ok_or_else(|| "no SoundFont".into())
++    }
++
++    fn load_sound_font(self: &Rc<Self>, button: &HtmlButtonElement) -> Result<Promise, JsValue> {
++        let space = self.document.create_text_node(" ");
++        let progress: HtmlProgressElement =
++            self.document.create_element("progress")?.unchecked_into();
++        progress.set_attribute("aria-label", &dom::data(button, "loading"))?;
++        button.after_with_node_2(&space, &progress)?;
++        let player = Rc::clone(self);
++        let address = dom::data(button, "sounds");
++        Ok(future_to_promise(async move {
++            let bytes = fetch(&player.window, &address, Some(&progress)).await;
++            space.remove();
++            progress.remove();
++            let sound_font =
++                SoundFont::new(&mut bytes?.as_slice()).map_err(|error| error.to_string())?;
++            *player.sound_font.borrow_mut() = Some(Arc::new(sound_font));
++            Ok(JsValue::UNDEFINED)
++        }))
++    }
++
++    /// Synthesizes the music that plays next, and stops once it has ended
++    fn tick(&self) -> Result<(), JsValue> {
++        let Some(context) = self.context.borrow().clone() else {
++            return Ok(());
++        };
++        let ended = match self.playing.borrow_mut().as_mut() {
++            Some(Playing {
++                playback: Some(playback),
++                ..
++            }) => playback.fill(&context)?,
++            _ => false,
++        };
++        if ended {
++            self.stop();
++        }
++        Ok(())
++    }
++}
++
++impl Playback {
++    /// Schedules the buffers of the music up to `AHEAD` seconds from now,
++    /// and tells whether the sound has ended
++    fn fill(&mut self, context: &AudioContext) -> Result<bool, JsValue> {
++        let now = context.current_time();
++        // After a pause of the timers, the next buffer starts at once
++        self.next = self.next.max(now);
++        while self.next < now + AHEAD && self.end.is_none_or(|end| self.next < end) {
++            self.schedule(context)?;
++            if self.end.is_none() && self.sequencer.end_of_sequence() {
++                self.end = Some(self.next + TAIL);
++            }
++        }
++        Ok(self.end.is_some_and(|end| now >= end))
++    }
++
++    /// Synthesizes the next buffer and schedules it
++    fn schedule(&mut self, context: &AudioContext) -> Result<(), JsValue> {
++        let rate = context.sample_rate();
++        let mut left = vec![0.0; FRAMES];
++        let mut right = vec![0.0; FRAMES];
++        self.sequencer.render(&mut left, &mut right);
++        let buffer = context.create_buffer(2, FRAMES as u32, rate)?;
++        buffer.copy_to_channel(&left, 0)?;
++        buffer.copy_to_channel(&right, 1)?;
++        let source = context.create_buffer_source()?;
++        source.set_buffer(Some(&buffer));
++        source.connect_with_audio_node(&self.output)?;
++        source.start_with_when(self.next)?;
++        self.next += FRAMES as f64 / f64::from(rate);
++        Ok(())
++    }
++}
++
++/// Labels `button` with its data attribute `name`
++fn label(button: &HtmlButtonElement, name: &str) {
++    button.set_text_content(Some(&dom::data(button, name)));
++}
++
++/// Body of the file at `address`, with its progress in `progress`
++async fn fetch(
++    window: &Window,
++    address: &str,
++    progress: Option<&HtmlProgressElement>,
++) -> Result<Vec<u8>, JsValue> {
++    let response: Response = JsFuture::from(window.fetch_with_str(address))
++        .await?
++        .dyn_into()?;
++    if !response.ok() {
++        return Err(format!("{address}: HTTP {}", response.status()).into());
++    }
++    let size = response
++        .headers()
++        .get("content-length")?
++        .and_then(|size| size.parse::<f64>().ok());
++    // Without the size, the progress bar shows only that the file loads
++    let progress = progress.zip(size).map(|(progress, size)| {
++        progress.set_max(size);
++        progress
++    });
++    let reader: ReadableStreamDefaultReader = response
++        .body()
++        .ok_or("no body")?
++        .get_reader()
++        .unchecked_into();
++    let mut bytes = Vec::new();
++    loop {
++        let chunk = JsFuture::from(reader.read()).await?;
++        if Reflect::get(&chunk, &"done".into())?.is_truthy() {
++            return Ok(bytes);
++        }
++        let part: Uint8Array = Reflect::get(&chunk, &"value".into())?.unchecked_into();
++        let start = bytes.len();
++        bytes.resize(start + part.length() as usize, 0);
++        part.copy_to(&mut bytes[start..]);
++        if let Some(progress) = progress {
++            progress.set_value(bytes.len() as f64);
++        }
++    }
++}
+-- 
+2.56.1
+
