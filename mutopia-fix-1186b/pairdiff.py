@@ -72,6 +72,7 @@ def main(out):
     out = pathlib.Path(out)
     before, after = out / "before", out / "after"
     scratch = out / "scratch.mid"
+    (out / "pdf").mkdir(parents=True, exist_ok=True)
     for piece in pathlib.Path(f"{out}.pieces").read_text().split():
         print(f"== {piece}")
         a, b = files(before, piece), files(after, piece)
