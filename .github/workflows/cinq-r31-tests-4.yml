@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs the video tests of the snapshot of cinq under cinq/ with cargo-nextest.
+name: cinq r31 tests-4 video waits
+on: push
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  time:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [parallel]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r31-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r31-ubuntu-latest-
+      - name: nextest config
+        run: |
+          mkdir -p .config
+          cat > .config/nextest.toml <<'TOML'
+          [profile.ci]
+          fail-fast = false
+          retries = 0
+          slow-timeout = { period = "5s" }
+          final-status-level = "all"
+          status-level = "fail"
+          [profile.ci.junit]
+          path = "junit.xml"
+          store-success-output = false
+          TOML
+          nproc
+      - name: build
+        run: nix develop -c nix shell --inputs-from . nixpkgs#cargo-nextest -c cargo nextest run --profile ci --no-run
+      - name: video tests
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: |
+          nix develop -c nix shell --inputs-from . nixpkgs#cargo-nextest -c cargo nextest run --profile ci --no-fail-fast -E 'test(/^back::video::/)' 2>&1 | tee ../nextest-video.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: timing-${{ matrix.mode }}
+          path: |
+            nextest-*.log
+            junit-*.xml
+            libtest.log
+          if-no-files-found: ignore
