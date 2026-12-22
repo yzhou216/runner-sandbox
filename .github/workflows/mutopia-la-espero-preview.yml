@@ -4,9 +4,9 @@
 
 # Preview of the Mutopia Project website with La Espero, from the head of
 # MutopiaProject/MutopiaProject#1227, served from this runner through a
-# Cloudflare quick tunnel.  The pull request adds one piece to master
-# 773735808, so the job unpacks the shards that the Pages run of that
-# commit engraved, and make engraves only the new piece before it builds
+# Cloudflare quick tunnel.  The pull request adds two pieces to master
+# e47a25fe0, so the job unpacks the shards that the Pages run of that
+# commit engraved, and make engraves only the new pieces before it builds
 # the site.  The tunnel starts first, so that the site is built for its
 # address.  A later push to the branch without [skip ci] ends the preview.
 name: mutopia la-espero preview
@@ -23,12 +23,13 @@ defaults:
     shell: bash
 env:
   # Head of MutopiaProject/MutopiaProject#1227
-  COMMIT: 6b017fdf91f1be5138046e64d100cdba987c2589
-  # Pages run of master 773735808, the base of the pull request, whose
-  # shards expire on 2026-12-23 at 01:43 UTC
-  SHARDS_RUN: "50947035644"
-  # Piece that the pull request adds
-  PIECE: MenudeMenilF/la-espero
+  COMMIT: d0e212c1676859405d6e4498bb4acaa3c7d8bd26
+  # Pages run of master e47a25fe0, the base of the pull request, whose
+  # shards expire on 2026-12-23 at 11:00 UTC
+  SHARDS_RUN: "51040308238"
+  # Pieces that the pull request adds, and the directory that holds them
+  PIECES: MenudeMenilF/la-espero MenudeMenilF/la-espero-song
+  PIECES_UNDER: ftp/MenudeMenilF
   # Minutes the preview stays up
   MINUTES: 120
 jobs:
@@ -95,15 +96,18 @@ jobs:
           nix develop --command make --jobs="$(nproc)" site SITE_URL="$PREVIEW_URL" SITE_PATH=/ 2>&1 |
             tee ../logs/site.log
           nix develop --command make summary | tee ../logs/summary.txt >>"$GITHUB_STEP_SUMMARY"
-      - name: Check the new piece
+      - name: Check the new pieces
         working-directory: mutopia
         run: |
-          nix develop --command make PIECES_UNDER="ftp/$PIECE" check-pieces check-glyphs \
+          nix develop --command make PIECES_UNDER="$PIECES_UNDER" check-pieces check-glyphs \
             check-composers check-typesetters check-instruments check-styles 2>&1 |
-            tee ../logs/check-piece.log
-          cp "build/logs/$PIECE.log" ../logs/lilypond.log
-          cat ../logs/lilypond.log
-          ls -l "dist/ftp/$PIECE" "dist/piece/$PIECE"
+            tee ../logs/check-pieces.log
+          for piece in $PIECES; do
+            cp "build/logs/$piece.log" "../logs/lilypond-${piece##*/}.log"
+            echo "LilyPond log of $piece:"
+            cat "build/logs/$piece.log"
+            ls -l "dist/ftp/$piece" "dist/piece/$piece"
+          done
       # Failures of other pieces mark the run, as in pages.yml, without
       # holding back the preview
       - name: Check every piece
@@ -127,15 +131,20 @@ jobs:
               --output /dev/null "$PREVIEW_URL/" && break
             sleep 4
           done
-          for path in '' "piece/$PIECE/" composer/ latest/ \
-            "ftp/$PIECE/la-espero-a4.pdf" "ftp/$PIECE/la-espero.mid"; do
+          paths=('' composer/ latest/)
+          for piece in $PIECES; do
+            paths+=("piece/$piece/" "ftp/$piece/${piece##*/}-a4.pdf" "ftp/$piece/${piece##*/}.mid")
+          done
+          for path in "${paths[@]}"; do
             curl --fail --silent --show-error --doh-url https://cloudflare-dns.com/dns-query \
               --output /dev/null --write-out "%{http_code} %{content_type} /$path\n" \
               "$PREVIEW_URL/$path"
           done | tee logs/answers.txt
           stamp 'site answers through the tunnel'
-          echo "$PREVIEW_URL/piece/$PIECE/" >url.txt
-          echo "Preview: <$PREVIEW_URL/piece/$PIECE/>" >>"$GITHUB_STEP_SUMMARY"
+          for piece in $PIECES; do
+            echo "$PREVIEW_URL/piece/$piece/" >>url.txt
+            echo "Preview: <$PREVIEW_URL/piece/$piece/>" >>"$GITHUB_STEP_SUMMARY"
+          done
       # Artifacts can be downloaded while the run is still going, unlike the
       # job's log, so the logs so far go with the URL
       - uses: actions/upload-artifact@v7
@@ -144,10 +153,11 @@ jobs:
           path: |
             url.txt
             logs
-      - name: Keep the outputs of the new piece
+      - name: Keep the outputs of the new pieces
         run: |
+          read -r -a pieces <<<"$PIECES"
           tar --create --file=la-espero.tar --directory=mutopia/dist \
-            "ftp/$PIECE" "piece/$PIECE"
+            "${pieces[@]/#/ftp/}" "${pieces[@]/#/piece/}"
       - uses: actions/upload-artifact@v7
         with:
           name: la-espero
