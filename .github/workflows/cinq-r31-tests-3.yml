@@ -32,13 +32,17 @@ jobs:
         env:
           FONTCONFIG_FILE: /dev/null
         run: |
-          nix develop -c bash -c '
-            export PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=1.99.1
-            rustc --version
-            cargo llvm-cov --no-fail-fast --no-report 2>&1 | tail -n 40
-            cargo llvm-cov report --summary-only > ../coverage.txt
-            cargo llvm-cov report --lcov --output-path ../lcov.info
-          '
+          cat > ../cover.sh <<'SH'
+          export PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=1.99.1
+          libs=$(for flag in $NIX_LDFLAGS; do case $flag in -L*) printf '%s:' "${flag#-L}" ;; esac; done)
+          export LD_LIBRARY_PATH="$libs${LD_LIBRARY_PATH:-}"
+          echo "$LD_LIBRARY_PATH" | tr : '\n' | grep -c .
+          rustc --version
+          cargo llvm-cov --no-fail-fast --no-report 2>&1 | tail -n 40
+          cargo llvm-cov report --summary-only > ../coverage.txt
+          cargo llvm-cov report --lcov --output-path ../lcov.info
+          SH
+          nix develop -c bash ../cover.sh
           head -n 5 ../coverage.txt; tail -n 3 ../coverage.txt
       - if: always()
         uses: actions/upload-artifact@v7
