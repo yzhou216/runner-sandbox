@@ -23,7 +23,7 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: a53098858d56515a8e546488a7bd7768131e08b7
-  PREV_RUN: 50926462396
+  PREV_RUN: 50967461793
 defaults:
   run:
     shell: bash
@@ -38,6 +38,8 @@ jobs:
         include:
           - { variant: master, pieces: pieces.txt }
           - { variant: final, pieces: pieces.txt }
+          - { variant: m7, pieces: variants/m.pieces }
+          - { variant: m9, pieces: variants/m.pieces }
     env:
       SESSION: ../sandbox/mutopia-fix-1182e
       LIST: ../sandbox/mutopia-fix-1182e/${{ matrix.pieces }}
