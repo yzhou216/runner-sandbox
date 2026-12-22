@@ -1,0 +1,108 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Engraving of the state of ChopinFF/O25/PS-chopin-25-02 at each of its
+# commits in MutopiaProject/MutopiaProject#1181 with the update to
+# LilyPond 2.26 merged in, of partial variants of those states, and of
+# states of ChopinFF/O10/10-02-i and ChopinFF/O10/chopin-op-10-09-wfi, with
+# LilyPond 2.26.0 and the build of the head of the pull request at
+# TOOLING.  Each variant in mutopia-states-1181j/variants/VARIANT engraves
+# the piece of its pieces.txt with its files under ftp/ in place of those
+# of the head; the variant head engraves the head itself.
+name: mutopia states 1181j
+on: push
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: a53098858d56515a8e546488a7bd7768131e08b7
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [head, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, w53, x11, x13a, x13b, x14, x23, x24, x4, x5, x9a, x9b, x9c]
+    env:
+      SESSION: ../sandbox/mutopia-states-1181j
+      VARIANT: ${{ matrix.variant }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the files of the variant in place
+        run: |
+          printf 'PIECES=%s\n' "$SESSION/variants/$VARIANT/pieces.txt" >>"$GITHUB_ENV"
+          if [[ -d $SESSION/variants/$VARIANT/ftp ]]; then
+            cp -r -- "$SESSION/variants/$VARIANT/ftp/." ftp/
+          fi
+          find ftp -xtype l -print -delete
+          git status --short
+          git diff --stat
+          git log -1 --format='tooling %H %s'
+      - name: Engrave the piece
+        run: |
+          mkdir -p logs
+          wrap=$PWD/../wrap
+          mkdir -p "$wrap"
+          # shellcheck disable=SC2016
+          printf '%s\n' '#!/usr/bin/env bash' \
+            'printf "== lilypond %s\n" "$*" >&2' \
+            'PATH=${PATH#*:} exec lilypond "$@"' >"$wrap/lilypond"
+          chmod +x "$wrap/lilypond"
+          pieces=$(tr '\n' ' ' <"$PIECES")
+          # shellcheck disable=SC2016
+          WRAP=$wrap PIECES=$pieces nix develop --command bash -c \
+            'lilypond --version | head -1; PATH=$WRAP:$PATH make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces' 2>&1 |
+            tee logs/make.log || true
+      - name: List the status and the warnings
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            if [[ -f build/meta/$piece.scm ]]; then
+              printf '%s %s %s\n' "$piece" \
+                "$(sed --quiet --regexp-extended 's/^ \(status \. (.*)\)$/\1/p' "build/meta/$piece.scm")" \
+                "$(sed --quiet --regexp-extended 's/^ \(warnings \. (.*)\)$/\1/p' "build/meta/$piece.scm")"
+            else
+              printf 'missing %s\n' "$piece"
+            fi
+          done <"$PIECES" | tee logs/status.txt
+          while IFS= read -r piece; do
+            printf '== %s\n' "$piece"
+            grep -E 'warning|error|Assertion' "build/logs/$piece.log" |
+              sed -E 's#^[^ ]*/([^/ ]+:[0-9]+:[0-9]+:)#\1#' | sort | uniq -c || true
+          done <"$PIECES" | tee logs/warnings.txt
+          sed 's#^#build/logs/#; s#$#.log#' "$PIECES" |
+            xargs python3 -I "$SESSION/place-warnings.py" | tee logs/runs.txt
+      - name: Record the results
+        if: always()
+        run: |
+          mkdir -p dist/ftp
+          tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: engrave-${{ matrix.variant }}
+          path: mutopia/evidence.tar
+          retention-days: 30
