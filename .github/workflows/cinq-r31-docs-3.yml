@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds cinq's rustdoc with private items and warnings denied.
+name: cinq r31 docs-3
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  doc:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r31-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r31-ubuntu-latest-
+      - name: dev shell
+        run: nix develop -c rustc --version
+      - name: doc deny warnings
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: nix develop -c cargo doc --document-private-items --no-deps 2>&1 | tee ../doc-deny.log; exit ${PIPESTATUS[0]}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: docs-${{ matrix.os }}
+          path: doc-deny.log
+          if-no-files-found: ignore
