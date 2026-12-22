@@ -4,44 +4,37 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: census of the LilyPond messages of every piece at master e47a25fe0, from the shards of Pages run 51040308238
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Nothing is engraved here.  `.github/workflows/mutopia-warning-census.yml`
+downloads the 16 `shard-*` artifacts of
+MutopiaProject/MutopiaProject Pages run 51040308238 (master e47a25fe0,
+LilyPond 2.26.0), extracts `build/logs` and `build/meta`, and runs
+`mutopia-census/census.py`, which writes `pieces.tsv`, `messages.tsv`,
+`failed.tsv`, `summary.txt`, and `logs-meta.tar.gz` to the `census`
+artifact.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+Runner: `ubuntu-latest`.  Run 51101281471 succeeded.
 
-## Setup
+## Outcome
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- 2130 pieces: 313 failed, 1817 engraved, 502 of them with warnings
+  (8317 warning lines), 64 with compressed pages, 35 with programming
+  errors.  2116 pieces were converted with convert-ly at build time.
+- Every failed piece has files in the diff of MutopiaProject#1221 against
+  master, the top of stack 1224.
+- 310 engraved pieces with warnings have no file in the stack, #1201, or
+  #1206.  Their warnings: 116 pieces set properties that 2.26 lacks
+  (`forced-distance`, `number-visibility`, `beatLength`, ...), 82 have
+  bar check, tie, slur, or time signature warnings, 44 compressed pages,
+  32 margins that do not fit, 10 a `\change Staff` that the MIDI score
+  cannot follow, 5 `Span_dynamic_performer`, 2 the MIDI instrument
+  `violincello`.
+- `BachJS/BWV903/bwv903fan`: convert-ly 2.26.0 turns
+  `\set Score.beatLength = #(ly:make-moment 6 32)` into
+  `\set Score.beatLength = \musicLength 32*6`, which sets the default
+  duration of the notes after it, and the bar checks of bars 53 and 54
+  fail.
+- `check.yml` of the project: in the last 100 failed runs, the
+  `macos-latest` job was cancelled about 90 times with "The job was not
+  acquired by Runner of type hosted even after multiple attempts".
