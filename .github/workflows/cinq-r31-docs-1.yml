@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds cinq's rustdoc with private items and collects every warning.
+name: cinq r31 docs-1
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  doc:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r31-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r31-ubuntu-latest-
+      - name: dev shell
+        run: nix develop -c rustc --version
+      - name: doc deny warnings
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: nix develop -c cargo doc --document-private-items --no-deps 2>&1 | tee ../doc-deny.log; exit ${PIPESTATUS[0]}
+      - name: doc default lints
+        if: always()
+        run: nix develop -c cargo doc --document-private-items --no-deps 2>&1 | tee ../doc-default.log
+      - name: doc extra lints
+        if: always()
+        env:
+          RUSTDOCFLAGS: -W rustdoc::all -W rustdoc::unescaped_backticks -A rustdoc::missing_doc_code_examples -A rustdoc::private_doc_tests
+        run: nix develop -c cargo doc --document-private-items --no-deps 2>&1 | tee ../doc-extra.log
+      - name: doc public only
+        if: always()
+        run: nix develop -c cargo doc --no-deps 2>&1 | tee ../doc-public.log
+      - name: clippy doc lints
+        if: always()
+        run: nix develop -c cargo clippy --all-targets -- -A clippy::all -W clippy::doc_markdown -W clippy::doc_link_with_quotes -W clippy::doc_lazy_continuation -W clippy::doc_overindented_list_items -W clippy::too_long_first_doc_paragraph -W clippy::empty_docs -W clippy::missing_errors_doc -W clippy::missing_panics_doc -W clippy::doc_include_without_cfg -W clippy::doc_comment_double_space_linebreaks -W clippy::doc_link_code -W clippy::doc_paragraphs_missing_punctuation 2>&1 | tee ../clippy-doc.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: docs-${{ matrix.os }}
+          path: |
+            doc-deny.log
+            doc-default.log
+            doc-extra.log
+            doc-public.log
+            clippy-doc.log
+          if-no-files-found: ignore
