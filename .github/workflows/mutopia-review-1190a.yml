@@ -1,0 +1,315 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review engraving of MutopiaProject/MutopiaProject#1190
+# (treewide/auto-beam) at e25b16750, with LilyPond 2.26.0 and the build of
+# the head itself, which engraves each piece in the A4 and letter runs.
+#
+# engrave  engraves the 70 pieces of the pull request at the head and on
+#          master 773735808, with a lilypond that labels each run in the
+#          log (wrap.sh); the pnc mode turns on point-and-click (pnc.sh)
+#          for the scan.  At the head, compares the MIDI with the files
+#          that mutopiaproject.org publishes (midi-compare.sh), measures
+#          the staff gaps and margins of every PDF, and prints the beams
+#          of every score with their bars (beam-dump.sh).
+# scan     scans every page of the PDFs of the pnc mode for collisions
+#          (collide.py, scan.py), in 8 shards.
+# compare  compares the beams of the head with those of the published
+#          editions engraved with their old LilyPond in run 49395557877,
+#          and the MIDI of the head with that of run 49483542209, which
+#          translated the auto-beam settings by hand.
+name: mutopia review 1190a
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-review-1190a.yml
+      - mutopia-review-1190a/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: e25b167503161fa9ec785b6ddbdd05ec0dd66d6c
+  MASTER_SHA: 77373580871021a22f289d864dfa6cda8fbeaff1
+  PDFPY: '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])'
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.tree }} ${{ matrix.mode }} ${{ matrix.group }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tree: head, mode: plain, group: g1 }
+          - { tree: head, mode: plain, group: g2 }
+          - { tree: head, mode: plain, group: g3 }
+          - { tree: head, mode: pnc, group: g1 }
+          - { tree: head, mode: pnc, group: g2 }
+          - { tree: head, mode: pnc, group: g3 }
+          - { tree: master, mode: plain, group: all }
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-review-1190a
+      TREE: ${{ matrix.tree }}
+      MODE: ${{ matrix.mode }}
+      GROUP: ${{ matrix.group }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ matrix.tree == 'head' && env.HEAD_SHA || env.MASTER_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Prepare the tree
+        run: |
+          mkdir -p logs
+          git log -1 --format='checkout %H %s' | tee logs/tree.txt
+          if [[ $GROUP == all ]]; then cp -- "$SESSION/pieces.txt" ../pieces.txt; else cp -- "$SESSION/pieces-$GROUP.txt" ../pieces.txt; fi
+          if [[ $MODE == pnc ]]; then bash "$SESSION/pnc.sh"; fi
+          while IFS= read -r p; do find "ftp/$p" -xtype l -print -delete; done <../pieces.txt
+      - name: Engrave the pieces
+        run: |
+          pieces=$(tr '\n' ' ' <../pieces.txt)
+          # shellcheck disable=SC2016
+          PIECES=$pieces nix develop --command bash -c '
+            bash "$SESSION/wrap.sh" "$RUNNER_TEMP/wrap"
+            export PATH=$RUNNER_TEMP/wrap:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces
+            for target in check-pieces check-glyphs; do
+              status=0
+              make PIECES_UNDER="$PIECES" "$target" || status=$?
+              printf "%s %s\n" "$target" "$status" | tee --append logs/checks.txt
+            done' 2>&1 | tee logs/make.log
+      - name: List the status, files, and warnings of each piece
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            printf '== %s\n' "$piece"
+            if [[ -f build/meta/$piece.scm ]]; then
+              grep -E '^ \((status|warnings|files|lilypond) ' "build/meta/$piece.scm" || true
+            else
+              printf 'missing meta\n'
+            fi
+            if [[ -f build/logs/$piece.log ]]; then
+              awk '/^### run / { run = $3 " " $4; next } /warning|error|Assertion|compress|ERROR|failed/ { print run ": " $0 }' \
+                "build/logs/$piece.log" | sed -E 's|file=[^ ]*/|file=|' | sort | uniq -c
+            fi
+          done <../pieces.txt | tee logs/warnings.txt
+      - name: Compare the MIDI with the published MIDI
+        if: always() && matrix.mode == 'plain' && matrix.tree == 'head'
+        run: |
+          mapfile -t pieces <../pieces.txt
+          bash "$SESSION/midi-compare.sh" dist logs/midi "${pieces[@]}" || true
+      - name: Measure the staff gaps and the margins of every PDF
+        if: always() && matrix.tree == 'head' && matrix.mode == 'plain'
+        run: |
+          mkdir -p allpdf
+          while IFS= read -r p; do
+            for z in "dist/ftp/$p"/*-pdfs.zip; do
+              [[ -e $z ]] || continue
+              paper=$(basename "$z" -pdfs.zip); paper=${paper##*-}
+              mkdir -p "allpdf/$p/$paper"
+              python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "allpdf/$p/$paper"
+            done
+            for f in "dist/ftp/$p"/*.pdf; do
+              [[ -e $f ]] || continue
+              paper=$(basename "$f" .pdf); paper=${paper##*-}
+              mkdir -p "allpdf/$p/$paper"
+              cp -- "$f" "allpdf/$p/$paper/"
+            done
+          done <../pieces.txt
+          find allpdf -name '*.pdf' | sort >logs/pdfs.txt
+          nix shell --impure --expr "$PDFPY" --command bash -c '
+            xargs --arg-file=logs/pdfs.txt python3 -I "$SESSION/gaps.py" | tee logs/gaps.txt
+            xargs --arg-file=logs/pdfs.txt python3 -I "$SESSION/overfull.py" | tee logs/overfull.txt
+            xargs --arg-file=logs/pdfs.txt python3 -I -c "
+          import sys, pymupdf
+          for p in sys.argv[1:]:
+              d = pymupdf.open(p); r = d[0].rect
+              print(p, d.page_count, \"pages\", round(r.width), \"x\", round(r.height), \"rotation\", d[0].rotation)
+          " | tee logs/pages.txt'
+      - name: Print the beams of every score
+        if: always() && matrix.tree == 'head' && matrix.mode == 'plain'
+        run: |
+          mapfile -t pieces <../pieces.txt
+          nix develop --command bash "$SESSION/beam-dump.sh" "$PWD" "$PWD/beams-head" "${pieces[@]}" | tail -n 5
+          cut -f2 beams-head/status.tsv | sort | uniq --count
+      - name: Record the results
+        if: always()
+        run: |
+          files=()
+          while IFS= read -r piece; do
+            for f in "dist/ftp/$piece" "build/logs/$piece.log" "build/meta/$piece.scm"; do
+              [[ -e $f ]] && files+=("$f")
+            done
+          done <../pieces.txt
+          [[ -d beams-head ]] && files+=(beams-head)
+          tar --create --file=evidence.tar logs "${files[@]}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.tree }}-${{ matrix.mode }}-${{ matrix.group }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+  scan:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-review-1190a
+      SHARDS: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: evidence-head-pnc-*
+          path: in
+      - name: Extract the PDFs
+        run: |
+          for t in in/*/evidence.tar; do
+            d=x/$(basename "$(dirname "$t")")
+            mkdir -p "$d"
+            tar --extract --file="$t" --directory="$d"
+          done
+          find x -name '*-pdfs.zip' -print0 | while IFS= read -r -d '' z; do
+            out=${z%-pdfs.zip}-pdfs
+            mkdir -p "$out"
+            python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "$out"
+          done
+          find x -name '*.pdf' | sort >pdfs.txt
+          wc -l pdfs.txt
+      - name: Scan the pages of this shard
+        run: |
+          mkdir -p out
+          nix shell --impure --expr "$PDFPY" --command bash -c '
+            set -o errexit -o pipefail
+            python3 -I - pdfs.txt "$SHARDS" "${{ matrix.shard }}" >ranges.txt <<'"'"'PY'"'"'
+          import sys, pymupdf
+          paths = open(sys.argv[1]).read().split()
+          shards, shard = int(sys.argv[2]), int(sys.argv[3])
+          k = 0
+          for path in paths:
+              n = pymupdf.open(path).page_count
+              for first in range(1, n + 1, 4):
+                  if k % shards == shard:
+                      print(path, first, min(first + 3, n))
+                  k += 1
+          PY
+            wc -l ranges.txt
+            i=0
+            while read -r path first last; do
+              i=$((i + 1))
+              label=${path#x/}
+              printf "%s\0%s\0%s\0%s\0%s\0" "out/$i.tsv" "$label" "$path" "$first" "$last"
+            done <ranges.txt | xargs --null --no-run-if-empty --max-args=5 --max-procs="$(nproc)" python3 -I "$SESSION/scan.py"
+            cat out/*.tsv >"scan-${{ matrix.shard }}.tsv" 2>/dev/null || : >"scan-${{ matrix.shard }}.tsv"
+            wc -l "scan-${{ matrix.shard }}.tsv"'
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scan-${{ matrix.shard }}
+          path: |
+            scan-*.tsv
+            ranges.txt
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-review-1190a
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/download-artifact@v8
+        with:
+          name: old
+          run-id: 49395557877
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: new
+          path: translated
+          run-id: 49483542209
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: evidence-head-plain-*
+          path: in
+      - name: Compare the beams with the published editions
+        run: |
+          tar --extract --file=old.tar
+          mkdir -p head
+          for t in in/*/evidence.tar; do tar --extract --file="$t" --directory=head; done
+          mkdir -p out
+          python3 -I "$SESSION/compare-beams-bars.py" old head/beams-head "$SESSION/pieces.txt" out
+          cp old/status.tsv out/old-status.tsv
+          cat head/beams-head/status.tsv >out/head-status.tsv 2>/dev/null || true
+          awk -F'\t' 'NR > 1 && ($5 > 0 || $6 > 0) { print $1, $5, $6 }' out/beams.tsv
+      - name: Compare the MIDI with that of the hand translation
+        if: always()
+        run: |
+          tar --extract --file=translated/new.tar --directory=translated
+          mkdir -p headmidi
+          while IFS= read -r piece; do
+            mkdir -p "headmidi/$piece"
+            for f in head/dist/ftp/"$piece"/*.mid head/dist/ftp/"$piece"/*-mids.zip; do
+              [[ -f $f ]] || continue
+              if [[ $f == *.zip ]]; then unzip -q -o -j -d "headmidi/$piece" "$f"; else cp "$f" "headmidi/$piece/"; fi
+            done
+          done <"$SESSION/pieces.txt"
+          : >out/translated-midi.tsv
+          while IFS= read -r piece; do
+            for f in translated/new/midi/new/"$piece"/*.mid; do
+              [[ -f $f ]] || continue
+              n=headmidi/$piece/$(basename "$f")
+              if [[ ! -f $n ]]; then
+                printf '%s\t%s\tmissing at head\n' "$piece" "$(basename "$f")" >>out/translated-midi.tsv
+              elif python3 -I "$SESSION/midi-notes.py" "$f" "$n" >/tmp/cmp.txt 2>&1; then
+                printf '%s\t%s\tsame\n' "$piece" "$(basename "$f")" >>out/translated-midi.tsv
+              else
+                printf '%s\t%s\tdiffer\t%s\n' "$piece" "$(basename "$f")" "$(sed -n 2p /tmp/cmp.txt)" >>out/translated-midi.tsv
+              fi
+            done
+            for n in headmidi/"$piece"/*.mid; do
+              [[ -f $n ]] || continue
+              [[ -f translated/new/midi/new/$piece/$(basename "$n") ]] ||
+                printf '%s\t%s\tonly at head\n' "$piece" "$(basename "$n")" >>out/translated-midi.tsv
+            done
+          done <"$SESSION/pieces.txt"
+          cut -f3 out/translated-midi.tsv | sort | uniq --count
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compare
+          path: out
+          retention-days: 30
