@@ -1,0 +1,73 @@
+﻿\version "2.26.0"
+\include "Fonctions.ily"
+\include "Global.ily"
+
+#(set-global-staff-size 20)
+
+\paper{
+  top-margin = 5.0
+  bottom-margin = 5.0
+  obsolete-before-title-space = 10.0  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+  obsolete-after-title-space = 5.0  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)
+  oddHeaderMarkup = \markup \fill-line {
+    " "
+    \unless \on-first-page \fromproperty #'header:instrumentHeader
+    \if \should-print-page-number \fromproperty #'page:page-number-string
+  }
+  evenHeaderMarkup = \markup \fill-line {
+    \if \should-print-page-number \fromproperty #'page:page-number-string
+    \unless \on-first-page \fromproperty #'header:instrumentHeader
+    " "
+  }
+  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+  ragged-last-bottom = ##f
+  % first-page-number = 2
+}	%% fin paper
+\book {
+  \header {
+    title = \cTitre
+    composer =	\cCompositeur
+    copyright = \cCopyright
+    poet = \markup \box { \pad-around #1 {"Clarinette 2 en ut"}}	%% placé en haut à gauche
+    instrumentHeader = \markup {"Clarinette 2 en ut"}
+  }	%% fin header
+
+  \markup \fill-line {\bold \huge "I"}
+  \score {
+    \new Staff <<
+      \reperes \silencesMulti
+      \keepWithTag #'partie
+      \include "Mvt1/Cl2-1.ily"
+    >>
+  }	%% fin score I
+
+  \markup \fill-line {\bold \huge "II"}
+  \score {
+    \new Staff {
+      \reperes \silencesMulti
+      \keepWithTag #'partie
+      \include "Mvt2/Cl2-2.ily"
+    }
+  }	%% fin score II
+
+  \markup \fill-line {\bold \huge "III"}
+  \score {
+    \new Staff {
+      \reperes \silencesMulti
+      \keepWithTag #'partie
+      \include "Mvt3/Cl2-3.ily"
+    }
+  }	%% fin score III
+
+  \markup \fill-line {\bold \huge "IV"}
+  \score {
+    \new Staff {
+      \reperes \silencesMulti
+      \keepWithTag #'partie
+      \include "Mvt4/Cl2-4.ily"
+    }
+  }	%% fin score IV
+
+}	%% fin book
+%{
+%}

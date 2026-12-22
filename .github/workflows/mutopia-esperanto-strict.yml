@@ -1,0 +1,93 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Build of the Mutopia Project with the Esperanto translation of
+# MutopiaProject/MutopiaProject#1226 merged into the strict CI stack, as the
+# strict pages.yml of #1221 runs it on a pull request, from a cold start: 16
+# jobs engrave a shard each with make pack, one job unpacks them and runs
+# make site, make summary, and make --keep-going check, and two jobs run nix
+# flake check, as check.yml does.  mutopia-esperanto/tree is a snapshot of
+# the merged tree, whose commit message names it.
+name: mutopia esperanto strict
+on:
+  push:
+    paths-ignore:
+      - README.md
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+    working-directory: mutopia-esperanto/tree
+jobs:
+  pieces:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: nix develop --command make --jobs="$(nproc)" pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shard-${{ matrix.shard }}
+          path: mutopia-esperanto/tree/build/shard.tar
+          retention-days: 7
+  site:
+    needs: pieces
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          path: mutopia-esperanto/tree/shards
+      - run: nix develop --command make unpack SHARDS='shards/*/shard.tar'
+      - run: nix develop --command make site SITE_URL=https://example.invalid SITE_PATH=/
+      - run: nix develop --command make summary | tee summary.txt >>"$GITHUB_STEP_SUMMARY"
+      - name: Check that every piece engraved
+        run: nix develop --command make --keep-going check 2>&1 | tee check.log
+      - if: always()
+        run: tar --create --file=../logs.tar summary.txt check.log build/logs build/meta
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs
+          path: mutopia-esperanto/logs.tar
+          retention-days: 7
+  flake:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - if: runner.os == 'Linux'
+        uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: nix flake check --print-build-logs 2>&1 | tee ../flake-check.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: flake-check-${{ matrix.os }}
+          path: mutopia-esperanto/flake-check.log
+          retention-days: 7

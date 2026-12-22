@@ -1,0 +1,149 @@
+@c SPDX-License-Identifier: GFDL-1.3-or-later
+@node Engraving
+@chapter Engraving
+
+Encode what the music means and let LilyPond decide how it looks.  Do
+not reproduce the appearance of the source edition, except for a
+notation that departs from convention on purpose (@pxref{Appearance}).
+
+@menu
+* What to encode::              The music and its instructions.
+* Semantic commands::           Commands to use in place of markup.
+* Input::                       How to write the input.
+* Appearance::                  What not to write.
+* Collisions::                  How to resolve a collision.
+* Proofreading::                What counts as a mistake.
+@end menu
+
+@node What to encode
+@section What to encode
+
+Encode:
+
+@itemize
+@item
+Pitches, rhythms, ties, slurs, phrasing slurs, and articulations.
+
+@item
+Dynamics, hairpins, and text instructions, each at the moment it takes
+effect.
+
+@item
+Clefs, key and time signatures, @code{\change Staff} where the source
+shows which hand plays, voices for real polyphony, lyrics, the tempo,
+and repeats.
+@end itemize
+
+@node Semantic commands
+@section Semantic commands
+
+Use the semantic command where LilyPond has one:
+
+@itemize
+@item
+@code{\cresc} or @code{\dim}, ended by @code{\!} or the next dynamic,
+not a @samp{cresc.} or @samp{dim.} markup.
+
+@item
+A dynamic plus a plain text mark, such as @code{\p-"dolce"}, not a
+@code{make-dynamic-script}.
+
+@item
+@code{\fine}, not @code{\bar "|."}.
+
+@item
+@code{\sustainOn} and @code{\sustainOff}, not a @samp{Ped.} markup.
+@end itemize
+
+@node Input
+@section Input
+
+Write the input so that a maintainer can find and check each bar:
+
+@itemize
+@item
+Write one bar per line, and end each bar with a bar check @code{|}, so
+that LilyPond warns when a bar has the wrong length.
+
+@item
+Write a rest of a whole bar as @code{R}, which LilyPond prints as a
+full-bar rest in any time signature, with a multiplier for several bars.
+After a long rest, check the bar number with @code{\barNumberCheck}
+rather than a comment, as LilyPond warns when it is wrong:
+
+@example
+violin = \relative c'' @{
+  c4 d e f |
+  R1*4 |
+  \barNumberCheck 6
+  g1 |
+@}
+@end example
+
+@item
+Use a variable for music that occurs more than once rather than a copy
+of it, and tags for versions that differ slightly, such as a score and
+its MIDI score (@pxref{Ornaments}).
+@end itemize
+
+@node Appearance
+@section Appearance
+
+Do not write anything that only affects appearance:
+
+@itemize
+@item
+Direction marks @code{^} and @code{_}, @code{\stemUp}, @code{\stemDown},
+@code{\slurUp}, @code{\tupletUp}, and the like.
+
+@item
+Manual beams @code{[ ]}, @code{\noBeam}, and @code{\autoBeamOff}.
+
+@item
+Courtesy accidentals @code{!} and @code{?}.
+
+@item
+@code{\override}, @code{\once}, @code{\tweak}, @code{\shape},
+@code{\omit}, @code{\hide}, @code{\undo}, and the merge commands.
+
+@item
+Spacing, staff distances, @code{\break}, @code{\pageBreak}, and paper
+settings.
+
+@item
+Font formatting such as @code{\italic}, @code{\bold}, and
+@code{\normal-text}.
+@end itemize
+
+The exception is a notation that departs from convention on purpose,
+such as beams across a bar line.  It is justified only where the
+original publication gives clear evidence that the notation is
+deliberate.  The input then encodes it as the original publication shows
+it, with a comment that states the evidence.  The ordinary house style
+of an edition is not such evidence.
+
+@node Collisions
+@section Collisions
+
+If the output has a collision, fix what the mark is attached to, not the
+layout.  For example, attach an instruction for the whole piano to the
+staff it belongs to rather than to a note that crosses staves.
+
+If LilyPond warns about the layout, first remove any code of the piece
+that only affects appearance (@pxref{Appearance}), such as
+@code{ragged-bottom = ##t}, which can make LilyPond compress pages.
+Report a warning that remains, such as a cross-staff beam slope or a
+programming error, in the pull request instead of silencing it with a
+tweak.
+
+@node Proofreading
+@section Proofreading
+
+When you proofread against the source, report only differences in
+meaning.  Stem directions, beam grouping, where a mark sits, whether a
+tuplet number is printed, courtesy accidentals, spacing, and line and
+page breaks are not mistakes, unless the original publication gives
+clear evidence that they are deliberate (@pxref{Appearance}).
+
+After a cleanup that should change no music, check that the MIDI note
+events are identical.
