@@ -30,11 +30,15 @@ that removes its InstrumentName `space-alist` leaves it (46976da6d on the
 branch at c4e8ea3c9), the base of the variants c0 to c5.
 
 The snapshot is that of commit ba81c98, from the branch at a3fce1f11,
-which adds three commits to c4e8ea3c9, the head that the branch had on
-top of `treewide/syntax` at a53098858, part of stack 1224
-<https://github.com/MutopiaProject/MutopiaProject/stack/1224>.  The
-variants m7 and m9 put back, one at a time, the two Stem length
-overrides of minuit_chretiens that two of them change.
+60 commits on `treewide/syntax` at a53098858: the 57 of c4e8ea3c9 and
+three new ones, two in minuit_chretiens and one in
+ArtDeToucherLeClavecin.  The branch was pushed as 82d1d892d, the same
+commits on `treewide/syntax` at ba3463f0e, part of stack 1224
+<https://github.com/MutopiaProject/MutopiaProject/stack/1224>; its 14
+piece directories and its build files are the same as at a3fce1f11.
+The variants m7 and m9 put back, one at a time, the two Stem length
+overrides of minuit_chretiens that the two new commits of that piece
+change.
 
 ## Runs
 
