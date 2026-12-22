@@ -24,17 +24,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {crate: itertools, from: '0.15', to: '0.16'}
+          - {crate: skrifa, from: '0.50', to: '0.37'}
     steps:
       - uses: actions/checkout@v7
       - run: sudo apt-get update -q && sudo apt-get install -yq pkg-config libasound2-dev libjack-jackd2-dev libdbus-1-dev libxkbcommon-dev libwayland-dev
       - run: rustup toolchain install 1.99.1 --profile minimal --no-self-update && rustup default 1.99.1
       - run: |
-          sed -i -E 's/^(${{ matrix.crate }} = (\{ version = )?")${{ matrix.from }}"/\1${{ matrix.to }}"/' Cargo.toml
-          git diff --stat
-          git diff Cargo.toml
-          cargo update -p ${{ matrix.crate }}@${{ matrix.from }}.0 2>&1 | tee ../bump-${{ matrix.crate }}.log
-          cargo tree -d --target all -e normal,build,dev 2>/dev/null | grep -E '^[a-z]' | sort -u >> ../bump-${{ matrix.crate }}.log
+          cargo update -p skrifa@0.50.0 --precise 0.37.0 2>&1 | tee ../bump-${{ matrix.crate }}.log
+          cargo tree -d -e normal --target x86_64-unknown-linux-gnu 2>/dev/null | grep -E '^[a-z]' | sort -u >> ../bump-${{ matrix.crate }}.log
           cargo check --locked --all-targets 2>&1 | tee -a ../bump-${{ matrix.crate }}.log
       - if: always()
         uses: actions/upload-artifact@v7
