@@ -127,7 +127,7 @@ jobs:
           # The runner's resolver may cache a lookup made before the host
           # name existed, so ask Cloudflare's resolver directly
           for _ in $(seq 60); do
-            curl --fail --silent --doh-url https://cloudflare-dns.com/dns-query \
+            curl --fail --silent --ipv4 --doh-url https://cloudflare-dns.com/dns-query \
               --output /dev/null "$PREVIEW_URL/" && break
             sleep 4
           done
@@ -135,9 +135,11 @@ jobs:
           for piece in $PIECES; do
             paths+=("piece/$piece/" "ftp/$piece/${piece##*/}-a4.pdf" "ftp/$piece/${piece##*/}.mid")
           done
-          # A lookup can fail right after one succeeded (run 51192329005)
+          # A lookup can fail right after one succeeded (run 51192329005),
+          # and the runners have no IPv6, so connections to an address from
+          # an AAAA record fail at once (run 51195124333)
           for path in "${paths[@]}"; do
-            curl --fail --silent --show-error --doh-url https://cloudflare-dns.com/dns-query \
+            curl --fail --silent --show-error --ipv4 --doh-url https://cloudflare-dns.com/dns-query \
               --retry 10 --retry-all-errors --retry-delay 3 \
               --output /dev/null --write-out "%{http_code} %{content_type} /$path\n" \
               "$PREVIEW_URL/$path"
