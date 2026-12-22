@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs the tests of cinq that reach a file chooser on Darwin, where rfd
+# builds a dialog only on the main thread, so that a test that built one
+# would panic.  The toolchain is that of the dev shell, as in cinq's
+# test-windows.yml.
+name: cinq r31 chooser darwin
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+env:
+  RUST_VERSION: '1.99.1'
+  CINQ_SHARE_DIR: ''
+  CARGO_PROFILE_DEV_DEBUG: '0'
+jobs:
+  choosers:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update && rustup default "$RUST_VERSION"
+      - name: build
+        run: cargo test --locked --no-run 2>&1 | tee ../build.log
+      - name: tests that reach a chooser
+        run: >-
+          cargo test --locked --bin cinq --
+          front::update::chooser::
+          front::update::show::tests::choosing::
+          front::update::tests::file_choosing::
+          front::update::tests::help_page::
+          front::update::tests::inputs::
+          2>&1 | tee ../choosers.log
+      - name: whole update module
+        if: always()
+        run: |
+          cargo test --locked --bin cinq -- front::update:: 2>&1 | tee ../update.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: darwin-${{ matrix.os }}
+          path: |
+            build.log
+            choosers.log
+            update.log
+          if-no-files-found: ignore
