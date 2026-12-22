@@ -3,28 +3,20 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Final run of MutopiaProject/MutopiaProject#1180 (treewide/other-2) in
-# stack 1224, on treewide/unfold-repeats (#1178) 8ccda8cb2.  The engrave
-# job engraves the 13 pieces of mutopia-fix-1180g/pieces.txt with the
-# build of each of two commits (build-aux/engrave-piece.sh through make,
-# LilyPond 2.26.0 of the flake, A4 and letter): head, the head of the
-# branch, in which pictures-at-an-exhibition-all.ly of
-# MussorgskyM/pictures-at-an-exhibition is renamed
-# pictures-at-an-exhibition.ly, taken from mutopia-fix-1180g/head.bundle
-# onto 8ccda8cb2, and before, 7843fe840, the remote head of the branch,
-# which is a3336b336 rebased onto 8ccda8cb2 unchanged.  A lilypond wrapper
-# only prints its arguments to the log of each piece before each run, so
-# that each message shows the score and paper size it comes from.  Each
-# job lists the status, the warnings, and the pages of each piece,
+# stack 1224, on treewide/unfold-repeats (#1178) 8ccda8cb2, after the review
+# that removed the bar checks before \partial 8 of HandelGF/HWV370/hwv370.
+# The engrave job takes the head of the branch from
+# mutopia-fix-1180g/head.bundle onto 8ccda8cb2 and engraves the 13 pieces of
+# mutopia-fix-1180g/pieces.txt with its own build (build-aux/engrave-piece.sh
+# through make, LilyPond 2.26.0 of the flake, A4 and letter).  A lilypond
+# wrapper only prints its arguments to the log of each piece before each
+# run, so that each message shows the score and paper size it comes from.
+# The job lists the status, the warnings, and the pages of each piece,
 # compares the MIDI notes with the published MIDI (published.sh), and runs
-# the collision scan (tools/scan.py) and the gap measurement
-# (tools/gaps.py and tools/judge.py) on the PDFs.  The compare job
-# compares status, warnings, pages, MIDI note events, the bytes of every
-# file, and the scans of head with those of before, and of before with
-# those of the head job of run 50867168516, which engraved a3336b336 on
-# master ced93cfb1 (compare.sh), and the files of
-# pictures-at-an-exhibition across the rename with before and with the
-# merge 1180 job of run 50807243268, which engraved the whole cycle alone
-# (renamed.py).
+# the collision scan (tools/scan.py) and the gap measurement (tools/gaps.py
+# and tools/judge.py) on the PDFs.  The compare job compares status,
+# warnings, pages, MIDI note events, the bytes of every file, and the scans
+# and gaps with those of the head job of run 50967759349 (compare.sh).
 name: mutopia fix 1180g
 on:
   push:
@@ -39,10 +31,8 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   BASE: 8ccda8cb2a45a63418eb95394ff04c8e5807ee3b
-  HEAD_SHA: 157aa73e45e6b5ced9fbaadc4701a89f21d89e02
-  BEFORE_SHA: 7843fe840baffe192b3c530553dbfa26fb57ab28
-  OLD_RUN: '50867168516'
-  ALL_RUN: '50807243268'
+  HEAD_SHA: 43c325dbb152aaea8682d956355ba8fe665039d1
+  PREV_RUN: '50967759349'
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.numpy p.scipy p.fonttools])
 defaults:
   run:
@@ -54,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        state: [head, before]
+        state: [head]
     env:
       STATE: ${{ matrix.state }}
       SESSION: ../sandbox/mutopia-fix-1180g
@@ -69,21 +59,21 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ${{ env.PROJECT }}
-          ref: ${{ matrix.state == 'head' && env.BASE || env.BEFORE_SHA }}
+          ref: ${{ env.BASE }}
           fetch-depth: 2
           path: mutopia
       - name: Check out the commit
         run: |
           if [[ $STATE == head ]]; then
             git bundle verify "$SESSION/head.bundle"
-            git fetch --no-tags "$SESSION/head.bundle" fix-1180i
+            git fetch --no-tags "$SESSION/head.bundle" fix-1180j
             printf 'bundle head %s, expected %s\n' "$(git rev-parse FETCH_HEAD)" "$HEAD_SHA"
             [[ $(git rev-parse FETCH_HEAD) == "$HEAD_SHA" ]]
             git checkout --quiet "$HEAD_SHA"
             git rev-list --count "$BASE..HEAD"
             expected=$HEAD_SHA
           else
-            expected=$BEFORE_SHA
+            exit 1
           fi
           git log -1 --format='%H %s'
           [[ $(git rev-parse HEAD) == "$expected" ]]
@@ -212,64 +202,42 @@ jobs:
           path: dl/head
       - uses: actions/download-artifact@v8
         with:
-          name: evidence-before
-          path: dl/before
-      - uses: actions/download-artifact@v8
-        with:
-          name: final-head
-          run-id: ${{ env.OLD_RUN }}
+          name: evidence-head
+          run-id: ${{ env.PREV_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: dl/old
-      - uses: actions/download-artifact@v8
-        with:
-          name: evidence-1180
-          run-id: ${{ env.ALL_RUN }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: dl/all
+          path: dl/prev
       - name: Unpack the builds
         run: |
-          for state in head before old all; do
+          for state in head prev; do
             mkdir -p "$state"
             tar --extract --file="dl/$state/evidence.tar" --directory="$state"
           done
           mkdir -p logs
-      - name: Compare head with before
+      - name: Compare head with run 50967759349
         if: always()
         run: |
           nix shell nixpkgs#poppler-utils --command \
-            bash "$SESSION/compare.sh" "$LIST" head before logs/compare-head-before
-      - name: Compare before with run 50867168516
-        if: always()
-        run: |
-          nix shell nixpkgs#poppler-utils --command \
-            bash "$SESSION/compare.sh" "$LIST" before old logs/compare-before-old
-      - name: Compare pictures-at-an-exhibition across the rename
-        if: always()
-        run: |
-          python3 -I "$SESSION/renamed.py" head before all "job before" "run 50807243268" |
-            tee logs/renamed.txt
+            bash "$SESSION/compare.sh" "$LIST" head prev logs/compare-head-prev
       - name: Compare the scans and the gaps
         if: always()
         run: |
-          for pair in head:before before:old; do
-            new=${pair%:*} old=${pair#*:}
-            for f in "$new"/logs/scan/*.tsv; do
-              o=$old/logs/scan/$(basename "$f")
-              if [[ ! -f $o ]]; then
-                printf '== %s: no scan in %s\n' "$f" "$old"
-              elif ! diff -q <(cut -f2- "$o") <(cut -f2- "$f") >/dev/null; then
-                printf '== %s differs from %s\n' "$f" "$o"
-                diff <(cut -f2- "$o") <(cut -f2- "$f") || true
-              fi
-            done | tee "logs/scan-$new-$old.txt"
-            diff "$old/logs/judge.txt" "$new/logs/judge.txt" | tee "logs/judge-$new-$old.txt" || true
-          done
+          for f in head/logs/scan/*.tsv; do
+            o=prev/logs/scan/$(basename "$f")
+            if [[ ! -f $o ]]; then
+              printf '== %s: no scan in prev\n' "$f"
+            elif ! diff -q <(cut -f2- "$o") <(cut -f2- "$f") >/dev/null; then
+              printf '== %s differs from %s\n' "$f" "$o"
+              diff <(cut -f2- "$o") <(cut -f2- "$f") || true
+            fi
+          done | tee logs/scan-head-prev.txt
+          diff prev/logs/judge.txt head/logs/judge.txt | tee logs/judge-head-prev.txt || true
+          diff prev/logs/gaps.txt head/logs/gaps.txt | tee logs/gaps-head-prev.txt || true
       - name: Record the results
         if: always()
         run: |
           mkdir -p logs
           rm -rf logs/compare-*/new/x logs/compare-*/old/x
-          for state in head before; do
+          for state in head; do
             if [[ -d $state/logs ]]; then
               mkdir -p "logs/$state"
               cp -r "$state/logs/." "logs/$state/"
