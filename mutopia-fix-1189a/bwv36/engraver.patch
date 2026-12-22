@@ -1,0 +1,255 @@
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+index 5e8550c..31109b5 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+@@ -36,11 +36,6 @@ fluteOboeMarkup = \markup {
+       indent = 1.7\cm
+       incipit-width = 0.7\cm
+       \context { \Staff \RemoveEmptyStaves }
+-      \context {
+-        \Score
+-        \remove "Mark_engraver"
+-        \remove "Staff_collecting_engraver"
+-      }
+     }
+   }
+ }
+@@ -77,11 +72,6 @@ fluteOboeMarkup = \markup {
+     \layout {
+       indent = 1.7\cm
+       incipit-width = 0.7\cm
+-      \context {
+-        \Score
+-        \remove "Mark_engraver"
+-        \remove "Staff_collecting_engraver"
+-      }
+     }
+   }
+ }
+@@ -212,11 +202,6 @@ fluteviolinMarkup = \markup {
+     >>
+     \layout {
+       \context { \Staff \RemoveEmptyStaves }
+-      \context {
+-        \Score
+-        \remove "Mark_engraver"
+-        \remove "Staff_collecting_engraver"
+-      }
+       \context {
+         \Voice
+         \override Script.padding = #0.5
+@@ -253,11 +238,6 @@ fluteoboeviolinIMarkup = \markup {
+       indent = 1.7\cm
+       incipit-width = 0.7\cm
+       \context { \Staff \RemoveEmptyStaves }
+-      \context {
+-        \Score
+-        \remove "Mark_engraver"
+-        \remove "Staff_collecting_engraver"
+-      }
+     }
+   }
+ }
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+index dd9e1ad..1ad5c14 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+@@ -44,11 +44,6 @@ keybMarkup = \markup {
+       incipit-width = 1.0\cm
+       indent = 2.2\cm
+       \context { \Staff \RemoveEmptyStaves }
+-      \context {
+-        \Score
+-        \remove "Mark_engraver"
+-        \remove "Staff_collecting_engraver"
+-      }
+     }
+   }
+ }
+@@ -86,11 +81,6 @@ keybMarkup = \markup {
+     >>
+     \layout {
+       \context { \Staff \RemoveEmptyStaves }
+-      \context {
+-        \Score
+-        \remove "Mark_engraver"
+-        \remove "Staff_collecting_engraver"
+-      }
+     }
+   }
+ }
+@@ -180,11 +170,6 @@ keybMarkup = \markup {
+     >>
+     \layout {
+       \context { \Staff \RemoveEmptyStaves }
+-      \context {
+-        \Score
+-        \remove "Mark_engraver"
+-        \remove "Staff_collecting_engraver"
+-      }
+       \context {
+         \Voice
+         \override Script.padding = #0.5
+@@ -223,11 +208,6 @@ keybMarkup = \markup {
+       incipit-width = 1.0\cm
+       indent = 2.2\cm
+       \context { \Staff \RemoveEmptyStaves }
+-      \context {
+-        \Score
+-        \remove "Mark_engraver"
+-        \remove "Staff_collecting_engraver"
+-      }
+     }
+   }
+ }
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/continuoStaff.ily b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/continuoStaff.ily
+index 1dea7a3..27abf02 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/continuoStaff.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/continuoStaff.ily
+@@ -4,9 +4,6 @@ continuoStaff =
+   (ly:music? ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+-      \override RehearsalMark.direction = #DOWN
+       instrumentName = #continuoMarkup
+       midiInstrument = #"cello"
+     } {
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily
+index dac380a..5daa38c 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily
+@@ -112,8 +112,6 @@ singleStaff =
+   (markup? ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+       instrumentName = #instNameMarkup
+     } {
+       \new Voice { #notes }
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/keyboardStaff.ily b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/keyboardStaff.ily
+index c3d4b1f..9822311 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/keyboardStaff.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/keyboardStaff.ily
+@@ -8,17 +8,12 @@ keybStaff =
+       \accidentalStyle Score.piano
+       \set PianoStaff.instrumentName = #instName
+       \new Staff = "treb" \with {
+-        \consists Mark_engraver
+-        \consists "Staff_collecting_engraver"
+         instrumentName = #trebInstName
+       } <<
+         #trebNotes
+       >>
+       \new Dynamics { #dyn }
+       \new Staff = "bass" \with {
+-        \consists Mark_engraver
+-        \consists "Staff_collecting_engraver"
+-        \override RehearsalMark.direction = #DOWN
+         instrumentName = #bassInstName
+       } <<
+         #bassNotes
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/stringStaves.ily b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/stringStaves.ily
+index 5ee651b..bc8509b 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/stringStaves.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/stringStaves.ily
+@@ -4,8 +4,6 @@ violinIStaff =
+   (ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+       instrumentName = #violinIMarkup
+       midiInstrument = #"violin"
+     } {
+@@ -20,8 +18,6 @@ violinSoloStaff =
+   (ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+       instrumentName = #violinSoloMarkup
+       midiInstrument = #"violin"
+     } {
+@@ -36,8 +32,6 @@ violinIIStaff =
+   (ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+       instrumentName = #violinIIMarkup
+       midiInstrument = #"violin"
+     } {
+@@ -52,8 +46,6 @@ violaStaff =
+   (ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+       instrumentName = #violaMarkup
+       midiInstrument = #"viola"
+     } {
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/vocalStaves.ily b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/vocalStaves.ily
+index bdc8b34..9be2fdc 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/vocalStaves.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/vocalStaves.ily
+@@ -4,8 +4,6 @@ sopranoStaff =
+   (ly:music? ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+       instrumentName = #sopranoMarkup
+       midiInstrument = #"voice oohs"
+     } <<
+@@ -22,8 +20,6 @@ altoStaff =
+   (ly:music? ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+       instrumentName = #altoMarkup
+       midiInstrument = #"voice oohs"
+     } <<
+@@ -40,8 +36,6 @@ tenorStaff =
+   (ly:music? ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+       instrumentName = #tenorMarkup
+       midiInstrument = #"voice oohs"
+     } <<
+@@ -58,8 +52,6 @@ bassStaff =
+   (ly:music? ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+       instrumentName = #bassMarkup
+       midiInstrument = #"voice oohs"
+     } <<
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/woodwindStaves.ily b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/woodwindStaves.ily
+index 1720d3f..b38932d 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/woodwindStaves.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/woodwindStaves.ily
+@@ -4,8 +4,6 @@ fluteStaff =
+   (ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+       instrumentName = #fluteMarkup
+       midiInstrument = #"flute"
+     } {
+@@ -20,8 +18,6 @@ oboeStaff =
+   (ly:music?)
+   #{
+     \new Staff \with {
+-      \consists Mark_engraver
+-      \consists "Staff_collecting_engraver"
+       instrumentName = #oboeMarkup
+       midiInstrument = #"oboe"
+     } {

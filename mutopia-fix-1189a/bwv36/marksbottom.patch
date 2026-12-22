@@ -1,0 +1,41 @@
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+index 31109b5..5cca799 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+@@ -30,7 +30,7 @@ fluteOboeMarkup = \markup {
+       \vlIvlIIvla \violinIMusic \violinIIMusic \violaMusic
+       \satbchoir \sopranoMusic \sopranoLyrics \altoMusic \altoLyrics
+       \tenorMusic \tenorLyrics \bassMusic \bassLyrics
+-      \continuoStaff << \continuoMusic \marksBottom >> { }
++      \continuoStaff \continuoMusic { }
+     >>
+     \layout {
+       indent = 1.7\cm
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+index 1ad5c14..ac9c620 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+@@ -38,7 +38,7 @@ keybMarkup = \markup {
+       \tenorMusic \tenorLyrics \bassMusic \bassLyrics
+       \keybStaff \keybMarkup
+       \markup { } << \trebKeybA \globalMarksBreaks \\ \trebKeybB >>
+-      { } \markup { } << \bassKeybA \marksBottom \\ \bassKeybB >>
++      { } \markup { } << \bassKeybA \\ \bassKeybB >>
+     >>
+     \layout {
+       incipit-width = 1.0\cm
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
+index 3af48a6..00f6eec 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
+@@ -22,10 +22,6 @@ globalMarksBreaks = {
+   s2.*24 \bar "|." \mark \markup {\musicglyph "scripts.ufermata"}
+ }
+ 
+-marksBottom = {
+-  s2.*103 \mark \markup {\musicglyph "scripts.dfermata"}
+-}
+-
+ fluteMusic = \relative a' {
+   \clef "treble" \global
+   \tempo 4=64

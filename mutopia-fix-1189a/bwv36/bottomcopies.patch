@@ -1,0 +1,35 @@
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+index 5cca799..8f082f4 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+@@ -67,7 +67,7 @@ fluteOboeMarkup = \markup {
+       \set Score.tempoHideNote = ##t
+       \oboeStaff << \oboeMusic \globalMarksBreaks >>
+       \tenorStaff \tenorMusic \tenorLyrics
+-      \continuoStaff << \continuoMusic \marksTopBottom \continuoMarks >> { }
++      \continuoStaff << \continuoMusic \continuoMarks >> { }
+     >>
+     \layout {
+       indent = 1.7\cm
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+index ac9c620..03b1517 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+@@ -77,7 +77,7 @@ keybMarkup = \markup {
+       \tenorStaff << \tenorMusic \globalMarksBreaks >> \tenorLyrics
+       \keybStaff \markup { }
+       \oboeMarkup \oboeMusic \keybDynamics
+-      \continuoMarkup << \continuoMusic \marksTopBottom >>
++      \continuoMarkup \continuoMusic
+     >>
+     \layout {
+       \context { \Staff \RemoveEmptyStaves }
+@@ -166,7 +166,7 @@ keybMarkup = \markup {
+       \keybStaff \keybMarkup
+       \markup { } << \violinMusic \trebleMarks >>
+       \keybDynamics
+-      \markup { } << \continuoMusic \globalMarksBreaks \bassMarks >>
++      \markup { } << \continuoMusic \bassMarks >>
+     >>
+     \layout {
+       \context { \Staff \RemoveEmptyStaves }

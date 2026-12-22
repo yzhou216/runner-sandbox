@@ -1,0 +1,109 @@
+diff --git a/ftp/BachJS/BWV36b/zzfermata/zzfermata.ly b/ftp/BachJS/BWV36b/zzfermata/zzfermata.ly
+new file mode 100644
+index 0000000..fcc0bd2
+--- /dev/null
++++ b/ftp/BachJS/BWV36b/zzfermata/zzfermata.ly
+@@ -0,0 +1,58 @@
++\version "2.26.0"
++
++\header {
++  title = "Fermata at the final bar line"
++  composer = "Test"
++  mutopiacomposer = "BachJS"
++  tagline = ##f
++}
++
++top = \relative { \time 3/4 a'4 b cis | d4 r r }
++bot = \relative { \clef bass \time 3/4 d2. | d4 r r }
++
++test =
++#(define-scheme-function (label marks) (string? ly:music?)
++   #{
++     \score {
++       \header { piece = #label }
++       <<
++         \new Staff \new Voice << \top #marks >>
++         \new Staff \new Voice << \bot >>
++       >>
++       \layout { }
++     }
++   #})
++
++testPart =
++#(define-scheme-function (label marks) (string? ly:music?)
++   #{
++     \score {
++       \header { piece = #label }
++       \new Staff \new Voice << \top #marks >>
++       \layout { }
++     }
++   #})
++
++\test "T1 mark ufermata" { s2.*2 \bar "|." \mark \markup { \musicglyph "scripts.ufermata" } }
++\test "T4 caesura fermata" { s2.*2 \bar "|." \caesura \fermata }
++\test "T5 caesura fermata fine" { s2.*2 \caesura \fermata \fine }
++\test "T6 transform at bar line" {
++  \set Score.caesuraTypeTransform = #(at-bar-line-substitute-caesura-type '())
++  s2.*2 \bar "|." \caesura \fermata
++}
++\test "T7 textEndMark ufermata" { s2.*2 \bar "|." \textEndMark \markup { \musicglyph "scripts.ufermata" } }
++\test "T8 snippet underlying bar line" {
++  s2.*2
++  \once \set Staff.caesuraType = #'((underlying-bar-line . "|."))
++  \once \set Staff.caesuraTypeTransform = ##f
++  \caesura \fermata
++}
++\test "T9 caesuraType empty" { s2.*2 \bar "|." \once \set Staff.caesuraType = #'() \caesura \fermata }
++\test "T10 caesuraType bar line" { s2.*2 \once \set Staff.caesuraType = #'((bar-line . "|.")) \caesura \fermata }
++\testPart "P1 part mark" { s2.*2 \bar "|." \mark \markup { \musicglyph "scripts.ufermata" } }
++\testPart "P4 part caesura" { s2.*2 \bar "|." \caesura \fermata }
++\testPart "P6 part transform" {
++  \set Score.caesuraTypeTransform = #(at-bar-line-substitute-caesura-type '())
++  s2.*2 \bar "|." \caesura \fermata
++}
++\testPart "P9 part caesuraType empty" { s2.*2 \bar "|." \once \set Staff.caesuraType = #'() \caesura \fermata }
+diff --git a/ftp/BachJS/BWV36b/zzfermatb/zzfermatb.ly b/ftp/BachJS/BWV36b/zzfermatb/zzfermatb.ly
+new file mode 100644
+index 0000000..e6948d0
+--- /dev/null
++++ b/ftp/BachJS/BWV36b/zzfermatb/zzfermatb.ly
+@@ -0,0 +1,39 @@
++\version "2.26.0"
++
++\header {
++  title = "Lone post-event fermata"
++  composer = "Test"
++  mutopiacomposer = "BachJS"
++  tagline = ##f
++}
++
++top = \relative { \time 3/4 a'4 b cis | d4 r r }
++bot = \relative { \clef bass \time 3/4 d2. | d4 r r }
++
++test =
++#(define-scheme-function (label marks) (string? ly:music?)
++   #{
++     \score {
++       \header { piece = #label }
++       <<
++         \new Staff \new Voice << \top #marks >>
++         \new Staff \new Voice << \bot >>
++       >>
++       \layout { }
++     }
++   #})
++
++testPart =
++#(define-scheme-function (label marks) (string? ly:music?)
++   #{
++     \score {
++       \header { piece = #label }
++       \new Staff \new Voice << \top #marks >>
++       \layout { }
++     }
++   #})
++
++\test "T2 standalone fermata after bar" { s2.*2 \bar "|." \fermata }
++\test "T2b standalone fermata after skips" { s2.*2 \fermata \bar "|." }
++\test "T3 empty chord fermata" { s2.*2 \bar "|." <>\fermata }
++\testPart "P2 part standalone" { s2.*2 \bar "|." \fermata }
