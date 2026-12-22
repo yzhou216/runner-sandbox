@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Measures the line coverage of the tests of the snapshot of cinq under
+# cinq/ with cargo-llvm-cov, on rustup's Rust inside the flake's dev shell,
+# which brings the libraries that cinq links.
+name: cinq r31 tests-3 coverage
+on: push
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: rustup toolchain install 1.99.1 --profile minimal --component llvm-tools-preview --no-self-update
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov
+      - name: dev shell
+        run: nix develop -c true
+      - name: coverage
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: |
+          nix develop -c bash -c '
+            export PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=1.99.1
+            rustc --version
+            cargo llvm-cov --no-fail-fast --no-report 2>&1 | tail -n 40
+            cargo llvm-cov report --summary-only > ../coverage.txt
+            cargo llvm-cov report --lcov --output-path ../lcov.info
+          '
+          head -n 5 ../coverage.txt; tail -n 3 ../coverage.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: |
+            coverage.txt
+            lcov.info
+          if-no-files-found: ignore
