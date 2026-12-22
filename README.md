@@ -112,3 +112,25 @@ published `NAME-all.mid` or `NAME-all-N.mid` as `NAME.mid` or
   where `pictures-at-an-exhibition-all.ly` was the only score.
 - Head against the published MIDI: 8 of 12 pieces have the same notes,
   all 32 files of pictures-at-an-exhibition among them.
+
+## Run 51041889200
+
+<https://github.com/yzhou216/runner-sandbox/actions/runs/51041889200>,
+succeeded, at 63c73ef of this branch.  The engrave job engraves the 13
+pieces with the build of head,
+43c325dbb152aaea8682d956355ba8fe665039d1, the 39 commits of
+157aa73e4 with a4be769e2, which removes the bar checks before
+`\partial 8` in line 13 of `HWV370-violin-2.ly` and
+`HWV370-violin-4.ly`, from `mutopia-fix-1180g/head.bundle`.  The compare
+job compares it with job head of run 50967759349 (`PREV_RUN`).
+
+- The 12 pieces engrave and op76-n1 fails at `part_template.ly`;
+  `check-glyphs` passes and `check-pieces` fails only for op76-n1.
+- Against job head of run 50967759349: the same status except that
+  hwv370 has 0 warnings instead of 16, 144 placed messages instead of
+  160, without the 16 "bar check failed at: -1/8" of HWV370, and the same
+  outputs, pages, MIDI note events, scans, and gaps.  248 files, zip
+  members unpacked, are byte for byte the same; the other two are
+  `HWV370-violin-2.ly` and `HWV370-violin-4.ly` in `hwv370-lys.zip`.
+
+The head was pushed to MutopiaProject#1180 as 43c325dbb.
