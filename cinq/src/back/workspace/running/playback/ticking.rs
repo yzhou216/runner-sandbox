@@ -50,7 +50,7 @@ impl Workspace {
     /// same tick has stopped the cue or a start cue has fired it again,
     /// which leaves its action to the next tick.  A fade acts only on a
     /// target that is playing, takes over from a fade already on it only
-    /// where [`Fade::yields_to`] allows, and starts as far along as the
+    /// where [`super::super::active::Fade::yields_to`] allows, and starts as far along as the
     /// tick has passed the end of the pre-wait.
     fn with_effect_of(self, id: CueId) -> Self {
         let Some(fired) = self.active_of(id).filter(|active| active.started).copied() else {

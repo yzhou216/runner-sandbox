@@ -38,7 +38,7 @@ impl Keymap {
     }
 }
 
-/// Describes how one of two bindings, in the order of [`Action::VARIANTS`],
+/// Describes how one of two bindings, in the order of [`Action::VARIANTS`](strum::VariantArray::VARIANTS),
 /// hides the other, if one does.  Bindings of actions that act in different
 /// places, such as picking in a menu and scrolling the cue list, hide
 /// nothing.

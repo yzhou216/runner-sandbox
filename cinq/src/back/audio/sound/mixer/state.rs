@@ -25,7 +25,7 @@ impl Mixer {
     /// Returns why the stream stopped, which is the latest error that it
     /// told, if any.  The stream has stopped if it told an error after which
     /// it must be built anew, or if it has asked for no sound for
-    /// [`stall::STALL`].  Errors of the first kind tell at once, since an
+    /// [`super::stall::STALL`].  Errors of the first kind tell at once, since an
     /// ASIO driver that asks to be reset may play on, and a device that goes
     /// or takes another sample rate need not hold the cues.  Other errors
     /// alone do not tell, since ALSA plays on after an underrun or a failed
