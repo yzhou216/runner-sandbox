@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Census of the LilyPond warnings and errors of every piece of the Mutopia
+# Project, from the logs and metadata of the shards that the Pages run of
+# master e47a25fe0 engraved with LilyPond 2.26.0.  Nothing is engraved
+# here: the job extracts build/logs and build/meta from each shard and
+# groups the messages.
+name: mutopia warning census
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  # For actions/download-artifact from a run of another repository
+  actions: read
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  # Pages run of master e47a25fe0, whose shards expire on 2026-12-23
+  SHARDS_RUN: "51040308238"
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          repository: MutopiaProject/MutopiaProject
+          run-id: ${{ env.SHARDS_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: shards
+      - name: Extract the logs and metadata
+        run: |
+          mkdir --parents work
+          for f in shards/*/shard.tar; do
+            tar --extract --file="$f" --directory=work --wildcards 'build/logs/*' 'build/meta/*'
+          done
+          rm --recursive shards
+          find work/build/meta -name '*.scm' | wc --lines
+      - name: Count the messages
+        run: python3 mutopia-census/census.py work/build out | tee "$GITHUB_STEP_SUMMARY"
+      - name: Archive the logs and metadata
+        if: always()
+        run: tar --create --gzip --file=out/logs-meta.tar.gz --directory=work build
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: census
+          path: out
