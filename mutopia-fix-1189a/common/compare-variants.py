@@ -43,7 +43,7 @@ def messages(d):
             continue
         m = re.match(r"\s*(\d+) (.*)", line)
         if m and piece:
-            text = re.sub(r"ly/[^:]*?/", "", m.group(2))
+            text = m.group(2)
             out[(piece, text)] += int(m.group(1))
         elif piece:
             out[(piece, line.strip())] += 1
