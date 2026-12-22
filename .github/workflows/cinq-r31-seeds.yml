@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs the ignored random sequences test of cinq's workspace with many seeds,
+# on the snapshot under cinq/, restoring the round's warm cache.
+name: cinq r31 seeds
+on: push
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  seeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r31-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r31-ubuntu-latest-
+      - name: dev shell
+        run: nix develop -c rustc --version
+      # Lets the sweep start at another seed and skip shrinking, in this
+      # snapshot alone
+      - name: patch
+        run: |
+          perl -0pi -e 's/\(1000\.\.1000 \+ count\)/(start..start + count)/ or die; s/(    let workers = )/    let start: u64 = std::env::var("CINQ_SEED_START").ok().and_then(|text| text.parse().ok()).unwrap_or(1000);\n$1/ or die; s/let shrunk = replay::shrunk\(commands\);/let shrunk = if std::env::var_os("CINQ_NO_SHRINK").is_some() { commands } else { replay::shrunk(commands) };/ or die' src/back/workspace/tests/sequences.rs
+          git diff --stat || true
+      - name: build
+        run: nix develop -c cargo test --no-run 2>&1 | tail -n 3
+      - name: seeds
+        env:
+          CINQ_NO_SHRINK: '1'
+        run: |
+          set +e
+          for start in $(seq 1000 250 4750); do
+            begin=$(date +%s)
+            CINQ_SEED_START=$start CINQ_SEEDS=250 timeout 300 nix develop -c cargo test --quiet sequences -- --ignored > ../chunk.log 2>&1
+            status=$?
+            echo "== seeds $start to $((start + 249)): status $status in $(( $(date +%s) - begin )) s"
+            grep -E "^seed [0-9]+:" ../chunk.log | cut -c1-300 || true
+          done
