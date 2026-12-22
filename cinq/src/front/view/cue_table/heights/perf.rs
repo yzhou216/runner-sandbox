@@ -8,11 +8,11 @@ use std::time::{Duration, Instant};
 
 use iced::font::Weight;
 
-use super::measure::{BROKEN, lines, pass};
+use super::measure::{BROKEN, lines, pass as predicting};
 
 fn pass(texts: &[String], width: f32) -> Duration {
     let began = Instant::now();
-    let total: usize = pass(|| {
+    let total: usize = predicting(|| {
         texts
             .iter()
             .map(|text| lines(text, width, Weight::Normal, BROKEN))
