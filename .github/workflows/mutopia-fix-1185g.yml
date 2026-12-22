@@ -8,7 +8,9 @@
 # with LilyPond 2.26.0 and the build at TOOLING, with ftp.diff, the changes
 # of the branch under ftp/, applied to it, which gives the tree of the
 # head.  series.bundle holds the commits of the branch on TOOLING.
-# Compared with run BEFORE_RUN, the final build of the head before.
+# Compared with run BEFORE_RUN, the final build of the head before the
+# sixth review, and for the pages of the parts also with PREVIOUS_RUN, the
+# build of the same series on the base before.
 #
 # engrave          engraves the pieces of pieces.txt and compares the MIDI,
 #                  velocities, warnings, and staff positions with
@@ -28,8 +30,10 @@
 #                  entries job of BEFORE_RUN, and counts the messages.
 # sceaux-variants  the entries tree with each variant of sx-variants/, which
 #                  restores what a commit of the branch removes, built for
-#                  the editions that it changes.
-# sceaux-compare   compares each variant with the entries job (sxcompare.py).
+#                  the pieces that it changes.
+# sceaux-compare   compares each variant with the entries job, and the
+#                  variant of Valvasensi_Concerti with the engrave job
+#                  (sxcompare.py).
 # sceaux-parts     their parts and letter main files, as in BEFORE_RUN.
 # pnc-pieces       the pieces again with point-and-click links, keeping the
 #                  converted copies of the build, and the gaps.
@@ -60,8 +64,9 @@ permissions:
   contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: c4e8ea3c9ef8eed55d5e521e5b68951afa71ad41
+  TOOLING: 82d1d892ddc4cb0acf401de4c975c96b4dd2098c
   BEFORE_RUN: 50921538818
+  PREVIOUS_RUN: 51100433343
 defaults:
   run:
     shell: bash
@@ -556,7 +561,10 @@ jobs:
         run: |
           gh run download "$BEFORE_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-sceaux-parts --dir before
           tar --extract --file=before/evidence.tar --directory=before logs/pages.txt sceaux/logs sceaux/pdf
-          diff before/logs/pages.txt logs/pages.txt && echo "pages and paper sizes as in run $BEFORE_RUN"
+          diff before/logs/pages.txt logs/pages.txt | tee logs/pages-before.diff || true
+          gh run download "$PREVIOUS_RUN" --repo "$GITHUB_REPOSITORY" --name evidence-sceaux-parts --dir previous
+          tar --extract --file=previous/evidence.tar --directory=previous logs/pages.txt
+          diff previous/logs/pages.txt logs/pages.txt && echo "pages and paper sizes as in run $PREVIOUS_RUN"
           python3 -I "$SESSION/warnings.py" before/sceaux/logs sceaux/logs "$SESSION/sceaux.txt" | tee logs/compare-warnings.txt
           nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command \
             python3 -I "$SESSION/layout.py" compare before/sceaux/pdf sceaux/pdf "$SESSION/sceaux.txt" | tee logs/compare-layout.txt
@@ -816,6 +824,8 @@ jobs:
             pieces: LullyJB/LWV61/LWV61Phaeton
           - variant: upcase
             pieces: HandelGF/HWV56/Messiah LullyJB/LWV61/LWV61Phaeton RoyerJNP/PremierLivre
+          - variant: valv-upcase
+            pieces: ValvasensiLG/Valvasensi_Concerti
     env:
       SESSION: ../sandbox/mutopia-fix-1185g
       PIECES: ${{ matrix.pieces }}
@@ -860,7 +870,7 @@ jobs:
           path: mutopia/evidence.tar
           retention-days: 30
   sceaux-compare:
-    needs: [entries, sceaux-variants]
+    needs: [engrave, entries, sceaux-variants]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -879,7 +889,7 @@ jobs:
           path: in
       - name: Compare each variant with the entries job
         run: |
-          for name in entries sv-messiah-pt sv-messiah-nulls sv-phaeton-pt sv-phaeton-bar sv-upcase; do
+          for name in engrave entries sv-messiah-pt sv-messiah-nulls sv-phaeton-pt sv-phaeton-bar sv-upcase sv-valv-upcase; do
             mkdir -p "x/$name"
             tar --extract --file="in/evidence-$name/evidence.tar" --directory="x/$name" build/logs dist
           done
@@ -887,15 +897,16 @@ jobs:
           nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])' --command bash -c '
             set -o errexit -o pipefail
             status=0
-            while read -r name pieces; do
+            while read -r name head pieces; do
               echo "=== $name"
-              python3 -I "$SESSION/sxcompare.py" x/entries "x/sv-$name" $pieces | tee "out/$name.txt" || status=1
+              python3 -I "$SESSION/sxcompare.py" "x/$head" "x/sv-$name" $pieces | tee "out/$name.txt" || status=1
             done <<LIST
-          messiah-pt HandelGF/HWV56/Messiah
-          messiah-nulls HandelGF/HWV56/Messiah
-          phaeton-pt LullyJB/LWV61/LWV61Phaeton
-          phaeton-bar LullyJB/LWV61/LWV61Phaeton
-          upcase HandelGF/HWV56/Messiah LullyJB/LWV61/LWV61Phaeton RoyerJNP/PremierLivre
+          messiah-pt entries HandelGF/HWV56/Messiah
+          messiah-nulls entries HandelGF/HWV56/Messiah
+          phaeton-pt entries LullyJB/LWV61/LWV61Phaeton
+          phaeton-bar entries LullyJB/LWV61/LWV61Phaeton
+          upcase entries HandelGF/HWV56/Messiah LullyJB/LWV61/LWV61Phaeton RoyerJNP/PremierLivre
+          valv-upcase engrave ValvasensiLG/Valvasensi_Concerti
           LIST
             exit "$status"'
       - if: always()

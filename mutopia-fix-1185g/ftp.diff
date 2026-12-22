@@ -18747,7 +18747,7 @@ index 81b9dbd3f..c28829e44 100644
      \include "Parts/Prebe_mihi_cor_fili_Basso.ly"
    >>
 diff --git a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
-index a9a820292..64c050699 100644
+index a9a820292..5acdb37b0 100644
 --- a/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
 +++ b/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
 @@ -31,7 +31,7 @@ Define the following commands:
@@ -18768,7 +18768,28 @@ index a9a820292..64c050699 100644
  
    %% 1st Chapter
    \chapter "Acte Premier"
-@@ -183,21 +183,21 @@ Example:
+@@ -111,18 +111,8 @@ Example:
+           (group-by-2 (string->list lower-case-accented-string) (list)))
+          (upper-case-accented-chars
+           (group-by-2 (string->list upper-case-accented-string) (list))))
+-     (set! string-upper-case
+-           (lambda (str)
+-             (define (replace-chars str froms tos)
+-               (if (null? froms)
+-                   str
+-                   (replace-chars (regexp-substitute/global #f (car froms) str
+-                                                            'pre (car tos) 'post)
+-                                  (cdr froms)
+-                                  (cdr tos))))
+-             (string-upcase (replace-chars str
+-                                           lower-case-accented-chars
+-                                           upper-case-accented-chars))))
++     ;; Guile 2 and later upcase accented letters themselves
++     (set! string-upper-case string-upcase)
+      (set! accented-char-upper-case?
+            (lambda (char1 char2)
+              (member (string char1 char2) upper-case-accented-chars string=?)))
+@@ -183,21 +173,21 @@ Example:
  %%%
  \paper {
    bookTitleMarkup = \markup \when-property #'header:title \column {
@@ -18798,7 +18819,7 @@ index a9a820292..64c050699 100644
      \fill-line { \fontsize #3 \fromproperty #'header:arrangement }
    }
  }
-@@ -217,9 +217,9 @@ scoreTitleMarkup = \markup \null
+@@ -217,9 +207,9 @@ scoreTitleMarkup = \markup \null
                                          default))))
  \paper {
    tocTitleMarkup = \markup \column {
@@ -18810,7 +18831,7 @@ index a9a820292..64c050699 100644
    }
    tocPieceMarkup = \markup \fill-line {
      \line-width-ratio #0.7 \fill-line {
-@@ -231,9 +231,9 @@ scoreTitleMarkup = \markup \null
+@@ -231,9 +221,9 @@ scoreTitleMarkup = \markup \null
      \fill-line { \fromproperty #'toc:text }
    }
    tocChapterMarkup = \markup \large \italic \column {
@@ -18822,7 +18843,7 @@ index a9a820292..64c050699 100644
    }
  }
  
-@@ -300,20 +300,20 @@ scoreTitleMarkup = \markup \null
+@@ -300,20 +290,20 @@ scoreTitleMarkup = \markup \null
               (set! odd-label-header-table
                     (cons (list label text display-1st)
                           odd-label-header-table))
@@ -18851,7 +18872,7 @@ index a9a820292..64c050699 100644
  
  #(define-markup-command (odd-header layout props) ()
     (header-markup-aux layout props #t))
-@@ -330,24 +330,24 @@ scoreTitleMarkup = \markup \null
+@@ -330,24 +320,24 @@ scoreTitleMarkup = \markup \null
  %%% Utilities for adding (no-)page breaks, toplevel markups
  %%%
  #(define (add-page-break parser)
@@ -18888,7 +18909,7 @@ index a9a820292..64c050699 100644
  
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
  %%% Rehearsal numbers
-@@ -366,8 +366,8 @@ scoreTitleMarkup = \markup \null
+@@ -366,8 +356,8 @@ scoreTitleMarkup = \markup \null
             (format #f "~a-~a" major-number minor-number))))
  
  #(define-public (add-rehearsal-number parser)
@@ -18899,7 +18920,7 @@ index a9a820292..64c050699 100644
  
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
  %%% Commands
-@@ -378,52 +378,15 @@ scoreTitleMarkup = \markup \null
+@@ -378,52 +368,15 @@ scoreTitleMarkup = \markup \null
  #(define *use-rehearsal-numbers* (make-parameter #f))
  
  useRehearsalNumbers =
@@ -18954,7 +18975,7 @@ index a9a820292..64c050699 100644
  #(define-markup-command (chapter-title layout props title) (markup?)
     (interpret-markup layout props
                       (markup #:column (#:vspace 3
-@@ -449,3 +412,40 @@ titledPiece =
+@@ -449,3 +402,40 @@ titledPiece =
                       (markup #:rehearsal-number number
                               #:hspace 1
                               #:huge title)))

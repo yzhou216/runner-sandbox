@@ -4,9 +4,9 @@
 #
 # Compares two builds of the same pieces by the Makefile of MutopiaProject,
 # each a directory with build/logs and dist/ftp: for each piece, the number
-# of log lines with each message below, then for each PDF its pages and
-# how many of them render the same at 36 dpi, and for each MIDI file
-# whether its bytes are the same.
+# of log lines with each message below, then for each PDF its pages, how
+# many of them render the same at 36 dpi, and how many hold the same text,
+# and for each MIDI file whether its bytes are the same.
 # Usage: sxcompare.py HEAD VARIANT PIECE...
 import hashlib, pathlib, sys, zipfile
 import pymupdf
@@ -44,6 +44,10 @@ def pages(data):
             for p in doc]
 
 
+def texts(data):
+    return [p.get_text() for p in pymupdf.open(stream=data, filetype="pdf")]
+
+
 status = 0
 head, variant = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 for piece in sys.argv[3:]:
@@ -60,8 +64,10 @@ for piece in sys.argv[3:]:
         ha, hb = pages(pa[name]), pages(pb[name])
         same = sum(x == y for x, y in zip(ha, hb))
         first = [i + 1 for i, (x, y) in enumerate(zip(ha, hb)) if x != y][:8]
+        text = sum(x == y for x, y in zip(texts(pa[name]), texts(pb[name])))
         print(f"  {name}: {len(ha)} pages at the head, {len(hb)} in the variant,"
-              f" {same} the same" + (f"; first different pages {first}" if first else ""))
+              f" {same} the same, {text} with the same text"
+              + (f"; first different pages {first}" if first else ""))
     ma, mb = files(head, piece, "mid"), files(variant, piece, "mid")
     names = sorted(set(ma) | set(mb))
     same = [n for n in names if ma.get(n) is not None and ma.get(n) == mb.get(n)]
