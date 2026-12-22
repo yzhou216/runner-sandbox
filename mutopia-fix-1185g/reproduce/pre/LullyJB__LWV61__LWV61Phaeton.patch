@@ -370,7 +370,7 @@ index 041a1454d..78d9e587f 100644
      \new Staff <<
        \global \clef "basse" \includeNotes "basse-continue"
 diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
-index bcd344813..64c6b4426 100644
+index f05bb9e14..e4cbc2a89 100644
 --- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
 +++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
 @@ -35,16 +35,6 @@
@@ -387,11 +387,11 @@ index bcd344813..64c6b4426 100644
 -  }
 -}
 -
- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
- \bookpart {
-   \paper { #(define page-breaking ly:minimal-breaking) }
+ \paper {
+   #(define page-breaking ly:optimal-breaking)
+ }
 diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
-index fc9b2e473..5bb4f65d2 100644
+index 876d417bb..62dbcc5e9 100644
 --- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
 +++ i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
 @@ -35,16 +35,6 @@
@@ -408,9 +408,9 @@ index fc9b2e473..5bb4f65d2 100644
 -  }
 -}
 -
- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
- \bookpart {
-   \paper { #(define page-breaking ly:minimal-breaking) }
+ \paper {
+   #(define page-breaking ly:optimal-breaking)
+ }
 diff --git c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
 index 1a4351476..35c23accc 100644
 --- c/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily

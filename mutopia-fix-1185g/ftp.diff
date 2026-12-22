@@ -6248,7 +6248,7 @@ index 90a0fb5e1..c59315bcc 100644
      \override-lines #'(baseline-skip . 3.5) {
        \vspace #3
 diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
-index 6ffeae04e..02b77e5c2 100644
+index 6ffeae04e..f4d006227 100644
 --- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
 +++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
 @@ -11,14 +11,14 @@
@@ -6268,7 +6268,7 @@ index 6ffeae04e..02b77e5c2 100644
        \tiny \typewriter "http://gallica.bnf.fr"
      }
    }
-@@ -35,22 +35,6 @@
+@@ -35,20 +35,8 @@
  \opusTitle "Phaéton"
  \include "Lully/Opera/LWV61Phaeton/common.ily"
  
@@ -6282,16 +6282,15 @@ index 6ffeae04e..02b77e5c2 100644
 -  }
 -}
 -
--\paper {
+ \paper {
 -  #(define page-breaking (if (eqv? (*part*) 'voix)
 -                             ly:optimal-breaking
 -                             ly:page-turn-breaking))
--}
--
++  #(define page-breaking ly:optimal-breaking)
+ }
+ 
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
- \bookpart {
-   \paper { #(define page-breaking ly:minimal-breaking) }
-@@ -63,7 +47,7 @@
+@@ -63,7 +51,7 @@
    \pageBreak
  
    %% Table of contents
@@ -6301,7 +6300,7 @@ index 6ffeae04e..02b77e5c2 100644
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
  
 diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
-index dc44e53a8..1a5dba05c 100644
+index dc44e53a8..ced01994b 100644
 --- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
 +++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
 @@ -11,14 +11,14 @@
@@ -6321,7 +6320,7 @@ index dc44e53a8..1a5dba05c 100644
        \tiny \typewriter "http://gallica.bnf.fr"
      }
    }
-@@ -35,22 +35,6 @@
+@@ -35,20 +35,8 @@
  \opusTitle "Phaéton"
  \include "Lully/Opera/LWV61Phaeton/common.ily"
  
@@ -6335,16 +6334,15 @@ index dc44e53a8..1a5dba05c 100644
 -  }
 -}
 -
--\paper {
+ \paper {
 -  #(define page-breaking (if (eqv? (*part*) 'voix)
 -                             ly:optimal-breaking
 -                             ly:page-turn-breaking))
--}
--
++  #(define page-breaking ly:optimal-breaking)
+ }
+ 
  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
- \bookpart {
-   \paper { #(define page-breaking ly:minimal-breaking) }
-@@ -63,7 +47,7 @@
+@@ -63,7 +51,7 @@
    \pageBreak
  
    %% Table of contents
