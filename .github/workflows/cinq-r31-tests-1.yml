@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Times every test of the snapshot of cinq under cinq/ with cargo-nextest,
+# in parallel twice and once serially, and with libtest's --report-time.
+name: cinq r31 tests-1 timing
+on: push
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  time:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [parallel, serial]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r31-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r31-ubuntu-latest-
+      - name: nextest config
+        run: |
+          mkdir -p .config
+          cat > .config/nextest.toml <<'TOML'
+          [profile.ci]
+          fail-fast = false
+          retries = 0
+          slow-timeout = { period = "5s" }
+          final-status-level = "all"
+          status-level = "fail"
+          [profile.ci.junit]
+          path = "junit.xml"
+          store-success-output = false
+          TOML
+          nproc
+      - name: build
+        run: nix develop -c nix shell --inputs-from . nixpkgs#cargo-nextest -c cargo nextest run --profile ci --no-run
+      - name: nextest parallel 1
+        if: matrix.mode == 'parallel'
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: |
+          nix develop -c nix shell --inputs-from . nixpkgs#cargo-nextest -c cargo nextest run --profile ci --no-fail-fast 2>&1 | tee ../nextest-1.log || true
+          cp target/nextest/ci/junit.xml ../junit-1.xml || true
+      - name: nextest parallel 2
+        if: matrix.mode == 'parallel'
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: |
+          nix develop -c nix shell --inputs-from . nixpkgs#cargo-nextest -c cargo nextest run --profile ci --no-fail-fast 2>&1 | tee ../nextest-2.log || true
+          cp target/nextest/ci/junit.xml ../junit-2.xml || true
+      - name: libtest report-time
+        if: matrix.mode == 'parallel'
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: |
+          bin=$(nix develop -c cargo test --no-run --message-format=json 2>/dev/null | jq -r 'select(.profile.test == true and .executable != null) | .executable' | head -n 1)
+          echo "$bin"
+          start=$(date +%s)
+          RUSTC_BOOTSTRAP=1 CARGO_MANIFEST_DIR=$PWD nix develop -c "$bin" -Z unstable-options --report-time 2>&1 | tee ../libtest.log || true
+          echo "wall $(( $(date +%s) - start ))s" | tee --append ../libtest.log
+      - name: nextest serial
+        if: matrix.mode == 'serial'
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: |
+          nix develop -c nix shell --inputs-from . nixpkgs#cargo-nextest -c cargo nextest run --profile ci --no-fail-fast --test-threads 1 2>&1 | tee ../nextest-serial.log || true
+          cp target/nextest/ci/junit.xml ../junit-serial.xml || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: timing-${{ matrix.mode }}
+          path: |
+            nextest-*.log
+            junit-*.xml
+            libtest.log
+          if-no-files-found: ignore
