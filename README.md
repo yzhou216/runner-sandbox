@@ -4,44 +4,39 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: website preview of MutopiaProject#1227 (La Espero) at 6b017fdf9, built on master's shards and served through a Cloudflare quick tunnel
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Run 50973391799 of
+[mutopia-la-espero-preview.yml](.github/workflows/mutopia-la-espero-preview.yml)
+served the whole Mutopia Project website with La Espero from an
+`ubuntu-latest` runner at
+<https://oregon-preview-bond-shepherd.trycloudflare.com/piece/MenudeMenilF/la-espero/>
+from 04:37 to about 06:37 UTC on 2026-12-22.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+The pull request adds `catalog/composers.scm` entry `MenudeMenilF` and the
+piece `ftp/MenudeMenilF/la-espero` to master 773735808.  The job checks out
+the pull request at 6b017fdf9, downloads the 16 `shard-*` artifacts of run
+50947035644 of MutopiaProject/MutopiaProject, the Pages run of 773735808,
+and runs `make unpack`.  The stamps of every other piece match, so
+`make site` engraved only La Espero.  The quick tunnel starts before the
+build, so the site is built with `SITE_URL` set to the tunnel's address and
+`SITE_PATH=/`.
 
-## Setup
+## Results
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- From the start of the job to the preview: 1 minute 34 seconds.  The
+  shards downloaded in 5 seconds, `make unpack` took 24 seconds, and
+  `make site` 44 seconds.  The first tunnel attempt succeeded.
+- `make PIECES_UNDER=ftp/MenudeMenilF/la-espero check-pieces check-glyphs
+  check-composers check-typesetters check-instruments check-styles` passed,
+  and the LilyPond log of the piece is empty.
+- `make --keep-going check` failed as it does in run 50947035644: 313 of
+  2131 pieces failed (313 of 2130 there), 3 lack characters, 2 name a
+  typesetter with no entry, and the book `sorop2` failed.  The piece adds
+  no failure.
+- Through the tunnel, `/`, `/piece/MenudeMenilF/la-espero/`, `/composer/`,
+  `/latest/`, `la-espero-a4.pdf` (as `application/pdf`), and
+  `la-espero.mid` (as `audio/mid`) returned 200.
+- The artifact `la-espero` holds `ftp/MenudeMenilF/la-espero/` and
+  `piece/MenudeMenilF/la-espero/` of the built site, and `preview-url` the
+  address and the logs.
