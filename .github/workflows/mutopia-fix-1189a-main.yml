@@ -20,7 +20,7 @@ permissions:
   contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  main_DIR: mutopia-fix-1189a/main
+  ACTOR_DIR: mutopia-fix-1189a/main
 defaults:
   run:
     shell: bash
@@ -33,10 +33,10 @@ jobs:
       - uses: actions/checkout@v7
       - id: names
         run: |
-          if [[ -f $main_DIR/run.txt ]]; then
-            names=$(grep -v '^#' "$main_DIR/run.txt" | jq --raw-input --slurp --compact-output 'split("\n") | map(select(length > 0))')
+          if [[ -f $ACTOR_DIR/run.txt ]]; then
+            names=$(grep -v '^#' "$ACTOR_DIR/run.txt" | jq --raw-input --slurp --compact-output 'split("\n") | map(select(length > 0))')
           else
-            names=$(jq --compact-output 'map(.name)' "$main_DIR/jobs.json")
+            names=$(jq --compact-output 'map(.name)' "$ACTOR_DIR/jobs.json")
           fi
           printf 'names=%s\n' "$names" | tee --append "$GITHUB_OUTPUT"
   engrave:
@@ -61,7 +61,7 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Engrave
         working-directory: mutopia
-        run: bash ../sandbox/mutopia-fix-1189a/common/run-variant.sh "../sandbox/$main_DIR" "${{ matrix.name }}"
+        run: bash ../sandbox/mutopia-fix-1189a/common/run-variant.sh "../sandbox/$ACTOR_DIR" "${{ matrix.name }}"
       - if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -86,8 +86,8 @@ jobs:
             mkdir -p "x/$n"
             tar --extract --file="$t" --directory="x/$n" evidence
           done
-          [[ -f $main_DIR/compare.txt ]] || exit 0
-          grep -v '^#' "$main_DIR/compare.txt" | while read -r a b; do
+          [[ -f $ACTOR_DIR/compare.txt ]] || exit 0
+          grep -v '^#' "$ACTOR_DIR/compare.txt" | while read -r a b; do
             [[ -n $a && -d x/$a && -d x/$b ]] || continue
             printf '######## %s vs %s\n' "$a" "$b"
             python3 -I mutopia-fix-1189a/common/compare-variants.py "x/$a/evidence" "x/$b/evidence"

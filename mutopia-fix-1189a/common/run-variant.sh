@@ -86,7 +86,7 @@ for piece in "${pieces[@]}"; do
   fi
   if [[ -f build/logs/$piece.log ]]; then
     awk '/^### run / { run = $3 " " $4; next } NF { print run ": " $0 }' "build/logs/$piece.log" |
-      grep -E 'warning:|error:|Error|Assertion|compress|Wrong|Throw|cannot|Improbable|insane' |
+      { grep -E 'warning:|error:|Error|Assertion|compress|Wrong|Throw|cannot|Improbable|insane' || true; } |
       sed -E 's|file=[^ ]*/|file=|; s|/tmp/[^ ]*/ly/|ly/|g' | sort | uniq -c
   fi
 done >evidence/warnings.txt
