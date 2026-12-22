@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs the throwaway timings of the base under cinq-base and the change
+# under cinq on one runner, alternately, with cinq itself optimized
+name: cinq r31 transport-perf-3
+on: push
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r31-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r31-ubuntu-latest-
+      - name: dev shell
+        working-directory: cinq
+        run: nix develop -c rustc --version
+      - name: build
+        env:
+          FONTCONFIG_FILE: /dev/null
+          CARGO_PROFILE_DEV_OPT_LEVEL: "3"
+        run: |
+          cp --archive --reflink=auto cinq/target cinq-base/target || true
+          for tree in cinq-base cinq; do
+            (cd $tree && nix develop -c cargo test --no-run)
+          done
+      - name: perf
+        env:
+          FONTCONFIG_FILE: /dev/null
+          CARGO_PROFILE_DEV_OPT_LEVEL: "3"
+        run: |
+          nproc
+          for round in 1 2 3; do
+            for tree in cinq-base cinq; do
+              (cd $tree && nix develop -c cargo test -- --ignored --nocapture --test-threads 1 perf_transport 2>&1) \
+                | sed "s/^PERF/PERF $tree round $round:/" | tee --append perf.log
+            done
+          done
+          grep -h PERF perf.log || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: perf
+          path: perf.log
+          if-no-files-found: ignore
