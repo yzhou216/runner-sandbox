@@ -1,0 +1,123 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs the audit step of cinq's update.yml as written there, on cinq's
+# Cargo.lock with and without its ignored advisories and on a lock file
+# with a known vulnerability; runs nix run .#update in a copy of cinq whose
+# .github/rust-version is wrong; and reads .github/rust-version on Windows
+# as test-windows.yml does
+name: cinq r31 ci update
+on: push
+permissions: {contents: read}
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: extract
+        run: |
+          yq '.jobs.update.steps[] | select(.run // "" | test("cargo-audit")) | .run' .github/workflows/update.yml | tee ../audit.sh
+          sed '/^ *RUSTSEC-/d' ../audit.sh > ../audit-all.sh
+          diff ../audit.sh ../audit-all.sh || true
+      - name: cinq, as update.yml runs it
+        run: |
+          export RUNNER_TEMP=$(mktemp -d) GITHUB_STEP_SUMMARY=$PWD/../summary-ignored.md
+          start=$SECONDS
+          status=0; bash -e ../audit.sh || status=$?
+          echo "status $status, $((SECONDS - start)) s"
+          echo '--- summary'; cat "$GITHUB_STEP_SUMMARY"
+          jq '{vulnerabilities: .vulnerabilities.count, warnings: (.warnings | map_values(length)), lockfile, settings}' "$RUNNER_TEMP/audit.json"
+          [ "$status" = 0 ] && [ ! -s "$GITHUB_STEP_SUMMARY" ]
+      - name: cinq, nothing ignored
+        run: |
+          export RUNNER_TEMP=$(mktemp -d) GITHUB_STEP_SUMMARY=$PWD/../summary-all.md
+          status=0; bash -e ../audit-all.sh || status=$?
+          echo "status $status"
+          echo '--- summary'; cat "$GITHUB_STEP_SUMMARY"
+          [ "$status" = 0 ] && [ "$(wc -l < "$GITHUB_STEP_SUMMARY")" = 3 ]
+      - name: vulnerable lock file
+        run: |
+          copy=$(mktemp -d)/cinq
+          cp -r . "$copy"
+          cat > "$copy/Cargo.lock" <<'LOCK'
+          version = 4
+
+          [[package]]
+          name = "smallvec"
+          version = "1.6.0"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          LOCK
+          cat "$copy/Cargo.lock"
+          cd "$copy"
+          export RUNNER_TEMP=$(mktemp -d) GITHUB_STEP_SUMMARY=$copy/../summary-vulnerable.md
+          status=0; bash -e "$GITHUB_WORKSPACE/audit.sh" || status=$?
+          echo "status $status"
+          echo '--- summary'; cat "$GITHUB_STEP_SUMMARY"
+          [ "$status" != 0 ] && grep '^- Vulnerable smallvec v1.6.0: RUSTSEC-' "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: audit
+          path: |
+            audit.sh
+            summary-*.md
+          if-no-files-found: ignore
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: update app
+        run: |
+          copy=$(mktemp -d)/cinq
+          cp -r . "$copy"
+          cd "$copy"
+          git init -q
+          git config user.name test && git config user.email test@example.org
+          git add -A && git commit -qm base
+          expected=$(nix eval --raw --inputs-from . nixpkgs#rustc.version)
+          echo "rustc of the locked Nixpkgs: $expected; file: $(cat .github/rust-version)"
+          # A stale version, which the app must rewrite and commit with flake.lock
+          echo 0.0.0 > .github/rust-version
+          git commit -qam 'stale rust-version'
+          echo 'x' >> .github/rust-version
+          if nix run .#update 2> refused.txt; then
+            echo 'the app ran over a changed .github/rust-version' >&2
+            exit 1
+          fi
+          cat refused.txt
+          git checkout .github/rust-version
+          nix run .#update | tee held-back.txt
+          git log --stat --format='--- %h %s%n%b' -3
+          [ "$(git log -1 --format=%s -- .github/rust-version)" = 'flake: update inputs' ]
+          echo "after: $(cat .github/rust-version), wanted $(nix eval --raw --inputs-from . nixpkgs#rustc.version)"
+          [ "$(cat .github/rust-version)" = "$(nix eval --raw --inputs-from . nixpkgs#rustc.version)" ]
+          git diff --exit-code
+          # A second run, with nothing left to change
+          head=$(git rev-parse HEAD)
+          nix run .#update > /dev/null
+          [ "$(git rev-parse HEAD)" = "$head" ]
+          git diff --exit-code
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: git config --show-origin --get-all core.autocrlf || true; od -c .github/rust-version
+      - run: echo "RUST_VERSION=$(cat .github/rust-version)" >> "$GITHUB_ENV" # As test-windows.yml
+      - run: |
+          printf '%s' "$RUST_VERSION" | od -c
+          rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update && rustup default "$RUST_VERSION"
+          rustc --version
