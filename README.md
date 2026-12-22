@@ -29,10 +29,12 @@ holds ArtDeToucherLeClavecin in the syntax of LilyPond 2.11, as the commit
 that removes its InstrumentName `space-alist` leaves it (46976da6d on the
 branch at c4e8ea3c9), the base of the variants c0 to c5.
 
-The snapshot is that of commit e9f8345, from the branch at d1c1719d3; the
-files of the 14 pieces are the same at c4e8ea3c9, the head that the
-branch has on top of `treewide/syntax` at a53098858, part of stack 1224
-<https://github.com/MutopiaProject/MutopiaProject/stack/1224>.
+The snapshot is that of commit ba81c98, from the branch at a3fce1f11,
+which adds three commits to c4e8ea3c9, the head that the branch had on
+top of `treewide/syntax` at a53098858, part of stack 1224
+<https://github.com/MutopiaProject/MutopiaProject/stack/1224>.  The
+variants m7 and m9 put back, one at a time, the two Stem length
+overrides of minuit_chretiens that two of them change.
 
 ## Runs
 
@@ -43,7 +45,8 @@ branch has on top of `treewide/syntax` at a53098858, part of stack 1224
 | 50806734658 | snapshot at 1e96eacf1 (final), and eq, compared with the build of 8f67cd663 in run 50272097324 of `mutopia/2026-12-16-review-1182` | 14 of 14 engraved, check-glyphs passes; 60 of 61 MIDI files with the same note events, 112 of 114 PDF files with the same pages, the others those of minuit_chretiens |
 | 50919561873 | master at ced93cfb1, and 29 variants: ms1, bpa, bab, bns, bnp, bpb, bpd, bpe, bpe1, bpf, bpg, bsl, bfp, ch1, sv3, c0 to c5, bsu, chA, chE, chF, chH, chI, chK, chS | master 13 of 14 fail, a failure; each fix changes only the pages of its collision, with the same MIDI note events and warnings but for line numbers; bsu, c4, c5, and the ch shapes trade one collision for another or add a command |
 | 50926462396 | snapshot at d1c1719d3 (final), and master at ced93cfb1, compared with run 50806734658 | final 14 of 14 engraved, check-glyphs passes, no "compressing over-full page"; 64 of 64 MIDI files with the same note events, 102 of 114 PDF files with the same pages, the others those of the fixed collisions; master 13 of 14 fail, a failure |
-| 50967461793 | the same snapshot with the build of `treewide/syntax` at a53098858 (final), and the pieces as a53098858 has them (master), compared with run 50926462396 | final 14 of 14 engraved, check-pieces and check-glyphs pass; 64 of 64 MIDI files with the same note events, 114 of 114 PDF files with the same pages, and the same warnings; master 13 of 14 fail, a failure, and lvb_sonate_111_1 the same as in final |
+| 50967461793 | the snapshot of e9f8345, the files of c4e8ea3c9, with the build of `treewide/syntax` at a53098858 (final), and the pieces as a53098858 has them (master), compared with run 50926462396 | final 14 of 14 engraved, check-pieces and check-glyphs pass; 64 of 64 MIDI files with the same note events, 114 of 114 PDF files with the same pages, and the same warnings; master 13 of 14 fail, a failure, and lvb_sonate_111_1 the same as in final |
+| 50973078751 | snapshot at a3fce1f11 (final), compared with run 50967461793; m7, minuit_chretiens without the Stem length override at line 207 alone, compared with that build; m9, minuit_chretiens as at a3fce1f11, compared with m7; master as before | final 14 of 14 engraved, check-pieces and check-glyphs pass; 64 of 64 MIDI files with the same note events; 110 of 114 PDF files with the same pages, the others page 3 of minuit_chretiens and page 23 of ArtDeToucherLeClavecin in both paper sizes; the warnings the same but for the 4 Stem.length deprecations of minuit_chretiens; m7 changes page 3 of minuit_chretiens and removes 2 of them, the lyric extender of bar 25 0.24 points from the beam on A4 page 3; m9 changes no page and removes the other 2; master 13 of 14 fail, a failure |
 
 The failure of a run is that of its master job, which engraves the
 pieces without the fixes of the branch.
