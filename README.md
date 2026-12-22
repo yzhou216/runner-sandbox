@@ -4,10 +4,10 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# Mutopia Project: final run of pull request 1180 at a3336b336, with the movements of pictures-at-an-exhibition in .ily files, rebased onto master ced93cfb1 and engraved with master's build and LilyPond 2.26.0
+# Mutopia Project: final runs of pull request 1180, with the movements of pictures-at-an-exhibition in .ily files and its whole cycle renamed pictures-at-an-exhibition.ly, engraved with the build of each commit and LilyPond 2.26.0
 
-The head job of `.github/workflows/mutopia-fix-1180g.yml`, on
-`ubuntu-latest`, takes the 37 commits of MutopiaProject#1180
+Run 50867168516, at commit b45a1af7d of this branch: the head job of
+`.github/workflows/mutopia-fix-1180g.yml`, on `ubuntu-latest`, takes the 37 commits of MutopiaProject#1180
 (treewide/other-2) from `mutopia-fix-1180g/head.bundle` onto master
 ced93cfb17f53075114cbd4e4e7d9d9505da7047, checks out the head
 a3336b336a61a0b31951622c65264969fc5bca3c, and engraves the 13 pieces of
@@ -65,3 +65,50 @@ made against a newer master.
   `il-vecchio-castello.pdf` and `catacombae.pdf` lack the contact of a
   dot with a tie of the whole.  The scans and gaps of the other pieces
   are those of run 50539482340.
+
+## Run 50967759349
+
+<https://github.com/yzhou216/runner-sandbox/actions/runs/50967759349>,
+succeeded, at fd5352ed3 of this branch.  Run 50928378475, at 8046a078b,
+engraved c251863cb, the head with
+`pictures-at-an-exhibition-all.ly` renamed `pictures-at-an-exhibition.ly`
+on ced93cfb1, before the pull request was put into stack 1224 on
+treewide/unfold-repeats (#1178); the runs for 37333fd21 and bf0f986d8
+were cancelled.
+
+The engrave job engraves the 13 pieces with the build of each of two
+commits: head, 157aa73e45e6b5ced9fbaadc4701a89f21d89e02, the 38 commits
+of c251863cb rebased onto
+8ccda8cb2a45a63418eb95394ff04c8e5807ee3b of #1178, from
+`mutopia-fix-1180g/head.bundle`, and before,
+7843fe840baffe192b3c530553dbfa26fb57ab28, the remote head of the branch,
+a3336b336 rebased onto 8ccda8cb2 unchanged.  The compare job compares head
+with before and before with run 50867168516 (`compare.sh` and the scans),
+and the files of pictures-at-an-exhibition across the rename with before
+and with run 50807243268 (`renamed.py`).  `published.sh` compares a
+published `NAME-all.mid` or `NAME-all-N.mid` as `NAME.mid` or
+`NAME-N.mid`.
+
+- Both jobs: the 12 pieces engrave and op76-n1 fails at
+  `part_template.ly`; `check-glyphs` passes and `check-pieces` fails only
+  for op76-n1.  160 placed messages each.
+- Before against run 50867168516: the same status, messages, outputs,
+  pages, and MIDI note events; 247 files byte for byte the same.  The
+  others are the A4 and letter PDF files of Fantasia, whose tagline names
+  "Felix Braun" instead of "Felix.Braun@mail.McGill.ca", and `global.ly`
+  in `Fantasia-lys.zip`, from 539403eba of #1220.  The scans differ only
+  in the places of the two contacts of glyphs within that tagline.
+- Head against before: the same status, messages, outputs, pages, MIDI
+  note events, scans, and gaps, with the new names of the whole cycle;
+  230 files byte for byte the same.  `pictures-at-an-exhibition.pdf` in
+  `-a4-pdfs.zip` and `-let-pdfs.zip` differs from
+  `pictures-at-an-exhibition-all.pdf` only in the `/ID` of the PDF
+  trailer, which Ghostscript derives from the name of the output file;
+  `pictures-at-an-exhibition.mid` to `pictures-at-an-exhibition-15.mid`
+  are byte for byte `pictures-at-an-exhibition-all.mid` to
+  `pictures-at-an-exhibition-all-15.mid`; `pictures-at-an-exhibition.ly`
+  of `-lys.zip` is byte for byte `pictures-at-an-exhibition-all.ly`.  The
+  preview and the header fields of head are those of run 50807243268,
+  where `pictures-at-an-exhibition-all.ly` was the only score.
+- Head against the published MIDI: 8 of 12 pieces have the same notes,
+  all 32 files of pictures-at-an-exhibition among them.
