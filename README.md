@@ -33,8 +33,8 @@ Runner: `ubuntu-latest`.  Run 51101281471 succeeded.
 - `BachJS/BWV903/bwv903fan`: convert-ly 2.26.0 turns
   `\set Score.beatLength = #(ly:make-moment 6 32)` into
   `\set Score.beatLength = \musicLength 32*6`, which sets the default
-  duration of the notes after it, and the bar checks of bars 53 and 54
-  fail.
+  duration of the notes after it, and the bar check of bar 54 fails at
+  3/8 in each run of LilyPond.
 - `check.yml` of the project: in the last 100 failed runs, the
   `macos-latest` job was cancelled about 90 times with "The job was not
   acquired by Runner of type hosted even after multiple attempts".
