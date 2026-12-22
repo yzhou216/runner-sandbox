@@ -10,7 +10,7 @@
 # TOOLING.  Each variant in mutopia-states-1181j/variants/VARIANT engraves
 # the piece of its pieces.txt with its files under ftp/ in place of those
 # of the head; the variant head engraves the head itself.
-name: mutopia states 1181j
+name: mutopia heads 1181j
 on: push
 permissions:
   contents: read
@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [head, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, w53, x11, x13a, x13b, x14, x23, x24, x4, x5, x9a, x9b, x9c]
+        variant: [h4, h54]
     env:
       SESSION: ../sandbox/mutopia-states-1181j
       VARIANT: ${{ matrix.variant }}
