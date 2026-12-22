@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs the ignored random sequences test of cinq's workspace for one seed
+# each, shrinking on, on the snapshot under cinq/, restoring the round's
+# warm cache.
+name: cinq r31 progress seeds
+on: push
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  seeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [4413, 4578]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r31-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r31-ubuntu-latest-
+      - name: dev shell
+        run: nix develop -c rustc --version
+      # Lets the sweep start at another seed and skip shrinking, in this
+      # snapshot alone
+      - name: patch
+        run: |
+          perl -0pi -e 's/\(1000\.\.1000 \+ count\)/(start..start + count)/ or die; s/(    let workers = )/    let start: u64 = std::env::var("CINQ_SEED_START").ok().and_then(|text| text.parse().ok()).unwrap_or(1000);\n$1/ or die; s/let shrunk = replay::shrunk\(commands\);/let shrunk = if std::env::var_os("CINQ_NO_SHRINK").is_some() { commands } else { replay::shrunk(commands) };/ or die' src/back/workspace/tests/sequences.rs
+          git diff --stat || true
+      - name: build
+        run: nix develop -c cargo test --no-run 2>&1 | tail -n 3
+      - name: seed
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: |
+          set +e
+          CINQ_SEED_START=${{ matrix.seed }} CINQ_SEEDS=1 nix develop -c cargo test --quiet sequences -- --ignored > ../seed.log 2>&1
+          echo "status $?"
+          cat ../seed.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: seed-${{ matrix.seed }}
+          path: seed.log
+          if-no-files-found: ignore
