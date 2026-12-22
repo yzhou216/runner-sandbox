@@ -4,17 +4,20 @@
 
 """Compare the files of MussorgskyM/pictures-at-an-exhibition across a rename.
 
-Usage: python3 -I renamed.py NEW OLD ALL
+Usage: python3 -I renamed.py NEW OLD ALL OLDLABEL ALLLABEL
 
 NEW, OLD, and ALL are build trees with dist/ftp and build/meta: NEW after
 pictures-at-an-exhibition-all.ly became pictures-at-an-exhibition.ly, OLD
-before it with the movements in .ily files (run 50867168516), and ALL
-before the movements moved, when the build engraved the whole cycle alone
-(run 50807243268).  Prints the member names of each archive of NEW and
-OLD, compares each member of NEW with the member of OLD of the same name,
-or of the old name for the files of the whole cycle, compares the PDF and
-MIDI files of the whole cycle of NEW with those of ALL, and compares the
-preview and the header fields of NEW with those of OLD and ALL.
+before it with the movements in .ily files, and ALL before the movements
+moved, when the build engraved the whole cycle alone.  OLDLABEL and
+ALLLABEL name OLD and ALL in the output.  Prints the member names of each
+archive of NEW and OLD, compares each member of NEW with the member of
+OLD of the same name, or of the old name for the files of the whole
+cycle, compares the PDF and MIDI files of the whole cycle of NEW with
+those of ALL, and compares the preview and the header fields of NEW with
+those of OLD and ALL.  PDF files that differ are compared again without
+the /ID of their trailer, which Ghostscript derives from the name of the
+output file.
 """
 
 import hashlib
@@ -35,6 +38,19 @@ def members(path):
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+TRAILER_ID = re.compile(rb"/ID \[<[0-9A-Fa-f]*><[0-9A-Fa-f]*>\]")
+
+
+def without_id(data):
+    """SHA-256 of a PDF file without the /ID of its trailer."""
+    return hashlib.sha256(TRAILER_ID.sub(b"/ID", data)).hexdigest()
+
+
+def zipped(path, name):
+    with zipfile.ZipFile(path) as z:
+        return z.read(name)
 
 
 def old_name(name):
@@ -70,6 +86,7 @@ def header(meta):
 
 def main():
     new, old, everything = (Path(a) for a in sys.argv[1:4])
+    old_label, all_label = sys.argv[4:6]
     nd, od, ad = (p / "dist/ftp" / PIECE for p in (new, old, everything))
     for suffix in ("a4-pdfs.zip", "let-pdfs.zip", "mids.zip", "lys.zip"):
         n = members(nd / f"{BASE}-{suffix}")
@@ -78,24 +95,32 @@ def main():
         print("new names: " + " ".join(sorted(n)))
         print("old names: " + " ".join(sorted(o)))
         compare(suffix, n, o, rename=True)
-    print("== whole cycle against run 50807243268")
-    for paper, short in (("a4", "a4"), ("let", "let")):
-        a = members(nd / f"{BASE}-{paper}-pdfs.zip")[f"{BASE}.pdf"]
-        b = digest(ad / f"{BASE}-{short}.pdf")
-        verdict = "byte for byte" if a == b else "differs from"
-        print(f"{paper}: {BASE}.pdf {verdict} {BASE}-{short}.pdf of run 50807243268")
+    print(f"== whole cycle against {old_label} and {all_label}")
+    for paper in ("a4", "let"):
+        a = zipped(nd / f"{BASE}-{paper}-pdfs.zip", f"{BASE}.pdf")
+        for label, b, bname in (
+            (old_label, zipped(od / f"{BASE}-{paper}-pdfs.zip", f"{BASE}-all.pdf"), f"{BASE}-all.pdf"),
+            (all_label, (ad / f"{BASE}-{paper}.pdf").read_bytes(), f"{BASE}-{paper}.pdf"),
+        ):
+            if a == b:
+                verdict = "byte for byte"
+            elif without_id(a) == without_id(b):
+                verdict = f"differs only in the /ID of the trailer ({len(a)} and {len(b)} bytes) from"
+            else:
+                verdict = "differs from"
+            print(f"{paper}: {BASE}.pdf {verdict} {bname} of {label}")
     n = members(nd / f"{BASE}-mids.zip")
     a = members(ad / f"{BASE}-mids.zip")
     whole = sorted(k for k in n if re.fullmatch(rf"{BASE}(-[0-9]+)?\.mid", k))
     same = [k for k in whole if a.get(old_name(k)) == n[k]]
-    print(f"mids: {len(same)} of {len(whole)} MIDI files of the whole cycle byte for byte those of run 50807243268, of {len(a)} there")
+    print(f"mids: {len(same)} of {len(whole)} MIDI files of the whole cycle byte for byte those of {all_label}, of {len(a)} there")
     print("== preview")
     p = digest(nd / f"{BASE}-preview.png")
-    print("against run 50867168516: " + ("same" if p == digest(od / f"{BASE}-preview.png") else "differs"))
-    print("against run 50807243268: " + ("same" if p == digest(ad / f"{BASE}-preview.png") else "differs"))
+    print(f"against {old_label}: " + ("same" if p == digest(od / f"{BASE}-preview.png") else "differs"))
+    print(f"against {all_label}: " + ("same" if p == digest(ad / f"{BASE}-preview.png") else "differs"))
     print("== header fields")
     nh = header(new / "build/meta" / f"{PIECE}.scm")
-    for label, tree in (("run 50867168516", old), ("run 50807243268", everything)):
+    for label, tree in ((old_label, old), (all_label, everything)):
         oh = header(tree / "build/meta" / f"{PIECE}.scm")
         print(f"against {label}: " + ("same" if nh == oh else "differs"))
         if nh != oh:
