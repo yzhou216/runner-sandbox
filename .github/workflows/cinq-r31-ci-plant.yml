@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Builds the clippy and rustdoc checks of the flake on a commit that plants
+# a warning for each, and passes when each check fails on its own plant
+name: cinq r31 ci plant
+on: push
+permissions: {contents: read}
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+jobs:
+  check:
+    name: ${{ matrix.check }} fails
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [clippy, rustdoc]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: check fails
+        run: |
+          if nix build --no-link -L .#checks.x86_64-linux.${{ matrix.check }} > ../check.log 2>&1; then
+            echo 'the check passed despite the plants' >&2
+            exit 1
+          fi
+          grep -E -B 2 -A 12 'error' ../check.log | tail -n 120
+      - name: on its own plants
+        run: |
+          case ${{ matrix.check }} in
+            clippy) expected=('clone.on.copy' 'incompatible.msrv') unexpected='lock_inside' ;;
+            rustdoc) expected=('unresolved link to `lock_inside`') unexpected='clone.on.copy|incompatible.msrv|from_nanos_u128' ;;
+          esac
+          for pattern in "${expected[@]}"; do
+            grep -E -- "$pattern" ../check.log
+          done
+          ! grep -E -- "$unexpected" ../check.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: plant-${{ matrix.check }}
+          path: check.log
+          if-no-files-found: ignore
