@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Runs the ignored tests of the snapshot of cinq under cinq/, and runs the
+# tests that failed now and then in cinq's CI many times on GNU/Linux,
+# Darwin, and Windows, with the whole suite twice beside them for load.
+name: cinq r31 tests-2 flakes
+on: push
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: cinq
+env:
+  SUSPECTS: >-
+    test(/^back::network::|^back::audio::tests::lifecycle::|^back::audio::tests::devamping::|^front::config::watch::|^front::config::problem::|^back::light::tests::sending|^front::update::subscription::|^back::load::tests::|^back::failure::|^front::ending::|^back::osc::listen::|^front::update::show::tests::keeper::/)
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            cinq/target
+          key: cinq-r31-ubuntu-latest-${{ github.sha }}
+          restore-keys: cinq-r31-ubuntu-latest-
+      - name: build
+        run: nix develop -c nix shell --inputs-from . nixpkgs#cargo-nextest -c cargo nextest run --no-run
+      - name: ignored
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: |
+          nix develop -c nix shell --inputs-from . nixpkgs#cargo-nextest -c cargo nextest run --run-ignored only --no-fail-fast --final-status-level all -E 'not test(/::child(_with_a_handler_already_set)?$/) and not test(/many_random_sequences|50_megapixels/)' 2>&1 | tee ../ignored.log || true
+      - name: stress
+        env:
+          FONTCONFIG_FILE: /dev/null
+        run: |
+          for i in $(seq 1 25); do
+            echo "=== round $i" >> ../stress.log
+            nix develop -c nix shell --inputs-from . nixpkgs#cargo-nextest -c cargo nextest run --no-fail-fast --status-level fail --final-status-level fail -E "$SUSPECTS" >> ../stress.log 2>&1 || true
+          done
+          for i in 1 2; do
+            echo "=== whole $i" >> ../stress.log
+            nix develop -c nix shell --inputs-from . nixpkgs#cargo-nextest -c cargo nextest run --no-fail-fast --status-level fail --final-status-level fail >> ../stress.log 2>&1 || true
+          done
+          grep -E '^\s+(FAIL|TIMEOUT|SIGSEGV|SIGABRT)' ../stress.log | sort | uniq -c || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: flakes-linux
+          path: |
+            ignored.log
+            stress.log
+          if-no-files-found: ignore
+  other:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      CINQ_SHARE_DIR: ''
+      CARGO_PROFILE_DEV_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.99.1 --profile minimal --no-self-update && rustup default 1.99.1
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - name: build
+        run: cargo nextest run --no-run --locked
+      - name: stress
+        run: |
+          for i in $(seq 1 25); do
+            echo "=== round $i" >> ../stress.log
+            cargo nextest run --no-fail-fast --status-level fail --final-status-level fail -E "$SUSPECTS" >> ../stress.log 2>&1 || true
+          done
+          for i in 1 2; do
+            echo "=== whole $i" >> ../stress.log
+            cargo nextest run --no-fail-fast --status-level fail --final-status-level fail >> ../stress.log 2>&1 || true
+          done
+          grep -E '^\s+(FAIL|TIMEOUT|SIGSEGV|SIGABRT)' ../stress.log | sort | uniq -c || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: flakes-${{ matrix.os }}
+          path: stress.log
+          if-no-files-found: ignore
