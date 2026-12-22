@@ -1,0 +1,108 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Toe and heel marks of the pedal with each direction (pedal/pedal.ly),
+# engraved with LilyPond 2.26.0 of the build of MutopiaProject at TOOLING
+# and with the binaries of lilypond.org of the series that the organ
+# pieces of MutopiaProject#1185 declare, 2.10 and 2.12 (lilypond.org
+# keeps 2.10.0 and 2.10.33 of the 2.10 series).  ped.py lists the side of
+# the staff on which each mark prints.
+name: mutopia fix 1185g pedal
+on:
+  push:
+    paths:
+      - mutopia-fix-1185g/pedal/**
+      - mutopia-fix-1185g/ped.py
+      - .github/workflows/mutopia-fix-1185g-pedal.yml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  TOOLING: 77373580871021a22f289d864dfa6cda8fbeaff1
+defaults:
+  run:
+    shell: bash
+jobs:
+  old:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [2.10.0-2, 2.10.33-1, 2.12.0-1, 2.12.3-1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install LilyPond ${{ matrix.version }} of lilypond.org
+        run: |
+          curl --silent --fail --location --retry 3 --output lilypond.sh \
+            "https://lilypond.org/download/binaries/linux-64/lilypond-${{ matrix.version }}.linux-64.sh"
+          sh lilypond.sh --batch --prefix "$HOME/lily" 2>&1 | tail -n 5
+          ls "$HOME/lily/bin"
+      - name: Engrave pedal.ly
+        run: |
+          mkdir -p out
+          cd out
+          "$HOME/lily/bin/lilypond" --version | head -n 1 | tee version.txt
+          "$HOME/lily/bin/lilypond" -o "pedal-${{ matrix.version }}" ../mutopia-fix-1185g/pedal/pedal.ly 2>&1 | tee "pedal-${{ matrix.version }}.log"
+          ls
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pedal-${{ matrix.version }}
+          path: out
+  current:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.TOOLING }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave pedal.ly with LilyPond 2.26.0
+        working-directory: mutopia
+        run: |
+          mkdir -p ../out
+          sed 's/^\\version "2.10.0"/\\version "2.26.0"/' ../sandbox/mutopia-fix-1185g/pedal/pedal.ly >../out/pedal-2.26.0.ly
+          nix develop --command lilypond --version | head -n 1 | tee ../out/version.txt
+          nix develop --command lilypond -o ../out/pedal-2.26.0 ../out/pedal-2.26.0.ly 2>&1 | tee ../out/pedal-2.26.0.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pedal-2.26.0
+          path: out
+  sides:
+    needs: [old, current]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: pedal-*
+          path: in
+      - name: List the side of each mark
+        run: |
+          find in -name '*.pdf' | sort | tee pdfs.txt
+          nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])' --command \
+            bash -c 'python3 -I mutopia-fix-1185g/ped.py mutopia-fix-1185g/collide.py $(cat pdfs.txt)' | tee sides.tsv
+          awk -F '\t' '{ print $1, $2, $7, $8 }' sides.tsv
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sides
+          path: sides.tsv

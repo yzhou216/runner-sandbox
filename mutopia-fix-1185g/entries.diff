@@ -1,0 +1,285 @@
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-bassi.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-bassi.ly
+new file mode 100644
+index 000000000..3a26819bc
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-bassi.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part bassi of part.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "bassi")
++\include "Haendel/Oratorio/Messiah/part.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-keyboard.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-keyboard.ly
+new file mode 100644
+index 000000000..1d74fe955
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-keyboard.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part keyboard of part-keyboard.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "keyboard")
++\include "Haendel/Oratorio/Messiah/part-keyboard.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-oboe1.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-oboe1.ly
+new file mode 100644
+index 000000000..e6a9f4ff9
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-oboe1.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part oboe1 of part.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "oboe1")
++\include "Haendel/Oratorio/Messiah/part.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-oboe2.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-oboe2.ly
+new file mode 100644
+index 000000000..6a0b34a45
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-oboe2.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part oboe2 of part.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "oboe2")
++\include "Haendel/Oratorio/Messiah/part.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-tromba1.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-tromba1.ly
+new file mode 100644
+index 000000000..4bbbd95c3
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-tromba1.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part tromba1 of part-tromba.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "tromba1")
++\include "Haendel/Oratorio/Messiah/part-tromba.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-tromba2.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-tromba2.ly
+new file mode 100644
+index 000000000..f3b6ae072
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-tromba2.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part tromba2 of part-tromba.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "tromba2")
++\include "Haendel/Oratorio/Messiah/part-tromba.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-tympani.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-tympani.ly
+new file mode 100644
+index 000000000..54da44c18
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-tympani.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part tympani of part-tympani.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "tympani")
++\include "Haendel/Oratorio/Messiah/part-tympani.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-viola.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-viola.ly
+new file mode 100644
+index 000000000..4b992f02f
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-viola.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part viola of part.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "viola")
++\include "Haendel/Oratorio/Messiah/part.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-violino1.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-violino1.ly
+new file mode 100644
+index 000000000..4268ea926
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-violino1.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part violino1 of part.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "violino1")
++\include "Haendel/Oratorio/Messiah/part.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-violino2.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-violino2.ly
+new file mode 100644
+index 000000000..0cc40fe74
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-violino2.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part violino2 of part.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "violino2")
++\include "Haendel/Oratorio/Messiah/part.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-violino3.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-violino3.ly
+new file mode 100644
+index 000000000..94ff3a362
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-violino3.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part violino3 of part.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "violino3")
++\include "Haendel/Oratorio/Messiah/part.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-vocal-keyboard.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-vocal-keyboard.ly
+new file mode 100644
+index 000000000..03d1638e3
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-vocal-keyboard.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part vocal-keyboard of part-vocal-keyboard.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "vocal-keyboard")
++\include "Haendel/Oratorio/Messiah/part-vocal-keyboard.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-vocal.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-vocal.ly
+new file mode 100644
+index 000000000..becfd67eb
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah-vocal.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part vocal of part-vocal.ly with the Mutopia header
++\include "Messiah-header.ly"
++#(ly:set-option 'part "vocal")
++\include "Haendel/Oratorio/Messiah/part-vocal.ly"
+diff --git a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah.ly b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah.ly
+new file mode 100644
+index 000000000..61b375415
+--- /dev/null
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Messiah.ly
+@@ -0,0 +1,5 @@
++\version "2.26.0"
++
++% Score of main.ly with the Mutopia header
++\include "Messiah-header.ly"
++\include "Haendel/Oratorio/Messiah/main.ly"
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-basse-continue.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-basse-continue.ly
+new file mode 100644
+index 000000000..f83f2107c
+--- /dev/null
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-basse-continue.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part basse-continue of part-bc.ly with the Mutopia header
++\include "LWV61Phaeton-header.ly"
++#(ly:set-option 'part "basse-continue")
++\include "Lully/Opera/LWV61Phaeton/part-bc.ly"
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-basse.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-basse.ly
+new file mode 100644
+index 000000000..e082211ad
+--- /dev/null
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-basse.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part basse of part.ly with the Mutopia header
++\include "LWV61Phaeton-header.ly"
++#(ly:set-option 'part "basse")
++\include "Lully/Opera/LWV61Phaeton/part.ly"
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-dessus1.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-dessus1.ly
+new file mode 100644
+index 000000000..6e7a25c8c
+--- /dev/null
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-dessus1.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part dessus1 of part.ly with the Mutopia header
++\include "LWV61Phaeton-header.ly"
++#(ly:set-option 'part "dessus1")
++\include "Lully/Opera/LWV61Phaeton/part.ly"
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-dessus2.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-dessus2.ly
+new file mode 100644
+index 000000000..5a3bb6949
+--- /dev/null
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-dessus2.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part dessus2 of part.ly with the Mutopia header
++\include "LWV61Phaeton-header.ly"
++#(ly:set-option 'part "dessus2")
++\include "Lully/Opera/LWV61Phaeton/part.ly"
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-haute-contre.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-haute-contre.ly
+new file mode 100644
+index 000000000..d40e496d2
+--- /dev/null
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-haute-contre.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part haute-contre of part.ly with the Mutopia header
++\include "LWV61Phaeton-header.ly"
++#(ly:set-option 'part "haute-contre")
++\include "Lully/Opera/LWV61Phaeton/part.ly"
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-quinte.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-quinte.ly
+new file mode 100644
+index 000000000..5389548f3
+--- /dev/null
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-quinte.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part quinte of part.ly with the Mutopia header
++\include "LWV61Phaeton-header.ly"
++#(ly:set-option 'part "quinte")
++\include "Lully/Opera/LWV61Phaeton/part.ly"
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-taille.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-taille.ly
+new file mode 100644
+index 000000000..2f69d3797
+--- /dev/null
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-taille.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part taille of part.ly with the Mutopia header
++\include "LWV61Phaeton-header.ly"
++#(ly:set-option 'part "taille")
++\include "Lully/Opera/LWV61Phaeton/part.ly"
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-voix.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-voix.ly
+new file mode 100644
+index 000000000..fe73805cb
+--- /dev/null
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton-voix.ly
+@@ -0,0 +1,6 @@
++\version "2.26.0"
++
++% Part voix of part.ly with the Mutopia header
++\include "LWV61Phaeton-header.ly"
++#(ly:set-option 'part "voix")
++\include "Lully/Opera/LWV61Phaeton/part.ly"
+diff --git a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton.ly b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton.ly
+new file mode 100644
+index 000000000..c3280754e
+--- /dev/null
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/LWV61Phaeton.ly
+@@ -0,0 +1,5 @@
++\version "2.26.0"
++
++% Score of main.ly with the Mutopia header
++\include "LWV61Phaeton-header.ly"
++\include "Lully/Opera/LWV61Phaeton/main.ly"
+diff --git a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PremierLivre.ly b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PremierLivre.ly
+new file mode 100644
+index 000000000..624ad9466
+--- /dev/null
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PremierLivre.ly
+@@ -0,0 +1,5 @@
++\version "2.26.0"
++
++% Score of main.ly with the Mutopia header
++\include "PremierLivre-header.ly"
++\include "PancraceRoyer/PremierLivre/main.ly"
