@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Copies the artifacts of the runs that mutopia-fix-1189a-collect/runs.txt
+# lists, one run ID per line, into mutopia-fix-1189a-collect/results/RUN/
+# of this branch, so that they can be fetched with git.  Each tar is
+# unpacked; PDF, ZIP, MIDI, PNG, and tar files, and any file over 40 MB,
+# are left out, and results/RUN/manifest.txt lists what was left out.
+name: mutopia fix 1189a collect
+on: push
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download the artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          dir=mutopia-fix-1189a-collect
+          while IFS= read -r run; do
+            [[ -n $run && ! -d $dir/results/$run ]] || continue
+            out=$dir/results/$run
+            mkdir -p "$out"
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --dir "$out"
+            find "$out" -name '*.tar' -print0 | while IFS= read -r -d '' t; do
+              tar --extract --file="$t" --directory="$(dirname -- "$t")" \
+                --exclude='*.pdf' --exclude='*.zip' --exclude='*.mid' --exclude='*.midi' --exclude='*.png'
+              rm -- "$t"
+            done
+            {
+              printf 'left out:\n'
+              find "$out" -type f \( -name '*.pdf' -o -name '*.zip' -o -name '*.mid' -o -name '*.midi' -o -name '*.png' -o -size +40M \) -printf '%s %p\n'
+            } >"$out.manifest.txt"
+            find "$out" -type f \( -name '*.pdf' -o -name '*.zip' -o -name '*.mid' -o -name '*.midi' -o -name '*.png' -o -size +40M \) -delete
+            mv -- "$out.manifest.txt" "$out/manifest.txt"
+            du -sh "$out"/* || true
+          done <"$dir/runs.txt"
+      - name: Commit and push the results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add mutopia-fix-1189a-collect/results
+          if ! git diff --cached --quiet; then
+            git commit --quiet --message='mutopia-fix-1189a-collect: add the artifacts [skip ci]'
+            git push origin "HEAD:$GITHUB_REF"
+          fi
