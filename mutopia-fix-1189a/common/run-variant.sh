@@ -22,7 +22,12 @@
 # DIR applied in order: an mbox from git format-patch with git am, any
 # other file with git apply), "pieces" (paths under ftp/), "locale"
 # (default C, as the Nix sandbox of CI), "published" (true to compare the
-# MIDI with mutopiaproject.org)}.
+# MIDI with mutopiaproject.org), "merge" (a branch of the project to check
+# out and merge the patched tree into), "take" (paths that the merge takes
+# from the patched tree, for a branch that holds an older version of the
+# patches), "check" (true to run make pieces and then make --keep-going
+# check, as CI does, instead of make pieces, check-pieces, and
+# check-glyphs, with the status of the check in evidence/check.txt)}.
 set -o errexit -o nounset -o pipefail
 dir=$1 name=$2
 common=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
@@ -32,6 +37,9 @@ locale=$(jq --raw-output '.locale // "C"' <<<"$job")
 mapfile -t patches < <(jq --raw-output '.patches // [] | .[]' <<<"$job")
 mapfile -t pieces < <(jq --raw-output '.pieces[]' <<<"$job")
 published=$(jq --raw-output '.published // false' <<<"$job")
+merge=$(jq --raw-output '.merge // empty' <<<"$job")
+check=$(jq --raw-output '.check // false' <<<"$job")
+mapfile -t take < <(jq --raw-output '.take // [] | .[]' <<<"$job")
 mkdir -p evidence
 git config user.name sandbox
 git config user.email sandbox@example.org
@@ -49,13 +57,45 @@ git checkout --quiet --detach "$base"
     printf 'applied %s\n' "$p"
   done
   git log --format='%h %s' "$base..HEAD"
+  if [[ -n $merge ]]; then
+    tip=$(git rev-parse HEAD)
+    git fetch --quiet --deepen=3000 origin "$base"
+    git fetch --quiet --depth=3000 origin "$merge"
+    git checkout --quiet --detach FETCH_HEAD
+    if ((${#take[@]} == 0)); then
+      git merge --quiet --no-edit --message="merge variant into $merge" "$tip"
+    else
+      into=$(git rev-parse HEAD)
+      git merge --quiet --no-commit --no-ff "$tip" >/dev/null 2>&1 || true
+      git restore --source="$tip" --staged --worktree -- "${take[@]}"
+      git diff --quiet "$tip" -- "${take[@]}" && printf 'taken paths match the patched tree\n'
+      excl=()
+      for t in "${take[@]}"; do excl+=(":(exclude)$t"); done
+      printf 'other paths changed from %s: %s\n' "$merge" "$(git diff --name-only "$into" -- . "${excl[@]}" | wc -l)"
+      git diff --name-only --diff-filter=U | sed 's/^/unresolved /'
+      git commit --quiet --no-edit --message="merge variant into $merge"
+    fi
+    git log -1 --format='merged into %s: %H' "$merge"
+    git log -1 --format='%P' HEAD
+  fi
 } | tee evidence/tree.txt
 for p in "${pieces[@]}"; do find "ftp/$p" -xtype l -print -delete; done
 printf '%s\n' "${pieces[@]}" >evidence/pieces.txt
 pieces_under=${pieces[*]}
 # shellcheck disable=SC2016
-LOCALE_ALL=$locale LC_ALL=$locale LANG=$locale PIECES=$pieces_under nix develop --command bash -c '
+LOCALE_ALL=$locale LC_ALL=$locale LANG=$locale PIECES=$pieces_under CHECK=$check nix develop --command bash -c '
   export LC_ALL=$LOCALE_ALL LANG=$LOCALE_ALL
+  locale | head -n 2
+  lilypond --version | head -n 1
+  if [[ $CHECK == true ]]; then
+    # The engraving and the check as CI runs them, without the labelling
+    # wrapper of lilypond
+    make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces || true
+    status=0
+    make --keep-going check PIECES_UNDER="$PIECES" || status=$?
+    printf "make --keep-going check %s\n" "$status" | tee evidence/check.txt
+    exit 0
+  fi
   real=$(command -v lilypond)
   mkdir -p "$RUNNER_TEMP/wrap"
   cat >"$RUNNER_TEMP/wrap/lilypond" <<WRAP
@@ -69,8 +109,6 @@ exec $real "\$@"
 WRAP
   chmod +x "$RUNNER_TEMP/wrap/lilypond"
   export PATH=$RUNNER_TEMP/wrap:$PATH
-  locale | head -n 2
-  lilypond --version | head -n 1
   make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces || true
   for target in check-pieces check-glyphs; do
     status=0
