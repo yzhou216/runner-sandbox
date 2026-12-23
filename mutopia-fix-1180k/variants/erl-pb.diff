@@ -1,0 +1,13 @@
+diff --git a/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly b/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly
+index 9fb0fb685..8b2a5654e 100644
+--- a/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly
++++ b/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly
+@@ -265,7 +265,7 @@ pianoBasNoteMidi = {
+ \score {
+   \transpose sol mi {
+     <<
+-      \new Voice = "mel" \with { \consists Ambitus_engraver }  << \meloNotePart \pageBreak \skip 1*3>>
++      \new Voice = "mel" \with { \consists Ambitus_engraver }  << \meloNotePart \skip 1*3>>
+       \new Lyrics \lyricsto "mel" \poeme
+       \new PianoStaff <<
+         \new Staff = "up" << \pianoHautNotePart >>

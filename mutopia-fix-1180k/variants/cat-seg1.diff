@@ -1,0 +1,11 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
+@@ -43,7 +43,7 @@
+ 
+ slurAdjustOne = \shape #'((0.0 . 0.0) (0.0 . 0.5) (0.0 . 0.5) (-1.0 . 1.0)) Slur
+ slurAdjustTwo = \shape #'(
+-                           ((0.0 . 0.0) (0.0 . -0.5) (0.0 . 0.0) (0.0 . -0.5))
++                           ()
+                            ((0.0 . 1.0) (0.0 . 0.0) (0.0 . 0.0) (0.0 . 0.0))
+                            )Slur
+ 

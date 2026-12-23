@@ -1,0 +1,11 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ily
+@@ -232,7 +232,7 @@
+   | <af' cf'' ef''>2 \ff <af' cf'' ef'' ff''>4 ~
+   | q2 r4 \fermata
+   \relative c'' {
+-    | r4 r cf _ \forza
++    | r4 r cf - \forza
+     | bf8 ^ \veloc f gf a bf cf
+ 
+     \barNumberCheck #96

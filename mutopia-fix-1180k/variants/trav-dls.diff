@@ -1,0 +1,11 @@
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly
+@@ -194,7 +194,7 @@
+   <aes c>16-. <bes des>-. <aes c>-. <bes des>-. <aes c>-. <bes des>-. <aes c>4 r8 | % 8.1 - 161
+   s2. |
+   s2. |
+-  \once\override DynamicLineSpanner.padding = #2 <e' g>8\ppp <f aes> <g bes> <aes c>4->( <g bes>8) |
++  <e' g>8\ppp <f aes> <g bes> <aes c>4->( <g bes>8) |
+   <f aes>4 r8 r4 r8 | % 8.2 - 165
+   s2.*5 | % 8.3 - 170
+   s2.*3 |

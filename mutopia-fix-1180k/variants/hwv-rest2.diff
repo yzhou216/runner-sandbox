@@ -1,0 +1,10 @@
+--- a/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-2.ly
++++ b/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-2.ly
+@@ -10,7 +10,6 @@
+   \noTupletBracket
+ 
+   \override Score.RehearsalMark #'break-visibility = #begin-of-line-invisible
+-  \override Staff.Rest #'staff-position = #0
+ 
+   % 1st Voice
+ 
