@@ -1,0 +1,180 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Preview of the Mutopia Project website with the Abegg Variations of
+# MutopiaProject/MutopiaProject#1235 and the players of the MIDI files,
+# served from this runner through a Cloudflare quick tunnel.  The job
+# checks out site-rust (#1233), applies mutopia-midi.patch, the unpushed
+# commit that adds the player, and mutopia-abegg.patch, the commit of
+# #1235, and unpacks the shards of the Pages run of master e47a25fe0, the
+# base of both, so make engraves only the new piece before it builds the
+# site.  The tunnel starts first, so that the site is built for its
+# address.  A later push to the branch without [skip ci] ends the preview.
+name: mutopia abegg preview
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  # For actions/download-artifact from a run of another repository
+  actions: read
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  # Head of site-rust, MutopiaProject/MutopiaProject#1233
+  COMMIT: d58185f030f1040ffcc30d52748b540fa3152be9
+  # Pages run of master e47a25fe0, whose shards expire on 2026-12-23 at
+  # 11:00 UTC
+  SHARDS_RUN: "51040308238"
+  # Piece that #1235 adds, and the directory that holds it
+  PIECES: SchumannR/O1/abegg-variations
+  PIECES_UNDER: ftp/SchumannR/O1
+  # Minutes the preview stays up
+  MINUTES: 240
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: MutopiaProject/MutopiaProject
+          ref: ${{ env.COMMIT }}
+          path: mutopia
+      - name: Apply the player and the piece
+        working-directory: mutopia
+        run: |
+          git -c user.name=preview -c user.email=preview@localhost am \
+            ../mutopia-midi.patch ../mutopia-abegg.patch
+          git log --oneline -4
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          repository: MutopiaProject/MutopiaProject
+          run-id: ${{ env.SHARDS_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mutopia/shards
+      - working-directory: mutopia
+        run: |
+          mkdir --parents ../logs
+          nix develop --command make unpack SHARDS='shards/*/shard.tar'
+          rm --recursive shards
+      - name: Start a quick tunnel to port 8000
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          stamp() { echo "$(date --utc +%T) $*"; }
+          stamp "runner image $ImageOS $ImageVersion"
+          gh release download --repo cloudflare/cloudflared \
+            --pattern cloudflared-linux-amd64 --output cloudflared
+          chmod +x cloudflared
+          # Cloudflare may refuse a quick tunnel, for example with 429 when
+          # another one was requested at the same moment, and cloudflared
+          # then exits
+          url=
+          for attempt in 1 2 3 4 5; do
+            stamp "starting the tunnel, attempt $attempt"
+            nohup ./cloudflared tunnel --no-autoupdate --metrics 127.0.0.1:20241 \
+              --url http://127.0.0.1:8000 >"logs/tunnel-$attempt.log" 2>&1 &
+            # /ready answers 200 once the tunnel has a connection to Cloudflare
+            for _ in $(seq 90); do
+              curl --fail --silent --output /dev/null http://127.0.0.1:20241/ready && break
+              pgrep --exact cloudflared >/dev/null || break
+              sleep 2
+            done
+            url=$(grep --only-matching --max-count=1 'https://[a-z0-9-]*\.trycloudflare\.com' \
+              "logs/tunnel-$attempt.log") || true
+            [ -n "$url" ] && break
+            cat "logs/tunnel-$attempt.log"
+            pkill --exact cloudflared || true
+            sleep 10
+          done
+          [ -n "$url" ] || exit 1
+          stamp "tunnel ready at $url"
+          echo "PREVIEW_URL=$url" >>"$GITHUB_ENV"
+      # The raw links of the pieces lead to the files at COMMIT, where the
+      # new piece does not exist yet
+      - name: Build the site
+        working-directory: mutopia
+        run: |
+          nix develop --command make --jobs="$(nproc)" site SITE_URL="$PREVIEW_URL" SITE_PATH=/ \
+            SOURCE_URL="https://github.com/MutopiaProject/MutopiaProject/raw/$COMMIT" 2>&1 |
+            tee ../logs/site.log
+          nix develop --command make summary | tee ../logs/summary.txt >>"$GITHUB_STEP_SUMMARY"
+          ls -l dist/audio dist/js
+          grep --recursive --files-with-matches --include=index.html 'data-midi=' dist/piece |
+            wc --lines | tee ../logs/play-buttons.txt
+      - name: Check the new piece
+        working-directory: mutopia
+        run: |
+          nix develop --command make PIECES_UNDER="$PIECES_UNDER" check-pieces check-glyphs \
+            check-composers check-typesetters check-instruments check-styles 2>&1 |
+            tee ../logs/check-pieces.log
+          for piece in $PIECES; do
+            cp "build/logs/$piece.log" "../logs/lilypond-${piece##*/}.log"
+            echo "LilyPond log of $piece:"
+            cat "build/logs/$piece.log"
+            ls -l "dist/ftp/$piece" "dist/piece/$piece"
+            grep --count 'data-midi=' "dist/piece/$piece/index.html"
+          done
+      - name: Serve the site through the tunnel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          stamp() { echo "$(date --utc +%T) $*"; }
+          gh release download --repo static-web-server/static-web-server \
+            --pattern '*-x86_64-unknown-linux-gnu.tar.gz' --output sws.tar.gz
+          tar --extract --file=sws.tar.gz --strip-components=1 --wildcards '*/static-web-server'
+          nohup ./static-web-server --host 127.0.0.1 --port 8000 --root mutopia/dist \
+            >logs/server.log 2>&1 &
+          # The runner's resolver may cache a lookup made before the host
+          # name existed, so ask Cloudflare's resolver directly
+          for _ in $(seq 60); do
+            curl --fail --silent --ipv4 --doh-url https://cloudflare-dns.com/dns-query \
+              --output /dev/null "$PREVIEW_URL/" && break
+            sleep 4
+          done
+          paths=('' js/mutopia_bg.wasm js/mutopia_synth.wasm js/player.js audio/GeneralUser-GS.sf2)
+          for piece in $PIECES; do
+            paths+=("piece/$piece/" "ftp/$piece/${piece##*/}-a4.pdf" "ftp/$piece/${piece##*/}.mid")
+          done
+          # A lookup can fail right after one succeeded, and the runners have
+          # no IPv6, so connections to an address from an AAAA record fail at
+          # once (runs 51192329005 and 51195124333)
+          for path in "${paths[@]}"; do
+            curl --fail --silent --show-error --ipv4 --doh-url https://cloudflare-dns.com/dns-query \
+              --retry 10 --retry-all-errors --retry-delay 3 \
+              --output /dev/null --write-out "%{http_code} %{content_type} %{size_download} /$path\n" \
+              "$PREVIEW_URL/$path"
+          done | tee logs/answers.txt
+          stamp 'site answers through the tunnel'
+          for piece in $PIECES; do
+            echo "$PREVIEW_URL/piece/$piece/" >>url.txt
+            echo "Preview: <$PREVIEW_URL/piece/$piece/>" >>"$GITHUB_STEP_SUMMARY"
+          done
+      # Artifacts can be downloaded while the run is still going, unlike the
+      # job's log, so the logs so far go with the URL
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview-url
+          path: |
+            url.txt
+            logs
+      - name: Keep the preview up
+        run: |
+          for _ in $(seq "$MINUTES"); do
+            pgrep --exact cloudflared >/dev/null || { echo 'cloudflared exited'; exit 1; }
+            sleep 60
+          done
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs
+          path: logs
