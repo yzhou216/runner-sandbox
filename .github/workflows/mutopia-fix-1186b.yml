@@ -130,7 +130,7 @@ jobs:
           name: evidence-merge-plain-${{ matrix.group }}
           run-id: ${{ env.REVIEW_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: review
+          path: mutopia/review
       - name: Compare the MIDI with the review run
         if: always() && matrix.mode == 'plain' && matrix.tree == 'head'
         run: |

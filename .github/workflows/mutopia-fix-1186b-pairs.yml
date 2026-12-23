@@ -16,6 +16,11 @@ on:
     paths:
       - .github/workflows/mutopia-fix-1186b-pairs.yml
       - mutopia-fix-1186b/**
+      # Restacks of the series onto a new base change none of the pairs
+      - '!mutopia-fix-1186b/base.txt'
+      - '!mutopia-fix-1186b/head.txt'
+      - '!mutopia-fix-1186b/strict.txt'
+      - '!mutopia-fix-1186b/series.bundle'
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
