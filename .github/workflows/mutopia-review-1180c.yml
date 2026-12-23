@@ -17,8 +17,8 @@
 name: mutopia review 1180c
 on:
   push:
-    paths-ignore:
-      - README.md
+    paths:
+      - mutopia-review-1180c/run-main.txt
 permissions:
   contents: read
   actions: read

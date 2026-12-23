@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Copies the results of the run named in mutopia-review-1180c/fetch-run.txt
+# into mutopia-review-1180c/results/RUN of this branch: the comparison and
+# the contact sheets (out), the reproduction of the update commits (repro),
+# and the report of each state without its MIDI notes, so that they can be
+# fetched with git.
+name: mutopia review 1180c fetch
+on:
+  push:
+    paths:
+      - mutopia-review-1180c/fetch-run.txt
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Name the run
+        run: printf 'RUN=%s\n' "$(tr --delete '[:space:]' <mutopia-review-1180c/fetch-run.txt)" >>"$GITHUB_ENV"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "{out,repro,report-*}"
+          path: dl
+          run-id: ${{ env.RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit the results
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          find dl -maxdepth 1 | sort | head -n 100
+          dest=mutopia-review-1180c/results/$RUN
+          mkdir -p "$dest/reports"
+          [[ -f dl/out/out.tar ]] && tar --extract --file=dl/out/out.tar --directory="$dest"
+          [[ -f dl/repro/repro.tar ]] && tar --extract --file=dl/repro/repro.tar --directory="$dest"
+          for d in dl/report-*; do
+            [[ -d $d ]] || continue
+            s=${d#dl/report-}
+            mkdir -p "$dest/reports/$s"
+            tar --extract --file="$d/report.tar" --directory="$dest/reports/$s" --strip-components=1
+            rm --force -- "$dest/reports/$s/midi.tsv"
+          done
+          du --summarize --human-readable "$dest" "$dest"/*
+          size=$(du --summarize --block-size=1M "$dest" | cut --fields=1)
+          if ((size > 400)); then
+            echo "results too large: ${size} MB" >&2
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$dest"
+          git commit --quiet --message="mutopia-review-1180c: results of run $RUN [skip ci]"
+          git push origin "HEAD:refs/heads/$BRANCH"
