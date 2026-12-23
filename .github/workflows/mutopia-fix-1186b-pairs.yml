@@ -8,8 +8,8 @@
 # and letter runs.  Each pair of mutopia-fix-1186b/pairs.tsv names a
 # commit of the series; the job engraves its pieces at the parent of the
 # commit and at the commit (pair.sh) and compares the files, the pages,
-# the MIDI notes, and the warnings (pairdiff.py), and scans every page of
-# both sides for collisions (scan.py).
+# the MIDI notes, and the warnings (pairdiff.py), and scans the pages
+# that differ between the sides for collisions (scan.py).
 name: mutopia fix 1186b pairs
 on:
   push:
@@ -31,7 +31,7 @@ jobs:
   pair:
     name: ${{ matrix.pair }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -59,6 +59,42 @@ jobs:
           - eduardo-drums
           - jpsfotf-soprano
           - jpsfotf-update
+          - rum-cantando
+          - arch-hpdown
+          - arch-dtdownextra
+          - arch-tsdown
+          - arch-hphalfdown
+          - ii10-hpdown
+          - ii10-dtdown
+          - ii10-dynoffsets
+          - ii12-hpdown
+          - ii12-hpdownextra
+          - ii12-dtdown
+          - ii12-dtdownextra
+          - ii12-hpoffsets
+          - ii15-hpdown
+          - ii15-dtdown
+          - ii15-bracket
+          - ii17-hpdown
+          - ii17-dtdown
+          - dv-solo
+          - dv-solo-p
+          - dv-m1-trombone
+          - dv-m1-corno
+          - dv-m1-timpani
+          - dv-m2-trombone
+          - dv-m2-corno
+          - dv-m2-timpani
+          - dv-m3-corno
+          - dv-m4-trombone
+          - dv-m4-corno
+          - dv-upcase
+          - rum-hairpins
+          - rum-mf
+          - rum-prall
+          - rum-dims
+          - ii04-dynoffset
+          - ii07-mark
     env:
       SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1186b
       PAIR: ${{ matrix.pair }}
@@ -102,17 +138,15 @@ jobs:
             mkdir -p out
             i=0
             find pair/pdf -name "*.pdf" | sort >logs/pdfs.txt
-            while IFS= read -r path; do
-              n=$(python3 -I -c "import sys, pymupdf; print(pymupdf.open(sys.argv[1]).page_count)" "$path")
-              for ((first = 1; first <= n; first += 4)); do
-                i=$((i + 1)); last=$((first + 3 > n ? n : first + 3))
-                printf "%s\0%s\0%s\0%s\0%s\0" "out/$i.tsv" "${path#pair/pdf/}" "$path" "$first" "$last"
-              done
-            done <logs/pdfs.txt | xargs --null --no-run-if-empty --max-args=5 --max-procs="$(nproc)" python3 -I "$SESSION/scan.py"
+            cp pair/pages.tsv logs/pages.tsv
+            while IFS=$'"'"'\t'"'"' read -r path first last; do
+              i=$((i + 1))
+              printf "%s\0%s\0%s\0%s\0%s\0" "out/$i.tsv" "${path#pair/pdf/}" "$path" "$first" "$last"
+            done <logs/pages.tsv | xargs --null --no-run-if-empty --max-args=5 --max-procs="$(nproc)" python3 -I "$SESSION/scan.py"
             cat out/*.tsv >logs/scan.tsv 2>/dev/null || : >logs/scan.tsv
             cut --fields=1 logs/scan.tsv | sort | uniq --count | tee logs/scan-counts.txt
-            xargs --arg-file=logs/pdfs.txt python3 -I "$SESSION/gaps.py" >logs/gaps.txt
-            xargs --arg-file=logs/pdfs.txt python3 -I "$SESSION/overfull.py" >logs/overfull.txt'
+            xargs --arg-file=logs/pdfs.txt --no-run-if-empty python3 -I "$SESSION/gaps.py" >logs/gaps.txt
+            xargs --arg-file=logs/pdfs.txt --no-run-if-empty python3 -I "$SESSION/overfull.py" >logs/overfull.txt'
       - name: Record the results
         if: always()
         run: |

@@ -12,7 +12,10 @@ has, and for each PDF that both have, at each paper size, the page count
 and the pages whose pixels at 100 dpi differ; for each MIDI file that
 both have, whether the notes are the same, with midi-notes.py; and the
 warnings of the log of each side, without the line and column numbers,
-where they differ.  Extracts the PDFs of both sides into OUT/pdf/SIDE.
+where they differ.  Extracts each PDF of a side that differs from the
+other side into OUT/pdf/SIDE and lists its differing pages, or all its
+pages if the other side lacks it, in OUT/pages.tsv as lines of a path,
+a first page, and a last page, at most four pages each, for the scan.
 """
 
 import collections
@@ -73,6 +76,22 @@ def main(out):
     before, after = out / "before", out / "after"
     scratch = out / "scratch.mid"
     (out / "pdf").mkdir(parents=True, exist_ok=True)
+    todo = []
+
+    def keep(side, piece, name, data, numbers):
+        if not numbers:
+            return
+        target = out / "pdf" / side / piece / name.replace("/", "_")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        runs = []
+        for n in numbers:
+            if runs and n == runs[-1][1] + 1 and n - runs[-1][0] < 4:
+                runs[-1][1] = n
+            else:
+                runs.append([n, n])
+        todo.extend(f"{target}\t{first}\t{last}" for first, last in runs)
+
     for piece in pathlib.Path(f"{out}.pieces").read_text().split():
         print(f"== {piece}")
         a, b = files(before, piece), files(after, piece)
@@ -80,12 +99,10 @@ def main(out):
             print(f"only before: {name}")
         for name in sorted(set(b) - set(a)):
             print(f"only after: {name}")
-        for side, fs in (("before", a), ("after", b)):
+        for side, fs, other in (("before", a, b), ("after", b, a)):
             for name, data in fs.items():
-                if name.endswith(".pdf"):
-                    target = out / "pdf" / side / piece / name.replace("/", "_")
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    target.write_bytes(data)
+                if name.endswith(".pdf") and name not in other:
+                    keep(side, piece, name, data, range(1, len(pages(data)) + 1))
         for name in sorted(set(a) & set(b)):
             if name.endswith(".pdf"):
                 pa, pb = pages(a[name]), pages(b[name])
@@ -93,6 +110,8 @@ def main(out):
                 state = "same pages" if not diff and len(pa) == len(pb) else \
                     f"pages {len(pa)} -> {len(pb)}, differing: {diff}"
                 print(f"pdf {name}: {state}")
+                keep("before", piece, name, a[name], diff + list(range(len(pb) + 1, len(pa) + 1)))
+                keep("after", piece, name, b[name], diff + list(range(len(pa) + 1, len(pb) + 1)))
             elif name.endswith(".mid") or name.endswith(".midi"):
                 if a[name] == b[name]:
                     print(f"midi {name}: same bytes")
@@ -116,6 +135,7 @@ def main(out):
             for w in sorted(set(wa) | set(wb)):
                 if wa[w] != wb[w]:
                     print(f"  {wa[w]} -> {wb[w]}: {w}")
+    (out / "pages.tsv").write_text("".join(line + "\n" for line in todo))
 
 
 if __name__ == "__main__":

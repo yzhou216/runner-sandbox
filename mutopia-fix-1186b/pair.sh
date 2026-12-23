@@ -12,8 +12,11 @@
 # mode parent the sides are the parent of the commit and the commit; in
 # mode revert they are the head of series with the commit reverted and
 # the head of series, for a commit whose piece does not engrave before a
-# later commit.  Run it in the checkout that tree.sh head made, in the
-# shell of nix develop, with wrap.sh's lilypond first on the PATH.
+# later commit; in mode patch they are the head of series with
+# patches/NAME.patch applied, which undoes the commit in the syntax of
+# the head where a revert does not apply, and the head of series.  Run
+# it in the checkout that tree.sh head made, in the shell of nix
+# develop, with wrap.sh's lilypond first on the PATH.
 set -o errexit -o nounset -o pipefail
 here=$(dirname -- "$(readlink -f -- "$0")")
 base=$(cat -- "$here/base.txt")
@@ -33,6 +36,8 @@ for side in before after; do
   parent/after) git checkout --quiet --force "$commit" ;;
   revert/before) git -c user.name=pair -c user.email=pair@example.org revert --no-commit "$commit" ;;
   revert/after) ;;
+  patch/before) git apply "$here/patches/$name.patch" ;;
+  patch/after) ;;
   *) exit 1 ;;
   esac
   printf '%s %s: ' "$mode" "$side"
