@@ -5,11 +5,11 @@
 # Preview of the Mutopia Project website with the Abegg Variations of
 # MutopiaProject/MutopiaProject#1235 and the players of the MIDI files,
 # served from this runner through a Cloudflare quick tunnel.  The job
-# checks out site-rust (#1233), applies mutopia-midi.patch, the unpushed
-# commit that adds the player, and mutopia-abegg.patch, the commit of
-# #1235, and unpacks the shards of the Pages run of master e47a25fe0, the
-# base of both, so make engraves only the new piece before it builds the
-# site.  The tunnel starts first, so that the site is built for its
+# checks out master f53cfa585, merges site-rust (#1233), applies
+# mutopia-midi.patch, the unpushed commit that adds the player, and
+# mutopia-abegg.patch, the commit of #1235, and unpacks the shards of the
+# Pages run of master f53cfa585, so make engraves only the new piece
+# before it builds the site.  The tunnel starts first, so that the site is built for its
 # address.  A later push to the branch without [skip ci] ends the preview.
 name: mutopia abegg preview
 on: push
@@ -24,11 +24,13 @@ defaults:
   run:
     shell: bash
 env:
-  # Head of site-rust, MutopiaProject/MutopiaProject#1233
+  # Master of MutopiaProject/MutopiaProject
+  MASTER: f53cfa58538877a13d5edab9e5f9829a339f99c5
+  # Head of site-rust, MutopiaProject/MutopiaProject#1233, based on master
+  # e47a25fe0; it merges into MASTER without conflicts
   COMMIT: d58185f030f1040ffcc30d52748b540fa3152be9
-  # Pages run of master e47a25fe0, whose shards expire on 2026-12-23 at
-  # 11:00 UTC
-  SHARDS_RUN: "51040308238"
+  # Pages run of MASTER, whose shards expire on 2026-12-24 at 13:10 UTC
+  SHARDS_RUN: "51340154847"
   # Piece that #1235 adds, and the directory that holds it.  make reads
   # PIECES and PIECES_UNDER from the environment, which would leave every
   # other piece out of the site (run 51225461014), so these names differ.
@@ -45,11 +47,15 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: MutopiaProject/MutopiaProject
-          ref: ${{ env.COMMIT }}
+          ref: ${{ env.MASTER }}
+          # The merge needs the history down to the base of site-rust
+          fetch-depth: 0
           path: mutopia
-      - name: Apply the player and the piece
+      - name: Merge site-rust and apply the player and the piece
         working-directory: mutopia
         run: |
+          git -c user.name=preview -c user.email=preview@localhost merge \
+            --no-edit "$COMMIT"
           git -c user.name=preview -c user.email=preview@localhost am \
             ../mutopia-midi.patch ../mutopia-abegg.patch
           git log --oneline -4
@@ -101,13 +107,13 @@ jobs:
           [ -n "$url" ] || exit 1
           stamp "tunnel ready at $url"
           echo "PREVIEW_URL=$url" >>"$GITHUB_ENV"
-      # The raw links of the pieces lead to the files at COMMIT, where the
+      # The raw links of the pieces lead to the files at MASTER, where the
       # new piece does not exist yet
       - name: Build the site
         working-directory: mutopia
         run: |
           nix develop --command make --jobs="$(nproc)" site SITE_URL="$PREVIEW_URL" SITE_PATH=/ \
-            SOURCE_URL="https://github.com/MutopiaProject/MutopiaProject/raw/$COMMIT" 2>&1 |
+            SOURCE_URL="https://github.com/MutopiaProject/MutopiaProject/raw/$MASTER" 2>&1 |
             tee ../logs/site.log
           nix develop --command make summary | tee ../logs/summary.txt >>"$GITHUB_STEP_SUMMARY"
           ls -l dist/audio dist/js
@@ -169,6 +175,8 @@ jobs:
           for piece in $NEW_PIECES; do
             echo "$PREVIEW_URL/piece/$piece/" >>url.txt
             echo "Preview: <$PREVIEW_URL/piece/$piece/>" >>"$GITHUB_STEP_SUMMARY"
+            # An annotation can be read through the API without a token
+            echo "::notice title=Preview::$PREVIEW_URL/piece/$piece/"
           done
       # Artifacts can be downloaded while the run is still going, unlike the
       # job's log, so the logs so far go with the URL

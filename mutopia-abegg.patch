@@ -1,4 +1,4 @@
-From 29d7213214abd408a933086db8e895e0db71c804 Mon Sep 17 00:00:00 2001
+From a7e81da2edd855ad67e1f92ce148c60d86cef053 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 22 Dec 2026 16:46:04 -0800
 Subject: [PATCH] SchumannR/O1/abegg-variations: init
@@ -21,16 +21,16 @@ Print a treble clef at the second ending in bar 56, where neither
 edition has a clef.  Apply each dynamic to both hands in the MIDI
 output.
 ---
- .../O1/abegg-variations/abegg-variations.ly   | 1200 +++++++++++++++++
- 1 file changed, 1200 insertions(+)
+ .../O1/abegg-variations/abegg-variations.ly   | 1201 +++++++++++++++++
+ 1 file changed, 1201 insertions(+)
  create mode 100644 ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
 
 diff --git a/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly b/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
 new file mode 100644
-index 000000000..6e904089d
+index 000000000..dfe10f530
 --- /dev/null
 +++ b/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
-@@ -0,0 +1,1200 @@
+@@ -0,0 +1,1201 @@
 +\version "2.26.0"
 +
 +\header {
@@ -178,12 +178,12 @@ index 000000000..6e904089d
 +    <c e bes>8-"legato"\< \clef treble <c' es' a'> <c' e' bes'> <c'' es'' a''> <c'' e'' bes''> \ottava #1 <c''' es''' a'''>\!( |  % 33
 +    << { \voiceTwo c'''16 bes''' g'''\sf e''' } \new Voice { \voiceOne s8 c''''8 } >> \oneVoice \ottava #0 c'''16 bes'' g''\> e'' c''8)\)\! \clef bass <d f b>8\mf\( |  % 34
 +    % 8va sign printed directly above the last chord
-+    <c f c'>8\< \clef treble <d' f' b'> <c' f' c''> <d'' f'' b''> <c'' f'' c'''> \ottava #1 <d''' f''' b'''>\!\) |  % 35
-+    c'''16-.\f f'''' c'''' a''' f''' c''' a'' f'' << { \voiceOne fis''16-> a''\> c''' es'''~ } \new Voice { \voiceTwo r16 a''8. } >> \oneVoice |  % 36
++    <c f c'>8\< \clef treble <d' f' b'> <c' f' c''> <d'' f'' b''> <c'' f'' c'''> \ottava #1 <d''' f''' b'''>\! |  % 35
++    c'''16-.\f\) f'''' c'''' a''' f''' c''' a'' f'' << { \voiceOne fis''16-> a''\> c''' es'''~ } \new Voice { \voiceTwo r16 a''8. } >> \oneVoice |  % 36
 +    << { \voiceOne es'''16\p d''' cis''' d''' g'''8-> g''' g''' g''' } \new Voice { \voiceTwo g''4->~ g''16-1 gis''-2 a''-1 bes''-2 b''-1 c'''-2 cis''' d'''-1 } >> \oneVoice |  % 37
 +    << { \voiceOne g'''8 g'''\cresc c'''' c'''' c'''' c'''' } \new Voice { \voiceTwo f'''16 e''' dis''' e''' c'''-> cis''' d''' dis''' e''' f''' fis''' g''' } >> \oneVoice |  % 38
 +    << { \voiceOne c''''8 c'''' f'''' f'''' f''''\f f'''' } \new Voice { \voiceTwo bes'''16 a''' gis''' a''' f''' fis''' g''' gis''' a''' bes''' b''' d''''-3 } >> \oneVoice |  % 39
-+    << { s8 } \new Voice { \voiceOne e''''8 } \new Voice { \voiceTwo c''''8 } >> \ottava #0 c''16( e'' g''\> c''' e''' g''' \ottava #1 fis''' es''''-> es''' c''''->\! |  % 40
++    << { s8 } \new Voice { \voiceOne e''''8 } \new Voice { \voiceTwo c''''8 } >> \ottava #0 c''16( e'' g''\> c''' e''' g''' \ottava #1 fis''' es''''-> es'''\! c''''-> |  % 40
 +    % Naturals on e'''' and e''' are courtesy naturals after bar 40
 +    % pp printed under the second and third sixteenths; read as the downbeat
 +    % Accents of bars 41-43 printed between the staves; read as right hand's
@@ -223,8 +223,9 @@ index 000000000..6e904089d
 +    % c''', e''' and g''' of beat 3 are tied over the bar line into the chord
 +    % of bar 53; tieWaitForNote lets each tie wait for its note.
 +    << { \voiceTwo as'16\dim f' e' g' bes'\! des'' e'' g'' \voiceOne \ottava #1 \set tieWaitForNote = ##t bes''16 c'''~ e'''~ g'''~ } \context Voice = "p03s5mel" { \voiceOne c''4) s2 } \new Voice { \voiceTwo s2 r16 c'''8. } >> \oneVoice |  % 52
-+    % The slashed grace notes before bar 118 have no slur in the source, so
-+    % they are \slashedGrace rather than \acciaccatura, which adds one.
++    % The slashed grace notes have no slur in the source, except those in
++    % bars 152 and 153, so they are \slashedGrace rather than \acciaccatura,
++    % which adds one.
 +    % "leggiero" printed from the last sixteenth of beat 2; read as beat 3
 +    << { \voiceTwo <c''' e''' g'''>16 \unset tieWaitForNote c'''8\< f'''16 b''8 \after 16 \! d'''8 e'''16.-1 des'''32-2 c'''16.-1 bes''32-2 } \context Voice = "p03s5mel" { \voiceOne c''''8 c''''8 b'''16 as''' g''' f''' \slashedGrace a'''8-4 g'''8-3-"leggiero" \slashedGrace f'''8-4 e'''8-3 } >> \oneVoice |  % 53
 +    % Natural on the grace note d''' in beat 1 is a courtesy natural
@@ -365,9 +366,9 @@ index 000000000..6e904089d
 +    }
 +  }
 +  <d'' d'''>4.-"non troppo lento" |  % 106
-+  <ees'' ees'''>4.\< \ottava #1 <aes'' aes'''>4. \after 8 \! <c''' c''''>4. |  % 107
++  <ees'' ees'''>4.\< \ottava #1 <aes'' aes'''>4. \after 4 \! <c''' c''''>4. |  % 107
 +  % Source: half notes without dots; Peters: dotted halves
-+  <f''' f''''>2.\f \after 8 \! <ees''' ees''''>4.\> |  % 108
++  <f''' f''''>2.\f \after 4 \! <ees''' ees''''>4.\> |  % 108
 +  <des''' des''''>4( \ottava #0
 +  <<
 +    {
@@ -384,6 +385,7 @@ index 000000000..6e904089d
 +    { \voiceOne bes''16) r16 r4 r4 r8 ees''4.( }
 +    \new Voice {
 +      \voiceTwo
++      % Source: dotted whole notes in bars 110-113, read as filling the bar
 +      \slashedGrace c''8 bes'2.~-\finger "1212"\startTrillSpan bes'4.
 +    }
 +  >> \oneVoice |  % 110
@@ -445,7 +447,7 @@ index 000000000..6e904089d
 +  % staves.
 +  \new Voice {
 +    f''4. \grace { e''32 f'' e'' f'' e'' f'' } bes''4\cresc bes''16-> b''16->
-+    \acciaccatura c'''8 b''4.\!\startTrillSpan |  % 118
++    \slashedGrace c'''8 b''4.\!\startTrillSpan |  % 118
 +    \grace { ais''32\stopTrillSpan b'' }
 +  }
 +  c'''4.~-"accelerando"
@@ -480,8 +482,9 @@ index 000000000..6e904089d
 +  << { \voiceOne a''8-> c'''16 e''' } \new Voice { \voiceTwo s8 bes''8 } >> \oneVoice
 +  a'''32 g''' fis''' g'''\< a''')
 +  % The left hand plays three quarters under each half note, so the tied
-+  % half notes are stretched by 3/2 to keep the staves together.
-+  \scaleDurations 3/2 { g'''2\!\startTrillSpan~ g'''2\> }
++  % half notes are stretched by 3/2 to keep the staves together.  The
++  % crescendo ends under the first half note, on the left hand's bes.
++  \after 4 \! \scaleDurations 3/2 { g'''2\startTrillSpan~ g'''2\> }
 +  \grace { fis'''32\stopTrillSpan g'''\! a''' }
 +  g'''4\fermata
 +  \cadenzaOff  % 125
@@ -551,9 +554,9 @@ index 000000000..6e904089d
 +  % Low notes of the octave pairs also carry eighth stems (second voice)
 +  << { \voiceTwo bes'16 bes'' b' b''\< c'' c''' d'' d''' e'' e''' f''\! f''') } \new Voice { \voiceOne bes'8 b' c'' d'' e'' f'' } >> \oneVoice |  % 148
 +  % Hairpin printed below the lower staff (bars 149-150); kept in the upper part
-+  \acciaccatura g''8 g'''8-. r8 r8 << { \voiceTwo a'16( a''\< bes' bes'' b' b'' } \new Voice { \voiceOne a'8 bes' b' } >> \oneVoice |  % 149
++  \slashedGrace g''8 g'''8-. r8 r8 << { \voiceTwo a'16( a''\< bes' bes'' b' b'' } \new Voice { \voiceOne a'8 bes' b' } >> \oneVoice |  % 149
 +  \ottava #1 << { \voiceTwo c''16 c''' d''\! d''' e'' e''' f'' f''' g'' g''' gis'' gis''') } \new Voice { \voiceOne c''8 d'' e'' f'' g'' gis'' } >> \oneVoice |  % 150
-+  \acciaccatura a''8 a'''8-. r8 r8 << { \voiceTwo a''16 a''' b'' b''' cis''' cis'''' } \new Voice { \voiceOne a''8 b'' cis''' } >> \oneVoice |  % 151
++  \slashedGrace a''8 a'''8-. r8 r8 << { \voiceTwo a''16 a''' b'' b''' cis''' cis'''' } \new Voice { \voiceOne a''8 b'' cis''' } >> \oneVoice |  % 151
 +  % "crescendo" without dashes: ended by the ff in bar 154
 +  \ottava #1 \acciaccatura d'''8 <d''' d''''>4\cresc \acciaccatura e'''8 <e''' e''''>8 \acciaccatura f'''8 <f''' f''''>4. |  % 152
 +  \acciaccatura d'''8 <d''' d''''>4 \acciaccatura e'''8 <e''' e''''>8 \acciaccatura f'''8 <f''' f''''>4. |  % 153
@@ -578,29 +581,25 @@ index 000000000..6e904089d
 +  << { \voiceTwo a16(\< bes b c' cis' d'\! } \new Voice { \voiceOne e'8 } >> \oneVoice
 +  \clef treble dis'16 e' f' fis'\> g' gis'\! |  % 163
 +  a'16-"poco ritenuto" gis' a' gis' a' gis' a' gis' a' gis' a' gis' |  % 164
-+  a'16 gis' a' gis' a' gis') \acciaccatura bes'8 a'16\p-"a tempo"( ees' gis' ees' a' ees' |  % 165
-+  \acciaccatura c''8 bes'16 e' a' e' bes' e'
++  a'16 gis' a' gis' a' gis') \slashedGrace bes'8 a'16\p-"a tempo"( ees' gis' ees' a' ees' |  % 165
++  \slashedGrace c''8 bes'16 e' a' e' bes' e'
 +  <<
 +    {
 +      \voiceTwo b'16 f' r16 f' b' f' |  % 166
 +      c''16 f' b' f' c'' f' c'' a' ees'' a' d'' a' |  % 167
-+      % The dots over the first and seventh notes are read as staccato; they may
-+      % instead only mark the melody.
-+      d''16-. g' bes' g' bes' g' bes'-. g' des'' g' c'' g' |  % 168
-+    } \new Voice {
-+      \voiceOne s8 f''4->( |  % 166
-+      % One curve joins f''4. and f''8 with no note between them; read as a tie
-+      \acciaccatura d''8 f''4.)~ f''8 a''4-> |  % 167
-+      s8 g''4-> s8 g''4-> |  % 168
-+    }
-+  >> \oneVoice
-+  <<
-+    {
-+      \voiceTwo c''16-. f' a' f' a' f' r16 c' c'' c' r16 c' |  % 169
++      d''16 g' bes' g' bes' g' bes' g' des'' g' c'' g' |  % 168
++      c''16 f' a' f' a' f' r16 c' c'' c' r16 c' |  % 169
 +      r16 d' d'' d' r16 d' r16 e' e'' e' r16 e' |  % 170
 +      r16 f' f'' f' r16 f' r16 g' g'') g' r16 g' |  % 171
 +    } \new Voice {
-+      \voiceOne s8 f''4-> e'4-> f'8 |  % 169
++      \voiceOne s8 f''4->( |  % 166
++      % One curve joins f''4. and f''8 with no note between them; read as a tie
++      \slashedGrace d''8 f''4.)~ f''8 a''4->~ |  % 167
++      % The dots after the bar lines of 168 and 169, and at the seventh
++      % sixteenth of 168, lengthen the note of the upper voice before them by
++      % an eighth; Peters writes them as ties.
++      a''8 g''4.-> g''4->~ |  % 168
++      g''8 f''4-> e'4-> f'8 |  % 169
 +      fis'4-> g'8 gis'4-> a'8 |  % 170
 +      a'4-> bes'8 b'4-> c''8 |  % 171
 +    }
@@ -958,7 +957,8 @@ index 000000000..6e904089d
 +  <<
 +    {
 +      \voiceOne
-+      r4 <ees' g'>8 <ees' g'>4 <ees' g'>8 <ees' aes'>4 <d' aes'>8
++      % Source: no rest before the first chord, unlike bars 111-114
++      s4 <ees' g'>8 <ees' g'>4 <ees' g'>8 <ees' aes'>4 <d' aes'>8
 +    }
 +    \new Voice { \voiceTwo <bes bes'>2.-^~ <bes bes'>4. }
 +  >> \oneVoice |  % 115
@@ -986,7 +986,7 @@ index 000000000..6e904089d
 +  c8) c,8\sustainOn aes,8(\sustainOff des8) des,8\sustainOn
 +  \after 16 \sustainOff f8( g8) g,8-.\sustainOn \after 16 \sustainOff b8( |  % 120
 +  c'8) c-.\sustainOn aes(\sustainOff des') des-.\sustainOn f'(\sustainOff
-+  \clef treble g') g\sustainOn \after 16 \sustainOff b'( |  % 121
++  \clef treble g') g-.\sustainOn \after 16 \sustainOff b'( |  % 121
 +  c''8) c'-.\sustainOn aes'(\sustainOff des'') des'-.\sustainOn
 +  \after 16 \sustainOff f''( g'') g'-.\sustainOn \after 16 \sustainOff b''( |  % 122
 +  c'''8) r4 <c' g' bes' e''>4\arpeggio->\sustainOn r8 r4 r8 \clef bass |  % 123
@@ -1029,6 +1029,7 @@ index 000000000..6e904089d
 +    {
 +      \voiceOne c'4 r8 a4-.( a8-. |  % 133
 +      bes4-. bes8-. b4-. b8-. |  % 134
++      % Source: one dot, beside c'; both notes dotted, as in bars 131 and 209
 +      <a c'>4.->) d'4 d'8 |  % 135
 +    }
 +    \new Voice {
@@ -1044,8 +1045,8 @@ index 000000000..6e904089d
 +  << { \voiceOne c'8 e' a' d' f' bes' } \new Voice { \voiceTwo c'4. d'4. } >> \oneVoice |  % 138
 +  << { \voiceOne e'8-> g' c'' f'-> a' c'' } \new Voice { \voiceTwo e'4. f'4. } >> \oneVoice |  % 139
 +  << { \voiceOne fis'8-> a' d'' g'-> bes' d'') } \new Voice { \voiceTwo fis'4. g'4. } >> \oneVoice |  % 140
-+  << { \voiceOne cis'8 bes' e'' d' a' fis'' } \new Voice { \voiceTwo cis'8 s4 d'8 s4 } >> \oneVoice |  % 141
-+  << { \voiceOne g8 d' b' \clef bass c g e' } \new Voice { \voiceTwo g8 s4 c8 s4 } >> \oneVoice |  % 142
++  << { \voiceOne cis'8 bes' e'' d' a' fis'' } \new Voice { \voiceTwo cis'8 bes'4 d'8 a'4 } >> \oneVoice |  % 141
++  << { \voiceOne g8 d' b' \clef bass c g e' } \new Voice { \voiceTwo g8 d'4 c8 g4 } >> \oneVoice |  % 142
 +  % f held from the first eighth and a from the second, both tied into the
 +  % chord on the fourth eighth; tieWaitForNote lets the a tie pass over c'.
 +  << { \voiceOne \set tieWaitForNote = ##t f8 a~ c' <a a'>4 \unset tieWaitForNote } \new Voice { \voiceTwo f4.~ f4 } >> \oneVoice r8 |  % 143
