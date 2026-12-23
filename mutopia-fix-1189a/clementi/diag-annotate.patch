@@ -1,0 +1,12 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
+index 4ea9808..034c091 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
+@@ -57,6 +57,7 @@
+   page-breaking = #ly:minimal-breaking
+   ragged-bottom = ##t
+   system-system-spacing #'padding = #6
++  annotate-spacing = ##t
+ }
+ 
+ %--------------------INCLUDED FILES------------------------%

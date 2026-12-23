@@ -1,0 +1,34 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily
+index b12f46b..aaaffd8 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily
+@@ -19,7 +19,7 @@ LessonXIIIUpperA=\relative c''{
+     <g bes>8-2-4( <f a>-1-3) <f a>-.-2-4 <f a>-.-2-4 <d bes'>-.-2-5 <bes g'>-.-1-5|
+     <bes g'>-2-5( <a f'>-1-4) <a f'>-.-1-4 <a f'>-.-1-4 <bes g'>-.-2-5 <g e'>-.-1-4|
+     \set Score.measurePosition = #(ly:make-moment 1 4)
+-    <bes g'>-2-5( <a f'>-1-4) <a f'>4-1-4
++    <bes g'>8-2-5( <a f'>-1-4) <a f'>4-1-4
+   }
+   \repeat volta 2{
+     \set Score.measurePosition = #(ly:make-moment 2 4)
+@@ -32,7 +32,7 @@ LessonXIIIUpperA=\relative c''{
+     c-1( f-2 a-4) a-. a( bes-3)|f-2( a-4 c-5) c-. c( bes-4)|
+     a-3( f-2) <d bes'>-.-1-5 <bes g'>-.-2-5 <a f'>-.-1-5 <g e'>-.-1-4|
+     \set Score.measurePosition = #(ly:make-moment 1 4)
+-    <bes g'>-2-5( <a f'>-1-4) <a f'>4-1-4|
++    <bes g'>8-2-5( <a f'>-1-4) <a f'>4-1-4|
+   }
+ 
+ }
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily
+index c720731..f1fc6b3 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily
+@@ -121,6 +121,6 @@ LessonXXXVLowerB=\relative c'{
+     %LINE 10
+     d-1[ c-2 bes-3 c-2]
+     \set Score.measurePosition = #(ly:make-moment 1 4)
+-    d-1 c d[ d,] g'[ g,]
++    d8-1 c d[ d,] g'[ g,]
+   }
+ }

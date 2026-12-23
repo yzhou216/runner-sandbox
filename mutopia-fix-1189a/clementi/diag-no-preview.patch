@@ -1,0 +1,13 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
+index 4ea9808..611dc13 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
+@@ -11,6 +11,8 @@
+ 
+ \version "2.16.1"
+ 
++#(ly:set-option (quote preview) #f) % DIAG
++
+ 
+ %#(set-default-paper-size "letter")
+ 

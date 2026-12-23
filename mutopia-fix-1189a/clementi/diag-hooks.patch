@@ -1,0 +1,51 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
+index 4ea9808..79b9525 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
+@@ -11,6 +11,46 @@
+ 
+ \version "2.16.1"
+ 
++%% DIAG (diagnostic only, not a proposal)
++#(define (diag-first-text expr)
++   (cond ((and (pair? expr) (eq? (car expr) 'utf-8-string)
++               (pair? (cdr expr)) (pair? (cddr expr)) (string? (caddr expr)))
++          (caddr expr))
++         ((pair? expr) (or (diag-first-text (car expr)) (diag-first-text (cdr expr))))
++         (else #f)))
++#(define (diag-short s) (if (string? s) (substring s 0 (min 30 (string-length s))) ""))
++#(let* ((lily (resolve-module '(lily)))
++        (pagem (resolve-module '(lily page)))
++        (gps (module-ref lily 'generate-preview-stencil))
++        (cph (module-ref pagem 'calc-printable-height)))
++   (module-set! pagem 'calc-printable-height
++     (lambda (page)
++       (let ((h (cph page))
++             (head (ly:prob-property page 'head-stencil #f))
++             (foot (ly:prob-property page 'foot-stencil #f)))
++         (ly:message "DIAG height page ~a last ~a h ~a head ~a foot ~a"
++                     (ly:prob-property page 'page-number #f)
++                     (ly:prob-property page 'is-bookpart-last-page #f)
++                     h
++                     (and (ly:stencil? head) (ly:stencil-extent head Y))
++                     (and (ly:stencil? foot) (ly:stencil-extent foot Y)))
++         h)))
++   (module-set! lily 'generate-preview-stencil
++     (lambda (book)
++       (let loop ((systems (ly:paper-book-systems book)) (i 0))
++         (if (pair? systems)
++             (let* ((sys (car systems))
++                    (st (ly:prob-property sys 'stencil #f)))
++               (ly:message "DIAG sys ~a title ~a Y ~a X ~a text ~s" i
++                           (ly:prob-property sys 'is-title #f)
++                           (and (ly:stencil? st) (ly:stencil-extent st Y))
++                           (and (ly:stencil? st) (ly:stencil-extent st X))
++                           (diag-short (and (ly:stencil? st) (diag-first-text (ly:stencil-expr st)))))
++               (loop (cdr systems) (1+ i)))))
++       (let ((s (gps book)))
++         (ly:message "DIAG preview Y ~a X ~a" (ly:stencil-extent s Y) (ly:stencil-extent s X))
++         s))))
++
+ 
+ %#(set-default-paper-size "letter")
+ 

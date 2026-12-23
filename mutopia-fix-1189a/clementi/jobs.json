@@ -1,0 +1,14 @@
+[
+  {"name": "head", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": [], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": true},
+  {"name": "durations", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["durations.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": true},
+  {"name": "no-minimal-breaking", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["no-minimal-breaking.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
+  {"name": "no-ragged-bottom", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["no-ragged-bottom.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
+  {"name": "no-system-padding", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["no-system-padding.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
+  {"name": "diag-no-first-page-number", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["diag-no-first-page-number.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
+  {"name": "diag-hooks", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["diag-hooks.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
+  {"name": "diag-annotate", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["diag-annotate.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
+  {"name": "diag-no-preview", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["diag-no-preview.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
+  {"name": "l21-grace-dynamic", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["l21-grace-dynamic.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": true},
+  {"name": "l22-grace-dynamic", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["l22-grace-dynamic.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": true},
+  {"name": "l42-beam-damping", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["l42-beam-damping.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false}
+]

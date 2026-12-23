@@ -1,0 +1,13 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L22-arietta.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L22-arietta.ily
+index 2cd875c..5e1f41a 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L22-arietta.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L22-arietta.ily
+@@ -38,7 +38,7 @@ LessonXXIIUpper = \relative c''{
+         \revert NoteHead #'font-size
+         \cadenzaOff
+       }\\{
+-        \grace s16\fz d2^\markup{\finger 3}^\fermata
++        d2\fz^\markup{\finger 3}^\fermata
+       }
+     >>
+     \pageBreak

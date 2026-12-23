@@ -1,0 +1,12 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily
+index 396da68..9d27b6c 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily
+@@ -244,7 +244,6 @@ LessonXLIIUpperA =  \relative c'' {
+   \stemNeutral es([ des c bes)]
+   as4(
+   \once \override  DynamicText #'extra-offset = #'(1.8 . -2.9 )
+-  \once \override Beam #'damping = #+inf.0
+   g8)_\f \staffDown ees,
+   s2
+   \stemUp as2^~
