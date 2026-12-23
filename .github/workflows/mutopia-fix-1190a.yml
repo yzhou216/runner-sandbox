@@ -38,7 +38,7 @@ jobs:
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     env:
       SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1190a
-      SHARD: ${{ matrix.shard }}
+      VSHARD: ${{ matrix.shard }}
       OUT: ${{ github.workspace }}/out
     defaults:
       run:
@@ -63,7 +63,7 @@ jobs:
           git rev-list --count "$BASE_SHA..fix1190"
       - name: Engrave the states of the pieces
         run: |
-          mapfile -t pieces <"$SESSION/shard-$SHARD.txt"
+          mapfile -t pieces <"$SESSION/shard-$VSHARD.txt"
           # shellcheck disable=SC2016
           nix develop --command bash -c '
             bash "$SESSION/wrap.sh" "$RUNNER_TEMP/wrap"
@@ -73,7 +73,7 @@ jobs:
       - name: Compare consecutive states
         if: always()
         run: |
-          mapfile -t pieces <"$SESSION/shard-$SHARD.txt"
+          mapfile -t pieces <"$SESSION/shard-$VSHARD.txt"
           # shellcheck disable=SC2016
           nix shell --impure --expr "$PDFPY" --command bash -c '
             for piece in "$@"; do
@@ -85,7 +85,7 @@ jobs:
       - name: Scan the pages that differ for collisions
         if: always()
         run: |
-          mapfile -t pieces <"$SESSION/shard-$SHARD.txt"
+          mapfile -t pieces <"$SESSION/shard-$VSHARD.txt"
           for piece in "${pieces[@]}"; do
             for pages in "$OUT/$piece"/*.pages; do
               [[ -e $pages ]] || continue
@@ -116,7 +116,7 @@ jobs:
         run: |
           cp -- "$RUNNER_TEMP/variants.log" "$OUT/" || true
           find "$OUT" -type d -name x -prune -exec rm --recursive --force -- {} +
-          tar --create --file="$GITHUB_WORKSPACE/variants-$SHARD.tar" --directory="$OUT" .
+          tar --create --file="$GITHUB_WORKSPACE/variants-$VSHARD.tar" --directory="$OUT" .
       - if: always()
         uses: actions/upload-artifact@v7
         with:
