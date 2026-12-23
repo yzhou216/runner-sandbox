@@ -1,0 +1,125 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Variants for the fix round of MutopiaProject/MutopiaProject#1190
+# (treewide/auto-beam): engraves each piece that an old-syntax commit of the
+# branch in branch.bundle changes at each of its states (states.tsv), with
+# LilyPond 2.26.0 and the build of the branch, in the A4 and letter runs,
+# and compares consecutive states: warnings, pages as pixels, MIDI notes,
+# and collisions on the pages that differ (compare-states.py, scan.py).
+name: mutopia fix 1190a
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-fix-1190a.yml
+      - mutopia-fix-1190a/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  BASE_SHA: 3c14a6c822de0684a2e2223394d368bab6984139
+  PDFPY: '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])'
+defaults:
+  run:
+    shell: bash
+jobs:
+  variants:
+    name: variants ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1190a
+      SHARD: ${{ matrix.shard }}
+      OUT: ${{ github.workspace }}/out
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.BASE_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch the branch from the bundle
+        run: |
+          git fetch "$SESSION/branch.bundle" 'refs/heads/fix1190:refs/heads/fix1190'
+          git log --oneline -1 fix1190
+          git rev-list --count "$BASE_SHA..fix1190"
+      - name: Engrave the states of the pieces
+        run: |
+          mapfile -t pieces <"$SESSION/shard-$SHARD.txt"
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            bash "$SESSION/wrap.sh" "$RUNNER_TEMP/wrap"
+            export PATH=$RUNNER_TEMP/wrap:$PATH
+            lilypond --version | head -n 1
+            bash "$SESSION/variants.sh" "$OUT" "$@"' bash "${pieces[@]}" 2>&1 | tee "$RUNNER_TEMP/variants.log"
+      - name: Compare consecutive states
+        if: always()
+        run: |
+          mapfile -t pieces <"$SESSION/shard-$SHARD.txt"
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PDFPY" --command bash -c '
+            for piece in "$@"; do
+              mapfile -t labels < <(awk -F "\t" -v p="$piece" "\$1 == p { print \$2 }" "$SESSION/states.tsv")
+              python3 -I "$SESSION/compare-states.py" "$OUT/$piece" "${labels[@]}" >"$OUT/$piece/compare.txt" 2>&1 || echo "compare failed: $piece" >>"$OUT/$piece/compare.txt"
+              printf "##### %s\n" "$piece"
+              cat "$OUT/$piece/compare.txt"
+            done' bash "${pieces[@]}"
+      - name: Scan the pages that differ for collisions
+        if: always()
+        run: |
+          mapfile -t pieces <"$SESSION/shard-$SHARD.txt"
+          for piece in "${pieces[@]}"; do
+            for pages in "$OUT/$piece"/*.pages; do
+              [[ -e $pages ]] || continue
+              label=$(basename "$pages" .pages)
+              mkdir -p "$OUT/$piece/scan-$label"
+              i=0
+              while read -r pa pb n; do
+                i=$((i + 1))
+                [[ $pa == - ]] || printf '%s\0%s\0%s\0%s\0%s\0' "$OUT/$piece/scan-$label/a-$i.tsv" "a" "$pa" "$n" "$n"
+                [[ $pb == - ]] || printf '%s\0%s\0%s\0%s\0%s\0' "$OUT/$piece/scan-$label/b-$i.tsv" "b" "$pb" "$n" "$n"
+              done <"$pages"
+            done
+          done >"$RUNNER_TEMP/scan.args"
+          tr -cd '\0' <"$RUNNER_TEMP/scan.args" | wc -c
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PDFPY" --command bash -c '
+            xargs --null --no-run-if-empty --max-args=5 --max-procs="$(nproc)" python3 -I "$SESSION/scan.py" <"$RUNNER_TEMP/scan.args"'
+          for piece in "${pieces[@]}"; do
+            for d in "$OUT/$piece"/scan-*; do
+              [[ -d $d ]] || continue
+              cat "$d"/a-*.tsv >"$d.a.tsv" 2>/dev/null || : >"$d.a.tsv"
+              cat "$d"/b-*.tsv >"$d.b.tsv" 2>/dev/null || : >"$d.b.tsv"
+              printf '%s %s: contacts %s -> %s\n' "$piece" "$(basename "$d")" "$(wc -l <"$d.a.tsv")" "$(wc -l <"$d.b.tsv")"
+            done
+          done
+      - name: Record the results
+        if: always()
+        run: |
+          cp -- "$RUNNER_TEMP/variants.log" "$OUT/" || true
+          find "$OUT" -type d -name x -prune -exec rm --recursive --force -- {} +
+          tar --create --file="$GITHUB_WORKSPACE/variants-$SHARD.tar" --directory="$OUT" .
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: variants-${{ matrix.shard }}
+          path: variants-${{ matrix.shard }}.tar
+          retention-days: 30
