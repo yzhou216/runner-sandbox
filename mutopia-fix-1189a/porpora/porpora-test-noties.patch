@@ -1,0 +1,202 @@
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Aria/CornoII.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Aria/CornoII.ly
+@@ -7,7 +7,7 @@
+   \relative c'' {
+     c2~ c~ |
+     c~ c~ |
+-    c~ c~ |
++    c~ c |
+     g1 |
+     g2~ g~ |
+     g d' |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Aria/CornoI.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Aria/CornoI.ly
+@@ -10,7 +10,7 @@
+   \relative c'' {
+     c2~ c~ |
+     c~ c~ |
+-    c~ c~ |
++    c~ c |
+     d1 |
+     e2 d |
+     e d~ |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Rec/Basso.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Rec/Basso.ly
+@@ -23,7 +23,7 @@
+     h4 c~ c2~|
+     c1~ |
+     c4 fis,2.~ |
+-    fis4~ fis2~ fis4~ |
++    fis4~ fis2~ fis4 |
+     g1 |
+     fis~ |
+     fis2 g~ |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-1-Rec/Basso.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-1-Rec/Basso.ly
+@@ -78,7 +78,7 @@
+     dis |
+     e~ |
+     e~ |
+-    e~ |
++    e |
+     d2 fis4 h,~ |
+     h2~ h4 eis~ |
+     eis2~ eis |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-3-Rec/Basso.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-3-Rec/Basso.ly
+@@ -44,14 +44,14 @@
+     b1~ |
+     b4 e~ e2 |
+     f~ f |
+-    b,1~ |
++    b,1 |
+     c4 f~ f~ f~ |
+     f1 |
+     e2 g4 c,~ |
+     c1 |
+     h4 dis2. |
+     e2 d~ |
+-    d~ cis~ |
++    d cis~ |
+     cis~ cis~ |
+     cis d~ |
+     d1 |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-6-Rec/Basso.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-6-Rec/Basso.ly
+@@ -22,7 +22,7 @@
+     fis2 h,4 fis~ |
+     fis1 |
+     g4 gis2.~ |
+-    gis2~ gis~ |
++    gis2~ gis |
+     a4 ais2.~ |
+     ais2 h~ |
+     h fis'~ |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoII.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoII.ly
+@@ -12,7 +12,7 @@
+     c~ |
+     c~ |
+     c~ |
+-    c~ |
++    c |
+     c'~ |
+     c |
+     g |
+@@ -46,7 +46,7 @@
+     g |
+     c,4 g' r |
+     R2.*5 |
+-    d'2.~ |
++    d'2. |
+     g, |
+     g~ |
+     g |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoI.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoI.ly
+@@ -12,7 +12,7 @@
+     c~ |
+     c~ |
+     c~ |
+-    c~ |
++    c |
+     c'~ |
+     c |
+     d |
+@@ -33,7 +33,7 @@
+     c,2.~ |
+     c~ |
+     c~ |
+-    c~ |
++    c |
+     c'~ |
+     c~ |
+     c |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Rec/Basso.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Rec/Basso.ly
+@@ -57,7 +57,7 @@
+     gis2~ gis |
+     a1~ |
+     a4 f' e2~ |
+-    e1~ |
++    e1 |
+     f~ |
+     f2 b,~ |
+     b1 |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-10-Rec/Basso.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-10-Rec/Basso.ly
+@@ -12,7 +12,7 @@
+     dis1~ |
+     dis~ |
+     dis~ |
+-    dis2~ e~ |
++    dis2 e~ |
+     e~ e4 ais, |
+     h1~ |
+     h2 eis~ |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-2-Rec-2/Basso.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-2-Rec-2/Basso.ly
+@@ -88,7 +88,7 @@
+     gis a~ |
+     a~ a~ |
+     a~ a |
+-    e'~ e~ |
++    e'~ e |
+     a,4 eis'~ eis2~ |
+     eis1 |
+     fis2. gis4 |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/Basso.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/Basso.ly
+@@ -52,7 +52,7 @@
+     g2~ g |
+     d'1~ |
+     d~ |
+-    d~ |
++    d |
+     g,16 g g g g g g g g g g g g g g g |
+     d'4 r b r |
+     R1 |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/Viola.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/Viola.ly
+@@ -13,7 +13,7 @@
+     g2~ g |
+     d'1~ |
+     d~ |
+-    d~ |
++    d |
+     g,16 g g g g g g g g g g g g g g g |
+     d'4 r b r |
+     R1 |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-7-Rec/Basso.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-7-Rec/Basso.ly
+@@ -52,7 +52,7 @@
+     g1~ |
+     g2 cis,~ |
+     cis d~ |
+-    d~ e~ |
++    d e~ |
+     e~ e |
+     f1 |
+     b, |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/III-10-Rec/Basso.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/III-10-Rec/Basso.ly
+@@ -6,7 +6,7 @@
+     fis1 |
+     g |
+     a,2~ a~ |
+-    a1~ |
++    a1 |
+     fis2 a4 gis~ |
+     gis1~ |
+     gis2~ gis |
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/Sinfonia-1/TrombaII.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/Sinfonia-1/TrombaII.ly
+@@ -40,7 +40,7 @@
+     e1~ |
+     e1~ |
+     e1~ |
+-    e1~ |
++    e1 |
+     fis |
+     e |
+     d4 r a r |

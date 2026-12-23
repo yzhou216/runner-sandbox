@@ -1,0 +1,13 @@
+[
+  {"name": "porpora-head", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": [], "pieces": ["PorporaN/Semiramide_riconosciuta"], "locale": "C.UTF-8", "published": true},
+  {"name": "porpora-i7", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["porpora-i7-partial.patch"], "pieces": ["PorporaN/Semiramide_riconosciuta"], "locale": "C.UTF-8", "published": false},
+  {"name": "porpora-ii13", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["porpora-ii13-partial.patch"], "pieces": ["PorporaN/Semiramide_riconosciuta"], "locale": "C.UTF-8", "published": false},
+  {"name": "porpora-ii3", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["porpora-ii3-partial.patch"], "pieces": ["PorporaN/Semiramide_riconosciuta"], "locale": "C.UTF-8", "published": false},
+  {"name": "porpora-all3", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["porpora-i7-partial.patch", "porpora-ii13-partial.patch", "porpora-ii3-partial.patch"], "pieces": ["PorporaN/Semiramide_riconosciuta"], "locale": "C.UTF-8", "published": false},
+  {"name": "porpora-noappog", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["porpora-test-noappog.patch"], "pieces": ["PorporaN/Semiramide_riconosciuta"], "locale": "C.UTF-8", "published": true},
+  {"name": "porpora-noties", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["porpora-test-noties.patch"], "pieces": ["PorporaN/Semiramide_riconosciuta"], "locale": "C.UTF-8", "published": true},
+  {"name": "hall-head", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": [], "pieces": ["HallRB/TenthRegimentMarch"], "locale": "C", "published": true},
+  {"name": "hall-emu218", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["hall-test-emu218.patch"], "pieces": ["HallRB/TenthRegimentMarch"], "locale": "C", "published": true},
+  {"name": "hall-emu218-noset", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["hall-test-emu218-noset.patch"], "pieces": ["HallRB/TenthRegimentMarch"], "locale": "C", "published": true},
+  {"name": "hall-noset", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["hall-test-noset.patch"], "pieces": ["HallRB/TenthRegimentMarch"], "locale": "C", "published": true}
+]

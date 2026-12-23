@@ -1,0 +1,23 @@
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegDrums.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegDrums.ly
+@@ -12,7 +12,6 @@
+ 
+ \score {
+   \new DrumStaff  {
+-    \set Staff.midiInstrument = "synth drum"
+ 
+     <<
+       \rehearsalMarks
+@@ -23,5 +22,12 @@
+   \layout { }
+   \midi {
+     \tempo 4. = 120
++    \context {
++      \Staff
++      \name DrumStaff
++      midiInstrument = #"drums"
++      \accepts DrumVoice
++      \defaultchild DrumVoice
++    }
+   }
+ }
