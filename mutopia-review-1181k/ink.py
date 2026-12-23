@@ -33,6 +33,15 @@ from shapely.strtree import STRtree
 STEPS = 12
 
 
+def steps(p0, p1, p2, p3, chord):
+    """Return the number of chords for a cubic: at least STEPS, and enough
+    that no chord is longer than CHORD, measured on the control polygon,
+    so that a chord strays at most about CHORD squared over eight times the
+    radius of curvature from the curve."""
+    length = math.dist(p0, p1) + math.dist(p1, p2) + math.dist(p2, p3)
+    return max(STEPS, math.ceil(length / chord))
+
+
 def cubic(p0, p1, p2, p3, t):
     u = 1 - t
     return (u**3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t**3 * p3[0],
@@ -53,7 +62,8 @@ class FlatPen(BasePen):
 
     def _curveToOne(self, p1, p2, p3):
         p0 = self.cur[-1]
-        self.cur.extend(cubic(p0, p1, p2, p3, i / STEPS) for i in range(1, STEPS + 1))
+        n = steps(p0, p1, p2, p3, 10)
+        self.cur.extend(cubic(p0, p1, p2, p3, i / n) for i in range(1, n + 1))
 
     def _closePath(self):
         self._flush()
@@ -156,7 +166,8 @@ def path_geom(p):
             cur.append(tuple(it[2]))
         elif it[0] == 'c':
             pts = [tuple(v) for v in it[1:5]]
-            cur.extend(cubic(*pts, i / STEPS) for i in range(1, STEPS + 1))
+            n = steps(*pts, 0.2)
+            cur.extend(cubic(*pts, i / n) for i in range(1, n + 1))
     if len(cur) >= 2:
         subs.append(cur)
         closed.append(p.get('closePath', False) or math.dist(cur[0], cur[-1]) < 1e-3)
@@ -384,10 +395,91 @@ def cmd_staves(path):
             print(f'  staff {i + 1}: lines {len(s)} y {s[0][0]:.2f}..{s[-1][0]:.2f} x {s[0][1]:.1f}..{s[0][2]:.1f} w {w:.3f} space {(s[-1][0] - s[0][0]) / max(len(s) - 1, 1):.3f}{gap}')
 
 
+def staff_lines(page):
+    lines = []
+    for p in page.get_drawings():
+        if p['type'] == 's' and len(p['items']) == 1 and p['items'][0][0] == 'l':
+            a, b = p['items'][0][1], p['items'][0][2]
+            if abs(a.y - b.y) < 0.01 and abs(b.x - a.x) > 60:
+                lines.append((round(a.y, 3), min(a.x, b.x), max(a.x, b.x), p['width']))
+    lines.sort()
+    staves, cur = [], []
+    for ln in lines:
+        if cur and (ln[0] - cur[-1][0] > 12 or abs(ln[1] - cur[-1][1]) > 1 or len(cur) == 5):
+            staves.append(cur)
+            cur = []
+        cur.append(ln)
+    if cur:
+        staves.append(cur)
+    return staves
+
+
+def kind_of(label, g):
+    if label.startswith('glyph'):
+        return label.split()[2]
+    x0, y0, x1, y1 = g.bounds
+    sig = label.split()[2]
+    if sig == 'l':
+        return 'staffline' if x1 - x0 > 60 else ('barline' if y1 - y0 > x1 - x0 else 'line')
+    if sig == 're' and x1 - x0 < 1.2:
+        return 'stem'
+    if sig in ('re', 'llll', 'qu'):
+        return 'beam'
+    if 'c' in sig:
+        return 'curve'
+    return 'path ' + sig
+
+
+def cmd_syspairs(path, n='*', per='2', k='8'):
+    """Report, for each pair of adjacent systems of each page, the gap
+    between the bottom line of the upper system and the top line of the
+    lower one and the ink contacts between objects whose centroids lie
+    nearer to one system than to the other."""
+    per, k = int(per), int(k)
+    print(f'syspairs {path.split("/")[-1]} p{n} staves per system {per}')
+    for pn in pages_of(path, n):
+        pg = get_page(path, pn)
+        staves = [s for s in staff_lines(pg.page) if len(s) == 5]
+        if not staves:
+            continue
+        sp = sorted((s[-1][0] - s[0][0]) / 4 for s in staves)[len(staves) // 2]
+        staves = [s for s in staves if abs((s[-1][0] - s[0][0]) / 4 - sp) < 0.05 * sp]
+        systems = [(staves[i][0][0], staves[i + per - 1][-1][0]) for i in range(0, len(staves) - per + 1, per)]
+        owner = {}
+        for i, o in enumerate(pg.objs):
+            cy = o[1].centroid.y
+            owner[i] = min(range(len(systems)), key=lambda j: max(systems[j][0] - cy, cy - systems[j][1], 0))
+        print(f' page {pn}: {len(systems)} systems, staff space {sp:.3f}')
+        for j in range(len(systems) - 1):
+            a = [i for i in owner if owner[i] == j]
+            b = [i for i in owner if owner[i] == j + 1]
+            tree = STRtree([pg.objs[i][1] for i in b])
+            pairs = []
+            for i in a:
+                ga = pg.objs[i][1]
+                for q in tree.query(ga.buffer(0.5)):
+                    d = ga.distance(pg.objs[b[q]][1])
+                    if d < 0.5:
+                        pairs.append((d, i, b[q]))
+            pairs.sort()
+            gap = systems[j + 1][0] - systems[j][1]
+            contact = [p for p in pairs if p[0] == 0]
+            kinds = {}
+            for d, i, q in contact:
+                key = kind_of(pg.objs[i][0], pg.objs[i][1]) + ' / ' + kind_of(pg.objs[q][0], pg.objs[q][1])
+                kinds[key] = kinds.get(key, 0) + 1
+            print(f'  systems {j + 1} ({systems[j][0]:.2f}..{systems[j][1]:.2f}) and {j + 2} ({systems[j + 1][0]:.2f}..{systems[j + 1][1]:.2f}):'
+                  f' gap {gap:.2f}, min {pairs[0][0] if pairs else float("nan"):.2f}, contacts {len(contact)}, under 0.5 {len(pairs)}')
+            for key, c in sorted(kinds.items(), key=lambda t: -t[1]):
+                print(f'    contact {c:3d} {key}')
+            for d, i, q in pairs[:k]:
+                print(f'    {d:5.2f} {pg.objs[i][0]} {fmt_bounds(pg.objs[i][1])} | {pg.objs[q][0]} {fmt_bounds(pg.objs[q][1])}')
+
+
 def run(args):
     cmd = args[0]
     {'word': cmd_word, 'box': cmd_box, 'spans': cmd_spans, 'staves': cmd_staves, 'glyphs': cmd_glyphs,
-     'kind': cmd_kind, 'kinddiff': cmd_kinddiff}[cmd](*args[1:])
+     'kind': cmd_kind, 'kinddiff': cmd_kinddiff, 'syspairs': cmd_syspairs}[cmd](*args[1:])
 
 
 if __name__ == '__main__':
