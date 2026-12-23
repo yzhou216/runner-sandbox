@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Name the run
-        run: printf 'RUN=%s\n' "$(tr --delete '[:space:]' <mutopia-review-1180c/fetch-run.txt)" >>"$GITHUB_ENV"
+        run: printf 'RUN=%s\n' "$(head --lines=1 mutopia-review-1180c/fetch-run.txt | tr --delete '[:space:]')" >>"$GITHUB_ENV"
       - uses: actions/download-artifact@v8
         with:
           pattern: "{out,repro,report-*}"
@@ -42,8 +42,9 @@ jobs:
           find dl -maxdepth 1 | sort | head -n 100
           dest=mutopia-review-1180c/results/$RUN
           mkdir -p "$dest/reports"
-          [[ -f dl/out/out.tar ]] && tar --extract --file=dl/out/out.tar --directory="$dest"
-          [[ -f dl/repro/repro.tar ]] && tar --extract --file=dl/repro/repro.tar --directory="$dest"
+          if [[ -f dl/out/out.tar ]]; then tar --extract --file=dl/out/out.tar --directory="$dest"; fi
+          if [[ -f dl/repro/repro.tar ]]; then tar --extract --file=dl/repro/repro.tar --directory="$dest"; fi
+          mkdir -p "$dest/out/sheets"
           for d in dl/report-*; do
             [[ -d $d ]] || continue
             s=${d#dl/report-}
@@ -51,11 +52,14 @@ jobs:
             tar --extract --file="$d/report.tar" --directory="$dest/reports/$s" --strip-components=1
             rm --force -- "$dest/reports/$s/midi.tsv"
           done
-          du --summarize --human-readable "$dest" "$dest"/*
-          size=$(du --summarize --block-size=1M "$dest" | cut --fields=1)
-          if ((size > 400)); then
-            echo "results too large: ${size} MB" >&2
-            exit 1
+          du --summarize --block-size=1K "$dest"/* "$dest"/out/* "$dest"/reports | tee "$dest/sizes.txt"
+          find "$dest/out/sheets" -name '*.png' -printf '%s %f\n' | sort -k2 >"$dest/sheet-sizes.txt" || true
+          size=$(du --summarize --block-size=1M "$dest/out/sheets" | cut --fields=1)
+          if ((size > 300)); then
+            mkdir -p held
+            mv -- "$dest/out/sheets" held/
+            mkdir -p "$dest/out/sheets"
+            find held/sheets -name '*.added-*' -o -name '*.removed-*' | while read -r f; do cp -- "$f" "$dest/out/sheets/"; done
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
