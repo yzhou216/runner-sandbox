@@ -1,0 +1,26 @@
+# Staves and gaps between systems
+S05,S06,S07,S08,S09,S10,S15,S16,S17,S21,S22,x9a,x9b,x9c,head a4-PS-chopin-25-02-i,a4-chopin-25-02-wfp,letter-PS-chopin-25-02-i,letter-chopin-25-02-wfp staves
+w53,x5,h54 chopin-op-10-09-wfi-a4,chopin-op-10-09-wfi-let staves
+# 46870c2a6: texts of bars 1, 18, 19, 36, 40, and 51
+S10,S11,x11,k2,head,k1 a4-PS-chopin-25-02-i,a4-chopin-25-02-wfp,letter-PS-chopin-25-02-i,letter-chopin-25-02-wfp word * ^do$
+S10,S11,x11,k2,head,k1 a4-PS-chopin-25-02-i,a4-chopin-25-02-wfp,letter-PS-chopin-25-02-i,letter-chopin-25-02-wfp word * sempre|piano
+S10,S11,x11,k2,head,k1 a4-PS-chopin-25-02-i,a4-chopin-25-02-wfp,letter-PS-chopin-25-02-i,letter-chopin-25-02-wfp word * poco|cresc\.$|^a$
+S10,S11 a4-PS-chopin-25-02-i,a4-chopin-25-02-wfp,letter-PS-chopin-25-02-i,letter-chopin-25-02-wfp word * molto|legato
+# 269fce7c6: a tempo of bar 58
+S11,S12,head a4-PS-chopin-25-02-i,a4-chopin-25-02-wfp,letter-PS-chopin-25-02-i,letter-chopin-25-02-wfp word * tempo
+# 4bd449f3d: text crescendos
+S12,S13,x13a,x13b,k3,head,k4 a4-PS-chopin-25-02-i,a4-chopin-25-02-wfp,letter-PS-chopin-25-02-i,letter-chopin-25-02-wfp word * ^cre$|^scen$|smorz|^dim\.$
+# df00fab1e, 71560c3e0, 2a24f04c3: dynamics
+S13,S14,x14,S17,S18,S22,x24,head a4-PS-chopin-25-02-i,a4-chopin-25-02-wfp,letter-PS-chopin-25-02-i,letter-chopin-25-02-wfp kind * dyn
+# 5dd9be650: instrument name
+S18,S19 a4-PS-chopin-25-02-i,a4-chopin-25-02-wfp,letter-PS-chopin-25-02-i,letter-chopin-25-02-wfp glyphs 1 . period|one|four
+# 92af0aa3a
+S19,S20 a4-PS-chopin-25-02-i word * poco|cresc\.$|^a$
+# 251751535, 354c7f68c: fingerings
+S20,S21,S22,head a4-PS-chopin-25-02-i,letter-PS-chopin-25-02-i kind * digits
+# 47c8c6fd0
+h4,x4 10-02-i-a4 kind * digits
+h4 10-02-i-a4 kinddiff digits x4
+# c4d07b0ea, cfc435f32: text crescendo of bar 23 and text scripts
+w53,h54,x5 chopin-op-10-09-wfi-a4,chopin-op-10-09-wfi-let word * stretto|pi|sempre
+w53,x5 chopin-op-10-09-wfi-a4 word * ritard|tempo|legatissimo|loco|rallentando|legato|forza|m\.d\.|ten\.|smorz|riten

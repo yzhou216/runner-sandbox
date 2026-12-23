@@ -1,0 +1,165 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1181 at HEAD_SHA: engraving of
+# variants of ChopinFF/O25/PS-chopin-25-02 with LilyPond 2.26.0 and the
+# build of the head, and measurement of the PDFs of the runs that the
+# commit messages cite and of these variants.
+name: mutopia review 1181k
+on: push
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 5e76624e413bb736e55ad7410323996fb3db466e
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [k1, k2, k3, k4]
+    env:
+      SESSION: ../sandbox/mutopia-review-1181k
+      VARIANT: ${{ matrix.variant }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the files of the variant in place
+        run: |
+          printf 'PIECES=%s\n' "$SESSION/variants/$VARIANT/pieces.txt" >>"$GITHUB_ENV"
+          cp -r -- "$SESSION/variants/$VARIANT/ftp/." ftp/
+          find ftp -xtype l -print -delete
+          git status --short
+          git diff
+          git log -1 --format='tooling %H %s'
+      - name: Engrave the piece
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <"$PIECES")
+          # shellcheck disable=SC2016
+          PIECES=$pieces nix develop --command bash -c \
+            'lilypond --version | head -1; make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces' 2>&1 |
+            tee logs/make.log
+      - name: List the status and the warnings
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            printf '== %s\n' "$piece"
+            sed --quiet --regexp-extended 's/^ \((status|warnings) \. (.*)\)$/\1 \2/p' "build/meta/$piece.scm" || true
+            grep -E 'warning|error|Assertion|compress' "build/logs/$piece.log" | sort | uniq -c || true
+          done <"$PIECES" | tee logs/warnings.txt
+      - name: Record the results
+        if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: engrave-${{ matrix.variant }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+
+  measure:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: engrave-*
+          path: art/review
+      - name: Download the artifacts of the earlier runs
+        run: |
+          mkdir -p art/states art/heads art/review art/final art/base
+          gh run download 50972623114 -R "$REPO" -D art/states
+          gh run download 50972714314 -R "$REPO" -D art/heads
+          gh run download 51041988964 -R "$REPO" -D art/final
+          gh run download 50722382011 -R "$REPO" -D art/base
+          find art -name evidence.tar | sort
+      - name: Unpack the PDFs and MIDI files of each variant
+        run: |
+          mkdir -p pdf report
+          for tarball in art/states/*/evidence.tar art/heads/*/evidence.tar art/review/*/evidence.tar; do
+            variant=$(basename "$(dirname "$tarball")")
+            variant=${variant#engrave-}
+            x=x/$variant
+            mkdir -p "$x" "pdf/$variant/let"
+            tar --extract --file="$tarball" --directory="$x"
+            find "$x/dist/ftp" -type f | sort >"report/files-$variant.txt"
+            while IFS= read -r f; do
+              case $f in
+                *-let.zip|*-letter.zip) unzip -q -o "$f" -d "pdf/$variant/let" ;;
+                *.zip) unzip -q -o "$f" -d "pdf/$variant" ;;
+                *.pdf|*.mid|*.midi) cp -- "$f" "pdf/$variant/" ;;
+              esac
+            done < <(find "$x/dist/ftp" -type f)
+            {
+              printf '== %s\n' "$variant"
+              cat "$x"/logs/status.txt "$x"/logs/warnings.txt "$x"/logs/runs.txt 2>/dev/null || true
+              grep -h -E 'compress|warning|error' "$x"/build/logs/*.log "$x"/build/logs/*/*.log 2>/dev/null | sort | uniq -c || true
+            } >>report/logs.txt
+          done
+          (cd pdf && find . -type f \( -name '*.pdf' -o -name '*.mid' -o -name '*.midi' \) -exec md5sum {} + | sort -k2) >report/md5.txt
+          find pdf -maxdepth 3 -type f | sort >report/pdfs.txt
+      - name: Compare the final build with run 50722382011
+        run: |
+          mkdir -p y/final y/base
+          tar --extract --file=art/final/engrave-final/evidence.tar --directory=y/final
+          tar --extract --file=art/base/engrave-final/evidence.tar --directory=y/base
+          {
+            printf 'final logs\n'
+            for f in y/final/logs/*.status; do printf '%s %s\n' "$f" "$(cat "$f")"; done
+            printf 'diff of dist\n'
+            diff --recursive --brief y/base/dist y/final/dist && printf 'dist identical\n'
+            printf 'files: %s %s\n' "$(find y/base/dist -type f | wc -l)" "$(find y/final/dist -type f | wc -l)"
+            diff y/base/logs/status.txt y/final/logs/status.txt && printf 'status identical\n'
+            diff <(sed -E 's#/tmp/[^ :]*##g' y/base/logs/warnings.txt) <(sed -E 's#/tmp/[^ :]*##g' y/final/logs/warnings.txt) && printf 'warnings identical but for temporary paths\n'
+          } 2>&1 | tee report/final.txt || true
+          cp y/final/logs/status.txt report/final-status.txt || true
+          cp y/final/logs/warnings.txt report/final-warnings.txt || true
+          cp -r y/final/logs/midi report/final-midi 2>/dev/null || true
+      - name: Measure
+        run: |
+          py=$(nix build --no-link --print-out-paths --impure --expr \
+            '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.fonttools p.shapely])')
+          "$py/bin/python3" -I sandbox/mutopia-review-1181k/queries.py pdf sandbox/mutopia-review-1181k/queries.txt >report/ink.txt 2>&1
+          tail -5 report/ink.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: report
+          retention-days: 30
