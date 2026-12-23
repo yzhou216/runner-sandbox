@@ -1,4 +1,4 @@
-From e2480a1dc8a34c8c2427f63d0eb015182df97f78 Mon Sep 17 00:00:00 2001
+From f14331433245996bef3c8e0ca9beef1d5c3c1ffb Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 22 Dec 2026 13:58:32 -0800
 Subject: [PATCH] site: play the MIDI files of the pieces in the browser
@@ -13,14 +13,16 @@ The synthesizer is a second crate, site/wasm/synth, in a workspace with
 site/wasm.  It parses the MIDI file with midly 0.5.3 into the messages
 of the channels, timed in seconds, with the tracks of format 2 one after
 another, and rustysynth 1.3.8 synthesizes them a block of 64 frames at a
-time.  A seek, and a play after a pause, replay every message before
-the time but those of the notes.  A pause and the end lift the hold
-pedal of every channel, so that the notes fade.  site/site.mk compiles
-the crate to js/mutopia_synth.wasm, a module without imports or
-JavaScript glue, and wasm-opt optimizes it with -O3: 137367 bytes, 56304
-compressed with gzip.  site/static/js/player.js runs it in an
-AudioWorklet, in the audio thread of the browser, so that a seek or a
-change of the tempo sounds at once.
+time.  The starts of notes come after the other messages of their tick,
+so that a note that one track ends does not cut short the one that
+another track starts on the same key.  A seek, and a play after a
+pause, replay every message before the time but those of the notes.  A
+pause and the end lift the hold pedal of every channel, so that the
+notes fade.  site/site.mk compiles the crate to js/mutopia_synth.wasm, a
+module without imports or JavaScript glue, and wasm-opt optimizes it
+with -O3: 139989 bytes, 57315 compressed with gzip.
+site/static/js/player.js runs it in an AudioWorklet, in the audio thread
+of the browser, so that a seek or a change of the tempo sounds at once.
 
 When the visitor first presses Play, site/wasm/src/player.rs loads the
 processor, the synthesizer, and the SoundFont at the same time, with a
@@ -72,8 +74,8 @@ translates the labels of the player.
  site/wasm/src/player.rs     | 613 ++++++++++++++++++++++++++++++++++++
  site/wasm/synth/Cargo.toml  |  18 ++
  site/wasm/synth/src/lib.rs  | 328 +++++++++++++++++++
- site/wasm/synth/src/song.rs | 222 +++++++++++++
- 18 files changed, 1605 insertions(+), 65 deletions(-)
+ site/wasm/synth/src/song.rs | 261 +++++++++++++++
+ 18 files changed, 1644 insertions(+), 65 deletions(-)
  create mode 100644 site/static/js/player.js
  create mode 100644 site/wasm/src/player.rs
  create mode 100644 site/wasm/synth/Cargo.toml
@@ -1967,10 +1969,10 @@ index 000000000..da8930e99
 +}
 diff --git a/site/wasm/synth/src/song.rs b/site/wasm/synth/src/song.rs
 new file mode 100644
-index 000000000..b70811e47
+index 000000000..7db37609f
 --- /dev/null
 +++ b/site/wasm/synth/src/song.rs
-@@ -0,0 +1,222 @@
+@@ -0,0 +1,261 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +
 +//! Messages of the channels of a MIDI file, at their times in seconds
@@ -2034,8 +2036,11 @@ index 000000000..b70811e47
 +impl Song {
 +    /// Song of the MIDI file in `bytes`.  The events of all the tracks
 +    /// play in the order of their ticks, and at the same tick in the order
-+    /// of their tracks.  The tracks of a file of format 2 play one after
-+    /// another, and those of the other formats at the same time.  The
++    /// of their tracks, but for the starts of notes, which come after the
++    /// other events, so that a note that ends on a key does not cut short
++    /// a note that another track starts on it.  The tracks of a file of
++    /// format 2 play one after another, and those of the other formats at
++    /// the same time.  The
 +    /// length is the time of the last event of any kind, such as the end
 +    /// of a track after a rest.
 +    pub fn parse(bytes: &[u8]) -> Result<Self, midly::Error> {
@@ -2068,7 +2073,7 @@ index 000000000..b70811e47
 +            .collect();
 +        // Stable, so that the events of a track at the same tick keep
 +        // their order
-+        ticked.sort_by_key(|&(tick, track, _)| (tick, track));
++        ticked.sort_by_key(|&(tick, track, kind)| (tick, starts_note(kind), track));
 +        let timed: Vec<_> = ticked
 +            .into_iter()
 +            .scan((0, 0.0, TEMPO), |(last, time, tempo), (tick, _, kind)| {
@@ -2093,6 +2098,17 @@ index 000000000..b70811e47
 +                .collect(),
 +        })
 +    }
++}
++
++/// Whether `kind` starts a note, as a note-on with a velocity does
++fn starts_note(kind: TrackEventKind) -> bool {
++    matches!(
++        kind,
++        TrackEventKind::Midi {
++            message: MidiMessage::NoteOn { vel, .. },
++            ..
++        } if vel > 0
++    )
 +}
 +
 +/// Seconds of a tick with `timing` at `tempo`
@@ -2179,6 +2195,31 @@ index 000000000..b70811e47
 +        };
 +        assert_eq!(times(2), (vec![0.0, 0.5, 0.5, 1.0], 1.0));
 +        assert_eq!(times(1), (vec![0.0, 0.0, 0.5, 0.5], 0.5));
++    }
++
++    #[test]
++    fn ends_notes_before_it_starts_others_at_the_same_tick() {
++        // Note of the second track that ends after a beat, as the first
++        // track starts one on the same key
++        let song = Song::parse(
++            &[
++                header(1),
++                track(&[0x60, 0x92, 0x3C, 0x64, 0x00, 0xFF, 0x2F, 0x00]),
++                track(&[
++                    0x00, 0x92, 0x3C, 0x64, 0x60, 0x92, 0x3C, 0x00, 0x00, 0xFF, 0x2F, 0x00,
++                ]),
++            ]
++            .concat(),
++        )
++        .unwrap();
++        assert_eq!(
++            song.events,
++            [
++                event(0.0, 0x90, 0x3C, 0x64),
++                event(0.5, 0x90, 0x3C, 0x00),
++                event(0.5, 0x90, 0x3C, 0x64),
++            ]
++        );
 +    }
 +
 +    #[test]
