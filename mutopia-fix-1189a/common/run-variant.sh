@@ -62,10 +62,10 @@ git checkout --quiet --detach "$base"
     git fetch --quiet --deepen=3000 origin "$base"
     git fetch --quiet --depth=3000 origin "$merge"
     git checkout --quiet --detach FETCH_HEAD
+    into=$(git rev-parse HEAD)
     if ((${#take[@]} == 0)); then
       git merge --quiet --no-edit --message="merge variant into $merge" "$tip"
     else
-      into=$(git rev-parse HEAD)
       git merge --quiet --no-commit --no-ff "$tip" >/dev/null 2>&1 || true
       git restore --source="$tip" --staged --worktree -- "${take[@]}"
       git diff --quiet "$tip" -- "${take[@]}" && printf 'taken paths match the patched tree\n'
@@ -75,7 +75,7 @@ git checkout --quiet --detach "$base"
       git diff --name-only --diff-filter=U | sed 's/^/unresolved /'
       git commit --quiet --no-edit --message="merge variant into $merge"
     fi
-    git log -1 --format='merged into %s: %H' "$merge"
+    printf 'merged into %s at %s: %s\n' "$merge" "$into" "$(git rev-parse HEAD)"
     git log -1 --format='%P' HEAD
   fi
 } | tee evidence/tree.txt
