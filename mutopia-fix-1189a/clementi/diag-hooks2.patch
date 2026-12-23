@@ -1,0 +1,65 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
+index 4ea9808..5a2dc78 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
+@@ -11,6 +11,51 @@
+ 
+ \version "2.16.1"
+ 
++%% DIAG (diagnostic only, not a proposal)
++#(define (diag-bad? x) (and (real? x) (or (not (= x x)) (inf? x))))
++#(define (diag-ext-bad? e) (and (pair? e) (or (diag-bad? (car e)) (diag-bad? (cdr e)))))
++#(define (diag-first-text expr)
++   (cond ((and (pair? expr) (eq? (car expr) 'utf-8-string)
++               (pair? (cdr expr)) (pair? (cddr expr)) (string? (caddr expr)))
++          (caddr expr))
++         ((pair? expr) (or (diag-first-text (car expr)) (diag-first-text (cdr expr))))
++         (else #f)))
++#(define (diag-short s) (if (string? s) (substring s 0 (min 30 (string-length s))) ""))
++#(let* ((pagem (resolve-module '(lily page)))
++        (cph (module-ref pagem 'calc-printable-height)))
++   (module-set! pagem 'calc-printable-height
++     (lambda (page)
++       (let ((h (cph page))
++             (head (ly:prob-property page 'head-stencil #f))
++             (foot (ly:prob-property page 'foot-stencil #f)))
++         (ly:warning "DIAG height page ~a last ~a h ~a head ~a foot ~a"
++                     (ly:prob-property page 'page-number #f)
++                     (ly:prob-property page 'is-bookpart-last-page #f)
++                     h
++                     (and (ly:stencil? head) (ly:stencil-extent head Y))
++                     (and (ly:stencil? foot) (ly:stencil-extent foot Y)))
++         h))))
++#(define (diag-page-breaking pb)
++   (let ((pages (ly:minimal-breaking pb)))
++     (let loop ((ps pages) (pi 0))
++       (if (pair? ps)
++           (let ((lines (ly:prob-property (car ps) 'lines '())))
++             (ly:warning "DIAG page ~a number ~a lines ~a" pi
++                         (ly:prob-property (car ps) 'page-number #f) (length lines))
++             (let lloop ((ls lines) (li 0))
++               (if (pair? ls)
++                   (let* ((sys (car ls))
++                          (st (ly:prob-property sys 'stencil #f))
++                          (ye (and (ly:stencil? st) (ly:stencil-extent st Y))))
++                     (ly:warning "DIAG line ~a.~a title ~a bad ~a Y ~a perm ~a text ~s"
++                                 pi li (ly:prob-property sys 'is-title #f)
++                                 (diag-ext-bad? ye) ye
++                                 (ly:prob-property sys 'page-break-permission #f)
++                                 (diag-short (and (ly:stencil? st) (diag-first-text (ly:stencil-expr st)))))
++                     (lloop (cdr ls) (1+ li)))))
++             (loop (cdr ps) (1+ pi)))))
++     pages))
++
+ 
+ %#(set-default-paper-size "letter")
+ 
+@@ -54,7 +99,7 @@
+   tocTitle = "Table of Contents"
+   first-page-number = -2
+   print-first-page-number = ##t
+-  page-breaking = #ly:minimal-breaking
++  page-breaking = #diag-page-breaking
+   ragged-bottom = ##t
+   system-system-spacing #'padding = #6
+ }

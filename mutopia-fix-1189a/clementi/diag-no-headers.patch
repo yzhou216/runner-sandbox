@@ -1,0 +1,13 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
+index 94558b8..537e203 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
+@@ -260,8 +260,6 @@ scoreTitleMarkup = \markup \null
+          (interpret-markup layout props arg)
+          empty-stencil))
+ 
+-  evenHeaderMarkup = \markup { \column { \on-the-fly #print-positive-page-number { \abs-fontsize #10 \even-header \null } } }
+-  oddHeaderMarkup =  \markup { \column { \on-the-fly #print-positive-page-number { \abs-fontsize #10 \odd-header  \null } } }
+ }
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
