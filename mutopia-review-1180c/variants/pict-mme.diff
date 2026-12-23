@@ -1,0 +1,65 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly	2026-12-23 06:23:06.678308455 -0800
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly	2026-12-23 06:23:55.345439045 -0800
+@@ -45,21 +45,11 @@
+ forceShiftOn = \override NoteColumn.force-hshift = #1.4
+ forceShiftOff = \override NoteColumn.force-hshift = #0
+ 
+-markDown =
+-#(define-music-function (parser location text) (markup?)
+-   (make-music 'MarkEvent
+-               'direction DOWN
+-               'label text))
+-
+ lastFermatUp = {
+   \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \mark \markup { \musicglyph #"scripts.ufermata" }
+ }
+ 
+-lastFermataDown = {
+-  \markDown \markup { \musicglyph #"scripts.dfermata" }
+-}
+-
+ highVoice = \relative c {
+   \tempo "Sempre moderato, pesante."
+   \clef bass
+@@ -277,7 +267,7 @@
+   | gs4-- b--
+ 
+   \barNumberCheck #64
+-  | gs4-- b-- \lastFermataDown
++  | gs4-- b--
+ }
+ 
+ global = {
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily	2026-12-23 06:23:06.699308079 -0800
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily	2026-12-23 06:23:55.346439027 -0800
+@@ -23,21 +23,11 @@
+                     ( () )
+                     ( ((-0.5 . -0.5) (0 . -1) (0 . -1.5) (.7 . -1.7)) ) )
+ 
+-markDown =
+-#(define-music-function (parser location text) (markup?)
+-   (make-music 'MarkEvent
+-               'direction DOWN
+-               'label text))
+-
+ lastFermatUp = {
+   \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \mark \markup { \musicglyph #"scripts.ufermata" }
+ }
+ 
+-lastFermataDown = {
+-  \markDown \markup { \musicglyph #"scripts.dfermata" }
+-}
+-
+ allegroUpper = \relative c' {
+   \tempo "Allegro alla breve.  Maestoso.  Con grandezza."
+ 
+@@ -483,7 +473,6 @@
+   \clef bass
+   | f16 ef d c bf af g f ef d c bf af g f ef
+   | d16 c bf af g f ef d c r r8 r4
+-  \lastFermataDown
+ }
+ 
+ allegroGlobal = {
