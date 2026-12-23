@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# Mutopia Project: final build of treewide/pitch (MutopiaProject#1185) on treewide/other-1, with pedal-mark sides, Sceaux variants, minimal files, CI's pieces job, and make check of its strict-ci merge in the C locale
+# Mutopia Project: final build of treewide/pitch (MutopiaProject#1185) on treewide/other-1, with pedal-mark sides, Sceaux variants, minimal files, CI's pieces job, make check of its strict-ci merge in the C locale, and the Sceaux editions at the restacked head
 
 Final build of <https://github.com/MutopiaProject/MutopiaProject/pull/1185>
 after the fixes of the seventh review round, engraved with LilyPond
@@ -12,8 +12,12 @@ after the fixes of the seventh review round, engraved with LilyPond
 (<https://github.com/MutopiaProject/MutopiaProject/pull/1182>) at
 82d1d892d, and compared with run 50921538818 of
 `mutopia/2026-12-20-fix-1185f`, the final build of the head before,
-0aa92e5fc.  The pull request is part of stack 1224; its head is
-fff5c9d08, 79 commits on 82d1d892d.  All jobs run on `ubuntu-latest`.
+0aa92e5fc.  The pull request is part of stack 1224; its head was
+fff5c9d08, 79 commits on 82d1d892d.  After the restack of the stack
+onto master 2b38c6427 and the move of the three commits of
+<https://github.com/MutopiaProject/MutopiaProject/pull/1183> that add a
+file for each score of the Sceaux editions, the head is df1bf4753, 82
+commits on 754ee819c.  All jobs run on `ubuntu-latest`.
 
 ## Files
 
@@ -48,6 +52,12 @@ fff5c9d08, 79 commits on 82d1d892d.  All jobs run on `ubuntu-latest`.
   its parent.
 - `mutopia-fix-1185g/sxcompare.py`: compares the variants of the
   editions with the entries job.
+- `.github/workflows/mutopia-fix-1185g-ci3.yml`,
+  `mutopia-fix-1185g/series-i.bundle` (head `refs/heads/final-1185i`,
+  df1bf4753, on 754ee819c), and `mutopia-fix-1185g/ci3.py`: the pieces
+  job of CI for the three editions at the new head with `LC_ALL=C`, the
+  same build of the tree of 51268440687, and the comparison of their PDF
+  and MIDI files.
 - The other scripts and lists are those of
   `mutopia/2026-12-20-fix-1185f`.
 
@@ -80,3 +90,17 @@ fff5c9d08, 79 commits on 82d1d892d.  All jobs run on `ubuntu-latest`.
   commits reproduce; the strict-ci merge (tree b471af579) passes
   `make --keep-going check` of the 30 pieces with `LC_ALL=C`, with no
   `make-regexp` error.
+- 51326579431 (dc78bfc), ci3 workflow: at df1bf4753,
+  `LC_ALL=C nix run .#piece -- build` of Messiah, LWV61Phaeton, and
+  PremierLivre exits 0 with no `make-regexp` error, and `--changed
+  754ee819c` builds all 30 pieces.  Against the same build of
+  fff5c9d08 with entries.diff, the files of the three pieces have the
+  same Git trees, the 148 MIDI files and the warnings are the same,
+  and the 24 PDF files differ only in the /ID of the trailer.  Against
+  the entries job of 51268440687, the MIDI files are the same byte for
+  byte and the PDF files have the same pages, staff positions, text, and
+  rendering at 36 dpi, with point-and-click links; compare fails only
+  where ci3.py named the published PremierLivre-a4.pdf apart from
+  PremierLivre.pdf.
+- 51330961682 (d157204): the same with that name fixed; every job
+  passes.
