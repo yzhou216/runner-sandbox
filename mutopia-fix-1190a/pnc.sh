@@ -15,7 +15,7 @@ pairs = [
     ("--define-default=no-point-and-click", "--define-default=point-and-click"),
     ("trap 'rm --recursive --force -- \"$work\"' EXIT\n",
      "trap 'mkdir --parents -- \"${catalog%/catalog}/build/ly/$piece\" && "
-     "cp --recursive -- \"$work/ly/$name/.\" \"${catalog%/catalog}/build/ly/$piece/\"; "
+     "cp --recursive -- \"$work/ly/$name/.\" \"${catalog%/catalog}/build/ly/$piece/\" || :; "
      "rm --recursive --force -- \"$work\"' EXIT\n"),
 ]
 for old, new in pairs:

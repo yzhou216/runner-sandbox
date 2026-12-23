@@ -66,7 +66,10 @@ def warnings(state):
 
 def status(state):
     path = os.path.join(root, state, "STATUS")
-    return open(path).read().strip() if os.path.exists(path) else "missing"
+    make = open(path).read().strip() if os.path.exists(path) else "missing"
+    meta = os.path.join(root, state, "meta.scm")
+    m = re.search(r"\(status \. (\w+)\)", open(meta).read()) if os.path.exists(meta) else None
+    return f"make {make}, piece {m.group(1) if m else 'missing'}"
 
 
 def pixels(doc, n):
