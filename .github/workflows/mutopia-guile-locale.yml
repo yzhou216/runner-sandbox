@@ -4,7 +4,8 @@
 
 # Text procedures of the Mutopia Project website with and without Guile
 # regular expressions, in Guile from the Nixpkgs of its flake with no
-# locale variables, as in the sandbox of nix build
+# locale variables, as in the sandbox of nix build.  BSD tee on macOS has
+# only short options.
 name: mutopia guile locale
 on: push
 concurrency:
@@ -31,7 +32,7 @@ jobs:
             github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18#guile)/bin/guile
           "$guile" --version | head -1 | tee out/check.log
           env -i "$guile" --no-auto-compile mutopia-guile-locale/check.scm \
-            "$PWD/mutopia-guile-locale" 2>&1 | tee --append out/check.log
+            "$PWD/mutopia-guile-locale" 2>&1 | tee -a out/check.log
       - if: always()
         uses: actions/upload-artifact@v7
         with:
