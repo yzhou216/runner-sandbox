@@ -20,8 +20,8 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   OLD: 5e76624e413bb736e55ad7410323996fb3db466e
-  NEW: d61bf8442e821b7a107cd95a139605e795b98e61
-  STRICT: aabb8c78ff751b66eab2b2a90628834e7600ba82
+  NEW: d0a44cd2a1dd62144ad05287d887e7b1bf84bc3d
+  STRICT: f56a8b1f0ab98feba69b107c1bdbeac7eb1f289e
   STRICT_BASE: f5149dc9d8dda0536afa1eefa2ab75ef1b9270ca
   # Commits the bundle requires
   PREREQUISITES: b9ae3460ab8ea1960666f79b5e3e1c2a35528505 f5149dc9d8dda0536afa1eefa2ab75ef1b9270ca
@@ -58,7 +58,7 @@ jobs:
           if [[ $VARIANT == new ]]; then
             # shellcheck disable=SC2086
             git fetch --depth=1 origin $PREREQUISITES
-            git fetch "$SESSION/series.bundle" refs/heads/tmp9/new2:refs/heads/new
+            git fetch "$SESSION/series.bundle" refs/heads/tmp9/final:refs/heads/new
             git checkout --detach "$NEW"
           fi
           find ftp -xtype l -print -delete
@@ -197,7 +197,7 @@ jobs:
         run: |
           # shellcheck disable=SC2086
           git fetch --depth=1 origin $PREREQUISITES
-          git fetch ../sandbox/mutopia-fix-1181/series.bundle refs/heads/tmp9/strict2:refs/heads/strict
+          git fetch ../sandbox/mutopia-fix-1181/series.bundle refs/heads/tmp9/strict3:refs/heads/strict
           git checkout --detach "$STRICT"
           git log -1 --format='%H %T %P %s'
           find ftp -xtype l -print -delete

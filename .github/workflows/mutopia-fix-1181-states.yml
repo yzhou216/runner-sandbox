@@ -10,7 +10,10 @@
 # mutopia-fix-1181/variants/VARIANT engraves the piece of its pieces.txt
 # with its files under ftp/ in place of those of TOOLING.
 name: mutopia fix 1181 states
-on: push
+on:
+  push:
+    paths:
+      - mutopia-fix-1181/variants/**
 permissions:
   contents: read
 concurrency:
