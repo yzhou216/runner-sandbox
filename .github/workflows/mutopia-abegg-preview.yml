@@ -29,9 +29,11 @@ env:
   # Pages run of master e47a25fe0, whose shards expire on 2026-12-23 at
   # 11:00 UTC
   SHARDS_RUN: "51040308238"
-  # Piece that #1235 adds, and the directory that holds it
-  PIECES: SchumannR/O1/abegg-variations
-  PIECES_UNDER: ftp/SchumannR/O1
+  # Piece that #1235 adds, and the directory that holds it.  make reads
+  # PIECES and PIECES_UNDER from the environment, which would leave every
+  # other piece out of the site (run 51225461014), so these names differ.
+  NEW_PIECES: SchumannR/O1/abegg-variations
+  NEW_UNDER: ftp/SchumannR/O1
   # Minutes the preview stays up
   MINUTES: 240
 jobs:
@@ -111,13 +113,16 @@ jobs:
           ls -l dist/audio dist/js
           grep --recursive --files-with-matches --include=index.html 'data-midi=' dist/piece |
             wc --lines | tee ../logs/play-buttons.txt
+          # The site holds every piece, not only the new one
+          find dist/piece -name index.html | wc --lines | tee ../logs/piece-pages.txt
+          [ "$(cat ../logs/piece-pages.txt)" -gt 2000 ]
       - name: Check the new piece
         working-directory: mutopia
         run: |
-          nix develop --command make PIECES_UNDER="$PIECES_UNDER" check-pieces check-glyphs \
+          nix develop --command make PIECES_UNDER="$NEW_UNDER" check-pieces check-glyphs \
             check-composers check-typesetters check-instruments check-styles 2>&1 |
             tee ../logs/check-pieces.log
-          for piece in $PIECES; do
+          for piece in $NEW_PIECES; do
             cp "build/logs/$piece.log" "../logs/lilypond-${piece##*/}.log"
             echo "LilyPond log of $piece:"
             cat "build/logs/$piece.log"
@@ -135,27 +140,32 @@ jobs:
           nohup ./static-web-server --host 127.0.0.1 --port 8000 --root mutopia/dist \
             >logs/server.log 2>&1 &
           # The runner's resolver may cache a lookup made before the host
-          # name existed, so ask Cloudflare's resolver directly
+          # name existed, so ask Cloudflare's resolver directly, once: later
+          # lookups failed for half a minute right after one succeeded (run
+          # 51225461014), so the checks reuse the address.  The runners have
+          # no IPv6, so take an IPv4 address.
+          host=${PREVIEW_URL#https://}
+          ip=
           for _ in $(seq 60); do
-            curl --fail --silent --ipv4 --doh-url https://cloudflare-dns.com/dns-query \
-              --output /dev/null "$PREVIEW_URL/" && break
+            ip=$(curl --fail --silent --ipv4 --doh-url https://cloudflare-dns.com/dns-query \
+              --output /dev/null --write-out '%{remote_ip}' "$PREVIEW_URL/") && [ -n "$ip" ] && break
             sleep 4
           done
-          paths=('' js/mutopia_bg.wasm js/mutopia_synth.wasm js/player.js audio/GeneralUser-GS.sf2)
-          for piece in $PIECES; do
+          [ -n "$ip" ] || exit 1
+          stamp "$host is at $ip"
+          paths=('' piece/BachJS/BWV776/bach-invention-05/ js/mutopia_bg.wasm js/mutopia_synth.wasm
+            js/player.js audio/GeneralUser-GS.sf2)
+          for piece in $NEW_PIECES; do
             paths+=("piece/$piece/" "ftp/$piece/${piece##*/}-a4.pdf" "ftp/$piece/${piece##*/}.mid")
           done
-          # A lookup can fail right after one succeeded, and the runners have
-          # no IPv6, so connections to an address from an AAAA record fail at
-          # once (runs 51192329005 and 51195124333)
           for path in "${paths[@]}"; do
-            curl --fail --silent --show-error --ipv4 --doh-url https://cloudflare-dns.com/dns-query \
+            curl --fail --silent --show-error --resolve "$host:443:$ip" \
               --retry 10 --retry-all-errors --retry-delay 3 \
               --output /dev/null --write-out "%{http_code} %{content_type} %{size_download} /$path\n" \
               "$PREVIEW_URL/$path"
           done | tee logs/answers.txt
           stamp 'site answers through the tunnel'
-          for piece in $PIECES; do
+          for piece in $NEW_PIECES; do
             echo "$PREVIEW_URL/piece/$piece/" >>url.txt
             echo "Preview: <$PREVIEW_URL/piece/$piece/>" >>"$GITHUB_STEP_SUMMARY"
           done
