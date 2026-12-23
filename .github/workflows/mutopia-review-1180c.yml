@@ -13,7 +13,8 @@
 # convert-ly 2.26.0 and nix fmt on the parent of each update commit.  The
 # compare job compares each state with its parent and draws crops of the
 # contacts (compare.py, crops.py).  With REUSE_RUN set, the engrave jobs
-# take the engraved files of that run instead of engraving again.
+# take the engraved files of that run instead of engraving again, except for
+# the states marked fresh.
 name: mutopia review 1180c
 on:
   push:
@@ -62,14 +63,14 @@ jobs:
         with:
           path: sandbox
       - uses: actions/checkout@v7
-        if: env.REUSE_RUN == ''
+        if: env.REUSE_RUN == '' || matrix.fresh
         with:
           repository: ${{ env.PROJECT }}
           ref: ${{ env.HEAD_SHA }}
           fetch-depth: 45
           path: mutopia
       - name: Check out the state
-        if: env.REUSE_RUN == ''
+        if: env.REUSE_RUN == '' || matrix.fresh
         working-directory: mutopia
         run: |
           git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
@@ -84,7 +85,7 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Engrave the piece with the build of the state
-        if: env.REUSE_RUN == ''
+        if: env.REUSE_RUN == '' || matrix.fresh
         working-directory: mutopia
         run: |
           # shellcheck disable=SC2016
@@ -95,7 +96,7 @@ jobs:
           mkdir -p build/logs build/meta dist/ftp
           tar --create --file=../pdfs.tar "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" || tar --create --file=../pdfs.tar build/logs build/meta
       - uses: actions/download-artifact@v8
-        if: env.REUSE_RUN != ''
+        if: env.REUSE_RUN != '' && !matrix.fresh
         with:
           name: pdfs-${{ matrix.state }}
           run-id: ${{ env.REUSE_RUN }}
@@ -127,7 +128,7 @@ jobs:
           name: report-${{ matrix.state }}
           path: report.tar
           retention-days: 30
-      - if: always() && env.REUSE_RUN == ''
+      - if: always() && (env.REUSE_RUN == '' || matrix.fresh)
         uses: actions/upload-artifact@v7
         with:
           name: pdfs-${{ matrix.state }}
@@ -189,6 +190,11 @@ jobs:
           path: dl
           run-id: ${{ env.REUSE_RUN || github.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        if: env.REUSE_RUN != ''
+        with:
+          pattern: pdfs-*
+          path: dl
       - name: Unpack
         run: |
           mkdir -p reports pdfs

@@ -1,0 +1,10 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ily	2026-12-23 12:26:55.929994046 -0800
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ily	2026-12-23 12:26:55.970993589 -0800
+@@ -37,7 +37,6 @@
+ }
+ 
+ adjustPpp = {
+-  \once \override DynamicText.X-offset = #-0.5
+   \once \override DynamicText.Y-offset = #-3
+ }
+ 

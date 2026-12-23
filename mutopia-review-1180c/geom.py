@@ -553,6 +553,7 @@ for a, bs in {
 
 
 LINES = {"diag", "hline", "stem", "bracket", "dashed"}
+SPAN_WORDS = {"text", "dyn", "fing"}
 
 
 def natural(a, b, contact, shared_stem=False, region=None, staves=None):
@@ -562,7 +563,10 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
         return True
     if (ca, cb) in NATURAL:
         return True
-    if a["sid"] is not None and a["sid"] == b["sid"]:
+    if a["sid"] is not None and a["sid"] == b["sid"] and ca == cb and ca in SPAN_WORDS:
+        # Letters or digits of one word, such as "cresc.", "ppp", or "12".
+        # LilyPond 2.26 also writes the glyphs of different grobs in one
+        # span, such as a rest and a note head, so other classes count.
         return True
     if ca == "text" and cb == "text" and a.get("base") is not None and b.get("base") is not None \
             and abs(a["base"] - b["base"]) < 0.1 * max(a["size"], b["size"]):
