@@ -1,4 +1,4 @@
-From 77f97989d1d5e42dd48e37e081f0845cee4121e2 Mon Sep 17 00:00:00 2001
+From dd9b13b5a9da51a83a67e54f23cfa86982f55655 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 22 Dec 2026 13:58:32 -0800
 Subject: [PATCH] site: play the MIDI files of the pieces in the browser
@@ -25,7 +25,9 @@ change of the tempo sounds at once.
 When the visitor first presses Play, site/wasm/src/player.rs loads the
 processor, the synthesizer, and the SoundFont at the same time, with a
 progress bar of the SoundFont, and waits for the processor to load the
-SoundFont.  It sends the files and the commands to the processor as
+SoundFont.  After a failure, the next press loads them again in a new
+audio context, since a context keeps the failure of a worklet module.
+It sends the files and the commands to the processor as
 messages, and receives the length, the position, and each end, as serde
 types.  It ignores the reports about a file before the last one and the
 positions from before the last seek, which the processor counts, and
@@ -34,8 +36,8 @@ sliders give screen readers the position as a time and the tempo in
 percent, and the tempo slider has autocomplete="off", since Firefox
 would otherwise restore it on a reload under an output of 100%.  A
 browser without audio worklets, as on a page that is not from HTTPS or
-the local host, shows no player.  The module of the page is 163030
-bytes, 70800 compressed with gzip.
+the local host, shows no player.  The module of the page is 163215
+bytes, 70817 compressed with gzip.
 
 The shell and the build of the flake set SOUNDFONT to GeneralUser GS
 2.0.3, which the site serves at audio/GeneralUser-GS.sf2.  A build
@@ -64,11 +66,11 @@ translates the labels of the player.
  site/wasm/Cargo.toml        |  29 ++
  site/wasm/src/dom.rs        |   8 +
  site/wasm/src/lib.rs        |   4 +-
- site/wasm/src/player.rs     | 590 ++++++++++++++++++++++++++++++++++++
+ site/wasm/src/player.rs     | 593 ++++++++++++++++++++++++++++++++++++
  site/wasm/synth/Cargo.toml  |  18 ++
  site/wasm/synth/src/lib.rs  | 328 ++++++++++++++++++++
  site/wasm/synth/src/song.rs | 222 ++++++++++++++
- 18 files changed, 1581 insertions(+), 65 deletions(-)
+ 18 files changed, 1584 insertions(+), 65 deletions(-)
  create mode 100644 site/static/js/player.js
  create mode 100644 site/wasm/src/player.rs
  create mode 100644 site/wasm/synth/Cargo.toml
@@ -984,10 +986,10 @@ index a8779a673..eec7116cb 100644
                  dom::report(search::start(document, import).await);
 diff --git a/site/wasm/src/player.rs b/site/wasm/src/player.rs
 new file mode 100644
-index 000000000..b46d2f9cb
+index 000000000..10a64c46a
 --- /dev/null
 +++ b/site/wasm/src/player.rs
-@@ -0,0 +1,590 @@
+@@ -0,0 +1,593 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +
 +//! Player of the MIDI file of a piece.  site/haunt.scm writes its controls
@@ -1118,7 +1120,7 @@ index 000000000..b46d2f9cb
 +    /// Files sent to the processor whose load it has not reported.  The
 +    /// reports before the last one are about an earlier file.
 +    pending: Cell<u32>,
-+    /// Seeks sent to the processor of the one node that the page makes.
++    /// Seeks sent to the processor of the node that loaded the SoundFont.
 +    /// The reports of the position before the processor handles the last
 +    /// one give an earlier time.
 +    seeks: Cell<u32>,
@@ -1343,7 +1345,8 @@ index 000000000..b46d2f9cb
 +
 +    /// Node of the processor with the SoundFont, which the first press
 +    /// loads with the progress bar of `controls`, and the next press after
-+    /// a failure loads again
++    /// a failure loads again, in a new audio context, since a context
++    /// keeps the failure of a worklet module
 +    fn engine(self: &Rc<Self>, controls: &Rc<Controls>, context: AudioContext) -> Promise {
 +        let existing = self.engine.borrow().clone();
 +        existing.unwrap_or_else(|| {
@@ -1352,6 +1355,8 @@ index 000000000..b46d2f9cb
 +                let node = player.make_engine(&controls, &context).await;
 +                if node.is_err() {
 +                    player.engine.take();
++                    player.context.take();
++                    let _ = context.close();
 +                }
 +                node.map(JsValue::from)
 +            });
