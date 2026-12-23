@@ -1,4 +1,4 @@
-From dd9b13b5a9da51a83a67e54f23cfa86982f55655 Mon Sep 17 00:00:00 2001
+From e2480a1dc8a34c8c2427f63d0eb015182df97f78 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 22 Dec 2026 13:58:32 -0800
 Subject: [PATCH] site: play the MIDI files of the pieces in the browser
@@ -25,8 +25,11 @@ change of the tempo sounds at once.
 When the visitor first presses Play, site/wasm/src/player.rs loads the
 processor, the synthesizer, and the SoundFont at the same time, with a
 progress bar of the SoundFont, and waits for the processor to load the
-SoundFont.  After a failure, the next press loads them again in a new
-audio context, since a context keeps the failure of a worklet module.
+SoundFont.  The audio context runs at the sample rate of the output, or
+at the nearest rate that rustysynth accepts, from 16 to 192 kHz, from
+which the browser resamples.  After a failure, the next press loads them
+again in a new audio context, since a context keeps the failure of a
+worklet module.
 It sends the files and the commands to the processor as
 messages, and receives the length, the position, and each end, as serde
 types.  It ignores the reports about a file before the last one and the
@@ -36,8 +39,8 @@ sliders give screen readers the position as a time and the tempo in
 percent, and the tempo slider has autocomplete="off", since Firefox
 would otherwise restore it on a reload under an output of 100%.  A
 browser without audio worklets, as on a page that is not from HTTPS or
-the local host, shows no player.  The module of the page is 163215
-bytes, 70817 compressed with gzip.
+the local host, shows no player.  The module of the page is 163572
+bytes, 70973 compressed with gzip.
 
 The shell and the build of the flake set SOUNDFONT to GeneralUser GS
 2.0.3, which the site serves at audio/GeneralUser-GS.sf2.  A build
@@ -63,14 +66,14 @@ translates the labels of the player.
  site/static/js/player.js    | 125 ++++++++
  site/translations/zh_CN.scm |   5 +
  site/wasm/Cargo.lock        |  20 ++
- site/wasm/Cargo.toml        |  29 ++
+ site/wasm/Cargo.toml        |  30 ++
  site/wasm/src/dom.rs        |   8 +
  site/wasm/src/lib.rs        |   4 +-
- site/wasm/src/player.rs     | 593 ++++++++++++++++++++++++++++++++++++
+ site/wasm/src/player.rs     | 613 ++++++++++++++++++++++++++++++++++++
  site/wasm/synth/Cargo.toml  |  18 ++
- site/wasm/synth/src/lib.rs  | 328 ++++++++++++++++++++
- site/wasm/synth/src/song.rs | 222 ++++++++++++++
- 18 files changed, 1584 insertions(+), 65 deletions(-)
+ site/wasm/synth/src/lib.rs  | 328 +++++++++++++++++++
+ site/wasm/synth/src/song.rs | 222 +++++++++++++
+ 18 files changed, 1605 insertions(+), 65 deletions(-)
  create mode 100644 site/static/js/player.js
  create mode 100644 site/wasm/src/player.rs
  create mode 100644 site/wasm/synth/Cargo.toml
@@ -870,7 +873,7 @@ index 5f3718a4b..4b9b89a88 100644
  name = "serde"
  version = "1.0.230"
 diff --git a/site/wasm/Cargo.toml b/site/wasm/Cargo.toml
-index ceea604f4..1aeeeab5c 100644
+index ceea604f4..0970af439 100644
 --- a/site/wasm/Cargo.toml
 +++ b/site/wasm/Cargo.toml
 @@ -11,6 +11,11 @@ publish = false
@@ -885,11 +888,12 @@ index ceea604f4..1aeeeab5c 100644
  [dependencies]
  futures-util = { version = "0.3", default-features = false, features = [
    "alloc",
-@@ -26,12 +31,20 @@ wasm-bindgen-futures = "0.4"
+@@ -26,12 +31,21 @@ wasm-bindgen-futures = "0.4"
  [dependencies.web-sys]
  version = "0.3"
  features = [
 +  "AudioContext",
++  "AudioContextOptions",
 +  "AudioDestinationNode",
 +  "AudioNode",
 +  "AudioWorklet",
@@ -906,7 +910,7 @@ index ceea604f4..1aeeeab5c 100644
    "History",
    "HtmlAnchorElement",
    "HtmlButtonElement",
-@@ -40,13 +53,22 @@ features = [
+@@ -40,13 +54,22 @@ features = [
    "HtmlInputElement",
    "HtmlOListElement",
    "HtmlOptionElement",
@@ -929,7 +933,7 @@ index ceea604f4..1aeeeab5c 100644
    "console",
  ]
  
-@@ -56,3 +78,10 @@ codegen-units = 1
+@@ -56,3 +79,10 @@ codegen-units = 1
  lto = true
  opt-level = "z"
  panic = "abort"
@@ -986,10 +990,10 @@ index a8779a673..eec7116cb 100644
                  dom::report(search::start(document, import).await);
 diff --git a/site/wasm/src/player.rs b/site/wasm/src/player.rs
 new file mode 100644
-index 000000000..10a64c46a
+index 000000000..b8b31913f
 --- /dev/null
 +++ b/site/wasm/src/player.rs
-@@ -0,0 +1,593 @@
+@@ -0,0 +1,613 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +
 +//! Player of the MIDI file of a piece.  site/haunt.scm writes its controls
@@ -1008,6 +1012,7 @@ index 000000000..10a64c46a
 +//! worklets, as in a page that is not a secure context, shows no player.
 +
 +use std::cell::{Cell, RefCell};
++use std::ops::RangeInclusive;
 +use std::rc::Rc;
 +
 +use futures_util::future::{self, try_join3};
@@ -1017,15 +1022,18 @@ index 000000000..10a64c46a
 +use wasm_bindgen::prelude::*;
 +use wasm_bindgen_futures::{JsFuture, future_to_promise, spawn_local};
 +use web_sys::{
-+    AudioContext, AudioWorkletNode, AudioWorkletNodeOptions, Document, HtmlButtonElement,
-+    HtmlElement, HtmlInputElement, HtmlOutputElement, HtmlProgressElement, HtmlTimeElement,
-+    MessageEvent, ReadableStreamDefaultReader, Response, Window,
++    AudioContext, AudioContextOptions, AudioWorkletNode, AudioWorkletNodeOptions, Document,
++    HtmlButtonElement, HtmlElement, HtmlInputElement, HtmlOutputElement, HtmlProgressElement,
++    HtmlTimeElement, MessageEvent, ReadableStreamDefaultReader, Response, Window,
 +};
 +
 +use crate::dom;
 +
 +/// Name under which site/static/js/player.js registers the processor
 +const PROCESSOR: &str = "mutopia-player";
++
++/// Sample rates in hertz that rustysynth accepts
++const RATES: RangeInclusive<f32> = 16_000.0..=192_000.0;
 +
 +/// Command to the processor
 +#[derive(Serialize)]
@@ -1304,7 +1312,7 @@ index 000000000..10a64c46a
 +        let context = match existing {
 +            Some(context) => context,
 +            None => {
-+                let context = AudioContext::new()?;
++                let context = new_context()?;
 +                *self.context.borrow_mut() = Some(context.clone());
 +                context
 +            }
@@ -1481,6 +1489,22 @@ index 000000000..10a64c46a
 +        }
 +        Ok(())
 +    }
++}
++
++/// Audio context at the sample rate of the output, or at the nearest rate
++/// that rustysynth accepts, such as for a headset at 8 kHz, from which the
++/// browser resamples
++fn new_context() -> Result<AudioContext, JsValue> {
++    let context = AudioContext::new()?;
++    let rate = context.sample_rate();
++    let accepted = rate.clamp(*RATES.start(), *RATES.end());
++    if rate == accepted {
++        return Ok(context);
++    }
++    let _ = context.close();
++    let options = AudioContextOptions::new();
++    options.set_sample_rate(accepted);
++    AudioContext::new_with_context_options(&options)
 +}
 +
 +/// Posts `command` to the processor of `node`
