@@ -1,0 +1,17 @@
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily
+@@ -73,14 +73,6 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %%% Utility markups
+ 
+-%% vertical space skip
+-#(define-markup-command (vspace layout props amount) (number?)
+-   "This produces a invisible object taking vertical space."
+-   (let ((amount (* amount 3.0)))
+-     (if (> amount 0)
+-         (ly:make-stencil "" (cons -1 1) (cons 0 amount))
+-         (ly:make-stencil "" (cons -1 1) (cons amount amount)))))
+-
+ #(define-markup-command (when-property layout props symbol markp) (symbol? markup?)
+    (if (chain-assoc-get symbol props)
+        (interpret-markup layout props markp)
