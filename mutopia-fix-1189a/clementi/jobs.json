@@ -13,5 +13,9 @@
   {"name": "l42-beam-damping", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["l42-beam-damping.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
   {"name": "durations-all", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["durations-all.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": true},
   {"name": "diag-hooks2", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["diag-hooks2.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
-  {"name": "diag-no-headers", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["diag-no-headers.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false}
+  {"name": "diag-no-headers", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["diag-no-headers.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
+  {"name": "p1-no-indent", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["p1-no-indent.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
+  {"name": "p1-no-empty-paragraphs", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["p1-no-empty-paragraphs.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false},
+  {"name": "p1-paragraphs", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["p1-no-indent.patch", "p1-no-empty-paragraphs.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": true},
+  {"name": "diag-p1-paragraphs", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["diag-hooks2.patch", "p1-no-indent.patch", "p1-no-empty-paragraphs.patch"], "pieces": ["ClementiM/O42/clementi-op42"], "locale": "C.UTF-8", "published": false}
 ]

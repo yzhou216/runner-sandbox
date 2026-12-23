@@ -1,0 +1,173 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-02-prelims.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-02-prelims.ily
+index fc1f2b8..e409f4f 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-02-prelims.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-02-prelims.ily
+@@ -47,3 +47,2 @@ partOnePreliminaries = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+-    \paragraph {""}
+     \paragraph {
+@@ -52,3 +51,2 @@ partOnePreliminaries = \markuplist {
+     }
+-    \paragraph {""}
+     \paragraph {
+@@ -57,3 +55,2 @@ partOnePreliminaries = \markuplist {
+     }
+-    \paragraph {""}
+     \paragraph{
+@@ -63,3 +60,2 @@ partOnePreliminaries = \markuplist {
+     }
+-    \paragraph {""}
+   }
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-03-clefs.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-03-clefs.ily
+index becb702..fb19113 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-03-clefs.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-03-clefs.ily
+@@ -84,3 +84,2 @@ partOneClefs = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+-    \paragraph {""}
+     \paragraph {
+@@ -90,3 +89,2 @@ partOneClefs = \markuplist {
+     }
+-    \paragraph {""}
+     \paragraph {
+@@ -94,3 +92,2 @@ partOneClefs = \markuplist {
+     }
+-    \paragraph {""}
+     \paragraph{
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily
+index cabd0d7..3fa518e 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily
+@@ -179,3 +179,2 @@ partOneScale = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+-    \paragraph {""}
+     \paragraph {Shewing the position, and name of the notes.}
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily
+index bb06e2b..4252702 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily
+@@ -121,3 +121,2 @@ partOneIntervals = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+-    \paragraph {""}
+     \paragraph {
+@@ -135,3 +134,2 @@ partOneIntervals = \markuplist {
+     }
+-    \paragraph{""}
+     \paragraph{
+@@ -146,8 +144,5 @@ partOneIntervals = \markuplist {
+     }
+-    \paragraph {""}
+     \paragraph {Example of \larger \caps Intervals}
+-    \paragraph {""}
+     \inlineScoreIntervals
+     \paragraph {The \caps interval of an 8 \super th is commonly called an \caps octave.}
+-    \paragraph {""}
+     \paragraph {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily
+index ff25c8f..2de6468 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily
+@@ -923,43 +923,22 @@ partOneMajorMinorScales = \markuplist {
+     \paragraph{ \inlineScaleEmin }
+-    \paragraph{   }
+     \paragraph{ \inlineScaleDmaj }
+-    \paragraph{   }
+     \paragraph{ \inlineScaleBmin }
+-    \paragraph{   }
+     \paragraph{ \inlineScaleAmaj }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleFisMin }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleEmaj }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleCisMin  }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleBmaj }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleGisMin }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleFismaj }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleDisMin }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleDesMaj }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleBesMin }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleAesMaj }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleFmin }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleEesMaj }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleCmin }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleBesMaj }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleGmin }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleFmaj }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleDmin }
+-    \paragraph{  }
+     \paragraph{
+@@ -968,7 +947,4 @@ partOneMajorMinorScales = \markuplist {
+     }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleRHChromatic }
+-    \paragraph{  }
+     \paragraph{ \inlineScaleLHChromatic }
+-    \paragraph{  }
+     \paragraph{
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-20-extensions.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-20-extensions.ily
+index 7ec657d..fdf951c 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-20-extensions.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-20-extensions.ily
+@@ -104,6 +104,4 @@ partOneExtensionsContractions = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+-    \paragraph{  }
+     \paragraph{ \inlineScoreExtensionsExOne }
+     \paragraph{ \inlineScoreExtensionsExTwo }
+-    \paragraph{  }
+     \paragraph{
+@@ -116,3 +114,2 @@ partOneExtensionsContractions = \markuplist {
+     }
+-    \paragraph{ }
+     \paragraph{
+@@ -125,3 +122,2 @@ partOneExtensionsContractions = \markuplist {
+     }
+-    \paragraph{ }
+   }
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-21-exercise-rh.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-21-exercise-rh.ily
+index d71236d..27b75d4 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-21-exercise-rh.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-21-exercise-rh.ily
+@@ -876,3 +876,2 @@ partOneFingeringRightHand = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+-    \paragraph{  }
+     \paragraph{ \scoreFingeringExerciseOne " " \scoreFingeringExerciseTwo }
+@@ -905,3 +904,2 @@ partOneFingeringRightHand = \markuplist {
+     \paragraph{ \scoreFingeringExerciseTwentyNine }
+-    \paragraph{  }
+   }
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-22-exercise-lh.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-22-exercise-lh.ily
+index 3a250fb..93c05a1 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-22-exercise-lh.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-22-exercise-lh.ily
+@@ -109,3 +109,2 @@ partOneFingeringLeftHand = \markuplist {
+     \paragraph{ \scoreFingeringExerciseThirtyThree }
+-    \paragraph{  }
+     \paragraph{
+@@ -115,4 +114,2 @@ partOneFingeringLeftHand = \markuplist {
+     }
+-    \paragraph{  }
+-    \paragraph{  }
+   }
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p2-01-introduction.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p2-01-introduction.ily
+index e340734..6989d90 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p2-01-introduction.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p2-01-introduction.ily
+@@ -15,3 +15,2 @@ partTwoIntroduction = \markuplist {
+     }
+-    \paragraph{  }
+   }
