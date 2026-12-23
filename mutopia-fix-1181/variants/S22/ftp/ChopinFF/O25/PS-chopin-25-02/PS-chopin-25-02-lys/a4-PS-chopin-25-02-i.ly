@@ -3023,7 +3023,6 @@ links = \relative c{
         as%N
         -2%F
         >
-        \arpeggio
         ~
         <f%N
         as>%N

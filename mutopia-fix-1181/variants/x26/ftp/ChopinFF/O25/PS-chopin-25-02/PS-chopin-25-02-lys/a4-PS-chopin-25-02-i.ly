@@ -146,11 +146,6 @@ OKTAVA = \markup { \bold\fontsize #3.5 \italic "8" }
 %
 KlammerR = \markup { \fontsize #'-2 \musicglyph "accidentals.rightparen" }
 KlammerL = \markup { \fontsize #'-2 \musicglyph "accidentals.leftparen" }
-KlammerPaar = \markup {
-  \fontsize #'-2 {
-    \musicglyph "accidentals.leftparen" \hspace #1 \musicglyph "accidentals.rightparen"
-  }
-}
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%  Text verschieben  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -754,11 +749,9 @@ rechts = \relative c'{
       g%N
       as%N
       b%N
-      #(Text -.4 2 #t)
       c%N
       -4%F
-      _1%F
-      _\KlammerPaar
+      -\parenthesize _1%F
       des%N
       -3%F
       c%N
@@ -1272,11 +1265,9 @@ rechts = \relative c'{
       h%N
       c%N
       -1%F
-      #(Text -.4 2 #t)
       g'%N
       -5%F
-      _2%F
-      _\KlammerPaar
+      -\parenthesize _2%F
       as%N
       -3%F
       b!%N
@@ -1311,11 +1302,9 @@ rechts = \relative c'{
       -2%F
       c%N
       -1%F
-      #(Text -.4 2 #t)
       g'%N
       -5%F
-      _2%F
-      _\KlammerPaar
+      -\parenthesize _2%F
       as%N
       -3%F
       b!%N
@@ -1708,11 +1697,9 @@ rechts = \relative c'{
       -2%F
       g%N
       -1%F
-      #(Text -.4 2 #t)
       f%N
       -5%F
-      _4%F
-      _\KlammerPaar
+      -\parenthesize _4%F
       des%N
       -3%F
       b%N
@@ -1876,7 +1863,6 @@ rechts = \relative c'{
     % _______________ % Takt 67 __ >
     \stemUp                                            % no-midi
     \override Fingering.avoid-slur = #'inside        % no-midi
-    #(Dynamik .5 -2.4 #t)                              % no-midi
     c2%N                                               % no-midi
     -4%F                                               % no-midi
     -\pp                                               % no-midi

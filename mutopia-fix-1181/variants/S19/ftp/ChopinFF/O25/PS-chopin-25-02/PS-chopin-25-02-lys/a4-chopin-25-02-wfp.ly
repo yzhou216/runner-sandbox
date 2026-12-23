@@ -346,7 +346,7 @@ rechts = \relative c'{
   \context Voice = "rechts" {
     \override GrandStaff.InstrumentName.extra-offset = #'(-1.7 . -.6)
     \override GrandStaff.InstrumentName.font-size = #'3
-    \set GrandStaff.instrumentName = \markup { \number { 14. } }
+    \set GrandStaff.instrumentName = \markup { \number { 14 \hspace #-1 . } }
     \once\override Score.RehearsalMark.extra-offset = #'(0 . 3.5)
     \override Score.RehearsalMark.self-alignment-X = #'-1
     %\override Score.RehearsalMark.break-align-symbols = #'(key-signature)
@@ -529,7 +529,6 @@ rechts = \relative c'{
       des-.( c-. b-. as-. g-.)
       % _______________ % Takt 57 __ >
       #(Finger -.6 -2.1 #t)
-      #(Text -1 -.6 #t)
       #(BogenKurve 4 #t)
       b
       ^\markup { \italic { a tempo } }

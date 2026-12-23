@@ -1949,8 +1949,8 @@ keile = \relative c'{
     #(Text 0 2.8 #t)
     s2^\markup {
       \italic {
-        poco a
-        poco cresc.
+        poco \hspace #8 a
+        \hspace #8 poco \hspace #8 cresc.
       }
     } s s             % Takt 36
     s8 s s        s s s       s

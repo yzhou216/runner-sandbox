@@ -1962,6 +1962,7 @@ keile = \relative c'{
     #(Dynamik .5 2.7 #t)
     s^\f s s      s^\< s s    s \! s s    s s s             % Takt 43
     s^\> s s      s s s       s s s       s s \! s          % Takt 44
+    #(Dynamik 0 4.4 #t)
     s^\p s s      s^\< s s    s s \! s    s s s             % Takt 45
     s^\> s s      s s \! s    s s s       s s s             % Takt 46
     \crescTextCresc

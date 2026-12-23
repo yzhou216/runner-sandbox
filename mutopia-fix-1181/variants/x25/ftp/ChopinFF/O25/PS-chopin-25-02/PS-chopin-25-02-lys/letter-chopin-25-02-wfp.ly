@@ -497,7 +497,6 @@ rechts = \relative c'{
       des-. ( c-. b-. as-. g-. )
       % ______________________________________ % Takt 57 __ >
       #(Finger -.6 -2.1 #t)
-      #(Text -1 -.6 #t)
       #(BogenKurve 4 #t)
       b
       ^\markup { \italic { a tempo } }
@@ -602,6 +601,7 @@ rechts = \relative c'{
     % ______________________________________ % Takt 67 __ >
     \stemUp %                                          % no-midi
     \override Fingering.avoid-slur = #'inside %      % no-midi
+    #(Dynamik .7 -2 #t) %                              % no-midi
     c2 -\pp \arpeggio c4 c %                           % no-midi
 %%%                                            --- % no-midi
 %%%    Ende     AUSTAUSCH - BLOCK nicht-midi   --- % no-midi

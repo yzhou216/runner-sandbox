@@ -142,6 +142,11 @@ unten = \change Staff = down
 %
 KlammerR = \markup { \fontsize #'-2 \musicglyph "accidentals.rightparen" }
 KlammerL = \markup { \fontsize #'-2 \musicglyph "accidentals.leftparen" }
+KlammerPaar = \markup {
+  \fontsize #'-2 {
+    \musicglyph "accidentals.leftparen" \hspace #1 \musicglyph "accidentals.rightparen"
+  }
+}
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%  Text verschieben  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -745,9 +750,11 @@ rechts = \relative c'{
       g%N
       as%N
       b%N
+      #(Text -.4 2 #t)
       c%N
       -4%F
-      -\parenthesize _1%F
+      _1%F
+      _\KlammerPaar
       des%N
       -3%F
       c%N
@@ -1261,9 +1268,11 @@ rechts = \relative c'{
       h%N
       c%N
       -1%F
+      #(Text -.4 2 #t)
       g'%N
       -5%F
-      -\parenthesize _2%F
+      _2%F
+      _\KlammerPaar
       as%N
       -3%F
       b!%N
@@ -1298,9 +1307,11 @@ rechts = \relative c'{
       -2%F
       c%N
       -1%F
+      #(Text -.4 2 #t)
       g'%N
       -5%F
-      -\parenthesize _2%F
+      _2%F
+      _\KlammerPaar
       as%N
       -3%F
       b!%N
@@ -1693,9 +1704,11 @@ rechts = \relative c'{
       -2%F
       g%N
       -1%F
+      #(Text -.4 2 #t)
       f%N
       -5%F
-      -\parenthesize _4%F
+      _4%F
+      _\KlammerPaar
       des%N
       -3%F
       b%N
@@ -1859,6 +1872,7 @@ rechts = \relative c'{
     % _______________ % Takt 67 __ >
     \stemUp                                            % no-midi
     \override Fingering.avoid-slur = #'inside        % no-midi
+    #(Dynamik .5 -2.4 #t)                              % no-midi
     c2%N                                               % no-midi
     -4%F                                               % no-midi
     -\pp                                               % no-midi
@@ -1914,6 +1928,7 @@ keile = \relative c'{
     s^\> s s      s s s       s s s       s s \! s          % Takt 15
     #(Dynamik .5 2.9 #f)
     s^\p s s      s s s       s s s       s s s             % Takt 16
+    \break
     s s s         s s s       s s s       s s s             % Takt 17
     s^\cresc s s  s s s       s s s       s s s             % Takt 18
     s s s         s s^\dim s  s s s       s s s             % Takt 19
@@ -1960,6 +1975,7 @@ keile = \relative c'{
     #(Dynamik .5 2.7 #t)
     s^\f s s      s^\< s s    s \! s s    s s s             % Takt 43
     s^\> s s      s s s       s s s       s s \! s          % Takt 44
+    #(Dynamik 0 4.4 #t)
     s^\p s s      s^\< s s    s s \! s    s s s             % Takt 45
     s^\> s s      s s \! s    s s s       s s s             % Takt 46
     \crescTextCresc
