@@ -1,0 +1,168 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1180 (treewide/other-2) at
+# 9aa1d9321.  The engrave jobs engrave, with the build of each commit and
+# LilyPond 2.26.0 of its flake, the 12 pieces at the head (head-a: the
+# whole of pictures-at-an-exhibition, head-b: the other 11) and each piece
+# with an update commit at the commit before its update (hor-before,
+# pict-before, erl-before, trav-before), which the build converts with
+# convert-ly.  The compare job compares the MIDI files event by event and
+# the A4 PDF files by their glyphs and words, published against head and
+# before against head, and renders the pages of the scores whose music
+# the pull request changes (mutopia-review-1180b/compare.sh).
+name: mutopia review 1180b
+on:
+  push:
+    paths-ignore:
+      - README.md
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 9aa1d9321571318560955ce365f2950d062ed7ce
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools])
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - state: head-a
+            sha: 9aa1d9321571318560955ce365f2950d062ed7ce
+            pieces: MussorgskyM/pictures-at-an-exhibition
+          - state: head-b
+            sha: 9aa1d9321571318560955ce365f2950d062ed7ce
+            pieces: HandelGF/HWV370/hwv370 HoretzkyF/horetzky3 HoretzkyF/horetzky56 MozartWA/KV594/Fantasia MozartWA/KV620/magicflute-17-aria RachmaninoffS/O23/rach-prelude23-05 SchubertF/D328/Erlkoenig_alt TarregaF/claro-de-luna TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset TitelouzeJ/Veni_Creator-1er_verset VerdiG/Traviata_13
+          - state: hor-before
+            sha: dbfa19a63885bfec1728fbe94885f7b9ffd2bec8
+            pieces: HoretzkyF/horetzky56
+          - state: pict-before
+            sha: 6619e86831a0a8322041feed3c3be47f692c702f
+            pieces: MussorgskyM/pictures-at-an-exhibition
+          - state: erl-before
+            sha: cab8398c6096012887456d1fd6227c14dc69d974
+            pieces: SchubertF/D328/Erlkoenig_alt
+          - state: trav-before
+            sha: 8570c431ffebf82863a89154215db9d0bce5c971
+            pieces: VerdiG/Traviata_13
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECES: ${{ matrix.pieces }}
+    defaults:
+      run:
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 45
+          path: mutopia
+      - name: Check out the state
+        run: |
+          git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
+          git checkout --quiet "$SHA"
+          git log -1 --format='%H %s'
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the pieces with the build of the state
+        run: |
+          mkdir -p logs
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            set -o pipefail
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces 2>&1 | tee logs/make.log
+          ' || true
+      - name: List the status and the warnings of each piece
+        if: always()
+        run: |
+          for piece in $PIECES; do
+            meta=build/meta/$piece.scm
+            if [[ -f $meta ]]; then
+              printf '%s %s warnings=%s\n' \
+                "$(sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta")" "$piece" \
+                "$(sed --quiet 's/^ (warnings \. \([0-9]*\))$/\1/p' "$meta")"
+            else
+              printf 'missing %s\n' "$piece"
+            fi
+          done | tee logs/status.txt
+          for piece in $PIECES; do
+            log=build/logs/$piece.log
+            [[ -f $log ]] || continue
+            grep --extended-regexp 'warning|error|Assertion|Not smart|programming|compress' "$log" | sed "s|^|$piece: |"
+          done | tee logs/warnings.txt
+      - name: Record the results
+        if: always()
+        run: |
+          mkdir -p logs build/logs build/meta dist/ftp
+          tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ matrix.state }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SESSION: sandbox/mutopia-review-1180b
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: evidence-*
+          path: dl
+      - name: Unpack the states
+        run: |
+          for d in dl/evidence-*; do
+            s=${d#dl/evidence-}
+            mkdir -p "states/$s"
+            tar --extract --file="$d/evidence.tar" --directory="states/$s"
+            sed "s/^/$s: /" "states/$s/logs/status.txt"
+          done | tee status.txt
+      - name: Compare
+        run: |
+          mkdir -p report
+          cp status.txt report/
+          for s in states/*; do
+            cp "$s/logs/warnings.txt" "report/warnings-${s#states/}.txt" || true
+          done
+          nix shell --impure --expr "$PYENV" --command \
+            bash "$SESSION/compare.sh" "$SESSION/pieces.txt" states report
+          rm -rf report/files
+          cat report/pub-head/midi.tsv report/before-head/midi.tsv report/*-head/pdf.tsv report/*-head/missing.tsv || true
+      - name: Record the results
+        if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: report.tar
+          retention-days: 30
