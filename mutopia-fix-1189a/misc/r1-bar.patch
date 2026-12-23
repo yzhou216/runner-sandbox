@@ -1,0 +1,23 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index dcfba86..aa5378b 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -775,15 +775,15 @@ Dynamics = {
+ 
+   % allow LilyPond decide potential line breaks within bars
+   % otherwise impossible to achieve ragged-* settings
+-  s2\ff \bar "" s2 |
++  s2\ff s2 |
+   s1\dim |
+ 
+   \cadenzaOn #(skip-of-length LHgraceB) \cadenzaOff
+   s1\p |
+-  s2 \bar "" s4.\< s8\! |
++  s2 s4.\< s8\! |
+ 
+   \cadenzaOn #(skip-of-length LHgraceC) \cadenzaOff
+-  s4.\> s8\! \bar "" s2 |
++  s4.\> s8\! s2 |
+   s4 s2.\dim |
+ 
+   \barNumberCheck 30

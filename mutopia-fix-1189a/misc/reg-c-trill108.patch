@@ -1,0 +1,13 @@
+diff --git a/ftp/RegerM/O42/sonate/sonate-lys/music.1.2.ly b/ftp/RegerM/O42/sonate/sonate-lys/music.1.2.ly
+index 4fdbd06..03e54ba 100644
+--- a/ftp/RegerM/O42/sonate/sonate-lys/music.1.2.ly
++++ b/ftp/RegerM/O42/sonate/sonate-lys/music.1.2.ly
+@@ -105,7 +105,7 @@
+     }
+     \\
+     {
+-      d,='16 r e r	\once \override TrillSpanner.extra-offset = #'(0 . -12)
++      d,='16 r e r
+       \afterGrace gs8(\>_\startTrillSpan { fs16[\stopTrillSpan gs])\! } |
+     }
+   >>

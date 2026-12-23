@@ -1,0 +1,14 @@
+diff --git a/ftp/RegerM/O42/sonate/sonate-lys/music.1.2.ly b/ftp/RegerM/O42/sonate/sonate-lys/music.1.2.ly
+index 4fdbd06..d1bd8a0 100644
+--- a/ftp/RegerM/O42/sonate/sonate-lys/music.1.2.ly
++++ b/ftp/RegerM/O42/sonate/sonate-lys/music.1.2.ly
+@@ -10,7 +10,8 @@
+   \override TextSpanner.style = #'dotted-line
+   \override TextSpanner.dash-period = #1		% the length from one dot to the other.
+   \once \override TextSpanner.staff-padding = #3	% this raises it farther from the staff.
+-  a=8.(\p\<\startTextSpan^\markup { \hspace #-5 \raise #3.8 \bold { "Adagio con gran espressione." } }
++  \tempo "Adagio con gran espressione."
++  a=8.(\p\<\startTextSpan
+   e'16) c8(\! \tuplet 3/2 { b16 c e) }
+ 
+   % measure 2 **********************************************************************************

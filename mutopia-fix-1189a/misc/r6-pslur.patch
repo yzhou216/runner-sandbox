@@ -1,0 +1,13 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+index 9c325ee..06a348c 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+@@ -854,8 +854,6 @@ Dynamics = {
+       #(ly:make-unpure-pure-container ly:stem::height '(-0 . 0))
+       \override Slur.Y-extent =
+       #(ly:make-unpure-pure-container ly:slur::height '(-0 . 0))
+-      \override PhrasingSlur.Y-extent =
+-      #(ly:make-unpure-pure-container ly:slur::height '(-0 . 0))
+     }
+     \context {
+       \Staff

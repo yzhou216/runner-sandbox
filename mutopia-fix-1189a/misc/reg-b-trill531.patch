@@ -1,0 +1,12 @@
+diff --git a/ftp/RegerM/O42/sonate/sonate-lys/music.1.1.ly b/ftp/RegerM/O42/sonate/sonate-lys/music.1.1.ly
+index 12d53f9..bf55c08 100644
+--- a/ftp/RegerM/O42/sonate/sonate-lys/music.1.1.ly
++++ b/ftp/RegerM/O42/sonate/sonate-lys/music.1.1.ly
+@@ -528,7 +528,6 @@
+     }
+     \\
+     {
+-      \once \override Voice.TrillSpanner.extra-offset = #'(1.5 . -3.5) %move trillspanner
+       s8. \startTrillSpan s16 \stopTrillSpan s4
+     }
+   >>

@@ -1,0 +1,12 @@
+diff --git a/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly b/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
+index 8d43cff..6dbbd62 100644
+--- a/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
++++ b/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
+@@ -69,7 +69,6 @@ csBracket = \override PianoStaff.Arpeggio.stencil = #ly:chord-bracket::print
+ hideTupletBracket = \temporary \override TupletBracket.bracket-visibility = ##f
+ hideTupletNumber = \temporary \override TupletNumber.transparent = ##t
+ textUnderSlur = {
+-  \once \override TextScript.outside-staff-priority = ##f
+   \once \override TextScript.avoid-slur = #'inside
+ }
+ 

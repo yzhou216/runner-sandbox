@@ -1,0 +1,43 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index dcfba86..9f8b8ab 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -110,11 +110,6 @@ subBeam = {
+   \once \set beatBase = #1/8
+ }
+ 
+-barLinePad = {
+-  % some dynamics sticking too close to bar lines
+-  \once \override Staff.BarLine.space-alist.next-note = #'(semi-fixed-space . 2.0)
+-}
+-
+ % better midi contrast, default volume isn't apparent
+ #(define (myMidiVolume dynamic)
+    (cond
+@@ -747,7 +742,7 @@ Dynamics = {
+   s2\pp s4..\< s16\! |
+   s1\mf |
+   s4 s2.\dim |
+-  \barLinePad s2.\pp
++  s2.\pp
+   \tempo 4 = 55 s4 |
+   \tempo 4 = 58 s1*2 |
+   s2\pp s4..\< s16\! |
+@@ -755,7 +750,7 @@ Dynamics = {
+ 
+   \barNumberCheck 11
+   s4 s2.\dim |
+-  \barLinePad s2.\pp
++  s2.\pp
+   \tempo 4 = 55 s4 |
+   \tempo 4 = 58 s1*4 |
+   s2 s2\cresc |
+@@ -800,7 +795,7 @@ Dynamics = {
+   s2
+   \tempo 4 = 55 s2 |
+   \tempo 4 = 52
+-  \barLinePad s8-\tweak extra-offset #'(0 . -1.5) \pp
++  s8-\tweak extra-offset #'(0 . -1.5) \pp
+   \tempo 4 = 54 s2.. |
+   s2.
+   \tempo "rit." 4 = 50 s8

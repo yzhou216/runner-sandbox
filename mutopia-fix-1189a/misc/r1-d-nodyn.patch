@@ -1,0 +1,12 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index dcfba86..44990ba 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -817,7 +817,6 @@ Dynamics = {
+     \accidentalStyle PianoStaff.piano
+   } <<
+     \new Staff << \ct \key fis \minor \time 4/4 \RH >>
+-    \new Dynamics << \Dynamics >>
+     \new Staff << \cb   \key fis \minor \time 4/4 \LH >>
+   >>
+   \layout {

@@ -1,0 +1,20 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+index 9c325ee..cc655b9 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+@@ -847,15 +847,6 @@ Dynamics = {
+            (if (equal? script '(feta . ("sforzato" . "sforzato")))
+                (ly:stencil-scale (ly:script-interface::print grob) 0.75 0.75)
+                (ly:script-interface::print grob))))
+-      % extent estimators, DON'T BE NAUGHTY
+-      \override DynamicText.Y-extent =
+-      #(ly:make-unpure-pure-container ly:grob::stencil-height '(-0 . 0))
+-      \override Stem.Y-extent = % DIE!!! DIE!!! DIE!!!
+-      #(ly:make-unpure-pure-container ly:stem::height '(-0 . 0))
+-      \override Slur.Y-extent =
+-      #(ly:make-unpure-pure-container ly:slur::height '(-0 . 0))
+-      \override PhrasingSlur.Y-extent =
+-      #(ly:make-unpure-pure-container ly:slur::height '(-0 . 0))
+     }
+     \context {
+       \Staff

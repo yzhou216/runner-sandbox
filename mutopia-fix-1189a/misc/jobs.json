@@ -1,0 +1,11 @@
+[
+  {"name": "head", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": [], "pieces": ["BeethovenLv/O2/LVB_Sonate_02no1_2", "RachmaninoffS/O23/rach-prelude23-01", "RachmaninoffS/O23/rach-prelude23-06", "RegerM/O42/sonate"], "locale": "C", "published": true},
+  {"name": "v1", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["lvb-tus.patch", "r1-pad.patch", "r6-vf.patch", "reg-a-tempo.patch"], "pieces": ["BeethovenLv/O2/LVB_Sonate_02no1_2", "RachmaninoffS/O23/rach-prelude23-01", "RachmaninoffS/O23/rach-prelude23-06", "RegerM/O42/sonate"], "locale": "C"},
+  {"name": "v2", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["lvb-d-turnc.patch", "r1-bar.patch", "r6-dyn.patch", "reg-b-trill531.patch"], "pieces": ["BeethovenLv/O2/LVB_Sonate_02no1_2", "RachmaninoffS/O23/rach-prelude23-01", "RachmaninoffS/O23/rach-prelude23-06", "RegerM/O42/sonate"], "locale": "C"},
+  {"name": "v3", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["lvb-d-osp.patch", "r1-d-nodyn.patch", "r6-stem.patch", "reg-c-trill108.patch"], "pieces": ["BeethovenLv/O2/LVB_Sonate_02no1_2", "RachmaninoffS/O23/rach-prelude23-01", "RachmaninoffS/O23/rach-prelude23-06", "RegerM/O42/sonate"], "locale": "C"},
+  {"name": "v4", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-d-start.patch", "r6-slur.patch"], "pieces": ["BeethovenLv/O2/LVB_Sonate_02no1_2", "RachmaninoffS/O23/rach-prelude23-01", "RachmaninoffS/O23/rach-prelude23-06", "RegerM/O42/sonate"], "locale": "C"},
+  {"name": "v5", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r6-pslur.patch"], "pieces": ["BeethovenLv/O2/LVB_Sonate_02no1_2", "RachmaninoffS/O23/rach-prelude23-01", "RachmaninoffS/O23/rach-prelude23-06", "RegerM/O42/sonate"], "locale": "C"},
+  {"name": "v6", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r6-yall.patch"], "pieces": ["BeethovenLv/O2/LVB_Sonate_02no1_2", "RachmaninoffS/O23/rach-prelude23-01", "RachmaninoffS/O23/rach-prelude23-06", "RegerM/O42/sonate"], "locale": "C"},
+  {"name": "lwv43-head", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": [], "pieces": ["LullyJB/LWV43/lwv43"], "locale": "C"},
+  {"name": "lwv43-v17", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["lwv43-v17.patch"], "pieces": ["LullyJB/LWV43/lwv43"], "locale": "C"}
+]
