@@ -54,7 +54,10 @@ jobs:
           git log --oneline -1 HEAD
           git log --oneline -1 fix1190
           mapfile -t dirs <"$SESSION/pieces.txt"
-          git merge --no-edit --no-commit -X theirs fix1190 || :
+          # The branch is on a rebased treewide/guile that strict-ci does not
+          # contain yet: keep the tree of strict-ci and take only the
+          # directories of the pieces from the branch
+          git merge --no-edit --no-commit --strategy=ours fix1190
           git restore --source=fix1190 --staged --worktree -- "${dirs[@]}"
           if [[ -n $(git diff --name-only --diff-filter=U) ]]; then
             git diff --name-only --diff-filter=U

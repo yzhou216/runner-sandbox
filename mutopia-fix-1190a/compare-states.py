@@ -32,7 +32,9 @@ root, labels = sys.argv[1], sys.argv[2:]
 
 
 def unpack(state):
-    # Extract the zips of the published files once, into state/x
+    # Extract the zips of the published files once, each into a directory
+    # of its own under state/x, since the A4 and letter zips hold files of
+    # the same names; key each file by its path under x
     dist = os.path.join(root, state, "dist")
     x = os.path.join(root, state, "x")
     if not os.path.isdir(x):
@@ -41,13 +43,14 @@ def unpack(state):
             for name in sorted(os.listdir(dist)):
                 path = os.path.join(dist, name)
                 if name.endswith(".zip") and not name.endswith("-lys.zip"):
-                    zipfile.ZipFile(path).extractall(x)
+                    zipfile.ZipFile(path).extractall(os.path.join(x, name[:-4]))
                 elif name.endswith((".pdf", ".mid", ".midi")):
                     os.link(path, os.path.join(x, name))
     files = {}
     for base, _, names in os.walk(x):
         for name in names:
-            files[name] = os.path.join(base, name)
+            path = os.path.join(base, name)
+            files[os.path.relpath(path, x)] = path
     return files
 
 
