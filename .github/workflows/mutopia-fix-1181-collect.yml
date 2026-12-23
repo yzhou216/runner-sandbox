@@ -3,8 +3,9 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Copies the artifacts of the runs that mutopia-fix-1181-collect/runs.txt
-# lists, one run ID per line, into mutopia-fix-1181-collect/results/RUN/ of
-# this branch, so that they can be fetched with git.
+# lists, one run ID per line, optionally followed by the names of the
+# artifacts to copy, into mutopia-fix-1181-collect/results/RUN/ of this
+# branch, so that they can be fetched with git.
 name: mutopia fix 1181 collect
 on: push
 permissions:
@@ -27,10 +28,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           dir=mutopia-fix-1181-collect
-          while IFS= read -r run; do
+          while read -r run names; do
             [[ -n $run && ! -d $dir/results/$run ]] || continue
             mkdir -p "$dir/results/$run"
-            gh run download "$run" --repo "$GITHUB_REPOSITORY" --dir "$dir/results/$run"
+            args=()
+            for name in $names; do
+              args+=(--name "$name")
+            done
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --dir "$dir/results/$run" "${args[@]}"
           done <"$dir/runs.txt"
           du -sh "$dir/results"/* || true
       - name: Commit and push the results
