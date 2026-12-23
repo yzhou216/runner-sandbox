@@ -1,0 +1,19 @@
+
+Not smart enough to convert VerticalAlignment #'forced-distance.
+Use the `alignment-offsets' sub-property of
+NonMusicalPaperColumn #'line-break-system-details
+to set fixed distances between staves.
+
+Not smart enough to convert head-separation.
+Adjust settings for top-system-spacing instead.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert foot-separation.
+Adjust settings for last-bottom-spacing instead.
+Please refer to the manual for details, and update manually.
+/home/runner/work/_temp/nix-shell.jxQzNi/tmp.LlUSq3t9OH/ly/Titelouze-Conditor_alme_siderum-1er_verset/Titelouze-Conditor_alme_siderum-1er_verset.ly:269:4: error: Guile signaled an error for the expression beginning here
+  #
+   (BogenKurve -1.2 #f) mi\breve. ~
+Unbound variable: BogenKurve
+warning: the property 'forced-distance' does not exist (perhaps a typing error)
+fatal error: failed files: "Titelouze-Conditor_alme_siderum-1er_verset.ly"

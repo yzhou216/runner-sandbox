@@ -1,0 +1,30 @@
+/home/runner/work/_temp/nix-shell.M6iitE/tmp.P9ulb52cke/ly/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly:33:15: warning: unknown crescendo style: dashed-line
+defaulting to hairpin.
+  \cresDDDD s2
+              \cr s2\!
+/home/runner/work/_temp/nix-shell.M6iitE/tmp.P9ulb52cke/ly/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly:60:15: warning: unknown crescendo style: dashed-line
+defaulting to hairpin.
+  \pinceDD s2.
+              \cr \tuplet 3/2 { s8 s8\! s8 }
+/home/runner/work/_temp/nix-shell.M6iitE/tmp.P9ulb52cke/ly/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly:65:15: warning: unknown crescendo style: dashed-line
+defaulting to hairpin.
+  \pinceDD s2.
+              \cr \tuplet 3/2 { s8 s8\! s8 }
+/home/runner/work/_temp/nix-shell.M6iitE/tmp.P9ulb52cke/ly/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly:76:8: warning: unknown crescendo style: dashed-line
+defaulting to hairpin.
+  s4 s2
+       \cr \tuplet 3/2 { s4 s8\! }
+/home/runner/work/_temp/nix-shell.M6iitE/tmp.P9ulb52cke/ly/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly:82:15: warning: unknown crescendo style: dashed-line
+defaulting to hairpin.
+  \cresDDDD s2
+              \cr s2\!
+/home/runner/work/_temp/nix-shell.M6iitE/tmp.P9ulb52cke/ly/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly:103:15: warning: unknown crescendo style: dashed-line
+defaulting to hairpin.
+  s2 \cresD s4
+              \cr s4\!
+/home/runner/work/_temp/nix-shell.M6iitE/tmp.P9ulb52cke/ly/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly:109:8: warning: unknown crescendo style: dashed-line
+defaulting to hairpin.
+  s2 s2
+       \cr
+lilypond: page-breaking.cc:1125: void Page_breaking::line_divisions_rec(vsize, const Line_division&, const Line_division&, Line_division*): Assertion `my_index == 0' failed.
+build-aux/engrave-piece.sh: line 402:  8820 Aborted                    (core dumped) SOURCE_DATE_EPOCH=$epoch TMPDIR=$work/tmp lilypond "${opts[@]}" "${catalog_opts[@]}" --output="$work/$tag/$output" "$file" < /dev/null

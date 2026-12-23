@@ -1,0 +1,43 @@
+
+Not smart enough to convert subdivideBeams.
+
+Context property 'subdivideBeams' used to rely on the value of
+'baseMoment' for the minimum subdivision interval.  Now, separate
+properties 'minimumBeamSubdivisionInterval',
+'maximumBeamSubdivisionInterval', and 'respectIncompleteBeams'
+specifically control beam subdivision intervals, whereas 'baseMoment' no
+longer has an effect.  The value of 'baseMoment' may implicitly change
+whenever a time signature changes or is first set, so preserving past
+behavior requires setting 'minimumBeamSubdivisionInterval' to the same
+value of 'baseMoment', even at each implicit setting of 'baseMoment',
+and setting 'respectIncompleteBeams' to true.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert subdivideBeams.
+
+Context property 'subdivideBeams' used to rely on the value of
+'baseMoment' for the minimum subdivision interval.  Now, separate
+properties 'minimumBeamSubdivisionInterval',
+'maximumBeamSubdivisionInterval', and 'respectIncompleteBeams'
+specifically control beam subdivision intervals, whereas 'baseMoment' no
+longer has an effect.  The value of 'baseMoment' may implicitly change
+whenever a time signature changes or is first set, so preserving past
+behavior requires setting 'minimumBeamSubdivisionInterval' to the same
+value of 'baseMoment', even at each implicit setting of 'baseMoment',
+and setting 'respectIncompleteBeams' to true.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert subdivideBeams.
+
+Context property 'subdivideBeams' used to rely on the value of
+'baseMoment' for the minimum subdivision interval.  Now, separate
+properties 'minimumBeamSubdivisionInterval',
+'maximumBeamSubdivisionInterval', and 'respectIncompleteBeams'
+specifically control beam subdivision intervals, whereas 'baseMoment' no
+longer has an effect.  The value of 'baseMoment' may implicitly change
+whenever a time signature changes or is first set, so preserving past
+behavior requires setting 'minimumBeamSubdivisionInterval' to the same
+value of 'baseMoment', even at each implicit setting of 'baseMoment',
+and setting 'respectIncompleteBeams' to true.
+Please refer to the manual for details, and update manually.
+fatal error: cannot find music object: MarkEvent

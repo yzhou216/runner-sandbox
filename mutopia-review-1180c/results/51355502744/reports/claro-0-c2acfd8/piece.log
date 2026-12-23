@@ -1,0 +1,132 @@
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:58:2: error: Guile signaled an error for the expression beginning here
+#
+ (define-music-function (barre location str music) (number? ly:music?)
+Syntax error:
+unknown location: source expression failed to match any pattern in form include
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:116:56: error: not a duration
+  \tuplet 3/2 4 { \capo1{ bes8 d' f'  bes d' f'}  \capo
+                                                       3{ bes ees' g'  bes ees' g'} } | %3a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:121:52: error: not a duration
+  \tuplet 3/2 4 { \capo1{ r8 c' f'  a c' f'}  \capo
+                                                   3{ r8 <bes-3> <e'\2>  r <e'-3> <bes'-4>} } | %8a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:122:24: error: not a duration
+  \tuplet 3/2 4 { \capo
+                       3{ r8 f' a'  c' f' a'} }
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:130:24: error: not a duration
+  \tuplet 3/2 4 { \capo
+                       3{ r8 c' ees'  r c' ees'  r c' d'  r c' d'} } | %13a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:132:8: error: not a duration
+  \capo
+       3 {
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:138:8: error: not a duration
+  \capo
+       3 {
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:144:8: error: not a duration
+  \capo
+       3 {
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:149:8: error: not a duration
+  \capo
+       3 {
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:155:24: error: not a duration
+  \tuplet 3/2 4 { \capo
+                       3{g8 bes d'  bes d' g'}  \capo5{d' g' bes'  d' g' bes'}  } | %23a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:155:54: error: not a duration
+  \tuplet 3/2 4 { \capo3{g8 bes d'  bes d' g'}  \capo
+                                                     5{d' g' bes'  d' g' bes'}  } | %23a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:156:24: error: not a duration
+  \tuplet 3/2 4 { \capo
+                       7{d'8 a' c''  d' a' c''  d' a' c''  d' a' c''}  } | %24a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:157:24: error: not a duration
+  \tuplet 3/2 4 { \capo
+                       5{d'8 g' bes'  d' g' bes'}  \capo6{cis' g' bes'}  \capo5{d' g' bes'}  } | %25a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:157:57: error: not a duration
+  \tuplet 3/2 4 { \capo5{d'8 g' bes'  d' g' bes'}  \capo
+                                                        6{cis' g' bes'}  \capo5{d' g' bes'}  } | %25a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:157:79: error: not a duration
+  \tuplet 3/2 4 { \capo5{d'8 g' bes'  d' g' bes'}  \capo6{cis' g' bes'}  \capo
+                                                                              5{d' g' bes'}  } | %25a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:158:24: error: not a duration
+  \tuplet 3/2 4 { \capo
+                       3{<e'\2>8 g' a'  e' g' a'  e' g' a'  e' g' a'}  } | %26a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:159:24: error: not a duration
+  \tuplet 3/2 4 { \capo
+                       10{f'8 a' d''  f' a' d''}  \capo3{e' g' bes'}  \capo6{d' f' b'}  } | %27a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:159:56: error: not a duration
+  \tuplet 3/2 4 { \capo10{f'8 a' d''  f' a' d''}  \capo
+                                                       3{e' g' bes'}  \capo6{d' f' b'}  } | %27a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:159:76: error: not a duration
+  \tuplet 3/2 4 { \capo10{f'8 a' d''  f' a' d''}  \capo3{e' g' bes'}  \capo
+                                                                           6{d' f' b'}  } | %27a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:160:24: error: not a duration
+  \tuplet 3/2 4 { \capo
+                       5{cis''8 cis'!\< e'  a' cis' e'\!  bes'\> cis' e'}  \capo3{g' cis' e'\!}  } | %28a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:160:81: error: not a duration
+  \tuplet 3/2 4 { \capo5{cis''8 cis'!\< e'  a' cis' e'\!  bes'\> cis' e'}  \capo
+                                                                                3{g' cis' e'\!}  } | %28a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:162:24: error: not a duration
+  \tuplet 3/2 4 { \capo
+                       10{r8 f'\< a'  d'' f' a'\!  f''\> f' a'  d'' f' a'\!}  } | %30a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:164:57: error: not a duration
+  \tuplet 3/2 4 { e8 <bes-2>( g)  <cis'-1> bes e'  \capo
+                                                        5{<cis'-1> <g'-3\2>( <e'\2>)}  \capo6{bes' g' cis''}  } | %32a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:164:93: error: not a duration
+  \tuplet 3/2 4 { e8 <bes-2>( g)  <cis'-1> bes e'  \capo5{<cis'-1> <g'-3\2>( <e'\2>)}  \capo
+                                                                                            6{bes' g' cis''}  } | %32a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:165:24: error: not a duration
+  \tuplet 3/2 4 { \capo
+                       7{f8 d' a  f'( d') <a'-4>} }
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:166:8: error: not a duration
+  \capo
+       10 {
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:171:75: error: not a duration
+  \tuplet 3/2 4 { <g\0>8 <cis'\4>( <bes\4>)  <e'\3> <cis'\4> <g'\2>  \capo
+                                                                          9{e' bes' g'  cis'' bes' e''}  } | %35a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:178:24: error: not a duration
+  \tuplet 3/2 4 { \capo
+                       5{e8 bes d'  e bes d'} }
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:179:8: error: not a duration
+  \capo
+       7 {
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:187:8: error: not a duration
+  \capo
+       3 {
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:191:8: error: not a duration
+  \capo
+       5 {
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:196:46: error: not a duration
+  \tuplet 3/2 4 {  e'8 g' a'  e' g' a'  \capo
+                                             10{f' a' d''  f' a' d''} } | %49a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:197:25: error: not a duration
+  \tuplet 3/2 4 {  \capo
+                        3{ees'8 g' bes'  ees' g' bes'} }
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:198:8: error: not a duration
+  \capo
+       5 {
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:204:8: error: not a duration
+  \capo
+       5 {
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:211:8: error: not a duration
+  \capo
+       3 {
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:220:25: error: not a duration
+  \tuplet 3/2 4 {  \capo
+                        10{<d\0>8 <f'\3>\< <d'\4>  <a'\2> <f'\3> d''  a' <f''-4> <d''-1>}  <a''-4> <f''-1> <d''-2>\! } | %62a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:222:25: error: not a duration
+  \tuplet 3/2 4 {  \capo
+                        10{<d\0>8 <f'\3>\< <d'\4>  <a'\2> <f'\3> d''  a' <f''-4> <d''-1>}  <a''-4> <f''-1> <d''-2>\! } | %64a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:224:25: error: not a duration
+  \tuplet 3/2 4 {  \capo
+                        7{<d' f>8 a d'  f' d' a}  r f a  d' a f } | %66a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:318:28: error: not a duration
+  s2. \tuplet 3/2 4 { \capo
+                           5{ \once \override NoteColumn.force-hshift = #1.3 bes8( a) g} } | %63
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:320:28: error: not a duration
+  s2. \tuplet 3/2 4 { \capo
+                           5{ \once \override NoteColumn.force-hshift = #1.3 bes8( a) g} } | %65
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:116:87: warning: bar check failed at: 5/6
+  \tuplet 3/2 4 { \capo1{ bes8 d' f'  bes d' f'}  \capo3{ bes ees' g'  bes ees' g'} } 
+                                                                                      | %3a
+/home/runner/work/_temp/nix-shell.8uLNQg/tmp.qJgvcIliAv/ly/claro-de-luna/claro-de-luna.ly:116:87: warning: bar check failed at: 5/6
+  \tuplet 3/2 4 { \capo1{ bes8 d' f'  bes d' f'}  \capo3{ bes ees' g'  bes ees' g'} } 
+                                                                                      | %3a
+fatal error: failed files: "claro-de-luna.ly"

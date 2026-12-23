@@ -1,0 +1,31 @@
+diff --git a/ftp/VerdiG/Traviata_13/Traviata_13.ly b/ftp/VerdiG/Traviata_13/Traviata_13.ly
+index 040a79d5..e6c40a3a 100644
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly
+@@ -326,7 +326,7 @@ upper = \relative c'' {
+   f2->( g,4) r8 g |
+   a g r4 d'8 c r4 |
+   e4..( d16) d4 r |
+-  \override TextSpanner.bound-details.left.text = "con 8ª "
++  \override TextSpanner.edge-text = #'("con 8ª " . "")
+   \override TextSpanner.dash-period = #1.0
+   \override TextSpanner.dash-fraction = #0.3
+   \override TextSpanner.padding = #2
+@@ -348,7 +348,7 @@ upper = \relative c'' {
+   \pageBreak
+   \key ees \major
+   \time 2/4
+-  \override TextSpanner.bound-details.left.text = "con 8ª ad libitum "
++  \override TextSpanner.edge-text = #'("con 8ª ad libitum " . "")
+   \once\override TextScript.padding = #-1
+   c4->-1_\markup{\dynamic f "Velocissimo."}\startTextSpan d8-> ees-> |
+   \noBreak
+@@ -733,7 +733,7 @@ lower = \relative c {
+   \bar "|."
+   \key ees \major
+   \time 2/4
+-  \override TextSpanner.bound-details.left.text = "con 8ª ad libitum "
++  \override TextSpanner.edge-text = #'("con 8ª ad libitum " . "")
+   \override TextSpanner.dash-period = #1.0
+   \override TextSpanner.dash-fraction = #0.3
+   \override TextSpanner.padding = #2

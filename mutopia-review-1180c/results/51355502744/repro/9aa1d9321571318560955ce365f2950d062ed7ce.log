@@ -1,0 +1,15 @@
+commit 9aa1d9321571318560955ce365f2950d062ed7ce piece dir ftp/VerdiG/Traviata_13 series 3.0 lowest 2.10.33
+== ftp/VerdiG/Traviata_13/Traviata_13.ly 
+
+Not smart enough to convert edge-text settings for TextSpanner.
+Use
+
+	\override TextSpanner #'bound-details #'right #'text = <right-text>
+	\override TextSpanner #'bound-details #'left #'text = <left-text>
+
+Not smart enough to convert all settings related to dashed lines.
+Use \override ... #'style = #'line for solid lines and
+	\override ... #'style = #'dashed-line for dashed lines.warning: Git tree '/home/runner/work/runner-sandbox/runner-sandbox/mutopia' is dirty
+traversed 1 files
+emitted 1 files for processing
+formatted 1 files (1 changed) in 130ms

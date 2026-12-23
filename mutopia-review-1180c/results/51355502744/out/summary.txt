@@ -1,0 +1,1212 @@
+=== hwv-0-c2acfd8 (base) c2acfd8f8 HandelGF/HWV370/hwv370
+status: failed
+warning lines: 14
+  4 x warning: the property 'forced-distance' does not exist (perhaps a typing error)
+  2 x Not smart enough to convert VerticalAlignment #'forced-distance.
+  2 x Not smart enough to convert minimum-Y-extent.
+  2 x HWV370-violin-2.ly:L:C: warning: bar check failed at: -1/8
+  2 x HWV370-violin-4.ly:L:C: warning: bar check failed at: -1/8
+  1 x warning: the property 'number-visibility' does not exist (perhaps a typing error)
+  1 x lilypond: page-breaking.cc:1125: void Page_breaking::line_divisions_rec(vsize, const Line_division&, const Line_division&, Line_division*): Assertion `my_index == 0' failed.
+contacts: 0 ()
+
+=== hwv-1-874c921 (commit) 874c92199 HandelGF/HWV370/hwv370
+status: ok
+warning lines: 32
+parent hwv-0-c2acfd8: status failed
+  warning 2 -> 8: HWV370-violin-2.ly:L:C: warning: bar check failed at: -1/8
+  warning 2 -> 8: HWV370-violin-4.ly:L:C: warning: bar check failed at: -1/8
+  warning 1 -> 0: lilypond: page-breaking.cc:1125: void Page_breaking::line_divisions_rec(vsize, const Line_division&, const Line_division&, Line_division*): Assertion `my_index == 0' failed.
+  warning 4 -> 8: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+  warning 1 -> 4: warning: the property 'number-visibility' does not exist (perhaps a typing error)
+files: 0 same, 0 differ, only parent [], only state ['hwv370-a4-pdfs.zip', 'hwv370-a4-pdfs.zip/HWV370-score.pdf', 'hwv370-a4-pdfs.zip/HWV370-violin.pdf', 'hwv370-let-pdfs.zip', 'hwv370-let-pdfs.zip/HWV370-score.pdf', 'hwv370-let-pdfs.zip/HWV370-violin.pdf', 'hwv370-lys.zip', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-header.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-1.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-2.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-3.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-4.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-layout.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-score.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-1.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-2.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-3.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-4.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/Makefile', 'hwv370-lys.zip/hwv370/hwv370-lys/README.txt', 'hwv370-lys.zip/hwv370/hwv370-lys/defs.ly', 'hwv370-mids.zip', 'hwv370-mids.zip/HWV370-score-1.mid', 'hwv370-mids.zip/HWV370-score-2.mid', 'hwv370-mids.zip/HWV370-score-3.mid', 'hwv370-mids.zip/HWV370-score.mid', 'hwv370-mids.zip/HWV370-violin-1.mid', 'hwv370-mids.zip/HWV370-violin-2.mid', 'hwv370-mids.zip/HWV370-violin-3.mid', 'hwv370-mids.zip/HWV370-violin.mid', 'hwv370-preview.png']
+  pages hwv370-a4-pdfs.zip/HWV370-score.pdf: 0 -> 10, changed []
+  pages hwv370-a4-pdfs.zip/HWV370-violin.pdf: 0 -> 4, changed []
+  pages hwv370-let-pdfs.zip/HWV370-score.pdf: 0 -> 11, changed []
+  pages hwv370-let-pdfs.zip/HWV370-violin.pdf: 0 -> 5, changed []
+  midi hwv370-mids.zip/HWV370-score-1.mid: notes 0 -> 1305, onset/pitch diff 1305, full diff 1305
+  midi hwv370-mids.zip/HWV370-score-2.mid: notes 0 -> 413, onset/pitch diff 413, full diff 413
+  midi hwv370-mids.zip/HWV370-score-3.mid: notes 0 -> 1489, onset/pitch diff 1489, full diff 1489
+  midi hwv370-mids.zip/HWV370-score.mid: notes 0 -> 1021, onset/pitch diff 1021, full diff 1021
+  midi hwv370-mids.zip/HWV370-violin-1.mid: notes 0 -> 506, onset/pitch diff 506, full diff 506
+  midi hwv370-mids.zip/HWV370-violin-2.mid: notes 0 -> 154, onset/pitch diff 154, full diff 154
+  midi hwv370-mids.zip/HWV370-violin-3.mid: notes 0 -> 520, onset/pitch diff 520, full diff 520
+  midi hwv370-mids.zip/HWV370-violin.mid: notes 0 -> 427, onset/pitch diff 427, full diff 427
+contacts: 0 -> 3820; only parent 0 (); only state 3820 (accxcurve 2, barxbeam 879, barxcurve 18, barxhead 519, barxstem 11, diagxstaff 440, flagxhead 87, hlinexstem 16, staffxtext 328, stemxstem 1488, textxtext 32)
+
+=== hwv-2-0435dd4 (commit) 0435dd4ce HandelGF/HWV370/hwv370
+status: ok
+warning lines: 19
+parent hwv-1-874c921: status ok
+  warning 2 -> 1: Not smart enough to convert VerticalAlignment #'forced-distance.
+  warning 8 -> 0: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+  warning 4 -> 0: warning: the property 'number-visibility' does not exist (perhaps a typing error)
+files: 28 same, 4 differ, only parent [], only state []
+  differs: hwv370-lys.zip
+  differs: hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-layout.ly
+  differs: hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-4.ly
+  differs: hwv370-lys.zip/hwv370/hwv370-lys/defs.ly
+contacts: 3820 -> 3820; only parent 0 (); only state 0 ()
+
+=== hwv-3-cb71bb6 (commit) cb71bb6a7 HandelGF/HWV370/hwv370
+status: ok
+warning lines: 3
+parent hwv-2-0435dd4: status ok
+  warning 8 -> 0: HWV370-violin-2.ly:L:C: warning: bar check failed at: -1/8
+  warning 8 -> 0: HWV370-violin-4.ly:L:C: warning: bar check failed at: -1/8
+files: 29 same, 3 differ, only parent [], only state []
+  differs: hwv370-lys.zip
+  differs: hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-2.ly
+  differs: hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-4.ly
+contacts: 3820 -> 3820; only parent 0 (); only state 0 ()
+
+=== hor3-0-c2acfd8 (base) c2acfd8f8 HoretzkyF/horetzky3
+status: failed
+warning lines: 2
+  1 x horetzky3.ly:L:C: error: syntax error, unexpected '}'
+  1 x fatal error: failed files: "horetzky3.ly"
+contacts: 0 ()
+
+=== hor3-1-2d24c1d (commit) 2d24c1d2c HoretzkyF/horetzky3
+status: ok
+warning lines: 0
+parent hor3-0-c2acfd8: status failed
+  warning 1 -> 0: fatal error: failed files: "horetzky3.ly"
+  warning 1 -> 0: horetzky3.ly:L:C: error: syntax error, unexpected '}'
+files: 0 same, 0 differ, only parent [], only state ['horetzky3-a4.pdf', 'horetzky3-let.pdf', 'horetzky3-preview.png', 'horetzky3.ly', 'horetzky3.mid']
+  pages horetzky3-a4.pdf: 0 -> 1, changed []
+  pages horetzky3-let.pdf: 0 -> 1, changed []
+  midi horetzky3.mid: notes 0 -> 270, onset/pitch diff 270, full diff 270
+contacts: 0 -> 100; only parent 0 (); only state 100 (barxbeam 4, barxhead 8, flagxhead 12, hlinexstem 8, stemxstem 60, textxtext 8)
+
+=== hor56-0-c2acfd8 (base) c2acfd8f8 HoretzkyF/horetzky56
+status: failed
+warning lines: 2
+  1 x horetzky56.ly:L:C: error: wrong type for argument 1.  Expecting index or markup, found (make-music (quote ArticulationEvent) (quote articulation-type) (quote fermata))
+  1 x fatal error: failed files: "horetzky56.ly"
+contacts: 0 ()
+
+=== hor56-1-dbfa19a (commit) dbfa19a63 HoretzkyF/horetzky56
+status: failed
+warning lines: 2
+parent hor56-0-c2acfd8: status failed
+files: 0 same, 0 differ, only parent [], only state []
+contacts: 0 -> 0; only parent 0 (); only state 0 ()
+
+=== hor56-2-4b3ef34 (commit) 4b3ef34de HoretzkyF/horetzky56
+status: ok
+warning lines: 0
+parent hor56-1-dbfa19a: status failed
+  warning 1 -> 0: fatal error: failed files: "horetzky56.ly"
+  warning 1 -> 0: horetzky56.ly:L:C: error: wrong type for argument 1.  Expecting index or markup, found (make-music (quote ArticulationEvent) (quote articulation-type) (quote fermata))
+files: 0 same, 0 differ, only parent [], only state ['horetzky56-a4.pdf', 'horetzky56-let.pdf', 'horetzky56-preview.png', 'horetzky56.ly', 'horetzky56.mid']
+  pages horetzky56-a4.pdf: 0 -> 1, changed []
+  pages horetzky56-let.pdf: 0 -> 1, changed []
+  midi horetzky56.mid: notes 0 -> 237, onset/pitch diff 237, full diff 237
+contacts: 0 -> 81; only parent 0 (); only state 81 (accxledger 2, hlinexstem 8, stemxstem 63, textxtext 8)
+
+=== fan-0-c2acfd8 (base) c2acfd8f8 MozartWA/KV594/Fantasia
+status: failed
+warning lines: 18
+  4 x primo2.ly:L:C: warning: already have slur
+  2 x warning: the property 'forced-distance' does not exist (perhaps a typing error)
+  1 x Not smart enough to convert VerticalAlignment #'forced-distance.
+  1 x Not smart enough to convert minimum-Y-extent.
+  1 x secondo3.ly:L:C: error: not a note name: s-smorzando
+  1 x primo3.ly:L:C: warning: already have slur
+  1 x warning: compressing over-full page by 4.4 staff-spaces
+  1 x warning: page 3 has been compressed
+  1 x warning: compressing over-full page by 41.2 staff-spaces
+  1 x warning: page 9 has been compressed
+  1 x warning: compressing over-full page by 45.2 staff-spaces
+  1 x warning: page 13 has been compressed
+  1 x primo3.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  1 x fatal error: failed files: "Fantasia.ly"
+contacts: 0 ()
+
+=== fan-1-a5f6d9d (commit) a5f6d9d47 MozartWA/KV594/Fantasia
+status: ok
+warning lines: 42
+parent fan-0-c2acfd8: status failed
+  warning 1 -> 0: fatal error: failed files: "Fantasia.ly"
+  warning 4 -> 8: primo2.ly:L:C: warning: already have slur
+  warning 1 -> 2: primo3.ly:L:C: warning: already have slur
+  warning 1 -> 2: primo3.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  warning 1 -> 0: secondo3.ly:L:C: error: not a note name: s-smorzando
+  warning 0 -> 1: warning: compressing over-full page by 0.9 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 11.1 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 13.1 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 14.1 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 4.8 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 5.0 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 5.8 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 8.8 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 9.9 staff-spaces
+  warning 0 -> 1: warning: page 10 has been compressed
+  warning 1 -> 2: warning: page 13 has been compressed
+  warning 0 -> 1: warning: page 14 has been compressed
+  warning 0 -> 1: warning: page 15 has been compressed
+  warning 1 -> 2: warning: page 3 has been compressed
+  warning 0 -> 1: warning: page 4 has been compressed
+  warning 0 -> 1: warning: page 7 has been compressed
+  warning 0 -> 1: warning: page 8 has been compressed
+  warning 1 -> 2: warning: page 9 has been compressed
+  warning 2 -> 4: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+files: 0 same, 0 differ, only parent [], only state ['Fantasia-a4.pdf', 'Fantasia-let.pdf', 'Fantasia-lys.zip', 'Fantasia-lys.zip/Fantasia/Fantasia-lys/Fantasia.ly', 'Fantasia-lys.zip/Fantasia/Fantasia-lys/global.ly', 'Fantasia-lys.zip/Fantasia/Fantasia-lys/primo1.ly', 'Fantasia-lys.zip/Fantasia/Fantasia-lys/primo2.ly', 'Fantasia-lys.zip/Fantasia/Fantasia-lys/primo3.ly', 'Fantasia-lys.zip/Fantasia/Fantasia-lys/secondo1.ly', 'Fantasia-lys.zip/Fantasia/Fantasia-lys/secondo2.ly', 'Fantasia-lys.zip/Fantasia/Fantasia-lys/secondo3.ly', 'Fantasia-preview.png', 'Fantasia.mid']
+  pages Fantasia-a4.pdf: 0 -> 17, changed []
+  pages Fantasia-let.pdf: 0 -> 16, changed []
+  midi Fantasia.mid: notes 0 -> 3397, onset/pitch diff 3397, full diff 3397
+contacts: 0 -> 2640; only parent 0 (); only state 2640 (accxacc 1, accxcurve 30, accxhead 2, accxhline 1, arpxcurve 7, barxbeam 535, barxcurve 529, barxdashed 28, barxflag 2, barxhead 306, barxstem 23, beamxcurve 1, beamxhead 3, beamxtext 7, curvexcurve 12, curvexhead 2, curvexledger 1, curvexscript 1, curvexstem 5, diagxdiag 16, diagxhline 2, diagxstaff 180, flagxhead 30, headxhline 23, hlinexstem 22, scriptxstaff 1, staffxtext 1, stemxstem 860, stemxtext 1, textxtext 8)
+
+=== fan-2-ccc9b41 (commit) ccc9b41de MozartWA/KV594/Fantasia
+status: ok
+warning lines: 37
+parent fan-1-a5f6d9d: status ok
+  warning 1 -> 0: Not smart enough to convert VerticalAlignment #'forced-distance.
+  warning 4 -> 0: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+files: 11 same, 2 differ, only parent [], only state []
+  differs: Fantasia-lys.zip
+  differs: Fantasia-lys.zip/Fantasia/Fantasia-lys/Fantasia.ly
+contacts: 2640 -> 2640; only parent 0 (); only state 0 ()
+
+=== fan-3-5d04a0d (commit) 5d04a0d9e MozartWA/KV594/Fantasia
+status: ok
+warning lines: 12
+parent fan-2-ccc9b41: status ok
+  warning 1 -> 0: Not smart enough to convert minimum-Y-extent.
+  warning 1 -> 0: warning: compressing over-full page by 0.9 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 11.1 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 13.1 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 14.1 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 4.4 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 4.8 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 41.2 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 45.2 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 5.0 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 5.8 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 8.8 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 9.9 staff-spaces
+  warning 1 -> 0: warning: page 10 has been compressed
+  warning 2 -> 0: warning: page 13 has been compressed
+  warning 1 -> 0: warning: page 14 has been compressed
+  warning 1 -> 0: warning: page 15 has been compressed
+  warning 2 -> 0: warning: page 3 has been compressed
+  warning 1 -> 0: warning: page 4 has been compressed
+  warning 1 -> 0: warning: page 7 has been compressed
+  warning 1 -> 0: warning: page 8 has been compressed
+  warning 2 -> 0: warning: page 9 has been compressed
+files: 8 same, 5 differ, only parent [], only state []
+  differs: Fantasia-a4.pdf
+  differs: Fantasia-let.pdf
+  differs: Fantasia-lys.zip
+  differs: Fantasia-lys.zip/Fantasia/Fantasia-lys/Fantasia.ly
+  differs: Fantasia-preview.png
+  pages Fantasia-a4.pdf: 17 -> 16, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pages Fantasia-let.pdf: 16 -> 15, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+contacts: 2640 -> 2570; only parent 2550 (accxacc 1, accxcurve 29, accxhead 2, accxhline 1, arpxcurve 7, barxbeam 505, barxcurve 525, barxdashed 28, barxflag 2, barxhead 292, barxstem 22, beamxcurve 1, beamxhead 3, beamxtext 7, curvexcurve 12, curvexhead 2, curvexledger 1, curvexscript 1, curvexstem 5, diagxdiag 16, diagxhline 2, diagxstaff 166, flagxhead 29, headxhline 23, hlinexstem 22, scriptxstaff 1, staffxtext 1, stemxstem 835, stemxtext 1, textxtext 8); only state 2480 (accxacc 3, accxcurve 30, barxbeam 504, barxcurve 520, barxdashed 31, barxflag 2, barxhead 289, barxstem 6, beamxdashed 1, beamxtext 12, curvexcurve 11, curvexhead 1, curvexstem 2, diagxdiag 16, diagxhline 2, diagxstaff 166, flagxhead 28, headxhline 3, hlinexstem 14, stemxstem 829, stemxtext 2, textxtext 8)
+
+=== mf-0-c2acfd8 (base) c2acfd8f8 MozartWA/KV620/magicflute-17-aria
+status: failed
+warning lines: 2
+  1 x piece.ly:L:C: error: unknown command: `\hinst'
+  1 x fatal error: failed files: "oboe.ly"
+contacts: 0 ()
+
+=== mf-1-5c7a055 (commit) 5c7a0557f MozartWA/KV620/magicflute-17-aria
+status: ok
+warning lines: 0
+parent mf-0-c2acfd8: status failed
+  warning 1 -> 0: fatal error: failed files: "oboe.ly"
+  warning 1 -> 0: piece.ly:L:C: error: unknown command: `\hinst'
+files: 0 same, 0 differ, only parent [], only state ['magicflute-17-aria-a4-pdfs.zip', 'magicflute-17-aria-a4-pdfs.zip/MF17-ArieScore.pdf', 'magicflute-17-aria-a4-pdfs.zip/contrabasso.pdf', 'magicflute-17-aria-a4-pdfs.zip/fagotto.pdf', 'magicflute-17-aria-a4-pdfs.zip/flauto.pdf', 'magicflute-17-aria-a4-pdfs.zip/oboe.pdf', 'magicflute-17-aria-a4-pdfs.zip/pamina.pdf', 'magicflute-17-aria-a4-pdfs.zip/viola.pdf', 'magicflute-17-aria-a4-pdfs.zip/violinoI.pdf', 'magicflute-17-aria-a4-pdfs.zip/violinoII.pdf', 'magicflute-17-aria-a4-pdfs.zip/violoncello.pdf', 'magicflute-17-aria-let-pdfs.zip', 'magicflute-17-aria-let-pdfs.zip/MF17-ArieScore.pdf', 'magicflute-17-aria-let-pdfs.zip/contrabasso.pdf', 'magicflute-17-aria-let-pdfs.zip/fagotto.pdf', 'magicflute-17-aria-let-pdfs.zip/flauto.pdf', 'magicflute-17-aria-let-pdfs.zip/oboe.pdf', 'magicflute-17-aria-let-pdfs.zip/pamina.pdf', 'magicflute-17-aria-let-pdfs.zip/viola.pdf', 'magicflute-17-aria-let-pdfs.zip/violinoI.pdf', 'magicflute-17-aria-let-pdfs.zip/violinoII.pdf', 'magicflute-17-aria-let-pdfs.zip/violoncello.pdf', 'magicflute-17-aria-lys.zip', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/MF17-Arie.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/MF17-ArieScore.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/contrabasso.ily', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/contrabasso.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/fagotto.ily', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/fagotto.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/flauto.ily', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/flauto.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/header.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/midi.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/oboe.ily', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/oboe.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/pamina.ily', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/pamina.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/piece.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/score.ily', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/staff.ily', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/viola.ily', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/viola.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/violinoI.ily', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/violinoI.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/violinoII.ily', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/violinoII.ly', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/violoncello.ily', 'magicflute-17-aria-lys.zip/magicflute-17-aria/magicflute-17-aria-lys/violoncello.ly', 'magicflute-17-aria-mids.zip', 'magicflute-17-aria-mids.zip/MF17-ArieScore.mid', 'magicflute-17-aria-mids.zip/contrabasso.mid', 'magicflute-17-aria-mids.zip/fagotto.mid', 'magicflute-17-aria-mids.zip/flauto.mid', 'magicflute-17-aria-mids.zip/oboe.mid', 'magicflute-17-aria-mids.zip/pamina.mid', 'magicflute-17-aria-mids.zip/viola.mid', 'magicflute-17-aria-mids.zip/violinoI.mid', 'magicflute-17-aria-mids.zip/violinoII.mid', 'magicflute-17-aria-mids.zip/violoncello.mid', 'magicflute-17-aria-preview.png']
+  pages magicflute-17-aria-a4-pdfs.zip/MF17-ArieScore.pdf: 0 -> 4, changed []
+  pages magicflute-17-aria-a4-pdfs.zip/contrabasso.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-a4-pdfs.zip/fagotto.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-a4-pdfs.zip/flauto.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-a4-pdfs.zip/oboe.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-a4-pdfs.zip/pamina.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-a4-pdfs.zip/viola.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-a4-pdfs.zip/violinoI.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-a4-pdfs.zip/violinoII.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-a4-pdfs.zip/violoncello.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-let-pdfs.zip/MF17-ArieScore.pdf: 0 -> 4, changed []
+  pages magicflute-17-aria-let-pdfs.zip/contrabasso.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-let-pdfs.zip/fagotto.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-let-pdfs.zip/flauto.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-let-pdfs.zip/oboe.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-let-pdfs.zip/pamina.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-let-pdfs.zip/viola.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-let-pdfs.zip/violinoI.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-let-pdfs.zip/violinoII.pdf: 0 -> 1, changed []
+  pages magicflute-17-aria-let-pdfs.zip/violoncello.pdf: 0 -> 1, changed []
+  midi magicflute-17-aria-mids.zip/MF17-ArieScore.mid: notes 0 -> 1123, onset/pitch diff 1123, full diff 1123
+  midi magicflute-17-aria-mids.zip/contrabasso.mid: notes 0 -> 108, onset/pitch diff 108, full diff 108
+  midi magicflute-17-aria-mids.zip/fagotto.mid: notes 0 -> 35, onset/pitch diff 35, full diff 35
+  midi magicflute-17-aria-mids.zip/flauto.mid: notes 0 -> 54, onset/pitch diff 54, full diff 54
+  midi magicflute-17-aria-mids.zip/oboe.mid: notes 0 -> 43, onset/pitch diff 43, full diff 43
+  midi magicflute-17-aria-mids.zip/pamina.mid: notes 0 -> 225, onset/pitch diff 225, full diff 225
+  midi magicflute-17-aria-mids.zip/viola.mid: notes 0 -> 160, onset/pitch diff 160, full diff 160
+  midi magicflute-17-aria-mids.zip/violinoI.mid: notes 0 -> 176, onset/pitch diff 176, full diff 176
+  midi magicflute-17-aria-mids.zip/violinoII.mid: notes 0 -> 158, onset/pitch diff 158, full diff 158
+  midi magicflute-17-aria-mids.zip/violoncello.mid: notes 0 -> 164, onset/pitch diff 164, full diff 164
+contacts: 0 -> 1060; only parent 0 (); only state 1060 (accxcurve 38, barxbeam 46, barxcurve 28, barxhead 23, barxledger 4, barxstem 7, beamxhline 6, beamxledger 5, brtipxdiag 24, curvexcurve 2, diagxdiag 2, diagxstaff 208, dynxtext 7, flagxhead 4, flagxledger 110, hlinexstem 80, staffxstaff 2, stemxstem 464)
+
+=== pict-0-c2acfd8 (base) c2acfd8f8 MussorgskyM/pictures-at-an-exhibition
+status: failed
+warning lines: 4
+  3 x Not smart enough to convert subdivideBeams.
+  1 x fatal error: cannot find music object: MarkEvent
+contacts: 0 ()
+
+=== pict-1-4448e12 (commit) 4448e1204 MussorgskyM/pictures-at-an-exhibition
+status: ok
+warning lines: 3
+parent pict-0-c2acfd8: status failed
+  warning 1 -> 0: fatal error: cannot find music object: MarkEvent
+files: 0 same, 0 differ, only parent [], only state ['pictures-at-an-exhibition-a4.pdf', 'pictures-at-an-exhibition-let.pdf', 'pictures-at-an-exhibition-lys.zip', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-andante.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/ballet.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-meno.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/header.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/pictures-at-an-exhibition-all.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-1.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-2.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-3.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-4.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-5.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-6.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/shape-tie-column.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/tuileries.ly', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ly', 'pictures-at-an-exhibition-mids.zip', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-1.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-10.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-11.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-12.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-13.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-14.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-15.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-2.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-3.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-4.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-5.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-6.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-7.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-8.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-9.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all.mid', 'pictures-at-an-exhibition-preview.png']
+  pages pictures-at-an-exhibition-a4.pdf: 0 -> 44, changed []
+  pages pictures-at-an-exhibition-let.pdf: 0 -> 46, changed []
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-1.mid: notes 0 -> 981, onset/pitch diff 981, full diff 981
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-10.mid: notes 0 -> 726, onset/pitch diff 726, full diff 726
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-11.mid: notes 0 -> 1681, onset/pitch diff 1681, full diff 1681
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-12.mid: notes 0 -> 134, onset/pitch diff 134, full diff 134
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-13.mid: notes 0 -> 1207, onset/pitch diff 1207, full diff 1207
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-14.mid: notes 0 -> 2921, onset/pitch diff 2921, full diff 2921
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-15.mid: notes 0 -> 2486, onset/pitch diff 2486, full diff 2486
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-2.mid: notes 0 -> 213, onset/pitch diff 213, full diff 213
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-3.mid: notes 0 -> 1158, onset/pitch diff 1158, full diff 1158
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-4.mid: notes 0 -> 159, onset/pitch diff 159, full diff 159
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-5.mid: notes 0 -> 651, onset/pitch diff 651, full diff 651
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-6.mid: notes 0 -> 980, onset/pitch diff 980, full diff 980
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-7.mid: notes 0 -> 216, onset/pitch diff 216, full diff 216
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-8.mid: notes 0 -> 1137, onset/pitch diff 1137, full diff 1137
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-9.mid: notes 0 -> 848, onset/pitch diff 848, full diff 848
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all.mid: notes 0 -> 675, onset/pitch diff 675, full diff 675
+contacts: 0 -> 7437; only parent 0 (); only state 7437 (accxacc 34, accxbeam 5, accxcurve 127, accxflag 4, accxledger 38, arpxbar 27, barxbeam 1117, barxcurve 347, barxdiag 20, barxdyn 4, barxhead 987, barxstem 28, barxtext 6, clefxdot 2, curvexcurve 8, curvexdiag 1, curvexdot 26, curvexflag 34, curvexhead 8, curvexledger 155, curvexstem 165, dashedxdiag 42, dashedxstem 24, diagxdiag 76, diagxhline 91, diagxledger 13, diagxstaff 566, dynxtext 5, flagxhead 672, flagxledger 74, flagxscript 1, headxhline 23, hlinexstem 17, scriptxstaff 50, staffxtext 10, stemxstem 2630)
+
+=== pict-2-80f3d48 (commit) 80f3d48b6 MussorgskyM/pictures-at-an-exhibition
+status: ok
+warning lines: 2
+parent pict-1-4448e12: status ok
+  warning 3 -> 2: Not smart enough to convert subdivideBeams.
+files: 40 same, 5 differ, only parent [], only state []
+  differs: pictures-at-an-exhibition-a4.pdf
+  differs: pictures-at-an-exhibition-let.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ly
+  differs: pictures-at-an-exhibition-preview.png
+  pages pictures-at-an-exhibition-a4.pdf: 44 -> 44, changed [19, 21]
+  pages pictures-at-an-exhibition-let.pdf: 46 -> 46, changed [20, 22, 23]
+contacts: 7437 -> 7437; only parent 0 (); only state 0 ()
+
+=== pict-3-e34ac33 (commit) e34ac3341 MussorgskyM/pictures-at-an-exhibition
+status: ok
+warning lines: 2
+parent pict-2-80f3d48: status ok
+files: 41 same, 4 differ, only parent [], only state []
+  differs: pictures-at-an-exhibition-a4.pdf
+  differs: pictures-at-an-exhibition-let.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
+  pages pictures-at-an-exhibition-a4.pdf: 44 -> 44, changed [33]
+  pages pictures-at-an-exhibition-let.pdf: 46 -> 46, changed [34]
+contacts: 7437 -> 7434; only parent 61 (accxacc 2, barxbeam 9, barxdyn 2, barxhead 9, flagxhead 10, scriptxstaff 2, stemxstem 27); only state 58 (accxacc 2, barxbeam 10, barxhead 10, flagxhead 10, scriptxstaff 2, stemxstem 24)
+
+=== pict-4-7cbb27a (commit) 7cbb27a41 MussorgskyM/pictures-at-an-exhibition
+status: ok
+warning lines: 2
+parent pict-3-e34ac33: status ok
+files: 41 same, 4 differ, only parent [], only state []
+  differs: pictures-at-an-exhibition-a4.pdf
+  differs: pictures-at-an-exhibition-let.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
+  pages pictures-at-an-exhibition-a4.pdf: 44 -> 44, changed [30]
+  pages pictures-at-an-exhibition-let.pdf: 46 -> 46, changed [31]
+contacts: 7434 -> 7436; only parent 0 (); only state 2 (curvexcurve 2)
+
+=== pict-5-1def618 (commit) 1def6188e MussorgskyM/pictures-at-an-exhibition
+status: ok
+warning lines: 2
+parent pict-4-7cbb27a: status ok
+files: 41 same, 4 differ, only parent [], only state []
+  differs: pictures-at-an-exhibition-a4.pdf
+  differs: pictures-at-an-exhibition-let.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+  pages pictures-at-an-exhibition-a4.pdf: 44 -> 44, changed [40]
+  pages pictures-at-an-exhibition-let.pdf: 46 -> 46, changed [41]
+contacts: 7436 -> 7436; only parent 8 (curvexhead 8); only state 8 (curvexledger 8)
+
+=== pict-6-5ceff2b (commit) 5ceff2ba7 MussorgskyM/pictures-at-an-exhibition
+status: ok
+warning lines: 2
+parent pict-5-1def618: status ok
+files: 24 same, 4 differ, only parent ['pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/pictures-at-an-exhibition-all.ly', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-1.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-10.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-11.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-12.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-13.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-14.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-15.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-2.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-3.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-4.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-5.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-6.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-7.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-8.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-9.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all.mid'], only state ['pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/pictures-at-an-exhibition.ly', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-1.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-10.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-11.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-12.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-13.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-14.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-15.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-2.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-3.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-4.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-5.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-6.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-7.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-8.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-9.mid', 'pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition.mid']
+  differs: pictures-at-an-exhibition-a4.pdf
+  differs: pictures-at-an-exhibition-let.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-mids.zip
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-1.mid: notes 0 -> 981, onset/pitch diff 981, full diff 981
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-10.mid: notes 0 -> 726, onset/pitch diff 726, full diff 726
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-11.mid: notes 0 -> 1681, onset/pitch diff 1681, full diff 1681
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-12.mid: notes 0 -> 134, onset/pitch diff 134, full diff 134
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-13.mid: notes 0 -> 1207, onset/pitch diff 1207, full diff 1207
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-14.mid: notes 0 -> 2921, onset/pitch diff 2921, full diff 2921
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-15.mid: notes 0 -> 2486, onset/pitch diff 2486, full diff 2486
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-2.mid: notes 0 -> 213, onset/pitch diff 213, full diff 213
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-3.mid: notes 0 -> 1158, onset/pitch diff 1158, full diff 1158
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-4.mid: notes 0 -> 159, onset/pitch diff 159, full diff 159
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-5.mid: notes 0 -> 651, onset/pitch diff 651, full diff 651
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-6.mid: notes 0 -> 980, onset/pitch diff 980, full diff 980
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-7.mid: notes 0 -> 216, onset/pitch diff 216, full diff 216
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-8.mid: notes 0 -> 1137, onset/pitch diff 1137, full diff 1137
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-9.mid: notes 0 -> 848, onset/pitch diff 848, full diff 848
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-1.mid: notes 981 -> 0, onset/pitch diff 981, full diff 981
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-10.mid: notes 726 -> 0, onset/pitch diff 726, full diff 726
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-11.mid: notes 1681 -> 0, onset/pitch diff 1681, full diff 1681
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-12.mid: notes 134 -> 0, onset/pitch diff 134, full diff 134
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-13.mid: notes 1207 -> 0, onset/pitch diff 1207, full diff 1207
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-14.mid: notes 2921 -> 0, onset/pitch diff 2921, full diff 2921
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-15.mid: notes 2486 -> 0, onset/pitch diff 2486, full diff 2486
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-2.mid: notes 213 -> 0, onset/pitch diff 213, full diff 213
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-3.mid: notes 1158 -> 0, onset/pitch diff 1158, full diff 1158
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-4.mid: notes 159 -> 0, onset/pitch diff 159, full diff 159
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-5.mid: notes 651 -> 0, onset/pitch diff 651, full diff 651
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-6.mid: notes 980 -> 0, onset/pitch diff 980, full diff 980
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-7.mid: notes 216 -> 0, onset/pitch diff 216, full diff 216
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-8.mid: notes 1137 -> 0, onset/pitch diff 1137, full diff 1137
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all-9.mid: notes 848 -> 0, onset/pitch diff 848, full diff 848
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition-all.mid: notes 675 -> 0, onset/pitch diff 675, full diff 675
+  midi pictures-at-an-exhibition-mids.zip/pictures-at-an-exhibition.mid: notes 0 -> 675, onset/pitch diff 675, full diff 675
+contacts: 7436 -> 7436; only parent 0 (); only state 0 ()
+
+=== pict-7-6619e86 (commit) 6619e8683 MussorgskyM/pictures-at-an-exhibition
+status: ok
+warning lines: 2
+parent pict-6-5ceff2b: status ok
+files: 24 same, 19 differ, only parent ['pictures-at-an-exhibition-a4.pdf', 'pictures-at-an-exhibition-let.pdf'], only state ['pictures-at-an-exhibition-a4-pdfs.zip', 'pictures-at-an-exhibition-a4-pdfs.zip/baba.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/ballet.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/bydlo.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/catacombae.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/gnomus.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/great-gate.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/il-vecchio-castello.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/limoges.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/promenade-1.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/promenade-2.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/promenade-3.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/promenade-4.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/promenade-5.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/promenade-6.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/tuileries.pdf', 'pictures-at-an-exhibition-a4-pdfs.zip/two-jews.pdf', 'pictures-at-an-exhibition-let-pdfs.zip', 'pictures-at-an-exhibition-let-pdfs.zip/baba.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/ballet.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/bydlo.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/catacombae.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/gnomus.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/great-gate.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/il-vecchio-castello.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/limoges.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/promenade-1.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/promenade-2.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/promenade-3.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/promenade-4.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/promenade-5.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/promenade-6.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/tuileries.pdf', 'pictures-at-an-exhibition-let-pdfs.zip/two-jews.pdf', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/ballet.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-1.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-2.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-3.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-4.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-5.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-6.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/tuileries.ily', 'pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ily', 'pictures-at-an-exhibition-mids.zip/baba.mid', 'pictures-at-an-exhibition-mids.zip/ballet.mid', 'pictures-at-an-exhibition-mids.zip/bydlo.mid', 'pictures-at-an-exhibition-mids.zip/catacombae.mid', 'pictures-at-an-exhibition-mids.zip/gnomus.mid', 'pictures-at-an-exhibition-mids.zip/great-gate.mid', 'pictures-at-an-exhibition-mids.zip/il-vecchio-castello.mid', 'pictures-at-an-exhibition-mids.zip/limoges.mid', 'pictures-at-an-exhibition-mids.zip/promenade-1.mid', 'pictures-at-an-exhibition-mids.zip/promenade-2.mid', 'pictures-at-an-exhibition-mids.zip/promenade-3.mid', 'pictures-at-an-exhibition-mids.zip/promenade-4.mid', 'pictures-at-an-exhibition-mids.zip/promenade-5.mid', 'pictures-at-an-exhibition-mids.zip/promenade-6.mid', 'pictures-at-an-exhibition-mids.zip/tuileries.mid', 'pictures-at-an-exhibition-mids.zip/two-jews.mid']
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/ballet.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/pictures-at-an-exhibition.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-1.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-2.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-3.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-4.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-5.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-6.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/tuileries.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ly
+  differs: pictures-at-an-exhibition-mids.zip
+  pages pictures-at-an-exhibition-a4-pdfs.zip/baba.pdf: 0 -> 7, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/ballet.pdf: 0 -> 3, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/bydlo.pdf: 0 -> 2, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/catacombae.pdf: 0 -> 1, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/gnomus.pdf: 0 -> 3, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/great-gate.pdf: 0 -> 5, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/il-vecchio-castello.pdf: 0 -> 3, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/limoges.pdf: 0 -> 5, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf: 0 -> 44, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/promenade-1.pdf: 0 -> 2, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/promenade-2.pdf: 0 -> 1, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/promenade-3.pdf: 0 -> 1, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/promenade-4.pdf: 0 -> 1, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/promenade-5.pdf: 0 -> 2, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/promenade-6.pdf: 0 -> 2, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/tuileries.pdf: 0 -> 2, changed []
+  pages pictures-at-an-exhibition-a4-pdfs.zip/two-jews.pdf: 0 -> 4, changed []
+  pages pictures-at-an-exhibition-a4.pdf: 44 -> 0, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/baba.pdf: 0 -> 7, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/ballet.pdf: 0 -> 3, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/bydlo.pdf: 0 -> 2, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/catacombae.pdf: 0 -> 1, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/gnomus.pdf: 0 -> 3, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/great-gate.pdf: 0 -> 6, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/il-vecchio-castello.pdf: 0 -> 3, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/limoges.pdf: 0 -> 5, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf: 0 -> 46, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/promenade-1.pdf: 0 -> 2, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/promenade-2.pdf: 0 -> 1, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/promenade-3.pdf: 0 -> 1, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/promenade-4.pdf: 0 -> 1, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/promenade-5.pdf: 0 -> 2, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/promenade-6.pdf: 0 -> 2, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/tuileries.pdf: 0 -> 2, changed []
+  pages pictures-at-an-exhibition-let-pdfs.zip/two-jews.pdf: 0 -> 4, changed []
+  pages pictures-at-an-exhibition-let.pdf: 46 -> 0, changed []
+  midi pictures-at-an-exhibition-mids.zip/baba.mid: notes 0 -> 2921, onset/pitch diff 2921, full diff 2921
+  midi pictures-at-an-exhibition-mids.zip/ballet.mid: notes 0 -> 1137, onset/pitch diff 1137, full diff 1137
+  midi pictures-at-an-exhibition-mids.zip/bydlo.mid: notes 0 -> 980, onset/pitch diff 980, full diff 980
+  midi pictures-at-an-exhibition-mids.zip/catacombae.mid: notes 0 -> 134, onset/pitch diff 134, full diff 134
+  midi pictures-at-an-exhibition-mids.zip/gnomus.mid: notes 0 -> 981, onset/pitch diff 981, full diff 981
+  midi pictures-at-an-exhibition-mids.zip/great-gate.mid: notes 0 -> 2486, onset/pitch diff 2486, full diff 2486
+  midi pictures-at-an-exhibition-mids.zip/il-vecchio-castello.mid: notes 0 -> 1158, onset/pitch diff 1158, full diff 1158
+  midi pictures-at-an-exhibition-mids.zip/limoges.mid: notes 0 -> 1681, onset/pitch diff 1681, full diff 1681
+  midi pictures-at-an-exhibition-mids.zip/promenade-1.mid: notes 0 -> 675, onset/pitch diff 675, full diff 675
+  midi pictures-at-an-exhibition-mids.zip/promenade-2.mid: notes 0 -> 213, onset/pitch diff 213, full diff 213
+  midi pictures-at-an-exhibition-mids.zip/promenade-3.mid: notes 0 -> 159, onset/pitch diff 159, full diff 159
+  midi pictures-at-an-exhibition-mids.zip/promenade-4.mid: notes 0 -> 216, onset/pitch diff 216, full diff 216
+  midi pictures-at-an-exhibition-mids.zip/promenade-5.mid: notes 0 -> 726, onset/pitch diff 726, full diff 726
+  midi pictures-at-an-exhibition-mids.zip/promenade-6.mid: notes 0 -> 1207, onset/pitch diff 1207, full diff 1207
+  midi pictures-at-an-exhibition-mids.zip/tuileries.mid: notes 0 -> 651, onset/pitch diff 651, full diff 651
+  midi pictures-at-an-exhibition-mids.zip/two-jews.mid: notes 0 -> 848, onset/pitch diff 848, full diff 848
+contacts: 7436 -> 14835; only parent 7436 (accxacc 34, accxbeam 5, accxcurve 127, accxflag 4, accxledger 38, arpxbar 27, barxbeam 1118, barxcurve 347, barxdiag 20, barxdyn 2, barxhead 988, barxstem 28, barxtext 6, clefxdot 2, curvexcurve 10, curvexdiag 1, curvexdot 26, curvexflag 34, curvexledger 163, curvexstem 165, dashedxdiag 42, dashedxstem 24, diagxdiag 76, diagxhline 91, diagxledger 13, diagxstaff 566, dynxtext 5, flagxhead 672, flagxledger 74, flagxscript 1, headxhline 23, hlinexstem 17, scriptxstaff 50, staffxtext 10, stemxstem 2627); only state 14835 (accxacc 68, accxbeam 10, accxcurve 254, accxflag 8, accxledger 76, arpxbar 54, barxbeam 2201, barxcurve 694, barxdiag 40, barxdyn 4, barxhead 1951, barxstem 55, barxtext 12, clefxdot 4, curvexcurve 20, curvexdiag 2, curvexdot 52, curvexflag 68, curvexledger 326, curvexstem 333, dashedxdiag 85, dashedxstem 47, diagxdiag 152, diagxhline 182, diagxledger 26, diagxstaff 1132, dynxtext 10, flagxhead 1344, flagxledger 148, flagxscript 2, headxhline 46, hlinexstem 34, scriptxstaff 100, staffxtext 20, stemxstem 5275)
+
+=== pict-8-fe86a99 (commit) fe86a995c MussorgskyM/pictures-at-an-exhibition
+status: ok
+warning lines: 0
+parent pict-7-6619e86: status ok
+  warning 2 -> 0: Not smart enough to convert subdivideBeams.
+files: 70 same, 41 differ, only parent [], only state []
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-andante.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/ballet.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/ballet.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-meno.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/header.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/pictures-at-an-exhibition.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-1.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-1.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-2.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-2.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-3.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-3.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-4.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-4.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-5.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-5.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-6.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-6.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/shape-tie-column.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/tuileries.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/tuileries.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ly
+contacts: 14835 -> 14835; only parent 0 (); only state 0 ()
+
+=== rach-0-c2acfd8 (base) c2acfd8f8 RachmaninoffS/O23/rach-prelude23-05
+status: failed
+warning lines: 2
+  1 x warning: the property 'tempoWholesPerMinuteAsMoment' is deprecated; use 'tempoWholesPerMinute'
+  1 x init.ly:L:C: error: Guile signaled an error for the expression beginning here
+contacts: 0 ()
+
+=== rach-1-415489c (commit) 415489cd6 RachmaninoffS/O23/rach-prelude23-05
+status: ok
+warning lines: 4
+parent rach-0-c2acfd8: status failed
+  warning 1 -> 0: init.ly:L:C: error: Guile signaled an error for the expression beginning here
+  warning 1 -> 0: warning: the property 'tempoWholesPerMinuteAsMoment' is deprecated; use 'tempoWholesPerMinute'
+  warning 0 -> 4: warning: too few pages: 6 (should have at least 7)
+files: 0 same, 0 differ, only parent [], only state ['rach-prelude23-05-a4.pdf', 'rach-prelude23-05-let.pdf', 'rach-prelude23-05-preview.png', 'rach-prelude23-05.ly', 'rach-prelude23-05.mid']
+  pages rach-prelude23-05-a4.pdf: 0 -> 6, changed []
+  pages rach-prelude23-05-let.pdf: 0 -> 6, changed []
+  midi rach-prelude23-05.mid: notes 0 -> 3858, onset/pitch diff 3858, full diff 3858
+contacts: 0 -> 797; only parent 0 (); only state 797 (accxacc 2, accxcurve 28, accxhead 2, accxtext 2, barxbeam 50, barxcurve 72, barxdiag 4, barxdyn 3, barxhead 40, barxledger 6, barxstem 8, barxtext 1, beamxscript 2, curvexledger 11, curvexrest 1, curvexscript 2, curvexstem 32, diagxdiag 26, diagxstaff 24, flagxhead 118, headxhline 14, scriptxstaff 2, staffxtext 18, stemxstem 329)
+
+=== rach-2-b293204 (commit) b29320421 RachmaninoffS/O23/rach-prelude23-05
+status: ok
+warning lines: 0
+parent rach-1-415489c: status ok
+  warning 4 -> 0: warning: too few pages: 6 (should have at least 7)
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 6 -> 7, changed [1, 2, 3, 4, 5, 6]
+  pages rach-prelude23-05-let.pdf: 6 -> 7, changed [1, 2, 3, 4, 5, 6]
+contacts: 797 -> 780; only parent 797 (accxacc 2, accxcurve 28, accxhead 2, accxtext 2, barxbeam 50, barxcurve 72, barxdiag 4, barxdyn 3, barxhead 40, barxledger 6, barxstem 8, barxtext 1, beamxscript 2, curvexledger 11, curvexrest 1, curvexscript 2, curvexstem 32, diagxdiag 26, diagxstaff 24, flagxhead 118, headxhline 14, scriptxstaff 2, staffxtext 18, stemxstem 329); only state 780 (accxacc 2, accxcurve 28, accxhead 2, accxtext 2, barxbeam 46, barxcurve 72, barxdiag 4, barxdyn 3, barxhead 37, barxledger 6, barxstem 8, barxtext 1, beamxscript 2, curvexledger 11, curvexrest 1, curvexscript 2, curvexstem 32, diagxdiag 26, diagxstaff 24, flagxhead 118, headxhline 12, scriptxstaff 2, staffxtext 18, stemxstem 321)
+
+=== rach-3-001c707 (commit) 001c70757 RachmaninoffS/O23/rach-prelude23-05
+status: ok
+warning lines: 0
+parent rach-2-b293204: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [1]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [1]
+contacts: 780 -> 766; only parent 14 (staffxtext 14); only state 0 ()
+
+=== rach-4-f110b21 (commit) f110b215c RachmaninoffS/O23/rach-prelude23-05
+status: ok
+warning lines: 0
+parent rach-3-001c707: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [4]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [4]
+contacts: 766 -> 755; only parent 55 (curvexstem 3, diagxdiag 4, stemxstem 48); only state 44 (curvexstem 1, diagxdiag 4, stemxstem 39)
+
+=== rach-5-a275af1 (commit) a275af1e7 RachmaninoffS/O23/rach-prelude23-05
+status: ok
+warning lines: 0
+parent rach-4-f110b21: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [5]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [5]
+contacts: 755 -> 749; only parent 6 (accxtext 2, staffxtext 4); only state 0 ()
+
+=== rach-6-b27ae27 (commit) b27ae275a RachmaninoffS/O23/rach-prelude23-05
+status: ok
+warning lines: 0
+parent rach-5-a275af1: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [5]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [5]
+contacts: 749 -> 753; only parent 119 (accxacc 2, accxcurve 14, barxbeam 2, barxcurve 4, barxdyn 2, barxhead 2, barxstem 1, curvexledger 2, curvexstem 4, diagxdiag 6, flagxhead 36, stemxstem 44); only state 123 (accxacc 2, accxcurve 14, barxbeam 2, barxcurve 4, barxhead 2, barxstem 1, curvexledger 2, curvexstem 4, diagxdiag 6, dynxhead 1, flagxhead 36, stemxstem 49)
+
+=== erl-0-c2acfd8 (base) c2acfd8f8 SchubertF/D328/Erlkoenig_alt
+status: failed
+warning lines: 8
+  7 x Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly:L:C: warning: unknown crescendo style: dashed-line
+  1 x lilypond: page-breaking.cc:1125: void Page_breaking::line_divisions_rec(vsize, const Line_division&, const Line_division&, Line_division*): Assertion `my_index == 0' failed.
+contacts: 0 ()
+
+=== erl-1-6c37105 (commit) 6c371058c SchubertF/D328/Erlkoenig_alt
+status: failed
+warning lines: 8
+parent erl-0-c2acfd8: status failed
+files: 0 same, 0 differ, only parent [], only state []
+contacts: 0 -> 0; only parent 0 (); only state 0 ()
+
+=== erl-2-dc3d29c (commit) dc3d29c84 SchubertF/D328/Erlkoenig_alt
+status: ok
+warning lines: 14
+parent erl-1-6c37105: status failed
+  warning 7 -> 14: Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly:L:C: warning: unknown crescendo style: dashed-line
+  warning 1 -> 0: lilypond: page-breaking.cc:1125: void Page_breaking::line_divisions_rec(vsize, const Line_division&, const Line_division&, Line_division*): Assertion `my_index == 0' failed.
+files: 0 same, 0 differ, only parent [], only state ['Erlkoenig_alt-a4.pdf', 'Erlkoenig_alt-let.pdf', 'Erlkoenig_alt-lys.zip', 'Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.A1MelodieNotes.include.meloNote.ly', 'Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.A2MelodieDynamiques.include.meloDynMidi.ly', 'Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.BPoeme.include.poeme.ly', 'Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C1PianoHautNotes.include.pianoHautNote.ly', 'Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C2PianoBasNotes.include.pianoBasNoteABC.ly', 'Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly', 'Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C4PianoDynamiquesMidi.include.pianoHautDynMidi.ly', 'Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly', 'Erlkoenig_alt-preview.png', 'Erlkoenig_alt.mid']
+  pages Erlkoenig_alt-a4.pdf: 0 -> 7, changed []
+  pages Erlkoenig_alt-let.pdf: 0 -> 7, changed []
+  midi Erlkoenig_alt.mid: notes 0 -> 5581, onset/pitch diff 5581, full diff 5581
+contacts: 0 -> 500; only parent 0 (); only state 500 (accxcurve 18, accxledger 2, barxbeam 35, barxcurve 43, barxdiag 10, barxhead 45, barxtext 5, beamxbeam 5, beamxhline 5, beamxledger 4, beamxtext 4, clefxtext 44, curvexdyn 3, curvexstem 2, diagxdiag 14, diagxstaff 34, dynxtext 4, flagxhead 30, hlinexstem 8, scriptxstaff 30, staffxtext 8, stemxstem 135, stemxtext 4, textxtext 8)
+
+=== erl-3-b3c47a4 (commit) b3c47a4f1 SchubertF/D328/Erlkoenig_alt
+status: ok
+warning lines: 14
+parent erl-2-dc3d29c: status ok
+files: 7 same, 6 differ, only parent [], only state []
+  differs: Erlkoenig_alt-a4.pdf
+  differs: Erlkoenig_alt-let.pdf
+  differs: Erlkoenig_alt-lys.zip
+  differs: Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C2PianoBasNotes.include.pianoBasNoteABC.ly
+  differs: Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly
+  differs: Erlkoenig_alt-preview.png
+  pages Erlkoenig_alt-a4.pdf: 7 -> 7, changed [1]
+  pages Erlkoenig_alt-let.pdf: 7 -> 7, changed [1]
+contacts: 500 -> 488; only parent 16 (beamxtext 4, staffxtext 8, stemxtext 4); only state 4 (staffxtext 4)
+
+=== erl-4-cab8398 (commit) cab8398c6 SchubertF/D328/Erlkoenig_alt
+status: ok
+warning lines: 14
+parent erl-3-b3c47a4: status ok
+files: 9 same, 4 differ, only parent [], only state []
+  differs: Erlkoenig_alt-a4.pdf
+  differs: Erlkoenig_alt-let.pdf
+  differs: Erlkoenig_alt-lys.zip
+  differs: Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly
+  pages Erlkoenig_alt-a4.pdf: 7 -> 7, changed [2, 5]
+  pages Erlkoenig_alt-let.pdf: 7 -> 7, changed [2, 5]
+contacts: 488 -> 485; only parent 3 (curvexdyn 3); only state 0 ()
+
+=== erl-5-5339d6b (commit) 5339d6bb8 SchubertF/D328/Erlkoenig_alt
+status: ok
+warning lines: 0
+parent erl-4-cab8398: status ok
+  warning 14 -> 0: Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly:L:C: warning: unknown crescendo style: dashed-line
+files: 5 same, 8 differ, only parent [], only state []
+  differs: Erlkoenig_alt-a4.pdf
+  differs: Erlkoenig_alt-let.pdf
+  differs: Erlkoenig_alt-lys.zip
+  differs: Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.A1MelodieNotes.include.meloNote.ly
+  differs: Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C1PianoHautNotes.include.pianoHautNote.ly
+  differs: Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C2PianoBasNotes.include.pianoBasNoteABC.ly
+  differs: Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C3PianoDynamiques.include.pianoDynPart.ly
+  differs: Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly
+  pages Erlkoenig_alt-a4.pdf: 7 -> 7, changed [2, 4, 5, 6]
+  pages Erlkoenig_alt-let.pdf: 7 -> 7, changed [2, 4, 5, 6]
+contacts: 485 -> 473; only parent 139 (barxbeam 20, barxcurve 4, barxdiag 2, barxhead 20, barxtext 2, beamxbeam 3, beamxhline 4, clefxtext 4, diagxdiag 4, dynxtext 4, flagxhead 20, scriptxstaff 6, stemxstem 46); only state 127 (barxbeam 15, barxcurve 4, barxdiag 6, barxhead 15, beamxbeam 1, clefxtext 4, diagxdiag 15, flagxhead 20, scriptxstaff 6, stemxstem 41)
+
+=== claro-0-c2acfd8 (base) c2acfd8f8 TarregaF/claro-de-luna
+status: failed
+warning lines: 46
+  40 x claro-de-luna.ly:L:C: error: not a duration
+  2 x claro-de-luna.ly:L:C: warning: bar check failed at: 5/6
+  1 x claro-de-luna.ly:L:C: error: Guile signaled an error for the expression beginning here
+  1 x Syntax error:
+  1 x unknown location: source expression failed to match any pattern in form include
+  1 x fatal error: failed files: "claro-de-luna.ly"
+contacts: 0 ()
+
+=== claro-1-0c458e6 (commit) 0c458e6ef TarregaF/claro-de-luna
+status: ok
+warning lines: 0
+parent claro-0-c2acfd8: status failed
+  warning 1 -> 0: Syntax error:
+  warning 1 -> 0: claro-de-luna.ly:L:C: error: Guile signaled an error for the expression beginning here
+  warning 40 -> 0: claro-de-luna.ly:L:C: error: not a duration
+  warning 2 -> 0: claro-de-luna.ly:L:C: warning: bar check failed at: 5/6
+  warning 1 -> 0: fatal error: failed files: "claro-de-luna.ly"
+  warning 1 -> 0: unknown location: source expression failed to match any pattern in form include
+files: 0 same, 0 differ, only parent [], only state ['claro-de-luna-a4.pdf', 'claro-de-luna-let.pdf', 'claro-de-luna-preview.png', 'claro-de-luna.ly', 'claro-de-luna.mid']
+  pages claro-de-luna-a4.pdf: 0 -> 4, changed []
+  pages claro-de-luna-let.pdf: 0 -> 4, changed []
+  midi claro-de-luna.mid: notes 0 -> 999, onset/pitch diff 999, full diff 999
+contacts: 0 -> 714; only parent 0 (); only state 714 (barxbeam 19, barxhead 24, barxstem 2, curvexcurve 2, curvexdot 2, curvexledger 14, curvexother 44, dashedxdiag 106, diagxdiag 28, fingxstaff 132, otherxstaff 82, stemxstem 259)
+
+=== conditor-0-c2acfd8 (base) c2acfd8f8 TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset
+status: failed
+warning lines: 6
+  1 x Not smart enough to convert VerticalAlignment #'forced-distance.
+  1 x Not smart enough to convert head-separation.
+  1 x Not smart enough to convert foot-separation.
+  1 x Titelouze-Conditor_alme_siderum-1er_verset.ly:L:C: error: Guile signaled an error for the expression beginning here
+  1 x warning: the property 'forced-distance' does not exist (perhaps a typing error)
+  1 x fatal error: failed files: "Titelouze-Conditor_alme_siderum-1er_verset.ly"
+contacts: 0 ()
+
+=== conditor-1-8823678 (commit) 882367818 TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset
+status: ok
+warning lines: 5
+parent conditor-0-c2acfd8: status failed
+  warning 1 -> 0: Titelouze-Conditor_alme_siderum-1er_verset.ly:L:C: error: Guile signaled an error for the expression beginning here
+  warning 1 -> 0: fatal error: failed files: "Titelouze-Conditor_alme_siderum-1er_verset.ly"
+  warning 1 -> 2: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+files: 0 same, 0 differ, only parent [], only state ['Titelouze-Conditor_alme_siderum-1er_verset-a4.pdf', 'Titelouze-Conditor_alme_siderum-1er_verset-let.pdf', 'Titelouze-Conditor_alme_siderum-1er_verset-preview.png', 'Titelouze-Conditor_alme_siderum-1er_verset.ly', 'Titelouze-Conditor_alme_siderum-1er_verset.mid']
+  pages Titelouze-Conditor_alme_siderum-1er_verset-a4.pdf: 0 -> 1, changed []
+  pages Titelouze-Conditor_alme_siderum-1er_verset-let.pdf: 0 -> 1, changed []
+  midi Titelouze-Conditor_alme_siderum-1er_verset.mid: notes 0 -> 564, onset/pitch diff 564, full diff 564
+contacts: 0 -> 96; only parent 0 (); only state 96 (barxcurve 15, diagxstaff 24, hlinexstem 8, stemxstem 41, textxtext 8)
+
+=== conditor-2-7e562f1 (commit) 7e562f123 TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset
+status: ok
+warning lines: 2
+parent conditor-1-8823678: status ok
+  warning 1 -> 0: Not smart enough to convert VerticalAlignment #'forced-distance.
+  warning 2 -> 0: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+files: 4 same, 1 differ, only parent [], only state []
+  differs: Titelouze-Conditor_alme_siderum-1er_verset.ly
+contacts: 96 -> 96; only parent 0 (); only state 0 ()
+
+=== conditor-3-eee42f2 (commit) eee42f2f1 TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset
+status: ok
+warning lines: 1
+parent conditor-2-7e562f1: status ok
+  warning 1 -> 0: Not smart enough to convert head-separation.
+files: 4 same, 1 differ, only parent [], only state []
+  differs: Titelouze-Conditor_alme_siderum-1er_verset.ly
+contacts: 96 -> 96; only parent 0 (); only state 0 ()
+
+=== veni-0-c2acfd8 (base) c2acfd8f8 TitelouzeJ/Veni_Creator-1er_verset
+status: failed
+warning lines: 2
+  1 x Veni_Creator-1er_verset.ly:L:C: error: unknown command: `\ae'
+  1 x fatal error: failed files: "Veni_Creator-1er_verset.ly"
+contacts: 0 ()
+
+=== veni-1-c1cad95 (commit) c1cad9545 TitelouzeJ/Veni_Creator-1er_verset
+status: ok
+warning lines: 0
+parent veni-0-c2acfd8: status failed
+  warning 1 -> 0: Veni_Creator-1er_verset.ly:L:C: error: unknown command: `\ae'
+  warning 1 -> 0: fatal error: failed files: "Veni_Creator-1er_verset.ly"
+files: 0 same, 0 differ, only parent [], only state ['Veni_Creator-1er_verset-a4.pdf', 'Veni_Creator-1er_verset-let.pdf', 'Veni_Creator-1er_verset-preview.png', 'Veni_Creator-1er_verset.ly', 'Veni_Creator-1er_verset.mid']
+  pages Veni_Creator-1er_verset-a4.pdf: 0 -> 2, changed []
+  pages Veni_Creator-1er_verset-let.pdf: 0 -> 2, changed []
+  midi Veni_Creator-1er_verset.mid: notes 0 -> 626, onset/pitch diff 626, full diff 626
+contacts: 0 -> 275; only parent 0 (); only state 275 (accxcurve 2, barxbeam 3, barxcurve 21, barxhead 3, beamxhline 3, beamxledger 7, diagxstaff 24, flagxhead 2, hlinexstem 8, stemxstem 202)
+
+=== veni-2-d00288d (commit) d00288da2 TitelouzeJ/Veni_Creator-1er_verset
+status: ok
+warning lines: 0
+parent veni-1-c1cad95: status ok
+files: 4 same, 1 differ, only parent [], only state []
+  differs: Veni_Creator-1er_verset.ly
+contacts: 275 -> 275; only parent 0 (); only state 0 ()
+
+=== trav-0-c2acfd8 (base) c2acfd8f8 VerdiG/Traviata_13
+status: failed
+warning lines: 4
+  1 x Not smart enough to convert edge-text settings for TextSpanner.
+  1 x Not smart enough to convert all settings related to dashed lines.
+  1 x \override ... #'style = #'dashed-line for dashed lines./home/runner/work/_temp/nix-shell.sxeNGn/tmp.jKBCkNxJT0/ly/Traviata_13/Traviata_13.ly:L:C: error: not a note name: d-º
+  1 x fatal error: failed files: "Traviata_13.ly"
+contacts: 0 ()
+
+=== trav-1-c2b4bb4 (commit) c2b4bb415 VerdiG/Traviata_13
+status: ok
+warning lines: 2
+parent trav-0-c2acfd8: status failed
+  warning 1 -> 0: \override ... #'style = #'dashed-line for dashed lines./home/runner/work/_temp/nix-shell.sxeNGn/tmp.jKBCkNxJT0/ly/Traviata_13/Traviata_13.ly:L:C: error: not a note name: d-º
+  warning 1 -> 0: fatal error: failed files: "Traviata_13.ly"
+files: 0 same, 0 differ, only parent [], only state ['Traviata_13-a4.pdf', 'Traviata_13-let.pdf', 'Traviata_13-preview.png', 'Traviata_13.ly', 'Traviata_13.mid']
+  pages Traviata_13-a4.pdf: 0 -> 12, changed []
+  pages Traviata_13-let.pdf: 0 -> 12, changed []
+  midi Traviata_13.mid: notes 0 -> 5538, onset/pitch diff 5538, full diff 5538
+contacts: 0 -> 2522; only parent 0 (); only state 2522 (accxacc 20, accxcurve 17, accxledger 8, barxbeam 323, barxcurve 30, barxdashed 23, barxdiag 46, barxdyn 5, barxflag 32, barxhead 346, barxledger 4, barxstem 18, barxtext 2, beamxcurve 2, curvexledger 9, curvexstem 71, dashedxdiag 15, dashedxstem 5, diagxdiag 24, diagxhline 6, diagxstaff 240, flagxhead 36, flagxledger 16, headxhline 24, headxother 4, hlinexstem 26, otherxstaff 16, otherxstem 4, stemxstem 1142, textxtext 8)
+
+=== trav-2-170d215 (commit) 170d21554 VerdiG/Traviata_13
+status: ok
+warning lines: 2
+parent trav-1-c2b4bb4: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_13-a4.pdf
+  differs: Traviata_13-let.pdf
+  differs: Traviata_13.ly
+  pages Traviata_13-a4.pdf: 12 -> 12, changed [2]
+  pages Traviata_13-let.pdf: 12 -> 12, changed [2]
+contacts: 2522 -> 2521; only parent 1 (barxdyn 1); only state 0 ()
+
+=== trav-3-8570c43 (commit) 8570c431f VerdiG/Traviata_13
+status: ok
+warning lines: 2
+parent trav-2-170d215: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_13-a4.pdf
+  differs: Traviata_13-let.pdf
+  differs: Traviata_13.ly
+  pages Traviata_13-a4.pdf: 12 -> 12, changed [2]
+  pages Traviata_13-let.pdf: 12 -> 12, changed [2]
+contacts: 2521 -> 2513; only parent 8 (headxother 4, otherxstaff 4); only state 0 ()
+
+=== trav-4-9aa1d93 (commit) 9aa1d9321 VerdiG/Traviata_13
+status: ok
+warning lines: 0
+parent trav-3-8570c43: status ok
+  warning 1 -> 0: Not smart enough to convert all settings related to dashed lines.
+  warning 1 -> 0: Not smart enough to convert edge-text settings for TextSpanner.
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_13-a4.pdf
+  differs: Traviata_13-let.pdf
+  differs: Traviata_13.ly
+  pages Traviata_13-a4.pdf: 12 -> 12, changed [11, 12]
+  pages Traviata_13-let.pdf: 12 -> 12, changed [11, 12]
+contacts: 2513 -> 2521; only parent 114 (barxbeam 2, barxdashed 23, barxhead 1, dashedxdiag 11, dashedxstem 1, diagxdiag 1, diagxstaff 20, stemxstem 55); only state 122 (barxbeam 2, barxdashed 18, barxhead 1, barxtext 9, dashedxdiag 10, dashedxstem 2, diagxdiag 1, diagxstaff 20, stemxstem 59)
+
+=== v-hwv-pb-p2 (variant) 874c92199 HandelGF/HWV370/hwv370 patch variants/hwv-pb-p2.diff
+status: failed
+warning lines: 14
+parent hwv-1-874c921: status ok
+  warning 8 -> 2: HWV370-violin-2.ly:L:C: warning: bar check failed at: -1/8
+  warning 8 -> 2: HWV370-violin-4.ly:L:C: warning: bar check failed at: -1/8
+  warning 0 -> 1: lilypond: page-breaking.cc:1125: void Page_breaking::line_divisions_rec(vsize, const Line_division&, const Line_division&, Line_division*): Assertion `my_index == 0' failed.
+  warning 8 -> 4: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+  warning 4 -> 1: warning: the property 'number-visibility' does not exist (perhaps a typing error)
+files: 0 same, 0 differ, only parent ['hwv370-a4-pdfs.zip', 'hwv370-a4-pdfs.zip/HWV370-score.pdf', 'hwv370-a4-pdfs.zip/HWV370-violin.pdf', 'hwv370-let-pdfs.zip', 'hwv370-let-pdfs.zip/HWV370-score.pdf', 'hwv370-let-pdfs.zip/HWV370-violin.pdf', 'hwv370-lys.zip', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-header.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-1.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-2.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-3.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-4.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-layout.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-score.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-1.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-2.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-3.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-4.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/Makefile', 'hwv370-lys.zip/hwv370/hwv370-lys/README.txt', 'hwv370-lys.zip/hwv370/hwv370-lys/defs.ly', 'hwv370-mids.zip', 'hwv370-mids.zip/HWV370-score-1.mid', 'hwv370-mids.zip/HWV370-score-2.mid', 'hwv370-mids.zip/HWV370-score-3.mid', 'hwv370-mids.zip/HWV370-score.mid', 'hwv370-mids.zip/HWV370-violin-1.mid', 'hwv370-mids.zip/HWV370-violin-2.mid', 'hwv370-mids.zip/HWV370-violin-3.mid', 'hwv370-mids.zip/HWV370-violin.mid', 'hwv370-preview.png'], only state []
+  pages hwv370-a4-pdfs.zip/HWV370-score.pdf: 10 -> 0, changed []
+  pages hwv370-a4-pdfs.zip/HWV370-violin.pdf: 4 -> 0, changed []
+  pages hwv370-let-pdfs.zip/HWV370-score.pdf: 11 -> 0, changed []
+  pages hwv370-let-pdfs.zip/HWV370-violin.pdf: 5 -> 0, changed []
+  midi hwv370-mids.zip/HWV370-score-1.mid: notes 1305 -> 0, onset/pitch diff 1305, full diff 1305
+  midi hwv370-mids.zip/HWV370-score-2.mid: notes 413 -> 0, onset/pitch diff 413, full diff 413
+  midi hwv370-mids.zip/HWV370-score-3.mid: notes 1489 -> 0, onset/pitch diff 1489, full diff 1489
+  midi hwv370-mids.zip/HWV370-score.mid: notes 1021 -> 0, onset/pitch diff 1021, full diff 1021
+  midi hwv370-mids.zip/HWV370-violin-1.mid: notes 506 -> 0, onset/pitch diff 506, full diff 506
+  midi hwv370-mids.zip/HWV370-violin-2.mid: notes 154 -> 0, onset/pitch diff 154, full diff 154
+  midi hwv370-mids.zip/HWV370-violin-3.mid: notes 520 -> 0, onset/pitch diff 520, full diff 520
+  midi hwv370-mids.zip/HWV370-violin.mid: notes 427 -> 0, onset/pitch diff 427, full diff 427
+contacts: 3820 -> 0; only parent 3820 (accxcurve 2, barxbeam 879, barxcurve 18, barxhead 519, barxstem 11, diagxstaff 440, flagxhead 87, hlinexstem 16, staffxtext 328, stemxstem 1488, textxtext 32); only state 0 ()
+
+=== v-hwv-pb-p3 (variant) 874c92199 HandelGF/HWV370/hwv370 patch variants/hwv-pb-p3.diff
+status: failed
+warning lines: 14
+parent hwv-1-874c921: status ok
+  warning 8 -> 2: HWV370-violin-2.ly:L:C: warning: bar check failed at: -1/8
+  warning 8 -> 2: HWV370-violin-4.ly:L:C: warning: bar check failed at: -1/8
+  warning 0 -> 1: lilypond: page-breaking.cc:1125: void Page_breaking::line_divisions_rec(vsize, const Line_division&, const Line_division&, Line_division*): Assertion `my_index == 0' failed.
+  warning 8 -> 4: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+  warning 4 -> 1: warning: the property 'number-visibility' does not exist (perhaps a typing error)
+files: 0 same, 0 differ, only parent ['hwv370-a4-pdfs.zip', 'hwv370-a4-pdfs.zip/HWV370-score.pdf', 'hwv370-a4-pdfs.zip/HWV370-violin.pdf', 'hwv370-let-pdfs.zip', 'hwv370-let-pdfs.zip/HWV370-score.pdf', 'hwv370-let-pdfs.zip/HWV370-violin.pdf', 'hwv370-lys.zip', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-header.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-1.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-2.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-3.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-4.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-layout.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-score.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-1.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-2.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-3.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-4.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/Makefile', 'hwv370-lys.zip/hwv370/hwv370-lys/README.txt', 'hwv370-lys.zip/hwv370/hwv370-lys/defs.ly', 'hwv370-mids.zip', 'hwv370-mids.zip/HWV370-score-1.mid', 'hwv370-mids.zip/HWV370-score-2.mid', 'hwv370-mids.zip/HWV370-score-3.mid', 'hwv370-mids.zip/HWV370-score.mid', 'hwv370-mids.zip/HWV370-violin-1.mid', 'hwv370-mids.zip/HWV370-violin-2.mid', 'hwv370-mids.zip/HWV370-violin-3.mid', 'hwv370-mids.zip/HWV370-violin.mid', 'hwv370-preview.png'], only state []
+  pages hwv370-a4-pdfs.zip/HWV370-score.pdf: 10 -> 0, changed []
+  pages hwv370-a4-pdfs.zip/HWV370-violin.pdf: 4 -> 0, changed []
+  pages hwv370-let-pdfs.zip/HWV370-score.pdf: 11 -> 0, changed []
+  pages hwv370-let-pdfs.zip/HWV370-violin.pdf: 5 -> 0, changed []
+  midi hwv370-mids.zip/HWV370-score-1.mid: notes 1305 -> 0, onset/pitch diff 1305, full diff 1305
+  midi hwv370-mids.zip/HWV370-score-2.mid: notes 413 -> 0, onset/pitch diff 413, full diff 413
+  midi hwv370-mids.zip/HWV370-score-3.mid: notes 1489 -> 0, onset/pitch diff 1489, full diff 1489
+  midi hwv370-mids.zip/HWV370-score.mid: notes 1021 -> 0, onset/pitch diff 1021, full diff 1021
+  midi hwv370-mids.zip/HWV370-violin-1.mid: notes 506 -> 0, onset/pitch diff 506, full diff 506
+  midi hwv370-mids.zip/HWV370-violin-2.mid: notes 154 -> 0, onset/pitch diff 154, full diff 154
+  midi hwv370-mids.zip/HWV370-violin-3.mid: notes 520 -> 0, onset/pitch diff 520, full diff 520
+  midi hwv370-mids.zip/HWV370-violin.mid: notes 427 -> 0, onset/pitch diff 427, full diff 427
+contacts: 3820 -> 0; only parent 3820 (accxcurve 2, barxbeam 879, barxcurve 18, barxhead 519, barxstem 11, diagxstaff 440, flagxhead 87, hlinexstem 16, staffxtext 328, stemxstem 1488, textxtext 32); only state 0 ()
+
+=== v-hwv-pb-p4 (variant) 874c92199 HandelGF/HWV370/hwv370 patch variants/hwv-pb-p4.diff
+status: failed
+warning lines: 14
+parent hwv-1-874c921: status ok
+  warning 8 -> 2: HWV370-violin-2.ly:L:C: warning: bar check failed at: -1/8
+  warning 8 -> 2: HWV370-violin-4.ly:L:C: warning: bar check failed at: -1/8
+  warning 0 -> 1: lilypond: page-breaking.cc:1125: void Page_breaking::line_divisions_rec(vsize, const Line_division&, const Line_division&, Line_division*): Assertion `my_index == 0' failed.
+  warning 8 -> 4: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+  warning 4 -> 1: warning: the property 'number-visibility' does not exist (perhaps a typing error)
+files: 0 same, 0 differ, only parent ['hwv370-a4-pdfs.zip', 'hwv370-a4-pdfs.zip/HWV370-score.pdf', 'hwv370-a4-pdfs.zip/HWV370-violin.pdf', 'hwv370-let-pdfs.zip', 'hwv370-let-pdfs.zip/HWV370-score.pdf', 'hwv370-let-pdfs.zip/HWV370-violin.pdf', 'hwv370-lys.zip', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-header.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-1.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-2.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-3.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-4.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-layout.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-score.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-1.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-2.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-3.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-4.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/Makefile', 'hwv370-lys.zip/hwv370/hwv370-lys/README.txt', 'hwv370-lys.zip/hwv370/hwv370-lys/defs.ly', 'hwv370-mids.zip', 'hwv370-mids.zip/HWV370-score-1.mid', 'hwv370-mids.zip/HWV370-score-2.mid', 'hwv370-mids.zip/HWV370-score-3.mid', 'hwv370-mids.zip/HWV370-score.mid', 'hwv370-mids.zip/HWV370-violin-1.mid', 'hwv370-mids.zip/HWV370-violin-2.mid', 'hwv370-mids.zip/HWV370-violin-3.mid', 'hwv370-mids.zip/HWV370-violin.mid', 'hwv370-preview.png'], only state []
+  pages hwv370-a4-pdfs.zip/HWV370-score.pdf: 10 -> 0, changed []
+  pages hwv370-a4-pdfs.zip/HWV370-violin.pdf: 4 -> 0, changed []
+  pages hwv370-let-pdfs.zip/HWV370-score.pdf: 11 -> 0, changed []
+  pages hwv370-let-pdfs.zip/HWV370-violin.pdf: 5 -> 0, changed []
+  midi hwv370-mids.zip/HWV370-score-1.mid: notes 1305 -> 0, onset/pitch diff 1305, full diff 1305
+  midi hwv370-mids.zip/HWV370-score-2.mid: notes 413 -> 0, onset/pitch diff 413, full diff 413
+  midi hwv370-mids.zip/HWV370-score-3.mid: notes 1489 -> 0, onset/pitch diff 1489, full diff 1489
+  midi hwv370-mids.zip/HWV370-score.mid: notes 1021 -> 0, onset/pitch diff 1021, full diff 1021
+  midi hwv370-mids.zip/HWV370-violin-1.mid: notes 506 -> 0, onset/pitch diff 506, full diff 506
+  midi hwv370-mids.zip/HWV370-violin-2.mid: notes 154 -> 0, onset/pitch diff 154, full diff 154
+  midi hwv370-mids.zip/HWV370-violin-3.mid: notes 520 -> 0, onset/pitch diff 520, full diff 520
+  midi hwv370-mids.zip/HWV370-violin.mid: notes 427 -> 0, onset/pitch diff 427, full diff 427
+contacts: 3820 -> 0; only parent 3820 (accxcurve 2, barxbeam 879, barxcurve 18, barxhead 519, barxstem 11, diagxstaff 440, flagxhead 87, hlinexstem 16, staffxtext 328, stemxstem 1488, textxtext 32); only state 0 ()
+
+=== v-hwv-pb-v3 (variant) 874c92199 HandelGF/HWV370/hwv370 patch variants/hwv-pb-v3.diff
+status: failed
+warning lines: 28
+parent hwv-1-874c921: status ok
+  warning 8 -> 6: HWV370-violin-2.ly:L:C: warning: bar check failed at: -1/8
+  warning 8 -> 6: HWV370-violin-4.ly:L:C: warning: bar check failed at: -1/8
+  warning 0 -> 1: lilypond: page-breaking.cc:1125: void Page_breaking::line_divisions_rec(vsize, const Line_division&, const Line_division&, Line_division*): Assertion `my_index == 0' failed.
+  warning 4 -> 3: warning: the property 'number-visibility' does not exist (perhaps a typing error)
+files: 0 same, 0 differ, only parent ['hwv370-a4-pdfs.zip', 'hwv370-a4-pdfs.zip/HWV370-score.pdf', 'hwv370-a4-pdfs.zip/HWV370-violin.pdf', 'hwv370-let-pdfs.zip', 'hwv370-let-pdfs.zip/HWV370-score.pdf', 'hwv370-let-pdfs.zip/HWV370-violin.pdf', 'hwv370-lys.zip', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-header.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-1.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-2.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-3.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-4.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-piano-layout.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-score.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-1.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-2.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-3.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin-4.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/HWV370-violin.ly', 'hwv370-lys.zip/hwv370/hwv370-lys/Makefile', 'hwv370-lys.zip/hwv370/hwv370-lys/README.txt', 'hwv370-lys.zip/hwv370/hwv370-lys/defs.ly', 'hwv370-mids.zip', 'hwv370-mids.zip/HWV370-score-1.mid', 'hwv370-mids.zip/HWV370-score-2.mid', 'hwv370-mids.zip/HWV370-score-3.mid', 'hwv370-mids.zip/HWV370-score.mid', 'hwv370-mids.zip/HWV370-violin-1.mid', 'hwv370-mids.zip/HWV370-violin-2.mid', 'hwv370-mids.zip/HWV370-violin-3.mid', 'hwv370-mids.zip/HWV370-violin.mid', 'hwv370-preview.png'], only state []
+  pages hwv370-a4-pdfs.zip/HWV370-score.pdf: 10 -> 0, changed []
+  pages hwv370-a4-pdfs.zip/HWV370-violin.pdf: 4 -> 0, changed []
+  pages hwv370-let-pdfs.zip/HWV370-score.pdf: 11 -> 0, changed []
+  pages hwv370-let-pdfs.zip/HWV370-violin.pdf: 5 -> 0, changed []
+  midi hwv370-mids.zip/HWV370-score-1.mid: notes 1305 -> 0, onset/pitch diff 1305, full diff 1305
+  midi hwv370-mids.zip/HWV370-score-2.mid: notes 413 -> 0, onset/pitch diff 413, full diff 413
+  midi hwv370-mids.zip/HWV370-score-3.mid: notes 1489 -> 0, onset/pitch diff 1489, full diff 1489
+  midi hwv370-mids.zip/HWV370-score.mid: notes 1021 -> 0, onset/pitch diff 1021, full diff 1021
+  midi hwv370-mids.zip/HWV370-violin-1.mid: notes 506 -> 0, onset/pitch diff 506, full diff 506
+  midi hwv370-mids.zip/HWV370-violin-2.mid: notes 154 -> 0, onset/pitch diff 154, full diff 154
+  midi hwv370-mids.zip/HWV370-violin-3.mid: notes 520 -> 0, onset/pitch diff 520, full diff 520
+  midi hwv370-mids.zip/HWV370-violin.mid: notes 427 -> 0, onset/pitch diff 427, full diff 427
+contacts: 3820 -> 0; only parent 3820 (accxcurve 2, barxbeam 879, barxcurve 18, barxhead 519, barxstem 11, diagxstaff 440, flagxhead 87, hlinexstem 16, staffxtext 328, stemxstem 1488, textxtext 32); only state 0 ()
+
+=== v-erl-bss (variant) dc3d29c84 SchubertF/D328/Erlkoenig_alt patch variants/erl-bss.diff
+status: ok
+warning lines: 14
+parent erl-2-dc3d29c: status ok
+files: 8 same, 5 differ, only parent [], only state []
+  differs: Erlkoenig_alt-a4.pdf
+  differs: Erlkoenig_alt-let.pdf
+  differs: Erlkoenig_alt-lys.zip
+  differs: Erlkoenig_alt-lys.zip/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig_alt.ly
+  differs: Erlkoenig_alt-preview.png
+  pages Erlkoenig_alt-a4.pdf: 7 -> 7, changed [1, 2, 3, 4, 5, 6, 7]
+  pages Erlkoenig_alt-let.pdf: 7 -> 7, changed [1, 2, 3, 4, 5, 6, 7]
+contacts: 500 -> 546; only parent 483 (accxcurve 18, accxledger 2, barxbeam 35, barxcurve 43, barxdiag 10, barxhead 45, barxtext 5, beamxbeam 5, beamxhline 5, beamxledger 4, beamxtext 4, clefxtext 44, curvexdyn 3, curvexstem 2, diagxdiag 14, diagxstaff 33, dynxtext 4, flagxhead 30, scriptxstaff 30, staffxtext 8, stemxstem 135, stemxtext 4); only state 529 (accxcurve 18, accxledger 2, barxbeam 30, barxcurve 42, barxdiag 12, barxhead 40, barxtext 4, beamxbeam 2, beamxhline 3, beamxledger 8, beamxtext 4, clefxtext 44, curvexdyn 2, curvexstem 2, diagxdiag 14, diagxstaff 41, diagxstem 2, dynxstaff 2, dynxtext 4, flagxhead 30, headxhline 8, hlinexstem 6, scriptxstaff 34, staffxtext 8, stemxstem 161, stemxtext 6)
+
+=== v-hor-f1 (variant) 4b3ef34de HoretzkyF/horetzky56 patch variants/hor-f1.diff
+status: ok
+warning lines: 0
+parent hor56-2-4b3ef34: status ok
+files: 1 same, 4 differ, only parent [], only state []
+  differs: horetzky56-a4.pdf
+  differs: horetzky56-let.pdf
+  differs: horetzky56-preview.png
+  differs: horetzky56.ly
+  pages horetzky56-a4.pdf: 1 -> 1, changed [1]
+  pages horetzky56-let.pdf: 1 -> 1, changed [1]
+contacts: 81 -> 85; only parent 0 (); only state 4 (barxdyn 2, dynxstaff 2)
+
+=== v-hor-f2 (variant) 4b3ef34de HoretzkyF/horetzky56 patch variants/hor-f2.diff
+status: ok
+warning lines: 0
+parent hor56-2-4b3ef34: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: horetzky56-a4.pdf
+  differs: horetzky56-let.pdf
+  differs: horetzky56.ly
+  pages horetzky56-a4.pdf: 1 -> 1, changed [1]
+  pages horetzky56-let.pdf: 1 -> 1, changed [1]
+contacts: 81 -> 83; only parent 0 (); only state 2 (dynxstaff 2)
+
+=== v-pict-sf2 (variant) fe86a995c MussorgskyM/pictures-at-an-exhibition patch variants/pict-sf2.diff
+status: ok
+warning lines: 0
+parent pict-8-fe86a99: status ok
+files: 103 same, 8 differ, only parent [], only state []
+  differs: pictures-at-an-exhibition-a4-pdfs.zip
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/baba.pdf
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip
+  differs: pictures-at-an-exhibition-let-pdfs.zip/baba.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
+  pages pictures-at-an-exhibition-a4-pdfs.zip/baba.pdf: 7 -> 7, changed [1]
+  pages pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf: 44 -> 44, changed [33]
+  pages pictures-at-an-exhibition-let-pdfs.zip/baba.pdf: 7 -> 7, changed [1]
+  pages pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf: 46 -> 46, changed [34]
+contacts: 14835 -> 14837; only parent 10 (dynxtext 10); only state 12 (dynxtext 12)
+
+=== v-pict-texty (variant) fe86a995c MussorgskyM/pictures-at-an-exhibition patch variants/pict-texty.diff
+status: ok
+warning lines: 0
+parent pict-8-fe86a99: status ok
+files: 103 same, 8 differ, only parent [], only state []
+  differs: pictures-at-an-exhibition-a4-pdfs.zip
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/catacombae.pdf
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip
+  differs: pictures-at-an-exhibition-let-pdfs.zip/catacombae.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily
+  pages pictures-at-an-exhibition-a4-pdfs.zip/catacombae.pdf: 1 -> 1, changed [1]
+  pages pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf: 44 -> 44, changed [30]
+  pages pictures-at-an-exhibition-let-pdfs.zip/catacombae.pdf: 1 -> 1, changed [1]
+  pages pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf: 46 -> 46, changed [31]
+contacts: 14835 -> 14835; only parent 2 (barxtext 2); only state 2 (barxtext 2)
+
+=== v-pict-slur-brio (variant) fe86a995c MussorgskyM/pictures-at-an-exhibition patch variants/pict-slur-brio.diff
+status: ok
+warning lines: 0
+parent pict-8-fe86a99: status ok
+files: 103 same, 8 differ, only parent [], only state []
+  differs: pictures-at-an-exhibition-a4-pdfs.zip
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/baba.pdf
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip
+  differs: pictures-at-an-exhibition-let-pdfs.zip/baba.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
+  pages pictures-at-an-exhibition-a4-pdfs.zip/baba.pdf: 7 -> 7, changed [3]
+  pages pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf: 44 -> 44, changed [35]
+  pages pictures-at-an-exhibition-let-pdfs.zip/baba.pdf: 7 -> 7, changed [3]
+  pages pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf: 46 -> 46, changed [36]
+contacts: 14835 -> 14837; only parent 44 (accxcurve 8, barxbeam 8, barxhead 4, barxstem 2, stemxstem 22); only state 46 (accxcurve 8, barxbeam 8, barxhead 4, barxstem 2, stemxstem 24)
+
+=== v-pict-slur-molto (variant) fe86a995c MussorgskyM/pictures-at-an-exhibition patch variants/pict-slur-molto.diff
+status: ok
+warning lines: 0
+parent pict-8-fe86a99: status ok
+files: 103 same, 8 differ, only parent [], only state []
+  differs: pictures-at-an-exhibition-a4-pdfs.zip
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/baba.pdf
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip
+  differs: pictures-at-an-exhibition-let-pdfs.zip/baba.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily
+  pages pictures-at-an-exhibition-a4-pdfs.zip/baba.pdf: 7 -> 7, changed [7]
+  pages pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf: 44 -> 44, changed [39]
+  pages pictures-at-an-exhibition-let-pdfs.zip/baba.pdf: 7 -> 7, changed [7]
+  pages pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf: 46 -> 46, changed [40]
+contacts: 14835 -> 14835; only parent 8 (accxcurve 8); only state 8 (accxcurve 8)
+
+=== v-pict-octtie (variant) fe86a995c MussorgskyM/pictures-at-an-exhibition patch variants/pict-octtie.diff
+status: ok
+warning lines: 0
+parent pict-8-fe86a99: status ok
+files: 103 same, 8 differ, only parent [], only state []
+  differs: pictures-at-an-exhibition-a4-pdfs.zip
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/great-gate.pdf
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip
+  differs: pictures-at-an-exhibition-let-pdfs.zip/great-gate.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+  pages pictures-at-an-exhibition-a4-pdfs.zip/great-gate.pdf: 5 -> 5, changed [1]
+  pages pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf: 44 -> 44, changed [40]
+  pages pictures-at-an-exhibition-let-pdfs.zip/great-gate.pdf: 6 -> 6, changed [1]
+  pages pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf: 46 -> 46, changed [41]
+contacts: 14835 -> 14859; only parent 8 (curvexledger 8); only state 32 (curvexhead 12, curvexledger 16, curvexstem 4)
+
+=== v-pict-shift (variant) fe86a995c MussorgskyM/pictures-at-an-exhibition patch variants/pict-shift.diff
+status: ok
+warning lines: 0
+parent pict-8-fe86a99: status ok
+files: 103 same, 8 differ, only parent [], only state []
+  differs: pictures-at-an-exhibition-a4-pdfs.zip
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/limoges.pdf
+  differs: pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip
+  differs: pictures-at-an-exhibition-let-pdfs.zip/limoges.pdf
+  differs: pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ily
+  pages pictures-at-an-exhibition-a4-pdfs.zip/limoges.pdf: 5 -> 5, changed [1]
+  pages pictures-at-an-exhibition-a4-pdfs.zip/pictures-at-an-exhibition.pdf: 44 -> 44, changed [25]
+  pages pictures-at-an-exhibition-let-pdfs.zip/limoges.pdf: 5 -> 5, changed [1]
+  pages pictures-at-an-exhibition-let-pdfs.zip/pictures-at-an-exhibition.pdf: 46 -> 46, changed [26]
+contacts: 14835 -> 14835; only parent 0 (); only state 0 ()
+
+=== v-rach-ff (variant) b27ae275a RachmaninoffS/O23/rach-prelude23-05 patch variants/rach-ff.diff
+status: ok
+warning lines: 2
+parent rach-6-b27ae27: status ok
+  warning 0 -> 1: warning: compressing over-full page by 0.3 staff-spaces
+  warning 0 -> 1: warning: page 3 has been compressed
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [3]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [3]
+contacts: 753 -> 757; only parent 129 (barxbeam 14, barxcurve 17, barxhead 12, barxstem 3, curvexledger 2, diagxdiag 2, flagxhead 18, headxhline 6, stemxstem 55); only state 133 (barxbeam 16, barxcurve 17, barxdyn 2, barxhead 13, barxstem 4, curvexledger 2, diagxdiag 2, diagxscript 4, dynxscript 2, flagxhead 18, headxhline 6, stemxstem 47)
+
+=== v-rach-ffy (variant) b27ae275a RachmaninoffS/O23/rach-prelude23-05 patch variants/rach-ffy.diff
+status: ok
+warning lines: 0
+parent rach-6-b27ae27: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [6]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [6]
+contacts: 753 -> 773; only parent 123 (barxbeam 8, barxcurve 20, barxdyn 1, barxhead 7, barxledger 5, barxstem 1, beamxscript 2, curvexrest 1, curvexstem 3, diagxdiag 2, flagxhead 8, scriptxstaff 2, stemxstem 63); only state 143 (barxbeam 12, barxcurve 20, barxdyn 1, barxhead 10, barxledger 5, barxstem 2, beamxscript 2, curvexrest 1, curvexstem 2, diagxdiag 2, flagxhead 8, scriptxstaff 2, stemxstem 76)
+
+=== v-rach-ffd (variant) b27ae275a RachmaninoffS/O23/rach-prelude23-05 patch variants/rach-ffd.diff
+status: ok
+warning lines: 0
+parent rach-6-b27ae27: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [6]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [6]
+contacts: 753 -> 753; only parent 0 (); only state 0 ()
+
+=== v-rach-acc (variant) b27ae275a RachmaninoffS/O23/rach-prelude23-05 patch variants/rach-acc.diff
+status: ok
+warning lines: 0
+parent rach-6-b27ae27: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [6]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [6]
+contacts: 753 -> 753; only parent 2 (scriptxstaff 2); only state 2 (restxscript 2)
+
+=== v-rach-s476 (variant) b27ae275a RachmaninoffS/O23/rach-prelude23-05 patch variants/rach-s476.diff
+status: ok
+warning lines: 0
+parent rach-6-b27ae27: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [5]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [5]
+contacts: 753 -> 775; only parent 81 (accxcurve 8, barxbeam 2, barxcurve 2, barxhead 2, barxstem 1, curvexledger 2, diagxdiag 2, dynxhead 1, flagxhead 30, stemxstem 31); only state 103 (accxcurve 8, barxbeam 10, barxcurve 2, barxhead 9, barxstem 5, curvexcurve 2, curvexledger 2, diagxdiag 2, flagxhead 30, stemxstem 33)
+
+=== v-rach-s619 (variant) b27ae275a RachmaninoffS/O23/rach-prelude23-05 patch variants/rach-s619.diff
+status: ok
+warning lines: 0
+parent rach-6-b27ae27: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [5]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [5]
+contacts: 753 -> 753; only parent 0 (); only state 0 ()
+
+=== v-rach-s621 (variant) b27ae275a RachmaninoffS/O23/rach-prelude23-05 patch variants/rach-s621.diff
+status: ok
+warning lines: 0
+parent rach-6-b27ae27: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [5]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [5]
+contacts: 753 -> 753; only parent 0 (); only state 0 ()
+
+=== v-rach-mdx (variant) b27ae275a RachmaninoffS/O23/rach-prelude23-05 patch variants/rach-mdx.diff
+status: ok
+warning lines: 0
+parent rach-6-b27ae27: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [5]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [5]
+contacts: 753 -> 772; only parent 118 (accxacc 2, accxcurve 14, barxbeam 1, barxcurve 2, barxhead 2, barxstem 1, curvexledger 2, curvexstem 4, diagxdiag 6, dynxhead 1, flagxhead 36, stemxstem 47); only state 137 (accxacc 2, accxcurve 14, barxbeam 1, barxcurve 2, barxhead 2, barxstem 1, curvexledger 2, curvexstem 4, diagxdiag 6, dynxhead 1, flagxhead 36, stemxstem 66)
+
+=== v-rach-pppd (variant) b27ae275a RachmaninoffS/O23/rach-prelude23-05 patch variants/rach-pppd.diff
+status: ok
+warning lines: 0
+parent rach-6-b27ae27: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: rach-prelude23-05-a4.pdf
+  differs: rach-prelude23-05-let.pdf
+  differs: rach-prelude23-05.ly
+  pages rach-prelude23-05-a4.pdf: 7 -> 7, changed [5]
+  pages rach-prelude23-05-let.pdf: 7 -> 7, changed [5]
+contacts: 753 -> 754; only parent 1 (dynxhead 1); only state 2 (barxdyn 2)
+
+=== v-trav-vel (variant) 9aa1d9321 VerdiG/Traviata_13 patch variants/trav-vel.diff
+status: ok
+warning lines: 0
+parent trav-4-9aa1d93: status ok
+files: 4 same, 1 differ, only parent [], only state []
+  differs: Traviata_13.ly
+contacts: 2521 -> 2521; only parent 0 (); only state 0 ()
+
+=== v-trav-tsp (variant) 9aa1d9321 VerdiG/Traviata_13 patch variants/trav-tsp.diff
+status: ok
+warning lines: 0
+parent trav-4-9aa1d93: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_13-a4.pdf
+  differs: Traviata_13-let.pdf
+  differs: Traviata_13.ly
+  pages Traviata_13-a4.pdf: 12 -> 12, changed [11, 12]
+  pages Traviata_13-let.pdf: 12 -> 12, changed [11, 12]
+contacts: 2521 -> 2522; only parent 38 (barxdashed 9, barxtext 4, dashedxdiag 1, dashedxstem 1, stemxstem 23); only state 39 (barxdashed 9, barxtext 4, dashedxdiag 2, stemxstem 24)
+
+=== v-pict-mme (variant) c2acfd8f8 MussorgskyM/pictures-at-an-exhibition patch variants/pict-mme.diff
+status: ok
+warning lines: 3
+parent pict-1-4448e12: status ok
+files: 39 same, 6 differ, only parent [], only state ['pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/multi-mark-engraver.ily']
+  differs: pictures-at-an-exhibition-a4.pdf
+  differs: pictures-at-an-exhibition-let.pdf
+  differs: pictures-at-an-exhibition-lys.zip
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+  differs: pictures-at-an-exhibition-lys.zip/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate.ly
+  pages pictures-at-an-exhibition-a4.pdf: 44 -> 44, changed [14, 43]
+  pages pictures-at-an-exhibition-let.pdf: 46 -> 46, changed [15, 44]
+contacts: 7437 -> 7437; only parent 1 (diagxstaff 1); only state 1 (diagxstaff 1)
+

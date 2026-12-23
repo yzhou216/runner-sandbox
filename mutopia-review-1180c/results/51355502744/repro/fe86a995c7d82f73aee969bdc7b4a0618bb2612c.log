@@ -1,0 +1,73 @@
+commit fe86a995c7d82f73aee969bdc7b4a0618bb2612c piece dir ftp/MussorgskyM/pictures-at-an-exhibition series 3.0 lowest 2.18.2
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily 
+
+Not smart enough to convert subdivideBeams.
+
+Context property 'subdivideBeams' used to rely on the value of
+'baseMoment' for the minimum subdivision interval.  Now, separate
+properties 'minimumBeamSubdivisionInterval',
+'maximumBeamSubdivisionInterval', and 'respectIncompleteBeams'
+specifically control beam subdivision intervals, whereas 'baseMoment' no
+longer has an effect.  The value of 'baseMoment' may implicitly change
+whenever a time signature changes or is first set, so preserving past
+behavior requires setting 'minimumBeamSubdivisionInterval' to the same
+value of 'baseMoment', even at each implicit setting of 'baseMoment',
+and setting 'respectIncompleteBeams' to true.
+Please refer to the manual for details, and update manually.
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-andante.ily 
+
+Not smart enough to convert subdivideBeams.
+
+Context property 'subdivideBeams' used to rely on the value of
+'baseMoment' for the minimum subdivision interval.  Now, separate
+properties 'minimumBeamSubdivisionInterval',
+'maximumBeamSubdivisionInterval', and 'respectIncompleteBeams'
+specifically control beam subdivision intervals, whereas 'baseMoment' no
+longer has an effect.  The value of 'baseMoment' may implicitly change
+whenever a time signature changes or is first set, so preserving past
+behavior requires setting 'minimumBeamSubdivisionInterval' to the same
+value of 'baseMoment', even at each implicit setting of 'baseMoment',
+and setting 'respectIncompleteBeams' to true.
+Please refer to the manual for details, and update manually.
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/ballet.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/ballet.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-meno.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/header.ily --from=2.18.2 --no-version
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/pictures-at-an-exhibition.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-1.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-1.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-2.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-2.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-3.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-3.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-4.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-4.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-5.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-5.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-6.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-6.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/shape-tie-column.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/tuileries.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/tuileries.ly 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ily 
+== ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ly 
+warning: Git tree '/home/runner/work/runner-sandbox/runner-sandbox/mutopia' is dirty
+traversed 40 files
+emitted 40 files for processing
+formatted 40 files (40 changed) in 302ms

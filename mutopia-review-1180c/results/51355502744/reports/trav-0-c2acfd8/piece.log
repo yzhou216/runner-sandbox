@@ -1,0 +1,13 @@
+
+Not smart enough to convert edge-text settings for TextSpanner.
+Use
+
+	\override TextSpanner #'bound-details #'right #'text = <right-text>
+	\override TextSpanner #'bound-details #'left #'text = <left-text>
+
+Not smart enough to convert all settings related to dashed lines.
+Use \override ... #'style = #'line for solid lines and
+	\override ... #'style = #'dashed-line for dashed lines./home/runner/work/_temp/nix-shell.sxeNGn/tmp.jKBCkNxJT0/ly/Traviata_13/Traviata_13.ly:208:102: error: not a note name: d-º
+  \once\override DynamicLineSpanner.padding = #1.5 ees-4\(\< des c b ees des ees f-1\) ges-4\( f ees 
+                                                                                                     d-º ees-2 f-1 ges aes\) |
+fatal error: failed files: "Traviata_13.ly"

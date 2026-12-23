@@ -1,0 +1,10 @@
+
+Not smart enough to convert edge-text settings for TextSpanner.
+Use
+
+	\override TextSpanner #'bound-details #'right #'text = <right-text>
+	\override TextSpanner #'bound-details #'left #'text = <left-text>
+
+Not smart enough to convert all settings related to dashed lines.
+Use \override ... #'style = #'line for solid lines and
+	\override ... #'style = #'dashed-line for dashed lines.

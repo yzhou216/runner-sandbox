@@ -1,0 +1,5 @@
+warning: the property 'tempoWholesPerMinuteAsMoment' is deprecated; use 'tempoWholesPerMinute'
+/nix/store/p5a1wj2hpx7bnrmam9ixvf3zhcpilx47-lilypond-2.26.0/share/lilypond/2.26.0/ly/init.ly:66:2: error: Guile signaled an error for the expression beginning here
+#
+ (let ((book-handler (if (defined? 'default-toplevel-book-handler)
+Throw to key `numerical-overflow' with args `("divide" "Numerical overflow" #f #f)'.

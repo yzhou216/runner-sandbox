@@ -1,0 +1,37 @@
+
+Not smart enough to convert VerticalAlignment #'forced-distance.
+Use the `alignment-offsets' sub-property of
+NonMusicalPaperColumn #'line-break-system-details
+to set fixed distances between staves.
+
+Not smart enough to convert VerticalAlignment #'forced-distance.
+Use the `alignment-offsets' sub-property of
+NonMusicalPaperColumn #'line-break-system-details
+to set fixed distances between staves.
+
+Not smart enough to convert minimum-Y-extent.
+Vertical spacing no longer depends on the Y-extent of a VerticalAxisGroup.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert minimum-Y-extent.
+Vertical spacing no longer depends on the Y-extent of a VerticalAxisGroup.
+Please refer to the manual for details, and update manually.
+warning: the property 'forced-distance' does not exist (perhaps a typing error)
+warning: the property 'forced-distance' does not exist (perhaps a typing error)
+/home/runner/work/_temp/nix-shell.THFmrE/tmp.r1Dwqls6fs/ly/hwv370/hwv370-lys/HWV370-violin-2.ly:13:3: warning: bar check failed at: -1/8
+  
+  | \partial 8 c'8^\markup { \hspace #-13 \large \bold "Allegro" }
+/home/runner/work/_temp/nix-shell.THFmrE/tmp.r1Dwqls6fs/ly/hwv370/hwv370-lys/HWV370-violin-2.ly:13:3: warning: bar check failed at: -1/8
+  
+  | \partial 8 c'8^\markup { \hspace #-13 \large \bold "Allegro" }
+warning: the property 'forced-distance' does not exist (perhaps a typing error)
+warning: the property 'forced-distance' does not exist (perhaps a typing error)
+/home/runner/work/_temp/nix-shell.THFmrE/tmp.r1Dwqls6fs/ly/hwv370/hwv370-lys/HWV370-violin-4.ly:13:3: warning: bar check failed at: -1/8
+  
+  | \partial 8 c'8^\markup { \hspace #-13 \large \bold "Allegro" }
+warning: the property 'number-visibility' does not exist (perhaps a typing error)
+/home/runner/work/_temp/nix-shell.THFmrE/tmp.r1Dwqls6fs/ly/hwv370/hwv370-lys/HWV370-violin-4.ly:13:3: warning: bar check failed at: -1/8
+  
+  | \partial 8 c'8^\markup { \hspace #-13 \large \bold "Allegro" }
+lilypond: page-breaking.cc:1125: void Page_breaking::line_divisions_rec(vsize, const Line_division&, const Line_division&, Line_division*): Assertion `my_index == 0' failed.
+build-aux/engrave-piece.sh: line 402:  8692 Aborted                    (core dumped) SOURCE_DATE_EPOCH=$epoch TMPDIR=$work/tmp lilypond "${opts[@]}" "${catalog_opts[@]}" --output="$work/$tag/$output" "$file" < /dev/null
