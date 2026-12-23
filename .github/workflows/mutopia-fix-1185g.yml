@@ -10,7 +10,7 @@
 # head.  series.bundle holds the commits of the branch on TOOLING.
 # Compared with run BEFORE_RUN, the final build of the head before the
 # sixth review, and for the pages of the parts also with PREVIOUS_RUN, the
-# build of the same series on the base before.
+# build of the same trees before their commit messages were written.
 #
 # engrave          engraves the pieces of pieces.txt and compares the MIDI,
 #                  velocities, warnings, and staff positions with
@@ -51,6 +51,13 @@
 #                  the three editions with the files of MutopiaProject#1183.
 # minimal-*        engraves the files of minimal/ with LilyPond 2.26.0 and
 #                  the binaries 2.10.33 and 2.12.3 of lilypond.org.
+# strict-ci        merges the head into strict-ci (MutopiaProject#1221) at
+#                  STRICT_CI, with OLD_HEAD, the head of the branch that
+#                  strict-ci contains, as the merge base, and runs make
+#                  --keep-going check of the pieces in the C locale.
+#
+# A commit message with [partial] runs only the jobs it names in brackets,
+# such as [strict-ci].
 name: mutopia fix 1185g
 on:
   push:
@@ -66,12 +73,15 @@ env:
   PROJECT: MutopiaProject/MutopiaProject
   TOOLING: 82d1d892ddc4cb0acf401de4c975c96b4dd2098c
   BEFORE_RUN: 50921538818
-  PREVIOUS_RUN: 51100433343
+  PREVIOUS_RUN: 51167926267
+  STRICT_CI: aad495bf8333e61f846a062faa929cd8b1bfc649
+  OLD_HEAD: 28a0bec8300521868e403fea3e0a15418b869481
 defaults:
   run:
     shell: bash
 jobs:
   engrave:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[engrave]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -173,6 +183,7 @@ jobs:
           path: mutopia/evidence.tar
           retention-days: 30
   variants:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[variants]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -294,6 +305,7 @@ jobs:
           path: mutopia/evidence.tar
           retention-days: 30
   sceaux:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[sceaux]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
@@ -394,6 +406,7 @@ jobs:
           path: mutopia/evidence.tar
           retention-days: 30
   entries:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[entries]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
@@ -497,6 +510,7 @@ jobs:
           path: mutopia/evidence.tar
           retention-days: 30
   sceaux-parts:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[sceaux-parts]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -577,6 +591,7 @@ jobs:
           path: mutopia/evidence.tar
           retention-days: 30
   pnc-pieces:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[pnc-pieces]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -641,6 +656,7 @@ jobs:
           path: mutopia/evidence.tar
           retention-days: 30
   pnc-sceaux:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[pnc-sceaux]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -704,7 +720,7 @@ jobs:
           retention-days: 30
   scan:
     needs: [pnc-pieces, pnc-sceaux]
-    if: always()
+    if: ${{ always() && (!contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[scan]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -770,7 +786,7 @@ jobs:
           retention-days: 30
   rotscan:
     needs: [pnc-pieces]
-    if: always()
+    if: ${{ always() && (!contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[rotscan]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -808,6 +824,7 @@ jobs:
           path: out
           retention-days: 30
   sceaux-variants:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[sceaux-variants]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -871,7 +888,7 @@ jobs:
           retention-days: 30
   sceaux-compare:
     needs: [engrave, entries, sceaux-variants]
-    if: always()
+    if: ${{ always() && (!contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[sceaux-compare]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -916,6 +933,7 @@ jobs:
           path: out
           retention-days: 30
   reproduce:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[reproduce]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -944,7 +962,7 @@ jobs:
           readlink ../piece-tool ../fmt-tool | tee ../logs/tools.txt
       - name: Make each update commit of the branch again
         run: |
-          git fetch --quiet "$SESSION/series.bundle" regen-1185g
+          git fetch --quiet "$SESSION/series.bundle" "$(git bundle list-heads "$SESSION/series.bundle" | awk 'NR == 1 { print $2 }')"
           head=$(git rev-parse FETCH_HEAD)
           git log --oneline "$TOOLING..$head" | tee ../logs/series.txt | wc -l
           git checkout --quiet --detach "$head"
@@ -959,6 +977,7 @@ jobs:
           path: logs
           retention-days: 30
   ci-pieces:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[ci-pieces]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
@@ -983,7 +1002,7 @@ jobs:
       - name: Check out the head
         run: |
           mkdir -p ../logs
-          git fetch --quiet "$SESSION/series.bundle" regen-1185g
+          git fetch --quiet "$SESSION/series.bundle" "$(git bundle list-heads "$SESSION/series.bundle" | awk 'NR == 1 { print $2 }')"
           git checkout --quiet --detach FETCH_HEAD
           git rev-parse HEAD 'HEAD^{tree}' | tee ../logs/head.txt
       - name: Run the pieces job of CI, piece build --changed TOOLING
@@ -1009,6 +1028,7 @@ jobs:
           path: logs
           retention-days: 30
   minimal-old:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[minimal-old]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -1043,6 +1063,7 @@ jobs:
           path: out
           retention-days: 30
   minimal-current:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[minimal-current]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -1075,4 +1096,80 @@ jobs:
         with:
           name: minimal-2.26.0
           path: out
+          retention-days: 30
+  strict-ci:
+    if: ${{ !contains(github.event.head_commit.message, '[partial]') || contains(github.event.head_commit.message, '[strict-ci]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1185g
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.STRICT_CI }}
+          fetch-depth: 0
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Merge the head into strict-ci
+        run: |
+          mkdir -p ../logs
+          git fetch --quiet origin "$OLD_HEAD" "$TOOLING"
+          git fetch --quiet "$SESSION/series.bundle" "$(git bundle list-heads "$SESSION/series.bundle" | awk 'NR == 1 { print $2 }')"
+          head=$(git rev-parse FETCH_HEAD)
+          tree=$(git merge-tree --write-tree --merge-base="$OLD_HEAD" "$STRICT_CI" "$head")
+          merge=$(git -c user.name=sandbox -c user.email=sandbox@localhost commit-tree "$tree" \
+            -p "$STRICT_CI" -p "$head" -m "scratch merge of $head into strict-ci")
+          git checkout --quiet --detach "$merge"
+          {
+            printf 'strict-ci %s\nold head %s\nhead %s\nhead tree %s\nmerge %s\nmerge tree %s\n' \
+              "$STRICT_CI" "$OLD_HEAD" "$head" "$(git rev-parse "$head^{tree}")" "$merge" "$tree"
+            git diff --stat "$STRICT_CI" HEAD | tail -n 1
+          } | tee ../logs/merge.txt
+      - name: Run make --keep-going check of the pieces in the C locale
+        env:
+          LC_ALL: C
+        run: |
+          pieces=$(cat "$SESSION/pieces.txt" "$SESSION/sceaux.txt" | sort --unique | sed 's|^|ftp/|' | tr '\n' ' ')
+          printf '%s\n' "$pieces" | tee ../logs/pieces.txt
+          nix develop --command bash -c 'printf "LC_ALL=%s LANG=%s\n" "${LC_ALL-}" "${LANG-}"; locale' 2>&1 | tee ../logs/locale.txt
+          set +o errexit
+          nix develop --command make --keep-going check PIECES_UNDER="$pieces" 2>&1 | tee ../logs/make.log
+          status=${PIPESTATUS[0]}
+          printf 'make status %s\n' "$status" | tee --append ../logs/make.log
+          exit "$status"
+      - name: Count the programming errors and warnings
+        if: always()
+        run: |
+          mkdir -p build/logs
+          {
+            printf 'log\tmake-regexp\tbacktrace\tpage-turnable\tloose column\tover-full\tprogramming errors\twarnings\n'
+            find build/logs -name '*.log' | sort | while read -r log; do
+              printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$log" \
+                "$(grep --count 'make-regexp' "$log" || true)" \
+                "$(grep --count 'Backtrace' "$log" || true)" \
+                "$(grep --count 'found a page-turnable place which was not breakable' "$log" || true)" \
+                "$(grep --count 'Loose column does not have right side to attach to' "$log" || true)" \
+                "$(grep --count 'compressing over-full page' "$log" || true)" \
+                "$(grep --count 'programming error' "$log" || true)" \
+                "$(grep --count --ignore-case 'warning' "$log" || true)"
+            done
+          } | tee ../logs/errors.tsv
+          grep --extended-regexp 'Error|error:|\*\*\*|failed' ../logs/make.log | tee ../logs/make-errors.txt || true
+      - if: always()
+        run: tar --create --file=../strict-ci.tar ../logs build/logs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict-ci
+          path: strict-ci.tar
           retention-days: 30
