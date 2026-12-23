@@ -1,0 +1,11 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+@@ -503,7 +503,7 @@
+   s8 <g, es'>16[(   c,  q8]) s4 <b' g'>16[(  es, q8]) s8 |
+   s8 <a' e' g>16-.[ q-. q8-.] <a, e' g>16-.[ q-. q8-.] <a, e'>16-.[ q-. q8-.] s8 |
+ 
+-  f''8\rest \clef treble <a d fis a>16-. q-. \repeat unfold 3 { q-. <b d fis b>-. q-.  <a d fis a>16-. } q8-.\noBeam
++  r8 \clef treble <a d fis a>16-. q-. \repeat unfold 3 { q-. <b d fis b>-. q-.  <a d fis a>16-. } q8-.\noBeam
+   \oneVoice
+   fis'16-. es-. d-. c-.
+   \clef bass

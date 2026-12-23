@@ -1,0 +1,16 @@
+--- a/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C2PianoBasNotes.include.pianoBasNoteABC.ly
++++ b/ftp/SchubertF/D328/Erlkoenig_alt/Erlkoenig_alt-lys/Erlkoenig.C2PianoBasNotes.include.pianoBasNoteABC.ly
+@@ -215,11 +215,11 @@
+ 
+   \noletSansCrochet \noletSansNombre
+   %72
+-  \LLstemDown <sib, sib'>4 r r \clef "bass" \set doubleSlurs = ##t <si' si'>(
++  \LLstemDown <sib, sib'>4 r r \clef "bass" <si' si'>(
+   %73
+   <do do'>2) <la la'>
+   \stemNeutral <fad fad'> r4 <si si'>(
+-  <do do'>2) \set doubleSlurs = ##f <la la'>
++  <do do'>2) <la la'>
+   <fad fad'> r4 fad'\(
+   sol fad sol sold\)
+   la2\( lad

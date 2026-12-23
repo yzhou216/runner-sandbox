@@ -1,0 +1,11 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+@@ -361,7 +361,7 @@
+ 
+   d'16( f |
+   <a, d a'>8->) s2.
+-  \clef treble \once \slurUp \stemUp
++  \clef treble
+   g,,16( a |
+   \once\override Script.staff-padding = ##f
+   <d, d'>1^>)
