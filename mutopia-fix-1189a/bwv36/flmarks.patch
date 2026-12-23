@@ -1,0 +1,33 @@
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_07.ily b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_07.ily
+index 0dae872..7592995 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_07.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_07.ily
+@@ -707,20 +707,20 @@ keybDynamics = {
+ 
+ trebleMarks = {
+   s2.*16
+-  s4 s8\mark\markup{ "-Fl." } s8 s4
+-  s2.*3 s16\mark\markup{ "+Fl." } s16 s8 s2
++  s4 s8 s8^\markup{ "-Fl." } s4
++  s2.*3 s16 s16^\markup{ "+Fl." } s8 s2
+   s2.*3
+-  s8 s8\mark\markup{ "-Fl." } s2
++  s8 s8 s2^\markup{ "-Fl." }
+   s2.*3
+-  s4 s8 s16\mark\markup{ "+Fl." } s16 s4
++  s4 s8 s16 s16^\markup{ "+Fl." } s4
+   s2.*3
+-  s16 s16\mark\markup{ "-Fl." } s8 s2
++  s16 s16 s8^\markup{ "-Fl." } s2
+   s2.*9
+-  s16\mark\markup{ "+Fl." } s16 s8 s2
++  s16 s16^\markup{ "+Fl." } s8 s2
+   s2.*3
+-  s8 s8\mark\markup{ "-Fl." } s2
++  s8 s8 s2^\markup{ "-Fl." }
+   s2.*5
+-  s4 s8\mark\markup{ "+Fl." } s4.
++  s4 s8 s4.^\markup{ "+Fl." }
+ }
+ 
+ bassMarks = {

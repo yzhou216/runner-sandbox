@@ -4,5 +4,9 @@
   {"name": "bwv36-marksbottom", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["staffsize.patch", "engraver.patch", "marksbottom.patch"], "pieces": ["BachJS/BWV36b/bwv0036b"], "locale": "C"},
   {"name": "bwv36-bottomcopies", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["staffsize.patch", "engraver.patch", "marksbottom.patch", "bottomcopies.patch"], "pieces": ["BachJS/BWV36b/bwv0036b"], "locale": "C", "published": true},
   {"name": "bwv36-noletter0", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["staffsize.patch", "engraver.patch", "marksbottom.patch", "bottomcopies.patch", "noletter.patch"], "pieces": ["BachJS/BWV36b/bwv0036b"], "locale": "C"},
-  {"name": "bwv36-fermatatest", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["fermatatest.patch"], "pieces": ["BachJS/BWV36b/zzfermata", "BachJS/BWV36b/zzfermatb"], "locale": "C"}
+  {"name": "bwv36-fermatatest", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["fermatatest.patch"], "pieces": ["BachJS/BWV36b/zzfermata", "BachJS/BWV36b/zzfermatb"], "locale": "C"},
+  {"name": "bwv36-fermata", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["staffsize.patch", "engraver.patch", "marksbottom.patch", "bottomcopies.patch", "fermata.patch"], "pieces": ["BachJS/BWV36b/bwv0036b"], "locale": "C", "published": true},
+  {"name": "bwv36-fermatastyle", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["staffsize.patch", "engraver.patch", "marksbottom.patch", "bottomcopies.patch", "fermatastyle.patch"], "pieces": ["BachJS/BWV36b/bwv0036b"], "locale": "C"},
+  {"name": "bwv36-flmarks", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["staffsize.patch", "engraver.patch", "marksbottom.patch", "bottomcopies.patch", "fermata.patch", "flmarks.patch"], "pieces": ["BachJS/BWV36b/bwv0036b"], "locale": "C"},
+  {"name": "bwv36-noletter", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["staffsize.patch", "engraver.patch", "marksbottom.patch", "bottomcopies.patch", "fermata.patch", "noletter.patch"], "pieces": ["BachJS/BWV36b/bwv0036b"], "locale": "C"}
 ]

@@ -1,0 +1,13 @@
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
+index 00f6eec..32eda0d 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
+@@ -19,7 +19,7 @@ globalMarksBreaks = {
+   s2.*21 \mark \default
+   s2.*21 \mark \default
+   s2.*17 \mark \default
+-  s2.*24 \bar "|." \mark \markup {\musicglyph "scripts.ufermata"}
++  s2.*24 \bar "|." \once \set Staff.caesuraType = #'() \caesura \fermata
+ }
+ 
+ fluteMusic = \relative a' {

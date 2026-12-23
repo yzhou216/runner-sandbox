@@ -1,0 +1,25 @@
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
+index 7ac8e54..49a20c9 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
+@@ -98,6 +98,7 @@ tacet =
+     \override BarNumber.Y-offset = #3.5
+     \override BarNumber.font-size = #2
+     \override MetronomeMark.font-size = #2
++    caesuraTypeTransform = #(at-bar-line-substitute-caesura-type '())
+   }
+   \context {
+     \Voice
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
+index 00f6eec..e0a466e 100644
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
+@@ -19,7 +19,7 @@ globalMarksBreaks = {
+   s2.*21 \mark \default
+   s2.*21 \mark \default
+   s2.*17 \mark \default
+-  s2.*24 \bar "|." \mark \markup {\musicglyph "scripts.ufermata"}
++  s2.*24 \bar "|." \caesura \fermata
+ }
+ 
+ fluteMusic = \relative a' {
