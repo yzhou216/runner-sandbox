@@ -1,0 +1,13 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index dcfba86..e957fad 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -475,7 +475,7 @@ LHone = \relative c' {
+   <fis a>\tenutoAlt( b <fis gis> a)
+   gis    \tenutoAlt( a g gis) |
+   a\pp( b gis a g a fis g eis fis e fis dis e d e) \cb |
+-  \grace { \scaleDurations 2/3 {  a,,8( e' } }
++  \grace { a,,8( e' }
+   \ct cis'16^\< a' d, a')\mp
+   \repeat unfold 2 { dis,\mp^\>\tenutoAlt( a' e a\p) }
+   e\mp^\>\tenutoAlt( a eis a\p) |

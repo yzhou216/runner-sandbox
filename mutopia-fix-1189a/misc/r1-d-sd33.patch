@@ -1,0 +1,22 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index dcfba86..c7492c9 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -680,7 +680,7 @@ LH = {
+     <dis b> e <d fis,> e \cb
+     <cis eis,> d <b cis,> cis) |
+ 
+-    \grace { \scaleDurations 2/3 { fis,,8\pp^( cis' } }
++    \grace { fis,,8\pp^( cis' }
+     <fis a>16 fis' <gis, b> fis'
+     <a, bis>^\< fis' <a, cis> fis')\mp
+     <a, cis>( fis'^\> <gis, b> fis'\pp
+@@ -794,7 +794,7 @@ Dynamics = {
+   \tempo 4 = 50 s8
+   \tempo 4 = 46 s8 |
+   \tempo "a tempo" 4 = 58
+-  \grace { s4*2/3 } %%%% Lilypond is retarded
++  \grace { s4 }
+   s4\pp s2. |
+   s1*2 |
+   s2

@@ -1,0 +1,12 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index dcfba86..109ff0c 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -794,7 +794,6 @@ Dynamics = {
+   \tempo 4 = 50 s8
+   \tempo 4 = 46 s8 |
+   \tempo "a tempo" 4 = 58
+-  \grace { s4*2/3 } %%%% Lilypond is retarded
+   s4\pp s2. |
+   s1*2 |
+   s2

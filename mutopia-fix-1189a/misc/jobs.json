@@ -7,5 +7,15 @@
   {"name": "v5", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r6-pslur.patch"], "pieces": ["BeethovenLv/O2/LVB_Sonate_02no1_2", "RachmaninoffS/O23/rach-prelude23-01", "RachmaninoffS/O23/rach-prelude23-06", "RegerM/O42/sonate"], "locale": "C"},
   {"name": "v6", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r6-yall.patch"], "pieces": ["BeethovenLv/O2/LVB_Sonate_02no1_2", "RachmaninoffS/O23/rach-prelude23-01", "RachmaninoffS/O23/rach-prelude23-06", "RegerM/O42/sonate"], "locale": "C"},
   {"name": "lwv43-head", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": [], "pieces": ["LullyJB/LWV43/lwv43"], "locale": "C"},
-  {"name": "lwv43-v17", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["lwv43-v17.patch"], "pieces": ["LullyJB/LWV43/lwv43"], "locale": "C"}
+  {"name": "lwv43-v17", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["lwv43-v17.patch"], "pieces": ["LullyJB/LWV43/lwv43"], "locale": "C"},
+  {"name": "r2-head", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": [], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C", "published": true},
+  {"name": "r2-sd8", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-d-sd8.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"},
+  {"name": "r2-sd13", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-d-sd13.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"},
+  {"name": "r2-sd33", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-d-sd33.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"},
+  {"name": "r2-dg33", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-d-dg33.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"},
+  {"name": "r2-sd0", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-d-sd0.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"},
+  {"name": "r2-sg", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-start-grace.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C", "published": true},
+  {"name": "r2-sgrs", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-start-grace-rs.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"},
+  {"name": "lwv43-head2", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": [], "pieces": ["LullyJB/LWV43/lwv43"], "locale": "C"},
+  {"name": "lwv43-pb", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["lwv43-pb.patch"], "pieces": ["LullyJB/LWV43/lwv43"], "locale": "C"}
 ]

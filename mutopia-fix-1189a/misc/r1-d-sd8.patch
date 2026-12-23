@@ -1,0 +1,13 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index dcfba86..719d925 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -455,7 +455,7 @@ LHone = \relative c' {
+   \barNumberCheck 6
+   fis\pp( gis eis fis e fis dis e
+   d e cis d \cb bis cis b cis) |
+-  \grace { \scaleDurations 2/3 { fis,,8( cis' } }
++  \grace { fis,,8( cis' }
+   a'16^\< fis' b, fis')\mp
+   \repeat unfold 3 { bis,\tenutoAlt(\mp^\> fis' cis fis\p) } |
+   \repeat unfold 2 { bis,\tenutoAlt( fis' cis fis) }
