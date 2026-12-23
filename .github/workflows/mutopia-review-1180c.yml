@@ -14,7 +14,8 @@
 # compare job compares each state with its parent and draws crops of the
 # contacts (compare.py, crops.py).  With REUSE_RUN set, the engrave jobs
 # take the engraved files of that run instead of engraving again, except for
-# the states marked fresh.
+# the states marked fresh.  With ONLY set, the run takes only the states
+# that it names.
 name: mutopia review 1180c
 on:
   push:
@@ -30,6 +31,7 @@ env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: 9aa1d9321571318560955ce365f2950d062ed7ce
   REUSE_RUN: "51355502744"
+  ONLY: conditor-3-eee42f2 v-cond-fer
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1180c
 defaults:
@@ -43,7 +45,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: m
-        run: printf 'matrix=%s\n' "$(jq --compact-output . mutopia-review-1180c/states.json)" >>"$GITHUB_OUTPUT"
+        run: |
+          # shellcheck disable=SC2016
+          jq --compact-output --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            mutopia-review-1180c/states.json >states.run.json
+          printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
   engrave:
     needs: plan
     runs-on: ubuntu-latest
@@ -211,10 +218,13 @@ jobs:
       - name: Compare and draw crops
         run: |
           # shellcheck disable=SC2016
+          jq --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            "$SESSION/states.json" >states.run.json
           nix shell --impure --expr "$PYENV" --command bash -c '
             set -o errexit -o pipefail
-            python3 -I "$SESSION/compare.py" "$SESSION/states.json" reports out
-            bash "$SESSION/crops-all.sh" "$SESSION/states.json" pdfs out
+            python3 -I "$SESSION/compare.py" states.run.json reports out
+            bash "$SESSION/crops-all.sh" states.run.json pdfs out
           '
           cat out/summary.txt
       - if: always()
