@@ -1,4 +1,4 @@
-From f4d1662634f178827973f81e1df817a0be1f45f9 Mon Sep 17 00:00:00 2001
+From 77f97989d1d5e42dd48e37e081f0845cee4121e2 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 22 Dec 2026 13:58:32 -0800
 Subject: [PATCH] site: play the MIDI files of the pieces in the browser
@@ -27,16 +27,21 @@ processor, the synthesizer, and the SoundFont at the same time, with a
 progress bar of the SoundFont, and waits for the processor to load the
 SoundFont.  It sends the files and the commands to the processor as
 messages, and receives the length, the position, and each end, as serde
-types.  It ignores the reports about a file before the last one, and
+types.  It ignores the reports about a file before the last one and the
+positions from before the last seek, which the processor counts, and
 leaves the position slider alone while the visitor moves it.  The
 sliders give screen readers the position as a time and the tempo in
-percent.  A browser without audio worklets, as on a page that is not
-from HTTPS or the local host, shows no player.  The module of the page
-is 161172 bytes, 70116 compressed with gzip.
+percent, and the tempo slider has autocomplete="off", since Firefox
+would otherwise restore it on a reload under an output of 100%.  A
+browser without audio worklets, as on a page that is not from HTTPS or
+the local host, shows no player.  The module of the page is 163030
+bytes, 70800 compressed with gzip.
 
 The shell and the build of the flake set SOUNDFONT to GeneralUser GS
 2.0.3, which the site serves at audio/GeneralUser-GS.sf2.  A build
-without SOUNDFONT, or whose FTP_URL is on another host, has no players.
+without SOUNDFONT, or whose FTP_URL names a host, has no players.  The
+site goes into DIST with the usual modes of files, since the SoundFont
+from the Nix store is read-only and would stop a second make install.
 checks.scripts runs Clippy and the tests on the workspace, with new
 tests of the timing of the MIDI messages and of the times that the
 player shows.
@@ -47,23 +52,23 @@ translates the labels of the player.
 ---
  Makefile                    |   6 +-
  doc/building.texi           |  31 +-
- doc/po/mutopia.pot          |  50 +++-
+ doc/po/mutopia.pot          |  50 ++-
  doc/po/zh_CN.po             |  79 +++--
  flake/build.nix             |  21 +-
- site/haunt.scm              |  61 +++-
- site/site.mk                |  32 +-
+ site/haunt.scm              |  65 +++-
+ site/site.mk                |  38 ++-
  site/static/css/mutopia.css |   7 +
- site/static/js/player.js    | 117 ++++++++
+ site/static/js/player.js    | 125 ++++++++
  site/translations/zh_CN.scm |   5 +
  site/wasm/Cargo.lock        |  20 ++
  site/wasm/Cargo.toml        |  29 ++
  site/wasm/src/dom.rs        |   8 +
  site/wasm/src/lib.rs        |   4 +-
- site/wasm/src/player.rs     | 575 ++++++++++++++++++++++++++++++++++++
+ site/wasm/src/player.rs     | 590 ++++++++++++++++++++++++++++++++++++
  site/wasm/synth/Cargo.toml  |  18 ++
  site/wasm/synth/src/lib.rs  | 328 ++++++++++++++++++++
  site/wasm/synth/src/song.rs | 222 ++++++++++++++
- 18 files changed, 1550 insertions(+), 63 deletions(-)
+ 18 files changed, 1581 insertions(+), 65 deletions(-)
  create mode 100644 site/static/js/player.js
  create mode 100644 site/wasm/src/player.rs
  create mode 100644 site/wasm/synth/Cargo.toml
@@ -92,7 +97,7 @@ index 4c676aea9..ff3573b26 100644
 -	@$(foreach v,DIST BUILD SITE_URL SITE_PATH FTP_URL SOURCE_URL SHARD PIECES_UNDER SHARDS SERVE_PORT prefix LILYPOND_VERSION,printf '  %-19s%s\n' '$(v)' '$($(v))';)
 +	@$(foreach v,DIST BUILD SITE_URL SITE_PATH FTP_URL SOURCE_URL SOUNDFONT SHARD PIECES_UNDER SHARDS SERVE_PORT prefix LILYPOND_VERSION,printf '  %-19s%s\n' '$(v)' '$($(v))';)
 diff --git a/doc/building.texi b/doc/building.texi
-index 26f856d34..eb52742bb 100644
+index 26f856d34..25f5cf63a 100644
 --- a/doc/building.texi
 +++ b/doc/building.texi
 @@ -261,6 +261,26 @@ form of the home page has a button, which opens the search page.
@@ -115,9 +120,9 @@ index 26f856d34..eb52742bb 100644
 +@uref{https://www.schristiancollins.com/generaluser.php, GeneralUser
 +GS}, whose license allows its distribution.  A build without
 +@code{SOUNDFONT} has no players, nor does a build whose @code{FTP_URL},
-+the prefix of the links to the files of the pieces, is on another host,
-+since the browser could load the MIDI files from there only if that host
-+allowed it.
++the prefix of the links to the files of the pieces, names a host, since
++the browser could load the MIDI files from another host only if that
++host allowed it.
 +
  Each page holds speculation rules, with which a browser that supports
  them, such as Chrome, fetches a page of the site when the pointer rests
@@ -143,7 +148,7 @@ index 26f856d34..eb52742bb 100644
  The website has each page in every language that @file{site/haunt.scm}
  lists: in English at the top of the site, and in another language under
 diff --git a/doc/po/mutopia.pot b/doc/po/mutopia.pot
-index 27a2e103f..1e7e970dc 100644
+index 27a2e103f..2fa245e2a 100644
 --- a/doc/po/mutopia.pot
 +++ b/doc/po/mutopia.pot
 @@ -7,7 +7,7 @@
@@ -151,7 +156,7 @@ index 27a2e103f..1e7e970dc 100644
  msgstr ""
  "Project-Id-Version: Mutopia Project Manual VERSION\n"
 -"POT-Creation-Date: 2026-12-22 07:23-0800\n"
-+"POT-Creation-Date: 2026-12-22 16:16-0800\n"
++"POT-Creation-Date: 2026-12-22 17:08-0800\n"
  "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
  "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
  "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -160,7 +165,7 @@ index 27a2e103f..1e7e970dc 100644
  
  #. type: section
 -#: building.texi:25 building.texi:307 building.texi:308
-+#: building.texi:25 building.texi:329 building.texi:330
++#: building.texi:25 building.texi:328 building.texi:329
  #, no-wrap
  msgid "Deployment"
  msgstr ""
@@ -169,7 +174,7 @@ index 27a2e103f..1e7e970dc 100644
  
  #. type: Plain text
 -#: building.texi:269
-+#: building.texi:284
++#: building.texi:283
 +msgid ""
 +"The page of a piece with a single MIDI file has a player of it, and a piece "
 +"whose MIDI files come in a zip has none.  When the visitor first presses its "
@@ -187,12 +192,12 @@ index 27a2e103f..1e7e970dc 100644
 +"@uref{https://www.schristiancollins.com/generaluser.php, GeneralUser GS}, "
 +"whose license allows its distribution.  A build without @code{SOUNDFONT} has "
 +"no players, nor does a build whose @code{FTP_URL}, the prefix of the links "
-+"to the files of the pieces, is on another host, since the browser could load "
-+"the MIDI files from there only if that host allowed it."
++"to the files of the pieces, names a host, since the browser could load the "
++"MIDI files from another host only if that host allowed it."
 +msgstr ""
 +
 +#. type: Plain text
-+#: building.texi:290
++#: building.texi:289
  msgid ""
  "Each page holds speculation rules, with which a browser that supports them, "
  "such as Chrome, fetches a page of the site when the pointer rests on a link "
@@ -201,7 +206,7 @@ index 27a2e103f..1e7e970dc 100644
  
  #. type: Plain text
 -#: building.texi:284
-+#: building.texi:306
++#: building.texi:305
  msgid ""
  "The scripts of the website are free software under the GNU General Public "
  "License, version 3 or later, as GNU recommends for JavaScript in "
@@ -227,7 +232,7 @@ index 27a2e103f..1e7e970dc 100644
  
  #. type: Plain text
 -#: building.texi:298
-+#: building.texi:320
++#: building.texi:319
  msgid ""
  "The website has each page in every language that @file{site/haunt.scm} "
  "lists: in English at the top of the site, and in another language under its "
@@ -236,7 +241,7 @@ index 27a2e103f..1e7e970dc 100644
  
  #. type: Plain text
 -#: building.texi:306
-+#: building.texi:328
++#: building.texi:327
  msgid ""
  "The website includes this manual as one HTML page at @file{manual/} in each "
  "language.  After @file{doc/Makefile} builds and checks the manual and its "
@@ -245,12 +250,12 @@ index 27a2e103f..1e7e970dc 100644
  
  #. type: Plain text
 -#: building.texi:321
-+#: building.texi:343
++#: building.texi:342
  msgid ""
  "On every push to master, CI splits the pieces over 16 jobs by a hash of "
  "their paths, as @samp{make SHARD=@var{k}/16} does.  Each job keeps the "
 diff --git a/doc/po/zh_CN.po b/doc/po/zh_CN.po
-index 8a2404499..5f953e11a 100644
+index 8a2404499..6ba2102ea 100644
 --- a/doc/po/zh_CN.po
 +++ b/doc/po/zh_CN.po
 @@ -5,7 +5,7 @@
@@ -258,7 +263,7 @@ index 8a2404499..5f953e11a 100644
  msgstr ""
  "Project-Id-Version: Mutopia Project Manual\n"
 -"POT-Creation-Date: 2026-12-22 07:23-0800\n"
-+"POT-Creation-Date: 2026-12-22 16:16-0800\n"
++"POT-Creation-Date: 2026-12-22 17:08-0800\n"
  "PO-Revision-Date: 2026-12-18 17:00-0800\n"
  "Last-Translator: none\n"
  "Language-Team: none\n"
@@ -267,7 +272,7 @@ index 8a2404499..5f953e11a 100644
  
  #. type: section
 -#: building.texi:25 building.texi:307 building.texi:308
-+#: building.texi:25 building.texi:329 building.texi:330
++#: building.texi:25 building.texi:328 building.texi:329
  #, no-wrap
  msgid "Deployment"
  msgstr "部署"
@@ -276,7 +281,7 @@ index 8a2404499..5f953e11a 100644
  
  #. type: Plain text
 -#: building.texi:269
-+#: building.texi:284
++#: building.texi:283
 +msgid ""
 +"The page of a piece with a single MIDI file has a player of it, and a piece "
 +"whose MIDI files come in a zip has none.  When the visitor first presses its "
@@ -293,8 +298,8 @@ index 8a2404499..5f953e11a 100644
 +"flake set @code{SOUNDFONT} to @uref{https://www.schristiancollins.com/"
 +"generaluser.php, GeneralUser GS}, whose license allows its distribution.  A "
 +"build without @code{SOUNDFONT} has no players, nor does a build whose "
-+"@code{FTP_URL}, the prefix of the links to the files of the pieces, is on "
-+"another host, since the browser could load the MIDI files from there only if "
++"@code{FTP_URL}, the prefix of the links to the files of the pieces, names a "
++"host, since the browser could load the MIDI files from another host only if "
 +"that host allowed it."
 +msgstr ""
 +"单个 MIDI 文件的乐曲页面上有该文件的播放器；MIDI 文件打包在 zip 中的乐曲则没"
@@ -308,11 +313,11 @@ index 8a2404499..5f953e11a 100644
 +"行 AudioWorklet，在其他页面上不显示播放器。flake 的 shell 和构建会把 "
 +"@code{SOUNDFONT} 设为 @uref{https://www.schristiancollins.com/"
 +"generaluser.php, GeneralUser GS}，其许可证允许再分发。没有设置 "
-+"@code{SOUNDFONT} 的构建没有播放器；@code{FTP_URL}（乐曲文件链接的前缀）指向其"
-+"他主机的构建也没有，因为只有那台主机允许时，浏览器才能从那里加载 MIDI 文件。"
++"@code{SOUNDFONT} 的构建没有播放器；@code{FTP_URL}（乐曲文件链接的前缀）带有主"
++"机名的构建也没有，因为只有另一台主机允许时，浏览器才能从那里加载 MIDI 文件。"
 +
 +#. type: Plain text
-+#: building.texi:290
++#: building.texi:289
  msgid ""
  "Each page holds speculation rules, with which a browser that supports them, "
  "such as Chrome, fetches a page of the site when the pointer rests on a link "
@@ -321,7 +326,7 @@ index 8a2404499..5f953e11a 100644
  
  #. type: Plain text
 -#: building.texi:284
-+#: building.texi:306
++#: building.texi:305
  msgid ""
  "The scripts of the website are free software under the GNU General Public "
  "License, version 3 or later, as GNU recommends for JavaScript in "
@@ -366,7 +371,7 @@ index 8a2404499..5f953e11a 100644
  
  #. type: Plain text
 -#: building.texi:298
-+#: building.texi:320
++#: building.texi:319
  msgid ""
  "The website has each page in every language that @file{site/haunt.scm} "
  "lists: in English at the top of the site, and in another language under its "
@@ -375,7 +380,7 @@ index 8a2404499..5f953e11a 100644
  
  #. type: Plain text
 -#: building.texi:306
-+#: building.texi:328
++#: building.texi:327
  msgid ""
  "The website includes this manual as one HTML page at @file{manual/} in each "
  "language.  After @file{doc/Makefile} builds and checks the manual and its "
@@ -384,7 +389,7 @@ index 8a2404499..5f953e11a 100644
  
  #. type: Plain text
 -#: building.texi:321
-+#: building.texi:343
++#: building.texi:342
  msgid ""
  "On every push to master, CI splits the pieces over 16 jobs by a hash of "
  "their paths, as @samp{make SHARD=@var{k}/16} does.  Each job keeps the "
@@ -455,7 +460,7 @@ index 29719a477..1146a4e55 100644
      };
  }
 diff --git a/site/haunt.scm b/site/haunt.scm
-index 08187e4b4..19e62b42a 100644
+index 08187e4b4..a0d12aae2 100644
 --- a/site/haunt.scm
 +++ b/site/haunt.scm
 @@ -13,6 +13,8 @@
@@ -479,7 +484,7 @@ index 08187e4b4..19e62b42a 100644
  
  ;; Catalog of the pieces, an association list
  (define catalog
-@@ -476,6 +483,43 @@ their licenses."))
+@@ -476,6 +483,47 @@ their licenses."))
               ,(translate "raw")))
          '())))
  
@@ -513,7 +518,11 @@ index 08187e4b4..19e62b42a 100644
 +                                  " " (time (@ (datetime "PT0S")) "0:00")
 +                                  " / " (time (@ (datetime "PT0S")) "0:00"))
 +                        " " (span (label ,(translate "Tempo")
++                                         ;; Firefox would otherwise restore
++                                         ;; the tempo on a reload, under the
++                                         ;; output of 100%
 +                                         " " (input (@ (type "range") (name "tempo")
++                                                       (autocomplete "off")
 +                                                       (aria-valuetext "100%")
 +                                                       (min "25") (max "200")
 +                                                       (step "5") (value "100"))))
@@ -523,7 +532,7 @@ index 08187e4b4..19e62b42a 100644
  (define license-names
    '(("CC0-1.0" . "Public domain (CC0 1.0)")
      ("CC-BY-4.0" . "Creative Commons Attribution 4.0")
-@@ -612,7 +656,8 @@ their licenses."))
+@@ -612,7 +660,8 @@ their licenses."))
                                      ,(translate (cdr kind)))
                                   " " ,(ref (ref piece 'files) (car kind))
                                   ", " ,(size-text (ref sizes (car kind)))
@@ -533,7 +542,7 @@ index 08187e4b4..19e62b42a 100644
                       download-labels)))
               (section
                (h2 (@ (data-pagefind-ignore "")) ,(translate "Details"))
-@@ -952,6 +997,8 @@ its source."))
+@@ -952,6 +1001,8 @@ its source."))
      `(("js/site.js" "GPL-3.0-or-later" ,gpl "js/site.js" ,(url "js/site.js"))
        ("js/mutopia.js" "GPL-3.0-or-later" ,gpl ,crate ,(url crate))
        ("js/mutopia_bg.wasm" "GPL-3.0-or-later" ,gpl ,crate ,(url crate))
@@ -542,7 +551,7 @@ index 08187e4b4..19e62b42a 100644
        ("pagefind/pagefind.js" "Expat" ,expat ,release ,tree)
        ("pagefind/pagefind-worker.js" "Expat" ,expat ,release ,tree))))
  
-@@ -1086,12 +1133,20 @@ its source."))
+@@ -1086,12 +1137,20 @@ its source."))
                 (list (verbatim-artifact (env "MODUS_CSS" "build/modus.css")
                                          "css/modus.css")))
               ;; WebAssembly module of the scripts, its JavaScript glue,
@@ -566,7 +575,7 @@ index 08187e4b4..19e62b42a 100644
               (static-directory "site/static/css" "css")
               (static-directory "site/static/js" "js"))))
 diff --git a/site/site.mk b/site/site.mk
-index 1efba58b2..5ae446e94 100644
+index 1efba58b2..84381add4 100644
 --- a/site/site.mk
 +++ b/site/site.mk
 @@ -70,7 +70,7 @@ LILYPOND_VARS := $(BUILD)/lilypond.vars
@@ -620,9 +629,14 @@ index 1efba58b2..5ae446e94 100644
  # archive that is the same for the same files
  WASM_SOURCE := $(WASM)/mutopia-source.tar.gz
  
-@@ -223,12 +229,12 @@ SEARCHED := piece,composer,instrument,style,collection,typesetter
+@@ -221,21 +227,23 @@ SEARCHED := piece,composer,instrument,style,collection,typesetter
+ # go beside its English page, to which the links of its description lead
+ # from the page in every language, and the PDFs of its book, if it
  # engraved.  doc/po/ changes when a translation of the manual comes or
- # goes.
+-# goes.
++# goes.  The files in $(DIST) take the usual modes, since a read-only file
++# such as the SoundFont from the Nix store would stop a second make
++# install.
  $(DIST)/index.html: $(CATALOG) $(MODUS_CSS) $(WASM_FILES) $(WASM_SOURCE) \
 -		    $(SITE_VARS) $(SITE_SOURCES) $(SITE_DIRS) $(MANUAL_HTML) doc/po/. \
 +		    $(SITE_VARS) $(SITE_SOURCES) $(SITE_DIRS) $(MANUAL_HTML) doc/po/. $(SOUNDFONT) \
@@ -635,6 +649,14 @@ index 1efba58b2..5ae446e94 100644
  	  haunt build --config=site/haunt.scm
  	$(foreach f,$(COLLECTION_FILES) $(COLLECTION_IMAGES),mkdir --parents -- $(call page-dir,$(f)) && cp -- $(f) $(call page-dir,$(f));)
  	$(foreach k,$(BOOKS),[[ ! -d $(BOOKS_DIR)/$(k) ]] || \
+ 	  { mkdir --parents -- $(BUILD)/site/collection/$(k) && cp -- $(BOOKS_DIR)/$(k)/*.pdf $(BUILD)/site/collection/$(k)/; };)
+ 	mkdir --parents -- $(DIST)/ftp
+ 	find $(DIST) -mindepth 1 -maxdepth 1 ! -name ftp -exec rm --recursive --force -- {} +
+-	cp --recursive -- $(BUILD)/site/. $(DIST)/
++	cp --recursive --no-preserve=mode -- $(BUILD)/site/. $(DIST)/
+ 	pagefind --site $(DIST) --glob '{{$(SEARCHED)},*/{$(SEARCHED)}}/**/*.html' --quiet
+ 
+ .PHONY: site
 diff --git a/site/static/css/mutopia.css b/site/static/css/mutopia.css
 index 0cd893607..4980930dd 100644
 --- a/site/static/css/mutopia.css
@@ -655,10 +677,10 @@ index 0cd893607..4980930dd 100644
    color: inherit;
 diff --git a/site/static/js/player.js b/site/static/js/player.js
 new file mode 100644
-index 000000000..2dd3b3436
+index 000000000..49c512359
 --- /dev/null
 +++ b/site/static/js/player.js
-@@ -0,0 +1,117 @@
+@@ -0,0 +1,125 @@
 +// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-3.0-or-later
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +//
@@ -667,8 +689,9 @@ index 000000000..2dd3b3436
 +// synthesizer of site/wasm/synth, a WebAssembly module without JavaScript
 +// glue, and sends it the SoundFont, the MIDI file, and the commands of the
 +// visitor as messages, which it handles in turn.  It reports the load of
-+// the SoundFont, the length of a file once it loads, and the position in
-+// the file and each end of a file as they come.
++// the SoundFont, the length of a file once it loads, the position in the
++// file with the number of seeks it has handled, and each end of a file as
++// they come.
 +
 +// Seconds between two checks of the position and the end
 +const REPORT = 0.1;
@@ -682,6 +705,8 @@ index 000000000..2dd3b3436
 +    this.check = 0;
 +    this.position = 0;
 +    this.ends = 0;
++    // Seeks handled, which each report of the position gives
++    this.seeks = 0;
 +    // Views of the sound in the memory of the synthesizer
 +    this.left = new Float32Array();
 +    this.right = new Float32Array();
@@ -721,6 +746,8 @@ index 000000000..2dd3b3436
 +      case "midi": {
 +        this.write(value);
 +        const length = this.synth.midi();
++        // Ends of the file before, which the page no longer awaits
++        this.ends = this.synth.ends();
 +        if (length < 0) {
 +          throw new Error("the MIDI file does not load");
 +        }
@@ -732,8 +759,11 @@ index 000000000..2dd3b3436
 +        this.synth[type]();
 +        break;
 +      case "seek":
++        this.seeks = (this.seeks + 1) >>> 0;
++        this.synth.seek(value);
++        break;
 +      case "speed":
-+        this.synth[type](value);
++        this.synth.speed(value);
 +        break;
 +    }
 +  }
@@ -761,7 +791,7 @@ index 000000000..2dd3b3436
 +      const position = synth.position();
 +      if (position !== this.position) {
 +        this.position = position;
-+        this.report("position", position);
++        this.report("position", [position, this.seeks]);
 +      }
 +      const ends = synth.ends();
 +      if (ends !== this.ends) {
@@ -954,10 +984,10 @@ index a8779a673..eec7116cb 100644
                  dom::report(search::start(document, import).await);
 diff --git a/site/wasm/src/player.rs b/site/wasm/src/player.rs
 new file mode 100644
-index 000000000..3ebc51b85
+index 000000000..b46d2f9cb
 --- /dev/null
 +++ b/site/wasm/src/player.rs
-@@ -0,0 +1,575 @@
+@@ -0,0 +1,590 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +
 +//! Player of the MIDI file of a piece.  site/haunt.scm writes its controls
@@ -968,12 +998,12 @@ index 000000000..3ebc51b85
 +//! site/static/js/player.js runs in the audio thread of the browser, so
 +//! that a seek or a change of the tempo sounds at once.  The page sends
 +//! the processor the files and the commands of the visitor as messages,
-+//! and the processor reports back, in the same order.  Once the file
-+//! loads, the controls show a slider of the position in the file, the
-+//! position and the length, and a slider of the tempo.  The labels of the
-+//! button, in the language of the page, are its data-play and data-pause
-+//! attributes.  A browser without audio worklets, as in a page that is
-+//! not a secure context, shows no player.
++//! which it handles in order, and each report after the length of a file
++//! is about that file.  Once the file loads, the controls show a slider
++//! of the position in the file, the position and the length, and a slider
++//! of the tempo.  The labels of the button, in the language of the page,
++//! are its data-play and data-pause attributes.  A browser without audio
++//! worklets, as in a page that is not a secure context, shows no player.
 +
 +use std::cell::{Cell, RefCell};
 +use std::rc::Rc;
@@ -1030,10 +1060,10 @@ index 000000000..3ebc51b85
 +    Ready,
 +    /// File that has loaded, with its length in seconds
 +    Loaded(f64),
-+    /// Time in the file in seconds, after it has changed
-+    Position(f64),
-+    /// File that has played to its end, after the report of its length
-+    /// as the position
++    /// Time in the file in seconds, after it has changed, with the number
++    /// of seeks that the processor has handled
++    Position(f64, u32),
++    /// File that has played to its end
 +    Ended,
 +    /// Command that failed, with the reason
 +    Failed(String),
@@ -1088,6 +1118,10 @@ index 000000000..3ebc51b85
 +    /// Files sent to the processor whose load it has not reported.  The
 +    /// reports before the last one are about an earlier file.
 +    pending: Cell<u32>,
++    /// Seeks sent to the processor of the one node that the page makes.
++    /// The reports of the position before the processor handles the last
++    /// one give an earlier time.
++    seeks: Cell<u32>,
 +    /// Number of the latest press of a button whose file was idle, so
 +    /// that a file that loads after another such press plays nothing
 +    latest: Cell<u32>,
@@ -1108,6 +1142,7 @@ index 000000000..3ebc51b85
 +        active: RefCell::new(None),
 +        loaded: RefCell::new(None),
 +        pending: Cell::new(0),
++        seeks: Cell::new(0),
 +        latest: Cell::new(0),
 +    });
 +    roots.into_iter().try_for_each(|root| {
@@ -1261,7 +1296,7 @@ index 000000000..3ebc51b85
 +    }
 +
 +    /// Audio context of the page, which the first press makes, and which
-+    /// each press resumes after the browser has suspended it
++    /// each press on Play resumes after the browser has suspended it
 +    fn context(&self) -> Result<AudioContext, JsValue> {
 +        let existing = self.context.borrow().clone();
 +        let context = match existing {
@@ -1374,12 +1409,18 @@ index 000000000..3ebc51b85
 +    }
 +
 +    /// Sends `command` to the processor if it holds the file of
-+    /// `controls`.  Until the file loads, the commands wait in the
-+    /// controls: the load sends the position and the tempo of the sliders,
-+    /// and plays the file if the button says so.
++    /// `controls`, and counts a seek.  Until the file loads, the commands
++    /// wait in the controls: the load sends the position and the tempo of
++    /// the sliders, and plays the file if the button says so.
 +    fn send(&self, controls: &Rc<Controls>, command: &Command) -> Result<(), JsValue> {
 +        match self.loaded.borrow().as_ref() {
-+            Some((loaded, node)) if Rc::ptr_eq(loaded, controls) => post(node, command),
++            Some((loaded, node)) if Rc::ptr_eq(loaded, controls) => {
++                post(node, command)?;
++                if let Command::Seek(_) = command {
++                    self.seeks.set(self.seeks.get().wrapping_add(1));
++                }
++                Ok(())
++            }
 +            _ => Ok(()),
 +        }
 +    }
@@ -1404,7 +1445,8 @@ index 000000000..3ebc51b85
 +    /// Shows a report of the processor on the controls of the file that
 +    /// it holds.  A report of the load of a file, or of its failure, comes
 +    /// first after it, and the reports before the load of the last file
-+    /// are about an earlier one.
++    /// are about an earlier one, as the reports of the position before the
++    /// last seek are about an earlier time.
 +    fn show(&self, report: Report) -> Result<(), JsValue> {
 +        let settles = matches!(report, Report::Loaded(_) | Report::Failed(_));
 +        let pending = self.pending.get().saturating_sub(settles.into());
@@ -1419,7 +1461,10 @@ index 000000000..3ebc51b85
 +        };
 +        match report {
 +            Report::Loaded(length) => controls.show_length(length),
-+            Report::Position(time) => controls.show_position(time)?,
++            Report::Position(time, seeks) if seeks == self.seeks.get() => {
++                controls.show_position(time)?
++            }
++            Report::Position(..) => (),
 +            Report::Ended => controls.set_state(State::Paused),
 +            Report::Failed(reason) => {
 +                controls.set_state(State::Idle);
