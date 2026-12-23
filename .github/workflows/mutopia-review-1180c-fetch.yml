@@ -6,7 +6,9 @@
 # into mutopia-review-1180c/results/RUN of this branch: the comparison and
 # the contact sheets (out), the reproduction of the update commits (repro),
 # and the report of each state without its MIDI notes, so that they can be
-# fetched with git.
+# fetched with git.  With the word pdfs-only on its second line, it copies
+# instead each file FILE of a line STATE FILE of fetch-pdfs.txt, a path in
+# the engraved files of STATE, into results/RUN/pdfs/STATE.
 name: mutopia review 1180c fetch
 on:
   push:
@@ -28,14 +30,40 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Name the run
-        run: printf 'RUN=%s\n' "$(head --lines=1 mutopia-review-1180c/fetch-run.txt | tr --delete '[:space:]')" >>"$GITHUB_ENV"
+        run: |
+          printf 'RUN=%s\n' "$(head --lines=1 mutopia-review-1180c/fetch-run.txt | tr --delete '[:space:]')" >>"$GITHUB_ENV"
+          if sed --quiet 2p mutopia-review-1180c/fetch-run.txt | grep --quiet --word-regexp pdfs-only; then echo PDFS_ONLY=yes >>"$GITHUB_ENV"; fi
+      - name: Copy the sample files
+        if: env.PDFS_ONLY == 'yes'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          dest=mutopia-review-1180c/results/$RUN/pdfs
+          while read -r state file; do
+            [[ -n $state && -n $file ]] || continue
+            if [[ ! -d smp/$state ]]; then
+              gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --name "pdfs-$state" --dir "smp/$state"
+              tar --extract --file="smp/$state/pdfs.tar" --directory="smp/$state"
+            fi
+            mkdir -p "$dest/$state"
+            cp -- "smp/$state/$file" "$dest/$state/"
+          done <mutopia-review-1180c/fetch-pdfs.txt
+          du --summarize --block-size=1K "$dest"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$dest"
+          git commit --quiet --message="mutopia-review-1180c: sample PDF files of run $RUN [skip ci]"
+          git push origin "HEAD:refs/heads/$BRANCH"
       - uses: actions/download-artifact@v8
+        if: env.PDFS_ONLY != 'yes'
         with:
           pattern: "{out,repro,report-*}"
           path: dl
           run-id: ${{ env.RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit the results
+        if: env.PDFS_ONLY != 'yes'
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
