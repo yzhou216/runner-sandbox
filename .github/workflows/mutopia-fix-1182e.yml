@@ -14,7 +14,10 @@
 # compares each variant with its base, as mutopia-fix-1182e/variants/pairs.txt
 # lists them, where the base prev is the evidence-final artifact of
 # PREV_RUN: the warnings of LilyPond, the note events of each MIDI file,
-# and the pages of each PDF.
+# and the pages of each PDF.  The strict job puts the files of all the
+# pieces from the snapshot in place in MutopiaProject at STRICT, the
+# branch strict-ci, which holds stack 1224 and the commits that make CI
+# require make check, and runs make --keep-going check on them.
 name: mutopia fix-1182e
 on: push
 concurrency:
@@ -22,8 +25,9 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  TOOLING: a53098858d56515a8e546488a7bd7768131e08b7
-  PREV_RUN: 50967461793
+  TOOLING: 5e76624e413bb736e55ad7410323996fb3db466e
+  STRICT: f5149dc9d8dda0536afa1eefa2ab75ef1b9270ca
+  PREV_RUN: 50973078751
 defaults:
   run:
     shell: bash
@@ -38,8 +42,10 @@ jobs:
         include:
           - { variant: master, pieces: pieces.txt }
           - { variant: final, pieces: pieces.txt }
-          - { variant: m7, pieces: variants/m.pieces }
-          - { variant: m9, pieces: variants/m.pieces }
+          - { variant: b1, pieces: variants/b.pieces }
+          - { variant: bv, pieces: variants/b.pieces }
+          - { variant: cv, pieces: variants/c.pieces }
+          - { variant: sv, pieces: variants/s.pieces }
     env:
       SESSION: ../sandbox/mutopia-fix-1182e
       LIST: ../sandbox/mutopia-fix-1182e/${{ matrix.pieces }}
@@ -134,6 +140,58 @@ jobs:
         with:
           name: evidence-${{ matrix.variant }}
           path: mutopia/evidence.tar
+          retention-days: 30
+  strict:
+    name: make check on strict-ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SESSION: ../sandbox/mutopia-fix-1182e
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.STRICT }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the files of the pieces in place
+        run: |
+          mapfile -t pieces <"$SESSION/pieces.txt"
+          for p in "${pieces[@]}"; do
+            [ -n "$p" ] || continue
+            rm -rf -- "ftp/$p"
+            cp -a -- "$SESSION/ftp/$p" "ftp/$p"
+          done
+          mkdir -p logs
+          git status --short -- ftp | tee logs/status.txt
+      - name: Run make check
+        run: |
+          pieces=$(tr '\n' ' ' <"$SESSION/pieces.txt")
+          # shellcheck disable=SC2016
+          PIECES=$pieces nix develop --command bash -c \
+            'make --keep-going check PIECES_UNDER="$PIECES" LC_ALL=C' 2>&1 | tee logs/make.log
+      - if: always()
+        run: |
+          for f in build/failed.txt build/glyphs.txt; do
+            printf '== %s\n' "$f"
+            cat -- "$f" 2>/dev/null || printf 'missing\n'
+          done | tee logs/lists.txt
+          tar --create --file=strict.tar --ignore-failed-read logs build/logs build/meta \
+            build/failed.txt build/glyphs.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict
+          path: mutopia/strict.tar
           retention-days: 30
   compare:
     needs: engrave
