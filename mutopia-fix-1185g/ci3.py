@@ -8,10 +8,10 @@ Usage: ci3.py OLD NEW LIST
 
 OLD and NEW each hold a directory per piece, PIECE/, as piece build writes
 it (NAME.pdf, NAME.midi) or as the build of master publishes it
-(NAME-a4-pdfs.zip, NAME-mids.zip, NAME.pdf, NAME.mid).  A published PDF is
-compared under its paper size, a4/NAME.pdf; a PDF that piece build writes
-at the default paper size is compared as a4/NAME.pdf, and the letter PDFs
-of the build of master are left out.  A .midi file is compared as .mid.
+(NAME-a4-pdfs.zip, NAME-mids.zip, NAME-a4.pdf, NAME.mid).  A published PDF
+is compared under its paper size, a4/NAME.pdf; a PDF that piece build
+writes at the default paper size is compared as a4/NAME.pdf, and the
+letter PDFs of the build of master are left out.  A .midi file is compared as .mid.
 LIST names the pieces, one per line.
 
 For each file, prints whether the bytes are the same.  For a PDF whose
@@ -50,6 +50,10 @@ def files(directory):
                 for info in archive.infolist():
                     if info.filename.endswith(".mid"):
                         result[pathlib.PurePath(info.filename).name] = archive.read(info)
+        elif name.endswith("-let.pdf"):
+            continue
+        elif name.endswith("-a4.pdf"):
+            result[f"a4/{name[: -len('-a4.pdf')]}.pdf"] = path.read_bytes()
         elif name.endswith(".pdf"):
             result[f"a4/{name}"] = path.read_bytes()
         elif name.endswith(".midi"):
