@@ -2,11 +2,10 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Review of MutopiaProject/MutopiaProject#1181 at
-# 5e76624e413bb736e55ad7410323996fb3db466e: measurement of the PDFs of
-# the runs that the commit messages cite and of the variants k1 to k4
-# that run 51339515590 engraved, with the curves of the paths flattened
-# into chords of at most 0.2 points.
+# Review of MutopiaProject/MutopiaProject#1181 at HEAD_SHA: engraving of
+# variants k5 and k6 of ChopinFF/O25/PS-chopin-25-02 with LilyPond 2.26.0
+# and the build of the head, and measurement of their PDFs and of those
+# of other states in run 50972623114.
 name: mutopia review 1181k
 on: push
 permissions:
@@ -15,11 +14,77 @@ permissions:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 5e76624e413bb736e55ad7410323996fb3db466e
 defaults:
   run:
     shell: bash
 jobs:
+  engrave:
+    name: engrave ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [k5, k6]
+    env:
+      SESSION: ../sandbox/mutopia-review-1181k
+      VARIANT: ${{ matrix.variant }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the files of the variant in place
+        run: |
+          printf 'PIECES=%s\n' "$SESSION/variants/$VARIANT/pieces.txt" >>"$GITHUB_ENV"
+          cp -r -- "$SESSION/variants/$VARIANT/ftp/." ftp/
+          find ftp -xtype l -print -delete
+          git status --short
+          git diff
+          git log -1 --format='tooling %H %s'
+      - name: Engrave the piece
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <"$PIECES")
+          # shellcheck disable=SC2016
+          PIECES=$pieces nix develop --command bash -c \
+            'lilypond --version | head -1; make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces' 2>&1 |
+            tee logs/make.log
+      - name: List the status and the warnings
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            printf '== %s\n' "$piece"
+            sed --quiet --regexp-extended 's/^ \((status|warnings) \. (.*)\)$/\1 \2/p' "build/meta/$piece.scm" || true
+            grep -E 'warning|error|Assertion|compress' "build/logs/$piece.log" | sort | uniq -c || true
+          done <"$PIECES" | tee logs/warnings.txt
+      - name: Record the results
+        if: always()
+        run: tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: engrave-${{ matrix.variant }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+
   measure:
+    needs: engrave
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -32,17 +97,20 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: engrave-*
+          path: art/review
       - name: Download the artifacts of the earlier runs
         run: |
-          mkdir -p art/states art/heads art/review
-          gh run download 50972623114 -R "$REPO" -D art/states
-          gh run download 50972714314 -R "$REPO" -D art/heads
-          gh run download 51339515590 -R "$REPO" -D art/review --pattern 'engrave-*'
+          mkdir -p art/states art/review
+          gh run download 50972623114 -R "$REPO" -D art/states -n engrave-S07 -n engrave-S08 -n engrave-S09 -n engrave-S16 -n engrave-x9a -n engrave-x9b -n engrave-x9c -n engrave-head
+          gh run download 51339515590 -R "$REPO" -D art/review/engrave-k1 -n engrave-k1
           find art -name evidence.tar | sort
       - name: Unpack the PDFs and MIDI files of each variant
         run: |
           mkdir -p pdf report
-          for tarball in art/states/*/evidence.tar art/heads/*/evidence.tar art/review/*/evidence.tar; do
+          for tarball in art/states/*/evidence.tar art/review/*/evidence.tar; do
             variant=$(basename "$(dirname "$tarball")")
             variant=${variant#engrave-}
             x=x/$variant
@@ -68,7 +136,7 @@ jobs:
         run: |
           py=$(nix build --no-link --print-out-paths --impure --expr \
             '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.fonttools p.shapely])')
-          "$py/bin/python3" -I sandbox/mutopia-review-1181k/queries.py pdf sandbox/mutopia-review-1181k/queries.txt >report/ink.txt 2>&1
+          "$py/bin/python3" -I sandbox/mutopia-review-1181k/queries.py pdf sandbox/mutopia-review-1181k/queries2.txt >report/ink.txt 2>&1
           tail -5 report/ink.txt
       - if: always()
         uses: actions/upload-artifact@v7

@@ -476,10 +476,38 @@ def cmd_syspairs(path, n='*', per='2', k='8'):
                 print(f'    {d:5.2f} {pg.objs[i][0]} {fmt_bounds(pg.objs[i][1])} | {pg.objs[q][0]} {fmt_bounds(pg.objs[q][1])}')
 
 
+def cmd_curves(path, n='*', limit='0.25', box_=None):
+    """List, for each stroked curve of each page, such as a slur or a
+    tie, the objects within LIMIT points of its ink, other than its own
+    fill."""
+    limit = float(limit)
+    print(f'curves {path.split("/")[-1]} p{n} within {limit}')
+    for pn in pages_of(path, n):
+        pg = get_page(path, pn)
+        for i, o in enumerate(pg.objs):
+            if o[2] is not None or not o[0].startswith('path s') or 'c' not in o[0].split()[2]:
+                continue
+            g = o[1]
+            near = []
+            for j in pg.tree.query(g.buffer(limit)):
+                if j == i:
+                    continue
+                h = pg.objs[j][1]
+                if pg.objs[j][0].startswith('path f') and all(abs(a - b) < 0.5 for a, b in zip(g.bounds, h.bounds)):
+                    continue
+                d = g.distance(h)
+                if d < limit:
+                    near.append((d, j))
+            if near:
+                print(f'  p{pn} curve {fmt_bounds(g)}')
+                for d, j in sorted(near)[:12]:
+                    print(f'    {d:5.2f} {kind_of(pg.objs[j][0], pg.objs[j][1])}: {pg.objs[j][0][:70]} {fmt_bounds(pg.objs[j][1])}')
+
+
 def run(args):
     cmd = args[0]
     {'word': cmd_word, 'box': cmd_box, 'spans': cmd_spans, 'staves': cmd_staves, 'glyphs': cmd_glyphs,
-     'kind': cmd_kind, 'kinddiff': cmd_kinddiff, 'syspairs': cmd_syspairs}[cmd](*args[1:])
+     'kind': cmd_kind, 'kinddiff': cmd_kinddiff, 'syspairs': cmd_syspairs, 'curves': cmd_curves}[cmd](*args[1:])
 
 
 if __name__ == '__main__':

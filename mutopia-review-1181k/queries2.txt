@@ -1,0 +1,10 @@
+# 46870c2a6: the call of bar 36 in letter-chopin-25-02-wfp.ly at S16 (k5) and at the head (k1)
+S16,k5,head,k1 letter-chopin-25-02-wfp word * poco|cresc\.$|^a$
+# ebfc638ca: the \break before bar 17 of letter-PS-chopin-25-02-i.ly at the head (k6)
+head,k6 letter-PS-chopin-25-02-i staves
+head,k6 letter-PS-chopin-25-02-i syspairs *
+head,k6 letter-PS-chopin-25-02-i kind * digits
+head,k6 letter-PS-chopin-25-02-i kind * dyn
+# c509456de and 0a8632fab: objects that touch the slurs
+S07,S08 a4-chopin-25-02-wfp,letter-chopin-25-02-wfp curves 1
+S08,S09,x9a,x9b,x9c a4-PS-chopin-25-02-i,a4-chopin-25-02-wfp,letter-PS-chopin-25-02-i,letter-chopin-25-02-wfp curves *
