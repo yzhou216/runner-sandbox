@@ -120,7 +120,7 @@ def main():
                         print(key, pno, si, "staff", ti, f"{(b['top'] - a['bottom']) / a['ss']:.3f}", f"{a['ss']:.3f}",
                               f"{a['bottom']:.2f}", f"{b['top']:.2f}", nb, sep="\t", file=gcsv)
                     prev_last = sy[-1]
-                for c in geom.contacts(objs, TOL):
+                for c in geom.contacts(objs, TOL, staves):
                     a, b = c["a"], c["b"]
                     fb = lambda g: ",".join(f"{v:.2f}" for v in g.bounds)
                     print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.4f}", f"{c['dist']:.4f}",

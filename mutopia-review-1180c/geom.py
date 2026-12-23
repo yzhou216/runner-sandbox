@@ -20,7 +20,7 @@ from fontTools.cffLib import CFFFontSet
 from fontTools.ttLib import TTFont
 from fontTools.pens.basePen import BasePen
 
-NSEG = 12
+NSEG = 24
 EMPTY = Polygon()
 
 
@@ -157,6 +157,8 @@ def glyph_class(font, name):
         return "dyn"
     if n in DIGITS:
         return "digit"
+    if n.startswith("fattened."):
+        return "fing"
     return "other"
 
 
@@ -292,6 +294,13 @@ def item_points(d):
     return pts
 
 
+def point_box(d):
+    pts = item_points(d)
+    if not pts:
+        return None
+    return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+
+
 def staff_lines(drawings):
     """Staves of the page as dicts top, bottom, ss, x0, x1, lines."""
     hs = []
@@ -300,17 +309,22 @@ def staff_lines(drawings):
             if it[0] == "l":
                 p, q = it[1], it[2]
                 if abs(p.y - q.y) < 0.02 and abs(q.x - p.x) > 40:
-                    hs.append((round((p.y + q.y) / 2, 2), min(p.x, q.x), max(p.x, q.x)))
+                    hs.append(((p.y + q.y) / 2, min(p.x, q.x), max(p.x, q.x)))
             elif it[0] == "re":
                 r = it[1]
                 if r.height < 1.2 and r.width > 40:
-                    hs.append((round((r.y0 + r.y1) / 2, 2), r.x0, r.x1))
-    groups = collections.defaultdict(list)
+                    hs.append(((r.y0 + r.y1) / 2, r.x0, r.x1))
+    groups = []
     for y, x0, x1 in hs:
-        groups[(round(x0), round(x1))].append(y)
+        for g in groups:
+            if abs(g[0] - x0) < 0.6 and abs(g[1] - x1) < 0.6:
+                g[2].append(y)
+                break
+        else:
+            groups.append([x0, x1, [y]])
     staves = []
-    for (x0, x1), ys in groups.items():
-        ys = sorted(set(ys))
+    for x0, x1, ys in groups:
+        ys = sorted(set(round(y, 3) for y in ys))
         used = set()
         for i, y in enumerate(ys):
             if y in used:
@@ -339,15 +353,16 @@ def is_staff_drawing(d, staves):
             p, q = it[1], it[2]
             if not (abs(p.y - q.y) < 0.02 and abs(q.x - p.x) > 40):
                 return False
-            y = (p.y + q.y) / 2
+            y, x0, x1 = (p.y + q.y) / 2, min(p.x, q.x), max(p.x, q.x)
         elif it[0] == "re":
             r = it[1]
             if not (r.height < 1.2 and r.width > 40):
                 return False
-            y = (r.y0 + r.y1) / 2
+            y, x0, x1 = (r.y0 + r.y1) / 2, r.x0, r.x1
         else:
             return False
-        if not any(abs(y - ly) < 0.1 for s in staves for ly in s["lines"]):
+        if not any(abs(y - ly) < 0.1 and abs(x0 - s["x0"]) < 0.6 and abs(x1 - s["x1"]) < 0.6
+                   for s in staves for ly in s["lines"]):
             return False
     return True
 
@@ -362,35 +377,59 @@ def staff_for(x, y, staves, margin):
     return best[1] if best else None
 
 
-def classify_drawing(d, g, staves, ss):
-    if is_staff_drawing(d, staves):
-        return "staff"
+def vertical_items(items):
+    """True when every item is a vertical line or a rectangle taller than wide."""
+    for it in items:
+        if it[0] == "l":
+            if abs(it[1].x - it[2].x) > 0.05:
+                return False
+        elif it[0] == "re":
+            if it[1].height <= it[1].width:
+                return False
+        else:
+            return False
+    return True
+
+
+def bar_line(box, staves, ss):
+    """True when the path of a vertical object runs from the top or bottom
+    line of a staff to another such line, to its middle or its outer edge,
+    as LilyPond 2.26 draws bar lines and span bars."""
+    if box is None:
+        return False
+    x0, y0, x1, y1 = box
+    cx = (x0 + x1) / 2
+    here = [s for s in staves if s["x0"] - 1 <= cx <= s["x1"] + 1]
+    tol = 0.35
+    top = any(abs(y0 - s["top"]) < tol or abs(y0 - s["bottom"]) < tol for s in here)
+    bot = any(abs(y1 - s["bottom"]) < tol or abs(y1 - s["top"]) < tol for s in here)
+    return top and bot and (y1 - y0) > 0.9 * ss
+
+
+def classify(dtype, items, closed_sub, dashed, curved, g, box, staves, ss):
     x0, y0, x1, y1 = g.bounds
     w, h = x1 - x0, y1 - y0
-    kinds = {it[0] for it in d["items"]}
-    if "s" in d["type"] and parse_dashes(d.get("dashes")):
+    if dashed:
         return "dashed"
-    if w <= 0.45 * ss and h > 0.9 * ss:
-        ends = [(s["top"], s["bottom"]) for s in staves]
-        top_ok = any(abs(y0 - t) < 0.3 * ss or abs(y0 - b) < 0.3 * ss for t, b in ends)
-        bot_ok = any(abs(y1 - t) < 0.3 * ss or abs(y1 - b) < 0.3 * ss for t, b in ends)
-        if top_ok and bot_ok and h > 2.5 * ss:
-            return "bar"
-        return "stem"
-    if h <= 0.4 * ss and w > 0.6 * ss and "c" not in kinds:
-        cy = (y0 + y1) / 2
-        s = staff_for((x0 + x1) / 2, cy, staves, 8 * ss)
-        if s and not (s["top"] - 0.2 * ss < cy < s["bottom"] + 0.2 * ss) and w < 6 * ss:
-            ref = s["top"] if cy < s["top"] else s["bottom"]
-            k = abs(cy - ref) / s["ss"]
-            if abs(k - round(k)) < 0.15:
-                return "ledger"
+    if (w <= 0.45 * ss and h > 0.9 * ss) or (vertical_items(items) and h > 2 * w and h > 0.9 * ss):
+        return "bar" if bar_line(box, staves, ss) else "stem"
+    if h <= 0.4 * ss and w > 0.6 * ss and not curved:
+        cy, cx = (y0 + y1) / 2, (x0 + x1) / 2
+        near = [s for s in staves if s["x0"] - 2 <= cx <= s["x1"] + 2
+                and s["top"] - 8 * s["ss"] <= cy <= s["bottom"] + 8 * s["ss"]]
+        inside = any(s["top"] - 0.2 * s["ss"] < cy < s["bottom"] + 0.2 * s["ss"] for s in near)
+        if near and not inside and w < 6 * ss:
+            for s in near:
+                ref = s["top"] if cy < s["top"] else s["bottom"]
+                k = abs(cy - ref) / s["ss"]
+                if abs(k - round(k)) < 0.15:
+                    return "ledger"
         return "hline"
-    if "c" in kinds:
+    if curved:
         return "curve"
-    if d["type"] == "s" and len(d["items"]) == 1 and d["items"][0][0] == "l":
+    if dtype == "s" and len(items) == 1 and items[0][0] == "l":
         return "diag"
-    if "f" in d["type"] or d.get("closePath") or any(closed and len(pts) >= 4 for pts, closed in subpaths(d)):
+    if "f" in dtype or closed_sub:
         return "beam"
     return "bracket"
 
@@ -401,8 +440,7 @@ def page_objects(doc, page, fonts):
     drawings = page.get_drawings()
     staves = staff_lines(drawings)
     ss = staves[0]["ss"] if staves else ss_default
-    objs, erasers = [], []
-    prev = None
+    raw, erasers = [], []
     for d in drawings:
         if d.get("fill_opacity") == 0 and d.get("stroke_opacity") == 0:
             continue
@@ -414,18 +452,36 @@ def page_objects(doc, page, fonts):
         if is_white:
             erasers.append((d["seqno"], g))
             continue
-        pts = item_points(d)
-        key = (round(min(p[0] for p in pts), 2), round(min(p[1] for p in pts), 2),
-               round(max(p[0] for p in pts), 2), round(max(p[1] for p in pts), 2)) if pts else None
-        if prev is not None and prev["key"] == key and d["seqno"] == prev["seqno"] + 1:
-            prev["geom"] = valid(prev["geom"].union(g))
-            prev["seqno"] = d["seqno"]
+        if is_staff_drawing(d, staves):
+            raw.append(dict(cls="staff", geom=g, seqno=d["seqno"], d=[d], box=None))
             continue
-        st = staff_for((g.bounds[0] + g.bounds[2]) / 2, (g.bounds[1] + g.bounds[3]) / 2, staves, 10 * ss)
-        cls = classify_drawing(d, g, staves, st["ss"] if st else ss)
-        o = dict(cls=cls, name=cls, geom=g, seqno=d["seqno"], sid=None, key=key, items=len(d["items"]))
-        objs.append(o)
-        prev = o
+        # LilyPond 2.26 draws a box with rounded corners as a fill and a
+        # stroke of the same box; take the two as one object.
+        p = raw[-1] if raw else None
+        box = point_box(d)
+        if p is not None and p["cls"] is None and d["seqno"] == p["seqno"] + 1 and box is not None \
+                and p["box"] is not None and all(abs(u - v) < 0.05 for u, v in zip(box, p["box"])):
+            p["geom"] = valid(p["geom"].union(g))
+            p["seqno"] = d["seqno"]
+            p["d"].append(d)
+            continue
+        raw.append(dict(cls=None, geom=g, seqno=d["seqno"], d=[d], box=box))
+    objs = []
+    for r in raw:
+        g = r["geom"]
+        if r["cls"] == "staff":
+            cls = "staff"
+        else:
+            ds = r["d"]
+            items = [it for d in ds for it in d["items"]]
+            dtype = "".join(sorted(set("".join(d["type"] for d in ds))))
+            dashed = any("s" in d["type"] and parse_dashes(d.get("dashes")) for d in ds)
+            curved = any(it[0] == "c" for it in items)
+            closed_sub = any(d.get("closePath") for d in ds) or any(
+                closed and len(pts) >= 4 for d in ds for pts, closed in subpaths(d))
+            st = staff_for((g.bounds[0] + g.bounds[2]) / 2, (g.bounds[1] + g.bounds[3]) / 2, staves, 10 * ss)
+            cls = classify(dtype, items, closed_sub, dashed, curved, g, r["box"], staves, st["ss"] if st else ss)
+        objs.append(dict(cls=cls, name=cls, geom=g, seqno=r["seqno"], sid=None))
     # Glyphs
     maxdigit = 0.0
     glyphs = []
@@ -457,7 +513,8 @@ def page_objects(doc, page, fonts):
                 erasers.append((span["seqno"], g))
                 continue
             cls = glyph_class(span["font"], name)
-            o = dict(cls=cls, name=name, geom=g, seqno=span["seqno"], sid=sid, font=span["font"], size=size)
+            o = dict(cls=cls, name=name, geom=g, seqno=span["seqno"], sid=sid, font=span["font"], size=size,
+                     base=oy if abs(dy) < 1e-6 else None)
             glyphs.append(o)
     for o in glyphs:
         if o["cls"] == "digit":
@@ -480,10 +537,10 @@ def page_objects(doc, page, fonts):
 NATURAL = set()
 for a, bs in {
     "staff": ["head", "acc", "clef", "timesig", "rest", "flag", "stem", "bar", "beam", "curve", "arp", "brtip"],
-    "ledger": ["head", "stem", "ledger", "rest"],
+    "ledger": ["head", "stem", "ledger", "rest", "curve"],
     "head": ["head"],
     "stem": ["flag", "beam"],
-    "bar": ["bar", "brtip"],
+    "bar": ["bar", "brtip", "curve", "dashed", "diag"],
     "timesig": ["timesig"],
     "arp": ["arp"],
     "pedal": ["pedal"],
@@ -495,11 +552,20 @@ for a, bs in {
         NATURAL.add((b, a))
 
 
-def natural(a, b, contact):
+LINES = {"diag", "hline", "stem", "bracket", "dashed"}
+
+
+def natural(a, b, contact, shared_stem=False, region=None, staves=None):
     ca, cb = a["cls"], b["cls"]
+    if {ca, cb} == {"flag", "head"} and shared_stem:
+        # The flag of a short stem reaching the note head of its own stem
+        return True
     if (ca, cb) in NATURAL:
         return True
     if a["sid"] is not None and a["sid"] == b["sid"]:
+        return True
+    if ca == "text" and cb == "text" and a.get("base") is not None and b.get("base") is not None \
+            and abs(a["base"] - b["base"]) < 0.1 * max(a["size"], b["size"]):
         return True
     if {ca, cb} == {"script", "arp"}:
         n = a["name"] if ca == "script" else b["name"]
@@ -515,26 +581,56 @@ def natural(a, b, contact):
         sx = (sx0 + sx1) / 2
         if sx <= hx0 + 0.22 * w or sx >= hx1 - 0.22 * w:
             return True
-    if ca == "diag" and cb == "diag":
+    if ca in LINES and cb in LINES:
+        # Lines joined at their ends, such as the two lines of a hairpin
+        # or the sides of a box
         ea = a["geom"].bounds
         eb = b["geom"].bounds
-        cx, cy = contact
-        near = lambda bb: min(math.hypot(cx - x, cy - y) for x in (bb[0], bb[2]) for y in (bb[1], bb[3])) < 1.5
+        rx0, ry0, rx1, ry1 = region
+        dist = lambda x, y: math.hypot(max(rx0 - x, 0, x - rx1), max(ry0 - y, 0, y - ry1))
+        near = lambda bb: min(dist(x, y) for x in (bb[0], bb[2]) for y in (bb[1], bb[3])) < 1.0
         if near(ea) and near(eb):
+            return True
+    if {ca, cb} == {"curve", "stem"}:
+        # A slur or tie that ends at a stem
+        c = a if ca == "curve" else b
+        bx0, _, bx1, _ = c["geom"].bounds
+        if min(abs(contact[0] - bx0), abs(contact[0] - bx1)) < 3.0:
+            return True
+    if {ca, cb} == {"clef", "text"}:
+        # The number of a transposing clef
+        t = a if ca == "text" else b
+        if t["name"] in DIGITS:
+            return True
+    if ca == "acc" and cb == "acc" and a["name"] == b["name"] and all(
+            abs(u - v) < 0.3 for u, v in zip(a["geom"].bounds, b["geom"].bounds)):
+        # The same accidental printed twice at one place
+        return True
+    if {ca, cb} == {"fing", "staff"} and staves is not None:
+        # A fingering beside a note within the staff
+        f = a if ca == "fing" else b
+        fy = (f["geom"].bounds[1] + f["geom"].bounds[3]) / 2
+        fx = (f["geom"].bounds[0] + f["geom"].bounds[2]) / 2
+        if any(s["x0"] <= fx <= s["x1"] and s["top"] - 0.5 * s["ss"] <= fy <= s["bottom"] + 0.5 * s["ss"] for s in staves):
             return True
     return False
 
 
-def contacts(objs, tol):
+def contacts(objs, tol, staves=None):
     geoms = [o["geom"] for o in objs]
     if not geoms:
         return []
     tree = shapely.STRtree(geoms)
     left, right = tree.query(geoms, predicate="dwithin", distance=tol)
+    pairs = [(i, j) for i, j in zip(left.tolist(), right.tolist()) if i < j]
+    stems = collections.defaultdict(set)
+    for i, j in pairs:
+        if objs[i]["cls"] == "stem":
+            stems[j].add(i)
+        if objs[j]["cls"] == "stem":
+            stems[i].add(j)
     out = []
-    for i, j in zip(left.tolist(), right.tolist()):
-        if i >= j:
-            continue
+    for i, j in pairs:
         a, b = objs[i], objs[j]
         ga, gb = geoms[i], geoms[j]
         inter = ga.intersection(gb)
@@ -549,7 +645,7 @@ def contacts(objs, tol):
             sl = shapely.shortest_line(ga, gb)
             reg = sl.bounds
         center = ((reg[0] + reg[2]) / 2, (reg[1] + reg[3]) / 2)
-        if natural(a, b, center):
+        if natural(a, b, center, bool(stems[i] & stems[j]), reg, staves):
             continue
         if (a["cls"], a["name"]) > (b["cls"], b["name"]):
             a, b, ga, gb = b, a, gb, ga

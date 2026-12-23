@@ -10,7 +10,8 @@
 # build-aux/engrave-piece.sh does (convert_tree), formats them with nix fmt,
 # and writes to OUT/SHA.diff the difference from the commit, which should
 # hold only the hand edits that its message lists, and to OUT/SHA.log the
-# messages of convert-ly.
+# messages of convert-ly, and to OUT/SHA.fmt.diff what nix fmt changes in
+# the output of convert-ly.
 set -o errexit -o nounset -o pipefail
 out=$1
 shift
@@ -40,7 +41,11 @@ for arg in "$@"; do
       fi
     done < <(sources_under "$dir")
   } >"$out/$c.log" 2>&1
+  conv=$(mktemp --directory)
+  cp --recursive -- "$dir/." "${conv:?}/"
   nix fmt -- "$dir" >>"$out/$c.log" 2>&1 || true
+  diff --recursive --unified -- "$conv" "$dir" >"$out/$c.fmt.diff" || true
+  rm --recursive --force -- "${conv:?}"
   git diff "$c" -- "$dir" >"$out/$c.diff" || true
   git diff --stat "$c" -- "$dir" >"$out/$c.stat" || true
   git checkout --quiet --force "$c"
