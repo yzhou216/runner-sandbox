@@ -17,5 +17,10 @@
   {"name": "r2-sg", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-start-grace.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C", "published": true},
   {"name": "r2-sgrs", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-start-grace-rs.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"},
   {"name": "lwv43-head2", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": [], "pieces": ["LullyJB/LWV43/lwv43"], "locale": "C"},
-  {"name": "lwv43-pb", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["lwv43-pb.patch"], "pieces": ["LullyJB/LWV43/lwv43"], "locale": "C"}
+  {"name": "lwv43-pb", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["lwv43-pb.patch"], "pieces": ["LullyJB/LWV43/lwv43"], "locale": "C"},
+  {"name": "r3-head", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": [], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"},
+  {"name": "r3-nobar", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-nobar.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"},
+  {"name": "r3-nobar-rh", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-nobar-rh.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"},
+  {"name": "r3-nobar-lh", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-nobar-lh.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"},
+  {"name": "r3-noag-nobar", "base": "4416236bd272284c7a479f1acbbb63bcd446664a", "patches": ["r1-noag-nobar.patch"], "pieces": ["RachmaninoffS/O23/rach-prelude23-01"], "locale": "C"}
 ]

@@ -1,0 +1,13 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index dcfba86..47fd931 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -432,7 +432,7 @@ LHone = \relative c' {
+   % staff or voice starting with grace note has been b0rked for ages
+   \partial 16 \relative c, {
+     \afterGrace s16 { \scaleDurations 2/3 { fis8[( cis'8] } }
+-  } \bar ""
++  }
+ 
+   \oH a16\< fis' b, fis'\mp)
+   \temporary \omit Hairpin

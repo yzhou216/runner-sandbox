@@ -1,0 +1,13 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index dcfba86..1b9fd02 100644
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -285,7 +285,7 @@ RHtwo = \relative c {
+ 
+ RH = \relative c'' {
+   % invisible bar to cope with left hand grace note, see start of left hand portion
+-  \partial 16 \afterGrace s16 { s4*2/3 } \bar ""
++  \partial 16 \afterGrace s16 { s4*2/3 }
+ 
+   R1 |
+   r4 fis2(-- -\tweak X-offset -4 ^\mf e4^\> |
