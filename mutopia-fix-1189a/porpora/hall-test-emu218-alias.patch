@@ -1,0 +1,16 @@
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegDrums.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegDrums.ly
+@@ -23,5 +23,13 @@
+   \layout { }
+   \midi {
+     \tempo 4. = 120
++    \context {
++      \Staff
++      \name DrumStaff
++      \alias Staff
++      midiInstrument = #"drums"
++      \accepts DrumVoice
++      \defaultchild DrumVoice
++    }
+   }
+ }
