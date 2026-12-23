@@ -12,7 +12,13 @@
 # whose targets links.py writes, and keeps the sources as the build
 # converted them, to which the links point.  The compare job compares each
 # state with its parent and draws crops of the contacts (compare.py,
-# crops.py).
+# crops.py).  The commits of the new head NEW_SHA, not yet pushed, come
+# from mutopia-fix-1180k/head.bundle.  The reproduce job converts the
+# parent of each update commit of updates.txt, old and new, as
+# build-aux/engrave-piece.sh does, formats it with nix fmt, and writes the
+# difference from the commit (reproduce.sh).  The strict job runs
+# make --keep-going check on the pieces of pieces.txt in the C locale at
+# STRICT_SHA, the merge of NEW_SHA into strict-ci (strict.bundle).
 name: mutopia fix 1180k
 on:
   push:
@@ -27,6 +33,10 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: 9aa1d9321571318560955ce365f2950d062ed7ce
+  BASE_SHA: c2acfd8f88ed448bcd3ef4756d13db1bed128005
+  NEW_SHA: 9a326219664f02888f5df73b6b65aa9117b84c92
+  STRICT_BASE: f5149dc9d8dda0536afa1eefa2ab75ef1b9270ca
+  STRICT_SHA: 8e2ebdc2dd073e8c3567062f79d03403117b15ba
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1180k
 defaults:
@@ -69,7 +79,9 @@ jobs:
       - name: Check out the state
         working-directory: mutopia
         run: |
-          git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
+          git fetch --quiet "../$SESSION/head.bundle" refs/heads/fix-1180k:refs/heads/new
+          [[ $(git rev-parse refs/heads/new) == "$NEW_SHA" ]]
+          git merge-base --is-ancestor "$SHA" "$HEAD_SHA" || git merge-base --is-ancestor "$SHA" "$NEW_SHA"
           git checkout --quiet "$SHA"
           [[ $(git rev-parse HEAD) == "$SHA" ]]
           if [[ -n $PATCH ]]; then
@@ -191,4 +203,92 @@ jobs:
         with:
           name: out
           path: out.tar
+          retention-days: 30
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 45
+          path: mutopia
+      - name: Fetch the new head
+        working-directory: mutopia
+        run: |
+          git fetch --quiet "../$SESSION/head.bundle" refs/heads/fix-1180k:refs/heads/new
+          [[ $(git rev-parse refs/heads/new) == "$NEW_SHA" ]]
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reproduce the update commits
+        working-directory: mutopia
+        run: |
+          args=()
+          while read -r old new piece; do
+            args+=("$old:$piece" "$new:$piece")
+          done <"../$SESSION/updates.txt"
+          nix develop --command bash "../$SESSION/reproduce.sh" ../repro "${args[@]}"
+          wc -c ../repro/*.diff
+      - if: always()
+        run: tar --create --file=repro.tar repro
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repro
+          path: repro.tar
+          retention-days: 30
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.STRICT_BASE }}
+          path: mutopia
+      - name: Check out the merge
+        working-directory: mutopia
+        run: |
+          git fetch --quiet --depth=1 origin "$BASE_SHA"
+          git fetch --quiet "../$SESSION/head.bundle" refs/heads/fix-1180k:refs/heads/new
+          git fetch --quiet "../$SESSION/strict.bundle" refs/heads/strict-1180k:refs/heads/strict
+          git checkout --quiet --detach "$STRICT_SHA"
+          [[ $(git rev-parse HEAD) == "$STRICT_SHA" ]]
+          [[ $(git rev-parse HEAD^1) == "$STRICT_BASE" && $(git rev-parse HEAD^2) == "$NEW_SHA" ]]
+          git log -1 --format='%H %T %P %s'
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check the pieces in the C locale
+        working-directory: mutopia
+        run: |
+          mapfile -t dirs <"../$SESSION/pieces.txt"
+          status=0
+          LC_ALL=C nix develop --command make --keep-going --jobs="$(nproc)" check PIECES_UNDER="${dirs[*]}" \
+            >../check.log 2>&1 || status=$?
+          tail -n 80 ../check.log
+          mkdir -p ../strict
+          cp ../check.log ../strict/
+          for f in build/failed.txt build/glyphs.txt; do
+            printf '== %s\n' "$f"
+            if [[ -f $f ]]; then cat -- "$f"; cp -- "$f" ../strict/; fi
+          done
+          cp --recursive build/logs ../strict/logs || true
+          echo "status $status"
+          exit "$status"
+      - if: always()
+        run: tar --create --file=strict.tar strict
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict
+          path: strict.tar
           retention-days: 30

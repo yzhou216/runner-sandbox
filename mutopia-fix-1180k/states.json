@@ -1,22 +1,362 @@
 [
  {
-  "state": "rach-acc457",
+  "state": "old-hwv",
   "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
-  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "piece": "HandelGF/HWV370/hwv370",
   "kind": "base",
   "parent": "",
-  "patch": "variants/rach-acc457.diff",
+  "patch": "",
   "head": false,
   "pnc": true
  },
  {
-  "state": "v-rach-acc457-tie452",
+  "state": "new-hwv",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "head",
+  "parent": "old-hwv",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-hwv",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "build",
+  "parent": "new-hwv",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "old-hor3",
   "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
-  "piece": "RachmaninoffS/O23/rach-prelude23-05",
-  "kind": "variant",
-  "parent": "rach-acc457",
-  "patch": "variants/rach-acc457-tie452.diff",
+  "piece": "HoretzkyF/horetzky3",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
   "head": false,
   "pnc": true
+ },
+ {
+  "state": "new-hor3",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "HoretzkyF/horetzky3",
+  "kind": "head",
+  "parent": "old-hor3",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-hor3",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "HoretzkyF/horetzky3",
+  "kind": "build",
+  "parent": "new-hor3",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "old-hor56",
+  "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
+  "piece": "HoretzkyF/horetzky56",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "new-hor56",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "HoretzkyF/horetzky56",
+  "kind": "head",
+  "parent": "old-hor56",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-hor56",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "HoretzkyF/horetzky56",
+  "kind": "build",
+  "parent": "new-hor56",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "old-fan",
+  "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "new-fan",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "head",
+  "parent": "old-fan",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-fan",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "build",
+  "parent": "new-fan",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "old-mf",
+  "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
+  "piece": "MozartWA/KV620/magicflute-17-aria",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "new-mf",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "MozartWA/KV620/magicflute-17-aria",
+  "kind": "head",
+  "parent": "old-mf",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-mf",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "MozartWA/KV620/magicflute-17-aria",
+  "kind": "build",
+  "parent": "new-mf",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "old-pict",
+  "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "new-pict",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "head",
+  "parent": "old-pict",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-pict",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "build",
+  "parent": "new-pict",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "old-rach",
+  "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "new-rach",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "head",
+  "parent": "old-rach",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-rach",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "build",
+  "parent": "new-rach",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "old-erl",
+  "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
+  "piece": "SchubertF/D328/Erlkoenig_alt",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "new-erl",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "SchubertF/D328/Erlkoenig_alt",
+  "kind": "head",
+  "parent": "old-erl",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-erl",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "SchubertF/D328/Erlkoenig_alt",
+  "kind": "build",
+  "parent": "new-erl",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "old-claro",
+  "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
+  "piece": "TarregaF/claro-de-luna",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "new-claro",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "TarregaF/claro-de-luna",
+  "kind": "head",
+  "parent": "old-claro",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-claro",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "TarregaF/claro-de-luna",
+  "kind": "build",
+  "parent": "new-claro",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "old-cond",
+  "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "new-cond",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "head",
+  "parent": "old-cond",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-cond",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "build",
+  "parent": "new-cond",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "old-veni",
+  "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
+  "piece": "TitelouzeJ/Veni_Creator-1er_verset",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "new-veni",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "TitelouzeJ/Veni_Creator-1er_verset",
+  "kind": "head",
+  "parent": "old-veni",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-veni",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "TitelouzeJ/Veni_Creator-1er_verset",
+  "kind": "build",
+  "parent": "new-veni",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "old-trav",
+  "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "new-trav",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "head",
+  "parent": "old-trav",
+  "patch": "",
+  "head": true,
+  "pnc": true
+ },
+ {
+  "state": "plain-trav",
+  "sha": "9a326219664f02888f5df73b6b65aa9117b84c92",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "build",
+  "parent": "new-trav",
+  "patch": "",
+  "head": false,
+  "pnc": false
  }
 ]
