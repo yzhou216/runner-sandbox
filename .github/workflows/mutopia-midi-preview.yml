@@ -2,15 +2,15 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Preview of the Mutopia Project website with the play buttons of the MIDI
-# files, served from this runner through a Cloudflare quick tunnel.  The
-# job checks out site-rust of MutopiaProject/MutopiaProject (#1233),
-# applies mutopia-midi.patch, the unpushed commit that adds the player,
-# and unpacks the shards of the Pages run of master e47a25fe0, the base of
-# site-rust, which changes no piece, so make engraves nothing before it
-# builds the site.  The tunnel starts first, so that the site is built for
-# its address.  A later push to the branch without [skip ci] ends the
-# preview.
+# Preview of the Mutopia Project website with the players of the MIDI
+# files, which seek and change the tempo, served from this runner through
+# a Cloudflare quick tunnel.  The job checks out site-rust of
+# MutopiaProject/MutopiaProject (#1233), applies mutopia-midi.patch, the
+# unpushed commit that adds the player, and unpacks the shards of the
+# Pages run of master e47a25fe0, the base of site-rust, which changes no
+# piece, so make engraves nothing before it builds the site.  The tunnel
+# starts first, so that the site is built for its address.  A later push
+# to the branch without [skip ci] ends the preview.
 name: mutopia midi preview
 on: push
 concurrency:
@@ -127,7 +127,7 @@ jobs:
           for path in '' piece/BachJS/BWV776/bach-invention-05/ \
             zh-cn/piece/BachJS/BWV776/bach-invention-05/ \
             ftp/BachJS/BWV776/bach-invention-05/bach-invention-05.mid \
-            js/mutopia_bg.wasm audio/GeneralUser-GS.sf2; do
+            js/mutopia_bg.wasm js/mutopia_synth.wasm js/player.js audio/GeneralUser-GS.sf2; do
             curl --fail --silent --show-error --doh-url https://cloudflare-dns.com/dns-query \
               --output /dev/null --write-out "%{http_code} %{content_type} %{size_download} /$path\n" \
               "$PREVIEW_URL/$path"

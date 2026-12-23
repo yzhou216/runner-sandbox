@@ -1,42 +1,77 @@
-From 713b111e6486b46ac6529603850cdebb88a88bad Mon Sep 17 00:00:00 2001
+From aafa12cb7a21ed9bd68265e1c28564d6689ce493 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 22 Dec 2026 13:58:32 -0800
 Subject: [PATCH] site: play the MIDI files of the pieces in the browser
 
-Give the MIDI download of a piece page with a single .mid file a button
-that plays it.  site/wasm/src/player.rs loads the SoundFont, once for
-the page, with a progress bar, and the MIDI file, and rustysynth 1.3.8
-synthesizes the music in buffers of 4096 frames 1.5 seconds ahead of
-the audio context, which plays them one after another.  The button
-switches to Stop, which disconnects the output.  The pieces whose MIDI
-files come in a zip have no button.
+Give the MIDI download of a piece page with a single .mid file a player:
+a Play and Pause button and, once the file loads, a slider of the
+position with the position and the length, and a slider of the tempo
+from 25% to 200%.  The pieces whose MIDI files come in a zip have no
+player.
+
+The synthesizer is a second crate, site/wasm/synth, in a workspace with
+site/wasm.  It parses the MIDI file with midly 0.5.3 into the messages
+of the channels, timed in seconds, and rustysynth 1.3.8 synthesizes
+them a block of 64 frames at a time.  A seek replays every message
+before the new time but those of the notes.  site/site.mk compiles it
+to js/mutopia_synth.wasm, a module without imports or JavaScript glue,
+and wasm-opt optimizes it with -O3: 135565 bytes, 55430 compressed with
+gzip.  site/static/js/player.js runs it in an AudioWorklet, in the
+audio thread of the browser, so that a seek or a change of the tempo
+sounds at once.
+
+When the visitor first presses Play, site/wasm/src/player.rs loads the
+processor, the synthesizer, and the SoundFont at the same time, with a
+progress bar of the SoundFont.  It sends the files and the commands to
+the processor as messages, and receives the length, the position, and
+the end, as serde types.  The module of the page is 157727 bytes, 68500
+compressed with gzip.
 
 The shell and the build of the flake set SOUNDFONT to GeneralUser GS
 2.0.3, which the site serves at audio/GeneralUser-GS.sf2.  A build
-without SOUNDFONT has no play buttons.
+without SOUNDFONT has no players.  checks.scripts runs Clippy and the
+tests on the workspace, with new tests of the timing of the MIDI
+messages and of the times that the player shows.
+
+doc/building.texi and its Chinese translation describe the player and
+list the new scripts with the others, and site/translations/zh_CN.scm
+translates the labels of the player.
 ---
  Makefile                    |   6 +-
- flake/build.nix             |   6 +
- site/haunt.scm              |  29 ++-
- site/site.mk                |   6 +-
- site/translations/zh_CN.scm |   3 +
- site/wasm/Cargo.lock        |   7 +
- site/wasm/Cargo.toml        |  21 +++
+ doc/building.texi           |  27 +-
+ doc/po/mutopia.pot          |  46 +++-
+ doc/po/zh_CN.po             |  71 +++--
+ flake/build.nix             |  21 +-
+ site/haunt.scm              |  56 +++-
+ site/site.mk                |  32 ++-
+ site/static/css/mutopia.css |   7 +
+ site/static/js/player.js    | 116 +++++++++
+ site/translations/zh_CN.scm |   5 +
+ site/wasm/Cargo.lock        |  20 ++
+ site/wasm/Cargo.toml        |  29 +++
+ site/wasm/src/dom.rs        |   8 +
  site/wasm/src/lib.rs        |   4 +-
- site/wasm/src/player.rs     | 360 ++++++++++++++++++++++++++++++++++++
- 9 files changed, 436 insertions(+), 6 deletions(-)
+ site/wasm/src/player.rs     | 505 ++++++++++++++++++++++++++++++++++++
+ site/wasm/synth/Cargo.toml  |  18 ++
+ site/wasm/synth/src/lib.rs  | 302 +++++++++++++++++++++
+ site/wasm/synth/src/song.rs | 185 +++++++++++++
+ 18 files changed, 1395 insertions(+), 63 deletions(-)
+ create mode 100644 site/static/js/player.js
  create mode 100644 site/wasm/src/player.rs
+ create mode 100644 site/wasm/synth/Cargo.toml
+ create mode 100644 site/wasm/synth/src/lib.rs
+ create mode 100644 site/wasm/synth/src/song.rs
 
 diff --git a/Makefile b/Makefile
-index 4c676aea9..b67bfb7d4 100644
+index 4c676aea9..61f2942da 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -57,6 +57,10 @@ FTP_URL ?= $(SITE_PATH)ftp
  ifeq ($(origin SOURCE_URL),undefined)
  SOURCE_URL := $(shell build-aux/source-url.sh)
  endif
-+# SoundFont with which the play buttons of the piece pages synthesize the
-+# MIDI files, served under audio/, or empty for no play buttons.  The
++# SoundFont with which the players of the piece pages synthesize the MIDI
++# files, served under audio/, or empty for no players.  The
 +# shell of the flake sets it to GeneralUser GS.
 +SOUNDFONT ?=
  # Engrave only the pieces whose paths hash to the Kth of N shares, as K/N
@@ -48,21 +83,313 @@ index 4c676aea9..b67bfb7d4 100644
  	@printf '\nVariables, with their values:\n'
 -	@$(foreach v,DIST BUILD SITE_URL SITE_PATH FTP_URL SOURCE_URL SHARD PIECES_UNDER SHARDS SERVE_PORT prefix LILYPOND_VERSION,printf '  %-19s%s\n' '$(v)' '$($(v))';)
 +	@$(foreach v,DIST BUILD SITE_URL SITE_PATH FTP_URL SOURCE_URL SOUNDFONT SHARD PIECES_UNDER SHARDS SERVE_PORT prefix LILYPOND_VERSION,printf '  %-19s%s\n' '$(v)' '$($(v))';)
+diff --git a/doc/building.texi b/doc/building.texi
+index 26f856d34..48fcf831c 100644
+--- a/doc/building.texi
++++ b/doc/building.texi
+@@ -261,6 +261,22 @@ form of the home page has a button, which opens the search page.
+ Pagefind indexes the pages of each language apart, and the search page
+ of a language finds the pages in that language.
+ 
++The page of a piece with a single MIDI file has a player of it, and a
++piece whose MIDI files come in a zip has none.  When the visitor first
++presses its play button, @file{site/wasm/src/player.rs} loads the MIDI
++file, the SoundFont that @code{SOUNDFONT} names, which the site serves
++under @file{audio/}, and a second WebAssembly module, which Cargo
++compiles from the crate in @file{site/wasm/synth} and wasm-opt makes
++faster.  @file{site/static/js/player.js} runs that module in the audio
++thread of the browser, where @uref{https://github.com/sinshu/rustysynth,
++rustysynth} synthesizes the music as it plays, so that the visitor can
++move to another time in the file with one slider and change the tempo
++with another as it plays.  The shell and the build of the flake set
++@code{SOUNDFONT} to
++@uref{https://www.schristiancollins.com/generaluser.php, GeneralUser
++GS}, whose license allows its distribution, and a build without
++@code{SOUNDFONT} has no players.
++
+ Each page holds speculation rules, with which a browser that supports
+ them, such as Chrome, fetches a page of the site when the pointer rests
+ on a link to it, so that the page opens faster.  The rules match only
+@@ -274,13 +290,14 @@ Setting Your JavaScript Free}, with a copy of the license in
+ @file{site/static/js/COPYING}.  @file{site/static/js/site.js} gives the
+ page the theme that the visitor chose before the first paint, since the
+ WebAssembly module loads after it, then loads the module and starts it.
+-It opens and closes with the @code{@@license} comments that
++It and the processor of the player, @file{site/static/js/player.js},
++open and close with the @code{@@license} comments that
+ @uref{https://www.gnu.org/software/librejs/, GNU LibreJS} reads.  The
+ page @file{javascript/}, which the footer of every page links to, lists
+-it, the module and its glue, with an archive of the crate as their
+-source, and the two scripts of Pagefind that the search page loads,
+-which are under the Expat license, as JavaScript Web Labels, so that
+-LibreJS runs every script of the website.
++them, the module, its glue, and the module of the synthesizer, with an
++archive of the crates as their source, and the two scripts of Pagefind
++that the search page loads, which are under the Expat license, as
++JavaScript Web Labels, so that LibreJS runs every script of the website.
+ 
+ The website has each page in every language that @file{site/haunt.scm}
+ lists: in English at the top of the site, and in another language under
+diff --git a/doc/po/mutopia.pot b/doc/po/mutopia.pot
+index 27a2e103f..c93a3dd8d 100644
+--- a/doc/po/mutopia.pot
++++ b/doc/po/mutopia.pot
+@@ -7,7 +7,7 @@
+ msgid ""
+ msgstr ""
+ "Project-Id-Version: Mutopia Project Manual VERSION\n"
+-"POT-Creation-Date: 2026-12-22 07:23-0800\n"
++"POT-Creation-Date: 2026-12-22 15:56-0800\n"
+ "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+ "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+ "Language-Team: LANGUAGE <LL@li.org>\n"
+@@ -2693,7 +2693,7 @@ msgid "Building the website."
+ msgstr ""
+ 
+ #. type: section
+-#: building.texi:25 building.texi:307 building.texi:308
++#: building.texi:25 building.texi:324 building.texi:325
+ #, no-wrap
+ msgid "Deployment"
+ msgstr ""
+@@ -3030,7 +3030,26 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:269
++#: building.texi:279
++msgid ""
++"The page of a piece with a single MIDI file has a player of it, and a piece "
++"whose MIDI files come in a zip has none.  When the visitor first presses its "
++"play button, @file{site/wasm/src/player.rs} loads the MIDI file, the "
++"SoundFont that @code{SOUNDFONT} names, which the site serves under "
++"@file{audio/}, and a second WebAssembly module, which Cargo compiles from "
++"the crate in @file{site/wasm/synth} and wasm-opt makes faster.  "
++"@file{site/static/js/player.js} runs that module in the audio thread of the "
++"browser, where @uref{https://github.com/sinshu/rustysynth, rustysynth} "
++"synthesizes the music as it plays, so that the visitor can move to another "
++"time in the file with one slider and change the tempo with another as it "
++"plays.  The shell and the build of the flake set @code{SOUNDFONT} to "
++"@uref{https://www.schristiancollins.com/generaluser.php, GeneralUser GS}, "
++"whose license allows its distribution, and a build without @code{SOUNDFONT} "
++"has no players."
++msgstr ""
++
++#. type: Plain text
++#: building.texi:285
+ msgid ""
+ "Each page holds speculation rules, with which a browser that supports them, "
+ "such as Chrome, fetches a page of the site when the pointer rests on a link "
+@@ -3040,7 +3059,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:284
++#: building.texi:301
+ msgid ""
+ "The scripts of the website are free software under the GNU General Public "
+ "License, version 3 or later, as GNU recommends for JavaScript in "
+@@ -3049,17 +3068,18 @@ msgid ""
+ "@file{site/static/js/COPYING}.  @file{site/static/js/site.js} gives the page "
+ "the theme that the visitor chose before the first paint, since the "
+ "WebAssembly module loads after it, then loads the module and starts it.  It "
+-"opens and closes with the @code{@@license} comments that "
++"and the processor of the player, @file{site/static/js/player.js}, open and "
++"close with the @code{@@license} comments that "
+ "@uref{https://www.gnu.org/software/librejs/, GNU LibreJS} reads.  The page "
+-"@file{javascript/}, which the footer of every page links to, lists it, the "
+-"module and its glue, with an archive of the crate as their source, and the "
+-"two scripts of Pagefind that the search page loads, which are under the "
+-"Expat license, as JavaScript Web Labels, so that LibreJS runs every script "
+-"of the website."
++"@file{javascript/}, which the footer of every page links to, lists them, the "
++"module, its glue, and the module of the synthesizer, with an archive of the "
++"crates as their source, and the two scripts of Pagefind that the search page "
++"loads, which are under the Expat license, as JavaScript Web Labels, so that "
++"LibreJS runs every script of the website."
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:298
++#: building.texi:315
+ msgid ""
+ "The website has each page in every language that @file{site/haunt.scm} "
+ "lists: in English at the top of the site, and in another language under its "
+@@ -3076,7 +3096,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:306
++#: building.texi:323
+ msgid ""
+ "The website includes this manual as one HTML page at @file{manual/} in each "
+ "language.  After @file{doc/Makefile} builds and checks the manual and its "
+@@ -3087,7 +3107,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:321
++#: building.texi:338
+ msgid ""
+ "On every push to master, CI splits the pieces over 16 jobs by a hash of "
+ "their paths, as @samp{make SHARD=@var{k}/16} does.  Each job keeps the "
+diff --git a/doc/po/zh_CN.po b/doc/po/zh_CN.po
+index 8a2404499..00c9752d2 100644
+--- a/doc/po/zh_CN.po
++++ b/doc/po/zh_CN.po
+@@ -5,7 +5,7 @@
+ msgid ""
+ msgstr ""
+ "Project-Id-Version: Mutopia Project Manual\n"
+-"POT-Creation-Date: 2026-12-22 07:23-0800\n"
++"POT-Creation-Date: 2026-12-22 15:56-0800\n"
+ "PO-Revision-Date: 2026-12-18 17:00-0800\n"
+ "Last-Translator: none\n"
+ "Language-Team: none\n"
+@@ -3120,7 +3120,7 @@ msgid "Building the website."
+ msgstr "构建网站。"
+ 
+ #. type: section
+-#: building.texi:25 building.texi:307 building.texi:308
++#: building.texi:25 building.texi:324 building.texi:325
+ #, no-wrap
+ msgid "Deployment"
+ msgstr "部署"
+@@ -3580,7 +3580,35 @@ msgstr ""
+ "语言的页面，某种语言的搜索页面只查找该语言的页面。"
+ 
+ #. type: Plain text
+-#: building.texi:269
++#: building.texi:279
++msgid ""
++"The page of a piece with a single MIDI file has a player of it, and a piece "
++"whose MIDI files come in a zip has none.  When the visitor first presses its "
++"play button, @file{site/wasm/src/player.rs} loads the MIDI file, the "
++"SoundFont that @code{SOUNDFONT} names, which the site serves under "
++"@file{audio/}, and a second WebAssembly module, which Cargo compiles from "
++"the crate in @file{site/wasm/synth} and wasm-opt makes faster.  @file{site/"
++"static/js/player.js} runs that module in the audio thread of the browser, "
++"where @uref{https://github.com/sinshu/rustysynth, rustysynth} synthesizes "
++"the music as it plays, so that the visitor can move to another time in the "
++"file with one slider and change the tempo with another as it plays.  The "
++"shell and the build of the flake set @code{SOUNDFONT} to @uref{https://"
++"www.schristiancollins.com/generaluser.php, GeneralUser GS}, whose license "
++"allows its distribution, and a build without @code{SOUNDFONT} has no players."
++msgstr ""
++"单个 MIDI 文件的乐曲页面上有该文件的播放器；MIDI 文件打包在 zip 中的乐曲则没"
++"有。访客第一次按下播放按钮时，@file{site/wasm/src/player.rs} 会加载该 MIDI 文"
++"件、@code{SOUNDFONT} 指定的 SoundFont（网站在 @file{audio/} 下提供）和另一个 "
++"WebAssembly 模块。这个模块由 Cargo 从 @file{site/wasm/synth} 中的 crate 编译"
++"而来，再经 wasm-opt 优化以提高速度。@file{site/static/js/player.js} 在浏览器"
++"的音频线程中运行该模块，由 @uref{https://github.com/sinshu/rustysynth, "
++"rustysynth} 边播放边合成音乐，因此访客可以在播放过程中用一个滑块跳到文件中的"
++"其他位置，用另一个滑块调整速度。flake 的 shell 和构建会把 @code{SOUNDFONT} 设"
++"为 @uref{https://www.schristiancollins.com/generaluser.php, GeneralUser GS}，"
++"其许可证允许再分发；没有设置 @code{SOUNDFONT} 的构建则没有播放器。"
++
++#. type: Plain text
++#: building.texi:285
+ msgid ""
+ "Each page holds speculation rules, with which a browser that supports them, "
+ "such as Chrome, fetches a page of the site when the pointer rests on a link "
+@@ -3593,7 +3621,7 @@ msgstr ""
+ "匹配以斜杠结尾的地址：页面的地址以斜杠结尾，乐曲文件的地址则不然。"
+ 
+ #. type: Plain text
+-#: building.texi:284
++#: building.texi:301
+ msgid ""
+ "The scripts of the website are free software under the GNU General Public "
+ "License, version 3 or later, as GNU recommends for JavaScript in "
+@@ -3601,27 +3629,30 @@ msgid ""
+ "Setting Your JavaScript Free}, with a copy of the license in @file{site/"
+ "static/js/COPYING}.  @file{site/static/js/site.js} gives the page the theme "
+ "that the visitor chose before the first paint, since the WebAssembly module "
+-"loads after it, then loads the module and starts it.  It opens and closes "
+-"with the @code{@@license} comments that @uref{https://www.gnu.org/software/"
+-"librejs/, GNU LibreJS} reads.  The page @file{javascript/}, which the footer "
+-"of every page links to, lists it, the module and its glue, with an archive "
+-"of the crate as their source, and the two scripts of Pagefind that the "
+-"search page loads, which are under the Expat license, as JavaScript Web "
+-"Labels, so that LibreJS runs every script of the website."
++"loads after it, then loads the module and starts it.  It and the processor "
++"of the player, @file{site/static/js/player.js}, open and close with the "
++"@code{@@license} comments that @uref{https://www.gnu.org/software/librejs/, "
++"GNU LibreJS} reads.  The page @file{javascript/}, which the footer of every "
++"page links to, lists them, the module, its glue, and the module of the "
++"synthesizer, with an archive of the crates as their source, and the two "
++"scripts of Pagefind that the search page loads, which are under the Expat "
++"license, as JavaScript Web Labels, so that LibreJS runs every script of the "
++"website."
+ msgstr ""
+ "网站的脚本是自由软件，按照 GNU 在 @uref{https://www.gnu.org/software/librejs/"
+ "free-your-javascript.html, Setting Your JavaScript Free} 中对 JavaScript 的建"
+ "议，采用 GNU 通用公共许可证第 3 版或更新版本，许可证副本见 @file{site/static/"
+ "js/COPYING}。WebAssembly 模块在首次绘制之后才加载，所以 @file{site/static/js/"
+-"site.js} 先在首次绘制之前为页面应用访客选择的主题，再加载并启动该模块。它的开"
+-"头和结尾都有 @uref{https://www.gnu.org/software/librejs/, GNU LibreJS} 读取"
+-"的 @code{@@license} 注释。每个页面的页脚都链接到 @file{javascript/} 页面，该"
+-"页面以 JavaScript Web Labels 的形式列出这个脚本、该模块及其胶水代码（以 "
+-"crate 的归档文件作为源代码），以及搜索页面加载的两个 Pagefind 脚本（采用 "
+-"Expat 许可证），这样 LibreJS 就会允许运行网站上的每个脚本。"
++"site.js} 先在首次绘制之前为页面应用访客选择的主题，再加载并启动该模块。它和播"
++"放器的处理器 @file{site/static/js/player.js} 的开头和结尾都有 @uref{https://"
++"www.gnu.org/software/librejs/, GNU LibreJS} 读取的 @code{@@license} 注释。每"
++"个页面的页脚都链接到 @file{javascript/} 页面，该页面以 JavaScript Web Labels "
++"的形式列出这两个脚本、该模块及其胶水代码和合成器模块（以这些 crate 的归档文件"
++"作为源代码），以及搜索页面加载的两个 Pagefind 脚本（采用 Expat 许可证），这"
++"样 LibreJS 就会允许运行网站上的每个脚本。"
+ 
+ #. type: Plain text
+-#: building.texi:298
++#: building.texi:315
+ msgid ""
+ "The website has each page in every language that @file{site/haunt.scm} "
+ "lists: in English at the top of the site, and in another language under its "
+@@ -3646,7 +3677,7 @@ msgstr ""
+ "曲元数据和名录中的其他数据（例如乐曲标题和作曲家姓名）保持原样。"
+ 
+ #. type: Plain text
+-#: building.texi:306
++#: building.texi:323
+ msgid ""
+ "The website includes this manual as one HTML page at @file{manual/} in each "
+ "language.  After @file{doc/Makefile} builds and checks the manual and its "
+@@ -3662,7 +3693,7 @@ msgstr ""
+ "中。"
+ 
+ #. type: Plain text
+-#: building.texi:321
++#: building.texi:338
+ msgid ""
+ "On every push to master, CI splits the pieces over 16 jobs by a hash of "
+ "their paths, as @samp{make SHARD=@var{k}/16} does.  Each job keeps the "
 diff --git a/flake/build.nix b/flake/build.nix
-index 29719a477..c6ea730c9 100644
+index 29719a477..1146a4e55 100644
 --- a/flake/build.nix
 +++ b/flake/build.nix
 @@ -7,6 +7,10 @@
        # sandbox, where it cannot download them
        cargoDeps = pkgs.rustPlatform.importCargoLock { lockFile = ../site/wasm/Cargo.lock; };
  
-+      # SoundFont with which the play buttons of the website synthesize the
-+      # MIDI files
++      # SoundFont with which the players of the website synthesize the MIDI
++      # files
 +      soundfont = "${pkgs.soundfont-generaluser-gs}/share/soundfonts/GeneralUser-GS.sf2";
 +
        # Programs that the Makefile at the root runs
        programs = [
          config.packages.lilypond
+@@ -20,8 +24,8 @@
+         pkgs.emacs-nox
+         # Rust, which compiles the scripts of the website in site/wasm to
+         # WebAssembly and links them with lld, wasm-bindgen, which writes
+-        # their JavaScript glue, and wasm-opt from Binaryen, which makes
+-        # the module smaller.  wasm-bindgen-cli has the version of the
++        # their JavaScript glue, and wasm-opt from Binaryen, which
++        # optimizes the modules.  wasm-bindgen-cli has the version of the
+         # wasm-bindgen crate in site/wasm/Cargo.lock.
+         pkgs.cargo
+         pkgs.rustc
 @@ -75,6 +79,7 @@
            nativeBuildInputs = programs ++ [ pkgs.rustPlatform.cargoSetupHook ];
            inherit cargoDeps;
@@ -71,7 +398,32 @@ index 29719a477..c6ea730c9 100644
  
            __structuredAttrs = true;
            strictDeps = true;
-@@ -147,5 +152,6 @@
+@@ -117,8 +122,9 @@
+         ];
+       };
+ 
+-      # Clippy on the scripts of the website, which fails on a warning, and
+-      # their tests, which run on the build platform
++      # Clippy on the scripts of the website and the synthesizer of their
++      # player, which fails on a warning, and their tests, which run on the
++      # build platform
+       checks.scripts = pkgs.stdenv.mkDerivation {
+         name = "mutopia-scripts";
+         src = lib.fileset.toSource {
+@@ -133,9 +139,9 @@
+         ];
+         inherit cargoDeps;
+         buildPhase = ''
+-          cargo clippy --locked --target=wasm32-unknown-unknown -- --deny warnings
+-          cargo clippy --locked --tests -- --deny warnings
+-          cargo test --locked
++          cargo clippy --locked --workspace --target=wasm32-unknown-unknown -- --deny warnings
++          cargo clippy --locked --workspace --tests -- --deny warnings
++          cargo test --locked --workspace
+         '';
+         installPhase = ''
+           touch $out
+@@ -147,5 +153,6 @@
          pkgs.miniserve
          pkgs.clippy
        ];
@@ -79,15 +431,15 @@ index 29719a477..c6ea730c9 100644
      };
  }
 diff --git a/site/haunt.scm b/site/haunt.scm
-index 08187e4b4..16a4c5ae7 100644
+index 08187e4b4..d7d896282 100644
 --- a/site/haunt.scm
 +++ b/site/haunt.scm
 @@ -13,6 +13,8 @@
  ;;;   SITE_PATH         path of the site under its host, ending with a slash
  ;;;   FTP_URL           prefix of the links to the files of the pieces
  ;;;   PAGEFIND_VERSION  version of Pagefind, for the source of its scripts
-+;;;   SOUNDFONT         SoundFont of the play buttons of the MIDI files, or
-+;;;                     empty for no play buttons
++;;;   SOUNDFONT         SoundFont of the players of the MIDI files, or
++;;;                     empty for no players
  
  (use-modules (haunt artifact)
               (haunt builder assets)
@@ -95,7 +447,7 @@ index 08187e4b4..16a4c5ae7 100644
  ;; Prefix of the links to the files of the repository on its forge, or
  ;; empty for no such links
  (define source-url (env "SOURCE_URL" ""))
-+;; SoundFont that the play buttons synthesize the MIDI files with, which
++;; SoundFont that the players synthesize the MIDI files with, which
 +;; the site serves under audio/, or #f for a build without one
 +(define soundfont
 +  (let ((file (env "SOUNDFONT" "")))
@@ -103,41 +455,80 @@ index 08187e4b4..16a4c5ae7 100644
  
  ;; Catalog of the pieces, an association list
  (define catalog
-@@ -476,6 +483,19 @@ their licenses."))
+@@ -476,6 +483,38 @@ their licenses."))
               ,(translate "raw")))
          '())))
  
-+;; Button that plays the MIDI file of PIECE, after a space, for a single
-+;; file in a build with a SoundFont.  site/wasm/src/player.rs shows it.
-+(define (play-button piece)
++;; Player of the MIDI file of PIECE, after a space, for a single file in a
++;; build with a SoundFont: a play button, a progress bar of the load of
++;; the SoundFont, and, once the file loads, a slider of the position with
++;; the position and the length, and a slider of the tempo in percent.
++;; site/wasm/src/player.rs shows it.
++(define (player piece)
 +  (if (and soundfont (string-suffix? ".mid" (ref (ref piece 'files) 'midi)))
-+      `(" " (button (@ (type "button") (hidden "")
-+                       (data-midi ,(file-url piece 'midi))
-+                       (data-sounds ,(url "audio" (basename soundfont)))
-+                       (data-play ,(translate "Play"))
-+                       (data-stop ,(translate "Stop"))
-+                       (data-loading ,(translate "Loading the sounds")))
-+                    ,(translate "Play")))
++      `(" " (span (@ (hidden "")
++                     (data-midi ,(file-url piece 'midi))
++                     (data-sounds ,(url "audio" (basename soundfont)))
++                     (data-synth ,(url "js/mutopia_synth.wasm"))
++                     (data-processor ,(url "js/player.js")))
++                  (button (@ (type "button")
++                             (data-play ,(translate "Play"))
++                             (data-pause ,(translate "Pause")))
++                          ,(translate "Play"))
++                  " " (progress (@ (hidden "")
++                                   (aria-label ,(translate "Loading the sounds"))))
++                  (span (@ (hidden ""))
++                        " " (span (input (@ (type "range") (name "position")
++                                            (aria-label ,(translate "Position"))
++                                            (min "0") (max "0") (step "any")
++                                            (value "0")))
++                                  " " (time (@ (datetime "PT0S")) "0:00")
++                                  " / " (time (@ (datetime "PT0S")) "0:00"))
++                        " " (span (label ,(translate "Tempo")
++                                         " " (input (@ (type "range") (name "tempo")
++                                                       (min "25") (max "200")
++                                                       (step "5") (value "100"))))
++                                  " " (output "100%")))))
 +      '()))
 +
  (define license-names
    '(("CC0-1.0" . "Public domain (CC0 1.0)")
      ("CC-BY-4.0" . "Creative Commons Attribution 4.0")
-@@ -612,7 +632,8 @@ their licenses."))
+@@ -612,7 +651,8 @@ their licenses."))
                                      ,(translate (cdr kind)))
                                   " " ,(ref (ref piece 'files) (car kind))
                                   ", " ,(size-text (ref sizes (car kind)))
 -                                 ,@(if (eq? (car kind) 'source) (raw-source piece) '()))))
 +                                 ,@(if (eq? (car kind) 'source) (raw-source piece) '())
-+                                 ,@(if (eq? (car kind) 'midi) (play-button piece) '()))))
++                                 ,@(if (eq? (car kind) 'midi) (player piece) '()))))
                       download-labels)))
               (section
                (h2 (@ (data-pagefind-ignore "")) ,(translate "Details"))
-@@ -1093,5 +1114,11 @@ its source."))
+@@ -952,6 +992,8 @@ its source."))
+     `(("js/site.js" "GPL-3.0-or-later" ,gpl "js/site.js" ,(url "js/site.js"))
+       ("js/mutopia.js" "GPL-3.0-or-later" ,gpl ,crate ,(url crate))
+       ("js/mutopia_bg.wasm" "GPL-3.0-or-later" ,gpl ,crate ,(url crate))
++      ("js/mutopia_synth.wasm" "GPL-3.0-or-later" ,gpl ,crate ,(url crate))
++      ("js/player.js" "GPL-3.0-or-later" ,gpl "js/player.js" ,(url "js/player.js"))
+       ("pagefind/pagefind.js" "Expat" ,expat ,release ,tree)
+       ("pagefind/pagefind-worker.js" "Expat" ,expat ,release ,tree))))
+ 
+@@ -1086,12 +1128,20 @@ its source."))
+                (list (verbatim-artifact (env "MODUS_CSS" "build/modus.css")
+                                         "css/modus.css")))
+              ;; WebAssembly module of the scripts, its JavaScript glue,
+-             ;; and the archive of its source
++             ;; the module of the synthesizer of the MIDI files, and the
++             ;; archive of their source
+              (lambda (site posts)
+                (map (lambda (file)
+                       (verbatim-artifact (string-append (env "WASM" "build/wasm")
                                                          "/" file)
                                           (string-append "js/" file)))
-                     '("mutopia.js" "mutopia_bg.wasm" "mutopia-source.tar.gz")))
-+             ;; SoundFont of the play buttons
+-                    '("mutopia.js" "mutopia_bg.wasm" "mutopia-source.tar.gz")))
++                    '("mutopia.js" "mutopia_bg.wasm" "mutopia_synth.wasm"
++                      "mutopia-source.tar.gz")))
++             ;; SoundFont of the players
 +             (lambda (site posts)
 +               (if soundfont
 +                   (list (verbatim-artifact soundfont
@@ -146,7 +537,7 @@ index 08187e4b4..16a4c5ae7 100644
               (static-directory "site/static/css" "css")
               (static-directory "site/static/js" "js"))))
 diff --git a/site/site.mk b/site/site.mk
-index 1efba58b2..6dc12aebf 100644
+index 1efba58b2..5ae446e94 100644
 --- a/site/site.mk
 +++ b/site/site.mk
 @@ -70,7 +70,7 @@ LILYPOND_VARS := $(BUILD)/lilypond.vars
@@ -158,7 +549,49 @@ index 1efba58b2..6dc12aebf 100644
  lilypond_vars := $(LILYPOND_VERSION) $(LILYPOND_HASH)
  emacs_vars := $(shell emacs --version 2>/dev/null | sed --quiet 1p)
  rust_vars := $(shell rustc --version 2>/dev/null) $(shell wasm-bindgen --version 2>/dev/null) \
-@@ -223,12 +223,12 @@ SEARCHED := piece,composer,instrument,style,collection,typesetter
+@@ -167,25 +167,31 @@ $(MODUS_CSS): site/modus.el $(EMACS_VARS)
+ 	mv -- $@.tmp $@
+ 
+ # Scripts of the website: the WebAssembly module that Cargo compiles from
+-# the crate in site/wasm, and the JavaScript glue that wasm-bindgen
+-# writes to load it.  Cargo builds again what the crate needs.  wasm-opt
+-# from Binaryen then makes the module smaller and strips it, which Cargo
+-# does not, since wasm-bindgen reads the features of the module from a
+-# section that stripping removes.
++# the crate in site/wasm, the JavaScript glue that wasm-bindgen writes to
++# load it, and the module of the synthesizer of the MIDI files that Cargo
++# compiles from the crate in site/wasm/synth, which site/static/js/player.js
++# loads without glue.  Cargo builds again what the crates need.  wasm-opt
++# from Binaryen then makes the module of the scripts smaller and the
++# synthesizer faster, and strips them, which Cargo does not, since
++# wasm-bindgen reads the features of the module from a section that
++# stripping removes.
+ WASM := $(BUILD)/wasm
+-WASM_FILES := $(WASM)/mutopia.js $(WASM)/mutopia_bg.wasm
+-CRATE := $(sort site/wasm/Cargo.toml site/wasm/Cargo.lock $(shell find site/wasm/src -type f))
++WASM_FILES := $(WASM)/mutopia.js $(WASM)/mutopia_bg.wasm $(WASM)/mutopia_synth.wasm
++CRATE := $(sort site/wasm/Cargo.toml site/wasm/Cargo.lock \
++	   $(shell find site/wasm/src site/wasm/synth -type f))
+ 
+ $(WASM_FILES) &: $(CRATE) $(RUST_VARS)
+-	cargo build --manifest-path=site/wasm/Cargo.toml --locked --release \
++	cargo build --manifest-path=site/wasm/Cargo.toml --locked --release --workspace \
+ 	  --target=wasm32-unknown-unknown --target-dir=$(BUILD)/cargo
+ 	wasm-bindgen --target=web --no-typescript --out-dir=$(WASM) \
+ 	  $(BUILD)/cargo/wasm32-unknown-unknown/release/mutopia.wasm
+ 	wasm-opt -Oz --strip-debug --strip-producers --output=$(WASM)/mutopia_bg.wasm \
+ 	  $(WASM)/mutopia_bg.wasm
++	wasm-opt -O3 --strip-debug --strip-producers --output=$(WASM)/mutopia_synth.wasm \
++	  $(BUILD)/cargo/wasm32-unknown-unknown/release/mutopia_synth.wasm
+ 
+-# Source of the WebAssembly module, which the page of the licenses of
+-# the scripts links to: the crate with the license of the scripts, in an
++# Source of the WebAssembly modules, which the page of the licenses of
++# the scripts links to: the crates with the license of the scripts, in an
+ # archive that is the same for the same files
+ WASM_SOURCE := $(WASM)/mutopia-source.tar.gz
+ 
+@@ -223,12 +229,12 @@ SEARCHED := piece,composer,instrument,style,collection,typesetter
  # engraved.  doc/po/ changes when a translation of the manual comes or
  # goes.
  $(DIST)/index.html: $(CATALOG) $(MODUS_CSS) $(WASM_FILES) $(WASM_SOURCE) \
@@ -173,33 +606,195 @@ index 1efba58b2..6dc12aebf 100644
  	  haunt build --config=site/haunt.scm
  	$(foreach f,$(COLLECTION_FILES) $(COLLECTION_IMAGES),mkdir --parents -- $(call page-dir,$(f)) && cp -- $(f) $(call page-dir,$(f));)
  	$(foreach k,$(BOOKS),[[ ! -d $(BOOKS_DIR)/$(k) ]] || \
+diff --git a/site/static/css/mutopia.css b/site/static/css/mutopia.css
+index 0cd893607..4980930dd 100644
+--- a/site/static/css/mutopia.css
++++ b/site/static/css/mutopia.css
+@@ -89,6 +89,13 @@ body > header {
+   white-space: nowrap;
+ }
+ 
++/* Each part of the player of a MIDI file on one line: the slider of the
++   position with the position and the length, and the slider of the tempo
++   with the tempo */
++[data-midi] > span > span {
++  white-space: nowrap;
++}
++
+ /* Current section of the menu and current category of the search */
+ [aria-current] {
+   color: inherit;
+diff --git a/site/static/js/player.js b/site/static/js/player.js
+new file mode 100644
+index 000000000..840a403d8
+--- /dev/null
++++ b/site/static/js/player.js
+@@ -0,0 +1,116 @@
++// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-3.0-or-later
++// SPDX-License-Identifier: GPL-3.0-or-later
++//
++// Processor of the player of the MIDI files, which runs in the audio
++// thread of the browser.  site/wasm/src/player.rs adds it with the
++// synthesizer of site/wasm/synth, a WebAssembly module without JavaScript
++// glue, and sends it the SoundFont, the MIDI file, and the commands of the
++// visitor as messages, which it handles in turn.  It reports the length of
++// a file once it loads, and the position in the file and its end as they
++// change.
++
++// Seconds between two checks of the position and the end
++const REPORT = 0.1;
++
++class Player extends AudioWorkletProcessor {
++  constructor({ processorOptions }) {
++    super();
++    // Exports of the synthesizer, once it is ready
++    this.synth = null;
++    // Time of the next check, and what the latest one found
++    this.check = 0;
++    this.position = 0;
++    this.ended = false;
++    // Views of the sound in the memory of the synthesizer
++    this.left = new Float32Array();
++    this.right = new Float32Array();
++    let queue = WebAssembly.instantiate(processorOptions.synth, {}).then(
++      ({ instance }) => {
++        this.synth = instance.exports;
++      },
++    );
++    this.port.onmessage = ({ data }) => {
++      queue = queue
++        .then(() => this.handle(data))
++        .catch((error) => this.report("failed", String(error)));
++    };
++  }
++
++  report(type, value) {
++    this.port.postMessage({ type, value });
++  }
++
++  // Writes the bytes of an ArrayBuffer into the memory of the synthesizer
++  write(buffer) {
++    const bytes = new Uint8Array(buffer);
++    // Address first, since the memory may grow into a new buffer
++    const address = this.synth.reserve(bytes.length);
++    new Uint8Array(this.synth.memory.buffer, address, bytes.length).set(bytes);
++  }
++
++  handle({ type, value }) {
++    switch (type) {
++      case "sounds":
++        this.write(value);
++        if (!this.synth.sounds(sampleRate)) {
++          throw new Error("the SoundFont does not load");
++        }
++        break;
++      case "midi": {
++        this.write(value);
++        const length = this.synth.midi();
++        if (length < 0) {
++          throw new Error("the MIDI file does not load");
++        }
++        this.report("loaded", length);
++        break;
++      }
++      case "play":
++      case "pause":
++        this.synth[type]();
++        break;
++      case "seek":
++      case "speed":
++        this.synth[type](value);
++        break;
++    }
++  }
++
++  process(inputs, [[left, right]]) {
++    const synth = this.synth;
++    if (!synth) {
++      return true;
++    }
++    const frames = left.length;
++    const address = synth.render(frames);
++    const buffer = synth.memory.buffer;
++    if (
++      this.left.buffer !== buffer ||
++      this.left.byteOffset !== address ||
++      this.left.length !== frames
++    ) {
++      this.left = new Float32Array(buffer, address, frames);
++      this.right = new Float32Array(buffer, address + 4 * frames, frames);
++    }
++    left.set(this.left);
++    right.set(this.right);
++    if (currentTime >= this.check) {
++      this.check = currentTime + REPORT;
++      const position = synth.position();
++      if (position !== this.position) {
++        this.position = position;
++        this.report("position", position);
++      }
++      const ended = synth.ended();
++      if (ended && !this.ended) {
++        this.report("ended");
++      }
++      this.ended = ended;
++    }
++    return true;
++  }
++}
++
++registerProcessor("mutopia-player", Player);
++
++// @license-end
 diff --git a/site/translations/zh_CN.scm b/site/translations/zh_CN.scm
-index 92f22c73e..241d69cda 100644
+index 92f22c73e..22748b501 100644
 --- a/site/translations/zh_CN.scm
 +++ b/site/translations/zh_CN.scm
-@@ -48,6 +48,9 @@ to download, print, copy, perform, and modify."
+@@ -48,6 +48,11 @@ to download, print, copy, perform, and modify."
   ("PDF, US letter" . "PDF（US Letter）")
   ("LilyPond source" . "LilyPond 源文件")
   ("raw" . "纯文本")
 + ("Play" . "播放")
-+ ("Stop" . "停止")
++ ("Pause" . "暂停")
 + ("Loading the sounds" . "正在加载音色")
++ ("Position" . "播放进度")
++ ("Tempo" . "速度")
   (" (~a)" . "（~a）")
   ("Details" . "详细信息")
   ("Opus" . "作品号")
 diff --git a/site/wasm/Cargo.lock b/site/wasm/Cargo.lock
-index 5f3718a4b..fc1cb9a23 100644
+index 5f3718a4b..4b9b89a88 100644
 --- a/site/wasm/Cargo.lock
 +++ b/site/wasm/Cargo.lock
-@@ -55,6 +55,7 @@ version = "0.0.0"
- dependencies = [
-  "futures-util",
-  "js-sys",
-+ "rustysynth",
-  "serde",
-  "serde-wasm-bindgen",
+@@ -49,6 +49,12 @@ dependencies = [
   "wasm-bindgen",
-@@ -92,6 +93,12 @@ version = "1.0.23"
+ ]
+ 
++[[package]]
++name = "midly"
++version = "0.5.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "207d755f4cb882d20c4da58d707ca9130a0c9bc5061f657a4f299b8e36362b7a"
++
+ [[package]]
+ name = "mutopia"
+ version = "0.0.0"
+@@ -62,6 +68,14 @@ dependencies = [
+  "web-sys",
+ ]
+ 
++[[package]]
++name = "mutopia-synth"
++version = "0.0.0"
++dependencies = [
++ "midly",
++ "rustysynth",
++]
++
+ [[package]]
+ name = "pin-project-lite"
+ version = "0.2.19"
+@@ -92,6 +106,12 @@ version = "1.0.23"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
  
@@ -213,29 +808,31 @@ index 5f3718a4b..fc1cb9a23 100644
  name = "serde"
  version = "1.0.230"
 diff --git a/site/wasm/Cargo.toml b/site/wasm/Cargo.toml
-index ceea604f4..8092dbd37 100644
+index ceea604f4..1aeeeab5c 100644
 --- a/site/wasm/Cargo.toml
 +++ b/site/wasm/Cargo.toml
-@@ -16,6 +16,8 @@ futures-util = { version = "0.3", default-features = false, features = [
+@@ -11,6 +11,11 @@ publish = false
+ [lib]
+ crate-type = ["cdylib"]
+ 
++# Synthesizer of the player of the MIDI files, a module of its own, which
++# loads only when a visitor plays a file
++[workspace]
++members = ["synth"]
++
+ [dependencies]
+ futures-util = { version = "0.3", default-features = false, features = [
    "alloc",
- ] }
- js-sys = "0.3"
-+# Synthesizer of the MIDI files
-+rustysynth = "1.3"
- serde = { version = "1", features = ["derive"] }
- serde-wasm-bindgen = "0.6"
- # Version of wasm-bindgen-cli in flake/build.nix, which reads the output
-@@ -26,12 +28,22 @@ wasm-bindgen-futures = "0.4"
+@@ -26,12 +31,20 @@ wasm-bindgen-futures = "0.4"
  [dependencies.web-sys]
  version = "0.3"
  features = [
-+  "AudioBuffer",
-+  "AudioBufferSourceNode",
 +  "AudioContext",
 +  "AudioDestinationNode",
 +  "AudioNode",
-+  "AudioParam",
-+  "AudioScheduledSourceNode",
++  "AudioWorklet",
++  "AudioWorkletNode",
++  "AudioWorkletNodeOptions",
 +  "BaseAudioContext",
    "CssStyleDeclaration",
    "Document",
@@ -243,38 +840,65 @@ index ceea604f4..8092dbd37 100644
    "Event",
    "EventTarget",
    "FormData",
-+  "GainNode",
 +  "Headers",
    "History",
    "HtmlAnchorElement",
    "HtmlButtonElement",
-@@ -40,11 +52,16 @@ features = [
+@@ -40,13 +53,22 @@ features = [
    "HtmlInputElement",
    "HtmlOListElement",
    "HtmlOptionElement",
++  "HtmlOutputElement",
 +  "HtmlProgressElement",
    "HtmlSelectElement",
++  "HtmlTimeElement",
    "Location",
    "MediaQueryList",
++  "MessageEvent",
++  "MessagePort",
    "NodeList",
 +  "ReadableStream",
 +  "ReadableStreamDefaultReader",
 +  "Response",
    "Storage",
-+  "Text",
    "UrlSearchParams",
    "Window",
++  "Worklet",
    "console",
-@@ -56,3 +73,7 @@ codegen-units = 1
+ ]
+ 
+@@ -56,3 +78,10 @@ codegen-units = 1
  lto = true
  opt-level = "z"
  panic = "abort"
 +
 +# Fastest synthesizer, which plays in real time
++[profile.release.package.mutopia-synth]
++opt-level = 3
++
 +[profile.release.package.rustysynth]
 +opt-level = 3
+diff --git a/site/wasm/src/dom.rs b/site/wasm/src/dom.rs
+index bd0cc4b27..50f860427 100644
+--- a/site/wasm/src/dom.rs
++++ b/site/wasm/src/dom.rs
+@@ -47,6 +47,14 @@ pub fn by_id<T: JsCast>(document: &Document, id: &str) -> Result<T, JsValue> {
+         .ok_or_else(|| format!("no element #{id} of the expected type").into())
+ }
+ 
++/// First element under `parent` that `selector` matches, as the type `T`
++pub fn find<T: JsCast>(parent: &Element, selector: &str) -> Result<T, JsValue> {
++    parent
++        .query_selector(selector)?
++        .and_then(|element| element.dyn_into().ok())
++        .ok_or_else(|| format!("no element {selector} of the expected type").into())
++}
++
+ /// Value of the data attribute `name` of `element`, or the empty string
+ pub fn data(element: &Element, name: &str) -> String {
+     element
 diff --git a/site/wasm/src/lib.rs b/site/wasm/src/lib.rs
-index a8779a673..337fa05c5 100644
+index a8779a673..eec7116cb 100644
 --- a/site/wasm/src/lib.rs
 +++ b/site/wasm/src/lib.rs
 @@ -3,10 +3,11 @@
@@ -282,7 +906,7 @@ index a8779a673..337fa05c5 100644
  //! site/static/js/site.js loads the module and calls [`start`], which runs
  //! the theme button of the header once the browser has parsed the page,
 -//! and the search on the search page.
-+//! the play buttons of the MIDI files, and the search on the search page.
++//! the players of the MIDI files, and the search on the search page.
  
  mod dom;
  mod pagefind;
@@ -300,151 +924,282 @@ index a8779a673..337fa05c5 100644
                  dom::report(search::start(document, import).await);
 diff --git a/site/wasm/src/player.rs b/site/wasm/src/player.rs
 new file mode 100644
-index 000000000..65495eac6
+index 000000000..61c56ce54
 --- /dev/null
 +++ b/site/wasm/src/player.rs
-@@ -0,0 +1,360 @@
+@@ -0,0 +1,505 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +
-+//! Player of the MIDI file of a piece.  When the visitor presses the play
-+//! button, the page loads the SoundFont of the site, once for every file,
-+//! and the MIDI file, and rustysynth synthesizes the music a little ahead
-+//! of the time at which the browser plays it, in buffers that the browser
-+//! plays one after another without a gap.  A progress bar after the button
-+//! shows the load of the SoundFont.  The labels of the button, in the
-+//! language of the page, are its data-play and data-stop attributes, and
-+//! the label of the progress bar its data-loading attribute.
++//! Player of the MIDI file of a piece.  site/haunt.scm writes its controls
++//! in a hidden element whose data attributes give the addresses of the
++//! file, of the SoundFont of the site, and of the synthesizer and its
++//! processor.  The first press of a play button loads the SoundFont, with a
++//! progress bar, and the synthesizer of site/wasm/synth, which
++//! site/static/js/player.js runs in the audio thread of the browser, so
++//! that a seek or a change of the tempo sounds at once.  The page sends
++//! the processor the files and the commands of the visitor as messages,
++//! and the processor reports back.  Once the file loads, the controls show
++//! a slider of the position in the file, the position and the length, and
++//! a slider of the tempo.  The labels of the button, in the language of
++//! the page, are its data-play and data-pause attributes.
 +
 +use std::cell::{Cell, RefCell};
 +use std::rc::Rc;
-+use std::sync::Arc;
 +
-+use js_sys::{Function, Promise, Reflect, Uint8Array};
-+use rustysynth::{MidiFile, MidiFileSequencer, SoundFont, Synthesizer, SynthesizerSettings};
++use futures_util::future::try_join3;
++use js_sys::{Array, Object, Promise, Reflect, Uint8Array};
++use serde::{Deserialize, Serialize};
 +use wasm_bindgen::prelude::*;
 +use wasm_bindgen_futures::{JsFuture, future_to_promise, spawn_local};
 +use web_sys::{
-+    AudioContext, Document, GainNode, HtmlButtonElement, HtmlProgressElement,
-+    ReadableStreamDefaultReader, Response, Window,
++    AudioContext, AudioWorkletNode, AudioWorkletNodeOptions, Document, HtmlButtonElement,
++    HtmlElement, HtmlInputElement, HtmlOutputElement, HtmlProgressElement, HtmlTimeElement,
++    MessageEvent, ReadableStreamDefaultReader, Response, Window,
 +};
 +
 +use crate::dom;
 +
-+/// Seconds of music synthesized ahead of the time at which the browser
-+/// plays it
-+const AHEAD: f64 = 1.5;
++/// Name under which site/static/js/player.js registers the processor
++const PROCESSOR: &str = "mutopia-player";
 +
-+/// Frames of each buffer
-+const FRAMES: usize = 4096;
++/// Command to the processor
++#[derive(Serialize)]
++#[serde(tag = "type", content = "value", rename_all = "snake_case")]
++enum Command {
++    /// Loads the SoundFont, an ArrayBuffer that the message transfers
++    Sounds(#[serde(with = "serde_wasm_bindgen::preserve")] JsValue),
++    /// Loads a MIDI file, an ArrayBuffer that the message transfers,
++    /// paused at its start
++    Midi(#[serde(with = "serde_wasm_bindgen::preserve")] JsValue),
++    Play,
++    Pause,
++    /// Moves to a time in seconds
++    Seek(f64),
++    /// Plays at a factor of the tempo of the file
++    Speed(f64),
++}
 +
-+/// Pause between two checks of the music synthesized ahead, in
-+/// milliseconds
-+const PAUSE: i32 = 100;
++impl Command {
++    /// Buffers that the message of the command transfers
++    fn transfer(&self) -> Array {
++        match self {
++            Command::Sounds(buffer) | Command::Midi(buffer) => Array::of1(buffer),
++            _ => Array::new(),
++        }
++    }
++}
 +
-+/// Seconds of sound after the last event of the file, in which the notes
-+/// fade
-+const TAIL: f64 = 2.0;
++/// Report of the processor
++#[derive(Deserialize)]
++#[serde(tag = "type", content = "value", rename_all = "snake_case")]
++enum Report {
++    /// File that has loaded, with its length in seconds
++    Loaded(f64),
++    /// Time in the file in seconds, after it has changed
++    Position(f64),
++    /// File that has played to its end, after the report of its length
++    /// as the position
++    Ended,
++    /// Command that failed, with the reason
++    Failed(String),
++}
 +
-+/// Gain of the music, which rustysynth synthesizes at a low level to leave
-+/// room for many voices
-+const GAIN: f32 = 2.0;
++#[derive(Clone, Copy, PartialEq)]
++enum State {
++    /// File that the processor neither holds nor loads
++    Idle,
++    Paused,
++    Playing,
++}
 +
-+/// Players of the page, which play one file at a time
++/// Controls of the player of a file
++struct Controls {
++    /// Element of the controls, with their data attributes
++    root: HtmlElement,
++    button: HtmlButtonElement,
++    progress: HtmlProgressElement,
++    /// Controls that show once the file has loaded
++    more: HtmlElement,
++    position: HtmlInputElement,
++    now: HtmlTimeElement,
++    length: HtmlTimeElement,
++    tempo: HtmlInputElement,
++    percent: HtmlOutputElement,
++    state: Cell<State>,
++    /// Whether the visitor moves the position slider, which the reports
++    /// then leave alone
++    dragging: Cell<bool>,
++}
++
++/// Player of the page, which plays the file of one set of controls at a
++/// time
 +struct Player {
 +    window: Window,
-+    document: Document,
 +    /// Audio context, made at the first press, since a browser starts
 +    /// one only after an action of the visitor
 +    context: RefCell<Option<AudioContext>>,
-+    /// Load of the SoundFont, which the presses during it share
-+    loading: RefCell<Option<Promise>>,
-+    sound_font: RefCell<Option<Arc<SoundFont>>>,
-+    /// Number of the latest press, so that a file that loads after
-+    /// another press plays nothing
++    /// Load of the processor and the SoundFont, which the presses during
++    /// it share, as a promise of the node of the processor
++    engine: RefCell<Option<Promise>>,
++    /// Controls of the latest press of a button whose file was idle
++    active: RefCell<Option<Rc<Controls>>>,
++    /// Controls whose file the processor holds, to which the commands
++    /// belong and the reports go, with the node of the processor
++    loaded: RefCell<Option<(Rc<Controls>, AudioWorkletNode)>>,
++    /// Number of the latest press of a button whose file was idle, so
++    /// that a file that loads after another such press plays nothing
 +    latest: Cell<u32>,
-+    playing: RefCell<Option<Playing>>,
 +}
 +
-+/// File that plays or loads, with the button that started it
-+struct Playing {
-+    button: HtmlButtonElement,
-+    playback: Option<Playback>,
-+}
-+
-+/// Music of a file that plays
-+struct Playback {
-+    sequencer: MidiFileSequencer,
-+    /// Node that the buffers play through, which a stop disconnects
-+    output: GainNode,
-+    /// Timer that synthesizes the music ahead
-+    timer: i32,
-+    /// Time of the audio context at which the next buffer starts
-+    next: f64,
-+    /// Time at which the sound ends, once the file has ended
-+    end: Option<f64>,
-+}
-+
-+/// Starts the play buttons of `document`, which it shows
++/// Starts the players of `document`, which it shows
 +pub fn start(document: &Document) -> Result<(), JsValue> {
-+    let buttons: Vec<HtmlButtonElement> = dom::all(document, "button[data-midi]")?;
-+    if buttons.is_empty() {
++    let roots: Vec<HtmlElement> = dom::all(document, "[data-midi]")?;
++    if roots.is_empty() {
 +        return Ok(());
 +    }
 +    let player = Rc::new(Player {
 +        window: web_sys::window().ok_or("no window")?,
-+        document: document.clone(),
 +        context: RefCell::new(None),
-+        loading: RefCell::new(None),
-+        sound_font: RefCell::new(None),
++        engine: RefCell::new(None),
++        active: RefCell::new(None),
++        loaded: RefCell::new(None),
 +        latest: Cell::new(0),
-+        playing: RefCell::new(None),
 +    });
-+    let tick: Function = Closure::<dyn FnMut()>::new({
-+        let player = Rc::clone(&player);
-+        move || dom::report(player.tick())
-+    })
-+    .into_js_value()
-+    .unchecked_into();
-+    buttons.into_iter().try_for_each(|button| {
-+        dom::listen(&button, "click", {
-+            let player = Rc::clone(&player);
-+            let tick = tick.clone();
-+            let button = button.clone();
-+            move |_| player.press(&button, &tick)
-+        })?;
-+        button.set_hidden(false);
++    roots.into_iter().try_for_each(|root| {
++        let controls = Rc::new(Controls::new(root)?);
++        controls.listen(&player)?;
++        controls.root.set_hidden(false);
 +        Ok(())
 +    })
 +}
 +
-+impl Player {
-+    /// Stops the file that plays, and plays the file of `button` unless
-+    /// it was that one
-+    fn press(self: &Rc<Self>, button: &HtmlButtonElement, tick: &Function) {
-+        let same = self
-+            .playing
-+            .borrow()
-+            .as_ref()
-+            .is_some_and(|playing| &playing.button == button);
-+        self.stop();
-+        if !same {
-+            dom::report(self.load(button, tick));
-+        }
++impl Controls {
++    fn new(root: HtmlElement) -> Result<Self, JsValue> {
++        Ok(Self {
++            button: dom::find(&root, "button")?,
++            progress: dom::find(&root, "progress")?,
++            more: dom::find(&root, ":scope > span")?,
++            position: dom::find(&root, "[name=position]")?,
++            now: dom::find(&root, "time:first-of-type")?,
++            length: dom::find(&root, "time:last-of-type")?,
++            tempo: dom::find(&root, "[name=tempo]")?,
++            percent: dom::find(&root, "output")?,
++            root,
++            state: Cell::new(State::Idle),
++            dragging: Cell::new(false),
++        })
 +    }
 +
-+    fn stop(&self) {
-+        self.latest.set(self.latest.get() + 1);
-+        if let Some(playing) = self.playing.take() {
-+            label(&playing.button, "play");
-+            if let Some(playback) = playing.playback {
-+                self.window.clear_interval_with_handle(playback.timer);
-+                // Buffers that are already scheduled play into nothing
-+                let _ = playback.output.disconnect();
++    /// Handles the input of the visitor with `player`.  The position
++    /// changes when the visitor lets go of its slider, and the tempo at
++    /// once.
++    fn listen(self: &Rc<Self>, player: &Rc<Player>) -> Result<(), JsValue> {
++        dom::listen(&self.button, "click", {
++            let (controls, player) = (Rc::clone(self), Rc::clone(player));
++            move |_| dom::report(player.press(&controls))
++        })?;
++        dom::listen(&self.position, "input", {
++            let controls = Rc::clone(self);
++            move |_| {
++                controls.dragging.set(true);
++                show_time(&controls.now, controls.position.value_as_number());
++            }
++        })?;
++        dom::listen(&self.position, "change", {
++            let (controls, player) = (Rc::clone(self), Rc::clone(player));
++            move |_| {
++                controls.dragging.set(false);
++                let time = controls.position.value_as_number();
++                dom::report(player.send(&controls, &Command::Seek(time)));
++            }
++        })?;
++        dom::listen(&self.tempo, "input", {
++            let (controls, player) = (Rc::clone(self), Rc::clone(player));
++            move |_| {
++                controls
++                    .percent
++                    .set_value(&format!("{}%", controls.tempo.value()));
++                dom::report(player.send(&controls, &Command::Speed(controls.speed())));
++            }
++        })
++    }
++
++    /// Sets the state, and the label of the button for it
++    fn set_state(&self, state: State) {
++        self.state.set(state);
++        let label = if state == State::Playing {
++            "pause"
++        } else {
++            "play"
++        };
++        self.button
++            .set_text_content(Some(&dom::data(&self.button, label)));
++    }
++
++    /// Shows the controls of a file of `length` seconds
++    fn show_length(&self, length: f64) {
++        self.position.set_max(&length.to_string());
++        show_time(&self.length, length);
++        self.more.set_hidden(false);
++    }
++
++    /// Shows `time` in seconds as the position
++    fn show_position(&self, time: f64) {
++        self.position.set_value_as_number(time);
++        show_time(&self.now, time);
++    }
++
++    /// Factor of the tempo of the file that the tempo slider gives
++    fn speed(&self) -> f64 {
++        self.tempo.value_as_number() / 100.0
++    }
++}
++
++impl Player {
++    /// Plays or pauses the file of `controls`, which loads first if it is
++    /// idle
++    fn press(self: &Rc<Self>, controls: &Rc<Controls>) -> Result<(), JsValue> {
++        match controls.state.get() {
++            State::Idle => self.activate(controls),
++            State::Paused => {
++                self.context()?;
++                controls.set_state(State::Playing);
++                self.send(controls, &Command::Play)
++            }
++            State::Playing => {
++                controls.set_state(State::Paused);
++                self.send(controls, &Command::Pause)
 +            }
 +        }
 +    }
 +
-+    /// Audio context of the page, which the first press makes
++    /// Makes the file of `controls` the one that the processor holds, and
++    /// plays it once it loads, unless the visitor pauses it before
++    fn activate(self: &Rc<Self>, controls: &Rc<Controls>) -> Result<(), JsValue> {
++        let context = self.context()?;
++        if let Some(previous) = self.active.replace(Some(Rc::clone(controls))) {
++            self.send(&previous, &Command::Pause)?;
++            previous.set_state(State::Idle);
++        }
++        self.loaded.take();
++        controls.set_state(State::Playing);
++        let run = self.latest.get() + 1;
++        self.latest.set(run);
++        let (player, controls) = (Rc::clone(self), Rc::clone(controls));
++        spawn_local(async move {
++            if let Err(error) = player.load(run, &controls, context).await {
++                if player.latest.get() == run {
++                    controls.set_state(State::Idle);
++                    player.active.take();
++                }
++                dom::report(Err(error));
++            }
++        });
++        Ok(())
++    }
++
++    /// Audio context of the page, which the first press makes, and which
++    /// each press resumes after the browser has suspended it
 +    fn context(&self) -> Result<AudioContext, JsValue> {
 +        let existing = self.context.borrow().clone();
 +        let context = match existing {
@@ -459,209 +1214,746 @@ index 000000000..65495eac6
 +        Ok(context)
 +    }
 +
-+    /// Loads the file of `button` and plays it, with `tick` as the timer
-+    /// that synthesizes it ahead
-+    fn load(self: &Rc<Self>, button: &HtmlButtonElement, tick: &Function) -> Result<(), JsValue> {
-+        let context = self.context()?;
-+        label(button, "stop");
-+        *self.playing.borrow_mut() = Some(Playing {
-+            button: button.clone(),
-+            playback: None,
-+        });
-+        let run = self.latest.get();
-+        let player = Rc::clone(self);
-+        let button = button.clone();
-+        let tick = tick.clone();
-+        spawn_local(async move {
-+            if let Err(error) = player.play(run, &button, &context, &tick).await {
-+                if player.latest.get() == run {
-+                    player.stop();
-+                }
-+                dom::report(Err(error));
-+            }
-+        });
-+        Ok(())
-+    }
-+
-+    async fn play(
++    /// Loads the file of `controls` into the processor, at the position
++    /// and the tempo of its sliders, unless another press of a button
++    /// whose file was idle came after the press `run`
++    async fn load(
 +        self: &Rc<Self>,
 +        run: u32,
-+        button: &HtmlButtonElement,
-+        context: &AudioContext,
-+        tick: &Function,
++        controls: &Rc<Controls>,
++        context: AudioContext,
 +    ) -> Result<(), JsValue> {
-+        let sound_font = self.sound_font(button).await?;
-+        let midi = fetch(&self.window, &dom::data(button, "midi"), None).await?;
++        let node: AudioWorkletNode = JsFuture::from(self.engine(controls, context))
++            .await?
++            .unchecked_into();
++        let midi = fetch(&self.window, &dom::data(&controls.root, "midi"), None).await?;
 +        if self.latest.get() != run {
 +            return Ok(());
 +        }
-+        let midi =
-+            Arc::new(MidiFile::new(&mut midi.as_slice()).map_err(|error| error.to_string())?);
-+        let settings = SynthesizerSettings::new(context.sample_rate() as i32);
-+        let synthesizer =
-+            Synthesizer::new(&sound_font, &settings).map_err(|error| error.to_string())?;
-+        let mut sequencer = MidiFileSequencer::new(synthesizer);
-+        sequencer.play(&midi, false);
-+        let output = context.create_gain()?;
-+        output.gain().set_value(GAIN);
-+        output.connect_with_audio_node(&context.destination())?;
-+        let timer = self
-+            .window
-+            .set_interval_with_callback_and_timeout_and_arguments_0(tick, PAUSE)?;
-+        if let Some(playing) = self.playing.borrow_mut().as_mut() {
-+            playing.playback = Some(Playback {
-+                sequencer,
-+                output,
-+                timer,
-+                next: context.current_time() + 0.1,
-+                end: None,
++        post(&node, &Command::Midi(midi))?;
++        *self.loaded.borrow_mut() = Some((Rc::clone(controls), node));
++        self.send(controls, &Command::Speed(controls.speed()))?;
++        self.send(
++            controls,
++            &Command::Seek(controls.position.value_as_number()),
++        )?;
++        if controls.state.get() == State::Playing {
++            self.send(controls, &Command::Play)?;
++        }
++        Ok(())
++    }
++
++    /// Node of the processor with the SoundFont, which the first press
++    /// loads with the progress bar of `controls`, and the next press after
++    /// a failure loads again
++    fn engine(self: &Rc<Self>, controls: &Rc<Controls>, context: AudioContext) -> Promise {
++        let existing = self.engine.borrow().clone();
++        existing.unwrap_or_else(|| {
++            let (player, controls) = (Rc::clone(self), Rc::clone(controls));
++            let engine = future_to_promise(async move {
++                let node = player.make_engine(&controls, &context).await;
++                if node.is_err() {
++                    player.engine.take();
++                }
++                node.map(JsValue::from)
 +            });
-+        }
-+        self.tick()
++            *self.engine.borrow_mut() = Some(engine.clone());
++            engine
++        })
 +    }
 +
-+    /// SoundFont of the site, which the first press loads with a
-+    /// progress bar after `button`
-+    async fn sound_font(
++    /// Adds the processor and loads the synthesizer and the SoundFont at
++    /// the same time, with the progress of the SoundFont
++    async fn make_engine(
 +        self: &Rc<Self>,
-+        button: &HtmlButtonElement,
-+    ) -> Result<Arc<SoundFont>, JsValue> {
-+        let existing = self.loading.borrow().clone();
-+        let loading = match existing {
-+            Some(loading) => loading,
-+            None => {
-+                let loading = self.load_sound_font(button)?;
-+                *self.loading.borrow_mut() = Some(loading.clone());
-+                loading
-+            }
-+        };
-+        if let Err(error) = JsFuture::from(loading).await {
-+            // The next press tries again
-+            self.loading.take();
-+            return Err(error);
-+        }
-+        self.sound_font
-+            .borrow()
-+            .clone()
-+            .ok_or_else(|| "no SoundFont".into())
-+    }
-+
-+    fn load_sound_font(self: &Rc<Self>, button: &HtmlButtonElement) -> Result<Promise, JsValue> {
-+        let space = self.document.create_text_node(" ");
-+        let progress: HtmlProgressElement =
-+            self.document.create_element("progress")?.unchecked_into();
-+        progress.set_attribute("aria-label", &dom::data(button, "loading"))?;
-+        button.after_with_node_2(&space, &progress)?;
++        controls: &Controls,
++        context: &AudioContext,
++    ) -> Result<AudioWorkletNode, JsValue> {
++        let address = |name| dom::data(&controls.root, name);
++        controls.progress.set_hidden(false);
++        let loaded = try_join3(
++            JsFuture::from(context.audio_worklet()?.add_module(&address("processor"))?),
++            fetch(&self.window, &address("synth"), None),
++            fetch(&self.window, &address("sounds"), Some(&controls.progress)),
++        )
++        .await;
++        controls.progress.set_hidden(true);
++        let (_, synth, sounds) = loaded?;
++        let processor_options = Object::new();
++        Reflect::set(&processor_options, &"synth".into(), &synth)?;
++        let options = AudioWorkletNodeOptions::new();
++        options.set_number_of_inputs(0);
++        options.set_output_channel_count(&Array::of1(&2.into()));
++        options.set_processor_options(Some(&processor_options));
++        let node = AudioWorkletNode::new_with_options(context, PROCESSOR, &options)?;
 +        let player = Rc::clone(self);
-+        let address = dom::data(button, "sounds");
-+        Ok(future_to_promise(async move {
-+            let bytes = fetch(&player.window, &address, Some(&progress)).await;
-+            space.remove();
-+            progress.remove();
-+            let sound_font =
-+                SoundFont::new(&mut bytes?.as_slice()).map_err(|error| error.to_string())?;
-+            *player.sound_font.borrow_mut() = Some(Arc::new(sound_font));
-+            Ok(JsValue::UNDEFINED)
-+        }))
++        let receive = Closure::<dyn FnMut(MessageEvent)>::new(move |event: MessageEvent| {
++            dom::report(player.receive(&event));
++        });
++        node.port()?
++            .set_onmessage(Some(receive.into_js_value().unchecked_ref()));
++        node.connect_with_audio_node(&context.destination())?;
++        post(&node, &Command::Sounds(sounds))?;
++        Ok(node)
 +    }
 +
-+    /// Synthesizes the music that plays next, and stops once it has ended
-+    fn tick(&self) -> Result<(), JsValue> {
-+        let Some(context) = self.context.borrow().clone() else {
++    /// Sends `command` to the processor if it holds the file of
++    /// `controls`.  Until the file loads, the commands wait in the
++    /// controls: the load sends the position and the tempo of the sliders,
++    /// and plays the file if the button says so.
++    fn send(&self, controls: &Rc<Controls>, command: &Command) -> Result<(), JsValue> {
++        match self.loaded.borrow().as_ref() {
++            Some((loaded, node)) if Rc::ptr_eq(loaded, controls) => post(node, command),
++            _ => Ok(()),
++        }
++    }
++
++    /// Shows a report of the processor on the controls of the file that
++    /// it holds
++    fn receive(&self, event: &MessageEvent) -> Result<(), JsValue> {
++        let report: Report = serde_wasm_bindgen::from_value(event.data())?;
++        let loaded = self
++            .loaded
++            .borrow()
++            .as_ref()
++            .map(|(controls, _)| Rc::clone(controls));
++        let Some(controls) = loaded else {
 +            return Ok(());
 +        };
-+        let ended = match self.playing.borrow_mut().as_mut() {
-+            Some(Playing {
-+                playback: Some(playback),
-+                ..
-+            }) => playback.fill(&context)?,
-+            _ => false,
-+        };
-+        if ended {
-+            self.stop();
-+        }
-+        Ok(())
-+    }
-+}
-+
-+impl Playback {
-+    /// Schedules the buffers of the music up to `AHEAD` seconds from now,
-+    /// and tells whether the sound has ended
-+    fn fill(&mut self, context: &AudioContext) -> Result<bool, JsValue> {
-+        let now = context.current_time();
-+        // After a pause of the timers, the next buffer starts at once
-+        self.next = self.next.max(now);
-+        while self.next < now + AHEAD && self.end.is_none_or(|end| self.next < end) {
-+            self.schedule(context)?;
-+            if self.end.is_none() && self.sequencer.end_of_sequence() {
-+                self.end = Some(self.next + TAIL);
++        match report {
++            Report::Loaded(length) => controls.show_length(length),
++            Report::Position(time) if !controls.dragging.get() => controls.show_position(time),
++            Report::Position(_) => (),
++            Report::Ended => controls.set_state(State::Paused),
++            Report::Failed(reason) => {
++                controls.set_state(State::Idle);
++                self.loaded.take();
++                self.active.take();
++                return Err(reason.into());
 +            }
 +        }
-+        Ok(self.end.is_some_and(|end| now >= end))
-+    }
-+
-+    /// Synthesizes the next buffer and schedules it
-+    fn schedule(&mut self, context: &AudioContext) -> Result<(), JsValue> {
-+        let rate = context.sample_rate();
-+        let mut left = vec![0.0; FRAMES];
-+        let mut right = vec![0.0; FRAMES];
-+        self.sequencer.render(&mut left, &mut right);
-+        let buffer = context.create_buffer(2, FRAMES as u32, rate)?;
-+        buffer.copy_to_channel(&left, 0)?;
-+        buffer.copy_to_channel(&right, 1)?;
-+        let source = context.create_buffer_source()?;
-+        source.set_buffer(Some(&buffer));
-+        source.connect_with_audio_node(&self.output)?;
-+        source.start_with_when(self.next)?;
-+        self.next += FRAMES as f64 / f64::from(rate);
 +        Ok(())
 +    }
 +}
 +
-+/// Labels `button` with its data attribute `name`
-+fn label(button: &HtmlButtonElement, name: &str) {
-+    button.set_text_content(Some(&dom::data(button, name)));
++/// Posts `command` to the processor of `node`
++fn post(node: &AudioWorkletNode, command: &Command) -> Result<(), JsValue> {
++    node.port()?.post_message_with_transferable(
++        &serde_wasm_bindgen::to_value(command)?,
++        &command.transfer(),
++    )
 +}
 +
-+/// Body of the file at `address`, with its progress in `progress`
++/// Shows `seconds` in `time`, rounded down to a whole second
++fn show_time(time: &HtmlTimeElement, seconds: f64) {
++    let seconds = seconds.max(0.0) as u64;
++    let text = clock(seconds);
++    if time.text_content().as_deref() != Some(text.as_str()) {
++        time.set_text_content(Some(&text));
++        time.set_date_time(&format!("PT{seconds}S"));
++    }
++}
++
++/// `seconds` as minutes and seconds, with the hours before them from an
++/// hour on
++fn clock(seconds: u64) -> String {
++    let (hours, minutes, seconds) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
++    if hours > 0 {
++        format!("{hours}:{minutes:02}:{seconds:02}")
++    } else {
++        format!("{minutes}:{seconds:02}")
++    }
++}
++
++/// Body of the file at `address` as an ArrayBuffer, with its progress in
++/// `progress`
 +async fn fetch(
 +    window: &Window,
 +    address: &str,
 +    progress: Option<&HtmlProgressElement>,
-+) -> Result<Vec<u8>, JsValue> {
++) -> Result<JsValue, JsValue> {
 +    let response: Response = JsFuture::from(window.fetch_with_str(address))
 +        .await?
 +        .dyn_into()?;
 +    if !response.ok() {
 +        return Err(format!("{address}: HTTP {}", response.status()).into());
 +    }
++    let Some(progress) = progress else {
++        return JsFuture::from(response.array_buffer()?).await;
++    };
++    // Without the size, the progress bar shows only that the file loads
 +    let size = response
 +        .headers()
 +        .get("content-length")?
-+        .and_then(|size| size.parse::<f64>().ok());
-+    // Without the size, the progress bar shows only that the file loads
-+    let progress = progress.zip(size).map(|(progress, size)| {
-+        progress.set_max(size);
-+        progress
-+    });
++        .and_then(|size| size.parse::<u32>().ok());
++    if let Some(size) = size {
++        progress.set_max(f64::from(size));
++    }
 +    let reader: ReadableStreamDefaultReader = response
 +        .body()
 +        .ok_or("no body")?
 +        .get_reader()
 +        .unchecked_into();
-+    let mut bytes = Vec::new();
++    let mut parts: Vec<Uint8Array> = Vec::new();
++    let mut length = 0;
 +    loop {
 +        let chunk = JsFuture::from(reader.read()).await?;
 +        if Reflect::get(&chunk, &"done".into())?.is_truthy() {
-+            return Ok(bytes);
++            break;
 +        }
 +        let part: Uint8Array = Reflect::get(&chunk, &"value".into())?.unchecked_into();
-+        let start = bytes.len();
-+        bytes.resize(start + part.length() as usize, 0);
-+        part.copy_to(&mut bytes[start..]);
-+        if let Some(progress) = progress {
-+            progress.set_value(bytes.len() as f64);
++        length += part.length();
++        parts.push(part);
++        if size.is_some() {
++            progress.set_value(f64::from(length));
 +        }
++    }
++    let bytes = Uint8Array::new_with_length(length);
++    parts.iter().fold(0, |offset, part| {
++        bytes.set(part, offset);
++        offset + part.length()
++    });
++    Ok(bytes.buffer().into())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::clock;
++
++    #[test]
++    fn shows_minutes_and_seconds() {
++        assert_eq!(clock(0), "0:00");
++        assert_eq!(clock(83), "1:23");
++        assert_eq!(clock(3599), "59:59");
++    }
++
++    #[test]
++    fn shows_hours_from_an_hour() {
++        assert_eq!(clock(3600), "1:00:00");
++        assert_eq!(clock(4 * 3600 + 5 * 60 + 6), "4:05:06");
++    }
++}
+diff --git a/site/wasm/synth/Cargo.toml b/site/wasm/synth/Cargo.toml
+new file mode 100644
+index 000000000..29b71586f
+--- /dev/null
++++ b/site/wasm/synth/Cargo.toml
+@@ -0,0 +1,18 @@
++# SPDX-License-Identifier: GPL-3.0-or-later
++
++# Synthesizer of the player of the MIDI files, which site/site.mk compiles
++# to a WebAssembly module without JavaScript glue
++[package]
++name = "mutopia-synth"
++edition = "2024"
++description = "Synthesizer of the MIDI files of the website of the Mutopia Project"
++license = "GPL-3.0-or-later"
++publish = false
++
++[lib]
++crate-type = ["cdylib"]
++
++[dependencies]
++# Parser of the MIDI files, without the threads of its default features
++midly = { version = "0.5", default-features = false, features = ["alloc"] }
++rustysynth = "1.3"
+diff --git a/site/wasm/synth/src/lib.rs b/site/wasm/synth/src/lib.rs
+new file mode 100644
+index 000000000..b42fe24f5
+--- /dev/null
++++ b/site/wasm/synth/src/lib.rs
+@@ -0,0 +1,302 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++
++//! Synthesizer of the player of the MIDI files of the website, which
++//! site/static/js/player.js runs in the audio thread of the browser.  The
++//! module has no JavaScript glue: it exports plain functions, and the
++//! processor writes the SoundFont and the MIDI file into its memory and
++//! reads the sound from it.  rustysynth synthesizes the file a block at a
++//! time, and the messages of the file that are due by the start of a block
++//! go to the synthesizer before it, so that the tempo can change between
++//! two blocks.  A seek replays every message before the new time but those
++//! of the notes, so that each channel has its instrument and controllers.
++
++mod song;
++
++use std::cell::RefCell;
++use std::sync::Arc;
++
++use rustysynth::{SoundFont, Synthesizer, SynthesizerError, SynthesizerSettings};
++
++use song::{Event, Song};
++
++/// Seconds of sound after a pause or the end of the file, in which the
++/// notes fade
++const TAIL: f64 = 2.0;
++
++/// Volume of the synthesizer, twice that of rustysynth, which leaves room
++/// for more voices than the files of the site play at once
++const VOLUME: f32 = 1.0;
++
++thread_local! {
++    /// Bytes that the processor writes for [`sounds`] or [`midi`]
++    static INPUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
++    /// Sound of the latest [`render`], the left channel and then the right
++    static OUTPUT: RefCell<Vec<f32>> = const { RefCell::new(Vec::new()) };
++    /// Player, once [`sounds`] has loaded the SoundFont
++    static PLAYER: RefCell<Option<Player>> = const { RefCell::new(None) };
++}
++
++/// Synthesizer with the song that it plays
++struct Player {
++    synthesizer: Synthesizer,
++    song: Song,
++    /// Index of the next event of the song
++    next: usize,
++    /// Time in the song in seconds
++    position: f64,
++    /// Factor of the tempo of the song
++    speed: f64,
++    playing: bool,
++    /// Whether the song has played to its end
++    ended: bool,
++    /// Frames that the synthesizer renders while the song does not play,
++    /// in which the notes fade
++    rest: usize,
++}
++
++impl Player {
++    /// Player without a song of `sound_font` at `rate` frames a second
++    fn new(sound_font: SoundFont, rate: i32) -> Result<Self, SynthesizerError> {
++        let mut synthesizer =
++            Synthesizer::new(&Arc::new(sound_font), &SynthesizerSettings::new(rate))?;
++        synthesizer.set_master_volume(VOLUME);
++        Ok(Self {
++            synthesizer,
++            song: Song::default(),
++            next: 0,
++            position: 0.0,
++            speed: 1.0,
++            playing: false,
++            ended: false,
++            rest: 0,
++        })
++    }
++
++    /// Player of `song` from its start, paused
++    fn load(mut self, song: Song) -> Self {
++        self.synthesizer.reset();
++        Self {
++            song,
++            next: 0,
++            position: 0.0,
++            playing: false,
++            ended: false,
++            rest: 0,
++            ..self
++        }
++    }
++
++    /// Player that plays, from the start once the song has ended
++    fn play(self) -> Self {
++        let player = if self.ended { self.seek(0.0) } else { self };
++        Self {
++            playing: true,
++            ..player
++        }
++    }
++
++    /// Player that has stopped, and whose notes fade
++    fn pause(mut self) -> Self {
++        if !self.playing {
++            return self;
++        }
++        self.synthesizer.note_off_all(false);
++        Self {
++            playing: false,
++            rest: self.frames(TAIL),
++            ..self
++        }
++    }
++
++    /// Player at `time` in the song, in seconds, whose channels have
++    /// every message before it but those of the notes
++    fn seek(mut self, time: f64) -> Self {
++        let time = if time.is_nan() {
++            0.0
++        } else {
++            time.clamp(0.0, self.song.length)
++        };
++        let next = self.song.events.partition_point(|event| event.time < time);
++        self.synthesizer.reset();
++        self.song.events[..next]
++            .iter()
++            .filter(|event| !event.is_note())
++            .for_each(|event| send(&mut self.synthesizer, event));
++        Self {
++            next,
++            position: time,
++            ended: false,
++            rest: 0,
++            ..self
++        }
++    }
++
++    /// Player at `speed` times the tempo of the song, or as it is for a
++    /// speed that is not positive
++    fn speed(self, speed: f64) -> Self {
++        if speed > 0.0 && speed.is_finite() {
++            Self { speed, ..self }
++        } else {
++            self
++        }
++    }
++
++    /// Frames in `seconds`
++    fn frames(&self, seconds: f64) -> usize {
++        (seconds * f64::from(self.synthesizer.get_sample_rate())) as usize
++    }
++
++    /// Renders the sound into `left` and `right`, a block at a time.
++    /// Without notes that fade, a song that does not play leaves them
++    /// silent and costs nothing.
++    fn render(&mut self, left: &mut [f32], right: &mut [f32]) {
++        let block = self.synthesizer.get_block_size();
++        left.chunks_mut(block)
++            .zip(right.chunks_mut(block))
++            .for_each(|(left, right)| {
++                if self.playing {
++                    self.advance(left.len());
++                }
++                if self.playing || self.rest > 0 {
++                    self.synthesizer.render(left, right);
++                    self.rest = self.rest.saturating_sub(left.len());
++                } else {
++                    left.fill(0.0);
++                    right.fill(0.0);
++                }
++            });
++    }
++
++    /// Sends the messages that are due to the synthesizer, and moves the
++    /// song on by `frames`, or ends it after its last event
++    fn advance(&mut self, frames: usize) {
++        let due = self.song.events[self.next..]
++            .iter()
++            .take_while(|event| event.time <= self.position)
++            .count();
++        self.song.events[self.next..self.next + due]
++            .iter()
++            .for_each(|event| send(&mut self.synthesizer, event));
++        self.next += due;
++        if self.next == self.song.events.len() && self.position >= self.song.length {
++            self.playing = false;
++            self.ended = true;
++            self.rest = self.frames(TAIL);
++        } else {
++            self.position +=
++                self.speed * frames as f64 / f64::from(self.synthesizer.get_sample_rate());
++        }
++    }
++}
++
++/// Sends the message of `event` to `synthesizer`
++fn send(synthesizer: &mut Synthesizer, event: &Event) {
++    synthesizer.process_midi_message(
++        event.channel.into(),
++        event.command.into(),
++        event.data1.into(),
++        event.data2.into(),
++    );
++}
++
++/// Bytes that the processor has written, which it leaves empty
++fn input() -> Vec<u8> {
++    INPUT.take()
++}
++
++/// Changes the player with `change`, if there is one
++fn update(change: impl FnOnce(Player) -> Player) {
++    PLAYER.with_borrow_mut(|player| *player = player.take().map(change));
++}
++
++/// Address of `length` bytes in which the processor writes a file
++#[unsafe(no_mangle)]
++pub extern "C" fn reserve(length: usize) -> *mut u8 {
++    INPUT.with_borrow_mut(|input| {
++        *input = vec![0; length];
++        input.as_mut_ptr()
++    })
++}
++
++/// Makes the player, with the SoundFont that the processor has written,
++/// at `rate` frames a second, and tells whether it could
++#[unsafe(no_mangle)]
++pub extern "C" fn sounds(rate: f64) -> bool {
++    let player = SoundFont::new(&mut input().as_slice())
++        .ok()
++        .and_then(|sound_font| Player::new(sound_font, rate as i32).ok());
++    let made = player.is_some();
++    PLAYER.set(player);
++    made
++}
++
++/// Loads the MIDI file that the processor has written, paused at its
++/// start, and returns its length in seconds, or a negative number if the
++/// file or the player is missing
++#[unsafe(no_mangle)]
++pub extern "C" fn midi() -> f64 {
++    match Song::parse(&input()) {
++        Ok(song) if PLAYER.with_borrow(Option::is_some) => {
++            let length = song.length;
++            update(|player| player.load(song));
++            length
++        }
++        _ => -1.0,
++    }
++}
++
++#[unsafe(no_mangle)]
++pub extern "C" fn play() {
++    update(Player::play);
++}
++
++#[unsafe(no_mangle)]
++pub extern "C" fn pause() {
++    update(Player::pause);
++}
++
++/// Moves to `time` in seconds
++#[unsafe(no_mangle)]
++pub extern "C" fn seek(time: f64) {
++    update(|player| player.seek(time));
++}
++
++/// Plays at `speed` times the tempo of the file
++#[unsafe(no_mangle)]
++pub extern "C" fn speed(speed: f64) {
++    update(|player| player.speed(speed));
++}
++
++/// Renders the next `frames` frames, and returns the address of the left
++/// channel, which the right one follows
++#[unsafe(no_mangle)]
++pub extern "C" fn render(frames: usize) -> *const f32 {
++    OUTPUT.with_borrow_mut(|output| {
++        output.resize(2 * frames, 0.0);
++        let (left, right) = output.split_at_mut(frames);
++        PLAYER.with_borrow_mut(|player| match player {
++            Some(player) => player.render(left, right),
++            None => left
++                .iter_mut()
++                .chain(right)
++                .for_each(|sample| *sample = 0.0),
++        });
++        output.as_ptr()
++    })
++}
++
++/// Time in the file in seconds
++#[unsafe(no_mangle)]
++pub extern "C" fn position() -> f64 {
++    PLAYER.with_borrow(|player| {
++        player
++            .as_ref()
++            .map_or(0.0, |player| player.position.min(player.song.length))
++    })
++}
++
++/// Whether the file has played to its end
++#[unsafe(no_mangle)]
++pub extern "C" fn ended() -> bool {
++    PLAYER.with_borrow(|player| player.as_ref().is_some_and(|player| player.ended))
++}
+diff --git a/site/wasm/synth/src/song.rs b/site/wasm/synth/src/song.rs
+new file mode 100644
+index 000000000..4bb7e9b1c
+--- /dev/null
++++ b/site/wasm/synth/src/song.rs
+@@ -0,0 +1,185 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++
++//! Messages of the channels of a MIDI file, at their times in seconds
++
++use midly::{MetaMessage, MidiMessage, Smf, Timing, TrackEventKind};
++
++/// Tempo of a file until its first tempo event, in microseconds per beat
++const TEMPO: u32 = 500_000;
++
++/// Message of a channel at its time in seconds from the start of the file
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct Event {
++    pub time: f64,
++    pub channel: u8,
++    pub command: u8,
++    pub data1: u8,
++    pub data2: u8,
++}
++
++impl Event {
++    fn new(time: f64, channel: u8, message: MidiMessage) -> Self {
++        let (command, data1, data2) = match message {
++            MidiMessage::NoteOff { key, vel } => (0x80, key.as_int(), vel.as_int()),
++            MidiMessage::NoteOn { key, vel } => (0x90, key.as_int(), vel.as_int()),
++            MidiMessage::Aftertouch { key, vel } => (0xA0, key.as_int(), vel.as_int()),
++            MidiMessage::Controller { controller, value } => {
++                (0xB0, controller.as_int(), value.as_int())
++            }
++            MidiMessage::ProgramChange { program } => (0xC0, program.as_int(), 0),
++            MidiMessage::ChannelAftertouch { vel } => (0xD0, vel.as_int(), 0),
++            // Lower seven bits, then the upper seven
++            MidiMessage::PitchBend { bend } => {
++                let value = bend.0.as_int();
++                (0xE0, (value & 0x7F) as u8, (value >> 7) as u8)
++            }
++        };
++        Self {
++            time,
++            channel,
++            command,
++            data1,
++            data2,
++        }
++    }
++
++    /// Whether the message starts, ends, or changes a note, which a seek
++    /// does not replay
++    pub fn is_note(&self) -> bool {
++        matches!(self.command, 0x80 | 0x90 | 0xA0)
++    }
++}
++
++/// Messages of the channels of a MIDI file in the order in which they
++/// play, with the length of the file in seconds
++#[derive(Debug, Default)]
++pub struct Song {
++    pub events: Vec<Event>,
++    pub length: f64,
++}
++
++impl Song {
++    /// Song of the MIDI file in `bytes`.  The events of all the tracks
++    /// play in the order of their ticks, and at the same tick in the order
++    /// of their tracks.  The length is the time of the last event of any
++    /// kind, such as the end of a track after a rest.
++    pub fn parse(bytes: &[u8]) -> Result<Self, midly::Error> {
++        let smf = Smf::parse(bytes)?;
++        let mut ticked: Vec<_> = smf
++            .tracks
++            .iter()
++            .enumerate()
++            .flat_map(|(track, events)| {
++                events.iter().scan(0_u64, move |tick, event| {
++                    *tick += u64::from(event.delta.as_int());
++                    Some((*tick, track, event.kind))
++                })
++            })
++            .collect();
++        // Stable, so that the events of a track at the same tick keep
++        // their order
++        ticked.sort_by_key(|&(tick, track, _)| (tick, track));
++        let timed: Vec<_> = ticked
++            .into_iter()
++            .scan((0, 0.0, TEMPO), |(last, time, tempo), (tick, _, kind)| {
++                *time += (tick - *last) as f64 * tick_length(smf.header.timing, *tempo);
++                *last = tick;
++                if let TrackEventKind::Meta(MetaMessage::Tempo(value)) = kind {
++                    *tempo = value.as_int();
++                }
++                Some((*time, kind))
++            })
++            .collect();
++        Ok(Self {
++            length: timed.last().map_or(0.0, |&(time, _)| time),
++            events: timed
++                .into_iter()
++                .filter_map(|(time, kind)| match kind {
++                    TrackEventKind::Midi { channel, message } => {
++                        Some(Event::new(time, channel.as_int(), message))
++                    }
++                    _ => None,
++                })
++                .collect(),
++        })
++    }
++}
++
++/// Seconds of a tick with `timing` at `tempo`
++fn tick_length(timing: Timing, tempo: u32) -> f64 {
++    match timing {
++        Timing::Metrical(ticks) => f64::from(tempo) / 1e6 / f64::from(ticks.as_int().max(1)),
++        Timing::Timecode(fps, ticks) => 1.0 / (f64::from(fps.as_f32()) * f64::from(ticks.max(1))),
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::{Event, Song};
++
++    /// Track chunk with `events`
++    fn track(events: &[u8]) -> Vec<u8> {
++        [
++            b"MTrk".as_slice(),
++            &(events.len() as u32).to_be_bytes(),
++            events,
++        ]
++        .concat()
++    }
++
++    /// File of two tracks at 96 ticks a beat: a beat at 120 beats a
++    /// minute and then 240, and a note that lasts both beats, on channel 2
++    /// with program 5 and a pitch bend at its center
++    fn file() -> Vec<u8> {
++        [
++            b"MThd\0\0\0\x06\0\x01\0\x02\0\x60".to_vec(),
++            track(&[
++                0x00, 0xFF, 0x51, 0x03, 0x07, 0xA1, 0x20, 0x60, 0xFF, 0x51, 0x03, 0x03, 0xD0, 0x90,
++                0x00, 0xFF, 0x2F, 0x00,
++            ]),
++            track(&[
++                0x00, 0xC2, 0x05, 0x00, 0xE2, 0x00, 0x40, 0x00, 0x92, 0x3C, 0x64, 0x81, 0x40, 0x82,
++                0x3C, 0x40, 0x30, 0xFF, 0x2F, 0x00,
++            ]),
++        ]
++        .concat()
++    }
++
++    fn event(time: f64, command: u8, data1: u8, data2: u8) -> Event {
++        Event {
++            time,
++            channel: 2,
++            command,
++            data1,
++            data2,
++        }
++    }
++
++    #[test]
++    fn times_the_events_with_the_tempo() {
++        let song = Song::parse(&file()).unwrap();
++        assert_eq!(
++            song.events,
++            [
++                event(0.0, 0xC0, 5, 0),
++                event(0.0, 0xE0, 0, 0x40),
++                event(0.0, 0x90, 0x3C, 0x64),
++                event(0.75, 0x80, 0x3C, 0x40),
++            ]
++        );
++        // End of the second track, half a beat after the note
++        assert_eq!(song.length, 0.875);
++    }
++
++    #[test]
++    fn tells_the_notes() {
++        let song = Song::parse(&file()).unwrap();
++        let notes: Vec<_> = song.events.iter().map(Event::is_note).collect();
++        assert_eq!(notes, [false, false, true, true]);
++    }
++
++    #[test]
++    fn fails_on_what_is_not_a_midi_file() {
++        assert!(Song::parse(b"not a MIDI file").is_err());
 +    }
 +}
 -- 
