@@ -1,0 +1,20 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily	2026-12-23 06:11:36.847845723 -0800
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily	2026-12-23 06:11:36.852845630 -0800
+@@ -328,7 +328,7 @@
+     }
+     \new Voice {
+       \voiceThree \acciaccatura { \slurDown \tieDown <ef,, ef' ~>8 }
+-      \shiftOff <ef ef'>1 ~ \adjustOctaveTie | \shiftOn q1
++      \shiftOff <ef ef'>1 ~ | \shiftOn q1
+     }
+   >>
+   <<
+@@ -343,7 +343,7 @@
+     }
+     \new Voice {
+       \voiceThree \acciaccatura { \slurDown \tieDown <ef,, ef' ~>8 }
+-      \shiftOff <ef ef'>1 ~ \adjustOctaveTie | \shiftOn q1
++      \shiftOff <ef ef'>1 ~ | \shiftOn q1
+     }
+   >>
+   \break

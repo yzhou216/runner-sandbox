@@ -1,0 +1,13 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ily	2026-12-23 06:11:36.889844940 -0800
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/limoges.ily	2026-12-23 06:11:36.898844772 -0800
+@@ -78,8 +78,8 @@
+   >>
+ 
+   \barNumberCheck #8
+-  | r8 << { cf16 ( \f f ) } \\ { \forceShiftOn <af, cf>8 } >>
+-  r8 << { cf16 ( \f f ) } \\ { \forceShiftOn <af, cf>8 } >>
++  | r8 << { cf16 ( \f f ) } \\ { <af, cf>8 } >>
++  r8 << { cf16 ( \f f ) } \\ { <af, cf>8 } >>
+   cf16 ( bf ) cf ( bf ) cf ( bf ) cf ( f )
+   | bf,16-. a-. c-. bf-. ef-. d-. f-. ef-.
+   fs-. g-. c \sf ( bf af g f ef )

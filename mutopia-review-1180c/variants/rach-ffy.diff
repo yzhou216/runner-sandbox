@@ -1,0 +1,10 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly	2026-12-23 06:11:36.978843281 -0800
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly	2026-12-23 06:11:36.982843207 -0800
+@@ -774,7 +774,6 @@
+   s1*2 | \dyn -1.5 s1\ff |
+   s1 | s\f | s | \break | s1*3 |\break
+   s1\f | \noBreak
+-  \once \override DynamicText.Y-offset = -4
+   \dyn #'(0.3 . 0)
+   s8\ff \dyn -1 s\p \< s2. | \noBreak s1\! |
+ 

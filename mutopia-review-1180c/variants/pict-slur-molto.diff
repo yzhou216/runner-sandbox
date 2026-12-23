@@ -1,0 +1,20 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily	2026-12-23 06:11:36.814846338 -0800
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily	2026-12-23 06:11:36.819846245 -0800
+@@ -109,7 +109,7 @@
+   \barNumberCheck #184
+   | <ef' ef'>8 [ <d d'> <bf bf'> <g g'> ]
+   | ef4 ( d8 ) r
+-  | << { \adjustSlur <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
++  | << { <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
+   \ottava #1
+   | \sd \clef treble g'''16 \su g' \sd d, \su d' \sd ef, \su ef' \sd b, \su b'
+   | \sd c,16 \su c' \sd g, \su g' \sd af, \su af' \sd d,, \su d'
+@@ -230,7 +230,7 @@
+   \barNumberCheck #184
+   | <ef ef'>8 [ <d d'> <bf bf'> <g g'> ]
+   | <ef ef'>4 ( <d d'>8 ) r
+-  | << { \adjustSlur <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
++  | << { <b' b'>4 ( <af'' af'>8 ) } \\ { <b,, b'>4. } >> r8
+   | s2 * 25
+ }
+ 

@@ -1,0 +1,13 @@
+diff --git a/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-3.ly b/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-3.ly
+index 17fd9f9fb..a08f3c587 100644
+--- a/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-3.ly
++++ b/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-3.ly
+@@ -14,6 +14,8 @@ pianoRightPartIII = \relative c' {
+ 
+   % 1st Voice
+ 
++  \pageBreak
++
+   \voiceOne
+   | <<
+     {

@@ -1,0 +1,10 @@
+--- a/ftp/HoretzkyF/horetzky56/horetzky56.ly	2026-12-23 06:11:37.353836292 -0800
++++ b/ftp/HoretzkyF/horetzky56/horetzky56.ly	2026-12-23 06:11:37.357836218 -0800
+@@ -166,6 +166,7 @@
+   <a a,> a,8.
+ 
+   r16 r4 |
++  \once \override DynamicText.extra-offset = #'(-2.5 . 2.0)
+   d2_\f a |
+   d8[ fs a d] d,4 fs |
+   g s2 <g a,>4 |

@@ -1,0 +1,12 @@
+diff --git a/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-2.ly b/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-2.ly
+index 882b3197f..2fea3f5ea 100644
+--- a/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-2.ly
++++ b/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-2.ly
+@@ -13,6 +13,7 @@ pianoRightPartII = \relative c' {
+   \override Staff.Rest #'staff-position = #0
+ 
+   % 1st Voice
++  \pageBreak
+ 
+   \voiceOne
+   <<

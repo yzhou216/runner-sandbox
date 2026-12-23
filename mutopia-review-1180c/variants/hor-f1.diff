@@ -1,0 +1,10 @@
+--- a/ftp/HoretzkyF/horetzky56/horetzky56.ly	2026-12-23 06:11:37.315837001 -0800
++++ b/ftp/HoretzkyF/horetzky56/horetzky56.ly	2026-12-23 06:11:37.320836907 -0800
+@@ -142,6 +142,7 @@
+   \override Staff.NoteCollision.merge-differently-headed = ##t
+   \set fingeringOrientations = #'(left)
+   \partial 16*5 r16 r4 |
++  \once \override DynamicText.extra-offset = #'(-2.5 . 2.0)
+   d2_\f a |
+   d8[ fs a d] d,4 fs |
+   g s2 <g a,>4 |

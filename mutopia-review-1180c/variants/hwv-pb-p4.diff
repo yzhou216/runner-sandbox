@@ -1,0 +1,13 @@
+diff --git a/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-4.ly b/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-4.ly
+index 85738e4de..19fd8f37f 100644
+--- a/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-4.ly
++++ b/ftp/HandelGF/HWV370/hwv370/hwv370-lys/HWV370-piano-4.ly
+@@ -15,6 +15,8 @@ pianoRightPartIV = \relative c' {
+   \override PianoStaff.NoteCollision #'merge-differently-dotted = ##t
+   \set tupletSpannerDuration = #(ly:make-moment 1 4)
+ 
++  \pageBreak
++
+   % 1st Voice
+   \voiceOne
+   <<
