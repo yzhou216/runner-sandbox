@@ -1,0 +1,1023 @@
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AABgloireSagesse/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AABgloireSagesse/score-basse-continue.ily
+index afa0323a4..11722045f 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AABgloireSagesse/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AABgloireSagesse/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \basDessus \includeNotes "gloire-sagesse"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AABgloireSagesse/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AABgloireSagesse/score.ily
+index 6da72018b..c3b028180 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AABgloireSagesse/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AABgloireSagesse/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "La Gloire"
+       \global \basDessus \includeNotes "gloire"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AACchoeur/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AACchoeur/score.ily
+index 3de51abfd..f4f35e7f3 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AACchoeur/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AACchoeur/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   <<
+-    <<
++    \new StaffGroupNoBar <<
+       \new StaffGroup <<
+         \newHaraKiriStaff << \global \dessus \includeNotes "sagesse-instr-dessus1" >>
+         \newHaraKiriStaff << \global \dessus \includeNotes "sagesse-instr-dessus2" >>
+@@ -23,7 +23,7 @@
+         \includeFigures "sagesse-chiffres"
+       >>
+     >>
+-    <<
++    \new StaffGroupNoBar <<
+       \new StaffGroup <<
+         \newStaff << \global \dessus \includeNotes "violons-dessus" >>
+         \newStaff << \global \hauteContre \includeNotes "violons-haute-contre" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AADgloireSagesse/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AADgloireSagesse/score-basse-continue.ily
+index 4535076cd..2c3e59a13 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AADgloireSagesse/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AADgloireSagesse/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \basDessus \includeNotes "gloire-sagesse"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AADgloireSagesse/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AADgloireSagesse/score.ily
+index 158cf76d5..1e796e143 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AADgloireSagesse/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AADgloireSagesse/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "La Gloire"
+       \global \basDessus \includeNotes "gloire"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAEchoeur/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAEchoeur/score.ily
+index 95619351e..ffe8f462c 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAEchoeur/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAEchoeur/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   <<
+-    <<
++    \new StaffGroupNoBar <<
+       \new StaffGroup <<
+         \newHaraKiriStaff << \global \dessus \includeNotes "sagesse-instr-dessus1" >>
+         \newHaraKiriStaff << \global \dessus \includeNotes "sagesse-instr-dessus2" >>
+@@ -22,7 +22,7 @@
+         \includeFigures "sagesse-chiffres"
+       >>
+     >>
+-    <<
++    \new StaffGroupNoBar <<
+       \new StaffGroup <<
+         \newStaff << \global \dessus \includeNotes "violons-dessus" >>
+         \newStaff << \global \hauteContre \includeNotes "violons-haute-contre" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAJgloireSagesse/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAJgloireSagesse/score.ily
+index 89cd31201..7bc915fe3 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAJgloireSagesse/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAJgloireSagesse/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "La Gloire"
+       \global \basDessus \includeNotes "gloire"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAKchoeur/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAKchoeur/score.ily
+index 03f578398..eaa7f30bd 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAKchoeur/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/AAKchoeur/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   <<
+-    <<
++    \new StaffGroupNoBar <<
+       \new StaffGroup <<
+         \newHaraKiriStaff << \global \dessus \includeNotes "sagesse-instr-dessus1" >>
+         \newHaraKiriStaff << \global \dessus \includeNotes "sagesse-instr-dessus2" >>
+@@ -22,7 +22,7 @@
+         \includeFigures "sagesse-chiffres"
+       >>
+     >>
+-    <<
++    \new StaffGroupNoBar <<
+       \new StaffGroup <<
+         \newStaff << \global \dessus \includeNotes "violons-dessus" >>
+         \newStaff << \global \hauteContre \includeNotes "violons-haute-contre" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BABarmidePheniceSidonie/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BABarmidePheniceSidonie/score-basse-continue.ily
+index 8d3489dc8..9237f83ad 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BABarmidePheniceSidonie/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BABarmidePheniceSidonie/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \basDessus \includeNotes "armide-phenice-sidonie"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BABarmidePheniceSidonie/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BABarmidePheniceSidonie/score.ily
+index 26ed9a8b7..02aa42414 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BABarmidePheniceSidonie/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BABarmidePheniceSidonie/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Armide"
+       \set Staff . shortInstrumentName = "A."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BACarmideSidonie/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BACarmideSidonie/score-basse-continue.ily
+index 362de4f12..dbfbab2ee 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BACarmideSidonie/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BACarmideSidonie/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \basDessus \includeNotes "armide-sidonie"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BACarmideSidonie/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BACarmideSidonie/score.ily
+index 2ce0ded59..54d576401 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BACarmideSidonie/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BACarmideSidonie/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \set Staff . instrumentName = "A."
+       \set Staff . shortInstrumentName = "A."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score-basse-continue.ily
+index 2c1c6c2ac..c59bba214 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \basDessus \includeNotes "armide-hidraot"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
+index 6c4887fa0..08a2db202 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff <<
+         \instrumentName \markup { \null \translate #'(0 . -10) "Violons" }
+         \global \dessus \includeNotes "violon1"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCBhidraot/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCBhidraot/score.ily
+index 54f9271a9..287b196ad 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCBhidraot/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCBhidraot/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCEphenice/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCEphenice/score-basse-continue.ily
+index b0f9bc355..6233e370e 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCEphenice/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCEphenice/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixDessus \includeNotes "phenice"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCEphenice/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCEphenice/score.ily
+index d22976c3c..27eb7864c 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCEphenice/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCEphenice/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Phenice"
+       \voixDessus \includeNotes "phenice"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCGphenice/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCGphenice/score-basse-continue.ily
+index b0f9bc355..6233e370e 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCGphenice/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCGphenice/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixDessus \includeNotes "phenice"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCGphenice/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCGphenice/score.ily
+index d22976c3c..27eb7864c 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCGphenice/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCGphenice/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Phenice"
+       \voixDessus \includeNotes "phenice"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCHphenice/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCHphenice/score-basse-continue.ily
+index b0f9bc355..6233e370e 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCHphenice/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCHphenice/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixDessus \includeNotes "phenice"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCHphenice/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCHphenice/score.ily
+index d22976c3c..27eb7864c 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCHphenice/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCHphenice/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Phenice"
+       \voixDessus \includeNotes "phenice"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCJsidonie/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCJsidonie/score-basse-continue.ily
+index a471bf592..cc9bea172 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCJsidonie/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCJsidonie/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixDessus \includeNotes "sidonie"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCJsidonie/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCJsidonie/score.ily
+index ae4274261..2e1881c59 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCJsidonie/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCJsidonie/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Sidonie"
+       \global \voixDessus \includeNotes "sidonie"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCLsidonie/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCLsidonie/score-basse-continue.ily
+index a471bf592..cc9bea172 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCLsidonie/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCLsidonie/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixDessus \includeNotes "sidonie"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCLsidonie/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCLsidonie/score.ily
+index ae4274261..2e1881c59 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCLsidonie/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCLsidonie/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Sidonie"
+       \global \voixDessus \includeNotes "sidonie"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCMsidonie/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCMsidonie/score-basse-continue.ily
+index a471bf592..cc9bea172 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCMsidonie/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCMsidonie/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixDessus \includeNotes "sidonie"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCMsidonie/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCMsidonie/score.ily
+index ae4274261..2e1881c59 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCMsidonie/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BCMsidonie/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Sidonie"
+       \global \voixDessus \includeNotes "sidonie"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDAarmideHidraotAronte/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDAarmideHidraotAronte/score-basse-continue.ily
+index 461522c6a..adb61d1a6 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDAarmideHidraotAronte/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDAarmideHidraotAronte/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixDessus \includeNotes "armide-aronte"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDAarmideHidraotAronte/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDAarmideHidraotAronte/score.ily
+index 44ec8eb20..e0fdfbd9b 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDAarmideHidraotAronte/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDAarmideHidraotAronte/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Armide"
+       \global \basDessus \includeNotes "armide"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDBarmideHidraot/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDBarmideHidraot/score.ily
+index bfb0d10cf..2737f167c 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDBarmideHidraot/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BDBarmideHidraot/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Armide"
+       \global \basDessus \includeNotes "armide"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CAArenaudArtemidore/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CAArenaudArtemidore/score-basse-continue.ily
+index 3d076c3e5..fec1b68ac 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CAArenaudArtemidore/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CAArenaudArtemidore/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "artemidore-renaud"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CAArenaudArtemidore/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CAArenaudArtemidore/score.ily
+index 6c366d814..54107daa1 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CAArenaudArtemidore/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CAArenaudArtemidore/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Renaud"
+       \set Staff . shortInstrumentName = "R."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score-basse-continue.ily
+index b3d8f4d9d..78433029f 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newHaraKiriSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "armide-hidraot-partiel"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score.ily
+index dfd0152de..2e41edf9a 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBBarmideHidraot/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBBarmideHidraot/score-basse-continue.ily
+index 350f13640..10d2e5391 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBBarmideHidraot/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBBarmideHidraot/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newHaraKiriSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "armide-hidraot"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBBarmideHidraot/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBBarmideHidraot/score.ily
+index 7001251c9..a130befc2 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBBarmideHidraot/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CBBarmideHidraot/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Armide"
+       \set Staff . shortInstrumentName = "A."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CCArenaud/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CCArenaud/score.ily
+index 7c507aeea..ce56d7c89 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CCArenaud/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CCArenaud/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff <<
+         \keepWithTag #'violons \global
+         \dessus \includeNotes "dessus"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDAnymphe/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDAnymphe/score.ily
+index 4862814df..2e0741d13 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDAnymphe/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDAnymphe/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDCchoeur/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDCchoeur/score.ily
+index 1366cdcb8..4ad4efe4f 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDCchoeur/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDCchoeur/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \voixDessus \includeNotes "voix-dessus"
+     >> \includeLyrics "paroles-dessus"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDFbergere/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDFbergere/score.ily
+index 7821e0ac5..4b9315e3e 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDFbergere/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDFbergere/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDGbergere/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDGbergere/score.ily
+index 2608d54d2..527925e9a 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDGbergere/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CDGbergere/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEBarmide/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEBarmide/score-basse-continue.ily
+index fc5415354..e178abcc6 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEBarmide/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEBarmide/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newHaraKiriSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \basDessus \includeNotes "armide"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEBarmide/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEBarmide/score.ily
+index 1aeaf9965..bcf080cb9 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEBarmide/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEBarmide/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Armide"
+       \global \basDessus \includeNotes "armide"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEDarmide/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEDarmide/score.ily
+index 1aeaf9965..bcf080cb9 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEDarmide/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/CEDarmide/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Armide"
+       \global \basDessus \includeNotes "armide"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DAAarmide/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DAAarmide/score.ily
+index 4750edd92..7d98996a7 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DAAarmide/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DAAarmide/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score-basse-continue.ily
+index 8db883a14..e9a45eff6 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \basDessus \includeNotes "phenice-sidonie-armide"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
+index b6e3d972d..f91b991b3 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Phenice"
+       \set Staff . shortInstrumentName = "P."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DCAarmide/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DCAarmide/score.ily
+index fe6597371..a1ed096ba 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DCAarmide/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DCAarmide/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDAhaine/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDAhaine/score.ily
+index 8aed0db2a..26575eb1a 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDAhaine/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDAhaine/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDDhaine/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDDhaine/score.ily
+index 713f09c94..a82e27e6d 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDDhaine/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDDhaine/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDGarmideHaine/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDGarmideHaine/score.ily
+index 764a9910a..ab2854405 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDGarmideHaine/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DDGarmideHaine/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EABubaldeChevalier/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EABubaldeChevalier/score.ily
+index 3b17b1e81..30cf762b7 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EABubaldeChevalier/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EABubaldeChevalier/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EACubalde/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EACubalde/score-basse-continue.ily
+index e9ebaea92..dd2bd56d0 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EACubalde/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EACubalde/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \basse \includeNotes "ubalde"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EACubalde/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EACubalde/score.ily
+index 89a1f6c70..f8d588589 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EACubalde/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EACubalde/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Ubalde"
+       \global \basse \includeNotes "ubalde"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EADchevalier/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EADchevalier/score-basse-continue.ily
+index 73901283d..051ef39f4 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EADchevalier/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EADchevalier/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixHauteContre \includeNotes "chevalier"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EADchevalier/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EADchevalier/score.ily
+index 1f60ded1d..16d3d90f2 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EADchevalier/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EADchevalier/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Le Chevalier"
+       \global \voixHauteContre \includeNotes "chevalier"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EAEubaldeChevalier/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EAEubaldeChevalier/score-basse-continue.ily
+index 386800573..e85b7e378 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EAEubaldeChevalier/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EAEubaldeChevalier/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "ubalde-chevalier"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EAEubaldeChevalier/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EAEubaldeChevalier/score.ily
+index 162bb574b..52bedadb1 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EAEubaldeChevalier/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EAEubaldeChevalier/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Le Chevalier"
+       \set Staff . shortInstrumentName = "C."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBAlucinde/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBAlucinde/score-basse-continue.ily
+index 54b5215ef..859e952e7 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBAlucinde/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBAlucinde/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixDessus \includeNotes "lucinde"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBAlucinde/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBAlucinde/score.ily
+index 3a42f994b..e16b4eaa8 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBAlucinde/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBAlucinde/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Lucinde"
+       \global \voixDessus \includeNotes "lucinde"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBElucindeChevalierUbalde/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBElucindeChevalierUbalde/score-basse-continue.ily
+index 3780015a2..dae8d36be 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBElucindeChevalierUbalde/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBElucindeChevalierUbalde/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "lucinde-ubalde-chevalier"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBElucindeChevalierUbalde/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBElucindeChevalierUbalde/score.ily
+index 77c52a358..711422e6d 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBElucindeChevalierUbalde/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBElucindeChevalierUbalde/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Lucinde"
+       \set Staff . shortInstrumentName = "L."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBGlucindeChevalierUbalde/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBGlucindeChevalierUbalde/score.ily
+index 061d30b6f..55c1c81a1 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBGlucindeChevalierUbalde/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EBGlucindeChevalierUbalde/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Lucinde"
+       \set Staff . shortInstrumentName = "L."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score-basse-continue.ily
+index 173e5721b..22d2b317c 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "ubalde-chevalier"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score.ily
+index 5501704c4..5b15de4d3 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff <<
+         \instrumentName \markup { \null \translate #'(0 . -10) Violons }
+         \global \dessus \includeNotes "dessus1"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDAmelisseUbaldeChevalier/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDAmelisseUbaldeChevalier/score-basse-continue.ily
+index 1e18dcc32..be37185b0 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDAmelisseUbaldeChevalier/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDAmelisseUbaldeChevalier/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "melisse-ubalde-chevalier"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDAmelisseUbaldeChevalier/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDAmelisseUbaldeChevalier/score.ily
+index 9bbe37b64..a4c6bc508 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDAmelisseUbaldeChevalier/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDAmelisseUbaldeChevalier/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Melisse"
+       \set Staff . shortInstrumentName = "M."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDBubaldeChevalier/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDBubaldeChevalier/score-basse-continue.ily
+index 03a895cff..3e93a8b29 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDBubaldeChevalier/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDBubaldeChevalier/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "ubalde-chevalier"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDBubaldeChevalier/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDBubaldeChevalier/score.ily
+index 805e2a8ec..463701c37 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDBubaldeChevalier/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/EDBubaldeChevalier/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Le Chevalier"
+       \set Staff . shortInstrumentName = "C."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score-basse-continue.ily
+index 3e079a7c1..3624495df 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "armide-renaud"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
+index c1cd4fe42..0599fa9ed 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup Armide
+       \set Staff . shortInstrumentName = "A."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBBamant/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBBamant/score-basse-continue.ily
+index 69d1e650a..105715dc7 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBBamant/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBBamant/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixHauteContre \includeNotes "amant"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBBamant/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBBamant/score.ily
+index 5c81f9ba8..f752a7cc8 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBBamant/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBBamant/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup \instruments \smallCaps { "Un Amant" "fortune" }
+       \global \voixHauteContre \includeNotes "amant"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBFamant/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBFamant/score-basse-continue.ily
+index 69d1e650a..105715dc7 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBFamant/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBFamant/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixHauteContre \includeNotes "amant"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBFamant/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBFamant/score.ily
+index 185d68576..9dc82ca78 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBFamant/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBFamant/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \voixHauteContre \includeNotes "amant"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBJamant/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBJamant/score-basse-continue.ily
+index 69d1e650a..105715dc7 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBJamant/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBJamant/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixHauteContre \includeNotes "amant"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBJamant/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBJamant/score.ily
+index 185d68576..9dc82ca78 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBJamant/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBJamant/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \voixHauteContre \includeNotes "amant"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBLrenaud/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBLrenaud/score-basse-continue.ily
+index 94ce78e7b..7209d1e34 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBLrenaud/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBLrenaud/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \voixHauteContre \includeNotes "renaud"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBLrenaud/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBLrenaud/score.ily
+index 125fdc2a5..004f854c5 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBLrenaud/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FBLrenaud/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Renaud"
+       \global \voixHauteContre \includeNotes "renaud"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FCBrenaudUbaldeChevalier/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FCBrenaudUbaldeChevalier/score-basse-continue.ily
+index a8683ca99..843185eb8 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FCBrenaudUbaldeChevalier/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FCBrenaudUbaldeChevalier/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "renaud-ubalde-chevalier"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FCBrenaudUbaldeChevalier/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FCBrenaudUbaldeChevalier/score.ily
+index 320ac9e73..1c18ab16c 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FCBrenaudUbaldeChevalier/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FCBrenaudUbaldeChevalier/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Renaud"
+       \set Staff . shortInstrumentName = "R."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FDAarmideRenaudUbladeChevalier/score-basse-continue.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FDAarmideRenaudUbladeChevalier/score-basse-continue.ily
+index 9534352cf..d45a66ddb 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FDAarmideRenaudUbladeChevalier/score-basse-continue.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FDAarmideRenaudUbladeChevalier/score-basse-continue.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newSmallStaff <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "armide-renaud-ubalde-chevalier"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FDAarmideRenaudUbladeChevalier/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FDAarmideRenaudUbladeChevalier/score.ily
+index 0b06823ef..2945f087e 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FDAarmideRenaudUbladeChevalier/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FDAarmideRenaudUbladeChevalier/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Armide"
+       \set Staff . shortInstrumentName = "A."
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FEAarmide/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FEAarmide/score.ily
+index aa7213d4d..f6d3bdd26 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FEAarmide/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FEAarmide/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Armide"
+       \global \basDessus \includeNotes "armide"
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FEBarmide/score.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FEBarmide/score.ily
+index c4e41754a..37a6b36fe 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FEBarmide/score.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FEBarmide/score.ily
+@@ -1,9 +1,9 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \basDessus \includeNotes "armide"
+     >> \includeLyrics "paroles"
+-    <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus" >>
+       \newStaff << \global \hauteContre \includeNotes "haute-contre" >>
+       \newStaff << \global \taille \includeNotes "taille" >>
+diff --git a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+index 4f1705982..149254620 100644
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+@@ -90,6 +90,20 @@
+     \Score
+     \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \description "Like StaffGroup, but without spanbar"
++    \remove "Span_bar_engraver"
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++    \description "Like StaffGroup, but without brackets"
++    \remove "System_start_delimiter_engraver"
+   }
+   \context {
+     \Staff

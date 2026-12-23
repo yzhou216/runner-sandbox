@@ -1,0 +1,15 @@
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
+index 8312cfef0..967d313c3 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
+@@ -24,6 +24,10 @@
+     \Staff
+     \consists "Mark_engraver"
+   }
++  \context {
++    \Lyrics
++    minimumVerticalExtent = #'(-0 . 0)
++  }
+ }
+ 
+ \includeTweaks

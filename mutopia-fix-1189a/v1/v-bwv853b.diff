@@ -1,0 +1,13 @@
+diff --git a/ftp/BachJS/BWV853/bwv853b/bwv853b.ly b/ftp/BachJS/BWV853/bwv853b/bwv853b.ly
+index 1d4d605f9..968573026 100644
+--- a/ftp/BachJS/BWV853/bwv853b/bwv853b.ly
++++ b/ftp/BachJS/BWV853/bwv853b/bwv853b.ly
+@@ -370,7 +370,7 @@ bass = \relative do {
+ 
+ \score {
+   {
+-    \new PianoStaff
++    \new PianoStaff \with { \override VerticalAlignment.forced-distance = #11 }
+     <<
+       \context Staff = "one" {
+         \accidentalStyle modern

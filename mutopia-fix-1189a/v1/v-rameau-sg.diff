@@ -1,0 +1,334 @@
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
+index 9d0284745..af2a25cc3 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
+@@ -90,6 +90,20 @@
+     \Score
+     \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \description "Like StaffGroup, but without spanbar"
++    \remove "Span_bar_engraver"
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++    \description "Like StaffGroup, but without brackets"
++    \remove "System_start_delimiter_engraver"
+   }
+   \context {
+     \Staff
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BAfatime/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BAfatime/score.ily
+index a5ddecf60..05043d628 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BAfatime/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BAfatime/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff <<
+       \global \includeNotes "dessus"
+       \instrumentName \markup Violons
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BBfatimeIsbe/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BBfatimeIsbe/score.ily
+index 9d8b18e67..0d3e1590e 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BBfatimeIsbe/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BBfatimeIsbe/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \new Staff = main \newStaffWithLyrics <<
+       \global \includeNotes "isbe-fatime"
+       {
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CAguerrier/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CAguerrier/score.ily
+index b259d0d6a..df0c62ba2 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CAguerrier/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CAguerrier/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff <<
+       \global \includeNotes "hautbois"
+       \instrumentName \markup Hautbois
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CBchoeur/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CBchoeur/score.ily
+index 2f50fd0a3..fa31b165f 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CBchoeur/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CBchoeur/score.ily
+@@ -20,7 +20,7 @@
+         \instrumentName \markup \instruments { "Haute-contre" "et tailles" }
+       >>
+     >>
+-    <<
++    \new StaffGroupNoBar <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "guerrier"
+         \characterName \markup "Le Guerrier"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CDguerrier/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CDguerrier/score.ily
+index ea16ebf16..af714ce22 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CDguerrier/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CDguerrier/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Le Guerrier"
+       \global \includeNotes "guerrier"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CFguerriers/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CFguerriers/score.ily
+index 59687db25..07e080f7b 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CFguerriers/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CFguerriers/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "guerriers"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CHchoeur/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CHchoeur/score.ily
+index 069c9683f..7a2d1d7ca 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CHchoeur/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CHchoeur/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >>\includeLyrics "paroles-hc-t"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/DAfatimeIsbe/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/DAfatimeIsbe/score.ily
+index e8ffcb13d..56573d97e 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/DAfatimeIsbe/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/DAfatimeIsbe/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "fatime-isbe"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/EBdevin/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/EBdevin/score.ily
+index d6597720d..5b25b5a31 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/EBdevin/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/EBdevin/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Un Devin"
+       \global \includeNotes "devin"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/ECdevin/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/ECdevin/score.ily
+index 6d48e79b4..38932c5a5 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/ECdevin/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/ECdevin/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup "Le Devin"
+       \global \includeNotes "devin"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/FAisbeFatime/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/FAisbeFatime/score.ily
+index 75dce4728..019dde9cf 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/FAisbeFatime/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/FAisbeFatime/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "isbe-fatime"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GAramireFatime/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GAramireFatime/score.ily
+index 00be6ef00..242dee638 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GAramireFatime/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GAramireFatime/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "ramire-fatime"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GBramire/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GBramire/score.ily
+index fa3190223..c612fa871 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GBramire/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GBramire/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff <<
+       \global \includeNotes "dessus"
+       \instrumentName \markup Violons
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GCramire/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GCramire/score.ily
+index 76d90cf22..4925e6481 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GCramire/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GCramire/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup Ramire
+       \global \includeNotes "ramire"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HBgraces/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HBgraces/score.ily
+index a361cf123..aa1e4a954 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HBgraces/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HBgraces/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup { \concat { P \super re } \smallCaps Grace }
+       \global \includeNotes "grace1"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HDgrace/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HDgrace/score.ily
+index e2934bfb9..68f986677 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HDgrace/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HDgrace/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff <<
+         \instrumentName \markup { \concat { P \super es } Flûtes }
+         \global \includeNotes "flute1"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HEariette/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HEariette/score.ily
+index cb5de0701..45331a331 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HEariette/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HEariette/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \new Staff = "dessus" <<
+         \global
+         \instrumentName \markup \instruments { "Flûtes et" violons }
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HHgrace/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HHgrace/score.ily
+index 14df21471..ec254530b 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HHgrace/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HHgrace/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup \instruments \smallCaps { "La meme" Grace }
+       \global \includeNotes "grace"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HJgrace/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HJgrace/score.ily
+index 97a7cead0..5b5f96389 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HJgrace/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HJgrace/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup \instruments \smallCaps { "Une autre" Grace }
+       \global \includeNotes "grace"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HKchoeur/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HKchoeur/score.ily
+index 14752d980..306ef90c9 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HKchoeur/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HKchoeur/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   <<
+-    <<
++    \new StaffGroupNoBar <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "voix-dessus"
+       >>\includeLyrics "paroles"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HLramire/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HLramire/score.ily
+index e03d8cb57..136736509 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HLramire/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HLramire/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup Ramire
+       \global \includeNotes "ramire"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HMfatime/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HMfatime/score.ily
+index b10ead178..b4eb5192b 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HMfatime/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HMfatime/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup Fatime
+       \global \includeNotes "fatime"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily
+index dd58e2727..0ba654aa6 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   <<
+-    <<
++    \new StaffGroupNoBar <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "voix-dessus"
+         s2^"Deux suivants de Ramire"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HQramire/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HQramire/score.ily
+index 4e0285eaa..b979c2f16 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HQramire/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HQramire/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   <<
+-    <<
++    \new StaffGroupNoBar <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "voix-dessus"
+       >>\includeLyrics "paroles-dessus"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HSramire/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HSramire/score.ily
+index 091da4cc7..7da959ffc 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HSramire/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HSramire/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   <<
+-    <<
++    \new StaffGroupNoBar <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "voix-dessus"
+       >> \includeLyrics "paroles2"
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HUramireGuerrier/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HUramireGuerrier/score.ily
+index 35b3b90c7..64df9c0f5 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HUramireGuerrier/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HUramireGuerrier/score.ily
+@@ -14,7 +14,7 @@
+         \global \includeNotes "bassons"
+       >>
+     >>
+-    <<
++    \new StaffGroupNoBar <<
+       \newStaffWithLyrics <<
+         \global \includeNotes "ramire"
+         \characterName \markup Ramire
+diff --git a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HYramire/score.ily b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HYramire/score.ily
+index a07b63c20..5bfb72ec2 100644
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HYramire/score.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HYramire/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \characterName \markup Ramire
+       \global \includeNotes "ramire"

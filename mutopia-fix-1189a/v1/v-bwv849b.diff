@@ -1,0 +1,13 @@
+diff --git a/ftp/BachJS/BWV849/bwv849b/bwv849b.ly b/ftp/BachJS/BWV849/bwv849b/bwv849b.ly
+index 9c6d460a6..28400c8b9 100644
+--- a/ftp/BachJS/BWV849/bwv849b/bwv849b.ly
++++ b/ftp/BachJS/BWV849/bwv849b/bwv849b.ly
+@@ -730,7 +730,7 @@ bass = \relative do \context Staff = "two" \new Voice {
+ }
+ 
+ \score {
+-  \context PianoStaff
++  \context PianoStaff \with { \override VerticalAlignment.forced-distance = #10.5 }
+   <<
+     %\accidentalStyle piano
+ 

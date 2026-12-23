@@ -1,0 +1,441 @@
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ABeleve/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ABeleve/score.ily
+index fab49c68c..d48bf8f68 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ABeleve/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ABeleve/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \basDessus \includeNotes #"bas-dessus"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ACmusicienne/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ACmusicienne/score.ily
+index a78f8bd0e..2bed5dabf 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ACmusicienne/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ACmusicienne/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \basDessus \includeNotes #"bas-dessus"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AFmusicienne/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AFmusicienne/score.ily
+index 141f14b15..7ba2ee38f 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AFmusicienne/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AFmusicienne/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \basDessus \includeNotes #"bas-dessus"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AHmusicien/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AHmusicien/score.ily
+index 8079b5f75..07d8552a1 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AHmusicien/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AHmusicien/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \petiteHauteContre\includeNotes #"petite-haute-contre"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AJmusicien/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AJmusicien/score.ily
+index d92d0c62e..9efcbdd85 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AJmusicien/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AJmusicien/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixTaille \includeNotes #"taille"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AKaTrois/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AKaTrois/score.ily
+index 56dac0e54..17656a05f 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AKaTrois/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AKaTrois/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \basDessus \includeNotes "bas-dessus"
+@@ -13,7 +13,7 @@
+       \global
+       \basse \includeNotes "voix-basse"
+     >> \includeLyrics "paroles3"
+-    <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes "dessus1" >>
+       \newStaff << \global \dessus \includeNotes "dessus2" >>
+       \newStaff << \global \basse \includeNotes "basse" >>
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AQchansonA/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AQchansonA/score.ily
+index 21a9ef6ab..b8833b525 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AQchansonA/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AQchansonA/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     <<
+       \context Voice = "haute-contre" <<
+         \set Voice . autoBeaming = ##f
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ARchansonB/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ARchansonB/score.ily
+index 2a15ce07a..7f4d5da7a 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ARchansonB/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ARchansonB/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     <<
+       \context Voice = "taille" <<
+         \set Voice . autoBeaming = ##f
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ASchansonC/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ASchansonC/score.ily
+index 2a63c0dc0..cf0097141 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ASchansonC/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ASchansonC/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixHauteContre \includeNotes "haute-contre"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AUalla/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AUalla/score.ily
+index e0c36f6cb..7e9583019 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AUalla/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AUalla/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixHauteContre \includeNotes "haute-contre"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AVmufti/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AVmufti/score.ily
+index 60c87a97e..508f3ed15 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AVmufti/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AVmufti/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff << \scoreInit \global \dessus \includeNotes "dessus-1" >>
+     \newStaff << \global \dessus \includeNotes "dessus-2" >>
+     <<
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AWmuftiSuite/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AWmuftiSuite/score.ily
+index b935af2eb..802736a3b 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AWmuftiSuite/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AWmuftiSuite/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \new Staff <<
+       \context Voice <<
+         \scoreInit \global \clef bass
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AXgiourdina/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AXgiourdina/score.ily
+index 14ef7f49b..0fb7b515e 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AXgiourdina/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AXgiourdina/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \new Staff <<
+       \context Voice <<
+         \scoreInit \global \clef bass
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AYmahametta/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AYmahametta/score.ily
+index 07ab15b34..66ab820a9 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AYmahametta/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AYmahametta/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff << \scoreInit \global \dessus \includeNotes "dessus1" >>
+     \newStaff << \global \dessus \includeNotes "dessus2" >>
+     \newStaffWithLyrics <<
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AZbonTurca/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AZbonTurca/score.ily
+index 8aad1fb7f..c830dfdb4 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AZbonTurca/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AZbonTurca/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global \voixHauteContre \includeNotes "haute-contre"
+     >>  \includeLyrics "paroles"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BBou/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BBou/score.ily
+index 815c89253..213b87bd7 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BBou/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BBou/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixHauteContre \includeNotes "haute-contre"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BCturbanta/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BCturbanta/score.ily
+index e14a7ec25..d8379d264 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BCturbanta/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BCturbanta/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixHauteContre \includeNotes "voix-haute-contre"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BEnobile/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BEnobile/score.ily
+index e14a7ec25..d8379d264 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BEnobile/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BEnobile/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixHauteContre \includeNotes "voix-haute-contre"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BGbastonnara/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BGbastonnara/score.ily
+index e14a7ec25..d8379d264 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BGbastonnara/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BGbastonnara/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixHauteContre \includeNotes "voix-haute-contre"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BHaffronta/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BHaffronta/score.ily
+index e14a7ec25..d8379d264 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BHaffronta/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BHaffronta/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixHauteContre \includeNotes "voix-haute-contre"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BJlivre/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BJlivre/score.ily
+index 046ca8dca..32111d828 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BJlivre/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BJlivre/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixDessus
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BKdialogue/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BKdialogue/score.ily
+index 32dbad580..9b34322ef 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BKdialogue/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BKdialogue/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \override Staff.Clef.full-size-change = ##t
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily
+index fc0c0ef78..1da8c589f 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily
+@@ -1,7 +1,7 @@
+ 
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \scoreInit \global \dessus \includeNotes #"dessus1" >>
+       \newStaff << \global \dessus \includeNotes #"dessus2" >>
+     >>
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BOdolor/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BOdolor/score.ily
+index b79c3d028..567403963 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BOdolor/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BOdolor/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixHauteContre \includeNotes "haute-contre"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BQdulce/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BQdulce/score.ily
+index 9e1a294a0..023111041 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BQdulce/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BQdulce/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixHauteContre \includeNotes "voix-haute-contre"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BRalegrese/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BRalegrese/score.ily
+index cc02c0c13..1da74219e 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BRalegrese/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BRalegrese/score.ily
+@@ -1,7 +1,7 @@
+ 
+ \score {
+-  <<
+-    <<
++  \new StaffGroupNoBar <<
++    \new StaffGroupNoBracket <<
+       \newStaff <<
+         \scoreInit \global
+         \dessus \includeNotes "dessus1"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BSfiestas/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BSfiestas/score.ily
+index 277e60442..f5c745d0a 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BSfiestas/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BSfiestas/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \voixHauteContre \includeNotes "voix-haute-contre1"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BUrigori/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BUrigori/score.ily
+index 0b8ebcdf4..9f2607a23 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BUrigori/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BUrigori/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \basDessus \includeNotes "bas-dessus"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BVtormento/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BVtormento/score.ily
+index 0b8ebcdf4..9f2607a23 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BVtormento/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BVtormento/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       \basDessus \includeNotes "bas-dessus"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BYbeltempo/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BYbeltempo/score.ily
+index 240ae7664..d5188427f 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BYbeltempo/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BYbeltempo/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     <<
+       \context Voice = "bas-dessus" <<
+         \scoreInit
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CAbocages/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CAbocages/score.ily
+index 50905ad5d..02cfa6904 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CAbocages/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CAbocages/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       {
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CCclimene/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CCclimene/score.ily
+index 4715e75e1..ce55b2958 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CCclimene/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CCclimene/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       { s2.*8 \break }
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CDspectacle/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CDspectacle/score.ily
+index 0d89a948c..ab151f0d8 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CDspectacle/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CDspectacle/score.ily
+@@ -1,6 +1,6 @@
+ 
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global \voixDessus \includeNotes "voix-dessus"
+     >>  \includeLyrics "paroles1"
+@@ -13,7 +13,7 @@
+     \newStaffWithLyrics <<
+       \global \basse \includeNotes "voix-basse"
+     >>  \includeLyrics "paroles1"
+-    <<
++    \new StaffGroupNoBracket <<
+       \newStaff << \global \dessus \includeNotes #"dessus"  >>
+       \newStaff << \global \hauteContre \includeNotes #"haute-contre" >>
+       \newStaff << \global \taille \includeNotes #"taille" >>
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
+index 8312cfef0..14b931fab 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
+@@ -19,6 +19,20 @@
+     \remove "Mark_engraver"
+     \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \description "Like StaffGroup, but without spanbar"
++    \remove "Span_bar_engraver"
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++    \description "Like StaffGroup, but without brackets"
++    \remove "System_start_delimiter_engraver"
+   }
+   \context {
+     \Staff

@@ -1,0 +1,24 @@
+diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+index 8958230b2..1ee859e68 100644
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -116,6 +116,7 @@ pedalone = {
+   \new Voice \relative c' {
+     \globalone
+     \override TupletBracket.bracket-visibility = ##f
++    \set tupletNumberFormatFunction = #'()
+     \override Staff.TimeSignature.stencil = #ly:text-interface::print
+     \override Staff.TimeSignature.text = \markup { \musicglyph "timesig.C44" }
+     \time 12/8
+diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+index 445ec4c0f..e8b671a6b 100644
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -116,6 +116,7 @@ pedalone = {
+   \new Voice \relative c' {
+     \globalone
+     \override TupletBracket.bracket-visibility = ##f
++    \set tupletNumberFormatFunction = #'()
+     \override Staff.TimeSignature.stencil = #ly:text-interface::print
+     \override Staff.TimeSignature.text = \markup { \musicglyph "timesig.C44" }
+     \time 12/8

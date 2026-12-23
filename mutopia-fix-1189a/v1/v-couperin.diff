@@ -1,0 +1,502 @@
+diff --git a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/A/score.ily b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/A/score.ily
+index f50eaed5e..595ae9ed3 100644
+--- a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/A/score.ily
++++ b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/A/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/B/score.ily b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/B/score.ily
+index a3ec1281a..c8dc98442 100644
+--- a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/B/score.ily
++++ b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/B/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-taille"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/C/score.ily b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/C/score.ily
+index 939276d6a..9405aed14 100644
+--- a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/C/score.ily
++++ b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/C/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles1"
+diff --git a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/D/score.ily b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/D/score.ily
+index 44c3c8297..40be9591f 100644
+--- a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/D/score.ily
++++ b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/D/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/E/score.ily b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/E/score.ily
+index 939276d6a..9405aed14 100644
+--- a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/E/score.ily
++++ b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/E/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles1"
+diff --git a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/F/score.ily b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/F/score.ily
+index f4234925c..91bb0a810 100644
+--- a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/F/score.ily
++++ b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/AspiratioMentisAdDeum/F/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles1"
+diff --git a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/common.ily b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/common.ily
+index 7c9d0a8db..9c694b35c 100644
+--- a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/common.ily
++++ b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/common.ily
+@@ -16,6 +16,20 @@
+     \Score
+     \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \description "Like StaffGroup, but without spanbar"
++    \remove "Span_bar_engraver"
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++    \description "Like StaffGroup, but without brackets"
++    \remove "System_start_delimiter_engraver"
+   }
+   \context {
+     \Staff
+diff --git a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/A/score.ily b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/A/score.ily
+index d6759d4bc..377f61193 100644
+--- a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/A/score.ily
++++ b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/A/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "haute-contre"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/B/score.ily b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/B/score.ily
+index 32f211c76..c16885da4 100644
+--- a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/B/score.ily
++++ b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/B/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-basse"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/C/score.ily b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/C/score.ily
+index b7405dbf7..1d81727cd 100644
+--- a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/C/score.ily
++++ b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/C/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles1"
+diff --git a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/D/score.ily b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/D/score.ily
+index b7405dbf7..1d81727cd 100644
+--- a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/D/score.ily
++++ b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/D/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles1"
+diff --git a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/E/score.ily b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/E/score.ily
+index a4028bd8c..195aa48c7 100644
+--- a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/E/score.ily
++++ b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/E/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles1"
+diff --git a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/common.ily b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/common.ily
+index 7c9d0a8db..9c694b35c 100644
+--- a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/common.ily
++++ b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/common.ily
+@@ -16,6 +16,20 @@
+     \Score
+     \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \description "Like StaffGroup, but without spanbar"
++    \remove "Span_bar_engraver"
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++    \description "Like StaffGroup, but without brackets"
++    \remove "System_start_delimiter_engraver"
+   }
+   \context {
+     \Staff
+diff --git a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/A/score.ily b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/A/score.ily
+index e0be82dae..56b035344 100644
+--- a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/A/score.ily
++++ b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/A/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "basse-taille1"
+     >> \includeLyrics "paroles1"
+diff --git a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/B/score.ily b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/B/score.ily
+index 14cff1e0e..cca825ac7 100644
+--- a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/B/score.ily
++++ b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/B/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "basse-taille"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/C/score.ily b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/C/score.ily
+index 876c39b12..b03b4c01a 100644
+--- a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/C/score.ily
++++ b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/C/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "basse-taille1"
+     >> \includeLyrics "paroles1"
+diff --git a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/D/score.ily b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/D/score.ily
+index f1dc3ab8b..35d8052a9 100644
+--- a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/D/score.ily
++++ b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/D/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "basse"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/E/score.ily b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/E/score.ily
+index a9b88b8d7..ff02543d0 100644
+--- a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/E/score.ily
++++ b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/PrecatioAdDeum/E/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "basse-taille1"
+     >> \includeLyrics "paroles1"
+diff --git a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/common.ily b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/common.ily
+index 7c9d0a8db..9c694b35c 100644
+--- a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/common.ily
++++ b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/common.ily
+@@ -16,6 +16,20 @@
+     \Score
+     \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \description "Like StaffGroup, but without spanbar"
++    \remove "Span_bar_engraver"
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++    \description "Like StaffGroup, but without brackets"
++    \remove "System_start_delimiter_engraver"
+   }
+   \context {
+     \Staff
+diff --git a/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/A/score.ily b/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/A/score.ily
+index f50eaed5e..595ae9ed3 100644
+--- a/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/A/score.ily
++++ b/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/A/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/B/score.ily b/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/B/score.ily
+index 44c3c8297..40be9591f 100644
+--- a/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/B/score.ily
++++ b/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/B/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/C/score.ily b/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/C/score.ily
+index 0ed96aee9..32b23f7b2 100644
+--- a/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/C/score.ily
++++ b/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/C/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/D/score.ily b/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/D/score.ily
+index 2fb0c8226..832055d51 100644
+--- a/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/D/score.ily
++++ b/ftp/CouperinF/SalveRegina/SalveRegina-lys/SalveRegina/D/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-haute-contre"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/common.ily b/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/common.ily
+index 7c9d0a8db..9c694b35c 100644
+--- a/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/common.ily
++++ b/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/common.ily
+@@ -16,6 +16,20 @@
+     \Score
+     \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \description "Like StaffGroup, but without spanbar"
++    \remove "Span_bar_engraver"
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++    \description "Like StaffGroup, but without brackets"
++    \remove "System_start_delimiter_engraver"
+   }
+   \context {
+     \Staff
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/A/score.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/A/score.ily
+index 19bac3eeb..17056ff48 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/A/score.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/A/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff <<
+       { \markUpBegin \mark Symphonie }
+       \global \includeNotes "dessus"
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/B/score.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/B/score.ily
+index 1ee3e568f..5af8b3b5a 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/B/score.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/B/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff << \global \includeNotes "dessus" >>
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-basse"
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/C/score.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/C/score.ily
+index 1ee3e568f..5af8b3b5a 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/C/score.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/C/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff << \global \includeNotes "dessus" >>
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-basse"
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/D/score.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/D/score.ily
+index 3121f1456..bffd2e22d 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/D/score.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/D/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-basse"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/E/score.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/E/score.ily
+index 32f211c76..c16885da4 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/E/score.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/E/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-basse"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/F/score.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/F/score.ily
+index c5d03e66d..d3539abc4 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/F/score.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/F/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff << \global \includeNotes "dessus" >>
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-basse"
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/G/score.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/G/score.ily
+index e852e223f..ab8a34c9d 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/G/score.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/G/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff <<
+       \global \includeNotes "dessus1"
+       { \markUpBegin \mark Ritournelle }
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/H/score.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/H/score.ily
+index d0f1edffb..7bd26f084 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/H/score.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/H/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff << \global \includeNotes "violon" { s2^"Violons" } >>
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-basse"
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/I/score.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/I/score.ily
+index 31f098422..b4b84eaba 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/I/score.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/I/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff <<
+       \global \includeNotes "flute1"
+       { s2^"Flûtes"}
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/J/score.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/J/score.ily
+index 1746d2459..8ffacd17a 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/J/score.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/SalvumMeFacDeus/J/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaff << \global \includeNotes "dessus" >>
+     \newStaffWithLyrics <<
+       \global \includeNotes "voix-basse"
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
+index 7c9d0a8db..9c694b35c 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
+@@ -16,6 +16,20 @@
+     \Score
+     \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \description "Like StaffGroup, but without spanbar"
++    \remove "Span_bar_engraver"
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++    \description "Like StaffGroup, but without brackets"
++    \remove "System_start_delimiter_engraver"
+   }
+   \context {
+     \Staff
+diff --git a/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/A/score.ily b/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/A/score.ily
+index a75f15642..37f4e630a 100644
+--- a/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/A/score.ily
++++ b/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/A/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "haute-contre"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/B/score.ily b/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/B/score.ily
+index 72866c5dc..9f26d6c65 100644
+--- a/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/B/score.ily
++++ b/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/B/score.ily
+@@ -1,5 +1,5 @@
+ \score {
+-  <<
++  \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \global \includeNotes "haute-contre"
+     >> \includeLyrics "paroles"
+diff --git a/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/common.ily b/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/common.ily
+index 7c9d0a8db..9c694b35c 100644
+--- a/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/common.ily
++++ b/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/common.ily
+@@ -16,6 +16,20 @@
+     \Score
+     \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \description "Like StaffGroup, but without spanbar"
++    \remove "Span_bar_engraver"
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++    \description "Like StaffGroup, but without brackets"
++    \remove "System_start_delimiter_engraver"
+   }
+   \context {
+     \Staff
