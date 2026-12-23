@@ -27,5 +27,14 @@ Runs:
 
 - 51327528316: the branch at 179 commits; chp-10-01, Chop-28-4a and k478
   failed to engrave in every state, as they were not converted first.
-- Pending: the branch at 182 commits (8af76cdaa), with the pieces of
+- 51423537965: the branch at 182 commits (8af76cdaa), with the pieces of
   `convert-first.txt` converted first.
+
+The workflow `mutopia-fix-1190a-strict.yml` merges the branch in
+`mutopia-fix-1190a-strict/branch.bundle` into the current `strict-ci`, the
+top of the stack, with the directories of the 70 pieces
+(`mutopia-fix-1190a-strict/pieces.txt`) taken from the branch, checks that
+the merge changes nothing else, and runs `make --keep-going check` for
+those pieces with `LC_ALL=C`.
+
+Strict runs: pending.

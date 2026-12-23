@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Strict check for the fix round of MutopiaProject/MutopiaProject#1190:
+# merges the branch in branch.bundle into the current strict-ci, the top of
+# the stack, with the directories of the 70 pieces (pieces.txt) taken from
+# the branch, and runs make --keep-going check for those pieces in the C
+# locale, as CI's pieces job runs Guile without UTF-8.
+name: mutopia fix 1190a strict
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-fix-1190a-strict.yml
+      - mutopia-fix-1190a-strict/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+defaults:
+  run:
+    shell: bash
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1190a-strict
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: strict-ci
+          fetch-depth: 0
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Merge the branch into strict-ci
+        run: |
+          git config user.name 'mutopia sandbox'
+          git config user.email 'sandbox@invalid'
+          git fetch "$SESSION/branch.bundle" 'refs/heads/fix1190:refs/heads/fix1190'
+          git log --oneline -1 HEAD
+          git log --oneline -1 fix1190
+          mapfile -t dirs <"$SESSION/pieces.txt"
+          git merge --no-edit --no-commit -X theirs fix1190 || :
+          git restore --source=fix1190 --staged --worktree -- "${dirs[@]}"
+          if [[ -n $(git diff --name-only --diff-filter=U) ]]; then
+            git diff --name-only --diff-filter=U
+            exit 1
+          fi
+          git commit --quiet --no-edit
+          git log --oneline -1 HEAD
+          git diff --quiet fix1190 -- "${dirs[@]}"
+          printf '%s/\n' "${dirs[@]}" >"$RUNNER_TEMP/prefixes"
+          git diff --name-only HEAD^1 HEAD >"$RUNNER_TEMP/changed"
+          wc -l <"$RUNNER_TEMP/changed"
+          if grep --invert-match --fixed-strings --file="$RUNNER_TEMP/prefixes" "$RUNNER_TEMP/changed"; then
+            echo 'the merge changes files outside the pieces'
+            exit 1
+          fi
+      - name: Check the pieces in the C locale
+        run: |
+          mapfile -t dirs <"$SESSION/pieces.txt"
+          status=0
+          LC_ALL=C nix develop --command make --keep-going --jobs="$(nproc)" check PIECES_UNDER="${dirs[*]}" \
+            >"$RUNNER_TEMP/check.log" 2>&1 || status=$?
+          tail -n 60 "$RUNNER_TEMP/check.log"
+          echo "make check exit status $status"
+          exit "$status"
+      - name: Record the results
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          cp -- "$RUNNER_TEMP/check.log" "$RUNNER_TEMP/out/" || :
+          git log --oneline -3 >"$RUNNER_TEMP/out/head.txt" || :
+          if [[ -d build ]]; then
+            tar --create --file="$RUNNER_TEMP/out/build.tar" --exclude='build/ly' --exclude='build/stamps' build || :
+          fi
+          tar --create --file="$GITHUB_WORKSPACE/strict.tar" --directory="$RUNNER_TEMP/out" .
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict
+          path: strict.tar
+          retention-days: 30
