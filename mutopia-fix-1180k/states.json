@@ -1,31 +1,21 @@
 [
  {
-  "state": "map-pict",
+  "state": "rach-acc457",
   "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
-  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
   "kind": "base",
   "parent": "",
-  "patch": "",
-  "head": true,
-  "pnc": true
- },
- {
-  "state": "v-pict-slurup-brio4",
-  "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
-  "piece": "MussorgskyM/pictures-at-an-exhibition",
-  "kind": "variant",
-  "parent": "map-pict",
-  "patch": "variants/pict-slurup-brio4.diff",
+  "patch": "variants/rach-acc457.diff",
   "head": false,
   "pnc": true
  },
  {
-  "state": "v-pict-tupup-lower",
+  "state": "v-rach-acc457-tie452",
   "sha": "9aa1d9321571318560955ce365f2950d062ed7ce",
-  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
   "kind": "variant",
-  "parent": "map-pict",
-  "patch": "variants/pict-tupup-lower.diff",
+  "parent": "rach-acc457",
+  "patch": "variants/rach-acc457-tie452.diff",
   "head": false,
   "pnc": true
  }
