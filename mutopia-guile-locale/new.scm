@@ -1,0 +1,53 @@
+;; -*- coding: utf-8 -*-
+;; Procedures of site/haunt.scm of the Mutopia Project with the fix,
+;; which use no regular expressions
+
+(use-modules (ice-9 match))
+
+(define ascii-letters (char-set-intersection char-set:letter char-set:ascii))
+(define ascii-digits (char-set-intersection char-set:digit char-set:ascii))
+(define (run-end text set start end)
+  (let ((index (string-index text end start)))
+    (and index (> index start) (string-every set text start index) index)))
+(define (placeholders text format?)
+  (define name (char-set-adjoin (char-set-union ascii-letters ascii-digits)
+                                #\_))
+  ;; Index after the placeholder at FROM, or #f if none starts there
+  (define (end from)
+    (cond ((char=? (string-ref text from) #\~)
+           (and (< (+ from 1) (string-length text)) (+ from 2)))
+          ((run-end text name (+ from 1) #\}) => 1+)
+          (else #f)))
+  (let loop ((start 0) (found '()))
+    (match (string-index text (if format? (char-set #\{ #\~) (char-set #\{))
+                         start)
+      (#f (sort found string<?))
+      (from (match (end from)
+              (#f (loop (+ from 1) found))
+              (to (loop to (cons (substring text from to) found))))))))
+(define (escape-ampersands text)
+  (define (reference? start)
+    (cond ((string-prefix? "#x" text 0 2 start)
+           (run-end text char-set:hex-digit (+ start 2) #\;))
+          ((string-prefix? "#" text 0 1 start)
+           (run-end text ascii-digits (+ start 1) #\;))
+          (else (run-end text ascii-letters start #\;))))
+  (string-concatenate
+   (let loop ((start 0))
+     (match (string-index text #\& start)
+       (#f (list (substring text start)))
+       (at (cons* (substring text start at)
+                  (if (reference? (+ at 1)) "&" "&amp;")
+                  (loop (+ at 1))))))))
+(define (scheme? address)
+    (and (not (string-null? address))
+         (char-set-contains? ascii-letters (string-ref address 0))
+         (run-end address
+                  (char-set-union ascii-letters ascii-digits (char-set #\+ #\. #\-))
+                  0 #\:)))
+
+(define (piece-id href)
+  (let ((rest (string-trim-right href ascii-digits)))
+    (and (string-suffix? "piece-info.cgi?id=" rest)
+         (< (string-length rest) (string-length href))
+         (string->number (substring href (string-length rest))))))
