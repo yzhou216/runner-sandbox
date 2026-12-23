@@ -44,6 +44,10 @@ Runs:
 - 51451682114: the variants of french-suite-5 (the stroke styles of the
   grace notes, stem-end-position) and chp-10-01 (four fingering offsets
   of bar 32, the offset of legato in bar 1).
+- 51456872287: the states of 5.Inquietude at the pushed head 1fc19ee73,
+  where 41f023097 removes only the stray ) of dynShiftY instead of the
+  whole function, which moved the ff of bar 50 onto a beam at
+  10b6d72f9.
 
 The workflow `mutopia-fix-1190a-strict.yml` merges the branch in
 `mutopia-fix-1190a-strict/branch.bundle` into the current `strict-ci`, the
@@ -58,6 +62,9 @@ Strict runs:
 - 51451682127: the branch at 181 commits (10b6d72f9) merged into
   `strict-ci` f5149dc9d; `LC_ALL=C make --keep-going check` exited 0 and
   engraved the 70 pieces.
+- 51456872430: the pushed head 1fc19ee73 merged into `strict-ci`
+  f5149dc9d; `LC_ALL=C make --keep-going check` exited 0 and engraved
+  the 70 pieces.
 
 The workflow `mutopia-fix-1190a-final.yml` engraves the branch in
 `mutopia-fix-1190a-final/branch.bundle` as the review session did, in
@@ -67,3 +74,5 @@ published editions (run 49395557877) and the MIDI with run 49483542209
 and with the review head e25b16750 (run 50973035750).
 
 Final run: 51451682167, the branch at 181 commits (10b6d72f9).
+The pushed head 1fc19ee73 differs from 10b6d72f9 only in 5.Inquietude
+(run 51456872287).
