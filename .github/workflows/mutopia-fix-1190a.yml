@@ -22,7 +22,7 @@ permissions:
   actions: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  BASE_SHA: 3c14a6c822de0684a2e2223394d368bab6984139
+  BASE_SHA: 575dd1037e2dc997d60a21407cd9fcf7fa465511
   PDFPY: '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])'
 defaults:
   run:
@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     env:
       SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1190a
       VSHARD: ${{ matrix.shard }}
@@ -58,7 +58,7 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Fetch the branch from the bundle
         run: |
-          git fetch "$SESSION/branch.bundle" 'refs/heads/fix1190:refs/heads/fix1190'
+          git fetch "$SESSION/branch.bundle" 'refs/heads/*:refs/heads/*'
           git log --oneline -1 fix1190
           git rev-list --count "$BASE_SHA..fix1190"
       - name: Engrave the states of the pieces
@@ -77,8 +77,16 @@ jobs:
           # shellcheck disable=SC2016
           nix shell --impure --expr "$PDFPY" --command bash -c '
             for piece in "$@"; do
-              mapfile -t labels < <(awk -F "\t" -v p="$piece" "\$1 == p { print \$2 }" "$SESSION/states.tsv")
-              python3 -I "$SESSION/compare-states.py" "$OUT/$piece" "${labels[@]}" >"$OUT/$piece/compare.txt" 2>&1 || echo "compare failed: $piece" >>"$OUT/$piece/compare.txt"
+              if [[ -s $SESSION/pairs.tsv ]]; then
+                # Pairs of states (piece, A, B) instead of consecutive states
+                awk -F "\t" -v p="$piece" "\$1 == p { print \$2 \"\t\" \$3 }" "$SESSION/pairs.tsv" |
+                  while IFS=$'"'"'\t'"'"' read -r a b; do
+                    python3 -I "$SESSION/compare-states.py" "$OUT/$piece" "$a" "$b" 2>&1 || echo "compare failed: $piece $a $b"
+                  done >"$OUT/$piece/compare.txt"
+              else
+                mapfile -t labels < <(awk -F "\t" -v p="$piece" "\$1 == p { print \$2 }" "$SESSION/states.tsv")
+                python3 -I "$SESSION/compare-states.py" "$OUT/$piece" "${labels[@]}" >"$OUT/$piece/compare.txt" 2>&1 || echo "compare failed: $piece" >>"$OUT/$piece/compare.txt"
+              fi
               printf "##### %s\n" "$piece"
               cat "$OUT/$piece/compare.txt"
             done' bash "${pieces[@]}"
