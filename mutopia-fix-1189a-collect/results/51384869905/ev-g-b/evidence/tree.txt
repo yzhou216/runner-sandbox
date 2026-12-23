@@ -1,0 +1,98 @@
+checkout 871e9cc50d9572ad8934bee2672db369ade512dc RameauJP/HippolyteEtAricie: upcase accented letters with string-upcase
+applied series.mbox
+78593845 RegerM/O42/sonate3: update to LilyPond 2.26
+5cdfe962 RegerM/O42/sonate3: remove the unused beamSixteen, beamEight, beamFour
+c52a1cbc RegerM/O42/sonate3: remove the unused cbMarkUp
+38478abd RegerM/O42/sonate2: update to LilyPond 2.26
+e710c9f3 RegerM/O42/sonate2: remove the unused beamEight and beamFour
+7c025c9f RegerM/O42/sonate2: remove the unused cbMarkUp
+eb7276cd RegerM/O42/sonate: update to LilyPond 2.26
+036a7b4f RegerM/O42/sonate: remove the extra-offset of the trill of bar 18
+ffa4266c RegerM/O42/sonate: remove the extra-offset of the trill of bar 63
+bb0860e2 RegerM/O42/sonate: remove beatLength
+7bcbd215 RegerM/O42/sonate: remove the unused cbMarkUp
+1ffa5980 RameauJP/lesFetesDeRamire: update to LilyPond 2.26
+de3bfb8a RachmaninoffS/O23/rach-prelude23-06: update to LilyPond 2.26
+8fbbff49 RachmaninoffS/O23/rach-prelude23-06: remove the Y-extent of Stem
+49d44ea2 RachmaninoffS/O23/rach-prelude23-06: remove my-script-alist
+2f41c99f RachmaninoffS/O23/rach-prelude23-04: update to LilyPond 2.26
+1be87d7d RachmaninoffS/O23/rach-prelude23-04: remove my-script-alist
+521e8e64 RachmaninoffS/O23/rach-prelude23-01: update to LilyPond 2.26
+41d3a2f3 RachmaninoffS/O23/rach-prelude23-01: use \grace for the opening graces
+db4fc865 RachmaninoffS/O23/rach-prelude23-01: remove my-script-alist
+8fa24023 PorporaN/Semiramide_riconosciuta: update to LilyPond 2.26
+adb647e8 PorporaN/Semiramide_riconosciuta: write the half bars with \partial
+4bdf80bd LullyJB/LWV71/lwv71: update to LilyPond 2.26
+abc5a9dd LullyJB/LWV71/lwv71: remove voltaOnThisStaff
+27d561e1 LullyJB/LWV71/lwv71: remove the beam of smallNotes
+e7470ca6 LullyJB/LWV71/lwv71: add a file for each published score
+9e0fd6d1 LullyJB/LWV43/lwv43: update to LilyPond 2.26
+139509bb LullyJB/LWV43/lwv43: remove minimumVerticalExtent
+3804a77a LullyJB/LWV43/lwv43: remove the unused verInv
+97498eb7 LullyJB/LWV43/lwv43: remove override-auto-beam-setting
+456ff2e8 LullyJB/LWV43/lwv43: remove \pageBreakHack
+c1fcc19d LullyJB/LWV43/lwv43: remove page-layout.ily
+708b94da HallRB/TenthRegimentMarch: update to LilyPond 2.26
+e24c5901 DebussyC/L117/debussy-L117-prels: update to LilyPond 2.26
+38213a34 DebussyC/L117/debussy-L117-prels: remove the scroll images
+fd7b07fd DebussyC/L117/debussy-L117-prels: remove shapeII
+85f7d0a3 CouperinF/UsquequoDomine: update to LilyPond 2.26
+74ed84c4 CouperinF/SalvumMeFacDeus: update to LilyPond 2.26
+f086c291 CouperinF/SalveRegina: update to LilyPond 2.26
+4ff8cdf9 CouperinF/PrecatioAdDeum: update to LilyPond 2.26
+08c2ca50 CouperinF/DialogusInterJesumEtHominem: update to LilyPond 2.26
+3a69c680 CouperinF/AspiratioMentisAdDeum: update to LilyPond 2.26
+4df85e56 CouperinF: remove the unused verInv from 6 pieces
+0e824f8d CouperinF: remove \scoreTweak from scoreInit in 6 pieces
+21a169b8 ClementiM/O42/clementi-op42: update to LilyPond 2.26
+8c7f286e ClementiM/O42/clementi-op42: remove ragged-right of the clef tables
+0b880e58 ClementiM/O42/clementi-op42: remove the empty paragraphs
+448d2171 ClementiM/O42/clementi-op42: remove the indent of \paragraph
+5e86a8d7 ClementiM/O42/clementi-op42: put two dynamics on their notes
+49dec893 ClementiM/O42/clementi-op42: write the durations after measurePosition
+b403e32f ClementiM/O42/clementi-op42: remove the X-offset of centermarkup
+fcd6b03c BeethovenLv/O2/LVB_Sonate_02no1_2: update to LilyPond 2.26
+2ee314fd BeethovenLv/O2/LVB_Sonate_02no1_2: remove \textUnderSlur from bar 59
+cd0ebf4b BeethovenLv/O2/LVB_Sonate_02no1_2: remove shapeII
+c82e7c8e BachJS/BWV875/bwv875a: update to LilyPond 2.26
+e7831f9e BachJS/BWV875/bwv875a: remove the system-count setting
+a7c07c88 BachJS/BWV855/bwv855b: update to LilyPond 2.26
+2852098a BachJS/BWV855/bwv855b: remove the system-count settings
+b0ba71d3 BachJS/BWV853/bwv853b: update to LilyPond 2.26
+28ffc154 BachJS/BWV853/bwv853b: remove forced-distance
+94dad509 BachJS/BWV853/bwv853b: remove the system-count setting
+e1dd691e BachJS/BWV849/bwv849b: update to LilyPond 2.26
+be2ad7af BachJS/BWV849/bwv849b: remove forced-distance
+86bff8e4 BachJS/BWV849/bwv849b: remove the system-count settings
+0521f31f BachJS/BWV848/bwv848b: update to LilyPond 2.26
+f7887f20 BachJS/BWV848/bwv848b: remove letter and forced-distance
+aeb0e2ac BachJS/BWV848/bwv848b: remove override-auto-beam-setting
+8d075382 BachJS/BWV848/bwv848b: remove the system-count settings
+3060333c BachJS/BWV848/bwv848a: update to LilyPond 2.26
+a0724c2c BachJS/BWV848/bwv848a: remove the system-count settings
+5014a52d BachJS/BWV847/bwv847a: update to LilyPond 2.26
+942de82d BachJS/BWV847/bwv847a: remove the system-count setting
+a6428879 BachJS/BWV769/bwv769: update to LilyPond 2.26
+a5c2f59f BachJS/BWV769/bwv769: remove tupletNumberFormatFunction
+76e2dee4 BachJS/BWV769/bwv769: remove revert-auto-beam-setting
+76eaf0fd BachJS/BWV769/bwv769: remove set-script-property
+6e3622b5 BachJS/BWV682/bwv682: update to LilyPond 2.26
+67fbfd78 BachJS/BWV682/bwv682: remove the auto-beam settings
+d63f3aa8 BachJS/BWV682/bwv682: remove set-script-property
+d1d64063 BachJS/BWV660/bwv660: update to LilyPond 2.26
+1e7cf985 BachJS/BWV660/bwv660: remove revert-auto-beam-setting
+e65a05ca BachJS/BWV660/bwv660: remove set-script-property
+efd1eaab BachJS/BWV654/bwv654: update to LilyPond 2.26
+379f1504 BachJS/BWV654/bwv654: remove set-script-property
+30efae1d BachJS/BWV652/bwv652: update to LilyPond 2.26
+5ec4ed55 BachJS/BWV652/bwv652: remove set-script-property
+956c1e6d BachJS/BWV582/bwv582: update to LilyPond 2.26
+9d247ea6 BachJS/BWV582/bwv582: remove tupletNumberFormatFunction
+e7a09c03 BachJS/BWV582/bwv582: remove the auto-beam settings
+334177e4 BachJS/BWV582/bwv582: remove set-script-property
+9c4963fc BachJS/BWV542/bwv542: update to LilyPond 2.26
+6c482617 BachJS/BWV542/bwv542: remove set-script-property
+3b3c054c BachJS/BWV36b/bwv0036b: update to LilyPond 2.26
+cba0959e BachJS/BWV36b/bwv0036b: remove the letter paper size
+477cd153 BachJS/BWV36b/bwv0036b: remove the marks of the bottom staff
+5506fc78 BachJS/BWV36b/bwv0036b: remove the Mark_engraver of each staff

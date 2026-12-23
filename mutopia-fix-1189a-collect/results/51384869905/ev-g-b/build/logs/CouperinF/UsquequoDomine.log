@@ -1,0 +1,26 @@
+### run paper=a4 file=UsquequoDomine.ly
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.OdB64UEPT6/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.OdB64UEPT6/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/A/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.OdB64UEPT6/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/B/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+WARNING: (#{ g103}#): `vspace-markup' imported from both (lily) and (#{ g95}#)
+### run paper=letter file=UsquequoDomine.ly
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.OdB64UEPT6/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.OdB64UEPT6/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/A/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.OdB64UEPT6/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/B/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+WARNING: (#{ g103}#): `vspace-markup' imported from both (lily) and (#{ g95}#)

@@ -1,0 +1,366 @@
+### run paper=a4 file=bwv0036b_conductor.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:22:20: warning: conflict with event: `ad-hoc-mark-event'
+  s2.*24 \bar "|." 
+                   \mark \markup {\musicglyph "scripts.ufermata"}
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:26:11: warning: discarding event: `ad-hoc-mark-event'
+  s2.*103 
+          \mark \markup {\musicglyph "scripts.dfermata"}
+### run paper=letter file=bwv0036b_conductor.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:22:20: warning: conflict with event: `ad-hoc-mark-event'
+  s2.*24 \bar "|." 
+                   \mark \markup {\musicglyph "scripts.ufermata"}
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:26:11: warning: discarding event: `ad-hoc-mark-event'
+  s2.*103 
+          \mark \markup {\musicglyph "scripts.dfermata"}
+### run paper=a4 file=bwv0036b_continuo.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+warning: cannot find line breaking that satisfies constraints
+### run paper=letter file=bwv0036b_continuo.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+warning: cannot find line breaking that satisfies constraints
+### run paper=a4 file=bwv0036b_flute.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=letter file=bwv0036b_flute.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=a4 file=bwv0036b_midi.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:6: warning: conflict with event: `tempo-change-event'
+  d8 
+     \tempo 4=71 b'16 \tempo 4=70 a16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:6: warning: discarding event: `tempo-change-event'
+  d8 
+     \tempo 4=71 b'16 \tempo 4=70 a16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:23: warning: conflict with event: `tempo-change-event'
+  d8 \tempo 4=71 b'16 
+                      \tempo 4=70 a16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:23: warning: discarding event: `tempo-change-event'
+  d8 \tempo 4=71 b'16 
+                      \tempo 4=70 a16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:7: warning: conflict with event: `tempo-change-event'
+  g16 
+      \tempo 4=67 fis16 \tempo 4=64 e16 \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:7: warning: discarding event: `tempo-change-event'
+  g16 
+      \tempo 4=67 fis16 \tempo 4=64 e16 \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:25: warning: conflict with event: `tempo-change-event'
+  g16 \tempo 4=67 fis16 
+                        \tempo 4=64 e16 \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:25: warning: discarding event: `tempo-change-event'
+  g16 \tempo 4=67 fis16 
+                        \tempo 4=64 e16 \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:41: warning: conflict with event: `tempo-change-event'
+  g16 \tempo 4=67 fis16 \tempo 4=64 e16 
+                                        \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:41: warning: discarding event: `tempo-change-event'
+  g16 \tempo 4=67 fis16 \tempo 4=64 e16 
+                                        \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:3: warning: conflict with event: `tempo-change-event'
+  
+  \tempo 4=58 e16 \tempo 4=53 cis16 \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:3: warning: discarding event: `tempo-change-event'
+  
+  \tempo 4=58 e16 \tempo 4=53 cis16 \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:19: warning: conflict with event: `tempo-change-event'
+  \tempo 4=58 e16 
+                  \tempo 4=53 cis16 \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:19: warning: discarding event: `tempo-change-event'
+  \tempo 4=58 e16 
+                  \tempo 4=53 cis16 \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:37: warning: conflict with event: `tempo-change-event'
+  \tempo 4=58 e16 \tempo 4=53 cis16 
+                                    \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:37: warning: discarding event: `tempo-change-event'
+  \tempo 4=58 e16 \tempo 4=53 cis16 
+                                    \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:156:3: warning: conflict with event: `tempo-change-event'
+  
+  \tempo 4=45 d4 r4 r4
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:156:3: warning: discarding event: `tempo-change-event'
+  
+  \tempo 4=45 d4 r4 r4
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_midi.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=letter file=bwv0036b_midi.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:6: warning: conflict with event: `tempo-change-event'
+  d8 
+     \tempo 4=71 b'16 \tempo 4=70 a16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:6: warning: discarding event: `tempo-change-event'
+  d8 
+     \tempo 4=71 b'16 \tempo 4=70 a16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:23: warning: conflict with event: `tempo-change-event'
+  d8 \tempo 4=71 b'16 
+                      \tempo 4=70 a16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:23: warning: discarding event: `tempo-change-event'
+  d8 \tempo 4=71 b'16 
+                      \tempo 4=70 a16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:7: warning: conflict with event: `tempo-change-event'
+  g16 
+      \tempo 4=67 fis16 \tempo 4=64 e16 \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:7: warning: discarding event: `tempo-change-event'
+  g16 
+      \tempo 4=67 fis16 \tempo 4=64 e16 \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:25: warning: conflict with event: `tempo-change-event'
+  g16 \tempo 4=67 fis16 
+                        \tempo 4=64 e16 \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:25: warning: discarding event: `tempo-change-event'
+  g16 \tempo 4=67 fis16 
+                        \tempo 4=64 e16 \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:41: warning: conflict with event: `tempo-change-event'
+  g16 \tempo 4=67 fis16 \tempo 4=64 e16 
+                                        \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:41: warning: discarding event: `tempo-change-event'
+  g16 \tempo 4=67 fis16 \tempo 4=64 e16 
+                                        \tempo 4=62 d16
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:3: warning: conflict with event: `tempo-change-event'
+  
+  \tempo 4=58 e16 \tempo 4=53 cis16 \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:3: warning: discarding event: `tempo-change-event'
+  
+  \tempo 4=58 e16 \tempo 4=53 cis16 \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:19: warning: conflict with event: `tempo-change-event'
+  \tempo 4=58 e16 
+                  \tempo 4=53 cis16 \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:19: warning: discarding event: `tempo-change-event'
+  \tempo 4=58 e16 
+                  \tempo 4=53 cis16 \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:37: warning: conflict with event: `tempo-change-event'
+  \tempo 4=58 e16 \tempo 4=53 cis16 
+                                    \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:37: warning: discarding event: `tempo-change-event'
+  \tempo 4=58 e16 \tempo 4=53 cis16 
+                                    \tempo 4=48 d8 | % 103
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:156:3: warning: conflict with event: `tempo-change-event'
+  
+  \tempo 4=45 d4 r4 r4
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:156:3: warning: discarding event: `tempo-change-event'
+  
+  \tempo 4=45 d4 r4 r4
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_midi.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=a4 file=bwv0036b_oboe.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=letter file=bwv0036b_oboe.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=a4 file=bwv0036b_viola.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=letter file=bwv0036b_viola.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=a4 file=bwv0036b_violinI.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=letter file=bwv0036b_violinI.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=a4 file=bwv0036b_violinII.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=letter file=bwv0036b_violinII.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=a4 file=bwv0036b_violin_solo.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=letter file=bwv0036b_violin_solo.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=a4 file=bwv0036b_vocal.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:22:20: warning: conflict with event: `ad-hoc-mark-event'
+  s2.*24 \bar "|." 
+                   \mark \markup {\musicglyph "scripts.ufermata"}
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:26:11: warning: discarding event: `ad-hoc-mark-event'
+  s2.*103 
+          \mark \markup {\musicglyph "scripts.dfermata"}
+warning: compressing over-full page by 47.3 staff-spaces
+warning: page 3 has been compressed
+warning: compressing over-full page by 45.9 staff-spaces
+warning: page 4 has been compressed
+warning: compressing over-full page by 47.1 staff-spaces
+warning: page 5 has been compressed
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1298:3: warning: no viable initial configuration found: may not find good beam slope
+  
+  a8 \stemUp \change Staff = "bass" b, e d cis s8 | % 26
+warning: compressing over-full page by 0.7 staff-spaces
+warning: page 6 has been compressed
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1308:4: warning: no viable initial configuration found: may not find good beam slope
+  <
+   cis e>8 \stemUp \change Staff = "bass" <e, a>
+warning: compressing over-full page by 51.5 staff-spaces
+warning: page 8 has been compressed
+warning: compressing over-full page by 44.5 staff-spaces
+warning: page 9 has been compressed
+warning: compressing over-full page by 51.3 staff-spaces
+warning: page 10 has been compressed
+warning: compressing over-full page by 5.6 staff-spaces
+warning: page 11 has been compressed
+warning: compressing over-full page by 48.9 staff-spaces
+warning: page 12 has been compressed
+warning: compressing over-full page by 10.2 staff-spaces
+warning: page 13 has been compressed
+warning: compressing over-full page by 48.8 staff-spaces
+warning: page 14 has been compressed
+warning: compressing over-full page by 42.1 staff-spaces
+warning: page 15 has been compressed
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1367:34: warning: no viable initial configuration found: may not find good beam slope
+  \stemUp \change Staff = "bass" 
+                                 e,8 \stemDown \change Staff = "treb" cis'16 d
+warning: compressing over-full page by 63.0 staff-spaces
+warning: page 16 has been compressed
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1377:17: warning: no viable initial configuration found: may not find good beam slope
+  \tuplet 3/2 { 
+                fis16 \stemUp \change Staff = "bass" e d } \stemDown
+warning: compressing over-full page by 0.7 staff-spaces
+warning: page 43 has been compressed
+warning: compressing over-full page by 46.7 staff-spaces
+warning: page 44 has been compressed
+warning: compressing over-full page by 24.6 staff-spaces
+warning: page 46 has been compressed
+warning: compressing over-full page by 41.3 staff-spaces
+warning: page 47 has been compressed
+warning: compressing over-full page by 29.3 staff-spaces
+warning: page 48 has been compressed
+warning: compressing over-full page by 28.8 staff-spaces
+warning: page 49 has been compressed
+warning: compressing over-full page by 13.8 staff-spaces
+warning: page 50 has been compressed
+warning: compressing over-full page by 43.7 staff-spaces
+warning: page 51 has been compressed
+warning: compressing over-full page by 5.0 staff-spaces
+warning: page 52 has been compressed
+### run paper=letter file=bwv0036b_vocal.ly
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:22:20: warning: conflict with event: `ad-hoc-mark-event'
+  s2.*24 \bar "|." 
+                   \mark \markup {\musicglyph "scripts.ufermata"}
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:26:11: warning: discarding event: `ad-hoc-mark-event'
+  s2.*103 
+          \mark \markup {\musicglyph "scripts.dfermata"}
+warning: compressing over-full page by 47.3 staff-spaces
+warning: page 3 has been compressed
+warning: compressing over-full page by 45.9 staff-spaces
+warning: page 4 has been compressed
+warning: compressing over-full page by 47.1 staff-spaces
+warning: page 5 has been compressed
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1298:3: warning: no viable initial configuration found: may not find good beam slope
+  
+  a8 \stemUp \change Staff = "bass" b, e d cis s8 | % 26
+warning: compressing over-full page by 0.7 staff-spaces
+warning: page 6 has been compressed
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1308:4: warning: no viable initial configuration found: may not find good beam slope
+  <
+   cis e>8 \stemUp \change Staff = "bass" <e, a>
+warning: compressing over-full page by 51.5 staff-spaces
+warning: page 8 has been compressed
+warning: compressing over-full page by 44.5 staff-spaces
+warning: page 9 has been compressed
+warning: compressing over-full page by 51.3 staff-spaces
+warning: page 10 has been compressed
+warning: compressing over-full page by 5.6 staff-spaces
+warning: page 11 has been compressed
+warning: compressing over-full page by 48.9 staff-spaces
+warning: page 12 has been compressed
+warning: compressing over-full page by 10.2 staff-spaces
+warning: page 13 has been compressed
+warning: compressing over-full page by 48.8 staff-spaces
+warning: page 14 has been compressed
+warning: compressing over-full page by 42.1 staff-spaces
+warning: page 15 has been compressed
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1367:34: warning: no viable initial configuration found: may not find good beam slope
+  \stemUp \change Staff = "bass" 
+                                 e,8 \stemDown \change Staff = "treb" cis'16 d
+warning: compressing over-full page by 63.0 staff-spaces
+warning: page 16 has been compressed
+/home/runner/work/_temp/nix-shell.5xOJPJ/tmp.VTvHOvZhAr/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1377:17: warning: no viable initial configuration found: may not find good beam slope
+  \tuplet 3/2 { 
+                fis16 \stemUp \change Staff = "bass" e d } \stemDown
+warning: compressing over-full page by 0.7 staff-spaces
+warning: page 43 has been compressed
+warning: compressing over-full page by 46.7 staff-spaces
+warning: page 44 has been compressed
+warning: compressing over-full page by 24.6 staff-spaces
+warning: page 46 has been compressed
+warning: compressing over-full page by 41.3 staff-spaces
+warning: page 47 has been compressed
+warning: compressing over-full page by 29.3 staff-spaces
+warning: page 48 has been compressed
+warning: compressing over-full page by 28.8 staff-spaces
+warning: page 49 has been compressed
+warning: compressing over-full page by 13.8 staff-spaces
+warning: page 50 has been compressed
+warning: compressing over-full page by 43.7 staff-spaces
+warning: page 51 has been compressed
+warning: compressing over-full page by 5.0 staff-spaces
+warning: page 52 has been compressed

@@ -1,0 +1,1064 @@
+== BachJS/BWV36b/bwv0036b
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "bwv0036b-a4-pdfs.zip") (letter . "bwv0036b-let-pdfs.zip") (midi . "bwv0036b-mids.zip") (source . "bwv0036b-lys.zip") (preview . "bwv0036b-preview.png"))
+ (warnings . 162)
+      1 paper=a4 file=bwv0036b_conductor.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=bwv0036b_conductor.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:22:20: warning: conflict with event: `ad-hoc-mark-event'
+      1 paper=a4 file=bwv0036b_conductor.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:26:11: warning: discarding event: `ad-hoc-mark-event'
+      1 paper=a4 file=bwv0036b_continuo.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=bwv0036b_continuo.ly: warning: cannot find line breaking that satisfies constraints
+      1 paper=a4 file=bwv0036b_flute.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_midi.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:23: warning: conflict with event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:23: warning: discarding event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:6: warning: conflict with event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:6: warning: discarding event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:25: warning: conflict with event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:25: warning: discarding event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:41: warning: conflict with event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:41: warning: discarding event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:7: warning: conflict with event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:7: warning: discarding event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:19: warning: conflict with event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:19: warning: discarding event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:37: warning: conflict with event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:37: warning: discarding event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:3: warning: conflict with event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:3: warning: discarding event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:156:3: warning: conflict with event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:156:3: warning: discarding event: `tempo-change-event'
+      1 paper=a4 file=bwv0036b_oboe.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=bwv0036b_viola.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=bwv0036b_violinI.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=bwv0036b_violinII.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=bwv0036b_violin_solo.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1298:3: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1308:4: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1367:34: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1377:17: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:22:20: warning: conflict with event: `ad-hoc-mark-event'
+      1 paper=a4 file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:26:11: warning: discarding event: `ad-hoc-mark-event'
+      2 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 0.7 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 10.2 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 13.8 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 24.6 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 28.8 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 29.3 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 41.3 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 42.1 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 43.7 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 44.5 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 45.9 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 46.7 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 47.1 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 47.3 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 48.8 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 48.9 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 5.0 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 5.6 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 51.3 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 51.5 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: compressing over-full page by 63.0 staff-spaces
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 10 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 11 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 12 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 13 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 14 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 15 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 16 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 3 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 4 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 43 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 44 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 46 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 47 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 48 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 49 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 5 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 50 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 51 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 52 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 6 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 8 has been compressed
+      1 paper=a4 file=bwv0036b_vocal.ly: warning: page 9 has been compressed
+      1 paper=letter file=bwv0036b_conductor.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=bwv0036b_conductor.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:22:20: warning: conflict with event: `ad-hoc-mark-event'
+      1 paper=letter file=bwv0036b_conductor.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:26:11: warning: discarding event: `ad-hoc-mark-event'
+      1 paper=letter file=bwv0036b_continuo.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=bwv0036b_continuo.ly: warning: cannot find line breaking that satisfies constraints
+      1 paper=letter file=bwv0036b_flute.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_midi.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:23: warning: conflict with event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:23: warning: discarding event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:6: warning: conflict with event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:153:6: warning: discarding event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:25: warning: conflict with event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:25: warning: discarding event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:41: warning: conflict with event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:41: warning: discarding event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:7: warning: conflict with event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:154:7: warning: discarding event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:19: warning: conflict with event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:19: warning: discarding event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:37: warning: conflict with event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:37: warning: discarding event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:3: warning: conflict with event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:155:3: warning: discarding event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:156:3: warning: conflict with event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:156:3: warning: discarding event: `tempo-change-event'
+      1 paper=letter file=bwv0036b_oboe.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=bwv0036b_viola.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=bwv0036b_violinI.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=bwv0036b_violinII.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=bwv0036b_violin_solo.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1298:3: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1308:4: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1367:34: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:1377:17: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:22:20: warning: conflict with event: `ad-hoc-mark-event'
+      1 paper=letter file=bwv0036b_vocal.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.JWZfyqOTq5/ly/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily:26:11: warning: discarding event: `ad-hoc-mark-event'
+      2 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 0.7 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 10.2 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 13.8 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 24.6 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 28.8 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 29.3 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 41.3 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 42.1 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 43.7 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 44.5 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 45.9 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 46.7 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 47.1 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 47.3 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 48.8 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 48.9 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 5.0 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 5.6 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 51.3 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 51.5 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: compressing over-full page by 63.0 staff-spaces
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 10 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 11 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 12 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 13 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 14 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 15 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 16 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 3 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 4 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 43 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 44 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 46 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 47 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 48 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 49 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 5 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 50 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 51 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 52 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 6 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 8 has been compressed
+      1 paper=letter file=bwv0036b_vocal.ly: warning: page 9 has been compressed
+== BachJS/BWV542/bwv542
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "bwv542-a4.pdf") (letter . "bwv542-let.pdf") (midi . "bwv542-mids.zip") (source . "bwv542.ly") (preview . "bwv542-preview.png"))
+ (warnings . 230)
+      1 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:115:82: warning: unterminated tie
+      3 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:169:19: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:169:8: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:170:10: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:170:21: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:171:10: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:171:20: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:181:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:187:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:191:12: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:202:19: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:210:21: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:212:29: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:217:21: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:217:28: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:217:36: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:229:17: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:241:17: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:241:26: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:315:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:315:12: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:315:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:321:16: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:321:23: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:321:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:322:12: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:324:24: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:324:47: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:325:25: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:325:32: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:325:40: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:325:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:327:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:329:32: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:337:8: warning: cannot resolve rest collision: rest direction not set
+      1 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:340:16: warning: unterminated tie
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:342:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:347:45: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:350:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:351:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:354:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:356:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:356:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:359:18: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:424:16: warning: cannot resolve rest collision: rest direction not set
+      1 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:462:5: warning: this Voice needs a \voiceXx or \shiftXx setting
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:720:90: warning: cannot resolve rest collision: rest direction not set
+      1 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:82:27: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:890:23: warning: no viable initial configuration found: may not find good beam slope
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:960:19: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:962:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:983:37: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:983:48: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:984:8: warning: cannot resolve rest collision: rest direction not set
+      1 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:987:17: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:99:24: warning: unterminated tie
+      1 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:115:82: warning: unterminated tie
+      3 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:169:19: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:169:8: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:170:10: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:170:21: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:171:10: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:171:20: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:181:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:187:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:191:12: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:202:19: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:210:21: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:212:29: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:217:21: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:217:28: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:217:36: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:229:17: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:241:17: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:241:26: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:315:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:315:12: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:315:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:321:16: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:321:23: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:321:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:322:12: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:324:24: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:324:47: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:325:25: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:325:32: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:325:40: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:325:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:327:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:329:32: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:337:8: warning: cannot resolve rest collision: rest direction not set
+      1 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:340:16: warning: unterminated tie
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:342:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:347:45: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:350:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:351:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:354:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:356:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:356:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:359:18: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:424:16: warning: cannot resolve rest collision: rest direction not set
+      1 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:462:5: warning: this Voice needs a \voiceXx or \shiftXx setting
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:720:90: warning: cannot resolve rest collision: rest direction not set
+      1 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:82:27: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:890:23: warning: no viable initial configuration found: may not find good beam slope
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:960:19: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:962:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:983:37: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:983:48: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:984:8: warning: cannot resolve rest collision: rest direction not set
+      1 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:987:17: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=bwv542.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.x52kmXdqZq/ly/bwv542/bwv542.ly:99:24: warning: unterminated tie
+== BachJS/BWV582/bwv582
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "bwv582-a4.pdf") (letter . "bwv582-let.pdf") (midi . "bwv582.mid") (source . "bwv582.ly") (preview . "bwv582-preview.png"))
+ (warnings . 292)
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:101:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:1073:25: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:120:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:121:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:1225:14: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:1226:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:123:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:124:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:125:9: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:126:9: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:127:9: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:141:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:154:8: warning: cannot resolve rest collision: rest direction not set
+      1 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:235:45: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:236:24: warning: no viable initial configuration found: may not find good beam slope
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:425:16: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:434:13: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:434:20: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:434:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:435:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:437:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:438:14: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:439:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:440:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:441:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:443:14: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:444:17: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:445:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:446:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:447:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:449:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:450:21: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:451:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:501:16: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:501:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:513:9: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:517:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:518:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:519:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:666:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:667:21: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:667:34: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:667:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:668:20: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:668:33: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:668:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:669:22: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:669:37: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:669:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:671:24: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:671:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:757:29: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:757:36: warning: cannot resolve rest collision: rest direction not set
+      4 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:778:13: warning: cannot resolve rest collision: rest direction not set
+      4 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:779:13: warning: cannot resolve rest collision: rest direction not set
+      4 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:780:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:781:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:783:13: warning: cannot resolve rest collision: rest direction not set
+      4 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:872:28: warning: cannot resolve rest collision: rest direction not set
+      4 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:873:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:875:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=a4 file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:882:5: warning: cannot resolve rest collision: rest direction not set
+      6 paper=a4 file=bwv582.ly: warning: the property 'tupletNumberFormatFunction' does not exist (perhaps a typing error)
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:101:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:1073:25: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:120:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:121:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:1225:14: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:1226:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:123:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:124:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:125:9: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:126:9: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:127:9: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:141:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:154:8: warning: cannot resolve rest collision: rest direction not set
+      1 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:235:45: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:236:24: warning: no viable initial configuration found: may not find good beam slope
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:425:16: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:434:13: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:434:20: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:434:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:435:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:437:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:438:14: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:439:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:440:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:441:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:443:14: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:444:17: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:445:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:446:10: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:447:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:449:11: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:450:21: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:451:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:501:16: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:501:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:513:9: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:517:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:518:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:519:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:666:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:667:21: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:667:34: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:667:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:668:20: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:668:33: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:668:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:669:22: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:669:37: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:669:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:671:24: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:671:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:757:29: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:757:36: warning: cannot resolve rest collision: rest direction not set
+      4 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:778:13: warning: cannot resolve rest collision: rest direction not set
+      4 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:779:13: warning: cannot resolve rest collision: rest direction not set
+      4 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:780:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:781:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:783:13: warning: cannot resolve rest collision: rest direction not set
+      4 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:872:28: warning: cannot resolve rest collision: rest direction not set
+      4 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:873:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:875:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=letter file=bwv582.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.wOeUDQTp5w/ly/bwv582/bwv582.ly:882:5: warning: cannot resolve rest collision: rest direction not set
+      6 paper=letter file=bwv582.ly: warning: the property 'tupletNumberFormatFunction' does not exist (perhaps a typing error)
+== BachJS/BWV652/bwv652
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "bwv652-a4.pdf") (letter . "bwv652-let.pdf") (midi . "bwv652.mid") (source . "bwv652.ly") (preview . "bwv652-preview.png"))
+ (warnings . 42)
+      2 paper=a4 file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:310:5: warning: cannot resolve rest collision: rest direction not set
+      1 paper=a4 file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:52:28: warning: unterminated tie
+      2 paper=a4 file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:651:23: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:652:8: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:653:21: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:655:8: warning: cannot resolve rest collision: rest direction not set
+      3 paper=a4 file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:656:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:657:23: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:658:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:310:5: warning: cannot resolve rest collision: rest direction not set
+      1 paper=letter file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:52:28: warning: unterminated tie
+      2 paper=letter file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:651:23: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:652:8: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:653:21: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:655:8: warning: cannot resolve rest collision: rest direction not set
+      3 paper=letter file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:656:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:657:23: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv652.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.3Mdw4Wrdbn/ly/bwv652/bwv652.ly:658:8: warning: cannot resolve rest collision: rest direction not set
+== BachJS/BWV654/bwv654
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "bwv654-a4.pdf") (letter . "bwv654-let.pdf") (midi . "bwv654.mid") (source . "bwv654.ly") (preview . "bwv654-preview.png"))
+ (warnings . 10)
+      2 paper=a4 file=bwv654.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.zb3gSn54Ba/ly/bwv654/bwv654.ly:284:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv654.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.zb3gSn54Ba/ly/bwv654/bwv654.ly:338:5: warning: cannot resolve rest collision: rest direction not set
+      1 paper=a4 file=bwv654.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.zb3gSn54Ba/ly/bwv654/bwv654.ly:46:7: warning: bar check failed at: 1/2
+      2 paper=letter file=bwv654.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.zb3gSn54Ba/ly/bwv654/bwv654.ly:284:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv654.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.zb3gSn54Ba/ly/bwv654/bwv654.ly:338:5: warning: cannot resolve rest collision: rest direction not set
+      1 paper=letter file=bwv654.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.zb3gSn54Ba/ly/bwv654/bwv654.ly:46:7: warning: bar check failed at: 1/2
+== BachJS/BWV660/bwv660
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "bwv660-a4.pdf") (letter . "bwv660-let.pdf") (midi . "bwv660.mid") (source . "bwv660.ly") (preview . "bwv660-preview.png"))
+ (warnings . 0)
+== BachJS/BWV682/bwv682
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "bwv682-a4.pdf") (letter . "bwv682-let.pdf") (midi . "bwv682.mid") (source . "bwv682.ly") (preview . "bwv682-preview.png"))
+ (warnings . 0)
+== BachJS/BWV769/bwv769
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "bwv769-a4-pdfs.zip") (letter . "bwv769-let-pdfs.zip") (midi . "bwv769-mids.zip") (source . "bwv769-lys.zip") (preview . "bwv769-preview.png"))
+ (warnings . 232)
+      1 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:339:13: warning: this Voice needs a \voiceXx or \shiftXx setting
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:48:15: warning: cannot find context to change to: Staff = left
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:496:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:49:13: warning: cannot find context to change to: Staff = right
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:708:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:796:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:799:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:807:24: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:807:33: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:809:31: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:810:13: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:810:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:813:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:817:12: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:817:20: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:819:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:823:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:823:8: warning: cannot resolve rest collision: rest direction not set
+      1 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:827:53: warning: this Voice needs a \voiceXx or \shiftXx setting
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:845:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:848:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:848:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:851:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:851:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:856:13: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:856:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-a4.ly: warning: MIDI channel wrapped around
+      2 paper=a4 file=bwv769-a4.ly: warning: remapping modulo 16
+      2 paper=a4 file=bwv769-a4.ly: warning: the property 'tupletNumberFormatFunction' does not exist (perhaps a typing error)
+      1 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:339:13: warning: this Voice needs a \voiceXx or \shiftXx setting
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:48:15: warning: cannot find context to change to: Staff = left
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:496:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:49:13: warning: cannot find context to change to: Staff = right
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:708:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:796:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:799:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:807:24: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:807:33: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:809:31: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:810:13: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:810:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:813:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:817:12: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:817:20: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:819:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:823:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:823:8: warning: cannot resolve rest collision: rest direction not set
+      1 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:827:53: warning: this Voice needs a \voiceXx or \shiftXx setting
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:845:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:848:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:848:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:851:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:851:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:856:13: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:856:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=a4 file=bwv769-let.ly: warning: MIDI channel wrapped around
+      2 paper=a4 file=bwv769-let.ly: warning: remapping modulo 16
+      2 paper=a4 file=bwv769-let.ly: warning: the property 'tupletNumberFormatFunction' does not exist (perhaps a typing error)
+      1 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:339:13: warning: this Voice needs a \voiceXx or \shiftXx setting
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:48:15: warning: cannot find context to change to: Staff = left
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:496:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:49:13: warning: cannot find context to change to: Staff = right
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:708:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:796:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:799:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:807:24: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:807:33: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:809:31: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:810:13: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:810:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:813:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:817:12: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:817:20: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:819:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:823:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:823:8: warning: cannot resolve rest collision: rest direction not set
+      1 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:827:53: warning: this Voice needs a \voiceXx or \shiftXx setting
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:845:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:848:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:848:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:851:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:851:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:856:13: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-a4.ly:856:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-a4.ly: warning: MIDI channel wrapped around
+      2 paper=letter file=bwv769-a4.ly: warning: remapping modulo 16
+      2 paper=letter file=bwv769-a4.ly: warning: the property 'tupletNumberFormatFunction' does not exist (perhaps a typing error)
+      1 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:339:13: warning: this Voice needs a \voiceXx or \shiftXx setting
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:48:15: warning: cannot find context to change to: Staff = left
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:496:5: warning: cannot resolve rest collision: rest direction not set
+      4 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:49:13: warning: cannot find context to change to: Staff = right
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:708:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:796:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:799:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:807:24: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:807:33: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:809:31: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:810:13: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:810:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:813:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:817:12: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:817:20: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:819:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:823:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:823:8: warning: cannot resolve rest collision: rest direction not set
+      1 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:827:53: warning: this Voice needs a \voiceXx or \shiftXx setting
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:845:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:848:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:848:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:851:15: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:851:8: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:856:13: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.jjKVG8GqeT/ly/bwv769/bwv769-lys/bwv769-let.ly:856:5: warning: cannot resolve rest collision: rest direction not set
+      2 paper=letter file=bwv769-let.ly: warning: MIDI channel wrapped around
+      2 paper=letter file=bwv769-let.ly: warning: remapping modulo 16
+      2 paper=letter file=bwv769-let.ly: warning: the property 'tupletNumberFormatFunction' does not exist (perhaps a typing error)
+== BachJS/BWV847/bwv847a
+ (status . ok)
+ (lilypond (declared . "2.9.9") (engraved . "2.26.0") (converted . #t))
+ (files (a4 . "bwv847a-a4.pdf") (letter . "bwv847a-let.pdf") (midi . "bwv847a.mid") (source . "bwv847a.ly") (preview . "bwv847a-preview.png"))
+ (warnings . 0)
+== BachJS/BWV848/bwv848a
+ (status . ok)
+ (lilypond (declared . "2.9.9") (engraved . "2.26.0") (converted . #t))
+ (files (a4 . "bwv848a-a4.pdf") (letter . "bwv848a-let.pdf") (midi . "bwv848a.mid") (source . "bwv848a.ly") (preview . "bwv848a-preview.png"))
+ (warnings . 0)
+== BachJS/BWV848/bwv848b
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "bwv848b-a4.pdf") (letter . "bwv848b-let.pdf") (midi . "bwv848b.mid") (source . "bwv848b.ly") (preview . "bwv848b-preview.png"))
+ (warnings . 2)
+      1 paper=a4 file=bwv848b.ly: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+      1 paper=letter file=bwv848b.ly: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+== BachJS/BWV849/bwv849b
+ (status . ok)
+ (lilypond (declared . "2.9.9") (engraved . "2.26.0") (converted . #t))
+ (files (a4 . "bwv849b-a4.pdf") (letter . "bwv849b-let.pdf") (midi . "bwv849b.mid") (source . "bwv849b.ly") (preview . "bwv849b-preview.png"))
+ (warnings . 4)
+      1 paper=a4 file=bwv849b.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.cYSAe11wBy/ly/bwv849b/bwv849b.ly:541:3: warning: too many colliding rests
+      1 paper=a4 file=bwv849b.ly: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+      1 paper=letter file=bwv849b.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.cYSAe11wBy/ly/bwv849b/bwv849b.ly:541:3: warning: too many colliding rests
+      1 paper=letter file=bwv849b.ly: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+== BachJS/BWV853/bwv853b
+ (status . ok)
+ (lilypond (declared . "2.9.9") (engraved . "2.26.0") (converted . #t))
+ (files (a4 . "bwv853b-a4.pdf") (letter . "bwv853b-let.pdf") (midi . "bwv853b.mid") (source . "bwv853b.ly") (preview . "bwv853b-preview.png"))
+ (warnings . 2)
+      1 paper=a4 file=bwv853b.ly: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+      1 paper=letter file=bwv853b.ly: warning: the property 'forced-distance' does not exist (perhaps a typing error)
+== BachJS/BWV855/bwv855b
+ (status . ok)
+ (lilypond (declared . "2.9.9") (engraved . "2.26.0") (converted . #t))
+ (files (a4 . "bwv855b-a4.pdf") (letter . "bwv855b-let.pdf") (midi . "bwv855b.mid") (source . "bwv855b.ly") (preview . "bwv855b-preview.png"))
+ (warnings . 0)
+== BachJS/BWV875/bwv875a
+ (status . ok)
+ (lilypond (declared . "2.10.23") (engraved . "2.26.0") (converted . #t))
+ (files (a4 . "bwv875a-a4.pdf") (letter . "bwv875a-let.pdf") (midi . "bwv875a.mid") (source . "bwv875a.ly") (preview . "bwv875a-preview.png"))
+ (warnings . 0)
+== ClementiM/O42/clementi-op42
+ (status . ok)
+ (lilypond (declared . "2.16.0 2.16.1") (engraved . "2.26.0") (converted . #t))
+ (files (a4 . "clementi-op42-a4.pdf") (letter . "clementi-op42-let.pdf") (midi . "clementi-op42-mids.zip") (source . "clementi-op42-lys.zip") (preview . "clementi-op42-preview.png"))
+ (warnings . 278)
+      1 paper=a4 file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily:46:33: warning: bar check failed at: 1/2
+      1 paper=a4 file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L21-pleyel.ily:51:112: warning: bar check failed at: 9/320
+      1 paper=a4 file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L22-arietta.ily:83:24: warning: bar check failed at: 9/640
+      1 paper=a4 file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L23-pleyel-v2.ily:22:58: warning: bar check failed at: 9/320
+      1 paper=a4 file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L33-handel.ily:44:34: warning: bar check failed at: 9/320
+      1 paper=a4 file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:46:56: warning: bar check failed at: 1/4
+      1 paper=a4 file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L37-handel.ily:15:28: warning: bar check failed at: 9/320
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L01-mozart.ily:39:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L01-mozart.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L03-handel.ily:33:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L03-handel.ily:9:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily:40:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily:58:32: warning: bar check failed at: 1/2
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily:7:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-trio.ily:41:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-trio.ily:7:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L14-couperin.ily:77:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L14-couperin.ily:9:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L18-prel-gmaj.ily:11:38: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L20-air-fal-lal-la.ily:47:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L20-air-fal-lal-la.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L27-haydn.ily:65:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L27-haydn.ily:7:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L28-haydn.ily:10:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L28-haydn.ily:269:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L29-rameau.ily:52:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L29-rameau.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L33-handel.ily:59:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L33-handel.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-theme.ily:57:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-theme.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v1.ily:33:103: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v1.ily:33:67: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v1.ily:42:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v1.ily:9:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v2.ily:108:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v2.ily:125:8: warning: this Voice needs a \voiceXx or \shiftXx setting
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v2.ily:9:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v3.ily:80:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v3.ily:9:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:11: warning: stem does not fit in beam
+      2 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:12: warning: beam was started here
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:14: warning: stem does not fit in beam
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:18: warning: stem does not fit in beam
+      2 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:20: warning: beam was started here
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:22: warning: stem does not fit in beam
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:76:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:7:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L38-handel.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L38-handel.ily:94:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L39-beethoven.ily:86:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L39-beethoven.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:1185:31: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:1185:9: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:248:3: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:248:3: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:252:11: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:252:6: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:259:7: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:26:18: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:310:37: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:310:41: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:310:43: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:318:44: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:318:48: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:318:51: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:341:100: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:341:106: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:341:109: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:341:111: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:343:36: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:343:39: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:447:30: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:716:27: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:716:6: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:816:16: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:816:31: warning: weird stem size, check for narrow beams
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L44-paradies.ily:241:7: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L44-paradies.ily:243:4: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=a4 file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily:54:7: warning: mid-measure time signature without \partial
+    959 paper=a4 file=clementi-op42.ly: programming error: Improbable offset for stencil: -nan staff space
+      1 paper=a4 file=clementi-op42.ly: programming error: No viable beam quanting found.  Using unquanted y value.
+    252 paper=a4 file=clementi-op42.ly: programming error: insane spring min_distance requested, ignoring it
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 10.8 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 105.9 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 114.0 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 135.9 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 142.5 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 17.2 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 2.7 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 20.3 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 201.8 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 21.5 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 222.5 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 29.0 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 3.4 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 310.7 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 319.2 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 36.1 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 36.7 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 37.0 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 39.9 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 46.4 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 49.5 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 57.6 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 6.1 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 68.2 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 682.0 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 69.1 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 806.9 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 85.5 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: compressing over-full page by 9.3 staff-spaces
+      1 paper=a4 file=clementi-op42.ly: warning: page 12 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 14 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 15 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 16 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 23 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 37 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 38 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 39 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 47 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 49 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 50 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 51 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 53 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 55 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 56 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 60 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 61 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 62 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 64 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 65 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 66 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 67 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 68 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 69 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 71 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 72 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 73 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 75 has been compressed
+      1 paper=a4 file=clementi-op42.ly: warning: page 77 has been compressed
+      1 paper=letter file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily:46:33: warning: bar check failed at: 1/2
+      1 paper=letter file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L21-pleyel.ily:51:112: warning: bar check failed at: 9/320
+      1 paper=letter file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L22-arietta.ily:83:24: warning: bar check failed at: 9/640
+      1 paper=letter file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L23-pleyel-v2.ily:22:58: warning: bar check failed at: 9/320
+      1 paper=letter file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L33-handel.ily:44:34: warning: bar check failed at: 9/320
+      1 paper=letter file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:46:56: warning: bar check failed at: 1/4
+      1 paper=letter file=clementi-op42-midi.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L37-handel.ily:15:28: warning: bar check failed at: 9/320
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L01-mozart.ily:39:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L01-mozart.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L03-handel.ily:33:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L03-handel.ily:9:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily:40:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily:58:32: warning: bar check failed at: 1/2
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-minuet.ily:7:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-trio.ily:41:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L13-mozart-trio.ily:7:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L14-couperin.ily:77:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L14-couperin.ily:9:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L18-prel-gmaj.ily:11:38: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L20-air-fal-lal-la.ily:47:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L20-air-fal-lal-la.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L27-haydn.ily:65:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L27-haydn.ily:7:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L28-haydn.ily:10:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L28-haydn.ily:269:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L29-rameau.ily:52:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L29-rameau.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L33-handel.ily:59:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L33-handel.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-theme.ily:57:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-theme.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v1.ily:33:103: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v1.ily:33:67: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v1.ily:42:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v1.ily:9:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v2.ily:108:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v2.ily:125:8: warning: this Voice needs a \voiceXx or \shiftXx setting
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v2.ily:9:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v3.ily:80:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v3.ily:9:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:11: warning: stem does not fit in beam
+      2 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:12: warning: beam was started here
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:14: warning: stem does not fit in beam
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:18: warning: stem does not fit in beam
+      2 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:20: warning: beam was started here
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:124:22: warning: stem does not fit in beam
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:76:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L35-scarlatti.ily:7:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L38-handel.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L38-handel.ily:94:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L39-beethoven.ily:86:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L39-beethoven.ily:8:3: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:1185:31: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:1185:9: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:248:3: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:248:3: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:252:11: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:252:6: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:259:7: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:26:18: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:310:37: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:310:41: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:310:43: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:318:44: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:318:48: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:318:51: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:341:100: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:341:106: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:341:109: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:341:111: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:343:36: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:343:39: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:447:30: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:716:27: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:716:6: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:816:16: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily:816:31: warning: weird stem size, check for narrow beams
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L44-paradies.ily:241:7: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L44-paradies.ily:243:4: warning: no viable initial configuration found: may not find good beam slope
+      1 paper=letter file=clementi-op42.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.Eg8AASYDNq/ly/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily:54:7: warning: mid-measure time signature without \partial
+      1 paper=letter file=clementi-op42.ly: programming error: No viable beam quanting found.  Using unquanted y value.
+    252 paper=letter file=clementi-op42.ly: programming error: insane spring min_distance requested, ignoring it
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 11.1 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 115.9 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 119.5 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 145.9 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 152.0 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 16.0 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 16.8 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 211.8 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 231.9 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 27.2 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 30.2 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 30.4 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 306.4 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 321.2 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 38.9 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 44.1 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 46.7 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 47.0 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 49.6 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 56.4 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 59.4 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 67.5 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 691.2 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 75.2 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 771.4 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 78.2 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: compressing over-full page by 95.4 staff-spaces
+      1 paper=letter file=clementi-op42.ly: warning: page 13 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 15 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 16 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 17 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 24 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 38 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 39 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 40 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 48 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 50 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 51 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 52 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 54 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 56 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 57 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 61 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 62 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 63 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 65 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 67 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 68 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 69 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 70 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 71 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 72 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 74 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 76 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: page 78 has been compressed
+      1 paper=letter file=clementi-op42.ly: warning: ragged-bottom was specified, but page must be compressed
+== LullyJB/LWV71/lwv71
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "lwv71-a4-pdfs.zip") (letter . "lwv71-let-pdfs.zip") (midi . "lwv71-mids.zip") (source . "lwv71-lys.zip") (preview . "lwv71-preview.png"))
+ (warnings . 276)
+      1 paper=a4 file=lwv71-part.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/lwv71-part.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AABgloireSagesse/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AACchoeur/score.ily:26:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AACchoeur/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AADgloireSagesse/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AAEchoeur/score.ily:25:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AAEchoeur/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AAJgloireSagesse/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AAKchoeur/score.ily:25:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AAKchoeur/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BABarmidePheniceSidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BACarmideSidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCBhidraot/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCBhidraot/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCEphenice/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCGphenice/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCHphenice/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCJsidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCLsidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCMsidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BDAarmideHidraotAronte/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BDBarmideHidraot/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CAArenaudArtemidore/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CBBarmideHidraot/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CCArenaud/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CCArenaud/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDAnymphe/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDAnymphe/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDCchoeur/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDFbergere/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDFbergere/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDGbergere/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDGbergere/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CEBarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CEBarmide/score.ily:8:22: warning: unterminated tie
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CEDarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DAAarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DAAarmide/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DCAarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DCAarmide/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDAhaine/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDAhaine/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDDhaine/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDDhaine/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDGarmideHaine/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDGarmideHaine/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EABubaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EABubaldeChevalier/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EACubalde/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EADchevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EAEubaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EBAlucinde/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EBElucindeChevalierUbalde/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EBGlucindeChevalierUbalde/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EDAmelisseUbaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EDBubaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FBBamant/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FBFamant/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FBJamant/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FBLrenaud/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FCBrenaudUbaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FDAarmideRenaudUbladeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FEAarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FEBarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FEBarmide/score.ily:6:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/lwv71.ly:1: warning: no \version statement found, please add
+     26 paper=a4 file=lwv71.ly: warning: MIDI channel wrapped around
+     26 paper=a4 file=lwv71.ly: warning: remapping modulo 16
+     12 paper=a4 file=lwv71.ly: warning: the property 'voltaOnThisStaff' does not exist (perhaps a typing error)
+      1 paper=letter file=lwv71-part.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/lwv71-part.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AABgloireSagesse/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AACchoeur/score.ily:26:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AACchoeur/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AADgloireSagesse/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AAEchoeur/score.ily:25:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AAEchoeur/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AAJgloireSagesse/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AAKchoeur/score.ily:25:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/AAKchoeur/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BABarmidePheniceSidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BACarmideSidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCBhidraot/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCBhidraot/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCEphenice/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCGphenice/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCHphenice/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCJsidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCLsidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BCMsidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BDAarmideHidraotAronte/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/BDBarmideHidraot/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CAArenaudArtemidore/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CBAarmideHidraot/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CBBarmideHidraot/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CCArenaud/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CCArenaud/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDAnymphe/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDAnymphe/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDCchoeur/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDFbergere/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDFbergere/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDGbergere/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CDGbergere/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CEBarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CEBarmide/score.ily:8:22: warning: unterminated tie
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/CEDarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DAAarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DAAarmide/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DCAarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DCAarmide/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDAhaine/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDAhaine/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDDhaine/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDDhaine/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDGarmideHaine/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/DDGarmideHaine/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EABubaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EABubaldeChevalier/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EACubalde/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EADchevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EAEubaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EBAlucinde/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EBElucindeChevalierUbalde/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EBGlucindeChevalierUbalde/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/ECBubaldeChevalier/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EDAmelisseUbaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/EDBubaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FBBamant/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FBFamant/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FBJamant/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FBLrenaud/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FCBrenaudUbaldeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FDAarmideRenaudUbladeChevalier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FEAarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FEBarmide/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/LWV71/FEBarmide/score.ily:6:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv71.ly: /home/runner/work/_temp/nix-shell.jYPFu0/tmp.e4YShESZrm/ly/lwv71/lwv71-lys/lwv71.ly:1: warning: no \version statement found, please add
+     26 paper=letter file=lwv71.ly: warning: MIDI channel wrapped around
+     26 paper=letter file=lwv71.ly: warning: remapping modulo 16
+     12 paper=letter file=lwv71.ly: warning: the property 'voltaOnThisStaff' does not exist (perhaps a typing error)

@@ -1,0 +1,77 @@
+### run paper=a4 file=bwv652.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:40:2: error: Guile signaled an error for the expression beginning here
+#
+ (set-script-property "mordent" 'avoid-slur 'outside)
+In procedure cdr: Wrong type argument in position 1 (expecting pair): #f
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:41:2: error: Guile signaled an error for the expression beginning here
+#
+ (set-script-property "prall" 'avoid-slur 'outside)
+In procedure cdr: Wrong type argument in position 1 (expecting pair): #f
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:42:2: error: Guile signaled an error for the expression beginning here
+#
+ (set-script-property "prallprall" 'avoid-slur 'outside)
+In procedure cdr: Wrong type argument in position 1 (expecting pair): #f
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:59:28: warning: unterminated tie
+    h8.\mordent cis16 cis4.
+                           ~\prallprall ( h16 cis)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:317:5: warning: cannot resolve rest collision: rest direction not set
+    
+    h4\rest d8\rest a g fis
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:317:5: warning: cannot resolve rest collision: rest direction not set
+    
+    h4\rest d8\rest a g fis
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:658:23: warning: cannot resolve rest collision: rest direction not set
+    g4 \clef "treble" 
+                      e'\rest e8\rest g~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:658:23: warning: cannot resolve rest collision: rest direction not set
+    g4 \clef "treble" 
+                      e'\rest e8\rest g~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:659:8: warning: cannot resolve rest collision: rest direction not set
+    g4 
+       f,\rest a8\rest c
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:659:8: warning: cannot resolve rest collision: rest direction not set
+    g4 
+       f,\rest a8\rest c
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:659:8: warning: cannot resolve rest collision: rest direction not set
+    g4 
+       f,\rest a8\rest c
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:660:21: warning: cannot resolve rest collision: rest direction not set
+    d4 \clef "alto" 
+                    g,,\rest h8\rest d~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:660:21: warning: cannot resolve rest collision: rest direction not set
+    d4 \clef "alto" 
+                    g,,\rest h8\rest d~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:660:21: warning: cannot resolve rest collision: rest direction not set
+    d4 \clef "alto" 
+                    g,,\rest h8\rest d~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:662:8: warning: cannot resolve rest collision: rest direction not set
+    d4 
+       h\rest f'8\rest g~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:662:8: warning: cannot resolve rest collision: rest direction not set
+    d4 
+       h\rest f'8\rest g~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:662:8: warning: cannot resolve rest collision: rest direction not set
+    d4 
+       h\rest f'8\rest g~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:663:8: warning: cannot resolve rest collision: rest direction not set
+    g4 
+       h,\rest f'8\rest c'~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:663:8: warning: cannot resolve rest collision: rest direction not set
+    g4 
+       h,\rest f'8\rest c'~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:663:8: warning: cannot resolve rest collision: rest direction not set
+    g4 
+       h,\rest f'8\rest c'~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:664:23: warning: cannot resolve rest collision: rest direction not set
+    c4 \clef "treble" 
+                      c\rest e16\rest d fis d
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:664:23: warning: cannot resolve rest collision: rest direction not set
+    c4 \clef "treble" 
+                      c\rest e16\rest d fis d
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:665:8: warning: cannot resolve rest collision: rest direction not set
+    g4 
+       e\rest g16\rest g h g
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.wcyNU4LnvJ/ly/bwv652/bwv652.ly:665:8: warning: cannot resolve rest collision: rest direction not set
+    g4 
+       e\rest g16\rest g h g
+fatal error: failed files: "bwv652.ly"

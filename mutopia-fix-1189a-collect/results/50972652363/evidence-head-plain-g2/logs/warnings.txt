@@ -1,0 +1,279 @@
+== BeethovenLv/O2/LVB_Sonate_02no1_2
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "LVB_Sonate_02no1_2-a4.pdf") (letter . "LVB_Sonate_02no1_2-let.pdf") (midi . "LVB_Sonate_02no1_2.mid") (source . "LVB_Sonate_02no1_2-lys.zip") (preview . "LVB_Sonate_02no1_2-preview.png"))
+ (warnings . 0)
+      1 paper=a4 file=beethoven-op2-no1-adagio.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.T776N9W59h/ly/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly:197:30: programming error: cyclic dependency: calculation-in-progress encountered for PhrasingSlur.control-points
+      1 paper=letter file=beethoven-op2-no1-adagio.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.T776N9W59h/ly/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly:197:30: programming error: cyclic dependency: calculation-in-progress encountered for PhrasingSlur.control-points
+== HallRB/TenthRegimentMarch
+ (status . ok)
+ (lilypond (declared . "2.18.2") (engraved . "2.26.0") (converted . #t))
+ (files (a4 . "TenthRegimentMarch-a4-pdfs.zip") (letter . "TenthRegimentMarch-let-pdfs.zip") (midi . "TenthRegimentMarch-mids.zip") (source . "TenthRegimentMarch-lys.zip") (preview . "TenthRegimentMarch-preview.png"))
+ (warnings . 64)
+      1 paper=a4 file=TenthRegBaritoneTC.ly: warning: compressing over-full page by 5.4 staff-spaces
+      1 paper=a4 file=TenthRegBaritoneTC.ly: warning: page 1 has been compressed
+      1 paper=a4 file=TenthRegScore.ly: warning: compressing over-full page by 14.6 staff-spaces
+      1 paper=a4 file=TenthRegScore.ly: warning: page 1 has been compressed
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1042:10: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1051:12: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1067:15: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1070:32: warning: unterminated slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:108:10: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1101:8: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1127:42: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1129:32: warning: unterminated slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1160:8: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1184:40: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1186:32: warning: unterminated slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1659:8: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:175:10: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:377:10: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:420:14: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:461:10: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:495:33: warning: unterminated slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:567:33: warning: unterminated slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:608:15: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:755:36: warning: unterminated slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:976:10: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:985:12: warning: already have slur
+      1 paper=a4 file=TenthRegScoreTransposed.ly: warning: compressing over-full page by 2.1 staff-spaces
+      1 paper=a4 file=TenthRegScoreTransposed.ly: warning: page 1 has been compressed
+      1 paper=letter file=TenthRegClar2.ly: warning: compressing over-full page by 0.8 staff-spaces
+      1 paper=letter file=TenthRegClar2.ly: warning: page 1 has been compressed
+      1 paper=letter file=TenthRegClarBass.ly: warning: compressing over-full page by 0.2 staff-spaces
+      1 paper=letter file=TenthRegClarBass.ly: warning: page 1 has been compressed
+      1 paper=letter file=TenthRegHorn4.ly: warning: compressing over-full page by 0.4 staff-spaces
+      1 paper=letter file=TenthRegHorn4.ly: warning: page 1 has been compressed
+      1 paper=letter file=TenthRegScore.ly: warning: compressing over-full page by 34.6 staff-spaces
+      1 paper=letter file=TenthRegScore.ly: warning: compressing over-full page by 5.3 staff-spaces
+      1 paper=letter file=TenthRegScore.ly: warning: page 1 has been compressed
+      1 paper=letter file=TenthRegScore.ly: warning: page 2 has been compressed
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1042:10: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1051:12: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1067:15: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1070:32: warning: unterminated slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:108:10: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1101:8: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1127:42: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1129:32: warning: unterminated slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1160:8: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1184:40: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1186:32: warning: unterminated slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:1659:8: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:175:10: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:377:10: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:420:14: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:461:10: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:495:33: warning: unterminated slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:567:33: warning: unterminated slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:608:15: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:755:36: warning: unterminated slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:976:10: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.GcGxAuQvHQ/ly/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegiment.ly:985:12: warning: already have slur
+      1 paper=letter file=TenthRegScoreTransposed.ly: warning: compressing over-full page by 0.3 staff-spaces
+      1 paper=letter file=TenthRegScoreTransposed.ly: warning: compressing over-full page by 12.2 staff-spaces
+      1 paper=letter file=TenthRegScoreTransposed.ly: warning: page 1 has been compressed
+      1 paper=letter file=TenthRegScoreTransposed.ly: warning: page 7 has been compressed
+== LullyJB/LWV43/lwv43
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "lwv43-a4.pdf") (letter . "lwv43-let.pdf") (midi . "lwv43-mids.zip") (source . "lwv43-lys.zip") (preview . "lwv43-preview.png"))
+ (warnings . 304)
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/ABeleve/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/ACmusicienne/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AFmusicienne/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AHmusicien/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AJmusicien/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AKaTrois/score.ily:16:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AKaTrois/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AQchansonA/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/ARchansonB/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/ASchansonC/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AUalla/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AVmufti/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AWmuftiSuite/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AXgiourdina/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AYmahametta/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AZbonTurca/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BBou/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BCturbanta/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BEnobile/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BGbastonnara/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BHaffronta/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BJlivre/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BKdialogue/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily:4:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BOdolor/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BQdulce/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BRalegrese/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BRalegrese/score.ily:4:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BSfiestas/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BUrigori/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BVtormento/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BYbeltempo/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/CAbocages/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/CCclimene/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/CDspectacle/score.ily:16:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/CDspectacle/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=a4 file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/lwv43.ly:1: warning: no \version statement found, please add
+      1 paper=a4 file=lwv43.ly: <string>:1:10: error: cannot find file: `LWV43/ALdanceurs/score.ily'
+      1 paper=a4 file=lwv43.ly: warning: compressing over-full page by 71.3 staff-spaces
+      1 paper=a4 file=lwv43.ly: warning: page 1 has been compressed
+      1 paper=a4 file=lwv43.ly: warning: page 20 has been compressed
+      1 paper=a4 file=lwv43.ly: warning: page 21 has been compressed
+      1 paper=a4 file=lwv43.ly: warning: page 30 has been compressed
+      1 paper=a4 file=lwv43.ly: warning: page 31 has been compressed
+      1 paper=a4 file=lwv43.ly: warning: page 58 has been compressed
+      1 paper=a4 file=lwv43.ly: warning: page 67 has been compressed
+      1 paper=a4 file=lwv43.ly: warning: page 86 has been compressed
+      1 paper=a4 file=lwv43.ly: warning: page 87 has been compressed
+      1 paper=a4 file=lwv43.ly: warning: page 89 has been compressed
+      9 paper=a4 file=lwv43.ly: warning: ragged-bottom was specified, but page must be compressed
+     94 paper=a4 file=lwv43.ly: warning: the property 'minimumVerticalExtent' does not exist (perhaps a typing error)
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/ABeleve/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/ACmusicienne/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AFmusicienne/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AHmusicien/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AJmusicien/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AKaTrois/score.ily:16:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AKaTrois/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AQchansonA/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/ARchansonB/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/ASchansonC/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AUalla/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AVmufti/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AWmuftiSuite/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AXgiourdina/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AYmahametta/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/AZbonTurca/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BBou/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BCturbanta/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BEnobile/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BGbastonnara/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BHaffronta/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BJlivre/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BKdialogue/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily:4:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BOdolor/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BQdulce/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BRalegrese/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BRalegrese/score.ily:4:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BSfiestas/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BUrigori/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BVtormento/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/BYbeltempo/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/CAbocages/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/CCclimene/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/CDspectacle/score.ily:16:5: warning: cannot create context: StaffGroupNoBracket
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/LWV43/CDspectacle/score.ily:3:3: warning: cannot create context: StaffGroupNoBar
+      1 paper=letter file=lwv43.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.YeqzVJ40g1/ly/lwv43/lwv43-lys/lwv43.ly:1: warning: no \version statement found, please add
+      1 paper=letter file=lwv43.ly: <string>:1:10: error: cannot find file: `LWV43/ALdanceurs/score.ily'
+      1 paper=letter file=lwv43.ly: warning: compressing over-full page by 72.7 staff-spaces
+      1 paper=letter file=lwv43.ly: warning: page 1 has been compressed
+      1 paper=letter file=lwv43.ly: warning: page 21 has been compressed
+      1 paper=letter file=lwv43.ly: warning: page 31 has been compressed
+      1 paper=letter file=lwv43.ly: warning: page 32 has been compressed
+      1 paper=letter file=lwv43.ly: warning: page 68 has been compressed
+      1 paper=letter file=lwv43.ly: warning: page 77 has been compressed
+      1 paper=letter file=lwv43.ly: warning: page 78 has been compressed
+      1 paper=letter file=lwv43.ly: warning: page 84 has been compressed
+      1 paper=letter file=lwv43.ly: warning: page 86 has been compressed
+      1 paper=letter file=lwv43.ly: warning: page 88 has been compressed
+      9 paper=letter file=lwv43.ly: warning: ragged-bottom was specified, but page must be compressed
+     94 paper=letter file=lwv43.ly: warning: the property 'minimumVerticalExtent' does not exist (perhaps a typing error)
+== PorporaN/Semiramide_riconosciuta
+ (status . ok)
+ (lilypond (declared . "2.11.36") (engraved . "2.26.0") (converted . #t))
+ (files (a4 . "Semiramide_riconosciuta-a4.pdf") (letter . "Semiramide_riconosciuta-let.pdf") (midi . "Semiramide_riconosciuta-mids.zip") (source . "Semiramide_riconosciuta-lys.zip") (preview . "Semiramide_riconosciuta-preview.png"))
+ (warnings . 70)
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-1-Rec/Basso.ly:81:6: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Aria/CornoI.ly:13:9: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Aria/CornoII.ly:10:9: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Rec/Basso.ly:26:21: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-3-Rec/Basso.ly:47:8: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-3-Rec/Basso.ly:54:6: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-6-Rec/Basso.ly:25:14: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/Basso.ly:53:5: warning: mid-measure time signature without \partial
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/Mirteo.ly:46:7: warning: mid-measure time signature without \partial
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/Viola.ly:53:5: warning: mid-measure time signature without \partial
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/ViolinoI.ly:55:5: warning: mid-measure time signature without \partial
+      2 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/ViolinoII.ly:51:10: warning: bar check failed at: 1/2
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/ViolinoII.ly:52:5: warning: mid-measure time signature without \partial
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoI.ly:15:6: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoI.ly:36:6: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoII.ly:15:6: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoII.ly:49:9: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Rec/Basso.ly:60:7: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-10-Rec/Basso.ly:15:9: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/Basso.ly:91:5: warning: mid-measure time signature without \partial
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/Scitalce.ly:75:7: warning: mid-measure time signature without \partial
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/Viola.ly:91:5: warning: mid-measure time signature without \partial
+      2 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/ViolinoI.ly:93:31: warning: bar check failed at: 1/2
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/ViolinoI.ly:94:5: warning: mid-measure time signature without \partial
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/ViolinoII.ly:91:5: warning: mid-measure time signature without \partial
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-2-Rec-2/Basso.ly:91:10: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/Basso.ly:55:6: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/Viola.ly:16:6: warning: unterminated tie
+      2 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/ViolinoI.ly:11:16: warning: bar check failed at: 0
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-7-Rec/Basso.ly:55:6: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/III-10-Rec/Basso.ly:9:7: warning: unterminated tie
+      1 paper=a4 file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/Sinfonia-1/TrombaII.ly:43:7: warning: unterminated tie
+     16 paper=a4 file=Semiramide_riconosciuta.ly: programming error: Going back in MIDI time.
+      6 paper=a4 file=Semiramide_riconosciuta.ly: programming error: Multi measure rest seems misplaced.
+      3 paper=a4 file=Semiramide_riconosciuta.ly: programming error: Trying to interpret a non-markup object: ()
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-1-Rec/Basso.ly:81:6: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Aria/CornoI.ly:13:9: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Aria/CornoII.ly:10:9: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-14-Rec/Basso.ly:26:21: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-3-Rec/Basso.ly:47:8: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-3-Rec/Basso.ly:54:6: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-6-Rec/Basso.ly:25:14: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/Basso.ly:53:5: warning: mid-measure time signature without \partial
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/Mirteo.ly:46:7: warning: mid-measure time signature without \partial
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/Viola.ly:53:5: warning: mid-measure time signature without \partial
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/ViolinoI.ly:55:5: warning: mid-measure time signature without \partial
+      2 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/ViolinoII.ly:51:10: warning: bar check failed at: 1/2
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/ViolinoII.ly:52:5: warning: mid-measure time signature without \partial
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoI.ly:15:6: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoI.ly:36:6: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoII.ly:15:6: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Aria/CornoII.ly:49:9: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-8-Rec/Basso.ly:60:7: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-10-Rec/Basso.ly:15:9: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/Basso.ly:91:5: warning: mid-measure time signature without \partial
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/Scitalce.ly:75:7: warning: mid-measure time signature without \partial
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/Viola.ly:91:5: warning: mid-measure time signature without \partial
+      2 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/ViolinoI.ly:93:31: warning: bar check failed at: 1/2
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/ViolinoI.ly:94:5: warning: mid-measure time signature without \partial
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/ViolinoII.ly:91:5: warning: mid-measure time signature without \partial
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-2-Rec-2/Basso.ly:91:10: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/Basso.ly:55:6: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/Viola.ly:16:6: warning: unterminated tie
+      2 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/ViolinoI.ly:11:16: warning: bar check failed at: 0
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-7-Rec/Basso.ly:55:6: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/III-10-Rec/Basso.ly:9:7: warning: unterminated tie
+      1 paper=letter file=Semiramide_riconosciuta.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.FzPP9HpJXe/ly/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/Sinfonia-1/TrombaII.ly:43:7: warning: unterminated tie
+     16 paper=letter file=Semiramide_riconosciuta.ly: programming error: Going back in MIDI time.
+      6 paper=letter file=Semiramide_riconosciuta.ly: programming error: Multi measure rest seems misplaced.
+      3 paper=letter file=Semiramide_riconosciuta.ly: programming error: Trying to interpret a non-markup object: ()
+== RegerM/O42/sonate
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "sonate-a4.pdf") (letter . "sonate-let.pdf") (midi . "sonate-mids.zip") (source . "sonate-lys.zip") (preview . "sonate-preview.png"))
+ (warnings . 76)
+     38 paper=a4 file=sonate.ly: warning: the property 'beatLength' does not exist (perhaps a typing error)
+     38 paper=letter file=sonate.ly: warning: the property 'beatLength' does not exist (perhaps a typing error)
+== RegerM/O42/sonate2
+ (status . ok)
+ (lilypond (declared . "2.26.0") (engraved . "2.26.0") (converted . #f))
+ (files (a4 . "sonate2-a4.pdf") (letter . "sonate2-let.pdf") (midi . "sonate2-mids.zip") (source . "sonate2-lys.zip") (preview . "sonate2-preview.png"))
+ (warnings . 2)
+      1 paper=a4 file=sonate2.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.Hw5YfLjkZE/ly/sonate2/sonate2-lys/music.3.ly:160:14: warning: unterminated crescendo
+      1 paper=letter file=sonate2.ly: /home/runner/work/_temp/nix-shell.XThc0o/tmp.Hw5YfLjkZE/ly/sonate2/sonate2-lys/music.3.ly:160:14: warning: unterminated crescendo
+== RegerM/O42/sonate3
+ (status . ok)
+ (lilypond (declared . "2.12.0 2.12.2") (engraved . "2.26.0") (converted . #t))
+ (files (a4 . "sonate3-a4.pdf") (letter . "sonate3-let.pdf") (midi . "sonate3-mids.zip") (source . "sonate3-lys.zip") (preview . "sonate3-preview.png"))
+ (warnings . 0)

@@ -1,0 +1,2002 @@
+
+Not smart enough to convert subdivideBeams.
+
+Context property 'subdivideBeams' used to rely on the value of
+'baseMoment' for the minimum subdivision interval.  Now, separate
+properties 'minimumBeamSubdivisionInterval',
+'maximumBeamSubdivisionInterval', and 'respectIncompleteBeams'
+specifically control beam subdivision intervals, whereas 'baseMoment' no
+longer has an effect.  The value of 'baseMoment' may implicitly change
+whenever a time signature changes or is first set, so preserving past
+behavior requires setting 'minimumBeamSubdivisionInterval' to the same
+value of 'baseMoment', even at each implicit setting of 'baseMoment',
+and setting 'respectIncompleteBeams' to true.
+Please refer to the manual for details, and update manually.
+### run paper=a4 file=rach-prelude23-01.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: script-stencil property must be pair: ()
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: script-stencil property must be pair: ()
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: script-stencil property must be pair: ()
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: script-stencil property must be pair: ()
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: script-stencil property must be pair: ()
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:453:31: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 5 { bis,\mp\>
+                              \tenutoAlt( fis' cis fis\pp) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:455:8: warning: do not know how to interpret articulation: tenutoalt
+  \ct d
+       \tenutoAlt( fis <cis e> fis)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:455:8: warning: script-stencil property must be pair: ()
+  \ct d
+       \tenutoAlt( fis <cis e> fis)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:455:8: programming error: no side-axis setting found for grob Script.
+  \ct d
+       \tenutoAlt( fis <cis e> fis)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:455:8: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:455:8: programming error: no side-axis setting found for grob Script.
+  \ct d
+       \tenutoAlt( fis <cis e> fis)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:455:8: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:455:8: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \ct d
+       \tenutoAlt( fis <cis e> fis)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:455:8: programming error: no side-axis setting found for grob Script.
+  \ct d
+       \tenutoAlt( fis <cis e> fis)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:455:8: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:456:10: warning: do not know how to interpret articulation: tenutoalt
+  <cis e>
+         \tenutoAlt( fis <cis eis> fis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:456:10: warning: script-stencil property must be pair: ()
+  <cis e>
+         \tenutoAlt( fis <cis eis> fis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:456:10: programming error: no side-axis setting found for grob Script.
+  <cis e>
+         \tenutoAlt( fis <cis eis> fis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:456:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:456:10: programming error: no side-axis setting found for grob Script.
+  <cis e>
+         \tenutoAlt( fis <cis eis> fis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:456:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:456:10: programming error: no side-axis setting found for grob Script.
+  <cis e>
+         \tenutoAlt( fis <cis eis> fis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:456:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:456:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  <cis e>
+         \tenutoAlt( fis <cis eis> fis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:457:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:459:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g)   } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:461:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a')  }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:462:12: warning: do not know how to interpret articulation: tenutoalt
+  eis      
+           \tenutoAlt( gis fis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:462:12: warning: script-stencil property must be pair: ()
+  eis      
+           \tenutoAlt( gis fis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:462:12: programming error: no side-axis setting found for grob Script.
+  eis      
+           \tenutoAlt( gis fis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:462:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:462:12: programming error: no side-axis setting found for grob Script.
+  eis      
+           \tenutoAlt( gis fis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:462:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:462:12: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  eis      
+           \tenutoAlt( gis fis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:463:12: warning: do not know how to interpret articulation: tenutoalt
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:463:12: warning: script-stencil property must be pair: ()
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:463:12: programming error: no side-axis setting found for grob Script.
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:463:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:463:12: programming error: no side-axis setting found for grob Script.
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:463:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:463:12: programming error: no side-axis setting found for grob Script.
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:463:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:463:12: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:465:12: warning: do not know how to interpret articulation: tenutoalt
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:465:12: warning: script-stencil property must be pair: ()
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:465:12: programming error: no side-axis setting found for grob Script.
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:465:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:465:12: programming error: no side-axis setting found for grob Script.
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:465:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:465:12: programming error: no side-axis setting found for grob Script.
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:465:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:465:12: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  <fis a>  
+           \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:466:12: warning: do not know how to interpret articulation: tenutoalt
+  <fis gis>
+           \tenutoAlt( a <eis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:466:12: warning: script-stencil property must be pair: ()
+  <fis gis>
+           \tenutoAlt( a <eis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:466:12: programming error: no side-axis setting found for grob Script.
+  <fis gis>
+           \tenutoAlt( a <eis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:466:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:466:12: programming error: no side-axis setting found for grob Script.
+  <fis gis>
+           \tenutoAlt( a <eis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:466:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:466:12: programming error: no side-axis setting found for grob Script.
+  <fis gis>
+           \tenutoAlt( a <eis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:466:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:466:12: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  <fis gis>
+           \tenutoAlt( a <eis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:467:12: warning: do not know how to interpret articulation: tenutoalt
+  fis      
+           \tenutoAlt( gis eis gis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:467:12: warning: script-stencil property must be pair: ()
+  fis      
+           \tenutoAlt( gis eis gis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:467:12: programming error: no side-axis setting found for grob Script.
+  fis      
+           \tenutoAlt( gis eis gis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:467:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:467:12: programming error: no side-axis setting found for grob Script.
+  fis      
+           \tenutoAlt( gis eis gis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:467:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:467:12: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  fis      
+           \tenutoAlt( gis eis gis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: warning: script-stencil property must be pair: ()
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: warning: script-stencil property must be pair: ()
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: warning: script-stencil property must be pair: ()
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:474:26: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 3 { bis,
+                         \tenutoAlt(\mp^\> fis' cis fis\p) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { bis,
+                         \tenutoAlt( fis' cis fis) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { bis,
+                         \tenutoAlt( fis' cis fis) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { bis,
+                         \tenutoAlt( fis' cis fis) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { bis,
+                         \tenutoAlt( fis' cis fis) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { bis,
+                         \tenutoAlt( fis' cis fis) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { bis,
+                         \tenutoAlt( fis' cis fis) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { bis,
+                         \tenutoAlt( fis' cis fis) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { bis,
+                         \tenutoAlt( fis' cis fis) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { bis,
+                         \tenutoAlt( fis' cis fis) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { bis,
+                         \tenutoAlt( fis' cis fis) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:475:26: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { bis,
+                         \tenutoAlt( fis' cis fis) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:476:10: warning: do not know how to interpret articulation: tenutoalt
+  cis    
+         \tenutoAlt( fis d fis) \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:476:10: warning: script-stencil property must be pair: ()
+  cis    
+         \tenutoAlt( fis d fis) \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:476:10: programming error: no side-axis setting found for grob Script.
+  cis    
+         \tenutoAlt( fis d fis) \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:476:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:476:10: programming error: no side-axis setting found for grob Script.
+  cis    
+         \tenutoAlt( fis d fis) \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:476:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:476:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  cis    
+         \tenutoAlt( fis d fis) \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:477:10: warning: do not know how to interpret articulation: tenutoalt
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:477:10: warning: script-stencil property must be pair: ()
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:477:10: programming error: no side-axis setting found for grob Script.
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:477:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:477:10: programming error: no side-axis setting found for grob Script.
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:477:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:477:10: programming error: no side-axis setting found for grob Script.
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:477:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:477:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:477:10: programming error: no side-axis setting found for grob Script.
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:477:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:479:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( g   <d fis> g  ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:481:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { <d eis>
+                            \tenutoAlt( gis <d fis> gis) } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: warning: script-stencil property must be pair: ()
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:483:29: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 3 { <d eis>
+                            \tenutoAlt( gis <d fis> a' ) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:484:10: warning: do not know how to interpret articulation: tenutoalt
+  eis    
+         \tenutoAlt( gis fis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:484:10: warning: script-stencil property must be pair: ()
+  eis    
+         \tenutoAlt( gis fis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:484:10: programming error: no side-axis setting found for grob Script.
+  eis    
+         \tenutoAlt( gis fis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:484:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:484:10: programming error: no side-axis setting found for grob Script.
+  eis    
+         \tenutoAlt( gis fis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:484:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:484:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  eis    
+         \tenutoAlt( gis fis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:487:10: warning: do not know how to interpret articulation: tenutoalt
+  <fis a>
+         \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:487:10: warning: script-stencil property must be pair: ()
+  <fis a>
+         \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:487:10: programming error: no side-axis setting found for grob Script.
+  <fis a>
+         \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:487:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:487:10: programming error: no side-axis setting found for grob Script.
+  <fis a>
+         \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:487:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:487:10: programming error: no side-axis setting found for grob Script.
+  <fis a>
+         \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:487:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:487:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  <fis a>
+         \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:487:10: programming error: no side-axis setting found for grob Script.
+  <fis a>
+         \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:487:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:488:16: warning: do not know how to interpret articulation: tenutoalt
+  \oH <fis a>\>
+               \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:488:16: warning: script-stencil property must be pair: ()
+  \oH <fis a>\>
+               \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:488:16: programming error: no side-axis setting found for grob Script.
+  \oH <fis a>\>
+               \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:488:16: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:488:16: programming error: no side-axis setting found for grob Script.
+  \oH <fis a>\>
+               \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:488:16: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:488:16: programming error: no side-axis setting found for grob Script.
+  \oH <fis a>\>
+               \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:488:16: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:488:16: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \oH <fis a>\>
+               \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:488:16: programming error: no side-axis setting found for grob Script.
+  \oH <fis a>\>
+               \tenutoAlt( b <eis, a> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:488:16: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:489:10: warning: do not know how to interpret articulation: tenutoalt
+  <fis a>
+         \tenutoAlt( b <fis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:489:10: warning: script-stencil property must be pair: ()
+  <fis a>
+         \tenutoAlt( b <fis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:489:10: programming error: no side-axis setting found for grob Script.
+  <fis a>
+         \tenutoAlt( b <fis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:489:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:489:10: programming error: no side-axis setting found for grob Script.
+  <fis a>
+         \tenutoAlt( b <fis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:489:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:489:10: programming error: no side-axis setting found for grob Script.
+  <fis a>
+         \tenutoAlt( b <fis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:489:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:489:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  <fis a>
+         \tenutoAlt( b <fis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:489:10: programming error: no side-axis setting found for grob Script.
+  <fis a>
+         \tenutoAlt( b <fis gis> a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:489:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:490:10: warning: do not know how to interpret articulation: tenutoalt
+  gis    
+         \tenutoAlt( a g gis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:490:10: warning: script-stencil property must be pair: ()
+  gis    
+         \tenutoAlt( a g gis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:490:10: programming error: no side-axis setting found for grob Script.
+  gis    
+         \tenutoAlt( a g gis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:490:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:490:10: programming error: no side-axis setting found for grob Script.
+  gis    
+         \tenutoAlt( a g gis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:490:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:490:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  gis    
+         \tenutoAlt( a g gis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:490:10: programming error: no side-axis setting found for grob Script.
+  gis    
+         \tenutoAlt( a g gis) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:490:10: continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { dis,\mp^\>
+                               \tenutoAlt( a' e a\p) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { dis,\mp^\>
+                               \tenutoAlt( a' e a\p) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { dis,\mp^\>
+                               \tenutoAlt( a' e a\p) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { dis,\mp^\>
+                               \tenutoAlt( a' e a\p) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { dis,\mp^\>
+                               \tenutoAlt( a' e a\p) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { dis,\mp^\>
+                               \tenutoAlt( a' e a\p) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { dis,\mp^\>
+                               \tenutoAlt( a' e a\p) }
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { dis,\mp^\>
+                               \tenutoAlt( a' e a\p) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { dis,\mp^\>
+                               \tenutoAlt( a' e a\p) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { dis,\mp^\>
+                               \tenutoAlt( a' e a\p) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: continuing, cross fingers
+warning: Ignoring grob for slur: Script.  avoid-slur not set?
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:494:32: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { dis,\mp^\>
+                               \tenutoAlt( a' e a\p) }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:495:10: warning: do not know how to interpret articulation: tenutoalt
+  e\mp^\>
+         \tenutoAlt( a eis a\p) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:495:10: warning: script-stencil property must be pair: ()
+  e\mp^\>
+         \tenutoAlt( a eis a\p) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:495:10: programming error: no side-axis setting found for grob Script.
+  e\mp^\>
+         \tenutoAlt( a eis a\p) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:495:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:495:10: programming error: no side-axis setting found for grob Script.
+  e\mp^\>
+         \tenutoAlt( a eis a\p) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:495:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:495:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  e\mp^\>
+         \tenutoAlt( a eis a\p) |
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+warning: Ignoring grob for slur: Script.  avoid-slur not set?
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:498:6: warning: do not know how to interpret articulation: tenutoalt
+  eis
+     \tenutoAlt( a fis a)
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:498:6: warning: script-stencil property must be pair: ()
+  eis
+     \tenutoAlt( a fis a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:498:6: programming error: no side-axis setting found for grob Script.
+  eis
+     \tenutoAlt( a fis a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:498:6: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:498:6: programming error: no side-axis setting found for grob Script.
+  eis
+     \tenutoAlt( a fis a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:498:6: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:498:6: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  eis
+     \tenutoAlt( a fis a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:498:6: programming error: no side-axis setting found for grob Script.
+  eis
+     \tenutoAlt( a fis a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:498:6: continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:505:7: warning: do not know how to interpret articulation: tenutoalt
+  dis,
+      \tenutoAlt^\p ( a' e a )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:505:7: warning: script-stencil property must be pair: ()
+  dis,
+      \tenutoAlt^\p ( a' e a )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:505:7: programming error: no side-axis setting found for grob Script.
+  dis,
+      \tenutoAlt^\p ( a' e a )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:505:7: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:505:7: programming error: no side-axis setting found for grob Script.
+  dis,
+      \tenutoAlt^\p ( a' e a )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:505:7: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:505:7: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  dis,
+      \tenutoAlt^\p ( a' e a )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:505:7: programming error: no side-axis setting found for grob Script.
+  dis,
+      \tenutoAlt^\p ( a' e a )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:505:7: continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:506:7: warning: do not know how to interpret articulation: tenutoalt
+  dis,
+      \tenutoAlt( a' e a)
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:506:7: warning: script-stencil property must be pair: ()
+  dis,
+      \tenutoAlt( a' e a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:506:7: programming error: no side-axis setting found for grob Script.
+  dis,
+      \tenutoAlt( a' e a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:506:7: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:506:7: programming error: no side-axis setting found for grob Script.
+  dis,
+      \tenutoAlt( a' e a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:506:7: continuing, cross fingers
+warning: Ignoring grob for slur: Script.  avoid-slur not set?
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:506:7: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  dis,
+      \tenutoAlt( a' e a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:507:7: warning: do not know how to interpret articulation: tenutoalt
+  e   
+      \tenutoAlt( a eis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:507:7: warning: script-stencil property must be pair: ()
+  e   
+      \tenutoAlt( a eis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:507:7: programming error: no side-axis setting found for grob Script.
+  e   
+      \tenutoAlt( a eis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:507:7: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:507:7: programming error: no side-axis setting found for grob Script.
+  e   
+      \tenutoAlt( a eis a) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:507:7: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:507:7: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  e   
+      \tenutoAlt( a eis a) |
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+warning: Ignoring grob for slur: Script.  avoid-slur not set?
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+warning: Ignoring grob for slur: Script.  avoid-slur not set?
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:508:6: warning: do not know how to interpret articulation: tenutoalt
+  eis
+     \tenutoAlt( a fis a)
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:508:6: warning: script-stencil property must be pair: ()
+  eis
+     \tenutoAlt( a fis a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:508:6: programming error: no side-axis setting found for grob Script.
+  eis
+     \tenutoAlt( a fis a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:508:6: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:508:6: programming error: no side-axis setting found for grob Script.
+  eis
+     \tenutoAlt( a fis a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:508:6: continuing, cross fingers
+warning: Ignoring grob for slur: Script.  avoid-slur not set?
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:508:6: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  eis
+     \tenutoAlt( a fis a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:508:6: programming error: no side-axis setting found for grob Script.
+  eis
+     \tenutoAlt( a fis a)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:508:6: continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:645:19: warning: do not know how to interpret articulation: tenutoalt
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:645:19: warning: script-stencil property must be pair: ()
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:645:19: programming error: no side-axis setting found for grob Script.
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:645:19: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:645:19: programming error: no side-axis setting found for grob Script.
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:645:19: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:645:19: programming error: no side-axis setting found for grob Script.
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:645:19: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:645:19: programming error: no side-axis setting found for grob Script.
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:645:19: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:645:19: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: warning: do not know how to interpret articulation: tenutoalt
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: warning: script-stencil property must be pair: ()
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: warning: do not know how to interpret articulation: tenutoalt
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: warning: script-stencil property must be pair: ()
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:647:38: continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: warning: do not know how to interpret articulation: tenutoalt
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: warning: script-stencil property must be pair: ()
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: warning: do not know how to interpret articulation: tenutoalt
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: warning: script-stencil property must be pair: ()
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:648:38: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: warning: do not know how to interpret articulation: tenutoalt
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: warning: script-stencil property must be pair: ()
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: programming error: no side-axis setting found for grob Script.
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: programming error: no side-axis setting found for grob Script.
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: programming error: no side-axis setting found for grob Script.
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: programming error: no side-axis setting found for grob Script.
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: programming error: no side-axis setting found for grob Script.
+    <gis,, d' fis>
+                  \tenutoAlt( gis' <a, d fis> a')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:654:19: continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: warning: do not know how to interpret articulation: tenutoalt
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: warning: script-stencil property must be pair: ()
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: warning: do not know how to interpret articulation: tenutoalt
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: warning: script-stencil property must be pair: ()
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <a, d fis>    
+                                     \tenutoAlt( a' <ais, cis fis> ais') } |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:656:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: warning: do not know how to interpret articulation: tenutoalt
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: warning: script-stencil property must be pair: ()
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: warning: do not know how to interpret articulation: tenutoalt
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: warning: script-stencil property must be pair: ()
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: programming error: no side-axis setting found for grob Script.
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:657:38: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    \repeat unfold 2 { <ais, cis fis>
+                                     \tenutoAlt( ais' <b, d fis> b') }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:662:20: warning: do not know how to interpret articulation: tenutoalt
+    <b, d fis>\mf  
+                   \tenutoAlt( b' <b, d   g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:662:20: warning: script-stencil property must be pair: ()
+    <b, d fis>\mf  
+                   \tenutoAlt( b' <b, d   g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:662:20: programming error: no side-axis setting found for grob Script.
+    <b, d fis>\mf  
+                   \tenutoAlt( b' <b, d   g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:662:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:662:20: programming error: no side-axis setting found for grob Script.
+    <b, d fis>\mf  
+                   \tenutoAlt( b' <b, d   g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:662:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:662:20: programming error: no side-axis setting found for grob Script.
+    <b, d fis>\mf  
+                   \tenutoAlt( b' <b, d   g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:662:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:662:20: programming error: no side-axis setting found for grob Script.
+    <b, d fis>\mf  
+                   \tenutoAlt( b' <b, d   g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:662:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:662:20: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    <b, d fis>\mf  
+                   \tenutoAlt( b' <b, d   g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:663:20: warning: do not know how to interpret articulation: tenutoalt
+    \oH <b, d g>\< 
+                   \tenutoAlt( b' <b, dis g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:663:20: warning: script-stencil property must be pair: ()
+    \oH <b, d g>\< 
+                   \tenutoAlt( b' <b, dis g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:663:20: programming error: no side-axis setting found for grob Script.
+    \oH <b, d g>\< 
+                   \tenutoAlt( b' <b, dis g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:663:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:663:20: programming error: no side-axis setting found for grob Script.
+    \oH <b, d g>\< 
+                   \tenutoAlt( b' <b, dis g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:663:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:663:20: programming error: no side-axis setting found for grob Script.
+    \oH <b, d g>\< 
+                   \tenutoAlt( b' <b, dis g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:663:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:663:20: programming error: no side-axis setting found for grob Script.
+    \oH <b, d g>\< 
+                   \tenutoAlt( b' <b, dis g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:663:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:663:20: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    \oH <b, d g>\< 
+                   \tenutoAlt( b' <b, dis g> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:664:20: warning: do not know how to interpret articulation: tenutoalt
+    <b, dis fis>   
+                   \tenutoAlt( b' <b, dis g> b') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:664:20: warning: script-stencil property must be pair: ()
+    <b, dis fis>   
+                   \tenutoAlt( b' <b, dis g> b') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:664:20: programming error: no side-axis setting found for grob Script.
+    <b, dis fis>   
+                   \tenutoAlt( b' <b, dis g> b') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:664:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:664:20: programming error: no side-axis setting found for grob Script.
+    <b, dis fis>   
+                   \tenutoAlt( b' <b, dis g> b') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:664:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:664:20: programming error: no side-axis setting found for grob Script.
+    <b, dis fis>   
+                   \tenutoAlt( b' <b, dis g> b') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:664:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:664:20: programming error: no side-axis setting found for grob Script.
+    <b, dis fis>   
+                   \tenutoAlt( b' <b, dis g> b') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:664:20: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:664:20: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    <b, dis fis>   
+                   \tenutoAlt( b' <b, dis g> b') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: warning: do not know how to interpret articulation: tenutoalt
+    <b, dis gis>
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: warning: script-stencil property must be pair: ()
+    <b, dis gis>
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: programming error: no side-axis setting found for grob Script.
+    <b, dis gis>
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: programming error: no side-axis setting found for grob Script.
+    <b, dis gis>
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: programming error: no side-axis setting found for grob Script.
+    <b, dis gis>
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: programming error: no side-axis setting found for grob Script.
+    <b, dis gis>
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    <b, dis gis>
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: programming error: no side-axis setting found for grob Script.
+    <b, dis gis>
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:667:17: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: warning: do not know how to interpret articulation: tenutoalt
+    <b, e g>    
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: warning: script-stencil property must be pair: ()
+    <b, e g>    
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: programming error: no side-axis setting found for grob Script.
+    <b, e g>    
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: programming error: no side-axis setting found for grob Script.
+    <b, e g>    
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: programming error: no side-axis setting found for grob Script.
+    <b, e g>    
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: programming error: no side-axis setting found for grob Script.
+    <b, e g>    
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+    <b, e g>    
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: programming error: no side-axis setting found for grob Script.
+    <b, e g>    
+                \tenutoAlt( b' <b, e gis> b')
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:668:17: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:6: warning: do not know how to interpret articulation: tenutoalt
+  d16
+     \tenutoAlt ( aes ees'-- f, e'-- d f\tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:6: warning: script-stencil property must be pair: ()
+  d16
+     \tenutoAlt ( aes ees'-- f, e'-- d f\tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:6: programming error: no side-axis setting found for grob Script.
+  d16
+     \tenutoAlt ( aes ees'-- f, e'-- d f\tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:6: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:6: programming error: no side-axis setting found for grob Script.
+  d16
+     \tenutoAlt ( aes ees'-- f, e'-- d f\tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:6: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:6: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  d16
+     \tenutoAlt ( aes ees'-- f, e'-- d f\tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:6: programming error: no side-axis setting found for grob Script.
+  d16
+     \tenutoAlt ( aes ees'-- f, e'-- d f\tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:6: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:41: warning: do not know how to interpret articulation: tenutoalt
+  d16\tenutoAlt ( aes ees'-- f, e'-- d f
+                                        \tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:41: warning: script-stencil property must be pair: ()
+  d16\tenutoAlt ( aes ees'-- f, e'-- d f
+                                        \tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:41: programming error: no side-axis setting found for grob Script.
+  d16\tenutoAlt ( aes ees'-- f, e'-- d f
+                                        \tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:41: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:41: programming error: no side-axis setting found for grob Script.
+  d16\tenutoAlt ( aes ees'-- f, e'-- d f
+                                        \tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:41: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:41: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  d16\tenutoAlt ( aes ees'-- f, e'-- d f
+                                        \tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:41: programming error: no side-axis setting found for grob Script.
+  d16\tenutoAlt ( aes ees'-- f, e'-- d f
+                                        \tenutoAlt aes,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:550:41: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { bis
+                        \tenutoAlt( fis' cis fis) } \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { bis
+                        \tenutoAlt( fis' cis fis) } \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { bis
+                        \tenutoAlt( fis' cis fis) } \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { bis
+                        \tenutoAlt( fis' cis fis) } \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { bis
+                        \tenutoAlt( fis' cis fis) } \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { bis
+                        \tenutoAlt( fis' cis fis) } \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: warning: do not know how to interpret articulation: tenutoalt
+  \repeat unfold 2 { bis
+                        \tenutoAlt( fis' cis fis) } \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: warning: script-stencil property must be pair: ()
+  \repeat unfold 2 { bis
+                        \tenutoAlt( fis' cis fis) } \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { bis
+                        \tenutoAlt( fis' cis fis) } \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: programming error: no side-axis setting found for grob Script.
+  \repeat unfold 2 { bis
+                        \tenutoAlt( fis' cis fis) } \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:562:25: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \repeat unfold 2 { bis
+                        \tenutoAlt( fis' cis fis) } \ct
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:563:10: warning: do not know how to interpret articulation: tenutoalt
+  cis    
+         \tenutoAlt( fis d fis       )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:563:10: warning: script-stencil property must be pair: ()
+  cis    
+         \tenutoAlt( fis d fis       )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:563:10: programming error: no side-axis setting found for grob Script.
+  cis    
+         \tenutoAlt( fis d fis       )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:563:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:563:10: programming error: no side-axis setting found for grob Script.
+  cis    
+         \tenutoAlt( fis d fis       )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:563:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:563:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  cis    
+         \tenutoAlt( fis d fis       )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:563:10: programming error: no side-axis setting found for grob Script.
+  cis    
+         \tenutoAlt( fis d fis       )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:563:10: continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:564:10: warning: do not know how to interpret articulation: tenutoalt
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:564:10: warning: script-stencil property must be pair: ()
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:564:10: programming error: no side-axis setting found for grob Script.
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:564:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:564:10: programming error: no side-axis setting found for grob Script.
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:564:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:564:10: programming error: no side-axis setting found for grob Script.
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:564:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:564:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  <cis e>
+         \tenutoAlt( fis <cis eis> g') |
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:565:10: warning: do not know how to interpret articulation: tenutoalt
+  <d eis>
+         \tenutoAlt( g <d fis> g     )
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:565:10: warning: script-stencil property must be pair: ()
+  <d eis>
+         \tenutoAlt( g <d fis> g     )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:565:10: programming error: no side-axis setting found for grob Script.
+  <d eis>
+         \tenutoAlt( g <d fis> g     )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:565:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:565:10: programming error: no side-axis setting found for grob Script.
+  <d eis>
+         \tenutoAlt( g <d fis> g     )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:565:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:565:10: programming error: no side-axis setting found for grob Script.
+  <d eis>
+         \tenutoAlt( g <d fis> g     )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:565:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:565:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  <d eis>
+         \tenutoAlt( g <d fis> g     )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:565:10: programming error: no side-axis setting found for grob Script.
+  <d eis>
+         \tenutoAlt( g <d fis> g     )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:565:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:566:14: warning: do not know how to interpret articulation: tenutoalt
+  \oH <d eis>
+             \tenutoAlt\<( gis <d fis> gis )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:566:14: warning: script-stencil property must be pair: ()
+  \oH <d eis>
+             \tenutoAlt\<( gis <d fis> gis )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:566:14: programming error: no side-axis setting found for grob Script.
+  \oH <d eis>
+             \tenutoAlt\<( gis <d fis> gis )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:566:14: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:566:14: programming error: no side-axis setting found for grob Script.
+  \oH <d eis>
+             \tenutoAlt\<( gis <d fis> gis )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:566:14: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:566:14: programming error: no side-axis setting found for grob Script.
+  \oH <d eis>
+             \tenutoAlt\<( gis <d fis> gis )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:566:14: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:566:14: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \oH <d eis>
+             \tenutoAlt\<( gis <d fis> gis )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:567:10: warning: do not know how to interpret articulation: tenutoalt
+  <d eis>
+         \tenutoAlt( gis <d fis>\mp a'  )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:567:10: warning: script-stencil property must be pair: ()
+  <d eis>
+         \tenutoAlt( gis <d fis>\mp a'  )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:567:10: programming error: no side-axis setting found for grob Script.
+  <d eis>
+         \tenutoAlt( gis <d fis>\mp a'  )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:567:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:567:10: programming error: no side-axis setting found for grob Script.
+  <d eis>
+         \tenutoAlt( gis <d fis>\mp a'  )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:567:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:567:10: programming error: no side-axis setting found for grob Script.
+  <d eis>
+         \tenutoAlt( gis <d fis>\mp a'  )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:567:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:567:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  <d eis>
+         \tenutoAlt( gis <d fis>\mp a'  )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:567:10: programming error: no side-axis setting found for grob Script.
+  <d eis>
+         \tenutoAlt( gis <d fis>\mp a'  )
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:567:10: continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:568:13: warning: do not know how to interpret articulation: tenutoalt
+  \oH eis\> 
+            \tenutoAlt( gis fis a\p     ) |
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:568:13: warning: script-stencil property must be pair: ()
+  \oH eis\> 
+            \tenutoAlt( gis fis a\p     ) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:568:13: programming error: no side-axis setting found for grob Script.
+  \oH eis\> 
+            \tenutoAlt( gis fis a\p     ) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:568:13: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:568:13: programming error: no side-axis setting found for grob Script.
+  \oH eis\> 
+            \tenutoAlt( gis fis a\p     ) |
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:568:13: continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:568:13: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  \oH eis\> 
+            \tenutoAlt( gis fis a\p     ) |
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:405:10: warning: do not know how to interpret articulation: tenutoalt
+  <a cis>
+         \tenutoAlt(\p^\< fis' <b, d>\! fis'
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:714:12: warning: do not know how to interpret articulation: tenutoalt
+        cis
+           \tenutoAlt\mp[(\< b]\!
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:405:10: warning: script-stencil property must be pair: ()
+  <a cis>
+         \tenutoAlt(\p^\< fis' <b, d>\! fis'
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:405:10: programming error: no side-axis setting found for grob Script.
+  <a cis>
+         \tenutoAlt(\p^\< fis' <b, d>\! fis'
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:405:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:405:10: programming error: no side-axis setting found for grob Script.
+  <a cis>
+         \tenutoAlt(\p^\< fis' <b, d>\! fis'
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:405:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:405:10: programming error: no side-axis setting found for grob Script.
+  <a cis>
+         \tenutoAlt(\p^\< fis' <b, d>\! fis'
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:405:10: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:714:12: warning: script-stencil property must be pair: ()
+        cis
+           \tenutoAlt\mp[(\< b]\!
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:714:12: programming error: no side-axis setting found for grob Script.
+        cis
+           \tenutoAlt\mp[(\< b]\!
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:714:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:714:12: programming error: no side-axis setting found for grob Script.
+        cis
+           \tenutoAlt\mp[(\< b]\!
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:714:12: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:405:10: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+  <a cis>
+         \tenutoAlt(\p^\< fis' <b, d>\! fis'
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:714:12: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+        cis
+           \tenutoAlt\mp[(\< b]\!
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:16: warning: do not know how to interpret articulation: tenutoalt
+        \ct b\p
+               \tenutoAlt[( fis']) cis\tenutoAlt[( gis'])
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:16: warning: script-stencil property must be pair: ()
+        \ct b\p
+               \tenutoAlt[( fis']) cis\tenutoAlt[( gis'])
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:16: programming error: no side-axis setting found for grob Script.
+        \ct b\p
+               \tenutoAlt[( fis']) cis\tenutoAlt[( gis'])
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:16: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:16: programming error: no side-axis setting found for grob Script.
+        \ct b\p
+               \tenutoAlt[( fis']) cis\tenutoAlt[( gis'])
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:16: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:16: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+        \ct b\p
+               \tenutoAlt[( fis']) cis\tenutoAlt[( gis'])
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:16: programming error: no side-axis setting found for grob Script.
+        \ct b\p
+               \tenutoAlt[( fis']) cis\tenutoAlt[( gis'])
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:16: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:39: warning: do not know how to interpret articulation: tenutoalt
+        \ct b\p\tenutoAlt[( fis']) cis
+                                      \tenutoAlt[( gis'])
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:39: warning: script-stencil property must be pair: ()
+        \ct b\p\tenutoAlt[( fis']) cis
+                                      \tenutoAlt[( gis'])
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:39: programming error: no side-axis setting found for grob Script.
+        \ct b\p\tenutoAlt[( fis']) cis
+                                      \tenutoAlt[( gis'])
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:39: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:39: programming error: no side-axis setting found for grob Script.
+        \ct b\p\tenutoAlt[( fis']) cis
+                                      \tenutoAlt[( gis'])
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:39: continuing, cross fingers
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.ip7AoaByMy/ly/rach-prelude23-01/rach-prelude23-01.ly:716:39: warning: Ignoring grob for slur: Script.  avoid-slur not set?
+        \ct b\p\tenutoAlt[( fis']) cis
+                                      \tenutoAlt[( gis'])
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+programming error: articulation-type must be a symbol since 2.23.6: "tenuto"
+continuing, cross fingers
+warning: do not know how to interpret articulation: "tenuto"
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+warning: script-stencil property must be pair: ()
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+programming error: no side-axis setting found for grob Script.
+continuing, cross fingers
+/nix/store/p5a1wj2hpx7bnrmam9ixvf3zhcpilx47-lilypond-2.26.0/share/lilypond/2.26.0/ly/init.ly:66:2: error: Guile signaled an error for the expression beginning here
+#
+ (let ((book-handler (if (defined? 'default-toplevel-book-handler)
+In procedure zero?: Wrong type argument in position 1: ()

@@ -1,0 +1,51 @@
+
+Not smart enough to convert minimum-Y-extent.
+Vertical spacing no longer depends on the Y-extent of a VerticalAxisGroup.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert page-top-space.
+Please refer to the manual for details, and update manually.
+
+Vertical spacing changes might affect user-defined contexts.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert markup in repeatCommands.
+
+Markups inside repeatCommands are no longer automatically typeset in
+a music font. Use the \volta-number command where needed. Example
+replacements:
+
+  \set Score.repeatCommands = #'((volta "ad lib."))
+  [does not need conversion]
+
+  \set Score.repeatCommands = #'((volta "1.2."))
+  -> \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "1.2." #}))
+
+  \set Score.repeatCommands = #'((volta "1.2. ad lib."))
+  -> \set Score.repeatCommands = #`((volta ,#{ \markup { \volta-number "1.2." ad lib. } #}))
+### run paper=a4 file=UsquequoDomine.ly
+/home/runner/work/_temp/nix-shell.N73HtG/tmp.MCauEM2ibm/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.N73HtG/tmp.MCauEM2ibm/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/A/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.N73HtG/tmp.MCauEM2ibm/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/B/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+WARNING: (#{ g103}#): `vspace-markup' imported from both (lily) and (#{ g95}#)
+### run paper=letter file=UsquequoDomine.ly
+/home/runner/work/_temp/nix-shell.N73HtG/tmp.MCauEM2ibm/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.N73HtG/tmp.MCauEM2ibm/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/A/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.N73HtG/tmp.MCauEM2ibm/ly/UsquequoDomine/UsquequoDomine-lys/UsquequoDomine/B/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+WARNING: (#{ g103}#): `vspace-markup' imported from both (lily) and (#{ g95}#)

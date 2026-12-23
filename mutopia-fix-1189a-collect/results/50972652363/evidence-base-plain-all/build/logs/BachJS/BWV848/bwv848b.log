@@ -1,0 +1,34 @@
+
+Not smart enough to convert VerticalAlignment #'forced-distance.
+Use the `alignment-offsets' sub-property of
+NonMusicalPaperColumn #'line-break-system-details
+to set fixed distances between staves.
+
+Not smart enough to convert override-auto-beam-setting.
+    Autobeam settings are now overriden with \overrideBeamSettings.
+Please refer to the manual for details, and update manually.
+### run paper=a4 file=bwv848b.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.va9GW8LoZU/ly/bwv848b/bwv848b.ly:241:4: error: Guile signaled an error for the expression beginning here
+  #
+   (if (equal? paper-width (* 8.5 in)) (define letter #t) (define system-count 19))
+Syntax error:
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.va9GW8LoZU/ly/bwv848b/bwv848b.ly:241:38: definition in expression context, where definitions are not allowed, in form (define letter #t)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.va9GW8LoZU/ly/bwv848b/bwv848b.ly:242:4: error: Guile signaled an error for the expression beginning here
+  #
+   (if (equal? paper-width (* 210 mm)) (define system-count 14))
+Syntax error:
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.va9GW8LoZU/ly/bwv848b/bwv848b.ly:242:38: definition in expression context, where definitions are not allowed, in form (define system-count 14)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.va9GW8LoZU/ly/bwv848b/bwv848b.ly:253:6: error: Guile signaled an error for the expression beginning here
+    #
+     (override-auto-beam-setting '(end * * * *) 1 4 'PianoStaff)
+Unbound variable: override-auto-beam-setting
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.va9GW8LoZU/ly/bwv848b/bwv848b.ly:254:6: error: Guile signaled an error for the expression beginning here
+    #
+     (override-auto-beam-setting '(end * * * *) 1 2 'PianoStaff)
+Unbound variable: override-auto-beam-setting
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.va9GW8LoZU/ly/bwv848b/bwv848b.ly:255:6: error: Guile signaled an error for the expression beginning here
+    #
+     (override-auto-beam-setting '(end * * * *) 3 4 'PianoStaff)
+Unbound variable: override-auto-beam-setting
+warning: the property 'forced-distance' does not exist (perhaps a typing error)
+fatal error: failed files: "bwv848b.ly"

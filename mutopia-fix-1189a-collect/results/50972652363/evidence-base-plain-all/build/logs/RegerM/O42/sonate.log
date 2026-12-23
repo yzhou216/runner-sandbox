@@ -1,0 +1,97 @@
+
+Not smart enough to convert beatLength.
+Use baseMoment and beatStructure.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert subdivideBeams.
+
+Context property 'subdivideBeams' used to rely on the value of
+'baseMoment' for the minimum subdivision interval.  Now, separate
+properties 'minimumBeamSubdivisionInterval',
+'maximumBeamSubdivisionInterval', and 'respectIncompleteBeams'
+specifically control beam subdivision intervals, whereas 'baseMoment' no
+longer has an effect.  The value of 'baseMoment' may implicitly change
+whenever a time signature changes or is first set, so preserving past
+behavior requires setting 'minimumBeamSubdivisionInterval' to the same
+value of 'baseMoment', even at each implicit setting of 'baseMoment',
+and setting 'respectIncompleteBeams' to true.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert edge-text settings for TextSpanner.
+Use
+
+	\override TextSpanner #'bound-details #'right #'text = <right-text>
+	\override TextSpanner #'bound-details #'left #'text = <left-text>
+
+Not smart enough to convert staff-padding.
+
+staff-padding now controls the distance to the baseline, not the nearest point.
+
+Not smart enough to convert edge-text settings for TextSpanner.
+Use
+
+	\override TextSpanner #'bound-details #'right #'text = <right-text>
+	\override TextSpanner #'bound-details #'left #'text = <left-text>
+
+Not smart enough to convert staff-padding.
+
+staff-padding now controls the distance to the baseline, not the nearest point.
+
+Not smart enough to convert subdivideBeams.
+
+Context property 'subdivideBeams' used to rely on the value of
+'baseMoment' for the minimum subdivision interval.  Now, separate
+properties 'minimumBeamSubdivisionInterval',
+'maximumBeamSubdivisionInterval', and 'respectIncompleteBeams'
+specifically control beam subdivision intervals, whereas 'baseMoment' no
+longer has an effect.  The value of 'baseMoment' may implicitly change
+whenever a time signature changes or is first set, so preserving past
+behavior requires setting 'minimumBeamSubdivisionInterval' to the same
+value of 'baseMoment', even at each implicit setting of 'baseMoment',
+and setting 'respectIncompleteBeams' to true.
+Please refer to the manual for details, and update manually.
+### run paper=a4 file=sonate.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.5qqGNI4VOX/ly/sonate/sonate-lys/functions.ly:45:2: error: Guile signaled an error for the expression beginning here
+#
+ (define-music-function (music text vert horiz) (ly:music? string? number? number?)
+Syntax error:
+unknown location: source expression failed to match any pattern in form (vert . horiz)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+warning: the property 'beatLength' does not exist (perhaps a typing error)
+fatal error: failed files: "sonate.ly"

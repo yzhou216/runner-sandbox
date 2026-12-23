@@ -1,0 +1,21 @@
+
+Not smart enough to convert VerticalAlignment #'forced-distance.
+Use the `alignment-offsets' sub-property of
+NonMusicalPaperColumn #'line-break-system-details
+to set fixed distances between staves.
+### run paper=a4 file=bwv849b.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.sMgWvCcg0q/ly/bwv849b/bwv849b.ly:730:4: error: Guile signaled an error for the expression beginning here
+  #
+   (if (equal? paper-width (* 8.5 in)) (define system-count 18))
+Syntax error:
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.sMgWvCcg0q/ly/bwv849b/bwv849b.ly:730:38: definition in expression context, where definitions are not allowed, in form (define system-count 18)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.sMgWvCcg0q/ly/bwv849b/bwv849b.ly:731:4: error: Guile signaled an error for the expression beginning here
+  #
+   (if (equal? paper-width (* 210 mm)) (define system-count 19))
+Syntax error:
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.sMgWvCcg0q/ly/bwv849b/bwv849b.ly:731:38: definition in expression context, where definitions are not allowed, in form (define system-count 19)
+warning: the property 'forced-distance' does not exist (perhaps a typing error)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.sMgWvCcg0q/ly/bwv849b/bwv849b.ly:541:3: warning: too many colliding rests
+  
+  r
+fatal error: failed files: "bwv849b.ly"

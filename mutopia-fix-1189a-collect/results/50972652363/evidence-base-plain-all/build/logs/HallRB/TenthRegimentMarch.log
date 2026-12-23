@@ -1,0 +1,7 @@
+### run paper=a4 file=TenthRegBaritoneBC.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.TpkNUCfxV6/ly/TenthRegimentMarch/TenthRegimentMarch-lys/changePitch.ly:217:2: error: Guile signaled an error for the expression beginning here
+#
+ (if (and (defined? 'cPCheckForTies)
+Syntax error:
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.TpkNUCfxV6/ly/TenthRegimentMarch/TenthRegimentMarch-lys/changePitch.ly:219:5: definition in expression context, where definitions are not allowed, in form (define check-for-ties (lambda (pattern) pattern))
+fatal error: failed files: "TenthRegBaritoneBC.ly"

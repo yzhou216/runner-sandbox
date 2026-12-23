@@ -1,0 +1,47 @@
+### run paper=a4 file=DialogusInterJesumEtHominem.ly
+
+Fontconfig error: No writable cache directories
+	/home/runner/.cache/fontconfig
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/A/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/B/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/C/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/D/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/E/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+WARNING: (#{ g103}#): `vspace-markup' imported from both (lily) and (#{ g95}#)
+### run paper=letter file=DialogusInterJesumEtHominem.ly
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/A/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/B/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/C/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/D/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.wDvpCa/tmp.hdjyhNHUol/ly/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/DialogusInterJesumEtHominem/E/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+WARNING: (#{ g103}#): `vspace-markup' imported from both (lily) and (#{ g95}#)

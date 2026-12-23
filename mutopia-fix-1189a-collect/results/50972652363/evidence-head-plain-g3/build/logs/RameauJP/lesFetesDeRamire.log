@@ -1,0 +1,261 @@
+
+Not smart enough to convert minimum-Y-extent.
+Vertical spacing no longer depends on the Y-extent of a VerticalAxisGroup.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert page-top-space.
+Please refer to the manual for details, and update manually.
+
+Vertical spacing changes might affect user-defined contexts.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert markup in repeatCommands.
+
+Markups inside repeatCommands are no longer automatically typeset in
+a music font. Use the \volta-number command where needed. Example
+replacements:
+
+  \set Score.repeatCommands = #'((volta "ad lib."))
+  [does not need conversion]
+
+  \set Score.repeatCommands = #'((volta "1.2."))
+  -> \set Score.repeatCommands = #`((volta ,#{ \markup \volta-number "1.2." #}))
+
+  \set Score.repeatCommands = #'((volta "1.2. ad lib."))
+  -> \set Score.repeatCommands = #`((volta ,#{ \markup { \volta-number "1.2." ad lib. } #}))
+### run paper=a4 file=lesFetesDeRamire.ly
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BAfatime/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BBfatimeIsbe/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CAguerrier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CBchoeur/score.ily:23:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CDguerrier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CFguerriers/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CHchoeur/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/DAfatimeIsbe/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/EBdevin/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/ECdevin/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/FAisbeFatime/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GAramireFatime/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GBramire/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GCramire/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HBgraces/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HDgrace/score.ily:27:15: warning: unterminated tie
+      \global 
+              \includeNotes "grace"
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HDgrace/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HDgrace/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+    
+    \new StaffGroupNoBracket <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HEariette/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HEariette/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+    
+    \new StaffGroupNoBracket <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HGmenuet/score.ily:4:15: warning: already have slur
+      \global 
+              \includeNotes "dessus1"
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HGmenuet/score.ily:4:15: warning: already have slur
+      \global 
+              \includeNotes "dessus1"
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HHgrace/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HJgrace/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HKchoeur/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HLramire/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HMfatime/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily:9:17: warning: bar check failed at: -1/2
+        \global 
+                \includeNotes "voix-haute-contre"
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily:9:17: warning: bar check failed at: -1/2
+        \global 
+                \includeNotes "voix-haute-contre"
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HQramire/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+warning: MIDI channel wrapped around
+warning: remapping modulo 16
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HSramire/score.ily:18:28: warning: already have slur
+      \newStaff << \global 
+                           \includeNotes "violons" >>
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HSramire/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HUramireGuerrier/score.ily:17:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HYramire/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+programming error: Going back in MIDI time.
+continuing, cross fingers
+WARNING: (#{ g99}#): `vspace-markup' imported from both (lily) and (#{ g95}#)
+WARNING: (#{ g100}#): `vspace-markup' imported from both (lily) and (#{ g95}#)
+WARNING: (#{ g104}#): `vspace-markup' imported from both (lily) and (#{ g95}#)
+### run paper=letter file=lesFetesDeRamire.ly
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BAfatime/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/BBfatimeIsbe/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CAguerrier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CBchoeur/score.ily:23:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CDguerrier/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CFguerriers/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/CHchoeur/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/DAfatimeIsbe/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/EBdevin/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/ECdevin/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/FAisbeFatime/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GAramireFatime/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GBramire/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/GCramire/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HBgraces/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HDgrace/score.ily:27:15: warning: unterminated tie
+      \global 
+              \includeNotes "grace"
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HDgrace/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HDgrace/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+    
+    \new StaffGroupNoBracket <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HEariette/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HEariette/score.ily:3:5: warning: cannot create context: StaffGroupNoBracket
+    
+    \new StaffGroupNoBracket <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HGmenuet/score.ily:4:15: warning: already have slur
+      \global 
+              \includeNotes "dessus1"
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HGmenuet/score.ily:4:15: warning: already have slur
+      \global 
+              \includeNotes "dessus1"
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HHgrace/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HJgrace/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HKchoeur/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HLramire/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HMfatime/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily:9:17: warning: bar check failed at: -1/2
+        \global 
+                \includeNotes "voix-haute-contre"
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily:9:17: warning: bar check failed at: -1/2
+        \global 
+                \includeNotes "voix-haute-contre"
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HQramire/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+warning: MIDI channel wrapped around
+warning: remapping modulo 16
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HSramire/score.ily:18:28: warning: already have slur
+      \newStaff << \global 
+                           \includeNotes "violons" >>
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HSramire/score.ily:3:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HUramireGuerrier/score.ily:17:5: warning: cannot create context: StaffGroupNoBar
+    
+    \new StaffGroupNoBar <<
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.9ctLT6ihTr/ly/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HYramire/score.ily:2:3: warning: cannot create context: StaffGroupNoBar
+  
+  \new StaffGroupNoBar <<
+programming error: Going back in MIDI time.
+continuing, cross fingers
+WARNING: (#{ g99}#): `vspace-markup' imported from both (lily) and (#{ g95}#)
+WARNING: (#{ g100}#): `vspace-markup' imported from both (lily) and (#{ g95}#)
+WARNING: (#{ g104}#): `vspace-markup' imported from both (lily) and (#{ g95}#)

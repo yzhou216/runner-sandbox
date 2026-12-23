@@ -1,0 +1,7 @@
+### run paper=a4 file=bwv875a.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.oo9pfhEtUC/ly/bwv875a/bwv875a.ly:191:4: error: Guile signaled an error for the expression beginning here
+  #
+   (if (equal? paper-width (* 8.5 in))
+Syntax error:
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.oo9pfhEtUC/ly/bwv875a/bwv875a.ly:192:7: definition in expression context, where definitions are not allowed, in form (define system-count 12)
+fatal error: failed files: "bwv875a.ly"

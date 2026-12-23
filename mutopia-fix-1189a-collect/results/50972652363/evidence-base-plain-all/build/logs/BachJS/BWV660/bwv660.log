@@ -1,0 +1,42 @@
+
+Not smart enough to convert override-auto-beam-setting.
+    Autobeam settings are now reverted with \revertBeamSettings.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert head-separation.
+Adjust settings for top-system-spacing instead.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert foot-separation.
+Adjust settings for last-bottom-spacing instead.
+Please refer to the manual for details, and update manually.
+### run paper=a4 file=bwv660.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.YiEvbp4A9q/ly/bwv660/bwv660.ly:46:2: error: Guile signaled an error for the expression beginning here
+#
+ (set-script-property "mordent" 'avoid-slur 'outside)
+In procedure cdr: Wrong type argument in position 1 (expecting pair): #f
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.YiEvbp4A9q/ly/bwv660/bwv660.ly:47:2: error: Guile signaled an error for the expression beginning here
+#
+ (set-script-property "prall" 'avoid-slur 'outside)
+In procedure cdr: Wrong type argument in position 1 (expecting pair): #f
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.YiEvbp4A9q/ly/bwv660/bwv660.ly:48:2: error: Guile signaled an error for the expression beginning here
+#
+ (set-script-property "prallprall" 'avoid-slur 'outside)
+In procedure cdr: Wrong type argument in position 1 (expecting pair): #f
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.YiEvbp4A9q/ly/bwv660/bwv660.ly:57:6: error: Guile signaled an error for the expression beginning here
+    #
+     (revert-auto-beam-setting '(end 1 32 4 4) 1 8)
+Unbound variable: revert-auto-beam-setting
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.YiEvbp4A9q/ly/bwv660/bwv660.ly:58:6: error: Guile signaled an error for the expression beginning here
+    #
+     (revert-auto-beam-setting '(end 1 32 4 4) 3 8)
+Unbound variable: revert-auto-beam-setting
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.YiEvbp4A9q/ly/bwv660/bwv660.ly:59:6: error: Guile signaled an error for the expression beginning here
+    #
+     (revert-auto-beam-setting '(end 1 32 4 4) 5 8)
+Unbound variable: revert-auto-beam-setting
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.YiEvbp4A9q/ly/bwv660/bwv660.ly:60:6: error: Guile signaled an error for the expression beginning here
+    #
+     (revert-auto-beam-setting '(end 1 32 4 4) 7 8)
+Unbound variable: revert-auto-beam-setting
+fatal error: failed files: "bwv660.ly"

@@ -1,0 +1,12 @@
+### run paper=a4 file=bwv848a.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.cbp5poCaUU/ly/bwv848a/bwv848a.ly:299:4: error: Guile signaled an error for the expression beginning here
+  #
+   (if (equal? paper-width (* 8.5 in)) (define system-count 12))
+Syntax error:
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.cbp5poCaUU/ly/bwv848a/bwv848a.ly:299:38: definition in expression context, where definitions are not allowed, in form (define system-count 12)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.cbp5poCaUU/ly/bwv848a/bwv848a.ly:300:4: error: Guile signaled an error for the expression beginning here
+  #
+   (if (equal? paper-width (* 210 mm)) (define system-count 14))
+Syntax error:
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.cbp5poCaUU/ly/bwv848a/bwv848a.ly:300:38: definition in expression context, where definitions are not allowed, in form (define system-count 14)
+fatal error: failed files: "bwv848a.ly"

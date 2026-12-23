@@ -1,0 +1,16 @@
+### run paper=a4 file=rach-prelude23-06.ly
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.b5xwob6rez/ly/rach-prelude23-06/rach-prelude23-06.ly:581:61: warning: no viable initial configuration found: may not find good beam slope
+      \once \override Beam.auto-knee-gap = 0 \oH \absolute <
+                                                            f, f,,>\>
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.b5xwob6rez/ly/rach-prelude23-06/rach-prelude23-06.ly:716:3: warning: no viable initial configuration found: may not find good beam slope
+  
+  g bes) \toRH c( d ees c f fis |
+### run paper=letter file=rach-prelude23-06.ly
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.b5xwob6rez/ly/rach-prelude23-06/rach-prelude23-06.ly:581:61: warning: no viable initial configuration found: may not find good beam slope
+      \once \override Beam.auto-knee-gap = 0 \oH \absolute <
+                                                            f, f,,>\>
+warning: compressing over-full page by 8.0 staff-spaces
+warning: page 3 has been compressed
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.b5xwob6rez/ly/rach-prelude23-06/rach-prelude23-06.ly:716:3: warning: no viable initial configuration found: may not find good beam slope
+  
+  g bes) \toRH c( d ees c f fis |

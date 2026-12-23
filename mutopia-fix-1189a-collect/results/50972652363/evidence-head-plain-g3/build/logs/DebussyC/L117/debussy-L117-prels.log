@@ -1,0 +1,20 @@
+### run paper=a4 file=debussy-L117-prels.ly
+warning: compressing over-full page by 7.7 staff-spaces
+warning: page 5 has been compressed
+### run paper=letter file=debussy-L117-prels.ly
+### run paper=a4 file=debussy-L117-prels-midi.ly
+warning: stealing the entirety of a note's time
+warning: stealing the entirety of a note's time
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.i5hdDqlzm5/ly/debussy-L117-prels/debussy-L117-prels-lys/debussy-L117-prels-midi.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility
+### run paper=letter file=debussy-L117-prels-midi.ly
+warning: stealing the entirety of a note's time
+warning: stealing the entirety of a note's time
+/home/runner/work/_temp/nix-shell.ZuawOt/tmp.i5hdDqlzm5/ly/debussy-L117-prels/debussy-L117-prels-lys/debussy-L117-prels-midi.ly:1: warning: no \version statement found, please add
+
+\version "2.26.0"
+
+for future compatibility

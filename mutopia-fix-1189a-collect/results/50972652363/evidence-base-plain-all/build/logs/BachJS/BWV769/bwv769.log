@@ -1,0 +1,208 @@
+
+tupletNumberFormatFunction has been removed. Use #'text property on TupletNumber
+
+Not smart enough to convert override-auto-beam-setting.
+    Autobeam settings are now reverted with \revertBeamSettings.
+Please refer to the manual for details, and update manually.
+
+tupletNumberFormatFunction has been removed. Use #'text property on TupletNumber
+
+Not smart enough to convert override-auto-beam-setting.
+    Autobeam settings are now reverted with \revertBeamSettings.
+Please refer to the manual for details, and update manually.
+### run paper=a4 file=bwv769-a4.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:47:2: error: Guile signaled an error for the expression beginning here
+#
+ (set-script-property "mordent"    'avoid-slur 'outside)
+In procedure cdr: Wrong type argument in position 1 (expecting pair): #f
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:48:2: error: Guile signaled an error for the expression beginning here
+#
+ (set-script-property "prall"      'avoid-slur 'outside)
+In procedure cdr: Wrong type argument in position 1 (expecting pair): #f
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:49:2: error: Guile signaled an error for the expression beginning here
+#
+ (set-script-property "prallprall" 'avoid-slur 'outside)
+In procedure cdr: Wrong type argument in position 1 (expecting pair): #f
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:50:2: error: Guile signaled an error for the expression beginning here
+#
+ (set-script-property "prallprall" 'avoid-slur 'outside)
+In procedure cdr: Wrong type argument in position 1 (expecting pair): #f
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:447:6: error: Guile signaled an error for the expression beginning here
+    #
+     (revert-auto-beam-setting '(end 1 32 4 4) 1 8)
+Unbound variable: revert-auto-beam-setting
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:448:6: error: Guile signaled an error for the expression beginning here
+    #
+     (revert-auto-beam-setting '(end 1 32 4 4) 3 8)
+Unbound variable: revert-auto-beam-setting
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:449:6: error: Guile signaled an error for the expression beginning here
+    #
+     (revert-auto-beam-setting '(end 1 32 4 4) 5 8)
+Unbound variable: revert-auto-beam-setting
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:450:6: error: Guile signaled an error for the expression beginning here
+    #
+     (revert-auto-beam-setting '(end 1 32 4 4) 7 8)
+Unbound variable: revert-auto-beam-setting
+warning: the property 'tupletNumberFormatFunction' does not exist (perhaps a typing error)
+warning: the property 'tupletNumberFormatFunction' does not exist (perhaps a typing error)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:347:13: warning: this Voice needs a \voiceXx or \shiftXx setting
+    \stemUp 
+            b16 a g a g f e f \appoggiatura f g2\mordent\fermata
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:839:53: warning: this Voice needs a \voiceXx or \shiftXx setting
+    \once \override Stem.extra-offset = #'(0.7 . 0) 
+                                                    g2
+warning: MIDI channel wrapped around
+warning: remapping modulo 16
+warning: MIDI channel wrapped around
+warning: remapping modulo 16
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:57:13: warning: cannot find context to change to: Staff = right
+staffup = { 
+            \change Staff = "right" \halsdown }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:57:13: warning: cannot find context to change to: Staff = right
+staffup = { 
+            \change Staff = "right" \halsdown }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:56:15: warning: cannot find context to change to: Staff = left
+staffdown = { 
+              \change Staff = "left" \halsup }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:56:15: warning: cannot find context to change to: Staff = left
+staffdown = { 
+              \change Staff = "left" \halsup }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:57:13: warning: cannot find context to change to: Staff = right
+staffup = { 
+            \change Staff = "right" \halsdown }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:57:13: warning: cannot find context to change to: Staff = right
+staffup = { 
+            \change Staff = "right" \halsdown }
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:508:5: warning: cannot resolve rest collision: rest direction not set
+    
+    f2\rest c'8\rest g c e
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:508:5: warning: cannot resolve rest collision: rest direction not set
+    
+    f2\rest c'8\rest g c e
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:857:5: warning: cannot resolve rest collision: rest direction not set
+    
+    g4\rest h' c d
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:857:5: warning: cannot resolve rest collision: rest direction not set
+    
+    g4\rest h' c d
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:860:8: warning: cannot resolve rest collision: rest direction not set
+    h4 
+       d\rest e2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:860:8: warning: cannot resolve rest collision: rest direction not set
+    h4 
+       d\rest e2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:860:15: warning: cannot resolve rest collision: rest direction not set
+    h4 d\rest 
+              e2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:860:15: warning: cannot resolve rest collision: rest direction not set
+    h4 d\rest 
+              e2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:808:5: warning: cannot resolve rest collision: rest direction not set
+    
+    h2\rest h8\rest e,16 fis g8 a
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:808:5: warning: cannot resolve rest collision: rest direction not set
+    
+    h2\rest h8\rest e,16 fis g8 a
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:863:8: warning: cannot resolve rest collision: rest direction not set
+    g4 
+       d\rest e2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:863:8: warning: cannot resolve rest collision: rest direction not set
+    g4 
+       d\rest e2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:863:15: warning: cannot resolve rest collision: rest direction not set
+    g4 d\rest 
+              e2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:863:15: warning: cannot resolve rest collision: rest direction not set
+    g4 d\rest 
+              e2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:811:5: warning: cannot resolve rest collision: rest direction not set
+    
+    h2\rest h8\rest f4 g8~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:811:5: warning: cannot resolve rest collision: rest direction not set
+    
+    h2\rest h8\rest f4 g8~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:819:24: warning: cannot resolve rest collision: rest direction not set
+    \staffup \dotsDown 
+                       g,2\rest d4\rest e8\rest a~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:819:24: warning: cannot resolve rest collision: rest direction not set
+    \staffup \dotsDown 
+                       g,2\rest d4\rest e8\rest a~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:819:33: warning: cannot resolve rest collision: rest direction not set
+    \staffup \dotsDown g,2\rest 
+                                d4\rest e8\rest a~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:819:33: warning: cannot resolve rest collision: rest direction not set
+    \staffup \dotsDown g,2\rest 
+                                d4\rest e8\rest a~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:868:5: warning: cannot resolve rest collision: rest direction not set
+    
+    e2\rest d4\rest h
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:868:5: warning: cannot resolve rest collision: rest direction not set
+    
+    e2\rest d4\rest h
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:868:13: warning: cannot resolve rest collision: rest direction not set
+    e2\rest 
+            d4\rest h
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:868:13: warning: cannot resolve rest collision: rest direction not set
+    e2\rest 
+            d4\rest h
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:821:31: warning: cannot resolve rest collision: rest direction not set
+    c8\rest f!~ f16 e d8 c g' 
+                              d4\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:821:31: warning: cannot resolve rest collision: rest direction not set
+    c8\rest f!~ f16 e d8 c g' 
+                              d4\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:822:5: warning: cannot resolve rest collision: rest direction not set
+    
+    g2\rest d4\rest e8\rest a~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:822:5: warning: cannot resolve rest collision: rest direction not set
+    
+    g2\rest d4\rest e8\rest a~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:822:13: warning: cannot resolve rest collision: rest direction not set
+    g2\rest 
+            d4\rest e8\rest a~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:822:13: warning: cannot resolve rest collision: rest direction not set
+    g2\rest 
+            d4\rest e8\rest a~
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:825:15: warning: cannot resolve rest collision: rest direction not set
+    d8 c h4 c 
+              c\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:825:15: warning: cannot resolve rest collision: rest direction not set
+    d8 c h4 c 
+              c\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:720:5: warning: cannot resolve rest collision: rest direction not set
+    
+    h'2\rest h4\rest e,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:720:5: warning: cannot resolve rest collision: rest direction not set
+    
+    h'2\rest h4\rest e,
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:829:12: warning: cannot resolve rest collision: rest direction not set
+    fis8 e 
+           d4\rest g2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:829:12: warning: cannot resolve rest collision: rest direction not set
+    fis8 e 
+           d4\rest g2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:829:20: warning: cannot resolve rest collision: rest direction not set
+    fis8 e d4\rest 
+                   g2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:829:20: warning: cannot resolve rest collision: rest direction not set
+    fis8 e d4\rest 
+                   g2\rest
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:831:5: warning: cannot resolve rest collision: rest direction not set
+    
+    d4\rest e8\rest a~ a g4 f!16 e
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:831:5: warning: cannot resolve rest collision: rest direction not set
+    
+    d4\rest e8\rest a~ a g4 f!16 e
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:835:8: warning: cannot resolve rest collision: rest direction not set
+    e4 
+       e\rest e\rest e4
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:835:8: warning: cannot resolve rest collision: rest direction not set
+    e4 
+       e\rest e\rest e4
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:835:15: warning: cannot resolve rest collision: rest direction not set
+    e4 e\rest 
+              e\rest e4
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.dEYLb0vohH/ly/bwv769/bwv769-lys/bwv769-a4.ly:835:15: warning: cannot resolve rest collision: rest direction not set
+    e4 e\rest 
+              e\rest e4
+fatal error: failed files: "bwv769-a4.ly"

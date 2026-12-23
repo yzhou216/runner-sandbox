@@ -1,0 +1,42 @@
+
+Not smart enough to convert beatLength.
+Use baseMoment and beatStructure.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert subdivideBeams.
+
+Context property 'subdivideBeams' used to rely on the value of
+'baseMoment' for the minimum subdivision interval.  Now, separate
+properties 'minimumBeamSubdivisionInterval',
+'maximumBeamSubdivisionInterval', and 'respectIncompleteBeams'
+specifically control beam subdivision intervals, whereas 'baseMoment' no
+longer has an effect.  The value of 'baseMoment' may implicitly change
+whenever a time signature changes or is first set, so preserving past
+behavior requires setting 'minimumBeamSubdivisionInterval' to the same
+value of 'baseMoment', even at each implicit setting of 'baseMoment',
+and setting 'respectIncompleteBeams' to true.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert subdivideBeams.
+
+Context property 'subdivideBeams' used to rely on the value of
+'baseMoment' for the minimum subdivision interval.  Now, separate
+properties 'minimumBeamSubdivisionInterval',
+'maximumBeamSubdivisionInterval', and 'respectIncompleteBeams'
+specifically control beam subdivision intervals, whereas 'baseMoment' no
+longer has an effect.  The value of 'baseMoment' may implicitly change
+whenever a time signature changes or is first set, so preserving past
+behavior requires setting 'minimumBeamSubdivisionInterval' to the same
+value of 'baseMoment', even at each implicit setting of 'baseMoment',
+and setting 'respectIncompleteBeams' to true.
+Please refer to the manual for details, and update manually.
+### run paper=a4 file=sonate2.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.zQTepzqSJr/ly/sonate2/sonate2-lys/functions.ly:46:2: error: Guile signaled an error for the expression beginning here
+#
+ (define-music-function (music text vert horiz) (ly:music? string? number? number?)
+Syntax error:
+unknown location: source expression failed to match any pattern in form (vert . horiz)
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.zQTepzqSJr/ly/sonate2/sonate2-lys/music.3.ly:160:14: warning: unterminated crescendo
+      fs16(\f
+             \< e) d8-. cs-. b-. e-. d-. |
+fatal error: failed files: "sonate2.ly"

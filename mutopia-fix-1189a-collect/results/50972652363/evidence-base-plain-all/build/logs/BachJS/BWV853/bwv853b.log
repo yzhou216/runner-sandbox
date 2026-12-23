@@ -1,0 +1,13 @@
+
+Not smart enough to convert VerticalAlignment #'forced-distance.
+Use the `alignment-offsets' sub-property of
+NonMusicalPaperColumn #'line-break-system-details
+to set fixed distances between staves.
+### run paper=a4 file=bwv853b.ly
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.9cG9Udijmi/ly/bwv853b/bwv853b.ly:369:4: error: Guile signaled an error for the expression beginning here
+  #
+   (if (equal? paper-width (* 210 mm)) (define system-count 19))
+Syntax error:
+/home/runner/work/_temp/nix-shell.vzgXDo/tmp.9cG9Udijmi/ly/bwv853b/bwv853b.ly:369:38: definition in expression context, where definitions are not allowed, in form (define system-count 19)
+warning: the property 'forced-distance' does not exist (perhaps a typing error)
+fatal error: failed files: "bwv853b.ly"
