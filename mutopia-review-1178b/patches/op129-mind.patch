@@ -1,0 +1,10 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly	2026-12-24 02:44:05.441022852 -0800
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly	2026-12-24 02:44:05.444022792 -0800
+@@ -113,7 +113,6 @@
+     \context { \Staff \RemoveEmptyStaves } % Need to keep the dynamic stave alive, though.
+     \context {
+       \PianoStaff
+-      \override StaffGrouper.staff-staff-spacing.minimum-distance = #12
+     }
+   }
+ }

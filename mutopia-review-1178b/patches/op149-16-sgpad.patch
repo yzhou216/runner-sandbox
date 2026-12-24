@@ -1,0 +1,10 @@
+--- a/ftp/DiabelliA/O149/op149-16/op149-16.ly	2026-12-24 02:43:54.292245072 -0800
++++ b/ftp/DiabelliA/O149/op149-16/op149-16.ly	2026-12-24 02:43:54.295245013 -0800
+@@ -30,7 +30,6 @@
+   \context {
+     \Score
+     % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #5
+   }
+ }
+ 
