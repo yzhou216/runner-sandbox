@@ -1,0 +1,15 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L48-prel-emaj.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L48-prel-emaj.ily
+@@ -10,9 +10,9 @@
+ trillTurnThreeTwo = \markup {  \override #'( baseline-skip . 1.0 ) \column {  {\up-tied-lyric \finger 3 \finger 2 } \left-align{ \musicglyph "scripts.turn" \musicglyph "scripts.trill" } } }
+ allowFingeringInStaffAlways = \override Fingering.staff-padding = #'()
+ raiseFingeringABit = \override Fingering.extra-offset = #'(0.0 . 0.1 )
+-alignBeamOne = \once \override Beam.positions = #'( -1.3 . -1 )
+-alignBeamTwo = \once \override Beam.positions = #'( -5.6 . -3.2 )
+-alignBeamThree = \once \override Beam.positions = #'( 4.1 . 6.5 )
++alignBeamOne = {}
++alignBeamTwo = {}
++alignBeamThree = {}
+ trillTurnTwoThree = \markup{ \left-align \override #'( baseline-skip . 1.2 ) \column { \musicglyph "scripts.trill" \musicglyph "scripts.turn" \center-align { \finger \concat { "2" \hspace #0.4 "3 "} \raise #-1 \rotate #-180 \char ##x2040 } } }
+ raiseRest = \override MultiMeasureRest.staff-position = #4
+ shapeSlur = \once \override Slur.control-points = #'( ( 1.4944 . -0.4981) ( 4.4832 . 0.249) ( 8.3022 . 0.166) ( 12.287 . -1.0792) )

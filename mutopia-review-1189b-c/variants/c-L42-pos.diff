@@ -1,0 +1,126 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily
+@@ -166,12 +166,12 @@
+ 
+   r8\p c,[ e f!] ~
+   f[ dis e f,!]\ff
+-  \stemUp  \once \override Beam.positions = #'(1.3 . -0.5)
++  \stemUp  
+   f[ f f \stemDown <d' d'>]\p
+-  \once \override Beam.positions = #'(-1.3 . 0.8)
++  
+   <d d'>[ <d d'> <d d'> \stemUp fis,]\ff
+ 
+-  \once \override Beam.positions = #'(1.3 . -0.5)
++  
+   fis[ fis fis \stemDown <d' d'>]\p \stemNeutral
+   <d d'>4-. <d d'>-.
+   <d d'>-. <d d'>-.
+@@ -306,15 +306,15 @@
+   bes[( es d g)]
+ 
+   f([ es d f)]
+-  \once \override Beam.positions = #'(1 . -1.3)
++  
+   \tuplet 6/4 { es[( d c \staffDown bes g f])}
+   \once \override Slur.control-points = #'( ( 2.2227 . 3.016) ( 4.3661 . 3.969) ( 7.3033 . 3.889) ( 9.2085 . 3.016) ) bes2^(
+   \lessScriptPriority as4.)^\trill\turn as8
+ 
+-  \once \override Beam.positions = #'(11.8 . 10.8)
++  
+   as([ \staffUp f' es d]
+   bes'[ as g f])
+-  \once \override Beam.positions = #'(1 . -1.3)
++  
+   \stemUp \tuplet 6/4 { es[ d c \staffDown bes as g]}
+   \once \override Slur.control-points = #'( ( 2.2227 . 3.016) ( 4.3661 . 3.969) ( 7.3033 . 3.889) ( 9.2085 . 3.016) )
+   f2^(
+@@ -325,7 +325,7 @@
+   c^([ c' bes as)]
+ 
+   as[ fis g des!]
+-  \stemUp  \once \override Beam.positions = #'(-0.1 . -2.1)
++  \stemUp  
+   des^([ \stemDown des' c bes)]
+   \stemNeutral bes([ g bes as)]
+   g([ f b c)]
+@@ -338,7 +338,7 @@
+   bes8-2 r r bes
+   bes32-2 d c bes c-1 d es f-1 g as g f ees-3 d c bes
+   c-1 d es d c-1 bes-4 as g \stemUp f-1 g as g f-1 es-3 d c
+-  bes-2 c-1 d es f-1 g as g  \once \override Beam.positions = #'(2.6 . 0) f-1 ees-3 d c \staffDown bes-4 as g f
++  bes-2 c-1 d es f-1 g as g   f-1 ees-3 d c \staffDown bes-4 as g f
+ 
+   es8^.\noBeam \stemUp <g bes>^\p^([ <g bes> \stemDown \staffUp g'])
+   \stemUp f4_( es8)[ \stemDown <g' bes>-2-4]
+@@ -769,14 +769,14 @@
+ 
+   ges ges
+   r4 ges
+-  \stemNeutral <f as> \stemDown \once \override Beam.positions = #'(-0.5 . 0.2) <f as>8\ff \stemUp <ges,, ges'>
+-  \override Beam.positions = #'(0 . 0) <ges ges'>[ <ges ges'> <ges ges'> <ges ges'>] \revert Beam.positions
++  \stemNeutral <f as> \stemDown  <f as>8\ff \stemUp <ges,, ges'>
++   <ges ges'>[ <ges ges'> <ges ges'> <ges ges'>] 
+ 
+   \stemDown <ges'' c es>4^\markup{\tiny \halign #CENTER ten} \stemUp <as es'>
+-  \stemNeutral  \once \override Beam.positions = #'(-1.8 . 1.0)
++  \stemNeutral  
+   f8[ ges as \stemUp as,]
+   \stemDown <as' d! f>4_\markup{\tiny \halign #CENTER ten} \stemUp <bes f'>
+-  \stemDown \once \override Beam.positions = #'(-1.6 . 1.4)
++  \stemDown 
+   ges8[ as bes \stemUp bes,] \stemNeutral
+ 
+   <bes' e g>4\arpeggio r8\fermata c,\p
+@@ -818,14 +818,14 @@
+   f, as b! d f as b! d
+   f4 r8\fermata \staffDown \stemUp g,,,^\p
+   \key ees \major
+-  \once \override Beam.positions = #'(11.3 . 10.3)
++  
+   g^([ \staffUp es' d c)]
+   \staffDown c4^( b8) f
+ 
+-  \once \override Beam.positions = #'(11.8 . 10.8)
++  
+   f^([ \staffUp f' es d)]
+   d4^( c8) \staffDown g
+-  \once \override Beam.positions = #'(12.3 . 11.3)
++  
+   g^([ \staffUp g' f es^)]
+   \staffDown \stemNeutral <f, as>2
+ 
+@@ -924,7 +924,7 @@
+   c g
+ 
+   \stemNeutral as2
+-  r8 \once \override Beam.positions = #'(1 . 0.6) \stemUp bes,[ \stemDown bes'] r
++  r8  \stemUp bes,[ \stemDown bes'] r
+   r <as, as'> <as as'>4 ~
+   <as as'>8 <as as'> <as as'>4 ~
+ 
+@@ -943,13 +943,13 @@
+   bes4. <bes,, bes'>8^\ff
+   <bes bes'> r r4
+ 
+-  r8 \stemDown  \once \override Beam.positions = #'(-0.3 . 1.3) a''([_\p bes) \stemUp <bes,, bes'>]^\ff
++  r8 \stemDown   a''([_\p bes) \stemUp <bes,, bes'>]^\ff
+   <bes bes'> r r4
+   r8 \stemDown d''^([\p ees)] \stemUp \once \override Stem.no-stem-extend = ##t \once \override Stem.length-fraction = #(magstep -3) <as,,, as'>
+   <as as'>[ <as as'> <as as'> <as as'>]
+ 
+   \stemDown <as'' d f>4^\markup{\tiny \halign #CENTER ten} \stemUp <bes f'>
+-  \stemDown  \once \override Beam.positions = #'(-1.0 . 1.2)
++  \stemDown  
+   g8[ as bes \stemUp bes,]
+   ees[ bes ees,] r
+   r2
+@@ -1178,7 +1178,7 @@
+ 
+   s
+   s
+-  \once \override Beam.positions = #'(0 . -1.8)
++  
+   \stemUp es'8_([ d) c b]
+   <c aes'> c,_[ c aes']
+ 

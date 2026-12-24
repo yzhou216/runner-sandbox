@@ -1,0 +1,13 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L50-prel-cismin.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L50-prel-cismin.ily
+@@ -17,8 +17,8 @@
+ hideHPD = \tweak stencil ##f\>
+ switchSpecialOne = \markup { \override #'( baseline-skip . 1.5 ) \column { \switchFourFive \concat { \finger 2 \hspace #0.4 \finger 3 } } }
+ switchSpecialTwo = \markup { \override #'( baseline-skip . 1.5 ) \column { \switchTwoThree \concat { \finger 4 \hspace #0.4 \finger 5 } } }
+-alignBeamOne = \once \override Beam.positions = #'( -0.2 . -1.4 )
+-alignBeamTwo = \once \override Beam.positions = #'( -0.4 . -2.3 )
++alignBeamOne = {}
++alignBeamTwo = {}
+ nb = \noBreak
+ 
+ %---------------------------TYPESET
