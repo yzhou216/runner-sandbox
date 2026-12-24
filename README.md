@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# Removal of appearance code at contacts in 12 pieces of the #1186 series at 543a231cc
+# Removal of appearance code at contacts in 13 pieces of the #1186 series at 543a231cc
 
 Each variant is a head state of the series at 543a231cc (sandbox base
 branch mutopia/2026-12-24-fix-1186, 3ae66f8) with one kind of appearance
@@ -18,6 +18,12 @@ run by nearest-head matching of contacts.  Patches are under
   variants and their 12 head states; all states ok.
 - 51552638733 on mutopia/2026-12-24-fix-1186-rescan-b-2 (62a89670e): 3
   follow-up variants and their 3 head states; all states ok.
+- 51588857402 on mutopia/2026-12-24-fix-1186-rescan-b-3 (24a0a0ebd): 7
+  variants without the global SpacingSpanner spacing-increment override of
+  7 Schubert pieces and their 7 head states; all states ok.
+- 51589652996 on mutopia/2026-12-24-fix-1186-rescan-b-4 (53839a07b):
+  ElCapitanMarch without merge-differently-dotted and its head state; all
+  states ok.
 
 ## Tool fix
 
@@ -78,6 +84,15 @@ the variant adds; counts are A4 plus letter.
 | o-v14-prio | MendelssohnOctet | 0 | 0 | kept |
 | o-v34-prio | MendelssohnOctet | 0 | 0 | kept |
 | o-v11-slur | MendelssohnOctet | 10 curve x ledger | 0 | causes |
+| sp-d717 | Suleika-2 | 2 acc x slur | 4 | kept; 14 to 13 pages |
+| sp-d7331 | D733-1 | 2 bar x text | 0 | causes |
+| sp-d7332 | D733-2 | 0 | 0 | kept |
+| sp-d7333 | D733-3 | 0 | 0 | kept |
+| sp-d743 | D743 | 2 acc x slur | 0 | causes |
+| sp-d8992 | D899-2 | 2 bar x dyn | 7 | kept; A4 11 to 12 pages |
+| sp-d8994 | D899-4 | 12 | 13 | kept; A4 12 to 13, letter 12 to 15 pages |
+| elc-merge | ElCapitanMarch | 0 | 0 | kept |
 
-No variant changes page counts or compressed pages except ss-space, and no
-variant changes warnings except gav-stem.
+No variant changes page counts or compressed pages except ss-space,
+sp-d717, sp-d8992, and sp-d8994, and no variant changes warnings except
+gav-stem.
