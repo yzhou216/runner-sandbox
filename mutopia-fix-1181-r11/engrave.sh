@@ -163,6 +163,8 @@ HERE=$here nix shell --impure --expr "$PY" --command bash -c '
       [[ -f $d/grobs.tsv ]] || continue
       awk -F "\t" -v d="$d" '"'"'$2 ~ /^(RehearsalMark|TextMark|SegnoMark|CodaMark|SectionLabel|MetronomeMark|CaesuraScript|BreathingSign)$/ && !seen[$1]++ { print d "\t" $0 }'"'"' "$d/grobs.tsv"
     done >evidence/marks.tsv
+    # Bar numbers by input location (color.scm)
+    find colored -name grobs.tsv.bars -exec cat {} + | sort -u >evidence/bars.tsv
   fi' 2>&1 | tee evidence/scan.log
 files=()
 for piece in "${pieces[@]}"; do

@@ -16,6 +16,14 @@
   (let ((port (open-output-file (getenv "COLLIDE_TABLE") #:encoding "UTF-8")))
     (setvbuf port 'line)
     port))
+;; Bar number of each grob with an input location, from the
+;; rhythmic-location of its paper column, written to COLLIDE_TABLE.bars as
+;; the location, the grob name, and the bar number
+(define collide:bars
+  (let ((port (open-output-file (string-append (getenv "COLLIDE_TABLE") ".bars")
+                                #:encoding "UTF-8")))
+    (setvbuf port 'line)
+    port))
 (define collide:serial 0)
 (define collide:ids (make-hash-table 65536))
 
@@ -83,6 +91,12 @@
     ((Tie) (list (ly:spanner-bound g LEFT) (ly:spanner-bound g RIGHT)))
     (else (list #f #f))))
 
+(define (collide:bar g)
+  (let* ((item (if (ly:spanner? g) (ly:spanner-bound g LEFT) g))
+         (col (and (ly:grob? item) (ly:item? item) (ly:item-get-column item)))
+         (rl (and (ly:grob? col) (ly:grob-property col 'rhythmic-location #f))))
+    (and (pair? rl) (car rl))))
+
 (define (collide:color g)
   (let ((s (collide:id g)))
     (catch #t
@@ -94,7 +108,14 @@
                   (collide:id (collide:axis-group g))
                   (collide:id (ly:grob-parent g X))
                   (collide:id (ly:grob-parent g Y))
-                  (collide:id (car rel)) (collide:id (cadr rel)))))
+                  (collide:id (car rel)) (collide:id (cadr rel)))
+          (catch #t
+            (lambda ()
+              (let ((loc (collide:location-of g))
+                    (bar (collide:bar g)))
+                (if (and loc bar)
+                    (format collide:bars "~a\t~a\t~a\n" loc name bar))))
+            (lambda _ #f))))
       (lambda (key . args)
         (format collide:port "~a\t~a\t-\t0\t0\t0\t0\t0\n"
                 s (catch #t (lambda () (grob::name g)) (lambda _ 'Unnamed)))

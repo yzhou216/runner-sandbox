@@ -26,7 +26,7 @@ permissions:
   contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: 36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c
+  HEAD_SHA: 6f8763c7b82553451731fd5db1146d1a45810660
 defaults:
   run:
     shell: bash
@@ -103,7 +103,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ${{ env.PROJECT }}
-          ref: ${{ env.HEAD_SHA }}
           path: mutopia
       - uses: cachix/install-nix-action@v32
         with:
@@ -113,7 +112,14 @@ jobs:
         run: |
           # strict-ci (#1221) holds older forms of the commits of the
           # stack, and its own commits change only the workflow, the
-          # manual, and flake/build.nix: run make check at the head
+          # manual, and flake/build.nix: run make check at the head, which
+          # comes from series.bundle after its prerequisites
+          b=../sandbox/mutopia-fix-1181-r11/series.bundle
+          while read -r p; do
+            git fetch --quiet --depth=1 origin "$p"
+          done < <(awk '/^$/ { exit } /^-/ { print substr($1, 2) }' "$b")
+          git fetch --quiet "$b" 'refs/*:refs/bundle/*'
+          git checkout --quiet --detach "$HEAD_SHA"
           git log -1 --format='checkout %H %s' | tee ../check.txt
           pieces=$(tr '\n' ' ' <../sandbox/mutopia-fix-1181-r11/pieces.txt)
           printf 'pieces: %s\n' "$pieces" | tee --append ../check.txt
