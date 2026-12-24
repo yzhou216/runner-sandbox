@@ -1663,5 +1663,50 @@
   "parent": "dand-hs61",
   "patch": "patches/dand-hs54on61.patch",
   "head": false
+ },
+ {
+  "state": "ch-F1",
+  "sha": "0b0008d9fae22aafb31abc5418178ad6aadca927",
+  "piece": "ChopinFF/O9/chopin_nocturne_op9_n2",
+  "kind": "variant",
+  "parent": "chopin_nocturne_op9_n2-1-0b0008d",
+  "patch": "patches/ch-F1.patch",
+  "head": false
+ },
+ {
+  "state": "ch-F2",
+  "sha": "0b0008d9fae22aafb31abc5418178ad6aadca927",
+  "piece": "ChopinFF/O9/chopin_nocturne_op9_n2",
+  "kind": "variant",
+  "parent": "ch-F1",
+  "patch": "patches/ch-F2.patch",
+  "head": false
+ },
+ {
+  "state": "ch-F3",
+  "sha": "0b0008d9fae22aafb31abc5418178ad6aadca927",
+  "piece": "ChopinFF/O9/chopin_nocturne_op9_n2",
+  "kind": "variant",
+  "parent": "ch-F2",
+  "patch": "patches/ch-F3.patch",
+  "head": false
+ },
+ {
+  "state": "ch-F4",
+  "sha": "0b0008d9fae22aafb31abc5418178ad6aadca927",
+  "piece": "ChopinFF/O9/chopin_nocturne_op9_n2",
+  "kind": "variant",
+  "parent": "ch-F3",
+  "patch": "patches/ch-F4.patch",
+  "head": false
+ },
+ {
+  "state": "ii11-hpdown",
+  "sha": "f4e3e2a89e179a94d50fc2c4cb7c4de350e4ddb1",
+  "piece": "Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy",
+  "kind": "variant",
+  "parent": "ippolitov-ivanov-liturgy-14-f4e3e2a",
+  "patch": "patches/ii11-hpdown.patch",
+  "head": false
  }
 ]

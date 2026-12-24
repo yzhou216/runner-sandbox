@@ -1,0 +1,21 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/11-after-cherubic.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/11-after-cherubic.ly
+index 4f87145..07f26f4 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/11-after-cherubic.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/11-after-cherubic.ly
+@@ -1,5 +1,4 @@
+ dtDown = { \once\override DynamicText #'extra-offset = #'(0 . -0.5) }
+-hpDown = { \once\override Hairpin #'extra-offset = #'(0 . -0.5) }
+ hpUp = { \once\override Hairpin #'extra-offset = #'(0 . 0.5) }
+ 
+ sopNotes = {
+@@ -34,8 +33,8 @@ dyn = {
+   \set hairpinToBarline = ##f
+   \override Score.RehearsalMark #'break-visibility = #begin-of-line-invisible
+   s1*0^\markup{"" \translate #'(-14 . 0) \bold "Не скоро."}
+-  \dtDown \hpDown \once\override TextScript #'extra-offset = #'(1 . 0) s4.\p\<\startGroup^\markup{ \tiny "2 раза." } s8\! \hpUp s2\> | s2.\! s4\stopGroup \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
+-  \once\override DynamicText #'X-offset = #1.5 \dtDown \hpDown \once\override TextScript #'extra-offset = #'(1 . 0) s4.\mf\<\startGroup^\markup{ \tiny "2 раза." } s8\! s2\> | s2.\! s4\stopGroup \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
++  \dtDown \once\override TextScript #'extra-offset = #'(1 . 0) s4.\p\<\startGroup^\markup{ \tiny "2 раза." } s8\! \hpUp s2\> | s2.\! s4\stopGroup \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
++  \once\override DynamicText #'X-offset = #1.5 \dtDown \once\override TextScript #'extra-offset = #'(1 . 0) s4.\mf\<\startGroup^\markup{ \tiny "2 раза." } s8\! s2\> | s2.\! s4\stopGroup \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
+ 
+   s2\p s2\> | \noBreak s1\! \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
+   \once\override TextScript #'extra-offset = #'(1 . 0) s4\startGroup^\markup{ \tiny "6 разъ." } s4\mf s2\> | \noBreak s2.\! s4\stopGroup \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
