@@ -1,0 +1,54 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
+index 7d8807db6..5623a1c96 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
+@@ -16,10 +16,10 @@
+         \newHaraKiriStaffB <<
+           \global \clef "dessus"
+           {
+-            s1*23 \break
+-            \includeNotes "dessus-b2" \break
++            s1*23 
++            \includeNotes "dessus-b2" 
+             s1*27
+-            \includeNotes "dessus-d2" \break
++            \includeNotes "dessus-d2" 
+           }
+         >>
+       >>
+@@ -41,12 +41,12 @@
+       \newHaraKiriStaffB <<
+         \global \clef "basse"
+         {
+-          s1*10 \break
++          s1*10 
+           \includeNotes "basse-b2"
+-          R1*80 \break
+-          \includeNotes "basse-e2" \break
+-          s1*28 \break
+-          \includeNotes "basse-g2" \break
++          R1*80 
++          \includeNotes "basse-e2" 
++          s1*28 
++          \includeNotes "basse-g2" 
+         }
+       >>
+       \newHaraKiriStaffB <<
+@@ -57,7 +57,7 @@
+           R1*80
+           \includeNotes "basse-e3"
+           s1*28
+-          \includeNotes "basse-g3" \break
++          \includeNotes "basse-g3" 
+         }
+       >>
+     >>
+@@ -70,7 +70,7 @@
+       >> \includeLyrics "paroles12"
+       \newHaraKiriStaffB \withLyrics <<
+         \global \clef "vbasse" \includeNotes "voix1-basse"
+-        { s1*92 \break }
++        { s1*92 }
+       >> \includeLyrics "paroles13"
+     >>
+     \new ChoirStaff <<

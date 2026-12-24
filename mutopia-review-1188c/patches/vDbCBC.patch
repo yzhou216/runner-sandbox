@@ -1,0 +1,13 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score.ily
+index ad9bce2dd..412f05dd5 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score.ily
+@@ -15,7 +15,7 @@
+       >> \includeLyrics "paroles4"
+     >>
+     \newHaraKiriStaff \withLyrics <<
+-      { s1*8 \break }
++      { s1*8 }
+       \characterName \markup Joadab
+       \global \clef "vtaille" \includeNotes "joadab"
+     >> \includeLyrics "paroles"

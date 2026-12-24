@@ -1,0 +1,139 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BADtheseeTisiphone/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BADtheseeTisiphone/global.ily
+index edd30ed55..b69e7c598 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BADtheseeTisiphone/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BADtheseeTisiphone/global.ily
+@@ -1,11 +1,11 @@
+ \keys la \major
+ \fractionTime \time 2/2 s1
+ \time 3/4 s2.
+-\time 4/4 \grace s8 s1
++\time 4/4 s1
+ \fractionTime \time 2/2 s1*3
+ \time 4/4 s1
+ \time 3/4 s2.
+-\fractionTime \time 2/2 \grace s8 s1*3
++\fractionTime \time 2/2 s1*3
+ \time 4/4 s1
+ \fractionTime \time 2/2 s1
+ \time 4/4 s1
+@@ -13,12 +13,12 @@
+ \key re \major
+ s2
+ \time 3/4 s2.*5
+-\time 4/4 \grace s8 s1*3
++\time 4/4 s1*3
+ \key do \major
+ \time 4/4 s1
+-\fractionTime \time 2/2 \grace s8 s1
+-\time 3/4 s2.
+-\time 4/4 \grace s8 s1
+ \fractionTime \time 2/2 s1
+-\time 3/4 \grace s8 s2.*2
++\time 3/4 s2.
++\time 4/4 s1
++\fractionTime \time 2/2 s1
++\time 3/4 s2.*2
+ \fractionTime \time 2/2 s2 \bar "" \break
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CCAphedreHippolyte/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CCAphedreHippolyte/global.ily
+index d62e654a0..af19c5e86 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CCAphedreHippolyte/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CCAphedreHippolyte/global.ily
+@@ -3,15 +3,15 @@
+ \fractionTime \time 2/2 s1
+ \time 3/4 s2.
+ \fractionTime \time 2/2 s1
+-\time 4/4 \grace s8 s1
++\time 4/4 s1
+ \time 3/4 s2.*2
+ \fractionTime \time 2/2 s1
+ \time 4/4 s1*4
+-\time 3/4 \grace s8 s2.
++\time 3/4 s2.
+ \time 4/4 s1*2
+-\time 3/4 \grace s8 s2.
+-\time 4/4 \grace s8 s1
+-\time 3/4 \grace s8 s2.*2
++\time 3/4 s2.
++\time 4/4 s1
++\time 3/4 s2.*2
+ \time 4/4 s1*2
+ \time 3/4 s2.*2
+ \fractionTime \time 2/2 s1*2
+@@ -32,7 +32,7 @@
+ \fractionTime \time 2/2 s1
+ \time 3/4 s2.*2
+ \fractionTime \time 2/2 s1*2 \key re \minor s1*3
+-\time 3/4 \grace s8 s2.
++\time 3/4 s2.
+ \time 4/4 s1
+ \fractionTime \time 2/2 s1*11
+ \time 4/4 s1
+@@ -40,8 +40,8 @@
+ \time 4/4 s1*5
+ \fractionTime \time 2/2 s1*7
+ \time 4/4 s1
+-\time 3/4 \grace s8 s2.
+-\fractionTime \time 2/2 \grace s8 s1*3
++\time 3/4 s2.
++\fractionTime \time 2/2 s1*3
+ \time 4/4 s1*2
+ \fractionTime \time 2/2 s1*3
+ \time 4/4 s4 \bar "" \break
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBAhippolyteAricie/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBAhippolyteAricie/global.ily
+index 19ef7dc12..9b9883800 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBAhippolyteAricie/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBAhippolyteAricie/global.ily
+@@ -1,17 +1,17 @@
+ \keys la \minor
+ \fractionTime \time 2/2 s1*4
+-\time 3/4 \grace s8 s2.*2
+-\fractionTime \time 2/2 \grace s8 s1
+-\time 4/4 s1
+-\time 3/4 \grace s8 s2.*2
++\time 3/4 s2.*2
++\fractionTime \time 2/2 s1
+ \time 4/4 s1
+ \time 3/4 s2.*2
+-\fractionTime \time 2/2 \grace s8 s1
++\time 4/4 s1
++\time 3/4 s2.*2
++\fractionTime \time 2/2 s1
+ \time 3/4 s2.*2
+ \time 4/4 s1
+ \time 3/4 s2.
+-\time 4/4 \grace s8 s1
+-\time 3/4 \grace s8 s2.*6
++\time 4/4 s1
++\time 3/4 s2.*6
+ \fractionTime \time 2/2 s1
+ \key la \major
+ \time 3/4 s2.*15
+@@ -19,13 +19,13 @@
+ \time 3/4 s2.*10
+ \time 4/4 s1
+ \time 3/4 s2.*5
+-\fractionTime \time 2/2 \grace s8 s1
++\fractionTime \time 2/2 s1
+ \time 3/4 s2.*2
+ \fractionTime \time 2/2 s1
+-\time 3/4 \grace s8 s2.
++\time 3/4 s2.
+ \fractionTime \time 2/2 s1
+ \time 3/4 s2.
+-\fractionTime \time 2/2 \grace s8 s1
++\fractionTime \time 2/2 s1
+ \time 3/4 s2.*10
+ \time 4/4 s1
+ \fractionTime \time 2/2 s1
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBDhippolyte/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBDhippolyte/global.ily
+index c1346e223..3f9edd809 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBDhippolyte/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBDhippolyte/global.ily
+@@ -1,5 +1,5 @@
+ \keys re \major
+ \time 3/4 s2.
+-\fractionTime \time 2/2 \grace s8 s1
+-\time 4/4 \grace s8 s1
++\fractionTime \time 2/2 s1
++\time 4/4 s1
+ \fractionTime \time 2/2 s1*2 \bar "|."
