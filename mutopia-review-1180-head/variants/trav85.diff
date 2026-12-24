@@ -1,0 +1,11 @@
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly	2026-12-24 07:50:50.134901691 -0800
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly	2026-12-24 07:50:50.151901373 -0800
+@@ -82,7 +82,7 @@
+   s2. |
+   s2. |
+   s2. |
+-  << {\override Staff.NoteCollision.merge-differently-dotted = ##t  c'4.-5 des-5} \\ {\stemUp \acciaccatura {aes,8} \stemDown c'8 c,^. c^. des' des,^. des^.} >> | % 3.2 - 52
++  << {\override Staff.NoteCollision.merge-differently-dotted = ##t  c'4.-5 des-5} \\ {\acciaccatura {aes,8} c'8 c,^. c^. des' des,^. des^.} >> | % 3.2 - 52
+   << {ees'4. e} \\ {ees8 ees,^. ees^. e' e,^. e^.} >> |
+   << {f'4. g} \\ {f8 f,^. f^. g' g,^. g^.} >> |
+   << {f'4. ees} \\ {f8 f,^. f^. ees' ees,^. ees^.} >> |
