@@ -225,6 +225,10 @@ def variant(name):
         dellines(PIECE[n] + "common/layout.ily", r"\\override InstrumentName\.space-alist = ")
     elif rest == "bfig":
         dellines(PIECE[n] + "common/layout.ily", r"\\override BassFigureAlignment(Positioning)?\.")
+    elif rest == "blankline":
+        dellines(P22 + "Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/ACcollation.ily", r"^  \\line \{ \}$")
+    elif rest == "hspace":
+        dellines(P22 + "Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BDacteII.ily", r"^  \\hspace #1$")
     elif rest == "version":
         f = PIECE[n] + ("lwv05.ly" if n == "05" else "lwv08.ly")
         wr(f, '\\version "2.26.0"\n\n' + rd(f))

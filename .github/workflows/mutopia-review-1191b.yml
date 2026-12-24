@@ -8,8 +8,9 @@
 # each commit, convert-ly reproductions of the updates, and ink contact
 # scans of Cairo SVG engravings with a color for each grob.  Run 51663388281
 # ran the builds, the reproductions, and the test scan, and run 51666505313
-# nix fmt at each commit and the scans; this run renders crops of contacts
-# that the scans find.
+# nix fmt at each commit and the scans; run 51668519860 rendered crops of
+# contacts that the scans find; this run looks for the source of the insane
+# spring errors of LWV22.
 name: mutopia review 1191b
 on:
   push:
@@ -26,15 +27,7 @@ defaults:
 env:
   HEAD_SHA: 0025595d8d9da8ac6e847d8e04915c9d24c97cea
 jobs:
-  crop:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { id: k22h, variant: head, lys: ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys, file: LWV22LesPlaisirsDeLIleEnchantee.ly, crops: "12:91:60 12:91:135" }
-          - { id: k22p, variant: v22-incipitpad, lys: ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys, file: LWV22LesPlaisirsDeLIleEnchantee.ly, crops: "12:91:60 12:91:135" }
-          - { id: k56h, variant: head, lys: ftp/LullyJB/LWV56/lwv56/lwv56-lys, file: lwv56.ly, crops: "5:87:122 8:30:629 78:92:298 43:443:461 97:316:576" }
-          - { id: k56p, variant: v56-incipitpad, lys: ftp/LullyJB/LWV56/lwv56/lwv56-lys, file: lwv56.ly, crops: "5:87:122" }
+  springs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -46,9 +39,9 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - run: sudo apt-get install --yes poppler-utils >/dev/null
-      - run: bash r1191b/crop.sh mp out "${{ matrix.variant }}" "${{ matrix.lys }}" "${{ matrix.file }}" a4 ${{ matrix.crops }}
+      - run: bash r1191b/springs2.sh mp out head v22-blankline v22-hspace v22-blankline+v22-hspace
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: crop-${{ matrix.id }}
+          name: springs2
           path: out
