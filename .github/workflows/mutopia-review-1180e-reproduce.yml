@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1180: reproduces each update
+# commit of mutopia-review-1180e/updates.txt from its parent with
+# convert-ly 2.26.0 and nix fmt (reproduce.sh).
+name: mutopia review 1180e reproduce
+on:
+  push:
+    paths:
+      - mutopia-review-1180e/updates.txt
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reproduce
+        run: |
+          git clone --quiet --filter=blob:none --no-checkout https://github.com/MutopiaProject/MutopiaProject.git mutopia
+          cd mutopia
+          git fetch --quiet origin fba7dfce3cac3a955a3fc3da60ee9f68e04f7dd2
+          git config user.email review@example.org
+          git config user.name review
+          mkdir -p ../out
+          while read -r commit piece; do
+            [[ -n $commit ]] || continue
+            echo "== $commit $piece"
+            bash ../sandbox/mutopia-review-1180e/reproduce.sh "$commit" "$piece" "../out/$commit"
+            cat "../out/$commit/convert.log"
+            cat "../out/$commit/diff-stat.txt"
+          done <../sandbox/mutopia-review-1180e/updates.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reproduce
+          path: out
+          retention-days: 30
