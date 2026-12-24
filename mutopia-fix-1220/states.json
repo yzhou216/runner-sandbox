@@ -1,0 +1,22 @@
+[
+ {"state": "rialto-p",  "src": "pushed", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "GershwinG/rialto_ripples", "kind": "variant", "parent": "", "patch": "", "head": false},
+ {"state": "rialto-c",  "src": "pushed", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "GershwinG/rialto_ripples", "kind": "variant", "parent": "rialto-p", "patch": "patches/rialto-voicetwo.patch", "head": false},
+ {"state": "rialto-v",  "src": "bundle", "sha": "27229c5425a574d4f49613a1491d3b4407a391ac", "piece": "GershwinG/rialto_ripples", "kind": "commit", "parent": "", "patch": "", "head": false},
+ {"state": "rialto-h",  "src": "bundle", "sha": "7ef754e7708703fe5dfa345ba3f37e8b7b90e765", "piece": "GershwinG/rialto_ripples", "kind": "commit", "parent": "rialto-c", "patch": "", "head": true},
+ {"state": "autumn-p",  "src": "pushed", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "VivaldiA/O8/autumn", "kind": "variant", "parent": "", "patch": "patches/autumn-ragged.patch", "head": false},
+ {"state": "autumn-c0", "src": "pushed", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "VivaldiA/O8/autumn", "kind": "variant", "parent": "autumn-p", "patch": "", "head": false},
+ {"state": "autumn-c1", "src": "pushed", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "VivaldiA/O8/autumn", "kind": "variant", "parent": "autumn-c0", "patch": "patches/autumn-voices3.patch", "head": false},
+ {"state": "autumn-c2", "src": "pushed", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "VivaldiA/O8/autumn", "kind": "variant", "parent": "autumn-c1", "patch": "patches/autumn-voices-nobeam.patch", "head": false},
+ {"state": "autumn-r",  "src": "bundle", "sha": "100a95d6cea9825650e25b28c4de7d39da6b2aa0", "piece": "VivaldiA/O8/autumn", "kind": "commit", "parent": "", "patch": "", "head": false},
+ {"state": "autumn-v",  "src": "bundle", "sha": "0cb349c7fb6106c93869ff82175c43574ed428bc", "piece": "VivaldiA/O8/autumn", "kind": "commit", "parent": "autumn-r", "patch": "", "head": false},
+ {"state": "autumn-b",  "src": "bundle", "sha": "b654912512be2da92d23fa56b0d2c88c94d5d664", "piece": "VivaldiA/O8/autumn", "kind": "commit", "parent": "autumn-v", "patch": "", "head": false},
+ {"state": "autumn-h",  "src": "bundle", "sha": "6d4143f8d8e8d4d8f12f5c48104350f91a812e4b", "piece": "VivaldiA/O8/autumn", "kind": "commit", "parent": "autumn-c2", "patch": "", "head": true},
+ {"state": "kv594-0",   "src": "bundle", "sha": "6d4143f8d8e8d4d8f12f5c48104350f91a812e4b", "piece": "MozartWA/KV594/Fantasia", "kind": "base", "parent": "", "patch": "", "head": false},
+ {"state": "kv594-1",   "src": "bundle", "sha": "50f6b2d6134b7b3c15e25f2f31b45641cf9bd123", "piece": "MozartWA/KV594/Fantasia", "kind": "commit", "parent": "kv594-0", "patch": "", "head": false},
+ {"state": "kv594-0x",  "src": "bundle", "sha": "6d4143f8d8e8d4d8f12f5c48104350f91a812e4b", "piece": "MozartWA/KV594/Fantasia", "kind": "variant", "parent": "", "patch": "patches/kv594-1180.patch", "head": false},
+ {"state": "kv594-1x",  "src": "bundle", "sha": "50f6b2d6134b7b3c15e25f2f31b45641cf9bd123", "piece": "MozartWA/KV594/Fantasia", "kind": "variant", "parent": "kv594-0x", "patch": "patches/kv594-1180.patch", "head": false},
+ {"state": "remix-0",   "src": "bundle", "sha": "50f6b2d6134b7b3c15e25f2f31b45641cf9bd123", "piece": "SzervacA/REMIX_AE_I", "kind": "base", "parent": "", "patch": "", "head": false},
+ {"state": "remix-1",   "src": "bundle", "sha": "e060686ce7d2351410607fd64c910111e4b07209", "piece": "SzervacA/REMIX_AE_I", "kind": "commit", "parent": "remix-0", "patch": "", "head": false},
+ {"state": "remix-0x",  "src": "bundle", "sha": "50f6b2d6134b7b3c15e25f2f31b45641cf9bd123", "piece": "SzervacA/REMIX_AE_I", "kind": "variant", "parent": "", "patch": "patches/remix-1185-parent.patch", "head": false},
+ {"state": "remix-1x",  "src": "bundle", "sha": "e060686ce7d2351410607fd64c910111e4b07209", "piece": "SzervacA/REMIX_AE_I", "kind": "variant", "parent": "remix-0x", "patch": "patches/remix-1185.patch", "head": false}
+]
