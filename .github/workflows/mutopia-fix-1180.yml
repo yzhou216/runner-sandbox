@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Fix round of MutopiaProject/MutopiaProject#1180 (treewide/other-2) after
-# its fourth fresh review (sandbox/mutopia/2026-12-24-review-1180).  The
+# its fifth fresh reviews (mutopia/2026-12-24-review-1180b and -1180c).  The
 # engrave jobs engrave, with the build of each state and LilyPond 2.26.0
 # of its flake, the states of mutopia-fix-1180/states.json: a commit of
 # the new head NEW_SHA, not yet pushed (head.bundle), with a patch of
@@ -36,13 +36,13 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  BASE_SHA: da3996558abee617f55b168df75504ed74edcdce
-  OLD_SHA: a4bde0a203c6360a1b9486a9e88b8c51ef4c7f00
-  NEW_SHA: ee15466cdc07568c8a53fe9a8fbf17b8b95b9ec2
-  NEW_REF: fix-1180o
-  STRICT_BASE: 945bd2136a0029e8578084327266a23f361bff29
-  STRICT_SHA: fa8f8dd5e8e2d8e2a80bd42e3de7339318b749fd
-  STRICT_REF: strict-1180o
+  BASE_SHA: 515a2f7a355b4951dea602e654bccf82e32a3d27
+  OLD_SHA: 9cfe55a19e0b148f4e5f010bd9fe5735f42e328b
+  NEW_SHA: 2f58feb7c34ed0fa62918f728a91a5111bd7aaf5
+  NEW_REF: fix-1180p
+  STRICT_BASE: 4c973461104fb66b60759197b10afa16b0fdf340
+  STRICT_SHA: 6f2dad1d66023419704dc7a13628c3fa532e121a
+  STRICT_REF: strict-1180p
   ONLY: ""
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1180
