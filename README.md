@@ -58,6 +58,38 @@ All jobs ran on ubuntu-latest.
   overrides at the head; the strict job for BWV1041, which passes; nix
   fmt at each of the 66 commits, which changes nothing.
 
+- Run 51592835453
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/51592835453>,
+  at 4c56a58: success, 55 jobs.  The sixth round, restacked on
+  treewide/syntax at 36f9cc3f0, from f2bb458c7: minuit_chretiens m6-3 to
+  m6-13, BWV1041 b6-2u and b6-full with variants of the manual layout,
+  Chop-28-17 c6-C1 and c6-C0 with variants of the slurs of bar 73 and of
+  slurs A, H, and I, variants of ArtDeToucherLeClavecin, quart18 q6-0 to
+  q6-2, and Sym9 s6-C with variants v-s6-A, v-s6-B, and v-s6-D; the strict
+  and reproduce jobs pass.
+- Run 51636498203
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/51636498203>,
+  at ad03170: success, 39 jobs.  From 2a36b67b4: BWV1041 b6-4 to b6-13,
+  Chop-28-17 c6-5, c6-6, c6-9, and c6-10, ArtDeToucherLeClavecin k6-4 to
+  k6-21, and three variants of prelude 4; the strict job for the six
+  pieces of the round and the reproduce job pass.
+- Run 51639878010
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/51639878010>,
+  at 0ef8ba3: success, 14 jobs.  From b3d299ad3, restacked on
+  treewide/syntax at f33528d69, with a commit that removes a `\tieDown`
+  of prelude 4: ArtDeToucherLeClavecin k7-1 to k7-10; the strict and
+  reproduce jobs pass, and nix fmt changes nothing at each of the 86
+  commits.
+- Run 51644320121
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/51644320121>,
+  at b9b6922: success, 24 jobs.  From d8cca098e, in which two commits also
+  remove a blank line: BWV1041 b7-5 to b7-13 and ArtDeToucherLeClavecin
+  k8-0 to k8-10; the strict and reproduce jobs pass, and nix fmt changes
+  nothing at each of the 86 commits.
+
+`mutopia-fix-1182i/contacts-sym9.md` lists the contacts of Sym9 at
+v-s6-D, the tree of the head, by paper size, kind, and page.
+
 The pushed head 5b20c4bac has, commit by commit, the trees of c424dff24;
 only the commit messages differ.  The pushed head ee4fb965e has the trees
-of 0b11c595c.
+of 0b11c595c.  The pushed head 86aa1bb09 has the trees of d8cca098e.
