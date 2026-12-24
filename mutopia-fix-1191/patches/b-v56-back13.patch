@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/soeurs-bis.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/soeurs-bis.ily
+index dcb1d9f91..94c9630f9 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/soeurs-bis.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/soeurs-bis.ily
+@@ -53,7 +53,7 @@
+     mib''8 mib''8 do''8 do''8 la'8. la'16 la'8 sib'8 |
+     sol'2 \oneVoice r2 |
+   }
+-  \new Voice {
++  \new Voice \with { autoBeaming = ##f } {
+     \voiceTwo sol'8 sol'16 sol'16 do''8. do''16 do''16 sib'16 la'16 sol'16 |
+     fad'4 s8 sib'8 sol'4 s8 do''8 |
+     do''8 do''8 la'8 la'8 fad'8. fad'16 fad'8 sol'8 |

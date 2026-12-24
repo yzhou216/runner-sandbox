@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/nymphes.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/nymphes.ily
+index f89c69495..c6d28fe9b 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/nymphes.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/nymphes.ily
+@@ -45,7 +45,7 @@ do''2 <<
+     do''8 si'8 si'4. la'8 |
+     la'2
+   }
+-  \new Voice {
++  \new Voice \with { autoBeaming = ##f } {
+     \voiceTwo do''4 |
+     la'4. si'8 do''4 |
+     re''4 si'4. si'8 |
