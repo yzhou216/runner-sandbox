@@ -1,0 +1,14 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+index efe4233b7..0f413992e 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+@@ -24,9 +24,6 @@
+ % part=x
+ %% score-only settings
+ #(set-global-staff-size 18)  % or bigger paper for score?
+-\paper {
+-  ragged-bottom = ##t
+-}
+ % end
+ 
+ \score {

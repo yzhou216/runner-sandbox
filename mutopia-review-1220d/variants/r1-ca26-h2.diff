@@ -1,0 +1,15 @@
+diff --git a/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly b/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+index 7be55d5b1..8422b196e 100644
+--- a/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
++++ b/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+@@ -240,8 +240,8 @@ guitaronebass =  \relative c {
+   % 29
+   \skip 1*60
+   % 89
+-  \stemNeutral
+-  <g g'>4 <c e> c <c e> <g g'> <c e> c \stemDown <c e>
++  \oneVoice
++  <g g'>4 <c e> c <c e> <g g'> <c e> c \voiceTwo <c e>
+   s1 s
+   % 93
+   s s s s

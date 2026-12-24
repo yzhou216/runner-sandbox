@@ -1,0 +1,16 @@
+diff --git a/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly b/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+index 7be55d5b1..8422b196e 100644
+--- a/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
++++ b/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+@@ -253,9 +253,9 @@ guitaronebass =  \relative c {
+ 
+ guitartwomelody =  \relative c'' {
+   <a c e>2 <gis d' e>
+-  \stemUp
++  \voiceOne
+   \times 2/3 {  c8[ d c] }  a8[ ais] b e4.
+-  \stemNeutral
++  \oneVoice
+   r1 r2 <gis, d e,>
+   % 5
+   <c a e>2 ~ <c a e>8 <e b e,>4.->

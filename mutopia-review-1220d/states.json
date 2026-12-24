@@ -1,0 +1,462 @@
+[
+ {
+  "state": "r0",
+  "sha": "807f8d30b81361a1ca94fc79812e1cc05e21babb",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "prep": "rialto",
+  "head": false
+ },
+ {
+  "state": "r1",
+  "sha": "a065c93f1ce2eeac06a0521eb4398a219e6d14c7",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "commit",
+  "parent": "r0",
+  "patch": "",
+  "prep": "rialto",
+  "head": false
+ },
+ {
+  "state": "r2",
+  "sha": "ca26da9bdbfcadd8522a4983837f039bcd2948f4",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "commit",
+  "parent": "r1",
+  "patch": "",
+  "prep": "rialto",
+  "head": false
+ },
+ {
+  "state": "r3",
+  "sha": "2c7155c0d05f92974b3b7247d06f07151642fab7",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "commit",
+  "parent": "r2",
+  "patch": "",
+  "prep": "rialto",
+  "head": false
+ },
+ {
+  "state": "rh",
+  "sha": "1614d1a29abff8036b208669dd41a0364fbd8231",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "commit",
+  "parent": "r3",
+  "patch": "",
+  "prep": "",
+  "head": true
+ },
+ {
+  "state": "rh-vs-r2",
+  "sha": "1614d1a29abff8036b208669dd41a0364fbd8231",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "commit",
+  "parent": "r2",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "r1-h1",
+  "sha": "a065c93f1ce2eeac06a0521eb4398a219e6d14c7",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "r1",
+  "patch": "variants/r1-ca26-h1.diff",
+  "prep": "rialto",
+  "head": false
+ },
+ {
+  "state": "r1-h2",
+  "sha": "a065c93f1ce2eeac06a0521eb4398a219e6d14c7",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "r1",
+  "patch": "variants/r1-ca26-h2.diff",
+  "prep": "rialto",
+  "head": false
+ },
+ {
+  "state": "r1-h3",
+  "sha": "a065c93f1ce2eeac06a0521eb4398a219e6d14c7",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "r1",
+  "patch": "variants/r1-ca26-h3.diff",
+  "prep": "rialto",
+  "head": false
+ },
+ {
+  "state": "r1-h4",
+  "sha": "a065c93f1ce2eeac06a0521eb4398a219e6d14c7",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "r1",
+  "patch": "variants/r1-ca26-h4.diff",
+  "prep": "rialto",
+  "head": false
+ },
+ {
+  "state": "r-raw0",
+  "sha": "807f8d30b81361a1ca94fc79812e1cc05e21babb",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "raw",
+  "parent": "",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "r-raw3",
+  "sha": "2c7155c0d05f92974b3b7247d06f07151642fab7",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "raw",
+  "parent": "",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "a0",
+  "sha": "807f8d30b81361a1ca94fc79812e1cc05e21babb",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a1",
+  "sha": "ed1416cf9169d9b761de3bb4286e7e87d9a83eee",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "a0",
+  "patch": "",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a2",
+  "sha": "2e18c3ea8eb11440140ddfba5b5ec33c3a423e07",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "a1",
+  "patch": "",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a3",
+  "sha": "b5bdcb073ab3836c2027356203444ffae976a3c4",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "a2",
+  "patch": "",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a4",
+  "sha": "398d3429dc0dca8e255093994d500ef1501fd542",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "a3",
+  "patch": "",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a5",
+  "sha": "7e45ca5523c28b9dcd4624fef0aab1cc8f0e0280",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "a4",
+  "patch": "",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a6",
+  "sha": "b4873003f1af1104f1efaf0e0305e13075bff647",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "a5",
+  "patch": "",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "ah",
+  "sha": "d2465a4030607cb1f76d8b5712df85d7e94339e4",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "a6",
+  "patch": "",
+  "prep": "",
+  "head": true
+ },
+ {
+  "state": "ah-vs-a5",
+  "sha": "d2465a4030607cb1f76d8b5712df85d7e94339e4",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "a5",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "a2-norb",
+  "sha": "2e18c3ea8eb11440140ddfba5b5ec33c3a423e07",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "a2",
+  "patch": "variants/a2-norb.diff",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a0-nobrk",
+  "sha": "807f8d30b81361a1ca94fc79812e1cc05e21babb",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "a0",
+  "patch": "variants/a0-nobrk.diff",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a3-nobrk",
+  "sha": "b5bdcb073ab3836c2027356203444ffae976a3c4",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "a3",
+  "patch": "variants/a3-nobrk.diff",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a0-nohs",
+  "sha": "807f8d30b81361a1ca94fc79812e1cc05e21babb",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "a0",
+  "patch": "variants/a0-nohs.diff",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a4-nohs",
+  "sha": "398d3429dc0dca8e255093994d500ef1501fd542",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "a4",
+  "patch": "variants/a4-nohs.diff",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a-raw0",
+  "sha": "807f8d30b81361a1ca94fc79812e1cc05e21babb",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "raw",
+  "parent": "",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "a-raw6",
+  "sha": "b4873003f1af1104f1efaf0e0305e13075bff647",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "raw",
+  "parent": "",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "kv0",
+  "sha": "d2465a4030607cb1f76d8b5712df85d7e94339e4",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "raw",
+  "parent": "",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "kv1",
+  "sha": "d085ee300780a1327014ab3df45d2600cfe2d377",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "commit",
+  "parent": "kv0",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "kv0x",
+  "sha": "d2465a4030607cb1f76d8b5712df85d7e94339e4",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "variant",
+  "parent": "",
+  "patch": "variants/kv1180.diff",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "kv1x",
+  "sha": "d085ee300780a1327014ab3df45d2600cfe2d377",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "variant",
+  "parent": "kv0x",
+  "patch": "variants/kv1180.diff",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "rx0",
+  "sha": "d085ee300780a1327014ab3df45d2600cfe2d377",
+  "piece": "SzervacA/REMIX_AE_I",
+  "kind": "raw",
+  "parent": "",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "rx1",
+  "sha": "f060ae2dfdd6234f8e7baf5267b461eb405904e3",
+  "piece": "SzervacA/REMIX_AE_I",
+  "kind": "commit",
+  "parent": "rx0",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "rx0x",
+  "sha": "d085ee300780a1327014ab3df45d2600cfe2d377",
+  "piece": "SzervacA/REMIX_AE_I",
+  "kind": "variant",
+  "parent": "",
+  "patch": "variants/rx1185.diff",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "rx1x",
+  "sha": "f060ae2dfdd6234f8e7baf5267b461eb405904e3",
+  "piece": "SzervacA/REMIX_AE_I",
+  "kind": "variant",
+  "parent": "rx0x",
+  "patch": "variants/rx1185.diff",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "TheGladiator-0",
+  "sha": "807f8d30b81361a1ca94fc79812e1cc05e21babb",
+  "piece": "SousaJP/TheGladiator",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "TheGladiator-1",
+  "sha": "38b712d1fa3342b966ac6c56e0395fa2ed3d5871",
+  "piece": "SousaJP/TheGladiator",
+  "kind": "commit",
+  "parent": "TheGladiator-0",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "TheInvincibleEagle-0",
+  "sha": "807f8d30b81361a1ca94fc79812e1cc05e21babb",
+  "piece": "SousaJP/TheInvincibleEagle",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "TheInvincibleEagle-1",
+  "sha": "38b712d1fa3342b966ac6c56e0395fa2ed3d5871",
+  "piece": "SousaJP/TheInvincibleEagle",
+  "kind": "commit",
+  "parent": "TheInvincibleEagle-0",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "TheLibertyBell-0",
+  "sha": "807f8d30b81361a1ca94fc79812e1cc05e21babb",
+  "piece": "SousaJP/TheLibertyBell",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "TheLibertyBell-1",
+  "sha": "38b712d1fa3342b966ac6c56e0395fa2ed3d5871",
+  "piece": "SousaJP/TheLibertyBell",
+  "kind": "commit",
+  "parent": "TheLibertyBell-0",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "mozart-hrn-3-0",
+  "sha": "38b712d1fa3342b966ac6c56e0395fa2ed3d5871",
+  "piece": "MozartWA/KV447/mozart-hrn-3",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "mozart-hrn-3-1",
+  "sha": "11ef48d85058952d7a94fbd53d037e84adc4c4d0",
+  "piece": "MozartWA/KV447/mozart-hrn-3",
+  "kind": "commit",
+  "parent": "mozart-hrn-3-0",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "romanze-op28-2-0",
+  "sha": "11ef48d85058952d7a94fbd53d037e84adc4c4d0",
+  "piece": "SchumannR/O28/romanze-op28-2",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "prep": "",
+  "head": false
+ },
+ {
+  "state": "romanze-op28-2-1",
+  "sha": "c9f5736d267974426d779f2ffe97ef657073e236",
+  "piece": "SchumannR/O28/romanze-op28-2",
+  "kind": "commit",
+  "parent": "romanze-op28-2-0",
+  "patch": "",
+  "prep": "",
+  "head": false
+ }
+]
