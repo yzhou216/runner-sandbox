@@ -1,0 +1,31 @@
+diff --git a/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly b/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+index 87d0e50..9087c53 100644
+--- a/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
++++ b/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+@@ -54,7 +54,7 @@ dif = \override Fingering #'avoid-slur = #'outside
+ sot = \override Script #'avoid-slur = #'inside
+ 
+ %%%Pedale giù Markup%%%
+-ped = _\markup \small {\hspace #-1.0 \musicglyph  #"pedal.Ped" \hspace #-1.0 "."}
++ped = _\markup \small {\hspace #-1.0 \musicglyph  #"pedal.Ped" "."}
+ 
+ %%%Pedale su Markup%%%
+ pes = _\markup \small {\hspace #-1.0 \musicglyph #"pedal.*"}
+@@ -80,7 +80,7 @@ fpa = \markup{
+   \center-align {
+     \line  {
+       \bold{\fontsize #3 \italic  (}
+-      \hspace # -1.0 \raise # 0.5 \dynamic f \bold{\hspace # -1.0 \fontsize #3 \italic  )}
++      \raise # 0.5 \dynamic f \bold{\fontsize #3 \italic  )}
+     }
+   }
+ }
+@@ -175,7 +175,7 @@ upper = \relative c'' {
+ 
+   \ddd
+   \did bf16-1-._\fpa\< ([ \dif d'8-5 \set stemLeftBeamCount = #1 \set stemRightBeamCount = #2
+-  cs16-.-4  \set stemLeftBeamCount = #2 c16-.-5 b32-.-4] bf16-.-3 [a-.-5]) af32-|-4 \did a,-1 ( bf-2 b-1 c cs d-1  \times 2/3  {\tupletUp \once \override TupletNumber #'extra-offset = #'( 0.0 . 1.5 ) \once \override TupletBracket #'extra-offset = #'( 0.0 . 1.5 ) g-4  f-3 ef-2\!} ef2.->-1)	%24
++  cs16-.-4  \set stemLeftBeamCount = #2 c16-.-5 b32-.-4] bf16-.-3 [a-.-5]) af32-|-4 a,-1 ( bf-2 b-1 c cs d-1  \times 2/3  {\tupletUp g-4  f-3 ef-2\!} ef2.->-1)	%24
+ 
+   ef4.-3^\markup{\bold "Coda"}\p (f8 ef f g2.)	%25
+ 

@@ -1,0 +1,49 @@
+diff --git a/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly b/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+index 87d0e50..9165652 100644
+--- a/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
++++ b/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+@@ -54,7 +54,7 @@ dif = \override Fingering #'avoid-slur = #'outside
+ sot = \override Script #'avoid-slur = #'inside
+ 
+ %%%Pedale giù Markup%%%
+-ped = _\markup \small {\hspace #-1.0 \musicglyph  #"pedal.Ped" \hspace #-1.0 "."}
++ped = _\markup \small {\hspace #-1.0 \musicglyph  #"pedal.Ped" "."}
+ 
+ %%%Pedale su Markup%%%
+ pes = _\markup \small {\hspace #-1.0 \musicglyph #"pedal.*"}
+@@ -80,7 +80,7 @@ fpa = \markup{
+   \center-align {
+     \line  {
+       \bold{\fontsize #3 \italic  (}
+-      \hspace # -1.0 \raise # 0.5 \dynamic f \bold{\hspace # -1.0 \fontsize #3 \italic  )}
++      \raise # 0.5 \dynamic f \bold{\fontsize #3 \italic  )}
+     }
+   }
+ }
+@@ -175,7 +175,7 @@ upper = \relative c'' {
+ 
+   \ddd
+   \did bf16-1-._\fpa\< ([ \dif d'8-5 \set stemLeftBeamCount = #1 \set stemRightBeamCount = #2
+-  cs16-.-4  \set stemLeftBeamCount = #2 c16-.-5 b32-.-4] bf16-.-3 [a-.-5]) af32-|-4 \did a,-1 ( bf-2 b-1 c cs d-1  \times 2/3  {\tupletUp \once \override TupletNumber #'extra-offset = #'( 0.0 . 1.5 ) \once \override TupletBracket #'extra-offset = #'( 0.0 . 1.5 ) g-4  f-3 ef-2\!} ef2.->-1)	%24
++  cs16-.-4  \set stemLeftBeamCount = #2 c16-.-5 b32-.-4] bf16-.-3 [a-.-5]) af32-|-4 \did a,-1 ( bf-2 b-1 c cs d-1  \times 2/3  {\tupletUp \once \override TupletBracket #'extra-offset = #'( 0.0 . 1.5 ) g-4  f-3 ef-2\!} ef2.->-1)	%24
+ 
+   ef4.-3^\markup{\bold "Coda"}\p (f8 ef f g2.)	%25
+ 
+@@ -217,7 +217,7 @@ upper = \relative c'' {
+     bf8-4 [ af c, d-3)]
+   } \cadenzaOff \bar "|" \normalsize		%32
+   \stemNeutral  <g, ef'-4>8_\markup{\dynamic pp} (\once \override TextScript #'extra-offset = #'( -3.0 . 0.0 ) bf-2\tei g'  <g, ef'> bf g' <g, ef'> bf g' <g, ef'> bf g'	%33
+-  \once \override TextScript #'extra-offset = #'( 0.0 . -2.0 ) <g, ef'>4._\markup{\dynamic ppp}) <g' ef'> <g,, ef'>2.\fermata \bar "|."	%34
++  <g, ef'>4._\markup{\dynamic ppp}) <g' ef'> <g,, ef'>2.\fermata \bar "|."	%34
+ 
+ 
+ 
+@@ -315,7 +315,7 @@ lower = \relative c {
+     }
+     \\
+     {
+-      \voiceTwo  \stemDown \slurUp \once \override Slur #'extra-offset = #'(0.0 . 2.5) \once \override Slur #'positions = #'(-1.0 . -1.0) ef,8^.\ped  ( bf'' bf, ef8 bf' bf,) \once \override Slur #'extra-offset = #'(0.0 . 1.0) \once \override Slur #'positions = #'(0.0 . 0.5) ef,^. (bf'' bf, ef bf' bf,
++      \voiceTwo  \stemDown ef,8^.\ped  ( bf'' bf, ef8 bf' bf,) ef,^. (bf'' bf, ef bf' bf,
+       bf'4 s8 )\stemNeutral
+       \clef treble
+       <ef bf'>4.
