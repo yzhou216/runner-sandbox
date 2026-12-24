@@ -1,47 +1,25 @@
-<!--
-SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+# Variants of the Couperin pieces and Rameau of MutopiaProject PR 1189 at da32ec27d
 
-SPDX-License-Identifier: 0BSD OR CC0-1.0
--->
+Head variants of the six Couperin pieces (AspiratioMentisAdDeum,
+DialogusInterJesumEtHominem, PrecatioAdDeum, SalveRegina, SalvumMeFacDeus,
+UsquequoDomine) and RameauJP/lesFetesDeRamire of
+<https://github.com/MutopiaProject/MutopiaProject/pull/1189>, engraved with
+the build of the head and LilyPond 2.26.0, A4 and letter, in the C locale,
+by the workflow and scripts of mutopia/2026-12-24-review-1189b.  Patches
+are in mutopia-review-1189b-d/variants/.
 
-# runner-sandbox
+- `*-novspace`: without the vspace markup command of the piece
+  (common/functions.ily or common/marking-commands.ily).
+- `*-nostaffsize`: without `#(set-global-staff-size 16)`.
+- `*-nolayout`: without the indent, Staff minimum-Y-extent, spacing,
+  margin, and line-width settings of common/common.ily.
+- `ram-nominy`, `ram-nominimal`: Rameau without the Staff
+  minimum-Y-extent overrides, and without ly:minimal-breaking and
+  page-limit-inter-system-space.
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Runs:
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
-
-## Setup
-
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51569216674>:
+  the novspace, nostaffsize, and nolayout variants.
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51571316407>:
+  the four other Rameau variants.
