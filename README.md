@@ -4,44 +4,31 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# MutopiaProject PR 1189 at da32ec27d: causes of the head problems of the 7 organ pieces
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Subreview (letter a) of the head-first review on branch
+mutopia/2026-12-24-review-1189b, for bwv542, bwv582, bwv652, bwv654,
+bwv660, bwv682, and bwv769.  Every variant is a patch on the head
+da32ec27d that engraves the landscape pages as "a4landscape" and
+"letterlandscape" (unrotated music, so that the contact scan works) and,
+except for the `-land` states, removes or replaces one kind of appearance
+code.  Workflow: .github/workflows/mutopia-review-1189b-a-var.yml;
+variants and patches: mutopia-review-1189b-a/variants.json and
+mutopia-review-1189b-a/variants/.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+Runs, all with LilyPond 2.26.0 and the build of the head, LC_ALL=C:
 
-## Setup
+- 51568519367: the 7 `-land` baselines.
+- 51570911512: 38 cause variants (nohals, voices, noshift, notieoff,
+  nostemlen, nomm, nobreak, noscript, noslash, notuppad, triolen, beam,
+  ssp, tsdown, notsoff, nostemoff, notie).
+- 51575523541: 8 narrower variants (bwv542-h82, -h987, -notiedir,
+  bwv582-s233, -notiedir, bwv769-s727, -h551, -h494).
+- 51576786448: bwv652-voices, bwv654-voices.
 
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+Outcome: replacing `\halsup`/`\halsdown`/`\stemUp`/`\stemDown` with
+`\voiceOne`/`\voiceTwo` removes all rest-collision warnings of bwv652 and
+bwv654 and nearly all of bwv542 (216 to 6), bwv582 (276 to 10), and
+bwv769 (176 to 4).  The ports of set-script-property (ssp) change no
+contact; the port of the bwv582 auto-beam settings (triolen) removes the
+two beam-slope warnings and 6 contacts at bars 140 to 144.
