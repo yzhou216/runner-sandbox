@@ -32,10 +32,10 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   BASE_SHA: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
-  HEAD_SHA: ea3a453c70d252d916730620148d8279442f48c3
+  HEAD_SHA: cbfcdcb1c67fd65c38a00f7a7bbcc1112d7923be
   OLD_HEAD: 1b772e632c27a196da8d15676cf78046f2fb5286
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  STRICT_MERGE: d3b519e7bd0ca5daf8c1030c7124033d9f555a79
+  STRICT_MERGE: 90e0634424e90037c333193e2d71b265512b919c
   ONLY: ""
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1185

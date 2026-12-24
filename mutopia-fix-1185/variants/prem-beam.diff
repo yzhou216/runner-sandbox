@@ -1,5 +1,7 @@
---- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
-+++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
+index dbe118194..73da578db 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/global.ily
 @@ -3,6 +3,11 @@
  \tempo "Marqué"
  \midiTempo #48
@@ -12,8 +14,10 @@
  
  \partial 16 s16 s1*8 \alternatives { \grace s8 s1 } { \grace s8 s1 }
  \bar ".|:-|" s1*10 \alternatives s1 s1 s2 \bar "|."
---- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
-+++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
+index bc8dd1bee..3605a5ad6 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/global.ily
 @@ -3,6 +3,11 @@
      \oldKey re \minor
      \newKey do \minor
