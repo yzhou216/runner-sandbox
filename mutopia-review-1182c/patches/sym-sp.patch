@@ -1,0 +1,49 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+index 5647c72b0..5aa2b11bd 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+@@ -46,7 +46,7 @@ fluteImL = \relative c' {
+   R1*12 \partPageBreak
+   \barNumberCheck#FourmL
+   \cueWhile "oboe1mL" "oboe" #UP R1
+-  \override Script.script-priority = #0
++
+   gs8(\p\trill^\markup\tiny\sharp cs16)
+   r bs8(\trill cs16) r
+   fs\prall(ds cs) r bs8(\trill cs16) r |
+@@ -163,7 +163,7 @@ oboeImL = \relative c'' {
+   \tuplet3/2{ ds[ es fs] } \tuplet3/2{ es[ gs] r }
+   \tuplet3/2{ fs[ es ds] } \tuplet3/2{ es[ cs] r } |
+   gs1\p
+-  \override Script.script-priority = #0
++
+   gs8(\p\trill^\markup\tiny\sharp cs16) r bs8(\trill cs16) r
+   fs\prall(ds cs) r bs8(\trill cs16) r |
+   gs'1*7/8\trill^\markup\tiny\sharp\< s8\!
+@@ -249,7 +249,7 @@ oboeIImL = \relative c'' {
+   cs8\! r r4 r2 R1*25 \partPageBreak
+   \cueWhile "oboe1mL" "oboe I" #UP R1
+   gs1\p
+-  \override Script.script-priority = #0
++
+   gs8(\p\trill^\markup\tiny\sharp cs16) r bs8(\trill cs16) r
+   fs\prall(ds cs) r bs8(\trill cs16) r |
+   gs'1*7/8\trill^\markup\tiny\sharp\< s8\!
+@@ -338,7 +338,7 @@ clarinetImL = \relative c'{
+   \tuplet3/2{ fs->[( gs a] } \tuplet3/2{ gs-> b) r }
+   \tuplet3/2{ a->[( gs fs] } \tuplet3/2{ gs-> e) r }
+   b'16-. b-. b-. b-. b4:16-.\< b:16-. b:16-.
+-  \override Script.script-priority = #0
++
+   b8(\f\trill^\markup\tiny\sharp e16) r ds8(\trill\< e16) r
+   a\prall(fs e) r ds8(\trill e16) r\!|
+   <<
+@@ -418,7 +418,7 @@ clarinetIImL = \relative c' {
+   \tuplet3/2{ fs->[( gs a] } \tuplet3/2{ gs-> b) r }
+   \tuplet3/2{ a[( gs fs] } \tuplet3/2{ gs e) r }
+   e16-. e-. e-. e-. e4:16-.\< e:16-. e:16-.
+-  \override Script.script-priority = #0
++
+   b8(\f\trill^\markup\tiny\sharp e16) r ds8(\trill\< e16) r
+   a\prall(fs e) r ds8(\trill e16) r\!|
+   <<

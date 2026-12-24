@@ -1,0 +1,8 @@
+[
+  {"state": "don-h", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "DonizettiG/quart18", "kind": "base", "parent": "", "patch": "", "head": false},
+  {"state": "v-don-sd218", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "DonizettiG/quart18", "kind": "variant", "parent": "don-h", "patch": "patches/don-sd218.patch", "head": false},
+  {"state": "v-don-nopb", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "DonizettiG/quart18", "kind": "variant", "parent": "don-h", "patch": "patches/don-nopb.patch", "head": false},
+  {"state": "hwv-h", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "HandelGF/HWV361/hwv361", "kind": "base", "parent": "", "patch": "", "head": false},
+  {"state": "v-hwv-nobr", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "HandelGF/HWV361/hwv361", "kind": "variant", "parent": "hwv-h", "patch": "patches/hwv-nobr.patch", "head": false},
+  {"state": "v-sym-nobr", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "DvorakA/O95/Sym9", "kind": "variant", "parent": "", "patch": "patches/sym-nobr.patch", "head": false}
+]
