@@ -48,6 +48,10 @@ Runs:
   where 41f023097 removes only the stray ) of dynShiftY instead of the
   whole function, which moved the ff of bar 50 onto a beam at
   10b6d72f9.
+- 51495976733: the states of bwv855a on the restacked base 903231a3a:
+  the update at the restacked head 0bf447093, and the new branch before
+  and after bd5ed9fb2, which adds the e of the last chord of the left
+  hand after BG 14 page 39, and after its update.
 
 The workflow `mutopia-fix-1190a-strict.yml` merges the branch in
 `mutopia-fix-1190a-strict/branch.bundle` into the current `strict-ci`, the
@@ -65,6 +69,10 @@ Strict runs:
 - 51456872430: the pushed head 1fc19ee73 merged into `strict-ci`
   f5149dc9d; `LC_ALL=C make --keep-going check` exited 0 and engraved
   the 70 pieces.
+- 51496928403: the pushed head f484ddc82 merged into `strict-ci`
+  547004955 (e792bf673, which changes only bwv855a.ly);
+  `LC_ALL=C make --keep-going check` exited 0 and engraved the 70
+  pieces.
 
 The workflow `mutopia-fix-1190a-final.yml` engraves the branch in
 `mutopia-fix-1190a-final/branch.bundle` as the review session did, in
@@ -76,3 +84,6 @@ and with the review head e25b16750 (run 50973035750).
 Final run: 51451682167, the branch at 181 commits (10b6d72f9).
 The pushed head 1fc19ee73 differs from 10b6d72f9 only in 5.Inquietude
 (run 51456872287).
+
+The pushed head f484ddc82 has the 181 commits of 1fc19ee73 on the
+restacked base 903231a3a and the new commit bd5ed9fb2 of bwv855a.
