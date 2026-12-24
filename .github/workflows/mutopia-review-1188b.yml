@@ -131,6 +131,7 @@ jobs:
         with:
           repository: ${{ env.PROJECT }}
           path: mutopia
+          fetch-depth: 0
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
@@ -242,6 +243,7 @@ jobs:
         with:
           repository: ${{ env.PROJECT }}
           path: mutopia
+          fetch-depth: 0
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
