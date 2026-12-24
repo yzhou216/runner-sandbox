@@ -1,0 +1,52 @@
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+index f564fb1ec..2890daf7b 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+@@ -41,7 +41,7 @@ violinIFirstMov =  \relative f'' {
+     | f2\p es
+     | d4 r r f'8( d)
+     | \grace { c8 } bes4 a8 bes g4 c
+-    | \LowerText a4:16 <>\cresc bes8: c: d: e: f: g:
++    | \LowerText a4:16\cresc bes8: c: d: e: f: g:
+     | a2: a:
+ 
+     % 20
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly
+index 176234d25..d0f6e6d65 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly
+@@ -62,7 +62,7 @@ violinIThirdMov =  \relative c'' {
+     | gis'2.\p
+     | a
+     | b
+-    | c8( b) c( <>\cresc b) c( b)
++    | c8( b) c(\cresc b) c( b)
+     | c4\f e, d\trill
+     | c2
+   }
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
+index 9361bab00..1ffd10db9 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
+@@ -26,7 +26,7 @@ violinIIFirstMov =  \relative f' {
+     | c8\p c4 c c c8
+     | bes bes4 bes bes d8
+     | <g, e'>8 <g e'>4 <g e'> <g e'> <g e'>8
+-    | f'4: <>\cresc g8: a: bes:\f c: d: e:
++    | f'4:\cresc g8: a: bes:\f c: d: e:
+     | f2: f:
+ 
+     % 20
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly
+index f98337c36..22871ca59 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly
+@@ -58,7 +58,7 @@ violinIIThirdMov =  \relative c' {
+     | r d'\p d
+     | r c c
+     | r d d
+-    | es8( d) es( <>\cresc d) es( d)
++    | es8( d) es(\cresc d) es( d)
+     | e!4\f c b\trill
+     | c2
+   }
