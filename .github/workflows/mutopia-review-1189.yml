@@ -12,8 +12,9 @@
 #            contacts scan.py measures and classify.py sorts.
 # reproduce  redoes each update commit with convert-ly and nix fmt from
 #            its parent (reproduce.sh) and writes what the commit adds.
-# check      merges the head into strict-ci and runs make --keep-going
-#            check for the 35 pieces in the C locale, as CI does.
+# check      merges the head into strict-ci, taking the 35 piece
+#            directories from the head, and runs make --keep-going check
+#            for them in the C locale, as CI does.
 name: mutopia review 1189
 on:
   push:
@@ -152,9 +153,18 @@ jobs:
           git config user.email sandbox@example.org
           git fetch --quiet origin "$HEAD_SHA"
           into=$(git rev-parse HEAD)
-          git merge --no-edit --message="merge head into strict-ci" "$HEAD_SHA" | tee ../check.txt
+          # strict-ci holds an older form of these patches: take the 35
+          # piece directories from the head, the rest from the merge.
+          git merge --no-commit --no-ff "$HEAD_SHA" >../check.txt 2>&1 || true
+          sed --expression='s|^|ftp/|' ../sandbox/mutopia-review-1189/pieces.txt >../dirs.txt
+          git restore --source="$HEAD_SHA" --staged --worktree --pathspec-from-file=../dirs.txt
+          git add --all
+          printf 'unmerged after take:\n' | tee --append ../check.txt
+          git diff --name-only --diff-filter=U | tee --append ../check.txt
+          git commit --quiet --no-verify --message="merge head into strict-ci"
           printf 'strict-ci %s, merge %s\n' "$into" "$(git rev-parse HEAD)" | tee --append ../check.txt
-          git diff --stat "$HEAD_SHA" HEAD -- ftp/ | tail -n 3 | tee --append ../check.txt
+          printf 'paths that differ from the head:\n' | tee --append ../check.txt
+          git diff --stat "$HEAD_SHA" HEAD | tail -n 40 | tee --append ../check.txt
           pieces=$(tr '\n' ' ' <../sandbox/mutopia-review-1189/pieces.txt)
           printf 'pieces: %s\n' "$pieces" | tee --append ../check.txt
           # shellcheck disable=SC2016

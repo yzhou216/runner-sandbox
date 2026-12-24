@@ -20,7 +20,10 @@ staffs.tsv (right ends of staves per PDF), layout.tsv, and unknown.tsv.
 """
 import collections
 import os
+import re
 import sys
+
+TMP = re.compile(r"^.*/tmp\.[A-Za-z0-9]+/ly/[^/]+/")
 
 STAFF_OK = {
     "NoteHead", "Rest", "Accidental", "AccidentalCautionary", "AccidentalSuggestion",
@@ -44,7 +47,7 @@ CURVES = {"Slur", "PhrasingSlur", "Tie", "LaissezVibrerTie", "RepeatTie"}
 def grob(fields):
     s, name, origin, vag, xp, yp, r1, r2 = fields[:8]
     x0, y0, x1, y1 = (float(v) for v in fields[8:12])
-    return dict(s=s, name=name, origin=origin, vag=vag, xp=xp, yp=yp, r1=r1, r2=r2,
+    return dict(s=s, name=name, origin=TMP.sub("", origin), vag=vag, xp=xp, yp=yp, r1=r1, r2=r2,
                 ext=(x0, y0, x1, y1))
 
 
@@ -82,7 +85,15 @@ def verdict(a, b):
             return "normal:chord"
         if all(abs(p - q) < 0.05 for p, q in zip(a["ext"], b["ext"])):
             return "normal:merged"
+        # Heads a third apart in one column, as in a chord
+        if abs(a["ext"][0] - b["ext"][0]) < 0.05 and abs(a["ext"][2] - b["ext"][2]) < 0.05:
+            h = min(a["ext"][3] - a["ext"][1], b["ext"][3] - b["ext"][1])
+            overlap = min(a["ext"][3], b["ext"][3]) - max(a["ext"][1], b["ext"][1])
+            if overlap < 0.25 * h:
+                return "normal:column-third"
         return None
+    if pair & CURVES and pair & {"BarLine", "SpanBar"} and len(pair) == 2:
+        return "noted:curve-crosses-bar-line"
     if na == nb and na in ("Dots", "Stem", "Flag", "Rest", "Accidental") and all(abs(p - q) < 0.05 for p, q in zip(a["ext"], b["ext"])):
         return "normal:merged"
     if pair & {"Slur", "PhrasingSlur"} and "Stem" in pair and len(pair) == 2:
@@ -123,10 +134,11 @@ def main():
                     pdf = label
                     counts[(pdf, a["name"], b["name"], v or "collision")] += 1
                     if v is None:
+                        rel = "same-event" if a["origin"] == b["origin"] and a["origin"] != "-" else "-"
                         coll.write("\t".join([pdf, page, a["name"], a["origin"], b["name"], b["origin"], area] + box
-                                             + [kinds, a["s"], b["s"]]) + "\n")
+                                             + [kinds, a["s"], b["s"], rel]) + "\n")
                 elif kind == "E":
-                    edges.write("\t".join(r[1:3] + r[3:7] + r[8:10]) + "\n")
+                    edges.write("\t".join(r[1:3] + r[3:7] + [r[8], TMP.sub("", r[9])]) + "\n")
                 elif kind == "S":
                     staffs[r[1]].append((r[2], float(r[3]), float(r[5]), r[9]))
                 elif kind == "P":

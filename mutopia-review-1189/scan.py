@@ -276,7 +276,7 @@ def drawing_objects(page):
 def layout_key(doc):
     key = []
     for page in doc:
-        origins = sorted((round(ch[2][0], 2), round(ch[2][1], 2), ch[1])
+        origins = sorted((round(ch[2][0] * 20) / 20, round(ch[2][1] * 20) / 20)
                          for span in page.get_texttrace() for ch in span["chars"])
         key.append((round(page.rect.width, 1), round(page.rect.height, 1), tuple(origins)))
     return key
