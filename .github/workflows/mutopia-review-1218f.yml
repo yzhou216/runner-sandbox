@@ -1,0 +1,249 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1218 (catalog-keys), commits
+# d3de81b29..807f8d30b, commit by commit, with LilyPond 2.26.0 of the
+# flake of each tree.  807f8d30b is not yet on the forge, so its tree is
+# b8cb8e8c6 with mutopia-review-1218f/807f8d30b.diff applied, checked
+# against the tree hash of 807f8d30b.
+#
+# engrave    engraves the three pieces and bach-invention-05 at master
+#            and at each commit, A4 and letter (engrave.sh).
+# compare    compares the published files, archive members, metadata,
+#            logs, and compiled copies of each commit with its parent
+#            (compare_trees.py).
+# checktree  runs the engraving script of the head, cut off after the key
+#            check, on every piece of the head and of master (checktree.sh).
+# edge       runs the engraving script of the head on scratch pieces with
+#            the cases of the description (edge.sh).
+# awk        runs the awk program of the check with several awks on Linux
+#            and with the awk of macOS (awktest.sh).
+name: mutopia review 1218f
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-review-1218f.yml
+      - mutopia-review-1218f/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_TREE: 43828549653f4c3851a2ddcdcb148a6b290804c8
+  PIECES: MozartWA/KV299/Mozart-Concerto ElgarE/there-is-sweet-music WadeJF/adeste BachJS/BWV776/bach-invention-05
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.tree }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tree: base, commit: d3de81b29086be3399c10c38981746f092b582c2 }
+          - { tree: c1, commit: 81ae0a181bca4c086cbe47ef6dd8103c6894a05d }
+          - { tree: c2, commit: 41ae3c15d7587a131b7b1f5869a6ad627c8daca5 }
+          - { tree: c3, commit: b8cb8e8c608679d80740337d85729ce1fd6e9092 }
+          - { tree: c4, commit: b8cb8e8c608679d80740337d85729ce1fd6e9092 }
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-review-1218f
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ matrix.commit }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply 807f8d30b
+        if: matrix.tree == 'c4'
+        working-directory: mutopia
+        run: |
+          git apply --index "$SESSION/807f8d30b.diff"
+          tree=$(git write-tree)
+          printf 'tree %s\n' "$tree"
+          [[ $tree == "$HEAD_TREE" ]]
+      - name: Engrave
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2086
+          bash "$SESSION/engrave.sh" "$GITHUB_WORKSPACE/out/${{ matrix.tree }}" $PIECES
+          printf 'written-tree %s\n' "$(git write-tree)" >>"$GITHUB_WORKSPACE/out/${{ matrix.tree }}/tree.txt"
+      - name: Pack
+        if: always()
+        run: tar --create --file=engrave-${{ matrix.tree }}.tar -C out .
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: engrave-${{ matrix.tree }}
+          path: engrave-${{ matrix.tree }}.tar
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: engrave-*
+          path: in
+      - name: Compare
+        run: |
+          mkdir -p trees report
+          for t in in/*/engrave-*.tar; do tar --extract --file="$t" -C trees; done
+          ls trees
+          pieces=$(tr ' ' ',' <<<"$PIECES")
+          python3 -I sandbox/mutopia-review-1218f/compare_trees.py trees "$pieces" \
+            base:c1 c1:c2 c2:c3 c3:c4 base:c4 | tee report/compare.txt
+          for t in trees/*/; do
+            printf '== %s\n' "$t"
+            cat "$t/tree.txt"
+            grep -h -E '^check-pieces|^GNU LilyPond' "$t/make.log" || true
+            for p in $PIECES; do
+              printf -- '-- %s\n' "$p"
+              grep -E '^ ?\((status|warnings|lilypond|files) ' "$t/meta/$p.scm" || printf 'no meta\n'
+              awk '/^### run / { run = $3 " " $4; next } /warning|error|Assertion|compress|ERROR|failed|no such key/ { print run ": " $0 }' \
+                "$t/logs/$p.log" | sed -E 's|file=[^ ]*/|file=|' | sort | uniq -c
+            done
+          done | tee report/trees.txt
+          mkdir -p report/meta
+          for t in base c4; do cp -r "trees/$t/meta" "report/meta/$t"; done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: compare
+          path: report
+  checktree:
+    name: checktree ${{ matrix.tree }} ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [head, master]
+        shard: ['1/3', '2/3', '3/3']
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-review-1218f
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ matrix.tree == 'head' && 'b8cb8e8c608679d80740337d85729ce1fd6e9092' || 'd3de81b29086be3399c10c38981746f092b582c2' }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply 807f8d30b, or only its engraving script on master
+        working-directory: mutopia
+        run: |
+          if [[ ${{ matrix.tree }} == head ]]; then
+            git apply --index "$SESSION/807f8d30b.diff"
+            tree=$(git write-tree)
+            printf 'tree %s\n' "$tree"
+            [[ $tree == "$HEAD_TREE" ]]
+          else
+            git apply --include=build-aux/engrave-piece.sh "$SESSION/807f8d30b.diff"
+            git status --short
+          fi
+      - name: Check every piece
+        working-directory: mutopia
+        run: |
+          k=${{ matrix.shard }}
+          bash "$SESSION/checktree.sh" build-aux/engrave-piece.sh "${{ matrix.shard }}" "$GITHUB_WORKSPACE/out/${{ matrix.tree }}-${k%%/*}"
+      - name: Pack
+        if: always()
+        run: tar --create --file=checktree.tar -C out .
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: checktree-${{ matrix.tree }}-${{ strategy.job-index }}
+          path: checktree.tar
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-review-1218f
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: b8cb8e8c608679d80740337d85729ce1fd6e9092
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply 807f8d30b
+        working-directory: mutopia
+        run: |
+          git apply --index "$SESSION/807f8d30b.diff"
+          [[ $(git write-tree) == "$HEAD_TREE" ]]
+      - name: Run the cases
+        working-directory: mutopia
+        run: bash "$SESSION/edge.sh" "$GITHUB_WORKSPACE/out/edge"
+      - name: Run the awks
+        working-directory: mutopia
+        run: |
+          bin() { printf '%s/bin/%s' "$(nix build --no-link --print-out-paths "nixpkgs#$1" | head -n 1)" "$2"; }
+          gawk=$(bin gawk gawk); mawk=$(bin mawk mawk); bb=$(bin busybox busybox); nawk=$(bin nawk nawk)
+          {
+            "$gawk" --version | head -n 1
+            "$mawk" -W version 2>&1 | head -n 1 || true
+            "$bb" 2>&1 | head -n 1 || true
+            "$nawk" --version || true
+            bash "$SESSION/awktest.sh" build-aux/engrave-piece.sh "$GITHUB_WORKSPACE/out/awk-linux" \
+              "gawk=$gawk" "posix=$gawk --posix" "mawk=$mawk" "busybox=$bb awk" "nawk=$nawk"
+          } | tee "$GITHUB_WORKSPACE/out/awk-linux.txt"
+      - name: Pack
+        if: always()
+        run: tar --create --file=edge.tar -C out .
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: edge
+          path: edge.tar
+  awk-macos:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-review-1218f
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: b8cb8e8c608679d80740337d85729ce1fd6e9092
+          path: mutopia
+      - name: Run the awk of macOS
+        working-directory: mutopia
+        run: |
+          git apply --index "$SESSION/807f8d30b.diff"
+          [[ $(git write-tree) == "$HEAD_TREE" ]]
+          sw_vers
+          command -v awk
+          awk --version || awk -version || true
+          bash "$SESSION/awktest.sh" build-aux/engrave-piece.sh "$GITHUB_WORKSPACE/out/awk-macos" macawk=/usr/bin/awk | tee "$GITHUB_WORKSPACE/out/awk-macos.txt"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: awk-macos
+          path: out
