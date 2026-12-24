@@ -618,5 +618,215 @@
   "patch": "variants/r6-gg-aot.diff",
   "head": false,
   "pnc": true
+ },
+ {
+  "state": "r6v-baba-both",
+  "sha": "fba7dfce3cac3a955a3fc3da60ee9f68e04f7dd2",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "r6p-18-00d5fe2",
+  "patch": "variants/r6-baba-both.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r6v-gg-td-aot",
+  "sha": "fba7dfce3cac3a955a3fc3da60ee9f68e04f7dd2",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "r6p-tdh",
+  "patch": "variants/r6-gg-td-aot.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-hwv370-00-b5cbd8b",
+  "sha": "b5cbd8ba0080a69488379272e7936d555f307b08",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-hwv370-01-7df1505",
+  "sha": "7df150537d416679d5118ce0fd1b641f184c3df8",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "commit",
+  "parent": "r9-hwv370-00-b5cbd8b",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-hwv370-02-99917ca",
+  "sha": "99917ca43749ee283e9dad43c1e97adc8d445400",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "commit",
+  "parent": "r9-hwv370-01-7df1505",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-hwv370-03-0bb4dd3",
+  "sha": "0bb4dd3ecf0e6a66becea431a51fd6504e095b75",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "commit",
+  "parent": "r9-hwv370-02-99917ca",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-hwv370-04-8163e85",
+  "sha": "8163e851620f5348fcab88b8dbde79016299fbda",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "commit",
+  "parent": "r9-hwv370-03-0bb4dd3",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-horetz-00-1d0c0e5",
+  "sha": "1d0c0e546c992b3353f8785da6d97945f9f38344",
+  "piece": "HoretzkyF/horetzky3",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-horetz-00-c622e0c",
+  "sha": "c622e0cd4e8c6306242a860b1a25dad4f8569600",
+  "piece": "HoretzkyF/horetzky56",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-horetz-01-b22e87a",
+  "sha": "b22e87ad170d1effc52edc8a01de0c66253e90d7",
+  "piece": "HoretzkyF/horetzky56",
+  "kind": "commit",
+  "parent": "r9-horetz-00-c622e0c",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-fantas-00-72db155",
+  "sha": "72db1558725b753e5c3cf0962db3f4b25ad4126c",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-fantas-01-4d8924b",
+  "sha": "4d8924b177e9e13e03cb02fe1e7fb44578f70cf9",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "commit",
+  "parent": "r9-fantas-00-72db155",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-fantas-02-19059ba",
+  "sha": "19059ba524ace2cb728f1ce494ed2bfb6f433c8a",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "commit",
+  "parent": "r9-fantas-01-4d8924b",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-fantas-03-69326b3",
+  "sha": "69326b311ebe209fe77e5d8b3d9921fbc042213f",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "commit",
+  "parent": "r9-fantas-02-19059ba",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-titelo-00-44bd08c",
+  "sha": "44bd08cc1666e07b7c2a9126556bcf3d8c8d6339",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-titelo-01-1d56994",
+  "sha": "1d56994868d8b90dca6dd3e6fd1964751a0ed179",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "commit",
+  "parent": "r9-titelo-00-44bd08c",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-titelo-02-3298937",
+  "sha": "32989373ab1b458989862377628093f69d43f94d",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "commit",
+  "parent": "r9-titelo-01-1d56994",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-titelo-03-281e5a1",
+  "sha": "281e5a1e64d7218a01be715702cba1387756df4c",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "commit",
+  "parent": "r9-titelo-02-3298937",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-veni_c-00-d5557d1",
+  "sha": "d5557d11cb3ff29e7c37185457c93d7d9e535154",
+  "piece": "TitelouzeJ/Veni_Creator-1er_verset",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-veni_c-01-2f3a734",
+  "sha": "2f3a734853b58a015789bb08bfc732e0342a15c7",
+  "piece": "TitelouzeJ/Veni_Creator-1er_verset",
+  "kind": "commit",
+  "parent": "r9-veni_c-00-d5557d1",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r9-veni_c-02-b75f9f1",
+  "sha": "b75f9f17ba7e159b41b0bd36b3702e4c450e85ac",
+  "piece": "TitelouzeJ/Veni_Creator-1er_verset",
+  "kind": "commit",
+  "parent": "r9-veni_c-01-2f3a734",
+  "patch": "",
+  "head": false,
+  "pnc": true
  }
 ]

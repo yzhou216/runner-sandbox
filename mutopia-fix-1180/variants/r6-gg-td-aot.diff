@@ -1,0 +1,24 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+@@ -327,8 +327,8 @@
+       >>
+     }
+     \new Voice {
+-      \voiceThree \acciaccatura { \slurDown \tieDown <ef,, ef' ~>8 }
+-      \shiftOff <ef ef'>1 ~ \adjustOctaveTie | \shiftOn q1
++      \voiceThree \acciaccatura { \slurDown <ef,, ef' ~>8 }
++      \shiftOff <ef ef'>1 ~ | \shiftOn q1
+     }
+   >>
+   <<
+@@ -342,8 +342,8 @@
+       >>
+     }
+     \new Voice {
+-      \voiceThree \acciaccatura { \slurDown \tieDown <ef,, ef' ~>8 }
+-      \shiftOff <ef ef'>1 ~ \adjustOctaveTie | \shiftOn q1
++      \voiceThree \acciaccatura { \slurDown <ef,, ef' ~>8 }
++      \shiftOff <ef ef'>1 ~ | \shiftOn q1
+     }
+   >>
+   \break
