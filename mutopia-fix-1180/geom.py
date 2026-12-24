@@ -8,6 +8,7 @@
 # less what a later white fill or white glyph covers, and also as drawn,
 # before such a cover.  Each object gets a
 # class from its glyph name or from its shape and the staves of the page.
+import os
 import io
 import math
 import collections
@@ -540,7 +541,8 @@ def page_objects(doc, page, fonts):
 NATURAL = set()
 for a, bs in {
     "staff": ["head", "acc", "clef", "timesig", "rest", "flag", "stem", "bar", "beam", "curve", "arp", "brtip"],
-    "ledger": ["head", "stem", "ledger", "rest", "curve"],
+    # With COUNT_LEDGER_CURVE set, slurs and ties on ledger lines count
+    "ledger": ["head", "stem", "ledger", "rest"] + ([] if os.environ.get("COUNT_LEDGER_CURVE") else ["curve"]),
     "head": ["head"],
     "stem": ["flag", "beam"],
     "bar": ["bar", "brtip", "curve", "dashed", "diag"],
