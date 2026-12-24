@@ -1,0 +1,20 @@
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly b/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
+index f59593d7e..565dc6d7f 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
+@@ -362,6 +362,7 @@ secondoDown =  {
+     \context {
+       \PianoStaff
+       \accepts Dynamics
++      \override VerticalAlignment #'forced-distance = #7
+     }
+   }
+   \header {
+@@ -408,6 +409,7 @@ secondoDown =  {
+     \context {
+       \PianoStaff
+       \accepts Dynamics
++      \override VerticalAlignment #'forced-distance = #7
+     }
+   }
+   \header {

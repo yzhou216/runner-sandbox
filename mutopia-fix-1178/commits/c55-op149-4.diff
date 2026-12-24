@@ -1,0 +1,27 @@
+diff --git a/ftp/DiabelliA/O149/op149-4/op149-4.ly b/ftp/DiabelliA/O149/op149-4/op149-4.ly
+index 94c432ffa..19e135ae6 100644
+--- a/ftp/DiabelliA/O149/op149-4/op149-4.ly
++++ b/ftp/DiabelliA/O149/op149-4/op149-4.ly
+@@ -31,22 +31,8 @@
+      (padding . 1)
+      (stretchability . 30))
+ 
+-  system-system-spacing =
+-  #'((basic-distance . 22)
+-     (minimum-distance . 16)
+-     (padding . 1)
+-     (stretchability . 60))
+-
+   top-margin = #8
+ }
+-\layout {
+-  \context {
+-    \Score
+-    % add space between staves in piano staff
+-    %    \override StaffGrouper #'staff-staff-spacing #'padding = #4
+-    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #18
+-  }
+-}
+ 
+ primoDynamics =  {
+   s1\p s1 s1 s1 s1\f

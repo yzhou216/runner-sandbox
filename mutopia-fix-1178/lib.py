@@ -47,13 +47,15 @@ def apply_ops(lines, ops, path):
                     c += 1
             if not c:
                 raise SystemExit(f"{path}: no line matches {op[1]!r}")
-        elif kind == "blk":
+        elif kind in ("blk", "blkb"):
             i = 0
             hit = False
             while i < len(out):
                 if re.search(op[1], out[i]):
                     j = i
                     while not re.search(op[2], out[j]):
+                        j += 1
+                    while kind == "blkb" and j + 1 < len(out) and not out[j + 1].strip():
                         j += 1
                     drop.update(range(i, j + 1))
                     hit = True

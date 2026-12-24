@@ -1,0 +1,56 @@
+diff --git a/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly b/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
+index abfbe4f76..706cddfc4 100644
+--- a/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
+@@ -23,19 +23,6 @@
+ }
+ 
+ \paper {
+-  % add space between composer and the first staff
+-  markup-system-spacing =
+-  #'((basic-distance . 24)
+-     (minimum-distance . 12)
+-     (padding . 1)
+-     (stretchability . 30))
+-
+-  system-system-spacing =
+-  #'((basic-distance . 22)
+-     (minimum-distance . 16)
+-     (padding . 1)
+-     (stretchability . 60))
+-
+   top-margin = #16
+ }
+ \layout {
+@@ -43,7 +30,6 @@
+     \Score
+     % add space between staves in piano staff
+     \override StaffGrouper #'staff-staff-spacing #'padding = #5
+-    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #20
+   }
+ }
+ 
+@@ -99,7 +85,6 @@ secondoUp =  {
+   \clef bass
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       <g e'-4 g>2   <g b-2 g'>
+       <g c-2 g'>    <g e'-4 g>
+@@ -144,7 +129,6 @@ secondoDown =  {
+   \time 4/4
+   \clef bass
+   \relative c, {
+-    \set fingeringOrientations = #'(down)
+     \repeat volta 2 {
+       c4-.-3 e-.-2  g-.-1 g,-.
+       c-.-3  e-.-2  g-.-1 c-.-2
+@@ -178,7 +162,6 @@ secondoDown =  {
+     \alternative {
+       { c-.-3 g'-.-1 e-.-2 c-.-3 }
+       {
+-        \set fingeringOrientations = #'(left)
+         <c-5 c'-1>1
+       }
+     }

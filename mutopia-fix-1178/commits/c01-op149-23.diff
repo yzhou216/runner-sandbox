@@ -1,0 +1,12 @@
+diff --git a/ftp/DiabelliA/O149/op149-23/op149-23.ly b/ftp/DiabelliA/O149/op149-23/op149-23.ly
+index 85f23dca6..49540bab0 100644
+--- a/ftp/DiabelliA/O149/op149-23/op149-23.ly
++++ b/ftp/DiabelliA/O149/op149-23/op149-23.ly
+@@ -219,6 +219,7 @@ secondoDown =  {
+ 
+ \paper{
+   bottom-margin = 1\cm
++  foot-separation = 2\cm
+ }
+ 
+ \score{

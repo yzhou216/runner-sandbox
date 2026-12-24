@@ -1,0 +1,25 @@
+diff --git a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
+index 2c5fcaf3c..fe7d7de79 100644
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
+@@ -40,6 +40,7 @@ space = {s1}
+ \paper
+ {
+   ragged-last-bottom = ##f
++  short-indent = 5\mm
+ }
+ 
+ instrument = "Orchestra"
+diff --git a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/ViolaMvtI.ily b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/ViolaMvtI.ily
+index 737c1e67f..f5fa19135 100644
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/ViolaMvtI.ily
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/ViolaMvtI.ily
+@@ -51,7 +51,7 @@ violaMvtI = \relative c'
+   ees~ |
+   ees2 ees'~ |
+   ees4( c) bes2~ |
+-  ees4 r8 bes\f ees ees bes bes |
++  bes4 r8 bes\f ees ees bes bes |
+   ees4 r8 bes ees ees bes bes |
+   ees4 ees ees r |
+ 

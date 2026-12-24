@@ -1,4 +1,4 @@
-# Usage: build.py REPO STEPS.json
+# Usage: build.py REPO STEPS.json [START]
 #
 # Makes one commit per step on the current branch of REPO.  A step is
 # {"pick": SHA, "msg": FILE} to cherry-pick a commit with a new message,
@@ -12,13 +12,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import apply_ops
 
 repo, steps = sys.argv[1], json.load(open(sys.argv[2]))
+start = int(sys.argv[3]) if len(sys.argv) > 3 else 0
 
 
 def git(*a):
-    return subprocess.run(["git", "-C", repo, *a], check=True, capture_output=True, text=True).stdout
+    r = subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"git {' '.join(a)}: {r.returncode}\n{r.stdout}\n{r.stderr}")
+    return r.stdout
 
 
-for st in steps:
+for st in steps[start:]:
     if "pick" in st:
         git("cherry-pick", "--no-commit", st["pick"])
     else:
