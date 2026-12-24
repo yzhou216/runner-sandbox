@@ -31,6 +31,7 @@ env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: c2acfd8f88ed448bcd3ef4756d13db1bed128005
   ONLY: ""
+  STATES: states2.json
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1178x
 defaults:
@@ -48,7 +49,7 @@ jobs:
           # shellcheck disable=SC2016
           jq --compact-output --arg only "$ONLY" \
             'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
-            mutopia-review-1178x/states.json >states.run.json
+            "mutopia-review-1178x/$STATES" >states.run.json
           jq length states.run.json
           printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
   engrave:
@@ -146,7 +147,7 @@ jobs:
             '
             wc -l report/*.tsv
           fi
-          if [[ $PNC == true ]]; then cp --recursive converted report/converted; fi
+          cp --recursive converted report/converted
       - if: always()
         run: tar --create --file=report.tar report
       - if: always()
@@ -200,7 +201,7 @@ jobs:
           # shellcheck disable=SC2016
           jq --arg only "$ONLY" \
             'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
-            "$SESSION/states.json" >states.run.json
+            "$SESSION/$STATES" >states.run.json
           # shellcheck disable=SC2016
           nix shell --impure --expr "$PYENV" --command bash -c '
             set -o errexit -o pipefail
@@ -208,6 +209,16 @@ jobs:
             bash "$SESSION/crops-all.sh" states.run.json pdfs reports out
           '
           cat out/summary.txt | head -n 400
+      - name: Draw the requested crops
+        run: |
+          for r in "$SESSION"/requests/*.tsv; do
+            [[ -e $r ]] || continue
+            state=$(basename -- "$r" .tsv)
+            piece=$(jq --raw-output --arg s "$state" '.[] | select(.state == $s) | .piece' states.run.json)
+            [[ -n $piece && -d pdfs/$state/dist/ftp/$piece ]] || continue
+            # shellcheck disable=SC2016
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/crops.py" "pdfs/$state/dist/ftp/$piece" "$r" "out/sheets/req-$state"
+          done
       - name: Compare the MIDI of each head state with the published MIDI
         run: |
           mkdir -p out/midi

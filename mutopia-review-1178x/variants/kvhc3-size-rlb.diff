@@ -1,0 +1,18 @@
+--- a/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/score.ly
++++ b/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/score.ly
+@@ -17,7 +17,6 @@
+ instrument = "Orchestra"
+ \include "header.ily"
+ 
+-#(set-global-staff-size 16)
+ 
+ \paper
+ {
+--- a/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/defs.ily
++++ b/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/defs.ily
+@@ -160,5 +160,4 @@
+   ragged-right = ##f
+   ragged-last = ##f
+   ragged-bottom = ##f
+-  ragged-last-bottom = ##f
+ }

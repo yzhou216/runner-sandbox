@@ -1,0 +1,10 @@
+--- a/ftp/DiabelliA/O149/op149-15/op149-15.ly
++++ b/ftp/DiabelliA/O149/op149-15/op149-15.ly
+@@ -173,7 +173,6 @@
+   \key d \major
+   \relative c {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \partial 4
+     \repeat volta 2 {
+       r4

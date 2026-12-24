@@ -1,0 +1,17 @@
+--- a/ftp/DiabelliA/O149/op149-23/op149-23.ly
++++ b/ftp/DiabelliA/O149/op149-23/op149-23.ly
+@@ -24,14 +24,12 @@
+ 
+ \paper {
+   % add space between composer and the first staff
+-  markup-system-spacing #'padding = #4
+ }
+ \layout {
+   \context {
+     \Score
+     % add space between staves in piano staff
+     \override StaffGrouper #'staff-staff-spacing #'padding = #5
+-    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #14
+   }
+ }
+ 

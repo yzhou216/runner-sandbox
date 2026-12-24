@@ -1,0 +1,169 @@
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
+@@ -35,7 +35,6 @@
+ 
+ space = {s1}
+ 
+-#(set-global-staff-size 16)
+ 
+ \paper
+ {
+@@ -119,6 +118,78 @@
+           \set Staff.instrumentName = "Bass"
+           \set Staff.shortInstrumentName = "B."
+           << \outlineMvtI \bassMvtI >>
++        }
++      >>
++    >>
++    \layout
++    {
++    }
++  }
++  \score
++  {
++    <<
++      \new StaffGroup
++      <<
++        \override StaffGroup.SystemStartBracket #'collapse-height = #1
++        \override Score.SystemStartBar #'collapse-height = #1
++        \new Staff
++        \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
++        {
++          \set Staff.instrumentName = "Oboes"
++          \set Staff.shortInstrumentName = "Ob."
++          <<
++            \new Voice {\voiceOne \dynamicUp \oboeOneMvtII}
++            \new Voice {\voiceTwo \dynamicDown \oboeTwoMvtII}
++          >>
++        }
++      >>
++      \new StaffGroup
++      <<
++        \new Staff
++        \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
++        {
++          \set Staff.instrumentName = \hornsInstrumentName
++          \set Staff.shortInstrumentName = "Hns."
++          <<
++            \new Voice {\voiceOne \dynamicUp \hornOneMvtII}
++            \new Voice {\voiceTwo \dynamicDown \hornTwoMvtII}
++          >>
++        }
++        \new Staff
++        {
++          \set Staff.instrumentName = \hornInstrumentName
++          \set Staff.shortInstrumentName = "Hn."
++          \hornMvtII
++        }
++      >>
++      \new StaffGroup
++      <<
++        \new GrandStaff
++        <<
++          \new Staff
++          {
++            \set Staff.instrumentName = "Violin I"
++            \set Staff.shortInstrumentName = "Vl.I"
++            \violinOneMvtII
++          }
++          \new Staff
++          {
++            \set Staff.instrumentName = "Violin II"
++            \set Staff.shortInstrumentName = "Vl.II"
++            \violinTwoMvtII
++          }
++        >>
++        \new Staff
++        {
++          \set Staff.instrumentName = "Viola"
++          \set Staff.shortInstrumentName = "Vla."
++          \violaMvtII
++        }
++        \new Staff
++        {
++          \set Staff.instrumentName = "Bass"
++          \set Staff.shortInstrumentName = "B."
++          << \outlineMvtII \bassMvtII >>
+         }
+       >>
+     >>
+@@ -140,79 +211,6 @@
+           \set Staff.instrumentName = "Oboes"
+           \set Staff.shortInstrumentName = "Ob."
+           <<
+-            \new Voice {\voiceOne \dynamicUp \oboeOneMvtII}
+-            \new Voice {\voiceTwo \dynamicDown \oboeTwoMvtII}
+-          >>
+-        }
+-      >>
+-      \new StaffGroup
+-      <<
+-        \new Staff
+-        \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+-        {
+-          \set Staff.instrumentName = \hornsInstrumentName
+-          \set Staff.shortInstrumentName = "Hns."
+-          <<
+-            \new Voice {\voiceOne \dynamicUp \hornOneMvtII}
+-            \new Voice {\voiceTwo \dynamicDown \hornTwoMvtII}
+-          >>
+-        }
+-        \new Staff
+-        {
+-          \set Staff.instrumentName = \hornInstrumentName
+-          \set Staff.shortInstrumentName = "Hn."
+-          \hornMvtII
+-        }
+-      >>
+-      \new StaffGroup
+-      <<
+-        \new GrandStaff
+-        <<
+-          \new Staff
+-          {
+-            \set Staff.instrumentName = "Violin I"
+-            \set Staff.shortInstrumentName = "Vl.I"
+-            \violinOneMvtII
+-          }
+-          \new Staff
+-          {
+-            \set Staff.instrumentName = "Violin II"
+-            \set Staff.shortInstrumentName = "Vl.II"
+-            \violinTwoMvtII
+-          }
+-        >>
+-        \new Staff
+-        {
+-          \set Staff.instrumentName = "Viola"
+-          \set Staff.shortInstrumentName = "Vla."
+-          \violaMvtII
+-        }
+-        \new Staff
+-        {
+-          \set Staff.instrumentName = "Bass"
+-          \set Staff.shortInstrumentName = "B."
+-          << \outlineMvtII \bassMvtII >>
+-        }
+-      >>
+-    >>
+-    \layout
+-    {
+-    }
+-  }
+-  \pageBreak
+-  \score
+-  {
+-    <<
+-      \new StaffGroup
+-      <<
+-        \override StaffGroup.SystemStartBracket #'collapse-height = #1
+-        \override Score.SystemStartBar #'collapse-height = #1
+-        \new Staff
+-        \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+-        {
+-          \set Staff.instrumentName = "Oboes"
+-          \set Staff.shortInstrumentName = "Ob."
+-          <<
+             \new Voice {\voiceOne \dynamicUp \oboeOneMvtIII}
+             \new Voice {\voiceTwo \dynamicDown \oboeTwoMvtIII}
+           >>
