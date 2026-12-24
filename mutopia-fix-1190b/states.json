@@ -1,200 +1,20 @@
 [
  {
-  "state": "recuerdos-0-82a565c",
-  "sha": "82a565c3c18c8ec2f056a9384a6739df48197d4f",
-  "piece": "TarregaF/recuerdos",
-  "kind": "base",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "recuerdos-1-d056891",
-  "sha": "d0568912ffbeb0e3003a05c46f29177bc0c25500",
-  "piece": "TarregaF/recuerdos",
-  "kind": "commit",
-  "parent": "recuerdos-0-82a565c",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "recuerdos-2-6c2ad92",
-  "sha": "6c2ad927fd3b6b9dd16015cf431ea1dc0dc29091",
-  "piece": "TarregaF/recuerdos",
-  "kind": "commit",
-  "parent": "recuerdos-1-d056891",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "recuerdos-3-febdeb9",
-  "sha": "febdeb9c70683e5c3a249efc09a4728fa97b9881",
-  "piece": "TarregaF/recuerdos",
-  "kind": "commit",
-  "parent": "recuerdos-2-6c2ad92",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "recuerdos-4-ffa6222",
-  "sha": "ffa6222150c46e5a86c252d4cec0112bdbfdd361",
-  "piece": "TarregaF/recuerdos",
-  "kind": "commit",
-  "parent": "recuerdos-3-febdeb9",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "chp1-u7",
-  "sha": "d7be157f79e54e11dbe0bdef53327e63ff4fb730",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "chp1-u8",
-  "sha": "11b17c6ab90e7b4eb50850d3d27f13abb8c7b8ed",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp1-u7",
-  "patch": "",
-  "head": false
- },
- {
   "state": "chp1-u9",
   "sha": "03caae8cf6b6dba6515dac4aafe10c6e2471c579",
   "piece": "ChopinFF/O10/chp-10-01",
   "kind": "variant",
-  "parent": "chp1-u8",
+  "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "chp-10-01-10-bdcdfd7",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
+  "state": "chp1-u10",
+  "sha": "af691aae7bc257049a346ea3c58e98eabf6b6b72",
   "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "commit",
+  "kind": "variant",
   "parent": "chp1-u9",
   "patch": "",
-  "head": true
- },
- {
-  "state": "chp-tc1",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc1.patch",
-  "head": false
- },
- {
-  "state": "chp-tc2",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc2.patch",
-  "head": false
- },
- {
-  "state": "chp-tc3",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc3.patch",
-  "head": false
- },
- {
-  "state": "chp-tc4",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc4.patch",
-  "head": false
- },
- {
-  "state": "chp-tc5",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc5.patch",
-  "head": false
- },
- {
-  "state": "chp-tc6",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc6.patch",
-  "head": false
- },
- {
-  "state": "chp-tc7",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc7.patch",
-  "head": false
- },
- {
-  "state": "chp-tc8",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc8.patch",
-  "head": false
- },
- {
-  "state": "chp-tc9",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc9.patch",
-  "head": false
- },
- {
-  "state": "chp-tc10",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc10.patch",
-  "head": false
- },
- {
-  "state": "chp-tc11",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc11.patch",
-  "head": false
- },
- {
-  "state": "chp-tc12",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc12.patch",
-  "head": false
- },
- {
-  "state": "chp-tc-all",
-  "sha": "bdcdfd704644820a0199222636d825eb42f1f828",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-10-bdcdfd7",
-  "patch": "patches/chp-tc-all.patch",
   "head": false
  }
 ]

@@ -38,7 +38,10 @@ locale.
   do not engrave, the variants of the letter breaks of chp-10-01
   (`chp-let-*`) and its Text offsets (`chp-text-*`), and the variants of
   the offsets of recuerdos (`rec-*`).
-- Round 2: the states of recuerdos with its new commits, the chain
-  chp1-u7 to chp1-u9 of the letter break commits of chp-10-01, and
-  variants of its head without one Text call each (`chp-tc1` to
-  `chp-tc12`) and without all twelve (`chp-tc-all`).
+- Round 2, <https://github.com/yzhou216/runner-sandbox/actions/runs/51682021264>:
+  the states of recuerdos with its new commits, the chain chp1-u7 to
+  chp1-u9 of the letter break commits of chp-10-01, and variants of its
+  head without one Text call each (`chp-tc1` to `chp-tc12`) and without
+  all twelve (`chp-tc-all`).
+- Round 3: the chain chp1-u9 to chp1-u10 of the commit of chp-10-01 that
+  removes the Text calls of bars 48 and 66.
