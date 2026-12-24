@@ -1,0 +1,131 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Review of MutopiaProject/MutopiaProject#1218 (catalog-keys) at
+# fa407b2bc, with LilyPond 2.26.0 of the flake.
+#
+# engrave  engraves each piece that the first three commits touch at the
+#          commit and at its parent, and the three pieces with
+#          bach-invention-05 at the head, with make check-pieces.
+# compare  compares the PDFs, MIDI, sources, and metadata of each pair.
+# edge     runs engrave-piece.sh on scratch pieces at the head and at its
+#          parent, on GNU/Linux and Darwin.
+name: mutopia review 1218
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-review-1218.yml
+      - mutopia-review-1218/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: moz-before, commit: 2b38c64271a2de90722f9e8781a540a24155534c, pieces: MozartWA/KV299/Mozart-Concerto }
+          - { name: moz-after, commit: 47feec1212c16b82d4548f23e995cb6326bfd74d, pieces: MozartWA/KV299/Mozart-Concerto }
+          - { name: elg-before, commit: 47feec1212c16b82d4548f23e995cb6326bfd74d, pieces: ElgarE/there-is-sweet-music }
+          - { name: elg-after, commit: 72a97a14c0cf45ad1e3611bd9ccaacbd2fde4f74, pieces: ElgarE/there-is-sweet-music }
+          - { name: wade-before, commit: 72a97a14c0cf45ad1e3611bd9ccaacbd2fde4f74, pieces: WadeJF/adeste }
+          - { name: wade-after, commit: dfe7137539d7db45ea4b45befda843324fdcd30b, pieces: WadeJF/adeste }
+          - { name: head, commit: fa407b2bc00bc15051f7f184d9fc1e8c99d2bcc7, pieces: MozartWA/KV299/Mozart-Concerto ElgarE/there-is-sweet-music WadeJF/adeste BachJS/BWV776/bach-invention-05 }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          fetch-depth: 0
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave
+        working-directory: mutopia
+        run: bash ../sandbox/mutopia-review-1218/engrave.sh ${{ matrix.commit }} ${{ matrix.pieces }}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.name }}
+          path: mutopia/out.tar
+          retention-days: 14
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v7
+        with:
+          path: art
+      - name: Compare
+        run: |
+          for d in art/out-*; do mkdir -p "x/${d#art/out-}" && tar --extract --file="$d/out.tar" --directory="x/${d#art/out-}"; done
+          py='(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf])'
+          run() { nix shell --impure --expr "$py" --command python3 -I mutopia-review-1218/compare.py "x/$1" "x/$2" "$3" crops; }
+          {
+            run moz-before moz-after MozartWA/KV299/Mozart-Concerto
+            run elg-before elg-after ElgarE/there-is-sweet-music
+            run wade-before wade-after WadeJF/adeste
+            for n in x/*; do printf '### make %s\n' "$n"; cat "$n/checkout.txt"; tail -n 5 "$n/make.log"; done
+            printf '### logs at head\n'; find x/head/build/logs -type f -exec sh -c 'printf "%s:\n" "$1"; cat "$1"' _ {} \;
+          } 2>&1 | tee report.txt
+          tar --create --gzip --file=report.tgz report.txt crops
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: report.tgz
+          retention-days: 14
+  edge:
+    name: edge ${{ matrix.os }} ${{ matrix.which }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        which: [head, parent]
+        include:
+          - { which: head, commit: fa407b2bc00bc15051f7f184d9fc1e8c99d2bcc7 }
+          - { which: parent, commit: dfe7137539d7db45ea4b45befda843324fdcd30b }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          fetch-depth: 0
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Edge cases
+        working-directory: mutopia
+        run: bash ../sandbox/mutopia-review-1218/edge.sh ${{ matrix.commit }}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: edge-${{ matrix.os }}-${{ matrix.which }}
+          path: mutopia/edge.txt
+          retention-days: 14
