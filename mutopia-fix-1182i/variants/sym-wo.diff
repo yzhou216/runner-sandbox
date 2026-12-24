@@ -1,0 +1,12 @@
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily b/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
+index 95caea4..726c334 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
+@@ -39,6 +39,7 @@ commonConductor = {
+   \tag #'part \override Score.Hairpin.to-barline =##f
+   \tag #'part \compressEmptyMeasures
+   \override Score.Hairpin.minimum-length = #4
++  \override Score.TextScript.whiteout = ##t
+   \override Score.CombineTextScript.whiteout = ##t
+   \override Score.RehearsalMark.padding = #2.0
+   \set Score.rehearsalMarkFormatter = #format-mark-box-numbers

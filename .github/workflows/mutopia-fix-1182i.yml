@@ -1,0 +1,294 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fix round of MutopiaProject/MutopiaProject#1182 (treewide/other-1) on
+# treewide/syntax at e5db2bfbf.  The commits of the round are not pushed
+# yet: mutopia-fix-1182i/wip.bundle holds them, on top of the base.  The
+# engrave jobs engrave, with the build of each commit and LilyPond 2.26.0
+# of its flake, each piece of states.json: the base and every commit of the
+# pieces that the round changes, the head of the other pieces, and the
+# variants.  They engrave with point-and-click links for note heads, ties,
+# and slurs, and with links.ily, which records the bar of each, so that
+# links.py can tell slurs from ties and give each contact its bar.  The
+# reproduce job runs convert-ly 2.26.0 and nix fmt on the parent of each
+# update commit, and nix fmt at each commit.  The strict job runs make
+# check for the pieces on strict-ci with the piece directories of the
+# head.  The compare job compares each state with its parent.
+name: mutopia fix 1182i
+on:
+  push:
+    paths:
+      - mutopia-fix-1182i/run-main.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 499c417499515be3c7d4e2028bc206a7441e2620
+  BASE_SHA: e5db2bfbf97903549c163cb20b9ecb3856cc55f7
+  OLD_HEAD: dad657cc8e78278aa457a7d5db2064894786380c
+  STRICT_SHA: 5470049554650eae86cceb547c80e914b8e65765
+  ONLY: ""
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-fix-1182i
+  PIECES: >-
+    ftp/AdamA/minuit_chretiens ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo
+    ftp/BachJS/BWV804/Bach-Duet3 ftp/BachJS/BWV854/BWV854_Praeludium_IX_rh
+    ftp/BeethovenLv/O62/Coriolan ftp/BeethovenLv/O111/lvb_sonate_111_1
+    ftp/ChopinFF/O28/Chop-28-17 ftp/CouperinF/ArtDeToucherLeClavecin
+    ftp/CzernyC/Op_821/Czerny_Op_821_No_019 ftp/DonizettiG/quart18
+    ftp/DuyseFv/vanduyse1 ftp/DuyseFv/vanduyse6 ftp/DvorakA/O95/Sym9
+    ftp/HandelGF/HWV361/hwv361
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          # shellcheck disable=SC2016
+          jq --compact-output --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            mutopia-fix-1182i/states.json >states.run.json
+          printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.BASE_SHA }}
+          fetch-depth: 1
+          path: mutopia
+      - name: Check out the state
+        working-directory: mutopia
+        run: |
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182h:refs/heads/wip
+          git merge-base --is-ancestor "$SHA" "$HEAD_SHA" || [[ $SHA == "$BASE_SHA" ]]
+          git checkout --quiet "$SHA"
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          if [[ -n $PATCH ]]; then
+            git apply --verbose "../$SESSION/$PATCH"
+          fi
+          find ftp -xtype l -print -delete
+          git log -1 --format='%H %s'
+          git diff --stat
+      - name: Engrave with links
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          links=$PWD/../links
+          mkdir -p "$links"
+          sed --in-place \
+            -e 's|--define-default=no-point-and-click|"--define-default=point-and-click=(tie-event slur-event phrasing-slur-event note-event laissez-vibrer-event repeat-tie-event)"|' \
+            -e 's|^catalog_opts=()$|catalog_opts=(--include="$LINKS_DIR" --define-default=include-settings=links.ily)|' \
+            -e 's|catalog_opts=(--include="$catalog" --define-default=include-settings=composers.ily)|catalog_opts=(--include="$catalog" --include="$LINKS_DIR" --define-default=include-settings=links-composers.ily)|' \
+            build-aux/engrave-piece.sh
+          git diff -- build-aux/engrave-piece.sh
+          grep --count 'LINKS_DIR' build-aux/engrave-piece.sh
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state
+        working-directory: mutopia
+        run: |
+          export LINKS_DIR=$PWD/../$SESSION LINKS_OUT=$PWD/../links
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces
+          ' 2>&1 | tail -n 40 || true
+          mkdir -p build/logs build/meta dist/ftp
+          tar --create --file=../pdfs.tar "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" ../links || tar --create --file=../pdfs.tar build/logs build/meta ../links
+          find ../links -maxdepth 1 | head
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cat report/status.txt
+          grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/links.py" "work/dist/ftp/$PIECE" links report 2>&1 | tail -n 20 || echo "links.py failed" >>report/links-error.txt
+            wc -l report/*.tsv
+          fi
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 30
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.BASE_SHA }}
+          fetch-depth: 1
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reproduce the update commits
+        working-directory: mutopia
+        run: |
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182h:refs/heads/wip
+          git checkout --quiet "$HEAD_SHA"
+          mapfile -t updates < <(git log --reverse --format='%H %s' "$BASE_SHA..$HEAD_SHA" |
+            sed --quiet 's/^\([0-9a-f]*\) \(.*\): update to LilyPond 2\.26$/\1:\2/p')
+          printf '%s\n' "${updates[@]}"
+          nix develop --command bash "../$SESSION/reproduce.sh" ../repro "${updates[@]}"
+          head -n 400 ../repro/*.stat ../repro/*.diff ../repro/*.log
+      - name: Run nix fmt at each commit
+        working-directory: mutopia
+        run: |
+          bash -x "../$SESSION/fmtcheck.sh" ../repro/fmt "$BASE_SHA" "$HEAD_SHA" 2>../repro/fmt.trace
+          cat ../repro/fmt/fmt.txt
+          ! grep --quiet --invert-match ' clean$' ../repro/fmt/fmt.txt
+      - if: always()
+        run: tar --create --file=repro.tar repro
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repro
+          path: repro.tar
+          retention-days: 30
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.STRICT_SHA }}
+          fetch-depth: 1
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the piece directories of the head into strict-ci
+        working-directory: mutopia
+        run: |
+          [[ $(git rev-parse HEAD) == "$STRICT_SHA" ]]
+          git fetch --quiet --depth=1 origin "$BASE_SHA" "$OLD_HEAD"
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182h:refs/heads/wip
+          # No commit of strict-ci after OLD_HEAD, the old head, touches these
+          # directories, so this is the merge of the head into strict-ci
+          # for them
+          for p in $PIECES; do
+            git diff --quiet "$OLD_HEAD" "$STRICT_SHA" -- "$p" || { echo "strict-ci changes $p"; exit 1; }
+            git rm -r -q -- "$p"
+            git checkout "$HEAD_SHA" -- "$p"
+          done
+          git status --short | head -n 40
+          # shellcheck disable=SC2086
+          git diff --cached --stat "$HEAD_SHA" -- $PIECES
+          find ftp -xtype l -print
+      - name: make check on strict-ci for the pieces
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2086
+          nix develop --command make --keep-going --jobs="$(nproc)" check PIECES_UNDER="$PIECES" LC_ALL=C 2>&1 | tee ../strict.log | tail -n 80
+      - if: always()
+        run: |
+          mkdir -p strict
+          cp strict.log strict/ || true
+          cp -r mutopia/build/logs strict/ || true
+          cp -r mutopia/build/meta strict/ || true
+          tar --create --file=strict.tar strict
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict
+          path: strict.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: report-*
+          path: dl
+      - name: Unpack
+        run: |
+          mkdir -p reports
+          for d in dl/report-*; do
+            s=${d#dl/report-}
+            mkdir -p "reports/$s"
+            tar --extract --file="$d/report.tar" --directory="reports/$s" --strip-components=1
+          done
+      - name: Compare
+        run: |
+          # shellcheck disable=SC2016
+          jq --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            "$SESSION/states.json" >states.run.json
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" states.run.json reports out
+          cat out/summary.txt
+          mkdir -p out/reports
+          cp -r reports/. out/reports/
+      - if: always()
+        run: tar --create --file=out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out.tar
+          retention-days: 30

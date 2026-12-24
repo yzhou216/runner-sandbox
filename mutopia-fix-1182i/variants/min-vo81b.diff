@@ -1,0 +1,27 @@
+diff --git i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+index b22ec88d5..711ad6bbc 100644
+--- i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
++++ w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+@@ -78,7 +78,7 @@ pb = \change Staff = basse
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+ 
+-zza = \times 2/3 {\stemUp  \pb  mi8 ([ \pd do' \pb sol \pd mi' do\pb  sol ]) }
++zza = \times 2/3 {\voiceOne  \pb  mi8 ([ \pd do' \pb sol \pd mi' do\pb  sol ]) }
+ zzb = \times 2/3 {\stemUp \pb fa8 ([ \pd do' \pb la \pd fa' do \pb la ]) }
+ zzc = \times 2/3 {\stemUp \pb fa8 ([ \pd si \pb sol \pd re' si \pb sol ]) }
+ zzd = \times 2/3 {\stemUp \pb mi8 ([ lad8 sol8 \pd mi'8 \pb lad,8 sol8 ]) }
+@@ -222,11 +222,11 @@ dessus = \relative do {
+ basse = \relative do, {
+   \clef bass
+   %1
+-  <do sol' do>1
++  \voiceTwo <do sol' do>1
+   %2
+   <do sol' do>1
+   %3
+-  \stemDown <do sol' do>2
++  \oneVoice \stemDown <do sol' do>2
+   <fa do'>2
+   %4
+   <do sol' do>2

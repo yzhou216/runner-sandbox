@@ -1,0 +1,25 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+index 8d6336c2a..c7a0901ca 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+@@ -186,9 +186,9 @@
+   | b8( a b)\startTextSpan gis( a-4 b) e,( b'\stopTextSpan e)
+   %120
+   | c8( b c) a\open( c-1 e) a( g fis-1)
+-  | g4.\( ~ g8 fis( e)\) \posScriptG b'4--_2( b8-.)
++  | g4.\( ~ g8 fis( e)\) b'4--_2( b8-.)
+   \mbreak
+-  | b8( a b) g-4( fis) e-.\open \posScriptG b'4--_2( b8-.)
++  | b8( a b) g-4( fis) e-.\open b'4--_2( b8-.)
+   | \repeat unfold 3 { b4--( b8-.) }
+   | b8( a b) g4--_4( e8-._\open) fis4--_1( gis8-.)
+   %125
+@@ -206,7 +206,7 @@
+   | b4--( g8^.) f'4.\( ~ f4 d8-.\)
+   | e4--( g8-.) e4 b8-3\downbow c\upbow( gis a\open)
+   %135
+-  | d8-2( c d) b'4-- gis8-. \posScriptG a4_1--\upbow( b8-.)
++  | d8-2( c d) b'4-- gis8-. a4_1--\upbow( b8-.)
+   | e,8-2( d e) a,\open( c-2 e-4) g!( f e\open)
+   \mbreak
+   | f8-3( e f) d( f a-1) a-2( bes d,)
