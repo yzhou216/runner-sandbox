@@ -1,4 +1,4 @@
-From 377d94c1ff8248d7319a0ff164375295d09d7bc6 Mon Sep 17 00:00:00 2001
+From b0160182ed584a2562400e539514c524f2cd67e3 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 22 Dec 2026 16:46:04 -0800
 Subject: [PATCH] SchumannR/O1/abegg-variations: init
@@ -21,16 +21,16 @@ Print a treble clef at the second ending in bar 56, where neither
 edition has a clef.  Apply each dynamic to both hands in the MIDI
 output.
 ---
- .../O1/abegg-variations/abegg-variations.ly   | 1200 +++++++++++++++++
- 1 file changed, 1200 insertions(+)
+ .../O1/abegg-variations/abegg-variations.ly   | 1204 +++++++++++++++++
+ 1 file changed, 1204 insertions(+)
  create mode 100644 ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
 
 diff --git a/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly b/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
 new file mode 100644
-index 000000000..eff086072
+index 000000000..571e4df04
 --- /dev/null
 +++ b/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
-@@ -0,0 +1,1200 @@
+@@ -0,0 +1,1204 @@
 +\version "2.26.0"
 +
 +\header {
@@ -898,11 +898,12 @@ index 000000000..eff086072
 +    d,8-. <d fis>-. a,-. <d fis>-. d,-. <d fis>-. |  % 100
 +    g,8-. <g b> d-. <g b> g,-. <g b> |  % 101
 +    % The slur runs from c to the last g8, which belongs to the upper voice;
-+    % LilyPond cannot end a slur in another voice, so it ends on bes.
++    % LilyPond cannot end a slur in another voice, so it ends on bes.  The
++    % decrescendo ends with the right hand's d'', after the last g8.
 +    <<
 +      { \voiceOne r8 g8 e' g e' g }
 +      \new Voice {
-+        \voiceTwo c4( c' \after 8 \! bes\>)
++        \voiceTwo c4( c' \after 4*2/3 \! bes\>)
 +      }
 +    >> \oneVoice |  % 102
 +    a,8-. <c' f'> a-. <c' f'> b,-. <g d' f'> |  % 103
@@ -1179,12 +1180,15 @@ index 000000000..eff086072
 +  << { \voiceOne r8 <bes c' e'> <bes c' e'> r8 <a c' f'> <a c' f'> } \new Voice { \voiceTwo f4.-> f4.-> } >> \oneVoice |  % 215
 +  << { \voiceOne r8 <b d' g'> <b d' g'> r8 <bes des' g'> <bes des' g'> } \new Voice { \voiceTwo f4.-> f4.-> } >> \oneVoice |  % 216
 +  << { \voiceOne r8 <bes c' e'> <bes c' e'> r8 <a c' f'> <a c' f'> } \new Voice { \voiceTwo f4.-> f4.-> } >> \oneVoice |  % 217
-+  << { \voiceOne r8 <b d'>8 g' r8 <bes des'> g' } \new Voice { \voiceTwo f4. f4. } \new Voice { \voiceTwo s8 <b d'>4 s8 <bes des'>4 } >> \oneVoice |  % 218
-+  << { \voiceOne r8 <bes c'>8 e' r8 <a c'> f' } \new Voice { \voiceTwo f4. f4. } \new Voice { \voiceTwo s8 <bes c'>4 s8 <a c'>4 } >> \oneVoice |  % 219
-+  << { \voiceOne r8 <b d'>8 g' r8 <bes des'> g' } \new Voice { \voiceTwo f4. f4. } \new Voice { \voiceTwo s8 <b d'>4 s8 <bes des'>4 } >> \oneVoice |  % 220
-+  << { \voiceOne r8 <bes c'>8 e' r8 <a c'> f' } \new Voice { \voiceTwo f4. f4. } \new Voice { \voiceTwo s8 <bes c'>4 s8 <a c'>4 } >> \oneVoice |  % 221
-+  << { \voiceOne r8 <b, d>8 g r8 <bes, des> g } \new Voice { \voiceTwo f,4. f,4. } \new Voice { \voiceTwo s8 <b, d>4 s8 <bes, des>4 } >> \oneVoice |  % 222
-+  << { \voiceOne r8 <bes, c>8 e r8 <a, c> f } \new Voice { \voiceTwo f,4. f,4. } \new Voice { \voiceTwo s8 <bes, c>4 s8 <a, c>4 } >> \oneVoice |  % 223
++  % In bars 218-223 the up stem of each two-note chord holds only the upper
++  % note and the down stem only the lower one, so the upper note is an
++  % eighth and the lower note a quarter.
++  << { \voiceOne r8 d'8 g' r8 des' g' } \new Voice { \voiceTwo f4. f4. } \new Voice { \voiceTwo s8 b4 s8 bes4 } >> \oneVoice |  % 218
++  << { \voiceOne r8 c'8 e' r8 c' f' } \new Voice { \voiceTwo f4. f4. } \new Voice { \voiceTwo s8 bes4 s8 a4 } >> \oneVoice |  % 219
++  << { \voiceOne r8 d'8 g' r8 des' g' } \new Voice { \voiceTwo f4. f4. } \new Voice { \voiceTwo s8 b4 s8 bes4 } >> \oneVoice |  % 220
++  << { \voiceOne r8 c'8 e' r8 c' f' } \new Voice { \voiceTwo f4. f4. } \new Voice { \voiceTwo s8 bes4 s8 a4 } >> \oneVoice |  % 221
++  << { \voiceOne r8 d8 g r8 des g } \new Voice { \voiceTwo f,4. f,4. } \new Voice { \voiceTwo s8 b,4 s8 bes,4 } >> \oneVoice |  % 222
++  << { \voiceOne r8 c8 e r8 c f } \new Voice { \voiceTwo f,4. f,4. } \new Voice { \voiceTwo s8 bes,4 s8 a,4 } >> \oneVoice |  % 223
 +  << { \voiceOne f,,8 d, g, f,, des, g, } \new Voice { \voiceTwo f,,4. f,,4. } >> \oneVoice |  % 224
 +  << { \voiceOne f,,8 c, e, r8 c,4 } \new Voice { \voiceTwo f,,4. f,,4. } >> \oneVoice |  % 225
 +  << { \voiceOne r8 c,4-> r8 des,4-> } \new Voice { \voiceTwo f,,4. f,,4. } >> \oneVoice |  % 226

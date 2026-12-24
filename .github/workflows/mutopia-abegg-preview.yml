@@ -72,6 +72,14 @@ jobs:
           run-id: ${{ env.SHARDS_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: mutopia/shards
+      # A copy of the shards in this repository, for later runs once the
+      # artifacts of the Pages run have expired
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shards
+          path: mutopia/shards
+          retention-days: 30
+          compression-level: 0
       - working-directory: mutopia
         run: |
           mkdir --parents ../logs
