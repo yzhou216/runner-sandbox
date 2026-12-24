@@ -1,0 +1,13 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
+index 182ca493c..6c00b2a08 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
+@@ -32,7 +32,7 @@
+     \once\override Stem.length = #4.5
+     e8
+   } | %% nested phrasing slurs are not allowed in LilyPond
+-  fis16 g_- a)_- fis-.\)_- dis-2_(\( e) fis\)_- dis_- |
++  fis16 g_- a)_- fis-.\)_- dis-2(\( e) fis\)_- dis_- |
+   b'8-.[ e,_\open-2^\scrStaccato fis_3-. dis-.] |
+   e16 d! c b \undo\scriptPadQuart a8-.(  a-.) |
+   a16^[ b c8~\(] c16 b-. \) a g |
