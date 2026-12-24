@@ -250,6 +250,15 @@ jobs:
             nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/midicmp.py" old/autumn "reports/$s/midi.tsv"
           done >>out/midicmp.txt
           cat out/midicmp.txt
+      - name: Program changes of the MIDI files
+        run: |
+          find pdfs -name '*.mid' -print0 | sort --zero-terminated |
+            xargs --null --no-run-if-empty nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/progs.py" >out/progs.txt
+          find pdfs -name '*-mids.zip' -print0 | while IFS= read -r -d '' z; do
+            d=$z.d && mkdir -p "$d" && unzip -q -o "$z" -d "$d"
+            find "$d" -name '*.mid' -print0 | xargs --null --no-run-if-empty nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/progs.py"
+          done >>out/progs.txt
+          cat out/progs.txt
       - name: Crops
         run: |
           # shellcheck disable=SC2016

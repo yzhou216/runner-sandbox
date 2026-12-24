@@ -1,10 +1,5 @@
 [
- {"state": "rialto-h", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "GershwinG/rialto_ripples", "kind": "head", "parent": "", "patch": "", "head": true},
- {"state": "rialto-nostemdown", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "GershwinG/rialto_ripples", "kind": "variant", "parent": "rialto-h", "patch": "patches/rialto-nostemdown.patch", "head": false},
- {"state": "rialto-voicetwo", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "GershwinG/rialto_ripples", "kind": "variant", "parent": "rialto-h", "patch": "patches/rialto-voicetwo.patch", "head": false},
- {"state": "rialto-nostem", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "GershwinG/rialto_ripples", "kind": "variant", "parent": "rialto-h", "patch": "patches/rialto-nostem.patch", "head": false},
- {"state": "autumn-h", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "VivaldiA/O8/autumn", "kind": "head", "parent": "", "patch": "", "head": true},
- {"state": "autumn-nobeam", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "VivaldiA/O8/autumn", "kind": "variant", "parent": "autumn-h", "patch": "patches/autumn-nobeam.patch", "head": false},
- {"state": "autumn-nostem", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "VivaldiA/O8/autumn", "kind": "variant", "parent": "autumn-h", "patch": "patches/autumn-nostem.patch", "head": false},
- {"state": "autumn-voices", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "VivaldiA/O8/autumn", "kind": "variant", "parent": "autumn-h", "patch": "patches/autumn-voices.patch", "head": false}
+ {"state": "autumn-h", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "VivaldiA/O8/autumn", "kind": "head", "parent": "", "patch": "", "head": false},
+ {"state": "autumn-voices3", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "VivaldiA/O8/autumn", "kind": "variant", "parent": "autumn-h", "patch": "patches/autumn-voices3.patch", "head": false},
+ {"state": "remix-1x", "sha": "250796c1dda3ff75822683843c69a4cc5ff4e50d", "piece": "SzervacA/REMIX_AE_I", "kind": "variant", "parent": "", "patch": "patches/remix-1185.patch", "head": false}
 ]
