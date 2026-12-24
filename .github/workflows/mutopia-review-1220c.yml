@@ -28,7 +28,7 @@ env:
   HEAD_SHA: db7caf74b65db81240a3546c6f72ad9f53e6b039
   BASE_SHA: 5fa3f06f7b7c392a904b76f57d8ed23f39b15d48
   REUSE_RUN: "51566171814"
-  ONLY: "rialto-c2 rv-g2a rv-g2b"
+  ONLY: "rv-b1"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1220c
 defaults:
@@ -233,7 +233,7 @@ jobs:
             piece: GershwinG/rialto_ripples
           - state: autumn-c4
             piece: VivaldiA/O8/autumn
-          - state: hrn3-c1
+          - state: hrn3-c1-skip
             piece: MozartWA/KV447/mozart-hrn-3
           - state: romanze-c1
             piece: SchumannR/O28/romanze-op28-2

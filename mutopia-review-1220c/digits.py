@@ -7,7 +7,7 @@
 # For each contact between a staff line and a text or fingering glyph in
 # the PDFs of PIECEDIR, prints whether the vertical center of the glyph
 # lies inside its staff or outside it, with the point-and-click source of
-# the glyph, and the single capital letters of each page (rehearsal
+# the glyph and of the note nearest to it, and the single capital letters of each page (rehearsal
 # marks), so that marks missing from a part show.
 import sys
 import os
@@ -42,4 +42,16 @@ for key, data in measure.members(piecedir):
             if st:
                 s = min(st, key=lambda s: 0 if s["top"] <= cy <= s["bottom"] else min(abs(cy - s["top"]), abs(cy - s["bottom"])))
                 where = "inside" if s["top"] <= cy <= s["bottom"] else ("above" if cy < s["top"] else "below")
-            print(f"digit\t{key}\t{page.number + 1}\t{b['cls']}\t{b['name']}\t{where}\t{x0:.2f},{y0:.2f},{x1:.2f},{y1:.2f}\t{measure.source(b['geom'].bounds, links)}")
+            # Note nearest to the glyph: the link closest in x whose
+            # rectangle does not hold the center of the glyph itself
+            near = "-"
+            best = None
+            for r, src in links:
+                if r[0] <= cx <= r[2] and r[1] <= cy <= r[3]:
+                    continue
+                rx, ry = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2
+                if abs(rx - cx) <= 8 and abs(ry - cy) <= 40:
+                    d = abs(rx - cx) + 0.1 * abs(ry - cy)
+                    if best is None or d < best:
+                        best, near = d, src
+            print(f"digit\t{key}\t{page.number + 1}\t{b['cls']}\t{b['name']}\t{where}\t{x0:.2f},{y0:.2f},{x1:.2f},{y1:.2f}\t{measure.source(b['geom'].bounds, links)}\t{near}")
