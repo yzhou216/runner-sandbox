@@ -1,0 +1,89 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
+index 95caea45d..1c37d4ead 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
+@@ -55,8 +55,8 @@ stopSlurSpan = {}
+ 
+ % Page breaks for parts are in the .notes.ly files
+ % Breaks for the score are in percussion.notes.ly
+-partPageBreak = \tag #'part \pageBreak
+-scoreBreak = \tag #'score \break
++partPageBreak = \tag #'part {}
++scoreBreak = \tag #'score {}
+ 
+ inE = <<
+   \tag#'part \mark "in E"
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+index 16025415e..628f84f28 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+@@ -89,7 +89,7 @@ conductormS = \relative c {
+   \mark \markup{"D.C. al " \raise #1.0 \musicglyph "scripts.coda"}
+   % break before coda
+   \decrementBarNumber \thinSkip \bar""
+-  \break
++  {}
+   \once\override Score.RehearsalMark.break-align-symbols = #'(left-edge clef)
+   \mark \markup{\musicglyph "scripts.coda" "Coda"}
+   s2.*22
+@@ -172,7 +172,7 @@ timpanimS = \relative c {
+       \thinSkip
+       \once\override Score.BarLine.break-visibility
+       = #end-of-line-invisible
+-      \pageBreak
++      {}
+     }
+   >>
+   \barNumberCheck#FivemS
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
+index 6f24662f0..5f35a45bb 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
+@@ -136,7 +136,7 @@
+   \paper { #(layout-set-staff-size 18) }
+   \header { instrument = "Viola" }
+   \markup \large{ "Movement I starts on page" \page-ref #'mA "0" "?" "." }
+-  \pageBreak
++  {}
+   %%{%A
+   \label #'mA \score {
+     \keepWithTag #'part \new Staff << \violamA \conductormA >>
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
+index 4f95283ad..f98e17d64 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
+@@ -778,7 +778,7 @@ violamA = \relative c' {
+   g g fs fs g g fs fs |
+   g8 r %\tag #'part \clef alto
+   %{%} <b,, a'> r | b r r4 R2*2
+-  \tag #'part \break
++  \tag #'part {}
+   \barNumberCheck#rehearsalSix
+   %\clef treble
+   g''8 r \tag #'part \clef alto
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+index 5647c72b0..226652d38 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+@@ -155,7 +155,7 @@ oboeImL = \relative c'' {
+   \acciaccatura b8 a2\< \acciaccatura e8 d2
+   \acciaccatura a'8 gs2.(\fz\> e8 cs) | bs8\! r r4 r2 R1*5
+   % tag to avoid warning due to simltaneous grace note in cello
+-  R1*9 \tag#'part \pageBreak
++  R1*9 \tag#'part {}
+   \cueWhile "violin1mL" "violin" #DOWN R1*3
+   \barNumberCheck#FourmL
+   \tuplet6/4{ es16[-. fs-. gs-. es-. ds-. cs]-. }
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
+index 98a6bcea3..4b35dbcab 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
+@@ -389,7 +389,7 @@ oboeImS = \relative c'' {
+   gs'8\p gs gs gs a[ a] | gs gs gs gs a[ a] |
+   \scoreDynamicsOff gs8\< gs gs gs a[ a] | gs gs gs gs a[ a] |
+   gs2.:8\f <<gs2.:8 {s2 s4\>} >> |
+-  a8[ a] gs gs gs gs\! \pageBreak
++  a8[ a] gs gs gs gs\! {}
+   \barNumberCheck#TwomS
+   R2.*14
+   \cueWhile "horn1mS" "horn" #DOWN {

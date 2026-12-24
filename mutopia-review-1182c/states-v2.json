@@ -1,0 +1,10 @@
+[
+  {"state": "min-h", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "AdamA/minuit_chretiens", "kind": "base", "parent": "", "patch": "", "head": false},
+  {"state": "v-min-f16", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "AdamA/minuit_chretiens", "kind": "variant", "parent": "min-h", "patch": "patches/min-f16.patch", "head": false},
+  {"state": "cou-h", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "CouperinF/ArtDeToucherLeClavecin", "kind": "base", "parent": "", "patch": "", "head": false},
+  {"state": "v-cou-p8-td136", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "CouperinF/ArtDeToucherLeClavecin", "kind": "variant", "parent": "cou-h", "patch": "patches/cou-p8-td136.patch", "head": false},
+  {"state": "v-cou-p7-su78", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "CouperinF/ArtDeToucherLeClavecin", "kind": "variant", "parent": "cou-h", "patch": "patches/cou-p7-su78.patch", "head": false},
+  {"state": "v-cou-p4-ties", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "CouperinF/ArtDeToucherLeClavecin", "kind": "variant", "parent": "cou-h", "patch": "patches/cou-p4-ties.patch", "head": false},
+  {"state": "v-cou-p4-shift", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "CouperinF/ArtDeToucherLeClavecin", "kind": "variant", "parent": "cou-h", "patch": "patches/cou-p4-shift.patch", "head": false},
+  {"state": "v-cou-p4-tu75", "sha": "ee4fb965e0a4dbb9b320676e1e6f0193985548fe", "piece": "CouperinF/ArtDeToucherLeClavecin", "kind": "variant", "parent": "cou-h", "patch": "patches/cou-p4-tu75.patch", "head": false}
+]
