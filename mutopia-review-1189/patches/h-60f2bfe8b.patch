@@ -1,0 +1,142 @@
+diff --git b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AQchansonA/score.ily a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AQchansonA/score.ily
+index 73451aa7..b8833b52 100644
+--- b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AQchansonA/score.ily
++++ a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AQchansonA/score.ily
+@@ -7,8 +7,8 @@
+         \scoreInit \global
+         \voixHauteContre \includeNotes "haute-contre"
+       >>
+-      \new Lyrics \lyricsto "haute-contre" \includeLyrics "haute-contre-paroles1"
+-      \new Lyrics \lyricsto "haute-contre" \includeLyrics "haute-contre-paroles2"
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "haute-contre-paroles1" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "haute-contre-paroles2" }
+     >>
+     <<
+       \context Voice = "basse" <<
+@@ -16,8 +16,8 @@
+         \global
+         \basse \includeNotes "voix-basse"
+       >>
+-      \new Lyrics \lyricsto "basse" \includeLyrics "basse-paroles1"
+-      \new Lyrics \lyricsto "basse" \includeLyrics "basse-paroles2"
++      \new Lyrics \lyricsto "basse" { \includeLyrics "basse-paroles1" }
++      \new Lyrics \lyricsto "basse" { \includeLyrics "basse-paroles2" }
+     >>
+ 
+     \new Staff << \global \basse \includeNotes "basse" >>
+diff --git b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ARchansonB/score.ily a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ARchansonB/score.ily
+index fe83b0e1..7f4d5da7 100644
+--- b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ARchansonB/score.ily
++++ a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ARchansonB/score.ily
+@@ -7,8 +7,8 @@
+         \scoreInit \global
+         \voixTaille \includeNotes "taille"
+       >>
+-      \new Lyrics \lyricsto "taille" \includeLyrics "taille-paroles1"
+-      \new Lyrics \lyricsto "taille" \includeLyrics "taille-paroles2"
++      \new Lyrics \lyricsto "taille" { \includeLyrics "taille-paroles1" }
++      \new Lyrics \lyricsto "taille" { \includeLyrics "taille-paroles2" }
+     >>
+     <<
+       \context Voice = "basse" <<
+@@ -16,8 +16,8 @@
+         \global
+         \basse \includeNotes "voix-basse"
+       >>
+-      \new Lyrics \lyricsto "basse" \includeLyrics "basse-paroles1"
+-      \new Lyrics \lyricsto "basse" \includeLyrics "basse-paroles2"
++      \new Lyrics \lyricsto "basse" { \includeLyrics "basse-paroles1" }
++      \new Lyrics \lyricsto "basse" { \includeLyrics "basse-paroles2" }
+     >>
+ 
+     \new Staff << \global \basse \includeNotes "basse" >>
+diff --git b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AVmufti/score.ily a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AVmufti/score.ily
+index 975b72e6..508f3ed1 100644
+--- b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AVmufti/score.ily
++++ a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AVmufti/score.ily
+@@ -8,8 +8,8 @@
+         \global
+         \basse \includeNotes "voix-basse"
+       >>
+-      \new Lyrics \lyricsto "basse" \includeLyrics "paroles"
+-      \new Lyrics \lyricsto "basse" \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "basse" { \includeLyrics "paroles" }
++      \new Lyrics \lyricsto "basse" { \includeLyrics "paroles2" }
+     >>
+     \newStaff << \global \basse \includeNotes "basse" >>
+   >>
+diff --git b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily
+index ceec01c1..1da8c589 100644
+--- b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily
++++ a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BMritournelle/score.ily
+@@ -11,8 +11,8 @@
+         \override Score.VerticalAxisGroup.remove-first = ##t
+         \global \voixHauteContre \includeNotes "voix-haute-contre"
+       >>
+-      \new Lyrics \lyricsto "haute-contre" \includeLyrics "paroles1"
+-      \new Lyrics \lyricsto "haute-contre" \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "haute-contre" { \includeLyrics "paroles2" }
+     >>
+ 
+     \newStaffWithLyrics <<
+diff --git b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BYbeltempo/score.ily a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BYbeltempo/score.ily
+index e1a6f112..d5188427 100644
+--- b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BYbeltempo/score.ily
++++ a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BYbeltempo/score.ily
+@@ -8,16 +8,16 @@
+         \set Voice . autoBeaming = ##f
+         \global \basDessus \includeNotes "bas-dessus"
+       >>
+-      \new Lyrics \lyricsto "bas-dessus" \includeLyrics "paroles1"
+-      \new Lyrics \lyricsto "bas-dessus" \includeLyrics "paroles2"
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }
++      \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles2" }
+     >>
+     <<
+       \context Voice = "taille" <<
+         \set Voice . autoBeaming = ##f
+         \global \voixTaille \includeNotes "voix-taille"
+       >>
+-      \new Lyrics \lyricsto "taille" \includeLyrics "paroles3"
+-      \new Lyrics \lyricsto "taille" \includeLyrics "paroles4"
++      \new Lyrics \lyricsto "taille" { \includeLyrics "paroles3" }
++      \new Lyrics \lyricsto "taille" { \includeLyrics "paroles4" }
+     >>
+     \newStaff << \global \basse \includeNotes "basse" >>
+   >>
+diff --git b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/figured-bass.ily a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/figured-bass.ily
+index 51b054f3..9b477c56 100644
+--- b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/figured-bass.ily
++++ a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/figured-bass.ily
+@@ -12,7 +12,7 @@
+            0.3
+            0.6)
+        (make-musicglyph-markup
+-        (string-append "accidentals." (number->string alteration))))))
++        (assoc-get alteration standard-alteration-glyph-name-alist "")))))
+    ;; BassFigureEvent --> TextScriptEvent and SkipEvent
+    (define (fig->markup fig-music)
+      (let* ((fig  (ly:music-property fig-music 'figure))
+diff --git b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily
+index b425f67a..31db0da3 100644
+--- b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily
++++ a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily
+@@ -16,7 +16,7 @@
+ 
+ global =
+ #(define-music-function () ()
+-   (let* ((global-symbol (string->symbol (format "global~a" (*current-piece*))))
++   (let* ((global-symbol (string->symbol (format #f "global~a" (*current-piece*))))
+           (global-music (ly:parser-lookup global-symbol)))
+      (if (ly:music? global-music)
+          global-music
+@@ -302,7 +302,7 @@ newStaffWithLyrics =
+          \set Voice . autoBeaming = ##f
+          $music
+        >>
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

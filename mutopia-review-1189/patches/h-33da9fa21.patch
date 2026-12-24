@@ -1,0 +1,13 @@
+diff --git b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index 8c20782d..171360d7 100644
+--- b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -187,7 +187,7 @@ tenutoAlt = \tenuto
+        (set! tied? #t)))
+ 
+ #(define (add-articulation articulation m)
+-   (let ((ar (make-music 'ArticulationEvent 'articulation-type articulation)))
++   (let ((ar (make-music 'ArticulationEvent 'articulation-type (string->symbol articulation))))
+      (for-some-music
+       (lambda (evt)
+         (let ((name    (ly:music-property evt 'name))

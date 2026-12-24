@@ -1,0 +1,22 @@
+diff --git b/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/functions.ily a/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/functions.ily
+index 20996bcb..9defcf49 100644
+--- b/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/functions.ily
++++ a/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/functions.ily
+@@ -59,7 +59,7 @@ property of @var{arg}."
+ 
+ global =
+ #(define-music-function () ()
+-   (let* ((global-symbol (string->symbol (format "global~a" (*current-piece*))))
++   (let* ((global-symbol (string->symbol (format #f "global~a" (*current-piece*))))
+           (global-music (ly:parser-lookup global-symbol)))
+      (if (not (ly:music? global-music))
+          (let* ((global-file (include-pathname "global")))
+@@ -254,7 +254,7 @@ newStaffWithLyrics =
+          \set Voice . autoBeaming = ##f
+          $music
+        >>
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

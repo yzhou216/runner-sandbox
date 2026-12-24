@@ -1,0 +1,218 @@
+diff --git b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily
+index 5dc0d6a7..a2fecfe0 100644
+--- b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily
++++ a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily
+@@ -15,6 +15,29 @@
+   }
+ }
+ 
++%%%%
++%%% Actes, scènes
++#(define-markup-command (act layout props arg) (markup?)
++   (interpret-markup layout props
++                     (markup #:column (#:vspace 3
++                                                #:pad-markup 3 #:fill-line (#:fontsize 5 arg)))))
++
++#(define-markup-command (scene layout props arg) (markup?)
++   (interpret-markup layout props
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:fontsize 3 arg)
++                                                #:vspace 1))))
++
++#(define-markup-command (sceneDescription layout props arg) (markup?)
++   (interpret-markup layout props
++                     (markup #:column (#:fill-line (#:override '(line-width . 80)
++                                                               #:fontsize 2 arg)
++                                                   #:vspace 1))))
++
++#(define-markup-command (titre layout props arg) (markup?)
++   (interpret-markup layout props
++                     (markup #:fill-line (#:override '(line-width . 80) arg))))
++
+ %% pieces
+ 
+ air =
+@@ -117,26 +140,3 @@ scene =
+                         (markup #:column (#:scene (string-upper-case title))))
+    (add-no-page-break (*parser*))
+    (make-music 'Music 'void #t))
+-
+-%%%%
+-%%% Actes, scènes
+-#(define-markup-command (act layout props arg) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:column (#:vspace 3
+-                                                #:pad-markup 3 #:fill-line (#:fontsize 5 arg)))))
+-
+-#(define-markup-command (scene layout props arg) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:column (#:vspace 1
+-                                                #:fill-line (#:fontsize 3 arg)
+-                                                #:vspace 1))))
+-
+-#(define-markup-command (sceneDescription layout props arg) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:column (#:fill-line (#:override '(line-width . 80)
+-                                                               #:fontsize 2 arg)
+-                                                   #:vspace 1))))
+-
+-#(define-markup-command (titre layout props arg) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:fill-line (#:override '(line-width . 80) arg))))
+diff --git b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily
+index 4084934d..e0f8f734 100644
+--- b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily
++++ a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily
+@@ -15,6 +15,30 @@
+   }
+ }
+ 
++%%%%
++%%% Actes, scènes
++#(define-markup-command (act layout props arg) (markup?)
++   (interpret-markup layout props
++                     (markup #:column (#:vspace 3
++                                                #:pad-markup 3 #:fill-line (#:fontsize 6 arg)))))
++
++#(define-markup-command (scene layout props arg) (markup?)
++   (interpret-markup layout props
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:fontsize 4 arg)
++                                                #:vspace 1))))
++
++#(define-markup-command (sceneDescription layout props arg) (markup?)
++   (interpret-markup layout props
++                     (markup #:column (#:fill-line (#:override '(line-width . 80)
++                                                               #:fontsize 2 arg)
++                                                   #:vspace 1))))
++
++#(define-markup-command (titre layout props arg) (markup?)
++   (interpret-markup layout props
++                     (markup #:fill-line (#:override '(line-width . 80)
++                                                     #:fontsize 2 arg))))
++
+ %% pieces
+ 
+ air =
+@@ -101,27 +125,3 @@ scene =
+                                                   #:sceneDescription description)))
+    (add-no-page-break (*parser*))
+    (make-music 'Music 'void #t))
+-
+-%%%%
+-%%% Actes, scènes
+-#(define-markup-command (act layout props arg) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:column (#:vspace 3
+-                                                #:pad-markup 3 #:fill-line (#:fontsize 6 arg)))))
+-
+-#(define-markup-command (scene layout props arg) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:column (#:vspace 1
+-                                                #:fill-line (#:fontsize 4 arg)
+-                                                #:vspace 1))))
+-
+-#(define-markup-command (sceneDescription layout props arg) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:column (#:fill-line (#:override '(line-width . 80)
+-                                                               #:fontsize 2 arg)
+-                                                   #:vspace 1))))
+-
+-#(define-markup-command (titre layout props arg) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:fill-line (#:override '(line-width . 80)
+-                                                     #:fontsize 2 arg))))
+diff --git b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+index 3fbe2d63..14925462 100644
+--- b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
++++ a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+@@ -113,8 +113,6 @@
+   %% ???
+   RemoveEmptyStaffContext= \context {
+     \Staff
+-    \remove "Axis_group_engraver"
+-    \consists "Hara_kiri_engraver"
+     \override Beam.auto-knee-gap = #'()
+     \override VerticalAxisGroup.remove-empty = ##t
+     \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+diff --git b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/include-commands.ily a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/include-commands.ily
+index a851ce8a..e74ddebf 100644
+--- b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/include-commands.ily
++++ a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/include-commands.ily
+@@ -32,7 +32,7 @@
+ 
+ global =
+ #(define-music-function () ()
+-   (let* ((global-symbol (string->symbol (format "global~a~a" (*current-opus*) (*current-piece*))))
++   (let* ((global-symbol (string->symbol (format #f "global~a~a" (*current-opus*) (*current-piece*))))
+           (global-music (ly:parser-lookup global-symbol)))
+      (if (not (ly:music? global-music))
+          (let* ((global-file (include-pathname "global")))
+diff --git b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+index e99f43aa..ba46d1f0 100644
+--- b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
++++ a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+@@ -1,30 +1,9 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %%% Utility markups
+ %%%
+-%%% Guile does not deal with accented letter
+-#(use-modules (ice-9 regex))
++%%% Guile 2 and later upcase accented letters themselves
+ #(define-public (string-upper-case str)
+-   (define (replace-char str from to)
+-     (regexp-substitute/global #f from str 'pre to 'post))
+-   (define (replace-chars str replacements)
+-     (if (null? replacements)
+-         str
+-         (replace-chars (replace-char str (caar replacements) (cdar replacements))
+-                        (cdr replacements))))
+-   (string-upcase (replace-chars str '(("é" . "É")
+-                                       ("è" . "È")
+-                                       ("ê" . "Ê")
+-                                       ("ë" . "Ë")
+-                                       ("ê" . "Ê")
+-                                       ("à" . "À")
+-                                       ("î" . "Î")
+-                                       ("ï" . "Ï")
+-                                       ("ô" . "Ô")
+-                                       ("ù" . "Ù")
+-                                       ("ü" . "Ü")
+-                                       ("û" . "Û")
+-                                       ("ç" . "Ç")
+-                                       ("œ" . "Œ")))))
++   (string-upcase str))
+ 
+ 
+ %%;; Poor man's caps
+diff --git b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/staff-commands.ily a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/staff-commands.ily
+index 136ba93c..02c9f8b0 100644
+--- b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/staff-commands.ily
++++ a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/staff-commands.ily
+@@ -32,8 +32,6 @@ newSmallStaff =
+ newHaraKiriStaff =
+ #(define-music-function (music) (ly:music?)
+    #{ \new Staff \with {
+-     \remove "Axis_group_engraver"
+-     \consists "Hara_kiri_engraver"
+      \override Beam.auto-knee-gap = #'()
+      \override VerticalAxisGroup.remove-empty = ##t
+      \override VerticalAxisGroup.remove-first = ##t
+@@ -44,8 +42,6 @@ newHaraKiriSmallStaff =
+    #{ \new Staff \with {
+      fontSize = #-2
+      \override StaffSymbol.staff-space = #(magstep -2)
+-     \remove "Axis_group_engraver"
+-     \consists "Hara_kiri_engraver"
+      \override Beam.auto-knee-gap = #'()
+      \override VerticalAxisGroup.remove-empty = ##t
+      \override VerticalAxisGroup.remove-first = ##t
+@@ -59,7 +55,7 @@ newStaffWithLyrics =
+          \set Voice . autoBeaming = ##f
+          $music
+        >>
+-       \lyricsto $name \new Lyrics $lyrics
++       \new Lyrics \lyricsto $name { $lyrics }
+      >> #}))
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

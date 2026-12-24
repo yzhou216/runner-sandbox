@@ -40,8 +40,15 @@ for p in "${pieces[@]}"; do find "ftp/$p" -xtype l -print -delete; done
 if [[ $convert == true ]]; then
   for p in "${pieces[@]}"; do bash "$here/convert.sh" "ftp/$p" 2>&1 | tail -n 20 | tee --append evidence/tree.txt; done
   for p in "${post[@]}"; do
-    git apply "$here/patches/$p"
-    printf 'applied after conversion %s\n' "$p" | tee --append evidence/tree.txt
+    # Earlier commits may differ around the hand edits: fall back to patch
+    # with fuzz, and record any hunk that still fails
+    if git apply "$here/patches/$p"; then
+      printf 'applied after conversion %s\n' "$p" | tee --append evidence/tree.txt
+    else
+      { printf 'git apply failed for %s, trying patch\n' "$p"
+        patch --strip=1 --fuzz=3 --forward --no-backup-if-mismatch --reject-file=- <"$here/patches/$p" || printf 'patch exit %s for %s\n' "$?" "$p"
+      } 2>&1 | tee --append evidence/tree.txt
+    fi
   done
   git add --all && git commit --quiet --message="converted"
 fi
