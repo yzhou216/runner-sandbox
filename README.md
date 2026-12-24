@@ -47,6 +47,17 @@ All jobs ran on ubuntu-latest.
   which drops the removal of the `\slurUp` of bar 27, and Bach-Duet3
   duet-2 and duet-3, without page-count; the strict job for both pieces,
   which passes; nix fmt at each of the 66 commits, which changes nothing.
+- Run 51524501630
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/51524501630>,
+  at c875f49: success after a rerun of the compare job, which had failed
+  on a timeout of the download of nixpkgs.  BWV1041 bwv-2u to bwv-11 of
+  0b11c595c, whose bwv-3 removes the whole manual layout: the
+  line-break-permission and page-break-permission overrides, every
+  `\mbreak` and `\mPageBreak`, and their definitions; variants
+  v-bwv2u-pbp and v-bwv2u-mpb at bwv-2u and the six variants of dropped
+  overrides at the head; the strict job for BWV1041, which passes; nix
+  fmt at each of the 66 commits, which changes nothing.
 
 The pushed head 5b20c4bac has, commit by commit, the trees of c424dff24;
-only the commit messages differ.
+only the commit messages differ.  The pushed head ee4fb965e has the trees
+of 0b11c595c.
