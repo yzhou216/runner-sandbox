@@ -167,5 +167,92 @@
    "v-staff.patch"
   ],
   "color": false
+ },
+ {
+  "name": "vHpad",
+  "commit": "a996d09d3e9ef8bc6e5083001f02e0adfe39a7ae",
+  "pieces": [
+   "RameauJP/HippolyteEtAricie"
+  ],
+  "patches": [
+   "v-hpad.patch"
+  ]
+ },
+ {
+  "name": "vHopt",
+  "commit": "a996d09d3e9ef8bc6e5083001f02e0adfe39a7ae",
+  "pieces": [
+   "RameauJP/HippolyteEtAricie"
+  ],
+  "patches": [
+   "v-hopt.patch"
+  ],
+  "color": false
+ },
+ {
+  "name": "vHsp",
+  "commit": "a996d09d3e9ef8bc6e5083001f02e0adfe39a7ae",
+  "pieces": [
+   "RameauJP/HippolyteEtAricie"
+  ],
+  "patches": [
+   "v-hsp.patch"
+  ],
+  "color": false
+ },
+ {
+  "name": "vDsp",
+  "commit": "a996d09d3e9ef8bc6e5083001f02e0adfe39a7ae",
+  "pieces": [
+   "CharpentierMA/H490/DavidEtJonathas"
+  ],
+  "drop": [
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus1.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus2.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-haute-contre.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-taille.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-voix.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse-continue.ly"
+  ],
+  "patches": [
+   "v-dsp.patch"
+  ],
+  "color": false
+ },
+ {
+  "name": "vDpt1",
+  "commit": "a996d09d3e9ef8bc6e5083001f02e0adfe39a7ae",
+  "pieces": [
+   "CharpentierMA/H490/DavidEtJonathas"
+  ],
+  "drop": [
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-voix.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse-continue.ly"
+  ],
+  "patches": [
+   "v-pturn.patch"
+  ],
+  "color": false
+ },
+ {
+  "name": "vDpt2",
+  "commit": "a996d09d3e9ef8bc6e5083001f02e0adfe39a7ae",
+  "pieces": [
+   "CharpentierMA/H490/DavidEtJonathas"
+  ],
+  "drop": [
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus1.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus2.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-haute-contre.ly",
+   "CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-taille.ly"
+  ],
+  "patches": [
+   "v-pturn.patch"
+  ],
+  "color": false
  }
 ]

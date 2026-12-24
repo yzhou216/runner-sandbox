@@ -1,0 +1,10 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/clef-key.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/clef-key.ily
+@@ -44,7 +44,6 @@
+ staffStart = {
+   \set Staff.vocalName = ""
+   \once \override Staff.InstrumentName.self-alignment-X = #RIGHT
+-  \once \override Staff.InstrumentName.padding = #0
+   \once \override Staff.InstrumentName.stencil =
+   #(lambda (grob)
+      (let ((clef (ly:grob-property grob 'clef))
