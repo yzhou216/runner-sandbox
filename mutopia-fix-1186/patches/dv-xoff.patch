@@ -1,0 +1,2036 @@
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
+index a59ce4f..dd5851e 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
+@@ -205,7 +205,7 @@ SgMaClarinettoI = \relative c'' {
+   d ( %{\<%} cis e ~ e \! d c )
+   c2. %{\f%} ~
+   <<{c}{s4 s %{\>%} s8 s \!}>>
+-  \bracketedHairpin \rightDynamic aes'8 \mp ( -\tweak #'X-offset #4 \> g c, ees4 d8 ) \!
++  \bracketedHairpin \rightDynamic aes'8 \mp ( \> g c, ees4 d8 ) \!
+   aes' %{\pp%} ( g c, ees4 d8 )
+   \partcombineAutomatic
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly
+index 802a3a3..67f8d03 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly
+@@ -111,7 +111,6 @@ SgMaClarinettoI = \relative c'' {
+   r4 r8 r8 b,4-> \fz
+   \polyNeutral {dis4-> \fz fis-> \fz b8 r}{s4 -\tweak #'stencil #ff \p \< s s \!}
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+   \mark \default    % Mark C - mesure 54
+ 
+   b4 \ff \trill b, \trill b,8-.e'16-. \ff ([fis-.])
+@@ -131,7 +130,6 @@ SgMaClarinettoI = \relative c'' {
+ 
+   b,4. \pp ~ b4 r8
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIinTempo
+ 
+   \mark \default    % Mark D - mesure 73
+@@ -179,7 +177,7 @@ SgMaClarinettoI = \relative c'' {
+   d ( \< cis e ~ e \! d c )
+   c2. \f ~
+   <<{c}{s4 s -\tweak #'minimum-length #4 \> s8 s \!}>>
+-  \bracketedHairpin \rightDynamic aes'8 \mp ( -\tweak #'X-offset #3.5 \> g c, ees4 d8 ) \!
++  \bracketedHairpin \rightDynamic aes'8 \mp ( \> g c, ees4 d8 ) \!
+   aes' \pp ( g c, ees4 d8 )
+ 
+   \mark \default    % Mark F - mesure 113
+@@ -221,7 +219,7 @@ SgMaClarinettoI = \relative c'' {
+   \mark \default    % Mark H - mesure 139
+ 
+   dis,8 ) r16 c'!-. \ff b-. c-. b8 r r
+-  r8. c16-. \ff b-. c-. b8 -\tweak #'X-offset #-2 ^\markup {"Muta in A"} r r
++  r8. c16-. \ff b-. c-. b8 ^\markup {"Muta in A"} r r
+ 
+   \transposition a
+   R1 * 6/8 * 3
+@@ -394,7 +392,6 @@ SgMaClarinettoI = \relative c'' {
+   \mark \default    % Mark P - mesure 287
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+   R1 * 6/8 * 3
+@@ -517,7 +514,6 @@ SgMaClarinettoII = \relative c {
+ 
+   R1 * 6/8
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIinTempo
+ 
+   \mark \default    % Mark D - mesure 73
+@@ -562,7 +558,7 @@ SgMaClarinettoII = \relative c {
+   <<{g!4. ( fis! )}{s8 \< s s s \!}>>
+   g4 \f ( fis!16 g aes8 g aes
+   <<{g4 ) fis!16 ( g aes8 g aes )}{s4 s \> s8 s }>>
+-  \bracketedHairpin \rightDynamic g4 \mp ( -\tweak #'X-offset #3.5 \> fis!16 g aes8 g aes ) \!
++  \bracketedHairpin \rightDynamic g4 \mp ( \> fis!16 g aes8 g aes ) \!
+   g4 \pp ( fis!16 g aes8 g aes )
+ 
+   \mark \default    % Mark F - mesure 113
+@@ -601,7 +597,7 @@ SgMaClarinettoII = \relative c {
+   \mark \default    % Mark H - mesure 139
+ 
+   dis,8 ) r16 c'!-. \ff b-. c-. b8 r r
+-  r8. c16-. \ff b-. c-. b8 -\tweak #'X-offset #-2 ^\markup {"Muta in A"} r r
++  r8. c16-. \ff b-. c-. b8 ^\markup {"Muta in A"} r r
+ 
+   \transposition a
+   R1 * 6/8 * 6
+@@ -770,7 +766,6 @@ SgMaClarinettoII = \relative c {
+   \mark \default    % Mark P - mesure 287
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+   R1 * 6/8 * 3
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Contrabasso.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Contrabasso.ly
+index e7f7862..41db7b6 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Contrabasso.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Contrabasso.ly
+@@ -155,14 +155,12 @@ SgMaContrabasso =
+   \tag #'partScore
+   \noBreak
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #1
+   \TempoIRit
+ 
+   R1 * 6/8
+   \tag #'partScore
+   \noBreak
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIinTempo
+ 
+   \mark \default    % Mark D - mesure 73
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly
+index b6791ed..167638f 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly
+@@ -117,7 +117,7 @@ SgMaCornoIII = \relative c {
+   <<
+     {aes2. ~}{
+       \bracketedHairpin \rightDynamic s8 %{\p%}
+-      \tweak #'transparent ##t \mp \tweak #'X-offset #4 \> s s s s s \!
++      \tweak #'transparent ##t \mp \> s s s s s \!
+     }
+   >>
+   aes2. \pp
+@@ -137,8 +137,7 @@ SgMaCornoIII = \relative c {
+   c4.-> g'->
+   \partcombineApart
+   \stemDown
+-  \once \override Voice.NoteHead #'X-offset = #-0.6
+-  \once \override Voice.Stem #'X-offset = #-0.6 aes ( ~ \stemUp aes16 [ees ces aes! ) ees'8]
++  aes ( ~ \stemUp aes16 [ees ces aes! ) ees'8]
+   \partcombineAutomatic
+ 
+   \mark \default    % Mark G - mesure 127
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly
+index 5f90d36..9c3616e 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly
+@@ -112,7 +112,6 @@ SgMaCornoIII = \relative c {
+   R1 * 6/8
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIinTempo
+ 
+   \mark \default    % Mark D - mesure 73
+@@ -140,7 +139,7 @@ SgMaCornoIII = \relative c {
+   <<{aes2.}{s4 \> s4 s8 s16 s16 \!}>>
+   <<
+     {aes2. -\tweak #'minimum-length #11 ~}{
+-      \rightDynamic s8 \p s8 \bracketedHairpin s -\tweak #'X-offset #-1.8 \> s
++      \rightDynamic s8 \p s8 \bracketedHairpin s \> s
+       s s16 s16
+     }
+   >>
+@@ -338,7 +337,6 @@ SgMaCornoIII = \relative c {
+   g g4 \p ~ g4. ~
+   g8 g \pp [g] g g g
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #11
+   \TempoITempoPrimo
+ 
+   \mark \default    % Mark P - mesure 287
+@@ -478,7 +476,6 @@ SgMaCornoIV = \relative c, {
+   \mark \default    % Mark D - mesure 73
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIinTempo
+ 
+   R1 * 6/8 * 20
+@@ -510,7 +507,7 @@ SgMaCornoIV = \relative c, {
+   r8 r aes, \f ~ aes4. ~
+   <<{aes2.}{s4 \> s s8 s16 s16 \!}>>
+   aes2. \p
+-  <<{R1 * 6/8}{\once \override Voice.TextScript #'X-offset = #-9 s1 * 0 ^\markup {"[Muta in B basso]"}}>>
++  <<{R1 * 6/8}{s1 * 0 ^\markup {"[Muta in B basso]"}}>>
+ 
+   \mark \default    % Mark F - mesure 113
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly
+index 1d003b2..49b6b54 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly
+@@ -108,7 +108,6 @@ SgMaCornoI = \relative c'' {
+   \mark \default    % Mark D - mesure 73
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIinTempo
+ 
+   R1 * 6/8 * 8
+@@ -353,7 +352,6 @@ SgMaCornoI = \relative c'' {
+   \mark \default    % Mark P - mesure 287
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+   \once \override MultiMeasureRest #'minimum-length = #14
+@@ -363,7 +361,7 @@ SgMaCornoI = \relative c'' {
+ 
+   \oneMMRNumberOff
+   \cueDuring #"scoreSgMaFlautoI" #UP {
+-    s4 * 0 -\tweak #'X-offset #2
++    s4 * 0
+     ^\markup { \fontsize #-3 "Flauto I"} R1 * 6/8 * 2
+   }
+   \oneMMRNumberOn
+@@ -472,7 +470,6 @@ SgMaCornoII = \relative c' {
+   \mark \default    % Mark D - mesure 73
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIinTempo
+ 
+   R1 * 6/8 * 8
+@@ -682,7 +679,6 @@ SgMaCornoII = \relative c' {
+   \mark \default    % Mark P - mesure 287
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+   R1 * 6/8 * 13
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
+index 72a51e4..c45c746 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
+@@ -169,7 +169,7 @@ SgMaFagottoI = \relative c {
+   g \< ( c, \! )
+   f \f ( ges )
+   f ( \> ges ) \!
+-  <<{f ( ges )}{\bracketedHairpin \rightDynamic s4. \mp -\tweak #'X-offset #4 \> s4 s8 \!}>>
++  <<{f ( ges )}{\bracketedHairpin \rightDynamic s4. \mp \> s4 s8 \!}>>
+   f4. \pp ( ges )
+ 
+   \mark \default    % Mark F - mesure 113
+@@ -557,7 +557,7 @@ SgMaFagottoII = \relative c, {
+   g \< ( c, \! )
+   d' \f ( ees )
+   d ( \> ees ) \!
+-  <<{des ( ees )}{\bracketedHairpin \rightDynamic s4. \mp -\tweak #'X-offset #4 \> s4 s8 \!}>>
++  <<{des ( ees )}{\bracketedHairpin \rightDynamic s4. \mp \> s4 s8 \!}>>
+   des4. \pp ( ees )
+ 
+   \mark \default    % Mark F - mesure 113
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_I_II.ly
+index cc3b5f1..7e57fd2 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_I_II.ly
+@@ -108,7 +108,6 @@ SgMaFagottoI = \relative c {
+ 
+   \mark \default    % Mark D - mesure 73
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIinTempo
+ 
+   r8 d' \pp \< ( c ) r ees ( d ) \!
+@@ -152,7 +151,7 @@ SgMaFagottoI = \relative c {
+   g \< ( c, \! )
+   f \f ( ges )
+   f ( \> ges ) \!
+-  <<{f ( ges )}{\bracketedHairpin \rightDynamic s4. \mp -\tweak #'X-offset #3.4 \> s4 s8 \!}>>
++  <<{f ( ges )}{\bracketedHairpin \rightDynamic s4. \mp \> s4 s8 \!}>>
+   f4. \pp ( ges )
+   \dynamicLineSpannerStandard
+ 
+@@ -366,7 +365,6 @@ SgMaFagottoI = \relative c {
+ 
+   \mark \default    % Mark P - mesure 287
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+   f r r r4 r8
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
+index 228d5d8..0156159 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
+@@ -594,7 +594,7 @@ SgMaFlautoII = \relative c'' {
+   \repeat unfold 2 R1 * 6/8
+   \once \override MultiMeasureRest #'staff-position = #-6
+   R1 * 6/8
+-  \tweak #'staff-position #-6 r4 r8 r \bracketedHairpin g'16 \bracketedMF -\tweak #'X-offset #6 \< b b b \!
++  \tweak #'staff-position #-6 r4 r8 r \bracketedHairpin g'16 \bracketedMF \< b b b \!
+   ais8 %{\fz%} r r r4 r8
+   \repeat unfold 2 R1 * 6/8
+   r4 r8 r4 d,16 \f ( e
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly
+index a674335..b672dd5 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly
+@@ -73,7 +73,7 @@ SgMaFlautoI = \relative c'' {
+   r8. ees16-. c8-. des4 r8
+   r8. gis16-. eis8-. fis4 r8
+   R1 * 6/8 * 3
+-  \once \override Score.RehearsalMark #'X-offset = #-2 % pour éviter de se percher sur le trille
++  % pour éviter de se percher sur le trille
+ 
+   \mark \default    % Mark C - mesure 54
+ 
+@@ -242,7 +242,6 @@ SgMaFlautoI = \relative c'' {
+   R1 * 6/8 * 2
+   bes2.-> \ff ~
+   bes4. ~ bes8 f16 ([bes d f])
+-  \once \override Score.RehearsalMark #'X-offset = #-1.5
+ 
+   \mark \default    % Mark J - mesure 186
+ 
+@@ -361,7 +360,6 @@ SgMaFlautoI = \relative c'' {
+ 
+   \mark \default    % Mark P - mesure 287
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \noBreak
+   \TempoITempoPrimo
+ 
+@@ -459,7 +457,6 @@ SgMaFlautoII = \relative c'' {
+   r8. cis16-. cis8-. cis4 r8
+   R1 * 6/8 * 3
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-1
+   \mark \default    % Mark C - mesure 54
+ 
+   \once \override TextScript #'script-priority = #-100
+@@ -485,7 +482,6 @@ SgMaFlautoII = \relative c'' {
+ 
+   \mark \default    % Mark D - mesure 73
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \noBreak
+   \TempoIinTempo
+ 
+@@ -500,7 +496,6 @@ SgMaFlautoII = \relative c'' {
+   a8 ) r r r4 r8
+   R1 * 6/8 * 5
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+   \mark \default    % Mark E - mesure 93
+ 
+   b'4. \p ~ b8 r r
+@@ -687,7 +682,6 @@ SgMaFlautoII = \relative c'' {
+   a8 r r r4 r8
+   R1 * 6/8 * 2
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2.5
+   \noBreak
+   \mark \default    % Mark P - mesure 287
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly
+index 808bb57..f10a5ed 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly
+@@ -49,7 +49,7 @@ SgMaOboeI = \relative c' {
+   \partcombineApartOnce g4.-> %{\f%} d'->
+   bes4.-> ~bes8 r r
+   \partcombineApart
+-  r16 \once \override Voice.DynamicText #'X-offset = #-3.0 bes-> \f ( a f e d ) r4 r8
++  r16 bes-> \f ( a f e d ) r4 r8
+   \partcombineAutomatic
+   \repeat unfold 5 R1 * 6/8
+   r16 d \f ( c bes a bes ) g4-> a8-> ~
+@@ -458,7 +458,7 @@ SgMaOboeII = \relative c' {
+   \TempoIinTempo
+ 
+   \partcombineApart
+-  f,2. -\tweak #'X-offset #-4 \pp
++  f,2. \pp
+   f4. ~ f8 r r
+   \partcombineAutomatic
+   \repeat unfold 10 R1 * 6/8
+@@ -478,7 +478,7 @@ SgMaOboeII = \relative c' {
+   c8 \< ( b d ~ d \! c bes )
+   bes2. \f ~
+   bes
+-  <<{bes2. ~}{\bracketedHairpin \rightDynamic s4 -\tweak #'transparent ##t \mp -\tweak #'X-offset #4 \> s s8 s \!}>>
++  <<{bes2. ~}{\bracketedHairpin \rightDynamic s4 -\tweak #'transparent ##t \mp \> s s8 s \!}>>
+   bes8 \pp r r r4 r8
+   \partcombineAutomatic
+ 
+@@ -602,7 +602,7 @@ SgMaOboeII = \relative c' {
+   <<{cis2.}{s4 \p \> s s8 s \!}>>
+   d2. \pp
+   <<{cis2.}{s4 \< s s8 s16 s \!}>>
+-  <<{cis2. ~}{\bracketedHairpin s4 -\tweak #'X-offset #-0.9 \< s s8 s16 s \!}>>
++  <<{cis2. ~}{\bracketedHairpin s4 \< s s8 s16 s \!}>>
+   cis8 r r r4 r8
+   \repeat unfold 3 R1 * 6/8
+   g'8 \f r r r4 r8
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_I_II.ly
+index b0e4e25..a27c273 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_I_II.ly
+@@ -112,7 +112,6 @@ SgMaOboeI = \relative c' {
+ 
+   \mark \default    % Mark D - mesure 73
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIinTempo
+ 
+   R1 * 6/8 * 9
+@@ -219,7 +218,6 @@ SgMaOboeI = \relative c' {
+   R1 * 6/8 * 2
+   bes2.-> \ff ~
+   bes4. ~ bes8 f,16 ([bes d f])|
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+ 
+   \mark \default    % Mark J - mesure 186
+ 
+@@ -345,7 +343,6 @@ SgMaOboeI = \relative c' {
+   \noBreak
+   \mark \default    % Mark P - mesure 287
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+   R1 * 6/8 * 12
+@@ -553,7 +550,6 @@ SgMaOboeII = \relative c' {
+   d2.-> \ff ~
+   d4. ~ d8 f,16 ([bes d f])
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+   \mark \default    % Mark J - mesure 186
+ 
+   <<
+@@ -679,7 +675,6 @@ SgMaOboeII = \relative c' {
+   \mark \default    % Mark P - mesure 287
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+   R1 * 6/8 * 12
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Timpani.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Timpani.ly
+index 2ef151e..f8f4bd3 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Timpani.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Timpani.ly
+@@ -131,7 +131,6 @@ SgMaTimpani =
+   \mark \default    % Mark D - mesure 73
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \tag #'partScore
+   \noBreak
+   \TempoIinTempo
+@@ -242,7 +241,7 @@ SgMaTimpani =
+     \oneMMRNumberOff
+     \cueDuring #"scoreSgMaTromboneIII" #DOWN {
+       s4 * 0 ^\markup { \fontsize #-3 "Tromboni"} R1 * 6/8 * 3
+-      r4 -\tweak #'X-offset #-4 ^\markup {"[in D & A]"} r8
++      r4 ^\markup {"[in D & A]"} r8
+     }
+     \oneMMRNumberOn
+   }
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly
+index 69686bb..2af5175 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly
+@@ -86,7 +86,6 @@ SgMaTrombaI = \relative c''{
+   \mark \default    % Mark D - mesure 73
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIinTempo
+ 
+   R1 * 6/8 * 14
+@@ -278,7 +277,6 @@ SgMaTrombaI = \relative c''{
+   \mark \default    % Mark P - mesure 287
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+   \once \override Voice.MultiMeasureRest #'minimum-length = #14
+@@ -369,7 +367,6 @@ SgMaTrombaII = \relative c' {
+   \mark \default    % Mark D - mesure 73
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIinTempo
+ 
+   R1 * 6/8 * 10
+@@ -545,7 +542,6 @@ SgMaTrombaII = \relative c' {
+   \mark \default    % Mark P - mesure 287
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+   \once \override Voice.MultiMeasureRest #'minimum-length = #14
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_III.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_III.ly
+index 6002577..9dbc067 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_III.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_III.ly
+@@ -97,7 +97,6 @@ SgMaTromboneIII =
+   \mark \default    % Mark D - mesure 73
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #3
+   \tag #'partScore
+   \once \override MultiMeasureRest #'minimum-length = #16
+   R1 * 6/8 * 20
+@@ -159,7 +158,6 @@ SgMaTromboneIII =
+   R1 * 6/8 * 21
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-1
+   \mark \default    % Mark J - mesure 186
+ 
+   \tag #'partScore {
+@@ -298,7 +296,6 @@ SgMaTromboneIII =
+   \TempoITempoPrimo
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \mark \default    % Mark P - mesure 287
+ 
+   R1 * 6/8 * 9
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly
+index 2399c1f..efb40f9 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly
+@@ -69,7 +69,6 @@ SgMaTromboneI = \relative c' {
+   \TempoIRit
+ 
+   R1 * 6/8
+-  \once \override Score.MetronomeMark #'X-offset = #2
+ 
+   \mark \default    % Mark D - mesure 73
+ 
+@@ -231,7 +230,6 @@ SgMaTromboneI = \relative c' {
+ 
+   \mark \default    % Mark P - mesure 287
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \noBreak
+   \TempoITempoPrimo
+ 
+@@ -322,7 +320,6 @@ SgMaTromboneII = \relative c {
+ 
+   R1 * 6/8
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \noBreak
+   \TempoIinTempo
+ 
+@@ -485,7 +482,6 @@ SgMaTromboneII = \relative c {
+   R1 * 6/8 * 3
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly
+index 1150c42..c5611fd 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly
+@@ -161,7 +161,6 @@ SgMaViola =
+   }
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-2.5
+ 
+   \mark \default    % Mark C - mesure 54
+ 
+@@ -221,7 +220,6 @@ SgMaViola =
+   \mark \default    % Mark D - mesure 73
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #1.5
+   \TempoIinTempo
+ 
+   r8 d16 \pp ( f c f, ) r8 ees'16 ( f d bes )
+@@ -735,7 +733,6 @@ SgMaViola =
+   \mark \default    % Mark P - mesure 287
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+   d4. ~ d4 r8
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly
+index 6adae1c..4150997 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly
+@@ -100,7 +100,6 @@ SgMaViolinoI = \relative c'' {
+   }
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+ 
+   \mark \default    % Mark C - mesure 54
+ 
+@@ -137,7 +136,6 @@ SgMaViolinoI = \relative c'' {
+   \TempoIinTempo
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+ 
+   R1 * 6/8 * 10
+   d'4 \pp ( c8 ees4 d8 )
+@@ -463,7 +461,6 @@ SgMaViolinoI = \relative c'' {
+   \tag #'partScore
+   \noBreak
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+   R1 * 6/8 * 3
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly
+index 1e867ee..54d2ea7 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly
+@@ -112,7 +112,6 @@ SgMaViolinoII =
+   }
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+ 
+   \mark \default    % Mark C - mesure 54
+ 
+@@ -154,7 +153,6 @@ SgMaViolinoII =
+   \mark \default    % Mark D - mesure 73
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #1.2
+   \TempoIinTempo
+ 
+   bes16 \pp ( f bes f a f a f a f bes f )
+@@ -564,7 +562,6 @@ SgMaViolinoII =
+   \noBreak
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+ 
+   \TempoITempoPrimo
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly
+index bb331e9..fd270b3 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly
+@@ -225,7 +225,6 @@ SgMaVioloncello =
+   \TempoIinTempo
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-3
+ 
+   \mark \default    % Mark D - mesure 73
+   r8 bes \pp f r c' bes
+@@ -244,7 +243,7 @@ SgMaVioloncello =
+   \tag #'partScore
+   \override DynamicLineSpanner #'staff-padding = #4.0
+   r \< ees d r ees d
+-  r ees <<{r8}{s16 s16 \!}>> \once \override Voice.TextScript #'X-offset = #-5.4
++  r ees <<{r8}{s16 s16 \!}>>
+   c,16 \Arco \fp \> ( g' c ees g bes \! )
+   f8 \pp ( c f, c' f c )
+ 
+@@ -267,11 +266,11 @@ SgMaVioloncello =
+   r8
+ 
+   \tag #'partScore {
+-    \once \override Voice.TextScript #'X-offset = #-5.4 \rightDynamic <b d> \Pizz \bracketedP
++    \rightDynamic <b d> \Pizz \bracketedP
+     -\tweak #'minimum-length #8 \<
+   }
+   \elseTag #'partScore {
+-    \once \override Voice.TextScript #'X-offset = #-5.4 \rightDynamic <b d> \Pizz \bracketedP \<
++    \rightDynamic <b d> \Pizz \bracketedP \<
+   }
+ 
+   <g' b> \> <b! d> \! r r
+@@ -364,7 +363,6 @@ SgMaVioloncello =
+   g8-> r16 c-| bes-| c-| a8-| r16 a'-| \< g-| a-| \!
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #2
+ 
+   \mark \default    % Mark H - mesure 139
+ 
+@@ -506,7 +504,7 @@ SgMaVioloncello =
+   e,16 ( \< a e' g a cis ) cis8 ( e, a, ) \!
+   <<{e16 ( ais cis4 ) e,16 ( ais cis4}{s4 \< s s8 s16 s \!}>>
+   e,8 ) r r r4 r8
+-  r8 -\tweak #'X-offset #-5 \Pizz <dis' fis>-. \Divisi \mp <b' dis>-. <dis! fis>-. r r
++  r8 \Pizz <dis' fis>-. \Divisi \mp <b' dis>-. <dis! fis>-. r r
+   r <cis, e>-. \dim <a'cis>-. <cis e>-. r r
+   r <b, d> \pp <g' b> <b d> r r
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_I_II.ly
+index adf0bb2..2ad4a3c 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_I_II.ly
+@@ -88,7 +88,7 @@ SgMbClarinettoI = \relative c'' {
+ 
+   \mark \default    % Mark C - mesure 44
+ 
+-  g'4 \p -\tweak #'X-offset #0.7 \Solo f8. \< ^\markup {\large \italic "espressivo"} ( ees16 bes8. [g16 ees8. c16]) \!
++  g'4 \p \Solo f8. \< ^\markup {\large \italic "espressivo"} ( ees16 bes8. [g16 ees8. c16]) \!
+   bes2 \mf ~ \times 2/3 {bes8 \< ( ees g} bes16 [ees aes r32 g]) \!
+   g16-> ( \f f ) r ees! ees-> ( d ) \dim r c c-> ( bes! ) r aes aes ( g f ees! )
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly
+index d7be65c..d559f8b 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly
+@@ -119,7 +119,7 @@ SgMbCornoIII = \relative c'' {
+   a4-^ g8-^ c,-^ f4-^ e8-^ a-^
+   d4->\partcombineAutomatic c-> b8 r r4
+   f16-^ \ff f-^ r8 r4 f16-^ f-^ r8 r4
+-  b2-> <<{g2-^}{\once \override Voice.DynamicText #'X-offset = #-2 s4 \ff \< s8 s16 s \!}>>
++  b2-> <<{g2-^}{s4 \ff \< s8 s16 s \!}>>
+   <<{g1-^ ~}{s4 \ffz s s \> s8 s16 s \!}>>
+   g4 r r2
+   \repeat unfold 7 R1
+@@ -239,7 +239,7 @@ SgMbCornoIV = \relative c {
+   a'4-^ g8-^ c,-^ f4-^ e8-^ a-^
+   d4-> f,-> f8 r r4
+   d16-^ \ff d-^ r8 r4 d16-^ d-^ r8 r4
+-  f2-> <<{g,2-^}{\once \override Voice.DynamicText #'X-offset = #-2 s4 \ff \< s8 s16 s \!}>>
++  f2-> <<{g,2-^}{s4 \ff \< s8 s16 s \!}>>
+   <<{g1-^ ~}{s4 \ffz s s \> s8 s16 s \!}>>
+   g4 r r2
+   \repeat unfold 7 R1
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_III_IV.ly
+index 77a256a..1c840e4 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_III_IV.ly
+@@ -100,7 +100,7 @@ SgMbCornoIII = \relative c'' {
+   R1 * 6
+ 
+   \oneMMRNumberOff
+-  \cueDuring #"scoreSgMbFlautoI" #UP {s4 * 0 \tweak #'X-offset #-4.5 ^\markup { \fontsize #-3 "Fl I"} R1}
++  \cueDuring #"scoreSgMbFlautoI" #UP {s4 * 0 ^\markup { \fontsize #-3 "Fl I"} R1}
+   \oneMMRNumberOn
+ 
+   r16 fis8 \pp fis fis fis16 r fis8 \< fis fis fis16 \!
+@@ -195,7 +195,7 @@ SgMbCornoIV = \relative c {
+     a' g]) \!
+   }
+   \elseTag #'quoteCornoIII {
+-    fis,8 -\tweak #'X-offset #-4 \p ([ g dis' -\tweak #'minimum-length #6 \cresc e]) b ( \< [c
++    fis,8 \p ([ g dis' -\tweak #'minimum-length #6 \cresc e]) b ( \< [c
+     a' g]) \!
+   }
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly
+index c9e69ee..6ac70bc 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly
+@@ -69,7 +69,7 @@ SgMbCornoI = \relative c'' {
+ 
+   \mark \default    % Mark B - mesure 32
+ 
+-  e8. \p -\tweak #'X-offset #1.2 \Solo ( c16 g4 ) ~ g16 \< c ( d32 c b c f8. \bracketedMF ) e16
++  e8. \p \Solo ( c16 g4 ) ~ g16 \< c ( d32 c b c f8. \bracketedMF ) e16
+   e16 ( d c d ) <<{d2.}{s4 \> s s8 s \!}>>
+   e8. ( \p c16 g4 ) ~ g16 \< c ( d32 c b c f8. \bracketedMF ) e16
+   e16 ( d c d ) <<{d2.}{s4 \> s s \!}>>
+@@ -139,7 +139,7 @@ SgMbCornoI = \relative c'' {
+   d ( c b c ) cis ( d c! bes ) bes ( a gis a ) c! ( bes! a g! )
+   g ( f e f ) aes ( f d' c ) b?8 r r4
+   b16-^ \ff b-^ r8 r4 c16-^ c-^ r8 r4
+-  d2-> <<{f2->}{\once \override Voice.DynamicText #'X-offset = #-2.5 s4 \ff \< s8 s16 s \!}>>
++  d2-> <<{f2->}{s4 \ff \< s8 s16 s \!}>>
+   <<{e1-^ ~}{s4 \ffz s s \> s8 s16 s \!}>>
+   <<{e2 e8. e,32 e e16 e e e}{s4 \mp s \dim s \!}>>
+   <<{e'8 ( c16 b32 c e,8 a ) g4 ( a )}{s4 \p s \> s s8 s16 s \!}>>
+@@ -242,7 +242,7 @@ SgMbCornoII = \relative c {
+   R1 * 6
+ 
+   \oneMMRNumberOff
+-  \cueDuring #"scoreSgMbFlautoI" #UP {s4 * 0 \tweak #'X-offset #-4.5 ^\markup { \fontsize #-3 "Fl I"} R1}
++  \cueDuring #"scoreSgMbFlautoI" #UP {s4 * 0 ^\markup { \fontsize #-3 "Fl I"} R1}
+   \oneMMRNumberOn
+ 
+   r16 d,8 \pp d d d16 r d8 d \< d \! d16
+@@ -281,7 +281,7 @@ SgMbCornoII = \relative c {
+   d ( c b c ) cis ( d c! bes ) bes ( a gis a ) c! ( bes! a g! )|
+   g ( f e f ) aes ( f d' c ) b8 r r4
+   b16-^ \ff b-^ r8 r4 aes16-^ aes-^ r8 r4
+-  g2-> <<{d'2->}{\once \override Voice.DynamicText #'X-offset = #-2.5 s4 \ff \< s8 s16 s \!}>>|
++  g2-> <<{d'2->}{s4 \ff \< s8 s16 s \!}>>|
+   <<{c1-^ ~}{s4 \ffz s s \> s8 s16 s \!}>>|
+   <<{c2 c8. c,32 c c16 c c c}{s4 \mp s \dim s \!}>>|
+   c4 r r2|
+@@ -289,7 +289,7 @@ SgMbCornoII = \relative c {
+   r2
+ 
+   \oneMMRNumberOff
+-  \cueDuring #"scoreSgMbFlautoI" #UP {s4 * 0 \tweak #'X-offset #-4.5 ^\markup { \fontsize #-3 "Fl I"} r2 r2 r4}
++  \cueDuring #"scoreSgMbFlautoI" #UP {s4 * 0 ^\markup { \fontsize #-3 "Fl I"} r2 r2 r4}
+   \oneMMRNumberOn
+ 
+   \override DynamicLineSpanner #'staff-padding = #3.6
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
+index 22f5245..3d95955 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
+@@ -196,13 +196,13 @@ SgMbFlautoI = \relative c'' {
+     a4 \fz
+     \afterGrace {
+       f4 _\markup {\tiny \natural} -\tweak #'outside-staff-priority #2000
+-      -\tweak #'X-offset #-4.5 -\tweak #'Y-offset #-3.5 \fz \startTrillSpan
++      -\tweak #'Y-offset #-3.5 \fz \startTrillSpan
+     }
+     {e!16 \stopTrillSpan ([f])}
+     \afterGrace {c'4 \fz \startTrillSpan}{b16 \stopTrillSpan ([c])}
+     \afterGrace {
+       d,4 _\markup {\tiny \flat} -\tweak #'outside-staff-priority #2000
+-      -\tweak #'X-offset #-4.5 -\tweak #'Y-offset #-3.5 \fz \startTrillSpan
++      -\tweak #'Y-offset #-3.5 \fz \startTrillSpan
+     }
+     {cis16 \stopTrillSpan ([d])}
+     \afterGrace {f4 \fz \startTrillSpan}{e!16 \stopTrillSpan ([f])}
+@@ -289,7 +289,7 @@ SgMbFlautoII = \relative c'' {
+   >>
+   d4 r r2
+   R1
+-  <<{r2 g,2}{s2 \bracketedHairpin s4 \f -\tweak #'X-offset #1.8 \< s8 s16 \!}>>
++  <<{r2 g,2}{s2 \bracketedHairpin s4 \f \< s8 s16 \!}>>
+   b4-^ \ff b,-^ ais-^ ais'-^
+   a!-^ a,?-^ a-^ a'%{-^%}
+   <<{gis2:16 a:}{\dynamicSpannerOff s4 s \dim s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly
+index 25b1643..1922117 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly
+@@ -266,7 +266,7 @@ SgMbFlautoII = \relative c'' {
+   <<{b!8 ) ( c4 d16 e d2 ~}{s8 s \> s4 s \p}>>
+   d4 ) r r2
+   R1
+-  <<{r2 g,2}{s2 \rightDynamic \bracketedHairpin s4 \f -\tweak #'X-offset #1.8 \< s8 s16 s \!}>>
++  <<{r2 g,2}{s2 \rightDynamic \bracketedHairpin s4 \f \< s8 s16 s \!}>>
+   b4-^ \ff b,-^ ais-^ ais'-^
+   a!-^ a,-^ a-^ a'-^
+   <<{gis2:16 a:}{s4 s \dim s \!}>>
+@@ -274,7 +274,6 @@ SgMbFlautoII = \relative c'' {
+   cis8 \p r r4 r2
+   R1 * 3
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+   \mark \default    % Mark D - mesure 63
+ 
+   cis16 \ff r r8 r4 r2
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Timpani.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Timpani.ly
+index 6f60a24..211d82f 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Timpani.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Timpani.ly
+@@ -69,7 +69,7 @@ SgMbTimpani =
+ 
+   \tag #'partScore {
+     \oneMMRNumberOff
+-    \cueDuring #"scoreSgMbVioloncello" #UP {s4 * 0 \tweak #'X-offset #-4.5 ^\markup { \fontsize #-3 "Celli"} r4 R1 * 2}
++    \cueDuring #"scoreSgMbVioloncello" #UP {s4 * 0 ^\markup { \fontsize #-3 "Celli"} r4 R1 * 2}
+     \oneMMRNumberOn
+   }
+   \elseTag #'partScore {
+@@ -113,13 +113,13 @@ SgMbTimpani =
+   \tag #'partScore {
+     <<
+       {r2 c'2 \trill}{
+-        s4 s \bracketedHairpin s4 \f -\tweak #'minimum-length #6 -\tweak #'X-offset #2 \<
++        s4 s \bracketedHairpin s4 \f -\tweak #'minimum-length #6 \<
+         s8 s \bindDynamics
+       }
+     >>
+   }
+   \elseTag #'partScore {
+-    <<{r2 c2}{s4 s \bracketedHairpin s4 \startTrillSpan \f -\tweak #'X-offset #2 \< s8 s16 \! s \stopTrillSpan}>>
++    <<{r2 c2}{s4 s \bracketedHairpin s4 \startTrillSpan \f \< s8 s16 \! s \stopTrillSpan}>>
+   }
+ 
+   f,16 \ff f
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_G_I_II.ly
+index c00d366..d35a686 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_G_I_II.ly
+@@ -67,7 +67,7 @@ SgMbTrombaI = \relative c'' {
+   \partcombineApartOnce e,2-> \partcombineApartOnce f4-> a8. a16
+   a4-> \partcombineApartOnce f-> \partcombineApartOnce d8 r r4
+   R1
+-  <<{r2 g}{s2 \once \override Voice.DynamicText #'X-offset = #-2 s4 \ff \< s8 s16 s \!}>>
++  <<{r2 g}{s2 s4 \ff \< s8 s16 s \!}>>
+   g2-^ \ffz e'8. \> e,32 e e16 e e e \!
+   e'8. \p e,32 e e16 \dim e e e e8 \pp r r4
+   \repeat unfold 11 R1
+@@ -105,9 +105,9 @@ SgMbTrombaII = \relative c'{
+   \mark \default    % Mark B - mesure 32
+ 
+   R1
+-  r4 \once \override Voice.DynamicText #'X-offset = #-4 g-. \pp ( g-. g-. )
++  r4 g-. \pp ( g-. g-. )
+   g8 r r4 r2
+-  r4 \once \override Voice.DynamicText #'X-offset = #-4 g-. \pp ( g-. g-. )
++  r4 g-. \pp ( g-. g-. )
+   g8 r r4 r2
+   \repeat unfold 2 R1
+   \partcombineApart
+@@ -132,7 +132,7 @@ SgMbTrombaII = \relative c'{
+   \partcombineApartOnce e2-> \partcombineApartOnce f4-> a,8. a16
+   a4-> \partcombineApartOnce f'-> \partcombineApartOnce d8 r r4
+   R1
+-  <<{r2 g,}{s2 \once \override Voice.DynamicText #'X-offset = #-2 s4 \ff \< s8 s16 s \!}>>
++  <<{r2 g,}{s2 s4 \ff \< s8 s16 s \!}>>
+   e'2-^ \ffz c'8. \> c,32 c c16 c c c \!
+   c'8. \p c,32 c c16 \dim c c c c8 \pp r r4
+   \repeat unfold 11 R1
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_I_II.ly
+index 068f8fb..465f0fb 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_I_II.ly
+@@ -95,7 +95,7 @@ SgMbTrombaI = \relative c'' {
+ 
+   <<
+     {r2 g}{
+-      s2 s8.. -\tweak #'X-offset #-3 \ff
++      s2 s8.. \ff
+       \override DynamicLineSpanner #'staff-padding = #2 s32 -\tweak #'minimum-length #4 \< s8 s16 s \!
+     }
+   >>
+@@ -194,7 +194,7 @@ SgMbTrombaII = \relative c'{
+   e2-> f4-> a,8. a16
+   a4-> f'-> d8 r r4
+   R1
+-  <<{r2 g,}{s2 s8.. -\tweak #'X-offset #-3 \ff s32 -\tweak #'minimum-length #4 \< s8 s16 s \!}>>
++  <<{r2 g,}{s2 s8.. \ff s32 -\tweak #'minimum-length #4 \< s8 s16 s \!}>>
+   e'2-^ \ffz c'8. \> c,32 c c16 c c c \!
+   c'8. \p c,32 c c16 \dim c c c c8 \pp r r4
+   \dynamicLineSpannerStandard
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_G_I_II.ly
+index b33f07f..35b5f8a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_G_I_II.ly
+@@ -117,7 +117,7 @@ SgMbTromboneII = \relative c {
+   \mark \default    % Mark B - mesure 32
+ 
+   \repeat unfold 7 R1
+-  <<{r2 c'8.-> c16 bes8->  g->}{s4 s \bracketedHairpin s \f -\tweak #'X-offset #2 \< s8 s8 \!}>>
++  <<{r2 c'8.-> c16 bes8->  g->}{s4 s \bracketedHairpin s \f \< s8 s8 \!}>>
+   aes2. \ff g8 ( f )
+   g4 ( aes ) f ( bes )
+   <<
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_III.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_III.ly
+index 0d2a3f4..362389a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_III.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_III.ly
+@@ -87,7 +87,7 @@ SgMbTromboneIII =
+     r2
+   }
+ 
+-  <<{g'4 c,}{\bracketedHairpin s4 \f -\tweak #'X-offset #2 \< s8 s8 \!}>>
++  <<{g'4 c,}{\bracketedHairpin s4 \f \< s8 s8 \!}>>
+   f,4-> \ff aes-> des-> bes->
+   ees ( aes, ) des ( ges, )
+   bes ( aes ) \> des ( ges, ) \!
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly
+index 95e2b6f..2bc9b7a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly
+@@ -189,7 +189,7 @@ SgMbViola =
+   \tag #'partScore {
+     \dynamicLineSpannerStandard
+     \poly {
+-      \repeat tremolo 8 {b32 -\tweak #'X-offset #-4 \Div ^\markup {"Tutti"} \pp ( d )} \repeat tremolo 8 {b32 ( d )}
++      \repeat tremolo 8 {b32 \Div ^\markup {"Tutti"} \pp ( d )} \repeat tremolo 8 {b32 ( d )}
+       \repeat tremolo 8 {b32 ( dis ) \cresc} \repeat tremolo 8 {b32 ( dis)}
+       \override DynamicLineSpanner #'staff-padding = #3.3
+       \repeat tremolo 8 {b32 \mf ( dis )} \repeat tremolo 4 {b32 \f ( -\tweak #'minimum-length #10 \< e)}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly
+index 140f632..7a1591c 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly
+@@ -133,7 +133,7 @@ SgMbViolinoII =
+ 
+   \mark \default    % Mark D - mesure 63
+ 
+-  <ais' fis'>16 \ff r r8 r4 r16 cis8 -\tweak #'X-offset #-3.2 \f ( bis32 cis \dim ais16 ) fis-. ( cis-. g'!-. )
++  <ais' fis'>16 \ff r r8 r4 r16 cis8 \f ( bis32 cis \dim ais16 ) fis-. ( cis-. g'!-. )
+   fis16\p  r r cis-. ([cis-.]) r r \dim cis-. \! ([cis-.]) r r cis-. ([cis-.]) r r cis-. ([
+   cis-.] \pp ) r r cis-. ([cis-.]) r r cis-. ([cis-.]) r r cis-. ([cis-.]) r r cis-. ([
+   cis-.]) r r cis-. ([cis-.]) r r \cresc cis-. ([cis-.]) r r cis-. ([d-.]) r r <d e>-. ([
+@@ -205,9 +205,9 @@ SgMbViolinoII =
+     % En appliquant un X-offset négatif, le Fz remonte
+     \afterGrace {
+       s4
+-      -\tweak #'outside-staff-priority #2000 -\tweak #'X-offset #-1 \fz
++      -\tweak #'outside-staff-priority #2000 \fz
+       -\tweak #'extra-offset #'(0 . -2.5)
+-      -\tweak #'X-offset #0.7 _\markup {\tiny \natural}
++      _\markup {\tiny \natural}
+       -\tweak #'outside-staff-priority #1000
+       -\tweak #'extra-offset #'(1 . 2.6)
+       \startTrillSpan
+@@ -218,9 +218,9 @@ SgMbViolinoII =
+     % En appliquant un X-offset négatif, le Fz remonte
+     \afterGrace {
+       s4
+-      -\tweak #'outside-staff-priority #2000 -\tweak #'X-offset #-1 \fz
++      -\tweak #'outside-staff-priority #2000 \fz
+       -\tweak #'extra-offset #'(0 . -2.5)
+-      -\tweak #'X-offset #0.7 _\markup {\tiny \flat}
++      _\markup {\tiny \flat}
+       -\tweak #'outside-staff-priority #1000
+       -\tweak #'extra-offset #'(1 . 2.2)
+       \startTrillSpan
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly
+index 19c4588..8d1ea2d 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly
+@@ -50,7 +50,6 @@ SgMbVioloncello =
+ 
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-2.5
+ 
+   \mark \default    % Mark A - mesure 11
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
+index 16cdc78..da0ff1c 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
+@@ -115,7 +115,7 @@ SgMcClarinettoI = \relative c''' {
+   c4. %{\pp%} ( des8 c des ) c4. ( des8 c des )
+   c4 r r r2 r4
+   \repeat unfold 3 R1 * 6/4
+-  r8 c,-. -\tweak #'X-offset #-3.5 \f \< c-. e-. e-. aes-. aes-. c-. c-. e-. e-. c'-. \!
++  r8 c,-. \f \< c-. e-. e-. aes-. aes-. c-. c-. e-. e-. c'-. \!
+   \mark \default  % Mark A
+   c,2 \ff c ( d4 e )
+   f2 ( c4 aes2 f4 )
+@@ -476,7 +476,7 @@ SgMcClarinettoII = \relative c'''{
+   e,2. \pp ( ees
+   e4 ) r r r2 r4
+   \repeat unfold 3 R1 * 6/4
+-  r8 \rightDynamic c-. -\tweak #'X-offset #-3.5 \f \< c-. e-. e-. aes-. aes-. c-. c-. e-. e-. c'-. \!
++  r8 \rightDynamic c-. \f \< c-. e-. e-. aes-. aes-. c-. c-. e-. e-. c'-. \!
+   \mark \default  % Mark A
+   c,2 \aIIP  \ff c ( d4 e )
+   f2 ( c4 aes2 f4 )
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly
+index e889965..2e4d30a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly
+@@ -411,7 +411,7 @@ SgMcClarinettoII = \relative c'''{
+   e,2. \pp ( ees
+   e4 ) r r r2 r4
+   R1 * 6/4 * 3
+-  r8 c-. -\tweak #'X-offset #-3.5 \f \< c-. e-. e-. aes-. aes-. c-. c-. e-. e-. c'-. \!
++  r8 c-. \f \< c-. e-. e-. aes-. aes-. c-. c-. e-. e-. c'-. \!
+ 
+   \mark \default  % Mark A
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
+index e89769d..ef99dfb 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
+@@ -114,7 +114,7 @@ SgMcFlautoI = \relative c''' {
+   a4. %{\pp%} ( bes8 a bes ) a4. ( bes8 a bes )
+   a4 r r r2 r4
+   \repeat unfold 3 R1 * 6/4
+-  r8 a,-. -\tweak #'X-offset #-3.5 \f \< a-. cis-. cis-. f-. f-. a-. a-. cis-. cis-. a'-. \!
++  r8 a,-. \f \< a-. cis-. cis-. f-. f-. a-. a-. cis-. cis-. a'-. \!
+ 
+   \mark \default  % Mark C
+ 
+@@ -487,7 +487,7 @@ SgMcFlautoII = \relative c''{
+   cis,2. \pp ( c
+   cis4  )r r r2 r4
+   \repeat unfold 3 R1 * 6/4
+-  r8 \rightDynamic a-. -\tweak #'X-offset #-3.5 \f \< a-. cis-. cis-. f-. f-. a-. a-. cis-. cis-. a'-. \!
++  r8 \rightDynamic a-. \f \< a-. cis-. cis-. f-. f-. a-. a-. cis-. cis-. a'-. \!
+ 
+   \mark \default  % Mark C
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_I_II.ly
+index 4873a74..8e20b61 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_I_II.ly
+@@ -70,7 +70,6 @@ SgMcFlautoI = \relative c''' {
+   a2-> \fz d,4.-> \fz d8 e4-. f-.
+   \acciaccatura e8
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-3
+   \mark \default  % Mark B
+ 
+   e'4. \mf ( f8 d f ) e4. \p ( f8 d f )
+@@ -81,7 +80,7 @@ SgMcFlautoI = \relative c''' {
+   a4 r r r2 r4
+   R1 * 6/4 * 3
+   \override DynamicLineSpanner #'staff-padding = #2
+-  r8 a,-. -\tweak #'X-offset #-3.5 \f \< a-. cis-. cis-. f-. f-. a-. a-. cis-. cis-. a'-. \!
++  r8 a,-. \f \< a-. cis-. cis-. f-. f-. a-. a-. cis-. cis-. a'-. \!
+ 
+   \mark \default  % Mark C
+ 
+@@ -102,7 +101,6 @@ SgMcFlautoI = \relative c''' {
+   g \f r r r2 r4
+   R1 * 6/4
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+   \mark \default  % Mark D
+ 
+   d2-> \ff d-> d->
+@@ -223,7 +221,6 @@ SgMcFlautoI = \relative c''' {
+   r4 f'8 \mf f r4 f8 \cresc f r4 f8 f \!
+   r4 f8 f r4 f8 f r4 f8 f
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #0.6
+   \TempoIIIViv
+ 
+   f4 \ff r r2 r
+@@ -231,7 +228,6 @@ SgMcFlautoI = \relative c''' {
+   d,4-. \ff r e-. r8 f g4-. a-.
+   bes-. c8 ( cis d4 ) e8 ( f g a bes gis )
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+   \mark \default  % Mark H
+ 
+   <<
+@@ -282,7 +278,6 @@ SgMcFlautoI = \relative c''' {
+   a ) r r r2 r4
+   R1 * 6/4 * 3
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-3
+   \mark \default  % Mark K
+ 
+   f''4 \p \< ( e f e f e )
+@@ -305,7 +300,6 @@ SgMcFlautoI = \relative c''' {
+   R1 * 6/4 * 6
+   \noBreak
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #5
+   \TempoIIIiT
+ 
+   \oneMMRNumberOff
+@@ -401,9 +395,8 @@ SgMcFlautoII = \relative c''{
+   cis,2. \pp ( c
+   cis4  )r r r2 r4
+   R1 * 6/4 * 3
+-  r8 a-. -\tweak #'X-offset #-3.5 \f \< a-. cis-. cis-. f-. f-. a-. a-. cis-. cis-. a'-. \!
++  r8 a-. \f \< a-. cis-. cis-. f-. f-. a-. a-. cis-. cis-. a'-. \!
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #1.6
+   \mark \default  % Mark C
+ 
+   a,2 \ff a ( b4 cis )
+@@ -513,7 +506,6 @@ SgMcFlautoII = \relative c''{
+   r4 d'8 \mf d r4 d8 \cresc d r4 d8 d \!
+   r4 d8 d r4 d8 d r4 d8 d
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #1
+   \TempoIIIViv
+ 
+   d4 \ff r r2 r
+@@ -571,7 +563,6 @@ SgMcFlautoII = \relative c''{
+   f ) r r r2 r4
+   R1 * 6/4 * 3
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+   \mark \default  % Mark K
+ 
+   d''4 \p \< ( cis d cis d cis )
+@@ -588,7 +579,6 @@ SgMcFlautoII = \relative c''{
+   R1 * 6/4 * 6
+   \noBreak
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #5
+   \TempoIIIiT
+ 
+   \oneMMRNumberOff
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly
+index 0c4650d..0933b91 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly
+@@ -107,7 +107,7 @@ SgMcOboeI = \relative c'' {
+   \mark \default  % Mark A
+   e r r r2 r4
+   \repeat unfold 8 R1 * 6/4
+-  r8 a,-. -\tweak #'X-offset #-3.5 \f \< a-. cis-. cis-. f-. f-. a-. a-. cis,-. cis-. a'-. \!
++  r8 a,-. \f \< a-. cis-. cis-. f-. f-. a-. a-. cis,-. cis-. a'-. \!
+   \mark \default  % Mark A
+   a2 \ff a ( b4 cis )
+   d2 ( a4 f2 d4 )
+@@ -184,7 +184,7 @@ SgMcOboeI = \relative c'' {
+   \TempoIIIMM
+   \key g \major
+   \partcombineApart
+-  fis4 -\tweak #'X-offset #-1.5 \p \Solo -\tweak #'positions #'(3 . 4 ) ( a4. d8 <<{d4 a c )}{s4 \< s s8 s \!}>>
++  fis4 \p \Solo -\tweak #'positions #'(3 . 4 ) ( a4. d8 <<{d4 a c )}{s4 \< s s8 s \!}>>
+   c2. ( b2 \> a4 \! )
+   g -\tweak #'positions #'(3 . 5 ) ( \< d'4. g8 \! g4 \> b, e ) \!
+   e2 ( d4 \dim b2 g4 )
+@@ -450,7 +450,7 @@ SgMcOboeII = \relative c''{
+   \mark \default  % Mark A
+   cis r r r2 r4
+   \repeat unfold 8 R1 * 6/4
+-  r8 \rightDynamic a-.-. -\tweak #'X-offset #-3.5 \f \< a-. cis-. cis-. f-. f-. a-. a-. cis,-. cis-. a'-. \!
++  r8 \rightDynamic a-.-. \f \< a-. cis-. cis-. f-. f-. a-. a-. cis,-. cis-. a'-. \!
+   \mark \default  % Mark A
+   a,2 \ff a ( b4 cis )
+   d2 ( a4 f2 d4 )
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly
+index 85e6088..169d1f4 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly
+@@ -73,7 +73,7 @@ SgMcOboeI = \relative c'' {
+ 
+   e r r r2 r4
+   R1 * 6/4 * 8
+-  r8 a,-. -\tweak #'X-offset #-3.5 \f \< a-. cis-. cis-. f-. f-. a-. a-. cis,-. cis-. a'-. \!
++  r8 a,-. \f \< a-. cis-. cis-. f-. f-. a-. a-. cis,-. cis-. a'-. \!
+ 
+   \mark \default  % Mark A
+ 
+@@ -211,7 +211,6 @@ SgMcOboeI = \relative c'' {
+   d4-. \ff r e-. r8 f g4-. a-.
+   bes-. c,8 ( cis d4 ) e8 ( f g a bes gis)
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-3
+   \mark \default  % Mark A
+ 
+   <<
+@@ -386,7 +385,7 @@ SgMcOboeII = \relative c''{
+   cis r r r2 r4
+   R1 * 6/4 * 8
+   \pageTurn
+-  r8 a-. -\tweak #'X-offset #-3.5 \f \< a-. cis-. cis-. f-. f-. a-. a-. cis,-. cis-. a'-. \!
++  r8 a-. \f \< a-. cis-. cis-. f-. f-. a-. a-. cis,-. cis-. a'-. \!
+ 
+   \mark \default  % Mark A
+ 
+@@ -437,7 +436,7 @@ SgMcOboeII = \relative c''{
+ 
+   \oneMMRNumberOff
+   \cueDuring #"scoreSgMcClarinettoI" #DOWN {
+-    s4 * 0 -\tweak #'X-offset #2
++    s4 * 0
+     ^\markup { \fontsize #-3 "Clarinetto I"} R1 * 6/4
+   }
+   \oneMMRNumberOn
+@@ -486,7 +485,7 @@ SgMcOboeII = \relative c''{
+ 
+   \oneMMRNumberOff
+   \cueDuring #"scoreSgMcClarinettoI" #DOWN {
+-    s4 * 0 -\tweak #'X-offset #2
++    s4 * 0
+     ^\markup { \fontsize #-3 "Clarinetto I"} R1 * 6/4
+   }
+   \oneMMRNumberOn
+@@ -515,7 +514,6 @@ SgMcOboeII = \relative c''{
+   d4-. \ff r e-. r8 f g4-. a-.
+   bes-. c,8 ( cis d4 ) e8 ( f g a bes gis)
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-1
+   \mark \default  % Mark A
+ 
+   <<
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly
+index febb31f..31416b0 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly
+@@ -116,7 +116,6 @@ SgMcTrombaI = \relative c'' {
+   \noBreak
+   R1 * 6/4 * 11
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #2
+   \mark \default  % Mark A
+ 
+   R1 * 6/4 * 24
+@@ -196,7 +195,6 @@ SgMcTrombaI = \relative c'' {
+   \once \override Voice.MultiMeasureRest #'minimum-length = #20
+   R1 * 6/4 * 6
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #6
+ 
+   \TempoIIIiT
+ 
+@@ -402,7 +400,6 @@ SgMcTrombaII = \relative c'{
+ 
+   \once \override Voice.MultiMeasureRest #'minimum-length = #20
+   R1 * 6/4 * 6
+-  \once \override Score.MetronomeMark #'X-offset = #6
+ 
+   \TempoIIIiT
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly
+index 8512dbc..de2b35b 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly
+@@ -101,7 +101,7 @@ SgMcViola =
+   r <d a'> <f d'> <d' f> <bes d> <f bes>
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-1.2  % Arco doit tomber précisément sur la note
++  % Arco doit tomber précisément sur la note
+   \mark \default  % Mark A
+ 
+   a8 \mf \Arco a' a a a4-. r8 a \p a a a4-.
+@@ -132,7 +132,7 @@ SgMcViola =
+   d, e c d bes c a bes g! gis a a'
+   \leftDynamic d, \bracketedFFconForza e c d bes c a bes g! gis a a'
+   d, e c d bes c a bes g! gis a a'
+-  d,4 r \times 2/3 {\bracketedHairpin a'8 \p -\tweak #'X-offset #2 \< ( gis a} bes4-.) a-. d,-. \!
++  d,4 r \times 2/3 {\bracketedHairpin a'8 \p \< ( gis a} bes4-.) a-. d,-. \!
+   cis-. r r r2 r4
+   r r \times 2/3 {g'8 \p \< ( fis g} a4-. ) g-. d-. \!
+   g \( ( f! ) f \dim ( e ) d ( cis ) \) \!
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_I.ly
+index 472bd42..b24be72 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_I.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_I.ly
+@@ -297,7 +297,6 @@ SgMcViolinoI =
+   R1.
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+ 
+   \mark \default  % Mark A
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly
+index ddb3b4e..51237d5 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly
+@@ -447,7 +447,6 @@ SgMcViolinoII =
+   <g a> r r r2 r4
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-3
+ 
+   \mark \default  % Mark A
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
+index 83171f6..c0688b3 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
+@@ -141,7 +141,7 @@ SgMdClarinettoI = \relative c' {
+   \repeat unfold 7 R1
+   \partcombineApart
+   <<
+-    {r4 e' ( -\tweak #'X-offset #-3 \bracketedMP \< gis  fis8 e )}
++    {r4 e' ( \bracketedMP \< gis  fis8 e )}
+     {s4 \rightDynamic s4 \< s8 s s \> s16 s \!}
+   >>
+   e2 r
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
+index 124799d..992662f 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
+@@ -105,7 +105,6 @@ SgMdClarinettoI = \relative c' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+@@ -237,12 +236,11 @@ SgMdClarinettoI = \relative c' {
+ 
+   \mark \default
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   \oneMMRNumberOff
+   \cueDuring #"scoreSgMdClarinettoII" #DOWN {
+-    s4 * 0 -\tweak #'X-offset #2
++    s4 * 0
+     ^\markup { \fontsize #-3 "Clar. II"} R1 * 4
+   }
+   \oneMMRNumberOn
+@@ -635,7 +633,6 @@ SgMdClarinettoII = \relative c' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+@@ -758,7 +755,6 @@ SgMdClarinettoII = \relative c' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   c4-. \pp r g'-. r
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Contrabasso.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Contrabasso.ly
+index b2da75c..3abb43e 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Contrabasso.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Contrabasso.ly
+@@ -138,7 +138,6 @@ SgMdContrabasso =
+   \TempoIVIT
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-3
+ 
+   \mark \default
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
+index 1be2dad..9226381 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
+@@ -125,7 +125,7 @@ SgMdCornoIII = \relative c' {
+   d1
+   r2 d, \fz ~
+   d2. r4
+-  r2 g'-> -\tweak #'X-offset #-4 \f ~
++  r2 g'-> \f ~
+   g1
+   \mark \default
+   d'1-^ \f ~
+@@ -177,7 +177,6 @@ SgMdCornoIII = \relative c' {
+   \repeat unfold 25 R1
+   \repeat unfold 4 R1
+   \partcombineApart
+-  \once \override Voice.TextScript #'X-offset = #3
+   d'4 \p \Solo cis8 b cis4 d8 e
+   r e d cis cis4 ( b )
+   \partcombineAutomatic
+@@ -469,11 +468,11 @@ SgMdCornoIV = \relative c {
+   c4 %{)%} r r2
+   r4 c %{(%} b2
+   c4 \! %{)%} r \once \override NoteColumn #'force-hshift = #1.1 \once \override Slur #'positions = #'(0 . -5) d,2-^
+-  -\tweak #'X-offset #-3.5 \f (
++  \f (
+   d,1 )
+-  r2 d-> -\tweak #'X-offset #-4 \fz ~
++  r2 d-> \fz ~
+   d2. r4
+-  r2 g -\tweak #'X-offset #-4 \f ~
++  r2 g \f ~
+   g1
+   \mark \default
+   d'1-^ \f ~
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly
+index 39ba5d4..2e4f8ee 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly
+@@ -102,7 +102,6 @@ SgMdCornoIII = \relative c' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+@@ -159,7 +158,7 @@ SgMdCornoIII = \relative c' {
+   }
+   e4 \! ) r d,2-^ \f ~
+   d1
+-  r2 d,-> -\tweak #'X-offset #-4 \fz ~
++  r2 d,-> \fz ~
+   d2. r4
+   r2 g' \f ~
+   g1
+@@ -210,7 +209,6 @@ SgMdCornoIII = \relative c' {
+   R1 * 4
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   \mark \default
+@@ -277,7 +275,6 @@ SgMdCornoIII = \relative c' {
+ 
+   \bar "||"
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #1.4
+   \mark \default
+ 
+   g,1 \ff ~
+@@ -371,7 +368,6 @@ SgMdCornoIII = \relative c' {
+ 
+   \bar "||"
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #1.4
+   \mark \default
+ 
+   ees r r2
+@@ -556,7 +552,6 @@ SgMdCornoIV = \relative c {
+ 
+   \mark \default
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+@@ -664,7 +659,6 @@ SgMdCornoIV = \relative c {
+   \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \noBreak
+   \TempoIVIT
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly
+index d77fc43..793b98d 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly
+@@ -83,7 +83,6 @@ SgMdCornoI = \relative c' {
+   \once \override Voice.MultiMeasureRest #'minimum-length = #12
+   R1
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \noBreak
+   \TempoIVIT
+ 
+@@ -191,7 +190,6 @@ SgMdCornoI = \relative c' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+@@ -503,7 +501,6 @@ SgMdCornoII = \relative c'' {
+   R1
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   \mark \default
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly
+index ba7a70e..5b545b5 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly
+@@ -347,7 +347,7 @@ SgMdFagottoI = \relative c' {
+   \ignoreNoteCollision
+   \set Staff.soloText = #""
+   \poly {
+-    \tweak #'X-offset #2.2 e1-^ (
++    e1-^ (
+     e'2 )
+   }
+   {
+@@ -510,12 +510,12 @@ SgMdFagottoII = \relative c {
+   \polyNeutral {<<{gis,2 ( a  bes2 d,)}{\hairpinToBarLineFalse s2 \p s \< s16 \bindDynamics s \> s8 s4  s2 \!}>>}
+   {
+     \override DynamicLineSpanner #'avoid-slur = #'inside \override DynamicLineSpanner #'outside-staff-priority = ##f
+-    s1 \override DynamicText #'X-offset = #0.6 s \fz
++    s1 s \fz
+   }
+   \polyNeutral {<<{gis2 ( a4 bes b2 d, )}{\hairpinToBarLineFalse s2 \p s4 \< s8 s \bindDynamics s8 \> s8 s4  s2 \!}>>}
+   {
+     \override DynamicLineSpanner #'avoid-slur = #'inside \override DynamicLineSpanner #'outside-staff-priority = ##f
+-    s1 \override DynamicText #'X-offset = #0.6 s \fz
++    s1 s \fz
+   }
+   \partcombineUnisono
+   a'2 \p \< ( bes!4 b ) \bindDynamics
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_I_II.ly
+index 0326528..4715cc1 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_I_II.ly
+@@ -102,7 +102,6 @@ SgMdFagottoI = \relative c' {
+   R1
+ 
+   \mark \default
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+@@ -218,7 +217,6 @@ SgMdFagottoI = \relative c' {
+   \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \mark \default
+   \TempoIVIT
+ 
+@@ -594,7 +592,6 @@ SgMdFagottoII = \relative c {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+@@ -712,7 +709,6 @@ SgMdFagottoII = \relative c {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 7
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
+index 5c907ff..56b78c6 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
+@@ -111,12 +111,12 @@ SgMdFlautoI = \relative c''' {
+   c4-. r b-. r
+   e!8 r r4 r2
+   \partcombineApart
+-  r4 \times 2/3 {c8 -\tweak #'X-offset #-4 \mf ( d c} dis,4-. ) \times 2/3 {b'8 ( c b}
++  r4 \times 2/3 {c8 \mf ( d c} dis,4-. ) \times 2/3 {b'8 ( c b}
+   e,4-. ) r r2
+   \partcombineAutomatic
+   R1
+   \partcombineApart
+-  r4 \times 2/3 {c'8 ( -\tweak #'X-offset #-4 \mp d c} b2 ) \dim
++  r4 \times 2/3 {c'8 ( \mp d c} b2 ) \dim
+   \times 2/3 {c8 ( d c} b2 \times 2/3 {c8 d c )\!}
+   a4 \p ( fis' dis a
+   gis8 e' d! b! gis e d e )
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly
+index 5d7b4d4..4b204ab 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly
+@@ -66,7 +66,6 @@ SgMdFlautoI = \relative c''' {
+   d4 \< e8 e f-. fis-. g-. \! gis-.
+   a4 \ff r r2
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-2.5
+   \mark \default
+ 
+   f2.-> \ff f4
+@@ -96,7 +95,6 @@ SgMdFlautoI = \relative c''' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+@@ -195,7 +193,6 @@ SgMdFlautoI = \relative c''' {
+ 
+   \mark \default
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \noBreak
+   \TempoIVIT
+ 
+@@ -278,7 +275,7 @@ SgMdFlautoI = \relative c''' {
+   <<{c!2. ( a4 )}{s4 \fz \> s s s8 s \!}>>
+   \dynamicLineSpannerStandard
+   fis4 ( gis a fis8 cis
+-  <<{c!1 ) ~}{\bracketedHairpin \rightDynamic  s4 \p -\tweak #'X-offset #1.5 \> s s s8 s \!}>>
++  <<{c!1 ) ~}{\bracketedHairpin \rightDynamic  s4 \p \> s s s8 s \!}>>
+   c1 \pp (
+   d
+   bes4 ) r r2
+@@ -539,7 +536,6 @@ SgMdFlautoII = \relative c'' {
+   d4 \< e8 e f-. fis-. g-. \! gis-.
+   a4 \ff r r2
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+   \mark \default
+ 
+   d,2.-> \ff f4
+@@ -569,7 +565,6 @@ SgMdFlautoII = \relative c'' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   \once \override MultiMeasureRest #'minimum-length = #14
+@@ -658,7 +653,6 @@ SgMdFlautoII = \relative c'' {
+   \noBreak
+   \mark \default
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2.5
+   \TempoIVIT
+ 
+   R1 * 4
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
+index 215332e..34f5327 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
+@@ -113,12 +113,12 @@ SgMdOboeI = \relative c'' {
+   c4-. r b-. r
+   e!8 r r4 r2
+   \partcombineApart
+-  r4 \times 2/3 {c8 -\tweak #'X-offset #-4 \mf ( d c} dis,4-. ) \times 2/3 {b'8 ( c b}
++  r4 \times 2/3 {c8 \mf ( d c} dis,4-. ) \times 2/3 {b'8 ( c b}
+   e,4-. ) r r2
+   \partcombineAutomatic
+   R1
+   \partcombineApart
+-  r4 \times 2/3 {c'8 ( -\tweak #'X-offset #-4 \mp d c} b2 ) \dim
++  r4 \times 2/3 {c'8 ( \mp d c} b2 ) \dim
+   \times 2/3 {c8 ( d c} b2 \times 2/3 {c8 d c )\!}
+   a4 \p ( fis' dis a
+   gis ) r r2
+@@ -746,7 +746,7 @@ SgMdOboeII = \relative c'' {
+   gis \fz
+   gis \fz
+   \mark \default
+-  d'4 \once \override Voice.DynamicText #'X-offset = #-3.0 a8 \ff a d,4 e8 e
++  d'4 a8 \ff a d,4 e8 e
+   f4 g a c8 bes
+   a1 \f ~
+   a4 r r2
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly
+index b4a8a3f..840f621 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly
+@@ -91,7 +91,6 @@ SgMdOboeI = \relative c'' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+@@ -208,7 +207,6 @@ SgMdOboeI = \relative c'' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+@@ -290,7 +288,7 @@ SgMdOboeI = \relative c'' {
+   r4 \times 2/3 {cis,8 \p \< ( fis a} \times 2/3 {cis fis a} cis8. ) [cis16-.] \!
+   <<{c!2. ( a4 )}{s4 \fz -\tweak #'minimum-length #6 \> s s s8 s \!}>>
+   fis4 ( gis a fis8 cis
+-  <<{c!1 ) ~}{\bracketedHairpin \rightDynamic  s4  \p -\tweak #'X-offset #2 \> s s s8 s \!}>>
++  <<{c!1 ) ~}{\bracketedHairpin \rightDynamic  s4  \p \> s s s8 s \!}>>
+   c1 \pp ~
+   c
+   g2 \p ( d' \<
+@@ -571,7 +569,6 @@ SgMdOboeII = \relative c'' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+@@ -664,7 +661,6 @@ SgMdOboeII = \relative c'' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 4
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Timpani.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Timpani.ly
+index 92315e1..811e07b 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Timpani.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Timpani.ly
+@@ -139,7 +139,6 @@ SgMdTimpani =
+   \grace {d16[d16]}	% placer les gracenote AVANT la marque d'avancement et le tempo
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   \mark \default
+@@ -268,7 +267,6 @@ SgMdTimpani =
+   \tag #'partScore
+   \noBreak
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   \tag #'partScore
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Tromba_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Tromba_I_II.ly
+index 725ff53..8ec356a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Tromba_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Tromba_I_II.ly
+@@ -39,7 +39,6 @@ SgMdTrombaI = \relative c'' {
+   \cueDuring #"scoreSgMdViolinoI" #UP {s4 * 0 -\tweak #'extra-offset #'(0 . -2) ^\markup { \fontsize #-3 "Violini"} R1}
+   \oneMMRNumberOn
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #1.5
+ 
+   \mark \default
+ 
+@@ -68,7 +67,6 @@ SgMdTrombaI = \relative c'' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 6
+@@ -146,7 +144,6 @@ SgMdTrombaI = \relative c'' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   \once \override Voice.MultiMeasureRest #'minimum-length = #15
+@@ -155,7 +152,7 @@ SgMdTrombaI = \relative c'' {
+   \mark \default
+ 
+   \oneMMRNumberOff
+-  \cueDuring #"scoreSgMdViolinoI" #UP {s4 * 0 -\tweak #'X-offset #2 ^\markup { \fontsize #-3 "Vl I"} R1 * 3}
++  \cueDuring #"scoreSgMdViolinoI" #UP {s4 * 0 ^\markup { \fontsize #-3 "Vl I"} R1 * 3}
+   \oneMMRNumberOn
+ 
+   R1 * 5
+@@ -348,7 +345,6 @@ SgMdTrombaII = \relative c'' {
+   \cueDuring #"scoreSgMdViolinoI" #UP {s4 * 0 -\tweak #'extra-offset #'(0 . -2) ^\markup { \fontsize #-3 "Violini"} R1}
+   \oneMMRNumberOn
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #1.5
+ 
+   \mark \default
+ 
+@@ -377,7 +373,6 @@ SgMdTrombaII = \relative c'' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 6
+@@ -455,14 +450,12 @@ SgMdTrombaII = \relative c'' {
+ 
+   \mark \default
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \noBreak
+   \TempoIVIT
+ 
+   \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 39
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+   \mark \default
+ 
+   \oneMMRNumberOff
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_III.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_III.ly
+index dafca83..154481c 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_III.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_III.ly
+@@ -43,7 +43,6 @@ SgMdTromboneIII =
+   }
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #2
+   \mark \default
+ 
+   d1-^ \ff ~
+@@ -78,7 +77,6 @@ SgMdTromboneIII =
+   \tag #'partScore
+   \once \override MultiMeasureRest #'minimum-length = #16
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+ 
+   \tag #'partScore
+   \noBreak
+@@ -165,7 +163,6 @@ SgMdTromboneIII =
+   \tag #'partScore
+   \noBreak
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   \tag #'partScore
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_I_II.ly
+index b347335..72afbec 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_I_II.ly
+@@ -39,7 +39,6 @@ SgMdTromboneI = \relative c' {
+   {s4 * 0 ^\markup { \fontsize #-3 "Violini"} R1}
+   \oneMMRNumberOn
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #3
+   \mark \default
+ 
+   f1-^ \ff ~
+@@ -72,7 +71,6 @@ SgMdTromboneI = \relative c' {
+   \noBreak
+   \TempoIVIT
+ 
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   R1 * 6
+   r4 d2-> \ff ( cis4 )
+   d2. ( e4 )
+@@ -100,7 +98,6 @@ SgMdTromboneI = \relative c' {
+   \key a \major
+   R1 * 22
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+   \mark \default
+ 
+   \oneMMRNumberOff
+@@ -146,7 +143,6 @@ SgMdTromboneI = \relative c' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+   R1 * 3
+   aes,1 \ppp (
+@@ -356,7 +352,6 @@ SgMdTromboneII = \relative c' {
+   {s4 * 0 ^\markup { \fontsize #-3 "Violini"} R1}
+   \oneMMRNumberOn
+ 
+-  \once \override Score.RehearsalMark #'X-offset = #3
+   \mark \default
+ 
+   b1-^ \ff
+@@ -388,7 +383,6 @@ SgMdTromboneII = \relative c' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 6
+@@ -464,7 +458,6 @@ SgMdTromboneII = \relative c' {
+   \mark \default
+ 
+   \noBreak
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   R1 * 3
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly
+index b90d5bd..a40814b 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly
+@@ -127,7 +127,6 @@ SgMdViola =
+   r g!4-^ e-^ a-^
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #1
+   \TempoIVIT
+ 
+   \mark \default
+@@ -148,8 +147,8 @@ SgMdViola =
+   cis: d: <cis e>2:
+   R1
+   r4 \times 2/3 {
+-    \rightDynamic c,!8 -\tweak #'X-offset #-2.5 \f (
+-    \bracketedHairpin e -\tweak #'X-offset #-2.2 \< g c e g
++    \rightDynamic c,!8 \f (
++    \bracketedHairpin e \< g c e g
+   } c8-. \! ) [r16 c16-.]
+   <a, f'>1: \ff
+   <c, a'>2: <c' ees>:
+@@ -287,7 +286,6 @@ SgMdViola =
+   \mark \default
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   r2 e'4 \pp \Pizz r
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly
+index 2ef9811..b07983a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly
+@@ -143,7 +143,6 @@ SgMdViolinoI =
+   \mark \default
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+   r4 \leftDynamic a'8-. \FFMarcato a-. d,4-> e8-. e-.
+@@ -157,7 +156,7 @@ SgMdViolinoI =
+   a-. ( a-. ) g4-> f-. g-.
+   e-. f-. g2->
+   R1
+-  r4 \times 2/3 {\rightDynamic c,,,8 ( -\tweak #'X-offset #-2.5 \f \< e g c e g} c8-. \! ) [r16 c-.]
++  r4 \times 2/3 {\rightDynamic c,,,8 ( \f \< e g c e g} c8-. \! ) [r16 c-.]
+   f,2-> \ff f'->
+   ees2. ( \fz c4 )
+   a ( bes c ) a8-> c,-.
+@@ -280,7 +279,6 @@ SgMdViolinoI =
+   \mark \default
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #1
+   \TempoIVIT
+ 
+   a4 ) r e' \Pizz r
+@@ -543,7 +541,6 @@ SgMdViolinoI =
+   <<{a,2 (bes )}{s4 \< s s s8 s \!}>>
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-1
+ 
+   \mark \default
+ 
+@@ -692,7 +689,6 @@ SgMdViolinoI =
+   cis-. r r2
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+ 
+   \mark \default
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly
+index dc31071..b2a236d 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly
+@@ -122,7 +122,6 @@ SgMdViolioII =
+   \mark \default
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #1.5
+ 
+   \TempoIVIT
+ 
+@@ -274,7 +273,6 @@ SgMdViolioII =
+   \mark \default
+ 
+   \tag #'partScore
+-  \once \override Score.MetronomeMark #'X-offset = #1.5
+ 
+   \TempoIVIT
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly
+index 44e2b34..48521bd 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly
+@@ -144,7 +144,6 @@ SgMdVioloncello =
+   \TempoIVIT
+ 
+   \tag  #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-2
+ 
+   \mark \default
+ 
+@@ -293,7 +292,6 @@ SgMdVioloncello =
+   }
+ 
+   \tag #'partScore
+-  \once \override Score.RehearsalMark #'X-offset = #-2.5
+ 
+   \mark \default
+ 
