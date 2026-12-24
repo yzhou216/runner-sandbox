@@ -1,0 +1,16 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
+index ad88324..bc78d0e 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
+@@ -141,11 +141,6 @@ basText = \lyricmode {
+     \context {
+       \Score
+       \override BarNumber #'extra-offset = #'(-0.75 . 0.25)
+-      \override NonMusicalPaperColumn #'line-break-system-details = #'((alignment-offsets . (
+-                                                                                              0 -5.5
+-                                                                                              -12 -17.5
+-                                                                                              -24 -29.5
+-                                                                                              -36 -41.5)))
+     }
+     \context {
+       \Voice

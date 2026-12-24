@@ -1,0 +1,12 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/16-lords-prayer.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/16-lords-prayer.ly
+index 9206099..1448209 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/16-lords-prayer.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/16-lords-prayer.ly
+@@ -134,7 +134,6 @@ text = \lyricmode {
+     \context {
+       \Score
+       \remove Mark_engraver
+-      \override NonMusicalPaperColumn #'line-break-system-details = #'((alignment-offsets . (0 -8 -15.5)))
+       \override TimeSignature #'break-visibility = #end-of-line-invisible
+     }
+     \context {

@@ -1,0 +1,12 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly
+index 1280a96..49f0905 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly
+@@ -274,7 +274,6 @@ text = \lyricmode {
+       \Score
+       \remove Mark_engraver
+       \remove Bar_number_engraver
+-      \override NonMusicalPaperColumn #'line-break-system-details = #'((alignment-offsets . ( 0 -7.75 -16 )))
+     }
+     \context {
+       \Staff

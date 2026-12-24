@@ -1,0 +1,14 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/13-a-mercy-of-peace.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/13-a-mercy-of-peace.ly
+index fad788c..8b2b61e 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/13-a-mercy-of-peace.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/13-a-mercy-of-peace.ly
+@@ -192,9 +192,7 @@ text = \lyricmode {
+ 
+   Святъ, Святъ, Святъ Гос -- подь Богъ __ Са -- ва -- офъ.
+   Ис -- полнь не -- бо и зем -- ля сла -- вы Тво -- е -- я,
+-  \override LyricText #'extra-offset = #'(0 . 1) \override LyricHyphen #'extra-offset = #'(0 . 1)
+   въ~выш -- нихъ, бла -- го -- сло -- венъ гря -- дый во и -- мя Гос -- под --
+-  \revert LyricText #'extra-offset \revert LyricHyphen #'extra-offset
+   не, о -- сан -- на въ~выш -- нихъ.
+ 
+   А -- минь.

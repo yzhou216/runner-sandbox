@@ -1,0 +1,12 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/15-it-is-truly-meet.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/15-it-is-truly-meet.ly
+index f1a91f8..64e1191 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/15-it-is-truly-meet.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/15-it-is-truly-meet.ly
+@@ -401,7 +401,6 @@ text = \lyricmode {
+     \context {
+       \Staff
+       \consists Horizontal_bracket_engraver
+-      \override HorizontalBracket #'direction = #UP
+       \override HorizontalBracket #'outside-staff-priority = #1000
+       \override RehearsalMark #'outside-staff-priority = #-1000
+       \override RehearsalMark #'break-visibility = #begin-of-line-invisible

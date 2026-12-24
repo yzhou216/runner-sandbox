@@ -1,0 +1,12 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/06-beatitudes.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/06-beatitudes.ly
+index fa9db00..283ff20 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/06-beatitudes.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/06-beatitudes.ly
+@@ -173,7 +173,6 @@ text = \lyricmode {
+     \context {
+       \Score
+       \override BarNumber #'extra-offset = #'(-0.75 . 0.25)
+-      \override NonMusicalPaperColumn #'line-break-system-details = #'((alignment-offsets . (0 -8 -15.5)))
+     }
+   }
+   \header { piece = "6. Заповѣди Блаженства" }

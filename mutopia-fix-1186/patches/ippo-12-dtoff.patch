@@ -1,0 +1,20 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly
+index 0a5c781..469677e 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly
+@@ -100,7 +100,6 @@ sopNotes = {
+   <<
+     \new Voice = sopVoiceII {
+       \voiceOne \autoBeamOff \dynamicUp
+-      \once\override DynamicText #'extra-offset = #'(-3 . -2.5)
+       b'4\mf | cis''!8 dis'' e'' fis''16 fis'' g''2 ~ |
+       g''2 ~ g''8 r8 g'8\mf\< g'8\! | \break
+       \divisiLayoutI
+@@ -212,7 +211,6 @@ tenNotes = {
+   <<
+     \new Voice = tenVoiceII {
+       \voiceOne \autoBeamOff \dynamicUp
+-      \once\override DynamicText #'extra-offset = #'(-3 . -2.5)
+       b4\mf | cis'!8 dis' e' fis'16 fis' g'2 ~ |
+       g'2 ~ g'8 r8 g8\mf\< g8\! |
+       a8([ b]) c' d' e'2 ~ |

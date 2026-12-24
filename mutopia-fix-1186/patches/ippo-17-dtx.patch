@@ -1,0 +1,12 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly
+index da2b287..9bd70d9 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly
+@@ -248,7 +248,6 @@ basText = \lyricmode {
+     \context {
+       \Voice
+       hairpinToBarline = ##f
+-      \override DynamicText #'X-offset = #-2
+     }
+   }
+   \header {

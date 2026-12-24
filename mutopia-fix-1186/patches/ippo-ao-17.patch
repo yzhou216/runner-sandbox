@@ -1,0 +1,20 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly
+index da2b287..b6f9074 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly
+@@ -234,15 +234,6 @@ basText = \lyricmode {
+     \context {
+       \Score
+       \remove Mark_engraver
+-      \override NonMusicalPaperColumn
+-      #'line-break-system-details
+-      #'alignment-offsets =
+-      #'(
+-          0 -5.5
+-          -12 -17.5
+-          -24 -29.5
+-          -36 -41.5
+-          )
+ 
+     }
+     \context {

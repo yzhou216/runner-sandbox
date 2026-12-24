@@ -1,0 +1,13 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy.ly
+index 8e92cae..9e593f8 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy.ly
+@@ -5,8 +5,6 @@
+ \paper {
+   %#(define page-breaking optimal-page-breaks)
+   ragged-last-bottom = ##f
+-  between-system-padding = 0\in
+-  between-system-spacing = 0\in
+   print-page-number = ##t
+   print-first-page-number = ##f
+ 

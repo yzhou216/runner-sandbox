@@ -1,0 +1,65 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/14-we-praise-thee.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/14-we-praise-thee.ly
+index da66431..7a68b71 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/14-we-praise-thee.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/14-we-praise-thee.ly
+@@ -1,32 +1,5 @@
+ \version "2.11.27"
+ 
+-bbLayout = {
+-  \overrideProperty
+-  #"Score.NonMusicalPaperColumn"
+-  #'line-break-system-details
+-  #'((alignment-offsets .
+-                        (
+-                          0 -5.5
+-                          -12 -17.5
+-                          -24 -29.5
+-                          -31.5 -36.5 -42
+-                          )
+-                        ))
+-}
+-ttbbLayout = {
+-  \overrideProperty
+-  #"Score.NonMusicalPaperColumn"
+-  #'line-break-system-details
+-  #'((alignment-offsets .
+-                        (
+-                          0 -5.5
+-                          -12 -17.5
+-                          -19.5 -24.5 -30
+-                          -32 -38 -43.5
+-                          )
+-                        ))
+-}
+-
+ global = { \key e \minor \time 3/4 \partial 4 \dynamicUp \autoBeamOff }
+ 
+ sopNotes = {
+@@ -34,11 +7,9 @@ sopNotes = {
+   %0
+   g'4\mf | b'2\> a'4 | g'2\! e'4\p | g'2\> f'4 | e'4\! r4 e'4 | fis'4.\< fis'8 g' a'\! |
+   %6
+-  \bbLayout
+   b'2^> e'4\p | fis'4. fis'8\< g' a' | b'8\! r8 b'4.\mf\> b'8 |
+   %9
+   b'2 ~ b'8\! r8 | R2. |
+-  \ttbbLayout
+   R2. | R2. |
+   %13
+   c''!4\mf\> c'' b'8\! r8 | r4 r4 r8 b'8\f | fis''4( e'') dis''8 b' | e''8 r8 r8 b'8\f e''8([ d'']) |
+@@ -210,15 +181,6 @@ barText = \lyricmode {
+     \context {
+       \Score
+       \remove Mark_engraver
+-      \override NonMusicalPaperColumn
+-      #'line-break-system-details
+-      #'alignment-offsets =
+-      #'(
+-          0 -5.5
+-          -12 -17.5
+-          -24 -29.5
+-          -36 -41.5
+-          )
+ 
+     }
+     \context {

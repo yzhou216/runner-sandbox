@@ -1,0 +1,12 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
+index ad88324..a3d158d 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
+@@ -150,7 +150,6 @@ basText = \lyricmode {
+     \context {
+       \Voice
+       hairpinToBarline = ##f
+-      \override DynamicText #'X-offset = #-1.75
+     }
+   }
+   \header{ piece = "4. „Единородный Сынѣ“" }

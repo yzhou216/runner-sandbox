@@ -1,0 +1,12 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly
+index 0a5c781..52a2e1e 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly
+@@ -476,7 +476,6 @@ basText = \lyricmode {
+     \context {
+       \Voice
+       hairpinToBarline = ##f
+-      \override DynamicText #'X-offset = #-2
+     }
+   }
+   \header { piece = "12. Символъ Вѣры." }

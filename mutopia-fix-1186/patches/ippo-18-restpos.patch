@@ -1,0 +1,22 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly
+index 1280a96..762ff7c 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly
+@@ -255,7 +255,7 @@ text = \lyricmode {
+     \new Staff = trebStaff \with { \consists Mark_engraver } {
+       \clef treble \time 4/4 \key fis \minor
+       <<
+-        \new Voice = sopVoice { \override Rest #'staff-position = #0 \autoBeamOff \voiceOne \dynamicUp \sopNotes }
++        \new Voice = sopVoice { \autoBeamOff \voiceOne \dynamicUp \sopNotes }
+         \new Voice = altVoice { \override Rest #'transparent = ##t   \autoBeamOff \voiceTwo \altNotes }
+       >>
+     }
+@@ -264,7 +264,7 @@ text = \lyricmode {
+       \clef bass \time 4/4 \key fis \minor
+       <<
+         \new Voice = tenVoice { \override Rest #'transparent = ##t   \autoBeamOff \voiceOne \tenNotes }
+-        \new Voice = basVoice { \override Rest #'staff-position = #0 \autoBeamOff \voiceTwo \basNotes }
++        \new Voice = basVoice { \autoBeamOff \voiceTwo \basNotes }
+       >>
+     }
+   >>
