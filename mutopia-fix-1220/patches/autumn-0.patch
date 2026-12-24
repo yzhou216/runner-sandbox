@@ -1,0 +1,45 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+index 7c14e6e7e..b5489be26 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+@@ -24,6 +24,9 @@
+ % part=x
+ %% score-only settings
+ #(set-global-staff-size 18)  % or bigger paper for score?
++\paper {
++  ragged-bottom = ##t
++}
+ % end
+ 
+ \score {
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+index b03e6d0d6..2df87c518 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+@@ -130,7 +130,7 @@ ViolinoPrincipaleAutumnThree =  {
+   % 60
+   <<
+     \context Voice = SoloUp {
+-      \voiceOne
++      \stemUp
+       <f'' d'''>4.:32
+       <e'' d'''>:
+       <e'' c'''>:
+@@ -143,7 +143,7 @@ ViolinoPrincipaleAutumnThree =  {
+       <d'' b''>:
+       <g' e'' c'''> |
+     } \context Voice = SoloDown {
+-      \voiceTwo
++      \stemDown
+       <g g'>4.:32 ~
+       <g g'>: ~
+       <g g'>: ~
+@@ -267,7 +267,7 @@ ViolinoPrincipaleAutumnThree =  {
+     ges( a!  bes) |
+     c( des  e!) |
+     % 140
+-    f8 ~ f32[ a f c]	a[ c a f] |
++    f8[] ~ f32[ a f c]	a[ c a f] |
+     c16 f g4\trill |
+     f8 a'16_"Tutti" a a bes |
+     c8 a a |

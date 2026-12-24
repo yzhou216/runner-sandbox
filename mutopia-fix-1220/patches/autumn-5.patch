@@ -1,0 +1,28 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+index 7c14e6e7e..aceba6556 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+@@ -23,7 +23,6 @@
+ 
+ % part=x
+ %% score-only settings
+-#(set-global-staff-size 18)  % or bigger paper for score?
+ % end
+ 
+ \score {
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
+index 65b52d4e6..064229bad 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
+@@ -46,11 +46,9 @@ SonnetAutumnThree = \new Voice {
+   s4.^ \markup{"Fugge la belua, e Seguono la traccia;"}
+   s4.*5
+   % mark "G" : measure 82
+-  \break
+   s4.^ \markup{"Già Sbigottita, e lassa al gran rumore  De'Schioppi e canni, ferita minaccia"}
+   s4.*46
+   % mark "H" : measure 129
+   s4.^ \markup{\hspace #1 "Languida di fuggir, mà oppressa muore."}
+-  \noBreak
+   s4.*27
+ }

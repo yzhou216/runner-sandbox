@@ -17,6 +17,8 @@ jq --raw-output '.[] | [.state, .piece, .parent] | join(" ")' "$states" |
     for kind in head added removed; do
       rows=$out/rows/$state.$kind.tsv
       [[ -f $rows && $(wc -l <"$rows") -gt 1 ]] || continue
+      # Contacts that move with a new layout are too many to draw
+      [[ $kind == head || $(wc -l <"$rows") -le 400 ]] || continue
       src=$state
       [[ $kind == removed ]] && src=$parent
       dir=$pdfs/$src/dist/ftp/$piece

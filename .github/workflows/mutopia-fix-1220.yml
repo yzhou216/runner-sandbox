@@ -2,12 +2,12 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Fix round of MutopiaProject/MutopiaProject#1220 (remaining-failures).
-# The new commits are not pushed: mutopia-fix-1220/fix1220.bundle holds
-# them on master d3de81b29.  The engrave jobs engrave, with the build of
+# Second fix round of MutopiaProject/MutopiaProject#1220
+# (remaining-failures).  The new commits are not pushed:
+# mutopia-fix-1220/fix1220.bundle holds them on master d3de81b29.  The engrave jobs engrave, with the build of
 # each state and LilyPond 2.26.0 of its flake, with point-and-click on,
 # each state of mutopia-fix-1220/states.json: a commit of the bundle, or
-# 250796c1d (the pushed head of the pull request) with a patch, which
+# db7caf74b (the pushed head of the pull request) with a patch, which
 # gives the parent and the commit of each change made before the update
 # to LilyPond 2.26 with that update applied.  They run the catalog checks
 # for the piece and measure the PDFs and MIDI files (measure.py,
@@ -15,8 +15,10 @@
 # the parents of the new update commits (reproduce.sh) and nix fmt at each
 # new commit (fmtcheck.sh).  The compare job compares each state with its
 # parent, compares the MIDI with that of the old site (midicmp.py), sorts
-# the contacts of the head states into collisions and contacts drawn on
-# purpose (classify.py), and draws crops.
+# the contacts of every state into collisions and contacts drawn on
+# purpose (classify.py), compares the pages of the commits that change
+# only header fields with those of their parents (samepages.py), and
+# draws crops of the head states.
 name: mutopia fix 1220
 on:
   push:
@@ -30,10 +32,10 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  PUSHED_SHA: 250796c1dda3ff75822683843c69a4cc5ff4e50d
+  PUSHED_SHA: db7caf74b65db81240a3546c6f72ad9f53e6b039
   MASTER_SHA: d3de81b29086be3399c10c38981746f092b582c2
-  NEW_BASE: feb69e398592b181ae971ad53fcdda3419095890
-  NEW_HEAD: e060686ce7d2351410607fd64c910111e4b07209
+  NEW_BASE: 5fa3f06f7b7c392a904b76f57d8ed23f39b15d48
+  NEW_HEAD: 334de5cb41e4a4bd8a92588475622fdb417576c3
   BUNDLE_REF: refs/heads/tmp-fix1220-bundle
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1220
@@ -182,8 +184,8 @@ jobs:
         run: |
           mkdir -p ../repro
           nix develop --command bash "../$SESSION/reproduce.sh" ../repro \
-            7ef754e7708703fe5dfa345ba3f37e8b7b90e765:GershwinG/rialto_ripples \
-            6d4143f8d8e8d4d8f12f5c48104350f91a812e4b:VivaldiA/O8/autumn
+            a727843238399d7a897939539d919bd68b1bda12:GershwinG/rialto_ripples \
+            e2a73f59d5a90b9a71408672b344035eac1847fa:VivaldiA/O8/autumn
           head -n 100 ../repro/*.stat
           cat ../repro/*.diff | head -n 300
       - name: Run nix fmt at each commit
@@ -258,17 +260,37 @@ jobs:
           find pdfs -name '*.mid' -print0 | sort --zero-terminated |
             xargs --null --no-run-if-empty nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/progs.py" >out/progs.txt
           cat out/progs.txt
-      - name: Classify the contacts of the head states
+      - name: Classify the contacts of every state
         run: |
           mkdir -p out/collisions
-          jq --raw-output '.[] | select(.head) | [.state, .piece] | join(" ")' "$SESSION/states.json" |
-            while read -r state piece; do
+          jq --raw-output '.[] | [.state, .piece, .head] | join(" ")' "$SESSION/states.json" |
+            while read -r state piece head; do
+              [[ -s reports/$state/contacts.tsv && -d pdfs/$state/dist/ftp/$piece ]] || continue
               printf '##### %s\n' "$state"
               nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/classify.py" \
                 "reports/$state/contacts.tsv" "pdfs/$state/dist/ftp/$piece" "out/collisions/$state.tsv"
-              nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/crops.py" \
-                "pdfs/$state/dist/ftp/$piece" "out/collisions/$state.raw.tsv" "out/collisions/$state.crops"
+              if [[ $head == true ]]; then
+                nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/crops.py" \
+                  "pdfs/$state/dist/ftp/$piece" "out/collisions/$state.raw.tsv" "out/collisions/$state.crops"
+              fi
             done | tee out/collisions/summary.txt
+      - name: Compare the pages of the header commits with their parents
+        run: |
+          for p in glad eagle bell hrn3 romanze; do
+            piece=$(jq --raw-output --arg s "$p-1" '.[] | select(.state == $s) | .piece' "$SESSION/states.json")
+            printf '##### %s %s\n' "$p" "$piece"
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/samepages.py" \
+              "pdfs/$p-0/dist/ftp/$piece" "pdfs/$p-1/dist/ftp/$piece" || printf 'samepages exit %s\n' "$?"
+          done | tee out/samepages.txt
+      - name: Compare the files of the header commits with master and their parents
+        run: |
+          for p in glad eagle bell hrn3 romanze; do
+            for pair in m:0 0:1 m:1; do
+              a=$p-${pair%:*} b=$p-${pair#*:}
+              printf '##### %s %s\n' "$a" "$b"
+              diff <(cut --fields=1,3 "reports/$a/files.tsv") <(cut --fields=1,3 "reports/$b/files.tsv") && printf 'same files\n'
+            done
+          done | tee out/filecmp.txt
       - name: Crops
         run: |
           # shellcheck disable=SC2016
