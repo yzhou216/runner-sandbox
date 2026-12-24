@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# Mutopia Project: pull request 1186 rewritten, 96 commits for 49 pieces, with LilyPond 2.26.0: one pair of builds per commit that changes layout code, the final build against the base, the published MIDI, and the review run, and make check under strict-ci in the C locale
+# Mutopia Project: pull request 1186 rewritten, 93 commits for 49 pieces, with LilyPond 2.26.0: one pair of builds per commit that changes layout code, the final build against the base, the published MIDI, and the review run, and make check under strict-ci in the C locale
 
 Pull request 1186
 <https://github.com/MutopiaProject/MutopiaProject/pull/1186>, branch
@@ -36,17 +36,20 @@ the log of the piece.
   the source lines of the two objects; `mutopia-fix-1186b/gaps.py` and
   `mutopia-fix-1186b/overfull.py` measure the staff gaps and the ink
   outside the page.
-- `.github/workflows/mutopia-fix-1186b.yml` engraves the 49 pieces at the
-  head, in three groups (`mutopia-fix-1186b/pieces-g1.txt` to
-  `pieces-g3.txt`), once as they are (`plain`) and once with
-  point-and-click (`pnc`, `mutopia-fix-1186b/pnc.sh`), and at the base
-  (`base plain all`), with `make --keep-going pieces`, then
-  `make check-pieces` and `make check-glyphs`.  The plain head jobs
-  compare the notes of each MIDI file with the file that
-  mutopiaproject.org publishes (`mutopia-fix-1186b/download-midi.sh`,
-  `compare.py`, `midi-notes.py`) and with the MIDI of run 50806902780 of
-  `mutopia/2026-12-21-review-1186a`, which engraved the head before the
-  rewrite, c1293b0b5.  The head jobs measure the staff gaps and the
+- `.github/workflows/mutopia-fix-1186b.yml` engraves groups of pieces at
+  the head, once as they are (`plain`) and once with point-and-click
+  (`pnc`, `mutopia-fix-1186b/pnc.sh`), with `make --keep-going pieces`,
+  then `make check-pieces` and `make check-glyphs`.  Run 51325841688
+  engraved the 49 pieces in three groups
+  (`mutopia-fix-1186b/pieces-g1.txt` to `pieces-g3.txt`) and at the base
+  (`base plain all`); run 51496295961 engraved group `pieces-g4.txt`,
+  the two pieces whose files changed when the series dropped three
+  commits.  The plain head jobs compare the notes of each MIDI file with
+  the file that mutopiaproject.org publishes
+  (`mutopia-fix-1186b/download-midi.sh`, `compare.py`, `midi-notes.py`)
+  and with the MIDI of an earlier run: in 51325841688, run 50806902780
+  of `mutopia/2026-12-21-review-1186a`, which engraved the head before
+  the rewrite, c1293b0b5; in 51496295961, run 51325841688.  The head jobs measure the staff gaps and the
   margins of every PDF, and the scan job lists the contacts of every
   page of the pnc PDFs in 8 shards with `collide.py`, and the rotated
   pages of the landscape BachJS/BWV721/bwv721 with `rotscan.py`.
@@ -77,9 +80,20 @@ branch under `results/`, so that they can be fetched with Git.
 | 51325841457 | 255177d, strict-ci f5149dc9d on 53700f5c9 | succeeded: 124 commits of strict-ci rebased onto 53700f5c9 as 6a6fded6c, no file outside the series differs, 49 of 49 engraved, `make check` passes |
 | 51325841459 | 255177d, pairs | cancelled: the commit changed only the paths of the pairs workflow, and the rebase onto b667f9d23 changes no pair |
 | 51444688369 | 53602ef on `mutopia/2026-12-23-fix-1186b-collect`, the logs of 51325841688, 51325841457, and 51268813577 | succeeded, committed as 2e3f76a |
+| 51495753857 | e789bd2, pairs of 853506d6c on 3541cb1b8 | cancelled by the push of 2b3e04d, which added the pairs of 15-it-is-truly-meet and 17-communion-verse |
+| 51495754002 | e789bd2, final build of 853506d6c on 3541cb1b8, group g4 | the engrave jobs succeeded; the scan failed, as `download-artifact` puts the one artifact that a pattern matches into the path itself |
+| 51496049335 | 2b3e04d, pairs of 853506d6c on 3541cb1b8, 10 pairs | all 10 succeeded: arch-tsdown, arch-hphalfdown, ii12-hpoffsets, ii15-hpdown, ii15-dtdown, ii15-bracket, ii17-hpdown, and ii17-dtdown have the pages and contacts of 51268813577; ii12-keep (246 to 246) and arch-keep (12 to 12), in mode patch, have no contact on one side only |
+| 51496295961 | b852e45, final build of 853506d6c on 3541cb1b8, group g4 | succeeded: both pieces engrave, check-pieces and check-glyphs pass, the MIDI notes are those of 51325841688, and the scan has the 3339 contacts of 51325841688 for the two pieces, at the same places |
+| 51495753861 | e789bd2, strict-ci 547004955 on 730fc8ada | succeeded: 295 commits of strict-ci rebased onto 853506d6c as 45415d618 without conflicts, only the two files of the series that keep `\dtDown` and `\dtDownExtra` differ from strict-ci, 49 of 49 engraved, `make check` passes |
 
 The branch was pushed to MutopiaProject as 53700f5c9 and restacked
-there as 967d80c74 on `treewide/entries` at 0a1962df1: the same 96
-commits, with the tree of 53700f5c9, so the runs of 255177d cover it.
+there as 967d80c74 on `treewide/entries` at 0a1962df1, then as
+730fc8ada on 3541cb1b8: the same 96 commits, with the tree of
+53700f5c9 but for 19 files outside the 49 pieces and the tooling.  The
+series of e789bd2, 853506d6c on 3541cb1b8, drops from 730fc8ada the
+commits that removed `\dtDownExtra` of Archangelsky and `\dtDown` and
+`\dtDownExtra` of 12-nicene-creed, which changed no contact count, so
+93 commits; of the 49 pieces only Archangelsky and Ippolitov-Ivanov
+differ from 53700f5c9.  It was pushed to MutopiaProject as 853506d6c.
 The pair variants of the review of the old head, runs 50866483725 and
 50918946139, are recorded on `mutopia/2026-12-21-review-1186a`.
