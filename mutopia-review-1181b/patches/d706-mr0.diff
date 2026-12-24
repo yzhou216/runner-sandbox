@@ -1,0 +1,13 @@
+diff --git i/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly w/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
+index a62b7c7db..a9fbcaa41 100644
+--- i/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
++++ w/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
+@@ -874,7 +874,7 @@ pianoHIa = \relative do'' {
+   \voiceOne
+   \times 2/3 { lab8[ do reb] } \times 2/3 { sibb[ fa' mib] } \times 2/3 { lab,[ do reb] } \times 2/3 { sibb[ fa' mib] }
+   %20
+-  \times 2/3 { la,8\rest lab4 } \times 2/3 { la8\rest lab4 } \repeat "percent" 2 { \times 2/3 { \TSCREXO #'(0 . -2) s8-\MUREST mib4 } }
++  \times 2/3 { la,8\rest lab4 } \times 2/3 { la8\rest lab4 } \repeat "percent" 2 { \times 2/3 { r8 mib4 } }
+   sib8[ mib] sib[ mib] reb[ do] \times 2/3 { mib8[ reb do] }
+   sib8[ la] \times 2/3 { do8[ sib lab] } \times 2/3 { lab[ sol fa] } \times 2/3 { mib[ sol sib] }
+   %23-45: 1 VOIX

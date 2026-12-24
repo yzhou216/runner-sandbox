@@ -1,0 +1,30 @@
+diff --git i/ftp/SousaJP/TheGladiator/TheGladiator.ly w/ftp/SousaJP/TheGladiator/TheGladiator.ly
+index 9823741a3..dafc5875a 100644
+--- i/ftp/SousaJP/TheGladiator/TheGladiator.ly
++++ w/ftp/SousaJP/TheGladiator/TheGladiator.ly
+@@ -35,9 +35,9 @@ upper = \relative c' {
+ 
+   r2 r4 <f d' f>-> | r2 r4 <f d' f>-> | r <f d' f>->
+   <<
+-    \stemDown {<e' g>2^>^( | f4) } \\
+-    \stemDown {g,2_( f4) } \\
+-    \stemUp {s64 d'4*15/16 cs4 | \stemDown d}
++    {<e' g>2^>^( | f4) } \\
++    {g,2_( f4) } \\
++    {d'4 cs4 | d}
+   >> d4^( a4. d8)
+ 
+   \break
+@@ -160,9 +160,9 @@ upper = \relative c' {
+     }
+     {
+       <<
+-        \stemDown { bf'1^( | bf4) } \\
+-        \stemDown { bf,1_( | bf4) } \\
+-        \stemDown { e4\rest <d f> <d f> <d f> | <d f> }
++        { bf'1^( | bf4) } \\
++        { bf,1_( | bf4) } \\
++        { e4\rest <d f> <d f> <d f> | <d f> }
+       >> r4 r2
+     }
+   }

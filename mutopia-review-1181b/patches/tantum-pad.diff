@@ -1,0 +1,39 @@
+diff --git i/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly w/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
+index 696218080..9bc6b4a6c 100644
+--- i/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
++++ w/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
+@@ -1952,11 +1952,11 @@ tenore = \relative do' {
+   sib4. sib8 sib sib sib do
+   do4 do r2 \tieDashed
+   sib4 _\markup { \hspace #-1.5 No }
+-  \TSCRPAD #2 fa' _\markup { \hspace #-1 "vo," }
+-  \TSCRPAD #2 sol8 _\markup { no } ~
+-  \TSCRPAD #2 sol _\markup { vo }  \tieSolid \slurDashed
+-  \TSCRPAD #2 fa _\markup { ce }(
+-  \TSCRPAD #1.5 mib _\markup { dat }) \slurSolid
++  fa' _\markup { \hspace #-1 "vo," }
++  sol8 _\markup { no } ~
++  sol _\markup { vo }  \tieSolid \slurDashed
++  fa _\markup { ce }(
++  mib _\markup { dat }) \slurSolid
+   fa4 mib re r4
+   R1
+   %--- 10-13
+@@ -2051,13 +2051,13 @@ basso = \relative do {
+   sib!4 sib, mib r4
+   mib4. ^\p _\markup { \column { "Tan    -" "Ge      -" } }
+   mib8 _\markup { \column { "tum" "ni -" } }
+-  \TSCRPAD #2 mib4 _\markup { \column { "er   -" "to   -" } }
+-  \TSCRPAD #2 mib _\markup { \column { "go" "ri" } }
++  mib4 _\markup { \column { "er   -" "to   -" } }
++  mib _\markup { \column { "go" "ri" } }
+   %--- 30-33
+   \DYNEXO #'(-5 . 0) mib4.^> ^\pp _\markup { \column { "Tan   -" "Ge     -" } }
+   mib8 _\markup { \column { "tum" "ni  -" } }
+-  \TSCRPAD #2 mib4 _\markup { \column { "er     -" "to     -" } }
+-  \TSCRPAD #2 mib _\markup { \column { "go" "ri" } }
++  mib4 _\markup { \column { "er     -" "to     -" } }
++  mib _\markup { \column { "go" "ri" } }
+   mib4.^> mib8 mib4 mib
+   dob4.   dob8 sib4 lab
+   mib'4.  mib8 mib2 \fermata

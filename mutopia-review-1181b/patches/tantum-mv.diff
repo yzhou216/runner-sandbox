@@ -1,0 +1,13 @@
+diff --git i/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly w/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
+index 696218080..4a0779a12 100644
+--- i/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
++++ w/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
+@@ -92,7 +92,7 @@
+ %----- TONALITÉ ET MESURE
+ KEYTIME = { \key mib \major \time 4/4 }
+ %----- MOUVEMENT
+-MOVEMENT = \markup { \bold \large { \hspace #-3 "Andante sostenuto." } }
++MOVEMENT = \markup { \bold \large { "Andante sostenuto." } }
+ %----- DYNAMIQUES
+ CRESC = \markup { \large \bold \italic "cresc." }
+ DECRESC = \markup { \large \bold \italic "decresc." }
