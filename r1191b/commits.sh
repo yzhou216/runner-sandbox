@@ -10,6 +10,8 @@
 set -o errexit -o nounset -o pipefail
 repo=$1 piece=$2 out=$3
 shift 3
+mkdir --parents "$out"
+out=$(cd "$out" && pwd)
 for c in "$@"; do
   git -C "$repo" reset --quiet --hard HEAD
   git -C "$repo" clean --quiet --force -d -x -- "ftp/$piece"
@@ -18,7 +20,7 @@ for c in "$@"; do
   git -C "$repo" ls-files -- "ftp/$piece" | wc --lines >"$out.$c.count" || true
   mkdir --parents "$out/$c"
   mv "$out.$c.count" "$out/$c/files-count.txt"
-  bash "$(dirname "$0")/build.sh" "$repo" "$piece" "$out/$c"
+  [[ -n ${FMT_ONLY:-} ]] || bash "$(dirname "$0")/build.sh" "$repo" "$piece" "$out/$c"
   (cd "$repo" && git add --all -- "ftp/$piece" && nix fmt -- "ftp/$piece" >"$out/$c/fmt-run.txt" 2>&1 || true)
   git -C "$repo" diff --stat -- "ftp/$piece" >"$out/$c/fmt.txt"
   git -C "$repo" diff -- "ftp/$piece" >"$out/$c/fmt.diff"

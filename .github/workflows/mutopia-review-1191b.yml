@@ -6,7 +6,10 @@
 # commit: builds of the head and of variants that put back what each
 # commit removes, builds of each commit before a piece engraves, nix fmt at
 # each commit, convert-ly reproductions of the updates, and ink contact
-# scans of Cairo SVG engravings with a color for each grob.
+# scans of Cairo SVG engravings with a color for each grob.  Run 51663388281
+# ran the builds, the reproductions, and the test scan; this run repeats nix
+# fmt at each commit, the scans, and looks for the source of the insane
+# spring errors of LWV22.
 name: mutopia review 1191b
 on:
   push:
@@ -23,64 +26,6 @@ defaults:
 env:
   HEAD_SHA: 0025595d8d9da8ac6e847d8e04915c9d24c97cea
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { id: b05, piece: LullyJB/LWV05/lwv05, variants: "head05 v05-pts v05-mve v05-nomidi v05-noragged v05-nospacing v05-noragged+v05-nospacing v05-version" }
-          - { id: b08a, piece: LullyJB/LWV08/lwv08, variants: "head08 v08-noquinte v08-argvs v08-pts v08-mve" }
-          - { id: b08b, piece: LullyJB/LWV08/lwv08, variants: "v08-nomidi v08-noragged v08-nospacing v08-noragged+v08-nospacing v08-version" }
-          - { id: b22a, piece: LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee, variants: "head22 head22C v22-staffstart" }
-          - { id: b22b, piece: LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee, variants: "v22-pts v22-ms v22-nomidi" }
-          - { id: b22c, piece: LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee, variants: "v22-regexC v22-oldmarkup v22-ts" }
-          - { id: b22d, piece: LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee, variants: "v22-tsh v22-tsw v22-nominimal" }
-          - { id: b56head, piece: LullyJB/LWV56/lwv56, variants: "head56" }
-          - { id: b56C, piece: LullyJB/LWV56/lwv56, variants: "head56C" }
-          - { id: b56ss, piece: LullyJB/LWV56/lwv56, variants: "v56-staffstart" }
-          - { id: b56pts, piece: LullyJB/LWV56/lwv56, variants: "v56-pts" }
-          - { id: b56min, piece: LullyJB/LWV56/lwv56, variants: "v56-minimal" }
-          - { id: b56ms, piece: LullyJB/LWV56/lwv56, variants: "v56-ms v56-msp" }
-          - { id: b56midi, piece: LullyJB/LWV56/lwv56, variants: "v56-nomidi" }
-          - { id: b56re, piece: LullyJB/LWV56/lwv56, variants: "v56-regexC" }
-          - { id: b56old, piece: LullyJB/LWV56/lwv56, variants: "v56-oldmarkup" }
-    runs-on: ubuntu-latest
-    timeout-minutes: 300
-    steps:
-      - uses: actions/checkout@v7
-      - name: Clone the repository at the head of the pull request
-        run: |
-          git clone --quiet --filter=blob:none https://github.com/MutopiaProject/MutopiaProject.git mp
-          git -C mp checkout --quiet "$HEAD_SHA"
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - run: sudo apt-get install --yes poppler-utils unzip >/dev/null
-      - run: cd mp && nix develop --command lilypond --version | head -1 | tee ../lilypond-version.txt
-      - name: Build the variants
-        run: |
-          mkdir --parents out
-          for v in ${{ matrix.variants }}; do
-            git -C mp reset --quiet --hard HEAD
-            git -C mp clean --quiet --force -d -x -- ftp
-            mkdir --parents "out/$v"
-            python3 r1191b/variant.py "$v" mp >"out/$v/variant.txt" 2>&1 || { cat "out/$v/variant.txt"; exit 1; }
-            git -C mp diff >"out/$v/variant.diff"
-            if [[ $v == *C ]]; then
-              LC_ALL=C bash r1191b/build.sh mp "${{ matrix.piece }}" "out/$v"
-            else
-              bash r1191b/build.sh mp "${{ matrix.piece }}" "out/$v"
-            fi
-            tail -1 "out/$v/make.txt"
-          done
-          cp lilypond-version.txt out/
-      - if: always()
-        run: tar --create --gzip --file=build-${{ matrix.id }}.tar.gz out
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: build-${{ matrix.id }}
-          path: build-${{ matrix.id }}.tar.gz
   commits:
     strategy:
       fail-fast: false
@@ -101,7 +46,9 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - run: sudo apt-get install --yes poppler-utils unzip >/dev/null
-      - name: Build and format each commit
+      - name: Format each commit
+        env:
+          FMT_ONLY: 1
         run: |
           mkdir --parents out
           for c in ${{ matrix.commits }}; do
@@ -117,34 +64,6 @@ jobs:
         with:
           name: commits-${{ matrix.id }}
           path: commits-${{ matrix.id }}.tar.gz
-  reproduce:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v7
-      - run: |
-          git clone --quiet --filter=blob:none https://github.com/MutopiaProject/MutopiaProject.git mp
-          git -C mp checkout --quiet "$HEAD_SHA"
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - run: cd mp && nix develop --command convert-ly --version | head -2
-      - name: Reproduce the updates
-        run: |
-          mkdir --parents out
-          bash r1191b/reproduce.sh mp 782163f2b LullyJB/LWV05/lwv05 out/782163f2b
-          bash r1191b/reproduce.sh mp ee43ffe88 LullyJB/LWV08/lwv08 out/ee43ffe88
-          bash r1191b/reproduce.sh mp c737200bd LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee out/c737200bd
-          bash r1191b/reproduce.sh mp b2b18ca60 LullyJB/LWV56/lwv56 out/b2b18ca60
-          git -C mp diff --stat 8f4fa9363 "$HEAD_SHA" -- . ':!ftp' >out/outside-ftp.txt
-          git -C mp diff --stat 8f4fa9363 "$HEAD_SHA" -- ftp ':!ftp/LullyJB/LWV05' ':!ftp/LullyJB/LWV08' ':!ftp/LullyJB/LWV22' ':!ftp/LullyJB/LWV56' >out/other-ftp.txt
-      - if: always()
-        run: tar --create --gzip --file=reproduce.tar.gz out
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: reproduce
-          path: reproduce.tar.gz
   scan:
     strategy:
       fail-fast: false
@@ -187,9 +106,9 @@ jobs:
         with:
           name: scan-${{ matrix.id }}
           path: scan-${{ matrix.id }}.tar.gz
-  test-scan:
+  springs:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
       - run: |
@@ -198,20 +117,11 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - run: python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet shapely
-      - name: Scan the test file
-        run: |
-          lily=$(cd mp && nix develop --command bash -c 'command -v lilypond')
-          mkdir --parents out/svg
-          (cd r1191b/tests && SCAN_TABLE="$PWD/../../out/table.tsv" "$lily" --define-default=no-point-and-click \
-            --define-default=include-settings="$PWD/../scan.ily" --define-default=backend=cairo --svg \
-            --output="$PWD/../../out/svg/t1" t1.ly) 2>&1 | tee out/lily.log
-          ls -la out/svg
-          head -c 3000 out/svg/*.svg | tee out/svg-head.txt
-          /tmp/venv/bin/python r1191b/scan_svg.py out/svg out/table.tsv out
-          (cd r1191b/tests && "$lily" --define-default=no-point-and-click --define-default=backend=cairo --pdf --output="$PWD/../../out/t1" t1.ly)
+      - run: bash r1191b/springs.sh mp out v22-noincipit v22-dialstaff v22-vag v22-iname v22-bfig v22-incipitpad v22-nospacing v22-noragged v22-autobeam v22-nominimal
+      - if: always()
+        run: tar --create --gzip --file=springs.tar.gz out
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: test-scan
-          path: out
+          name: springs
+          path: springs.tar.gz

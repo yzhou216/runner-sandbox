@@ -12,6 +12,8 @@ set -o errexit -o nounset -o pipefail
 repo=$1 lys=$2 out=$3 variant=$4
 shift 4
 here=$(cd "$(dirname "$0")" && pwd)
+mkdir --parents "$out"
+out=$(cd "$out" && pwd)
 git -C "$repo" reset --quiet --hard HEAD
 git -C "$repo" clean --quiet --force -d -x -- ftp
 python3 "$here/variant.py" "$variant" "$repo" >"$out.variant.txt" 2>&1 || { cat "$out.variant.txt"; exit 1; }

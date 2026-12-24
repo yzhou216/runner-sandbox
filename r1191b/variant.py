@@ -213,6 +213,18 @@ def variant(name):
     elif rest == "incipitpad":
         dellines(PIECE[n] + "common/clef-key.ily",
                  r"\\once \\override Staff\.InstrumentName\.(self-alignment-X|padding) = ")
+    elif rest == "noincipit":
+        f = {"22": P22 + "LWV22LesPlaisirsDeLIleEnchantee.ly", "56": P56 + "lwv56.ly"}[n]
+        rep(f, '\\version "2.26.0"\n', '\\version "2.26.0"\n#(ly:set-option \'non-incipit #t)\n')
+    elif rest == "dialstaff":
+        for p in DIALOGUE:
+            dellines(os.path.dirname(p) + "/score.ily", r"\\override StaffSymbol\.(stencil|line-count) = ")
+    elif rest == "vag":
+        dellines(PIECE[n] + "common/layout.ily", r"\\override VerticalAxisGroup\.minimum-Y-extent = ")
+    elif rest == "iname":
+        dellines(PIECE[n] + "common/layout.ily", r"\\override InstrumentName\.space-alist = ")
+    elif rest == "bfig":
+        dellines(PIECE[n] + "common/layout.ily", r"\\override BassFigureAlignment(Positioning)?\.")
     elif rest == "version":
         f = PIECE[n] + ("lwv05.ly" if n == "05" else "lwv08.ly")
         wr(f, '\\version "2.26.0"\n\n' + rd(f))
