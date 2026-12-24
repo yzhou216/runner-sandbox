@@ -1,0 +1,10 @@
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly
+@@ -202,7 +202,6 @@
+   \key des \major
+   \time 4/4
+   f16^\markup{\line {\bold "Allegro agitato assai vivo. ("\note {2} #1 \bold " = 92)"}}\pp\( ees des ees\) f\( ees des ees\) f\( ees des ees\) f\( ees des ees\) | % 8.4 - 174
+-  \noBreak
+   f\( ees des ees\) f\( ees des ees\) f\( ees des c\) des\( ees f ges\) |
+   \once\override TextScript.padding = #2 aes\(-3_\markup{\italic "cres."} ges f ees\)-2 f\(-1 ges aes bes\) c\(-5 bes aes g\) aes\( bes c-1 des-3\) | % 8.5 - 176
+   \once\override DynamicLineSpanner.padding = #1.5 ees-4\(\< des c b ees des ees f-1\) ges-4\( f ees d-"º" ees-2 f-1 ges aes\) |

@@ -1,0 +1,12 @@
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly
+@@ -269,9 +269,7 @@
+   ges-3\( f fes ees\) | % 11.2 - 227
+   ees\( des c des\) |
+   fes\( ees des ces\) |
+-  \override Fingering.avoid-slur = #'inside
+   ces-1\( bes-4 aes ges\) |
+-  \override Fingering.avoid-slur = #'outside
+   aes ges8 r16 fes'-5 ees4.->( des8-3) | % 11.3 - 231
+   des4-4 ces bes r8 aes |
+   aes g r4 r8 g-3 fis g-1 |

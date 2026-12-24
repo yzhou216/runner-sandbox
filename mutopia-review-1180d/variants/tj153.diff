@@ -1,0 +1,10 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/two-jews.ily
+@@ -150,7 +150,6 @@
+   <<
+     {
+       f4 ^\pocoRit ( \p
+-      \override TupletBracket.stencil = ##f
+       | ff4 \< ef8 \tuplet 3/2 { d16 ef eff \! }  df4 \> c8 \! \acciaccatura { e8 } f ) \sf
+       | ff4 ( \p \< ef8 \tuplet 3/2 { d16 ef eff \! } df4 \> c8 \! \acciaccatura { e8 } f ) \sf
+     }

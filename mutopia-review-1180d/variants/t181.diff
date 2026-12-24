@@ -1,0 +1,11 @@
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly
+@@ -178,7 +178,7 @@
+   << {ees'4. des} \\ {ees8 ees, ees des' des, des\!} >> |
+   << {c'4.\) c8-.\( bes-. aes-.\)} \\ {c8 c, c r\pp c c} >> |
+   << {c'4. c} \\ {c8 c, c c' c, c} >> | % 7.3 - 147
+-  \acciaccatura {g'8} \once\override DynamicLineSpanner.padding = #2.5 <f aes>4\ppp r8 \acciaccatura {<aes c>8} <g bes>4 r8 |
++  \acciaccatura {g'8} <f aes>4\ppp r8 \acciaccatura {<aes c>8} <g bes>4 r8 |
+   <aes c>16-. <bes des>-. <aes c>-. <bes des>-. <aes c>-. <bes des>-. <aes c>4 r8 |
+   \acciaccatura {<f aes>8} <e g>4 r8 \acciaccatura {<g bes>8} <f aes>4 r8 |
+   <g bes>16-. <aes c>-. <g bes>-. <aes c>-. <g bes>-. <aes c>-. <g bes>4 r8 |

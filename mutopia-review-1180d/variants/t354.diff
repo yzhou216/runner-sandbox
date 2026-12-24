@@ -1,0 +1,10 @@
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly
+@@ -351,7 +351,6 @@
+   \override TextSpanner.bound-details.left.text = "con 8ª ad libitum "
+   \once\override TextScript.padding = #-1
+   c4->-1_\markup{\dynamic f "Velocissimo."}\startTextSpan d8-> ees-> |
+-  \noBreak
+   c4-> d8-> ees-> |
+   c4-> d8-> ees-> |
+   f4-> d8-> b-> |

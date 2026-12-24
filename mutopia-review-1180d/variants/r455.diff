@@ -1,0 +1,11 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+@@ -452,7 +452,7 @@
+   c ~ |
+   <fis, c' d>2--) s | s2. r8 a16( c |
+   <b d>2--) s | s1 \mg |
+-  s2. \merge a8-- \merge b-- | \md \voiceFour \shape #'((0.2 . 0.3)(0 . -0.4)(0 . -0.4)(0 . 0)) Tie <c fis,>2--  ~ c8 \mg \merge d-- \merge e-- \merge fis-- | \mg
++  s2. \merge a8-- \merge b-- | \md \voiceFour <c fis,>2--  ~ c8 \mg \merge d-- \merge e-- \merge fis-- | \mg
+   \once \offset X-offset -5 TextScript
+   g4---\markup \italic "m.d." \merge fis8-- \md g-- s4 \mg \merge a,8-- \merge b-- |
+   \md \shape #'((0.2 . 0.3)(0 . -0.4)(0 . -0.4)(0 . 0)) Tie

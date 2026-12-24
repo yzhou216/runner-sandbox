@@ -1,0 +1,11 @@
+--- a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo1.ly
++++ b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo1.ly
+@@ -17,7 +17,7 @@
+       {\context Voice = "one" {\voiceOne e4( | f2.)~ | f4( e)}}
+       {\voiceTwo s4 | s2. | c2.~}
+     >>
+-    \oneVoice c8[ f^( e es d des] | c2) <<e4 g(>> | f) r r |
++    \oneVoice c8[ f( e es d des] | c2) <<e4 g(>> | f) r r |
+     \clef F r8 a,[( b g as e] | f[)( g] as8.[\trill g32 as] b8[ h] |
+     c[) e,( g c as f] | c[) e( g c as f] | c[) e( g c as f] | c) r r4 r\fermata
+   }

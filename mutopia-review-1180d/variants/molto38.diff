@@ -1,0 +1,11 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-molto.ily
+@@ -35,7 +35,7 @@
+   \barNumberCheck #128
+   | << { g8 [ af g f' ] } \\ { \forceShiftOn g,4 \sf g \sf } >>
+   | g4 g
+-  | << { g8 [ af g df' ] } \\ { \forceShiftOn g,4 \sf g \sf } >>
++  | << { g8 [ af g df' ] } \\ { g,4 \sf g \sf } >>
+   | g4 _\cres \sf g \sf
+   | g4 \sf g \sf
+   | << { g8 [ _\cres \mf c af-^ \sf df ] } \\ { s4 af8 r } >>

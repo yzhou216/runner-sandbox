@@ -1,0 +1,11 @@
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly
+@@ -139,7 +139,7 @@
+   << {f'4. ees} \\ {f8\> f, f ees' ees, ees} >> |
+   << {ees'4. des} \\ {ees8 ees, ees des' des, des} >> |
+   << {c'4. c8-.\( bes-. aes-.\)} \\ {c8 c, c r\!\pp c c} >> | % 5.4 - 108
+-  << {c'4. c} \\ {\once\override TextScript.padding = #1.5 c8_\markup{\italic "morendo."} c, c c' c, c} >> |
++  << {c'4. c} \\ {c8_\markup{\italic "morendo."} c, c c' c, c} >> |
+   \acciaccatura {<g' bes>8} <f aes>4 r8 \acciaccatura {<aes c>8} <g bes>4 r8 |
+   <aes c>16-. <bes des>-. <aes c>-. <bes des>-. <aes c>-. <bes des>-. <aes c>4 r8 |
+   \acciaccatura {<f aes>8} <e g>4 r8 \acciaccatura {<g bes>8} <f aes>4 r8 | %  5.5 - 112

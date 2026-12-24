@@ -1,0 +1,11 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-andante.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-andante.ily
+@@ -270,7 +270,7 @@
+     \repeat tremolo 4 { <e, c> a }
+   }
+   | \tag #'layout {
+-    \repeat tremolo 32 { <ds, b>64 ^\ppp \adjustFermata g _\markupFermata }
++    \repeat tremolo 32 { <ds, b>64 ^\ppp g _\markupFermata }
+   }
+   \tag #'midi {
+     \repeat tremolo 16 { <ds b>32 ^\ppp g }

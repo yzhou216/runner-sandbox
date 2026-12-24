@@ -1,0 +1,11 @@
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly
+@@ -316,7 +316,7 @@
+   \repeat "tremolo" 4 {d16 b16} \repeat "tremolo" 4 {d16 b16} |
+   b2 r4 r8. <g b d g>16\ff |
+   <g b d g>1\fermata |
+-  R1^\markup{ \musicglyph "scripts.ufermata" } | % 12.5 - 272
++  R1\fermata | % 12.5 - 272
+   \bar "|."
+   \break
+   R1^\markup{\column {\line {\bold "               Allegro sostenuto. ("\note {4} #1 \bold " = 92)"} " "}} |

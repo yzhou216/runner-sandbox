@@ -1,0 +1,11 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-6.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/promenade-6.ily
+@@ -209,7 +209,7 @@
+   <<
+     { <fs'' b ds>1. }
+     \\
+-    { r4 b,,-. ^( \sustainOn fs'-. ds'-. b'-. ds-. ) }
++    { r4 b,,-. ( \sustainOn fs'-. ds'-. b'-. ds-. ) }
+   >>
+   | \clef treble <b'' ds fs>1. \fermata
+ }
