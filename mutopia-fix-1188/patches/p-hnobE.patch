@@ -1,0 +1,89 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBAchoeur/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBAchoeur/score.ily
+index 241eee0f5..045210b69 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBAchoeur/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBAchoeur/score.ily
+@@ -3,7 +3,7 @@
+     \new StaffGroupNoBracket <<
+       \new Staff <<
+         \instrumentName \markup \center-column { Hautbois Violons }
+-        { s2.*17 \noBreak s2.*18 \noBreak }
++        { s2.*17 s2.*18 }
+         \global \includeNotes "dessus"
+       >>
+       \new Staff <<
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBBaricie/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBBaricie/global.ily
+index 066c5d6e8..3d5ad6128 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBBaricie/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBBaricie/global.ily
+@@ -2,4 +2,4 @@
+ \fractionTime \time 2/2 s1*3
+ \time 4/4 s1
+ \fractionTime \time 2/2 s1*2
+-\time 3/4 s4 \bar "" \break
++\time 3/4 s4 \bar ""
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EEEdiane/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EEEdiane/score.ily
+index 6719c42c3..8f865a727 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EEEdiane/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EEEdiane/score.ily
+@@ -1,7 +1,7 @@
+ \score {
+   \new StaffGroupNoBar <<
+     \newHaraKiriStaffB <<
+-      { s2.*6 \break s2._"Basson seul et violoncelles" }
++      { s2.*6 s2._"Basson seul et violoncelles" }
+       \global \includeNotes "basson"
+     >>
+     \new Staff \withLyrics <<
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFCbergere/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFCbergere/global.ily
+index 8cd3e8d17..308302d7e 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFCbergere/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFCbergere/global.ily
+@@ -1,5 +1,5 @@
+ \keys mi \minor
+ \markUpBegin \mark "Amoureusement sans lenteur"
+-\time 3/4 \partial 2 s2 s2.*15 s4 \fineMark \bar "|." \break
++\time 3/4 \partial 2 s2 s2.*15 s4 \fineMark \bar "|."
+ s2 s2.*15 s4
+ s2 s2.*7 s4 \dacapoMark \bar "|."
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFDmenuet/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFDmenuet/global.ily
+index 33044e5c0..61b56ab2d 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFDmenuet/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFDmenuet/global.ily
+@@ -1,3 +1,3 @@
+ \keys mi \major
+-\time 3/4 s2.*8 \bar ":..:" \break
++\time 3/4 s2.*8 \bar ":..:"
+ s2.*8 \bar ":|."
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFEmenuet/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFEmenuet/global.ily
+index 61b076c3b..ad7a427bb 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFEmenuet/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFEmenuet/global.ily
+@@ -1,3 +1,3 @@
+ \keys mi \minor
+-\time 3/4 s2.*8 \bar ":..:" \break
++\time 3/4 s2.*8 \bar ":..:"
+ s2.*20 \bar ":|."
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFGgavotte/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFGgavotte/global.ily
+index a05eabaad..adc0e81f5 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFGgavotte/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFGgavotte/global.ily
+@@ -1,5 +1,5 @@
+ \keys la \major
+ \markUpBegin \mark "Très gai"
+ \fractionTime \time 2/2
+-\partial 2 s2 s1*11 s2 \bar ":..:" \break
++\partial 2 s2 s1*11 s2 \bar ":..:"
+ s2 s1*13 s2 \bar ":|."
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
+index 1c4063e43..0dae277c3 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
+@@ -42,7 +42,7 @@
+     >>
+     \newHaraKiriStaffB <<
+       \set Staff.shortInstrumentName = "BC"
+-      { s4 s2.*55 \break }
++      { s4 s2.*55 }
+       \global \includeNotes "basse"
+     >>
+   >>

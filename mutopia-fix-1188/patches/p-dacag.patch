@@ -1,0 +1,34 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
+index 4e4a81c3e..cde9a93ae 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
+@@ -13,7 +13,6 @@
+       \line { Une troupe de démons se présente à la }
+       \line { Pytonisse ; et elle appelle Samuel }
+     }
+-    \noBreak
+     s1*8
+   }
+ >>
+@@ -26,9 +25,7 @@
+       \line { Les démons qui s'étaient prosternés, }
+       \line { témoignent à la Pythonisse que rien ne paraît. }
+     }
+-    \noBreak
+     s1.*4
+-    \break
+   }
+ >>
+ \midiTempo #80  \time 4/4 s1*4
+@@ -45,11 +42,9 @@
+     s1.*8
+     \once \override Staff.TextScript.self-alignment-X = #RIGHT
+     s1 s2^\markup \right-align \line \italic { Les démons disparaissent }
+-    \break
+   }
+ >>
+ \midiTempo #160 \time 3/2 s1.*8
+-\tag #'didascalies \break
+ \midiTempo #80  \time 4/4
+ <<
+   s1*8

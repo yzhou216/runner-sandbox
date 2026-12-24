@@ -1,0 +1,60 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BADtheseeTisiphone/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BADtheseeTisiphone/global.ily
+index b69e7c598..2ef9f7bf2 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BADtheseeTisiphone/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BADtheseeTisiphone/global.ily
+@@ -21,4 +21,4 @@ s2
+ \time 4/4 s1
+ \fractionTime \time 2/2 s1
+ \time 3/4 s2.*2
+-\fractionTime \time 2/2 s2 \bar "" \break
++\fractionTime \time 2/2 s2 \bar ""
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBBthesee/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBBthesee/global.ily
+index 5b9bb229c..75a143c33 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBBthesee/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBBthesee/global.ily
+@@ -3,4 +3,4 @@
+ \time 4/4 s1
+ \time 3/4 s2.
+ \fractionTime \time 2/2 s1*4
+-\time 4/4 \grace s8 s2 \bar "" \break
++\time 4/4 \grace s8 s2 \bar ""
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBEplutonThesee/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBEplutonThesee/score.ily
+index 98141e67d..cc12cb8f2 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBEplutonThesee/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBEplutonThesee/score.ily
+@@ -6,11 +6,11 @@
+     \newHaraKiriStaffB <<
+       \global
+       {
+-        s1*5 s1 s2. s1 s1 s2. s1*3 \break
++        s1*5 s1 s2. s1 s1 s2. s1*3
+         <<
+           s1*0-"Bassons et basse continue"
+           \includeNotes "basse"
+-        >> \break
++        >>
+       }
+     >>
+     \new Staff <<
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BCAplutonChoeur/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BCAplutonChoeur/global.ily
+index 5fae43936..96ab2a1f9 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BCAplutonChoeur/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BCAplutonChoeur/global.ily
+@@ -1,3 +1,3 @@
+ \keys do \minor
+-\time 6/8 s2.*40 s4. \bar "" \break
++\time 6/8 s2.*40 s4. \bar ""
+ s4. s2.*43 \bar "|."
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BEAmercurePluton/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BEAmercurePluton/score.ily
+index 016055be9..f55a84f51 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BEAmercurePluton/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BEAmercurePluton/score.ily
+@@ -23,7 +23,7 @@
+     >> \includeLyrics "paroles"
+     \new Staff <<
+       \instrumentName \markup Basses
+-      { s2.*8 s1 \break }
++      { s2.*8 s1 }
+       \global \includeNotes "basse"
+     >>
+   >>

@@ -1,0 +1,17 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-voix.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-voix.ily
+index 6d20da778..9a50a0b67 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-voix.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-voix.ily
+@@ -13,9 +13,9 @@
+       >> \includeLyrics "paroles-dessus"
+       \newHaraKiriStaffB \withLyrics <<
+         {
+-          s1*5 s2.*15 \break
+-          s1*25 \break
+-          s2.*8 \break
++          s1*5 s2.*15
++          s1*25
++          s2.*8
+         }
+         \global \clef "vhaute-contre" \includeNotes "david"
+       >> \includeLyrics "paroles-haute-contre"

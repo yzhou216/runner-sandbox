@@ -1,0 +1,94 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBAhippolyteAricie/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBAhippolyteAricie/global.ily
+index 9b9883800..f0c03a406 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBAhippolyteAricie/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DBAhippolyteAricie/global.ily
+@@ -29,4 +29,4 @@
+ \time 3/4 s2.*10
+ \time 4/4 s1
+ \fractionTime \time 2/2 s1
+-\time 3/4 s2 \bar "" \break
++\time 3/4 s2 \bar ""
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/global.ily
+index 10c2c15df..48646620f 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/global.ily
+@@ -9,4 +9,4 @@ s2.*7 s4 \bar ":|."
+ \set Score.repeatCommands = #'((volta "2."))
+ s8 s4.
+ \set Score.repeatCommands = #'((volta #f))
+-s2.*7 s4 \dacapoMark \bar "|." \break
++s2.*7 s4 \dacapoMark \bar "|."
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily
+index 24e5715d7..5c38166ae 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily
+@@ -3,8 +3,8 @@
+     \new Staff <<
+       \instrumentName \markup Hautbois
+       {
+-        s2 s2.*7 s4 \break
+-        s2 s2.*7 s4 \break
++        s2 s2.*7 s4
++        s2 s2.*7 s4
+       }
+       \keepWithTag #'autres \global
+       \includeNotes "hautbois"
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCDchasseresse/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCDchasseresse/global.ily
+index b410f707c..59cb1faeb 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCDchasseresse/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCDchasseresse/global.ily
+@@ -8,4 +8,4 @@ s2.*7 s4 \bar ":|."
+ \set Score.repeatCommands = #'((volta "2."))
+ s8 s4.
+ \set Score.repeatCommands = #'((volta #f))
+-s2.*7 s4 \dacapoMark \bar "|." \break
++s2.*7 s4 \dacapoMark \bar "|."
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCEmenuet/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCEmenuet/score.ily
+index 24500e1a6..61c600213 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCEmenuet/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCEmenuet/score.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroup <<
+     \new Staff <<
+       \instrumentName \markup \center-column { Hautbois Violons }
+-      { s2.*8 \break }
++      { s2.*8 }
+       \keepWithTag #'autres \global
+       \includeNotes "dessus"
+     >>
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCFmenuet/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCFmenuet/score.ily
+index 07eb0f95c..85518d69d 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCFmenuet/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCFmenuet/score.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroup <<
+     \new Staff <<
+       \instrumentName \markup Hautbois
+-      { s2.*16 \break }
++      { s2.*16 }
+       \global \includeNotes "hautbois"
+     >>
+     \new Staff <<
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCGrondeauChoeur/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCGrondeauChoeur/score.ily
+index 2cbd96b41..efd8815d8 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCGrondeauChoeur/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCGrondeauChoeur/score.ily
+@@ -4,7 +4,7 @@
+       \new Staff <<
+         \instrumentName \markup { Hautbois I }
+         \keepWithTag #'autres \global
+-        { s2. s1.*48 \noBreak s1.*16 \noBreak }
++        { s2. s1.*48 s1.*16 }
+         \includeNotes "hautbois1"
+       >>
+       \new Staff <<
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCIchoeurAricie/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCIchoeurAricie/global.ily
+index 0858ffd71..835159054 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCIchoeurAricie/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCIchoeurAricie/global.ily
+@@ -6,4 +6,4 @@ s1*4
+ s1*4
+ \time 4/4 s1
+ \fractionTime \time 2/2
+-s1*7 s2. \bar "" \break
++s1*7 s2. \bar ""
