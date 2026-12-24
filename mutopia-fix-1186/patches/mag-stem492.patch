@@ -1,0 +1,15 @@
+diff --git i/ftp/JoplinS/magnetic/magnetic.ly w/ftp/JoplinS/magnetic/magnetic.ly
+index f5593ac..43d5657 100644
+--- i/ftp/JoplinS/magnetic/magnetic.ly
++++ w/ftp/JoplinS/magnetic/magnetic.ly
+@@ -489,8 +489,8 @@ bottom =  \relative c {
+     <<{<bes bes,>2 <ges ges,>2} \\ {r4 <f bes des> r4 <ges bes ees>}>> |
+     <<{<f f,>4 <ees ees,> r4 <f bes des>} \\ {s2 <des des,>}>> |	%68
+     <<
+-      {\stemDown c1} \\ {
+-        \stemUp ges'4
++      {c1} \\ {
++        ges'4
+         g8^\markup {\italic {cres poco a poco}}  a ~ a g ges4
+       }
+     >> |

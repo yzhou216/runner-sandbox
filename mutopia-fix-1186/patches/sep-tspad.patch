@@ -1,0 +1,12 @@
+diff --git i/ftp/BrownCJ/september/september.ly w/ftp/BrownCJ/september/september.ly
+index 46e5a2e..1ebfc02 100644
+--- i/ftp/BrownCJ/september/september.ly
++++ w/ftp/BrownCJ/september/september.ly
+@@ -1,7 +1,6 @@
+ \version "2.26.0"
+ 
+ overrides = {
+-  \override TextScript.padding = #2.0
+   \override DynamicLineSpanner.padding = #2.0
+   \override Staff.TimeSignature.style = #'numbered
+   \override Score.Hairpin.after-line-breaking = ##t

@@ -1,0 +1,13 @@
+diff --git i/ftp/BrownCJ/september/september.ly w/ftp/BrownCJ/september/september.ly
+index 46e5a2e..4f886ad 100644
+--- i/ftp/BrownCJ/september/september.ly
++++ w/ftp/BrownCJ/september/september.ly
+@@ -37,7 +37,7 @@ fluteMus={
+   r8 \tuplet 3/2 {e''16 c''16 e''16 ~} e''8 f''8 r8 \tuplet 3/2 {e''16 c''16 \< e''16 ~} e''8 \! g''8| r8 \tuplet 3/2 {a''16 f''16 a''16 ~} a''8 c'''8 r8 \tuplet 3/2 {a''16 f''16 a''16 ~ \<} a''8 \! d'''8|\bar "||" r4 \piumosso r8 a'8 \( \mf f''2 ~|f''4 \) r8 a'8 \mp f''2 ~
+   f''2 r8 a'8 \( \mf g'4| e''2 \) r8 a'8 \( \mp g'4| e''2 \) r8 g'8 \( \< f'4| d''2 \) \! r8 \mf d'8 \( e'4|\time 3/4 c''2 \) r8 f'8 \( \mp
+   e'4 c''2 \) \fermata\breathe|\time 4/4 c''4 \mp^\markup{a tempo} c''2 c''4|c''2 \( \< d''2 \) \!|a''4 \( \mfEspress f''2 a''4 \)|a''4 \( c'''2 a''4 \)
+-  a''4 \( f''2 a''4 \)| a''4 \( c'''2 g''4 \)|a''4 \( f''2\once \override TextScript.outside-staff-padding = #0 d''4 \)^\markup{poco}|d''4 \( f''2^\markup{a poco} c''4 \)|c''4\staccato \tenuto ^\markup{rit} c''2 \< cis''4
++  a''4 \( f''2 a''4 \)| a''4 \( c'''2 g''4 \)|a''4 \( f''2d''4 \)^\markup{poco}|d''4 \( f''2^\markup{a poco} c''4 \)|c''4\staccato \tenuto ^\markup{rit} c''2 \< cis''4
+   d''2 \( fis''2 \) \!|\bar "||" \key d \major a''4 \( \pocof^\markup{a tempo} fis''2 a''4 \)|cis'''4 \( a''2 cis'''4 \)|d'''4\tenuto d'''4\tenuto \tuplet 3/2 {d'''4 e'''4 fis'''4}|cis'''4 \( a''2 fis''4 \)
+   cis'''4 \( \poco a''2 fis''4 \) \dim| cis'''4 \( \> a''2 fis''4 \)|g''4 \!\tenuto g''4\tenuto \tuplet 3/2 {g''4 a''4 \< bes''4}|a''4 \( \! f''2 a''4 \)|cis'''4 \( a''2 \< cis'''4 \)
+   d'''4 \f\tenuto d'''4\tenuto \tuplet 3/2 {d'''4 e'''4 fis'''4}| cis'''4 \( a''2 fis''4 \)|d'''4\tenuto d'''4\tenuto \tuplet 3/2 {d'''4 e'''4 fis'''4}|cis'''4 \( a''2 fis''4 \)|fis''4 \( d''2 a''4 \)|fis''4 \( d''2 a''4 \)

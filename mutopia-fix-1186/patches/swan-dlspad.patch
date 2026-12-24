@@ -1,0 +1,53 @@
+diff --git i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+index 96ed206..c1e79df 100644
+--- i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
++++ w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+@@ -174,7 +174,7 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
+         <re'' sol'' si'' re'''>4..\arpeggio <mi'' mi'''>16 <re'' re'''>4
+ 
+         \tnt
+-        \times 2/3 {\override DynamicLineSpanner #'padding = #3 si'8^\< [do'' dod'']} \appoggiatura {re''16 [mi'']} \times 2/3 {re''8 [dod'' re'']} \acciaccatura re'' \times 2/3 {si''-_ [la''-_  sol''-_]\!}
++        \times 2/3 {si'8^\< [do'' dod'']} \appoggiatura {re''16 [mi'']} \times 2/3 {re''8 [dod'' re'']} \acciaccatura re'' \times 2/3 {si''-_ [la''-_  sol''-_]\!}
+         \appoggiatura {fad''16 [sol'' la'']} sol''2-> fad''4
+ 
+         \tbt
+@@ -204,7 +204,7 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
+           {s <sol' sib' re''> s <sib' mib''>}
+         >>
+ 
+-        s\f \override DynamicLineSpanner #'padding = #1 <mib'-. sol'>\< s\! <re'-. fad'> s4_"legato"
++        s\f <mib'-. sol'>\< s\! <re'-. fad'> s4_"legato"
+         <<
+           {<re'' re'''>\arpeggio\p <mib'' do'''> <fad'' la''>} \\
+           {sol''2 s4}
+@@ -216,7 +216,7 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
+           {s <sol'' sib'' sol'''>-. s <sol'' sib'' sol'''>-.} \\
+           {s <sol' sib' re''> s <sib' mib''>}
+         >>
+-        s\f \override DynamicLineSpanner #'padding = #1 <mib'-. sol'>\< s\! <re'-. fad'> s\p
++        s\f <mib'-. sol'>\< s\! <re'-. fad'> s\p
+         <<
+           {<re'' sol'' sib'' re'''>-.\arpeggio <sol'' sib'' re''' sol'''>-.\arpeggio} \\
+           {<sol' sib'>\arpeggio <sol' sib' re''>\arpeggio}
+@@ -286,10 +286,10 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
+ 
+         \break
+         \tbt
+-        \times 2/3 {\override DynamicLineSpanner #'padding = #3 si'8^\< [do'' dod'']} \appoggiatura {re''16 [mi'']} \times 2/3 {re''8 [dod'' re'']} \times 2/3 {\stemDown si''-_\! [la''-_ sol''-_]}
++        \times 2/3 {si'8^\< [do'' dod'']} \appoggiatura {re''16 [mi'']} \times 2/3 {re''8 [dod'' re'']} \times 2/3 {\stemDown si''-_\! [la''-_ sol''-_]}
+         \appoggiatura {fad''16 [sol'' la'']} sol''2^^ fad''4
+ 
+-        \times 2/3 {\override DynamicLineSpanner #'padding = #3 mi'8\p^\< [fa' fad']} \times 2/3 {sol' [si' do''\!]} \appoggiatura {do''16 [re'']} \times 2/3 {\stemDown mi''8-. [re''-. do''-.]}
++        \times 2/3 {mi'8\p^\< [fa' fad']} \times 2/3 {sol' [si' do''\!]} \appoggiatura {do''16 [re'']} \times 2/3 {\stemDown mi''8-. [re''-. do''-.]}
+ 
+         \pageBreak
+ 
+@@ -299,7 +299,7 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
+         mi''2 re''4
+ 
+ 
+-        \times 2/3 {\override DynamicLineSpanner #'padding = #1 <do''' mib'''>8\f\> [ <la'' do'''> <fad'' la''>\!]} \times 2/3 {<mib'' fad''>[<do'' mib''><la' do''>]}
++        \times 2/3 {<do''' mib'''>8\f\> [ <la'' do'''> <fad'' la''>\!]} \times 2/3 {<mib'' fad''>[<do'' mib''><la' do''>]}
+         \stemDown
+ 
+ 

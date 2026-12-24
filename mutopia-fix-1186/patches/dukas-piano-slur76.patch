@@ -1,0 +1,13 @@
+diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+index 7923e29..6a5b389 100644
+--- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
++++ w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+@@ -73,7 +73,7 @@ rightHand = \relative c''
+   <c a>4.) <e bes>( |
+   <f a,>~ <f a,>8) r f'( |
+   << {aes4 aes8}\\{<f ces>4.} >> <ces' ces,>8 <des des,> <ees ees,> |
+-  <f bes, f>4 <ees ees,>8 <des des,>8) r <ces,, aes>^( |
++  <f bes, f>4 <ees ees,>8 <des des,>8) r <ces,, aes>( |
+   \change Staff=LH \stemUp <c fis,>4. <bes e,>) \stemNeutral | \change Staff=RH
+   r8 \stemUp <c'' f,>-.^( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
+   <bes f>-. <a f>-. <f c>-. <g c,>-. <f c>-. <c bes>-. |
