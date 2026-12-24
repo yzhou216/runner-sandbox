@@ -1,0 +1,132 @@
+# Build of every piece and of the website with the Makefile, on each pull
+# request and on master, which deploys it to GitHub Pages.  The pieces are
+# split over the jobs of the matrix by a hash of their paths, and each job
+# caches its outputs, so a run engraves only the pieces whose files
+# changed.  The run fails if make check fails.
+on:
+  push:
+    branches: [master, mutopia/2026-12-24-review-1221]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  # Let a deployment in progress finish, and stop the run of an older
+  # commit of a pull request
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  pieces:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      # Shard of the job, as make takes it
+      SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+      CACHE_KEY: pieces-${{ matrix.shard }}-of-${{ strategy.job-total }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      # Stamps and outputs of the last build of the shard, of master for a
+      # pull request.  make engraves the pieces whose stamps change,
+      # whatever the times of the checkout.
+      - uses: actions/cache/restore@main
+        with:
+          path: |
+            build/stamps
+            build/meta
+            build/logs
+            build/ly
+            dist/ftp
+          key: ${{ env.CACHE_KEY }}
+          restore-keys: pieces-${{ matrix.shard }}-of-${{ strategy.job-total }}-
+      # Outputs of pieces deleted since the cache was saved
+      - run: nix develop --command make prune
+      - run: nix develop --command make --jobs="$(nproc)" pack
+      # A pull request saves no cache, so that its caches do not evict
+      # those of master
+      - if: github.event_name != 'pull_request'
+        uses: actions/cache/save@main
+        with:
+          path: |
+            build/stamps
+            build/meta
+            build/logs
+            build/ly
+            dist/ftp
+          key: ${{ env.CACHE_KEY }}
+      - uses: actions/upload-artifact@main
+        with:
+          name: shard-${{ matrix.shard }}
+          path: build/shard.tar
+          retention-days: 1
+  site:
+    needs: pieces
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Settings of GitHub Pages, which configure-pages reads
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      # Sandbox: stand-in for actions/configure-pages, since the sandbox has
+      # no Pages site; outputs and env as in MutopiaProject run 51472787436
+      - id: pages
+        run: |
+          echo origin=http://mutopiaproject.github.io >>"$GITHUB_OUTPUT"
+          echo base_path=/MutopiaProject >>"$GITHUB_OUTPUT"
+          echo GITHUB_PAGES=true >>"$GITHUB_ENV"
+      - uses: actions/download-artifact@main
+        with:
+          pattern: shard-*
+          path: shards
+      - run: nix develop --command make unpack SHARDS='shards/*/shard.tar'
+      - run: nix develop --command make site SITE_URL="$SITE_URL" SITE_PATH="${BASE_PATH%/}/"
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - run: nix develop --command make summary >>"$GITHUB_STEP_SUMMARY"
+      # --keep-going runs the other checks after one fails.
+      - name: Check that every piece engraved
+        run: nix develop --command make --keep-going check
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@main
+        with:
+          path: dist
+  deploy:
+    needs: site
+    if: github.ref == 'refs/heads/master'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@main
+  # Result of the build, for branch protection to require.  GitHub counts
+  # a job that is skipped, as site is when a job of pieces fails, as
+  # passed.
+  result:
+    needs: [pieces, site]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$PIECES" = success && test "$SITE" = success
+        env:
+          PIECES: ${{ needs.pieces.result }}
+          SITE: ${{ needs.site.result }}

@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Job result of pages.yml at 547004955 in three cases: a shard of pieces
+# fails, so site is skipped (a); site fails (b); every job passes (c).
+# Expected: a-result and b-result fail, c-result passes.
+name: mutopia review 1221 result logic
+on:
+  push:
+    branches: [mutopia/2026-12-24-review-1221]
+defaults:
+  run:
+    shell: bash
+jobs:
+  a-pieces:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$SHARD" != 2
+        env:
+          SHARD: ${{ matrix.shard }}
+  a-site:
+    needs: a-pieces
+    runs-on: ubuntu-latest
+    steps:
+      - run: "true"
+  a-result:
+    needs: [a-pieces, a-site]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$PIECES" = success && test "$SITE" = success
+        env:
+          PIECES: ${{ needs.a-pieces.result }}
+          SITE: ${{ needs.a-site.result }}
+  b-pieces:
+    runs-on: ubuntu-latest
+    steps:
+      - run: "true"
+  b-site:
+    needs: b-pieces
+    runs-on: ubuntu-latest
+    steps:
+      - run: "false"
+  b-result:
+    needs: [b-pieces, b-site]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$PIECES" = success && test "$SITE" = success
+        env:
+          PIECES: ${{ needs.b-pieces.result }}
+          SITE: ${{ needs.b-site.result }}
+  c-pieces:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    runs-on: ubuntu-latest
+    steps:
+      - run: "true"
+  c-site:
+    needs: c-pieces
+    runs-on: ubuntu-latest
+    steps:
+      - run: "true"
+  c-result:
+    needs: [c-pieces, c-site]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$PIECES" = success && test "$SITE" = success
+        env:
+          PIECES: ${{ needs.c-pieces.result }}
+          SITE: ${{ needs.c-site.result }}

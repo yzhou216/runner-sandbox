@@ -1,0 +1,212 @@
+@c SPDX-License-Identifier: GFDL-1.3-or-later
+@node Development
+@chapter Development environment
+
+The @uref{https://nixos.org/, Nix}
+@uref{https://nix.dev/concepts/flakes.html, flake} at the root of the
+repository sets up an environment for working on the archive.  You do
+not need it to contribute: any installation of LilyPond is enough.
+
+@menu
+* Shell::                       LilyPond and the other programs of the flake.
+* Piece command::               Engraving and upgrading single pieces.
+* Formatting::                  What @command{nix fmt} does.
+* Checks::                      What @command{nix flake check} tests.
+* Manual::                      How to build this manual.
+@end menu
+
+@node Shell
+@section Shell
+
+@samp{nix develop} enters a shell with LilyPond, its tools such as
+@command{convert-ly}, and the programs that the build needs.  With
+@uref{https://direnv.net/, direnv}, @samp{direnv allow} loads the shell
+whenever you enter the repository.
+
+The flake takes LilyPond from Nixpkgs and adds the TeX Gyre fonts that
+the official LilyPond binaries bundle.  DejaVu draws the characters that
+TeX Gyre lacks, such as Cyrillic and music signs in text, and the IPA
+fonts draw Japanese text.  LilyPond in the shell ignores the fonts of
+the host, so a score engraves the same on every machine.
+
+@node Piece command
+@section Piece command
+
+The shell provides @command{piece}, which @samp{nix run .#piece --} also
+runs.  It writes PDF and MIDI files to @file{engraved/}, or to the
+directory that @option{--output} names, of the scores that the archive
+engraves (@pxref{Pieces}), with the composers of the catalog as the
+archive gives them.  A path names a piece, a LilyPond file of one, or a
+directory under @file{ftp/} such as a composer or an opus.
+
+@example
+piece engrave ftp/BachJS/BWV776/bach-invention-05
+piece build ftp/BachJS/BWV776/bach-invention-05
+piece upgrade ftp/BurgmullerJFF/O100
+@end example
+
+@samp{piece engrave} runs the LilyPond of the shell directly, which is
+faster.  @samp{piece build} engraves each piece with @samp{nix build} in
+the Nix sandbox, as CI does, and so gives the most accurate result.  Nix
+sees only the files that Git tracks.  The same build is available
+without @command{piece}, with the output linked at @file{result}.  A
+directory name that contains a dot is quoted.
+
+@example
+nix build .#ftp.BachJS.BWV776.bach-invention-05
+nix build '.#ftp.BachJS."Nun_komm.28"'
+@end example
+
+@samp{piece upgrade} converts each file of each piece with
+@command{convert-ly} to the release of LilyPond in the flake, unless the
+file is at that release already, and a file without @code{\version} from
+the lowest version in the piece.  It formats each converted file as
+@samp{nix fmt} does and then engraves the piece.  The diff and the PDFs
+need review before a commit, as @command{convert-ly} cannot convert
+every construct and a converted piece can engrave differently.
+
+With @option{--changed=@var{base}} in place of paths, @samp{piece
+engrave} and @samp{piece build} take the pieces whose LilyPond files, or
+the files that their symbolic links lead to, differ from where the work
+tree branched from @var{base}, counting uncommitted and untracked files,
+and report and skip each piece that does not declare the series of the
+LilyPond in the flake.
+
+@example
+piece build --changed=origin/master
+@end example
+
+An upgrade changes no music, and a correction found during one goes in a
+commit of its own (@pxref{Commit messages}).  Problems that old pieces
+often have:
+
+@itemize
+@item
+@samp{piece upgrade} cannot convert a piece that has no @code{\version}
+statement.  Add one with a guess, such as the release of LilyPond that
+was current when the piece was published, by the date in its
+@code{footer}, and run @samp{piece upgrade} again.  If the conversion
+fails, try another release.
+
+@item
+A file in relative mode written for LilyPond 1.8 or earlier stops the
+conversion with @samp{Not smart enough to convert #(ly:set-option
+'old-relative)}.  @samp{convert-ly --edit @var{file}} converts it as far
+as it can, adds that line, and keeps the original as a backup whose name
+ends in @samp{~}.  Remove the line and the backup, run @samp{piece
+upgrade} again, and compare every octave with the source, as the old
+relative mode set some octaves differently.
+
+@item
+@command{convert-ly} warns @samp{Not smart enough to convert \footnote}
+about the TeX command @code{\footnotesize} in the tagline of some old
+pieces, and leaves the tagline as it is.
+
+@item
+@command{convert-ly} edits the text of a file without parsing it, so it
+also rewrites commands in comments, and a command in a comment can stop
+the conversion.  Check the comments in the diff.
+
+@item
+Remove a file that the piece no longer uses with @samp{git rm}.
+@end itemize
+
+For each pull request, CI builds with @samp{piece build} every piece
+whose LilyPond files the pull request changes and that declares the same
+stable series as the LilyPond in the flake, and fails if LilyPond fails.
+A changed piece that declares an older version is reported and skipped,
+so that a correction to an old piece does not require its upgrade.  CI
+keeps the PDFs of each run as the @samp{engraved} artifact.
+
+@node Formatting
+@section Formatting
+
+@samp{nix fmt} formats the Nix, Markdown, TOML, YAML, shell, Scheme,
+JavaScript, CSS, and LilyPond files.  For the LilyPond files it runs
+@samp{ly reformat} from @uref{https://pypi.org/project/python-ly/,
+python-ly}, the library behind Frescobaldi, which reindents a file,
+breaks lines at braces, and removes trailing whitespace without changing
+the music.  Then @command{sed} gives each LilyPond file LF line endings,
+no blank lines at the end, and a final newline.  The shell also provides
+the @command{ly} command.
+
+For the Texinfo files, which have no formatter, Emacs in batch mode runs
+@file{flake/format-texinfo.el}.  It fills each paragraph to 72 columns
+with the fill that @kbd{M-q} runs in Texinfo mode, as in the manuals of
+GNU Emacs and glibc, removes trailing whitespace and the blank lines at
+the end, and adds a final newline.  It leaves @file{doc/fdl.texi}, the
+license as the FSF publishes it, alone.
+
+For the Scheme files of the catalog and the website, Emacs in batch mode
+runs @file{flake/indent-scheme.el}, as Guix indents its code.  It
+reindents each file as Scheme mode does, with the forms of Guile added,
+and keeps the line breaks.  The Scheme files of the pieces, which
+LilyPond loads, stay as their typesetters wrote them.
+
+Biome formats the JavaScript and CSS files of the website.  The Markdown
+files go to rumdl instead, which keeps two spaces after a full stop, as
+@file{.rumdl.toml} sets.
+
+Git checks out the formatted files with LF line endings on every system,
+as @file{.gitattributes} sets.
+
+@node Checks
+@section Checks
+
+@samp{nix flake check} fails if a file is not formatted or if ShellCheck
+finds a problem in a shell script.  It also engraves a short score to
+check that LilyPond finds its fonts, tests @command{lint-commits} and
+@command{piece}, builds and checks this manual, and builds five pieces
+and the website around them.  CI runs it on GNU/Linux and macOS for each
+pull request and each push to master.
+
+CI also runs @command{lint-commits} on the commits of each pull request,
+as described in @ref{Commit messages}, and builds the pieces and the
+website as @ref{Deployment} describes, which fails the pull request if
+@samp{make check} fails.
+
+@node Manual
+@section Manual
+
+@samp{make --directory=doc} builds this manual into @file{doc/build/} as
+@file{mutopia.info} and @file{mutopia.html} with @command{makeinfo} from
+GNU Texinfo, and @samp{info doc/build/mutopia.info} opens it.  The build
+fails on any warning of @command{makeinfo}, and @samp{make
+--directory=doc check} checks the manual the same way without writing
+output.  @samp{make --directory=doc pdf} builds @file{mutopia.pdf} there
+with @command{texi2pdf} and TeX, and @samp{make --directory=doc clean}
+removes @file{doc/build/}.  The shell provides @command{makeinfo},
+@command{info}, TeX, and po4a.  @samp{nix build .#manual} builds all
+three and the HTML manual of each translation with the same programs,
+runs the check, and installs them into @file{result/}.
+
+The translations of this manual are in @file{doc/po/}, one PO file for
+each language, such as @file{zh_CN.po} for Simplified Chinese, which
+translates the text in @file{doc/po/mutopia.pot}.  The build writes the
+Texinfo files of each translation into @file{doc/build/@var{lang}/} with
+@uref{https://po4a.org/, po4a} and builds its HTML manual there.
+@file{doc/po4a.cfg} lists the Texinfo files for po4a, so a new file of
+the manual needs a line there.  Text without a translation stays in
+English.  So do the license and the copyright and license notices at the
+start of the manual, since the license requires their original text.
+After a change of the English text, @samp{make --directory=doc
+update-po} updates the template and the PO files, where the new and
+changed text shows in English until a translator updates it.
+@samp{msginit --input=doc/po/mutopia.pot --locale=@var{lang}
+--output-file=doc/po/@var{lang}.po} starts a new language of the manual.
+A language of the website needs an entry in the languages of
+@file{site/haunt.scm} and the text of its pages in
+@file{site/translations/@var{lang}.scm} (@pxref{Website}).
+
+A translation keeps code and other literal text in English and
+translates a node name the same way wherever it appears, since the menus
+and cross-references must name the node as its @code{@@node} line does.
+After each node that a translation renames, the build adds an anchor
+with its English name, which a cross-reference in text without a
+translation names.  @command{makeinfo} takes its own words, such as Next
+and Table of Contents, in the language of a translation from
+@file{doc/document-strings.pm}, since GNU Texinfo has no Chinese
+translation of them and needs a locale other than C for its
+translations, which the Nix sandbox lacks.  The words of @code{@@xref}
+and @code{@@pxref}, such as ``see'', stay in English, so a Chinese
+cross-reference is @code{@@ref} after a Chinese word for ``see''.

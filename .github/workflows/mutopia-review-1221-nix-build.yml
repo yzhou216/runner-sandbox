@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Full nix build of the website, packages.default, which since
+# 547004955 ("flake: run make check in the build of every piece") runs
+# make check over every piece in the Nix sandbox
+name: mutopia review 1221 nix build
+on:
+  push:
+    branches: [mutopia/2026-12-24-review-1221]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  nix-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@main
+      - uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: df -h / /nix /tmp || true
+      - name: nix build .#default
+        run: |
+          mkdir -p out
+          set +e
+          nix build --print-build-logs .#default >out/nix-build.log 2>&1
+          status=$?
+          set -e
+          echo "nix build exit status: $status" | tee out/status.txt
+          grep -n -E 'Running phase|pieces failed|lack characters|has no entry|no instrument|no style|books failed|make(\[[0-9]+\])?: \*\*\*|error:' out/nix-build.log | tail -n 100 || true
+          tail -n 60 out/nix-build.log
+          if [ "$status" = 0 ]; then
+            ls result/ && du -sh -L result/ && find -L result/ftp -name '*-a4.pdf' -o -name '*-a4-pdfs.zip' | wc -l
+          fi
+          exit "$status"
+      - if: always()
+        run: df -h / /nix /tmp || true
+      - if: always()
+        run: xz --keep -9 out/nix-build.log
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: nix-build
+          path: |
+            out/nix-build.log.xz
+            out/status.txt
