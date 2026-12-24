@@ -1,0 +1,240 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1178 (treewide/unfold-repeats),
+# head first.  The engrave jobs engrave each state of
+# mutopia-review-1178b/states.json that only.txt names (all when it is
+# empty), a piece at a commit of the project, with a patch of patches/
+# applied for a variant, with the build of that commit, LilyPond 2.26.0 of
+# its flake, and point-and-click on, and measure the ink contacts, gaps,
+# pages, and MIDI notes (measure.py).  States marked pub also compare
+# their MIDI files with those that mutopiaproject.org publishes
+# (midipub.py).  The compare job compares each state with its parent
+# (compare.py, ncompare.py) and draws contact sheets.  The reproduce job
+# reproduces the convert-ly commit fdec5247f.
+name: mutopia review 1178b
+on:
+  push:
+    paths:
+      - mutopia-review-1178b/run.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1178b
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      repro: ${{ steps.m.outputs.repro }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        working-directory: mutopia-review-1178b
+        run: |
+          only=$(tr '\n' ' ' <only.txt)
+          # shellcheck disable=SC2016
+          jq --compact-output --arg only "$only" \
+            'if ($only | test("^ *$")) then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            states.json >states.run.json
+          jq length states.run.json
+          printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
+          if grep --quiet no-repro run.txt; then repro=no; else repro=yes; fi
+          printf 'repro=%s\n' "$repro" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+      PUB: ${{ matrix.pub }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ matrix.sha }}
+          path: mutopia
+      - name: Check out the state
+        working-directory: mutopia
+        run: |
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          if [[ -n $PATCH ]]; then
+            git apply --verbose "../$SESSION/$PATCH"
+          fi
+          sed --in-place 's/--define-default=no-point-and-click/--define-default=point-and-click/' build-aux/engrave-piece.sh
+          [[ $(grep --count -- '--define-default=point-and-click' build-aux/engrave-piece.sh) == 1 ]]
+          find ftp -xtype l -print -delete
+          git log -1 --format='%H %s'
+          git diff --stat
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            bash "../$SESSION/wrap.sh" ../wrap
+            export PATH=$PWD/../wrap:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces 2>&1 | tail -n 40 || true
+            make PIECES_UNDER="$PIECE" check-pieces >../check-pieces.txt 2>&1; echo "check-pieces $?" >>../check-pieces.txt
+            make PIECES_UNDER="$PIECE" check-glyphs >../check-glyphs.txt 2>&1; echo "check-glyphs $?" >>../check-glyphs.txt
+          ' || true
+          cat ../check-pieces.txt ../check-glyphs.txt || true
+          mkdir -p build/logs build/meta build/ly dist/ftp
+          cp ../check-pieces.txt ../check-glyphs.txt build/ || true
+          tar --create --file=../pdfs.tar build/check-pieces.txt build/check-glyphs.txt "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" "build/ly/$PIECE" ||
+            tar --create --file=../pdfs.tar build/logs build/meta
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cp work/build/check-pieces.txt work/build/check-glyphs.txt report/ || true
+          if [[ -d work/build/ly/$PIECE ]]; then cp --recursive "work/build/ly/$PIECE" report/ly; fi
+          cat report/status.txt
+          grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report "work/build/ly/$PIECE"
+            wc -l report/*.tsv
+          fi
+      - name: Compare with the published MIDI files
+        if: matrix.pub
+        run: |
+          bash "$SESSION/fetchpub.sh" "$PIECE" pub >report/fetchpub.txt 2>&1 || echo "fetch failed" >>report/fetchpub.txt
+          cat report/fetchpub.txt
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/midipub.py" "work/dist/ftp/$PIECE" pub report
+          cat report/midipub.txt
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 14
+  reproduce:
+    needs: plan
+    if: needs.plan.outputs.repro == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: fdec5247f58c6c4c1dc6aec14ed002da341f1a0f
+          fetch-depth: 3
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reproduce fdec5247f
+        working-directory: mutopia
+        run: |
+          nix develop --command bash -x "../$SESSION/repro-fdec.sh" ../repro "$(git rev-parse HEAD)"
+          cat ../repro/convert.log ../repro/vs-commit.diff
+      - if: always()
+        run: tar --create --file=repro.tar repro
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repro
+          path: repro.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: report-*
+          path: dl
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pdfs-*
+          path: dlp
+      - name: Unpack
+        run: |
+          mkdir -p reports pdfs
+          find dl -name report.tar | while IFS= read -r t; do
+            d=$(basename "$(dirname "$t")")
+            s=${d#report-}
+            mkdir -p "reports/$s"
+            tar --extract --file="$t" --directory="reports/$s" --strip-components=1
+          done
+          find dlp -name pdfs.tar | while IFS= read -r t; do
+            d=$(basename "$(dirname "$t")")
+            s=${d#pdfs-}
+            mkdir -p "pdfs/$s"
+            tar --extract --file="$t" --directory="pdfs/$s"
+          done
+          find reports -mindepth 1 -maxdepth 1 | wc -l
+      - name: Compare
+        run: |
+          only=$(tr '\n' ' ' <"$SESSION/only.txt")
+          # shellcheck disable=SC2016
+          jq --arg only "$only" \
+            'if ($only | test("^ *$")) then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            "$SESSION/states.json" >states.run.json
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" states.run.json reports out
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/ncompare.py" states.run.json reports out
+          cat out/nsummary.txt
+          nix shell --impure --expr "$PYENV" --command bash "$SESSION/crops-all.sh" states.run.json pdfs out
+          mkdir -p out/reports
+          cp -r reports/. out/reports/
+          find out/reports -name 'meta.scm' -delete
+          find out/reports -name ly -type d -prune -exec rm --recursive --force {} +
+      - if: always()
+        run: tar --create --file=out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out.tar
+          retention-days: 30
