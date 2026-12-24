@@ -1,0 +1,24 @@
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
+index 2c94bced3..6883f257d 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/clef-key.ily
+@@ -52,6 +52,8 @@ staffStart =
+        #{
+          \set Staff.vocalName = ""
+          \once \override Staff.InstrumentName.self-alignment-X = #RIGHT
++         \once \override Staff.InstrumentName.self-alignment-Y = #UP
++         \once \override Staff.InstrumentName.Y-offset = #4
+          \once \override Staff.InstrumentName.padding = #0
+          \once \override Staff.InstrumentName.stencil =
+          #(lambda (grob)
+@@ -87,6 +89,10 @@ staffStart =
+                     (ly:output-def-set-variable! layout 'ragged-right #f)
+                     (ly:score-add-output-def! score layout)
+                     (set! (ly:grob-property grob 'long-text) (markup #:score score)))))
++            (let ((short-text (ly:grob-property grob 'text)))
++              (if (markup? short-text)
++                  (set! (ly:grob-property grob 'text)
++                        (markup #:null #:raise -4.5 #:concat (short-text #:hspace 0.5)))))
+             (system-start-text::print grob))
+        #}))
+ 

@@ -1,0 +1,14 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
+index 70e48127b..38496f9e7 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
+@@ -11,6 +11,9 @@
+ }
+ \paper {
+   tocTitle = "CONTENTS"
++  #(define page-breaking (cond ((eqv? #f (ly:get-option 'part)) ly:optimal-breaking)
++                               ((memq (ly:get-option 'part) '(vocal vocal-keyboard)) ly:optimal-breaking)
++                               (else ly:page-turn-breaking)))
+ }
+ 
+ #(set-global-staff-size

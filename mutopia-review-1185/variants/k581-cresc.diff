@@ -1,0 +1,65 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+index d1eded7e6..e4d69af29 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+@@ -75,7 +75,7 @@ celloFirstMov =  \relative a, {
+     | a, e' a r
+     | d,,! a' d r
+     | g, d' g r
+-    | r8  c,[\cresc^\markup { arco }
++    | r8  c,[_\markup { \raise #-0.5 { \italic cresc. } }^\markup { arco }
+     c c] c4 r
+     | r8  c[ c c] c4 r
+     | r8  c[ c c] c4 r
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+index fb1742ad3..dd505a802 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+@@ -33,6 +33,8 @@ lowerDynamics = \once \override DynamicText.extra-offset = #'(0 . -1.0)
+ 
+ LowerDynamics = \once \override DynamicText.extra-offset = #'(0 . -1.5)
+ 
++cresc = #'(italic "cresc.")
++
+ RaiseText = \once \override TextScript.extra-offset = #'(0 . 3)
+ 
+ raiseText = \once \override TextScript.extra-offset = #'(0 . 1)
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
+index 4e930cb82..e0b450e78 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
+@@ -73,7 +73,7 @@ violaFirstMov =  \relative cis {
+         | \oneVoice d,)
+       }
+     >> g4 g g g8 ~
+-    | g[\cresc g g g] g4 r
++    | \lowerText  g[\cresc g g g] g4 r
+     | r8  gis![ gis gis] gis4 r
+     | r8  a[ a a] a4 r
+ 
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
+index a1647c0a9..48686fbf7 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
+@@ -84,7 +84,7 @@ violinIFirstMov =  \relative e'' {
+     | e e4 e e e8(
+     |  d) d4 d d d8 ~
+     | d f4 f f f8(
+-    | e)[\cresc e e e] e4 r
++    | \lowerText   e)[\cresc e e e] e4 r
+     | r8  e[ e e] e4 r
+     | r8  fis![ fis fis] fis4 r
+ 
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+index 24ec11922..c36a89573 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+@@ -75,7 +75,7 @@ violinIIFirstMov =  \relative cis'' {
+     |  c) c4 c c c8 ~
+     | c c4 c c c8(
+     |  b) <b d>4 <b d> <b d> <b d>8(
+-    | c)[\cresc c c c] c4 r
++    | \lowerText   c)[\cresc c c c] c4 r
+     | r8  c[ c c] c4 r
+     | r8  dis[ dis dis] dis4 r
+ 

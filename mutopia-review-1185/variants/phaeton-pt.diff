@@ -1,0 +1,30 @@
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+index f4d006227..01a996992 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+@@ -36,7 +36,9 @@
+ \include "Lully/Opera/LWV61Phaeton/common.ily"
+ 
+ \paper {
+-  #(define page-breaking ly:optimal-breaking)
++  #(define page-breaking (if (eqv? (*part*) 'voix)
++                             ly:optimal-breaking
++                             ly:page-turn-breaking))
+ }
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+index ced01994b..15663d0fd 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+@@ -36,7 +36,9 @@
+ \include "Lully/Opera/LWV61Phaeton/common.ily"
+ 
+ \paper {
+-  #(define page-breaking ly:optimal-breaking)
++  #(define page-breaking (if (eqv? (*part*) 'voix)
++                             ly:optimal-breaking
++                             ly:page-turn-breaking))
+ }
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

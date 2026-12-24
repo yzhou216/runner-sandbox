@@ -1,0 +1,15 @@
+diff --git i/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+index 8c64536d6..5f4e74778 100644
+--- i/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
++++ w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+@@ -184,7 +184,9 @@ titre = "Ich ruf zu Dir, Herr Jesus Christ "
+ \score{
+   \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar  }
+   <<
+-    \new PianoStaff
++    \new PianoStaff\with {
++      \override VerticalAlignment #'forced-distance = #8
++    }
+     <<
+       \new Staff = "dessus"   \choral
+       \new Staff {      \clef "bass"  \altop }

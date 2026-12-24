@@ -1,0 +1,12 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+index fb1742ad3..1ba3a5919 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+@@ -136,6 +136,7 @@ markingsIIIbis =  {
+ }
+ 
+ markingsIV =  {
++  \override Score.RehearsalMark #'extra-offset = #'(1.0 . 1.5)
+   \mark \markup { \large \bold "Allegretto con Variationi." }
+   \skip1*16
+   \break

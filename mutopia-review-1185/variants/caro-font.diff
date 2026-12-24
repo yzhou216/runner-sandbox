@@ -1,0 +1,12 @@
+diff --git i/ftp/GiordanoG/caromioben/caromioben.ly w/ftp/GiordanoG/caromioben/caromioben.ly
+index fca5573de..01de51b4b 100644
+--- i/ftp/GiordanoG/caromioben/caromioben.ly
++++ w/ftp/GiordanoG/caromioben/caromioben.ly
+@@ -311,6 +311,7 @@ EnglishWords = \lyricmode {
+ words = \lyricmode <<
+   \context Lyrics = It {
+     \set associatedVoice = #"tune"
++    \override Lyrics . LyricText #'font-shape = #'roman
+     \ItalianWords
+   }
+   \context Lyrics = En {

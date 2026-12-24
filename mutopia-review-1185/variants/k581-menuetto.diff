@@ -1,0 +1,12 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+index fb1742ad3..8e7f245b9 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+@@ -95,6 +95,7 @@ markingsII =  {
+ }
+ 
+ markingsIII =  {
++  \override Score.RehearsalMark #'extra-offset = #'(0.0 . 1.5)
+   \mark \markup { \large \bold "Menuetto." }
+   s4
+   \skip2.*7

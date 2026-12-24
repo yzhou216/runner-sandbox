@@ -1,0 +1,10 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
+index 8e727d03a..c772b4afb 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
+@@ -1,4 +1,5 @@
+ \key sib \major
+ \time 4/4
+ \tempo "Largo" \midiTempo #68
++\overrideBeamSettings #'Staff #'(4 . 4) #'end #'((* . (2 2)))
+ s1*32 \bar "|."
