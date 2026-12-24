@@ -1,0 +1,20 @@
+--- a/ftp/BachJS/BWV582/bwv582/bwv582.ly
++++ b/ftp/BachJS/BWV582/bwv582/bwv582.ly
+@@ -20,7 +20,7 @@
+ 
+ \include "deutsch.ly"
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ adjustSlash = { \once \override TextScript.extra-offset = #'( -2 . 5 ) }
+ halsdown = { \stemDown \tieDown \slurDown }
+@@ -230,7 +230,7 @@
+     %% Takt 140 =====================================================
+     h8.*10/9 [ a16*2/3] h8 c\rest c,,\rest \stemDown \shiftOff h
+     \tuplet 3/2 {
+-      \shiftOff c16 d es es f g g a h h c d d es f \stemUp es f d
++      \shiftOff c16 d es es f g g a h h c d d es f es f d
+       es8*3/2 g16 f es es d c \stemNeutral c' b as as g f f es d
+       d16 c h h c d d es f f g as
+     } h,!8.*10/9\prall c16*2/3

@@ -1,0 +1,37 @@
+--- a/ftp/BachJS/BWV582/bwv582/bwv582.ly
++++ b/ftp/BachJS/BWV582/bwv582/bwv582.ly
+@@ -20,12 +20,12 @@
+ 
+ \include "deutsch.ly"
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ adjustSlash = { \once \override TextScript.extra-offset = #'( -2 . 5 ) }
+-halsdown = { \stemDown \tieDown \slurDown }
+-halsneutral = { \stemNeutral \tieNeutral \slurNeutral }
+-halsup = { \stemUp \tieUp \slurUp}
++halsdown = { \stemDown  \slurDown }
++halsneutral = { \stemNeutral  \slurNeutral }
++halsup = { \stemUp  \slurUp}
+ hideBrackets = { \override TupletBracket.bracket-visibility = ##f }
+ mmrestdown = { \once \override MultiMeasureRest.staff-position = #-2 }
+ mmrestdownn = { \once \override MultiMeasureRest.staff-position = #-4 }
+@@ -778,7 +778,7 @@
+     c,4\rest h'8\rest c8\noBeam g s
+     c,4\rest h'8\rest c~\noBeam \stemDown c4*1/2 s8
+     %% Takt 135 ===========================================
+-    \stemUp c,4\rest h'8\rest \tieDown c~\noBeam \stemDown <g c>8 <g h!>
++    \stemUp c,4\rest h'8\rest  c~\noBeam \stemDown <g c>8 <g h!>
+     \stemUp c,4\rest h'8\rest c~\noBeam \stemDown <c g>8~ \tuplet 3/2 { g16 f! es }
+     s2.*31
+     s4 s8. \stemUp \shiftOn h'!16 c4 \bar "||"
+@@ -1189,7 +1189,7 @@
+     s2 \staffup es4~                                           % V 18
+     %% Takt 145 =====================================================
+     es8 d16 c d8 es16 f g4~
+-    g8 f16 es f8 g16 as \std \tieNeutral d,4~
++    g8 f16 es f8 g16 as \std  d,4~
+     d8 c~ c4 r8 d
+     \appoggiatura c16 h8 c16 h c8 d16 es h!4~
+     h8 c16 d es4 r8 d

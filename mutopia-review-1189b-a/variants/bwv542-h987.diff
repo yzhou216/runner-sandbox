@@ -1,0 +1,20 @@
+--- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
++++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
+@@ -32,7 +32,7 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ diffdot           = { \override Staff.NoteCollision.merge-differently-dotted = ##t }
+ forceshift        = { \once \override NoteColumn.force-hshift = #1 }
+@@ -984,7 +984,7 @@
+     a4 r8 b b4~ b16 b a g
+     a4~ a16 a g fis g4~ g16 g fis! e
+     d8 fis g es! d fis g es
+-    d8 fis g es d \staffdown es b d
++    d8 fis g es d \change Staff = "left" es b d
+     %% Takt 115 =================================================
+     d4.
+   }
