@@ -1,0 +1,11 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ily
+@@ -246,7 +246,7 @@
+   | <gs, ds'>4. <gs cs>
+   | <fss as>2.
+   | <ds fss>2.
+-  \forceShiftOff
++  \revert NoteColumn.force-hshift
+   | <b ds>4. ~ q4 s8
+   | s2.
+ 

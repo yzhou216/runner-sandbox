@@ -19,7 +19,8 @@
 # only the states that it names; the reproduce job runs only when
 # mutopia-review-1180d/reproduce.txt says true.  Run 2 takes the w-
 # variants, of the appearance code near the contacts at the head, and
-# their parents.
+# their parents.  Run 3 takes the x- variants, which split some of them
+# and try the \noBreak removal of rach-prelude23-05 at earlier commits.
 name: mutopia review 1180d
 on:
   push:
@@ -34,7 +35,7 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: eee2d24bb034d9d7bcdd36a0c28e6b970afeeeaf
-  ONLY: "erl-6-c618820 fan-3-7f45ab1 hwv-4-58fb6d4 pict-13-9ac04ee rach-1-597f8bc rach-12-247f097 trav-4-eee2d24 w-h51 w-hpb4 w-hb1 w-hb2 w-hv4 w-fansec20 w-fanpri118 w-fane1 w-fane2 w-tuil183 w-tj153 w-ballet153 w-lim87 w-lim109 w-molto38 w-ivcshift w-prom212 w-and273 w-r451 w-r455 w-r458 w-r591 w-r596 w-r598 w-r612 w-r614 w-r618 w-rbreaks w-rpaper w-t43 w-t142 w-t181 w-t205 w-t207 w-t208 w-t272 w-t319 w-t354 w-tbreaks w-tragged w-erla w-erlb w-erlc w-rnb1"
+  ONLY: "hwv-4-58fb6d4 pict-13-9ac04ee rach-10-704a53d rach-2-a9d0d9f x-nb2 x-nb10 x-h38 x-h64 x-ivca x-ivc46"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1180d
 defaults:
