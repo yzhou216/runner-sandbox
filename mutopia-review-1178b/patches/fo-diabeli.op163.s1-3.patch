@@ -1,0 +1,34 @@
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly	2026-12-24 03:12:42.683530887 -0800
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly	2026-12-24 03:12:42.691530788 -0800
+@@ -41,7 +41,6 @@
+     \override Score.OttavaBracket   #'padding = #2
+     #(set-octavation 1)
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     e2(-5 a,4)-1 a
+@@ -99,7 +98,6 @@
+   \key c \major
+   \relative c'' {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     e2(-1 a,4)-5 a
+@@ -171,7 +169,6 @@
+   \key c \major
+   \relative c {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     e8[(-1 a-3 c-5 a] e[ a c a])
+@@ -229,7 +226,6 @@
+   \key c \major
+   \relative c {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     a1(-1 	  gis)	  e(-4	  a)-1      g(-2

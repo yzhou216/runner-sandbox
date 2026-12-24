@@ -1,0 +1,18 @@
+--- a/ftp/DiabelliA/O149/op149-6/op149-6.ly	2026-12-24 03:12:48.682456936 -0800
++++ b/ftp/DiabelliA/O149/op149-6/op149-6.ly	2026-12-24 03:12:48.690456837 -0800
+@@ -130,7 +130,6 @@
+   \time 3/4
+   \clef treble
+   \relative c' {
+-    \set fingeringOrientations = #'(left)
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+       r4 <c-1 e-3 g-5> <c e g>
+@@ -324,7 +323,6 @@
+   \clef treble
+   \key ees \major
+   \relative c' {
+-    \set fingeringOrientations = #'(left)
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+       r4 <c ees-3 g-5> <c ees g>
