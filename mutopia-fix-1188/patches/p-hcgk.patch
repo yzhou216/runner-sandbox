@@ -1,0 +1,23 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGKrigaudon/global.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGKrigaudon/global.ily
+index a2a22f0f8..efc683c7a 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGKrigaudon/global.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGKrigaudon/global.ily
+@@ -1,4 +1,4 @@
+ \keys sol \major
+ \markUpBegin \mark "Très vite"
+ \fractionTime \time 2/2
+-\partial 4 s4 s1*7 s2. \bar ":..:" s4 s1*7 s2. \bar ":|." \break
++\partial 4 s4 s1*7 s2. \bar ":..:" s4 s1*7 s2. \bar ":|."
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGKrigaudon/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGKrigaudon/score.ily
+index ec0d59c66..cf8a9e55b 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGKrigaudon/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGKrigaudon/score.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroup <<
+     \new Staff <<
+       \instrumentName \markup Dessus
+-      { s4 s1*7 s2. \break }
++      { s4 s1*7 s2. }
+       \global \includeNotes "dessus"
+     >>
+     \new Staff <<

@@ -1,0 +1,18 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBEplutonThesee/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBEplutonThesee/score.ily
+index 98141e67d..cc12cb8f2 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBEplutonThesee/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BBEplutonThesee/score.ily
+@@ -6,11 +6,11 @@
+     \newHaraKiriStaffB <<
+       \global
+       {
+-        s1*5 s1 s2. s1 s1 s2. s1*3 \break
++        s1*5 s1 s2. s1 s1 s2. s1*3
+         <<
+           s1*0-"Bassons et basse continue"
+           \includeNotes "basse"
+-        >> \break
++        >>
+       }
+     >>
+     \new Staff <<

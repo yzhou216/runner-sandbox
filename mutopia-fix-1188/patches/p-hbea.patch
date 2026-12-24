@@ -1,0 +1,13 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BEAmercurePluton/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BEAmercurePluton/score.ily
+index 016055be9..f55a84f51 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BEAmercurePluton/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BEAmercurePluton/score.ily
+@@ -23,7 +23,7 @@
+     >> \includeLyrics "paroles"
+     \new Staff <<
+       \instrumentName \markup Basses
+-      { s2.*8 s1 \break }
++      { s2.*8 s1 }
+       \global \includeNotes "basse"
+     >>
+   >>

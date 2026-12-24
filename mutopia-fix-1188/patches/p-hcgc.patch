@@ -1,0 +1,13 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGCthesee/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGCthesee/score.ily
+index 1e1cf7b18..d1f3698ab 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGCthesee/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGCthesee/score.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \new StaffGroupNoBracket <<
+       \new Staff <<
+-        \repeat unfold 9 { s1 \noBreak s1 \break }
++        \repeat unfold 9 { s1 s1 }
+         \instrumentName \markup { Violons I }
+         \global \includeNotes "violon1"
+       >>

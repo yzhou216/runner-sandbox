@@ -1,0 +1,13 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGHchoeur/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGHchoeur/score.ily
+index dc07b4e67..8052d6e71 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGHchoeur/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGHchoeur/score.ily
+@@ -28,7 +28,7 @@
+         \global \includeNotes "voix-dessus"
+       >> \includeLyrics "paroles-dessus"
+       \newHaraKiriStaffB \withLyrics <<
+-        { s1*79 \break s1*8 \break }
++        { s1*79 s1*8 \break }
+         \global \includeNotes "voix-dessus2"
+       >> \includeLyrics "paroles-dessus2"
+       \new Staff \withLyrics <<
