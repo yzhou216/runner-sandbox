@@ -27,6 +27,10 @@
 # commit that removes a \tieDown of prelude 4 after the \shiftOnce
 # removal.  It engraves the ArtDeToucherLeClavecin commits from that one
 # on, and runs the strict job for the six pieces and the reproduce job.
+# Run 6d: the commits that remove \adjBeamA and the \shiftOnce of
+# prelude 4 also remove a blank line each; it engraves the BWV1041 and
+# ArtDeToucherLeClavecin commits from those on, with the strict and
+# reproduce jobs.
 name: mutopia fix 1182i
 on:
   push:
@@ -40,11 +44,11 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: b3d299ad37c30b8410c3ee0c43610d80994fc994
+  HEAD_SHA: d8cca098ea9150d5e8ed9598d156784126ae8ed0
   BASE_SHA: f33528d69107914819039c18d5586985cee05f07
   OLD_HEAD: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  ONLY: "k7-1 k7-2 k7-3 k7-4 k7-5 k7-6 k7-7 k7-8 k7-9 k7-10"
+  ONLY: "b7-5 b7-6 b7-7 b7-8 b7-9 b7-10 b7-11 b7-12 b7-13 k8-0 k8-1 k8-2 k8-3 k8-4 k8-5 k8-6 k8-7 k8-8 k8-9 k8-10"
   STRICT_PIECES: >-
     ftp/AdamA/minuit_chretiens ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo
     ftp/ChopinFF/O28/Chop-28-17 ftp/CouperinF/ArtDeToucherLeClavecin
