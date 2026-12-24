@@ -29,7 +29,7 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: ee15466cdc07568c8a53fe9a8fbf17b8b95b9ec2
-  ONLY: ""
+  ONLY: "pict-15-2176763 pict-v-tupup"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1180b
 defaults:

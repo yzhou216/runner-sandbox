@@ -1,0 +1,10 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-meno.ily	2026-12-24 05:34:41.303201911 -0800
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-meno.ily	2026-12-24 05:34:41.306201859 -0800
+@@ -19,7 +19,6 @@
+ menoUpper = \relative c'' {
+   \tempo "Meno messo, sempre maestoso"
+ 
+-  \tupletUp
+   | \tuplet 3/2 { <ef g bf ef>2 \ff <bf, ef> <ef' ef'> }
+   | \tuplet 3/2 { <bf, ef>2 <ef' g bf ef> <bf, ef> }
+   \tupletOff
