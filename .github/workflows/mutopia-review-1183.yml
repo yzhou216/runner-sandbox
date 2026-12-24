@@ -26,13 +26,13 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-run1
+  group: ${{ github.workflow }}-${{ github.ref }}-run2
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: 3541cb1b86ff9532e145c0e9e90565157ece4aa5
   BASE_SHA: bf927fe0eb6c1c590b7e50265388605ff207ac12
-  REUSE_RUN: ""
+  REUSE_RUN: "51539746425"
   ONLY: ""
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1183
@@ -140,6 +140,26 @@ jobs:
             nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report "work/build/ly/$PIECE"
             wc -l report/*.tsv
           fi
+      - name: Draw contact sheets and find ink past the edges
+        if: matrix.head || matrix.kind == 'variant'
+        run: |
+          mkdir -p sheets
+          # shellcheck disable=SC2016
+          if [[ -s report/contacts.tsv && -d work/dist/ftp/$PIECE ]]; then
+            nix shell --impure --expr "$PYENV" --command bash -c '
+              python3 -I "$1/sample.py" report/contacts.tsv 4 >sheets/rows.tsv
+              python3 -I "$1/crops.py" "work/dist/ftp/$2" sheets/rows.tsv "sheets/$3"
+              python3 -I "$1/edges.py" "work/dist/ftp/$2" >report/edges.tsv
+            ' _ "$SESSION" "$PIECE" "$STATE"
+            wc -l report/edges.tsv
+            head -n 20 report/edges.tsv
+          fi
+      - if: always() && (matrix.head || matrix.kind == 'variant')
+        uses: actions/upload-artifact@v7
+        with:
+          name: sheets-${{ matrix.state }}
+          path: sheets
+          retention-days: 30
       - if: always()
         run: tar --create --file=report.tar report
       - if: always()
@@ -155,6 +175,7 @@ jobs:
           path: pdfs.tar
           retention-days: 14
   fmt:
+    if: github.run_attempt == 1 && !contains(github.event.head_commit.message, '[no-fmt]')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -240,6 +261,13 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        if: env.REUSE_RUN != ''
+        with:
+          pattern: pdfs-*
+          run-id: ${{ env.REUSE_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dl
       - uses: actions/download-artifact@v8
         with:
           pattern: pdfs-*

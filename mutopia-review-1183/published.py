@@ -20,8 +20,9 @@ import re
 import zipfile
 import collections
 from fractions import Fraction
-import mido
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pymupdf
+import smf
 
 
 def files(d):
@@ -79,15 +80,10 @@ def norm_head(piece, zipname, m):
 
 
 def notes(data):
-    mf = mido.MidiFile(file=io.BytesIO(data))
-    tpq = mf.ticks_per_beat
+    tpq, rows = smf.notes(data)
     c = collections.Counter()
-    for tr in mf.tracks:
-        t = 0
-        for msg in tr:
-            t += msg.time
-            if msg.type == "note_on" and msg.velocity > 0:
-                c[(msg.note, Fraction(t, tpq))] += 1
+    for _, _, note, on, _, _ in rows:
+        c[(note, Fraction(on, tpq))] += 1
     return c
 
 

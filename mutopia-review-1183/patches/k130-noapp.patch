@@ -1,0 +1,1083 @@
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/basso-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/basso-i.ly
+index f07232c81..9557264fc 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/basso-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/basso-i.ly
+@@ -3,7 +3,7 @@ bassoFirstMov =  \relative f {
+   \key f \major
+   \clef bass
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     R1*5
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/basso-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/basso-ii.ly
+index f78df8b9c..7082b0b9c 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/basso-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/basso-ii.ly
+@@ -3,7 +3,7 @@ bassoSecondMov =  \relative c {
+   \key bes \major
+   \clef bass
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     bes4\p^\markup { pizz. } r8
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/basso-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/basso-iii.ly
+index 78bc3a2ee..5587a76a5 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/basso-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/basso-iii.ly
+@@ -3,7 +3,7 @@ bassoThirdMov =  \relative f {
+   \key f \major
+   \clef bass
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     r4
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/basso-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/basso-iv.ly
+index 9657b35c2..fca78d4e3 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/basso-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/basso-iv.ly
+@@ -3,7 +3,7 @@ bassoFourthMov =  \relative f {
+   \key f \major
+   \clef bass
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     f2\f c
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/defs.ly w/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+index 007bbdf54..a2402427b 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+@@ -137,7 +137,6 @@ markingsIII =  {
+   \skip 2.*15
+ 
+   s2
+-  \once \override TextScript.extra-offset = #'(-8 . 4)
+   s4^ \markup{\large "Trio."}
+ }
+ 
+@@ -145,7 +144,6 @@ markingsIIIbis =  {
+   s4
+   \skip 2.*37
+ 
+-  \once \override TextScript.extra-offset = #'(-5 . -2.5)
+   s2_ \markup{\large "Men.D.C."}
+ }
+ 
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute1-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute1-i.ly
+index b6c805ef3..50995cc8e 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute1-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute1-i.ly
+@@ -3,7 +3,6 @@ fluteIFirstMov =  \relative f''' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
+ 
+   \repeat volta 2 {
+     R1*5
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly
+index 3262f319f..ad7f99daf 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly
+@@ -3,7 +3,6 @@ fluteISecondMov =  \relative bes'' {
+   \key bes \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
+ 
+   \repeat volta 2 {
+     | R4.*10
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute1-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute1-iii.ly
+index a8c87e81d..874d34ee8 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute1-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute1-iii.ly
+@@ -3,7 +3,6 @@ fluteIThirdMov =  \relative f''' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
+ 
+   \repeat volta 2 {
+     r4
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute1-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute1-iv.ly
+index a1421b8aa..959a1caca 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute1-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute1-iv.ly
+@@ -3,7 +3,6 @@ fluteIFourthMov =  \relative f'' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
+ 
+   \repeat volta 2 {
+     f2\f c
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute2-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute2-i.ly
+index 20e6b015d..507dd43b4 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute2-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute2-i.ly
+@@ -3,7 +3,6 @@ fluteIIFirstMov =  \relative f''' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
+ 
+   \repeat volta 2 {
+     R1*5
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
+index 08071b5c4..df0c5674f 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
+@@ -3,7 +3,6 @@ fluteIISecondMov =  \relative bes'' {
+   \key bes \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
+ 
+   \repeat volta 2 {
+     | R4.*10
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute2-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute2-iii.ly
+index d63fa8c64..4a784cfb2 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute2-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute2-iii.ly
+@@ -3,7 +3,6 @@ fluteIIThirdMov =  \relative f''' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
+ 
+   \repeat volta 2 {
+     r4
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute2-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute2-iv.ly
+index 5f66ea2fa..4a9991975 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute2-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute2-iv.ly
+@@ -3,7 +3,6 @@ fluteIIFourthMov =  \relative a' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
+ 
+   \repeat volta 2 {
+     a2\f a
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn1-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn1-i.ly
+index 57cbfbd1d..c5c35f2f1 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn1-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn1-i.ly
+@@ -3,7 +3,7 @@ hornIFirstMov =  \relative c'' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     R1*5
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn1-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn1-ii.ly
+index 5c43a36d8..99976ec54 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn1-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn1-ii.ly
+@@ -3,7 +3,7 @@ hornISecondMov =  \relative c'' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     R4.*10
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn1-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn1-iii.ly
+index e8414d1d9..c2d40af97 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn1-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn1-iii.ly
+@@ -3,7 +3,7 @@ hornIThirdMov =  \relative c'' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     r4
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn1-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn1-iv.ly
+index 730ac32ad..e8238942d 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn1-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn1-iv.ly
+@@ -3,7 +3,7 @@ hornIFourthMov =  \relative c'' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     | c2\f c
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn2-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn2-i.ly
+index d01429710..456e4eb92 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn2-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn2-i.ly
+@@ -3,7 +3,7 @@ hornIIFirstMov =  \relative c' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     R1*5
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn2-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn2-ii.ly
+index 2ec366039..0bb215bc6 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn2-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn2-ii.ly
+@@ -3,7 +3,7 @@ hornIISecondMov =  \relative c' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     R4.*10
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn2-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn2-iii.ly
+index 76a371acc..af66c4e66 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn2-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn2-iii.ly
+@@ -3,7 +3,7 @@ hornIIThirdMov =  \relative c' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     r4
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn2-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn2-iv.ly
+index 89a33e5a4..84efe31a6 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn2-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn2-iv.ly
+@@ -3,7 +3,7 @@ hornIIFourthMov =  \relative c' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     | c2\f c
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn3-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn3-i.ly
+index e8a98f062..5db9bbae3 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn3-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn3-i.ly
+@@ -3,7 +3,7 @@ hornIIIFirstMov =  \relative c'' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     R1*5
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn3-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn3-ii.ly
+index 786bbccfd..8c90a5fc4 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn3-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn3-ii.ly
+@@ -3,7 +3,7 @@ hornIIISecondMov =  \relative c'' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     R4.*10
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn3-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn3-iii.ly
+index 01217b5b0..579525e0c 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn3-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn3-iii.ly
+@@ -3,7 +3,7 @@ hornIIIThirdMov =  \relative g' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     r4
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn3-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn3-iv.ly
+index f00139f96..62125cf10 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn3-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn3-iv.ly
+@@ -3,7 +3,7 @@ hornIIIFourthMov =  \relative c'' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     c2\f g
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn4-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn4-i.ly
+index 241aa72d3..2ad785a58 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn4-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn4-i.ly
+@@ -3,7 +3,7 @@ hornIVFirstMov =  \relative c' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     R1*5
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn4-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn4-ii.ly
+index c5c503d89..820a6e2a5 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn4-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn4-ii.ly
+@@ -3,7 +3,7 @@ hornIVSecondMov =  \relative c'' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     R4.*10
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn4-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn4-iii.ly
+index 7f72dffa0..59be1e701 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn4-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn4-iii.ly
+@@ -3,7 +3,7 @@ hornIVThirdMov =  \relative g' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     r4
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/horn4-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/horn4-iv.ly
+index ce4d8a341..b60bec3a2 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/horn4-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/horn4-iv.ly
+@@ -3,7 +3,7 @@ hornIVFourthMov =  \relative c'' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     c2\f g
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-basso.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-basso.ly
+index 34d432b44..529d1c44d 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-basso.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-basso.ly
+@@ -8,7 +8,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Basso"
+@@ -36,7 +35,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Basso"
+@@ -64,7 +62,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Basso"
+@@ -94,7 +91,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Basso"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-flute1.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-flute1.ly
+index 11574ac84..804985cb2 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-flute1.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-flute1.ly
+@@ -8,7 +8,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"flute"
+     \set Staff.instrumentName = #"Flauto I"
+@@ -36,7 +35,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"flute"
+     \set Staff.instrumentName = #"Flauto I"
+@@ -64,7 +62,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"flute"
+     \set Staff.instrumentName = #"Flauto I"
+@@ -95,7 +92,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"flute"
+     \set Staff.instrumentName = #"Flauto I"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-flute2.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-flute2.ly
+index 81210d557..228285159 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-flute2.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-flute2.ly
+@@ -8,7 +8,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"flute"
+     \set Staff.instrumentName = #"Flauto II"
+@@ -36,7 +35,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"flute"
+     \set Staff.instrumentName = #"Flauto II"
+@@ -64,7 +62,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"flute"
+     \set Staff.instrumentName = #"Flauto II"
+@@ -95,7 +92,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"flute"
+     \set Staff.instrumentName = #"Flauto II"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn1.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn1.ly
+index ebe9e732c..3b4f7b91f 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn1.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn1.ly
+@@ -8,7 +8,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"french horn"
+     \set Staff.instrumentName = \markup {
+@@ -41,7 +40,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \transposition f'
+     \set Staff.midiInstrument = #"french horn"
+@@ -75,7 +73,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"french horn"
+     \set Staff.instrumentName = \markup {
+@@ -111,7 +108,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"french horn"
+     \set Staff.instrumentName = \markup {
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn2.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn2.ly
+index 8d3fb49f9..d765bbbaa 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn2.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn2.ly
+@@ -8,7 +8,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"french horn"
+     \set Staff.instrumentName = \markup {
+@@ -41,7 +40,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \transposition f'
+     \set Staff.midiInstrument = #"french horn"
+@@ -75,7 +73,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"french horn"
+     \set Staff.instrumentName = \markup {
+@@ -111,7 +108,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"french horn"
+     \set Staff.instrumentName = \markup {
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn3.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn3.ly
+index d3aa142d5..972b9e464 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn3.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn3.ly
+@@ -8,7 +8,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \transposition f'
+     \set Staff.midiInstrument = #"french horn"
+@@ -42,7 +41,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \transposition ais
+     \set Staff.midiInstrument = #"french horn"
+@@ -76,7 +74,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \transposition f'
+     \set Staff.midiInstrument = #"french horn"
+@@ -113,7 +110,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \transposition f'
+     \set Staff.midiInstrument = #"french horn"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn4.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn4.ly
+index 80d39e20f..2f7cc4d65 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn4.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn4.ly
+@@ -8,7 +8,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \transposition f'
+     \set Staff.midiInstrument = #"french horn"
+@@ -42,7 +41,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \transposition ais
+     \set Staff.midiInstrument = #"french horn"
+@@ -76,7 +74,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \transposition f'
+     \set Staff.midiInstrument = #"french horn"
+@@ -113,7 +110,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \transposition f'
+     \set Staff.midiInstrument = #"french horn"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-viola.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-viola.ly
+index f936dc9a5..3eaf3d0ef 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-viola.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-viola.ly
+@@ -8,7 +8,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Viola"
+@@ -36,7 +35,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Viola"
+@@ -64,7 +62,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Viola"
+@@ -95,7 +92,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Viola"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-violin1.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-violin1.ly
+index 2046ed40a..c0c07133b 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-violin1.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-violin1.ly
+@@ -8,7 +8,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Violino I"
+@@ -36,7 +35,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Violino I"
+@@ -64,7 +62,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Violino I"
+@@ -95,7 +92,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Violino I"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-violin2.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-violin2.ly
+index d8b0b07e2..22f18217e 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-violin2.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-violin2.ly
+@@ -8,7 +8,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Violino II"
+@@ -36,7 +35,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Violino II"
+@@ -64,7 +62,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Violino II"
+@@ -95,7 +92,6 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Violino II"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130.ly
+index 3b846f175..2b4ffd34e 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130.ly
+@@ -19,7 +19,6 @@
+ 
+ \score {
+   <<
+-    \override Score.BarNumber.padding = #3
+ 
+     \context StaffGroup = "winds" <<
+ 
+@@ -120,7 +119,6 @@
+ 
+ \score {
+   <<
+-    \override Score.BarNumber.padding = #3
+ 
+     \context StaffGroup = "winds" <<
+ 
+@@ -234,7 +232,6 @@
+ 
+ \score {
+   <<
+-    \override Score.BarNumber.padding = #3
+ 
+     \context StaffGroup = "winds" <<
+ 
+@@ -344,7 +341,6 @@
+ 
+ \score {
+   <<
+-    \override Score.BarNumber.padding = #3
+ 
+     \context StaffGroup = "winds" <<
+ 
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/viola-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/viola-i.ly
+index 564336659..cdb6bab7e 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/viola-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/viola-i.ly
+@@ -3,7 +3,7 @@ violaFirstMov =  \relative g {
+   \key f \major
+   \clef alto
+ 
+-  \noTupletBracket
++  
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/viola-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/viola-ii.ly
+index bdf2f98b7..5004bf2ed 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/viola-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/viola-ii.ly
+@@ -3,7 +3,7 @@ violaSecondMov =  \relative d' {
+   \key bes \major
+   \clef alto
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     d8\p bes d
+@@ -72,7 +72,7 @@ violaSecondMov =  \relative d' {
+     | <a f'>4.
+     | << { f'8. e16 d8 } \\ { bes8 a16 c bes8 } >>
+     | g8 r r16 g'
+-    | f4 \RaiseScript es16(\trill d32 es)
++    | f4 es16(\trill d32 es)
+     | d8\p bes d
+     | f4 g8
+     | f f r
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/viola-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/viola-iii.ly
+index 542f59f7a..b0189b91b 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/viola-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/viola-iii.ly
+@@ -5,7 +5,7 @@ violaThirdMov =  \relative c' {
+   \key f \major
+   \clef alto
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     c8(\p b)
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/viola-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/viola-iv.ly
+index 675ab01f4..22e72a8bd 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/viola-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/viola-iv.ly
+@@ -3,7 +3,7 @@ violaFourthMov =  \relative f' {
+   \key f \major
+   \clef alto
+ 
+-  \noTupletBracket
++  
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+@@ -219,7 +219,7 @@ violaFourthMov =  \relative f' {
+   | e,8 f g a bes4 g
+ 
+   % 170
+-  | \stemUp c( bes a g) \stemNeutral
++  | c( bes a g) 
+   | c,4-. r r2
+   | e8\f f g a bes4 r
+   | e,8\pp f g a bes4 r
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+index f564fb1ec..d5392c4ce 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+@@ -3,7 +3,7 @@ violinIFirstMov =  \relative f'' {
+   \key f \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+@@ -15,7 +15,7 @@ violinIFirstMov =  \relative f'' {
+     | \grace { bes32 }
+     a16[( g8.) g8-. g-.]
+     \grace { a32 }
+-    \raiseBeam g16[( f8.) \grace {
++    g16[( f8.) \grace {
+       g32
+     }
+     f16( e8.)]
+@@ -28,7 +28,7 @@ violinIFirstMov =  \relative f'' {
+     | \grace { bes32 }
+     a16[( g8.) g8-. g-.]
+     \grace { a32 }
+-    \raiseBeam g16[( f8.) \grace { g32 }
++    g16[( f8.) \grace { g32 }
+     f16( e8.)]
+ 
+     % 10
+@@ -41,7 +41,7 @@ violinIFirstMov =  \relative f'' {
+     | f2\p es
+     | d4 r r f'8( d)
+     | \grace { c8 } bes4 a8 bes g4 c
+-    | \LowerText a4:16 <>\cresc bes8: c: d: e: f: g:
++    | a4:16 <>\cresc bes8: c: d: e: f: g:
+     | a2: a:
+ 
+     % 20
+@@ -57,17 +57,17 @@ violinIFirstMov =  \relative f'' {
+     | b4 r r2
+ 
+     % 30
+-    | \grace { f16 } \raiseScript e8.\p\trill( d32 e) r4
+-    \grace { g16 } \raiseScript f8.(\trill e32 f) r4
++    | \grace { f16 } e8.\p\trill( d32 e) r4
++    \grace { g16 } f8.(\trill e32 f) r4
+     | g4. a16( b \tuplet 3/2 { c8)-. b-. a-. g-. f-. e-. }
+-    | \raiseScript d8.(\trill c32 d) r4
+-    \raiseScript e8.(\trill d32 e) r4
++    | d8.(\trill c32 d) r4
++    e8.(\trill d32 e) r4
+     | f4. b16( c \tuplet 3/2 { d8)-. c-. b-. a-. g-. f-. }
+-    | \raiseScript e8.(\trill d32 e) r4
+-    \raiseScript f8.(\trill e32 f) r4
++    | e8.(\trill d32 e) r4
++    f8.(\trill e32 f) r4
+     | g4. a16( b \tuplet 3/2 { c8)-. b-. a-. g-. f-. e-. }
+-    | \raiseScript d8.(\trill c32 d) r4
+-    \raiseScript e8.(\trill d32 e) r4
++    | d8.(\trill c32 d) r4
++    e8.(\trill d32 e) r4
+     | f4. b16( c \tuplet 3/2 { d8)-. c-. b-. a-. g-. f-. }
+     | e4 r r2
+     | f4 f2 \grace { g16 } f8 e16 d
+@@ -101,7 +101,6 @@ violinIFirstMov =  \relative f'' {
+     | c4\f <e c'> c, r
+   }
+ 
+-  \break
+ 
+   | R1*2
+   | c'16[(\p g8.) g8-. g-.] g-. g-. g-. g-.
+@@ -133,13 +132,13 @@ violinIFirstMov =  \relative f'' {
+   | \grace { d32 } c16[( bes8.) bes8-. bes-.] bes-. bes-. bes-. bes-.
+   | \grace { c32 } bes16[( a8.) a8-. a-.] a-. a-. a-. a-.
+   | \grace { bes32 } a16[( g8.) g8-. g-.]
+-  \grace { a32 } \raiseBeam g16[( f8.) \grace { g32 } f16( e8.)]
++  \grace { a32 } g16[( f8.) \grace { g32 } f16( e8.)]
+   | f'16[(\f c8.) c8-. c-.] c-. c-. c-. c-.
+   | \grace { d32 } c16[( bes8.) bes8-. bes-.] bes-. bes-. bes-. bes-.
+ 
+   % 80
+   | \grace { c32 } bes16[( a8.) a8-. a-.] a-. a-. a-. a-.
+-  | \grace { bes32 } a16[( g8.) g8-. g-.] \grace { a32 } \raiseBeam g16[( f8.) \grace { g32 } f16( e8.)]
++  | \grace { bes32 } a16[( g8.) g8-. g-.] \grace { a32 } g16[( f8.) \grace { g32 } f16( e8.)]
+   | f4 <a f'> r8. c16[ a'8. f16]
+   | c'4 <a, c'> r8. f'16[ c'8. a16]
+   | g8 g4 g g g8 ~
+@@ -184,7 +183,7 @@ violinIFirstMov =  \relative f'' {
+   | g r a r bes r g r
+   | f'(\f c) c-. c-. c4 a8\p r
+   | g r a r bes r g r
+-  | \lowerDynamics f(\f c) c-. c-. a'( f) f-.f-.
++  | f(\f c) c-. c-. a'( f) f-.f-.
+ 
+   % 130
+   | c' a c a c a f c
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin1-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin1-ii.ly
+index b793956e8..36149109c 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin1-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin1-ii.ly
+@@ -3,7 +3,7 @@ violinISecondMov =  \relative bes' {
+   \key bes \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     bes8\p^\markup { \italic { con sordino } } f bes
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly
+index 176234d25..6bd16aaa2 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly
+@@ -3,7 +3,7 @@ violinIThirdMov =  \relative c'' {
+   \key f \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     c4\p
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin1-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin1-iv.ly
+index 757d98a29..f28adf16e 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin1-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin1-iv.ly
+@@ -3,7 +3,7 @@ violinIFourthMov =  \relative a' {
+   \key f \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+@@ -20,8 +20,8 @@ violinIFourthMov =  \relative a' {
+     | \repeat unfold 5 { f2:16 f: }
+     | f: fis:
+     | g4. a16( fis) g4. a16( fis)
+-    | g8[ r16 \lbcOne g32( a]
+-    bes8)[ r16 \lbcOne bes32( c] d4) <d, f!>
++    | g8[ r16 g32( a]
++    bes8)[ r16 bes32( c] d4) <d, f!>
+     | e16 c' c c c4: c8 e, f g
+     | a16 c c c c4: c8 f, e f
+     | g16 c, c c c4: c8 e, f g
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
+index 9361bab00..a9fb23e1e 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
+@@ -3,7 +3,7 @@ violinIIFirstMov =  \relative f' {
+   \key f \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+@@ -64,7 +64,7 @@ violinIIFirstMov =  \relative f' {
+     | c <g, d'>2 d''4
+     | c2.: f4:
+     | c2: b:
+-    | c4 \lowerDynamics g(\p f e)
++    | c4 g(\p f e)
+     | R1
+ 
+     % 50
+@@ -163,7 +163,7 @@ violinIIFirstMov =  \relative f' {
+   | e r f r g r e r
+   | f'(\f c) c-. c-. c4-. f,8\p r
+   | e r f r g r e r
+-  | \lowerDynamics f(\f c) c-. c-. a'( f) f-. f-.
++  | f(\f c) c-. c-. a'( f) f-. f-.
+ 
+   % 130
+   | c' a c a c a f c
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly
+index e17f80fd5..b0fe2940d 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly
+@@ -3,7 +3,7 @@ violinIISecondMov =  \relative f' {
+   \key bes \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     f8\p^\markup { \italic { con sordino } } d f
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly
+index f98337c36..a81612833 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly
+@@ -3,7 +3,7 @@ violinIIThirdMov =  \relative c' {
+   \key f \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+ 
+   \repeat volta 2 {
+     c4\p
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin2-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin2-iv.ly
+index eacb13c75..9841665d6 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin2-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin2-iv.ly
+@@ -3,7 +3,7 @@ violinIIFourthMov =  \relative a' {
+   \key f \major
+   \clef violin
+ 
+-  \noTupletBracket
++  
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+@@ -239,9 +239,9 @@ violinIIFourthMov =  \relative a' {
+ 
+   % 160
+   | bes a( bes c)
+-  | \lowerDynamics f(\f d) b-.\p c-.
+-  | \lowerDynamics f(\f d) b-.\p c-.
+-  | \lowerDynamics f(\f d) r2
++  | f(\f d) b-.\p c-.
++  | f(\f d) b-.\p c-.
++  | f(\f d) r2
+   | \grace {
+     \override Flag.stroke-style = #"grace"
+     f16
+@@ -277,7 +277,7 @@ violinIIFourthMov =  \relative a' {
+   | f16 f, f f f4: f2:
+   | f: f':
+   | f32[( g a8.)] f4-. e32[( f g8.)] e4-.
+-  | r4 \lowerDynamics c,(\p f a)
++  | r4 c,(\p f a)
+   | a2 \grace {
+     \override Flag.stroke-style = #"grace"
+     c16

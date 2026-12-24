@@ -1,0 +1,38 @@
+diff --git i/ftp/HandelGF/hallelujah/hallelujah-lys/timpani.ly w/ftp/HandelGF/hallelujah/hallelujah-lys/timpani.ly
+index 9753e72e2..7fc4393f4 100644
+--- i/ftp/HandelGF/hallelujah/hallelujah-lys/timpani.ly
++++ w/ftp/HandelGF/hallelujah/hallelujah-lys/timpani.ly
+@@ -44,7 +44,7 @@ timpaniNotes =  \relative c {
+   a4. d8 d4 a4 |
+   % 41
+   d2 r |
+-  R1*10 | \break
++  R1*10 |
+   r4 r8 a8 d a r8 a |
+   % 53
+   d a r8 a16 a d8 a r8 a16 a |
+diff --git i/ftp/HandelGF/hallelujah/hallelujah-lys/trumpet2.ly w/ftp/HandelGF/hallelujah/hallelujah-lys/trumpet2.ly
+index 5ffdda40e..6d339b242 100644
+--- i/ftp/HandelGF/hallelujah/hallelujah-lys/trumpet2.ly
++++ w/ftp/HandelGF/hallelujah/hallelujah-lys/trumpet2.ly
+@@ -8,7 +8,6 @@ TrumpetIInotes = \relative c {
+   \time 4/4
+ 
+ 
+-  \stemDown
+ 
+   R1 * 13|
+   r2 r4 r8 a''16 a |
+diff --git i/ftp/HandelGF/hallelujah/hallelujah-lys/violin1.ly w/ftp/HandelGF/hallelujah/hallelujah-lys/violin1.ly
+index 47b5618c8..3c0da7f68 100644
+--- i/ftp/HandelGF/hallelujah/hallelujah-lys/violin1.ly
++++ w/ftp/HandelGF/hallelujah/hallelujah-lys/violin1.ly
+@@ -69,7 +69,7 @@ violinInotes = \relative c {
+   % 31
+   d d cis8. cis16 d8 a16 a fis8 d |
+   % 32
+-  r8 b' \noBeam b b a a16 a fis8 d |
++  r8 b' b b a a16 a fis8 d |
+   % 33
+   g g16 g b8 b a4 a,4 |
+   % 34

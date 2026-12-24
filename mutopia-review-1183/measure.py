@@ -25,8 +25,8 @@ import collections
 import re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pymupdf
-import mido
 import geom
+import smf
 from PIL import Image
 
 TOL = 0.05
@@ -51,24 +51,7 @@ def kind_of(key):
 
 
 def midi_notes(data):
-    mf = mido.MidiFile(file=io.BytesIO(data))
-    rows = []
-    for ti, tr in enumerate(mf.tracks):
-        t = 0
-        on = collections.defaultdict(list)
-        for msg in tr:
-            t += msg.time
-            if msg.type == "note_on" and msg.velocity > 0:
-                on[(msg.channel, msg.note)].append((t, msg.velocity))
-            elif msg.type in ("note_off", "note_on"):
-                q = on.get((msg.channel, msg.note))
-                if q:
-                    s, v = q.pop(0)
-                    rows.append((ti, msg.channel, msg.note, s, t, v))
-        for (ch, n), q in on.items():
-            for s, v in q:
-                rows.append((ti, ch, n, s, -1, v))
-    return mf.ticks_per_beat, sorted(rows)
+    return smf.notes(data)
 
 
 LINK = re.compile(r"^textedit://(.*):(\d+):(\d+):(\d+)$")
