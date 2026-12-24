@@ -1,0 +1,19 @@
+diff --git i/ftp/BachJS/BWV599/bwv599/bwv599.ly w/ftp/BachJS/BWV599/bwv599/bwv599.ly
+index 10342bc6a..3be53e83c 100644
+--- i/ftp/BachJS/BWV599/bwv599/bwv599.ly
++++ w/ftp/BachJS/BWV599/bwv599/bwv599.ly
+@@ -51,12 +51,10 @@ global = {
+ #(set-default-paper-size "a4" 'landscape)
+ #(set-global-staff-size 18.7)
+ halsup = {
+-  \stemUp
+-  \tieUp
++  \voiceOne
+ }
+ halsdown = {
+-  \stemDown
+-  \tieDown
++  \voiceTwo
+ }
+ staffup = {
+   \change Staff = "right" \halsdown
