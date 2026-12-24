@@ -1,5 +1,5 @@
 diff --git a/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly b/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
-index 4de60d82e..a8f1e5f96 100644
+index 4de60d82e..2e416924e 100644
 --- a/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
 +++ b/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
 @@ -46,7 +46,7 @@ primoUp =  {
@@ -20,19 +20,3 @@ index 4de60d82e..a8f1e5f96 100644
      a4.(-5 c16[ b]) a4 r
      c2-3 c4 c
  
-@@ -305,6 +305,7 @@ secondoDown =  {
-     \context {
-       \PianoStaff
-       \accepts Dynamics
-+      \override VerticalAlignment #'forced-distance = #7
-     }
-   }
-   \header {
-@@ -350,6 +351,7 @@ secondoDown =  {
-     \context {
-       \PianoStaff
-       \accepts Dynamics
-+      \override VerticalAlignment #'forced-distance = #7
-     }
-   }
-   \header {
