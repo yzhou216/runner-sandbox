@@ -15,6 +15,8 @@
 #            in the C locale, as CI does, if strict-ci contains the head;
 #            otherwise merges the head into strict-ci first, taking the 4
 #            piece directories from the head.
+# rescan     scans the colored PDFs of each job of run.txt from the run of
+#            rescan-run.txt again with rescan.sh, for a fix of scan.py.
 name: mutopia fix 1191
 on:
   push:
@@ -93,6 +95,36 @@ jobs:
         with:
           name: pdf-${{ matrix.name }}
           path: mutopia/pdfs.tar
+          retention-days: 14
+  rescan:
+    needs: setup
+    if: contains(needs.setup.outputs.tasks, 'rescan')
+    name: rescan ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.setup.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Scan the colored PDFs of the earlier run again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash sandbox/mutopia-fix-1191/rescan.sh "${{ matrix.name }}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rs-${{ matrix.name }}
+          path: rescan.tgz
           retention-days: 14
   check:
     needs: setup

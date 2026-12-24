@@ -34,6 +34,7 @@ import numpy as np
 import pymupdf
 import shapely
 import shapely.affinity
+from fontTools.agl import UV2AGL
 from fontTools.cffLib import CFFFontSet
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
@@ -110,11 +111,13 @@ class Font:
             self.names = list(top.charset)
             self.scale = top.FontMatrix[0]
             self.draw = lambda n, pen: cs[n].draw(pen)
+            self.width = lambda n: cs[n].width
         else:
             tt = TTFont(io.BytesIO(buf)); gs = tt.getGlyphSet()
             self.names = tt.getGlyphOrder()
             self.scale = 1 / tt["head"].unitsPerEm
             self.draw = lambda n, pen: gs[n].draw(pen)
+            self.width = lambda n: gs[n].width
 
     def glyph(self, gid):
         if gid not in self.cache:
@@ -130,9 +133,25 @@ class Font:
             self.cache[gid] = geom
         return self.cache[gid]
 
+    def name(self, gid):
+        return self.names[gid] if 0 <= gid < len(self.names) else None
+
+    def advance(self, gid):
+        """Advance width of glyph GID in units of the font size, or None."""
+        if self.glyph(gid) is None:
+            return None
+        try:
+            return self.width(self.names[gid]) * self.scale
+        except Exception:
+            return None
+
 
 def page_fonts(doc, pno, cache):
-    out = {}
+    """Map each font name of the page, with and without its subset prefix,
+    to the list of its embedded fonts.  A page can hold several subsets of
+    one font, and get_texttrace names the font of a span without the prefix,
+    so a span must pick its subset with pick_font."""
+    out = collections.defaultdict(list)
     for xref, ext, typ, base, name, enc in doc.get_page_fonts(pno):
         if xref not in cache:
             try:
@@ -141,9 +160,45 @@ def page_fonts(doc, pno, cache):
             except Exception as e:
                 print("font", base, e, file=sys.stderr)
                 cache[xref] = None
-        out[base.split("+", 1)[-1]] = cache[xref]
-        out[base] = cache[xref]
+        if cache[xref] is not None:
+            out[base.split("+", 1)[-1]].append(cache[xref])
+            if "+" in base:
+                out[base].append(cache[xref])
     return out
+
+
+def unicode_name(ucs):
+    if ucs in UV2AGL:
+        return UV2AGL[ucs]
+    return f"uni{ucs:04X}" if ucs < 0x10000 else f"u{ucs:X}"
+
+
+def pick_font(cands, span):
+    """Pick the subset of CANDS that drew SPAN: the one whose glyph names
+    agree with the Unicode values of the characters, or whose advance widths
+    agree with their boxes.  Return the font, or None if no subset agrees
+    better than another and the subsets disagree on the glyph names."""
+    if len(cands) <= 1:
+        return cands[0] if cands else None
+    size = span["size"]
+
+    def agrees(f, ch):
+        ucs, gid, _, bbox = ch
+        if f.name(gid) is None:
+            return False
+        if f.name(gid) == unicode_name(ucs):
+            return True
+        adv = f.advance(gid)
+        width = max(abs(bbox[2] - bbox[0]), abs(bbox[3] - bbox[1]))
+        return adv is not None and width > 0 and abs(adv * size - width) < 0.01
+
+    scores = [sum(agrees(f, ch) for ch in span["chars"]) for f in cands]
+    best = max(scores)
+    winners = [f for f, sc in zip(cands, scores) if sc == best]
+    gids = {ch[1] for ch in span["chars"]}
+    if best > 0 and all(all(w.name(g) == winners[0].name(g) for g in gids) for w in winners):
+        return winners[0]
+    return None
 
 
 def serial_of(color):
@@ -238,7 +293,10 @@ def glyph_objects(doc, page, cache):
         if is_white(color):
             continue
         s = serial_of(color)
-        f = fs.get(span["font"])
+        cands = fs.get(span["font"], [])
+        f = pick_font(cands, span)
+        if f is None and cands:
+            print("font", span["font"], "no subset agrees with a span on page", page.number + 1, file=sys.stderr)
         size = span["size"]
         dx, dy = span["dir"]
         for ucs, gid, (ox, oy), bbox in span["chars"]:
