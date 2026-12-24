@@ -25,7 +25,7 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: 9cfe55a19e0b148f4e5f010bd9fe5735f42e328b
-  ONLY: "pict-pnc trav-pnc fan-pnc v-gg-su-all v-gg-su-a v-gg-su-b v-trav85 v-fansec20 v-fanpri118"
+  ONLY: "rach-pnc pict-1-pnc v-r591 v-r613 v-r615 v-r619 v-gg-su-6ee"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1180-head
 defaults:

@@ -1,0 +1,47 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily	2026-12-24 08:04:51.821438104 -0800
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily	2026-12-24 08:04:51.835437849 -0800
+@@ -85,7 +85,7 @@
+       | <f bf d f>2 <bf, bf'>
+     }
+     \\
+-    { \shiftOff \acciaccatura { \stemUp ef,8 } ef1 ~ | ef1 }
++    { \shiftOff \acciaccatura { ef,8 } ef1 ~ | ef1 }
+   >>
+   |
+   <<
+@@ -97,7 +97,7 @@
+       >>
+     }
+     \\
+-    { \shiftOff \acciaccatura { \stemUp ef,,8 } ef1 ~ | ef1 }
++    { \shiftOff \acciaccatura { ef,,8 } ef1 ~ | ef1 }
+   >>
+   <<
+     {
+@@ -108,7 +108,7 @@
+       >>
+     }
+     \\
+-    { \shiftOff \acciaccatura { \stemUp ef,,8 } ef1 ~ | ef1 }
++    { \shiftOff \acciaccatura { ef,,8 } ef1 ~ | ef1 }
+   >>
+   \break
+   | <cf' ef>1 ( \p ^\senza
+@@ -296,7 +296,7 @@
+   <<
+     { s2 ef }
+     \\
+-    { \acciaccatura { \stemUp af,,8 } \stemDown <c' c'>4 q <bf bf'> ( <af af'> ) }
++    { \acciaccatura { af,,8 } <c' c'>4 q <bf bf'> ( <af af'> ) }
+   >>
+   |
+   <<
+@@ -314,7 +314,7 @@
+   <<
+     { \ignoreClash <ef' g bf ef>2 <c ef g c> | <d f bf d>2 <bf bf'>  }
+     \\
+-    { \shiftOff \acciaccatura { \stemUp ef,8 } ef1 ~ | ef1 }
++    { \shiftOff \acciaccatura { ef,8 } ef1 ~ | ef1 }
+   >>
+   |
+   <<
