@@ -1,0 +1,19 @@
+diff --git i/ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly w/ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly
+index 31239ee13..84e249b72 100644
+--- i/ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly
++++ w/ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly
+@@ -572,12 +572,12 @@ hautIIAA = \relative do' {
+   %--- 1-71
+   s2.*71
+   %--- 72-75
+-  \TUPNOK \tuplet 3/2 { mib8^[ do lab] }    \tuplet 3/2 { lab'[ mib do] }    \tuplet 3/2 { sol'[ mib do] }
++  \TUPNOK \tuplet 3/2 { mib8[ do lab] }    \tuplet 3/2 { lab'[ mib do] }    \tuplet 3/2 { sol'[ mib do] }
+   \tuplet 3/2 { fa[ reb lab] }     \tuplet 3/2 { reb'[ fa, reb] }   \tuplet 3/2 { sib'[ fa reb] }  \TUPNO
+   \tuplet 3/2 { sib'[ mib, reb] }  \tuplet 3/2 { lab'[ mib do] }    \tuplet 3/2 { lab'[ mib do] }
+   \tuplet 3/2 { lab'[ mib do] }    \tuplet 3/2 { sol'[ mib sib] }   \tuplet 3/2 { sol'[ mib sib] }
+   %--- 76-79
+-  \tuplet 3/2 { mib8^[ do lab] }    \tuplet 3/2 { lab'[ mib do] }    \tuplet 3/2 { sol'[ mib do] }
++  \tuplet 3/2 { mib8[ do lab] }    \tuplet 3/2 { lab'[ mib do] }    \tuplet 3/2 { sol'[ mib do] }
+   \tuplet 3/2 { fa[ reb lab] }     \tuplet 3/2 { fa''[ lab, fa] }   \tuplet 3/2 { reb'[ fa, reb] }
+   \tuplet 3/2 { reb'[ lab mib] }   \tuplet 3/2 { do'[ lab mib] }    \tuplet 3/2 { do'[ lab mib] }
+   \tuplet 3/2 { do'[ mib, reb] }   \tuplet 3/2 { sib'[ mib, reb] }  \tuplet 3/2 { sib'[ mib, reb] }

@@ -1,0 +1,13 @@
+diff --git i/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly w/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
+index e0f50c90d..bd9e4a90f 100644
+--- i/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
++++ w/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
+@@ -58,7 +58,7 @@ soprano = \relative do'' {
+   <<
+     { \once\override Voice.Dots #'extra-offset = #'(0.6 . 0.5) fa8. mi16 \once\override Voice.Dots #'extra-offset = #'(0.4 . 0.0) mi8.\prallprall re16 re4 do4}\\
+     {s4 s4 s4 s4}\\
+-    {\once \override NoteColumn #'force-hshift = #0.4 re4 ^\markup {\musicglyph #"scripts.mordent" }  \once \override NoteColumn #'force-hshift = #0.3 dod4 s4 s4 }
++    {re4 ^\markup {\musicglyph #"scripts.mordent" }  dod4 s4 s4 }
+   >>
+   <sol sib>4 la4 la8. sol16 sol8.^\prallprall la16
+   %  15 :
