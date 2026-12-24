@@ -1,0 +1,14 @@
+diff --git a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+index fc421ab84..34152e7b2 100644
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -24,6 +24,9 @@
+ 
+ 
+ \paper {
++  %% Page breaking
++  #(define page-breaking ly:minimal-breaking)
++
+   %% Margins, line width
+   left-margin = 12\mm
+   right-margin = 12\mm

@@ -1,0 +1,30 @@
+diff --git a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+index c0f8f133e..194339e35 100644
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+@@ -107,25 +107,6 @@
+   }
+ }
+ 
+-%% Custom staff groups in MIDI output
+-\midi {
+-  \context {
+-    \Score
+-    \accepts "StaffGroupNoBar"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBar
+-    \accepts "StaffGroupNoBracket"
+-    \accepts "StaffGroup"
+-    \accepts "ChoirStaff"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBracket
+-  }
+-}
+-
+ pageBreakCond =
+ #(define-music-function (location parser paper-sizes) (list?)
+    (if (memq (*paper-size*) paper-sizes)

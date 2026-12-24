@@ -1,0 +1,16 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/includes.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/includes.ily
+@@ -88,13 +88,6 @@
+ %%%
+ 
+ #(define (toplevel-bookpart-handler book-part)
+-   ;; LilyPond 2.26 prints the book title at the start of every
+-   ;; bookpart: hide it in the bookparts after the first one
+-   (if (and (pair? (ly:parser-lookup 'toplevel-bookparts))
+-            (not (module? (ly:book-header book-part))))
+-       (let ((header (make-module)))
+-         (module-define! header 'title #f)
+-         (ly:book-set-header! book-part header)))
+    (map (lambda (score)
+           (ly:book-add-score! book-part score))
+         (reverse! (ly:parser-lookup 'toplevel-scores)))

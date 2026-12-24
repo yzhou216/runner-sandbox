@@ -1,0 +1,14 @@
+diff --git a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+index c0f8f133e..b40d6e576 100644
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+@@ -23,9 +23,6 @@
+ 
+ 
+ \paper {
+-  %% Page breaking
+-  #(define page-breaking ly:minimal-breaking)
+-
+   %% Margins, line width
+   left-margin = 12\mm
+   right-margin = 12\mm
