@@ -1,0 +1,21 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
+index 51ef6e201..436df1afe 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
+@@ -64,13 +64,13 @@ revertBeamedStemLength = {
+         s1
+         s4 \voiceThree c'8\rest
+         \override Voice.Stem #'details #'lengths = #'(3.0)
+-        \tieDown c'8 ~ \revert Voice.Stem #'details #'lengths
+-        \forceBeamedStemLength #1.5 \tieUp c'4 ~ c'8 b ~ |
++        c'8 ~ \revert Voice.Stem #'details #'lengths
++        \forceBeamedStemLength #1.5 c'4 ~ c'8 b ~ |
+         b4 ~ \forceBeamedStemLength #1.0
+         b8 a ~ a4 ~ a8 g ~ |
+         g4.
+         \override Voice.Stem #'details #'lengths = #'(2.5)
+-        \tieDown g8 ~ \revert Voice.Stem #'details #'lengths
++        g8 ~ \revert Voice.Stem #'details #'lengths
+         \voiceTwo \revertBeamedStemLength g a ~ a g ~ |
+         \voiceTwo
+         g f ~ f e ~ e d ~ d4 |

@@ -17,13 +17,12 @@
 # head.  The compare job compares each state with its parent.
 #
 # Run 6: the branch is restacked on treewide/syntax at 36f9cc3f0, with the
-# commits of the sixth fix round (fix-1182j in the bundle).  states.json
-# holds the states and variants that decide its remaining commits:
-# BWV1041 without parts of the manual layout, Chop-28-17 without slur
-# shapes and directions, ArtDeToucherLeClavecin without direction
-# commands and with \voiceThree, the Sym9 breaks and part spacing,
-# and the new minuit_chretiens and quart18 commits.  The strict job runs
-# only when STRICT_PIECES is set.
+# commits of the sixth fix round (fix-1182j in the bundle).  Run 6a
+# engraved the states and variants that decide its commits; run 6b
+# engraves the states of the BWV1041, Chop-28-17, and
+# ArtDeToucherLeClavecin commits after them and three variants of
+# prelude 4, and runs the strict job for the six pieces that the round
+# changes (OLD_HEAD is the head that strict-ci holds them at).
 name: mutopia fix 1182i
 on:
   push:
@@ -37,12 +36,15 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: f2bb458c7b1c62c8ca368cdb0df3878c52f9e293
+  HEAD_SHA: 2a36b67b4d8b91d4251e6a70300996dd371f8a5f
   BASE_SHA: 36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c
-  OLD_HEAD: dad657cc8e78278aa457a7d5db2064894786380c
-  STRICT_SHA: 5470049554650eae86cceb547c80e914b8e65765
-  ONLY: ""
-  STRICT_PIECES: ""
+  OLD_HEAD: 9f79fcc0b148b806ee1a060084955bec686d7c6f
+  STRICT_SHA: 945bd2136a0029e8578084327266a23f361bff29
+  ONLY: "b6-4 b6-5 b6-6 b6-7 b6-8 b6-9 b6-10 b6-11 b6-12 b6-13 c6-5 c6-6 c6-9 c6-10 k6-4 k6-5 k6-6 k6-7 k6-8 k6-9 k6-10 k6-11 k6-12 k6-13 k6-14 k6-15 k6-16 k6-17 k6-18 k6-19 k6-20 k6-21 v-k6-p4t v-k6-p4s v-k6-p4ts"
+  STRICT_PIECES: >-
+    ftp/AdamA/minuit_chretiens ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo
+    ftp/ChopinFF/O28/Chop-28-17 ftp/CouperinF/ArtDeToucherLeClavecin
+    ftp/DonizettiG/quart18 ftp/DvorakA/O95/Sym9
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i
   PIECES: >-
