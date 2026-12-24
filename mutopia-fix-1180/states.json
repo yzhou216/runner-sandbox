@@ -538,5 +538,55 @@
   "patch": "",
   "head": true,
   "pnc": true
+ },
+ {
+  "state": "y-ivcBC",
+  "sha": "1302f614667801dfecbfb92e504e81e18b8f8453",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "y-ivcB",
+  "patch": "variants/ivcBC.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "y-ivcBD",
+  "sha": "1302f614667801dfecbfb92e504e81e18b8f8453",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "y-ivcB",
+  "patch": "variants/ivcBD.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "y-hpb3",
+  "sha": "874c92199bd432b968980992e776570bea7b9db5",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "variant",
+  "parent": "hwv-1-874c921",
+  "patch": "variants/hpb3.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "y-hpb3851",
+  "sha": "874c92199bd432b968980992e776570bea7b9db5",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "variant",
+  "parent": "hwv-1-874c921",
+  "patch": "variants/hpb3851.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "y-hpb5164",
+  "sha": "874c92199bd432b968980992e776570bea7b9db5",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "variant",
+  "parent": "hwv-1-874c921",
+  "patch": "variants/hpb5164.diff",
+  "head": false,
+  "pnc": true
  }
 ]
