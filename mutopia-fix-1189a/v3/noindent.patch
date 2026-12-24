@@ -1,0 +1,32 @@
+diff --git i/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily w/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily
+index d9386b2ef..218aed2a7 100644
+--- i/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily
++++ w/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily
+@@ -213,7 +213,6 @@ inlineScoreExampleConclusionFMaj = \markup {
+       }
+     >>
+     \layout {
+-      indent = 1.2\in
+       ragged-right = ##t
+       \context {
+         \Staff
+@@ -259,7 +258,6 @@ inlineScoreExampleBeginningFMaj = \markup {
+       }
+     >>
+     \layout {
+-      indent = 1.2\in
+       ragged-right = ##t
+     }
+   }
+diff --git i/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily w/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily
+index 1e9215493..54ef15913 100644
+--- i/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily
++++ w/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily
+@@ -879,7 +879,6 @@ inlineScaleRHChromatic = \markup {
+       \bar "|."
+     }
+     \layout {
+-      indent = 0.6\in
+       ragged-right = ##f
+     }
+   }

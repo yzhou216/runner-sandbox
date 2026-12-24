@@ -1,0 +1,13 @@
+diff --git i/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily w/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily
+index d9386b2ef..fa148d82b 100644
+--- i/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily
++++ w/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily
+@@ -352,7 +352,7 @@ inlineScoreExampleBeginningAmin = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneMajorMinorKeys = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {

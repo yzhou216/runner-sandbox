@@ -1,0 +1,112 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Variants of v3 for the fixes of MutopiaProject pull request 1189:
+# engraves each job of mutopia-fix-1189a/v3/jobs.json that
+# mutopia-fix-1189a/v3/run.txt names (all jobs if it is missing) with
+# common/run-variant.sh, then compares the pairs of compare.txt with
+# common/compare-variants.py.  Jobs with "collide": true also get the
+# contact candidates of common/collide.py in evidence/collide/.
+name: mutopia fix 1189a v3
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-fix-1189a-v3.yml
+      - mutopia-fix-1189a/v3/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  ACTOR_DIR: mutopia-fix-1189a/v3
+defaults:
+  run:
+    shell: bash
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.names.outputs.names }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: names
+        run: |
+          if [[ -f $ACTOR_DIR/run.txt ]]; then
+            names=$(grep -v '^#' "$ACTOR_DIR/run.txt" | jq --raw-input --slurp --compact-output 'split("\n") | map(select(length > 0))')
+          else
+            names=$(jq --compact-output 'map(.name)' "$ACTOR_DIR/jobs.json")
+          fi
+          printf 'names=%s\n' "$names" | tee --append "$GITHUB_OUTPUT"
+  engrave:
+    needs: setup
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.setup.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave
+        working-directory: mutopia
+        run: bash ../sandbox/mutopia-fix-1189a/common/run-variant.sh "../sandbox/$ACTOR_DIR" "${{ matrix.name }}"
+      - name: Contacts
+        if: always()
+        working-directory: mutopia
+        run: |
+          # Contact candidates of collide.py for a job with "collide": true
+          jq --exit-status --arg n "${{ matrix.name }}" '.[] | select(.name == $n) | .collide == true' "../sandbox/$ACTOR_DIR/jobs.json" >/dev/null || exit 0
+          [[ -d allpdf && -f evidence.tar ]] || exit 0
+          mkdir -p evidence/collide
+          find allpdf -name '*.pdf' -print0 | sort --zero-terminated |
+            xargs --null --no-run-if-empty nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])' --command python3 -I ../sandbox/mutopia-fix-1189a/common/collide.py evidence/collide
+          tar --append --file=evidence.tar evidence/collide
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ev-${{ matrix.name }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: ev-*
+          path: in
+      - name: Compare
+        run: |
+          mkdir -p out
+          for t in in/*/evidence.tar; do
+            n=$(basename "$(dirname "$t")"); n=${n#ev-}
+            mkdir -p "x/$n"
+            tar --extract --file="$t" --directory="x/$n" evidence
+          done
+          [[ -f $ACTOR_DIR/compare.txt ]] || exit 0
+          grep -v '^#' "$ACTOR_DIR/compare.txt" | while read -r a b; do
+            [[ -n $a && -d x/$a && -d x/$b ]] || continue
+            printf '######## %s vs %s\n' "$a" "$b"
+            python3 -I mutopia-fix-1189a/common/compare-variants.py "x/$a/evidence" "x/$b/evidence"
+          done | tee out/compare.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compare
+          path: out/
+          retention-days: 30
