@@ -1,0 +1,245 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Second fresh review of MutopiaProject/MutopiaProject#1218 (catalog-keys)
+# at 5fa3f06f7.  The engrave jobs engrave the states of
+# mutopia-review-1218b/states.json, each of the three pieces at the parent
+# of its commit, at the commit, and at the head, with the build of the
+# state and LilyPond 2.26.0 of its flake, and measure them (measure.py).
+# The compare job compares each state with its parent (compare.py,
+# crops.py) and compares the published files byte for byte.  The awk job
+# runs the awk program of the check on the test files of corpus.sh with
+# the awk of macOS.  The e2e job engraves scratch pieces at the head
+# (e2e.sh).
+name: mutopia review 1218b
+on:
+  push:
+    paths:
+      - mutopia-review-1218b/run.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 5fa3f06f7b7c392a904b76f57d8ed23f39b15d48
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1218b
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          printf 'matrix=%s\n' "$(jq --compact-output . mutopia-review-1218b/states.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 20
+          path: mutopia
+      - name: Check out the state
+        working-directory: mutopia
+        run: |
+          git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
+          git checkout --quiet "$SHA"
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          git log -1 --format='%H %s'
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces
+          ' 2>&1 | tail -n 40 || true
+          mkdir -p build/logs build/meta dist/ftp
+          tar --create --file=../pdfs.tar "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" || tar --create --file=../pdfs.tar build/logs build/meta
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cat report/status.txt
+          cat report/piece.log | head -n 80 || true
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            # shellcheck disable=SC2016
+            nix shell --impure --expr "$PYENV" --command bash -c '
+              python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report
+            '
+            wc -l report/*.tsv
+          fi
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: report-*
+          path: dl
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pdfs-*
+          path: dl
+      - name: Unpack
+        run: |
+          mkdir -p reports pdfs
+          for d in dl/report-*; do
+            s=${d#dl/report-}
+            mkdir -p "reports/$s"
+            tar --extract --file="$d/report.tar" --directory="reports/$s" --strip-components=1
+          done
+          for d in dl/pdfs-*; do
+            s=${d#dl/pdfs-}
+            mkdir -p "pdfs/$s"
+            tar --extract --file="$d/pdfs.tar" --directory="pdfs/$s"
+          done
+      - name: Compare published files byte for byte
+        run: |
+          mkdir -p out
+          jq --raw-output '.[] | select(.parent != "") | "\(.state) \(.parent) \(.piece)"' "$SESSION/states.json" |
+            while read -r s p piece; do
+              for x in "$s" "$p"; do
+                rm -rf "flat/$x"
+                mkdir -p "flat/$x"
+                for f in "pdfs/$x/dist/ftp/$piece"/*; do
+                  case $f in
+                    *.zip) unzip -q -o "$f" -d "flat/$x/${f##*/}.d" ;;
+                    *) cp "$f" "flat/$x/" ;;
+                  esac
+                done
+              done
+              printf '== %s vs %s\n' "$s" "$p"
+              diff --recursive --brief "flat/$p" "flat/$s" || true
+              for f in $(cd "flat/$s" && find . -name '*.pdf' | sort); do
+                if ! cmp --silent "flat/$p/$f" "flat/$s/$f"; then
+                  printf -- '-- text diff %s\n' "$f"
+                  diff <(nix shell nixpkgs#poppler-utils --command pdftotext -layout "flat/$p/$f" -) \
+                    <(nix shell nixpkgs#poppler-utils --command pdftotext -layout "flat/$s/$f" -) | head -n 20 || true
+                fi
+              done
+            done | tee out/bytes.txt
+      - name: Compare and draw crops
+        run: |
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PYENV" --command bash -c '
+            set -o errexit -o pipefail
+            python3 -I "$SESSION/compare.py" "$SESSION/states.json" reports out
+            bash "$SESSION/crops-all.sh" "$SESSION/states.json" pdfs out
+          '
+          cat out/summary.txt
+      - if: always()
+        run: tar --create --file=out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out.tar
+          retention-days: 30
+  awk:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - name: Run the awk program on the test files
+        run: |
+          set -o errexit
+          sw_vers || true
+          which -a awk
+          awk --version 2>&1 | head -n 2 || awk -version 2>&1 | head -n 2 || true
+          bash "$SESSION/corpus.sh" corpus
+          (cd corpus && find . -type f -name '*.ly' | LC_ALL=C sort | tr '\n' '\0' |
+            KEYS=$'Good\nOther' xargs -0 awk -f "../$SESSION/prog.awk") | LC_ALL=C sort -u >got.txt
+          cat got.txt
+          diff "$SESSION/expected.out" got.txt
+          printf 'no difference\n'
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 20
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave scratch pieces
+        working-directory: mutopia
+        run: |
+          nix develop --command bash "../$SESSION/e2e.sh" ../e2e 2>&1 | tee ../e2e.txt
+      - if: always()
+        run: tar --create --file=e2e.tar e2e e2e.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e
+          path: e2e.tar
+          retention-days: 30
