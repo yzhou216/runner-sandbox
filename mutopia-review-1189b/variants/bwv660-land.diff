@@ -1,0 +1,11 @@
+--- a/ftp/BachJS/BWV660/bwv660/bwv660.ly
++++ b/ftp/BachJS/BWV660/bwv660/bwv660.ly
+@@ -38,7 +38,7 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ shifttiedown    = { \once \override Tie.extra-offset = #'( 0 . -0.4 ) }
+ shifttieup      = { \once \override Tie.extra-offset = #'( 0 . 0.4 ) }
