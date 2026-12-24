@@ -23,6 +23,10 @@ Writes OUT, tab-separated:
   E  PDF  PAGE  X0 Y0 X1 Y1  A...             ink of a grob past the page
   S  PDF  PAGE  X0 Y0 X1 Y1  A...             extent of a StaffSymbol
   U  PDF  PAGE  COUNT                         objects with unknown serials
+  F  PDF  SHARED  MISSES                       font names that more than one
+                                               font object (subset) shared,
+                                               and glyphs whose font name
+                                               named no font of the page
 """
 import collections
 import glob
@@ -131,6 +135,38 @@ class Font:
         return self.cache[gid]
 
 
+def unique_font_names(doc):
+    """Give each font object of DOC a name of its own, X<xref>-<name>, in
+    its BaseFont and the FontName of its descriptors, so that the font name
+    of a text span names one font object even when a page carries two
+    subsets of one font.  Returns the number of font names that more than
+    one font object shared."""
+    seen = collections.defaultdict(set)
+    for xref in range(1, doc.xref_length()):
+        if doc.xref_get_key(xref, "Type") != ("name", "/Font"):
+            continue
+        typ, base = doc.xref_get_key(xref, "BaseFont")
+        if typ != "name":
+            continue
+        clean = base[1:].split("+", 1)[-1]
+        seen[clean].add(xref)
+        tag = f"/X{xref}-{clean}"
+        doc.xref_set_key(xref, "BaseFont", tag)
+        refs = [xref]
+        t, d = doc.xref_get_key(xref, "DescendantFonts")
+        if t == "array":
+            refs += [int(x) for x in d.strip("[]").replace("0 R", " ").split()]
+        elif t == "xref":
+            refs.append(int(d.split()[0]))
+        for r in refs:
+            if r != xref:
+                doc.xref_set_key(r, "BaseFont", tag)
+            t, fd = doc.xref_get_key(r, "FontDescriptor")
+            if t == "xref":
+                doc.xref_set_key(int(fd.split()[0]), "FontName", tag)
+    return sum(1 for v in seen.values() if len(v) > 1)
+
+
 def page_fonts(doc, pno, cache):
     out = {}
     for xref, ext, typ, base, name, enc in doc.get_page_fonts(pno):
@@ -141,8 +177,10 @@ def page_fonts(doc, pno, cache):
             except Exception as e:
                 print("font", base, e, file=sys.stderr)
                 cache[xref] = None
-        out[base.split("+", 1)[-1]] = cache[xref]
+        # Names are unique per font object (unique_font_names): no fallback
+        # to a name without the tag, which could pick another subset
         out[base] = cache[xref]
+        out[base.split("+", 1)[-1]] = cache[xref]
     return out
 
 
@@ -228,6 +266,9 @@ def path_geoms(d):
     return parts[0] if len(parts) == 1 else shapely.union_all(parts)
 
 
+MISSES = [0]
+
+
 def glyph_objects(doc, page, cache):
     fs = page_fonts(doc, page.number, cache)
     out = []
@@ -239,6 +280,8 @@ def glyph_objects(doc, page, cache):
             continue
         s = serial_of(color)
         f = fs.get(span["font"])
+        if f is None and span["font"] not in fs:
+            MISSES[0] += 1
         size = span["size"]
         dx, dy = span["dir"]
         for ucs, gid, (ox, oy), bbox in span["chars"]:
@@ -327,6 +370,9 @@ def main():
             continue
         label = os.path.relpath(pdf, os.path.dirname(os.path.dirname(os.path.dirname(side))))
         doc = pymupdf.open(pdf)
+        shared = unique_font_names(doc)
+        doc = pymupdf.open("pdf", doc.tobytes())
+        MISSES[0] = 0
         real = os.path.join(side, "real-" + name)
         if os.path.exists(real):
             a, b = layout_key(doc), layout_key(pymupdf.open(real))
@@ -395,6 +441,7 @@ def main():
             for (sa, sb), e in agg.items():
                 rows.append(["C", label, str(pno), f"{e[0]:.4f}", f"{e[1]:.2f}", f"{e[2]:.2f}", f"{e[3]:.2f}", f"{e[4]:.2f}",
                              ",".join(sorted(e[5]))] + info(sa) + ext_of(sa) + info(sb) + ext_of(sb))
+        rows.append(["F", label, str(shared), str(MISSES[0])])
     with open(out_path, "w", encoding="utf-8") as f:
         for r in rows:
             f.write("\t".join(r) + "\n")
