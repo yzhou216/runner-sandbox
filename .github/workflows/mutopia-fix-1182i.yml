@@ -15,6 +15,12 @@
 # update commit, and nix fmt at each commit.  The strict job runs make
 # check for the pieces on strict-ci with the piece directories of the
 # head.  The compare job compares each state with its parent.
+#
+# Run 2: the round moves the removal of the \scriptUnderSlur of BWV1041
+# before the removal of page-break-permission, which gives one new tree,
+# bwv-2u.  ONLY engraves it with its parent and child; the trees of the
+# other states and of the head are those of run 1, so the strict job is
+# skipped, and the reproduce job checks nix fmt at each new commit.
 name: mutopia fix 1182i
 on:
   push:
@@ -28,11 +34,11 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: 499c417499515be3c7d4e2028bc206a7441e2620
+  HEAD_SHA: 9013b4ce3d29746c2158656a55c3d2bccd773563
   BASE_SHA: e5db2bfbf97903549c163cb20b9ecb3856cc55f7
   OLD_HEAD: dad657cc8e78278aa457a7d5db2064894786380c
   STRICT_SHA: 5470049554650eae86cceb547c80e914b8e65765
-  ONLY: ""
+  ONLY: "bwv-1 bwv-2u bwv-3"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i
   PIECES: >-
@@ -199,6 +205,7 @@ jobs:
           path: repro.tar
           retention-days: 30
   strict:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 170
     steps:
