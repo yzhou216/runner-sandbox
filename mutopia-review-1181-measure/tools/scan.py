@@ -121,7 +121,8 @@ class Page:
             text = ''.join(chr(c[0]) if 32 <= c[0] < 0xfffd and not font.startswith('Emmentaler')
                            else '{' + names[c[1]] + '}' for c in s['chars'])
             for c in s['chars']:
-                g = glyph_geom(fonts.outline(page, s['font'], c[1]), c[2], s['size'], s['dir'])
+                cs = fonts.outline(page, s['font'], c[1])
+                g = box(*c[3]) if cs is None else glyph_geom(cs, c[2], s['size'], s['dir'])
                 if g.is_empty:
                     continue
                 name = names[c[1]]

@@ -82,6 +82,13 @@ def signed_area(pts):
                for i in range(len(pts))) / 2
 
 
+class SafeNames(list):
+    """Glyph names by glyph index, with a made-up name past the end"""
+
+    def __getitem__(self, gid):
+        return list.__getitem__(self, gid) if 0 <= gid < len(self) else f'g{gid}'
+
+
 class Fonts:
     def __init__(self, doc):
         self.doc, self.fonts, self.cache = doc, {}, {}
@@ -92,19 +99,36 @@ class Fonts:
         for xref, ext, typ, base, *_ in page.get_fonts(full=True):
             if base.split('+', 1)[-1] == name:
                 buf = self.doc.extract_font(xref)[3]
-                cff = CFFFontSet()
-                cff.decompile(io.BytesIO(buf), None)
-                top = cff[cff.fontNames[0]]
-                self.fonts[name] = (top, list(top.charset), top.FontMatrix)
+                try:
+                    cff = CFFFontSet()
+                    cff.decompile(io.BytesIO(buf), None)
+                    top = cff[cff.fontNames[0]]
+                    self.fonts[name] = (top.CharStrings, SafeNames(top.charset), top.FontMatrix)
+                except Exception:
+                    # OpenType or TrueType font; failing that, the glyph
+                    # boxes of the text trace stand for the outlines
+                    try:
+                        from fontTools.ttLib import TTFont
+                        tt = TTFont(io.BytesIO(buf))
+                        upm = tt['head'].unitsPerEm
+                        self.fonts[name] = (tt.getGlyphSet(), SafeNames(tt.getGlyphOrder()),
+                                            [1 / upm, 0, 0, 1 / upm, 0, 0])
+                    except Exception:
+                        self.fonts[name] = (None, SafeNames(), None)
                 return self.fonts[name]
         raise KeyError(name)
 
     def outline(self, page, name, gid):
+        """Return the contours of glyph GID, or None if the font has no
+        outlines that fontTools reads."""
         key = (name, gid)
         if key not in self.cache:
-            top, charset, fm = self.load(page, name)
+            glyphs, charset, fm = self.load(page, name)
+            if glyphs is None or gid >= len(charset):
+                self.cache[key] = None
+                return None
             pen = FlatPen()
-            top.CharStrings[charset[gid]].draw(pen)
+            glyphs[charset[gid]].draw(pen)
             cs = [[(fm[0] * x + fm[2] * y + fm[4], fm[1] * x + fm[3] * y + fm[5]) for x, y in c]
                   for c in pen.contours]
             self.cache[key] = cs
