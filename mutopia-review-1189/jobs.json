@@ -1380,5 +1380,26 @@
    "h-c9643fe9b.patch",
    "h-cd1d1f51b.patch"
   ]
+ },
+ {
+  "name": "v5-rach04-tuplet",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "RachmaninoffS/O23/rach-prelude23-04"
+  ],
+  "patches": [
+   "v5-rach04-tuplet.patch"
+  ]
+ },
+ {
+  "name": "v5-0036b-rule",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "BachJS/BWV36b/bwv0036b"
+  ],
+  "patches": [
+   "0036b-nostaffsize.patch",
+   "v4-0036b-syscount.patch"
+  ]
  }
 ]
