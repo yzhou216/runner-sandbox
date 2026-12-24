@@ -10,9 +10,8 @@
 # on, each state of mutopia-fix-1220/states.json: a commit of the bundle,
 # or an update commit of the bundle with a patch, which gives the parent
 # and the commit of each change made before that update with the update
-# applied, and the variants that test other orders.  They run the catalog
-# checks for the piece and measure the PDFs and MIDI files (measure.py,
-# tagline.py).  The reproduce job runs convert-ly 2.26.0 and nix fmt on
+# applied.  They run the catalog checks for the piece and measure the
+# PDFs and MIDI files (measure.py, tagline.py).  The reproduce job runs convert-ly 2.26.0 and nix fmt on
 # the parents of the new update commits (reproduce.sh) and nix fmt at
 # each new commit (fmtcheck.sh).  The compare job compares each state
 # with its parent, compares the MIDI with that of the old site
@@ -36,7 +35,7 @@ env:
   PUSHED_SHA: f060ae2dfdd6234f8e7baf5267b461eb405904e3
   MASTER_SHA: d3de81b29086be3399c10c38981746f092b582c2
   NEW_BASE: 3e610b4e984ff7c49f73dc3d76639181239d349b
-  NEW_HEAD: 404f830a2837dd3f4d5edfaa93ccc2d6b25b9b24
+  NEW_HEAD: afb77a4c1bce87e11a6eb811f4313c060c865033
   BUNDLE_REF: refs/heads/tmp-fix1220-bundle
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1220
@@ -185,8 +184,8 @@ jobs:
         run: |
           mkdir -p ../repro
           nix develop --command bash "../$SESSION/reproduce.sh" ../repro \
-            b3b9fd02467815229a7ea4c9cd60fe09279e98e7:GershwinG/rialto_ripples \
-            718bed55a9fafce1ea2dcd905aa5d622bfea7daf:VivaldiA/O8/autumn
+            6c9d723b912f5a9778dd89a36e4829ee6af6b375:GershwinG/rialto_ripples \
+            263e828466e2d9bd01a2fc9a04751536f9b1b361:VivaldiA/O8/autumn
           head -n 100 ../repro/*.stat
           cat ../repro/*.diff | head -n 300
       - name: Run nix fmt at each commit
