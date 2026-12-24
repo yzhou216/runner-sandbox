@@ -4,9 +4,10 @@
 
 # Fixes of MutopiaProject/MutopiaProject#1181, round 10: engraving of states,
 # with LilyPond 2.26.0 and the build of each commit, of the states listed
-# in mutopia-fix-1181-r10/states.txt (NAME|COMMIT|PIECES|OVERLAY, where
+# in mutopia-fix-1181-r10/states.txt (NAME|COMMIT|PIECES|OVERLAY|COLOR, where
 # OVERLAY names a directory of mutopia-fix-1181-r10/variants whose ftp/
-# replaces files of the commit).
+# replaces files of the commit, and a nonempty COLOR engraves with the
+# settings of mutopia-fix-1181-r10/colors.ly).
 name: mutopia fix 1181 r10
 on:
   push:
@@ -34,7 +35,7 @@ jobs:
       - id: m
         run: |
           matrix=$(jq --raw-input --slurp --compact-output \
-            'split("\n") | map(select(length > 0) | split("|") | {name: .[0], sha: .[1], pieces: .[2], overlay: .[3]}) | {include: .}' \
+            'split("\n") | map(select(length > 0) | split("|") | {name: .[0], sha: .[1], pieces: .[2], overlay: .[3], color: .[4]}) | {include: .}' \
             mutopia-fix-1181-r10/states.txt)
           printf 'matrix=%s\n' "$matrix" >>"$GITHUB_OUTPUT"
           jq . <<<"$matrix" | head -20
@@ -51,6 +52,7 @@ jobs:
       SESSION: ../sandbox/mutopia-fix-1181-r10
       PIECES: ${{ matrix.pieces }}
       OVERLAY: ${{ matrix.overlay }}
+      COLOR: ${{ matrix.color }}
     defaults:
       run:
         shell: bash
@@ -72,6 +74,11 @@ jobs:
           mkdir -p logs
           if [[ -n $OVERLAY ]]; then
             cp --recursive -- "$SESSION/variants/$OVERLAY/ftp/." ftp/
+          fi
+          if [[ -n $COLOR ]]; then
+            settings=$(realpath -- "$SESSION/colors.ly")
+            sed --in-place "s|opts=(--loglevel=WARNING --define-default=no-point-and-click|opts=(--loglevel=WARNING --define-default=include-settings=$settings --define-default=no-point-and-click|" build-aux/engrave-piece.sh
+            grep --count include-settings build-aux/engrave-piece.sh
           fi
           find ftp -xtype l -print -delete
           {
