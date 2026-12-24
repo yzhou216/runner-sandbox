@@ -30,7 +30,7 @@ env:
   HEAD_SHA: f060ae2dfdd6234f8e7baf5267b461eb405904e3
   BASE_SHA: 807f8d30b81361a1ca94fc79812e1cc05e21babb
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  ONLY: ""
+  ONLY: "a1 a2 a3 a1-nobrk a1-nohs a2-nohs a2-nobrk a3-nohs"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1220d
   PIECES: >-

@@ -458,5 +458,55 @@
   "patch": "",
   "prep": "",
   "head": false
+ },
+ {
+  "state": "a1-nobrk",
+  "sha": "ed1416cf9169d9b761de3bb4286e7e87d9a83eee",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "a1",
+  "patch": "variants/a1-nobrk.diff",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a1-nohs",
+  "sha": "ed1416cf9169d9b761de3bb4286e7e87d9a83eee",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "a1",
+  "patch": "variants/a1-nohs.diff",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a2-nohs",
+  "sha": "2e18c3ea8eb11440140ddfba5b5ec33c3a423e07",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "a2",
+  "patch": "variants/a2-nohs.diff",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a2-nobrk",
+  "sha": "2e18c3ea8eb11440140ddfba5b5ec33c3a423e07",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "a2",
+  "patch": "variants/a2-nobrk.diff",
+  "prep": "autumn",
+  "head": false
+ },
+ {
+  "state": "a3-nohs",
+  "sha": "b5bdcb073ab3836c2027356203444ffae976a3c4",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "a3",
+  "patch": "variants/a3-nohs.diff",
+  "prep": "autumn",
+  "head": false
  }
 ]
