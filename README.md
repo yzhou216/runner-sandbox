@@ -31,3 +31,17 @@ mutopia/2026-12-24-review-1188b-r3 so as not to cancel round 2.
   RehearsalMark.padding, or the spacing variables respaces the scores
   and removes some contacts (and adds others).
 - No ink past the page edge in vDstaff or vHstaff.
+
+## Run 51669753360: rescan with glyphs resolved per font object
+
+scan.py gave each font object a name of its own (`X<xref>-<name>`) before
+scanning, so that a glyph takes its outline from its own subset; every PDF
+had at least one font name shared by two subsets, and no glyph named a font
+the page lacked (evidence/fonts.tsv).  The rescan only removes contacts,
+all with a LyricText, LyricHyphen, LyricExtender, or TextScript glyph on one
+side: head David score 435 (A4) and 425 (letter), was 468 and 475; David
+parts 635 and 618, was 653 and 632; Hippolyte 929 and 920, was 999 and
+1000; vDstaff 1563 and 1545; vHstaff 5522 and 5520.  The variant deltas of
+vDxo, vDfscs, vHfsc, vHrmp, vDbn, vHbn, vDspc, vHspc, vDpad*, and vHpad keep
+their removed contacts; only the counts of added contacts in the respacing
+variants change.
