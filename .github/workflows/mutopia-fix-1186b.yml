@@ -7,14 +7,14 @@
 # treewide/entries, with LilyPond 2.26.0 and the build of the tree, which
 # engraves each piece in the A4 and letter runs.
 #
-# engrave  engraves the 49 pieces of the pull request at the head of the
-#          series (tree.sh head) and at its base, treewide/entries, with
-#          a lilypond that labels each run in the log (wrap.sh); the pnc
+# engrave  engraves the pieces of group g4, the two pieces whose files
+#          differ from those of run 51325841688 of the old head
+#          53700f5c9, at the head of the series (tree.sh head), with a
+#          lilypond that labels each run in the log (wrap.sh); the pnc
 #          mode turns on point-and-click (pnc.sh) for the scan.  Compares
 #          the MIDI with the files that mutopiaproject.org publishes and
-#          with those of review run 50806902780 of the old head
-#          c1293b0b5, and measures the staff gaps and the margins of
-#          every PDF.
+#          with those of run 51325841688, and measures the staff gaps and
+#          the margins of every PDF.
 # scan     scans every page of the PDFs of the pnc mode for collisions
 #          (collide.py, scan.py), in 8 shards; bwv721, which is landscape,
 #          after turning its pages (rotscan.py).
@@ -32,7 +32,7 @@ permissions:
   actions: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  REVIEW_RUN: 50806902780
+  PREVIOUS_RUN: 51325841688
   PDFPY: '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.numpy p.scipy p.fonttools])'
 defaults:
   run:
@@ -46,13 +46,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tree: head, mode: plain, group: g1 }
-          - { tree: head, mode: plain, group: g2 }
-          - { tree: head, mode: plain, group: g3 }
-          - { tree: head, mode: pnc, group: g1 }
-          - { tree: head, mode: pnc, group: g2 }
-          - { tree: head, mode: pnc, group: g3 }
-          - { tree: base, mode: plain, group: all }
+          - { tree: head, mode: plain, group: g4 }
+          - { tree: head, mode: pnc, group: g4 }
     env:
       SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1186b
       TREE: ${{ matrix.tree }}
@@ -123,22 +118,24 @@ jobs:
           status=0
           python3 -I "$SESSION/compare.py" published dist/ftp ../pieces.txt logs/compare || status=$?
           printf 'compare-published %s\n' "$status" | tee --append logs/checks.txt
-      - name: Download the MIDI of the review run
+      - name: Download the MIDI of the previous run
         if: always() && matrix.mode == 'plain' && matrix.tree == 'head'
         uses: actions/download-artifact@v8
         with:
-          name: evidence-merge-plain-${{ matrix.group }}
-          run-id: ${{ env.REVIEW_RUN }}
+          pattern: evidence-head-plain-*
+          run-id: ${{ env.PREVIOUS_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: mutopia/review
-      - name: Compare the MIDI with the review run
+      - name: Compare the MIDI with the previous run
         if: always() && matrix.mode == 'plain' && matrix.tree == 'head'
         run: |
           mkdir -p review/x
-          tar --extract --file=review/evidence.tar --directory=review/x
+          for t in review/*/evidence.tar; do
+            tar --extract --file="$t" --directory=review/x dist
+          done
           status=0
-          OLD_LABEL=review python3 -I "$SESSION/compare.py" review/x/dist/ftp dist/ftp ../pieces.txt logs/compare-review || status=$?
-          printf 'compare-review %s\n' "$status" | tee --append logs/checks.txt
+          OLD_LABEL=previous python3 -I "$SESSION/compare.py" review/x/dist/ftp dist/ftp ../pieces.txt logs/compare-previous || status=$?
+          printf 'compare-previous %s\n' "$status" | tee --append logs/checks.txt
       - name: Measure the staff gaps and the margins of every PDF
         if: always() && matrix.tree == 'head'
         run: |

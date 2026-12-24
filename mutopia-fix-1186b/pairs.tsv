@@ -23,7 +23,6 @@ jpsfotf-soprano	parent	SousaJP/JPSFotF: refer to \sopranoSax in the soprano saxo
 jpsfotf-update	parent	SousaJP/JPSFotF: update to LilyPond 2.26	SousaJP/JPSFotF
 rum-cantando	revert	AlbenizIMF/O71/Rumores_de_la-caleta: remove the offset of a cantando	AlbenizIMF/O71/Rumores_de_la-caleta
 arch-hpdown	parent	ArchangelskyA/archangelsky-let-us-hasten: remove \hpDown	ArchangelskyA/archangelsky-let-us-hasten
-arch-dtdownextra	parent	ArchangelskyA/archangelsky-let-us-hasten: remove \dtDownExtra	ArchangelskyA/archangelsky-let-us-hasten
 arch-tsdown	parent	ArchangelskyA/archangelsky-let-us-hasten: remove \tsDown	ArchangelskyA/archangelsky-let-us-hasten
 arch-hphalfdown	parent	ArchangelskyA/archangelsky-let-us-hasten: remove \hpHalfDown	ArchangelskyA/archangelsky-let-us-hasten
 ii10-hpdown	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove \hpDown of 10-cherubic	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
@@ -31,8 +30,6 @@ ii10-dtdown	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove \dtDow
 ii10-dynoffsets	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove five DynamicText offsets of 10-cherubic	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
 ii12-hpdown	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove \hpDown of 12-nicene-creed	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
 ii12-hpdownextra	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove \hpDownExtra of 12-nicene-creed	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
-ii12-dtdown	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove \dtDown of 12-nicene-creed	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
-ii12-dtdownextra	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove \dtDownExtra of 12-nicene-creed	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
 ii12-hpoffsets	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove seven Hairpin offsets of 12-nicene-creed	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
 ii15-hpdown	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove \hpDown of 15-it-is-truly-meet	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
 ii15-dtdown	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove \dtDown of 15-it-is-truly-meet	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
@@ -57,3 +54,5 @@ rum-prall	patch	AlbenizIMF/O71/Rumores_de_la-caleta: remove the offset of a pral
 rum-dims	revert	AlbenizIMF/O71/Rumores_de_la-caleta: remove the offsets of two dim. texts	AlbenizIMF/O71/Rumores_de_la-caleta
 ii04-dynoffset	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove a DynamicText offset of 04-only-begotten	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
 ii07-mark	parent	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove a RehearsalMark offset of 07-little-entrance	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
+ii12-keep	patch	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy: remove seven Hairpin offsets of 12-nicene-creed	Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy
+arch-keep	patch	ArchangelskyA/archangelsky-let-us-hasten: remove \hpHalfDown	ArchangelskyA/archangelsky-let-us-hasten

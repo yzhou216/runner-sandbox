@@ -41,65 +41,11 @@ jobs:
       fail-fast: false
       matrix:
         pair:
-          - rumores-forced
-          - elcapitan-forced
-          - nielsen-beatlength
-          - suleika-beatlength
-          - roberday1-tie
-          - roberday4-tie
-          - fs3-split
-          - dv-dls
-          - dv-pocket
-          - dv-rename
-          - d733-1
-          - d733-2
-          - d733-3
-          - d899-2
-          - d899-4
-          - d733-1-labels
-          - d733-2-labels
-          - d733-3-labels
-          - dv-pococresc
-          - dv-cover
-          - eduardo-drums
-          - jpsfotf-soprano
-          - jpsfotf-update
-          - rum-cantando
-          - arch-hpdown
-          - arch-dtdownextra
           - arch-tsdown
           - arch-hphalfdown
-          - ii10-hpdown
-          - ii10-dtdown
-          - ii10-dynoffsets
-          - ii12-hpdown
-          - ii12-hpdownextra
-          - ii12-dtdown
-          - ii12-dtdownextra
           - ii12-hpoffsets
-          - ii15-hpdown
-          - ii15-dtdown
-          - ii15-bracket
-          - ii17-hpdown
-          - ii17-dtdown
-          - dv-solo
-          - dv-solo-p
-          - dv-m1-trombone
-          - dv-m1-corno
-          - dv-m1-timpani
-          - dv-m2-trombone
-          - dv-m2-corno
-          - dv-m2-timpani
-          - dv-m3-corno
-          - dv-m4-trombone
-          - dv-m4-corno
-          - dv-upcase
-          - rum-hairpins
-          - rum-mf
-          - rum-prall
-          - rum-dims
-          - ii04-dynoffset
-          - ii07-mark
+          - ii12-keep
+          - arch-keep
     env:
       SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1186b
       PAIR: ${{ matrix.pair }}
