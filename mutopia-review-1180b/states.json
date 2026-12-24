@@ -1,0 +1,731 @@
+[
+ {
+  "state": "hwv-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "hwv-1-8e85c4a",
+  "sha": "8e85c4ad2a8ba42cf3ae7b949984b9f7459e8735",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "commit",
+  "parent": "hwv-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "hwv-2-a7701c6",
+  "sha": "a7701c6dea20c2aca9f73bfff2b565cdf39f9e2a",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "commit",
+  "parent": "hwv-1-8e85c4a",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "hwv-3-26a1cf8",
+  "sha": "26a1cf89804981179ecfc6dfd335c9079711910a",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "commit",
+  "parent": "hwv-2-a7701c6",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "hwv-4-a6ec27b",
+  "sha": "a6ec27be5b48e464be5e0aa2eb9ebd385a4f838c",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "commit",
+  "parent": "hwv-3-26a1cf8",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "hwv-5-3bcb6f2",
+  "sha": "3bcb6f2f1691af367d08a083076cca04f09a5fe6",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "commit",
+  "parent": "hwv-4-a6ec27b",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "hor3-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "HoretzkyF/horetzky3",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "hor3-1-be90405",
+  "sha": "be904052173986f3f2ba8aff596ad9634b49c85f",
+  "piece": "HoretzkyF/horetzky3",
+  "kind": "commit",
+  "parent": "hor3-0",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "hor56-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "HoretzkyF/horetzky56",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "hor56-1-3d60699",
+  "sha": "3d606996d864e42ba49ac06720991ca9d6a410f3",
+  "piece": "HoretzkyF/horetzky56",
+  "kind": "commit",
+  "parent": "hor56-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "hor56-2-2fc3e1d",
+  "sha": "2fc3e1d02ee67b470da159cce3b58f595cf93c9f",
+  "piece": "HoretzkyF/horetzky56",
+  "kind": "commit",
+  "parent": "hor56-1-3d60699",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "fan-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "fan-1-0f6fbbe",
+  "sha": "0f6fbbe38bce5a55a366b18b9780a8884fa546fc",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "commit",
+  "parent": "fan-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "fan-2-1cde37b",
+  "sha": "1cde37b615333725fd5c6eb50be1e8af60c93f61",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "commit",
+  "parent": "fan-1-0f6fbbe",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "fan-3-8a133ea",
+  "sha": "8a133ea226d31956ad7b2d60cd65492b14bbd1c4",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "commit",
+  "parent": "fan-2-1cde37b",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "fan-4-e2dc720",
+  "sha": "e2dc7209b1d403039bef6afc9bfee46e518d0885",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "commit",
+  "parent": "fan-3-8a133ea",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "mf-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "MozartWA/KV620/magicflute-17-aria",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "mf-1-004e01b",
+  "sha": "004e01b230cc60b83fa70fc34a64a967d1b35362",
+  "piece": "MozartWA/KV620/magicflute-17-aria",
+  "kind": "commit",
+  "parent": "mf-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "mf-2-f221b08",
+  "sha": "f221b081d614892b4f74a5b16f6c0d7d692fd15a",
+  "piece": "MozartWA/KV620/magicflute-17-aria",
+  "kind": "commit",
+  "parent": "mf-1-004e01b",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "pict-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-1-172b53e",
+  "sha": "172b53e13e90bbbfed87772f2bbef12d23d33298",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-2-def9422",
+  "sha": "def9422cef1abb9571173405aeab43412e79494b",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-1-172b53e",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-3-f416464",
+  "sha": "f416464cf0e5f01f26fc82765ca661ff585cda9d",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-2-def9422",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-4-7fe453a",
+  "sha": "7fe453a97b4e457fd641b6f7f4c07a961e2c083c",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-3-f416464",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-5-fa08d8e",
+  "sha": "fa08d8ee17c2abf60301959bc7aead80013d9424",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-4-7fe453a",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-6-0d5c54a",
+  "sha": "0d5c54aa5104edf0ffe73609150f5f1332968d45",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-5-fa08d8e",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-7-d311dae",
+  "sha": "d311dae3f63a427bfaa7209b34cc80b645490b09",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-6-0d5c54a",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-8-eb3ba3f",
+  "sha": "eb3ba3f61476efa7c59a6d0ec0bfad1cdea9b72f",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-7-d311dae",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-9-5026c4a",
+  "sha": "5026c4a5f114779e12496bfd5e8c41aef9fae64a",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-8-eb3ba3f",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-10-1b2c5b8",
+  "sha": "1b2c5b816eb53221aa99470e87a2ef450cf9fc83",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-9-5026c4a",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-11-82d529b",
+  "sha": "82d529babbefaf33d3839077407bc7baa73651da",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-10-1b2c5b8",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-12-5569466",
+  "sha": "55694668f0976045d2b1c6a3643623ec108a1064",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-11-82d529b",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-13-cf0d7fa",
+  "sha": "cf0d7fac30fc2effd913f54be158109b1cee4a1d",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-12-5569466",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-14-c411f95",
+  "sha": "c411f95f003149c29d5a243fb76871c0ae04be5f",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-13-cf0d7fa",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-15-2176763",
+  "sha": "2176763dc1dfacf304d5b075be7ab1f72d3efbc9",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-14-c411f95",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-16-71615fb",
+  "sha": "71615fb6bbe13e6114e53b9f49aa29aeb448724a",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-15-2176763",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-17-ef93dc3",
+  "sha": "ef93dc3fc27e02585a0b3ceb6a64ceb2ebe58452",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-16-71615fb",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "pict-18-53ed6e2",
+  "sha": "53ed6e200247320e2738ad153761211f74e4abcb",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "commit",
+  "parent": "pict-17-ef93dc3",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "rach-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rach-1-122ce28",
+  "sha": "122ce28d7f12d408e8507efc8872c3c37343b2c5",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "commit",
+  "parent": "rach-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rach-2-2282c8b",
+  "sha": "2282c8bf7f92ccc34b4accc2c7c417d4546dd0ad",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "commit",
+  "parent": "rach-1-122ce28",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rach-3-42df796",
+  "sha": "42df796fde01bd07ca0b73d6a9e6763313de7830",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "commit",
+  "parent": "rach-2-2282c8b",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rach-4-a019001",
+  "sha": "a019001715dbcee24d7b398ed7a16929977b099a",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "commit",
+  "parent": "rach-3-42df796",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rach-5-617c31d",
+  "sha": "617c31d4abf32c5d3871439c3be909bdadf52510",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "commit",
+  "parent": "rach-4-a019001",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rach-6-37b0bbc",
+  "sha": "37b0bbc45d5a54ffdc879a16569403c1f498eb6b",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "commit",
+  "parent": "rach-5-617c31d",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rach-7-7805521",
+  "sha": "7805521da35425bd9bd46903313ff4cfee3895c2",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "commit",
+  "parent": "rach-6-37b0bbc",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rach-8-67f94d6",
+  "sha": "67f94d69df97cd0b3b8ad691e0e5343e4aca3ab6",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "commit",
+  "parent": "rach-7-7805521",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rach-9-483d697",
+  "sha": "483d69789a40a621344b028f73ae5d349c8e87a2",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "commit",
+  "parent": "rach-8-67f94d6",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rach-10-e752cc3",
+  "sha": "e752cc3e1496dc11ccccb8ca889c8c8f34f7599c",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "commit",
+  "parent": "rach-9-483d697",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "erl-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "SchubertF/D328/Erlkoenig_alt",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "erl-1-188400d",
+  "sha": "188400d0e8cb511dd3bb233377ef5fda6d71a281",
+  "piece": "SchubertF/D328/Erlkoenig_alt",
+  "kind": "commit",
+  "parent": "erl-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "erl-2-b6568b5",
+  "sha": "b6568b5ff745a19d64cc8994d75099d0ee83767f",
+  "piece": "SchubertF/D328/Erlkoenig_alt",
+  "kind": "commit",
+  "parent": "erl-1-188400d",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "erl-3-374d4c6",
+  "sha": "374d4c6434e0803aff1a0c2804caea6f4d4f976c",
+  "piece": "SchubertF/D328/Erlkoenig_alt",
+  "kind": "commit",
+  "parent": "erl-2-b6568b5",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "erl-4-85288c3",
+  "sha": "85288c32bc00c701941d96678e99c44813e21e11",
+  "piece": "SchubertF/D328/Erlkoenig_alt",
+  "kind": "commit",
+  "parent": "erl-3-374d4c6",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "erl-5-2e80c36",
+  "sha": "2e80c36c8077fe323a0c3cb98a66426b4a5a9948",
+  "piece": "SchubertF/D328/Erlkoenig_alt",
+  "kind": "commit",
+  "parent": "erl-4-85288c3",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "erl-6-365757e",
+  "sha": "365757e7a6fbf1df04ac00d4b4b3edd3ed19228a",
+  "piece": "SchubertF/D328/Erlkoenig_alt",
+  "kind": "commit",
+  "parent": "erl-5-2e80c36",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "erl-7-2eb9d48",
+  "sha": "2eb9d481cf4eefd5bc4220d6fbc02d65011976e3",
+  "piece": "SchubertF/D328/Erlkoenig_alt",
+  "kind": "commit",
+  "parent": "erl-6-365757e",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "claro-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "TarregaF/claro-de-luna",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "claro-1-eeb55a7",
+  "sha": "eeb55a73ed67455cbd24cdd43d9cee176f69b0f9",
+  "piece": "TarregaF/claro-de-luna",
+  "kind": "commit",
+  "parent": "claro-0",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "cond-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "cond-1-002c57e",
+  "sha": "002c57e258467dbb25fc0cfe0680ba712cf83067",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "commit",
+  "parent": "cond-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "cond-2-baf2714",
+  "sha": "baf2714c5ccd0d4523abe911dd39be05931411c5",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "commit",
+  "parent": "cond-1-002c57e",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "cond-3-b8db9d7",
+  "sha": "b8db9d79208b8ff11f5e3aafe1d07b9393133c03",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "commit",
+  "parent": "cond-2-baf2714",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "cond-4-9c3d715",
+  "sha": "9c3d7150f722f5ef45374a853162450bc2b1b23b",
+  "piece": "TitelouzeJ/Titelouze-Conditor_alme_siderum-1er_verset",
+  "kind": "commit",
+  "parent": "cond-3-b8db9d7",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "veni-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "TitelouzeJ/Veni_Creator-1er_verset",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "veni-1-b1c25c9",
+  "sha": "b1c25c9ae338237adeda4dabbd0fbba30c83088f",
+  "piece": "TitelouzeJ/Veni_Creator-1er_verset",
+  "kind": "commit",
+  "parent": "veni-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "veni-2-83544a3",
+  "sha": "83544a302cf6d4626479630364916aba709f6f5f",
+  "piece": "TitelouzeJ/Veni_Creator-1er_verset",
+  "kind": "commit",
+  "parent": "veni-1-b1c25c9",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "veni-3-ba74ee8",
+  "sha": "ba74ee80442866899c47ae92b00cece2d623f2f8",
+  "piece": "TitelouzeJ/Veni_Creator-1er_verset",
+  "kind": "commit",
+  "parent": "veni-2-83544a3",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "trav-0",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "trav-1-f8c00d4",
+  "sha": "f8c00d4b15f34cb57af4565250e106c6cb5ace8e",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "commit",
+  "parent": "trav-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "trav-2-fad0508",
+  "sha": "fad050852e2282661d78ea05ddbd6ff93a14c3ab",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "commit",
+  "parent": "trav-1-f8c00d4",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "trav-3-273072d",
+  "sha": "273072d2e4e8b7b57e43d6021a475fad6dbc7b7c",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "commit",
+  "parent": "trav-2-fad0508",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "trav-4-ee15466",
+  "sha": "ee15466cdc07568c8a53fe9a8fbf17b8b95b9ec2",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "commit",
+  "parent": "trav-3-273072d",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "hwv-v-pb38",
+  "sha": "8e85c4ad2a8ba42cf3ae7b949984b9f7459e8735",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "variant",
+  "parent": "hwv-1-8e85c4a",
+  "patch": "mutopia-review-1180b/patches/hwv-pb38.patch",
+  "head": false
+ },
+ {
+  "state": "hwv-v-pb51",
+  "sha": "8e85c4ad2a8ba42cf3ae7b949984b9f7459e8735",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "variant",
+  "parent": "hwv-1-8e85c4a",
+  "patch": "mutopia-review-1180b/patches/hwv-pb51.patch",
+  "head": false
+ },
+ {
+  "state": "hwv-v-pb64",
+  "sha": "8e85c4ad2a8ba42cf3ae7b949984b9f7459e8735",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "variant",
+  "parent": "hwv-1-8e85c4a",
+  "patch": "mutopia-review-1180b/patches/hwv-pb64.patch",
+  "head": false
+ },
+ {
+  "state": "hwv-v-pb3851",
+  "sha": "8e85c4ad2a8ba42cf3ae7b949984b9f7459e8735",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "variant",
+  "parent": "hwv-1-8e85c4a",
+  "patch": "mutopia-review-1180b/patches/hwv-pb3851.patch",
+  "head": false
+ },
+ {
+  "state": "hwv-v-pb3864",
+  "sha": "8e85c4ad2a8ba42cf3ae7b949984b9f7459e8735",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "variant",
+  "parent": "hwv-1-8e85c4a",
+  "patch": "mutopia-review-1180b/patches/hwv-pb3864.patch",
+  "head": false
+ },
+ {
+  "state": "hwv-v-pb5164",
+  "sha": "8e85c4ad2a8ba42cf3ae7b949984b9f7459e8735",
+  "piece": "HandelGF/HWV370/hwv370",
+  "kind": "variant",
+  "parent": "hwv-1-8e85c4a",
+  "patch": "mutopia-review-1180b/patches/hwv-pb5164.patch",
+  "head": false
+ },
+ {
+  "state": "hor56-v-vp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "HoretzkyF/horetzky56",
+  "kind": "variant",
+  "parent": "hor56-0",
+  "patch": "mutopia-review-1180b/patches/hor56-vp.patch",
+  "head": false
+ },
+ {
+  "state": "hor56-v-vc",
+  "sha": "3d606996d864e42ba49ac06720991ca9d6a410f3",
+  "piece": "HoretzkyF/horetzky56",
+  "kind": "variant",
+  "parent": "hor56-v-vp",
+  "patch": "mutopia-review-1180b/patches/hor56-vc.patch",
+  "head": false
+ }
+]

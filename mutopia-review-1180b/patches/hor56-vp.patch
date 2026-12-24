@@ -1,0 +1,11 @@
+--- a/ftp/HoretzkyF/horetzky56/horetzky56.ly	2026-12-24 05:02:46.040639178 -0800
++++ b/ftp/HoretzkyF/horetzky56/horetzky56.ly	2026-12-24 05:02:46.043639124 -0800
+@@ -113,7 +113,7 @@
+   <d fs,>4 <d fs,> <e cs> <e cs> |
+   a4. fs8 d[ d d8. cs16]|
+   b4 <<{<g' e,>2}\\{b,4 a}>> e'8. cs16 |
+-  <<{<d d,>2}\\{fs,8[ a fs a]}>> r4 \bar "||" \mark \fermataMarkup
++  <<{<d d,>2}\\{fs,8[ a fs a]}>> r4 \bar "||" \mark \markup \fermata
+ 
+   d8. e16 |
+   <fs d>4 <fs d> <fs d> <g e>8. <fs d>16 |
