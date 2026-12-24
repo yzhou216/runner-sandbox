@@ -267,7 +267,7 @@ jobs:
               nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/classify.py" \
                 "reports/$state/contacts.tsv" "pdfs/$state/dist/ftp/$piece" "out/collisions/$state.tsv"
               nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/crops.py" \
-                "pdfs/$state/dist/ftp/$piece" "out/collisions/$state.raw.tsv" "out/collisions/$state"
+                "pdfs/$state/dist/ftp/$piece" "out/collisions/$state.raw.tsv" "out/collisions/$state.crops"
             done | tee out/collisions/summary.txt
       - name: Crops
         run: |
