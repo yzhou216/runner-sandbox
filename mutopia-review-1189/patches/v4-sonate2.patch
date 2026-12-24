@@ -1,0 +1,11 @@
+diff --git a/ftp/RegerM/O42/sonate2/sonate2-lys/music.2.ly b/ftp/RegerM/O42/sonate2/sonate2-lys/music.2.ly
+--- a/ftp/RegerM/O42/sonate2/sonate2-lys/music.2.ly
++++ b/ftp/RegerM/O42/sonate2/sonate2-lys/music.2.ly
+@@ -82,7 +82,6 @@
+   % under it, and between the notes instead of above them:
+   % First, the setup:
+   \once \override TextScript.avoid-slur = #'inside
+-  \once \override TextScript.outside-staff-priority = ##f
+   % Now here are the notes that this applies to, with the sharp symbol
+   % and the turn symbol both contained within a markup column:
+   <gs= e' b' b'>8(^\markup \tiny \override #'(baseline-skip . 1)

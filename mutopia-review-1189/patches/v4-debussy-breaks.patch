@@ -1,0 +1,77 @@
+diff --git a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-defs.ily b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-defs.ily
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-defs.ily
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-defs.ily
+@@ -3,7 +3,7 @@
+ %--------Definitions for Debussy Prelude 1
+ staffUp = \change Staff = "upper"
+ staffDown = \change Staff = "lower"
+-mBreak = { \break }
++mBreak = { }
+ ten = \tenuto
+ hideP = \tweak #'stencil ##f \p
+ hidePP = \tweak #'stencil ##f \pp
+diff --git a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+@@ -73,7 +73,6 @@
+   <d fs>32 <c e> <bf d>8. ] ) ~ q8
+   \tweak TupletNumber.Y-offset #-2
+   \tuplet 3/2 { <af c>16 ( <bf d> <af c> } |
+-  \break
+   \acciaccatura { <fs bf>8 } <e af>4. )
+   \tuplet 3/2 { <fs bf>16^- ( q^- <e af>^- } |
+   \acciaccatura { <fs bf>8 } <e af>2 ) ~ |
+@@ -114,7 +113,6 @@
+     <af af,>32 [ <bf bf,> <df df,> <ef ef,> <af df, af>8 ] ~
+   }
+   \stringSpanner "Cédez" { q16 <ef ef,>_. <df df,>_. <bf bf,>_. ) } |
+-  \break
+   \stringSpanner "Très retenu" {
+     <df, df,>32 ( ef <ef ef,>8 <gf gf,>16 )
+     <df df,>32 ( ef <ef ef,>8. ) |
+@@ -636,7 +634,6 @@
+       \voiceThree s4.
+       \autoBeamOff \crossStaff {
+         af''32 _( bf af gf ) |
+-        \break
+         af32 _( bf af gf ) s4. |
+       } \autoBeamOn
+     }
+diff --git a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily
+@@ -43,14 +43,12 @@
+   \override BreathingSign.text = \markup { \musicglyph "scripts.caesura.straight" }
+   <des ees ges bes>8-. <bes c ees ges>-. \clef bass <ges bes des ees>-.
+   <ees ges bes c>-.^\markup{"Cédez"} <des ees ges bes>2--) \breathe |
+-  \break
+   \clef treble
+   \ottava #1 <des''' ees ges bes>8-.(^\markup{"a tempo"} <bes c ees ges>-. <ges bes des ees>-. <ees ges bes c>-.
+   \ottava #0 <des ees ges bes>8-. <bes c ees ges>-. <ges bes des ees>-. <ees ges bes c>-. |
+   <des ees ges bes>8-. <bes c ees ges>-. \clef bass <ges bes des ees>-.
+   <ees ges bes c>-.^\markup{"Cédez"} <des ees ges bes>2--) \breathe |
+ 
+-  \break
+   \tuplet 6/4 {
+     \staffDown \once\stemUp bes,16 \staffUp ces'\( ^\markup{"a tempo"} bes' ces bes ces, \staffDown \once\stemUp bes \staffUp ces bes' ces bes ces,
+     \clef treble
+@@ -125,7 +123,6 @@
+   \stemDown <ges'' des bes ges>16->\([ <ges, des bes ges>
+   \staffDown\stemUp <des, bes ges des>8]\) \staffUp <ges des bes ges>2.~^-^^ |
+   q4 <fes ces>^-^( des^- <fes ces>^-) |
+-  \break
+ 
+   % 30 & 31
+   \stemDown <ges'' des bes ges>16->\([ <ges, des bes ges>
+diff --git a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/debussy-L117-prels.ly b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/debussy-L117-prels.ly
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/debussy-L117-prels.ly
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/debussy-L117-prels.ly
+@@ -79,7 +79,7 @@
+       \fill-line { \abs-fontsize #12 "CD 125" }
+       \fill-line { \abs-fontsize #12 "L.117" }
+     }
+-  }  \pageBreak
++  }
+ 
+   %-- Table of Contents
+   \markuplist \table-of-contents

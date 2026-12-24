@@ -1,0 +1,39 @@
+diff --git a/ftp/BachJS/BWV682/bwv682/bwv682.ly b/ftp/BachJS/BWV682/bwv682/bwv682.ly
+--- a/ftp/BachJS/BWV682/bwv682/bwv682.ly
++++ b/ftp/BachJS/BWV682/bwv682/bwv682.ly
+@@ -55,7 +55,7 @@
+ sopran = {
+   \new Voice \relative h' {
+     \global
+-    \partial 4 \once \override TextScript.extra-offset = #'( -3.4 . 0 )
++    \partial 4 
+     h4^\markup { \normalsize \bold   "Canto fermo in Canone" }
+     h8~ h32 c h a g4.\prall( fis16 g)
+     a32( fis16.) e32( g16.) fis32( e dis16) c'8~ c16 h a8~
+@@ -121,7 +121,7 @@
+     \tuplet 3/2 { a16 h-. c-. c-. h-. a-. } h2~
+     \tuplet 3/2 { h16 cis!-. d-. d-. cis-. h } h32( ais16.) cis32( h16.) h8 e~
+     \halsdown \tuplet 3/2 { \tupletDown \td e16 d_. cis_. \td cis_. d_. e_. } d4~ d8 cis~
+-    \tuplet 3/2 { \td cis16 h_. ais_. \td h_. cis_. d_. } fis,8 e\rest \tuplet 3/2 { \once \override TupletNumber.extra-offset = #'( 0 . -0.4 ) e16\rest e_. fis_. \td g_. fis_. e_. }
++    \tuplet 3/2 { \td cis16 h_. ais_. \td h_. cis_. d_. } fis,8 e\rest \tuplet 3/2 { e16\rest e_. fis_. \td g_. fis_. e_. }
+     fis8 e\rest e\rest g!~ g16 fis8 e16
+     %% Takt 55 ==================================================
+     d4~ d32 cis16. e32( d16.) \tuplet 3/2 { \td e16_. g_. fis_. \td e_. d_. cis_. }
+@@ -212,7 +212,7 @@
+     g2.
+     %% Takt 40 ==================================================
+     fis2.
+-    \once \override Tie.staff-position = #4.5 e2.~
++    e2.~
+     e4 dis2
+     e2 f4\rest
+     s2.
+@@ -355,7 +355,7 @@
+     c32( e a16) r8 r cis!32( h16.) dis32( cis16.) e32( dis16.)
+     e32( g,16.) fis32( e16.) d!32( cis16.) h32( ais16.) cis32( h16.) d32( cis16.)
+     %% Takt 75 ==================================================
+-    d8 r \tuplet 3/2 { r16 d-. e-. \once \override TupletNumber.extra-offset = #'( 0.3 . 0.1 ) fis-. gis-. a-. } h8 gis!\prall
++    d8 r \tuplet 3/2 { r16 d-. e-. fis-. gis-. a-. } h8 gis!\prall
+     \tuplet 3/2 { \tu a16-. g!-. f-. e-. d-. c-. } h16 a8 es'16~ es d8 c!16
+     \halsup h32( a g16) g'8~ g8. fis!32 e fis4
+     \tuplet 3/2 { \tu e16^.  g^. fis^. \tu e^. dis^. e^. } a4~ a16 g fis8~

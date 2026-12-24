@@ -1,0 +1,303 @@
+diff --git a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-mus.ily b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-mus.ily
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-mus.ily
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-mus.ily
+@@ -8,7 +8,7 @@
+   \shiftOn
+   d4 d ees                                    | % 3
+   \timeSigParenth \numericTimeSignature
+-  \time 4/4 \shapeSlurTwo
++  \time 4/4 
+   e4^( f8^.) <f'bes f'>-.[(-\hidePP <d a'd>-.
+   <a d a'>-.<f a d f>-.<g bes d g>-.]      | % 4
+   \mBreak
+@@ -20,11 +20,11 @@
+   \mBreak
+   a'8\rest <f g g'>4-.<f g g'>-.<f g g'>8-.   | % 8
+   \timeSigParenth \numericTimeSignature \time 4/4
+-  a8\rest <f g g'>4-. \shapeSlurThi <f bes f'>8-.[\(-\hideMF
++  a8\rest <f g g'>4-. <f bes f'>8-.[\(-\hideMF
+   <d a'd>-.<a d a'>-.<f a d f>-. \shiftOff \ignoreClashOnce <g bes d g>-.] | % 9
+   <e g c e>-.[<d f a d>-.<d f bes d>-.<c e g c>-.] \stemNeutral <f a c f>2\)\ten | % 10
+   \bar "||" \timeSigParenth \timeSigShowBeg \time 3/4 \stemUp
+-  \shapeSlurCin <g'g'>4\ten\(-\hidePP <f f'>8.
++  <g'g'>4\ten\(-\hidePP <f f'>8.
+   \moveScriptOne <d d'>16(^\legendTwo <c c'>8.) <bes bes'>16( | %11
+   <g g'>8.) <f f'>16( \moveNoteOne <d d'>2)\) | %12
+   \shapeSlurSix <c''c'>4\(<bes bes'>8.<g g'>16(<f f'>8.)<ees ees'>16( | %13
+@@ -83,9 +83,9 @@
+   <g g,>8.( <c c,>16) \shapeSlurSep <c d c,d>4.(-\hideF
+   <e e,>8[ <g, a,g>8. <c c,>16])         | %16
+   \mBreak
+-  <c d c,d>8.( <e e,>16 <g, a,g>4) \shapeSlurNint <c c,>\ten~\( | %17
++  <c d c,d>8.( <e e,>16 <g, a,g>4) <c c,>\ten~\( | %17
+   <c c,>4. <d d,>4-\hideP <f f,>8\)          | %18
+-  \shapeSlurTwen <c c,>4.\( <d d,>4 <f f,>8\)| %19
++  <c c,>4.\( <d d,>4 <f f,>8\)| %19
+   <c c,>2._\ten-\hidePP                      | %20
+   s2. s2.                                    | %21-22
+   g,8\rest <bes'f>4_. <des aes>_. <f c>8_.   | %23
+@@ -106,7 +106,7 @@
+     <f g> <f g> <f g>                          | % 3
+     <f g> \shiftNoteNone <f bes>8
+   }
+-  \staffUp \stemDown \alignBeamOne \shapeSlurTwe
++  \staffUp \stemDown \alignBeamOne 
+   <d''bes f d>_.[_(-\hidePP <a f d a>_. \staffDown
+   <f,a d f>_.<d a' d>_.<g bes d>_.])     | % 4
+   s2. \stemUp                                | % 5
+@@ -115,8 +115,8 @@
+   }            | % 6
+   bes!4 \crossStaff {
+     b8. c16 cis8.f16       | % 7
+-    \shapeSlurTwUn <f g>8._( a16) \shapeSlurTwUn
+-    <f g>8._( a16) \shapeSlurTwUn <f g>8._( a16) | % 8
++     <f g>8._( a16) 
++    <f g>8._( a16) <f g>8._( a16) | % 8
+     <f g>8._( bes16) <bes f>8
+   } \staffUp \alignBeamQtr
+   \shapeSlurTre \stemDown <d' bes f d>_.[_\(-\hideMF
+@@ -209,10 +209,10 @@
+   \clef treble
+   f,8\rest <a'e a,>4_. <c!g c,>_. <e b e,>8_.|%24
+   \clef bass <bes,,,!bes,!>4 s e8\rest \moveDynOct
+-  \brokenHairpin \shapeSlurEigt <f f,>8_._\pp_(\> | %25
++  \brokenHairpin <f f,>8_._\pp_(\> | %25
+   \mBreak
+   <bes!bes,!>4)_\! s e,8\rest \moveDynOct
+-  \shapeSlurNov <f f,>8_._\pp_(                   | %26
++  <f f,>8_._\pp_(                   | %26
+   <bes!bes,!>2) \moveDynOct \shapeSlurNov \moveDynSixt
+   \lengthenHairpin <f f,>4_._(_\ppp_\>               | %27
+   <bes bes,>2)\! <f f,>4_.                           | %28
+diff --git a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+@@ -106,7 +106,7 @@
+   \set tieWaitForNote = ##t
+   \stringSpanner "Serrez" { af16 ( [ c bf d ] ) af16 ~ ( c bf d ) ~ } |
+   <d af>8 r \clef bass s4 |
+-  s8 -\tweak X-offset #-7 -\tweak Y-offset #5 ^\markup \huge "En animant"
++  s8 ^\markup \huge "En animant"
+   s s af32^- bf af gf |
+   af32^- bf af gf ef4^-
+   \stringSpanner "Emporté" {
+@@ -126,8 +126,6 @@
+   \barNumberCheck #48
+   \key c \major
+   r8
+-  -\tweak X-offset #-7.2
+-  -\tweak Y-offset #-5
+   _\markup \override #'(baseline-skip . 2.0) \tiny \italic
+   \column { "(comme un très" "léger glissando)" }
+   <<
+@@ -137,7 +135,7 @@
+     \new Voice {
+       \voiceTwo
+       \scaleDurations 4/11 {
+-        \staffDown \stemUp \shapeSlurNine fs,,=16. ( \graceOn
++        \staffDown \stemUp fs,,=16. ( \graceOn
+         \set stemLeftBeamCount = #3
+         \set stemRightBeamCount = #1
+         gs32
+@@ -160,7 +158,7 @@
+     \new Voice {
+       \voiceTwo
+       \scaleDurations 4/11 {
+-        \staffDown \stemUp \shapeSlurTen af,,=16. ( \graceOn
++        \staffDown \stemUp af,,=16. ( \graceOn
+         \set stemLeftBeamCount = #3
+         \set stemRightBeamCount = #1
+         bf32
+@@ -186,7 +184,7 @@
+     \new Voice {
+       \voiceTwo
+       \scaleDurations 4/11 {
+-        \staffDown \stemUp \shapeSlurTwelve fs,,=16. ( \graceOn
++        \staffDown \stemUp fs,,=16. ( \graceOn
+         \set stemLeftBeamCount = #3
+         \set stemRightBeamCount = #1
+         gs32
+@@ -213,7 +211,7 @@
+     \new Voice {
+       \voiceTwo
+       \scaleDurations 4/11 {
+-        \staffDown \stemUp \shapeSlurThirteen af,,=16. ( \graceOn
++        \staffDown \stemUp af,,=16. ( \graceOn
+         \set stemLeftBeamCount = #3
+         \set stemRightBeamCount = #1
+         bf32
+@@ -366,7 +364,7 @@
+       \voiceOne
+       r8 \clef treble <af, e c af>8-. ( <bf fs d bf>-. <c af e c>-. ~ |
+       q4 <d bf fs d>4-- ) ~ |
+-      q8 \shapeSlurEight <e c af e>-. \( <d bf fs d>-. <c af e c>-. |
++      q8 <e c af e>-. \( <d bf fs d>-. <c af e c>-. |
+       <bf fs d bf>16-. <af e c af>-. <bf fs d bf>4-- ( <af e c af>8 ) \)
+     }
+     \new Staff \with { createSpacing = ##f \omit TimeSignature } {
+@@ -396,7 +394,7 @@
+   \bar "||"
+ 
+   \key bf \minor
+-  \shapeSlurSeven af32 [ ( bf af gf \staffDown
++  af32 [ ( bf af gf \staffDown
+   <<
+     {
+       \voiceTwo \stemUp ef8 ) ] ~ ef4
+@@ -405,7 +403,7 @@
+       \voiceOne
+       \scaleDurations 4/14 {
+         \staffDown
+-        \shapeSlurSix ef32 [ \(
++        ef32 [ \(
+         \graceOn gf af bf df \staffUp \stemDown \clef treble
+         ef \< gf af bf df ] \stemUp ef gf af bf \graceOff
+       }
+@@ -425,7 +423,7 @@
+       \subGroupThirtySecond
+       \scaleDurations 4/19 {
+         \staffDown
+-        \shapeSlurFive ef32 [ ^\(
++        ef32 [ ^\(
+         \graceOn gf af bf
+         \set stemRightBeamCount = #1
+         df
+@@ -530,7 +528,7 @@
+       \voiceThree
+       \mergeDifferentlyDottedOn
+       \scaleDurations 8/12 {
+-        \stemUp \shapeSlurFourteen fs16. _( [
++        \stemUp fs16. _( [
+         \set stemLeftBeamCount = #3
+         \set stemRightBeamCount = #1
+         \graceOn
+@@ -545,7 +543,7 @@
+         \graceOff \staffDown s
+       }
+       \scaleDurations 8/12 {
+-        \stemUp \shapeSlurFourteen fs,,16. _( [
++        \stemUp fs,,16. _( [
+         \set stemLeftBeamCount = #3
+         \set stemRightBeamCount = #1
+         \graceOn
+@@ -561,7 +559,7 @@
+       }
+       |
+       \scaleDurations 8/12 {
+-        \stemUp \shapeSlurFourteen fs,,16. _( [
++        \stemUp fs,,16. _( [
+         \set stemLeftBeamCount = #3
+         \set stemRightBeamCount = #1
+         \graceOn
+@@ -718,9 +716,9 @@
+   s16 \< s s s \! s \< s s s \! |
+   s2 ^\markup { \italic "dim. molto" } |
+   s8 \p s s \dynamicAdjustThree s \mf |
+-  s8 s32 s -\tweak extra-offset #'(1 . -2) -\cres
+-  s -\tweak extra-offset #'(0 . 7) ^\rapide
+-  s -\tweak extra-offset #'(2 . 0) -\molto s8  s \mf \< |
++  s8 s32 s -\cres
++  s ^\rapide
++  s -\molto s8  s \mf \< |
+   s8 s -\tweak X-offset #-2 \f s -\tweak extra-offset #'(0 . -1) -\molto \> s |
+   s16 \p \< s8. s16 \piuP \> s8 s16 \! |
+   s16 \p \< s8. s16 \piuP \> s8 s16 \! |
+diff --git a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily
+@@ -22,7 +22,6 @@
+ upperOne = \relative c' {
+   \tupletSpan 4
+   \tuplet 6/4 {
+-    \override TextScript.outside-staff-priority = ##f
+     \staffDown bes16 \staffUp ces\( bes' ces bes ces,^\legendOne \repeat unfold 3 { \staffDown bes16 \staffUp ces bes' ces bes ces, } |
+     \omit TupletNumber \omit TupletBracket
+     \repeat unfold 3 { \staffDown bes16 \staffUp ces bes' ces bes ces, } \staffDown bes16 \staffUp ces bes' ces bes\) ces, |
+@@ -270,12 +269,10 @@
+         \staffDown\stemUp bes ces \staffUp\stemDown bes' ces bes ces,
+         \staffDown\stemUp bes ces \staffUp\stemDown bes' ces bes ces, |
+ 
+-        \once\override NoteColumn.force-hshift=0.5
+         \staffDown\stemUp bes ces \staffUp\stemDown bes' ces bes ces,
+         \repeat unfold 2 { \staffDown\stemUp bes ces \staffUp\stemDown bes' ces bes ces, }
+         \staffDown\stemUp bes ces \staffUp\stemDown bes' ces bes ces, |
+ 
+-        \once\override NoteColumn.force-hshift=0.5
+         \staffDown\stemUp bes ces \staffUp\stemDown bes' ces bes ces,
+         \repeat unfold 2 { \staffDown\stemUp bes ces \staffUp\stemDown bes' ces bes ces, }
+         \staffDown\stemUp bes ces \staffUp\stemDown bes' ces bes ces, |
+@@ -290,7 +287,7 @@
+   % 58 & 59
+   \tuplet 3/2 {
+     \omit TupletNumber \omit TupletBracket
+-    \staffDown\stemUp \once \override NoteColumn.force-hshift=0.5 bes8_.( ces_. \staffUp\stemDown <bes'' bes,>8~--\arpeggio)
++    \staffDown\stemUp bes8_.( ces_. \staffUp\stemDown <bes'' bes,>8~--\arpeggio)
+   } q2. |
+   r1^\fermata \bar "|."
+ }
+@@ -314,16 +311,16 @@
+ 
+   <<
+     {
+-      \voiceOne bes4)-\shape #'((0.0 . 0.0) (0.0 . 1.0) (0 . 1.0) (0 . 0.0)) (
+-      \acciaccatura{ ges'16[ ees]} des4) bes-\shape #'((0.0 . 0.0) (0.0 . 1.0) (0 . 1.0) (0 . 0.0)) (
++      \voiceOne bes4)(
++      \acciaccatura{ ges'16[ ees]} des4) bes(
+       \acciaccatura{f'16[ eeses]} des4)
+     } \\
+     { \voiceTwo bes4~ bes8 r bes4_-~ bes8 r}
+   >> |
+   <<
+     {
+-      \voiceOne bes4-\shape #'((0.0 . 0.0) (0.0 . 1.0) (0 . 1.0) (0 . 0.0)) (
+-      \acciaccatura{ ges'16[ ees]} des4) bes-\shape #'((0.0 . 0.0) (0.0 . 1.0) (0 . 1.0) (0 . 0.0)) (
++      \voiceOne bes4(
++      \acciaccatura{ ges'16[ ees]} des4) bes(
+       \acciaccatura{f'16[ eeses]} des4)
+     } \\
+     { \voiceTwo bes4~ bes8 r bes4_-~ bes8 r}
+@@ -361,7 +358,7 @@
+   % 17 & 18
+   <<
+     { \voiceOne ges'4( aes) ges4( aes) } \\
+-    { \stemDown \repeat unfold 2 { \once \override NoteColumn.force-hshift = 0.5  des,8..( eeses32 \once\hideNotes ees4) } } \\
++    { \stemDown \repeat unfold 2 { des,8..( eeses32 \once\hideNotes ees4) } } \\
+     { \stemDown \repeat unfold 2 { beses8_. s8 eeses4 } }
+   >>
+   \stemDown \repeat unfold 4 { bes8_. s8 } |
+@@ -532,8 +529,8 @@
+ midDynamics = {
+   \override DynamicTextSpanner.style = #'none
+   s8\pp s8*7 s1*5 s8\pp s8*7 s4*3 s16 s16\< s16 s16\!
+-  s8\pp s8*7 s8-\tweak #'Y-offset #-0.2 \> s8 s8\! s8 s2 s8\pp s8*7 s8 \> s8 s16\! s16 s8 \< s4 s4\! |
+-  s8\p s8 s16 s16-\tweak #'Y-offset #-0.6 \< s16 s16\! s2 |
++  s8\pp s8*7 s8\> s8 s8\! s8 s2 s8\pp s8*7 s8 \> s8 s16\! s16 s8 \< s4 s4\! |
++  s8\p s8 s16 s16\< s16 s16\! s2 |
+   s1 | s8\pp s8*7 | s4 s32 s32\< s4 s8 s32 s32\! s4 |
+   s1 | s8\pp s8*7 | s1 |  s4 s4\< s16*7 s16\! |
+   s1 | s8\pp s8*7 |
+@@ -541,11 +538,11 @@
+   s8\pp s8*7 | s1 |
+   s16\< s8*6 s16\! s8 |
+   % 28
+-  s16-\tweak #'X-offset #-2.0 \f\< s16\! s8 s2.\p |
+-  s4 s4 -\tweak #'X-offset #-2.0 \pp\> s4 s8. s16\! |
+-  s16-\tweak #'X-offset #-2.0 \f\< s16\! s8 s4\p s16-\tweak #'X-offset #-2.0 \f\< s16\! s8 s4\p |
++  s16\f\< s16\! s8 s2.\p |
++  s4 s4 \pp\> s4 s8. s16\! |
++  s16\f\< s16\! s8 s4\p s16\f\< s16\! s8 s4\p |
+   s16 \f\< s16\! s8 s2.\p |
+-  s4 s4-\tweak #'X-offset #-2.0 \pp\> s4 s8 s8\! |
++  s4 s4\pp\> s4 s8 s8\! |
+   s16-\tweak #'X-offset #-2.0 \f\< s16\! s8 s4\p s16\f\< s16\! s8 s4\p |
+   s16-\tweak #'X-offset #-2.0 \f\< s16\! s2. s8 |
+   s8 s8-\tweak #'Y-offset #-1.0 \dim s8 s4\! s8-\markup{\italic "molto"} s4 |
+@@ -566,7 +563,7 @@
+   \tuplet 3/2 { s8\< s8\! s8 } s2.\p |
+   \tuplet 3/2 { s8\< s8\! s8 } s2.\p |
+   s4 s2.\pp |
+-  s2 s2-\tweak #'X-offset #-4.0 -\XpiuPP |
++  s2 s2-\XpiuPP |
+   s1\ppp
+   s1
+ }

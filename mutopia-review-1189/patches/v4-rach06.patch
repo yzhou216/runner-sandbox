@@ -1,0 +1,186 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+@@ -182,7 +182,7 @@
+   r2 r8
+   <<
+     \relative c'' {
+-      \oD <g g'>4(\p -\tweak to-barline ##f \< <aes aes'>8 |
++      \oD <g g'>4(\p \< <aes aes'>8 |
+       <bes bes'>2\!)
+     }
+     \\
+@@ -215,7 +215,7 @@
+   r8
+   <<
+     \relative c'' {
+-      \oD <g g'>8\p -\tweak to-barline ##f \<(
++      \oD <g g'>8\p \<(
+       <aes aes'> <a a'> | <bes bes'>2\!)
+     } \\
+     \relative c'' { \separateDottedNote \oD ees4.\p | <ees g>2 }
+@@ -224,8 +224,8 @@
+   <<
+     \relative c'' {
+       \temporary \omit DynamicText
+-      <g g'>8(-\tweak X-offset -1.5 \p\<
+-      <aes aes'> <a a'>)-\tweak X-offset 1.5 \mp |
++      <g g'>8(\p\<
++      <aes aes'> <a a'>)\mp |
+       <a a'>(\> <c c'>
+       \oneVoice \once \stemUp <bes bes'>4\!~ \voiceOne q8)
+       \basicSlur <d d'>\p\<( <ees ees'> <f f'>\! |
+@@ -249,7 +249,7 @@
+   r8
+   <<
+     \relative c'' {
+-      \oD <bes bes'>4\p -\tweak to-barline ##f \<(
++      \oD <bes bes'>4\p \<(
+       <c c'>8 | <d d'>2\!)
+     }
+     \\
+@@ -284,29 +284,25 @@
+   <<
+     \relative c'' {
+       \temporary \omit DynamicText
+-      <aes aes'>8-\tweak X-offset -2 \p\<( <b b'>
++      <aes aes'>8\p\<( <b b'>
+       \once \override TextScript.layer = 3
+       \once \override TextScript.whiteout = ##t
+-      \once \override TextScript.outside-staff-priority = ##f
+-      <des des'>-\tweak X-offset 2 \mp_\whiteoutMaskOne
+-      <c c'>) <des des'>( <d d'>-\tweak height 0.5 \>
+-      <aes' f'>-\tweak X-offset 2 \p |
++      <des des'>\mp_\whiteoutMaskOne
++      <c c'>) <des des'>( <d d'>\>
++      <aes' f'>\p |
+       <ees ees'>)\noBeam
+-      \shape #'(() ((0 . 2)(0 . 2)(0 . 2)(0 . 2))) Slur
+       <g, g'>( <aes aes'> <a a'>
+       <bes_~ bes'^~>2 |
+       q8) \oH <a a'>\<( <bes bes'> <d d'> <c c'>4. <d d'>8 |
+ 
+       \barNumberCheck 16
+       <ees ees'>)\noBeam
+-      \shape #'(() ((0 . 2) (0 . 2) (0 . 1.5) (0 . 1.5))) Slur
+       <c c'>( <des des'> <d d'>
+       <ees_~ ees'^~>2 |
+       q8) <d d'>( <ees ees'> <g g'> <f f'>4. <fis fis'>8 |
+       \oneVoice <g b f' g>)\noBeam\mf \voiceOne <a, a'>(\mp \oH <b b'>\<
+       \once \override TextScript.layer = 3
+       \once \override TextScript.whiteout = ##t
+-      \once \override TextScript.outside-staff-priority = ##f
+       <c c'>_\whiteoutMaskTwo
+       <d d'> <ees ees'> <f f'> <fis fis'> | \oneVoice
+ 
+@@ -362,14 +358,8 @@
+         \relative c'' {
+           \voiceTwo
+           \hshift -0.5 \oD f8\p~
+-          \once \override Stem.Y-offset = 1
+-          \once \override Stem.length =
+-          #(lambda(grob) (+ 2 (ly:stem::calc-length grob)))
+           \hshift 1.4 f4~
+           \once \override TieColumn.tie-configuration = #'((3.8 . -1))
+-          \once \override Stem.Y-offset = 1
+-          \once \override Stem.length =
+-          #(lambda(grob) (+ 2 (ly:stem::calc-length grob)))
+           \hshift -0.15 f4
+         }
+         \new Voice \with {
+@@ -414,27 +404,24 @@
+       <ees bes>4 r \skip 2 |
+ 
+       \barNumberCheck 28
+-      r8 bes'16\((\pp_\ms c) ees-\tweak padding 0.9 _\md f fis aes
++      r8 bes'16\((\pp_\ms c) ees_\md f fis aes
+       g ees8 des16 c ces bes ees\) |
+       r8
+       \temporary \override Beam.positions = #'(-4.5 . -4)
+       ees,16\((_\ms f)
+       \revert Beam.positions
+-      \once \override Beam.positions = #'(-3 . -3)
+-      ees'-\tweak padding 1.5 _\md bes c f
++      ees'_\md bes c f
+       ees c8 bes16 aes bes c g\) |
+       r8
+-      \shape #'((0 . -0.5)(0 . -0.5)(0 . 0)(0 . 0)) PhrasingSlur
+       c,16\((_\ms e)
+-      f-\tweak padding 3 _\md g aes bes
++      f_\md g aes bes
+       c aes8 g16 aes f bes bes,\) |
+ 
+       \barNumberCheck 31
+       \skip 2 r8 \oH ees'(--\< d-- des)-- |
+       c4(\mf bes~ bes8) aes4(\tenutoAlt g8)\tenutoAlt |
+       \temporary \override NoteColumn.ignore-collision = ##t
+-      \shape #'((0.6 . 0)(0.4 . 0)(0.2 . 0)(0 . 0)) Slur
+-      \once \override Slur.positions = #'(-5 . -4) g4( f~ f8) e4( ees8) |
++      g4( f~ f8) e4( ees8) |
+       \revert NoteColumn.ignore-collision
+       \once \override Slur.positions = #'(-3 . -5)
+       \oH ees4(\tenutoAlt\> d~ d8) ees( e f)\p |
+@@ -532,8 +519,8 @@
+   \barNumberCheck 9
+   \basicSlur g,(\p d' e fis g aes a c
+   bes \ct d e fis g ees g a |
+-  bes g d fis g\< bes c cis)-\tweak X-offset 2 \mp
+-  d(\> bes g f-\tweak X-offset 1 \p ees f ees d |
++  bes g d fis g\< bes c cis)\mp
++  d(\> bes g f\p ees f ees d |
+   ees d cis d \cb bes g \oD ees\mf des)
+   c( g' \oH bes\> des \flattenBeam c bes e, c,) |
+ 
+@@ -557,7 +544,6 @@
+ 
+   \barNumberCheck 17
+   c g)
+-  \shape #'((0 . 0)(0 . -1)(0 . -0.5)(0 . 0)) Slur
+   \basicSlur f( c' ees g bes aes)
+   \basicSlur <c, ees,>( \ct f aes des c aes8 c,16) |
+   \cb <f b, d,>8\arpeggio\noBeam\mf g16(\mp f \oH ees\< d c d
+@@ -594,7 +580,6 @@
+       g ees bes d f ees c bes
+       aes g c bes~ bes) aes( g ges |
+       f[ bes,,) r
+-      \once \override Slur.positions = #'(3 . 0)
+       bes'(] f' bes c ees
+       des bes~ bes)
+       \once \override Slur.positions = #'(0 . 4)
+@@ -602,9 +587,6 @@
+ 
+       \barNumberCheck 26
+       e) d( ees e f e f fis g ges g aes)
+-      \once \override VoiceFollower.bound-details =
+-      #'((right (attach-dir . -1) (padding . 1.5))
+-         (left  (attach-dir .  1) (padding . 1.5)))
+       \showStaffSwitch \toRH <ces d>4 |
+       \hideStaffSwitch \toLH ees,,16 bes' ees f g aes a c
+       bes ees f g \once \override Beam.auto-knee-gap = 0 bes
+@@ -619,7 +601,7 @@
+       e( f aes) |
+       % EDITORIAL NOTE: Gutheil & Muzyka editions disagree at ending
+       % note of cross-staff slur; following Muzyka edition (E♭)
+-      \basicSlur \shape #'((0 . 0)(2 . 0)(-2 . -5)(0 . 0)) Slur
++      \basicSlur 
+       g16_( bes ees g aes \toRH a bes ees)
+       \change Staff="LH" \oneVoice
+       r \oH g,,(\< a c bes ees f fis) \voiceOne |
+@@ -628,17 +610,11 @@
+       <g des ees,>16(\tenutoAlt\arpeggio\mf
+       f8 e16) f16(\tenutoAlt fes8 ees16)
+       d16(\tenutoAlt des8 c16~ c) ces( bes a)
+-      \once \override VoiceFollower.bound-details =
+-      #'((right (attach-dir . -1) (padding . 2.0))
+-         (left  (attach-dir .  1) (padding . 2.0)))
+       \showStaffSwitch \toRH <aes c>4-- \hideStaffSwitch \skip 2. |
+       \toLH \oH c16(\tenutoAlt\> ces8 bes16) ces(\tenutoAlt bes8 a16)
+       aes( g fis g aes g aes a)\p |
+ 
+       \barNumberCheck 35
+-      \once \override VoiceFollower.bound-details =
+-      #'((right (attach-dir . -1) (padding . 1.0))
+-         (left  (attach-dir .  1) (padding . 2.0)))
+       \showStaffSwitch \toRH <f' bes, g>2.--\arpeggio
+       \hideStaffSwitch \change Staff="LH" \voiceTwo
+       ees16 g,( aes a) |

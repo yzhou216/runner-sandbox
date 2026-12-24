@@ -1,0 +1,27 @@
+diff --git a/ftp/BachJS/BWV652/bwv652/bwv652.ly b/ftp/BachJS/BWV652/bwv652/bwv652.ly
+--- a/ftp/BachJS/BWV652/bwv652/bwv652.ly
++++ b/ftp/BachJS/BWV652/bwv652/bwv652.ly
+@@ -164,10 +164,10 @@
+     \global
+     \halsup
+     \partial 4 h4\rest
+-    \once \override MultiMeasureRest.staff-position = #6 R2.
+-    \once \override MultiMeasureRest.staff-position = #4 R2.
+-    \once \override MultiMeasureRest.staff-position = #4 R2.
+-    \once \override MultiMeasureRest.staff-position = #4 R2.
++    R2.
++    R2.
++    R2.
++    R2.
+     %% Takt  5 ==================================================
+     h4\rest h\rest g
+     h4 a4.\downprall g8
+@@ -412,7 +412,7 @@
+     s2.*186
+     s2 h8\rest \stemUp h
+     \shiftOn c4 e,\rest e8\rest e
+-    fis4 \clef "alto" f,\rest f8\rest \once \override Stem.length = #6.3 fis
++    fis4 \clef "alto" f,\rest f8\rest fis
+     %% Takt 190 =================================================
+     g4 a\rest c8\rest h
+     c4 a\rest c8\rest e

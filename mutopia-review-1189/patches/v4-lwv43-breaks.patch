@@ -1,0 +1,93 @@
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ACmusicienne/global.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ACmusicienne/global.ily
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ACmusicienne/global.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ACmusicienne/global.ily
+@@ -1,5 +1,5 @@
+ \key re \minor
+ \time 2/2
+ s1*9 \firstAndSecondTime s1 s1
+-\break \bar ".|:-|" s1*17 \firstAndSecondTime s1*2 s1
++\bar ".|:-|" s1*17 \firstAndSecondTime s1*2 s1
+ \bar "|."
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AKaTrois/global.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AKaTrois/global.ily
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AKaTrois/global.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AKaTrois/global.ily
+@@ -1,6 +1,6 @@
+ \key re \minor
+ \time 3/2
+-s1.*7 \tag #'conducteur \break s1.
++s1.*7 s1.
+ s1.*12
+ s1.*12
+ s1.*4 \time 2/2 s1 \time 3/2 s1.*7
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BPair/global.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BPair/global.ily
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BPair/global.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BPair/global.ily
+@@ -1,4 +1,4 @@
+ \key fa \major
+ \time 6/4
+-\partial 4. s4. s1.*5 s2. s4. \bar ":..:" \tag #'fullscore \break
++\partial 4. s4. s1.*5 s2. s4. \bar ":..:" 
+ s4. s1.*8 s2. s4. \bar ":|."
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BZmenuet/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BZmenuet/score.ily
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BZmenuet/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BZmenuet/score.ily
+@@ -4,8 +4,8 @@
+     \newStaff <<
+       \scoreInit \global \dessus \includeNotes #"dessus1"
+       {
+-        s2.*8 \break
+-        s2.*9 \break
++        s2.*8 
++        s2.*9 
+       }
+     >>
+     \newStaff << \global \dessus \includeNotes #"dessus2" >>
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CAbocages/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CAbocages/score.ily
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CAbocages/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CAbocages/score.ily
+@@ -4,8 +4,8 @@
+     \newStaffWithLyrics <<
+       \scoreInit \global
+       {
+-        s2.*8 \break
+-        s2.*9 \break
++        s2.*8 
++        s2.*9 
+       }
+       \voixHauteContre \includeNotes "haute-contre1"
+     >>  \includeLyrics "paroles1"
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CBmenuet/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CBmenuet/score.ily
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CBmenuet/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CBmenuet/score.ily
+@@ -3,7 +3,7 @@
+   \new StaffGroup <<
+     \newStaff <<
+       \scoreInit
+-      { s2.*8 \break }
++      { s2.*8 }
+       \global \dessus \includeNotes #"dessus1"
+     >>
+     \newStaff << \global \dessus \includeNotes #"dessus2" >>
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CCclimene/score.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CCclimene/score.ily
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CCclimene/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CCclimene/score.ily
+@@ -3,7 +3,7 @@
+   \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+-      { s2.*8 \break }
++      { s2.*8 }
+       \voixHauteContre \includeNotes "haute-contre1"
+     >>  \includeLyrics "paroles1"
+     \newStaffWithLyrics <<
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly
+@@ -74,7 +74,6 @@
+   \null
+ }
+ 
+-\pageBreakNext
+ \includeScore "AAouverture"
+ \include "LWV43/acte1.ily"
+ \include "LWV43/acte2-scenes-1-3.ily"

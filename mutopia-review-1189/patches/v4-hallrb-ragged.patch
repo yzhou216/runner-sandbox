@@ -1,0 +1,372 @@
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBaritoneBC.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBaritoneBC.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBaritoneBC.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBaritoneBC.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBaritoneTC.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBaritoneTC.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBaritoneTC.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBaritoneTC.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBasses.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBasses.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBasses.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBasses.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBassoon.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBassoon.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBassoon.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBassoon.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBells.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBells.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBells.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegBells.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar1.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar1.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar1.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar1.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar2.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar2.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar2.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar2.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar3.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar3.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar3.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClar3.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClarBass.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClarBass.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClarBass.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClarBass.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClarEb.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClarEb.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClarEb.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegClarEb.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet1.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet1.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet1.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet1.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet2.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet2.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet2.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet2.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet3.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet3.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet3.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornet3.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornetSolo.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornetSolo.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornetSolo.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegCornetSolo.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegDrums.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegDrums.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegDrums.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegDrums.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegFlute1.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegFlute1.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegFlute1.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegFlute1.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegFlute2.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegFlute2.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegFlute2.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegFlute2.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn1.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn1.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn1.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn1.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn2.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn2.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn2.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn2.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn3.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn3.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn3.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn3.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn4.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn4.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn4.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegHorn4.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegOboe.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegOboe.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegOboe.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegOboe.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxAlto.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxAlto.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxAlto.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxAlto.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxBari.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxBari.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxBari.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxBari.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxTenor.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxTenor.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxTenor.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegSaxTenor.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTimp.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTimp.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTimp.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTimp.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone1.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone1.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone1.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone1.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone2.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone2.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone2.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone2.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone3.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone3.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone3.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrombone3.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrumpet1.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrumpet1.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrumpet1.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrumpet1.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {
+diff --git a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrumpet2.ly b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrumpet2.ly
+--- a/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrumpet2.ly
++++ b/ftp/HallRB/TenthRegimentMarch/TenthRegimentMarch-lys/TenthRegTrumpet2.ly
+@@ -2,8 +2,6 @@
+ \include "TenthRegiment.ly"
+ 
+ \paper {
+-  ragged-last-bottom = ##f
+-  ragged-bottom = ##f
+ }
+ 
+ \header {

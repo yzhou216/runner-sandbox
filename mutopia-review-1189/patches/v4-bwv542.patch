@@ -1,0 +1,57 @@
+diff --git a/ftp/BachJS/BWV542/bwv542/bwv542.ly b/ftp/BachJS/BWV542/bwv542/bwv542.ly
+--- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
++++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
+@@ -91,7 +91,7 @@
+     %% Takt 15 ==================================================
+     e8[ d] d32\rest h[ ais h h16.\prallprall ais64 h ] d32[ h ais h h16.\prallprall ais64 h ] \shifttieupp as'4~
+     as8[ g]~ g32[ f es d es g h,16] c32[ d c h c es g,16] as32[ b as g as c es16]
+-    c'8\rest es, \shifttieuppp d4~ d~  \override Stem.details.beamed-lengths = #'( 4.5 ) d8 c~ \revert Stem.details.beamed-lengths
++    c'8\rest es, \shifttieuppp d4~ d~  d8 c~ 
+     c4~c16[ c' b32 a b c] fis,16[ es!8 d16] cis[ b' a32 g a b]
+     es,16 d8 c!16 b8 f'32\rest b, a g cis8[ d] e[ g,~]
+     %% Takt 20 ==================================================
+@@ -112,9 +112,9 @@
+     es2 des
+     %% Takt 35 ==================================================
+     fes4 fes8\rest fes dis4 \shifttieup e~ \break
+-    \shifttieup e4~ \override Stem.details.beamed-lengths = #'( 3.9 ) e8 dis~ dis~ e~ e[ dis] \revert Stem.details.beamed-lengths
+-    e4 fis~ \override Stem.details.beamed-lengths = #'( 4.3 ) fis8 e16 dis \revert Stem.details.beamed-lengths e4~
+-    \override Stem.details.beamed-lengths = #'( 3.9 ) e8 d! \revert Stem.details.beamed-lengths fis4~ fis8 e16 fis gis4~
++    \shifttieup e4~ e8 dis~ dis~ e~ e[ dis] 
++    e4 fis~ fis8 e16 dis  e4~
++    e8 d!  fis4~ fis8 e16 fis gis4~
+     gis16 g! f! as g f es! d \shifttieup es2~ \break
+     %% Takt 40 ==================================================
+     es4 d~ d16 c b d c b a g
+@@ -123,11 +123,11 @@
+     d16[ c!32 h c8~] c32[ b a16 b32 a g16~] g32[ fis! e! fis g c a16] g8 fis16. g32
+     g4 d'32\rest e,![ dis e e16.\prallprall dis64 e ] b'!32[ e, dis e e16.\prallprall dis64 e ] des'4~
+     %% Takt 45 ==================================================
+-    \override Stem.details.beamed-lengths = #'( 4.4 ) des8 c~ \revert Stem.details.beamed-lengths
++    des8 c~ 
+     c32[ b as! g as c e,16] f32[ g f e f as c,16] des32[ es des c des f as16] \break
+     f'8\rest as, \shifttieupppp g4~ g32[ f' es d es g h,16] c4~
+     c32[ b! c d c es fis,16] g32[ b a g a c b a] b[ g a b c d e fis] \shifttieup g4~
+-    \shifttieup g4~ g8 g\rest g4\rest g8\rest \once \override Stem.length = #'7.5 fis!
++    \shifttieup g4~ g8 g\rest g4\rest g8\rest fis!
+     g1
+   }
+ }
+@@ -201,7 +201,7 @@
+     %% Takt 35 ==================================================
+     \shiftOn des4 b8\rest \halsup des a!4 ais
+     h!4 a! g c!
+-    h!4 c~ \override Stem.details.beamed-lengths = #'( 4.0 ) c8 h \revert Stem.details.beamed-lengths ais4~
++    h!4 c~ c8 h  ais4~
+     ais8 h! h\rest c! \tieDown h!4~ \halsdown h8 d~
+     d2~ d16 c h d c b a! g
+     %% Takt 40 ==================================================
+@@ -970,7 +970,7 @@
+     %% Takt 100 =================================================
+     \mmrestdownnn R1
+     \mmrestdownnnn R1
+-    \once \override MultiMeasureRest.staff-position = #-8 \once \override MultiMeasureRest.extra-offset = #'(-1 . 0) R1
++    R1
+     r4 r8 d, \staffdown b16 c a b g8 \staffup g'
+     fis16 g e fis d8 g16 d es8 c \staffdown f,! \staffup f'!
+     %% Takt 105 =================================================

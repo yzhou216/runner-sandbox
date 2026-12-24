@@ -1,0 +1,90 @@
+diff --git a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/functions.ily b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/functions.ily
+index 21130afcb..eda3cfd8d 100644
+--- a/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/functions.ily
++++ b/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/functions.ily
+@@ -373,10 +373,6 @@ characterMark =
+                                                          (make-ver-markup m))
+                                                        markups))))
+ 
+-#(define-markup-command (verInv layout props arg1 arg2) (markup? markup?)
+-   (interpret-markup layout props
+-                     (markup #:ver #:line (#:invisible arg1 arg2))))
+-
+ #(define-markup-command (personnage layout props markp) (markup?)
+    (interpret-markup layout props
+                      (markup #:fill-line (#:null
+diff --git a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/functions.ily b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/functions.ily
+index 21130afcb..eda3cfd8d 100644
+--- a/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/functions.ily
++++ b/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/functions.ily
+@@ -373,10 +373,6 @@ characterMark =
+                                                          (make-ver-markup m))
+                                                        markups))))
+ 
+-#(define-markup-command (verInv layout props arg1 arg2) (markup? markup?)
+-   (interpret-markup layout props
+-                     (markup #:ver #:line (#:invisible arg1 arg2))))
+-
+ #(define-markup-command (personnage layout props markp) (markup?)
+    (interpret-markup layout props
+                      (markup #:fill-line (#:null
+diff --git a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/functions.ily b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/functions.ily
+index 21130afcb..eda3cfd8d 100644
+--- a/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/functions.ily
++++ b/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/functions.ily
+@@ -373,10 +373,6 @@ characterMark =
+                                                          (make-ver-markup m))
+                                                        markups))))
+ 
+-#(define-markup-command (verInv layout props arg1 arg2) (markup? markup?)
+-   (interpret-markup layout props
+-                     (markup #:ver #:line (#:invisible arg1 arg2))))
+-
+ #(define-markup-command (personnage layout props markp) (markup?)
+    (interpret-markup layout props
+                      (markup #:fill-line (#:null
+diff --git a/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/functions.ily b/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/functions.ily
+index 21130afcb..eda3cfd8d 100644
+--- a/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/functions.ily
++++ b/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/functions.ily
+@@ -373,10 +373,6 @@ characterMark =
+                                                          (make-ver-markup m))
+                                                        markups))))
+ 
+-#(define-markup-command (verInv layout props arg1 arg2) (markup? markup?)
+-   (interpret-markup layout props
+-                     (markup #:ver #:line (#:invisible arg1 arg2))))
+-
+ #(define-markup-command (personnage layout props markp) (markup?)
+    (interpret-markup layout props
+                      (markup #:fill-line (#:null
+diff --git a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/functions.ily b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/functions.ily
+index 21130afcb..eda3cfd8d 100644
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/functions.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/functions.ily
+@@ -373,10 +373,6 @@ characterMark =
+                                                          (make-ver-markup m))
+                                                        markups))))
+ 
+-#(define-markup-command (verInv layout props arg1 arg2) (markup? markup?)
+-   (interpret-markup layout props
+-                     (markup #:ver #:line (#:invisible arg1 arg2))))
+-
+ #(define-markup-command (personnage layout props markp) (markup?)
+    (interpret-markup layout props
+                      (markup #:fill-line (#:null
+diff --git a/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/functions.ily b/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/functions.ily
+index b4d7480b0..cc089956f 100644
+--- a/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/functions.ily
++++ b/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/functions.ily
+@@ -373,10 +373,6 @@ characterMark =
+                                                          (make-ver-markup m))
+                                                        markups))))
+ 
+-#(define-markup-command (verInv layout props arg1 arg2) (markup? markup?)
+-   (interpret-markup layout props
+-                     (markup #:ver #:line (#:invisible arg1 arg2))))
+-
+ #(define-markup-command (personnage layout props markp) (markup?)
+    (interpret-markup layout props
+                      (markup #:fill-line (#:null

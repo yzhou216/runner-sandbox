@@ -1,0 +1,11 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/clementi-op42.ly
+@@ -54,7 +54,6 @@
+   tocTitle = "Table of Contents"
+   first-page-number = -2
+   print-first-page-number = ##t
+-  page-breaking = #ly:minimal-breaking
+   ragged-bottom = ##t
+   system-system-spacing.padding = #6
+ }

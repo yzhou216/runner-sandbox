@@ -1,0 +1,15 @@
+diff --git a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily
+index 2bd199d0b..8ebcc6af2 100644
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily
+@@ -351,10 +351,6 @@ newStaffWithLyrics =
+                                                          (make-ver-markup m))
+                                                        markups))))
+ 
+-#(define-markup-command (verInv layout props arg1 arg2) (markup? markup?)
+-   (interpret-markup layout props
+-                     (markup #:ver #:line (#:invisible arg1 arg2))))
+-
+ #(define-markup-command (personnage layout props markp) (markup?)
+    (interpret-markup layout props
+                      (markup #:fill-line (#:null

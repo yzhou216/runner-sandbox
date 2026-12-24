@@ -1,0 +1,133 @@
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+@@ -43,7 +43,6 @@
+ \include "parts/bwv0036b_02.ily"
+ \bookpart {
+   \paper {
+-    system-count = #5
+   }
+   \score {
+     \header { piece = \pieceName }
+@@ -80,7 +79,6 @@
+ \include "common/stringStaves.ily"
+ \bookpart {
+   \paper {
+-    system-count = #5
+   }
+   \score {
+     \header { piece = \pieceName }
+@@ -166,7 +164,6 @@
+ \include "parts/bwv0036b_06.ily"
+ \bookpart {
+   \paper {
+-    system-count = #5
+   }
+   \score {
+     \header { piece = \pieceName }
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
+@@ -23,7 +23,6 @@
+ \include "parts/bwv0036b_02.ily"
+ \bookpart {
+   \paper {
+-    system-count = #5
+   }
+   \score {
+     \header { piece = \pieceName }
+@@ -88,7 +87,6 @@
+ \include "parts/bwv0036b_06.ily"
+ \bookpart {
+   \paper {
+-    system-count = #5
+   }
+   \score {
+     \header { piece = \pieceName }
+@@ -118,7 +116,6 @@
+ music = << \continuoMusic \continuoMarks >>
+ \bookpart {
+   \paper {
+-    system-count = #17
+   }
+   \singleInstScore \layoutStaffSize \pieceName
+   << \continuoMusic \globalMarksBreaks >>
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
+@@ -56,7 +56,6 @@
+ \include "parts/bwv0036b_08.ily"
+ \bookpart {
+   \paper {
+-    system-count = #17
+   }
+   \singleInstScore \layoutStaffSize \pieceName
+   << \fluteMusic \globalMarksBreaks >>
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
+@@ -17,7 +17,6 @@
+ \bookpart {
+   \include "common/title_section.ily"
+   \paper {
+-    system-count = #17
+   }
+   \singleInstScore \layoutStaffSize \pieceName
+   << \violaMusic \globalMarksBreaks >>
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
+@@ -71,7 +71,6 @@
+ \include "parts/bwv0036b_08.ily"
+ \bookpart {
+   \paper {
+-    system-count = #19
+   }
+   \tacet \pieceNameSix \instInfoSix
+   \markup { \vspace #3 }
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
+@@ -17,7 +17,6 @@
+ \bookpart {
+   \include "common/title_section.ily"
+   \paper {
+-    system-count = #17
+   }
+   \singleInstScore \layoutStaffSize \pieceName
+   << \violinIIMusic \globalMarksBreaks >>
+diff --git a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+@@ -28,7 +28,6 @@
+ \bookpart {
+   \include "common/title_section.ily"
+   \paper {
+-    min-systems-per-page = #3
+   }
+   \score {
+     \header { piece = \pieceName }
+@@ -51,7 +50,6 @@
+ \include "parts/bwv0036b_02.ily"
+ \bookpart {
+   \paper {
+-    system-count = #5
+   }
+   \score {
+     \header { piece = \pieceName }
+@@ -132,7 +130,6 @@
+ \include "parts/bwv0036b_06.ily"
+ \bookpart {
+   \paper {
+-    system-count = #5
+   }
+   \score {
+     \header { piece = \pieceName }
+@@ -191,7 +188,6 @@
+ }
+ \bookpart {
+   \paper {
+-    min-systems-per-page = #3
+   }
+   \score {
+     \header { piece = \pieceName }

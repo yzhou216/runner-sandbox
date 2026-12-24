@@ -1,0 +1,36 @@
+diff --git a/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly b/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
+@@ -254,7 +254,6 @@
+       <e cis g>2--\! \showTuplet
+       \once \override TupletNumber.avoid-slur = #'ignore
+       \onceShowTupBracket
+-      \once \override TupletBracket.positions = #'(-6 . -5)
+       \once \override TupletBracket.shorten-pair = #'(-0.2 . -0.8)
+       \tuplet 3/2 { fis4\<(\tenutoAlt b8)\tenutoAlt } \hideTuplet |
+ 
+@@ -262,7 +261,6 @@
+       <g d b>2\!(\tenutoAlt fis4)\tenutoAlt |
+       <g d b>2(\tenutoAlt \showTuplet
+       \once \override TupletNumber.avoid-slur = #'ignore
+-      \once \override TupletBracket.positions = #'(-5 . -5)
+       \tuplet 3/2 { d4--\< dis8\!)\tenutoAlt } \hideTuplet |
+       <e b g>2-- fis4-- |
+       <g d b>2--
+@@ -497,7 +495,6 @@
+         \voiceOne r8
+         % FIXME wish me good luck
+         \basicSlur
+-        \shape #'((0 . 0) (3 . 0) (3 . 15) (1 . 5)) Slur
+         bes_( g \voiceTwo d \change Staff="LH" c bes g d g,)
+       } |
+       \voiceOne r8 \temporary \stemDown d'=( g d') \skip 4 |
+@@ -651,7 +648,7 @@
+   \skip 2. |
+ 
+   \barNumberCheck 35
+-  s2.-\tweak extra-offset #'(2.5 . -2.5) \ppLeft |
++  s2.\ppLeft |
+   \skip 2 s4\< |
+   s2.\p |
+   \skip 4. s4.\< |

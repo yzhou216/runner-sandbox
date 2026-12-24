@@ -1,0 +1,12 @@
+diff --git a/ftp/BachJS/BWV660/bwv660/bwv660.ly b/ftp/BachJS/BWV660/bwv660/bwv660.ly
+--- a/ftp/BachJS/BWV660/bwv660/bwv660.ly
++++ b/ftp/BachJS/BWV660/bwv660/bwv660.ly
+@@ -162,7 +162,7 @@
+     g16 g' es c b g' \tempo 4 = 60 a, \tempo 4 = 48 fis'
+     <<
+       \new Voice { \stemDown g,8 }
+-      \new Voice { \stemUp \once \override Stem.length = #5 \shiftOnn b8 }
++      \new Voice { \stemUp \shiftOnn b8 }
+       \new Voice { \stemUp \shiftOn d8 }
+       \new Voice { \stemUp g8 }
+     >> r r4

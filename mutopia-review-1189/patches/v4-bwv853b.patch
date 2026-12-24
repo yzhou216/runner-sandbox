@@ -1,0 +1,12 @@
+diff --git a/ftp/BachJS/BWV853/bwv853b/bwv853b.ly b/ftp/BachJS/BWV853/bwv853b/bwv853b.ly
+--- a/ftp/BachJS/BWV853/bwv853b/bwv853b.ly
++++ b/ftp/BachJS/BWV853/bwv853b/bwv853b.ly
+@@ -205,7 +205,7 @@
+   sold8 fad mid red dodd4 red8 mid |
+   fad mid fad sold
+   \once \override Beam.beamed-stem-shorten = #'(-0.3 -0.3 -0.3)
+-  lad[ \once \override NoteColumn.force-hshift = #0.1 sold] fad mid16 red |
++  lad[ sold] fad mid16 red |
+   %45
+   dodd8 sold'4 fad16 mid fadd8 sold lad dod, |
+   si dod red mi! red4 \st sold, ~ |

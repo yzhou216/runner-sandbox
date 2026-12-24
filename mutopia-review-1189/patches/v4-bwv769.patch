@@ -1,0 +1,42 @@
+diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -523,7 +523,7 @@
+     %% Takt 25 ==================================================
+     a8 h c h c16\rest g8 f16 g4
+     f8 c d e f c'\rest c\rest c,
+-    d8 h' a4 \once \override Tie.staff-position = #'4 g2~
++    d8 h' a4 g2~
+     g16 c, d8 e4~ e8 a~ a16 g f e
+     d8 g e16( g h c) h8 d, g a\rest
+     %% Takt 30 ==================================================
+@@ -718,7 +718,7 @@
+         f16\rest d c h c a h c d8 e f4
+         e4 a\rest a16\rest d, e f e a g f
+         e4. f8 g c h! a
+-        \override Stem.details.beamed-lengths = #'( 4.3 ) g8 a16 g f e d8 \shiftOff c2\fermata
++        g8 a16 g f e d8 \shiftOff c2\fermata
+       }
+       \new Voice \relative g' {
+         \halsdown
+diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -523,7 +523,7 @@
+     %% Takt 25 ==================================================
+     a8 h c h c16\rest g8 f16 g4
+     f8 c d e f c'\rest c\rest c,
+-    d8 h' a4 \once \override Tie.staff-position = #'4 g2~
++    d8 h' a4 g2~
+     g16 c, d8 e4~ e8 a~ a16 g f e
+     d8 g e16( g h c) h8 d, g a\rest
+     %% Takt 30 ==================================================
+@@ -718,7 +718,7 @@
+         f16\rest d c h c a h c d8 e f4
+         e4 a\rest a16\rest d, e f e a g f
+         e4. f8 g c h! a
+-        \override Stem.details.beamed-lengths = #'( 4.3 ) g8 a16 g f e d8 \shiftOff c2\fermata
++        g8 a16 g f e d8 \shiftOff c2\fermata
+       }
+       \new Voice \relative g' {
+         \halsdown
