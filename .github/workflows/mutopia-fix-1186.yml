@@ -40,7 +40,8 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      matrix: ${{ steps.m.outputs.matrix }}
+      matrix_a: ${{ steps.m.outputs.matrix_a }}
+      matrix_b: ${{ steps.m.outputs.matrix_b }}
       base: ${{ steps.m.outputs.base }}
       repro: ${{ steps.m.outputs.repro }}
     steps:
@@ -54,11 +55,17 @@ jobs:
             'if ($only | test("^ *$")) then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
             states.json >states.run.json
           jq length states.run.json
-          printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
-          printf 'base=%s\n' "$(cat base.txt)" >>"$GITHUB_OUTPUT"
+          # A matrix holds at most 256 jobs: the first 200 states go to
+          # engrave-a, the rest to engrave-b, which gets one dummy entry when
+          # there are none, and skips it.
           if grep --quiet no-repro run.txt; then repro=no; else repro=yes; fi
-          printf 'repro=%s\n' "$repro" >>"$GITHUB_OUTPUT"
-  engrave:
+          {
+            printf 'matrix_a=%s\n' "$(jq --compact-output '.[:200]' states.run.json)"
+            printf 'matrix_b=%s\n' "$(jq --compact-output 'if length > 200 then .[200:] else [{"state": "none"}] end' states.run.json)"
+            printf 'base=%s\n' "$(cat base.txt)"
+            printf 'repro=%s\n' "$repro"
+          } >>"$GITHUB_OUTPUT"
+  engrave-a:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 170
@@ -66,7 +73,100 @@ jobs:
       fail-fast: false
       max-parallel: 18
       matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+        include: ${{ fromJSON(needs.plan.outputs.matrix_a) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ needs.plan.outputs.base }}
+          path: mutopia
+      - name: Check out the state
+        working-directory: mutopia
+        run: |
+          git fetch --quiet "../$SESSION/series.bundle" "refs/heads/series1186:refs/heads/series"
+          git merge-base --is-ancestor "$SHA" series
+          git checkout --quiet "$SHA"
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          if [[ -n $PATCH ]]; then
+            git apply --verbose "../$SESSION/$PATCH"
+          fi
+          sed --in-place 's/--define-default=no-point-and-click/--define-default=point-and-click/' build-aux/engrave-piece.sh
+          [[ $(grep --count -- '--define-default=point-and-click' build-aux/engrave-piece.sh) == 1 ]]
+          find ftp -xtype l -print -delete
+          git log -1 --format='%H %s'
+          git diff --stat
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            bash "../$SESSION/wrap.sh" ../wrap
+            export PATH=$PWD/../wrap:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces 2>&1 | tail -n 40 || true
+            make PIECES_UNDER="$PIECE" check-pieces >../check-pieces.txt 2>&1; echo "check-pieces $?" >>../check-pieces.txt
+            make PIECES_UNDER="$PIECE" check-glyphs >../check-glyphs.txt 2>&1; echo "check-glyphs $?" >>../check-glyphs.txt
+          ' || true
+          cat ../check-pieces.txt ../check-glyphs.txt || true
+          mkdir -p build/logs build/meta build/ly dist/ftp
+          cp ../check-pieces.txt ../check-glyphs.txt build/ || true
+          tar --create --file=../pdfs.tar build/check-pieces.txt build/check-glyphs.txt "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" "build/ly/$PIECE" ||
+            tar --create --file=../pdfs.tar build/logs build/meta
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cp work/build/check-pieces.txt work/build/check-glyphs.txt report/ || true
+          if [[ -d work/build/ly/$PIECE ]]; then cp --recursive "work/build/ly/$PIECE" report/ly; fi
+          cat report/status.txt
+          grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report "work/build/ly/$PIECE"
+            wc -l report/*.tsv
+          fi
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 14
+  engrave-b:
+    needs: plan
+    if: ${{ !contains(needs.plan.outputs.matrix_b, '"state":"none"') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix_b) }}
     env:
       STATE: ${{ matrix.state }}
       SHA: ${{ matrix.sha }}
@@ -190,7 +290,7 @@ jobs:
           path: repro.tar
           retention-days: 30
   compare:
-    needs: engrave
+    needs: [engrave-a, engrave-b]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 120
