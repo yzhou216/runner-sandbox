@@ -4,44 +4,44 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia Project: review of PR 1221 (strict CI), result job under injected failures and full nix build with make check
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Review of MutopiaProject PR 1221 at 4c9734611, the top of stack 1224:
+25de0cd71 (`.github/workflows: build every piece on pull requests and
+require make check`) and 4c9734611 (`flake: run make check in the build of
+every piece`).
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Job graph of pages.yml
 
-## Setup
+`gen/stub.sh` writes a copy of the job graph of `pages.yml` at 4c9734611,
+with the same `needs`, `if` conditions, concurrency, and `result` job, a
+matrix of 4 shards instead of 16, and Nix, the caches, and GitHub Pages
+replaced by `echo`.  Each workflow injects one failure.  All ran on a push
+to this branch, so the master-only steps were skipped.
 
-Fork this repository, then clone it into the agent's skills directory:
+| Run | Injected failure | pieces | site | result |
+|---|---|---|---|---|
+| 51645603222 | `pack` of shard 3 fails | failure | skipped | failure (`PIECES=failure SITE=skipped`) |
+| 51645603197 | shard 2 exceeds `timeout-minutes: 1` | cancelled | skipped | failure (`PIECES=cancelled SITE=skipped`) |
+| 51645603151 | the make check step fails | success | failure, upload skipped | failure |
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+In every run the save and upload-pages steps and `deploy` were skipped.
+A cancelled run was not stubbed: MutopiaProject run 51596506851 (the same
+commit, cancelled by run 51596534226 through `cancel-in-progress`) shows
+`result` failing with `PIECES=cancelled SITE=cancelled`.
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+## nix build of packages.default
 
-## Contributing
+Run 51645603092, `ubuntu-latest` (ubuntu26 20261214.36.1), 4 CPUs, Nix
+2.36.1, nothing-but-nix v12:
 
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- Derivations by `nix eval` at fbf9146fa, 25de0cd71, and 4c9734611 for
+  x86_64-linux and aarch64-darwin (`drvs.txt` of the artifact):
+  `checks.<system>.website` is identical at 25de0cd71 and 4c9734611 on both
+  systems, and `doCheck` of `packages.<system>.default` goes from false to
+  true.
+- `nix build ./mutopia#default` at 4c9734611 passed in 5,216 s
+  (`buildPhase` 1 h 26 min 40 s).  It engraved 2,134 pieces and 4 books,
+  and its `checkPhase` ran
+  `make -j4 ... prefix=$out VERBOSE=y check` with no output and status 0.
+  `result/` is 1.4 GB.
