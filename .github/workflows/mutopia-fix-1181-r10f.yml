@@ -1,0 +1,317 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Final checks of round 10 of MutopiaProject/MutopiaProject#1181
+# (treewide/syntax).  The old head OLD and the new head NEW, which
+# mutopia-fix-1181-r10f/series.bundle holds on top of BASE, engrave the
+# pieces of mutopia-fix-1181-r10f/pieces.txt with LilyPond 2.26.0 and their
+# own build; newc engraves NEW with the colours of colors.ly.  The job
+# compare compares every file, the status, the warnings, and the notes of
+# each MIDI file of old and new.  The job series runs nix fmt on the files
+# that each commit of BASE..NEW changes, nix fmt on the whole tree of NEW,
+# and lint-commits on BASE..NEW.  The job strict runs make check on STRICT,
+# strict-ci at STRICT_BASE with the change of OLD..NEW, which strict.bundle
+# holds.
+name: mutopia fix 1181 r10f
+on:
+  push:
+    paths:
+      - mutopia-fix-1181-r10f/**
+      - .github/workflows/mutopia-fix-1181-r10f.yml
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  BASE: eee2d24bb034d9d7bcdd36a0c28e6b970afeeeaf
+  OLD: e5db2bfbf97903549c163cb20b9ecb3856cc55f7
+  NEW: a134418eeadc4f49e91629a510238108518e8d4a
+  STRICT: 86de4e273e21c0c2a09b840e86ff49a4b71397ff
+  STRICT_BASE: 5470049554650eae86cceb547c80e914b8e65765
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    name: engrave ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [old, new, newc]
+    env:
+      SESSION: ../sandbox/mutopia-fix-1181-r10f
+      VARIANT: ${{ matrix.variant }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ matrix.variant == 'old' && env.OLD || env.BASE }}
+          path: mutopia
+      - name: Check out the head of the variant
+        run: |
+          if [[ $VARIANT != old ]]; then
+            git fetch "$SESSION/series.bundle" refs/tmp10/final:refs/heads/new
+            git checkout --detach "$NEW"
+          fi
+          if [[ $VARIANT == newc ]]; then
+            settings=$(realpath -- "$SESSION/colors.ly")
+            sed --in-place "s|opts=(--loglevel=WARNING --define-default=no-point-and-click|opts=(--loglevel=WARNING --define-default=include-settings=$settings --define-default=no-point-and-click|" build-aux/engrave-piece.sh
+            grep --count include-settings build-aux/engrave-piece.sh
+          fi
+          find ftp -xtype l -print -delete
+          git status --short | head -400
+          git log -1 --format='head %H %T %s'
+          printf 'PIECES=%s\n' "$SESSION/pieces.txt" >>"$GITHUB_ENV"
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the pieces
+        run: |
+          mkdir -p logs
+          git log -1 --format='%H %T' >logs/head.txt
+          pieces=$(tr '\n' ' ' <"$PIECES")
+          # shellcheck disable=SC2016
+          PIECES=$pieces nix develop --command bash -c \
+            'lilypond --version | head -1; make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces' 2>&1 |
+            tee logs/make.log || true
+          for target in check-pieces check-glyphs; do
+            status=0
+            # shellcheck disable=SC2016
+            PIECES=$pieces TARGET=$target nix develop --command bash -c \
+              'make PIECES_UNDER="$PIECES" "$TARGET"' 2>&1 |
+              tee "logs/$target.log" || status=$?
+            printf '%s\n' "$status" >"logs/$target.status"
+          done
+      - name: List the status and the warnings of each piece
+        if: always()
+        run: |
+          while IFS= read -r piece; do
+            if [[ -f build/meta/$piece.scm ]]; then
+              printf '%s %s %s\n' "$piece" \
+                "$(sed --quiet --regexp-extended 's/^ \(status \. (.*)\)$/\1/p' "build/meta/$piece.scm")" \
+                "$(sed --quiet --regexp-extended 's/^ \(warnings \. (.*)\)$/\1/p' "build/meta/$piece.scm")"
+            else
+              printf 'missing %s\n' "$piece"
+            fi
+          done <"$PIECES" | tee logs/status.txt
+          while IFS= read -r piece; do
+            printf '== %s\n' "$piece"
+            grep -E 'warning|error|Assertion' "build/logs/$piece.log" |
+              sed -E 's#^[^ ]*/([^/ ]+:[0-9]+:[0-9]+:)#\1#' | sort | uniq -c || true
+          done <"$PIECES" | tee logs/warnings.txt
+          sed 's#^#build/logs/#; s#$#.log#' "$PIECES" |
+            xargs python3 -I "$SESSION/place-warnings.py" | tee logs/runs.txt
+      - name: Record the results
+        if: always()
+        run: |
+          printf 'failed: %s\n' "$(cat build/failed.txt 2>/dev/null | tr '\n' ' ')" | tee logs/failed.txt
+          mkdir -p dist/ftp
+          tar --create --file=evidence.tar logs build/logs build/meta dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: engrave-${{ matrix.variant }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+  compare:
+    name: compare old and new
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: engrave-*
+          path: art
+      - name: Compare the builds
+        run: |
+          set -x
+          for v in old new; do
+            mkdir -p "$v"
+            tar --extract --file="art/engrave-$v/evidence.tar" --directory="$v"
+          done
+          mkdir -p out
+          cat old/logs/head.txt new/logs/head.txt | tee out/heads.txt
+          status=0
+          diff --recursive --brief old/dist/ftp new/dist/ftp >out/files.txt || status=1
+          cat out/files.txt
+          printf '%s\n' "$status" >out/files.status
+          diff old/logs/status.txt new/logs/status.txt >out/status.diff || true
+          diff old/logs/failed.txt new/logs/failed.txt >out/failed.diff || true
+          diff old/logs/runs.txt new/logs/runs.txt >out/runs.diff || true
+          diff old/logs/warnings.txt new/logs/warnings.txt >out/warnings.diff || true
+          for t in check-pieces check-glyphs; do
+            printf '%s old %s new %s\n' "$t" "$(cat "old/logs/$t.status")" "$(cat "new/logs/$t.status")"
+          done | tee out/checks.txt
+          # Members of each archive that differs
+          sed --quiet 's#^Files old/dist/ftp/\(.*\.zip\) and new/dist/ftp/.* differ$#\1#p' out/files.txt |
+            while IFS= read -r zip; do
+              mkdir -p "members/old/$zip" "members/new/$zip"
+              unzip -q -o -d "members/old/$zip" "old/dist/ftp/$zip"
+              unzip -q -o -d "members/new/$zip" "new/dist/ftp/$zip"
+              printf '== %s\n' "$zip"
+              diff --recursive --brief "members/old/$zip" "members/new/$zip" || true
+            done | tee out/members.txt
+          notes=0
+          bash sandbox/mutopia-fix-1181-r10f/compare-notes.sh sandbox/mutopia-fix-1181-r10f/pieces.txt old/dist new/dist out/notes || notes=$?
+          printf '%s\n' "$notes" >out/notes.status
+          tail -n +1 out/*.diff out/*.status
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compare
+          path: out
+          retention-days: 30
+  series:
+    name: nix fmt and lint-commits at each commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.BASE }}
+          path: mutopia
+      - name: Fetch the series
+        run: |
+          git fetch ../sandbox/mutopia-fix-1181-r10f/series.bundle refs/tmp10/final:refs/heads/new
+          git checkout --detach "$NEW"
+          git log --format='%h %s' "$BASE..$NEW" | wc -l
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run nix fmt on the files of each commit
+        run: |
+          mkdir -p ../logs
+          status=0
+          for c in $(git rev-list --reverse "$BASE..$NEW"); do
+            git checkout --quiet --detach "$c"
+            mapfile -t files < <(git diff-tree --no-commit-id --name-only -r --diff-filter=d "$c")
+            short=$(git rev-parse --short "$c")
+            if ((${#files[@]})) && ! nix fmt -- "${files[@]}" >"../logs/fmt-$short.log" 2>&1; then
+              printf 'FAIL %s %s\n' "$short" "$(git log -1 --format=%s "$c")"
+              tail -5 "../logs/fmt-$short.log"
+            elif git diff --quiet; then
+              printf 'clean %s %s\n' "$(git rev-parse --short "$c")" "$(git log -1 --format=%s "$c")"
+            else
+              printf 'DIRTY %s %s\n' "$(git rev-parse --short "$c")" "$(git log -1 --format=%s "$c")"
+              git diff --stat
+              git diff >>../logs/fmt.diff
+              git checkout --quiet -- .
+              status=1
+            fi
+          done 2>&1 | tee ../logs/fmt-commits.txt
+          grep --quiet '^DIRTY\|^FAIL' ../logs/fmt-commits.txt && status=1
+          printf '%s\n' "$status" | tee ../logs/fmt-commits.status
+      - name: Run nix fmt on the whole tree of the new head
+        if: always()
+        run: |
+          git checkout --quiet --detach "$NEW"
+          status=0
+          nix fmt 2>&1 | tail -20 | tee ../logs/fmt-tree.txt || status=$?
+          git diff --stat | tee --append ../logs/fmt-tree.txt
+          git diff --quiet || status=1
+          printf '%s\n' "$status" | tee ../logs/fmt-tree.status
+          git checkout --quiet -- .
+      - name: Run lint-commits
+        if: always()
+        run: |
+          git checkout --quiet --detach "$NEW"
+          status=0
+          nix run .#lint-commits -- "$BASE" "$NEW" 2>&1 | tee ../logs/lint.txt || status=$?
+          printf '%s\n' "$status" | tee ../logs/lint.status
+      - name: Fail on any problem
+        if: always()
+        run: |
+          tail -n +1 ../logs/*.status
+          ! grep --quiet --invert-match '^0$' ../logs/*.status
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: series
+          path: logs
+          retention-days: 30
+  strict:
+    name: make check on strict-ci with the new series
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.STRICT_BASE }}
+          path: mutopia
+      - name: Check out the merge
+        run: |
+          git fetch --depth=1 origin "$BASE"
+          git fetch ../sandbox/mutopia-fix-1181-r10f/series.bundle refs/tmp10/final:refs/heads/new
+          git fetch ../sandbox/mutopia-fix-1181-r10f/strict.bundle refs/tmp10/strict:refs/heads/strict
+          git checkout --detach "$STRICT"
+          git log -1 --format='%H %T %P %s'
+          git diff --stat "$STRICT_BASE" "$STRICT"
+          find ftp -xtype l -print -delete
+          git status --short | head -100
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run make check on the pieces of the pull request
+        run: |
+          mkdir -p logs
+          pieces=$(tr '\n' ' ' <../sandbox/mutopia-fix-1181-r10f/pieces.txt)
+          status=0
+          # shellcheck disable=SC2016
+          PIECES=$pieces nix develop --command bash -c \
+            'make --keep-going check PIECES_UNDER="$PIECES" LC_ALL=C' 2>&1 |
+            tee logs/check.log || status=$?
+          printf '%s\n' "$status" | tee logs/check.status
+          for f in build/failed.txt build/glyphs.txt; do
+            printf '== %s\n' "$f"
+            cat "$f" 2>/dev/null || printf 'missing\n'
+          done | tee logs/lists.txt
+          while IFS= read -r piece; do
+            printf '== %s\n' "$piece"
+            grep -E 'warning|error|Assertion' "build/logs/$piece.log" |
+              sed -E 's#^[^ ]*/([^/ ]+:[0-9]+:[0-9]+:)#\1#' | sort | uniq -c || true
+          done <../sandbox/mutopia-fix-1181-r10f/pieces.txt | tee logs/warnings.txt
+          exit "$status"
+      - name: Record the results
+        if: always()
+        run: |
+          mkdir -p build/logs build/meta
+          tar --create --file=evidence.tar logs build/logs build/meta
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict
+          path: mutopia/evidence.tar
+          retention-days: 30
