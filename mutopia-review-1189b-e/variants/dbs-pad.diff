@@ -1,0 +1,10 @@
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-lyt.ily
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-lyt.ily
+@@ -2,7 +2,6 @@
+ \score {
+   \removeWithTag #'played
+   \new PianoStaff \with {
+-    \override StaffGrouper.staff-staff-spacing = #'( (padding . 5) )
+   } <<
+     \new Staff = "upper" { \global \upperStaff }
+     \new Dynamics = "dyns" { \dynamics }

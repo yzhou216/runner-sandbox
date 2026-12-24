@@ -1,0 +1,60 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+@@ -331,12 +331,10 @@
+       <g, bes ees g>(\pp <f bes des f> <g c ees> <c,_~ c'^~>
+       q <bes bes'> <aes aes'> <g g'>) |
+       <ees' g ees'>( <bes ees bes'> <aes aes'>4~
+-      \once \override TieColumn.tie-configuration = #'((-1.5 . -1) (7 . 1))
+       q8 <g g'> <f f'> <e e'>) |
+ 
+       \barNumberCheck 30
+       <c' e c'>( <g c g'> <c f> <ees, ees'>~
+-      \once \override TieColumn.tie-configuration = #'((-4.5 . -1) (5 . 1))
+       q <c c'> <des des'> <d d'>) |
+       \oneVoice r8 \voiceOne <ees' g,>( f fis g2) |
+       r8 des4(\mf d8 ees2) |
+@@ -366,7 +364,6 @@
+           \once \override Stem.length =
+           #(lambda(grob) (+ 2 (ly:stem::calc-length grob)))
+           \hshift 1.4 f4~
+-          \once \override TieColumn.tie-configuration = #'((3.8 . -1))
+           \once \override Stem.Y-offset = 1
+           \once \override Stem.length =
+           #(lambda(grob) (+ 2 (ly:stem::calc-length grob)))
+@@ -379,9 +376,7 @@
+         } \relative c''' {
+           \voiceFour
+           \hshift 0.15 \oD aes8_\p~
+-          \once \override TieColumn.tie-configuration = #'((5.0 . -1))
+           \hshift 1.4 aes4_~
+-          \once \override TieColumn.tie-configuration = #'((5.6 . -1))
+           \hshift -0.15 aes4
+         }
+       >>
+@@ -394,10 +389,7 @@
+       \hshift -0.8 <aes c>8 \separateDottedNote <aes ees>4. aes2^~ |
+       aes4 <aes c>4 \hshift -0.3 q2\mf |
+       s8 \hshift -0.5 f~\mp
+-      \once \override TieColumn.tie-configuration = #'((3.5 . -1))
+       \hshift -0.3 <f g>4~
+-      \once \override TieColumn.tie-configuration =
+-      #'((4.8 . DOWN) (3.8 . DOWN))
+       \hshift -0.8 q8_\whiteoutMaskThree b4\mf \hshift -0.8 b8 |
+ 
+       \barNumberCheck 19
+@@ -688,7 +680,6 @@
+       ees8 r r4 \skip 2 |
+       r2 r4 ees'\mf |
+       \oneVoice \basicSlur ees,8( c'16 f~
+-      \once \override TieColumn.tie-configuration = #'((4.0 . 1))
+       f ges g aes~ aes) f( g bes aes bes b c) |
+       \voiceTwo r2 r4 bes,~\p
+ 
+@@ -697,7 +688,6 @@
+       g) \basicSlur bes( c d
+       \once \omit Stem \once \omit Flag \once \stemUp ees16) \skip 8. |
+       \oH <d, g>8\< g,16( d'~
+-      \once \override TieColumn.tie-configuration = #'((2 . 1))
+       d) d( g c d) g,( aes a
+       \once \omit Stem \once \omit Flag \once \stemUp bes16)\mf \skip 8. |
+ 

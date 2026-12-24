@@ -1,0 +1,34 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
+@@ -254,7 +254,6 @@
+       <e cis g>2--\! \showTuplet
+       \once \override TupletNumber.avoid-slur = #'ignore
+       \onceShowTupBracket
+-      \once \override TupletBracket.positions = #'(-6 . -5)
+       \once \override TupletBracket.shorten-pair = #'(-0.2 . -0.8)
+       \tuplet 3/2 { fis4\<(\tenutoAlt b8)\tenutoAlt } \hideTuplet |
+ 
+@@ -262,7 +261,6 @@
+       <g d b>2\!(\tenutoAlt fis4)\tenutoAlt |
+       <g d b>2(\tenutoAlt \showTuplet
+       \once \override TupletNumber.avoid-slur = #'ignore
+-      \once \override TupletBracket.positions = #'(-5 . -5)
+       \tuplet 3/2 { d4--\< dis8\!)\tenutoAlt } \hideTuplet |
+       <e b g>2-- fis4-- |
+       <g d b>2--
+@@ -387,7 +385,6 @@
+       <g e b g>2-- <gis eis gis,>4-- |
+       <a cis, a fis cis>2--\arpeggio <gis eis gis,>4-- |
+       <a cis, a fis cis>2--\arpeggio
+-      \once \override TupletBracket.positions = #'(-3.5 . -3.5)
+       \showTuplet \tuplet 3/2 {
+         <g d g,>4-- fis16(\tenutoAlt \acciaccatura { \once \stemUp a8 }
+         %% Lilypond bug: if normal tenuto is used, the grace note slur
+@@ -398,7 +395,6 @@
+       <fis d fis,>2--
+       \once \override TupletNumber.avoid-slur = #'outside
+       \once \override TupletBracket.shorten-pair = #'(-0.2 . -0.8)
+-      \once \override TupletBracket.positions = #'(-6 . -5)
+       \onceShowTupBracket
+       \showTuplet \tuplet 3/2 {
+         \slurPos 0 -1 <e cis e,>4(\tenutoAlt fis8)\tenutoAlt

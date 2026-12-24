@@ -1,0 +1,10 @@
+--- a/build-aux/engrave-piece.sh
++++ b/build-aux/engrave-piece.sh
+@@ -396,6 +396,7 @@
+       [[ $paper != a4 ]] || mapfile -t before < <(find "$work/a4" -name '*.header' | LC_ALL=C sort)
+       # Own TMPDIR, so that pieces engraved in parallel share no temporary
+       # file
++      printf '### %s %s\n' "$file" "$paper" >>"$log"
+       if ! (cd -- "$root" &&
+         SOURCE_DATE_EPOCH=$epoch TMPDIR=$work/tmp \
+           lilypond "${opts[@]}" "${catalog_opts[@]}" \

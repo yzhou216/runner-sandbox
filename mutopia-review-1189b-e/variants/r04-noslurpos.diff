@@ -1,0 +1,11 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
+@@ -103,7 +103,7 @@
+ #(define-music-function
+   (start end)
+   (integer? integer?)
+-  #{ \once \override Slur.positions = #(cons start end) #})
++  #{ #})
+ 
+ % Beam slope can affect slur candidates too
+ flatterBeam = \once \override Beam.damping = 2

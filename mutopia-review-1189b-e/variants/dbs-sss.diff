@@ -1,0 +1,19 @@
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-heads.ily
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-heads.ily
+@@ -12,16 +12,6 @@
+   ragged-last-bottom = ##f
+ 
+   %% --- Control system/score spacing
+-  system-system-spacing =
+-  #'((basic-distance . 18)
+-     (minimum-distance . 18)
+-     (padding . 1)
+-     (stretchability . 12))
+-  score-system-spacing =
+-  #'((basic-distance . 12)
+-     (minimum-distance . 6)
+-     (padding . 1)
+-     (stretchability . 12))
+ }
+ 
+ \header {

@@ -1,0 +1,38 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
+@@ -160,11 +160,9 @@
+       \barNumberCheck 11
+       a2\arpeggio( gis4) |
+       a2\arpeggio(~ \showTuplet
+-      \once \override TupletNumber.avoid-slur = #'outside
+       \tuplet 3/2 { a8 g8.-- fis16)\tenutoAlt } \hideTuplet
+       fis2( e4) |
+       \slurPos 2 2 fis2( \showTuplet \onceShowTupBracket
+-      \once \override TupletNumber.avoid-slur = #'around
+       \once \override TupletBracket.shorten-pair = #'(-0.8 . -0.2)
+       \tuplet 3/2 { e4-- fis8)\tenutoAlt } \hideTuplet |
+ 
+@@ -252,7 +250,6 @@
+       <fis d fis,>2(\tenutoAlt\arpeggio b,4)\tenutoAlt |
+       <cis g>2(\tenutoAlt d8-- cis16--\< d)\tenutoAlt |
+       <e cis g>2--\! \showTuplet
+-      \once \override TupletNumber.avoid-slur = #'ignore
+       \onceShowTupBracket
+       \once \override TupletBracket.positions = #'(-6 . -5)
+       \once \override TupletBracket.shorten-pair = #'(-0.2 . -0.8)
+@@ -261,7 +258,6 @@
+       \barNumberCheck 23
+       <g d b>2\!(\tenutoAlt fis4)\tenutoAlt |
+       <g d b>2(\tenutoAlt \showTuplet
+-      \once \override TupletNumber.avoid-slur = #'ignore
+       \once \override TupletBracket.positions = #'(-5 . -5)
+       \tuplet 3/2 { d4--\< dis8\!)\tenutoAlt } \hideTuplet |
+       <e b g>2-- fis4-- |
+@@ -396,7 +392,6 @@
+       } \hideTuplet |
+       <fis d fis,>2-- <e cis e,>4-- |
+       <fis d fis,>2--
+-      \once \override TupletNumber.avoid-slur = #'outside
+       \once \override TupletBracket.shorten-pair = #'(-0.2 . -0.8)
+       \once \override TupletBracket.positions = #'(-6 . -5)
+       \onceShowTupBracket

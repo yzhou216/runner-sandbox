@@ -1,0 +1,13 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+@@ -417,10 +417,7 @@
+       r8 bes'16\((\pp_\ms c) ees-\tweak padding 0.9 _\md f fis aes
+       g ees8 des16 c ces bes ees\) |
+       r8
+-      \temporary \override Beam.positions = #'(-4.5 . -4)
+       ees,16\((_\ms f)
+-      \revert Beam.positions
+-      \once \override Beam.positions = #'(-3 . -3)
+       ees'-\tweak padding 1.5 _\md bes c f
+       ees c8 bes16 aes bes c g\) |
+       r8

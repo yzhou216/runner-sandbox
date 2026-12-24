@@ -1,0 +1,26 @@
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+@@ -73,7 +73,6 @@
+   <d fs>32 <c e> <bf d>8. ] ) ~ q8
+   \tweak TupletNumber.Y-offset #-2
+   \tuplet 3/2 { <af c>16 ( <bf d> <af c> } |
+-  \break
+   \acciaccatura { <fs bf>8 } <e af>4. )
+   \tuplet 3/2 { <fs bf>16^- ( q^- <e af>^- } |
+   \acciaccatura { <fs bf>8 } <e af>2 ) ~ |
+@@ -114,7 +113,6 @@
+     <af af,>32 [ <bf bf,> <df df,> <ef ef,> <af df, af>8 ] ~
+   }
+   \stringSpanner "Cédez" { q16 <ef ef,>_. <df df,>_. <bf bf,>_. ) } |
+-  \break
+   \stringSpanner "Très retenu" {
+     <df, df,>32 ( ef <ef ef,>8 <gf gf,>16 )
+     <df df,>32 ( ef <ef ef,>8. ) |
+@@ -636,7 +634,6 @@
+       \voiceThree s4.
+       \autoBeamOff \crossStaff {
+         af''32 _( bf af gf ) |
+-        \break
+         af32 _( bf af gf ) s4. |
+       } \autoBeamOn
+     }

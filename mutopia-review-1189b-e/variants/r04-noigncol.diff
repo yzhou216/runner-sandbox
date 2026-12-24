@@ -1,0 +1,19 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
+@@ -226,16 +226,12 @@
+       % tie for D note is a bit hairy
+       <<
+         \relative c'' {
+-          \temporary \override NoteColumn.ignore-collision = ##t
+           \skip 8 g8--\noBeam bes-- d--
+-          \revert NoteColumn.ignore-collision
+         }
+         \new Voice \with {
+           \remove "Beam_engraver"
+         } \relative c' {
+-          \temporary \override NoteColumn.ignore-collision = ##t
+           \once \stemUp d4~ \once \stemDown d
+-          \revert NoteColumn.ignore-collision
+         }
+       >> |
+ 

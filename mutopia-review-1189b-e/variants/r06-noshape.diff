@@ -1,0 +1,64 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+@@ -124,7 +124,7 @@
+ % Slur endpoints usually lie on right of tenuto. Shift them horizontally
+ % so they are more like directly on top of tenuto instead.
+ slurOnTenuto =
+-\shape #'((-0.5 . 0)(-0.5 . 0)(-0.5 . 0)(-0.5 . 0)) Slur
++{}
+ 
+ ottavaUp = { \ottava #1 \set Staff.ottavation = #"8" }
+ 
+@@ -292,14 +292,12 @@
+       <c c'>) <des des'>( <d d'>-\tweak height 0.5 \>
+       <aes' f'>-\tweak X-offset 2 \p |
+       <ees ees'>)\noBeam
+-      \shape #'(() ((0 . 2)(0 . 2)(0 . 2)(0 . 2))) Slur
+       <g, g'>( <aes aes'> <a a'>
+       <bes_~ bes'^~>2 |
+       q8) \oH <a a'>\<( <bes bes'> <d d'> <c c'>4. <d d'>8 |
+ 
+       \barNumberCheck 16
+       <ees ees'>)\noBeam
+-      \shape #'(() ((0 . 2) (0 . 2) (0 . 1.5) (0 . 1.5))) Slur
+       <c c'>( <des des'> <d d'>
+       <ees_~ ees'^~>2 |
+       q8) <d d'>( <ees ees'> <g g'> <f f'>4. <fis fis'>8 |
+@@ -433,7 +431,6 @@
+       \skip 2 r8 \oH ees'(--\< d-- des)-- |
+       c4(\mf bes~ bes8) aes4(\tenutoAlt g8)\tenutoAlt |
+       \temporary \override NoteColumn.ignore-collision = ##t
+-      \shape #'((0.6 . 0)(0.4 . 0)(0.2 . 0)(0 . 0)) Slur
+       \once \override Slur.positions = #'(-5 . -4) g4( f~ f8) e4( ees8) |
+       \revert NoteColumn.ignore-collision
+       \once \override Slur.positions = #'(-3 . -5)
+@@ -446,7 +443,6 @@
+         {
+           \temporary \omit DynamicText
+           \skip 2 g\f \oH f\> |
+-          \shape #'((1.2 . 1)(1 . 1)(0 . 0.3)(0 . 0)) Slur
+           \basicSlur fes(\mf ees) ees\mp d\p |
+           \revert DynamicText.stencil
+         }
+@@ -551,13 +547,11 @@
+   \basicSlur c( g' bes d f ees)
+   <g, bes,>( c ees aes g ees d c) |
+   % slur overlaps with tie
+-  \shape #'(((0 . 0) (0 . 2) (0 . 0) (0 . 0)) ()) Slur
+   \basicSlur <ees, aes,>( aes c ees~ ees \ct aes bes b
+   des c aes f ees \cb c aes bes |
+ 
+   \barNumberCheck 17
+   c g)
+-  \shape #'((0 . 0)(0 . -1)(0 . -0.5)(0 . 0)) Slur
+   \basicSlur f( c' ees g bes aes)
+   \basicSlur <c, ees,>( \ct f aes des c aes8 c,16) |
+   \cb <f b, d,>8\arpeggio\noBeam\mf g16(\mp f \oH ees\< d c d
+@@ -652,7 +646,6 @@
+       e,( bes' b c des8 c16~
+       c) d( ees e \oH f\> f,8 g16) |
+       r d'(\mf ees e f4~ f16)
+-      \shape #'((0 . 0)(0 . 1)(-1 . -5)(-0.7 . -2)) Slur
+       \oH f(\> fis g aes a bes\p
+       \once \override Beam.auto-knee-gap = 0 \toRH aes) |
+       \revert DynamicText.stencil

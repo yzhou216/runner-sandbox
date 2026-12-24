@@ -1,0 +1,20 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -744,7 +744,7 @@
+   s2\pp s4..\< s16\! |
+   s1\mf |
+   s4 s2.\dim |
+-  \barLinePad s2.\pp
++  s2.\pp
+   \tempo 4 = 55 s4 |
+   \tempo 4 = 58 s1*2 |
+   s2\pp s4..\< s16\! |
+@@ -752,7 +752,7 @@
+ 
+   \barNumberCheck 11
+   s4 s2.\dim |
+-  \barLinePad s2.\pp
++  s2.\pp
+   \tempo 4 = 55 s4 |
+   \tempo 4 = 58 s1*4 |
+   s2 s2\cresc |

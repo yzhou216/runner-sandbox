@@ -1,0 +1,11 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+@@ -120,7 +120,7 @@
+ toLH = { \voiceOne \change Staff="LH" }
+ 
+ flattenBeam = { \once \override Beam.damping = 2 }
+-basicSlur = \once \override Slur.positions = #'(0 . 0)
++basicSlur = {}
+ % Slur endpoints usually lie on right of tenuto. Shift them horizontally
+ % so they are more like directly on top of tenuto instead.
+ slurOnTenuto =

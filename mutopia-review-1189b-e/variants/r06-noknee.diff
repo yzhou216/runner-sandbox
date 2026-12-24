@@ -1,0 +1,11 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+@@ -578,7 +578,7 @@
+       \once \tupletDown \tuplet 3/2 { e bes' b }
+       c bes e, c) \cb \oneVoice |
+       % Warning? Screw it.
+-      \once \override Beam.auto-knee-gap = 0 \oH \absolute <f, f,,>\>
++      \oH \absolute <f, f,,>\>
+       aes( ces ees \ct \voiceOne aes bes) ces( ces,
+       aes' ees ces) f,( ees' des) ces( \cb bes, |
+ 

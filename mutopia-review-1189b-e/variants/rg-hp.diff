@@ -1,0 +1,10 @@
+--- a/ftp/RegerM/O42/sonate/sonate-lys/music.1.3.ly
++++ b/ftp/RegerM/O42/sonate/sonate-lys/music.1.3.ly
+@@ -75,7 +75,6 @@
+   % measure 7 **********************************************************************************
+   <<
+     {
+-      \once \override Staff.Hairpin.extra-offset = #'(0 . 1)
+       <g bf,>4-.^\< r <d a>-.^\markup { arco } |
+       <g bf,>-.\! r <bf d,>8(^\markup { arco } <a c,>) |
+       \override Hairpin.to-barline = ##f

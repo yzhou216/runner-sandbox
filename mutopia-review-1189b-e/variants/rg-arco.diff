@@ -1,0 +1,18 @@
+--- a/ftp/RegerM/O42/sonate/sonate-lys/music.1.3.ly
++++ b/ftp/RegerM/O42/sonate/sonate-lys/music.1.3.ly
+@@ -24,7 +24,6 @@
+     {
+       <f'='' d'>-.
+       r
+-      \once \override TextScript.extra-offset = #'(-4 . -4)
+       <a f'>8(^\markup { arco } <g e'>)
+     }
+     \\
+@@ -40,7 +39,6 @@
+     {
+       <f' d'>4-.
+       r
+-      \once \override TextScript.extra-offset = #'(-4 . -4)
+       <e c'>8(^\markup { arco } <g bf>) |
+     }
+     \\
