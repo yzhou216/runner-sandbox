@@ -39,3 +39,40 @@ to 903231a3a..f484ddc82.
 Each variant is a patch in `mutopia-review-1190/patches/NAME.patch`
 applied to the state named in `variants.tsv`, engraved with the build of
 that state and compared with it.
+- 51577018724: round 6: kv-nopad, kv-free.
+
+## Results
+
+- All 72 jobs of 51568465129 succeeded.  Every update commit renders the
+  same pages as its parent where the parent engraves, reproduces with
+  convert-ly 2.26.0 and `nix fmt` apart from the hand edits its message
+  lists, and `nix fmt` changes no file at any commit.  The strict job exits
+  0.
+- bwv544 (2fe26d15c): at 229c0fcaa, 17 of the 51 Beam positions overrides
+  (lines 55, 61, 68:5, 81, 85, 97, 152:5, 153:5, 196, 197, 304, 306, 356,
+  360, 430, 506, 509) carry all 174 weird-stem warnings and the beam
+  contacts; the other 34 carry none.  v544-keep (the 34 kept at 2fe26d15c)
+  removes the beam-on-beam overlaps at lines 68 to 70 (up to 112.9 pt²) and
+  152 to 154 (up to 109.7 pt²), at line 105, and the rest contact at line
+  122.
+- chp-10-01 (2b1a755fe): chp1-beams restores the 79 and 78 overrides at the
+  head; 7 in chp-10-01-a4.ly and 10 in chp-10-01-let.ly carry the 20
+  weird-stem warnings per file and the added contacts, the others none.
+- NineGermanArias (f20950a22): nga-keep8 keeps system-count in hwv203 to
+  hwv210: no warning, no ink outside the paper, 685 contacts against 688.
+- 5.Inquietude: inq-text removes 52 contacts and adds none, inq-dyna 18 and
+  2, inq-hairpin 11 and 0, inq-script 18 and 0.
+- Tschaikowsky-op37.1 (4b23f77b7): tsch-subdiv changes the PDFs, 146
+  contacts against 151, no warning change.
+- bwv855a: v855-lowup (no `\stemUp` in the lower voice, line 223) removes
+  the flag-on-flag contact of bar 40 and adds none.
+- contrapunctusXVI and XVII: without `\tupletSpan 4`, 174 contacts against
+  428 and 230 against 596.  contrapunctusXVII: cp17-notitle removes the
+  compressed page, cp17-voice the voice warnings.
+- moonlight: moon-avoid removes the 972 avoid-slur warnings; moon1-dir the
+  weird stems of moonlight1; moon-beams adds weird stems.
+- chp-10-01: chp1-let-free removes the compressed page 5 (page 3 stays).
+- recuerdos: rec-nomove removes 54 contacts and adds 76.
+- Not caused by the piece's own code: bwv849a `\tieHigh`, nocturne `\break`
+  and spacing, Sonataduodecima page-turn breaking, SchubertAufDemStrom
+  system-count, kv191 score spacing, chp-10-01 `\stemNeutral`.
