@@ -1,0 +1,32 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin1.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin1.ily
+index b9e802f17..602c889c3 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin1.ily
+@@ -57,8 +57,8 @@ violinISecondMov =  \relative cis' {
+   | e'4(\f cis8. a16) b4( gis8. e16)
+   | dis4(-\> e a gis)-\!
+   | fis4.\( \acciaccatura a8 gis fis\)-. r b,,4\p
+-  | \slurDown e( g b g8. e16)
+-  | dis4( fis b fis8. d16) \slurNeutral
++  | e( g b g8. e16)
++  | dis4( fis b fis8. d16)
+   | cis4( e a e8. c16)
+   | b4(-\< g' fis e)-\!
+   | d4.\(\f \acciaccatura fis8 e\) d4(-. d)-.
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin1.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin1.ily
+index 771571037..7aceb8531 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin1.ily
+@@ -78,10 +78,10 @@ violinIFourthMov =  \relative cis''' {
+   | e8) d16( e fis8) d16( e
+   | fis8) e16( fis gis8) fis16( gis
+   | a8) fis16( gis a8) fis16( gis
+-  | a8) gis16( a b8) \slurDown a16( b
++  | a8) gis16( a b8) a16( b
+ 
+   % 70
+-  | c2)\fz \slurNeutral
++  | c2)\fz
+   | a
+   | f'\fz
+   | d4 r8 bes8\p
